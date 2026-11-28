@@ -627,6 +627,27 @@ describe('the wilds (spec 013)', () => {
     expect(count.starved / count.defeats).toBeLessThan(0.02);
   });
 
+  it('keeps hunger for the unlucky: few are starving, and everyone shows up (maintainer feedback)', () => {
+    let standing = 0;
+    let starving = 0;
+    let unseen = 0;
+    for (const { match } of matches.slice(0, 300)) {
+      const lastSeen = new Map<string, number>();
+      match.rounds.forEach((round, index) => {
+        for (const e of round.events)
+          for (const id of e.actors) lastSeen.set(id, index);
+        for (const [id, s] of Object.entries(round.after)) {
+          if (!s.standing) continue;
+          standing++;
+          if ((s.hunger ?? 0) >= 5) starving++;
+          if (index - (lastSeen.get(id) ?? -1) > 3) unseen++;
+        }
+      });
+    }
+    expect(starving / standing).toBeLessThan(0.1);
+    expect(unseen / standing).toBeLessThan(0.05);
+  });
+
   it('brings at most two guests, who enter the story and can be told in both languages', () => {
     let guests = 0;
     for (const { setup, match } of matches.slice(0, 300)) {

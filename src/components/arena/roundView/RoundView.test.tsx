@@ -1,13 +1,19 @@
 import { arenaSetup } from '@Test/stubs/Arena.stubs';
-import { render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { simulate } from '../../../content/arena';
 import { LocaleProvider } from '../../../i18n';
+import { eventParts } from '../../../content/arenaText';
 import RoundView from './RoundView';
 
 const match = simulate(arenaSetup);
 const [first] = match.rounds;
+/** The plain text of an event of the first round. */
+const lineOf = (index: number) =>
+  eventParts(first.events[index], arenaSetup, 'en')
+    .map((part) => (typeof part === 'string' ? part : part.name))
+    .join('');
 
 describe('RoundView', () => {
   it('shows the round title, who is standing and one line per event', () => {
@@ -72,5 +78,47 @@ describe('RoundView', () => {
     render(<RoundView round={round} setup={arenaSetup} standing={1} finale />);
     expect(screen.getByText(/the finale begins/)).toBeInTheDocument();
     expect(screen.getByText('Korvus is out')).toBeInTheDocument();
+  });
+
+  it('types the last line during autoplay, then tells the parent (maintainer feedback)', async () => {
+    vi.useFakeTimers();
+    const onTyped = vi.fn();
+    render(
+      <RoundView
+        round={first}
+        setup={arenaSetup}
+        standing={4}
+        visible={1}
+        typing
+        onTyped={onTyped}
+      />,
+    );
+    const line = screen.getByRole('listitem');
+    const full = lineOf(0);
+    expect(line.textContent!.length).toBeLessThan(full.length);
+    // One tick at a time: each tick renders, then schedules the next one.
+    for (let tick = 0; tick < full.length; tick++) {
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(20);
+      });
+    }
+    expect(line).toHaveTextContent(full);
+    expect(onTyped).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
+  });
+
+  it('shows a typing line at once when clicked', async () => {
+    render(
+      <RoundView
+        round={first}
+        setup={arenaSetup}
+        standing={4}
+        visible={1}
+        typing
+      />,
+    );
+    const full = lineOf(0);
+    fireEvent.click(screen.getByRole('paragraph', { name: full }));
+    expect(screen.getByRole('listitem')).toHaveTextContent(full);
   });
 });

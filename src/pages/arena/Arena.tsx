@@ -114,7 +114,8 @@ const Roster: FC<{ setup: ArenaSetup }> = ({ setup }) => {
 };
 
 /** Time between two events while the match plays by itself. */
-const AUTOPLAY_MS = 1500;
+/** Pause after each line has typed itself, during autoplay. */
+const AUTOPLAY_MS = 1000;
 
 /** Everyone's state before the first round (for the panel during autoplay). */
 const startState = (setup: ArenaSetup): Round['after'] =>
@@ -167,6 +168,8 @@ const MatchView: FC<MatchViewProps> = ({
   // Autoplay (maintainer feedback): events appear one by one in the last round.
   const [playing, setPlaying] = useState(false);
   const [partial, setPartial] = useState<number>();
+  // The line that has finished typing itself ("round:events").
+  const [typed, setTyped] = useState<string>();
   const { share, fallbackUrl, closeFallback } = useShare();
   const { contestants, sides, seed } = setup;
   const match = useMemo(
@@ -175,6 +178,7 @@ const MatchView: FC<MatchViewProps> = ({
   );
   const total = match.rounds.length;
   const shown = Math.min(shownRounds, total);
+  const typingKey = partial === undefined ? undefined : `${shown}:${partial}`;
   const finished = shownRounds > total;
   // With the guests who entered (spec 013), for texts, cards and the summary.
   const full = useMemo(() => matchSetup(setup, match), [setup, match]);
@@ -190,6 +194,8 @@ const MatchView: FC<MatchViewProps> = ({
 
   useEffect(() => {
     if (!playing) return;
+    // Wait until the line being shown has typed itself.
+    if (typingKey !== undefined && typed !== typingKey) return;
     const timer = setTimeout(() => {
       const round = match.rounds[shown - 1];
       const count = partial ?? round?.events.length ?? 0;
@@ -205,7 +211,17 @@ const MatchView: FC<MatchViewProps> = ({
       }
     }, AUTOPLAY_MS);
     return () => clearTimeout(timer);
-  }, [playing, partial, shown, shownRounds, total, match, onShow]);
+  }, [
+    playing,
+    partial,
+    shown,
+    shownRounds,
+    total,
+    match,
+    onShow,
+    typed,
+    typingKey,
+  ]);
 
   useEffect(() => {
     if (!playing) return;
@@ -267,6 +283,8 @@ const MatchView: FC<MatchViewProps> = ({
           standing={standingAfter[index]}
           showRolls={showRolls}
           visible={index === shown - 1 ? partial : undefined}
+          typing={playing && index === shown - 1 && partial !== undefined}
+          onTyped={() => setTyped(typingKey)}
         />
       ))}
       {finished && (
