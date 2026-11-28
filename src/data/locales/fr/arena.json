@@ -1612,6 +1612,85 @@
       "failure": "Dans la nuit, {theAnimal} qui suivait {b} se glisse jusqu'à {a}, et frappe.",
       "defeated": "Dans la nuit, {theAnimal} qui suivait {b} trouve {a} dans son sommeil ; à l'aube, les gardiens de l'arène emportent {a} hors de l'arène.",
       "killed": "Dans la nuit, {theAnimal} qui suivait {b} attaque {a}, qui veillait. La bête n'attaquera plus."
+    },
+    "event-figure-merchant": {
+      "success": "{npc}, {npcRole}, se glisse entre les barreaux avec un ballot de marchandises ; {a} marchande dur et repart avec {item}.",
+      "failure": "{npc}, {npcRole}, montre à {a} des merveilles, à des prix que personne dans l'arène ne peut payer."
+    },
+    "event-figure-meal": {
+      "only": "{npc}, {npcRole}, fait passer un repas chaud entre les barreaux pour {a}, avec un clin d'œil."
+    },
+    "event-figure-bread": {
+      "only": "Une miche entière vole par-dessus le mur : {npc}, {npcRole}, a fait son choix, et c'est {a}."
+    },
+    "event-figure-blessing": {
+      "only": "Depuis les tribunes, {npc}, {npcRole}, asperge {a} d'eau bénite ; la malédiction lâche prise."
+    },
+    "event-figure-prayer": {
+      "only": "{npc}, {npcRole}, prie à voix haute pour {a}, et ça redonne des forces."
+    },
+    "event-figure-care": {
+      "only": "{npc}, {npcRole}, soudoie un garde et passe une heure à soigner {a}."
+    },
+    "event-figure-antidote": {
+      "only": "{npc}, {npcRole}, lance une petite fiole à {a} : un antidote, juste à temps."
+    },
+    "event-figure-fever": {
+      "only": "{npc}, {npcRole}, fait parvenir à {a} une infusion amère ; au matin, la fièvre est tombée."
+    },
+    "event-figure-alchemist": {
+      "only": "{npc}, {npcRole}, veut tester quelque chose sur un combattant, et donne {item} à {a} pour la peine."
+    },
+    "event-figure-smith": {
+      "only": "{npc}, {npcRole}, ne supporte pas de voir {a} avec un équipement si pauvre, et fait passer {item} entre les barreaux."
+    },
+    "event-figure-guard": {
+      "success": "{npc}, {npcRole}, fait sa ronde le long du mur ; {a} passe sans se faire voir.",
+      "failure": "{npc}, {npcRole}, surprend {a} trop près du mur, et l'en chasse à coups de bâton.",
+      "defeated": "{npc}, {npcRole}, surprend {a} en train d'escalader le mur ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-figure-bribe": {
+      "success": "{a} convainc {npc}, {npcRole}, de regarder ailleurs, juste le temps d'attraper {item} dans la réserve.",
+      "failure": "{a} tente de soudoyer {npc}, {npcRole}, qui empoche la pièce et ne fait rien."
+    },
+    "event-figure-noble": {
+      "only": "{npc}, {npcRole}, a beaucoup parié sur {a}, et fait descendre {item} pour protéger sa mise."
+    },
+    "event-figure-rumour": {
+      "success": "{npc}, {npcRole}, souffle entre les barreaux l'endroit d'une cachette ; {a} va voir, et y trouve {item}.",
+      "failure": "{npc}, {npcRole}, parle d'une cachette ; {a} creuse une heure et n'y trouve qu'une vieille botte."
+    },
+    "event-figure-hunter": {
+      "success": "{npc}, {npcRole}, crie des conseils depuis les tribunes ; en les suivant, {a} attrape de quoi dîner.",
+      "failure": "{npc}, {npcRole}, crie des conseils depuis les tribunes ; {a} les suit, et n'attrape que le ridicule."
+    },
+    "event-figure-sailor": {
+      "success": "Pris dans la rivière, {a} attrape la corde lancée par {npc}, {npcRole}, et s'en sort.",
+      "failure": "Pris dans la rivière, {a} manque la corde lancée par {npc}, {npcRole}, et dérive longtemps.",
+      "defeated": "Pris dans la rivière, {a} manque la corde lancée par {npc}, {npcRole} ; en aval, les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-figure-tailor": {
+      "only": "{npc}, {npcRole}, raccommode à travers les barreaux les vêtements déchirés que porte {a}, en soupirant tout du long."
+    },
+    "event-figure-song": {
+      "only": "{npc}, {npcRole}, a écrit une chanson sur {a} ; les tribunes en connaissent déjà le refrain."
+    },
+    "event-figure-gravedigger": {
+      "only": "{npc}, {npcRole}, regarde passer {a} en boitant, et sort un mètre ruban. Au cas où."
+    },
+    "event-figure-scribe": {
+      "only": "{npc}, {npcRole}, note tout ce que fait {a} : la chronique de ces jeux sera longue."
+    },
+    "event-figure-cheer": {
+      "only": "Dans les tribunes, {npc}, {npcRole}, crie « {a} ! » plus fort que tout le monde. Ça aide."
+    },
+    "event-figure-bet": {
+      "only": "{npc}, {npcRole}, a parié un mois de gages sur {a}, et n'ose plus regarder."
+    },
+    "event-figure-boo": {
+      "success": "{npc}, {npcRole}, lance un chou pourri sur {a}, qui l'esquive.",
+      "failure": "{npc}, {npcRole}, lance un chou pourri sur {a}, et fait mouche.",
+      "defeated": "{npc}, {npcRole}, mène une grêle de pierres contre {a} ; les gardiens de l'arène emportent {a} hors de l'arène."
     }
   },
   "rounds": {

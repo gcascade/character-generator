@@ -1,4 +1,5 @@
-import type { Character } from './character';
+import type { Character, Gender } from './character';
+import type { Occupation } from './npc';
 import type { RoleId, Tie } from './party';
 
 /** The thirteen arena skills (spec 012), each a percent chance from 0 to 100. */
@@ -94,9 +95,22 @@ export type Side = {
   ties: Tie[];
 };
 
+/** A side character seen around the arena, never fighting (spec 015). */
+export type Figure = {
+  firstName: string;
+  gender: Gender;
+  occupation: Occupation;
+  /** Saved side character id, to avoid adding it twice. */
+  sourceId?: string;
+};
+
+export const MAX_FIGURES = 6;
+
 export type ArenaSetup = {
   contestants: Contestant[];
   sides: Side[];
+  /** Side characters around the arena (spec 015). */
+  figures?: Figure[];
   seed: string;
   /** Rounds the player has revealed (0 = setup view). */
   shownRounds: number;
@@ -180,6 +194,8 @@ export type EventResult = {
   notable?: boolean;
   /** The animal of the event (spec 013). */
   animalId?: string;
+  /** The figure of the arena in the text, `{npc}` (spec 015). */
+  figure?: number;
   /** A number told by the text: a day, a count of defeats (decrees). */
   count?: number;
   /** The rolls behind the outcome, in order. */

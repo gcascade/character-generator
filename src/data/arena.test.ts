@@ -133,6 +133,8 @@ describe('arena content (spec 012)', () => {
                   animal: 'x',
                   theAnimal: 'x',
                   count: '3',
+                  npc: 'Mara',
+                  npcRole: 'innkeeper',
                   lists: {
                     all: [0, 1, 2],
                     others: [1, 2],
@@ -152,7 +154,7 @@ describe('arena content (spec 012)', () => {
 
   it('follows the French rules', () => {
     const elision =
-      /\b(que|de|le|la|ce|jusque|lorsque|puisque)\s+\{(a|b|c|item|theItem|all|others|fallen|hurt|animal|theAnimal)\}/i;
+      /\b(que|de|le|la|ce|jusque|lorsque|puisque)\s+\{(a|b|c|item|theItem|all|others|fallen|hurt|animal|theAnimal|npc|npcRole)\}/i;
     for (const outcomes of Object.values(ARENA_TEXTS.fr.events)) {
       for (const text of Object.values(outcomes)) {
         expect(text).not.toMatch(elision);

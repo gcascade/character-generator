@@ -2,6 +2,7 @@ import type { Locale } from '../i18n';
 import type {
   ArenaSetup,
   Contestant,
+  Figure,
   Decree,
   EventResult,
   Fighter,
@@ -17,6 +18,7 @@ import {
   type Character,
 } from '../types/character';
 import type { Party } from '../types/party';
+import type { Npc } from '../types/npc';
 import {
   allied,
   bondOf,
@@ -56,6 +58,14 @@ import { check, rollSkills } from './skills';
 import { compatibleRaceGenders, firstNamesFor } from './template';
 
 export const MAX_CONTESTANTS = 48;
+
+/** A side character as a figure of the arena (spec 015). */
+export const figureOf = (npc: Npc): Figure => ({
+  firstName: npc.firstName,
+  gender: npc.gender,
+  occupation: npc.occupation,
+  ...(npc.id && { sourceId: npc.id }),
+});
 export const MAX_PERKS = 2;
 export const MAX_ITEMS = 3;
 
@@ -416,7 +426,13 @@ const teamBalance = (setup: ArenaSetup) => {
   return balance;
 };
 
-type Candidate = { kind: ArenaEventKind; actors: Fighter[]; weight: number };
+type Candidate = {
+  kind: ArenaEventKind;
+  actors: Fighter[];
+  weight: number;
+  /** The figure of the arena the event names (spec 015). */
+  figure?: number;
+};
 
 /** The event kinds that can happen to a now, with their partners and weights. */
 const originalSide = (state: MatchState, f: Fighter) =>
@@ -520,8 +536,23 @@ const candidatesFor = (
   const hothead = hasPerkTag(a, 'hothead');
   const greedy = hasPerkTag(a, 'greedy');
   const { characterClass, race } = state.characters[a.id];
+  const figures = state.setup.figures ?? [];
   for (const kind of kindsFor(state, a, phase)) {
     if (!fitsNow(state, kind, a)) continue;
+    // Events with a side character need one of the right occupation (spec 015).
+    let figure: number | undefined;
+    if (kind.figure) {
+      const wanted = kind.figure;
+      const matching = figures
+        .map((f, i) =>
+          wanted === 'any' || wanted.includes(f.occupation) ? i : -1,
+        )
+        .filter((i) => i >= 0);
+      if (!matching.length) continue;
+      figure = matching[state.random.int(matching.length)];
+    }
+    const add = (candidate: Candidate) =>
+      list.push(figure === undefined ? candidate : { ...candidate, figure });
     const when = kind.when ?? NO_WHEN;
     const fighting = FIGHTING.has(kind.type);
     let weight = kind.weight;
@@ -543,7 +574,7 @@ const candidatesFor = (
             : state.fighters[s.master].defeatedBy === a.id),
       );
       if (stray)
-        list.push({
+        add({
           kind,
           actors: [a, state.fighters[stray.master]],
           weight: weight * 3,
@@ -606,7 +637,7 @@ const candidatesFor = (
         (!state.dropped.length || a.items.length >= MAX_HELD)
       )
         continue;
-      list.push({ kind, actors: [a], weight });
+      add({ kind, actors: [a], weight });
       continue;
     }
     const fits = (b: Fighter) => {
@@ -665,7 +696,7 @@ const candidatesFor = (
     };
     if (kind.actors === 'group') {
       const group = groupFor(state, kind, a, others);
-      if (group) list.push({ kind, actors: group, weight });
+      if (group) add({ kind, actors: group, weight });
       continue;
     }
     if (kind.actors === 2) {
@@ -680,7 +711,7 @@ const candidatesFor = (
       }
       if (!partner) continue;
       if (kind.type === 'split' && isGood(state, a)) weight *= 0.3;
-      list.push({ kind, actors: [a, partner], weight });
+      add({ kind, actors: [a, partner], weight });
       continue;
     }
     // Three actors: a protects (or gives their life for) b against c.
@@ -701,7 +732,7 @@ const candidatesFor = (
     const b = state.random.pick(protegees);
     const c = state.random.pick(foes.filter((f) => f !== b));
     if (!c) continue;
-    list.push({ kind, actors: [a, b, c], weight });
+    add({ kind, actors: [a, b, c], weight });
   }
   return list;
 };
@@ -992,6 +1023,7 @@ export const simulate = (setup: ArenaSetup): Match => {
       state.rolls = [];
       const before = stateOf(chosen.actors);
       const result = resolveEvent(state, chosen.kind, chosen.actors);
+      if (chosen.figure !== undefined) result.figure = chosen.figure;
       const actors = result.actors.map((id) => fighters[id]);
       result.before = { ...stateOf(actors), ...before };
       result.after = stateOf(actors);

@@ -211,6 +211,8 @@ export type ArenaEventKind = {
   inflict?: AilmentId;
   /** Remedies: the ailment they cure. */
   cures?: AilmentId;
+  /** Needs a figure of the arena with one of these occupations, or any (spec 015). */
+  figure?: string[] | 'any';
   /** Team events: how much the team's cohesion changes (spec 014). */
   cohesion?: number;
   /** Weight multipliers when a has this perk, class or race (spec 013). */

@@ -833,3 +833,52 @@ describe('magic, ailments and companions (spec 015)', () => {
     expect([...seen].some((s) => s.startsWith('stray-revenge'))).toBe(true);
   });
 });
+
+describe('figures of the arena (spec 015)', () => {
+  const figures = [
+    {
+      firstName: 'Mara',
+      gender: 'Female' as const,
+      occupation: 'Innkeeper' as const,
+    },
+    {
+      firstName: 'Oswin',
+      gender: 'Male' as const,
+      occupation: 'Priest' as const,
+    },
+    {
+      firstName: 'Ida',
+      gender: 'Non-binary' as const,
+      occupation: 'Merchant' as const,
+    },
+  ];
+
+  it('names side characters in events that fit their occupation, and never without them', () => {
+    let named = 0;
+    for (let i = 0; i < 100; i++) {
+      const base = {
+        ...fillRoster(emptySetup(), 12, 'mixed', 'en'),
+        seed: `fig${i}`,
+      };
+      const withFigures = { ...base, figures };
+      const match = simulate(withFigures);
+      for (const e of match.rounds.flatMap((r) => r.events)) {
+        if (e.figure === undefined) continue;
+        named++;
+        const kind = ARENA.events.find((k) => k.id === e.eventId)!;
+        const figure = figures[e.figure];
+        if (kind.figure !== 'any')
+          expect(kind.figure).toContain(figure.occupation);
+        expect(renderEvent(e, matchSetup(withFigures, match), 'fr')).toContain(
+          figure.firstName,
+        );
+      }
+      expect(
+        simulate(base)
+          .rounds.flatMap((r) => r.events)
+          .some((e) => e.figure !== undefined),
+      ).toBe(false);
+    }
+    expect(named).toBeGreaterThan(50);
+  });
+});

@@ -1612,6 +1612,85 @@
       "failure": "In the night, {theAnimal} that followed {b} creeps up on {a}, and strikes.",
       "defeated": "In the night, {theAnimal} that followed {b} finds {a} asleep; at dawn, the arena wardens carry {a} away.",
       "killed": "In the night, {theAnimal} that followed {b} attacks {a}, who was awake. It will not attack again."
+    },
+    "event-figure-merchant": {
+      "success": "{npc} the {npcRole} slips through the bars with a pack of wares; {a} haggles hard and leaves with {item}.",
+      "failure": "{npc} the {npcRole} shows {a} wonderful wares, at prices no one in the arena can pay."
+    },
+    "event-figure-meal": {
+      "only": "{npc} the {npcRole} passes a warm meal through the bars to {a}, with a wink."
+    },
+    "event-figure-bread": {
+      "only": "A whole loaf flies over the wall: {npc} the {npcRole} has picked a favourite, and it is {a}."
+    },
+    "event-figure-blessing": {
+      "only": "{npc} the {npcRole} sprinkles holy water on {a} from the stands; the curse lets go."
+    },
+    "event-figure-prayer": {
+      "only": "{npc} the {npcRole} prays aloud for {a}, and {a} feels stronger for it."
+    },
+    "event-figure-care": {
+      "only": "{npc} the {npcRole} bribes a guard and spends an hour tending to {a}."
+    },
+    "event-figure-antidote": {
+      "only": "{npc} the {npcRole} throws a small vial to {a}: an antidote, just in time."
+    },
+    "event-figure-fever": {
+      "only": "{npc} the {npcRole} sends {a} a bitter brew; by morning, the fever is gone."
+    },
+    "event-figure-alchemist": {
+      "only": "{npc} the {npcRole} wants to test something on a contestant, and gives {a} {item} for the trouble."
+    },
+    "event-figure-smith": {
+      "only": "{npc} the {npcRole} cannot stand to see {a} so poorly equipped, and passes {item} through the bars."
+    },
+    "event-figure-guard": {
+      "success": "{npc} the {npcRole} walks the rounds by the wall; {a} slips past unseen.",
+      "failure": "{npc} the {npcRole} catches {a} too close to the wall, and drives {{a:him|her|them}} off with a stick.",
+      "defeated": "{npc} the {npcRole} catches {a} trying to climb out of the arena; the arena wardens carry {a} away."
+    },
+    "event-figure-bribe": {
+      "success": "{a} talks {npc} the {npcRole} into looking the other way, long enough to grab {item} from the storeroom.",
+      "failure": "{a} tries to bribe {npc} the {npcRole}, who pockets the coin and does nothing."
+    },
+    "event-figure-noble": {
+      "only": "{npc} the {npcRole} has bet heavily on {a}, and has {item} sent down to protect the investment."
+    },
+    "event-figure-rumour": {
+      "success": "{npc} the {npcRole} whispers through the bars where something was hidden; {a} goes to look, and finds {item}.",
+      "failure": "{npc} the {npcRole} whispers about a hidden cache; {a} digs for an hour and finds a boot."
+    },
+    "event-figure-hunter": {
+      "success": "{npc} the {npcRole} shouts advice from the stands; following it, {a} catches dinner.",
+      "failure": "{npc} the {npcRole} shouts advice from the stands; {a} follows it, and catches nothing but ridicule."
+    },
+    "event-figure-sailor": {
+      "success": "Caught in the river, {a} grabs the rope thrown by {npc} the {npcRole}, and gets out.",
+      "failure": "Caught in the river, {a} misses the rope thrown by {npc} the {npcRole}, and drifts a long way.",
+      "defeated": "Caught in the river, {a} misses the rope thrown by {npc} the {npcRole}; the arena wardens carry {a} away downstream."
+    },
+    "event-figure-tailor": {
+      "only": "{npc} the {npcRole} mends the torn clothes of {a} through the bars, tutting all the while."
+    },
+    "event-figure-song": {
+      "only": "{npc} the {npcRole} has written a song about {a}; the stands already know the chorus."
+    },
+    "event-figure-gravedigger": {
+      "only": "{npc} the {npcRole} watches {a} limp by, and takes out a measuring tape. Just in case."
+    },
+    "event-figure-scribe": {
+      "only": "{npc} the {npcRole} writes down every move of {a}: the chronicle of these games will be long."
+    },
+    "event-figure-cheer": {
+      "only": "In the stands, {npc} the {npcRole} shouts the name of {a} louder than anyone. It helps."
+    },
+    "event-figure-bet": {
+      "only": "{npc} the {npcRole} has bet a whole month's earnings on {a}, and cannot watch any more."
+    },
+    "event-figure-boo": {
+      "success": "{npc} the {npcRole} throws a rotten cabbage at {a}, who dodges it.",
+      "failure": "{npc} the {npcRole} throws a rotten cabbage at {a}, and hits.",
+      "defeated": "{npc} the {npcRole} leads a hail of stones against {a}; the arena wardens carry {a} away."
     }
   },
   "rounds": {
