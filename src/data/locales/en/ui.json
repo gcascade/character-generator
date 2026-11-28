@@ -395,5 +395,9 @@
   "arena.ailment.frightened": "Frightened",
   "arena.ailment.bleeding": "Bleeding",
   "arena.ailment.exhausted": "Exhausted",
-  "arena.ailment.cursed": "Cursed"
+  "arena.ailment.cursed": "Cursed",
+  "arena.figures": "Figures of the arena",
+  "arena.figuresHint": "Side characters around the arena (up to {max}): they sell, heal, pray, cheer or boo, and never fight.",
+  "arena.addFigure": "Add a side character",
+  "arena.randomFigure": "A random side character"
 }

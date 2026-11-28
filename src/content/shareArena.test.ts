@@ -52,4 +52,31 @@ describe('arena share links (spec 012 US5)', () => {
     const crafted = btoa('["x"]');
     expect(await decodeArena(crafted)).toBeUndefined();
   });
+
+  it('keeps the figures of the arena, without their saved ids (spec 015)', async () => {
+    const setup = {
+      ...bigSetup(),
+      figures: [
+        {
+          firstName: 'Mara',
+          gender: 'Female' as const,
+          occupation: 'Innkeeper' as const,
+          sourceId: 'npc-1',
+        },
+        {
+          firstName: 'Oswin',
+          gender: 'Male' as const,
+          occupation: 'Priest' as const,
+        },
+      ],
+    };
+    const shared = await decodeArena(await encodeArena(setup));
+    expect(shared!.figures).toEqual([
+      { firstName: 'Mara', gender: 'Female', occupation: 'Innkeeper' },
+      { firstName: 'Oswin', gender: 'Male', occupation: 'Priest' },
+    ]);
+    // Links without figures are unchanged.
+    const plain = await decodeArena(await encodeArena(bigSetup()));
+    expect(plain!.figures).toBeUndefined();
+  });
 });

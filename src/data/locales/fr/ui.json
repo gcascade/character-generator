@@ -395,5 +395,9 @@
   "arena.ailment.frightened": "Terreur",
   "arena.ailment.bleeding": "Saignement",
   "arena.ailment.exhausted": "Épuisement",
-  "arena.ailment.cursed": "Malédiction"
+  "arena.ailment.cursed": "Malédiction",
+  "arena.figures": "Figures de l'arène",
+  "arena.figuresHint": "Des personnages secondaires autour de l'arène (jusqu'à {max}) : ils vendent, soignent, prient, encouragent ou huent, mais ne se battent jamais.",
+  "arena.addFigure": "Ajouter un personnage secondaire",
+  "arena.randomFigure": "Un personnage secondaire au hasard"
 }

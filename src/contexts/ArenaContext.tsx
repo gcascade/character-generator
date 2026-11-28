@@ -34,7 +34,12 @@ import {
   saveRecords,
 } from '../content/storedRecords';
 import type { Locale } from '../i18n';
-import type { ArenaSetup, Match } from '../types/arena';
+import {
+  type ArenaSetup,
+  type Figure,
+  type Match,
+  MAX_FIGURES,
+} from '../types/arena';
 import type { Character } from '../types/character';
 import type { Party } from '../types/party';
 
@@ -59,6 +64,9 @@ export type ArenaContextType = {
   recordOf: (sourceId: string) => ArenaRecord | undefined;
   /** Counts a finished match for the saved characters in it, once. */
   recordMatch: (setup: ArenaSetup, match: Match) => void;
+  /** Side characters around the arena (spec 015). */
+  addFigure: (figure: Figure) => void;
+  removeFigure: (index: number) => void;
   /** Autoplay choices, remembered in this browser. */
   playback: Playback;
   setPlayback: (playback: Playback) => void;
@@ -111,6 +119,23 @@ export const ArenaProvider: FC<{ children: ReactNode }> = ({ children }) => {
         setRecords((r) => addMatch(r, played, match)),
       playback,
       setPlayback,
+      addFigure: (figure) =>
+        setSetup((s) => {
+          const figures = s.figures ?? [];
+          if (figures.length >= MAX_FIGURES) return s;
+          if (
+            figure.sourceId &&
+            figures.some((f) => f.sourceId === figure.sourceId)
+          )
+            return s;
+          return { ...s, figures: [...figures, figure], shownRounds: 0 };
+        }),
+      removeFigure: (index) =>
+        setSetup((s) => ({
+          ...s,
+          figures: (s.figures ?? []).filter((_, i) => i !== index),
+          shownRounds: 0,
+        })),
     }),
     [setup, records, playback],
   );

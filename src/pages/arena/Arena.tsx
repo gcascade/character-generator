@@ -33,12 +33,16 @@ import ShareDialog from '../../components/common/share/ShareDialog';
 import ContestantCard from '../../components/arena/contestantCard/ContestantCard';
 import LoadoutPicker from '../../components/arena/loadoutPicker/LoadoutPicker';
 import RosterBuilder from '../../components/arena/rosterBuilder/RosterBuilder';
+import FigurePicker from '../../components/arena/figurePicker/FigurePicker';
+import { NpcContext } from '../../contexts/NpcContext';
+import { generateNpc } from '../../content/npc';
 import ContestantStatus from '../../components/arena/contestantStatus/ContestantStatus';
 import MatchSummary from '../../components/arena/matchSummary/MatchSummary';
 import RoundView from '../../components/arena/roundView/RoundView';
 import {
   canStart,
   contestantSkills,
+  figureOf,
   matchSetup,
   simulate,
   summarize,
@@ -482,6 +486,8 @@ const Arena: FC = () => {
   const { setup } = arena;
   const current = useContext(CharacterContext)?.character;
   const saved = useContext(DataContext)?.characters ?? [];
+  // Optional: the page also works without side characters (tests, stories).
+  const npcs = useContext(NpcContext);
   const { party, savedParties } = useParty();
   const start = canStart(setup);
   const watching = setup.shownRounds > 0 && start.ok;
@@ -568,6 +574,13 @@ const Arena: FC = () => {
         onFill={(target, shape) => arena.fill(target, shape, locale)}
         onRandomLoadouts={arena.randomLoadouts}
         onClear={arena.clear}
+      />
+      <FigurePicker
+        figures={setup.figures ?? []}
+        saved={npcs?.savedNpcs ?? []}
+        onAdd={arena.addFigure}
+        onRemove={arena.removeFigure}
+        onRandom={() => arena.addFigure(figureOf(generateNpc()))}
       />
       <Box
         sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'center' }}

@@ -165,6 +165,10 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   casters cast nothing, cursed checks keep the worse of two rolls. A fallen master's companion becomes a `stray`
   (adopt / revenge from the next period); companions can be `killed`. Performance: kinds are pre-filtered per fighter
   (`fitsForever`, cached), partners scanned from a random start in pooled lists; heavy invariant tests are split.
+- Figures (spec 015): `setup.figures` (≤ 6 side characters: first name, gender, occupation, `sourceId`), added from
+  saved NPCs or at random (`FigurePicker`, `figureOf`); kinds with `figure` (occupations or `'any'`) need a match and
+  write `{npc}` / `{npcRole}` (occupation label); `EventResult.figure` is the index. Links carry them as a 4th, optional
+  payload element (indexes of `Genders` / `Occupations`), so links without figures are unchanged.
 - Invariants tested over 1,000 matches: one winning side within the round limit, teammates never defeat each other,
   good characters never betray; balanced teams beat single-class teams (coverage bonus, `BALANCE_BONUS`).
 

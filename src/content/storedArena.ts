@@ -1,5 +1,7 @@
 import { z } from 'zod';
-import type { ArenaSetup } from '../types/arena';
+import { type ArenaSetup, MAX_FIGURES } from '../types/arena';
+import { type Gender, Genders } from '../types/character';
+import { type Occupation, Occupations } from '../types/npc';
 import {
   MAX_CONTESTANTS,
   MAX_ITEMS,
@@ -40,9 +42,19 @@ const sideSchema = z.object({
 });
 
 /** Arena setups read from the browser or from a link (constitution IV). */
+const figureSchema = z.object({
+  firstName: z.string().min(1).max(60),
+  gender: z.enum(Object.values(Genders) as [Gender, ...Gender[]]),
+  occupation: z.enum(
+    Object.values(Occupations) as [Occupation, ...Occupation[]],
+  ),
+  sourceId: z.string().max(220).optional(),
+});
+
 export const arenaSetupSchema = z
   .object({
     contestants: z.array(contestantSchema).max(MAX_CONTESTANTS),
+    figures: z.array(figureSchema).max(MAX_FIGURES).optional().catch(undefined),
     sides: z.array(sideSchema).max(MAX_CONTESTANTS),
     seed: z.string().min(1).max(40),
     shownRounds: z.number().int().min(0).max(100).catch(0),

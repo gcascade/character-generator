@@ -3,6 +3,7 @@ import type { ArenaSetup, EventResult, Round } from '../types/arena';
 import type { Gender } from '../types/character';
 import { ARENA, ARENA_TEXTS } from './data';
 import { capitalize } from './renderText';
+import { label } from './labels';
 
 export type TextActor = { firstName: string; gender: Gender };
 
@@ -14,6 +15,9 @@ export type TextExtras = {
   theAnimal?: string;
   /** A day or a number of defeats (decrees). */
   count?: string;
+  /** A figure of the arena: first name and occupation (spec 015). */
+  npc?: string;
+  npcRole?: string;
   /** Lists of actor indexes: `{all}`, `{others}`, `{fallen}`, `{hurt}` (group events). */
   lists?: Partial<
     Record<'all' | 'others' | 'fallen' | 'hurt' | 'looter', number[]>
@@ -77,7 +81,15 @@ export const fillActorText = (
     }
     const value =
       extras[
-        key as 'item' | 'theItem' | 'team' | 'animal' | 'theAnimal' | 'count'
+        key as
+          | 'item'
+          | 'theItem'
+          | 'team'
+          | 'animal'
+          | 'theAnimal'
+          | 'count'
+          | 'npc'
+          | 'npcRole'
       ];
     if (value === undefined) throw new Error(`Missing {${key}} in "${text}"`);
     return value;
@@ -99,6 +111,8 @@ const extrasOf = (
   const texts = ARENA_TEXTS[locale];
   const item = result.itemId ? texts.items[result.itemId] : undefined;
   const beast = result.animalId ? texts.animals[result.animalId] : undefined;
+  const figure =
+    result.figure !== undefined ? setup.figures?.[result.figure] : undefined;
   const side = setup.sides.find(
     (s) =>
       s.id === setup.contestants.find((c) => c.id === result.actors[0])?.sideId,
@@ -110,6 +124,15 @@ const extrasOf = (
     ...(side?.name && { team: side.name }),
     ...(beast && { animal: beast.a, theAnimal: beast.the }),
     ...(result.count !== undefined && { count: String(result.count) }),
+    ...(figure && {
+      npc: figure.firstName,
+      npcRole: label(
+        'occupation',
+        figure.occupation,
+        figure.gender,
+        locale,
+      ).toLocaleLowerCase(locale),
+    }),
     lists: {
       all: result.actors.map((_, i) => i),
       others: result.actors.slice(1).map((_, i) => i + 1),

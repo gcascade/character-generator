@@ -3641,6 +3641,209 @@
       "skill": "perception",
       "phase": "night",
       "weight": 4
+    },
+    {
+      "id": "event-figure-merchant",
+      "type": "find",
+      "actors": 1,
+      "skill": "persuasion",
+      "weight": 3,
+      "figure": ["Merchant"]
+    },
+    {
+      "id": "event-figure-meal",
+      "type": "feed",
+      "actors": 1,
+      "damage": 4,
+      "weight": 3,
+      "figure": ["Innkeeper", "Baker", "Miller", "Farmer", "Fisher"]
+    },
+    {
+      "id": "event-figure-bread",
+      "type": "feed",
+      "actors": 1,
+      "damage": 2,
+      "weight": 2,
+      "figure": ["Baker", "Innkeeper"]
+    },
+    {
+      "id": "event-figure-blessing",
+      "type": "remedy",
+      "actors": 1,
+      "cures": "cursed",
+      "weight": 4,
+      "figure": ["Priest"],
+      "when": {
+        "ailment": "cursed"
+      }
+    },
+    {
+      "id": "event-figure-prayer",
+      "type": "rest",
+      "actors": 1,
+      "damage": 5,
+      "weight": 2,
+      "figure": ["Priest"]
+    },
+    {
+      "id": "event-figure-care",
+      "type": "rest",
+      "actors": 1,
+      "damage": 8,
+      "weight": 3,
+      "figure": ["Healer", "Alchemist"],
+      "when": {
+        "wounded": true
+      }
+    },
+    {
+      "id": "event-figure-antidote",
+      "type": "remedy",
+      "actors": 1,
+      "cures": "poisoned",
+      "weight": 4,
+      "figure": ["Healer", "Alchemist"],
+      "when": {
+        "ailment": "poisoned"
+      }
+    },
+    {
+      "id": "event-figure-fever",
+      "type": "remedy",
+      "actors": 1,
+      "cures": "sick",
+      "weight": 4,
+      "figure": ["Healer", "Alchemist", "Priest"],
+      "when": {
+        "ailment": "sick"
+      }
+    },
+    {
+      "id": "event-figure-alchemist",
+      "type": "gift",
+      "actors": 1,
+      "weight": 2,
+      "figure": ["Alchemist"]
+    },
+    {
+      "id": "event-figure-smith",
+      "type": "gift",
+      "actors": 1,
+      "weight": 2,
+      "figure": ["Blacksmith"]
+    },
+    {
+      "id": "event-figure-guard",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "stealth",
+      "damage": 4,
+      "weight": 2,
+      "figure": ["Guard"]
+    },
+    {
+      "id": "event-figure-bribe",
+      "type": "find",
+      "actors": 1,
+      "skill": "persuasion",
+      "weight": 2,
+      "figure": ["Guard", "Stablehand"]
+    },
+    {
+      "id": "event-figure-noble",
+      "type": "gift",
+      "actors": 1,
+      "weight": 2,
+      "figure": ["Noble"],
+      "boost": {
+        "perk-crowd-favourite": 2
+      }
+    },
+    {
+      "id": "event-figure-rumour",
+      "type": "find",
+      "actors": 1,
+      "skill": "perception",
+      "weight": 2,
+      "figure": ["Beggar", "Stablehand", "Gravedigger"]
+    },
+    {
+      "id": "event-figure-hunter",
+      "type": "forage",
+      "actors": 1,
+      "skill": "survival",
+      "modifier": 15,
+      "weight": 2,
+      "figure": ["Hunter", "Fisher"]
+    },
+    {
+      "id": "event-figure-sailor",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "athletics",
+      "modifier": 10,
+      "damage": 4,
+      "weight": 2,
+      "figure": ["Sailor", "Fisher"]
+    },
+    {
+      "id": "event-figure-tailor",
+      "type": "rest",
+      "actors": 1,
+      "damage": 3,
+      "weight": 2,
+      "figure": ["Tailor"]
+    },
+    {
+      "id": "event-figure-song",
+      "type": "quiet",
+      "actors": 1,
+      "weight": 2,
+      "figure": ["Minstrel"]
+    },
+    {
+      "id": "event-figure-gravedigger",
+      "type": "quiet",
+      "actors": 1,
+      "weight": 2,
+      "figure": ["Gravedigger"],
+      "when": {
+        "wounded": true
+      }
+    },
+    {
+      "id": "event-figure-scribe",
+      "type": "quiet",
+      "actors": 1,
+      "weight": 2,
+      "figure": ["Scribe"]
+    },
+    {
+      "id": "event-figure-cheer",
+      "type": "rest",
+      "actors": 1,
+      "damage": 3,
+      "weight": 2,
+      "figure": "any"
+    },
+    {
+      "id": "event-figure-bet",
+      "type": "quiet",
+      "actors": 1,
+      "weight": 2,
+      "figure": "any"
+    },
+    {
+      "id": "event-figure-boo",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "athletics",
+      "damage": 2,
+      "weight": 2,
+      "figure": "any",
+      "when": {
+        "fame": "booed"
+      }
     }
   ],
   "animals": [

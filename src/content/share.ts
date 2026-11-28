@@ -682,6 +682,17 @@ const arenaPayload = z.tuple([
       ]),
     )
     .max(48),
+  // Figures of the arena (spec 015): first name, gender and occupation indexes.
+  z
+    .array(
+      z.tuple([
+        z.string().min(1).max(60),
+        z.number().int().min(0),
+        z.number().int().min(0),
+      ]),
+    )
+    .max(6)
+    .optional(),
 ]);
 
 /** The roster, choices and seed of a match, compressed for a link. */
@@ -707,6 +718,16 @@ export const encodeArena = async (setup: ArenaSetup) => {
       c.perks,
       c.items,
     ]),
+    // Only when there are figures, so older links stay the same.
+    ...(setup.figures?.length
+      ? [
+          setup.figures.map((f) => [
+            f.firstName,
+            Object.values(Genders).indexOf(f.gender),
+            Object.values(Occupations).indexOf(f.occupation),
+          ]),
+        ]
+      : []),
   ];
   return bytesToBase64Url(await compress(JSON.stringify(payload)));
 };
@@ -720,7 +741,7 @@ export const decodeArena = async (
       JSON.parse(await decompress(base64UrlToBytes(data))),
     );
     if (!parsed.success) return undefined;
-    const [seed, sides, contestants] = parsed.data;
+    const [seed, sides, contestants, figures] = parsed.data;
     const sideIds = sides.map((_, i) => `side-${i}`);
     const ids = contestants.map(([id]) => id);
     const characters = contestants.map(([, character]) =>
@@ -749,6 +770,13 @@ export const decodeArena = async (
         perks,
         items,
       })),
+      ...(figures?.length && {
+        figures: figures.map(([firstName, gender, occupation]) => ({
+          firstName,
+          gender: Object.values(Genders)[gender],
+          occupation: Object.values(Occupations)[occupation],
+        })),
+      }),
     };
     const checked = arenaSetupSchema.safeParse(setup);
     return checked.success &&
