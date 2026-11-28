@@ -33,6 +33,10 @@ import {
   leaveArena,
   MAX_GUESTS,
   MAX_HELD,
+  causeOf,
+  changeFame,
+  COHESION_START,
+  cohesionOf,
   type MatchState,
   resolveEvent,
   sameSide,
@@ -309,6 +313,21 @@ const FIGHTS = [
   'companion-attack',
 ];
 
+/** How deeds change the crowd's view of the one who acts (spec 014 FR-006). */
+const FAME: Record<string, number> = {
+  betray: -3,
+  finish: -2,
+  steal: -1,
+  spare: 2,
+  sacrifice: 3,
+  protect: 1,
+  tame: 1,
+  couple: 1,
+  'team-heal': 1,
+  'companion-attack': 1,
+};
+const FAILED = ['failure', 'defeated', 'caught', 'lose'];
+
 /** Events that feed someone weigh more as hunger grows (spec 013). */
 const MEALS = ['forage', 'eat', 'feed'];
 
@@ -333,6 +352,8 @@ const startFighters = (setup: ArenaSetup) =>
           defeats: 0,
           luckUsed: false,
           hunger: 0,
+          wounds: [],
+          fame: 0,
         },
       ];
     }),
@@ -444,6 +465,22 @@ const candidatesFor = (
     if (FIGHTS.includes(kind.type)) weight *= 1.5 + state.round * 0.5;
     if (MEALS.includes(kind.type) || kind.effect === 'feed')
       weight *= 1 + Math.max(0, a.hunger - 2) / 2;
+    // Told events become rarer (spec 014 FR-004).
+    // Fights are the backbone of the match: they only get a little rarer.
+    weight /=
+      1 + (FIGHTS.includes(kind.type) ? 0.3 : 2) * (state.used[kind.id] ?? 0);
+    if (kind.type === 'team') weight *= 2;
+    // Dramatic pace (FR-005): a calmer start, then lulls make fights likelier.
+    if (FIGHTS.includes(kind.type)) {
+      if (state.round <= 2) weight *= 0.5;
+      weight *= 1 + 0.4 * state.calm;
+    }
+    // The crowd's favourites get gifts and help (FR-006).
+    if (['gift', 'feed', 'rest'].includes(kind.type) && a.fame > 0)
+      weight *= 1 + a.fame / 2;
+    // A divided team breaks up more easily (FR-001).
+    if (kind.type === 'split')
+      weight *= 1 + Math.max(0, 4 - cohesionOf(state, a));
     const { characterClass, race } = state.characters[a.id];
     // Flaws change what one does (maintainer feedback).
     if (FIGHTS.includes(kind.type)) {
@@ -493,6 +530,7 @@ const candidatesFor = (
       if (when.targetWounded && !isWounded(b)) return false;
       if (when.couple && a.partner !== b.id) return false;
       if (when.grudge && grudgeOf(state, a, b) !== when.grudge) return false;
+      if (when.cause && causeOf(state, a, b) !== when.cause) return false;
       if (when.tie === 'friendly' && !friendly(state, a, b)) return false;
       if (when.tie === 'hostile' && !hostile(state, a, b)) return false;
       switch (kind.type) {
@@ -507,6 +545,8 @@ const candidatesFor = (
           );
         case 'split':
           return sameSide(a, b) && !a.partner;
+        case 'team':
+          return sameSide(a, b) && a.sideId in state.cohesion;
         case 'couple':
           return (
             !a.partner &&
@@ -585,6 +625,8 @@ const stateOf = (fighters: Fighter[]): Round['after'] =>
         sideId: f.sideId,
         defeats: f.defeats,
         hunger: f.hunger,
+        ...(f.wounds.length && { wounds: [...f.wounds] }),
+        ...(f.fame && { fame: f.fame }),
         ...(f.allianceId && { allianceId: f.allianceId }),
         ...(f.partner && { partner: f.partner }),
         ...(f.companion && { companion: f.companion }),
@@ -723,6 +765,14 @@ export const simulate = (setup: ArenaSetup): Match => {
     grudges: {},
     dropped: [],
     guests: 0,
+    used: {},
+    cohesion: Object.fromEntries(
+      setup.sides
+        .filter((s) => s.kind === 'team')
+        .map((s) => [s.id, COHESION_START]),
+    ),
+    causes: {},
+    calm: 0,
     random: createRandom(`${setup.seed}:match`),
   };
   state.enter = (role, host) => {
@@ -747,6 +797,8 @@ export const simulate = (setup: ArenaSetup): Match => {
       defeats: 0,
       luckUsed: false,
       hunger: 0,
+      wounds: [],
+      fame: 0,
     };
     fighters[guest.id] = guest;
     all.push(guest);
@@ -769,6 +821,27 @@ export const simulate = (setup: ArenaSetup): Match => {
       // Named after an original member: a guest who joined has another side.
       const member = live.contestants.find((c) => c.sideId === sideId)!;
       return [announce('team-out', [member.id])];
+    });
+  // When a teammate or partner falls, someone swears revenge (spec 014 FR-002).
+  const sworn = new Set<string>();
+  const oaths = (result: EventResult) =>
+    result.defeated.slice(0, 1).flatMap((id) => {
+      const fallen = fighters[id];
+      const killer = fallen.defeatedBy && fighters[fallen.defeatedBy];
+      if (!killer || !killer.standing) return [];
+      // Only a partner or a close friend swears, once in the match.
+      const avenger = all.find(
+        (f) =>
+          f.standing &&
+          f !== killer &&
+          f.sideId !== killer.sideId &&
+          !sworn.has(f.id) &&
+          (f.partner === id ||
+            (sameSide(f, fallen) && friendly(state, f, fallen))),
+      );
+      if (!avenger) return [];
+      sworn.add(avenger.id);
+      return [announce('oath', [avenger.id, killer.id])];
     });
   const rounds: Round[] = [];
   const phaseOf = (n: number): Phase => (n % 2 === 1 ? 'day' : 'night');
@@ -804,7 +877,12 @@ export const simulate = (setup: ArenaSetup): Match => {
     const free = state.random
       .shuffle(all.filter((f) => f.standing))
       .sort((x, y) => (lastSeen.get(x.id) ?? 0) - (lastSeen.get(y.id) ?? 0));
-    const count = MIN_EVENTS + state.random.int(MAX_EVENTS - MIN_EVENTS + 1);
+    // Big arenas tell more per period (spec 014 FR-007).
+    const extra = Math.min(3, Math.floor(Math.max(0, free.length - 12) / 10));
+    const count =
+      MIN_EVENTS + extra + state.random.int(MAX_EVENTS - MIN_EVENTS + 1);
+    // After a long lull, the crowd grows restless (FR-005).
+    if (state.calm === 3) events.push(announce('restless', []));
     const told = () => events.filter((e) => !isAnnouncement(e)).length;
     while (free.length && told() < count) {
       const a = free[0];
@@ -819,7 +897,12 @@ export const simulate = (setup: ArenaSetup): Match => {
       if (state.rolls.length) result.rolls = state.rolls;
       events.push(result);
       events.push(...teamsOut(result));
+      events.push(...oaths(result));
       for (const id of result.actors) lastSeen.set(id, state.round);
+      state.used[chosen.kind.id] = (state.used[chosen.kind.id] ?? 0) + 1;
+      const fame = FAME[chosen.kind.type];
+      if (fame && !FAILED.includes(result.outcome))
+        changeFame(chosen.actors[0], fame);
       for (const f of chosen.actors) {
         const index = free.indexOf(f);
         if (index >= 0) free.splice(index, 1);
@@ -849,6 +932,7 @@ export const simulate = (setup: ArenaSetup): Match => {
     }
     // The narrator sums up the period: who left the arena, or nobody.
     const fallen = events.flatMap((e) => (isAnnouncement(e) ? [] : e.defeated));
+    state.calm = fallen.length ? 0 : state.calm + 1;
     events.push(
       announce(`${fallen.length ? 'recap' : 'quiet'}-${phase}`, fallen),
     );

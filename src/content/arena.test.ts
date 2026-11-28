@@ -185,10 +185,16 @@ describe('arena match (spec 012 US2)', () => {
             actors.length,
           );
         }
-        // 4 to 6 events per period, fewer only when nobody is left to act
+        // 4 to 6 events per period (more in big arenas), fewer only when nobody is left to act
         // (group events gather several contestants at once).
         if (!finale) {
-          expect(told.length).toBeLessThanOrEqual(6);
+          // Big arenas tell up to three more (spec 014 FR-007); guests
+          // are not counted in `alive`, hence the margin of two.
+          const extra = Math.min(
+            3,
+            Math.floor(Math.max(0, alive.size + 2 - 12) / 10),
+          );
+          expect(told.length).toBeLessThanOrEqual(6 + extra);
           if (index < match.rounds.length - 1 && told.length < 4) {
             for (const id of alive) expect(actors).toContain(id);
           }
@@ -687,5 +693,74 @@ describe('the wilds (spec 013)', () => {
     }
     expect(decrees / matches.length).toBeGreaterThan(0.08);
     expect(decrees / matches.length).toBeLessThan(0.25);
+  });
+});
+
+describe('story depth (spec 014)', () => {
+  const BACKBONE = [
+    'fight',
+    'ambush',
+    'finish',
+    'betray',
+    'revenge',
+    'melee',
+    'gang',
+    'companion-attack',
+    'arena',
+  ];
+  const typeOf = new Map(ARENA.events.map((e) => [e.id, e.type]));
+  const matches = Array.from({ length: 300 }, (_, i) => {
+    const setup = randomLoadouts(
+      { ...fillRoster(emptySetup(), 12, 3, 'en'), seed: `story${i}` },
+      createRandom(`story${i}`),
+    );
+    return { setup, match: simulate(setup) };
+  });
+
+  it('tells team life, gives and cures wounds, and keeps oaths rare', () => {
+    let team = 0;
+    let wounded = 0;
+    let cured = 0;
+    let oaths = 0;
+    for (const { match } of matches) {
+      const sworn = new Set<string>();
+      for (const e of match.rounds.flatMap((r) => r.events)) {
+        if (e.eventId === 'announce-oath') {
+          // Once per avenger in a match.
+          expect(sworn.has(e.actors[0])).toBe(false);
+          sworn.add(e.actors[0]);
+          oaths++;
+        }
+        if (typeOf.get(e.eventId) === 'team') {
+          team++;
+          expect(match.fighters[e.actors[0]]).toBeDefined();
+        }
+        for (const [id, after] of Object.entries(e.after ?? {})) {
+          const before = e.before?.[id]?.wounds ?? [];
+          const now = after.wounds ?? [];
+          wounded += now.filter((w) => !before.includes(w)).length;
+          cured += before.filter((w) => !now.includes(w)).length;
+        }
+      }
+    }
+    expect(team / matches.length).toBeGreaterThan(1);
+    expect(wounded).toBeGreaterThan(300);
+    expect(cured).toBeGreaterThan(40);
+    expect(oaths / matches.length).toBeLessThan(3);
+  });
+
+  it('rarely tells the same event more than three times, fights aside (FR-004)', () => {
+    let repeated = 0;
+    for (const { match } of matches) {
+      const counts = new Map<string, number>();
+      for (const e of match.rounds.flatMap((r) => r.events)) {
+        // Fights and the closing arena come back on purpose.
+        if (isAnnouncement(e) || BACKBONE.includes(typeOf.get(e.eventId)!))
+          continue;
+        counts.set(e.eventId, (counts.get(e.eventId) ?? 0) + 1);
+      }
+      if (Math.max(0, ...counts.values()) > 3) repeated++;
+    }
+    expect(repeated / matches.length).toBeLessThan(0.05);
   });
 });

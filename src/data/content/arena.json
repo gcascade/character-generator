@@ -2937,6 +2937,256 @@
       "when": {
         "perk": "flaw-unlucky"
       }
+    },
+    {
+      "id": "event-team-loot",
+      "type": "team",
+      "actors": 2,
+      "relation": "friend",
+      "skill": "persuasion",
+      "cohesion": 1,
+      "weight": 3
+    },
+    {
+      "id": "event-team-watch",
+      "type": "team",
+      "actors": 2,
+      "relation": "friend",
+      "cohesion": 1,
+      "weight": 3,
+      "phase": "night"
+    },
+    {
+      "id": "event-team-plan",
+      "type": "team",
+      "actors": 2,
+      "relation": "friend",
+      "skill": "lore",
+      "cohesion": 2,
+      "weight": 4,
+      "when": {
+        "role": "role-leader"
+      }
+    },
+    {
+      "id": "event-team-training",
+      "type": "team",
+      "actors": 2,
+      "relation": "friend",
+      "cohesion": 1,
+      "weight": 2,
+      "phase": "day"
+    },
+    {
+      "id": "event-team-supplies",
+      "type": "team",
+      "actors": 2,
+      "relation": "friend",
+      "skill": "survival",
+      "cohesion": 1,
+      "weight": 2
+    },
+    {
+      "id": "event-team-rivalry",
+      "type": "team",
+      "actors": 2,
+      "relation": "friend",
+      "cohesion": -1,
+      "weight": 3,
+      "when": {
+        "tie": "hostile"
+      }
+    },
+    {
+      "id": "event-team-grumble",
+      "type": "team",
+      "actors": 2,
+      "relation": "friend",
+      "cohesion": -1,
+      "weight": 3,
+      "when": {
+        "cohesion": "low"
+      }
+    },
+    {
+      "id": "event-team-calm",
+      "type": "team",
+      "actors": 2,
+      "relation": "friend",
+      "skill": "persuasion",
+      "cohesion": 2,
+      "weight": 3,
+      "when": {
+        "cohesion": "low"
+      }
+    },
+    {
+      "id": "event-team-song",
+      "type": "team",
+      "actors": 2,
+      "relation": "friend",
+      "cohesion": 1,
+      "weight": 3,
+      "when": {
+        "cohesion": "high"
+      }
+    },
+    {
+      "id": "event-team-cover",
+      "type": "team",
+      "actors": 2,
+      "relation": "friend",
+      "cohesion": 1,
+      "weight": 2,
+      "when": {
+        "cohesion": "high"
+      }
+    },
+    {
+      "id": "event-split-cohesion",
+      "type": "split",
+      "actors": 2,
+      "relation": "friend",
+      "weight": 1.5,
+      "notable": true,
+      "when": {
+        "cohesion": "low",
+        "minRound": 3
+      }
+    },
+    {
+      "id": "event-revenge-theft",
+      "type": "revenge",
+      "actors": 2,
+      "relation": "foe",
+      "weight": 4,
+      "modifier": 5,
+      "when": {
+        "grudge": "personal",
+        "cause": "theft"
+      }
+    },
+    {
+      "id": "event-revenge-betrayal",
+      "type": "revenge",
+      "actors": 2,
+      "relation": "foe",
+      "weight": 5,
+      "modifier": 10,
+      "notable": true,
+      "when": {
+        "grudge": "personal",
+        "cause": "betrayal"
+      }
+    },
+    {
+      "id": "event-revenge-oath",
+      "type": "revenge",
+      "actors": 2,
+      "relation": "foe",
+      "weight": 4,
+      "modifier": 10,
+      "notable": true,
+      "when": {
+        "grudge": "friend",
+        "minRound": 2
+      }
+    },
+    {
+      "id": "event-wound-limp",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "athletics",
+      "damage": 3,
+      "weight": 3,
+      "when": {
+        "wound": "leg"
+      }
+    },
+    {
+      "id": "event-wound-splint",
+      "type": "treat",
+      "actors": 1,
+      "weight": 7,
+      "when": {
+        "wound": "arm"
+      }
+    },
+    {
+      "id": "event-wound-bandage",
+      "type": "treat",
+      "actors": 1,
+      "weight": 7,
+      "when": {
+        "wound": "leg"
+      }
+    },
+    {
+      "id": "event-wound-dizzy",
+      "type": "quiet",
+      "actors": 1,
+      "weight": 3,
+      "when": {
+        "wound": "head"
+      }
+    },
+    {
+      "id": "event-wound-rest",
+      "type": "treat",
+      "actors": 1,
+      "weight": 7,
+      "when": {
+        "wound": "head"
+      },
+      "phase": "night"
+    },
+    {
+      "id": "event-crowd-cheers",
+      "type": "rest",
+      "actors": 1,
+      "damage": 4,
+      "weight": 3,
+      "when": {
+        "fame": "favourite"
+      }
+    },
+    {
+      "id": "event-crowd-flowers",
+      "type": "gift",
+      "actors": 1,
+      "weight": 3,
+      "when": {
+        "fame": "favourite"
+      }
+    },
+    {
+      "id": "event-crowd-bets",
+      "type": "quiet",
+      "actors": 1,
+      "weight": 2,
+      "when": {
+        "fame": "favourite"
+      }
+    },
+    {
+      "id": "event-crowd-boos",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "athletics",
+      "damage": 3,
+      "weight": 3,
+      "when": {
+        "fame": "booed"
+      }
+    },
+    {
+      "id": "event-crowd-silence",
+      "type": "quiet",
+      "actors": 1,
+      "weight": 2,
+      "when": {
+        "fame": "booed"
+      }
     }
   ],
   "animals": [

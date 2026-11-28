@@ -206,6 +206,8 @@ export type ArenaEventKind = {
   tool?: string;
   /** Animal events: a given animal id, or any animal with this tag, or any. */
   animal?: string;
+  /** Team events: how much the team's cohesion changes (spec 014). */
+  cohesion?: number;
   /** Weight multipliers when a has this perk, class or race (spec 013). */
   boost?: Record<string, number>;
   /** Guest arrivals: a gladiator who fights alone, or a wanderer who joins a's side. */
@@ -227,6 +229,14 @@ export type ArenaEventKind = {
     grudge?: 'personal' | 'friend';
     /** Group attacks: attackers from different sides gang up on the most dangerous. */
     coalition?: boolean;
+    /** a's team is united (7+) or divided (3−) (spec 014). */
+    cohesion?: 'high' | 'low';
+    /** a holds a grudge against b for this cause (spec 014). */
+    cause?: 'hurt' | 'theft' | 'betrayal' | 'friend';
+    /** a has this wound (spec 014). */
+    wound?: 'leg' | 'arm' | 'head';
+    /** The crowd loves (favourite) or boos (booed) a (spec 014). */
+    fame?: 'favourite' | 'booed';
     /** a's class is one of these. */
     classes?: string[];
     /** a has (true) or has not (false) a companion. */

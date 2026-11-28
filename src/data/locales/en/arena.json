@@ -1313,6 +1313,101 @@
       "success": "A branch falls from a dead tree, exactly where {a} was standing a second ago.",
       "failure": "A bird drops something on {a}, then a branch, then the bird itself.",
       "defeated": "Lightning strikes the only tree in the plain, right above {a}; the arena wardens carry {a} away."
+    },
+    "event-team-loot": {
+      "success": "{a} and {b} argue over who keeps the best find of the day, until {a} proposes a fair split. Everyone grumbles, and agrees.",
+      "failure": "{a} and {b} argue over who keeps the best find of the day. Voices rise, doors would slam if there were doors."
+    },
+    "event-team-watch": {
+      "only": "{a} keeps watch all night so that {b} can finally sleep."
+    },
+    "event-team-plan": {
+      "success": "{a} draws a plan in the dust: who scouts, who guards, who forages. {b} nods; the team has a plan.",
+      "failure": "{a} draws a plan in the dust. {b} points out three holes in it, loudly, in front of everyone."
+    },
+    "event-team-training": {
+      "only": "{a} and {b} spar for an hour with sticks, laughing more than fighting."
+    },
+    "event-team-supplies": {
+      "success": "{a} sorts the team's supplies and makes them last; {b} is impressed despite {{b:himself|herself|themself}}.",
+      "failure": "{a} sorts the team's supplies and finds half of them rotten. {b} wants to know who packed them."
+    },
+    "event-team-rivalry": {
+      "only": "{a} and {b} have not forgotten their old rivalry: every word between them has an edge today."
+    },
+    "event-team-grumble": {
+      "only": "{a} grumbles that this team is going nowhere. {b} does not even bother to answer."
+    },
+    "event-team-calm": {
+      "success": "{a} sits down by {b} and talks for a long time. Things are not fixed, but the worst has passed.",
+      "failure": "{a} tries to make peace with {b}, and only makes things worse."
+    },
+    "event-team-song": {
+      "only": "Around the fire, {a} starts the team's song and {b} joins in, off-key and proud of it."
+    },
+    "event-team-cover": {
+      "only": "{a} and {b} move as one now: a glance is enough to know who goes first."
+    },
+    "event-split-cohesion": {
+      "only": "{a} has had enough of the quarrels: without a word to {b}, {a} picks up {{a:his|her|their}} things and leaves the team."
+    },
+    "event-revenge-theft": {
+      "win": "{a} recognises {b}, the thief who robbed {{a:him|her|them}}, and wants it all back, with interest. {b} flees, lighter by a few bruises.",
+      "lose": "{a} recognises {b}, the thief who robbed {{a:him|her|them}}, and wants it all back, with interest. {b} wins again; {a} leaves empty-handed, twice robbed.",
+      "draw": "{a} recognises {b}, the thief who robbed {{a:him|her|them}}, and wants it all back, with interest. They fight to a standstill. The debt stays open.",
+      "defeat": "{a} recognises {b}, the thief who robbed {{a:him|her|them}}, and wants it all back, with interest. The debt is paid in full; the arena wardens carry {b} away.",
+      "defeated": "{a} recognises {b}, the thief who robbed {{a:him|her|them}}, and wants it all back, with interest. {b} keeps the loot, and the last word; the arena wardens carry {a} away."
+    },
+    "event-revenge-betrayal": {
+      "win": "{a} has not forgotten the knife in the back. {b}, the former ally, sees {{a:him|her|them}} coming. {a} has the upper hand, and makes {b} beg before letting go.",
+      "lose": "{a} has not forgotten the knife in the back. {b}, the former ally, sees {{a:him|her|them}} coming. {b} betrays a second time, with a handful of sand in the eyes; {a} retreats.",
+      "draw": "{a} has not forgotten the knife in the back. {b}, the former ally, sees {{a:him|her|them}} coming. Neither yields. The hatred stays whole.",
+      "defeat": "{a} has not forgotten the knife in the back. {b}, the former ally, sees {{a:him|her|them}} coming. Treason is paid for; the arena wardens carry {b} away.",
+      "defeated": "{a} has not forgotten the knife in the back. {b}, the former ally, sees {{a:him|her|them}} coming. {b} finishes what was started; the arena wardens carry {a} away."
+    },
+    "event-revenge-oath": {
+      "win": "{a} has tracked {b} for days to keep the oath sworn over a fallen friend. {b} escapes, wounded, and knows the oath still stands.",
+      "lose": "{a} has tracked {b} for days to keep the oath sworn over a fallen friend. {b} is too strong today; {a} retreats, the oath unkept.",
+      "draw": "{a} has tracked {b} for days to keep the oath sworn over a fallen friend. They fight until nightfall. The oath waits.",
+      "defeat": "{a} has tracked {b} for days to keep the oath sworn over a fallen friend. The oath is kept; the arena wardens carry {b} away.",
+      "defeated": "{a} has tracked {b} for days to keep the oath sworn over a fallen friend. {b} cuts the oath short; the arena wardens carry {a} away."
+    },
+    "event-wound-limp": {
+      "success": "With the wounded leg, {a} limps through a stony gully, slowly, and gets through.",
+      "failure": "The wounded leg gives way in a stony gully; {a} falls hard.",
+      "defeated": "The wounded leg gives way at the worst moment, at the edge of a gully; the arena wardens carry {a} away."
+    },
+    "event-wound-splint": {
+      "success": "{a} makes a splint from two branches and a strip of cloth. The arm will hold.",
+      "failure": "{a} tries to set the wounded arm alone, and almost faints from the pain."
+    },
+    "event-wound-bandage": {
+      "success": "{a} cleans the wound on the leg in a stream and binds it tight. Walking already feels better.",
+      "failure": "{a} binds the wounded leg too tight, and spends the night with a numb foot."
+    },
+    "event-wound-dizzy": {
+      "only": "Since the blow to the head, {a} sees two of everything, and talks to a tree for a while."
+    },
+    "event-wound-rest": {
+      "success": "{a} sleeps a long, still night, and wakes up with a clear head.",
+      "failure": "{a} cannot sleep for the pounding in the head."
+    },
+    "event-crowd-cheers": {
+      "only": "When {a} walks past the stands, the whole crowd rises to cheer. It is worth a night's sleep."
+    },
+    "event-crowd-flowers": {
+      "only": "Flowers rain down on {a} from the stands, and among them, {item}."
+    },
+    "event-crowd-bets": {
+      "only": "In the stands, the bookmakers now give {a} as the favourite. A whole row chants the name."
+    },
+    "event-crowd-boos": {
+      "success": "The crowd boos {a} and throws whatever it has; {a} dodges it all with a sneer.",
+      "failure": "The crowd boos {a} and throws whatever it has. A cabbage, then a stone, hit their mark.",
+      "defeated": "The crowd's hatred for {a} turns into a hail of stones; the arena wardens carry {a} away."
+    },
+    "event-crowd-silence": {
+      "only": "Wherever {a} goes, the stands fall silent, then whisper. Nobody here forgets."
     }
   },
   "rounds": {
@@ -1334,7 +1429,9 @@
     "announce-decree-champion": "Trumpets sound: the crowd wants a champion. The first to have put {count} opponents out of the arena wins the games.",
     "announce-decree-won-survive": "Dawn breaks and the trumpets sound: {all} are still standing, and share the victory.",
     "announce-decree-won-relic": "The gates open before the relic: the games are over, and the victory goes to {all}.",
-    "announce-decree-won-champion": "The crowd roars for its champion: the games are over, and the victory goes to {all}."
+    "announce-decree-won-champion": "The crowd roars for its champion: the games are over, and the victory goes to {all}.",
+    "announce-restless": "Three periods without a single loss: the crowd stamps its feet and whistles. It wants blood, and the arena masters hear it.",
+    "announce-oath": "Over the fallen, {a} swears it out loud: {b} will pay for this."
   },
   "animals": {
     "animal-wolf": {

@@ -49,7 +49,7 @@ import useArena from '../../hooks/useArena';
 import useParty from '../../hooks/useParty';
 import useShare from '../../hooks/useShare';
 import { useLocale, useT } from '../../i18n';
-import type { ArenaSetup, Round } from '../../types/arena';
+import type { ArenaSetup, Match, Round } from '../../types/arena';
 
 const Roster: FC<{ setup: ArenaSetup }> = ({ setup }) => {
   const t = useT();
@@ -71,6 +71,9 @@ const Roster: FC<{ setup: ArenaSetup }> = ({ setup }) => {
       key={contestant.id}
       contestant={contestant}
       skills={contestantSkills(setup, contestant.id)}
+      record={
+        contestant.sourceId ? arena.recordOf(contestant.sourceId) : undefined
+      }
       onRemove={() => arena.remove(contestant.id)}
     >
       <LoadoutPicker
@@ -149,6 +152,8 @@ type MatchViewProps = {
   onBack?: VoidFunction;
   /** Takes a shared roster as one's own. */
   onUseRoster?: VoidFunction;
+  /** The summary is shown: own matches count for the records (spec 014). */
+  onFinished?: (match: Match) => void;
 };
 
 /** The match told round by round, up to the rounds the player has revealed. */
@@ -159,6 +164,7 @@ const MatchView: FC<MatchViewProps> = ({
   onPlayAgain,
   onBack,
   onUseRoster,
+  onFinished,
 }) => {
   const t = useT();
   const { locale } = useLocale();
@@ -180,6 +186,9 @@ const MatchView: FC<MatchViewProps> = ({
   const shown = Math.min(shownRounds, total);
   const typingKey = partial === undefined ? undefined : `${shown}:${partial}`;
   const finished = shownRounds > total;
+  useEffect(() => {
+    if (finished) onFinished?.(match);
+  }, [finished, match, onFinished]);
   // With the guests who entered (spec 013), for texts, cards and the summary.
   const full = useMemo(() => matchSetup(setup, match), [setup, match]);
   const standingAfter = match.rounds.map(
@@ -486,6 +495,7 @@ const Arena: FC = () => {
           onShow={arena.showRounds}
           onPlayAgain={arena.newDraw}
           onBack={() => arena.showRounds(0)}
+          onFinished={(match) => arena.recordMatch(setup, match)}
         />
       </Box>
     );

@@ -39,6 +39,8 @@ const fighter = (overrides: Partial<Fighter> = {}): Fighter => ({
   defeats: 0,
   luckUsed: false,
   hunger: 0,
+  wounds: [],
+  fame: 0,
   ...overrides,
 });
 
@@ -50,6 +52,10 @@ const state = (seed: string): MatchState => ({
   ),
   balance: {},
   guests: 0,
+  used: {},
+  cohesion: {},
+  causes: {},
+  calm: 0,
   round: 1,
   limit: 8,
   random: createRandom(seed),
@@ -127,5 +133,13 @@ describe('tools, animals and hunger (spec 013)', () => {
     const s = state('hunger');
     expect(skillValue(s, fighter({ hunger: 3 }), 'lore')).toBe(45);
     expect(skillValue(s, fighter({ hunger: 6 }), 'lore')).toBe(40);
+  });
+
+  it('makes wounds cost points on the skills they hamper (spec 014)', () => {
+    const s = state('wounds');
+    const hurt = fighter({ wounds: ['leg', 'head'] });
+    expect(skillValue(s, hurt, 'athletics')).toBe(40);
+    expect(skillValue(s, hurt, 'lore')).toBe(40);
+    expect(skillValue(s, hurt, 'melee')).toBe(50);
   });
 });

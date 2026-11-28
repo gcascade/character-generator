@@ -12,6 +12,8 @@ import ShareButton from '../../components/common/share/ShareButton';
 import { shareUrl } from '../../content/share';
 import { subjectOfCharacter } from '../../content/portraitPrompt';
 import PaintPortrait from '../../components/portrait/paintPortrait/PaintPortrait';
+import ArenaRecord from '../../components/arena/arenaRecord/ArenaRecord';
+import { ArenaContext } from '../../contexts/ArenaContext';
 
 /** A saved character on its own page, `/characters/:id` (spec 006). */
 const CharacterDetails: FC = () => {
@@ -20,6 +22,8 @@ const CharacterDetails: FC = () => {
   const location = useLocation();
   const t = useT();
   const data = useContext(DataContext);
+  // Optional: the page also works without the arena (tests, stories).
+  const arena = useContext(ArenaContext);
   const current = useContext(CharacterContext);
   const { history, addToHistory } = useCharacterHistory();
   const { addSuccess } = useAlert();
@@ -107,6 +111,9 @@ const CharacterDetails: FC = () => {
           />
         }
       />
+      <Box sx={{ px: { xs: 1, sm: 2 } }}>
+        <ArenaRecord record={arena?.recordOf(character.id!)} />
+      </Box>
     </Box>
   );
 };

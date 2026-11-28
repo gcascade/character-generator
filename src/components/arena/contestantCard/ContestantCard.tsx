@@ -1,5 +1,7 @@
 import { Close as RemoveIcon } from '@mui/icons-material';
 import { Box, Card, CardContent, IconButton, Typography } from '@mui/material';
+import ArenaRecord from '../arenaRecord/ArenaRecord';
+import type { ArenaRecord as ArenaRecordData } from '../../../content/storedRecords';
 import React, { FC, ReactNode } from 'react';
 import { label } from '../../../content/labels';
 import { useLocale, useT } from '../../../i18n';
@@ -11,6 +13,8 @@ type ContestantCardProps = {
   contestant: Contestant;
   skills: Skills;
   onRemove?: VoidFunction;
+  /** The saved character's arena record (spec 014). */
+  record?: ArenaRecordData;
   /** Perk and item pickers (spec 012 US4). */
   children?: ReactNode;
 };
@@ -20,6 +24,7 @@ const ContestantCard: FC<ContestantCardProps> = ({
   contestant,
   skills,
   onRemove,
+  record,
   children,
 }) => {
   const t = useT();
@@ -54,6 +59,7 @@ const ContestantCard: FC<ContestantCardProps> = ({
             {label('race', character.race, character.gender, locale)} ·{' '}
             {label('class', character.characterClass, character.gender, locale)}
           </Typography>
+          <ArenaRecord record={record} />
         </Box>
         {onRemove && (
           <IconButton

@@ -50,6 +50,7 @@ const OUTCOMES: Record<string, string[]> = {
   'relic-find': ['success', 'failure'],
   'relic-steal': ['success', 'failure', 'caught', 'seized'],
   'relic-return': ['success', 'failure'],
+  team: [],
 };
 
 /** A perk with this tag can stand in for the tool (spec 013). */
@@ -65,6 +66,11 @@ const outcomesOf = (kind: (typeof ARENA.events)[number]) => [
   ...(kind.type === 'arrival'
     ? kind.guest === 'gladiator'
       ? ['win', 'lose', 'draw', 'defeat', 'defeated']
+      : ['only']
+    : []),
+  ...(kind.type === 'team'
+    ? kind.skill
+      ? ['success', 'failure']
       : ['only']
     : []),
   ...(kind.tool ? ['tool'] : []),

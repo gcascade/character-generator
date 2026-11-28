@@ -374,5 +374,13 @@
   "arena.byDecree": "By decree of the arena masters",
   "arena.strength": "Perk",
   "arena.flaw": "Flaw",
-  "arena.perkAndFlaw": "Perk and flaw"
+  "arena.perkAndFlaw": "Perk and flaw",
+  "arena.wound.leg": "Wounded leg",
+  "arena.wound.arm": "Wounded arm",
+  "arena.wound.head": "Head wound",
+  "arena.newWound": "{wound} ({name})",
+  "arena.favourite": "Crowd favourite",
+  "arena.booed": "Booed by the crowd",
+  "arena.record": "Arena record",
+  "arena.recordLine": "Matches: {matches}, wins: {wins}, foes defeated: {defeats}"
 }
