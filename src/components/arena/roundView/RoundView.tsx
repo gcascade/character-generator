@@ -33,6 +33,8 @@ type RoundViewProps = {
   /** The last shown event types itself (autoplay), then calls `onTyped`. */
   typing?: boolean;
   onTyped?: VoidFunction;
+  /** Characters typed per tick. */
+  typeStep?: number;
 };
 
 /** The rolls of an event: "Ana: Perception 54% → 32 ✓". */
@@ -91,6 +93,7 @@ type EventLineProps = {
   /** Types the text, then shows who undergoes the event (autoplay). */
   typing: boolean;
   onTyped?: VoidFunction;
+  typeStep?: number;
 };
 
 /** One line of the story: the narrator, or an event with its portraits. */
@@ -102,6 +105,7 @@ const EventLine: FC<EventLineProps> = ({
   latest,
   typing,
   onTyped,
+  typeStep,
 }) => {
   const t = useT();
   const { locale } = useLocale();
@@ -110,7 +114,12 @@ const EventLine: FC<EventLineProps> = ({
     (sum, part) => sum + (typeof part === 'string' ? part : part.name).length,
     0,
   );
-  const { shown, done, skip } = useTypewriter(length, typing, onTyped);
+  const { shown, done, skip } = useTypewriter(
+    length,
+    typing,
+    onTyped,
+    typeStep,
+  );
   const character = (id: string) =>
     setup.contestants.find((c) => c.id === id)!.character;
   const stack = (ids: string[]) => (
@@ -199,12 +208,15 @@ const EventLine: FC<EventLineProps> = ({
     );
   }
   const sides = eventSides(event);
-  // Wounds this event left (spec 014).
-  const newWounds = Object.entries(event.after ?? {}).flatMap(([id, after]) =>
-    (after.wounds ?? [])
+  // Wounds and ailments this event left (spec 014, 015).
+  const newWounds = Object.entries(event.after ?? {}).flatMap(([id, after]) => [
+    ...(after.wounds ?? [])
       .filter((w) => !event.before?.[id]?.wounds?.includes(w))
-      .map((wound) => ({ id, wound })),
-  );
+      .map((w) => ({ id, label: t(`arena.wound.${w}`) })),
+    ...(after.ailments ?? [])
+      .filter((x) => !event.before?.[id]?.ailments?.includes(x))
+      .map((x) => ({ id, label: t(`arena.ailment.${x}`) })),
+  ]);
   return (
     <Box
       component="li"
@@ -225,14 +237,14 @@ const EventLine: FC<EventLineProps> = ({
         {story}
         {done && newWounds.length > 0 && (
           <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mt: 0.5 }}>
-            {newWounds.map(({ id, wound }) => (
+            {newWounds.map(({ id, label }) => (
               <Chip
-                key={`${id}-${wound}`}
+                key={`${id}-${label}`}
                 size="small"
                 variant="outlined"
                 icon={<WoundIcon fontSize="small" />}
                 label={t('arena.newWound', {
-                  wound: t(`arena.wound.${wound}`),
+                  wound: label,
                   name: character(id).firstName,
                 })}
               />
@@ -270,6 +282,7 @@ const RoundView: FC<RoundViewProps> = ({
   visible,
   typing = false,
   onTyped,
+  typeStep,
 }) => {
   const t = useT();
   const { locale } = useLocale();
@@ -308,6 +321,7 @@ const RoundView: FC<RoundViewProps> = ({
               latest={latest}
               typing={latest && typing}
               onTyped={latest ? onTyped : undefined}
+              typeStep={typeStep}
             />
           );
         })}

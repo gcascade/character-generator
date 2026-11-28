@@ -141,7 +141,7 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   (the winner faces the next opponent) and tells when a team is gone, and sums up each period (`recap-*` / `quiet-*`); team names are made unique (`II`, `III`…).
 - Loot: items of the fallen go to `state.dropped` (picked up by `scavenge` events); a melee with `loot` gives a
   chest's item to the best fighter still standing (`looter`, `{looter}` placeholder).
-- Events keep their actors' state `before` and `after` (cards show what changed); the match view can play by itself (each line types itself with `useTypewriter`, who undergoes it appears once it is told, then `AUTOPLAY_MS` of pause; reduced motion shows lines at once).
+- Events keep their actors' state `before` and `after` (cards show what changed); the match view can play by itself (each line types itself with `useTypewriter`, who undergoes it appears once it is told, then a pause; speed and auto-start are remembered in `localStorage["arenaPlayback"]` (`storedPlayback.ts`); reduced motion shows lines at once).
 - Random fills never repeat a contestant's name (`fresh`).
 - Wilds (spec 013, `specs/013-arena-wilds/`): `tool` on an event kind (an item tag) gives the `tool` outcome without a
   roll, a perk with that tag the `knack` outcome; `boost` multiplies an event's weight for a perk, class or race;
@@ -159,6 +159,12 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   starts and `announce-restless` after 3 quiet periods (`state.calm`), `fame` (favourite ≥ 2, booed ≤ −2), and up to
   +3 events per period in big arenas. Saved characters keep a record in `localStorage["arenaRecords"]`
   (`storedRecords.ts`, `addMatch` once per `matchKey`), shown by `ArenaRecord` on roster cards and character pages.
+- Magic, ailments, companions (spec 015, `specs/015-arena-magic/`): casters favour spell events (×3); `ailments`
+  (poisoned, sick, blinded, silenced, frightened, bleeding, exhausted, cursed) come from `inflict` on event kinds, tick
+  each period (`until`), are cured by `remedy` kinds (`cures`, sought first 40% of the time) and by care; silenced
+  casters cast nothing, cursed checks keep the worse of two rolls. A fallen master's companion becomes a `stray`
+  (adopt / revenge from the next period); companions can be `killed`. Performance: kinds are pre-filtered per fighter
+  (`fitsForever`, cached), partners scanned from a random start in pooled lists; heavy invariant tests are split.
 - Invariants tested over 1,000 matches: one winning side within the round limit, teammates never defeat each other,
   good characters never betray; balanced teams beat single-class teams (coverage bonus, `BALANCE_BONUS`).
 

@@ -1,4 +1,5 @@
 import type {
+  AilmentId,
   ArenaSetup,
   Decree,
   Wound,
@@ -47,6 +48,52 @@ export type MatchState = {
   causes: Record<string, Record<string, GrudgeCause>>;
   /** Periods in a row without anyone leaving the arena. */
   calm: number;
+  /** Companions whose master has fallen: adoptable, or out for revenge (spec 015). */
+  strays: Stray[];
+};
+
+export type Stray = {
+  animalId: string;
+  master: string;
+  since: number;
+  /** Round of its last event: one per period. */
+  seen?: number;
+};
+
+/** How long ailments last, in periods (none: until cured). */
+const AILMENT_PERIODS: Partial<Record<AilmentId, number>> = {
+  blinded: 2,
+  silenced: 3,
+  frightened: 1,
+  bleeding: 2,
+  sick: 4,
+};
+
+const originalSideOf = (state: MatchState, f: Fighter) =>
+  contestantOf(state, f.id)?.sideId;
+
+export const hasAilment = (f: Fighter, id: AilmentId) =>
+  f.ailments.some((x) => x.id === id);
+
+export const inflict = (state: MatchState, f: Fighter, id: AilmentId) => {
+  if (!f.standing || hasAilment(f, id)) return;
+  const periods = AILMENT_PERIODS[id];
+  f.ailments.push({
+    id,
+    ...(periods !== undefined && { until: state.round + periods - 1 }),
+  });
+};
+
+export const removeAilment = (f: Fighter, id: AilmentId) => {
+  f.ailments = f.ailments.filter((x) => x.id !== id);
+};
+
+/** Skills each ailment hampers, and by how much. */
+const AILING: Partial<Record<AilmentId, Partial<Record<Skill, number>>>> = {
+  sick: { endurance: 10, athletics: 10 },
+  blinded: { perception: 20, ranged: 20 },
+  exhausted: { athletics: 5, melee: 5, endurance: 5, stealth: 5 },
+  frightened: { intimidation: 10 },
 };
 
 export type GrudgeCause = 'hurt' | 'theft' | 'betrayal' | 'friend';
@@ -91,9 +138,14 @@ const maybeWound = (state: MatchState, f: Fighter, amount: number) => {
   f.wounds.push(state.random.pick(free));
 };
 
-/** Care closes one wound. */
+/** Care closes one wound, or else eases an ailment (a curse needs a blessing). */
 const cure = (f: Fighter) => {
-  f.wounds = f.wounds.slice(1);
+  if (f.wounds.length) {
+    f.wounds = f.wounds.slice(1);
+    return;
+  }
+  const ailment = f.ailments.find((x) => x.id !== 'cursed');
+  if (ailment) removeAilment(f, ailment.id);
 };
 
 /** At most two guests per match (spec 013 FR-004). */
@@ -150,12 +202,16 @@ const HOSTILE_TIES = [
 
 const PHYSICAL: Skill[] = ['melee', 'athletics', 'stealth', 'endurance'];
 
-const perk = (id: string) => ARENA.perks.find((p) => p.id === id);
+// Lookups by id: the engine asks for them in its hottest loops.
+const PERKS = new Map(ARENA.perks.map((p) => [p.id, p]));
+const ITEMS = new Map(ARENA.items.map((i) => [i.id, i]));
+const ANIMALS = new Map(ARENA.animals.map((x) => [x.id, x]));
+const perk = (id: string) => PERKS.get(id);
 /** A perk or an item with this tag. */
 const hasTag = (f: Fighter, tag: string) =>
   hasPerkTag(f, tag) || hasItemTag(f, tag);
-const item = (id: string) => ARENA.items.find((i) => i.id === id);
-export const animal = (id: string) => ARENA.animals.find((x) => x.id === id);
+const item = (id: string) => ITEMS.get(id);
+export const animal = (id: string) => ANIMALS.get(id);
 
 /** Hunger from which checks get harder, and the harm starts (spec 013 FR-003). */
 export const HUNGRY = 3;
@@ -180,6 +236,7 @@ export const skillValue = (state: MatchState, f: Fighter, skill: Skill) => {
   if (f.companion) value += animal(f.companion)?.bonuses?.[skill] ?? 0;
   if (isWounded(f) && PHYSICAL.includes(skill)) value -= 10;
   for (const w of f.wounds) if (WOUNDED_SKILLS[w].includes(skill)) value -= 10;
+  for (const x of f.ailments) value -= AILING[x.id]?.[skill] ?? 0;
   if (f.hunger >= STARVING) value -= 10;
   else if (f.hunger >= HUNGRY) value -= 5;
   return value;
@@ -196,6 +253,12 @@ export const fighterCheck = (
   const chance = clamp(value + modifier);
   const first = check(value, modifier, state.random);
   state.rolls.push({ actor: f.id, skill, chance, ...first });
+  // A curse rolls again and keeps the worse (spec 015).
+  if (first.success && hasAilment(f, 'cursed')) {
+    const second = check(value, modifier, state.random);
+    state.rolls.push({ actor: f.id, skill, chance, ...second, reroll: true });
+    if (!second.success) return second;
+  }
   // An unlucky fighter sees one success of the match turn into a failure.
   if (first.success && !f.luckUsed && hasPerkTag(f, 'unlucky')) {
     f.luckUsed = true;
@@ -212,15 +275,34 @@ export const fighterCheck = (
 
 // --- Relations -------------------------------------------------------------
 
-const tiesOf = (state: MatchState, a: Fighter, b: Fighter) =>
-  state.setup.sides
-    .flatMap((s) => s.ties)
-    .filter(
-      (t) =>
-        (t.from === a.id && t.to === b.id) ||
-        (t.from === b.id && t.to === a.id),
-    )
-    .map((t) => t.type);
+// Ties by pair, computed once per match (the engine asks very often).
+const tieCache = new WeakMap<ArenaSetup, Map<string, string[]>>();
+const tiesOf = (state: MatchState, a: Fighter, b: Fighter) => {
+  let ties = tieCache.get(state.setup);
+  if (!ties) {
+    ties = new Map();
+    for (const t of state.setup.sides.flatMap((s) => s.ties)) {
+      const key = t.from < t.to ? `${t.from}|${t.to}` : `${t.to}|${t.from}`;
+      ties.set(key, [...(ties.get(key) ?? []), t.type]);
+    }
+    tieCache.set(state.setup, ties);
+  }
+  return ties.get(pairKey(a, b)) ?? [];
+};
+
+/** A contestant of the match (guests included), by id. */
+const contestantCache = new WeakMap<
+  ArenaSetup,
+  Map<string, ArenaSetup['contestants'][number]>
+>();
+export const contestantOf = (state: MatchState, id: string) => {
+  let byId = contestantCache.get(state.setup);
+  if (!byId || byId.size !== state.setup.contestants.length) {
+    byId = new Map(state.setup.contestants.map((c) => [c.id, c]));
+    contestantCache.set(state.setup, byId);
+  }
+  return byId.get(id);
+};
 
 export const friendly = (state: MatchState, a: Fighter, b: Fighter) =>
   tiesOf(state, a, b).some((t) => FRIENDLY_TIES.includes(t));
@@ -247,10 +329,11 @@ export const isEvil = (state: MatchState, f: Fighter) =>
 const isChaotic = (state: MatchState, f: Fighter) =>
   alignment(state, f).startsWith('Chaotic');
 
-const isCaster = (state: MatchState, f: Fighter) =>
-  ARENA.skills.casters.includes(state.characters[f.id].characterClass) ||
-  hasPerkTag(f, 'caster') ||
-  hasItemTag(f, 'magic');
+export const isCaster = (state: MatchState, f: Fighter) =>
+  !hasAilment(f, 'silenced') &&
+  (ARENA.skills.casters.includes(state.characters[f.id].characterClass) ||
+    hasPerkTag(f, 'caster') ||
+    hasItemTag(f, 'magic'));
 
 const canShoot = (state: MatchState, f: Fighter) =>
   hasItemTag(f, 'ranged') || state.characters[f.id].characterClass === 'Ranger';
@@ -258,13 +341,14 @@ const canShoot = (state: MatchState, f: Fighter) =>
 // --- Conditions -------------------------------------------------------------
 
 /** Whether an event kind fits actor a (the partners are checked separately). */
-export const fitsActor = (
+/** Conditions that never change during a match: alignment, perk, class, role. */
+export const fitsForever = (
   state: MatchState,
   kind: ArenaEventKind,
   a: Fighter,
 ) => {
-  const when = kind.when ?? {};
-  if (when.minRound && state.round < when.minRound) return false;
+  const when = kind.when;
+  if (!when) return true;
   if (when.alignment === 'good' && !isGood(state, a)) return false;
   if (when.alignment === 'evil' && !isEvil(state, a)) return false;
   if (when.alignment === 'chaotic' && !isChaotic(state, a)) return false;
@@ -275,6 +359,20 @@ export const fitsActor = (
     !when.classes.includes(state.characters[a.id].characterClass)
   )
     return false;
+  if (when.role && contestantOf(state, a.id)?.role !== when.role) return false;
+  return true;
+};
+
+const NO_CONDITIONS: NonNullable<ArenaEventKind['when']> = {};
+
+/** Whether an event kind fits actor a now (`fitsForever` is checked apart). */
+export const fitsNow = (
+  state: MatchState,
+  kind: ArenaEventKind,
+  a: Fighter,
+) => {
+  const when = kind.when ?? NO_CONDITIONS;
+  if (when.minRound && state.round < when.minRound) return false;
   if (when.itemTag && !hasItemTag(a, when.itemTag)) return false;
   if (
     when.wounded !== undefined &&
@@ -287,6 +385,7 @@ export const fitsActor = (
     return false;
   if (when.hunger !== undefined && a.hunger < when.hunger) return false;
   if (when.wound && !a.wounds.includes(when.wound)) return false;
+  if (when.ailment && !hasAilment(a, when.ailment)) return false;
   if (when.fame === 'favourite' && a.fame < FAVOURITE) return false;
   if (when.fame === 'booed' && a.fame > BOOED) return false;
   if (when.cohesion) {
@@ -306,13 +405,15 @@ export const fitsActor = (
     return false;
   if (kind.skill === 'ranged' && kind.type === 'fight' && !canShoot(state, a))
     return false;
-  if (
-    when.role &&
-    state.setup.contestants.find((c) => c.id === a.id)?.role !== when.role
-  )
-    return false;
   return true;
 };
+
+/** Whether an event kind fits actor a (the partners are checked separately). */
+export const fitsActor = (
+  state: MatchState,
+  kind: ArenaEventKind,
+  a: Fighter,
+) => fitsForever(state, kind, a) && fitsNow(state, kind, a);
 
 // --- Effects ------------------------------------------------------------------
 
@@ -369,6 +470,13 @@ export const dropItems = (state: MatchState, f: Fighter) => {
 /** Someone leaves the arena: items stay, the companion runs off, the relic is free again. */
 export const leaveArena = (state: MatchState, f: Fighter) => {
   dropItems(state, f);
+  // The companion stays a while: it may be adopted, or avenge its master.
+  if (f.companion)
+    state.strays.push({
+      animalId: f.companion,
+      master: f.id,
+      since: state.round,
+    });
   f.companion = undefined;
   f.relic = undefined;
 };
@@ -528,8 +636,29 @@ const allyAll = (fighters: Fighter[]) => {
   }
 };
 
+/** Outcomes where whoever undergoes the event gets its ailment (spec 015). */
+const INFLICTED_ALONE = ['failure', 'lost'];
+const INFLICTED_ON_B = ['success', 'win', 'took', 'shared'];
+
 /** Plays an event kind with its actors and returns what happened (research R4). */
 export const resolveEvent = (
+  state: MatchState,
+  kind: ArenaEventKind,
+  actors: Fighter[],
+): EventResult => {
+  const result = resolveKind(state, kind, actors);
+  if (kind.inflict) {
+    const [a, b] = result.actors.map((id) => state.fighters[id]);
+    const target =
+      result.actors.length === 1
+        ? INFLICTED_ALONE.includes(result.outcome) && a
+        : INFLICTED_ON_B.includes(result.outcome) && b;
+    if (target) inflict(state, target, kind.inflict);
+  }
+  return result;
+};
+
+const resolveKind = (
   state: MatchState,
   kind: ArenaEventKind,
   actors: Fighter[],
@@ -564,6 +693,7 @@ export const resolveEvent = (
       extra.animalId = beast.id;
     }
     if (kind.type === 'beast') extra.animalId = animalFor(state, kind).id;
+    if (kind.type === 'remedy' && kind.cures) removeAilment(a, kind.cures);
     return result(tool ? 'tool' : 'knack', extra);
   }
 
@@ -670,7 +800,8 @@ export const resolveEvent = (
     }
     case 'social': {
       // Opposed by the target's perception for lies, by their endurance for threats.
-      const resist: Skill = skill === 'deception' ? 'perception' : 'endurance';
+      const resist: Skill =
+        skill === 'deception' || skill === 'magic' ? 'perception' : 'endurance';
       const fooled =
         skill === 'deception' && hasPerkTag(b, 'gullible') ? 15 : 0;
       const success =
@@ -1017,8 +1148,14 @@ export const resolveEvent = (
       // The companion springs at b.
       const beast = animal(a.companion!)!;
       const extra = { animalId: beast.id };
-      if (fighterCheck(state, b, 'athletics', modifier - 10).success)
+      if (fighterCheck(state, b, 'athletics', modifier - 10).success) {
+        // A good dodge can also be a deadly blow for the animal.
+        if (random.next() < 0.25) {
+          a.companion = undefined;
+          return result('killed', extra);
+        }
         return result('failure', extra);
+      }
       if (hurt(state, b, beast.damage + 2 + random.int(4), a))
         return result('defeat', { ...extra, defeated: [b.id] });
       return result('success', extra);
@@ -1071,6 +1208,63 @@ export const resolveEvent = (
       scratch(a, 3);
       return result('failure');
     }
+    case 'remedy': {
+      // Cures one ailment: by itself (rest, prayer), or with a check (spec 015).
+      const ailment = kind.cures!;
+      if (!kind.skill) {
+        removeAilment(a, ailment);
+        return result('only');
+      }
+      if (fighterCheck(state, a, skill, modifier).success) {
+        removeAilment(a, ailment);
+        return result('success');
+      }
+      return result('failure');
+    }
+    case 'pet-sacrifice': {
+      // The companion takes the blow meant for its master.
+      const extra = { animalId: a.companion };
+      a.companion = undefined;
+      heal(a, 8);
+      return result('only', { ...extra, notable: true });
+    }
+    case 'stray-adopt': {
+      // b fell; their companion is still around (spec 015 FR-004).
+      const stray = state.strays.find((s) => s.master === b.id)!;
+      stray.seen = state.round;
+      const extra = { animalId: stray.animalId };
+      const close =
+        (originalSideOf(state, b) === a.sideId || a.partner === b.id ? 20 : 0) +
+        (hasPerkTag(a, 'beast-friend') ? 15 : 0) -
+        (hasPerkTag(a, 'beast-fear') ? 20 : 0);
+      if (fighterCheck(state, a, skill, modifier + close).success) {
+        a.companion = stray.animalId;
+        state.strays = state.strays.filter((s) => s !== stray);
+        return result('success', { ...extra, notable: true });
+      }
+      scratch(a, 3);
+      return result('failure', extra);
+    }
+    case 'stray-revenge': {
+      // b's companion hunts down a, who defeated b.
+      const stray = state.strays.find((s) => s.master === b.id)!;
+      const beast = animal(stray.animalId)!;
+      const extra = { animalId: beast.id };
+      state.strays = state.strays.filter((s) => s !== stray);
+      const defence = fighterCheck(state, a, skill, modifier);
+      if (defence.success) {
+        if (defence.roll <= skillValue(state, a, skill) / 3)
+          return result('killed', { ...extra, notable: true });
+        return result('success', extra);
+      }
+      if (hurt(state, a, beast.damage + 4 + random.int(4)))
+        return result('defeated', {
+          ...extra,
+          defeated: [a.id],
+          notable: true,
+        });
+      return result('failure', extra);
+    }
     case 'team': {
       // Life within a team (spec 014 FR-001): b is a teammate.
       const change = kind.cohesion ?? 1;
@@ -1082,6 +1276,17 @@ export const resolveEvent = (
       if (fighterCheck(state, a, skill, modifier).success) {
         changeCohesion(state, a.sideId, change);
         addBond(state, a, b, 1);
+        if (kind.effect === 'share') {
+          // A fair split: an item changes hands, or the food is shared.
+          const given = a.items.find((i) => !b.items.includes(i));
+          if (given && b.items.length < MAX_HELD) {
+            a.items = a.items.filter((i) => i !== given);
+            b.items.push(given);
+            return result('shared', { itemId: given });
+          }
+          a.hunger = Math.max(0, a.hunger - 2);
+          b.hunger = Math.max(0, b.hunger - 2);
+        }
         return result('success');
       }
       changeCohesion(state, a.sideId, -Math.abs(change) - 1);

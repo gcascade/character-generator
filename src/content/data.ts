@@ -47,6 +47,7 @@ import type { BalanceArea } from '../types/party';
 import type { NpcSection, Occupation } from '../types/npc';
 import type { GenderedText } from './renderText';
 import type {
+  AilmentId,
   AnimalDefinition,
   ItemDefinition,
   PerkDefinition,
@@ -198,7 +199,7 @@ export type ArenaEventKind = {
   /** Melees: the best fighter still standing gets an item. */
   loot?: boolean;
   /** Social events: what a success does to b; companion events: what the animal does. */
-  effect?: 'hurt' | 'take' | 'feed' | 'find' | 'heal' | 'leave';
+  effect?: 'hurt' | 'take' | 'feed' | 'find' | 'heal' | 'leave' | 'share';
   /**
    * An actor carrying an item with this tag gets the `tool` outcome, without a
    * roll; with a perk that has it, the `knack` outcome (spec 013).
@@ -206,6 +207,10 @@ export type ArenaEventKind = {
   tool?: string;
   /** Animal events: a given animal id, or any animal with this tag, or any. */
   animal?: string;
+  /** An ailment given to whoever undergoes the event (spec 015). */
+  inflict?: AilmentId;
+  /** Remedies: the ailment they cure. */
+  cures?: AilmentId;
   /** Team events: how much the team's cohesion changes (spec 014). */
   cohesion?: number;
   /** Weight multipliers when a has this perk, class or race (spec 013). */
@@ -229,6 +234,10 @@ export type ArenaEventKind = {
     grudge?: 'personal' | 'friend';
     /** Group attacks: attackers from different sides gang up on the most dangerous. */
     coalition?: boolean;
+    /** a suffers this ailment (spec 015). */
+    ailment?: AilmentId;
+    /** b can cast spells (counterspells). */
+    targetCaster?: boolean;
     /** a's team is united (7+) or divided (3−) (spec 014). */
     cohesion?: 'high' | 'low';
     /** a holds a grudge against b for this cause (spec 014). */

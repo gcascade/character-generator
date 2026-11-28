@@ -1044,12 +1044,14 @@
     "event-companion-attack": {
       "success": "At a whistle from {a}, {theAnimal} springs at {b}, who gets away mauled.",
       "failure": "At a whistle from {a}, {theAnimal} springs at {b}, who dodges and runs.",
-      "defeat": "At a whistle from {a}, {theAnimal} springs at {b}; the arena wardens carry {b} away."
+      "defeat": "At a whistle from {a}, {theAnimal} springs at {b}; the arena wardens carry {b} away.",
+      "killed": "At a whistle from {a}, {theAnimal} springs at {b}, who strikes it down in mid-air."
     },
     "event-companion-ambush": {
       "success": "In the dark, {theAnimal} creeps up on the sleeping {b} and attacks before {a} even gives the order.",
       "failure": "In the dark, {theAnimal} creeps up on {b}, who wakes up just in time and climbs a tree.",
-      "defeat": "In the dark, {theAnimal} creeps up on {b}; when {a} arrives, it is over, and the arena wardens carry {b} away."
+      "defeat": "In the dark, {theAnimal} creeps up on {b}; when {a} arrives, it is over, and the arena wardens carry {b} away.",
+      "killed": "In the dark, {theAnimal} creeps up on {b}, who was awake: the animal does not come back."
     },
     "event-eat-rations": {
       "only": "Stomach growling, {a} eats {theItem} slowly, savouring every crumb."
@@ -1315,8 +1317,9 @@
       "defeated": "Lightning strikes the only tree in the plain, right above {a}; the arena wardens carry {a} away."
     },
     "event-team-loot": {
-      "success": "{a} and {b} argue over who keeps the best find of the day, until {a} proposes a fair split. Everyone grumbles, and agrees.",
-      "failure": "{a} and {b} argue over who keeps the best find of the day. Voices rise, doors would slam if there were doors."
+      "success": "{a} and {b} argue over the last of the team's food, until {a} proposes a fair split. Everyone grumbles, eats, and calms down.",
+      "shared": "{a} and {b} argue over the day's loot; for the sake of peace, {a} ends up handing {theItem} to {b}.",
+      "failure": "{a} and {b} argue over the day's loot. Voices rise, doors would slam if there were doors."
     },
     "event-team-watch": {
       "only": "{a} keeps watch all night so that {b} can finally sleep."
@@ -1408,6 +1411,207 @@
     },
     "event-crowd-silence": {
       "only": "Wherever {a} goes, the stands fall silent, then whisper. Nobody here forgets."
+    },
+    "event-spell-fireball": {
+      "win": "{a} traces a rune in the air and hurls a ball of fire at {b}. {b} dives into a stream, smoking, and flees downstream.",
+      "lose": "{a} traces a rune in the air and hurls a ball of fire at {b}. {b} rolls under the flames and strikes back; {a} has to retreat, sleeves on fire.",
+      "draw": "{a} traces a rune in the air and hurls a ball of fire at {b}. The fireball sets the grass alight between them, and both flee the blaze.",
+      "defeat": "{a} traces a rune in the air and hurls a ball of fire at {b}. The fireball hits full on; the arena wardens carry {b} away.",
+      "defeated": "{a} traces a rune in the air and hurls a ball of fire at {b}. {b} charges through the smoke before a second spell; the arena wardens carry {a} away."
+    },
+    "event-spell-frost": {
+      "win": "{a} breathes on {{a:his|her|their}} hands, and a gust of frost rushes at {b}. Frost covers {b}, who stumbles away, teeth chattering.",
+      "lose": "{a} breathes on {{a:his|her|their}} hands, and a gust of frost rushes at {b}. {b} breaks free of the ice and hits back; {a} retreats, out of breath.",
+      "draw": "{a} breathes on {{a:his|her|their}} hands, and a gust of frost rushes at {b}. The ice cracks; both slip, fall, and decide it is enough for today.",
+      "defeat": "{a} breathes on {{a:his|her|their}} hands, and a gust of frost rushes at {b}. {b} ends up a statue of ice; the arena wardens carry {b} away to thaw.",
+      "defeated": "{a} breathes on {{a:his|her|their}} hands, and a gust of frost rushes at {b}. {b} strikes before the frost takes; the arena wardens carry {a} away."
+    },
+    "event-spell-lightning": {
+      "win": "Thunder rolls; {a} catches the lightning and throws it at {b}. The bolt grazes {b}, hair on end, who runs for cover.",
+      "lose": "Thunder rolls; {a} catches the lightning and throws it at {b}. The bolt strikes a tree; {b} uses the chaos to strike {a}.",
+      "draw": "Thunder rolls; {a} catches the lightning and throws it at {b}. The storm is too strong to aim; the bolts fall everywhere but on them.",
+      "defeat": "Thunder rolls; {a} catches the lightning and throws it at {b}. The bolt strikes true; the arena wardens carry {b} away.",
+      "defeated": "Thunder rolls; {a} catches the lightning and throws it at {b}. The bolt goes astray, and {b} does not; the arena wardens carry {a} away."
+    },
+    "event-spell-smite": {
+      "win": "{a} calls on the gods, and a blade of light falls towards {b}. The light burns {b}, who flees, eyes watering.",
+      "lose": "{a} calls on the gods, and a blade of light falls towards {b}. The gods are elsewhere today; {b} strikes {a} in the silence.",
+      "draw": "{a} calls on the gods, and a blade of light falls towards {b}. The light blinds them both, and they part, stumbling.",
+      "defeat": "{a} calls on the gods, and a blade of light falls towards {b}. Divine judgement falls; the arena wardens carry {b} away.",
+      "defeated": "{a} calls on the gods, and a blade of light falls towards {b}. {b} strikes before the prayer ends; the arena wardens carry {a} away."
+    },
+    "event-spell-duel": {
+      "win": "{a} and {b}, both spellcasters, face each other: the air crackles between them. {a} unravels every spell of {b}, who withdraws, empty-handed.",
+      "lose": "{a} and {b}, both spellcasters, face each other: the air crackles between them. {b} weaves faster; {a} is thrown back, smoking.",
+      "draw": "{a} and {b}, both spellcasters, face each other: the air crackles between them. Their spells cancel out in a flash of light, and the crowd applauds.",
+      "defeat": "{a} and {b}, both spellcasters, face each other: the air crackles between them. {a} wins the duel of magic; the arena wardens carry {b} away.",
+      "defeated": "{a} and {b}, both spellcasters, face each other: the air crackles between them. {b} wins the duel of magic; the arena wardens carry {a} away."
+    },
+    "event-spell-flash": {
+      "success": "{a} snaps {{a:his|her|their}} fingers: a burst of light, and {b} sees nothing but white.",
+      "failure": "{a} snaps {{a:his|her|their}} fingers. {b} had closed both eyes."
+    },
+    "event-spell-curse": {
+      "success": "{a} whispers an old curse at {b}: from now on, nothing will go right.",
+      "failure": "{a} whispers an old curse; {b} spits three times, and it slides off."
+    },
+    "event-spell-counter": {
+      "success": "{a} cuts the threads of magic around {b}, who will cast nothing for a while.",
+      "failure": "{a} tries to cut the magic of {b}, and only gets a jolt of it."
+    },
+    "event-spell-fear": {
+      "success": "{a} fills the mind of {b} with shadows; {b} flees, shaking, and will not fight for a while.",
+      "failure": "{a} conjures terrifying shadows. {b} has seen worse."
+    },
+    "event-spell-poison-cloud": {
+      "success": "{a} breathes a green cloud towards {b}, who comes out coughing, poisoned.",
+      "failure": "{a} breathes a green cloud; the wind turns, and {a} is the one coughing.",
+      "defeat": "{a} breathes a green cloud towards {b}; the arena wardens carry {b} away, choking."
+    },
+    "event-spell-thorns": {
+      "success": "At a word from {a}, brambles burst from the ground around {b}, tearing at every limb.",
+      "failure": "At a word from {a}, brambles burst from the ground; {b} jumps clear.",
+      "defeat": "At a word from {a}, brambles burst from the ground and hold {b} fast; the arena wardens carry {b} away."
+    },
+    "event-spell-illusion": {
+      "success": "{a} conjures a second {a} on the path; {b} attacks the illusion and loses an hour.",
+      "failure": "{a} conjures an illusion; {b} walks straight through it, yawning.",
+      "took": "{a} conjures an illusion of treasure; {b} drops {item} to grab it, and {a} picks up the real thing."
+    },
+    "event-spell-divine-heal": {
+      "success": "{a} lays a hand on {b} and prays; warm light closes the wounds.",
+      "failure": "{a} prays over {b}, but the light flickers and goes out."
+    },
+    "event-spell-ward": {
+      "success": "{a} raises a shimmering ward around {b}; the blows of {c} bounce off it.",
+      "failure": "{a} raises a ward around {b}, but {c} shatters it with one blow.",
+      "defeat": "{a} turns the ward into a blast; the arena wardens carry {c} away.",
+      "defeated": "{a} holds the ward around {b} too long; the arena wardens carry {a} away."
+    },
+    "event-spell-bard-song": {
+      "only": "{a} plays a song of old victories; {b} hums along, and the whole team stands taller."
+    },
+    "event-spell-scry": {
+      "success": "{a} gazes into a puddle, sees a hidden cache in it, and goes to dig up {item}.",
+      "failure": "{a} gazes into a puddle for an hour and sees only a frog, looking back."
+    },
+    "event-spell-campfire": {
+      "only": "{a} lights a magic fire that gives no smoke and no light, only warmth, and sleeps well for once."
+    },
+    "event-spell-mend": {
+      "success": "{a} murmurs a mending charm over {{a:his|her|their}} own wounds; they close slowly.",
+      "failure": "{a} murmurs a mending charm, mixes up two words, and grows a few hairs instead."
+    },
+    "event-spell-blink": {
+      "success": "A trap snaps shut, but {a} has already blinked ten paces away.",
+      "failure": "A trap snaps shut; {a} tries to blink away, and only half succeeds.",
+      "defeated": "A trap snaps shut; {a} blinks away, straight into a second one; the arena wardens carry {a} away."
+    },
+    "event-spell-miscast": {
+      "success": "{a} feels a spell slipping out of control, and tames it just in time.",
+      "failure": "A spell backfires on {a}, who is left drained and shaking.",
+      "defeated": "A spell backfires on {a}, in a great flash; the arena wardens carry {a} away."
+    },
+    "event-hazard-dart": {
+      "success": "{a} spots a dart trap in the wall and ducks under it.",
+      "failure": "A poisoned dart from the wall hits {a} in the neck; the poison starts to burn.",
+      "defeated": "A poisoned dart hits {a}, and the poison is fast; the arena wardens carry {a} away."
+    },
+    "event-hazard-swamp": {
+      "success": "{a} crosses a fetid swamp and comes out only muddy.",
+      "failure": "{a} crosses a fetid swamp and comes out feverish.",
+      "defeated": "{a} collapses with fever in the middle of a swamp; the arena wardens carry {a} away."
+    },
+    "event-hazard-sandstorm": {
+      "success": "A sandstorm sweeps the arena; {a} covers both eyes and waits it out.",
+      "failure": "A sandstorm sweeps the arena and leaves {a} with eyes full of sand.",
+      "defeated": "A sandstorm sweeps the arena; blinded, {a} walks off a ledge, and the arena wardens carry {a} away."
+    },
+    "event-hazard-march": {
+      "success": "{a} marches all day across the arena without slowing down.",
+      "failure": "{a} marches all day and ends up dragging both feet.",
+      "defeated": "{a} marches until collapsing; the arena wardens carry {a} away."
+    },
+    "event-hazard-idol": {
+      "success": "{a} finds a golden idol and recognises the curse carved on it. Nobody touches that.",
+      "failure": "{a} picks up a golden idol; a cold wind rises, and luck turns.",
+      "defeated": "{a} picks up a golden idol, and the ground opens; the arena wardens carry {a} away."
+    },
+    "event-fight-poisoned-blade": {
+      "win": "{a} smears poison on a blade and goes looking for {b}. A single scratch, and the poison does the rest: {b} flees, pale.",
+      "lose": "{a} smears poison on a blade and goes looking for {b}. {b} parries every blow; the poison dries on the blade.",
+      "draw": "{a} smears poison on a blade and goes looking for {b}. They dance around the blade until both are tired.",
+      "defeat": "{a} smears poison on a blade and goes looking for {b}. The poisoned blade finds its mark; the arena wardens carry {b} away.",
+      "defeated": "{a} smears poison on a blade and goes looking for {b}. {b} turns the blade around; the arena wardens carry {a} away."
+    },
+    "event-fight-bleeding": {
+      "win": "{a} and {b} cross blades in a narrow gully. A deep cut opens on the arm of {b}, who retreats, bleeding.",
+      "lose": "{a} and {b} cross blades in a narrow gully. {b} drives {a} back up the gully.",
+      "draw": "{a} and {b} cross blades in a narrow gully. Neither gives ground; they part, panting.",
+      "defeat": "{a} and {b} cross blades in a narrow gully. The gully is too narrow to dodge; the arena wardens carry {b} away.",
+      "defeated": "{a} and {b} cross blades in a narrow gully. The gully is too narrow to dodge; the arena wardens carry {a} away."
+    },
+    "event-remedy-antidote": {
+      "success": "{a} finds the right herb, chews it, and feels the poison fade.",
+      "failure": "{a} chews every herb in sight; the poison keeps burning.",
+      "tool": "{a} drinks {theItem}; the poison is gone at once.",
+      "knack": "{a} shrugs off the poison as if it were bad wine."
+    },
+    "event-remedy-fever": {
+      "success": "{a} brews willow bark and sweats the fever out overnight.",
+      "failure": "{a} shivers with fever, wrapped in leaves, and gets no better."
+    },
+    "event-remedy-eyes": {
+      "success": "{a} rinses both eyes in a spring and sees clearly again.",
+      "failure": "{a} gropes for a spring, and finds a nettle bush."
+    },
+    "event-remedy-bandage": {
+      "success": "{a} ties a tight bandage, and the bleeding stops.",
+      "failure": "{a} ties a bandage that soaks through at once."
+    },
+    "event-remedy-rest": {
+      "only": "{a} sleeps twelve hours in a row and wakes up with strength regained."
+    },
+    "event-remedy-prayer": {
+      "only": "{a} prays all night; at dawn, the curse lifts like a mist."
+    },
+    "event-remedy-uncurse": {
+      "success": "{a} remembers an old rite, buries a coin at a crossroads, and the curse lets go.",
+      "failure": "{a} tries every rite against curses; the last one makes it worse."
+    },
+    "event-remedy-courage": {
+      "success": "{a} breathes deeply, counts to ten, and the fear lets go.",
+      "failure": "{a} jumps at every rustle of leaves."
+    },
+    "event-ailment-fever": {
+      "only": "Burning with fever, {a} talks for an hour with a stone, who listens well."
+    },
+    "event-ailment-blind": {
+      "success": "Still half blind, {a} feels the way forward and does not fall once.",
+      "failure": "Still half blind, {a} walks into a tree, then another.",
+      "defeated": "Still half blind, {a} walks off the edge of a ravine; the arena wardens carry {a} away."
+    },
+    "event-ailment-silenced": {
+      "only": "{a} tries a spell, then another: not a spark. The magic will come back, but not today."
+    },
+    "event-pet-sacrifice": {
+      "only": "A blow meant for {a} never lands: {theAnimal} leaps in the way, and does not get up again."
+    },
+    "event-stray-adopt": {
+      "success": "{theAnimal} that followed {b} wanders alone, lost; {a} kneels, holds out a hand, and gains a companion.",
+      "failure": "{a} tries to approach {theAnimal} that followed {b}, and gets bitten for it."
+    },
+    "event-stray-revenge": {
+      "success": "{theAnimal} that followed {b} springs from the bushes at {a}, who fends it off; it vanishes into the woods.",
+      "failure": "{theAnimal} that followed {b} has not forgotten: it springs at {a}, and bites deep.",
+      "defeated": "{theAnimal} that followed {b} avenges its master: it springs at {a}, and the arena wardens carry {a} away.",
+      "killed": "{theAnimal} that followed {b} springs at {a}, who strikes first. The animal falls beside its master."
+    },
+    "event-stray-revenge-night": {
+      "success": "In the night, {a} hears a growl: {theAnimal} that followed {b}. A torch keeps it at bay until dawn.",
+      "failure": "In the night, {theAnimal} that followed {b} creeps up on {a}, and strikes.",
+      "defeated": "In the night, {theAnimal} that followed {b} finds {a} asleep; at dawn, the arena wardens carry {a} away.",
+      "killed": "In the night, {theAnimal} that followed {b} attacks {a}, who was awake. It will not attack again."
     }
   },
   "rounds": {

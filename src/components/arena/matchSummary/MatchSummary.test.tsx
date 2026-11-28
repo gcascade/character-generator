@@ -30,7 +30,7 @@ describe('MatchSummary', () => {
 
   it('names the team when a team wins', () => {
     const teamWin = { ...summary, winners: ['aela', 'brom'] };
-    render(<MatchSummary setup={arenaSetup} summary={teamWin} />);
+    render(<MatchSummary setup={setup} summary={teamWin} />);
     expect(screen.getByText('Winning team')).toBeInTheDocument();
     expect(screen.getByText('The Lanterns of Greywater')).toBeInTheDocument();
     expect(
@@ -40,7 +40,7 @@ describe('MatchSummary', () => {
 
   it('names a winning couple', () => {
     const couple = { ...summary, winners: ['korvus', 'sil'], couple: true };
-    render(<MatchSummary setup={arenaSetup} summary={couple} />);
+    render(<MatchSummary setup={setup} summary={couple} />);
     expect(screen.getByText('Winning couple')).toBeInTheDocument();
     expect(
       screen.getByText('Korvus Blackiron & Sil Quickfingers'),
@@ -54,7 +54,7 @@ describe('MatchSummary', () => {
       shared: true,
       decree: 'survive' as const,
     };
-    render(<MatchSummary setup={arenaSetup} summary={shared} />);
+    render(<MatchSummary setup={setup} summary={shared} />);
     expect(
       screen.getByText('By decree of the arena masters'),
     ).toBeInTheDocument();

@@ -1044,12 +1044,14 @@
     "event-companion-attack": {
       "success": "{a} siffle, et {theAnimal} bondit sur {b}, qui s'en sort avec de profondes griffures.",
       "failure": "{a} siffle, et {theAnimal} bondit sur {b}, qui esquive et prend la fuite.",
-      "defeat": "{a} siffle, et {theAnimal} bondit sur {b} ; les gardiens de l'arène emportent {b} hors de l'arène."
+      "defeat": "{a} siffle, et {theAnimal} bondit sur {b} ; les gardiens de l'arène emportent {b} hors de l'arène.",
+      "killed": "{a} siffle, et {theAnimal} bondit sur {b}, qui abat la bête en plein vol."
     },
     "event-companion-ambush": {
       "success": "Dans le noir, {theAnimal} s'approche sans bruit et attaque {b} dans son sommeil ; {a} n'a même pas eu le temps de donner l'ordre.",
       "failure": "Dans le noir, {theAnimal} s'approche sans bruit, mais {b} se réveille à temps et grimpe à un arbre.",
-      "defeat": "Dans le noir, {theAnimal} se glisse jusqu'à {b} ; quand {a} arrive, tout est fini, et les gardiens de l'arène emportent {b} hors de l'arène."
+      "defeat": "Dans le noir, {theAnimal} se glisse jusqu'à {b} ; quand {a} arrive, tout est fini, et les gardiens de l'arène emportent {b} hors de l'arène.",
+      "killed": "Dans le noir, {theAnimal} se glisse jusqu'à {b}, qui veillait : la bête ne revient pas."
     },
     "event-eat-rations": {
       "only": "L'estomac dans les talons, {a} mange {theItem} lentement, en savourant chaque miette."
@@ -1315,8 +1317,9 @@
       "defeated": "La foudre frappe le seul arbre de la plaine, sous lequel s'abrite {a} ; les gardiens de l'arène emportent {a} hors de l'arène."
     },
     "event-team-loot": {
-      "success": "{a} et {b} se disputent la meilleure trouvaille du jour, puis {a} finit par proposer un partage équitable. Tout le monde râle, et accepte.",
-      "failure": "{a} et {b} se disputent la meilleure trouvaille du jour. Le ton monte ; on claquerait des portes, s'il y avait des portes."
+      "success": "{a} et {b} se disputent les dernières provisions de l'équipe, puis {a} finit par proposer un partage équitable. Tout le monde râle, mange, et se calme.",
+      "shared": "{a} et {b} se disputent le butin du jour ; pour la paix du groupe, {a} finit par céder {theItem} à {b}.",
+      "failure": "{a} et {b} se disputent le butin du jour. Le ton monte ; on claquerait des portes, s'il y avait des portes."
     },
     "event-team-watch": {
       "only": "{a} monte la garde toute la nuit : pour une fois, {b} peut dormir."
@@ -1408,6 +1411,207 @@
     },
     "event-crowd-silence": {
       "only": "Partout où passe {a}, les tribunes se taisent, puis chuchotent. Ici, personne n'oublie."
+    },
+    "event-spell-fireball": {
+      "win": "{a} trace une rune dans l'air et lance une boule de feu sur {b}. {b} plonge dans un ruisseau, fumant, et s'enfuit vers l'aval.",
+      "lose": "{a} trace une rune dans l'air et lance une boule de feu sur {b}. {b} roule sous les flammes et riposte ; {a} doit reculer, les manches en feu.",
+      "draw": "{a} trace une rune dans l'air et lance une boule de feu sur {b}. La boule de feu embrase l'herbe entre eux, et tous deux fuient l'incendie.",
+      "defeat": "{a} trace une rune dans l'air et lance une boule de feu sur {b}. La boule de feu frappe de plein fouet ; les gardiens de l'arène emportent {b} hors de l'arène.",
+      "defeated": "{a} trace une rune dans l'air et lance une boule de feu sur {b}. {b} charge à travers la fumée avant un second sort ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-spell-frost": {
+      "win": "{a} souffle sur ses mains, et une bourrasque de givre fond sur {b}. Le givre recouvre {b}, qui s'éloigne en titubant, claquant des dents.",
+      "lose": "{a} souffle sur ses mains, et une bourrasque de givre fond sur {b}. {b} brise la glace et riposte ; {a} recule, à bout de souffle.",
+      "draw": "{a} souffle sur ses mains, et une bourrasque de givre fond sur {b}. La glace craque ; tous deux glissent, tombent, et décident que ça suffit pour aujourd'hui.",
+      "defeat": "{a} souffle sur ses mains, et une bourrasque de givre fond sur {b}. {b} finit en statue de glace ; les gardiens emportent {b} hors de l'arène, à dégeler.",
+      "defeated": "{a} souffle sur ses mains, et une bourrasque de givre fond sur {b}. {b} frappe avant que le givre ne prenne ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-spell-lightning": {
+      "win": "Le tonnerre gronde ; {a} attrape la foudre et la jette sur {b}. L'éclair passe tout près, et {b} court se mettre à l'abri, les cheveux dressés sur la tête.",
+      "lose": "Le tonnerre gronde ; {a} attrape la foudre et la jette sur {b}. L'éclair frappe un arbre ; {b} profite du chaos pour frapper {a}.",
+      "draw": "Le tonnerre gronde ; {a} attrape la foudre et la jette sur {b}. L'orage est trop fort pour viser ; la foudre tombe partout, sauf sur eux.",
+      "defeat": "Le tonnerre gronde ; {a} attrape la foudre et la jette sur {b}. L'éclair frappe juste ; les gardiens de l'arène emportent {b} hors de l'arène.",
+      "defeated": "Le tonnerre gronde ; {a} attrape la foudre et la jette sur {b}. L'éclair s'égare, mais pas {b} ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-spell-smite": {
+      "win": "{a} invoque les dieux, et une lame de lumière s'abat vers {b}. La lumière frappe {b} en pleine face ; les yeux larmoyants, {b} s'enfuit.",
+      "lose": "{a} invoque les dieux, et une lame de lumière s'abat vers {b}. Les dieux sont ailleurs aujourd'hui ; {b} frappe {a} dans le silence.",
+      "draw": "{a} invoque les dieux, et une lame de lumière s'abat vers {b}. La lumière les aveugle tous les deux, et ils se séparent en trébuchant.",
+      "defeat": "{a} invoque les dieux, et une lame de lumière s'abat vers {b}. Le jugement divin tombe ; les gardiens de l'arène emportent {b} hors de l'arène.",
+      "defeated": "{a} invoque les dieux, et une lame de lumière s'abat vers {b}. {b} frappe avant la fin de la prière ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-spell-duel": {
+      "win": "{a} et {b}, qui manient tous deux la magie, se font face : l'air crépite entre eux. {a} défait chaque sort lancé par {b}, qui se retire, à court de magie.",
+      "lose": "{a} et {b}, qui manient tous deux la magie, se font face : l'air crépite entre eux. {b} tisse plus vite ; une onde rejette {a} en arrière, dans une odeur de brûlé.",
+      "draw": "{a} et {b}, qui manient tous deux la magie, se font face : l'air crépite entre eux. Leurs sorts s'annulent dans un éclair, et la foule applaudit.",
+      "defeat": "{a} et {b}, qui manient tous deux la magie, se font face : l'air crépite entre eux. {a} remporte le duel de magie ; les gardiens de l'arène emportent {b} hors de l'arène.",
+      "defeated": "{a} et {b}, qui manient tous deux la magie, se font face : l'air crépite entre eux. {b} remporte le duel de magie ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-spell-flash": {
+      "success": "{a} claque des doigts : un éclair de lumière, et {b} ne voit plus que du blanc.",
+      "failure": "{a} claque des doigts. {b} avait fermé les yeux."
+    },
+    "event-spell-curse": {
+      "success": "{a} murmure une vieille malédiction en fixant {b} : désormais, plus rien ne tournera rond.",
+      "failure": "{a} murmure une vieille malédiction ; {b} crache trois fois, et elle glisse sans prendre."
+    },
+    "event-spell-counter": {
+      "success": "{a} tranche les fils de magie qui entourent {b}, qui ne lancera plus aucun sort pendant un moment.",
+      "failure": "{a} tente de couper la magie qui entoure {b}, et n'en récolte qu'une décharge."
+    },
+    "event-spell-fear": {
+      "success": "{a} plonge {b} dans un cauchemar d'ombres ; {b} s'enfuit en tremblant et ne cherchera plus le combat de sitôt.",
+      "failure": "{a} invoque des ombres terrifiantes. {b} en a vu d'autres."
+    },
+    "event-spell-poison-cloud": {
+      "success": "{a} souffle un nuage verdâtre vers {b}, qui en ressort en toussant, le poison dans les veines.",
+      "failure": "{a} souffle un nuage verdâtre ; le vent tourne, et c'est {a} qui tousse.",
+      "defeat": "{a} souffle un nuage verdâtre vers {b} ; les gardiens emportent {b}, suffocant, hors de l'arène."
+    },
+    "event-spell-thorns": {
+      "success": "{a} murmure un mot, et des ronces jaillissent du sol pour lacérer {b}.",
+      "failure": "{a} murmure un mot, et des ronces jaillissent du sol ; {b} les évite d'un bond.",
+      "defeat": "{a} murmure un mot, et des ronces jaillissent du sol pour retenir {b} ; les gardiens de l'arène emportent {b} hors de l'arène."
+    },
+    "event-spell-illusion": {
+      "success": "{a} fait apparaître un double sur le chemin ; {b} attaque l'illusion et y perd une heure.",
+      "failure": "{a} fait apparaître une illusion ; {b} la traverse en bâillant.",
+      "took": "{a} fait apparaître un trésor illusoire ; {b} lâche {item} pour s'en saisir, et {a} ramasse le vrai."
+    },
+    "event-spell-divine-heal": {
+      "success": "{a} pose la main sur {b} et prie ; une lumière chaude referme les plaies.",
+      "failure": "{a} prie pour {b}, mais la lumière vacille et s'éteint."
+    },
+    "event-spell-ward": {
+      "success": "{a} dresse un rempart chatoyant pour protéger {b} ; les coups portés par {c} rebondissent dessus.",
+      "failure": "{a} dresse un rempart pour protéger {b}, mais {c} le brise d'un seul coup.",
+      "defeat": "{a} retourne le rempart en déflagration ; les gardiens de l'arène emportent {c} hors de l'arène.",
+      "defeated": "{a} maintient trop longtemps le rempart qui protège {b} ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-spell-bard-song": {
+      "only": "{a} joue un air de victoires anciennes ; {b} fredonne avec, et toute l'équipe se redresse."
+    },
+    "event-spell-scry": {
+      "success": "{a} scrute une flaque, y voit une cache, et va y déterrer {item}.",
+      "failure": "{a} scrute une flaque pendant une heure et n'y voit qu'une grenouille, qui scrute en retour."
+    },
+    "event-spell-campfire": {
+      "only": "{a} allume un feu magique sans fumée ni lueur, rien que de la chaleur, et dort bien pour une fois."
+    },
+    "event-spell-mend": {
+      "success": "{a} murmure un charme de guérison sur ses propres plaies ; elles se referment lentement.",
+      "failure": "{a} murmure un charme de guérison, confond deux mots, et se fait pousser quelques poils à la place."
+    },
+    "event-spell-blink": {
+      "success": "Un piège se referme, mais {a} réapparaît déjà dix pas plus loin.",
+      "failure": "Un piège se referme ; {a} tente de disparaître, et n'y parvient qu'à moitié.",
+      "defeated": "Un piège se referme ; {a} disparaît, droit dans un second piège ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-spell-miscast": {
+      "success": "{a} sent un sort lui échapper, et le dompte juste à temps.",
+      "failure": "Un sort se retourne contre {a}, qui en sort vidé de toute force, tremblant.",
+      "defeated": "Un sort se retourne contre {a} dans un grand éclair ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-hazard-dart": {
+      "success": "{a} repère une sarbacane piégée dans le mur et se baisse à temps.",
+      "failure": "Une fléchette empoisonnée jaillit du mur et touche {a} au cou ; le poison commence à brûler.",
+      "defeated": "Une fléchette empoisonnée touche {a}, et le poison agit vite ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-hazard-swamp": {
+      "success": "{a} traverse un marais fétide et n'en ressort que boueux.",
+      "failure": "{a} traverse un marais fétide et en ressort avec de la fièvre.",
+      "defeated": "La fièvre terrasse {a} au milieu d'un marais ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-hazard-sandstorm": {
+      "success": "Une tempête de sable balaie l'arène ; {a} se protège les yeux et attend qu'elle passe.",
+      "failure": "Une tempête de sable balaie l'arène et laisse {a} les yeux pleins de sable.",
+      "defeated": "Une tempête de sable balaie l'arène ; sans rien voir, {a} marche dans le vide, et les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-hazard-march": {
+      "success": "{a} marche toute la journée à travers l'arène sans ralentir.",
+      "failure": "{a} marche toute la journée et finit par traîner les pieds.",
+      "defeated": "{a} marche jusqu'à s'effondrer ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-hazard-idol": {
+      "success": "{a} trouve une idole d'or et reconnaît la malédiction gravée dessus. On n'y touche pas.",
+      "failure": "{a} ramasse une idole d'or ; un vent froid se lève, et la chance tourne.",
+      "defeated": "{a} ramasse une idole d'or, et le sol s'ouvre ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-fight-poisoned-blade": {
+      "win": "{a} enduit une lame de poison et part traquer {b}. Une seule égratignure, et le poison fait le reste : {b} s'enfuit, livide.",
+      "lose": "{a} enduit une lame de poison et part traquer {b}. {b} pare tous les coups ; le poison sèche sur la lame.",
+      "draw": "{a} enduit une lame de poison et part traquer {b}. Ils dansent autour de la lame jusqu'à la fatigue.",
+      "defeat": "{a} enduit une lame de poison et part traquer {b}. La lame empoisonnée trouve sa cible ; les gardiens de l'arène emportent {b} hors de l'arène.",
+      "defeated": "{a} enduit une lame de poison et part traquer {b}. {b} retourne la lame ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-fight-bleeding": {
+      "win": "{a} et {b} croisent le fer dans une ravine étroite. Une profonde entaille s'ouvre sur un bras, et {b} recule en saignant.",
+      "lose": "{a} et {b} croisent le fer dans une ravine étroite. {b} repousse {a} jusqu'en haut de la ravine.",
+      "draw": "{a} et {b} croisent le fer dans une ravine étroite. Aucun ne cède de terrain ; ils se séparent, haletants.",
+      "defeat": "{a} et {b} croisent le fer dans une ravine étroite. La ravine est trop étroite pour esquiver ; les gardiens de l'arène emportent {b} hors de l'arène.",
+      "defeated": "{a} et {b} croisent le fer dans une ravine étroite. La ravine est trop étroite pour esquiver ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-remedy-antidote": {
+      "success": "{a} trouve la bonne herbe, la mâche, et sent le poison refluer.",
+      "failure": "{a} mâche toutes les herbes à portée de main ; le poison continue de brûler.",
+      "tool": "{a} boit {theItem} ; le poison disparaît aussitôt.",
+      "knack": "{a} se débarrasse du poison comme d'un mauvais vin."
+    },
+    "event-remedy-fever": {
+      "success": "{a} fait infuser de l'écorce de saule et transpire toute la fièvre en une nuit.",
+      "failure": "{a} grelotte de fièvre sous un tas de feuilles, sans aller mieux."
+    },
+    "event-remedy-eyes": {
+      "success": "{a} se rince les yeux dans une source et voit de nouveau clair.",
+      "failure": "{a} cherche une source à tâtons, et trouve un buisson d'orties."
+    },
+    "event-remedy-bandage": {
+      "success": "{a} serre un bandage, et le saignement s'arrête.",
+      "failure": "{a} serre un bandage qui s'imbibe aussitôt."
+    },
+    "event-remedy-rest": {
+      "only": "{a} dort douze heures d'affilée et se réveille avec des forces neuves."
+    },
+    "event-remedy-prayer": {
+      "only": "{a} prie toute la nuit ; à l'aube, la malédiction se dissipe comme une brume."
+    },
+    "event-remedy-uncurse": {
+      "success": "{a} se souvient d'un vieux rite, enterre une pièce à un croisement, et la malédiction lâche prise.",
+      "failure": "{a} essaie tous les rites contre les malédictions ; le dernier aggrave tout."
+    },
+    "event-remedy-courage": {
+      "success": "{a} respire profondément, compte jusqu'à dix, et la peur lâche prise.",
+      "failure": "{a} sursaute au moindre bruissement de feuilles."
+    },
+    "event-ailment-fever": {
+      "only": "Brûlant de fièvre, {a} parle une heure avec une pierre, qui écoute bien."
+    },
+    "event-ailment-blind": {
+      "success": "Encore à moitié aveugle, {a} avance à tâtons sans tomber une seule fois.",
+      "failure": "Encore à moitié aveugle, {a} heurte un arbre, puis un autre.",
+      "defeated": "Encore à moitié aveugle, {a} marche au bord d'un ravin, puis dans le vide ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-ailment-silenced": {
+      "only": "{a} tente un sort, puis un autre : pas une étincelle. La magie reviendra, mais pas aujourd'hui."
+    },
+    "event-pet-sacrifice": {
+      "only": "Un coup destiné à {a} ne l'atteint jamais : {theAnimal} se jette devant, et ne se relève pas."
+    },
+    "event-stray-adopt": {
+      "success": "{theAnimal} qui suivait {b} tourne en rond, sans personne à suivre ; {a} s'agenouille, tend la main, et gagne un compagnon.",
+      "failure": "{a} tente d'approcher {theAnimal} qui suivait {b}, et se fait mordre."
+    },
+    "event-stray-revenge": {
+      "success": "{theAnimal} qui suivait {b} bondit des buissons sur {a}, qui repousse l'attaque ; la bête disparaît dans les bois.",
+      "failure": "{theAnimal} qui suivait {b} n'a pas oublié : la bête bondit sur {a}, et mord profondément.",
+      "defeated": "{theAnimal} qui suivait {b} venge {b} : la bête bondit sur {a}, et les gardiens de l'arène emportent {a} hors de l'arène.",
+      "killed": "{theAnimal} qui suivait {b} bondit sur {a}, qui frappe le premier coup. La bête tombe à son tour."
+    },
+    "event-stray-revenge-night": {
+      "success": "Dans la nuit, {a} entend un grognement : {theAnimal} qui suivait {b}. Une torche tient la bête à distance jusqu'à l'aube.",
+      "failure": "Dans la nuit, {theAnimal} qui suivait {b} se glisse jusqu'à {a}, et frappe.",
+      "defeated": "Dans la nuit, {theAnimal} qui suivait {b} trouve {a} dans son sommeil ; à l'aube, les gardiens de l'arène emportent {a} hors de l'arène.",
+      "killed": "Dans la nuit, {theAnimal} qui suivait {b} attaque {a}, qui veillait. La bête n'attaquera plus."
     }
   },
   "rounds": {

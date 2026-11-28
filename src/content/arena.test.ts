@@ -152,58 +152,66 @@ describe('arena match (spec 012 US2)', () => {
     seed,
   });
 
-  it('ends with exactly one side standing, within the round limit, in 1,000 matches (SC-003)', () => {
-    for (let i = 0; i < 1000; i++) {
-      const n = 2 + (i % 47);
-      const setup = rosterOf(n, `m${i}`);
-      const match = simulate(setup);
-      const standing = Object.values(match.fighters).filter((f) => f.standing);
-      const sides = new Set(standing.map((f) => f.sideId));
-      // A decree (spec 013) may end the match with other sides still standing.
-      const decreed = match.rounds
-        .at(-1)!
-        .events.some((e) => e.eventId.startsWith('announce-decree-won'));
-      if (decreed) {
-        expect(sides).toContain(match.winnerSideId);
-        if (match.shared) expect(sides.size).toBeGreaterThan(1);
-      } else {
-        expect(sides.size).toBe(1);
-        expect(standing[0].sideId).toBe(match.winnerSideId);
-      }
-      expect(match.rounds.length).toBeLessThanOrEqual(
-        roundLimit(setup.contestants.length) + 1,
-      );
-      const alive = new Set(setup.contestants.map((c) => c.id));
-      match.rounds.forEach((round, index) => {
-        // The narrator's lines are not events: they act for nobody.
-        const told = round.events.filter((e) => !isAnnouncement(e));
-        const actors = told.flatMap((e) => e.actors);
-        // In the finale, a winner may fight several duels in a row.
-        const finale = told.every((e) => e.eventId.startsWith('event-finale'));
-        if (!finale) {
-          expect(new Set(actors).size, `round ${round.number}`).toBe(
-            actors.length,
-          );
+  // 1,000 matches in four parts, so that no single test runs too long on CI.
+  it.each([0, 250, 500, 750])(
+    'ends with exactly one side standing, within the round limit, in 1,000 matches (SC-003), from match %i',
+    (from) => {
+      for (let i = from; i < from + 250; i++) {
+        const n = 2 + (i % 47);
+        const setup = rosterOf(n, `m${i}`);
+        const match = simulate(setup);
+        const standing = Object.values(match.fighters).filter(
+          (f) => f.standing,
+        );
+        const sides = new Set(standing.map((f) => f.sideId));
+        // A decree (spec 013) may end the match with other sides still standing.
+        const decreed = match.rounds
+          .at(-1)!
+          .events.some((e) => e.eventId.startsWith('announce-decree-won'));
+        if (decreed) {
+          expect(sides).toContain(match.winnerSideId);
+          if (match.shared) expect(sides.size).toBeGreaterThan(1);
+        } else {
+          expect(sides.size).toBe(1);
+          expect(standing[0].sideId).toBe(match.winnerSideId);
         }
-        // 4 to 6 events per period (more in big arenas), fewer only when nobody is left to act
-        // (group events gather several contestants at once).
-        if (!finale) {
-          // Big arenas tell up to three more (spec 014 FR-007); guests
-          // are not counted in `alive`, hence the margin of two.
-          const extra = Math.min(
-            3,
-            Math.floor(Math.max(0, alive.size + 2 - 12) / 10),
+        expect(match.rounds.length).toBeLessThanOrEqual(
+          roundLimit(setup.contestants.length) + 1,
+        );
+        const alive = new Set(setup.contestants.map((c) => c.id));
+        match.rounds.forEach((round, index) => {
+          // The narrator's lines are not events: they act for nobody.
+          const told = round.events.filter((e) => !isAnnouncement(e));
+          const actors = told.flatMap((e) => e.actors);
+          // In the finale, a winner may fight several duels in a row.
+          const finale = told.every((e) =>
+            e.eventId.startsWith('event-finale'),
           );
-          expect(told.length).toBeLessThanOrEqual(6 + extra);
-          if (index < match.rounds.length - 1 && told.length < 4) {
-            for (const id of alive) expect(actors).toContain(id);
+          if (!finale) {
+            expect(new Set(actors).size, `round ${round.number}`).toBe(
+              actors.length,
+            );
           }
-        }
-        for (const e of round.events)
-          for (const id of e.defeated) alive.delete(id);
-      });
-    }
-  }, 60_000);
+          // 4 to 6 events per period (more in big arenas), fewer only when nobody is left to act
+          // (group events gather several contestants at once).
+          if (!finale) {
+            // Big arenas tell up to three more (spec 014 FR-007); guests
+            // are not counted in `alive`, hence the margin of two.
+            const extra = Math.min(
+              3,
+              Math.floor(Math.max(0, alive.size + 2 - 12) / 10),
+            );
+            expect(told.length).toBeLessThanOrEqual(6 + extra);
+            if (index < match.rounds.length - 1 && told.length < 4) {
+              for (const id of alive) expect(actors).toContain(id);
+            }
+          }
+          for (const e of round.events)
+            for (const id of e.defeated) alive.delete(id);
+        });
+      }
+    },
+  );
 
   it('tells the same match for the same seed, and another for another seed (SC-006)', () => {
     const setup = rosterOf(12, 'same');
@@ -317,31 +325,34 @@ describe('teams, alignment and ties (spec 012 US3)', () => {
     return { ...base, id: crypto.randomUUID(), members };
   };
 
-  it('never lets teammates defeat each other while the team holds, nor good allies betray (SC-003)', () => {
-    for (let i = 0; i < 1000; i++) {
-      let setup = emptySetup();
-      for (let t = 0; t < 2 + (i % 4); t++) {
-        setup = addParty(setup, generateParty({ size: 2 + (t % 4) }), 'en');
-      }
-      setup = { ...addRandom(setup, i % 5), seed: `team${i}` };
-      const match = simulate(setup);
-      const characters = new Map(
-        matchSetup(setup, match).contestants.map((c) => [c.id, c.character]),
-      );
-      for (const fighter of Object.values(match.fighters)) {
-        if (!fighter.defeatedBy) continue;
-        const killer = match.fighters[fighter.defeatedBy];
-        expect(killer.sideId, `seed ${setup.seed}`).not.toBe(fighter.sideId);
-      }
-      for (const event of match.rounds.flatMap((r) => r.events)) {
-        if (event.eventId.startsWith('event-betray')) {
-          expect(characters.get(event.actors[0])!.alignment).not.toMatch(
-            /Good$/,
-          );
+  it.each([0, 500])(
+    'never lets teammates defeat each other while the team holds, nor good allies betray (SC-003), from match %i',
+    (from) => {
+      for (let i = from; i < from + 500; i++) {
+        let setup = emptySetup();
+        for (let t = 0; t < 2 + (i % 4); t++) {
+          setup = addParty(setup, generateParty({ size: 2 + (t % 4) }), 'en');
+        }
+        setup = { ...addRandom(setup, i % 5), seed: `team${i}` };
+        const match = simulate(setup);
+        const characters = new Map(
+          matchSetup(setup, match).contestants.map((c) => [c.id, c.character]),
+        );
+        for (const fighter of Object.values(match.fighters)) {
+          if (!fighter.defeatedBy) continue;
+          const killer = match.fighters[fighter.defeatedBy];
+          expect(killer.sideId, `seed ${setup.seed}`).not.toBe(fighter.sideId);
+        }
+        for (const event of match.rounds.flatMap((r) => r.events)) {
+          if (event.eventId.startsWith('event-betray')) {
+            expect(characters.get(event.actors[0])!.alignment).not.toMatch(
+              /Good$/,
+            );
+          }
         }
       }
-    }
-  }, 60_000);
+    },
+  );
 
   it('makes balanced teams win more often than unbalanced teams of the same size (SC-005)', () => {
     const classes = Object.values(CharacterClasses);
@@ -762,5 +773,63 @@ describe('story depth (spec 014)', () => {
       if (Math.max(0, ...counts.values()) > 3) repeated++;
     }
     expect(repeated / matches.length).toBeLessThan(0.05);
+  });
+});
+
+describe('magic, ailments and companions (spec 015)', () => {
+  const typeOf = new Map(ARENA.events.map((e) => [e.id, e.type]));
+  const kindOf = new Map(ARENA.events.map((e) => [e.id, e]));
+  const matches = Array.from({ length: 300 }, (_, i) => {
+    const setup = randomLoadouts(
+      { ...fillRoster(emptySetup(), 12, 'mixed', 'en'), seed: `magic${i}` },
+      createRandom(`magic${i}`),
+    );
+    return { setup, match: simulate(setup) };
+  });
+
+  it('shows casters casting, gives ailments and cures them', () => {
+    let spells = 0;
+    let given = 0;
+    let cured = 0;
+    for (const { match } of matches) {
+      for (const e of match.rounds.flatMap((r) => r.events)) {
+        if (e.eventId.startsWith('event-spell-')) spells++;
+        for (const [id, after] of Object.entries(e.after ?? {})) {
+          const before = e.before?.[id]?.ailments ?? [];
+          const now = after.ailments ?? [];
+          given += now.filter((x) => !before.includes(x)).length;
+          cured += before.filter((x) => !now.includes(x)).length;
+        }
+        if (typeOf.get(e.eventId) === 'remedy' && e.outcome !== 'failure') {
+          const cures = kindOf.get(e.eventId)!.cures!;
+          expect(e.after?.[e.actors[0]]?.ailments ?? []).not.toContain(cures);
+        }
+      }
+    }
+    expect(spells / matches.length).toBeGreaterThan(1);
+    expect(given).toBeGreaterThan(300);
+    expect(cured).toBeGreaterThan(50);
+  });
+
+  it('lets companions die, be adopted, or avenge their master', () => {
+    const seen = new Set<string>();
+    for (const { match } of matches) {
+      for (const e of match.rounds.flatMap((r) => r.events)) {
+        const type = typeOf.get(e.eventId)!;
+        if (type === 'stray-adopt' || type === 'stray-revenge') {
+          // The master has fallen, and the one avenged on defeated them.
+          const master = match.fighters[e.actors[1]];
+          expect(master.standing).toBe(false);
+          if (type === 'stray-revenge')
+            expect(master.defeatedBy).toBe(e.actors[0]);
+          seen.add(`${type}.${e.outcome}`);
+        }
+        if (e.outcome === 'killed' || type === 'pet-sacrifice')
+          seen.add('died');
+      }
+    }
+    expect(seen).toContain('died');
+    expect([...seen].some((s) => s.startsWith('stray-adopt'))).toBe(true);
+    expect([...seen].some((s) => s.startsWith('stray-revenge'))).toBe(true);
   });
 });

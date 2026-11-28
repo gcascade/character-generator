@@ -17,6 +17,8 @@ export const useTypewriter = (
   length: number,
   active: boolean,
   onDone?: () => void,
+  /** Characters added per tick (the autoplay speed). */
+  step = TYPE_STEP,
 ) => {
   const [typing] = useState(() => active && !reducedMotion());
   const [shown, setShown] = useState(typing ? 0 : length);
@@ -35,11 +37,11 @@ export const useTypewriter = (
       return;
     }
     const timer = setTimeout(
-      () => setShown((n) => Math.min(length, n + TYPE_STEP)),
+      () => setShown((n) => Math.min(length, n + step)),
       TYPE_TICK_MS,
     );
     return () => clearTimeout(timer);
-  }, [typing, shown, length]);
+  }, [typing, shown, length, step]);
   return {
     shown: Math.min(shown, length),
     done: shown >= length,

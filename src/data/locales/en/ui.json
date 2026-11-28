@@ -382,5 +382,18 @@
   "arena.favourite": "Crowd favourite",
   "arena.booed": "Booed by the crowd",
   "arena.record": "Arena record",
-  "arena.recordLine": "Matches: {matches}, wins: {wins}, foes defeated: {defeats}"
+  "arena.recordLine": "Matches: {matches}, wins: {wins}, foes defeated: {defeats}",
+  "arena.autoStart": "Play by itself from the start",
+  "arena.speed": "Autoplay speed",
+  "arena.speed.slow": "Slow",
+  "arena.speed.normal": "Normal",
+  "arena.speed.fast": "Fast",
+  "arena.ailment.poisoned": "Poisoned",
+  "arena.ailment.sick": "Sick",
+  "arena.ailment.blinded": "Blinded",
+  "arena.ailment.silenced": "No magic",
+  "arena.ailment.frightened": "Frightened",
+  "arena.ailment.bleeding": "Bleeding",
+  "arena.ailment.exhausted": "Exhausted",
+  "arena.ailment.cursed": "Cursed"
 }

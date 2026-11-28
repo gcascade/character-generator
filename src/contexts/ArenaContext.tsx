@@ -21,6 +21,12 @@ import {
 import { newSeed } from '../content/random';
 import { ARENA_KEY, parseStoredArena, saveArena } from '../content/storedArena';
 import {
+  parseStoredPlayback,
+  type Playback,
+  PLAYBACK_KEY,
+  savePlayback,
+} from '../content/storedPlayback';
+import {
   addMatch,
   type ArenaRecord,
   parseStoredRecords,
@@ -53,6 +59,9 @@ export type ArenaContextType = {
   recordOf: (sourceId: string) => ArenaRecord | undefined;
   /** Counts a finished match for the saved characters in it, once. */
   recordMatch: (setup: ArenaSetup, match: Match) => void;
+  /** Autoplay choices, remembered in this browser. */
+  playback: Playback;
+  setPlayback: (playback: Playback) => void;
 };
 
 export const ArenaContext = createContext<ArenaContextType | undefined>(
@@ -71,6 +80,12 @@ export const ArenaProvider: FC<{ children: ReactNode }> = ({ children }) => {
   );
 
   useEffect(() => saveRecords(records), [records]);
+
+  const [playback, setPlayback] = useState(() =>
+    parseStoredPlayback(localStorage.getItem(PLAYBACK_KEY)),
+  );
+
+  useEffect(() => savePlayback(playback), [playback]);
 
   const value = useMemo<ArenaContextType>(
     () => ({
@@ -94,8 +109,10 @@ export const ArenaProvider: FC<{ children: ReactNode }> = ({ children }) => {
       recordOf: (sourceId) => records.records[sourceId],
       recordMatch: (played, match) =>
         setRecords((r) => addMatch(r, played, match)),
+      playback,
+      setPlayback,
     }),
-    [setup, records],
+    [setup, records, playback],
   );
 
   return (

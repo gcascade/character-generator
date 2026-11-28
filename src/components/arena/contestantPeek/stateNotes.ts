@@ -39,6 +39,7 @@ export const stateNotes = (
             : []),
         ...(state?.relic ? [t('arena.relic')] : []),
         ...(state?.wounds ?? []).map((w) => t(`arena.wound.${w}`)),
+        ...(state?.ailments ?? []).map((x) => t(`arena.ailment.${x}`)),
         ...((state?.fame ?? 0) >= FAVOURITE
           ? [t('arena.favourite')]
           : (state?.fame ?? 0) <= BOOED

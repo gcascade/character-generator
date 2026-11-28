@@ -21,6 +21,8 @@ import {
   CircularProgress,
   FormControlLabel,
   Switch,
+  ToggleButton,
+  ToggleButtonGroup,
   Typography,
   useMediaQuery,
   useTheme,
@@ -50,6 +52,7 @@ import useParty from '../../hooks/useParty';
 import useShare from '../../hooks/useShare';
 import { useLocale, useT } from '../../i18n';
 import type { ArenaSetup, Match, Round } from '../../types/arena';
+import { SPEED_STEPS, SPEEDS, type Speed } from '../../content/storedPlayback';
 
 const Roster: FC<{ setup: ArenaSetup }> = ({ setup }) => {
   const t = useT();
@@ -116,10 +119,6 @@ const Roster: FC<{ setup: ArenaSetup }> = ({ setup }) => {
   );
 };
 
-/** Time between two events while the match plays by itself. */
-/** Pause after each line has typed itself, during autoplay. */
-const AUTOPLAY_MS = 1000;
-
 /** Everyone's state before the first round (for the panel during autoplay). */
 const startState = (setup: ArenaSetup): Round['after'] =>
   Object.fromEntries(
@@ -171,9 +170,15 @@ const MatchView: FC<MatchViewProps> = ({
   const theme = useTheme();
   const wide = useMediaQuery(theme.breakpoints.up('md'));
   const [showRolls, setShowRolls] = useState(true);
+  const { playback, setPlayback } = useArena();
+  const speed = SPEED_STEPS[playback.speed];
+  // A match that just started plays by itself when asked to (maintainer feedback).
+  const autoStart = playback.autoStart && shownRounds === 1;
   // Autoplay (maintainer feedback): events appear one by one in the last round.
-  const [playing, setPlaying] = useState(false);
-  const [partial, setPartial] = useState<number>();
+  const [playing, setPlaying] = useState(autoStart);
+  const [partial, setPartial] = useState<number | undefined>(
+    autoStart ? 1 : undefined,
+  );
   // The line that has finished typing itself ("round:events").
   const [typed, setTyped] = useState<string>();
   const { share, fallbackUrl, closeFallback } = useShare();
@@ -218,7 +223,7 @@ const MatchView: FC<MatchViewProps> = ({
         setPartial(undefined);
         setPlaying(false);
       }
-    }, AUTOPLAY_MS);
+    }, speed.pauseMs);
     return () => clearTimeout(timer);
   }, [
     playing,
@@ -230,6 +235,7 @@ const MatchView: FC<MatchViewProps> = ({
     onShow,
     typed,
     typingKey,
+    speed,
   ]);
 
   useEffect(() => {
@@ -283,6 +289,36 @@ const MatchView: FC<MatchViewProps> = ({
         }
         label={t('arena.showRolls')}
       />
+      <Box
+        sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'center' }}
+      >
+        <FormControlLabel
+          control={
+            <Switch
+              checked={playback.autoStart}
+              onChange={(_, autoStart) =>
+                setPlayback({ ...playback, autoStart })
+              }
+            />
+          }
+          label={t('arena.autoStart')}
+        />
+        <ToggleButtonGroup
+          size="small"
+          exclusive
+          value={playback.speed}
+          aria-label={t('arena.speed')}
+          onChange={(_, value: Speed | null) =>
+            value && setPlayback({ ...playback, speed: value })
+          }
+        >
+          {SPEEDS.map((value) => (
+            <ToggleButton key={value} value={value}>
+              {t(`arena.speed.${value}`)}
+            </ToggleButton>
+          ))}
+        </ToggleButtonGroup>
+      </Box>
       {match.rounds.slice(0, shown).map((round, index) => (
         <RoundView
           key={round.number}
@@ -294,6 +330,7 @@ const MatchView: FC<MatchViewProps> = ({
           visible={index === shown - 1 ? partial : undefined}
           typing={playing && index === shown - 1 && partial !== undefined}
           onTyped={() => setTyped(typingKey)}
+          typeStep={speed.chars}
         />
       ))}
       {finished && (
