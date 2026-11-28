@@ -1691,6 +1691,121 @@
       "success": "{npc} the {npcRole} throws a rotten cabbage at {a}, who dodges it.",
       "failure": "{npc} the {npcRole} throws a rotten cabbage at {a}, and hits.",
       "defeated": "{npc} the {npcRole} leads a hail of stones against {a}; the arena wardens carry {a} away."
+    },
+    "event-frozen-blizzard": {
+      "safe": "A blizzard falls on {all}, who huddle together and wait it out.",
+      "hurt": "A blizzard falls on {all}; frozen fingers and toes for {hurt}.",
+      "defeat": "A blizzard falls on {all}, and the arena wardens carry {fallen} out of the arena, frozen stiff."
+    },
+    "event-frozen-ice": {
+      "success": "The ice cracks under {a}, who throws {{a:himself|herself|themself}} flat and crawls to safety.",
+      "failure": "The ice breaks under {a}; a bath in freezing water, and a long time to warm up.",
+      "defeated": "The ice breaks under {a}, who does not come back up; the arena wardens carry {a} away, blue with cold.",
+      "lost": "The ice breaks under {a}, who gets out, but {theItem} sinks to the bottom of the lake."
+    },
+    "event-frozen-frostbite": {
+      "success": "{a} spends the night walking in circles to keep warm, and greets the dawn in one piece.",
+      "failure": "{a} wakes up with frost on the eyelashes, drained by the cold.",
+      "defeated": "{a} falls asleep in the snow and does not wake up; the arena wardens carry {a} away."
+    },
+    "event-frozen-igloo": {
+      "only": "{a} digs a snow shelter, and sleeps there warmer than anyone in the arena."
+    },
+    "event-frozen-fishing": {
+      "success": "{a} breaks a hole in the frozen lake and pulls out a fat fish.",
+      "failure": "{a} waits by a hole in the ice all day, and catches only a cold.",
+      "tool": "{a} cuts a hole in the ice with {theItem} and fishes until the bag is full."
+    },
+    "event-frozen-avalanche": {
+      "safe": "The mountain rumbles above {all}; everyone runs before the avalanche.",
+      "hurt": "An avalanche sweeps down on {all}; {hurt} dig themselves out, bruised.",
+      "defeat": "An avalanche sweeps down on {all}, and the arena wardens carry {fallen} out of the arena, dug out too late."
+    },
+    "event-jungle-frog": {
+      "success": "{a} nearly touches a bright little frog, then remembers: the brighter, the deadlier.",
+      "failure": "{a} picks up a bright little frog; the skin burns, and the poison spreads.",
+      "defeated": "{a} touches a bright little frog, and the poison is fast; the arena wardens carry {a} away."
+    },
+    "event-jungle-monsoon": {
+      "safe": "The monsoon turns the river into a torrent around {all}; everyone climbs to safety.",
+      "hurt": "The monsoon turns the river into a torrent; the current carries {hurt} a long way.",
+      "defeat": "The monsoon turns the river into a torrent around {all}, and the arena wardens carry {fallen} out of the arena."
+    },
+    "event-jungle-fruit": {
+      "only": "{a} finds a tree heavy with ripe fruit, and eats until the juice runs down to the elbows."
+    },
+    "event-jungle-leeches": {
+      "success": "{a} checks both legs after crossing a pond: not a single leech.",
+      "failure": "{a} crosses a pond and comes out with leeches everywhere; the bites keep bleeding.",
+      "defeated": "{a} crosses a pond full of giant leeches; the arena wardens carry {a} away, pale and drained."
+    },
+    "event-jungle-canopy": {
+      "success": "{a} takes the high road, from branch to branch, and crosses the jungle without touching the ground.",
+      "failure": "{a} takes the high road, misses a branch, and lands in a thorn bush.",
+      "defeated": "{a} falls from the top of the canopy; the arena wardens carry {a} away.",
+      "tool": "{a} swings from tree to tree on {theItem}, like a story hero.",
+      "knack": "{a} climbs into the canopy like a squirrel and crosses the jungle without a second thought."
+    },
+    "event-jungle-temple": {
+      "success": "{a} finds a temple swallowed by the jungle and reads the right glyph: a hidden door opens on {item}.",
+      "failure": "{a} finds a temple swallowed by the jungle, and wakes up a colony of bats."
+    },
+    "event-ruins-floor": {
+      "success": "{a} hears the old floor creak and steps back just before it falls into the cellar.",
+      "failure": "The old floor gives way under {a}, who lands in the cellar among the rats.",
+      "defeated": "The old floor gives way under {a}, and the cellar is deep; the arena wardens carry {a} away."
+    },
+    "event-ruins-ghost": {
+      "success": "A pale shape glides through the ruins towards {a}, who stares back until it fades.",
+      "failure": "A pale shape glides through the ruins and whispers a name: {a} runs and hides until dawn.",
+      "defeated": "A pale shape glides through the ruins; {a} flees blindly, straight off a wall, and the arena wardens carry {a} away."
+    },
+    "event-ruins-crypt": {
+      "success": "{a} slips into a sealed crypt without waking anything, and comes back with {item}.",
+      "failure": "{a} slips into a sealed crypt; something inside sighs. {a} leaves at once, empty-handed."
+    },
+    "event-ruins-runes": {
+      "success": "{a} reads the runes on an archway, and goes around it.",
+      "failure": "{a} walks under an archway covered in runes, and feels the luck slip away.",
+      "defeated": "{a} walks under an archway covered in runes, which falls; the arena wardens carry {a} away."
+    },
+    "event-ruins-shelter": {
+      "only": "{a} sleeps in an old chapel whose roof still holds, under faded frescoes."
+    },
+    "event-ruins-colossus": {
+      "safe": "The great statue of the square leans, then falls; {all} scatter in time.",
+      "hurt": "The great statue of the square falls; debris everywhere, and bruises for {hurt}.",
+      "defeat": "The great statue of the square falls on {all}, and the arena wardens carry {fallen} out of the arena."
+    },
+    "event-desert-mirage": {
+      "success": "{a} sees a shimmering lake on the horizon, and knows better than to walk towards it.",
+      "failure": "{a} walks towards a shimmering lake for hours; there is only sand.",
+      "defeated": "{a} chases a mirage until falling in the sand; the arena wardens carry {a} away."
+    },
+    "event-desert-scorpion": {
+      "success": "{a} shakes out a boot before putting it on: a scorpion falls out.",
+      "failure": "{a} puts on a boot without shaking it out; the scorpion inside stings.",
+      "defeated": "A scorpion stings {a}, and the venom is strong; the arena wardens carry {a} away."
+    },
+    "event-desert-oasis": {
+      "only": "{a} finds an oasis: palm trees, dates, and cool water. For an hour, the arena is forgotten."
+    },
+    "event-desert-dune": {
+      "success": "A dune slides under {a}, who rides it down standing up.",
+      "failure": "A dune slides under {a}, who rolls all the way down with a mouthful of sand.",
+      "defeated": "A dune buries {a}; the arena wardens carry {a} away, dug out by the guards.",
+      "lost": "A dune slides under {a}, and swallows {theItem} for good."
+    },
+    "event-desert-night": {
+      "success": "The desert night is freezing; {a} buries {{a:himself|herself|themself}} in warm sand and sleeps.",
+      "failure": "The desert night is freezing; {a} shivers until dawn.",
+      "defeated": "The desert night is freezing, and {a} does not see the dawn; the arena wardens carry {a} away.",
+      "tool": "The desert night is freezing, but {a} sleeps soundly, wrapped in {theItem}."
+    },
+    "event-desert-sandworm": {
+      "safe": "The sand trembles under {all}: a giant worm surfaces, and everyone runs for the rocks.",
+      "hurt": "A giant worm surfaces under {all}; {hurt} barely escape its jaws.",
+      "defeat": "A giant worm surfaces under {all}, and the arena wardens carry {fallen} out of the arena, from what is left."
     }
   },
   "rounds": {
@@ -1714,7 +1829,11 @@
     "announce-decree-won-relic": "The gates open before the relic: the games are over, and the victory goes to {all}.",
     "announce-decree-won-champion": "The crowd roars for its champion: the games are over, and the victory goes to {all}.",
     "announce-restless": "Three periods without a single loss: the crowd stamps its feet and whistles. It wants blood, and the arena masters hear it.",
-    "announce-oath": "Over the fallen, {a} swears it out loud: {b} will pay for this."
+    "announce-oath": "Over the fallen, {a} swears it out loud: {b} will pay for this.",
+    "announce-theme-frozen": "The gates open on a field of snow and ice. Breath turns to frost: in this arena, the cold is the first enemy.",
+    "announce-theme-jungle": "The gates open on a wall of green. It is hot, it is wet, and everything that moves here bites.",
+    "announce-theme-ruins": "The gates open on the ruins of a forgotten city. Every stone hides a trap, and some of them a curse.",
+    "announce-theme-desert": "The gates open on an ocean of dunes under a white sun. Water will be worth more than gold."
   },
   "animals": {
     "animal-wolf": {
@@ -1756,6 +1875,24 @@
     "animal-panther": {
       "a": "a panther",
       "the": "the panther"
+    }
+  },
+  "themes": {
+    "frozen": {
+      "name": "Frozen arena",
+      "description": "Snow, ice and long nights: the cold is the first enemy."
+    },
+    "jungle": {
+      "name": "Jungle arena",
+      "description": "Vines, venom and endless rain under the trees."
+    },
+    "ruins": {
+      "name": "Ruined arena",
+      "description": "Old stones, traps and curses: the past bites back."
+    },
+    "desert": {
+      "name": "Desert arena",
+      "description": "Sun, sand and thirst, and nights colder than ice."
     }
   }
 }

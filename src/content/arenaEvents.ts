@@ -341,12 +341,19 @@ const canShoot = (state: MatchState, f: Fighter) =>
 // --- Conditions -------------------------------------------------------------
 
 /** Whether an event kind fits actor a (the partners are checked separately). */
-/** Conditions that never change during a match: alignment, perk, class, role. */
+export const themeOf = (state: MatchState) =>
+  state.setup.theme
+    ? ARENA.themes.find((t) => t.id === state.setup.theme)
+    : undefined;
+
+/** Conditions that never change during a match: arena, alignment, perk, class, role. */
 export const fitsForever = (
   state: MatchState,
   kind: ArenaEventKind,
   a: Fighter,
 ) => {
+  if (kind.themes && !kind.themes.includes(state.setup.theme ?? ''))
+    return false;
   const when = kind.when;
   if (!when) return true;
   if (when.alignment === 'good' && !isGood(state, a)) return false;
@@ -493,7 +500,10 @@ const animalFor = (state: MatchState, kind: ArenaEventKind) => {
   const pool = wanted
     ? ARENA.animals.filter((x) => x.tags?.includes(wanted))
     : ARENA.animals;
-  return state.random.pick(pool);
+  // A themed arena has its own animals (spec 016).
+  const local = themeOf(state)?.animals;
+  const here = local ? pool.filter((x) => local.includes(x.id)) : [];
+  return state.random.pick(here.length ? here : pool);
 };
 
 /** Minor harm (hunger, a slap): never enough to leave the arena. */

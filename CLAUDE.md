@@ -169,6 +169,9 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   saved NPCs or at random (`FigurePicker`, `figureOf`); kinds with `figure` (occupations or `'any'`) need a match and
   write `{npc}` / `{npcRole}` (occupation label); `EventResult.figure` is the index. Links carry them as a 4th, optional
   payload element (indexes of `Genders` / `Occupations`), so links without figures are unchanged.
+- Themed arenas (spec 016, `specs/016-arena-themes/`): `setup.theme` (frozen, jungle, ruins, desert; none = classic),
+  `ARENA.themes` (weight `boost` by event id, `animals`), kinds with `themes` only in those arenas (filtered in
+  `fitsForever`), `announce-theme-<id>` opens round 1; `ThemePicker`; links carry it as a 5th optional element.
 - Invariants tested over 1,000 matches: one winning side within the round limit, teammates never defeat each other,
   good characters never betray; balanced teams beat single-class teams (coverage bonus, `BALANCE_BONUS`).
 
