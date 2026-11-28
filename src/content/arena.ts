@@ -36,13 +36,14 @@ import {
   type MatchState,
   resolveEvent,
   sameSide,
+  skillValue,
 } from './arenaEvents';
 import { ARENA, NAMES, type ArenaEventKind } from './data';
 import { balanceOf } from './partyDepth';
 import { generateRandomCharacter } from './generate';
 import { generateParty, renderParty } from './party';
 import { createRandom, newSeed, type Random } from './random';
-import { rollSkills } from './skills';
+import { check, rollSkills } from './skills';
 import { compatibleRaceGenders, firstNamesFor } from './template';
 
 export const MAX_CONTESTANTS = 48;
@@ -752,6 +753,10 @@ export const simulate = (setup: ArenaSetup): Match => {
     return guest;
   };
   const plan = planDecree(setup, state.limit);
+  // Meals found off-screen, on their own stream so they never change the story's dice.
+  const meals = createRandom(`${setup.seed}:meals`);
+  // When each contestant was last in the story: the least seen act first.
+  const lastSeen = new Map<string, number>();
   // Teams whose last member has just fallen get a line of their own.
   const gone = new Set<string>();
   const teamsOut = (result: EventResult) =>
@@ -796,7 +801,9 @@ export const simulate = (setup: ArenaSetup): Match => {
         });
       }
     }
-    const free = state.random.shuffle(all.filter((f) => f.standing));
+    const free = state.random
+      .shuffle(all.filter((f) => f.standing))
+      .sort((x, y) => (lastSeen.get(x.id) ?? 0) - (lastSeen.get(y.id) ?? 0));
     const count = MIN_EVENTS + state.random.int(MAX_EVENTS - MIN_EVENTS + 1);
     const told = () => events.filter((e) => !isAnnouncement(e)).length;
     while (free.length && told() < count) {
@@ -812,6 +819,7 @@ export const simulate = (setup: ArenaSetup): Match => {
       if (state.rolls.length) result.rolls = state.rolls;
       events.push(result);
       events.push(...teamsOut(result));
+      for (const id of result.actors) lastSeen.set(id, state.round);
       for (const f of chosen.actors) {
         const index = free.indexOf(f);
         if (index >= 0) free.splice(index, 1);
@@ -829,6 +837,11 @@ export const simulate = (setup: ArenaSetup): Match => {
     for (const f of all) {
       // An iron stomach only gets hungry every other period.
       if (!f.standing) continue;
+      // Off-screen, everyone looks for food: a survival check (maintainer feedback).
+      if (check(skillValue(state, f, 'survival'), 0, meals).success) {
+        f.hunger = 0;
+        continue;
+      }
       if (hasPerkTag(f, 'iron-stomach') && state.round % 2) continue;
       f.hunger++;
       // A glutton gets hungry faster.
