@@ -43,6 +43,7 @@ import {
   contestantOf,
   hasAilment,
   inflict,
+  themeOf,
   isCaster,
   type MatchState,
   resolveEvent,
@@ -537,6 +538,7 @@ const candidatesFor = (
   const greedy = hasPerkTag(a, 'greedy');
   const { characterClass, race } = state.characters[a.id];
   const figures = state.setup.figures ?? [];
+  const boost = themeOf(state)?.boost;
   for (const kind of kindsFor(state, a, phase)) {
     if (!fitsNow(state, kind, a)) continue;
     // Events with a side character need one of the right occupation (spec 015).
@@ -555,7 +557,7 @@ const candidatesFor = (
       list.push(figure === undefined ? candidate : { ...candidate, figure });
     const when = kind.when ?? NO_WHEN;
     const fighting = FIGHTING.has(kind.type);
-    let weight = kind.weight;
+    let weight = kind.weight * (boost?.[kind.id] ?? 1);
     if (fighting) weight *= 1.5 + state.round * 0.5;
     if (MEALS.includes(kind.type) || kind.effect === 'feed')
       weight *= 1 + Math.max(0, a.hunger - 2) / 2;
@@ -982,6 +984,9 @@ export const simulate = (setup: ArenaSetup): Match => {
     state.round++;
     const phase = phaseOf(state.round);
     const events: EventResult[] = [];
+    // The narrator introduces a themed arena (spec 016).
+    if (state.round === 1 && setup.theme && themeOf(state))
+      events.push(announce(`theme-${setup.theme}`, []));
     if (plan?.round === state.round && standingSides(all).size > 2) {
       // The arena masters change the rules (spec 013 FR-005).
       const maxDefeats = Math.max(...all.map((f) => f.defeats));

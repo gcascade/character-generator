@@ -399,5 +399,8 @@
   "arena.figures": "Figures de l'arène",
   "arena.figuresHint": "Des personnages secondaires autour de l'arène (jusqu'à {max}) : ils vendent, soignent, prient, encouragent ou huent, mais ne se battent jamais.",
   "arena.addFigure": "Ajouter un personnage secondaire",
-  "arena.randomFigure": "Un personnage secondaire au hasard"
+  "arena.randomFigure": "Un personnage secondaire au hasard",
+  "arena.theme": "Arène",
+  "arena.themeClassic": "Arène classique",
+  "arena.themeClassicHint": "Un peu de tout : forêts, rivières, ruines et plaines."
 }

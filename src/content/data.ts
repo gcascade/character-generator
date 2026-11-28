@@ -211,6 +211,8 @@ export type ArenaEventKind = {
   inflict?: AilmentId;
   /** Remedies: the ailment they cure. */
   cures?: AilmentId;
+  /** Only in these themed arenas (spec 016). */
+  themes?: string[];
   /** Needs a figure of the arena with one of these occupations, or any (spec 015). */
   figure?: string[] | 'any';
   /** Team events: how much the team's cohesion changes (spec 014). */
@@ -277,6 +279,16 @@ export const ARENA = arena as unknown as {
   items: ItemDefinition[];
   animals: AnimalDefinition[];
   events: ArenaEventKind[];
+  themes: ArenaTheme[];
+};
+
+/** A themed arena (spec 016): its events are likelier, its animals roam it. */
+export type ArenaTheme = {
+  id: string;
+  /** Weight multipliers by event id. */
+  boost: Record<string, number>;
+  /** Animals found in this arena (the others stay away). */
+  animals: string[];
 };
 
 type GenderedOutcomes = Record<string, string>;
@@ -287,6 +299,8 @@ export type ArenaTexts = {
   perks: Record<string, { name: string; description: string }>;
   items: Record<string, { a: string; the: string; description: string }>;
   animals: Record<string, { a: string; the: string }>;
+  /** Themed arenas: name and a line for the roster. */
+  themes: Record<string, { name: string; description: string }>;
   events: Record<string, GenderedOutcomes>;
   /** The narrator's lines between events, by announcement id. */
   announcements: Record<string, string>;

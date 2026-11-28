@@ -882,3 +882,54 @@ describe('figures of the arena (spec 015)', () => {
     expect(named).toBeGreaterThan(50);
   });
 });
+
+describe('themed arenas (spec 016)', () => {
+  it('introduces the arena, tells its own events and keeps its animals', () => {
+    for (const theme of ARENA.themes) {
+      let own = 0;
+      for (let i = 0; i < 40; i++) {
+        const setup = {
+          ...fillRoster(emptySetup(), 12, 'mixed', 'en'),
+          seed: `${theme.id}${i}`,
+          theme: theme.id,
+        };
+        const match = simulate(setup);
+        expect(match.rounds[0].events[0].eventId).toBe(
+          `announce-theme-${theme.id}`,
+        );
+        for (const e of match.rounds.flatMap((r) => r.events)) {
+          const kind = ARENA.events.find((k) => k.id === e.eventId);
+          if (kind?.themes) {
+            expect(kind.themes).toContain(theme.id);
+            own++;
+          }
+          // Animals met in this arena (owned companions may come from elsewhere).
+          if (
+            e.animalId &&
+            (kind?.type === 'tame' || kind?.type === 'beast') &&
+            !kind.animal?.startsWith('animal-')
+          )
+            expect(theme.animals).toContain(e.animalId);
+          expect(renderEvent(e, matchSetup(setup, match), 'fr')).not.toMatch(
+            /[{}]/,
+          );
+        }
+      }
+      expect(own, theme.id).toBeGreaterThan(20);
+    }
+  });
+
+  it('never tells themed events in the classic arena', () => {
+    for (let i = 0; i < 100; i++) {
+      const match = simulate({
+        ...fillRoster(emptySetup(), 12, 'mixed', 'en'),
+        seed: `classic${i}`,
+      });
+      for (const e of match.rounds.flatMap((r) => r.events)) {
+        expect(
+          ARENA.events.find((k) => k.id === e.eventId)?.themes,
+        ).toBeUndefined();
+      }
+    }
+  });
+});

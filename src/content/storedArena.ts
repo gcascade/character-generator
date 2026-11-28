@@ -55,6 +55,10 @@ export const arenaSetupSchema = z
   .object({
     contestants: z.array(contestantSchema).max(MAX_CONTESTANTS),
     figures: z.array(figureSchema).max(MAX_FIGURES).optional().catch(undefined),
+    theme: z
+      .enum(ARENA.themes.map((t) => t.id) as [string, ...string[]])
+      .optional()
+      .catch(undefined),
     sides: z.array(sideSchema).max(MAX_CONTESTANTS),
     seed: z.string().min(1).max(40),
     shownRounds: z.number().int().min(0).max(100).catch(0),

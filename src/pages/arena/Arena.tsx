@@ -34,6 +34,7 @@ import ContestantCard from '../../components/arena/contestantCard/ContestantCard
 import LoadoutPicker from '../../components/arena/loadoutPicker/LoadoutPicker';
 import RosterBuilder from '../../components/arena/rosterBuilder/RosterBuilder';
 import FigurePicker from '../../components/arena/figurePicker/FigurePicker';
+import ThemePicker from '../../components/arena/themePicker/ThemePicker';
 import { NpcContext } from '../../contexts/NpcContext';
 import { generateNpc } from '../../content/npc';
 import ContestantStatus from '../../components/arena/contestantStatus/ContestantStatus';
@@ -575,6 +576,7 @@ const Arena: FC = () => {
         onRandomLoadouts={arena.randomLoadouts}
         onClear={arena.clear}
       />
+      <ThemePicker theme={setup.theme} onChange={arena.setTheme} />
       <FigurePicker
         figures={setup.figures ?? []}
         saved={npcs?.savedNpcs ?? []}

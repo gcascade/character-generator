@@ -79,4 +79,24 @@ describe('arena share links (spec 012 US5)', () => {
     const plain = await decodeArena(await encodeArena(bigSetup()));
     expect(plain!.figures).toBeUndefined();
   });
+
+  it('keeps the themed arena, with or without figures (spec 016)', async () => {
+    const themed = { ...bigSetup(), theme: 'desert' };
+    expect((await decodeArena(await encodeArena(themed)))!.theme).toBe(
+      'desert',
+    );
+    const both = {
+      ...themed,
+      figures: [
+        {
+          firstName: 'Mara',
+          gender: 'Female' as const,
+          occupation: 'Innkeeper' as const,
+        },
+      ],
+    };
+    const shared = await decodeArena(await encodeArena(both));
+    expect(shared!.theme).toBe('desert');
+    expect(shared!.figures).toHaveLength(1);
+  });
 });

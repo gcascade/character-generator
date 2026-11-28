@@ -3844,6 +3844,242 @@
       "when": {
         "fame": "booed"
       }
+    },
+    {
+      "id": "event-frozen-blizzard",
+      "type": "group-hazard",
+      "actors": "group",
+      "skill": "endurance",
+      "damage": 5,
+      "weight": 3,
+      "themes": ["frozen"]
+    },
+    {
+      "id": "event-frozen-ice",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "athletics",
+      "damage": 6,
+      "weight": 3,
+      "loseItem": true,
+      "themes": ["frozen"]
+    },
+    {
+      "id": "event-frozen-frostbite",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "endurance",
+      "damage": 3,
+      "inflict": "exhausted",
+      "weight": 3,
+      "phase": "night",
+      "themes": ["frozen"]
+    },
+    {
+      "id": "event-frozen-igloo",
+      "type": "rest",
+      "actors": 1,
+      "damage": 6,
+      "weight": 2,
+      "phase": "night",
+      "themes": ["frozen"]
+    },
+    {
+      "id": "event-frozen-fishing",
+      "type": "forage",
+      "actors": 1,
+      "skill": "survival",
+      "weight": 2,
+      "tool": "blade",
+      "themes": ["frozen"]
+    },
+    {
+      "id": "event-frozen-avalanche",
+      "type": "group-hazard",
+      "actors": "group",
+      "skill": "perception",
+      "damage": 7,
+      "weight": 2,
+      "themes": ["frozen"],
+      "when": {
+        "minRound": 3
+      }
+    },
+    {
+      "id": "event-jungle-frog",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "perception",
+      "damage": 3,
+      "inflict": "poisoned",
+      "weight": 3,
+      "themes": ["jungle"]
+    },
+    {
+      "id": "event-jungle-monsoon",
+      "type": "group-hazard",
+      "actors": "group",
+      "skill": "athletics",
+      "damage": 5,
+      "weight": 3,
+      "themes": ["jungle"]
+    },
+    {
+      "id": "event-jungle-fruit",
+      "type": "feed",
+      "actors": 1,
+      "damage": 4,
+      "weight": 3,
+      "themes": ["jungle"]
+    },
+    {
+      "id": "event-jungle-leeches",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "perception",
+      "damage": 2,
+      "inflict": "bleeding",
+      "weight": 3,
+      "themes": ["jungle"]
+    },
+    {
+      "id": "event-jungle-canopy",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "athletics",
+      "damage": 6,
+      "weight": 2,
+      "tool": "climb",
+      "themes": ["jungle"]
+    },
+    {
+      "id": "event-jungle-temple",
+      "type": "find",
+      "actors": 1,
+      "skill": "lore",
+      "weight": 2,
+      "themes": ["jungle"]
+    },
+    {
+      "id": "event-ruins-floor",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "perception",
+      "damage": 6,
+      "weight": 3,
+      "themes": ["ruins"]
+    },
+    {
+      "id": "event-ruins-ghost",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "endurance",
+      "damage": 2,
+      "inflict": "frightened",
+      "weight": 3,
+      "phase": "night",
+      "themes": ["ruins"]
+    },
+    {
+      "id": "event-ruins-crypt",
+      "type": "find",
+      "actors": 1,
+      "skill": "stealth",
+      "weight": 3,
+      "themes": ["ruins"]
+    },
+    {
+      "id": "event-ruins-runes",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "lore",
+      "damage": 2,
+      "inflict": "cursed",
+      "weight": 3,
+      "themes": ["ruins"]
+    },
+    {
+      "id": "event-ruins-shelter",
+      "type": "rest",
+      "actors": 1,
+      "damage": 5,
+      "weight": 2,
+      "phase": "night",
+      "themes": ["ruins"]
+    },
+    {
+      "id": "event-ruins-colossus",
+      "type": "group-hazard",
+      "actors": "group",
+      "skill": "athletics",
+      "damage": 7,
+      "weight": 2,
+      "themes": ["ruins"],
+      "when": {
+        "minRound": 3
+      }
+    },
+    {
+      "id": "event-desert-mirage",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "survival",
+      "damage": 3,
+      "inflict": "exhausted",
+      "weight": 3,
+      "phase": "day",
+      "themes": ["desert"]
+    },
+    {
+      "id": "event-desert-scorpion",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "perception",
+      "damage": 3,
+      "inflict": "poisoned",
+      "weight": 3,
+      "themes": ["desert"]
+    },
+    {
+      "id": "event-desert-oasis",
+      "type": "feed",
+      "actors": 1,
+      "damage": 6,
+      "weight": 3,
+      "themes": ["desert"]
+    },
+    {
+      "id": "event-desert-dune",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "athletics",
+      "damage": 4,
+      "weight": 2,
+      "loseItem": true,
+      "themes": ["desert"]
+    },
+    {
+      "id": "event-desert-night",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "endurance",
+      "damage": 4,
+      "weight": 3,
+      "phase": "night",
+      "tool": "warm",
+      "themes": ["desert"]
+    },
+    {
+      "id": "event-desert-sandworm",
+      "type": "group-hazard",
+      "actors": "group",
+      "skill": "athletics",
+      "damage": 8,
+      "weight": 2,
+      "themes": ["desert"],
+      "when": {
+        "minRound": 3
+      }
     }
   ],
   "animals": [
@@ -3944,6 +4180,68 @@
         "melee": 5
       },
       "tags": ["predator", "hunter"]
+    }
+  ],
+  "themes": [
+    {
+      "id": "frozen",
+      "boost": {
+        "event-tool-cold": 4,
+        "event-beast-wolves": 3,
+        "event-tame-wolf": 3,
+        "event-beast-bear": 2,
+        "event-tool-fire-night": 3,
+        "event-tame-goat": 2
+      },
+      "animals": [
+        "animal-wolf",
+        "animal-bear",
+        "animal-goat",
+        "animal-raven",
+        "animal-hound"
+      ]
+    },
+    {
+      "id": "jungle",
+      "boost": {
+        "event-beast-snake": 3,
+        "event-tame-panther": 3,
+        "event-tool-vines": 4,
+        "event-hazard-swamp": 3,
+        "event-tame-hawk": 2,
+        "event-forage-honey": 2
+      },
+      "animals": [
+        "animal-panther",
+        "animal-snake",
+        "animal-hawk",
+        "animal-lynx",
+        "animal-boar"
+      ]
+    },
+    {
+      "id": "ruins",
+      "boost": {
+        "event-hazard-idol": 4,
+        "event-tool-cage": 2,
+        "event-tool-trap-chest": 3,
+        "event-find-statue": 3,
+        "event-hazard-pit": 3,
+        "event-tool-cave": 2,
+        "event-hazard-dart": 3
+      },
+      "animals": ["animal-raven", "animal-snake", "animal-hound", "animal-lynx"]
+    },
+    {
+      "id": "desert",
+      "boost": {
+        "event-tool-heat": 4,
+        "event-hazard-sandstorm": 4,
+        "event-hazard-march": 3,
+        "event-tool-maze": 2,
+        "event-beast-snake": 2
+      },
+      "animals": ["animal-snake", "animal-hawk", "animal-goat", "animal-lynx"]
     }
   ]
 }

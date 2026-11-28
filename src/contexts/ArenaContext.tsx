@@ -67,6 +67,8 @@ export type ArenaContextType = {
   /** Side characters around the arena (spec 015). */
   addFigure: (figure: Figure) => void;
   removeFigure: (index: number) => void;
+  /** The themed arena, or none for the classic one (spec 016). */
+  setTheme: (theme?: string) => void;
   /** Autoplay choices, remembered in this browser. */
   playback: Playback;
   setPlayback: (playback: Playback) => void;
@@ -129,6 +131,13 @@ export const ArenaProvider: FC<{ children: ReactNode }> = ({ children }) => {
           )
             return s;
           return { ...s, figures: [...figures, figure], shownRounds: 0 };
+        }),
+      setTheme: (theme) =>
+        setSetup((s) => {
+          const next = { ...s, shownRounds: 0 };
+          if (theme) next.theme = theme;
+          else delete next.theme;
+          return next;
         }),
       removeFigure: (index) =>
         setSetup((s) => ({

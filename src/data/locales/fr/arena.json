@@ -1691,6 +1691,121 @@
       "success": "{npc}, {npcRole}, lance un chou pourri sur {a}, qui l'esquive.",
       "failure": "{npc}, {npcRole}, lance un chou pourri sur {a}, et fait mouche.",
       "defeated": "{npc}, {npcRole}, mène une grêle de pierres contre {a} ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-frozen-blizzard": {
+      "safe": "Un blizzard s'abat sur {all}, qui se serrent les uns contre les autres en attendant qu'il passe.",
+      "hurt": "Un blizzard s'abat sur {all} ; doigts et orteils gelés pour {hurt}.",
+      "defeat": "Un blizzard s'abat sur {all}, et les gardiens emportent {fallen} hors de l'arène."
+    },
+    "event-frozen-ice": {
+      "success": "La glace craque sous {a}, qui se jette à plat ventre et rampe jusqu'à la rive.",
+      "failure": "La glace cède sous {a} ; un bain d'eau glacée, et un long moment pour se réchauffer.",
+      "defeated": "La glace cède sous {a}, qui ne remonte pas ; les gardiens de l'arène emportent {a} hors de l'arène.",
+      "lost": "La glace cède sous {a}, qui s'en sort, mais {theItem} coule au fond du lac."
+    },
+    "event-frozen-frostbite": {
+      "success": "{a} passe la nuit à tourner en rond pour ne pas geler, et salue l'aube en un seul morceau.",
+      "failure": "{a} se réveille le givre aux cils, sans plus aucune force.",
+      "defeated": "{a} s'endort dans la neige et ne se réveille pas ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-frozen-igloo": {
+      "only": "{a} creuse un abri dans la neige, et y dort plus au chaud que quiconque dans l'arène."
+    },
+    "event-frozen-fishing": {
+      "success": "{a} perce un trou dans le lac gelé et en sort un gros poisson.",
+      "failure": "{a} attend toute la journée près d'un trou dans la glace, et n'attrape qu'un rhume.",
+      "tool": "{a} taille un trou dans la glace avec {theItem} et pêche jusqu'à remplir sa besace."
+    },
+    "event-frozen-avalanche": {
+      "safe": "La montagne gronde ; {all} prennent la fuite avant l'avalanche.",
+      "hurt": "Une avalanche dévale sur {all} ; il faut ensuite dégager {hurt} de la neige.",
+      "defeat": "Une avalanche dévale sur {all}, et les gardiens emportent {fallen} hors de l'arène, trop tard."
+    },
+    "event-jungle-frog": {
+      "success": "{a} manque de toucher une petite grenouille aux couleurs vives, puis se souvient : plus c'est vif, plus c'est mortel.",
+      "failure": "{a} ramasse une petite grenouille aux couleurs vives ; la peau brûle, et le poison se répand.",
+      "defeated": "{a} touche une petite grenouille aux couleurs vives, et le poison agit vite ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-jungle-monsoon": {
+      "safe": "La mousson change la rivière en torrent ; {all} grimpent en lieu sûr.",
+      "hurt": "La mousson change la rivière en torrent ; le courant emporte {hurt} très loin.",
+      "defeat": "La mousson change la rivière en torrent et surprend {all} ; les gardiens emportent {fallen} hors de l'arène."
+    },
+    "event-jungle-fruit": {
+      "only": "{a} trouve un arbre lourd de fruits mûrs, et mange jusqu'à en avoir le jus jusqu'aux coudes."
+    },
+    "event-jungle-leeches": {
+      "success": "{a} examine ses jambes après avoir traversé une mare : pas une seule sangsue.",
+      "failure": "{a} traverse une mare et en ressort avec des sangsues partout ; les morsures n'arrêtent pas de saigner.",
+      "defeated": "{a} traverse une mare pleine de sangsues géantes ; les gardiens de l'arène emportent {a} hors de l'arène, livide."
+    },
+    "event-jungle-canopy": {
+      "success": "{a} prend la route des cimes, de branche en branche, et traverse la jungle sans toucher le sol.",
+      "failure": "{a} prend la route des cimes, rate une branche, et atterrit dans un buisson épineux.",
+      "defeated": "{a} chute du haut de la canopée ; les gardiens de l'arène emportent {a} hors de l'arène.",
+      "tool": "{a} lance {theItem} vers une branche et se balance d'arbre en arbre, comme dans les contes.",
+      "knack": "{a} grimpe dans la canopée comme un écureuil et traverse la jungle sans y penser."
+    },
+    "event-jungle-temple": {
+      "success": "{a} découvre un temple englouti par la jungle et lit le bon glyphe : une porte cachée s'ouvre sur {item}.",
+      "failure": "{a} découvre un temple englouti par la jungle, et réveille une colonie de chauves-souris."
+    },
+    "event-ruins-floor": {
+      "success": "{a} entend craquer le vieux plancher et recule juste avant qu'il ne s'effondre dans la cave.",
+      "failure": "Le vieux plancher cède sous {a}, qui atterrit dans la cave au milieu des rats.",
+      "defeated": "Le vieux plancher cède sous {a}, et la cave est profonde ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-ruins-ghost": {
+      "success": "Une forme pâle glisse entre les ruines vers {a}, qui soutient son regard jusqu'à ce qu'elle s'efface.",
+      "failure": "Une forme pâle glisse entre les ruines et murmure un nom : {a} court se cacher jusqu'à l'aube.",
+      "defeated": "Une forme pâle glisse entre les ruines ; {a} fuit droit devant, tombe d'un mur, et les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-ruins-crypt": {
+      "success": "{a} se glisse dans une crypte scellée sans rien réveiller, et en revient avec {item}.",
+      "failure": "{a} se glisse dans une crypte scellée ; à l'intérieur, quelque chose soupire. {a} ressort aussitôt, les mains vides."
+    },
+    "event-ruins-runes": {
+      "success": "{a} lit les runes gravées sur une arche, et passe à côté.",
+      "failure": "{a} passe sous une arche couverte de runes, et sent la chance s'en aller.",
+      "defeated": "{a} passe sous une arche couverte de runes, qui s'effondre ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-ruins-shelter": {
+      "only": "{a} dort dans une vieille chapelle dont le toit tient encore, sous des fresques délavées."
+    },
+    "event-ruins-colossus": {
+      "safe": "La grande statue de la place penche, puis tombe ; {all} s'écartent à temps.",
+      "hurt": "La grande statue de la place s'effondre ; des débris partout, et des bleus pour {hurt}.",
+      "defeat": "La grande statue de la place s'effondre sur {all}, et les gardiens emportent {fallen} hors de l'arène."
+    },
+    "event-desert-mirage": {
+      "success": "{a} voit un lac miroiter à l'horizon, et sait qu'il ne faut pas marcher vers lui.",
+      "failure": "{a} marche des heures vers un lac qui miroite ; il n'y a que du sable.",
+      "defeated": "{a} poursuit un mirage jusqu'à tomber dans le sable ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-desert-scorpion": {
+      "success": "{a} secoue sa botte avant de l'enfiler : un scorpion en tombe.",
+      "failure": "{a} enfile sa botte sans la secouer ; le scorpion qui s'y cachait pique.",
+      "defeated": "Un scorpion pique {a}, et le venin est puissant ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-desert-oasis": {
+      "only": "{a} découvre une oasis : des palmiers, des dattes et de l'eau fraîche. Pendant une heure, l'arène est oubliée."
+    },
+    "event-desert-dune": {
+      "success": "Une dune glisse sous {a}, qui la descend debout, comme sur une vague.",
+      "failure": "Une dune glisse sous {a}, qui roule jusqu'en bas, la bouche pleine de sable.",
+      "defeated": "Une dune engloutit {a} ; les gardes l'en tirent et l'emportent hors de l'arène.",
+      "lost": "Une dune glisse sous {a}, et engloutit {theItem} pour de bon."
+    },
+    "event-desert-night": {
+      "success": "La nuit du désert est glaciale ; {a} s'enfouit dans le sable encore tiède et s'endort.",
+      "failure": "La nuit du désert est glaciale ; {a} grelotte jusqu'à l'aube.",
+      "defeated": "La nuit du désert est glaciale, et {a} ne voit pas l'aube ; les gardiens de l'arène emportent {a} hors de l'arène.",
+      "tool": "La nuit du désert est glaciale, mais {a} dort à poings fermés dans {theItem}."
+    },
+    "event-desert-sandworm": {
+      "safe": "Le sable tremble sous {all} : un ver géant surgit, et tout le monde court vers les rochers.",
+      "hurt": "Un ver géant surgit sous {all} ; ses mâchoires frôlent {hurt}.",
+      "defeat": "Un ver géant surgit sous {all}, et les gardiens emportent {fallen} hors de l'arène, ou ce qu'il en reste."
     }
   },
   "rounds": {
@@ -1707,6 +1822,10 @@
     "announce-recap-night": "L'aube se lève. Hors de l'arène cette nuit : {all}.",
     "announce-quiet-day": "Le soleil se couche sur une journée sans perte : personne n'a quitté l'arène.",
     "announce-quiet-night": "L'aube se lève après une nuit sans perte : personne n'a quitté l'arène.",
+    "announce-theme-frozen": "Les portes s'ouvrent sur une étendue de neige et de glace. Le souffle gèle aussitôt : dans cette arène, le froid est le premier ennemi.",
+    "announce-theme-jungle": "Les portes s'ouvrent sur un mur de verdure. Il fait chaud, il fait humide, et tout ce qui bouge ici mord.",
+    "announce-theme-ruins": "Les portes s'ouvrent sur les ruines d'une cité oubliée. Chaque pierre cache un piège, et certaines une malédiction.",
+    "announce-theme-desert": "Les portes s'ouvrent sur un océan de dunes sous un soleil blanc. Ici, l'eau vaudra plus que l'or.",
     "announce-restless": "Trois périodes sans une seule perte : la foule tape des pieds et siffle. Elle veut du sang, et les maîtres de l'arène l'entendent.",
     "announce-oath": "Devant le corps à terre, {a} en fait le serment à voix haute : {b} va payer.",
     "announce-decree-survive": "Les trompettes sonnent, et les maîtres de l'arène lèvent la main : quiconque tiendra encore debout à l'aube du jour {count} aura sa part de la victoire.",
@@ -1756,6 +1875,24 @@
     "animal-panther": {
       "a": "une panthère",
       "the": "la panthère"
+    }
+  },
+  "themes": {
+    "frozen": {
+      "name": "Arène gelée",
+      "description": "Neige, glace et longues nuits : le froid est le premier ennemi."
+    },
+    "jungle": {
+      "name": "Arène de jungle",
+      "description": "Lianes, venin et pluie sans fin sous les arbres."
+    },
+    "ruins": {
+      "name": "Arène en ruines",
+      "description": "Vieilles pierres, pièges et malédictions : le passé mord encore."
+    },
+    "desert": {
+      "name": "Arène du désert",
+      "description": "Soleil, sable et soif, et des nuits plus froides que la glace."
     }
   }
 }

@@ -111,6 +111,8 @@ export type ArenaSetup = {
   sides: Side[];
   /** Side characters around the arena (spec 015). */
   figures?: Figure[];
+  /** The arena's theme (spec 016); none is the classic arena. */
+  theme?: string;
   seed: string;
   /** Rounds the player has revealed (0 = setup view). */
   shownRounds: number;
