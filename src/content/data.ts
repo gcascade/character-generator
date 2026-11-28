@@ -198,7 +198,7 @@ export type ArenaEventKind = {
   /** Melees: the best fighter still standing gets an item. */
   loot?: boolean;
   /** Social events: what a success does to b; companion events: what the animal does. */
-  effect?: 'hurt' | 'take' | 'feed' | 'find' | 'heal' | 'leave';
+  effect?: 'hurt' | 'take' | 'feed' | 'find' | 'heal' | 'leave' | 'share';
   /**
    * An actor carrying an item with this tag gets the `tool` outcome, without a
    * roll; with a perk that has it, the `knack` outcome (spec 013).

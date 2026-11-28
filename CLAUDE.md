@@ -141,7 +141,7 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   (the winner faces the next opponent) and tells when a team is gone, and sums up each period (`recap-*` / `quiet-*`); team names are made unique (`II`, `III`…).
 - Loot: items of the fallen go to `state.dropped` (picked up by `scavenge` events); a melee with `loot` gives a
   chest's item to the best fighter still standing (`looter`, `{looter}` placeholder).
-- Events keep their actors' state `before` and `after` (cards show what changed); the match view can play by itself (each line types itself with `useTypewriter`, who undergoes it appears once it is told, then `AUTOPLAY_MS` of pause; reduced motion shows lines at once).
+- Events keep their actors' state `before` and `after` (cards show what changed); the match view can play by itself (each line types itself with `useTypewriter`, who undergoes it appears once it is told, then a pause; speed and auto-start are remembered in `localStorage["arenaPlayback"]` (`storedPlayback.ts`); reduced motion shows lines at once).
 - Random fills never repeat a contestant's name (`fresh`).
 - Wilds (spec 013, `specs/013-arena-wilds/`): `tool` on an event kind (an item tag) gives the `tool` outcome without a
   roll, a perk with that tag the `knack` outcome; `boost` multiplies an event's weight for a perk, class or race;

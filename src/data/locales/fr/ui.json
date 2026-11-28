@@ -382,5 +382,10 @@
   "arena.favourite": "Chouchou du public",
   "arena.booed": "Cible des huées",
   "arena.record": "Palmarès de l'arène",
-  "arena.recordLine": "Matchs : {matches}, victoires : {wins}, adversaires battus : {defeats}"
+  "arena.recordLine": "Matchs : {matches}, victoires : {wins}, adversaires battus : {defeats}",
+  "arena.autoStart": "Lecture auto dès le lancement",
+  "arena.speed": "Vitesse de lecture",
+  "arena.speed.slow": "Lente",
+  "arena.speed.normal": "Normale",
+  "arena.speed.fast": "Rapide"
 }

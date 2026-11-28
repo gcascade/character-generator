@@ -1315,8 +1315,9 @@
       "defeated": "La foudre frappe le seul arbre de la plaine, sous lequel s'abrite {a} ; les gardiens de l'arène emportent {a} hors de l'arène."
     },
     "event-team-loot": {
-      "success": "{a} et {b} se disputent la meilleure trouvaille du jour, puis {a} finit par proposer un partage équitable. Tout le monde râle, et accepte.",
-      "failure": "{a} et {b} se disputent la meilleure trouvaille du jour. Le ton monte ; on claquerait des portes, s'il y avait des portes."
+      "success": "{a} et {b} se disputent les dernières provisions de l'équipe, puis {a} finit par proposer un partage équitable. Tout le monde râle, mange, et se calme.",
+      "shared": "{a} et {b} se disputent le butin du jour ; pour la paix du groupe, {a} finit par céder {theItem} à {b}.",
+      "failure": "{a} et {b} se disputent le butin du jour. Le ton monte ; on claquerait des portes, s'il y avait des portes."
     },
     "event-team-watch": {
       "only": "{a} monte la garde toute la nuit : pour une fois, {b} peut dormir."

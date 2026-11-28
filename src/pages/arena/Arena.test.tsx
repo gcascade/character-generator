@@ -184,6 +184,23 @@ describe('Arena page — match (spec 012 US2)', () => {
     vi.useRealTimers();
   });
 
+  it('plays by itself from the start when asked, and remembers it', async () => {
+    localStorage.setItem(
+      'arenaPlayback',
+      JSON.stringify({ version: 1, autoStart: true, speed: 'fast' }),
+    );
+    await start();
+    expect(screen.getByRole('button', { name: 'Pause' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Fast' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Slow' }));
+    expect(JSON.parse(localStorage.getItem('arenaPlayback')!)).toMatchObject({
+      speed: 'slow',
+    });
+  });
+
   it('keeps the same events when the language changes', async () => {
     await start();
     const lines = screen.getAllByRole('listitem').length;

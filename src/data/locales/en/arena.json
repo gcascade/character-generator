@@ -1315,8 +1315,9 @@
       "defeated": "Lightning strikes the only tree in the plain, right above {a}; the arena wardens carry {a} away."
     },
     "event-team-loot": {
-      "success": "{a} and {b} argue over who keeps the best find of the day, until {a} proposes a fair split. Everyone grumbles, and agrees.",
-      "failure": "{a} and {b} argue over who keeps the best find of the day. Voices rise, doors would slam if there were doors."
+      "success": "{a} and {b} argue over the last of the team's food, until {a} proposes a fair split. Everyone grumbles, eats, and calms down.",
+      "shared": "{a} and {b} argue over the day's loot; for the sake of peace, {a} ends up handing {theItem} to {b}.",
+      "failure": "{a} and {b} argue over the day's loot. Voices rise, doors would slam if there were doors."
     },
     "event-team-watch": {
       "only": "{a} keeps watch all night so that {b} can finally sleep."

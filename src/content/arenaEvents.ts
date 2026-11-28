@@ -1082,6 +1082,17 @@ export const resolveEvent = (
       if (fighterCheck(state, a, skill, modifier).success) {
         changeCohesion(state, a.sideId, change);
         addBond(state, a, b, 1);
+        if (kind.effect === 'share') {
+          // A fair split: an item changes hands, or the food is shared.
+          const given = a.items.find((i) => !b.items.includes(i));
+          if (given && b.items.length < MAX_HELD) {
+            a.items = a.items.filter((i) => i !== given);
+            b.items.push(given);
+            return result('shared', { itemId: given });
+          }
+          a.hunger = Math.max(0, a.hunger - 2);
+          b.hunger = Math.max(0, b.hunger - 2);
+        }
         return result('success');
       }
       changeCohesion(state, a.sideId, -Math.abs(change) - 1);

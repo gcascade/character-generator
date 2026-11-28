@@ -68,6 +68,7 @@ const outcomesOf = (kind: (typeof ARENA.events)[number]) => [
       ? ['win', 'lose', 'draw', 'defeat', 'defeated']
       : ['only']
     : []),
+  ...(kind.type === 'team' && kind.effect === 'share' ? ['shared'] : []),
   ...(kind.type === 'team'
     ? kind.skill
       ? ['success', 'failure']

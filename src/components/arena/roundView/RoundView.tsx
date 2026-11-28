@@ -33,6 +33,8 @@ type RoundViewProps = {
   /** The last shown event types itself (autoplay), then calls `onTyped`. */
   typing?: boolean;
   onTyped?: VoidFunction;
+  /** Characters typed per tick. */
+  typeStep?: number;
 };
 
 /** The rolls of an event: "Ana: Perception 54% → 32 ✓". */
@@ -91,6 +93,7 @@ type EventLineProps = {
   /** Types the text, then shows who undergoes the event (autoplay). */
   typing: boolean;
   onTyped?: VoidFunction;
+  typeStep?: number;
 };
 
 /** One line of the story: the narrator, or an event with its portraits. */
@@ -102,6 +105,7 @@ const EventLine: FC<EventLineProps> = ({
   latest,
   typing,
   onTyped,
+  typeStep,
 }) => {
   const t = useT();
   const { locale } = useLocale();
@@ -110,7 +114,12 @@ const EventLine: FC<EventLineProps> = ({
     (sum, part) => sum + (typeof part === 'string' ? part : part.name).length,
     0,
   );
-  const { shown, done, skip } = useTypewriter(length, typing, onTyped);
+  const { shown, done, skip } = useTypewriter(
+    length,
+    typing,
+    onTyped,
+    typeStep,
+  );
   const character = (id: string) =>
     setup.contestants.find((c) => c.id === id)!.character;
   const stack = (ids: string[]) => (
@@ -270,6 +279,7 @@ const RoundView: FC<RoundViewProps> = ({
   visible,
   typing = false,
   onTyped,
+  typeStep,
 }) => {
   const t = useT();
   const { locale } = useLocale();
@@ -308,6 +318,7 @@ const RoundView: FC<RoundViewProps> = ({
               latest={latest}
               typing={latest && typing}
               onTyped={latest ? onTyped : undefined}
+              typeStep={typeStep}
             />
           );
         })}
