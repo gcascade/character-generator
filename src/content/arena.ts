@@ -21,7 +21,8 @@ import {
   allied,
   bondOf,
   COUPLE_BOND,
-  fitsActor,
+  fitsForever,
+  fitsNow,
   friendly,
   friends,
   grudgeOf,
@@ -37,6 +38,10 @@ import {
   changeFame,
   COHESION_START,
   cohesionOf,
+  contestantOf,
+  hasAilment,
+  inflict,
+  isCaster,
   type MatchState,
   resolveEvent,
   sameSide,
@@ -328,6 +333,36 @@ const FAME: Record<string, number> = {
 };
 const FAILED = ['failure', 'defeated', 'caught', 'lose'];
 
+const FIGHTING = new Set(FIGHTS);
+const CLOSENESS = new Set(['banter', 'share', 'alliance']);
+const HELP = new Set(['gift', 'feed', 'rest']);
+const NO_WHEN: NonNullable<ArenaEventKind['when']> = {};
+
+/** Kinds that can ever fit a in this phase (alignment, perk, class, role), once per match. */
+const kindCache = new WeakMap<
+  MatchState,
+  Map<string, Record<Phase, ArenaEventKind[]>>
+>();
+const kindsFor = (state: MatchState, a: Fighter, phase: Phase) => {
+  let byFighter = kindCache.get(state);
+  if (!byFighter) kindCache.set(state, (byFighter = new Map()));
+  let kinds = byFighter.get(a.id);
+  if (!kinds) {
+    kinds = {
+      day: KINDS.day.filter((k) => fitsForever(state, k, a)),
+      night: KINDS.night.filter((k) => fitsForever(state, k, a)),
+    };
+    byFighter.set(a.id, kinds);
+  }
+  return kinds[phase];
+};
+
+/** Event kinds that can happen in a day or a night (the finale is played apart). */
+const KINDS = {
+  day: ARENA.events.filter((k) => k.type !== 'finale' && k.phase !== 'night'),
+  night: ARENA.events.filter((k) => k.type !== 'finale' && k.phase !== 'day'),
+};
+
 /** Events that feed someone weigh more as hunger grows (spec 013). */
 const MEALS = ['forage', 'eat', 'feed'];
 
@@ -354,6 +389,7 @@ const startFighters = (setup: ArenaSetup) =>
           hunger: 0,
           wounds: [],
           fame: 0,
+          ailments: [],
         },
       ];
     }),
@@ -384,7 +420,7 @@ type Candidate = { kind: ArenaEventKind; actors: Fighter[]; weight: number };
 
 /** The event kinds that can happen to a now, with their partners and weights. */
 const originalSide = (state: MatchState, f: Fighter) =>
-  state.setup.contestants.find((c) => c.id === f.id)?.sideId;
+  contestantOf(state, f.id)?.sideId;
 
 /** The actors of a group event, or nothing when the group cannot gather (research R12). */
 const groupFor = (
@@ -456,45 +492,94 @@ const candidatesFor = (
 ): Candidate[] => {
   const list: Candidate[] = [];
   const others = free.filter((f) => f !== a && f.standing);
-  for (const kind of ARENA.events) {
-    if (kind.phase && kind.phase !== phase) continue;
-    if (kind.type === 'finale') continue;
-    if (!fitsActor(state, kind, a)) continue;
-    const when = kind.when ?? {};
+  // Partner pools, computed once per actor (the engine asks for each kind).
+  const memo = <T>(make: () => T) => {
+    let value: T | undefined;
+    return () => (value ??= make());
+  };
+  const mates = memo(() => others.filter((b) => friends(a, b)));
+  const foes = memo(() => others.filter((b) => !friends(a, b)));
+  const grudged = memo(() => others.filter((b) => grudgeOf(state, a, b)));
+  const bonded = memo(() =>
+    others.filter((b) => bondOf(state, a, b) >= COUPLE_BOND),
+  );
+  const poolFor = (kind: ArenaEventKind) =>
+    kind.when?.grudge
+      ? grudged()
+      : kind.type === 'couple'
+        ? bonded()
+        : kind.relation === 'friend'
+          ? mates()
+          : kind.relation === 'foe'
+            ? foes()
+            : others;
+  // What depends on a alone, once per call.
+  const caster = isCaster(state, a);
+  const frightened = hasAilment(a, 'frightened');
+  const coward = hasPerkTag(a, 'coward');
+  const hothead = hasPerkTag(a, 'hothead');
+  const greedy = hasPerkTag(a, 'greedy');
+  const { characterClass, race } = state.characters[a.id];
+  for (const kind of kindsFor(state, a, phase)) {
+    if (!fitsNow(state, kind, a)) continue;
+    const when = kind.when ?? NO_WHEN;
+    const fighting = FIGHTING.has(kind.type);
     let weight = kind.weight;
-    if (FIGHTS.includes(kind.type)) weight *= 1.5 + state.round * 0.5;
+    if (fighting) weight *= 1.5 + state.round * 0.5;
     if (MEALS.includes(kind.type) || kind.effect === 'feed')
       weight *= 1 + Math.max(0, a.hunger - 2) / 2;
+    // Frightened, one starts no fight; casters favour spells (spec 015).
+    if (frightened && fighting) continue;
+    if (caster && (kind.skill === 'magic' || kind.when?.caster)) weight *= 3;
+    // A fallen master's companion: adopted, or out for revenge (spec 015).
+    if (kind.type === 'stray-adopt' || kind.type === 'stray-revenge') {
+      // From the next period on, and once per period.
+      const stray = state.strays.find(
+        (s) =>
+          s.since < state.round &&
+          s.seen !== state.round &&
+          (kind.type === 'stray-adopt'
+            ? !a.companion && s.master !== a.id
+            : state.fighters[s.master].defeatedBy === a.id),
+      );
+      if (stray)
+        list.push({
+          kind,
+          actors: [a, state.fighters[stray.master]],
+          weight: weight * 3,
+        });
+      continue;
+    }
     // Told events become rarer (spec 014 FR-004).
     // Fights are the backbone of the match: they only get a little rarer.
-    weight /=
-      1 + (FIGHTS.includes(kind.type) ? 0.3 : 2) * (state.used[kind.id] ?? 0);
+    // A couple forms between two people: another pair may form one too.
+    if (kind.type !== 'couple' && kind.type !== 'remedy')
+      weight /= 1 + (fighting ? 0.3 : 2) * (state.used[kind.id] ?? 0);
     if (kind.type === 'team') weight *= 2;
+    // Small moments of closeness keep their place among many new events.
+    if (CLOSENESS.has(kind.type)) weight *= 1.7;
     // Dramatic pace (FR-005): a calmer start, then lulls make fights likelier.
-    if (FIGHTS.includes(kind.type)) {
+    if (fighting) {
       if (state.round <= 2) weight *= 0.5;
       weight *= 1 + 0.4 * state.calm;
     }
     // The crowd's favourites get gifts and help (FR-006).
-    if (['gift', 'feed', 'rest'].includes(kind.type) && a.fame > 0)
-      weight *= 1 + a.fame / 2;
+    if (a.fame > 0 && HELP.has(kind.type)) weight *= 1 + a.fame / 2;
     // A divided team breaks up more easily (FR-001).
     if (kind.type === 'split')
       weight *= 1 + Math.max(0, 4 - cohesionOf(state, a));
-    const { characterClass, race } = state.characters[a.id];
     // Flaws change what one does (maintainer feedback).
-    if (FIGHTS.includes(kind.type)) {
-      if (hasPerkTag(a, 'coward')) weight *= 0.5;
-      if (hasPerkTag(a, 'hothead')) weight *= 1.5;
+    if (fighting) {
+      if (coward) weight *= 0.5;
+      if (hothead) weight *= 1.5;
     }
-    if (
-      (kind.type === 'steal' || kind.type === 'scavenge') &&
-      hasPerkTag(a, 'greedy')
-    )
+    if (greedy && (kind.type === 'steal' || kind.type === 'scavenge'))
       weight *= 2;
-    for (const [key, factor] of Object.entries(kind.boost ?? {})) {
-      if (a.perks.includes(key) || key === characterClass || key === race)
-        weight *= factor;
+    if (kind.boost) {
+      for (const key in kind.boost) {
+        if (a.perks.includes(key) || key === characterClass || key === race)
+          weight *= kind.boost[key];
+      }
     }
     if (kind.type === 'arrival') {
       if (state.guests >= MAX_GUESTS || state.winner) continue;
@@ -531,6 +616,7 @@ const candidatesFor = (
       if (when.couple && a.partner !== b.id) return false;
       if (when.grudge && grudgeOf(state, a, b) !== when.grudge) return false;
       if (when.cause && causeOf(state, a, b) !== when.cause) return false;
+      if (when.targetCaster && !isCaster(state, b)) return false;
       if (when.tie === 'friendly' && !friendly(state, a, b)) return false;
       if (when.tie === 'hostile' && !hostile(state, a, b)) return false;
       switch (kind.type) {
@@ -583,10 +669,18 @@ const candidatesFor = (
       continue;
     }
     if (kind.actors === 2) {
-      const partners = others.filter(fits);
-      if (!partners.length) continue;
+      // The first who fits, from a random place in the pool (fast and fair enough).
+      const pool = poolFor(kind);
+      if (!pool.length) continue;
+      const start = state.random.int(pool.length);
+      let partner: Fighter | undefined;
+      for (let k = 0; k < pool.length && !partner; k++) {
+        const b = pool[(start + k) % pool.length];
+        if (fits(b)) partner = b;
+      }
+      if (!partner) continue;
       if (kind.type === 'split' && isGood(state, a)) weight *= 0.3;
-      list.push({ kind, actors: [a, state.random.pick(partners)], weight });
+      list.push({ kind, actors: [a, partner], weight });
       continue;
     }
     // Three actors: a protects (or gives their life for) b against c.
@@ -600,8 +694,7 @@ const candidatesFor = (
           : friendly(state, a, b) ||
             a.partner === b.id ||
             isGood(state, a) ||
-            state.setup.contestants.find((c) => c.id === a.id)?.role ===
-              'role-leader'),
+            contestantOf(state, a.id)?.role === 'role-leader'),
     );
     const foes = others.filter((c) => !friends(a, c));
     if (!protegees.length || !foes.length) continue;
@@ -627,6 +720,7 @@ const stateOf = (fighters: Fighter[]): Round['after'] =>
         hunger: f.hunger,
         ...(f.wounds.length && { wounds: [...f.wounds] }),
         ...(f.fame && { fame: f.fame }),
+        ...(f.ailments.length && { ailments: f.ailments.map((x) => x.id) }),
         ...(f.allianceId && { allianceId: f.allianceId }),
         ...(f.partner && { partner: f.partner }),
         ...(f.companion && { companion: f.companion }),
@@ -773,6 +867,7 @@ export const simulate = (setup: ArenaSetup): Match => {
     ),
     causes: {},
     calm: 0,
+    strays: [],
     random: createRandom(`${setup.seed}:match`),
   };
   state.enter = (role, host) => {
@@ -799,6 +894,7 @@ export const simulate = (setup: ArenaSetup): Match => {
       hunger: 0,
       wounds: [],
       fame: 0,
+      ailments: [],
     };
     fighters[guest.id] = guest;
     all.push(guest);
@@ -887,7 +983,12 @@ export const simulate = (setup: ArenaSetup): Match => {
     while (free.length && told() < count) {
       const a = free[0];
       const candidates = candidatesFor(state, a, free, phase);
-      const chosen = pickWeighted(state.random, candidates);
+      // Someone who suffers often looks for a cure first (spec 015).
+      const remedies = candidates.filter((c) => c.kind.type === 'remedy');
+      const chosen = pickWeighted(
+        state.random,
+        remedies.length && state.random.next() < 0.4 ? remedies : candidates,
+      );
       state.rolls = [];
       const before = stateOf(chosen.actors);
       const result = resolveEvent(state, chosen.kind, chosen.actors);
@@ -916,6 +1017,22 @@ export const simulate = (setup: ArenaSetup): Match => {
       }
       if (state.winner || standingSides(all).size <= 1) break;
     }
+    // Ailments bite, pass or spread; strays leave after a while (spec 015).
+    for (const f of all) {
+      if (!f.standing) continue;
+      for (const x of f.ailments) {
+        if (x.id === 'poisoned' || x.id === 'bleeding')
+          f.hp = Math.max(1, f.hp - 2);
+        if (x.id === 'sick' && meals.next() < 0.2) {
+          const mate = all.find((g) => g !== f && g.standing && sameSide(g, f));
+          if (mate) inflict(state, mate, 'sick');
+        }
+      }
+      f.ailments = f.ailments.filter(
+        (x) => x.until === undefined || x.until > state.round,
+      );
+    }
+    state.strays = state.strays.filter((s) => s.since + 3 > state.round);
     // Hunger grows with every period (spec 013 FR-003).
     for (const f of all) {
       // An iron stomach only gets hungry every other period.

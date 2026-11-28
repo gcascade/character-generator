@@ -208,12 +208,15 @@ const EventLine: FC<EventLineProps> = ({
     );
   }
   const sides = eventSides(event);
-  // Wounds this event left (spec 014).
-  const newWounds = Object.entries(event.after ?? {}).flatMap(([id, after]) =>
-    (after.wounds ?? [])
+  // Wounds and ailments this event left (spec 014, 015).
+  const newWounds = Object.entries(event.after ?? {}).flatMap(([id, after]) => [
+    ...(after.wounds ?? [])
       .filter((w) => !event.before?.[id]?.wounds?.includes(w))
-      .map((wound) => ({ id, wound })),
-  );
+      .map((w) => ({ id, label: t(`arena.wound.${w}`) })),
+    ...(after.ailments ?? [])
+      .filter((x) => !event.before?.[id]?.ailments?.includes(x))
+      .map((x) => ({ id, label: t(`arena.ailment.${x}`) })),
+  ]);
   return (
     <Box
       component="li"
@@ -234,14 +237,14 @@ const EventLine: FC<EventLineProps> = ({
         {story}
         {done && newWounds.length > 0 && (
           <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mt: 0.5 }}>
-            {newWounds.map(({ id, wound }) => (
+            {newWounds.map(({ id, label }) => (
               <Chip
-                key={`${id}-${wound}`}
+                key={`${id}-${label}`}
                 size="small"
                 variant="outlined"
                 icon={<WoundIcon fontSize="small" />}
                 label={t('arena.newWound', {
-                  wound: t(`arena.wound.${wound}`),
+                  wound: label,
                   name: character(id).firstName,
                 })}
               />

@@ -41,6 +41,7 @@ const fighter = (overrides: Partial<Fighter> = {}): Fighter => ({
   hunger: 0,
   wounds: [],
   fame: 0,
+  ailments: [],
   ...overrides,
 });
 
@@ -56,6 +57,7 @@ const state = (seed: string): MatchState => ({
   cohesion: {},
   causes: {},
   calm: 0,
+  strays: [],
   round: 1,
   limit: 8,
   random: createRandom(seed),
@@ -141,5 +143,17 @@ describe('tools, animals and hunger (spec 013)', () => {
     expect(skillValue(s, hurt, 'athletics')).toBe(40);
     expect(skillValue(s, hurt, 'lore')).toBe(40);
     expect(skillValue(s, hurt, 'melee')).toBe(50);
+  });
+
+  it('makes ailments cost points, and a curse keep the worse roll (spec 015)', () => {
+    const s = state('ailments');
+    const blind = fighter({ ailments: [{ id: 'blinded', until: 3 }] });
+    expect(skillValue(s, blind, 'perception')).toBe(30);
+    expect(skillValue(s, blind, 'melee')).toBe(50);
+    const cursed = fighter({ ailments: [{ id: 'cursed' }] });
+    for (let i = 0; i < 50; i++) fighterCheck(s, cursed, 'lore', 30);
+    // Every success was rolled twice.
+    const firsts = s.rolls.filter((r) => !r.reroll && r.success).length;
+    expect(s.rolls.filter((r) => r.reroll)).toHaveLength(firsts);
   });
 });

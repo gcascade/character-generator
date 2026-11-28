@@ -45,12 +45,16 @@ const OUTCOMES: Record<string, string[]> = {
   tame: ['success', 'failure', 'defeated'],
   beast: ['success', 'failure', 'defeated'],
   companion: ['only'],
-  'companion-attack': ['success', 'failure', 'defeat'],
+  'companion-attack': ['success', 'failure', 'defeat', 'killed'],
   arrival: [],
   'relic-find': ['success', 'failure'],
   'relic-steal': ['success', 'failure', 'caught', 'seized'],
   'relic-return': ['success', 'failure'],
   team: [],
+  remedy: [],
+  'pet-sacrifice': ['only'],
+  'stray-adopt': ['success', 'failure'],
+  'stray-revenge': ['success', 'failure', 'defeated', 'killed'],
 };
 
 /** A perk with this tag can stand in for the tool (spec 013). */
@@ -70,6 +74,11 @@ const outcomesOf = (kind: (typeof ARENA.events)[number]) => [
     : []),
   ...(kind.type === 'team' && kind.effect === 'share' ? ['shared'] : []),
   ...(kind.type === 'team'
+    ? kind.skill
+      ? ['success', 'failure']
+      : ['only']
+    : []),
+  ...(kind.type === 'remedy'
     ? kind.skill
       ? ['success', 'failure']
       : ['only']

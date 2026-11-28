@@ -181,6 +181,8 @@ const SOLO = [
   'companion',
   'relic-find',
   'relic-return',
+  'remedy',
+  'pet-sacrifice',
 ];
 
 /**

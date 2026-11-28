@@ -159,6 +159,12 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   starts and `announce-restless` after 3 quiet periods (`state.calm`), `fame` (favourite ≥ 2, booed ≤ −2), and up to
   +3 events per period in big arenas. Saved characters keep a record in `localStorage["arenaRecords"]`
   (`storedRecords.ts`, `addMatch` once per `matchKey`), shown by `ArenaRecord` on roster cards and character pages.
+- Magic, ailments, companions (spec 015, `specs/015-arena-magic/`): casters favour spell events (×3); `ailments`
+  (poisoned, sick, blinded, silenced, frightened, bleeding, exhausted, cursed) come from `inflict` on event kinds, tick
+  each period (`until`), are cured by `remedy` kinds (`cures`, sought first 40% of the time) and by care; silenced
+  casters cast nothing, cursed checks keep the worse of two rolls. A fallen master's companion becomes a `stray`
+  (adopt / revenge from the next period); companions can be `killed`. Performance: kinds are pre-filtered per fighter
+  (`fitsForever`, cached), partners scanned from a random start in pooled lists; heavy invariant tests are split.
 - Invariants tested over 1,000 matches: one winning side within the round limit, teammates never defeat each other,
   good characters never betray; balanced teams beat single-class teams (coverage bonus, `BALANCE_BONUS`).
 

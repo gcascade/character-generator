@@ -128,6 +128,25 @@ export type Fighter = {
   wounds: Wound[];
   /** How the crowd sees them: favourite from 3, booed from −3 (spec 014). */
   fame: number;
+  /** Poison, sickness, blindness… (spec 015). */
+  ailments: Ailment[];
+};
+
+/** Ailments that pass with time or care (spec 015). */
+export const AILMENTS = [
+  'poisoned',
+  'sick',
+  'blinded',
+  'silenced',
+  'frightened',
+  'bleeding',
+  'exhausted',
+  'cursed',
+] as const;
+export type AilmentId = (typeof AILMENTS)[number];
+export type Ailment = {
+  id: AilmentId;
+  /** Last round it lasts. */ until?: number;
 };
 
 export const WOUNDS = ['leg', 'arm', 'head'] as const;
@@ -187,7 +206,10 @@ export type FighterState = Pick<
   | 'companion'
   | 'relic'
 > &
-  Partial<Pick<Fighter, 'hunger' | 'wounds' | 'fame'>>;
+  Partial<Pick<Fighter, 'hunger' | 'wounds' | 'fame'>> & {
+    /** Ailments at this moment (ids only). */
+    ailments?: AilmentId[];
+  };
 
 export type Round = {
   number: number;

@@ -3188,6 +3188,459 @@
       "when": {
         "fame": "booed"
       }
+    },
+    {
+      "id": "event-spell-fireball",
+      "type": "fight",
+      "actors": 2,
+      "relation": "foe",
+      "skill": "magic",
+      "weight": 3,
+      "when": {
+        "classes": ["Mage"]
+      }
+    },
+    {
+      "id": "event-spell-frost",
+      "type": "fight",
+      "actors": 2,
+      "relation": "foe",
+      "skill": "magic",
+      "weight": 3,
+      "when": {
+        "caster": true
+      }
+    },
+    {
+      "id": "event-spell-lightning",
+      "type": "fight",
+      "actors": 2,
+      "relation": "foe",
+      "skill": "magic",
+      "weight": 2,
+      "phase": "night",
+      "when": {
+        "caster": true
+      }
+    },
+    {
+      "id": "event-spell-smite",
+      "type": "fight",
+      "actors": 2,
+      "relation": "foe",
+      "skill": "magic",
+      "weight": 3,
+      "when": {
+        "classes": ["Paladin", "Cleric"]
+      }
+    },
+    {
+      "id": "event-spell-duel",
+      "type": "fight",
+      "actors": 2,
+      "relation": "foe",
+      "skill": "magic",
+      "weight": 4,
+      "notable": true,
+      "when": {
+        "caster": true,
+        "targetCaster": true
+      }
+    },
+    {
+      "id": "event-spell-flash",
+      "type": "social",
+      "actors": 2,
+      "relation": "foe",
+      "skill": "magic",
+      "inflict": "blinded",
+      "weight": 3,
+      "when": {
+        "caster": true
+      }
+    },
+    {
+      "id": "event-spell-curse",
+      "type": "social",
+      "actors": 2,
+      "relation": "foe",
+      "skill": "magic",
+      "inflict": "cursed",
+      "weight": 2,
+      "when": {
+        "caster": true,
+        "alignment": "not-good"
+      }
+    },
+    {
+      "id": "event-spell-counter",
+      "type": "social",
+      "actors": 2,
+      "relation": "foe",
+      "skill": "magic",
+      "inflict": "silenced",
+      "weight": 4,
+      "when": {
+        "caster": true,
+        "targetCaster": true
+      }
+    },
+    {
+      "id": "event-spell-fear",
+      "type": "social",
+      "actors": 2,
+      "relation": "foe",
+      "skill": "magic",
+      "inflict": "frightened",
+      "weight": 2,
+      "when": {
+        "caster": true
+      }
+    },
+    {
+      "id": "event-spell-poison-cloud",
+      "type": "social",
+      "actors": 2,
+      "relation": "foe",
+      "skill": "magic",
+      "effect": "hurt",
+      "damage": 4,
+      "inflict": "poisoned",
+      "weight": 2,
+      "when": {
+        "caster": true,
+        "alignment": "not-good"
+      }
+    },
+    {
+      "id": "event-spell-thorns",
+      "type": "social",
+      "actors": 2,
+      "relation": "foe",
+      "skill": "magic",
+      "effect": "hurt",
+      "damage": 4,
+      "inflict": "bleeding",
+      "weight": 3,
+      "when": {
+        "classes": ["Druid"]
+      }
+    },
+    {
+      "id": "event-spell-illusion",
+      "type": "social",
+      "actors": 2,
+      "relation": "foe",
+      "skill": "magic",
+      "effect": "take",
+      "weight": 3,
+      "when": {
+        "classes": ["Bard", "Mage"]
+      }
+    },
+    {
+      "id": "event-spell-divine-heal",
+      "type": "team-heal",
+      "actors": 2,
+      "relation": "friend",
+      "weight": 4,
+      "when": {
+        "classes": ["Cleric", "Paladin"],
+        "targetWounded": true
+      }
+    },
+    {
+      "id": "event-spell-ward",
+      "type": "protect",
+      "actors": 3,
+      "weight": 3,
+      "when": {
+        "caster": true
+      }
+    },
+    {
+      "id": "event-spell-bard-song",
+      "type": "team",
+      "actors": 2,
+      "relation": "friend",
+      "cohesion": 2,
+      "weight": 4,
+      "when": {
+        "classes": ["Bard"]
+      }
+    },
+    {
+      "id": "event-spell-scry",
+      "type": "find",
+      "actors": 1,
+      "skill": "magic",
+      "weight": 3,
+      "when": {
+        "caster": true
+      }
+    },
+    {
+      "id": "event-spell-campfire",
+      "type": "rest",
+      "actors": 1,
+      "damage": 5,
+      "weight": 2,
+      "phase": "night",
+      "when": {
+        "caster": true
+      }
+    },
+    {
+      "id": "event-spell-mend",
+      "type": "treat",
+      "actors": 1,
+      "weight": 3,
+      "when": {
+        "caster": true,
+        "wounded": true
+      }
+    },
+    {
+      "id": "event-spell-blink",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "magic",
+      "damage": 5,
+      "weight": 2,
+      "when": {
+        "caster": true
+      }
+    },
+    {
+      "id": "event-spell-miscast",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "magic",
+      "modifier": 10,
+      "damage": 4,
+      "inflict": "exhausted",
+      "weight": 2,
+      "when": {
+        "caster": true
+      }
+    },
+    {
+      "id": "event-hazard-dart",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "perception",
+      "damage": 3,
+      "inflict": "poisoned",
+      "weight": 2
+    },
+    {
+      "id": "event-hazard-swamp",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "endurance",
+      "damage": 2,
+      "inflict": "sick",
+      "weight": 2
+    },
+    {
+      "id": "event-hazard-sandstorm",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "perception",
+      "damage": 2,
+      "inflict": "blinded",
+      "weight": 2,
+      "phase": "day"
+    },
+    {
+      "id": "event-hazard-march",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "endurance",
+      "damage": 2,
+      "inflict": "exhausted",
+      "weight": 2,
+      "phase": "day"
+    },
+    {
+      "id": "event-hazard-idol",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "lore",
+      "damage": 2,
+      "inflict": "cursed",
+      "weight": 2
+    },
+    {
+      "id": "event-fight-poisoned-blade",
+      "type": "fight",
+      "actors": 2,
+      "relation": "foe",
+      "inflict": "poisoned",
+      "weight": 2,
+      "when": {
+        "alignment": "evil"
+      }
+    },
+    {
+      "id": "event-fight-bleeding",
+      "type": "fight",
+      "actors": 2,
+      "relation": "foe",
+      "skill": "melee",
+      "inflict": "bleeding",
+      "weight": 2
+    },
+    {
+      "id": "event-remedy-antidote",
+      "type": "remedy",
+      "actors": 1,
+      "skill": "survival",
+      "cures": "poisoned",
+      "tool": "antidote",
+      "weight": 5,
+      "when": {
+        "ailment": "poisoned"
+      }
+    },
+    {
+      "id": "event-remedy-fever",
+      "type": "remedy",
+      "actors": 1,
+      "skill": "healing",
+      "cures": "sick",
+      "weight": 4,
+      "when": {
+        "ailment": "sick"
+      }
+    },
+    {
+      "id": "event-remedy-eyes",
+      "type": "remedy",
+      "actors": 1,
+      "skill": "survival",
+      "cures": "blinded",
+      "weight": 4,
+      "when": {
+        "ailment": "blinded"
+      }
+    },
+    {
+      "id": "event-remedy-bandage",
+      "type": "remedy",
+      "actors": 1,
+      "skill": "healing",
+      "cures": "bleeding",
+      "weight": 5,
+      "when": {
+        "ailment": "bleeding"
+      }
+    },
+    {
+      "id": "event-remedy-rest",
+      "type": "remedy",
+      "actors": 1,
+      "cures": "exhausted",
+      "weight": 4,
+      "phase": "night",
+      "when": {
+        "ailment": "exhausted"
+      }
+    },
+    {
+      "id": "event-remedy-prayer",
+      "type": "remedy",
+      "actors": 1,
+      "cures": "cursed",
+      "weight": 5,
+      "when": {
+        "ailment": "cursed",
+        "classes": ["Cleric", "Paladin"]
+      }
+    },
+    {
+      "id": "event-remedy-uncurse",
+      "type": "remedy",
+      "actors": 1,
+      "skill": "lore",
+      "cures": "cursed",
+      "weight": 3,
+      "when": {
+        "ailment": "cursed"
+      }
+    },
+    {
+      "id": "event-remedy-courage",
+      "type": "remedy",
+      "actors": 1,
+      "skill": "endurance",
+      "cures": "frightened",
+      "weight": 4,
+      "when": {
+        "ailment": "frightened"
+      }
+    },
+    {
+      "id": "event-ailment-fever",
+      "type": "quiet",
+      "actors": 1,
+      "weight": 3,
+      "when": {
+        "ailment": "sick"
+      }
+    },
+    {
+      "id": "event-ailment-blind",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "athletics",
+      "damage": 3,
+      "weight": 3,
+      "when": {
+        "ailment": "blinded"
+      }
+    },
+    {
+      "id": "event-ailment-silenced",
+      "type": "quiet",
+      "actors": 1,
+      "weight": 4,
+      "when": {
+        "ailment": "silenced"
+      }
+    },
+    {
+      "id": "event-pet-sacrifice",
+      "type": "pet-sacrifice",
+      "actors": 1,
+      "weight": 2,
+      "notable": true,
+      "when": {
+        "companion": true,
+        "wounded": true
+      }
+    },
+    {
+      "id": "event-stray-adopt",
+      "type": "stray-adopt",
+      "actors": 2,
+      "skill": "survival",
+      "weight": 3
+    },
+    {
+      "id": "event-stray-revenge",
+      "type": "stray-revenge",
+      "actors": 2,
+      "skill": "athletics",
+      "weight": 4
+    },
+    {
+      "id": "event-stray-revenge-night",
+      "type": "stray-revenge",
+      "actors": 2,
+      "skill": "perception",
+      "phase": "night",
+      "weight": 4
     }
   ],
   "animals": [

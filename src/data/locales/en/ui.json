@@ -387,5 +387,13 @@
   "arena.speed": "Autoplay speed",
   "arena.speed.slow": "Slow",
   "arena.speed.normal": "Normal",
-  "arena.speed.fast": "Fast"
+  "arena.speed.fast": "Fast",
+  "arena.ailment.poisoned": "Poisoned",
+  "arena.ailment.sick": "Sick",
+  "arena.ailment.blinded": "Blinded",
+  "arena.ailment.silenced": "No magic",
+  "arena.ailment.frightened": "Frightened",
+  "arena.ailment.bleeding": "Bleeding",
+  "arena.ailment.exhausted": "Exhausted",
+  "arena.ailment.cursed": "Cursed"
 }
