@@ -153,6 +153,12 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
 - Perks and flaws: each contestant has at most one perk and one flaw (`flaw: true` in `ARENA.perks`, French names are
   nouns), kept in that order by `normalizePerks` (roster, storage, links); flaws have maluses, tags read by the engine
   (gullible, sleeper, clumsy, coward, hothead, greedy, glutton, unlucky…) and events of their own.
+- Story depth (spec 014, `specs/014-arena-story/`): team `cohesion` (0–10, `team` events, low → splits), grudge
+  `causes` (theft, betrayal, hurt, friend → revenge by `when.cause`, `announce-oath` once per avenger), `wounds`
+  (leg/arm/head, −10 on two skills, cured by care), told kinds get rarer (`state.used`, fights only a little), calm
+  starts and `announce-restless` after 3 quiet periods (`state.calm`), `fame` (favourite ≥ 2, booed ≤ −2), and up to
+  +3 events per period in big arenas. Saved characters keep a record in `localStorage["arenaRecords"]`
+  (`storedRecords.ts`, `addMatch` once per `matchKey`), shown by `ArenaRecord` on roster cards and character pages.
 - Invariants tested over 1,000 matches: one winning side within the round limit, teammates never defeat each other,
   good characters never betray; balanced teams beat single-class teams (coverage bonus, `BALANCE_BONUS`).
 

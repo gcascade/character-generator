@@ -1,6 +1,7 @@
 import type {
   ArenaSetup,
   Decree,
+  Wound,
   EventResult,
   Fighter,
   RollRecord,
@@ -38,6 +39,61 @@ export type MatchState = {
   enter?: (guest: 'gladiator' | 'wanderer', host: Fighter) => Fighter;
   /** Guests already entered. */
   guests: number;
+  /** Times each event kind was told: told ones become rarer (spec 014). */
+  used: Record<string, number>;
+  /** Each team's cohesion, 0–10 (spec 014). */
+  cohesion: Record<string, number>;
+  /** Why a resents b: causes[a][b] (spec 014). */
+  causes: Record<string, Record<string, GrudgeCause>>;
+  /** Periods in a row without anyone leaving the arena. */
+  calm: number;
+};
+
+export type GrudgeCause = 'hurt' | 'theft' | 'betrayal' | 'friend';
+
+export const COHESION_START = 5;
+export const FAVOURITE = 2;
+export const BOOED = -2;
+
+export const cohesionOf = (state: MatchState, f: Fighter) =>
+  state.cohesion[f.sideId] ?? COHESION_START;
+
+/** Changes a team's cohesion (solos and couples have none). */
+export const changeCohesion = (
+  state: MatchState,
+  sideId: string,
+  amount: number,
+) => {
+  if (!(sideId in state.cohesion)) return;
+  state.cohesion[sideId] = Math.max(
+    0,
+    Math.min(10, state.cohesion[sideId] + amount),
+  );
+};
+
+export const changeFame = (f: Fighter, amount: number) => {
+  f.fame = Math.max(-5, Math.min(5, f.fame + amount));
+};
+
+/** Skills each wound hampers (spec 014 FR-003). */
+const WOUNDED_SKILLS: Record<Wound, Skill[]> = {
+  leg: ['athletics', 'stealth'],
+  arm: ['melee', 'ranged'],
+  head: ['perception', 'lore'],
+};
+
+/** A heavy blow that does not defeat may leave a wound. */
+const maybeWound = (state: MatchState, f: Fighter, amount: number) => {
+  if (amount < 9 || f.wounds.length >= 2 || state.random.next() >= 0.25) return;
+  const free = (['leg', 'arm', 'head'] as const).filter(
+    (w) => !f.wounds.includes(w),
+  );
+  f.wounds.push(state.random.pick(free));
+};
+
+/** Care closes one wound. */
+const cure = (f: Fighter) => {
+  f.wounds = f.wounds.slice(1);
 };
 
 /** At most two guests per match (spec 013 FR-004). */
@@ -62,11 +118,18 @@ const addGrudge = (
   a: Fighter,
   b: Fighter,
   why: 'personal' | 'friend',
+  cause: GrudgeCause = why === 'friend' ? 'friend' : 'hurt',
 ) => {
   if (a.id === b.id) return;
   const list = (state.grudges[a.id] ??= {});
   if (list[b.id] !== 'personal') list[b.id] = why;
+  // A theft or a betrayal is remembered over a mere blow.
+  const causes = (state.causes[a.id] ??= {});
+  if (!causes[b.id] || cause !== 'hurt') causes[b.id] = cause;
 };
+
+export const causeOf = (state: MatchState, a: Fighter, b: Fighter) =>
+  state.causes[a.id]?.[b.id];
 
 export const grudgeOf = (state: MatchState, a: Fighter, b: Fighter) =>
   state.grudges[a.id]?.[b.id];
@@ -116,6 +179,7 @@ export const skillValue = (state: MatchState, f: Fighter, skill: Skill) => {
   value += state.balance[f.id] ?? 0;
   if (f.companion) value += animal(f.companion)?.bonuses?.[skill] ?? 0;
   if (isWounded(f) && PHYSICAL.includes(skill)) value -= 10;
+  for (const w of f.wounds) if (WOUNDED_SKILLS[w].includes(skill)) value -= 10;
   if (f.hunger >= STARVING) value -= 10;
   else if (f.hunger >= HUNGRY) value -= 5;
   return value;
@@ -222,6 +286,15 @@ export const fitsActor = (
   if (when.companion !== undefined && when.companion !== !!a.companion)
     return false;
   if (when.hunger !== undefined && a.hunger < when.hunger) return false;
+  if (when.wound && !a.wounds.includes(when.wound)) return false;
+  if (when.fame === 'favourite' && a.fame < FAVOURITE) return false;
+  if (when.fame === 'booed' && a.fame > BOOED) return false;
+  if (when.cohesion) {
+    if (!(a.sideId in state.cohesion)) return false;
+    const c = cohesionOf(state, a);
+    if (when.cohesion === 'high' && c < 7) return false;
+    if (when.cohesion === 'low' && c > 3) return false;
+  }
   if (when.relic) {
     if (state.decree?.type !== 'relic' || state.winner) return false;
     const holder = Object.values(state.fighters).find((f) => f.relic);
@@ -254,9 +327,13 @@ const hurt = (
   by?: Fighter,
 ): boolean => {
   const armour = hasItemTag(target, 'armour') ? 2 : 0;
-  target.hp -= Math.max(1, amount - armour);
+  const dealt = Math.max(1, amount - armour);
+  target.hp -= dealt;
   if (by) addGrudge(state, target, by, 'personal');
-  if (target.hp > 0) return false;
+  if (target.hp > 0) {
+    maybeWound(state, target, dealt);
+    return false;
+  }
   if (!by && standingCount(state) <= 1) {
     target.hp = 1;
     return false;
@@ -265,9 +342,11 @@ const hurt = (
   target.standing = false;
   target.defeatedRound = state.round;
   leaveArena(state, target);
+  changeCohesion(state, target.sideId, -1);
   if (by) {
     target.defeatedBy = by.id;
     by.defeats++;
+    changeFame(by, 1);
     // Teammates and the partner of the fallen remember who did it.
     for (const f of Object.values(state.fighters)) {
       if (
@@ -534,17 +613,20 @@ export const resolveEvent = (
     }
     case 'rest':
       heal(a, kind.damage ?? 4);
+      if ((kind.damage ?? 4) >= 8) cure(a);
       return result('only');
     case 'quiet':
       return result('only');
     case 'potion': {
       const used = consume(a, 'heal');
       heal(a, 14);
+      cure(a);
       return result('only', used ? { itemId: used } : {});
     }
     case 'treat': {
       if (fighterCheck(state, a, 'healing', modifier).success) {
         heal(a, 8);
+        cure(a);
         return result('success');
       }
       return result('failure');
@@ -626,7 +708,7 @@ export const resolveEvent = (
       ) {
         b.items = b.items.filter((i) => i !== taken);
         if (a.items.length < MAX_HELD) a.items.push(taken);
-        addGrudge(state, b, a, 'personal');
+        addGrudge(state, b, a, 'personal', 'theft');
         return result('success', { itemId: taken });
       }
       scratch(a, 2);
@@ -639,7 +721,9 @@ export const resolveEvent = (
       const bonus = hasPerkTag(a, 'healer') ? 10 : 0;
       if (fighterCheck(state, a, 'healing', modifier + bonus).success) {
         heal(b, 10);
+        cure(b);
         addBond(state, a, b, 2);
+        changeCohesion(state, a.sideId, 1);
         return result('success');
       }
       return result('failure');
@@ -650,6 +734,7 @@ export const resolveEvent = (
       a.hunger = Math.max(0, a.hunger - 2);
       b.hunger = Math.max(0, b.hunger - 3);
       addBond(state, a, b, 1);
+      if (sameSide(a, b)) changeCohesion(state, a.sideId, 1);
       return result('only');
     case 'banter':
       addBond(state, a, b, 1);
@@ -685,7 +770,7 @@ export const resolveEvent = (
     case 'betray': {
       a.allianceId = undefined;
       b.allianceId = undefined;
-      addGrudge(state, b, a, 'personal');
+      addGrudge(state, b, a, 'personal', 'betrayal');
       const damage =
         weaponDamage(state, a, bestStyle(state, a)) + 6 + random.int(5);
       if (hurt(state, b, damage, a))
@@ -695,6 +780,7 @@ export const resolveEvent = (
     case 'protect': {
       const { outcome, defeated } = fight(state, a, c, bestStyle(state, a), 5);
       addBond(state, a, b, 2);
+      if (sameSide(a, b)) changeCohesion(state, a.sideId, 1);
       const map: Record<FightOutcome, string> = {
         defeat: 'defeat',
         defeated: 'defeated',
@@ -915,7 +1001,10 @@ export const resolveEvent = (
         feed(a);
         heal(a, 3);
       }
-      if (kind.effect === 'heal') heal(a, 6);
+      if (kind.effect === 'heal') {
+        heal(a, 6);
+        cure(a);
+      }
       if (kind.effect === 'leave') a.companion = undefined;
       if (kind.effect === 'find') {
         const found = findItem(state, a);
@@ -962,7 +1051,7 @@ export const resolveEvent = (
       ) {
         b.relic = undefined;
         a.relic = true;
-        addGrudge(state, b, a, 'personal');
+        addGrudge(state, b, a, 'personal', 'theft');
         return result('success', { notable: true });
       }
       const { outcome, defeated } = fight(state, b, a);
@@ -980,6 +1069,22 @@ export const resolveEvent = (
         return result('success', { notable: true });
       }
       scratch(a, 3);
+      return result('failure');
+    }
+    case 'team': {
+      // Life within a team (spec 014 FR-001): b is a teammate.
+      const change = kind.cohesion ?? 1;
+      if (!kind.skill) {
+        changeCohesion(state, a.sideId, change);
+        if (change > 0) addBond(state, a, b, 1);
+        return result('only');
+      }
+      if (fighterCheck(state, a, skill, modifier).success) {
+        changeCohesion(state, a.sideId, change);
+        addBond(state, a, b, 1);
+        return result('success');
+      }
+      changeCohesion(state, a.sideId, -Math.abs(change) - 1);
       return result('failure');
     }
     default:

@@ -1,6 +1,7 @@
 import {
   Brightness2 as NightIcon,
   EmojiEvents as FinaleIcon,
+  Healing as WoundIcon,
   PersonOff as DefeatIcon,
   WbSunny as DayIcon,
 } from '@mui/icons-material';
@@ -198,6 +199,12 @@ const EventLine: FC<EventLineProps> = ({
     );
   }
   const sides = eventSides(event);
+  // Wounds this event left (spec 014).
+  const newWounds = Object.entries(event.after ?? {}).flatMap(([id, after]) =>
+    (after.wounds ?? [])
+      .filter((w) => !event.before?.[id]?.wounds?.includes(w))
+      .map((wound) => ({ id, wound })),
+  );
   return (
     <Box
       component="li"
@@ -216,6 +223,22 @@ const EventLine: FC<EventLineProps> = ({
       </Fade>
       <Box sx={{ flexGrow: 1, minWidth: 0 }}>
         {story}
+        {done && newWounds.length > 0 && (
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mt: 0.5 }}>
+            {newWounds.map(({ id, wound }) => (
+              <Chip
+                key={`${id}-${wound}`}
+                size="small"
+                variant="outlined"
+                icon={<WoundIcon fontSize="small" />}
+                label={t('arena.newWound', {
+                  wound: t(`arena.wound.${wound}`),
+                  name: character(id).firstName,
+                })}
+              />
+            ))}
+          </Box>
+        )}
         {done && event.defeated.length > 0 && (
           <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mt: 0.5 }}>
             {event.defeated.map((id) => (

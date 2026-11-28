@@ -1313,6 +1313,101 @@
       "success": "Une branche tombe d'un arbre mort, exactement là où se tenait {a} une seconde plus tôt.",
       "failure": "Un oiseau laisse tomber quelque chose sur {a}, puis une branche, puis tombe lui-même.",
       "defeated": "La foudre frappe le seul arbre de la plaine, sous lequel s'abrite {a} ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-team-loot": {
+      "success": "{a} et {b} se disputent la meilleure trouvaille du jour, puis {a} finit par proposer un partage équitable. Tout le monde râle, et accepte.",
+      "failure": "{a} et {b} se disputent la meilleure trouvaille du jour. Le ton monte ; on claquerait des portes, s'il y avait des portes."
+    },
+    "event-team-watch": {
+      "only": "{a} monte la garde toute la nuit : pour une fois, {b} peut dormir."
+    },
+    "event-team-plan": {
+      "success": "{a} trace un plan dans la poussière : qui éclaire, qui garde, qui cherche à manger. {b} approuve ; l'équipe a un plan.",
+      "failure": "{a} trace un plan dans la poussière. {b} y relève trois failles, à voix haute, devant tout le monde."
+    },
+    "event-team-training": {
+      "only": "{a} et {b} s'entraînent une heure avec des bâtons, en riant plus qu'en se battant."
+    },
+    "event-team-supplies": {
+      "success": "{a} fait l'inventaire des provisions de l'équipe et les rationne si bien qu'il faut le reconnaître ; {b} le fait, de mauvaise grâce.",
+      "failure": "{a} fait l'inventaire des provisions de l'équipe : la moitié est pourrie. {b} veut savoir qui s'en est chargé."
+    },
+    "event-team-rivalry": {
+      "only": "{a} et {b} n'ont pas oublié leur vieille rivalité : chaque mot échangé aujourd'hui est une pique."
+    },
+    "event-team-grumble": {
+      "only": "{a} grommelle que cette équipe ne mène nulle part. {b} ne prend même pas la peine de répondre."
+    },
+    "event-team-calm": {
+      "success": "{a} rejoint {b} à l'écart et parle longtemps. Rien n'est réglé, mais le pire est passé.",
+      "failure": "{a} tente de faire la paix avec {b}, et ne fait qu'envenimer les choses."
+    },
+    "event-team-song": {
+      "only": "Autour du feu, {a} entonne le chant de l'équipe et {b} reprend en chœur, faux et fier de l'être."
+    },
+    "event-team-cover": {
+      "only": "{a} et {b} se déplacent comme un seul corps désormais : un regard suffit pour savoir qui passe devant."
+    },
+    "event-split-cohesion": {
+      "only": "{a} en a assez des disputes : sans un mot pour {b}, {a} ramasse ses affaires et quitte l'équipe."
+    },
+    "event-revenge-theft": {
+      "win": "{a} reconnaît {b}, qui lui a tout volé, et compte tout récupérer, avec les intérêts. {b} s'enfuit, avec quelques bleus en prime.",
+      "lose": "{a} reconnaît {b}, qui lui a tout volé, et compte tout récupérer, avec les intérêts. {b} gagne encore ; {a} repart les mains vides, une deuxième fois.",
+      "draw": "{a} reconnaît {b}, qui lui a tout volé, et compte tout récupérer, avec les intérêts. Ils se battent jusqu'à l'épuisement. La dette reste ouverte.",
+      "defeat": "{a} reconnaît {b}, qui lui a tout volé, et compte tout récupérer, avec les intérêts. La dette est payée en entier ; les gardiens de l'arène emportent {b} hors de l'arène.",
+      "defeated": "{a} reconnaît {b}, qui lui a tout volé, et compte tout récupérer, avec les intérêts. {b} garde le butin, et le dernier mot ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-revenge-betrayal": {
+      "win": "{a} n'a pas oublié le coup de poignard dans le dos : aujourd'hui, {b} va le payer. {a} prend le dessus et fait supplier {b} avant de lâcher prise.",
+      "lose": "{a} n'a pas oublié le coup de poignard dans le dos : aujourd'hui, {b} va le payer. {b} trahit une deuxième fois, avec une poignée de sable dans les yeux ; {a} recule.",
+      "draw": "{a} n'a pas oublié le coup de poignard dans le dos : aujourd'hui, {b} va le payer. Aucun ne cède. La haine reste entière.",
+      "defeat": "{a} n'a pas oublié le coup de poignard dans le dos : aujourd'hui, {b} va le payer. La trahison se paie ; les gardiens de l'arène emportent {b} hors de l'arène.",
+      "defeated": "{a} n'a pas oublié le coup de poignard dans le dos : aujourd'hui, {b} va le payer. {b} termine ce qui avait été commencé ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-revenge-oath": {
+      "win": "{a} traque {b} depuis des jours pour tenir le serment fait devant un ami tombé. {b} s'échappe en sang, en sachant que le serment tient toujours.",
+      "lose": "{a} traque {b} depuis des jours pour tenir le serment fait devant un ami tombé. {b} a l'avantage aujourd'hui ; {a} recule, le serment en suspens.",
+      "draw": "{a} traque {b} depuis des jours pour tenir le serment fait devant un ami tombé. Ils se battent jusqu'à la nuit. Le serment attend.",
+      "defeat": "{a} traque {b} depuis des jours pour tenir le serment fait devant un ami tombé. Le serment est tenu ; les gardiens de l'arène emportent {b} hors de l'arène.",
+      "defeated": "{a} traque {b} depuis des jours pour tenir le serment fait devant un ami tombé. {b} coupe court au serment ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-wound-limp": {
+      "success": "La jambe blessée, {a} traverse en boitant une ravine caillouteuse, lentement, et passe.",
+      "failure": "La jambe blessée lâche dans une ravine caillouteuse ; {a} tombe lourdement.",
+      "defeated": "La jambe blessée lâche au pire moment, au bord d'une ravine ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-wound-splint": {
+      "success": "{a} se fabrique une attelle avec deux branches et une bande de tissu. Le bras tiendra.",
+      "failure": "{a} tente de remettre sans aide le bras blessé en place, et manque de s'évanouir de douleur."
+    },
+    "event-wound-bandage": {
+      "success": "{a} nettoie la plaie de la jambe dans un ruisseau et la bande serré. La marche va déjà mieux.",
+      "failure": "{a} bande la jambe blessée trop serré, et passe la nuit avec le pied engourdi."
+    },
+    "event-wound-dizzy": {
+      "only": "Depuis le coup reçu à la tête, {a} voit tout en double, et parle un moment à un arbre."
+    },
+    "event-wound-rest": {
+      "success": "{a} dort une longue nuit sans bouger, et se réveille la tête claire.",
+      "failure": "{a} ne trouve pas le sommeil, tant la tête cogne."
+    },
+    "event-crowd-cheers": {
+      "only": "Quand {a} passe devant les tribunes, toute la foule se lève pour applaudir. Ça vaut une nuit de sommeil."
+    },
+    "event-crowd-flowers": {
+      "only": "Une pluie de fleurs tombe des tribunes sur {a}, et au milieu, {item}."
+    },
+    "event-crowd-bets": {
+      "only": "Dans les tribunes, les parieurs misent désormais tout sur {a}. Tout un rang scande ce nom."
+    },
+    "event-crowd-boos": {
+      "success": "La foule hue {a} et lance tout ce qui lui tombe sous la main ; {a} esquive tout, avec un rictus.",
+      "failure": "La foule hue {a} et lance tout ce qui lui tombe sous la main. Un chou, puis une pierre, font mouche.",
+      "defeated": "La haine de la foule envers {a} tourne à la grêle de pierres ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-crowd-silence": {
+      "only": "Partout où passe {a}, les tribunes se taisent, puis chuchotent. Ici, personne n'oublie."
     }
   },
   "rounds": {
@@ -1329,6 +1424,8 @@
     "announce-recap-night": "L'aube se lève. Hors de l'arène cette nuit : {all}.",
     "announce-quiet-day": "Le soleil se couche sur une journée sans perte : personne n'a quitté l'arène.",
     "announce-quiet-night": "L'aube se lève après une nuit sans perte : personne n'a quitté l'arène.",
+    "announce-restless": "Trois périodes sans une seule perte : la foule tape des pieds et siffle. Elle veut du sang, et les maîtres de l'arène l'entendent.",
+    "announce-oath": "Devant le corps à terre, {a} en fait le serment à voix haute : {b} va payer.",
     "announce-decree-survive": "Les trompettes sonnent, et les maîtres de l'arène lèvent la main : quiconque tiendra encore debout à l'aube du jour {count} aura sa part de la victoire.",
     "announce-decree-relic": "Les trompettes sonnent : une relique d'or a été cachée quelque part dans l'arène. Qui la rapportera aux portes remportera les jeux.",
     "announce-decree-champion": "Les trompettes sonnent : la foule réclame un champion. La première personne à mettre {count} adversaires hors de l'arène remportera les jeux.",

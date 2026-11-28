@@ -20,8 +20,15 @@ import {
 } from '../content/arena';
 import { newSeed } from '../content/random';
 import { ARENA_KEY, parseStoredArena, saveArena } from '../content/storedArena';
+import {
+  addMatch,
+  type ArenaRecord,
+  parseStoredRecords,
+  RECORDS_KEY,
+  saveRecords,
+} from '../content/storedRecords';
 import type { Locale } from '../i18n';
-import type { ArenaSetup } from '../types/arena';
+import type { ArenaSetup, Match } from '../types/arena';
 import type { Character } from '../types/character';
 import type { Party } from '../types/party';
 
@@ -42,6 +49,10 @@ export type ArenaContextType = {
   newDraw: VoidFunction;
   /** Replaces the whole setup (a shared match). */
   replace: (setup: ArenaSetup) => void;
+  /** Arena results of a saved character (spec 014). */
+  recordOf: (sourceId: string) => ArenaRecord | undefined;
+  /** Counts a finished match for the saved characters in it, once. */
+  recordMatch: (setup: ArenaSetup, match: Match) => void;
 };
 
 export const ArenaContext = createContext<ArenaContextType | undefined>(
@@ -54,6 +65,12 @@ export const ArenaProvider: FC<{ children: ReactNode }> = ({ children }) => {
   );
 
   useEffect(() => saveArena(setup), [setup]);
+
+  const [records, setRecords] = useState(() =>
+    parseStoredRecords(localStorage.getItem(RECORDS_KEY)),
+  );
+
+  useEffect(() => saveRecords(records), [records]);
 
   const value = useMemo<ArenaContextType>(
     () => ({
@@ -74,8 +91,11 @@ export const ArenaProvider: FC<{ children: ReactNode }> = ({ children }) => {
       newDraw: () =>
         setSetup((s) => ({ ...s, seed: newSeed(), shownRounds: 1 })),
       replace: (next) => setSetup(next),
+      recordOf: (sourceId) => records.records[sourceId],
+      recordMatch: (played, match) =>
+        setRecords((r) => addMatch(r, played, match)),
     }),
-    [setup],
+    [setup, records],
   );
 
   return (

@@ -124,7 +124,14 @@ export type Fighter = {
   hunger: number;
   /** Holds the relic of a decree (spec 013). */
   relic?: boolean;
+  /** Named wounds that hamper some skills until treated (spec 014). */
+  wounds: Wound[];
+  /** How the crowd sees them: favourite from 3, booed from −3 (spec 014). */
+  fame: number;
 };
+
+export const WOUNDS = ['leg', 'arm', 'head'] as const;
+export type Wound = (typeof WOUNDS)[number];
 
 export type EventOutcome = string;
 
@@ -180,7 +187,7 @@ export type FighterState = Pick<
   | 'companion'
   | 'relic'
 > &
-  Partial<Pick<Fighter, 'hunger'>>;
+  Partial<Pick<Fighter, 'hunger' | 'wounds' | 'fame'>>;
 
 export type Round = {
   number: number;

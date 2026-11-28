@@ -42,4 +42,17 @@ describe('ContestantCard', () => {
     );
     expect(onRemove).toHaveBeenCalledOnce();
   });
+
+  it("shows a saved character's arena record (spec 014)", () => {
+    render(
+      <ContestantCard
+        contestant={contestant}
+        skills={skills}
+        record={{ matches: 3, wins: 1, defeats: 4 }}
+      />,
+    );
+    expect(
+      screen.getByRole('region', { name: 'Arena record' }),
+    ).toHaveTextContent('Matches: 3, wins: 1, foes defeated: 4');
+  });
 });
