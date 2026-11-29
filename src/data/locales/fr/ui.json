@@ -402,5 +402,16 @@
   "arena.randomFigure": "Un personnage secondaire au hasard",
   "arena.theme": "Arène",
   "arena.themeClassic": "Arène classique",
-  "arena.themeClassicHint": "Un peu de tout : forêts, rivières, ruines et plaines."
+  "arena.themeClassicHint": "Un peu de tout : forêts, rivières, ruines et plaines.",
+  "arena.format": "Format",
+  "arena.singleMatch": "Match unique",
+  "arena.tournamentOf": "Tournoi en {count}",
+  "arena.standings": "Classement du tournoi",
+  "arena.standingsAfter": "Après le match {played} sur {total}",
+  "arena.tournamentChampion": "Le tournoi est remporté par {name}",
+  "arena.wins": "Victoires",
+  "arena.points": "Points",
+  "arena.pointsRule": "5 points pour une victoire, 1 par adversaire battu, 1 pour la finale.",
+  "arena.nextMatch": "Match suivant",
+  "arena.matchOf": "Match {current} sur {total}"
 }

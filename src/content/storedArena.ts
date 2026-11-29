@@ -55,6 +55,14 @@ export const arenaSetupSchema = z
   .object({
     contestants: z.array(contestantSchema).max(MAX_CONTESTANTS),
     figures: z.array(figureSchema).max(MAX_FIGURES).optional().catch(undefined),
+    tournament: z
+      .object({
+        matches: z.union([z.literal(3), z.literal(5)]),
+        current: z.number().int().min(0).max(4),
+      })
+      .refine((t) => t.current < t.matches)
+      .optional()
+      .catch(undefined),
     theme: z
       .enum(ARENA.themes.map((t) => t.id) as [string, ...string[]])
       .optional()

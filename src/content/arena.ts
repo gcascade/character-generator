@@ -1273,3 +1273,55 @@ export const fillRoster = (
   }
   return next;
 };
+
+// --- Tournaments (spec 016) ---------------------------------------------------
+
+/** Match `n` of a tournament: the same roster, its own seed. */
+export const tournamentMatch = (setup: ArenaSetup, n: number): ArenaSetup => ({
+  ...setup,
+  seed: `${setup.seed}:${n}`,
+});
+
+/** Points for a match: 5 for a win, 1 per foe defeated, 1 for reaching the finale. */
+export const POINTS = { win: 5, defeat: 1, finale: 1 } as const;
+
+export type Standing = {
+  id: string;
+  points: number;
+  wins: number;
+  defeats: number;
+};
+
+/** Standings after matches 0 to `upTo` (recomputed from the seeds, never stored). */
+export const tournamentStandings = (
+  setup: ArenaSetup,
+  upTo: number,
+): Standing[] => {
+  const rows = new Map<string, Standing>(
+    setup.contestants.map((c) => [
+      c.id,
+      { id: c.id, points: 0, wins: 0, defeats: 0 },
+    ]),
+  );
+  for (let n = 0; n <= upTo; n++) {
+    const played = tournamentMatch(setup, n);
+    const match = simulate(played);
+    const { winners } = summarize(played, match);
+    const finale = match.rounds
+      .at(-1)
+      ?.events.find((e) => e.eventId === 'announce-finale');
+    for (const row of rows.values()) {
+      const fighter = match.fighters[row.id];
+      const won = winners.includes(row.id);
+      row.wins += won ? 1 : 0;
+      row.defeats += fighter.defeats;
+      row.points +=
+        (won ? POINTS.win : 0) +
+        fighter.defeats * POINTS.defeat +
+        (finale?.actors.includes(row.id) ? POINTS.finale : 0);
+    }
+  }
+  return [...rows.values()].sort(
+    (a, b) => b.points - a.points || b.wins - a.wins || b.defeats - a.defeats,
+  );
+};

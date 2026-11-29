@@ -106,6 +106,14 @@ export type Figure = {
 
 export const MAX_FIGURES = 6;
 
+export const TOURNAMENT_SIZES = [3, 5] as const;
+
+export type Tournament = {
+  matches: (typeof TOURNAMENT_SIZES)[number];
+  /** The match being shown, from 0. */
+  current: number;
+};
+
 export type ArenaSetup = {
   contestants: Contestant[];
   sides: Side[];
@@ -113,6 +121,8 @@ export type ArenaSetup = {
   figures?: Figure[];
   /** The arena's theme (spec 016); none is the classic arena. */
   theme?: string;
+  /** A tournament of several matches with the same roster (spec 016). */
+  tournament?: Tournament;
   seed: string;
   /** Rounds the player has revealed (0 = setup view). */
   shownRounds: number;

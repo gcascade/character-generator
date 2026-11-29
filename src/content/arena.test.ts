@@ -16,6 +16,8 @@ import {
   setPerks,
   simulate,
   summarize,
+  tournamentMatch,
+  tournamentStandings,
 } from './arena';
 import { renderEvent } from './arenaText';
 import { ARENA } from './data';
@@ -931,5 +933,42 @@ describe('themed arenas (spec 016)', () => {
         ).toBeUndefined();
       }
     }
+  });
+});
+
+describe('tournaments (spec 016)', () => {
+  it('gives each match its own seed, and sums the points of every match', () => {
+    const setup = {
+      ...fillRoster(emptySetup(), 8, 'mixed', 'en'),
+      seed: 'cup',
+      tournament: { matches: 3 as const, current: 0 },
+    };
+    expect(tournamentMatch(setup, 1).seed).not.toBe(
+      tournamentMatch(setup, 2).seed,
+    );
+    const standings = tournamentStandings(setup, 2);
+    expect(standings).toHaveLength(setup.contestants.length);
+    // Three matches: three wins handed out (or more, for teams and shared victories).
+    expect(standings.reduce((n, r) => n + r.wins, 0)).toBeGreaterThanOrEqual(3);
+    let points = 0;
+    for (let n = 0; n < 3; n++) {
+      const played = tournamentMatch(setup, n);
+      const match = simulate(played);
+      const { winners } = summarize(played, match);
+      const finale = match.rounds
+        .at(-1)!
+        .events.find((e) => e.eventId === 'announce-finale');
+      for (const c of setup.contestants) {
+        points +=
+          (winners.includes(c.id) ? 5 : 0) +
+          match.fighters[c.id].defeats +
+          (finale?.actors.includes(c.id) ? 1 : 0);
+      }
+    }
+    expect(standings.reduce((n, r) => n + r.points, 0)).toBe(points);
+    for (let i = 1; i < standings.length; i++)
+      expect(standings[i - 1].points).toBeGreaterThanOrEqual(
+        standings[i].points,
+      );
   });
 });

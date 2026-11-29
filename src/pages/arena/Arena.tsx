@@ -27,7 +27,14 @@ import {
   useMediaQuery,
   useTheme,
 } from '@mui/material';
-import React, { FC, useContext, useEffect, useMemo, useState } from 'react';
+import React, {
+  FC,
+  ReactNode,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import ShareDialog from '../../components/common/share/ShareDialog';
 import ContestantCard from '../../components/arena/contestantCard/ContestantCard';
@@ -35,6 +42,8 @@ import LoadoutPicker from '../../components/arena/loadoutPicker/LoadoutPicker';
 import RosterBuilder from '../../components/arena/rosterBuilder/RosterBuilder';
 import FigurePicker from '../../components/arena/figurePicker/FigurePicker';
 import ThemePicker from '../../components/arena/themePicker/ThemePicker';
+import FormatPicker from '../../components/arena/formatPicker/FormatPicker';
+import TournamentStandings from '../../components/arena/tournamentStandings/TournamentStandings';
 import { NpcContext } from '../../contexts/NpcContext';
 import { generateNpc } from '../../content/npc';
 import ContestantStatus from '../../components/arena/contestantStatus/ContestantStatus';
@@ -44,6 +53,8 @@ import {
   canStart,
   contestantSkills,
   figureOf,
+  tournamentMatch,
+  tournamentStandings,
   matchSetup,
   simulate,
   summarize,
@@ -158,6 +169,8 @@ type MatchViewProps = {
   onUseRoster?: VoidFunction;
   /** The summary is shown: own matches count for the records (spec 014). */
   onFinished?: (match: Match) => void;
+  /** Shown under the summary (a tournament's standings). */
+  afterSummary?: ReactNode;
 };
 
 /** The match told round by round, up to the rounds the player has revealed. */
@@ -169,6 +182,7 @@ const MatchView: FC<MatchViewProps> = ({
   onBack,
   onUseRoster,
   onFinished,
+  afterSummary,
 }) => {
   const t = useT();
   const { locale } = useLocale();
@@ -341,6 +355,7 @@ const MatchView: FC<MatchViewProps> = ({
       {finished && (
         <MatchSummary setup={full} summary={summarize(setup, match)} />
       )}
+      {finished && afterSummary}
       <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
         {!finished && (
           <>
@@ -492,6 +507,24 @@ const Arena: FC = () => {
   const { party, savedParties } = useParty();
   const start = canStart(setup);
   const watching = setup.shownRounds > 0 && start.ok;
+  // In a tournament, each match has its own seed (spec 016).
+  const { tournament } = setup;
+  const played = tournament
+    ? tournamentMatch(setup, tournament.current)
+    : setup;
+  // Several whole matches to replay: only when the setup changes.
+  const { contestants, sides, seed, theme, figures } = setup;
+  const matchIndex = tournament?.current;
+  const standings = useMemo(
+    () =>
+      matchIndex === undefined
+        ? undefined
+        : tournamentStandings(
+            { contestants, sides, seed, theme, figures, shownRounds: 0 },
+            matchIndex,
+          ),
+    [contestants, sides, seed, theme, figures, matchIndex],
+  );
   const shared = useSharedMatch();
 
   if (shared) {
@@ -533,13 +566,49 @@ const Arena: FC = () => {
         <Typography variant="h3" component="h1">
           {t('arena.title')}
         </Typography>
+        {tournament && (
+          <Typography
+            variant="h5"
+            component="p"
+            sx={{ color: 'text.secondary' }}
+          >
+            {t('arena.matchOf', {
+              current: tournament.current + 1,
+              total: tournament.matches,
+            })}
+          </Typography>
+        )}
         <MatchView
-          setup={setup}
+          key={played.seed}
+          setup={played}
           shownRounds={setup.shownRounds}
           onShow={arena.showRounds}
           onPlayAgain={arena.newDraw}
           onBack={() => arena.showRounds(0)}
-          onFinished={(match) => arena.recordMatch(setup, match)}
+          onFinished={(match) => arena.recordMatch(played, match)}
+          afterSummary={
+            tournament && (
+              <>
+                <TournamentStandings
+                  setup={setup}
+                  standings={standings ?? []}
+                  played={tournament.current + 1}
+                  total={tournament.matches}
+                />
+                {tournament.current < tournament.matches - 1 && (
+                  <Box>
+                    <Button
+                      variant="contained"
+                      startIcon={<NextIcon />}
+                      onClick={arena.nextMatch}
+                    >
+                      {t('arena.nextMatch')}
+                    </Button>
+                  </Box>
+                )}
+              </>
+            )
+          }
         />
       </Box>
     );
@@ -576,7 +645,15 @@ const Arena: FC = () => {
         onRandomLoadouts={arena.randomLoadouts}
         onClear={arena.clear}
       />
-      <ThemePicker theme={setup.theme} onChange={arena.setTheme} />
+      <Box
+        sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'center' }}
+      >
+        <ThemePicker theme={setup.theme} onChange={arena.setTheme} />
+        <FormatPicker
+          matches={setup.tournament?.matches}
+          onChange={arena.setTournament}
+        />
+      </Box>
       <FigurePicker
         figures={setup.figures ?? []}
         saved={npcs?.savedNpcs ?? []}

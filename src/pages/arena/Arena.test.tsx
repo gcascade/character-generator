@@ -201,6 +201,29 @@ describe('Arena page — match (spec 012 US2)', () => {
     });
   });
 
+  it('plays a tournament match after match, with standings (spec 016)', async () => {
+    renderArena();
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Add 4 random characters' }),
+    );
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Tournament of 3' }),
+    );
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Start the match' }),
+    );
+    expect(screen.getByText('Match 1 of 3')).toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Skip to the end' }),
+    );
+    expect(
+      screen.getByRole('region', { name: 'Tournament standings' }),
+    ).toHaveTextContent('After match 1 of 3');
+    await userEvent.click(screen.getByRole('button', { name: 'Next match' }));
+    expect(screen.getByText('Match 2 of 3')).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Day 1' })).toBeInTheDocument();
+  });
+
   it('keeps the same events when the language changes', async () => {
     await start();
     const lines = screen.getAllByRole('listitem').length;
