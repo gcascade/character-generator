@@ -39,6 +39,7 @@ import {
   type Figure,
   type Match,
   MAX_FIGURES,
+  type Tournament,
 } from '../types/arena';
 import type { Character } from '../types/character';
 import type { Party } from '../types/party';
@@ -67,6 +68,10 @@ export type ArenaContextType = {
   /** Side characters around the arena (spec 015). */
   addFigure: (figure: Figure) => void;
   removeFigure: (index: number) => void;
+  /** A single match (none) or a tournament of 3 or 5 matches (spec 016). */
+  setTournament: (matches?: Tournament['matches']) => void;
+  /** The next match of the tournament, from its first round. */
+  nextMatch: VoidFunction;
   /** The themed arena, or none for the classic one (spec 016). */
   setTheme: (theme?: string) => void;
   /** Autoplay choices, remembered in this browser. */
@@ -114,7 +119,12 @@ export const ArenaProvider: FC<{ children: ReactNode }> = ({ children }) => {
       showRounds: (count) =>
         setSetup((s) => ({ ...s, shownRounds: Math.max(0, count) })),
       newDraw: () =>
-        setSetup((s) => ({ ...s, seed: newSeed(), shownRounds: 1 })),
+        setSetup((s) => ({
+          ...s,
+          seed: newSeed(),
+          shownRounds: 1,
+          ...(s.tournament && { tournament: { ...s.tournament, current: 0 } }),
+        })),
       replace: (next) => setSetup(next),
       recordOf: (sourceId) => records.records[sourceId],
       recordMatch: (played, match) =>
@@ -132,6 +142,26 @@ export const ArenaProvider: FC<{ children: ReactNode }> = ({ children }) => {
             return s;
           return { ...s, figures: [...figures, figure], shownRounds: 0 };
         }),
+      setTournament: (matches) =>
+        setSetup((s) => {
+          const next = { ...s, shownRounds: 0 };
+          if (matches) next.tournament = { matches, current: 0 };
+          else delete next.tournament;
+          return next;
+        }),
+      nextMatch: () =>
+        setSetup((s) =>
+          s.tournament && s.tournament.current < s.tournament.matches - 1
+            ? {
+                ...s,
+                tournament: {
+                  ...s.tournament,
+                  current: s.tournament.current + 1,
+                },
+                shownRounds: 1,
+              }
+            : s,
+        ),
       setTheme: (theme) =>
         setSetup((s) => {
           const next = { ...s, shownRounds: 0 };
