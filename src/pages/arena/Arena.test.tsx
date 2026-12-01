@@ -220,6 +220,51 @@ describe('Arena page — match (spec 012 US2)', () => {
     expect(day).toHaveTextContent(/the moon swallows the sun/);
   });
 
+  it('applies a preset, shows what was drawn, and saves a custom setup', async () => {
+    renderArena();
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Add 4 random characters' }),
+    );
+    await userEvent.click(screen.getByRole('combobox', { name: 'Setup' }));
+    await userEvent.click(
+      screen.getByRole('option', { name: /^Grand tournament/ }),
+    );
+    expect(screen.getByRole('combobox', { name: 'Arena' })).toHaveTextContent(
+      'At random',
+    );
+    expect(
+      screen.getByRole('combobox', { name: 'Narrator' }),
+    ).toHaveTextContent('Epic');
+    await userEvent.click(screen.getByRole('combobox', { name: 'Arena' }));
+    await userEvent.click(
+      screen.getByRole('option', { name: /^Ruined arena/ }),
+    );
+    expect(screen.getByRole('combobox', { name: 'Setup' })).toHaveTextContent(
+      'Custom',
+    );
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Save this setup' }),
+    );
+    await userEvent.type(
+      screen.getByRole('textbox', { name: 'Name of the setup' }),
+      'Ruins cup{Enter}',
+    );
+    expect(
+      JSON.parse(localStorage.getItem('arenaPresets')!).presets[0],
+    ).toMatchObject({
+      name: 'Ruins cup',
+      config: { theme: 'ruins', season: 'random', matches: 5, voice: 'epic' },
+    });
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Start the match', hidden: true }),
+    );
+    expect(
+      screen.getByText(
+        /^Match 1 of 5 · (Full moon|Harvest festival|Eclipse|No special season)$/,
+      ),
+    ).toBeInTheDocument();
+  });
+
   it('exports the finished match', async () => {
     await start();
     expect(

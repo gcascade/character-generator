@@ -10,6 +10,7 @@ import {
   matchSetup,
   MAX_CONTESTANTS,
   MONSTER_PERIODS,
+  playedSetup,
   randomLoadouts,
   removeContestant,
   roundLimit,
@@ -1003,8 +1004,10 @@ describe('tournaments (spec 016)', () => {
 });
 
 describe('multi-kills, guests and tournament arenas (maintainer feedback)', () => {
-  it('cheers when one hand puts several foes out at once, and lets guests leave after three victories', () => {
+  it('cheers when one hand puts several foes out at once, and puts a price on a winning guest', () => {
     let multi = 0;
+    let bounties = 0;
+    let claimed = 0;
     for (let i = 0; i < 300; i++) {
       const setup = {
         ...seededRoster(16, 'mixed', 'en', `roster${i}`),
@@ -1016,17 +1019,45 @@ describe('multi-kills, guests and tournament arenas (maintainer feedback)', () =
           multi++;
           expect(e.count).toBeGreaterThanOrEqual(2);
         }
-        if (e.eventId === 'announce-guest-leaves') {
-          const guest = match.fighters[e.actors[0]];
-          expect(guest.defeats).toBeGreaterThanOrEqual(3);
-          expect(guest.standing).toBe(false);
+        if (e.eventId === 'announce-bounty') {
+          bounties++;
+          const guest = match.entrants.find((c) => c.id === e.actors[0]);
+          expect(guest?.guest).toBe('gladiator');
+        }
+        if (e.eventId === 'announce-bounty-claimed') {
+          claimed++;
+          const [hunter, guest] = e.actors;
+          expect(match.fighters[guest].defeatedBy).toBe(hunter);
         }
       }
-      for (const g of match.entrants.filter((c) => c.guest === 'gladiator'))
-        if (match.fighters[g.id].standing)
-          expect(match.fighters[g.id].defeats).toBeLessThan(3 + 3);
     }
     expect(multi).toBeGreaterThan(10);
+    expect(bounties).toBeGreaterThan(0);
+    expect(claimed).toBeLessThanOrEqual(bounties);
+  });
+
+  it('draws the arena and the season of a match from its seed when asked', () => {
+    const themes = new Set<string | undefined>();
+    const seasons = new Set<string | undefined>();
+    for (let i = 0; i < 40; i++) {
+      const setup = {
+        ...seededRoster(6, 1, 'en', `draw${i}`),
+        seed: `draw${i}`,
+        randomTheme: true,
+        randomSeason: true,
+      };
+      const played = playedSetup(setup);
+      expect(playedSetup(setup)).toEqual(played);
+      themes.add(played.theme);
+      seasons.add(played.season);
+      const intro = simulate(played).rounds[0].events.map((e) => e.eventId);
+      if (played.theme)
+        expect(intro).toContain(`announce-theme-${played.theme}`);
+      if (played.season)
+        expect(intro).toContain(`announce-season-${played.season}`);
+    }
+    expect(themes.size).toBe(ARENA.themes.length + 1);
+    expect(seasons.size).toBe(ARENA.seasons.length + 1);
   });
 
   it('draws an arena for each match of a tournament when asked', () => {

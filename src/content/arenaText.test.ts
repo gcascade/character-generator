@@ -10,6 +10,19 @@ const bo = { firstName: 'Bo', gender: 'Male' as const };
 const cy = { firstName: 'Cy', gender: 'Non-binary' as const };
 
 describe('arena texts with several actors (spec 012 R7)', () => {
+  it('agrees with the number of names in a list (maintainer feedback)', () => {
+    const text = '{fallen} ne {{fallen:revient|reviennent}} pas.';
+    expect(fillActorText(text, [ana, bo], { lists: { fallen: [1] } })).toBe(
+      'Bo ne revient pas.',
+    );
+    expect(
+      fillActorText(text, [ana, bo, cy], {
+        lists: { fallen: [1, 2] },
+        and: 'et',
+      }),
+    ).toBe('Bo et Cy ne reviennent pas.');
+  });
+
   it('chooses each selection by its own actor', () => {
     expect(
       fillActorText(

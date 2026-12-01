@@ -64,6 +64,8 @@ export const arenaSetupSchema = z
       .refine((t) => t.current < t.matches)
       .optional()
       .catch(undefined),
+    randomTheme: z.boolean().optional().catch(undefined),
+    randomSeason: z.boolean().optional().catch(undefined),
     season: z
       .enum(ARENA.seasons.map((t) => t.id) as [string, ...string[]])
       .optional()

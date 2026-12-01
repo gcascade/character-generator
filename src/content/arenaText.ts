@@ -33,6 +33,8 @@ const ACTORS = ['a', 'b', 'c'] as const;
 // `{{a:masculine|feminine|non-binary}}`: forms chosen by the gender of actor a.
 const SELECTION = /\{\{([abc]):((?:[^{}]|\{\w+\})*)\}\}/g;
 const PLACEHOLDER = /\{(\w+)\}/g;
+// `{{fallen:singular|plural}}`: forms chosen by the number of names in a list.
+const NUMBER = /\{\{(all|others|fallen|hurt|looter):([^{}|]*)\|([^{}|]*)\}\}/g;
 
 const genderIndex = (gender: Gender) =>
   gender === 'Male' ? 0 : gender === 'Female' ? 1 : 2;
@@ -53,7 +55,20 @@ export const fillActorText = (
     if (!found) throw new Error(`Missing actor {${key}} in "${text}"`);
     return found;
   };
-  const selected = text.replace(SELECTION, (whole, key: string, forms) => {
+  const counted = text.replace(
+    NUMBER,
+    (
+      whole,
+      key: 'all' | 'others' | 'fallen' | 'hurt' | 'looter',
+      one,
+      many,
+    ) => {
+      const list = extras.lists?.[key];
+      if (!list) throw new Error(`Missing list {${key}} in "${text}"`);
+      return list.length === 1 ? (one as string) : (many as string);
+    },
+  );
+  const selected = counted.replace(SELECTION, (whole, key: string, forms) => {
     const options = (forms as string).split('|');
     if (options.length !== 3) {
       throw new Error(`Expected 3 gender forms in "${whole}"`);

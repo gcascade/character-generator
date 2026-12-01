@@ -7,6 +7,15 @@ import React, {
   useState,
 } from 'react';
 import {
+  configOf,
+  parseStoredPresets,
+  PRESETS_KEY,
+  savePresets,
+  withConfig,
+  type ArenaConfig,
+  type Preset,
+} from '../content/arenaConfig';
+import {
   addCharacter,
   addParty,
   addRandom,
@@ -40,7 +49,6 @@ import {
   type Figure,
   type Match,
   MAX_FIGURES,
-  type Tournament,
 } from '../types/arena';
 import type { Character } from '../types/character';
 import type { Party } from '../types/party';
@@ -71,16 +79,15 @@ export type ArenaContextType = {
   /** Side characters around the arena (spec 015). */
   addFigure: (figure: Figure) => void;
   removeFigure: (index: number) => void;
-  /** A single match (none) or a tournament of 3 or 5 matches (spec 016). */
-  setTournament: (matches?: Tournament['matches']) => void;
-  /** A new arena for each match of the tournament. */
-  setRandomArena: (randomArena: boolean) => void;
+  /** Arena, season, format and narrator (maintainer feedback: presets). */
+  config: ArenaConfig;
+  setConfig: (config: ArenaConfig) => void;
   /** The next match of the tournament, from its first round. */
   nextMatch: VoidFunction;
-  /** The season of the games, or none. */
-  setSeason: (season?: string) => void;
-  /** The themed arena, or none for the classic one (spec 016). */
-  setTheme: (theme?: string) => void;
+  /** Presets saved in this browser. */
+  presets: Preset[];
+  savePreset: (name: string) => void;
+  deletePreset: (id: string) => void;
   /** Autoplay choices, remembered in this browser. */
   playback: Playback;
   setPlayback: (playback: Playback) => void;
@@ -108,6 +115,12 @@ export const ArenaProvider: FC<{ children: ReactNode }> = ({ children }) => {
   );
 
   useEffect(() => savePlayback(playback), [playback]);
+
+  const [presets, setPresets] = useState(() =>
+    parseStoredPresets(localStorage.getItem(PRESETS_KEY)),
+  );
+
+  useEffect(() => savePresets(presets), [presets]);
 
   const value = useMemo<ArenaContextType>(
     () => ({
@@ -150,28 +163,23 @@ export const ArenaProvider: FC<{ children: ReactNode }> = ({ children }) => {
             return s;
           return { ...s, figures: [...figures, figure], shownRounds: 0 };
         }),
-      setTournament: (matches) =>
-        setSetup((s) => {
-          const next = { ...s, shownRounds: 0 };
-          if (matches)
-            next.tournament = {
-              matches,
-              current: 0,
-              ...(s.tournament?.randomArena && { randomArena: true }),
-            };
-          else delete next.tournament;
-          return next;
-        }),
-      setRandomArena: (randomArena) =>
-        setSetup((s) =>
-          s.tournament
-            ? {
-                ...s,
-                shownRounds: 0,
-                tournament: { ...s.tournament, randomArena },
-              }
-            : s,
-        ),
+      config: configOf(setup, playback.voice),
+      setConfig: (config) => {
+        setSetup((s) => withConfig(s, config));
+        setPlayback((p) => ({ ...p, voice: config.voice }));
+      },
+      presets,
+      savePreset: (name) =>
+        setPresets((list) => [
+          {
+            id: crypto.randomUUID(),
+            name: name.trim().slice(0, 60),
+            config: configOf(setup, playback.voice),
+          },
+          ...list,
+        ]),
+      deletePreset: (id) =>
+        setPresets((list) => list.filter((p) => p.id !== id)),
       nextMatch: () =>
         setSetup((s) =>
           s.tournament && s.tournament.current < s.tournament.matches - 1
@@ -185,20 +193,6 @@ export const ArenaProvider: FC<{ children: ReactNode }> = ({ children }) => {
               }
             : s,
         ),
-      setSeason: (season) =>
-        setSetup((s) => {
-          const next = { ...s, shownRounds: 0 };
-          if (season) next.season = season;
-          else delete next.season;
-          return next;
-        }),
-      setTheme: (theme) =>
-        setSetup((s) => {
-          const next = { ...s, shownRounds: 0 };
-          if (theme) next.theme = theme;
-          else delete next.theme;
-          return next;
-        }),
       removeFigure: (index) =>
         setSetup((s) => ({
           ...s,
@@ -206,7 +200,7 @@ export const ArenaProvider: FC<{ children: ReactNode }> = ({ children }) => {
           shownRounds: 0,
         })),
     }),
-    [setup, records, playback],
+    [setup, records, playback, presets],
   );
 
   return (
