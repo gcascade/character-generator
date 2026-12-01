@@ -4534,7 +4534,8 @@
       "type": "gear",
       "actors": "group",
       "skill": "lore",
-      "weight": 1.5,
+      "modifier": 10,
+      "weight": 3,
       "phase": "night",
       "when": {
         "minRound": 2
@@ -4545,7 +4546,8 @@
       "type": "gear",
       "actors": "group",
       "skill": "melee",
-      "weight": 1.5,
+      "modifier": 10,
+      "weight": 3,
       "phase": "day",
       "when": {
         "minRound": 2

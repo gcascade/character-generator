@@ -583,7 +583,11 @@ describe('recaps and loot (maintainer feedback)', () => {
           continue;
         // A decree's verdict may follow the recap (spec 013).
         const last = round.events
-          .filter((e) => !e.eventId.startsWith('announce-decree-won'))
+          .filter(
+            (e) =>
+              !e.eventId.startsWith('announce-decree-won') &&
+              e.eventId !== 'announce-end',
+          )
           .at(-1)!;
         const fallen = round.events
           .filter((e) => !isAnnouncement(e))
@@ -1241,7 +1245,10 @@ describe('wounds, team gear and the last word (maintainer feedback)', () => {
     let shared = 0;
     for (let i = 0; i < 150; i++) {
       const setup = {
-        ...seededRoster(12, i % 2 ? 3 : 'mixed', 'en', `gear${i}`),
+        ...randomLoadouts(
+          seededRoster(12, i % 2 ? 3 : 'mixed', 'en', `gear${i}`),
+          createRandom(`gear${i}`),
+        ),
         seed: `gear${i}`,
       };
       const match = simulate(setup);

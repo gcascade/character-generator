@@ -189,6 +189,9 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   (`src/content/arenaConfig.ts`: theme, season — ids or `random` —, matches, voice) with `configOf` / `withConfig`;
   built-in `PRESETS` (names `arena.preset.<id>`) and saved ones in `localStorage["arenaPresets"]`; `PresetPicker` shows
   "Custom" when nothing matches. The narrator's voice is chosen in the roster (`NarratorPicker`), not during a match.
+- Wounds go where the text says: event kinds with `part` (leg, arm, head) wound only that part (`state.part`).
+  `gear` group events (teammates, `shareGear`) share out weapons and protections to whoever uses them best (success,
+  same, failure → cohesion). Every match ends with `announce-end` (the winners, in every voice).
 - Lists agree in number: `{{fallen:singular|plural}}` (also `all`, `others`, `hurt`, `looter`) whenever a list is the
   subject of a verb; `{all}` in events always holds two names or more, `{fallen}`, `{hurt}` and recaps may hold one.
 - Seasons and commentator (maintainer feedback): `setup.season` (fullmoon, harvest, eclipse; `ARENA.seasons`: weight
