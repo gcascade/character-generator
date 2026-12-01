@@ -29,6 +29,7 @@ import {
 import {
   addMatch,
   type ArenaRecord,
+  type ArenaStats,
   parseStoredRecords,
   RECORDS_KEY,
   saveRecords,
@@ -63,6 +64,8 @@ export type ArenaContextType = {
   replace: (setup: ArenaSetup) => void;
   /** Arena results of a saved character (spec 014). */
   recordOf: (sourceId: string) => ArenaRecord | undefined;
+  /** Statistics over all one's finished matches (maintainer feedback). */
+  stats: ArenaStats;
   /** Counts a finished match for the saved characters in it, once. */
   recordMatch: (setup: ArenaSetup, match: Match) => void;
   /** Side characters around the arena (spec 015). */
@@ -129,6 +132,7 @@ export const ArenaProvider: FC<{ children: ReactNode }> = ({ children }) => {
         })),
       replace: (next) => setSetup(next),
       recordOf: (sourceId) => records.records[sourceId],
+      stats: records.stats,
       recordMatch: (played, match) =>
         setRecords((r) => addMatch(r, played, match)),
       playback,

@@ -24,8 +24,10 @@ type RoundViewProps = {
   setup: ArenaSetup;
   /** The last duels after the round limit. */
   finale?: boolean;
-  /** Contestants still standing after this round. */
-  standing: number;
+  /** Contestants still standing after this round (not shown when absent). */
+  standing?: number;
+  /** A title of its own (the highlights), instead of the round's. */
+  title?: string;
   /** Shows the dice rolled for each event. */
   showRolls?: boolean;
   /** Only the first events, while the match plays by itself. */
@@ -278,6 +280,7 @@ const RoundView: FC<RoundViewProps> = ({
   setup,
   finale,
   standing,
+  title: ownTitle,
   showRolls = true,
   visible,
   typing = false,
@@ -286,7 +289,7 @@ const RoundView: FC<RoundViewProps> = ({
 }) => {
   const t = useT();
   const { locale } = useLocale();
-  const title = renderRoundTitle(round, locale, finale);
+  const title = ownTitle ?? renderRoundTitle(round, locale, finale);
   const Icon = finale
     ? FinaleIcon
     : round.phase === 'day'
@@ -301,12 +304,14 @@ const RoundView: FC<RoundViewProps> = ({
         <Typography variant="h5" component="h3">
           {title}
         </Typography>
-        <Typography
-          variant="body2"
-          sx={{ color: 'text.secondary', ml: 'auto' }}
-        >
-          {t('arena.standing', { count: standing })}
-        </Typography>
+        {standing !== undefined && (
+          <Typography
+            variant="body2"
+            sx={{ color: 'text.secondary', ml: 'auto' }}
+          >
+            {t('arena.standing', { count: standing })}
+          </Typography>
+        )}
       </Box>
       <Box component="ul" sx={{ m: 0, pl: 0, listStyle: 'none' }}>
         {shownEvents.map((event, index) => {

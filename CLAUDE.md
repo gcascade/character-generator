@@ -180,6 +180,10 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   leaves after `GUEST_DEFEATS` (3) victories (`announce-guest-leaves`). Tournaments can draw an arena per match
   (`tournament.randomArena`, `${seed}:arena:${n}`). Status chips explain themselves (`stateNotes` gives label + hint,
   `HintChip` tooltips).
+- Highlights, heritage, statistics (maintainer feedback): `HighlightReel` replays `summary.moments` under the summary;
+  `titlesOf(record)` gives titles (crown, triple crown, legend, terror, regular) shown by `ArenaRecord`;
+  `arenaRecords.stats` counts every finished own match (plays and wins by `class.`/`race.`, eliminations by
+  `killCause`), shown by `StatsPanel` on the roster.
 - Invariants tested over 1,000 matches: one winning side within the round limit, teammates never defeat each other,
   good characters never betray; balanced teams beat single-class teams (coverage bonus, `BALANCE_BONUS`).
 

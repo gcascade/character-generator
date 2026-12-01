@@ -1,6 +1,11 @@
 import { arenaSetup } from '@Test/stubs/Arena.stubs';
 import { simulate, summarize } from './arena';
-import { addMatch, emptyRecords, parseStoredRecords } from './storedRecords';
+import {
+  addMatch,
+  emptyRecords,
+  parseStoredRecords,
+  titlesOf,
+} from './storedRecords';
 
 const saved = {
   ...arenaSetup,
@@ -30,10 +35,20 @@ describe('arena records (spec 014 FR-008)', () => {
     expect(twice.records['saved-korvus'].matches).toBe(2);
   });
 
-  it('ignores contestants who are not saved characters', () => {
-    expect(addMatch(emptyRecords(), arenaSetup, simulate(arenaSetup))).toEqual(
-      emptyRecords(),
-    );
+  it('keeps no record for unsaved contestants, but counts the match in the statistics', () => {
+    const match = simulate(arenaSetup);
+    const next = addMatch(emptyRecords(), arenaSetup, match);
+    expect(next.records).toEqual({});
+    expect(next.stats.matches).toBe(1);
+    const plays = Object.entries(next.stats.plays)
+      .filter(([k]) => k.startsWith('class.'))
+      .reduce((n, [, v]) => n + v, 0);
+    expect(plays).toBe(arenaSetup.contestants.length);
+    const kills = Object.values(next.stats.kills).reduce((n, v) => n + v, 0);
+    const defeated = match.rounds
+      .flatMap((r) => r.events)
+      .reduce((n, e) => n + e.defeated.length, 0);
+    expect(kills).toBe(defeated);
   });
 
   it('reads stored records, and starts afresh from anything unreadable', () => {
@@ -45,5 +60,19 @@ describe('arena records (spec 014 FR-008)', () => {
     expect(parseStoredRecords(JSON.stringify({ version: 2 }))).toEqual(
       emptyRecords(),
     );
+  });
+
+  it('gives titles from the record (heritage)', () => {
+    expect(titlesOf()).toEqual([]);
+    expect(titlesOf({ matches: 1, wins: 1, defeats: 2 })).toEqual(['crown']);
+    expect(titlesOf({ matches: 12, wins: 4, defeats: 15 })).toEqual([
+      'triple-crown',
+      'terror',
+      'regular',
+    ]);
+    expect(titlesOf({ matches: 30, wins: 10, defeats: 3 })).toEqual([
+      'legend',
+      'regular',
+    ]);
   });
 });
