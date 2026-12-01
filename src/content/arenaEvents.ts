@@ -52,6 +52,8 @@ export type MatchState = {
   strays: Stray[];
   /** The monster released in the arena, while it lives (maintainer feedback). */
   monster?: MonsterState;
+  /** The body part named by the event being told: where its wounds go. */
+  part?: Wound;
   /** The guest gladiator with a price on their head. */
   bounty?: string;
 };
@@ -153,6 +155,11 @@ const WOUNDED_SKILLS: Record<Wound, Skill[]> = {
 /** A heavy blow that does not defeat may leave a wound. */
 const maybeWound = (state: MatchState, f: Fighter, amount: number) => {
   if (amount < 9 || f.wounds.length >= 2 || state.random.next() >= 0.25) return;
+  // A snake bites a leg: that leg is hurt, or nothing (maintainer feedback).
+  if (state.part) {
+    if (!f.wounds.includes(state.part)) f.wounds.push(state.part);
+    return;
+  }
   const free = (['leg', 'arm', 'head'] as const).filter(
     (w) => !f.wounds.includes(w),
   );
@@ -610,6 +617,53 @@ const findItem = (
   return found;
 };
 
+/** Weapons and protections: what a team can share out (maintainer feedback). */
+export const isGear = (id: string) => {
+  const kind = item(id)?.kind;
+  return kind === 'weapon' || kind === 'protection';
+};
+
+/** How much an item of gear is worth in f's hands. */
+const gearValue = (state: MatchState, f: Fighter, id: string) => {
+  const definition = item(id)!;
+  if (definition.kind !== 'weapon')
+    return f.maxHp - f.hp + skillValue(state, f, 'endurance') / 2;
+  const style: Style = definition.tags?.includes('ranged')
+    ? 'ranged'
+    : definition.tags?.includes('magic')
+      ? 'magic'
+      : 'melee';
+  if (style === 'magic' && !isCaster(state, f)) return 0;
+  return skillValue(state, f, style) + (definition.damage ?? 0) * 3;
+};
+
+/**
+ * A team shares out its weapons and protections: the best first, one of each
+ * per member before seconds, to whoever uses it best. Returns whether anything moved.
+ */
+const shareGear = (state: MatchState, group: Fighter[]) => {
+  const before = group.map((f) => [...f.items]);
+  const pool = group
+    .flatMap((f) => f.items.filter(isGear))
+    .sort((x, y) => (item(y)!.damage ?? 0) - (item(x)!.damage ?? 0));
+  for (const f of group) f.items = f.items.filter((i) => !isGear(i));
+  for (const id of pool) {
+    const kind = item(id)!.kind;
+    const room = group.filter((f) => f.items.length < MAX_HELD);
+    const without = room.filter(
+      (f) => !f.items.some((i) => item(i)?.kind === kind),
+    );
+    const candidates = without.length ? without : room;
+    const best = candidates.reduce((x, y) =>
+      gearValue(state, y, id) > gearValue(state, x, id) ? y : x,
+    );
+    best.items.push(id);
+  }
+  return group.some(
+    (f, i) => [...f.items].sort().join() !== [...before[i]].sort().join(),
+  );
+};
+
 /** Hands full: the least useful item is left behind for a new one. */
 const makeRoom = (state: MatchState, f: Fighter) => {
   if (f.items.length < MAX_HELD) return;
@@ -830,7 +884,9 @@ export const resolveEvent = (
   kind: ArenaEventKind,
   actors: Fighter[],
 ): EventResult => {
+  state.part = kind.part;
   const result = resolveKind(state, kind, actors);
+  state.part = undefined;
   if (kind.inflict) {
     const [a, b] = result.actors.map((id) => state.fighters[id]);
     const target =
@@ -901,6 +957,15 @@ const resolveKind = (
     }
     case 'monster':
       return fightMonster(state, kind, actors);
+    case 'gear': {
+      if (!fighterCheck(state, a, skill, modifier).success) {
+        changeCohesion(state, a.sideId, -1);
+        return result('failure');
+      }
+      if (!shareGear(state, actors)) return result('same');
+      changeCohesion(state, a.sideId, 1);
+      return result('success');
+    }
     case 'gift': {
       return result('only', { itemId: findItem(state, a) });
     }

@@ -221,6 +221,8 @@ export type ArenaEventKind = {
   cohesion?: number;
   /** Weight multipliers when a has this perk, class or race (spec 013). */
   boost?: Record<string, number>;
+  /** The body part its text names: a wound from this event is there (maintainer feedback). */
+  part?: 'leg' | 'arm' | 'head';
   /** Crafting: a holds both items and makes the result. */
   craft?: { from: string[]; to: string };
   /** Guest arrivals: a gladiator who fights alone, or a wanderer who joins a's side. */

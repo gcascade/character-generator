@@ -1174,7 +1174,8 @@
       "relation": "foe",
       "skill": "intimidation",
       "effect": "take",
-      "weight": 2
+      "weight": 2,
+      "part": "head"
     },
     {
       "id": "event-social-spare",
@@ -1227,7 +1228,8 @@
       "relation": "foe",
       "skill": "stealth",
       "weight": 2,
-      "phase": "night"
+      "phase": "night",
+      "part": "head"
     },
     {
       "id": "event-steal-pickpocket",
@@ -2112,7 +2114,8 @@
         "perk-beast-friend": 3,
         "Druid": 2,
         "Ranger": 2
-      }
+      },
+      "part": "arm"
     },
     {
       "id": "event-tame-bear",
@@ -2180,7 +2183,8 @@
         "perk-beast-friend": 3,
         "Druid": 2,
         "Ranger": 2
-      }
+      },
+      "part": "leg"
     },
     {
       "id": "event-tame-panther",
@@ -2214,7 +2218,8 @@
         "perk-beast-friend": 3,
         "Druid": 2,
         "Ranger": 2
-      }
+      },
+      "part": "head"
     },
     {
       "id": "event-tame-snake",
@@ -2273,7 +2278,8 @@
       "skill": "perception",
       "weight": 2,
       "animal": "animal-snake",
-      "tool": "antidote"
+      "tool": "antidote",
+      "part": "leg"
     },
     {
       "id": "event-beast-wolves",
@@ -3568,7 +3574,8 @@
       "damage": 2,
       "inflict": "exhausted",
       "weight": 2,
-      "phase": "day"
+      "phase": "day",
+      "part": "leg"
     },
     {
       "id": "event-hazard-idol",
@@ -4520,6 +4527,28 @@
       "notable": true,
       "when": {
         "caster": true
+      }
+    },
+    {
+      "id": "event-gear-camp",
+      "type": "gear",
+      "actors": "group",
+      "skill": "lore",
+      "weight": 1.5,
+      "phase": "night",
+      "when": {
+        "minRound": 2
+      }
+    },
+    {
+      "id": "event-gear-drill",
+      "type": "gear",
+      "actors": "group",
+      "skill": "melee",
+      "weight": 1.5,
+      "phase": "day",
+      "when": {
+        "minRound": 2
       }
     }
   ],

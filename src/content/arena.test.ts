@@ -1234,3 +1234,52 @@ describe('equipment and monsters (maintainer feedback)', () => {
     expect(slain).toBeGreaterThan(0);
   });
 });
+
+describe('wounds, team gear and the last word (maintainer feedback)', () => {
+  it('wounds the body part an event names, ends with the winners, and shares out gear', () => {
+    let named = 0;
+    let shared = 0;
+    for (let i = 0; i < 150; i++) {
+      const setup = {
+        ...seededRoster(12, i % 2 ? 3 : 'mixed', 'en', `gear${i}`),
+        seed: `gear${i}`,
+      };
+      const match = simulate(setup);
+      const events = match.rounds.flatMap((r) => r.events);
+      const end = events.at(-1)!;
+      expect(end.eventId).toBe('announce-end');
+      expect(end.actors).toEqual(
+        expect.arrayContaining(
+          match.shared ? [] : [summarize(setup, match).winners[0]],
+        ),
+      );
+      expect(renderEvent(end, matchSetup(setup, match), 'fr')).not.toMatch(
+        /[{}]/,
+      );
+      for (const e of events) {
+        const part = ARENA.events.find((k) => k.id === e.eventId)?.part;
+        if (part && e.before && e.after) {
+          for (const id of e.actors) {
+            const was = e.before[id]?.wounds ?? [];
+            const fresh = (e.after[id]?.wounds ?? []).filter(
+              (w) => !was.includes(w),
+            );
+            for (const w of fresh) expect(w).toBe(part);
+            named += fresh.length;
+          }
+        }
+        if (e.eventId.startsWith('event-gear-')) {
+          const items = (state: typeof e.before) =>
+            e.actors.flatMap((id) => state![id].items).sort();
+          // Nothing is lost or gained, only moved between teammates.
+          expect(items(e.after)).toEqual(items(e.before));
+          const sides = new Set(e.actors.map((id) => e.before![id].sideId));
+          expect(sides.size).toBe(1);
+          if (e.outcome === 'success') shared++;
+        }
+      }
+    }
+    expect(named).toBeGreaterThan(0);
+    expect(shared).toBeGreaterThan(0);
+  });
+});

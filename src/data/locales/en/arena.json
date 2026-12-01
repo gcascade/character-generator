@@ -2027,6 +2027,16 @@
       "fallen": "{a} chants behind {others}, who {{others:keeps|keep}} {theMonster} busy, but the spell comes too late for {fallen}.",
       "wounded": "{a} chants behind {others}, who {{others:keeps|keep}} {theMonster} busy; the spell burns the creature, which flees howling.",
       "repelled": "{a} chants behind {others}, who {{others:keeps|keep}} {theMonster} busy; the spell fizzles, and everyone scatters."
+    },
+    "event-gear-camp": {
+      "success": "{all} empty their packs by the fire and share out the gear: each weapon goes to the hands that know it best.",
+      "same": "{all} empty their packs by the fire and compare their gear, only to agree that everyone already holds what suits them.",
+      "failure": "{all} empty their packs by the fire to share out the gear, and the sharing turns into a quarrel; everyone takes back their own, sulking."
+    },
+    "event-gear-drill": {
+      "success": "{all} spend the morning trying each other's weapons, then swap them for good: everyone ends up better armed.",
+      "same": "{all} spend the morning trying each other's weapons, and everyone goes back to their own: they were already the right ones.",
+      "failure": "{all} spend the morning trying each other's weapons, until a clumsy swing starts a shouting match; nobody swaps anything."
     }
   },
   "rounds": {
@@ -2058,6 +2068,7 @@
     "announce-comeback": "What a comeback! Hanging by a thread, {a} still wins against {b}.",
     "announce-upset": "Upset in the arena! {b}, the crowd's favourite, falls at the hands of {a}.",
     "announce-monster-leaves": "Wounded and weary, the creature drags itself back into its pit, and the gates close behind it. The games resume as before.",
+    "announce-end": "The gates open and the crowd pours into the sand: {all} {{all:has|have}} won the games, and the arena masters bow to {{all:the champion|the champions}}.",
     "announce-monster-hydra": "A gate grinds open beneath the stands, and something with far too many heads slides out: the arena masters have released a hydra. For now, enemies will have to fight side by side.",
     "announce-monster-golem": "The ground shakes: a stone golem tall as three men steps out of the arena wall. The crowd roars, and the contestants exchange looks: alone, nobody stands a chance against that.",
     "announce-monster-manticore": "A lion's roar, a bat's wings, a scorpion's tail: a manticore lands in the middle of the arena. The arena masters smile; the contestants do not.",
@@ -2159,7 +2170,8 @@
       "announce-oath": "Over the fallen, {a} swears by every god: {b} will answer for this!",
       "announce-first-blood": "Blood on the sand! {a} strikes the first fatal blow, and {b} falls.",
       "announce-comeback": "From the edge of death, {a} rises and triumphs over {b}!",
-      "announce-upset": "The idol falls! {b}, beloved of the crowd, is struck down by {a}!"
+      "announce-upset": "The idol falls! {b}, beloved of the crowd, is struck down by {a}!",
+      "announce-end": "Let the bards sing it for a thousand years: {all} stood when all others fell, and the arena bows to {{all:its new legend|its new legends}}."
     },
     "sarcastic": {
       "announce-finale": "Well, look at that: {all} are still breathing. Fine, let's get the finale over with.",
@@ -2174,7 +2186,8 @@
       "announce-oath": "{a} swears revenge on {b}. Dramatic. We'll see.",
       "announce-first-blood": "And {a} draws first blood. {b} will not be signing autographs.",
       "announce-comeback": "Against all odds, and all common sense, {a} beats {b}.",
-      "announce-upset": "Bad news for the betting crowd: {b} just lost to {a}."
+      "announce-upset": "Bad news for the betting crowd: {b} just lost to {a}.",
+      "announce-end": "And there we have it: {all} {{all:is|are}} still breathing, which makes {{all:a winner|winners}}. Please collect your belongings and the bodies on the way out."
     }
   },
   "monsters": {

@@ -53,6 +53,7 @@ const OUTCOMES: Record<string, string[]> = {
   team: [],
   rampage: ['multi', 'defeat', 'hurt', 'defeated'],
   craft: ['success', 'failure'],
+  gear: ['success', 'same', 'failure'],
   monster: ['slain', 'costly', 'fallen', 'wounded', 'repelled'],
   remedy: [],
   'pet-sacrifice': ['only'],
