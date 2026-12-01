@@ -60,6 +60,7 @@ import {
   summarize,
 } from '../../content/arena';
 import { renderRoundTitle } from '../../content/arenaText';
+import { ARENA_TEXTS } from '../../content/data';
 import { ARENA_PREFIX, arenaUrl, decodeArena } from '../../content/share';
 import { CharacterContext } from '../../contexts/CharacterContext';
 import { DataContext } from '../../contexts/DataContext';
@@ -576,6 +577,12 @@ const Arena: FC = () => {
               current: tournament.current + 1,
               total: tournament.matches,
             })}
+            {tournament.randomArena &&
+              ` · ${
+                played.theme
+                  ? ARENA_TEXTS[locale].themes[played.theme]?.name
+                  : t('arena.themeClassic')
+              }`}
           </Typography>
         )}
         <MatchView
@@ -648,11 +655,26 @@ const Arena: FC = () => {
       <Box
         sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'center' }}
       >
-        <ThemePicker theme={setup.theme} onChange={arena.setTheme} />
+        <ThemePicker
+          theme={setup.theme}
+          onChange={arena.setTheme}
+          disabled={!!setup.tournament?.randomArena}
+        />
         <FormatPicker
           matches={setup.tournament?.matches}
           onChange={arena.setTournament}
         />
+        {setup.tournament && (
+          <FormControlLabel
+            control={
+              <Switch
+                checked={!!setup.tournament.randomArena}
+                onChange={(_, value) => arena.setRandomArena(value)}
+              />
+            }
+            label={t('arena.randomArena')}
+          />
+        )}
       </Box>
       <FigurePicker
         figures={setup.figures ?? []}

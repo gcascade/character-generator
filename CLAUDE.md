@@ -175,6 +175,11 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
 - Tournaments (spec 016): `setup.tournament` = `{ matches: 3 | 5, current }`; match n is `tournamentMatch(setup, n)`
   (seed `${seed}:${n}`); `tournamentStandings` replays the matches (5 per win, 1 per foe defeated, 1 for the finale);
   `FormatPicker` in the roster, `TournamentStandings` and "Next match" under each summary; links share one match.
+- Multi-kills and guests (maintainer feedback): `rampage` group events (one against 2–3 foes; outcomes multi, defeat,
+  hurt, defeated); `announce-multikill` (with `count`) when one hand puts several out at once; a guest gladiator
+  leaves after `GUEST_DEFEATS` (3) victories (`announce-guest-leaves`). Tournaments can draw an arena per match
+  (`tournament.randomArena`, `${seed}:arena:${n}`). Status chips explain themselves (`stateNotes` gives label + hint,
+  `HintChip` tooltips).
 - Invariants tested over 1,000 matches: one winning side within the round limit, teammates never defeat each other,
   good characters never betray; balanced teams beat single-class teams (coverage bonus, `BALANCE_BONUS`).
 

@@ -70,6 +70,8 @@ export type ArenaContextType = {
   removeFigure: (index: number) => void;
   /** A single match (none) or a tournament of 3 or 5 matches (spec 016). */
   setTournament: (matches?: Tournament['matches']) => void;
+  /** A new arena for each match of the tournament. */
+  setRandomArena: (randomArena: boolean) => void;
   /** The next match of the tournament, from its first round. */
   nextMatch: VoidFunction;
   /** The themed arena, or none for the classic one (spec 016). */
@@ -145,10 +147,25 @@ export const ArenaProvider: FC<{ children: ReactNode }> = ({ children }) => {
       setTournament: (matches) =>
         setSetup((s) => {
           const next = { ...s, shownRounds: 0 };
-          if (matches) next.tournament = { matches, current: 0 };
+          if (matches)
+            next.tournament = {
+              matches,
+              current: 0,
+              ...(s.tournament?.randomArena && { randomArena: true }),
+            };
           else delete next.tournament;
           return next;
         }),
+      setRandomArena: (randomArena) =>
+        setSetup((s) =>
+          s.tournament
+            ? {
+                ...s,
+                shownRounds: 0,
+                tournament: { ...s.tournament, randomArena },
+              }
+            : s,
+        ),
       nextMatch: () =>
         setSetup((s) =>
           s.tournament && s.tournament.current < s.tournament.matches - 1
