@@ -46,10 +46,19 @@ const seededRoster = (
 ) => {
   const random = createRandom(seed);
   const spy = vi.spyOn(Math, 'random').mockImplementation(() => random.next());
+  // Contestant ids seed their skills: draw them from the seed too.
+  const ids = vi
+    .spyOn(crypto, 'getRandomValues')
+    .mockImplementation((array) => {
+      const bytes = new Uint8Array(array.buffer);
+      for (let i = 0; i < bytes.length; i++) bytes[i] = random.int(256);
+      return array;
+    });
   try {
     return fillRoster(emptySetup(), target, shape, locale, createRandom(seed));
   } finally {
     spy.mockRestore();
+    ids.mockRestore();
   }
 };
 
