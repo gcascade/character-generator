@@ -127,6 +127,9 @@ export type ArenaSetup = {
   theme?: string;
   /** A season of the games: full moon, harvest, eclipse (maintainer feedback). */
   season?: string;
+  /** The arena and the season drawn for each match, from the seed (maintainer feedback). */
+  randomTheme?: boolean;
+  randomSeason?: boolean;
   /** A tournament of several matches with the same roster (spec 016). */
   tournament?: Tournament;
   seed: string;

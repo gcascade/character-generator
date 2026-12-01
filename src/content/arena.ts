@@ -479,7 +479,9 @@ const groupFor = (
         // The most dangerous contestant against those who are not their friends.
         const foes = others.filter((f) => !friends(a, f) && f.defeats > 0);
         if (!foes.length) return undefined;
-        const target = foes.reduce((x, y) => (y.defeats > x.defeats ? y : x));
+        const target =
+          foes.find((f) => f.id === state.bounty) ??
+          foes.reduce((x, y) => (y.defeats > x.defeats ? y : x));
         const helpers = some(
           others.filter(
             (f) => f !== target && !friends(f, target) && !sameSide(f, a),
@@ -616,6 +618,9 @@ const candidatesFor = (
     if (kind.type !== 'couple' && kind.type !== 'remedy')
       weight /= 1 + (fighting ? 0.3 : 2) * (state.used[kind.id] ?? 0);
     if (kind.type === 'team') weight *= 2;
+    // A price on a head: coalitions hunt the guest (maintainer feedback).
+    if (state.bounty && state.bounty !== a.id && kind.when?.coalition)
+      weight *= 4;
     // Small moments of closeness keep their place among many new events.
     if (CLOSENESS.has(kind.type)) weight *= 1.7;
     // Dramatic pace (FR-005): a calmer start, then lulls make fights likelier.
@@ -893,7 +898,7 @@ const makeGuest = (
   return { contestant, side };
 };
 
-/** Victories after which a guest gladiator leaves the arena. */
+/** Victories after which a guest gladiator has a price on their head. */
 export const GUEST_DEFEATS = 3;
 
 /** About one match in six gets a decree (spec 013 clarification). */
@@ -1039,24 +1044,38 @@ export const simulate = (setup: ArenaSetup): Match => {
       .filter(([, n]) => n >= 2)
       .map(([killer, n]) => ({ ...announce('multikill', [killer]), count: n }));
   };
-  // A guest gladiator leaves in triumph after three victories, so as not to
-  // crush the match (maintainer feedback).
-  const guestsLeaving = () =>
-    entrants
+  // After three victories, the arena masters put a price on a guest
+  // gladiator's head: coalitions hunt them, and whoever brings them down
+  // claims the bounty (maintainer feedback).
+  const posted = new Set<string>();
+  const bounties = (result: EventResult) => [
+    ...result.defeated.flatMap((id) => {
+      if (state.bounty !== id) return [];
+      state.bounty = undefined;
+      const hunter = fighters[id].defeatedBy;
+      const claimer = hunter ? fighters[hunter] : undefined;
+      if (!claimer?.standing) return [];
+      claimer.hp = claimer.maxHp;
+      changeFame(claimer, 3);
+      return [announce('bounty-claimed', [claimer.id, id])];
+    }),
+    ...entrants
       .map((c) => fighters[c.id])
       .filter(
         (f) =>
           f.standing &&
+          !state.bounty &&
+          !posted.has(f.id) &&
           f.defeats >= GUEST_DEFEATS &&
-          entrants.find((c) => c.id === f.id)?.guest === 'gladiator' &&
-          standingSides(all).size > 2,
+          entrants.find((c) => c.id === f.id)?.guest === 'gladiator',
       )
+      .slice(0, 1)
       .map((f) => {
-        f.standing = false;
-        f.defeatedRound = state.round;
-        leaveArena(state, f);
-        return announce('guest-leaves', [f.id]);
-      });
+        posted.add(f.id);
+        state.bounty = f.id;
+        return announce('bounty', [f.id]);
+      }),
+  ];
   // The commentator: first blood, a comeback, the favourite's fall.
   let bloodied = false;
   const commentOn = (
@@ -1179,7 +1198,7 @@ export const simulate = (setup: ArenaSetup): Match => {
           commented = true;
         }
       }
-      events.push(...guestsLeaving());
+      events.push(...bounties(result));
       for (const id of result.actors) lastSeen.set(id, state.round);
       state.used[chosen.kind.id] = (state.used[chosen.kind.id] ?? 0) + 1;
       const fame = FAME[chosen.kind.type];
@@ -1449,16 +1468,44 @@ export const fillRoster = (
 // --- Tournaments (spec 016) ---------------------------------------------------
 
 /** Match `n` of a tournament: the same roster, its own seed. */
-export const tournamentMatch = (setup: ArenaSetup, n: number): ArenaSetup => {
-  const match = { ...setup, seed: `${setup.seed}:${n}` };
-  if (!setup.tournament?.randomArena) return match;
-  // Each match in an arena drawn from the seed: classic or one of the themes.
-  const arenas = [undefined, ...ARENA.themes.map((t) => t.id)];
-  const theme = createRandom(`${setup.seed}:arena:${n}`).pick(arenas);
-  if (theme) match.theme = theme;
-  else delete match.theme;
+/** The arena and the season drawn for a match (the n-th of a tournament), when asked to. */
+const withDraws = (
+  setup: ArenaSetup,
+  match: ArenaSetup,
+  n?: number,
+): ArenaSetup => {
+  const draw = (what: string, ids: string[]) =>
+    createRandom(`${setup.seed}:${what}${n === undefined ? '' : `:${n}`}`).pick(
+      [undefined, ...ids],
+    );
+  if (setup.randomTheme || setup.tournament?.randomArena) {
+    // Classic or one of the themes.
+    const theme = draw(
+      'arena',
+      ARENA.themes.map((t) => t.id),
+    );
+    if (theme) match.theme = theme;
+    else delete match.theme;
+  }
+  if (setup.randomSeason) {
+    const season = draw(
+      'season',
+      ARENA.seasons.map((s) => s.id),
+    );
+    if (season) match.season = season;
+    else delete match.season;
+  }
   return match;
 };
+
+export const tournamentMatch = (setup: ArenaSetup, n: number): ArenaSetup =>
+  withDraws(setup, { ...setup, seed: `${setup.seed}:${n}` }, n);
+
+/** The setup of the match to play: the tournament's current match, arena and season drawn. */
+export const playedSetup = (setup: ArenaSetup): ArenaSetup =>
+  setup.tournament
+    ? tournamentMatch(setup, setup.tournament.current)
+    : withDraws(setup, { ...setup });
 
 /** Points for a match: 5 for a win, 1 per foe defeated, 1 for reaching the finale. */
 export const POINTS = { win: 5, defeat: 1, finale: 1 } as const;

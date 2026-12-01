@@ -52,6 +52,8 @@ export type MatchState = {
   strays: Stray[];
   /** The monster released in the arena, while it lives (maintainer feedback). */
   monster?: MonsterState;
+  /** The guest gladiator with a price on their head. */
+  bounty?: string;
 };
 
 export type MonsterState = {

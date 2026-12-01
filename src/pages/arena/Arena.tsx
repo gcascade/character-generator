@@ -46,6 +46,8 @@ import ThemePicker from '../../components/arena/themePicker/ThemePicker';
 import StatsPanel from '../../components/arena/statsPanel/StatsPanel';
 import FormatPicker from '../../components/arena/formatPicker/FormatPicker';
 import SeasonPicker from '../../components/arena/seasonPicker/SeasonPicker';
+import NarratorPicker from '../../components/arena/narratorPicker/NarratorPicker';
+import PresetPicker from '../../components/arena/presetPicker/PresetPicker';
 import TournamentStandings from '../../components/arena/tournamentStandings/TournamentStandings';
 import { NpcContext } from '../../contexts/NpcContext';
 import { generateNpc } from '../../content/npc';
@@ -58,7 +60,7 @@ import {
   canStart,
   contestantSkills,
   figureOf,
-  tournamentMatch,
+  playedSetup,
   tournamentStandings,
   matchSetup,
   simulate,
@@ -74,13 +76,7 @@ import useParty from '../../hooks/useParty';
 import useShare from '../../hooks/useShare';
 import { useLocale, useT } from '../../i18n';
 import type { ArenaSetup, Match, Round } from '../../types/arena';
-import {
-  SPEED_STEPS,
-  SPEEDS,
-  type Speed,
-  VOICES,
-  type Voice,
-} from '../../content/storedPlayback';
+import { SPEED_STEPS, SPEEDS, type Speed } from '../../content/storedPlayback';
 
 const Roster: FC<{ setup: ArenaSetup }> = ({ setup }) => {
   const t = useT();
@@ -361,21 +357,6 @@ const MatchView: FC<MatchViewProps> = ({
             </ToggleButton>
           ))}
         </ToggleButtonGroup>
-        <ToggleButtonGroup
-          size="small"
-          exclusive
-          value={playback.voice}
-          aria-label={t('arena.voice')}
-          onChange={(_, value: Voice | null) =>
-            value && setPlayback({ ...playback, voice: value })
-          }
-        >
-          {VOICES.map((value) => (
-            <ToggleButton key={value} value={value}>
-              {t(`arena.voice.${value}`)}
-            </ToggleButton>
-          ))}
-        </ToggleButtonGroup>
       </Box>
       {match.rounds.slice(0, shown).map((round, index) => (
         <RoundView
@@ -567,11 +548,21 @@ const Arena: FC = () => {
   const watching = setup.shownRounds > 0 && start.ok;
   // In a tournament, each match has its own seed (spec 016).
   const { tournament } = setup;
-  const played = tournament
-    ? tournamentMatch(setup, tournament.current)
-    : setup;
+  const played = playedSetup(setup);
+  // What was drawn for this match, when asked to (maintainer feedback).
+  const drawn = [
+    (setup.randomTheme || tournament?.randomArena) &&
+      (played.theme
+        ? ARENA_TEXTS[locale].themes[played.theme]?.name
+        : t('arena.themeClassic')),
+    setup.randomSeason &&
+      (played.season
+        ? ARENA_TEXTS[locale].seasons[played.season]?.name
+        : t('arena.seasonNone')),
+  ].filter((x): x is string => !!x);
   // Several whole matches to replay: only when the setup changes.
   const { contestants, sides, seed, theme, figures, season } = setup;
+  const { randomTheme, randomSeason } = setup;
   const matchIndex = tournament?.current;
   const randomArena = tournament?.randomArena;
   const matches = tournament?.matches ?? 3;
@@ -587,6 +578,8 @@ const Arena: FC = () => {
               theme,
               figures,
               season,
+              randomTheme,
+              randomSeason,
               tournament: { matches, current: 0, randomArena },
               shownRounds: 0,
             },
@@ -599,6 +592,8 @@ const Arena: FC = () => {
       theme,
       figures,
       season,
+      randomTheme,
+      randomSeason,
       matches,
       randomArena,
       matchIndex,
@@ -645,22 +640,22 @@ const Arena: FC = () => {
         <Typography variant="h3" component="h1">
           {t('arena.title')}
         </Typography>
-        {tournament && (
+        {(tournament || drawn.length > 0) && (
           <Typography
             variant="h5"
             component="p"
             sx={{ color: 'text.secondary' }}
           >
-            {t('arena.matchOf', {
-              current: tournament.current + 1,
-              total: tournament.matches,
-            })}
-            {tournament.randomArena &&
-              ` · ${
-                played.theme
-                  ? ARENA_TEXTS[locale].themes[played.theme]?.name
-                  : t('arena.themeClassic')
-              }`}
+            {[
+              tournament &&
+                t('arena.matchOf', {
+                  current: tournament.current + 1,
+                  total: tournament.matches,
+                }),
+              ...drawn,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
           </Typography>
         )}
         <MatchView
@@ -734,27 +729,35 @@ const Arena: FC = () => {
       <Box
         sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'center' }}
       >
+        <PresetPicker
+          config={arena.config}
+          saved={arena.presets}
+          onApply={arena.setConfig}
+          onSave={arena.savePreset}
+          onDelete={arena.deletePreset}
+        />
         <ThemePicker
-          theme={setup.theme}
-          onChange={arena.setTheme}
-          disabled={!!setup.tournament?.randomArena}
+          theme={arena.config.theme}
+          onChange={(value) =>
+            arena.setConfig({ ...arena.config, theme: value })
+          }
         />
-        <SeasonPicker season={setup.season} onChange={arena.setSeason} />
+        <SeasonPicker
+          season={arena.config.season}
+          onChange={(value) =>
+            arena.setConfig({ ...arena.config, season: value })
+          }
+        />
         <FormatPicker
-          matches={setup.tournament?.matches}
-          onChange={arena.setTournament}
+          matches={arena.config.matches}
+          onChange={(value) =>
+            arena.setConfig({ ...arena.config, matches: value })
+          }
         />
-        {setup.tournament && (
-          <FormControlLabel
-            control={
-              <Switch
-                checked={!!setup.tournament.randomArena}
-                onChange={(_, value) => arena.setRandomArena(value)}
-              />
-            }
-            label={t('arena.randomArena')}
-          />
-        )}
+        <NarratorPicker
+          voice={arena.config.voice}
+          onChange={(voice) => arena.setConfig({ ...arena.config, voice })}
+        />
       </Box>
       <FigurePicker
         figures={setup.figures ?? []}

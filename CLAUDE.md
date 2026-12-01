@@ -176,14 +176,21 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   (seed `${seed}:${n}`); `tournamentStandings` replays the matches (5 per win, 1 per foe defeated, 1 for the finale);
   `FormatPicker` in the roster, `TournamentStandings` and "Next match" under each summary; links share one match.
 - Multi-kills and guests (maintainer feedback): `rampage` group events (one against 2–3 foes; outcomes multi, defeat,
-  hurt, defeated); `announce-multikill` (with `count`) when one hand puts several out at once; a guest gladiator
-  leaves after `GUEST_DEFEATS` (3) victories (`announce-guest-leaves`). Tournaments can draw an arena per match
-  (`tournament.randomArena`, `${seed}:arena:${n}`). Status chips explain themselves (`stateNotes` gives label + hint,
+  hurt, defeated); `announce-multikill` (with `count`) when one hand puts several out at once; after `GUEST_DEFEATS`
+  (3) victories a guest gladiator gets a bounty (`state.bounty`, `announce-bounty`): coalitions target them (×4), and
+  whoever brings them down is healed and cheered (`announce-bounty-claimed`). Status chips explain themselves (`stateNotes` gives label + hint,
   `HintChip` tooltips).
 - Highlights, heritage, statistics (maintainer feedback): `HighlightReel` replays `summary.moments` under the summary;
   `titlesOf(record)` gives titles (crown, triple crown, legend, terror, regular) shown by `ArenaRecord`;
   `arenaRecords.stats` counts every finished own match (plays and wins by `class.`/`race.`, eliminations by
   `killCause`), shown by `StatsPanel` on the roster.
+- Setup (maintainer feedback): `setup.randomTheme` / `randomSeason` (and older `tournament.randomArena`) draw the arena
+  and season per match (`${seed}:arena[:n]`, `${seed}:season[:n]`); always play `playedSetup(setup)`. `ArenaConfig`
+  (`src/content/arenaConfig.ts`: theme, season — ids or `random` —, matches, voice) with `configOf` / `withConfig`;
+  built-in `PRESETS` (names `arena.preset.<id>`) and saved ones in `localStorage["arenaPresets"]`; `PresetPicker` shows
+  "Custom" when nothing matches. The narrator's voice is chosen in the roster (`NarratorPicker`), not during a match.
+- Lists agree in number: `{{fallen:singular|plural}}` (also `all`, `others`, `hurt`, `looter`) whenever a list is the
+  subject of a verb; `{all}` in events always holds two names or more, `{fallen}`, `{hurt}` and recaps may hold one.
 - Seasons and commentator (maintainer feedback): `setup.season` (fullmoon, harvest, eclipse; `ARENA.seasons`: weight
   by event type, magic bonus by phase, off-screen meal bonus), kinds with `seasons`, `announce-season-<id>`,
   `SeasonPicker`, 6th optional link element. The narrator comments once per period at most (`announce-first-blood`,

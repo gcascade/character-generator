@@ -841,12 +841,12 @@
     },
     "event-melee-ruins": {
       "none": "In the dark ruins, {all} stumble into each other. After a lot of shouting, everyone runs in a different direction.",
-      "hurt": "In the dark ruins, {all} fight blindly. By dawn, {hurt} bear the marks.",
+      "hurt": "In the dark ruins, {all} fight blindly. By dawn, {hurt} {{hurt:bears|bear}} the marks.",
       "defeat": "In the dark ruins, {all} fight blindly. By dawn, the arena wardens carry {fallen} out of the arena."
     },
     "event-melee-spring": {
       "none": "{all} reach the only spring at the same time. A long, tense standoff follows, and everyone drinks in turn, glaring.",
-      "hurt": "{all} reach the only spring at the same time, and it turns into a brawl. {hurt} leave soaked and bruised.",
+      "hurt": "{all} reach the only spring at the same time, and it turns into a brawl. {hurt} {{hurt:leaves|leave}} soaked and bruised.",
       "defeat": "{all} reach the only spring at the same time, and it turns into a brawl; the arena wardens carry {fallen} out of the arena."
     },
     "event-gang-team": {
@@ -1778,7 +1778,7 @@
     },
     "event-frozen-avalanche": {
       "safe": "The mountain rumbles above {all}; everyone runs before the avalanche.",
-      "hurt": "An avalanche sweeps down on {all}; {hurt} dig themselves out, bruised.",
+      "hurt": "An avalanche sweeps down on {all}; {hurt} {{hurt:digs|dig}} out of the snow, bruised.",
       "defeat": "An avalanche sweeps down on {all}, and the arena wardens carry {fallen} out of the arena, dug out too late."
     },
     "event-jungle-frog": {
@@ -1864,13 +1864,13 @@
     },
     "event-desert-sandworm": {
       "safe": "The sand trembles under {all}: a giant worm surfaces, and everyone runs for the rocks.",
-      "hurt": "A giant worm surfaces under {all}; {hurt} barely escape its jaws.",
+      "hurt": "A giant worm surfaces under {all}; {hurt} barely {{hurt:escapes|escape}} its jaws.",
       "defeat": "A giant worm surfaces under {all}, and the arena wardens carry {fallen} out of the arena, from what is left."
     },
     "event-rampage-charge": {
       "multi": "{a} charges into {others} with a roar, swinging like a storm; the arena wardens carry {fallen} out of the arena.",
       "defeat": "{a} charges into {others} with a roar; the arena wardens carry {fallen} out of the arena, and the others scatter.",
-      "hurt": "{a} charges into {others} with a roar; {hurt} take a few blows, but nobody falls.",
+      "hurt": "{a} charges into {others} with a roar; {hurt} {{hurt:takes|take}} a few blows, but nobody falls.",
       "defeated": "{a} charges into {others} alone, and they close in; the arena wardens carry {fallen} out of the arena."
     },
     "event-rampage-fireball": {
@@ -1882,25 +1882,25 @@
     "event-rampage-volley": {
       "multi": "From a rooftop, {a} looses arrow after arrow at {others}; the arena wardens carry {fallen} out of the arena.",
       "defeat": "From a rooftop, {a} looses arrow after arrow at {others}; the arena wardens carry {fallen} out of the arena.",
-      "hurt": "From a rooftop, {a} looses arrow after arrow; {hurt} take cover, grazed.",
+      "hurt": "From a rooftop, {a} looses arrow after arrow; {hurt} {{hurt:takes|take}} cover, grazed.",
       "defeated": "From a rooftop, {a} looses arrows at {others}, who climb up; the arena wardens carry {fallen} out of the arena."
     },
     "event-rampage-trap": {
       "multi": "{a} spends the night rigging a deadfall over the path, and {others} walk under it; the arena wardens carry {fallen} out of the arena.",
       "defeat": "{a} rigs a deadfall over the path; it drops on {others}, and the arena wardens carry {fallen} out of the arena.",
-      "hurt": "{a} rigs a deadfall over the path; {hurt} jump clear, bruised.",
+      "hurt": "{a} rigs a deadfall over the path; {hurt} {{hurt:jumps|jump}} clear, bruised.",
       "defeated": "{a} rigs a deadfall, gets caught by {others} admiring the work, and the arena wardens carry {fallen} out of the arena."
     },
     "event-rampage-berserk": {
       "multi": "A red fury takes {a}: nothing stands in the way, and the arena wardens carry {fallen} out of the arena.",
       "defeat": "A red fury takes {a}, who falls on {others}; the arena wardens carry {fallen} out of the arena.",
-      "hurt": "A red fury takes {a}, who falls on {others}; {hurt} barely hold the line.",
+      "hurt": "A red fury takes {a}, who falls on {others}; {hurt} barely {{hurt:holds|hold}} the line.",
       "defeated": "A red fury takes {a}, who falls on {others}, too many at once; the arena wardens carry {fallen} out of the arena."
     },
     "event-rampage-rockslide": {
       "multi": "{a} pushes a boulder down the slope onto {others}, camped below; the arena wardens carry {fallen} out of the arena.",
       "defeat": "{a} pushes a boulder down the slope onto {others}; the arena wardens carry {fallen} out of the arena.",
-      "hurt": "{a} pushes a boulder down the slope; {hurt} dive aside, scraped.",
+      "hurt": "{a} pushes a boulder down the slope; {hurt} {{hurt:dives|dive}} aside, scraped.",
       "defeated": "{a} pushes a boulder down the slope, slips, and follows it; the arena wardens carry {fallen} out of the arena."
     },
     "event-moon-werewolf": {
@@ -1948,7 +1948,7 @@
     },
     "event-eclipse-dark": {
       "safe": "The light goes out over {all}, who stand still in the dark until it returns.",
-      "hurt": "The light goes out over {all}; in the dark, blows land at random, and {hurt} take some.",
+      "hurt": "The light goes out over {all}; in the dark, blows land at random, and {hurt} {{hurt:takes|take}} some.",
       "defeat": "The light goes out over {all}, and when it returns, the arena wardens carry {fallen} out of the arena."
     },
     "event-eclipse-surge": {
@@ -1995,38 +1995,38 @@
     },
     "event-monster-stand": {
       "slain": "{all} stand shoulder to shoulder as {theMonster} charges; blow after blow, the creature falters, and {a} deals the last one. Among the remains: {item}.",
-      "costly": "{all} hold the line against {theMonster}, and {a} finally brings the creature down, but not before {fallen} fall. Among the remains: {item}.",
-      "fallen": "{all} try to hold the line against {theMonster}; the creature sweeps through them, and {fallen} do not get up.",
+      "costly": "{all} hold the line against {theMonster}, and {a} finally brings the creature down, but not before {fallen} {{fallen:falls|fall}}. Among the remains: {item}.",
+      "fallen": "{all} try to hold the line against {theMonster}; the creature sweeps through them, and {fallen} {{fallen:does|do}} not get up.",
       "wounded": "{all} hold the line against {theMonster} and wound the creature; it backs off, bleeding, but it will be back.",
       "repelled": "{all} hold the line against {theMonster}, but not one blow gets through; the creature loses interest before anyone loses a limb."
     },
     "event-monster-ambush": {
       "slain": "{theMonster} sleeps; {all} creep up on the creature together, and {a} strikes first and last. Among the remains: {item}.",
-      "costly": "{all} creep up on {theMonster} in the dark; the creature wakes too soon, {fallen} pay for it, but {a} lands the killing blow. Among the remains: {item}.",
-      "fallen": "{all} creep up on {theMonster} in the dark, but the creature was only pretending to sleep; {fallen} do not come back.",
+      "costly": "{all} creep up on {theMonster} in the dark; the creature wakes too soon, {fallen} {{fallen:pays|pay}} for it, but {a} lands the killing blow. Among the remains: {item}.",
+      "fallen": "{all} creep up on {theMonster} in the dark, but the creature was only pretending to sleep; {fallen} {{fallen:does|do}} not come back.",
       "wounded": "{all} creep up on {theMonster} in the dark and draw blood before the creature flees into the shadows.",
       "repelled": "{all} creep up on {theMonster} in the dark; a twig snaps, a roar answers, and everyone runs in a different direction."
     },
     "event-monster-trap": {
       "slain": "{all} dig a pit, cover it with branches and lure {theMonster} in; when the creature falls, {a} finishes the job. Among the remains: {item}.",
-      "costly": "{all} lure {theMonster} into a pit; the creature thrashes, {fallen} fall in with it, and {a} ends the fight. Among the remains: {item}.",
-      "fallen": "{all} try to lure {theMonster} into a pit, but the creature walks around it; {fallen} were standing in the wrong place.",
+      "costly": "{all} lure {theMonster} into a pit; the creature thrashes, {fallen} {{fallen:falls|fall}} in with it, and {a} ends the fight. Among the remains: {item}.",
+      "fallen": "{all} try to lure {theMonster} into a pit, but the creature walks around it; {fallen} {{fallen:was|were}} standing in the wrong place.",
       "wounded": "{all} lure {theMonster} into a pit full of stakes; the creature climbs out, badly hurt, and limps away.",
       "repelled": "{all} spend the day digging a pit for {theMonster}; the creature never comes near it."
     },
     "event-monster-cornered": {
       "slain": "{theMonster} corners {all} against the arena wall; with nowhere to run, they fight, and {a} opens the creature's throat. Among the remains: {item}.",
-      "costly": "{theMonster} corners {all} against the arena wall; {fallen} fall, and {a} avenges them with the last blow. Among the remains: {item}.",
-      "fallen": "{theMonster} corners {all} against the arena wall; the stands go silent, and {fallen} do not leave it.",
+      "costly": "{theMonster} corners {all} against the arena wall; {fallen} {{fallen:falls|fall}}, and {a} answers with the last blow. Among the remains: {item}.",
+      "fallen": "{theMonster} corners {all} against the arena wall; the stands go silent, and {fallen} {{fallen:does|do}} not leave it.",
       "wounded": "{theMonster} corners {all} against the arena wall; they fight back so fiercely that the creature retreats, wounded.",
       "repelled": "{theMonster} corners {all} against the arena wall; they climb, jump, and escape over the top, scratched but alive."
     },
     "event-monster-spells": {
-      "slain": "{a} chants behind {others}, who keep {theMonster} busy; the spell lands, and the creature falls with a crash. Among the remains: {item}.",
-      "costly": "{a} chants behind {others}, who keep {theMonster} busy; {fallen} give their lives to buy the time, and the spell brings the creature down. Among the remains: {item}.",
-      "fallen": "{a} chants behind {others}, who keep {theMonster} busy, but the spell comes too late for {fallen}.",
-      "wounded": "{a} chants behind {others}, who keep {theMonster} busy; the spell burns the creature, which flees howling.",
-      "repelled": "{a} chants behind {others}, who keep {theMonster} busy; the spell fizzles, and everyone scatters."
+      "slain": "{a} chants behind {others}, who {{others:keeps|keep}} {theMonster} busy; the spell lands, and the creature falls with a crash. Among the remains: {item}.",
+      "costly": "{a} chants behind {others}, who {{others:keeps|keep}} {theMonster} busy; {fallen} {{fallen:dies|die}} to buy the time, and the spell brings the creature down. Among the remains: {item}.",
+      "fallen": "{a} chants behind {others}, who {{others:keeps|keep}} {theMonster} busy, but the spell comes too late for {fallen}.",
+      "wounded": "{a} chants behind {others}, who {{others:keeps|keep}} {theMonster} busy; the spell burns the creature, which flees howling.",
+      "repelled": "{a} chants behind {others}, who {{others:keeps|keep}} {theMonster} busy; the spell fizzles, and everyone scatters."
     }
   },
   "rounds": {
@@ -2052,7 +2052,8 @@
     "announce-restless": "Three periods without a single loss: the crowd stamps its feet and whistles. It wants blood, and the arena masters hear it.",
     "announce-oath": "Over the fallen, {a} swears it out loud: {b} will pay for this.",
     "announce-multikill": "The stands explode: {a} has just put {count} opponents out of the arena in a single blow!",
-    "announce-guest-leaves": "Three victories, and the crowd chants the name of {a}: the guest of the arena bows and leaves the games in triumph.",
+    "announce-bounty": "Three victories for {a}, and the arena masters are no longer amused: a purse of gold goes to whoever ends the streak. Every eye in the arena turns to {a}.",
+    "announce-bounty-claimed": "{a} brings {b} down and claims the bounty: a purse of gold, a healer's care and the roar of the crowd.",
     "announce-first-blood": "First blood! {a} is the first to put an opponent out of the games: farewell, {b}.",
     "announce-comeback": "What a comeback! Hanging by a thread, {a} still wins against {b}.",
     "announce-upset": "Upset in the arena! {b}, the crowd's favourite, falls at the hands of {a}.",
