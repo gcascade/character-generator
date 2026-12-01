@@ -276,6 +276,66 @@
       "a": "un grappin",
       "the": "le grappin",
       "description": "Escalade les murs et franchit les gouffres (+5 Athlétisme)."
+    },
+    "item-trident": {
+      "a": "un trident",
+      "the": "le trident",
+      "description": "Une lance et un filet : pour se battre comme pour pêcher (+5 Corps à corps, +5 Survie). Rare, fait d'un filet et d'une lance."
+    },
+    "item-blessed-blade": {
+      "a": "une lame bénie",
+      "the": "la lame bénie",
+      "description": "Une épée lavée à l'eau bénite (+5 Corps à corps). Rare, faite d'une épée et d'eau bénite."
+    },
+    "item-climbing-kit": {
+      "a": "un kit d'escalade",
+      "the": "le kit d'escalade",
+      "description": "Corde, grappin et boucles pour les pieds (+10 Athlétisme). Rare, fait d'une corde et d'un grappin."
+    },
+    "item-panacea": {
+      "a": "une panacée",
+      "the": "la panacée",
+      "description": "Soigne et guérit du poison à la fois. Rare, faite d'une potion de soin et d'un antidote."
+    },
+    "item-fire-bomb": {
+      "a": "une bombe incendiaire",
+      "the": "la bombe incendiaire",
+      "description": "Lancée de loin, elle éclate en flammes. Rare, faite d'une bombe fumigène et d'un briquet."
+    },
+    "item-snares": {
+      "a": "un jeu de collets",
+      "the": "les collets",
+      "description": "Des collets qui attrapent le dîner tout seuls (+10 Survie). Rares, faits d'un filet et d'une corde."
+    },
+    "item-hydra-fang": {
+      "a": "le Croc de l'Hydre",
+      "the": "le Croc de l'Hydre",
+      "description": "Une lance armée d'une dent d'hydre (+10 Corps à corps). Légendaire."
+    },
+    "item-golem-plate": {
+      "a": "la Cuirasse du Golem",
+      "the": "la Cuirasse du Golem",
+      "description": "Une armure taillée dans la poitrine d'un golem : les coups l'atteignent à peine (+10 Endurance, +5 Athlétisme). Légendaire."
+    },
+    "item-manticore-quills": {
+      "a": "les Dards de la Manticore",
+      "the": "les Dards de la Manticore",
+      "description": "Des dards empoisonnés qui volent droit (+10 Distance). Légendaires."
+    },
+    "item-wyrm-scale": {
+      "a": "la Cape du Wyrm",
+      "the": "la Cape du Wyrm",
+      "description": "Une cape d'écailles de wyrm des glaces, qui protège du froid et glisse entre les mains (+10 Discrétion, +5 Survie). Légendaire."
+    },
+    "item-storm-staff": {
+      "a": "le Bâton des Tempêtes",
+      "the": "le Bâton des Tempêtes",
+      "description": "Un bâton qui crépite d'éclairs (+10 Magie). Légendaire."
+    },
+    "item-phoenix-feather": {
+      "a": "une plume de phénix",
+      "the": "la plume de phénix",
+      "description": "Brûlée, elle guérit toutes les blessures et tous les poisons. Légendaire."
     }
   },
   "events": {
@@ -1908,6 +1968,65 @@
       "success": "{a} garde les yeux fermés pendant l'éclipse, comme le disent les vieilles histoires. Ça marche.",
       "failure": "{a} regarde le soleil noir en face, et sent la chance s'en aller.",
       "defeated": "{a} regarde le soleil noir en face, et s'effondre d'un coup ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-craft-trident": {
+      "success": "{a} fixe les plombs du filet sur la lance et en tire {item}, mi-outil de pêche, mi-arme.",
+      "failure": "{a} tente d'attacher le filet à la lance, s'y emmêle, et renonce pour aujourd'hui."
+    },
+    "event-craft-blessed-blade": {
+      "success": "{a} s'agenouille, verse l'eau bénite le long de l'épée, et se relève avec {item} en main.",
+      "failure": "{a} verse un peu d'eau bénite sur l'épée : un grésillement, un peu de vapeur, rien d'autre. Il en reste assez pour réessayer."
+    },
+    "event-craft-climbing-kit": {
+      "success": "{a} noue la corde au grappin, ajoute des boucles pour les pieds, et obtient {item}.",
+      "failure": "{a} passe une heure à nouer la corde au grappin ; au premier essai, tout se défait."
+    },
+    "event-craft-panacea": {
+      "success": "{a} mêle goutte à goutte la potion de soin et l'antidote, et le mélange se met à luire : {item}.",
+      "failure": "{a} mêle quelques gouttes de la potion de soin et de l'antidote, renifle le résultat, et préfère attendre d'avoir la main plus sûre."
+    },
+    "event-craft-fire-bomb": {
+      "success": "{a} ouvre la bombe fumigène, y glisse une étincelle du briquet au bon endroit, et la referme : {item}.",
+      "failure": "{a} examine longuement la bombe fumigène et le briquet, puis range les deux : trop risqué, et ses sourcils y tiennent."
+    },
+    "event-craft-snares": {
+      "success": "{a} découpe le filet en collets, les attache le long de la corde, et repart avec {item}.",
+      "failure": "{a} essaie de tirer des collets du filet et de la corde, mais les nœuds ne tiennent pas ; un autre jour."
+    },
+    "event-monster-stand": {
+      "slain": "{all} font front côte à côte quand {theMonster} charge ; coup après coup, la créature vacille, et {a} porte le dernier. Dans les restes : {item}.",
+      "costly": "{all} tiennent bon devant {theMonster}, et {a} finit par abattre la créature, mais {fallen} y laissent la vie avant. Dans les restes : {item}.",
+      "fallen": "{all} tentent de tenir bon devant {theMonster} ; la créature balaie leurs rangs, et {fallen} ne se relèvent pas.",
+      "wounded": "{all} tiennent bon devant {theMonster} et blessent la créature ; elle recule en saignant, mais elle reviendra.",
+      "repelled": "{all} tiennent bon devant {theMonster}, mais aucun coup ne passe ; la créature se lasse avant que quelqu'un y laisse un membre."
+    },
+    "event-monster-ambush": {
+      "slain": "{theMonster} dort ; {all} s'approchent ensemble de la créature à pas de loup, et {a} frappe le premier et le dernier coup. Dans les restes : {item}.",
+      "costly": "{all} se faufilent vers {theMonster} dans le noir ; la créature s'éveille trop tôt, {fallen} le paient cher, mais {a} porte le coup fatal. Dans les restes : {item}.",
+      "fallen": "{all} se faufilent vers {theMonster} dans le noir, mais la créature faisait seulement semblant de dormir ; {fallen} ne reviennent pas.",
+      "wounded": "{all} se faufilent vers {theMonster} dans le noir et font couler le sang avant que la créature fuie dans l'ombre.",
+      "repelled": "{all} se faufilent vers {theMonster} dans le noir ; une branche craque, un rugissement répond, et chacun s'enfuit dans une direction différente."
+    },
+    "event-monster-trap": {
+      "slain": "{all} creusent une fosse, la couvrent de branches et y attirent {theMonster} ; quand la créature tombe, {a} termine le travail. Dans les restes : {item}.",
+      "costly": "{all} attirent {theMonster} dans une fosse ; la créature se débat, {fallen} y tombent avec elle, et {a} met fin au combat. Dans les restes : {item}.",
+      "fallen": "{all} veulent attirer {theMonster} dans une fosse, mais la créature la contourne ; {fallen} se trouvaient au mauvais endroit.",
+      "wounded": "{all} attirent {theMonster} dans une fosse pleine de pieux ; la créature en ressort gravement blessée et s'éloigne en boitant.",
+      "repelled": "{all} passent la journée à creuser une fosse pour {theMonster} ; la créature ne s'en approche jamais."
+    },
+    "event-monster-cornered": {
+      "slain": "{theMonster} accule {all} contre le mur de l'arène ; sans issue, il faut se battre, et {a} ouvre la gorge de la créature. Dans les restes : {item}.",
+      "costly": "{theMonster} accule {all} contre le mur de l'arène ; {fallen} tombent, et {a} les venge du dernier coup. Dans les restes : {item}.",
+      "fallen": "{theMonster} accule {all} contre le mur de l'arène ; les tribunes se taisent, et {fallen} ne s'en sortent pas.",
+      "wounded": "{theMonster} accule {all} contre le mur de l'arène ; la riposte est si féroce que la créature recule, blessée.",
+      "repelled": "{theMonster} accule {all} contre le mur de l'arène ; tout le monde grimpe, saute, et s'échappe par le haut, griffé mais vivant."
+    },
+    "event-monster-spells": {
+      "slain": "{a} psalmodie à l'abri derrière {others}, devant {theMonster} ; le sort frappe, et la créature s'effondre avec fracas. Dans les restes : {item}.",
+      "costly": "{a} psalmodie à l'abri derrière {others}, devant {theMonster} ; {fallen} donnent leur vie pour gagner du temps, et le sort abat la créature. Dans les restes : {item}.",
+      "fallen": "{a} psalmodie à l'abri derrière {others}, devant {theMonster}, mais le sort arrive trop tard pour {fallen}.",
+      "wounded": "{a} psalmodie à l'abri derrière {others}, devant {theMonster} ; le sort brûle la créature, qui s'enfuit en hurlant.",
+      "repelled": "{a} psalmodie à l'abri derrière {others}, devant {theMonster} ; le sort fait long feu, et tout le monde se disperse."
     }
   },
   "rounds": {
@@ -1924,6 +2043,12 @@
     "announce-recap-night": "L'aube se lève. Hors de l'arène cette nuit : {all}.",
     "announce-quiet-day": "Le soleil se couche sur une journée sans perte : personne n'a quitté l'arène.",
     "announce-quiet-night": "L'aube se lève après une nuit sans perte : personne n'a quitté l'arène.",
+    "announce-monster-leaves": "Blessée et lasse, la créature regagne sa fosse en se traînant, et les grilles se referment derrière elle. Les jeux reprennent comme avant.",
+    "announce-monster-hydra": "Une grille grince sous les tribunes, et quelque chose qui a bien trop de têtes en sort en rampant : les maîtres de l'arène ont lâché une hydre. Pour l'instant, les ennemis devront se battre côte à côte.",
+    "announce-monster-golem": "Le sol tremble : un golem de pierre haut comme trois hommes sort du mur de l'arène. La foule rugit, et les concurrents échangent des regards : sans renfort, personne n'a la moindre chance contre ça.",
+    "announce-monster-manticore": "Un rugissement de lion, des ailes de chauve-souris, une queue de scorpion : une manticore se pose au milieu de l'arène. Les maîtres de l'arène sourient ; les concurrents, beaucoup moins.",
+    "announce-monster-wyrm": "La glace se fend dans un bruit de tonnerre, et un wyrm des glaces se déroule hors des profondeurs. Son souffle blanchit l'air ; chaque concurrent se sent soudain tout petit.",
+    "announce-monster-chimera": "Trois têtes, une seule faim : les maîtres de l'arène ont lâché une chimère. Tant qu'elle rôdera, les jeux n'auront qu'un seul véritable ennemi.",
     "announce-first-blood": "Premier sang ! {a} sort un adversaire des jeux, le tout premier : adieu, {b}.",
     "announce-comeback": "Quel retournement ! Sur le fil, {a} l'emporte malgré tout face à {b}.",
     "announce-upset": "Coup de théâtre ! {b}, chouchou du public, tombe sous les coups portés par {a}.",
@@ -2049,6 +2174,28 @@
       "announce-first-blood": "Et {a} fait couler le premier sang. {b} ne signera pas d'autographes.",
       "announce-comeback": "Contre toute attente, et contre tout bon sens, {a} bat {b}.",
       "announce-upset": "Mauvaise nouvelle pour les parieurs : {b} vient de perdre contre {a}."
+    }
+  },
+  "monsters": {
+    "monster-hydra": {
+      "a": "une hydre",
+      "the": "l'hydre"
+    },
+    "monster-golem": {
+      "a": "un golem",
+      "the": "le golem"
+    },
+    "monster-manticore": {
+      "a": "une manticore",
+      "the": "la manticore"
+    },
+    "monster-wyrm": {
+      "a": "un wyrm des glaces",
+      "the": "le wyrm des glaces"
+    },
+    "monster-chimera": {
+      "a": "une chimère",
+      "the": "la chimère"
     }
   }
 }

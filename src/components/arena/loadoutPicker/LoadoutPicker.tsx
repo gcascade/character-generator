@@ -10,7 +10,7 @@ import {
 } from '@mui/material';
 import React, { FC } from 'react';
 import { MAX_ITEMS } from '../../../content/arena';
-import { ARENA, ARENA_TEXTS } from '../../../content/data';
+import { ARENA, ARENA_TEXTS, STARTING_ITEMS } from '../../../content/data';
 import { useLocale, useT } from '../../../i18n';
 
 type LoadoutPickerProps = {
@@ -105,7 +105,7 @@ const LoadoutPicker: FC<LoadoutPickerProps> = ({
     const value = chosen[index] ?? '';
     const labelId = `${id}-${kind}-${index}`;
     const label = t('arena.item', { number: index + 1 });
-    const options = ARENA.items.map((i) => ({
+    const options = STARTING_ITEMS.map((i) => ({
       id: i.id,
       name: texts.items[i.id].a,
       description: texts.items[i.id].description,

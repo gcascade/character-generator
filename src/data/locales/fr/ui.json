@@ -461,5 +461,10 @@
   "arena.voice.sarcastic": "Sarcastique",
   "arena.season": "Saison",
   "arena.seasonNone": "Saison ordinaire",
-  "arena.seasonNoneHint": "Rien de particulier cette saison."
+  "arena.seasonNoneHint": "Rien de particulier cette saison.",
+  "arena.chronicle.title": "Chronique de l'arène",
+  "arena.chronicle.contestants": "Les concurrents",
+  "arena.export": "Exporter",
+  "arena.exportPage": "Chronique illustrée (à imprimer ou enregistrer en PDF)",
+  "arena.exportText": "Texte (Markdown)"
 }

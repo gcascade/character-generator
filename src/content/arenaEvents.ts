@@ -50,7 +50,26 @@ export type MatchState = {
   calm: number;
   /** Companions whose master has fallen: adoptable, or out for revenge (spec 015). */
   strays: Stray[];
+  /** The monster released in the arena, while it lives (maintainer feedback). */
+  monster?: MonsterState;
 };
+
+export type MonsterState = {
+  id: string;
+  hp: number;
+  maxHp: number;
+  /** The round it entered the arena. */
+  since: number;
+  slain?: boolean;
+  /** It went back to its pit, unbeaten. */
+  left?: boolean;
+};
+
+/** The monster, while it prowls the arena. */
+export const prowling = (state: MatchState) =>
+  state.monster && !state.monster.slain && !state.monster.left
+    ? state.monster
+    : undefined;
 
 export type Stray = {
   animalId: string;
@@ -206,6 +225,8 @@ const PHYSICAL: Skill[] = ['melee', 'athletics', 'stealth', 'endurance'];
 const PERKS = new Map(ARENA.perks.map((p) => [p.id, p]));
 const ITEMS = new Map(ARENA.items.map((i) => [i.id, i]));
 const ANIMALS = new Map(ARENA.animals.map((x) => [x.id, x]));
+const MONSTERS = new Map(ARENA.monsters.map((x) => [x.id, x]));
+export const monsterOf = (id: string) => MONSTERS.get(id)!;
 const perk = (id: string) => PERKS.get(id);
 /** A perk or an item with this tag. */
 const hasTag = (f: Fighter, tag: string) =>
@@ -413,6 +434,8 @@ export const fitsNow = (
     if (when.cohesion === 'high' && c < 7) return false;
     if (when.cohesion === 'low' && c > 3) return false;
   }
+  if (kind.craft && !kind.craft.from.every((i) => a.items.includes(i)))
+    return false;
   if (when.relic) {
     if (state.decree?.type !== 'relic' || state.winner) return false;
     const holder = Object.values(state.fighters).find((f) => f.relic);
@@ -535,12 +558,61 @@ const consume = (f: Fighter, tag: string) => {
 
 export const MAX_HELD = 5;
 
-const findItem = (state: MatchState, f: Fighter) => {
+/** How often a rare or legendary item turns up, against 1 for a common one. */
+const RARITY = {
+  find: { rare: 0.1, legendary: 0 },
+  chest: { rare: 0.5, legendary: 0.05 },
+};
+
+/** Whether a legendary item is already somewhere in the arena (each one is unique). */
+const inArena = (state: MatchState, id: string) =>
+  state.dropped.includes(id) ||
+  Object.values(state.fighters).some((f) => f.items.includes(id));
+
+const RECIPES = ARENA.events.flatMap((k) => (k.craft ? [k.craft] : []));
+
+const findItem = (
+  state: MatchState,
+  f: Fighter,
+  where: keyof typeof RARITY = 'find',
+) => {
   if (f.items.length >= MAX_HELD) return undefined;
-  const choices = ARENA.items.filter((i) => !f.items.includes(i.id));
-  const found = state.random.pick(choices).id;
+  // What completes a recipe one already half holds turns up more often.
+  const missing = RECIPES.flatMap((r) =>
+    r.from.some((i) => f.items.includes(i))
+      ? r.from.filter((i) => !f.items.includes(i))
+      : [],
+  );
+  if (missing.length && state.random.next() < 0.35) {
+    const found = state.random.pick(missing);
+    f.items.push(found);
+    return found;
+  }
+  // Rare things only turn up once the games are well under way.
+  const odds = state.round >= 3 ? RARITY[where] : { rare: 0, legendary: 0 };
+  const choices = ARENA.items
+    .filter((i) => !f.items.includes(i.id))
+    .map((i) => ({
+      id: i.id,
+      weight: i.rarity
+        ? i.rarity === 'legendary' && inArena(state, i.id)
+          ? 0
+          : odds[i.rarity]
+        : 1,
+    }))
+    .filter((c) => c.weight > 0);
+  const total = choices.reduce((sum, c) => sum + c.weight, 0);
+  let roll = state.random.next() * total;
+  const found = (choices.find((c) => (roll -= c.weight) < 0) ?? choices[0]).id;
   f.items.push(found);
   return found;
+};
+
+/** Hands full: the least useful item is left behind for a new one. */
+const makeRoom = (state: MatchState, f: Fighter) => {
+  if (f.items.length < MAX_HELD) return;
+  const index = f.items.findIndex((i) => !item(i)?.rarity);
+  state.dropped.push(f.items.splice(Math.max(0, index), 1)[0]);
 };
 
 // --- Fights -----------------------------------------------------------------
@@ -626,6 +698,94 @@ export const fight = (
   return {
     outcome: dealt === taken ? 'draw' : dealt > taken ? 'win' : 'lose',
     defeated: [],
+  };
+};
+
+/**
+ * Several contestants against the arena's monster (maintainer feedback): it
+ * strikes first, then those still standing strike back. Whoever deals the last
+ * blow takes its legendary spoil; fighting side by side brings rivals closer.
+ */
+const fightMonster = (
+  state: MatchState,
+  kind: ArenaEventKind,
+  actors: Fighter[],
+): EventResult => {
+  const beast = prowling(state)!;
+  const definition = monsterOf(beast.id);
+  const { random } = state;
+  const defeated: string[] = [];
+  const hurtIds = new Set<string>();
+  const blows = actors.length >= 4 ? 2 : 1;
+  for (let n = 0; n < blows; n++) {
+    const targets = actors.filter((f) => f.standing);
+    if (!targets.length) break;
+    const target = random.pick(targets);
+    const dodge =
+      (hasItemTag(target, 'block') ? 10 : 0) +
+      (hasTag(target, 'escape') ? 10 : 0);
+    if (fighterCheck(state, target, 'athletics', dodge - 10).success) continue;
+    hurtIds.add(target.id);
+    if (hurt(state, target, definition.damage - 3 + random.int(4)))
+      defeated.push(target.id);
+  }
+  // A spell leads the magic attack; everyone else strikes as best they can.
+  const dealt = new Map<Fighter, number>();
+  for (const f of actors) {
+    if (!f.standing || beast.hp <= 0) continue;
+    const style: Style =
+      kind.skill === 'magic' && f === actors[0] ? 'magic' : bestStyle(state, f);
+    const modifier = definition.modifier + (kind.modifier ?? 0);
+    if (!fighterCheck(state, f, style, modifier).success) continue;
+    const damage = weaponDamage(state, f, style) + 4 + random.int(5);
+    beast.hp -= damage;
+    dealt.set(f, damage);
+  }
+  const standing = actors.filter((f) => f.standing);
+  for (const f of standing)
+    for (const g of standing)
+      if (f.id < g.id && f.sideId !== g.sideId) addBond(state, f, g, 1);
+  const extra = {
+    defeated,
+    monsterId: beast.id,
+    notable: true,
+    ...(hurtIds.size && {
+      hurt: [...hurtIds].filter((id) => !defeated.includes(id)),
+    }),
+  };
+  if (beast.hp > 0) {
+    const outcome = defeated.length
+      ? 'fallen'
+      : dealt.size
+        ? 'wounded'
+        : 'repelled';
+    return {
+      eventId: kind.id,
+      outcome,
+      actors: actors.map((f) => f.id),
+      ...extra,
+    };
+  }
+  beast.slain = true;
+  const striker =
+    kind.skill === 'magic' && dealt.has(actors[0])
+      ? actors[0]
+      : [...dealt.entries()].sort((x, y) => y[1] - x[1])[0][0];
+  // Each legendary item exists once: another one if its spoil is already about.
+  const spoil = inArena(state, definition.loot)
+    ? (ARENA.items.find(
+        (i) => i.rarity === 'legendary' && !inArena(state, i.id),
+      )?.id ?? definition.loot)
+    : definition.loot;
+  makeRoom(state, striker);
+  striker.items.push(spoil);
+  for (const f of standing) changeFame(f, f === striker ? 2 : 1);
+  return {
+    eventId: kind.id,
+    outcome: defeated.length ? 'costly' : 'slain',
+    actors: [striker, ...actors.filter((f) => f !== striker)].map((f) => f.id),
+    itemId: spoil,
+    ...extra,
   };
 };
 
@@ -728,6 +888,17 @@ const resolveKind = (
       }
       return result('failure');
     }
+    case 'craft': {
+      // Two items become one, better (maintainer feedback).
+      const recipe = kind.craft!;
+      if (!fighterCheck(state, a, skill, modifier).success)
+        return result('failure');
+      a.items = a.items.filter((i) => !recipe.from.includes(i));
+      a.items.push(recipe.to);
+      return result('success', { itemId: recipe.to });
+    }
+    case 'monster':
+      return fightMonster(state, kind, actors);
     case 'gift': {
       return result('only', { itemId: findItem(state, a) });
     }
@@ -1018,13 +1189,11 @@ const resolveKind = (
       const best = [...dealt.entries()]
         .filter(([f]) => f.standing)
         .sort((x, y) => y[1] - x[1])[0]?.[0];
-      if (kind.loot && best && best.items.length >= MAX_HELD) {
-        // Full hands: something is left behind for the chest's contents.
-        state.dropped.push(best.items.shift()!);
-      }
+      // Full hands: something is left behind for the chest's contents.
+      if (kind.loot && best) makeRoom(state, best);
       const loot =
         kind.loot && best
-          ? { looter: best.id, itemId: findItem(state, best) }
+          ? { looter: best.id, itemId: findItem(state, best, 'chest') }
           : {};
       return result(
         defeated.length ? 'defeat' : hurtList.length ? 'hurt' : 'none',

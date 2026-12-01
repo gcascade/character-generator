@@ -221,6 +221,8 @@ export type ArenaEventKind = {
   cohesion?: number;
   /** Weight multipliers when a has this perk, class or race (spec 013). */
   boost?: Record<string, number>;
+  /** Crafting: a holds both items and makes the result. */
+  craft?: { from: string[]; to: string };
   /** Guest arrivals: a gladiator who fights alone, or a wanderer who joins a's side. */
   guest?: 'gladiator' | 'wanderer';
   when?: {
@@ -283,6 +285,24 @@ export const ARENA = arena as unknown as {
   events: ArenaEventKind[];
   themes: ArenaTheme[];
   seasons: ArenaSeason[];
+  monsters: ArenaMonster[];
+};
+
+/** Items for a starting loadout: neither rare nor legendary. */
+export const STARTING_ITEMS = ARENA.items.filter((i) => !i.rarity);
+
+/** A monster the arena masters release (maintainer feedback). */
+export type ArenaMonster = {
+  id: string;
+  hp: number;
+  /** Damage of its blows. */
+  damage: number;
+  /** Modifier to attacks against it. */
+  modifier: number;
+  /** The legendary item left by its remains. */
+  loot: string;
+  /** Arenas it prefers (spec 016 themes). */
+  themes?: string[];
 };
 
 /** A season of the games: its events, weights by type, magic and meals. */
@@ -313,6 +333,7 @@ export type ArenaTexts = {
   perks: Record<string, { name: string; description: string }>;
   items: Record<string, { a: string; the: string; description: string }>;
   animals: Record<string, { a: string; the: string }>;
+  monsters: Record<string, { a: string; the: string }>;
   /** Themed arenas: name and a line for the roster. */
   themes: Record<string, { name: string; description: string }>;
   seasons: Record<string, { name: string; description: string }>;

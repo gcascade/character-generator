@@ -69,7 +69,9 @@ export const killCause = (eventId: string): KillCause => {
   if (FIGHTING.includes(kind.type)) return 'fights';
   if (['hazard', 'arena', 'group-hazard'].includes(kind.type)) return 'hazards';
   if (
-    ['beast', 'tame', 'companion-attack', 'stray-revenge'].includes(kind.type)
+    ['beast', 'tame', 'companion-attack', 'stray-revenge', 'monster'].includes(
+      kind.type,
+    )
   )
     return 'beasts';
   if (kind.type === 'hunger') return 'hunger';

@@ -461,5 +461,10 @@
   "arena.voice.sarcastic": "Sarcastic",
   "arena.season": "Season",
   "arena.seasonNone": "No special season",
-  "arena.seasonNoneHint": "An ordinary season."
+  "arena.seasonNoneHint": "An ordinary season.",
+  "arena.chronicle.title": "Chronicle of the arena",
+  "arena.chronicle.contestants": "The contestants",
+  "arena.export": "Export",
+  "arena.exportPage": "Illustrated chronicle (to print or save as PDF)",
+  "arena.exportText": "Text (Markdown)"
 }
