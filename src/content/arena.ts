@@ -51,6 +51,7 @@ import {
   resolveEvent,
   sameSide,
   skillValue,
+  isGear,
   monsterOf,
   prowling,
 } from './arenaEvents';
@@ -514,6 +515,21 @@ const groupFor = (
         3,
       );
       return group && [a, ...group];
+    }
+    case 'gear': {
+      // Teammates share out their weapons and protections (maintainer feedback).
+      const mates = some(
+        others.filter((f) => sameSide(a, f)),
+        1,
+        3,
+      );
+      if (!mates) return undefined;
+      const group = [a, ...mates];
+      const pieces = group.reduce(
+        (n, f) => n + f.items.filter(isGear).length,
+        0,
+      );
+      return pieces >= 2 ? group : undefined;
     }
     case 'group-hazard': {
       const group = some(others, 2, 4);
@@ -1342,6 +1358,16 @@ export const simulate = (setup: ArenaSetup): Match => {
 
   const winnerSideId =
     state.winner?.sideId ?? all.find((f) => f.standing)!.sideId;
+  // The narrator closes the games with the winners' names (maintainer feedback).
+  const champions = all.filter(
+    (f) => f.standing && (state.winner?.shared || f.sideId === winnerSideId),
+  );
+  rounds.at(-1)?.events.push(
+    announce(
+      'end',
+      champions.map((f) => f.id),
+    ),
+  );
   return {
     rounds,
     winnerSideId,

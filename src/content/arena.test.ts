@@ -46,10 +46,19 @@ const seededRoster = (
 ) => {
   const random = createRandom(seed);
   const spy = vi.spyOn(Math, 'random').mockImplementation(() => random.next());
+  // Contestant ids seed their skills: draw them from the seed too.
+  const ids = vi
+    .spyOn(crypto, 'getRandomValues')
+    .mockImplementation((array) => {
+      const bytes = new Uint8Array(array.buffer);
+      for (let i = 0; i < bytes.length; i++) bytes[i] = random.int(256);
+      return array;
+    });
   try {
     return fillRoster(emptySetup(), target, shape, locale, createRandom(seed));
   } finally {
     spy.mockRestore();
+    ids.mockRestore();
   }
 };
 
@@ -583,7 +592,11 @@ describe('recaps and loot (maintainer feedback)', () => {
           continue;
         // A decree's verdict may follow the recap (spec 013).
         const last = round.events
-          .filter((e) => !e.eventId.startsWith('announce-decree-won'))
+          .filter(
+            (e) =>
+              !e.eventId.startsWith('announce-decree-won') &&
+              e.eventId !== 'announce-end',
+          )
           .at(-1)!;
         const fallen = round.events
           .filter((e) => !isAnnouncement(e))
@@ -1232,5 +1245,57 @@ describe('equipment and monsters (maintainer feedback)', () => {
     expect(monsters / n).toBeGreaterThan(0.12);
     expect(monsters / n).toBeLessThan(0.4);
     expect(slain).toBeGreaterThan(0);
+  });
+});
+
+describe('wounds, team gear and the last word (maintainer feedback)', () => {
+  it('wounds the body part an event names, ends with the winners, and shares out gear', () => {
+    let named = 0;
+    let shared = 0;
+    for (let i = 0; i < 150; i++) {
+      const setup = {
+        ...randomLoadouts(
+          seededRoster(12, i % 2 ? 3 : 'mixed', 'en', `gear${i}`),
+          createRandom(`gear${i}`),
+        ),
+        seed: `gear${i}`,
+      };
+      const match = simulate(setup);
+      const events = match.rounds.flatMap((r) => r.events);
+      const end = events.at(-1)!;
+      expect(end.eventId).toBe('announce-end');
+      expect(end.actors).toEqual(
+        expect.arrayContaining(
+          match.shared ? [] : [summarize(setup, match).winners[0]],
+        ),
+      );
+      expect(renderEvent(end, matchSetup(setup, match), 'fr')).not.toMatch(
+        /[{}]/,
+      );
+      for (const e of events) {
+        const part = ARENA.events.find((k) => k.id === e.eventId)?.part;
+        if (part && e.before && e.after) {
+          for (const id of e.actors) {
+            const was = e.before[id]?.wounds ?? [];
+            const fresh = (e.after[id]?.wounds ?? []).filter(
+              (w) => !was.includes(w),
+            );
+            for (const w of fresh) expect(w).toBe(part);
+            named += fresh.length;
+          }
+        }
+        if (e.eventId.startsWith('event-gear-')) {
+          const items = (state: typeof e.before) =>
+            e.actors.flatMap((id) => state![id].items).sort();
+          // Nothing is lost or gained, only moved between teammates.
+          expect(items(e.after)).toEqual(items(e.before));
+          const sides = new Set(e.actors.map((id) => e.before![id].sideId));
+          expect(sides.size).toBe(1);
+          if (e.outcome === 'success') shared++;
+        }
+      }
+    }
+    expect(named).toBeGreaterThan(0);
+    expect(shared).toBeGreaterThan(0);
   });
 });

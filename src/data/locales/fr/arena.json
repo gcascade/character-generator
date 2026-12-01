@@ -2027,6 +2027,16 @@
       "fallen": "{a} psalmodie à l'abri derrière {others}, devant {theMonster}, mais le sort arrive trop tard pour {fallen}.",
       "wounded": "{a} psalmodie à l'abri derrière {others}, devant {theMonster} ; le sort brûle la créature, qui s'enfuit en hurlant.",
       "repelled": "{a} psalmodie à l'abri derrière {others}, devant {theMonster} ; le sort fait long feu, et tout le monde se disperse."
+    },
+    "event-gear-camp": {
+      "success": "{all} vident leurs sacs près du feu et répartissent l'équipement : chaque arme va aux mains qui la connaissent le mieux.",
+      "same": "{all} vident leurs sacs près du feu et comparent leur équipement, pour conclure que chacun tient déjà ce qui lui convient.",
+      "failure": "{all} vident leurs sacs près du feu pour répartir l'équipement, et le partage tourne à la dispute ; chacun reprend son bien en boudant."
+    },
+    "event-gear-drill": {
+      "success": "{all} passent la matinée à essayer les armes des uns et des autres, puis les échangent pour de bon : tout le monde finit mieux armé.",
+      "same": "{all} passent la matinée à essayer les armes des uns et des autres, et chacun revient à la sienne : c'étaient déjà les bonnes.",
+      "failure": "{all} passent la matinée à essayer les armes des uns et des autres, jusqu'à ce qu'un coup maladroit déclenche une engueulade ; personne n'échange rien."
     }
   },
   "rounds": {
@@ -2043,6 +2053,7 @@
     "announce-recap-night": "L'aube se lève. Hors de l'arène cette nuit : {all}.",
     "announce-quiet-day": "Le soleil se couche sur une journée sans perte : personne n'a quitté l'arène.",
     "announce-quiet-night": "L'aube se lève après une nuit sans perte : personne n'a quitté l'arène.",
+    "announce-end": "Les portes s'ouvrent et la foule envahit le sable : {all} {{all:remporte|remportent}} les jeux, et les maîtres de l'arène s'inclinent devant {{all:sa victoire|leur victoire}}.",
     "announce-monster-leaves": "Blessée et lasse, la créature regagne sa fosse en se traînant, et les grilles se referment derrière elle. Les jeux reprennent comme avant.",
     "announce-monster-hydra": "Une grille grince sous les tribunes, et quelque chose qui a bien trop de têtes en sort en rampant : les maîtres de l'arène ont lâché une hydre. Pour l'instant, les ennemis devront se battre côte à côte.",
     "announce-monster-golem": "Le sol tremble : un golem de pierre haut comme trois hommes sort du mur de l'arène. La foule rugit, et les concurrents échangent des regards : sans renfort, personne n'a la moindre chance contre ça.",
@@ -2159,7 +2170,8 @@
       "announce-oath": "Devant le corps à terre, {a} le jure par tous les dieux : {b} en répondra !",
       "announce-first-blood": "Du sang sur le sable ! {a} porte le premier coup fatal, et {b} s'effondre.",
       "announce-comeback": "Du bord de la mort, {a} se relève et triomphe face à {b} !",
-      "announce-upset": "L'idole tombe ! {a} terrasse {b}, chouchou de la foule !"
+      "announce-upset": "L'idole tombe ! {a} terrasse {b}, chouchou de la foule !",
+      "announce-end": "Que les bardes le chantent pendant mille ans : {all} {{all:tenait|tenaient}} encore debout quand tous les autres tombaient, et l'arène salue {{all:sa nouvelle légende|ses nouvelles légendes}}."
     },
     "sarcastic": {
       "announce-finale": "Tiens donc : {all} respirent encore. Bon, finissons-en avec cette finale.",
@@ -2174,7 +2186,8 @@
       "announce-oath": "{a} jure vengeance contre {b}. Dramatique. On verra bien.",
       "announce-first-blood": "Et {a} fait couler le premier sang. {b} ne signera pas d'autographes.",
       "announce-comeback": "Contre toute attente, et contre tout bon sens, {a} bat {b}.",
-      "announce-upset": "Mauvaise nouvelle pour les parieurs : {b} vient de perdre contre {a}."
+      "announce-upset": "Mauvaise nouvelle pour les parieurs : {b} vient de perdre contre {a}.",
+      "announce-end": "Et voilà : {all} {{all:respire|respirent}} encore, ce qui suffit pour gagner. Merci de reprendre vos affaires, et les corps, en sortant."
     }
   },
   "monsters": {

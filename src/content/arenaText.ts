@@ -220,7 +220,7 @@ const UNDERGONE = [
   'hunger',
 ];
 /** Event types where everyone acts together (shown on the left). */
-const TOGETHER = ['feast', 'monster'];
+const TOGETHER = ['feast', 'monster', 'gear'];
 /** Event types with a single actor acting on their own (shown on the left). */
 const SOLO = [
   'find',
