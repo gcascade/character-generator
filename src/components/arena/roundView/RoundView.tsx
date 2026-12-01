@@ -37,6 +37,8 @@ type RoundViewProps = {
   onTyped?: VoidFunction;
   /** Characters typed per tick. */
   typeStep?: number;
+  /** The narrator's voice. */
+  voice?: string;
 };
 
 /** The rolls of an event: "Ana: Perception 54% → 32 ✓". */
@@ -96,6 +98,7 @@ type EventLineProps = {
   typing: boolean;
   onTyped?: VoidFunction;
   typeStep?: number;
+  voice?: string;
 };
 
 /** One line of the story: the narrator, or an event with its portraits. */
@@ -108,10 +111,11 @@ const EventLine: FC<EventLineProps> = ({
   typing,
   onTyped,
   typeStep,
+  voice,
 }) => {
   const t = useT();
   const { locale } = useLocale();
-  const parts = eventParts(event, setup, locale);
+  const parts = eventParts(event, setup, locale, voice);
   const length = parts.reduce(
     (sum, part) => sum + (typeof part === 'string' ? part : part.name).length,
     0,
@@ -286,6 +290,7 @@ const RoundView: FC<RoundViewProps> = ({
   typing = false,
   onTyped,
   typeStep,
+  voice,
 }) => {
   const t = useT();
   const { locale } = useLocale();
@@ -327,6 +332,7 @@ const RoundView: FC<RoundViewProps> = ({
               typing={latest && typing}
               onTyped={latest ? onTyped : undefined}
               typeStep={typeStep}
+              voice={voice}
             />
           );
         })}

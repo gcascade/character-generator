@@ -184,6 +184,11 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   `titlesOf(record)` gives titles (crown, triple crown, legend, terror, regular) shown by `ArenaRecord`;
   `arenaRecords.stats` counts every finished own match (plays and wins by `class.`/`race.`, eliminations by
   `killCause`), shown by `StatsPanel` on the roster.
+- Seasons and commentator (maintainer feedback): `setup.season` (fullmoon, harvest, eclipse; `ARENA.seasons`: weight
+  by event type, magic bonus by phase, off-screen meal bonus), kinds with `seasons`, `announce-season-<id>`,
+  `SeasonPicker`, 6th optional link element. The narrator comments once per period at most (`announce-first-blood`,
+  `-comeback`, `-upset`) and has voices (`playback.voice`: classic, epic, sarcastic; `texts.voices[voice][id]`, same
+  placeholders as the classic line), passed to `renderEvent`/`eventParts`.
 - Invariants tested over 1,000 matches: one winning side within the round limit, teammates never defeat each other,
   good characters never betray; balanced teams beat single-class teams (coverage bonus, `BALANCE_BONUS`).
 

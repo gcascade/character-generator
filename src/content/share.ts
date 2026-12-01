@@ -695,6 +695,8 @@ const arenaPayload = z.tuple([
     .optional(),
   // The themed arena (spec 016).
   z.string().max(40).optional(),
+  // The season of the games.
+  z.string().max(40).optional(),
 ]);
 
 /** The roster, choices and seed of a match, compressed for a link. */
@@ -720,8 +722,8 @@ export const encodeArena = async (setup: ArenaSetup) => {
       c.perks,
       c.items,
     ]),
-    // Only when there are figures or a theme, so older links stay the same.
-    ...(setup.figures?.length || setup.theme
+    // Only when there are figures, a theme or a season, so older links stay the same.
+    ...(setup.figures?.length || setup.theme || setup.season
       ? [
           (setup.figures ?? []).map((f) => [
             f.firstName,
@@ -730,7 +732,8 @@ export const encodeArena = async (setup: ArenaSetup) => {
           ]),
         ]
       : []),
-    ...(setup.theme ? [setup.theme] : []),
+    ...(setup.theme || setup.season ? [setup.theme ?? ''] : []),
+    ...(setup.season ? [setup.season] : []),
   ];
   return bytesToBase64Url(await compress(JSON.stringify(payload)));
 };
@@ -744,7 +747,7 @@ export const decodeArena = async (
       JSON.parse(await decompress(base64UrlToBytes(data))),
     );
     if (!parsed.success) return undefined;
-    const [seed, sides, contestants, figures, theme] = parsed.data;
+    const [seed, sides, contestants, figures, theme, season] = parsed.data;
     const sideIds = sides.map((_, i) => `side-${i}`);
     const ids = contestants.map(([id]) => id);
     const characters = contestants.map(([, character]) =>
@@ -774,6 +777,7 @@ export const decodeArena = async (
         items,
       })),
       ...(theme && { theme }),
+      ...(season && { season }),
       ...(figures?.length && {
         figures: figures.map(([firstName, gender, occupation]) => ({
           firstName,

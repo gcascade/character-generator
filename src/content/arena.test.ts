@@ -1052,3 +1052,49 @@ describe('multi-kills, guests and tournament arenas (maintainer feedback)', () =
     expect(tournamentMatch(fixed, 1).theme).toBe('jungle');
   });
 });
+
+describe('seasons and the commentator (maintainer feedback)', () => {
+  it('tells the season, its own events, and the first blood once', () => {
+    for (const season of ARENA.seasons) {
+      let own = 0;
+      for (let i = 0; i < 30; i++) {
+        const setup = {
+          ...seededRoster(12, 'mixed', 'en', `season${i}`),
+          seed: `${season.id}${i}`,
+          season: season.id,
+        };
+        const match = simulate(setup);
+        const events = match.rounds.flatMap((r) => r.events);
+        expect(
+          events.some((e) => e.eventId === `announce-season-${season.id}`),
+        ).toBe(true);
+        expect(
+          events.filter((e) => e.eventId === 'announce-first-blood').length,
+        ).toBeLessThanOrEqual(1);
+        for (const e of events) {
+          const kind = ARENA.events.find((k) => k.id === e.eventId);
+          if (kind?.seasons) {
+            expect(kind.seasons).toContain(season.id);
+            own++;
+          }
+          for (const voice of ['epic', 'sarcastic'])
+            expect(
+              renderEvent(e, matchSetup(setup, match), 'fr', voice),
+            ).not.toMatch(/[{}]/);
+        }
+        // At most one comment per period.
+        for (const round of match.rounds) {
+          const comments = round.events.filter((e) =>
+            [
+              'announce-first-blood',
+              'announce-comeback',
+              'announce-upset',
+            ].includes(e.eventId),
+          );
+          expect(comments.length).toBeLessThanOrEqual(1);
+        }
+      }
+      expect(own, season.id).toBeGreaterThan(15);
+    }
+  });
+});

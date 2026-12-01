@@ -177,6 +177,24 @@ describe('arena content (spec 012)', () => {
     }
   });
 
+  it("gives the narrator's other voices the same lines and placeholders (maintainer feedback)", () => {
+    for (const locale of ['en', 'fr'] as const) {
+      const texts = ARENA_TEXTS[locale];
+      for (const [voice, lines] of Object.entries(texts.voices)) {
+        expect(Object.keys(lines).sort(), voice).toEqual(
+          Object.keys(ARENA_TEXTS.en.voices[voice]).sort(),
+        );
+        for (const [id, line] of Object.entries(lines)) {
+          expect(texts.announcements[id], id).toBeTruthy();
+          expect(params(line), `${voice} ${id}`).toEqual(
+            params(texts.announcements[id]),
+          );
+          if (locale === 'fr') expect(line).not.toMatch(/ [:;!?»]|« /);
+        }
+      }
+    }
+  });
+
   it('names every skill, perk and item in both languages', () => {
     for (const locale of ['en', 'fr'] as const) {
       const texts = ARENA_TEXTS[locale];

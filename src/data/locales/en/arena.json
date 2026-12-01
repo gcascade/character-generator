@@ -1842,6 +1842,72 @@
       "defeat": "{a} pushes a boulder down the slope onto {others}; the arena wardens carry {fallen} out of the arena.",
       "hurt": "{a} pushes a boulder down the slope; {hurt} dive aside, scraped.",
       "defeated": "{a} pushes a boulder down the slope, slips, and follows it; the arena wardens carry {fallen} out of the arena."
+    },
+    "event-moon-werewolf": {
+      "success": "A huge shape bounds out of the woods at {a}: a werewolf. A blow to the muzzle, and it flees howling.",
+      "failure": "A werewolf leaps at {a}, rakes {{a:his|her|their}} side, and vanishes into the night.",
+      "defeated": "A werewolf leaps at {a}, and does not let go; the arena wardens carry {a} away."
+    },
+    "event-moon-silver": {
+      "success": "Something glints under the moon: {a} digs up {item}, silvered by the light.",
+      "failure": "{a} follows a silver glint under the moon, and finds a puddle."
+    },
+    "event-moon-howl": {
+      "success": "Howls rise all around {a}, who keeps a steady hand on the weapon until dawn.",
+      "failure": "Howls rise all around {a}, who spends the night shaking with fear.",
+      "defeated": "Howls rise all around {a}, who runs blindly into the dark, and off a ledge; the arena wardens carry {a} away."
+    },
+    "event-moon-power": {
+      "only": "Under the full moon, {a} feels the magic swell like a tide, and the wounds close by themselves."
+    },
+    "event-moon-duel": {
+      "win": "Under the full moon, {a} and {b} see each other as clear as day, and draw. {a} drives {b} back into the shadows.",
+      "lose": "Under the full moon, {a} and {b} see each other as clear as day, and draw. {b} drives {a} back into the shadows.",
+      "draw": "Under the full moon, {a} and {b} see each other as clear as day, and draw. They circle each other until a cloud hides the moon, then part.",
+      "defeat": "Under the full moon, {a} and {b} see each other as clear as day, and draw. Silver light on steel, and the arena wardens carry {b} away.",
+      "defeated": "Under the full moon, {a} and {b} see each other as clear as day, and draw. Silver light on steel, and the arena wardens carry {a} away."
+    },
+    "event-harvest-feast": {
+      "only": "Baskets of fruit and cider are lowered into the arena; {all} lay down their weapons for one long, loud meal."
+    },
+    "event-harvest-cart": {
+      "only": "An apple cart tips over by the wall: {a} eats until there is no more room."
+    },
+    "event-harvest-cider": {
+      "success": "{a} finds a barrel of cider, drinks one cup, and wisely stops there.",
+      "failure": "{a} finds a barrel of cider and does not stop at one cup; the next day is long and painful.",
+      "defeated": "{a} finds a barrel of cider, empties it, and falls asleep under it; the arena wardens carry {a} away, snoring."
+    },
+    "event-harvest-scarecrow": {
+      "success": "{a} notices that the scarecrow in the field moved, and gives it a wide berth.",
+      "failure": "The scarecrow in the field was a trap: a scythe swings at {a}, who gets away cut.",
+      "defeated": "The scarecrow in the field was a trap, and the scythe swings true; the arena wardens carry {a} away."
+    },
+    "event-harvest-contest": {
+      "only": "{a} enters the giant pumpkin contest the stands organise, and comes second. The crowd is delighted."
+    },
+    "event-eclipse-dark": {
+      "safe": "The light goes out over {all}, who stand still in the dark until it returns.",
+      "hurt": "The light goes out over {all}; in the dark, blows land at random, and {hurt} take some.",
+      "defeat": "The light goes out over {all}, and when it returns, the arena wardens carry {fallen} out of the arena."
+    },
+    "event-eclipse-surge": {
+      "success": "{a} feels the magic twist in the eclipse, and lets go of it before it bites.",
+      "failure": "{a} casts a spell in the eclipse; it comes back the wrong way, and the magic goes silent.",
+      "defeated": "{a} casts a spell in the eclipse, which explodes; the arena wardens carry {a} away."
+    },
+    "event-eclipse-shadows": {
+      "success": "The shadows rise from the ground around {a}, who cuts through them until they melt.",
+      "failure": "The shadows rise from the ground and grab {a}, who tears free, shaking.",
+      "defeated": "The shadows rise from the ground and drag {a} down; the arena wardens carry {a} away."
+    },
+    "event-eclipse-omen": {
+      "only": "In the half-light of the eclipse, {a} sees a black bird land on a skull, and decides not to think about it."
+    },
+    "event-eclipse-curse": {
+      "success": "{a} keeps both eyes closed during the eclipse, as the old stories say. It works.",
+      "failure": "{a} looks straight at the black sun, and feels the luck drain away.",
+      "defeated": "{a} looks straight at the black sun, and falls as if struck; the arena wardens carry {a} away."
     }
   },
   "rounds": {
@@ -1868,6 +1934,12 @@
     "announce-oath": "Over the fallen, {a} swears it out loud: {b} will pay for this.",
     "announce-multikill": "The stands explode: {a} has just put {count} opponents out of the arena in a single blow!",
     "announce-guest-leaves": "Three victories, and the crowd chants the name of {a}: the guest of the arena bows and leaves the games in triumph.",
+    "announce-first-blood": "First blood! {a} is the first to put an opponent out of the games: farewell, {b}.",
+    "announce-comeback": "What a comeback! Hanging by a thread, {a} still wins against {b}.",
+    "announce-upset": "Upset in the arena! {b}, the crowd's favourite, falls at the hands of {a}.",
+    "announce-season-fullmoon": "The full moon rises over the arena. The beasts are restless, magic hums in the air, and far away, something howls.",
+    "announce-season-harvest": "It is the harvest festival: the orchards are heavy with fruit and cider flows in the stands. Nobody will go hungry, but someone will overdo it.",
+    "announce-season-eclipse": "At noon, the moon swallows the sun. In the sudden dark, spells go astray, and the shadows begin to walk.",
     "announce-theme-frozen": "The gates open on a field of snow and ice. Breath turns to frost: in this arena, the cold is the first enemy.",
     "announce-theme-jungle": "The gates open on a wall of green. It is hot, it is wet, and everything that moves here bites.",
     "announce-theme-ruins": "The gates open on the ruins of a forgotten city. Every stone hides a trap, and some of them a curse.",
@@ -1931,6 +2003,52 @@
     "desert": {
       "name": "Desert arena",
       "description": "Sun, sand and thirst, and nights colder than ice."
+    }
+  },
+  "seasons": {
+    "fullmoon": {
+      "name": "Full moon",
+      "description": "Nights of silver light: beasts are restless, magic runs strong, and something howls."
+    },
+    "harvest": {
+      "name": "Harvest festival",
+      "description": "Orchards heavy with fruit, cider flowing in the stands: nobody goes hungry, everybody overdoes it."
+    },
+    "eclipse": {
+      "name": "Eclipse",
+      "description": "The sun goes dark at noon: spells go astray, and shadows walk."
+    }
+  },
+  "voices": {
+    "epic": {
+      "announce-finale": "Hear the drums! Only {all} remain, and the gods themselves lean over the arena: the finale begins!",
+      "announce-next-duel": "No rest for heroes: {a} turns, blade still smoking, towards {b}.",
+      "announce-team-out": "Sing the last song of {team}: their banner falls into the dust.",
+      "announce-recap-day": "The sun dies in blood. The arena claims today: {all}.",
+      "announce-recap-night": "Dawn rises over the fallen. The night claimed: {all}.",
+      "announce-quiet-day": "The sun sets on a day of breathless waiting: no one has fallen.",
+      "announce-quiet-night": "The night passes, heavy with promise: no one has fallen.",
+      "announce-multikill": "Legends are born today! {a} has felled {count} foes in one stroke!",
+      "announce-restless": "The crowd roars for blood, and the arena trembles with its impatience!",
+      "announce-oath": "Over the fallen, {a} swears by every god: {b} will answer for this!",
+      "announce-first-blood": "Blood on the sand! {a} strikes the first fatal blow, and {b} falls.",
+      "announce-comeback": "From the edge of death, {a} rises and triumphs over {b}!",
+      "announce-upset": "The idol falls! {b}, beloved of the crowd, is struck down by {a}!"
+    },
+    "sarcastic": {
+      "announce-finale": "Well, look at that: {all} are still breathing. Fine, let's get the finale over with.",
+      "announce-next-duel": "No break, no snack: {a} turns to {b}. Unions would not approve.",
+      "announce-team-out": "And {team} is done. Nobody saw that coming. Except everyone.",
+      "announce-recap-day": "Another lovely day. Leaving us: {all}. Do write.",
+      "announce-recap-night": "Good morning! Missing at breakfast: {all}.",
+      "announce-quiet-day": "A whole day, and nobody left. The crowd is asking for a refund.",
+      "announce-quiet-night": "A night without losses. Thrilling. Truly.",
+      "announce-multikill": "Oh, {a} took out {count} at once. Show-off.",
+      "announce-restless": "The crowd is bored stiff. Someone, please, do something.",
+      "announce-oath": "{a} swears revenge on {b}. Dramatic. We'll see.",
+      "announce-first-blood": "And {a} draws first blood. {b} will not be signing autographs.",
+      "announce-comeback": "Against all odds, and all common sense, {a} beats {b}.",
+      "announce-upset": "Bad news for the betting crowd: {b} just lost to {a}."
     }
   }
 }

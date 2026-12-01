@@ -234,6 +234,11 @@ export const skillValue = (state: MatchState, f: Fighter, skill: Skill) => {
   for (const i of f.items) value += item(i)?.bonuses?.[skill] ?? 0;
   value += state.balance[f.id] ?? 0;
   if (f.companion) value += animal(f.companion)?.bonuses?.[skill] ?? 0;
+  // The season's magic: stronger under the full moon, wild in an eclipse.
+  if (skill === 'magic') {
+    const phase = state.round % 2 === 1 ? 'day' : 'night';
+    value += seasonOf(state)?.magic?.[phase] ?? 0;
+  }
   if (isWounded(f) && PHYSICAL.includes(skill)) value -= 10;
   for (const w of f.wounds) if (WOUNDED_SKILLS[w].includes(skill)) value -= 10;
   for (const x of f.ailments) value -= AILING[x.id]?.[skill] ?? 0;
@@ -341,6 +346,11 @@ const canShoot = (state: MatchState, f: Fighter) =>
 // --- Conditions -------------------------------------------------------------
 
 /** Whether an event kind fits actor a (the partners are checked separately). */
+export const seasonOf = (state: MatchState) =>
+  state.setup.season
+    ? ARENA.seasons.find((s) => s.id === state.setup.season)
+    : undefined;
+
 export const themeOf = (state: MatchState) =>
   state.setup.theme
     ? ARENA.themes.find((t) => t.id === state.setup.theme)
@@ -353,6 +363,8 @@ export const fitsForever = (
   a: Fighter,
 ) => {
   if (kind.themes && !kind.themes.includes(state.setup.theme ?? ''))
+    return false;
+  if (kind.seasons && !kind.seasons.includes(state.setup.season ?? ''))
     return false;
   const when = kind.when;
   if (!when) return true;
