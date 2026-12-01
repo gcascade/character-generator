@@ -201,6 +201,39 @@ describe('Arena page — match (spec 012 US2)', () => {
     });
   });
 
+  it('plays the match in the chosen arena and season', async () => {
+    renderArena();
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Add 4 random characters' }),
+    );
+    await userEvent.click(screen.getByRole('combobox', { name: 'Arena' }));
+    await userEvent.click(
+      screen.getByRole('option', { name: /^Frozen arena/ }),
+    );
+    await userEvent.click(screen.getByRole('combobox', { name: 'Season' }));
+    await userEvent.click(screen.getByRole('option', { name: /^Eclipse/ }));
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Start the match' }),
+    );
+    const day = screen.getByRole('region', { name: 'Day 1' });
+    expect(day).toHaveTextContent(/The gates open on a field of snow and ice/);
+    expect(day).toHaveTextContent(/the moon swallows the sun/);
+  });
+
+  it('exports the finished match', async () => {
+    await start();
+    expect(
+      screen.queryByRole('button', { name: 'Export' }),
+    ).not.toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Skip to the end' }),
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Export' }));
+    expect(
+      screen.getByRole('menuitem', { name: 'Text (Markdown)' }),
+    ).toBeInTheDocument();
+  });
+
   it('plays a tournament match after match, with standings (spec 016)', async () => {
     renderArena();
     await userEvent.click(

@@ -51,8 +51,10 @@ import {
   resolveEvent,
   sameSide,
   skillValue,
+  monsterOf,
+  prowling,
 } from './arenaEvents';
-import { ARENA, NAMES, type ArenaEventKind } from './data';
+import { ARENA, NAMES, STARTING_ITEMS, type ArenaEventKind } from './data';
 import { balanceOf } from './partyDepth';
 import { generateRandomCharacter } from './generate';
 import { generateParty, renderParty } from './party';
@@ -288,7 +290,7 @@ const FLAWS = ARENA.perks.filter((p) => p.flaw).map((p) => p.id);
 export const setItems = (setup: ArenaSetup, id: string, items: string[]) =>
   update(setup, id, (c) => ({
     ...c,
-    items: known(items, ARENA.items).slice(0, MAX_ITEMS),
+    items: known(items, STARTING_ITEMS).slice(0, MAX_ITEMS),
   }));
 
 /** A random perk, a random flaw and one to three random items for everyone. */
@@ -302,7 +304,7 @@ export const randomLoadouts = (
     ...c,
     perks: [random.pick(STRENGTHS), random.pick(FLAWS)],
     items: random
-      .shuffle(ARENA.items.map((i) => i.id))
+      .shuffle(STARTING_ITEMS.map((i) => i.id))
       .slice(0, 1 + random.int(MAX_ITEMS)),
   })),
 });
@@ -372,9 +374,20 @@ const kindsFor = (state: MatchState, a: Fighter, phase: Phase) => {
 };
 
 /** Event kinds that can happen in a day or a night (the finale is played apart). */
+const PLAYED_APART = new Set(['finale', 'monster']);
 const KINDS = {
-  day: ARENA.events.filter((k) => k.type !== 'finale' && k.phase !== 'night'),
-  night: ARENA.events.filter((k) => k.type !== 'finale' && k.phase !== 'day'),
+  day: ARENA.events.filter(
+    (k) => !PLAYED_APART.has(k.type) && k.phase !== 'night',
+  ),
+  night: ARENA.events.filter(
+    (k) => !PLAYED_APART.has(k.type) && k.phase !== 'day',
+  ),
+};
+
+/** Fights against the monster, by phase (maintainer feedback). */
+const MONSTER_KINDS = {
+  day: ARENA.events.filter((k) => k.type === 'monster' && k.phase !== 'night'),
+  night: ARENA.events.filter((k) => k.type === 'monster' && k.phase !== 'day'),
 };
 
 /** Events that feed someone weigh more as hunger grows (spec 013). */
@@ -786,6 +799,30 @@ const pickWeighted = (random: Random, candidates: Candidate[]) => {
   return candidates[candidates.length - 1];
 };
 
+/** A fight against the monster: a lead (a caster for spells) and one to three others, rivals first. */
+const monsterCandidate = (
+  state: MatchState,
+  free: Fighter[],
+  phase: Phase,
+): Candidate | undefined => {
+  const { random } = state;
+  let kind = random.pick(MONSTER_KINDS[phase]);
+  let lead = kind.when?.caster
+    ? free.find((f) => isCaster(state, f) && !hasAilment(f, 'silenced'))
+    : free[0];
+  if (!lead) {
+    kind = random.pick(MONSTER_KINDS[phase].filter((k) => !k.when?.caster));
+    lead = free[0];
+  }
+  // The monster makes allies of enemies: rivals are called first.
+  const others = random
+    .shuffle(free.filter((f) => f !== lead))
+    .sort((x, y) => Number(friends(lead, x)) - Number(friends(lead, y)));
+  const size = Math.min(others.length, 1 + random.int(3));
+  if (!size) return undefined;
+  return { kind, actors: [lead, ...others.slice(0, size)], weight: 1 };
+};
+
 /** A narrator's line between events (maintainer feedback): no rolls, no portraits. */
 const announce = (id: string, actors: string[]): EventResult => ({
   eventId: `announce-${id}`,
@@ -838,7 +875,7 @@ const makeGuest = (
   }
   const id = `guest-${number}`;
   const side: Side = { id: `guest:${id}`, kind: 'solo', ties: [] };
-  const weapons = ARENA.items.filter((i) => i.kind === 'weapon');
+  const weapons = STARTING_ITEMS.filter((i) => i.kind === 'weapon');
   const contestant: Contestant = {
     id,
     character,
@@ -851,7 +888,7 @@ const makeGuest = (
     items:
       role === 'gladiator'
         ? [random.pick(weapons).id]
-        : [random.pick(ARENA.items).id],
+        : [random.pick(STARTING_ITEMS).id],
   };
   return { contestant, side };
 };
@@ -871,6 +908,27 @@ const planDecree = (
   const type = random.pick(['survive', 'relic', 'champion'] as const);
   const round = 3 + random.int(Math.max(1, Math.floor(limit / 2) - 2));
   return round < limit - 1 ? { type, round } : undefined;
+};
+
+/** About one match in four gets a monster (maintainer feedback). */
+export const MONSTER_CHANCE = 1 / 4;
+/** Periods a monster prowls before it goes back to its pit, unbeaten. */
+export const MONSTER_PERIODS = 4;
+
+const planMonster = (
+  setup: ArenaSetup,
+  limit: number,
+): { id: string; round: number } | undefined => {
+  const random = createRandom(`${setup.seed}:monster`);
+  if (setup.contestants.length < 4 || random.next() >= MONSTER_CHANCE)
+    return undefined;
+  // A themed arena has its own monsters.
+  const local = ARENA.monsters.filter(
+    (m) => setup.theme && m.themes?.includes(setup.theme),
+  );
+  const { id } = random.pick(local.length ? local : ARENA.monsters);
+  const round = 3 + random.int(Math.max(1, Math.floor(limit / 2) - 2));
+  return round < limit - 1 ? { id, round } : undefined;
 };
 
 /** The setup with the guests who entered the match, for texts, cards and summaries. */
@@ -951,6 +1009,7 @@ export const simulate = (setup: ArenaSetup): Match => {
     return guest;
   };
   const plan = planDecree(setup, state.limit);
+  const monsterPlan = planMonster(setup, state.limit);
   // Meals found off-screen, on their own stream so they never change the story's dice.
   const meals = createRandom(`${setup.seed}:meals`);
   // When each contestant was last in the story: the least seen act first.
@@ -1079,6 +1138,15 @@ export const simulate = (setup: ArenaSetup): Match => {
         });
       }
     }
+    // The arena masters release a monster (maintainer feedback).
+    if (
+      monsterPlan?.round === state.round &&
+      all.filter((f) => f.standing).length >= 3
+    ) {
+      const { hp } = monsterOf(monsterPlan.id);
+      state.monster = { id: monsterPlan.id, hp, maxHp: hp, since: state.round };
+      events.push(announce(monsterPlan.id, []));
+    }
     // The commentator reacts at most once per period (maintainer feedback).
     let commented = false;
     const free = state.random
@@ -1091,15 +1159,7 @@ export const simulate = (setup: ArenaSetup): Match => {
     // After a long lull, the crowd grows restless (FR-005).
     if (state.calm === 3) events.push(announce('restless', []));
     const told = () => events.filter((e) => !isAnnouncement(e)).length;
-    while (free.length && told() < count) {
-      const a = free[0];
-      const candidates = candidatesFor(state, a, free, phase);
-      // Someone who suffers often looks for a cure first (spec 015).
-      const remedies = candidates.filter((c) => c.kind.type === 'remedy');
-      const chosen = pickWeighted(
-        state.random,
-        remedies.length && state.random.next() < 0.4 ? remedies : candidates,
-      );
+    const play = (chosen: Candidate) => {
       state.rolls = [];
       const before = stateOf(chosen.actors);
       const result = resolveEvent(state, chosen.kind, chosen.actors);
@@ -1136,7 +1196,27 @@ export const simulate = (setup: ArenaSetup): Match => {
         );
         if (champion) state.winner = { sideId: champion.sideId };
       }
-      if (state.winner || standingSides(all).size <= 1) break;
+    };
+    const going = () => !state.winner && standingSides(all).size > 1;
+    // While a monster prowls, it is the period's first event.
+    const beast = prowling(state) && monsterCandidate(state, free, phase);
+    if (beast) play(beast);
+    while (going() && free.length && told() < count) {
+      const a = free[0];
+      const candidates = candidatesFor(state, a, free, phase);
+      // Someone who suffers often looks for a cure first (spec 015).
+      const remedies = candidates.filter((c) => c.kind.type === 'remedy');
+      const chosen = pickWeighted(
+        state.random,
+        remedies.length && state.random.next() < 0.4 ? remedies : candidates,
+      );
+      play(chosen);
+    }
+    // An unbeaten monster goes back to its pit after a while.
+    const still = prowling(state);
+    if (still && state.round - still.since + 1 >= MONSTER_PERIODS) {
+      still.left = true;
+      events.push(announce('monster-leaves', []));
     }
     // Ailments bite, pass or spread; strays leave after a while (spec 015).
     for (const f of all) {
@@ -1251,6 +1331,13 @@ export const simulate = (setup: ArenaSetup): Match => {
     entrantSides,
     ...(state.decree && { decree: state.decree }),
     ...(state.winner?.shared && { shared: true }),
+    ...(state.monster && {
+      monster: {
+        id: state.monster.id,
+        round: state.monster.since,
+        ...(state.monster.slain && { slain: true }),
+      },
+    }),
   };
 };
 

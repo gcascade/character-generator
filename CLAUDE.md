@@ -189,6 +189,19 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   `SeasonPicker`, 6th optional link element. The narrator comments once per period at most (`announce-first-blood`,
   `-comeback`, `-upset`) and has voices (`playback.voice`: classic, epic, sarcastic; `texts.voices[voice][id]`, same
   placeholders as the classic line), passed to `renderEvent`/`eventParts`.
+- Equipment and monsters (maintainer feedback): items have an optional `rarity` (`rare` crafted, `legendary`); loadouts,
+  guests and storage only use `STARTING_ITEMS`; `findItem` gives rare items from round 3 (chests more, legendaries
+  rarely, each legendary once) and often completes a half-held recipe. `craft` kinds (`craft: { from, to }`) merge two
+  items. About 1 match in 4 (`MONSTER_CHANCE`, `${seed}:monster`, themed arenas use their own) releases a monster
+  (`ARENA.monsters`, `{monster}`/`{theMonster}`, French texts say "la créature", never agree with it, never after à/de):
+  while it prowls, each period opens with a `monster` group fight (rivals first, bonds between sides; outcomes slain,
+  costly, fallen, wounded, repelled); the last blow takes its legendary loot; unbeaten, it leaves after
+  `MONSTER_PERIODS` (`announce-monster-leaves`). `match.monster` keeps id, round, slain.
+- Export (maintainer feedback): `chronicleOf(setup, match, locale, voice)` (`src/content/arenaChronicle.ts`) tells the
+  whole match; `chronicleText` writes Markdown, `chronicleHtml` a standalone page (escaped, portraits as absolute or
+  data URLs) to print as PDF; `ExportMenu` downloads either once the match is finished.
+- `MatchView` must simulate with everything that changes a match (`figures`, `theme`, `season`), and the standings
+  with the tournament's `randomArena`; a page test checks the chosen arena and season are played.
 - Invariants tested over 1,000 matches: one winning side within the round limit, teammates never defeat each other,
   good characters never betray; balanced teams beat single-class teams (coverage bonus, `BALANCE_BONUS`).
 

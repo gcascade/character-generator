@@ -64,9 +64,11 @@ export type ItemDefinition = {
   kind: ItemKind;
   bonuses?: SkillBonuses;
   hp?: number;
-  /** Weapons only, 2–8. */
+  /** Weapons only, 2–10. */
   damage?: number;
   tags?: string[];
+  /** Rare (crafted) and legendary items are never in a starting loadout. */
+  rarity?: 'rare' | 'legendary';
 };
 
 export type Contestant = {
@@ -210,6 +212,8 @@ export type EventResult = {
   notable?: boolean;
   /** The animal of the event (spec 013). */
   animalId?: string;
+  /** The arena's monster in the text, `{monster}` / `{theMonster}`. */
+  monsterId?: string;
   /** The figure of the arena in the text, `{npc}` (spec 015). */
   figure?: number;
   /** A number told by the text: a day, a count of defeats (decrees). */
@@ -271,4 +275,6 @@ export type Match = {
   decree?: Decree;
   /** Everyone standing won together (a survival decree). */
   shared?: boolean;
+  /** The monster released in the arena, and whether it was slain. */
+  monster?: { id: string; round: number; slain?: boolean };
 };

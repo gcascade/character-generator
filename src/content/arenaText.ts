@@ -13,6 +13,8 @@ export type TextExtras = {
   team?: string;
   animal?: string;
   theAnimal?: string;
+  monster?: string;
+  theMonster?: string;
   /** A day or a number of defeats (decrees). */
   count?: string;
   /** A figure of the arena: first name and occupation (spec 015). */
@@ -87,6 +89,8 @@ export const fillActorText = (
           | 'team'
           | 'animal'
           | 'theAnimal'
+          | 'monster'
+          | 'theMonster'
           | 'count'
           | 'npc'
           | 'npcRole'
@@ -111,6 +115,9 @@ const extrasOf = (
   const texts = ARENA_TEXTS[locale];
   const item = result.itemId ? texts.items[result.itemId] : undefined;
   const beast = result.animalId ? texts.animals[result.animalId] : undefined;
+  const monster = result.monsterId
+    ? texts.monsters[result.monsterId]
+    : undefined;
   const figure =
     result.figure !== undefined ? setup.figures?.[result.figure] : undefined;
   const side = setup.sides.find(
@@ -123,6 +130,7 @@ const extrasOf = (
     ...(item && { item: item.a, theItem: item.the }),
     ...(side?.name && { team: side.name }),
     ...(beast && { animal: beast.a, theAnimal: beast.the }),
+    ...(monster && { monster: monster.a, theMonster: monster.the }),
     ...(result.count !== undefined && { count: String(result.count) }),
     ...(figure && {
       npc: figure.firstName,
@@ -197,7 +205,7 @@ const UNDERGONE = [
   'hunger',
 ];
 /** Event types where everyone acts together (shown on the left). */
-const TOGETHER = ['feast'];
+const TOGETHER = ['feast', 'monster'];
 /** Event types with a single actor acting on their own (shown on the left). */
 const SOLO = [
   'find',
@@ -215,6 +223,7 @@ const SOLO = [
   'relic-return',
   'remedy',
   'pet-sacrifice',
+  'craft',
 ];
 
 /**

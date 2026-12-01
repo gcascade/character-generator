@@ -8,7 +8,7 @@ import {
   emptySetup,
   normalizePerks,
 } from './arena';
-import { ARENA } from './data';
+import { ARENA, STARTING_ITEMS } from './data';
 import { storedCharacterSchema } from './storedCharacter';
 
 export const ARENA_KEY = 'arena';
@@ -28,7 +28,7 @@ const contestantSchema = z.object({
   sideId: id,
   role: z.string().max(60).optional(),
   perks: knownIds(ARENA.perks, 20).transform(normalizePerks),
-  items: knownIds(ARENA.items, MAX_ITEMS),
+  items: knownIds(STARTING_ITEMS, MAX_ITEMS),
   sourceId: z.string().max(220).optional(),
 });
 

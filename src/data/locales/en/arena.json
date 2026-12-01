@@ -276,6 +276,66 @@
       "a": "a grappling hook",
       "the": "the grappling hook",
       "description": "Climbs walls and crosses chasms (+5 Athletics)."
+    },
+    "item-trident": {
+      "a": "a trident",
+      "the": "the trident",
+      "description": "A spear with a net: for fights and fishing alike (+5 Melee, +5 Survival). Rare, made from a net and a spear."
+    },
+    "item-blessed-blade": {
+      "a": "a blessed blade",
+      "the": "the blessed blade",
+      "description": "A sword washed in holy water (+5 Melee). Rare, made from a sword and holy water."
+    },
+    "item-climbing-kit": {
+      "a": "a climbing kit",
+      "the": "the climbing kit",
+      "description": "Rope, hook and loops for the feet (+10 Athletics). Rare, made from a rope and a grappling hook."
+    },
+    "item-panacea": {
+      "a": "a panacea",
+      "the": "the panacea",
+      "description": "Heals and cures poison at once. Rare, made from a healing potion and an antidote."
+    },
+    "item-fire-bomb": {
+      "a": "a fire bomb",
+      "the": "the fire bomb",
+      "description": "Thrown from afar, it bursts into flames. Rare, made from a smoke bomb and a flint."
+    },
+    "item-snares": {
+      "a": "a set of snares",
+      "the": "the snares",
+      "description": "Snares that catch dinner on their own (+10 Survival). Rare, made from a net and a rope."
+    },
+    "item-hydra-fang": {
+      "a": "the Hydra Fang",
+      "the": "the Hydra Fang",
+      "description": "A spear tipped with a hydra tooth (+10 Melee). Legendary."
+    },
+    "item-golem-plate": {
+      "a": "the Golem Plate",
+      "the": "the Golem Plate",
+      "description": "Armour carved from a golem's chest: blows barely reach (+10 Endurance, +5 Athletics). Legendary."
+    },
+    "item-manticore-quills": {
+      "a": "the Manticore Quills",
+      "the": "the Manticore Quills",
+      "description": "Poisoned quills that fly true (+10 Ranged). Legendary."
+    },
+    "item-wyrm-scale": {
+      "a": "the Wyrm Scale Cloak",
+      "the": "the Wyrm Scale Cloak",
+      "description": "A cloak of frost wyrm scales, cold-proof and hard to catch (+10 Stealth, +5 Survival). Legendary."
+    },
+    "item-storm-staff": {
+      "a": "the Storm Staff",
+      "the": "the Storm Staff",
+      "description": "A staff that crackles with lightning (+10 Magic). Legendary."
+    },
+    "item-phoenix-feather": {
+      "a": "a phoenix feather",
+      "the": "the phoenix feather",
+      "description": "Burned, it heals every wound and every poison. Legendary."
     }
   },
   "events": {
@@ -1908,6 +1968,65 @@
       "success": "{a} keeps both eyes closed during the eclipse, as the old stories say. It works.",
       "failure": "{a} looks straight at the black sun, and feels the luck drain away.",
       "defeated": "{a} looks straight at the black sun, and falls as if struck; the arena wardens carry {a} away."
+    },
+    "event-craft-trident": {
+      "success": "{a} lashes the net's weights to the spear and comes up with {item}: half fishing gear, half weapon.",
+      "failure": "{a} tries to fix the net onto the spear, gets tangled up in it, and gives up for today."
+    },
+    "event-craft-blessed-blade": {
+      "success": "{a} kneels, pours the holy water along the sword, and rises holding {item}.",
+      "failure": "{a} pours a little holy water on the sword: a sizzle, some steam, nothing more. There is enough left to try again."
+    },
+    "event-craft-climbing-kit": {
+      "success": "{a} knots the rope to the grappling hook, adds loops for the feet, and now owns {item}.",
+      "failure": "{a} spends an hour knotting the rope to the grappling hook; at the first test pull, everything comes undone."
+    },
+    "event-craft-panacea": {
+      "success": "{a} mixes the healing potion and the antidote drop by drop, and the mixture begins to glow: {item}.",
+      "failure": "{a} mixes a few drops of the healing potion and the antidote, sniffs the result, and wisely waits for a steadier hand."
+    },
+    "event-craft-fire-bomb": {
+      "success": "{a} opens the smoke bomb, slips a spark from the flint into just the right place, and closes it again: {item}.",
+      "failure": "{a} turns the smoke bomb and the flint over for a long time, then puts both away: too risky, and the eyebrows are worth keeping."
+    },
+    "event-craft-snares": {
+      "success": "{a} cuts the net into snares, ties them along the rope, and sets off with {item}.",
+      "failure": "{a} tries to turn the net and the rope into snares, but the knots will not hold; another day."
+    },
+    "event-monster-stand": {
+      "slain": "{all} stand shoulder to shoulder as {theMonster} charges; blow after blow, the creature falters, and {a} deals the last one. Among the remains: {item}.",
+      "costly": "{all} hold the line against {theMonster}, and {a} finally brings the creature down, but not before {fallen} fall. Among the remains: {item}.",
+      "fallen": "{all} try to hold the line against {theMonster}; the creature sweeps through them, and {fallen} do not get up.",
+      "wounded": "{all} hold the line against {theMonster} and wound the creature; it backs off, bleeding, but it will be back.",
+      "repelled": "{all} hold the line against {theMonster}, but not one blow gets through; the creature loses interest before anyone loses a limb."
+    },
+    "event-monster-ambush": {
+      "slain": "{theMonster} sleeps; {all} creep up on the creature together, and {a} strikes first and last. Among the remains: {item}.",
+      "costly": "{all} creep up on {theMonster} in the dark; the creature wakes too soon, {fallen} pay for it, but {a} lands the killing blow. Among the remains: {item}.",
+      "fallen": "{all} creep up on {theMonster} in the dark, but the creature was only pretending to sleep; {fallen} do not come back.",
+      "wounded": "{all} creep up on {theMonster} in the dark and draw blood before the creature flees into the shadows.",
+      "repelled": "{all} creep up on {theMonster} in the dark; a twig snaps, a roar answers, and everyone runs in a different direction."
+    },
+    "event-monster-trap": {
+      "slain": "{all} dig a pit, cover it with branches and lure {theMonster} in; when the creature falls, {a} finishes the job. Among the remains: {item}.",
+      "costly": "{all} lure {theMonster} into a pit; the creature thrashes, {fallen} fall in with it, and {a} ends the fight. Among the remains: {item}.",
+      "fallen": "{all} try to lure {theMonster} into a pit, but the creature walks around it; {fallen} were standing in the wrong place.",
+      "wounded": "{all} lure {theMonster} into a pit full of stakes; the creature climbs out, badly hurt, and limps away.",
+      "repelled": "{all} spend the day digging a pit for {theMonster}; the creature never comes near it."
+    },
+    "event-monster-cornered": {
+      "slain": "{theMonster} corners {all} against the arena wall; with nowhere to run, they fight, and {a} opens the creature's throat. Among the remains: {item}.",
+      "costly": "{theMonster} corners {all} against the arena wall; {fallen} fall, and {a} avenges them with the last blow. Among the remains: {item}.",
+      "fallen": "{theMonster} corners {all} against the arena wall; the stands go silent, and {fallen} do not leave it.",
+      "wounded": "{theMonster} corners {all} against the arena wall; they fight back so fiercely that the creature retreats, wounded.",
+      "repelled": "{theMonster} corners {all} against the arena wall; they climb, jump, and escape over the top, scratched but alive."
+    },
+    "event-monster-spells": {
+      "slain": "{a} chants behind {others}, who keep {theMonster} busy; the spell lands, and the creature falls with a crash. Among the remains: {item}.",
+      "costly": "{a} chants behind {others}, who keep {theMonster} busy; {fallen} give their lives to buy the time, and the spell brings the creature down. Among the remains: {item}.",
+      "fallen": "{a} chants behind {others}, who keep {theMonster} busy, but the spell comes too late for {fallen}.",
+      "wounded": "{a} chants behind {others}, who keep {theMonster} busy; the spell burns the creature, which flees howling.",
+      "repelled": "{a} chants behind {others}, who keep {theMonster} busy; the spell fizzles, and everyone scatters."
     }
   },
   "rounds": {
@@ -1937,6 +2056,12 @@
     "announce-first-blood": "First blood! {a} is the first to put an opponent out of the games: farewell, {b}.",
     "announce-comeback": "What a comeback! Hanging by a thread, {a} still wins against {b}.",
     "announce-upset": "Upset in the arena! {b}, the crowd's favourite, falls at the hands of {a}.",
+    "announce-monster-leaves": "Wounded and weary, the creature drags itself back into its pit, and the gates close behind it. The games resume as before.",
+    "announce-monster-hydra": "A gate grinds open beneath the stands, and something with far too many heads slides out: the arena masters have released a hydra. For now, enemies will have to fight side by side.",
+    "announce-monster-golem": "The ground shakes: a stone golem tall as three men steps out of the arena wall. The crowd roars, and the contestants exchange looks: alone, nobody stands a chance against that.",
+    "announce-monster-manticore": "A lion's roar, a bat's wings, a scorpion's tail: a manticore lands in the middle of the arena. The arena masters smile; the contestants do not.",
+    "announce-monster-wyrm": "The ice cracks open with a sound like thunder, and a frost wyrm uncoils from the depths. Its breath turns the air white; every contestant suddenly feels very small.",
+    "announce-monster-chimera": "Three heads, one hunger: the arena masters have released a chimera. For as long as it prowls, the games have only one true enemy.",
     "announce-season-fullmoon": "The full moon rises over the arena. The beasts are restless, magic hums in the air, and far away, something howls.",
     "announce-season-harvest": "It is the harvest festival: the orchards are heavy with fruit and cider flows in the stands. Nobody will go hungry, but someone will overdo it.",
     "announce-season-eclipse": "At noon, the moon swallows the sun. In the sudden dark, spells go astray, and the shadows begin to walk.",
@@ -2049,6 +2174,28 @@
       "announce-first-blood": "And {a} draws first blood. {b} will not be signing autographs.",
       "announce-comeback": "Against all odds, and all common sense, {a} beats {b}.",
       "announce-upset": "Bad news for the betting crowd: {b} just lost to {a}."
+    }
+  },
+  "monsters": {
+    "monster-hydra": {
+      "a": "a hydra",
+      "the": "the hydra"
+    },
+    "monster-golem": {
+      "a": "a golem",
+      "the": "the golem"
+    },
+    "monster-manticore": {
+      "a": "a manticore",
+      "the": "the manticore"
+    },
+    "monster-wyrm": {
+      "a": "a frost wyrm",
+      "the": "the frost wyrm"
+    },
+    "monster-chimera": {
+      "a": "a chimera",
+      "the": "the chimera"
     }
   }
 }

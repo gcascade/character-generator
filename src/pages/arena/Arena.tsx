@@ -53,6 +53,7 @@ import ContestantStatus from '../../components/arena/contestantStatus/Contestant
 import MatchSummary from '../../components/arena/matchSummary/MatchSummary';
 import RoundView from '../../components/arena/roundView/RoundView';
 import HighlightReel from '../../components/arena/highlightReel/HighlightReel';
+import ExportMenu from '../../components/arena/exportMenu/ExportMenu';
 import {
   canStart,
   contestantSkills,
@@ -212,10 +213,20 @@ const MatchView: FC<MatchViewProps> = ({
   // The line that has finished typing itself ("round:events").
   const [typed, setTyped] = useState<string>();
   const { share, fallbackUrl, closeFallback } = useShare();
-  const { contestants, sides, seed } = setup;
+  // Everything that changes the match, and nothing else (shown rounds).
+  const { contestants, sides, seed, figures, theme: arena, season } = setup;
   const match = useMemo(
-    () => simulate({ contestants, sides, seed, shownRounds: 0 }),
-    [contestants, sides, seed],
+    () =>
+      simulate({
+        contestants,
+        sides,
+        seed,
+        shownRounds: 0,
+        ...(figures && { figures }),
+        ...(arena && { theme: arena }),
+        ...(season && { season }),
+      }),
+    [contestants, sides, seed, figures, arena, season],
   );
   const total = match.rounds.length;
   const shown = Math.min(shownRounds, total);
@@ -441,6 +452,9 @@ const MatchView: FC<MatchViewProps> = ({
         <Button startIcon={<ShareIcon />} onClick={() => void onShare()}>
           {t('arena.share')}
         </Button>
+        {finished && (
+          <ExportMenu setup={setup} match={match} voice={playback.voice} />
+        )}
         {onUseRoster && (
           <Button startIcon={<UseIcon />} onClick={onUseRoster}>
             {t('arena.useRoster')}
@@ -557,17 +571,38 @@ const Arena: FC = () => {
     ? tournamentMatch(setup, tournament.current)
     : setup;
   // Several whole matches to replay: only when the setup changes.
-  const { contestants, sides, seed, theme, figures } = setup;
+  const { contestants, sides, seed, theme, figures, season } = setup;
   const matchIndex = tournament?.current;
+  const randomArena = tournament?.randomArena;
+  const matches = tournament?.matches ?? 3;
   const standings = useMemo(
     () =>
       matchIndex === undefined
         ? undefined
         : tournamentStandings(
-            { contestants, sides, seed, theme, figures, shownRounds: 0 },
+            {
+              contestants,
+              sides,
+              seed,
+              theme,
+              figures,
+              season,
+              tournament: { matches, current: 0, randomArena },
+              shownRounds: 0,
+            },
             matchIndex,
           ),
-    [contestants, sides, seed, theme, figures, matchIndex],
+    [
+      contestants,
+      sides,
+      seed,
+      theme,
+      figures,
+      season,
+      matches,
+      randomArena,
+      matchIndex,
+    ],
   );
   const shared = useSharedMatch();
 

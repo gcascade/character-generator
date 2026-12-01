@@ -9,6 +9,7 @@ import {
   isAnnouncement,
   matchSetup,
   MAX_CONTESTANTS,
+  MONSTER_PERIODS,
   randomLoadouts,
   removeContestant,
   roundLimit,
@@ -1096,5 +1097,109 @@ describe('seasons and the commentator (maintainer feedback)', () => {
       }
       expect(own, season.id).toBeGreaterThan(15);
     }
+  });
+});
+
+describe('equipment and monsters (maintainer feedback)', () => {
+  const rarity = (id: string) => ARENA.items.find((i) => i.id === id)?.rarity;
+
+  it('never gives rare or legendary items in a loadout', () => {
+    const setup = randomLoadouts(
+      seededRoster(24, 1, 'en', 'loadouts'),
+      createRandom('gear'),
+    );
+    for (const c of setup.contestants)
+      for (const i of c.items) expect(rarity(i)).toBeUndefined();
+    const id = setup.contestants[0].id;
+    const next = setItems(setup, id, [
+      'item-trident',
+      'item-hydra-fang',
+      'item-net',
+    ]);
+    expect(next.contestants[0].items).toEqual(['item-net']);
+  });
+
+  it('turns two items into a better one', () => {
+    let crafted = 0;
+    for (let i = 0; i < 40 && crafted < 3; i++) {
+      const base = seededRoster(8, 1, 'en', `craft${i}`);
+      const setup = {
+        ...base,
+        seed: `craft${i}`,
+        contestants: base.contestants.map((c) => ({
+          ...c,
+          items: ['item-net', 'item-spear'],
+        })),
+      };
+      const match = simulate(setup);
+      for (const e of match.rounds.flatMap((r) => r.events)) {
+        if (e.eventId !== 'event-craft-trident' || e.outcome !== 'success')
+          continue;
+        crafted++;
+        const items = e.after![e.actors[0]].items;
+        expect(items).toContain('item-trident');
+        expect(items).not.toContain('item-net');
+        expect(items).not.toContain('item-spear');
+      }
+    }
+    expect(crafted).toBeGreaterThan(0);
+  });
+
+  it('releases a monster in about one match in four, fought until slain or gone', () => {
+    let monsters = 0;
+    let slain = 0;
+    const n = 120;
+    for (let i = 0; i < n; i++) {
+      const setup = {
+        ...seededRoster(12, i % 2 ? 'mixed' : 1, 'en', `beast${i}`),
+        seed: `beast${i}`,
+      };
+      const match = simulate(setup);
+      const events = match.rounds.flatMap((r) => r.events);
+      const fights = events.filter((e) =>
+        e.eventId.startsWith('event-monster'),
+      );
+      if (!match.monster) {
+        expect(fights).toEqual([]);
+        continue;
+      }
+      monsters++;
+      const { id, round } = match.monster;
+      const intro = match.rounds.find((r) => r.number === round)!;
+      expect(intro.events.some((e) => e.eventId === `announce-${id}`)).toBe(
+        true,
+      );
+      for (const r of match.rounds) {
+        const here = r.events.filter((e) =>
+          e.eventId.startsWith('event-monster'),
+        );
+        expect(here.length).toBeLessThanOrEqual(1);
+        if (here.length) {
+          expect(r.number).toBeGreaterThanOrEqual(round);
+          expect(r.number).toBeLessThan(round + MONSTER_PERIODS);
+        }
+      }
+      for (const e of fights) {
+        expect(e.monsterId).toBe(id);
+        expect(renderEvent(e, matchSetup(setup, match), 'fr')).not.toMatch(
+          /[{}]/,
+        );
+      }
+      const end = fights.find(
+        (e) => e.outcome === 'slain' || e.outcome === 'costly',
+      );
+      if (match.monster.slain) {
+        slain++;
+        // The last fight; whoever struck the last blow holds a legendary spoil.
+        expect(fights.at(-1)).toBe(end);
+        expect(rarity(end!.itemId!)).toBe('legendary');
+        expect(end!.after![end!.actors[0]].items).toContain(end!.itemId);
+      } else {
+        expect(end).toBeUndefined();
+      }
+    }
+    expect(monsters / n).toBeGreaterThan(0.12);
+    expect(monsters / n).toBeLessThan(0.4);
+    expect(slain).toBeGreaterThan(0);
   });
 });

@@ -52,6 +52,8 @@ const OUTCOMES: Record<string, string[]> = {
   'relic-return': ['success', 'failure'],
   team: [],
   rampage: ['multi', 'defeat', 'hurt', 'defeated'],
+  craft: ['success', 'failure'],
+  monster: ['slain', 'costly', 'fallen', 'wounded', 'repelled'],
   remedy: [],
   'pet-sacrifice': ['only'],
   'stray-adopt': ['success', 'failure'],
@@ -133,6 +135,8 @@ describe('arena content (spec 012)', () => {
                   team: 'x',
                   animal: 'x',
                   theAnimal: 'x',
+                  monster: 'x',
+                  theMonster: 'x',
                   count: '3',
                   npc: 'Mara',
                   npcRole: 'innkeeper',
@@ -155,7 +159,7 @@ describe('arena content (spec 012)', () => {
 
   it('follows the French rules', () => {
     const elision =
-      /\b(que|de|le|la|ce|jusque|lorsque|puisque)\s+\{(a|b|c|item|theItem|all|others|fallen|hurt|animal|theAnimal|npc|npcRole)\}/i;
+      /\b(que|de|le|la|ce|jusque|lorsque|puisque)\s+\{(a|b|c|item|theItem|all|others|fallen|hurt|animal|theAnimal|monster|theMonster|npc|npcRole)\}/i;
     for (const outcomes of Object.values(ARENA_TEXTS.fr.events)) {
       for (const text of Object.values(outcomes)) {
         expect(text).not.toMatch(elision);
