@@ -45,6 +45,7 @@ import FigurePicker from '../../components/arena/figurePicker/FigurePicker';
 import ThemePicker from '../../components/arena/themePicker/ThemePicker';
 import StatsPanel from '../../components/arena/statsPanel/StatsPanel';
 import FormatPicker from '../../components/arena/formatPicker/FormatPicker';
+import SeasonPicker from '../../components/arena/seasonPicker/SeasonPicker';
 import TournamentStandings from '../../components/arena/tournamentStandings/TournamentStandings';
 import { NpcContext } from '../../contexts/NpcContext';
 import { generateNpc } from '../../content/npc';
@@ -72,7 +73,13 @@ import useParty from '../../hooks/useParty';
 import useShare from '../../hooks/useShare';
 import { useLocale, useT } from '../../i18n';
 import type { ArenaSetup, Match, Round } from '../../types/arena';
-import { SPEED_STEPS, SPEEDS, type Speed } from '../../content/storedPlayback';
+import {
+  SPEED_STEPS,
+  SPEEDS,
+  type Speed,
+  VOICES,
+  type Voice,
+} from '../../content/storedPlayback';
 
 const Roster: FC<{ setup: ArenaSetup }> = ({ setup }) => {
   const t = useT();
@@ -343,6 +350,21 @@ const MatchView: FC<MatchViewProps> = ({
             </ToggleButton>
           ))}
         </ToggleButtonGroup>
+        <ToggleButtonGroup
+          size="small"
+          exclusive
+          value={playback.voice}
+          aria-label={t('arena.voice')}
+          onChange={(_, value: Voice | null) =>
+            value && setPlayback({ ...playback, voice: value })
+          }
+        >
+          {VOICES.map((value) => (
+            <ToggleButton key={value} value={value}>
+              {t(`arena.voice.${value}`)}
+            </ToggleButton>
+          ))}
+        </ToggleButtonGroup>
       </Box>
       {match.rounds.slice(0, shown).map((round, index) => (
         <RoundView
@@ -356,6 +378,7 @@ const MatchView: FC<MatchViewProps> = ({
           typing={playing && index === shown - 1 && partial !== undefined}
           onTyped={() => setTyped(typingKey)}
           typeStep={speed.chars}
+          voice={playback.voice}
         />
       ))}
       {finished && <MatchSummary setup={full} summary={summary} />}
@@ -681,6 +704,7 @@ const Arena: FC = () => {
           onChange={arena.setTheme}
           disabled={!!setup.tournament?.randomArena}
         />
+        <SeasonPicker season={setup.season} onChange={arena.setSeason} />
         <FormatPicker
           matches={setup.tournament?.matches}
           onChange={arena.setTournament}

@@ -454,5 +454,12 @@
   "arena.kill.other": "Everything else",
   "arena.highlights": "Highlights",
   "arena.showHighlights": "Watch the highlights",
-  "arena.replayHighlights": "Watch again"
+  "arena.replayHighlights": "Watch again",
+  "arena.voice": "Narrator",
+  "arena.voice.classic": "Classic",
+  "arena.voice.epic": "Epic",
+  "arena.voice.sarcastic": "Sarcastic",
+  "arena.season": "Season",
+  "arena.seasonNone": "No special season",
+  "arena.seasonNoneHint": "An ordinary season."
 }

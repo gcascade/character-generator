@@ -144,16 +144,25 @@ const extrasOf = (
   };
 };
 
+/** The text of an event: the narrator's lines in the chosen voice when it has one. */
+const textOf = (result: EventResult, locale: Locale, voice?: string) => {
+  const texts = ARENA_TEXTS[locale];
+  if (!result.eventId.startsWith('announce-'))
+    return texts.events[result.eventId]?.[result.outcome];
+  return (
+    (voice && texts.voices?.[voice]?.[result.eventId]) ||
+    texts.announcements[result.eventId]
+  );
+};
+
 /** One event of a match in the given language (spec 012 FR-012). */
 export const renderEvent = (
   result: EventResult,
   setup: ArenaSetup,
   locale: Locale,
+  voice?: string,
 ): string => {
-  const texts = ARENA_TEXTS[locale];
-  const text = result.eventId.startsWith('announce-')
-    ? texts.announcements[result.eventId]
-    : texts.events[result.eventId]?.[result.outcome];
+  const text = textOf(result, locale, voice);
   if (text === undefined) {
     throw new Error(`No text for ${result.eventId}.${result.outcome}`);
   }
@@ -233,11 +242,9 @@ export const eventParts = (
   result: EventResult,
   setup: ArenaSetup,
   locale: Locale,
+  voice?: string,
 ): EventPart[] => {
-  const texts = ARENA_TEXTS[locale];
-  const text = result.eventId.startsWith('announce-')
-    ? texts.announcements[result.eventId]
-    : texts.events[result.eventId]?.[result.outcome];
+  const text = textOf(result, locale, voice);
   if (text === undefined) {
     throw new Error(`No text for ${result.eventId}.${result.outcome}`);
   }

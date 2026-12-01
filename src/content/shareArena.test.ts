@@ -99,4 +99,11 @@ describe('arena share links (spec 012 US5)', () => {
     expect(shared!.theme).toBe('desert');
     expect(shared!.figures).toHaveLength(1);
   });
+
+  it('keeps the season, with or without a theme (maintainer feedback)', async () => {
+    const seasonal = { ...bigSetup(), season: 'eclipse' };
+    const shared = await decodeArena(await encodeArena(seasonal));
+    expect(shared!.season).toBe('eclipse');
+    expect(shared!.theme).toBeUndefined();
+  });
 });

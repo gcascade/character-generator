@@ -4151,6 +4151,148 @@
       "when": {
         "minRound": 3
       }
+    },
+    {
+      "id": "event-moon-werewolf",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "melee",
+      "damage": 6,
+      "inflict": "bleeding",
+      "weight": 3,
+      "phase": "night",
+      "seasons": ["fullmoon"]
+    },
+    {
+      "id": "event-moon-silver",
+      "type": "find",
+      "actors": 1,
+      "skill": "perception",
+      "weight": 2,
+      "phase": "night",
+      "seasons": ["fullmoon"]
+    },
+    {
+      "id": "event-moon-howl",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "endurance",
+      "damage": 2,
+      "inflict": "frightened",
+      "weight": 2,
+      "phase": "night",
+      "seasons": ["fullmoon"]
+    },
+    {
+      "id": "event-moon-power",
+      "type": "rest",
+      "actors": 1,
+      "damage": 6,
+      "weight": 3,
+      "phase": "night",
+      "seasons": ["fullmoon"],
+      "when": {
+        "caster": true
+      }
+    },
+    {
+      "id": "event-moon-duel",
+      "type": "fight",
+      "actors": 2,
+      "relation": "foe",
+      "weight": 2,
+      "phase": "night",
+      "seasons": ["fullmoon"]
+    },
+    {
+      "id": "event-harvest-feast",
+      "type": "feast",
+      "actors": "group",
+      "weight": 3,
+      "seasons": ["harvest"]
+    },
+    {
+      "id": "event-harvest-cart",
+      "type": "feed",
+      "actors": 1,
+      "damage": 5,
+      "weight": 3,
+      "seasons": ["harvest"]
+    },
+    {
+      "id": "event-harvest-cider",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "endurance",
+      "damage": 2,
+      "inflict": "exhausted",
+      "weight": 3,
+      "seasons": ["harvest"]
+    },
+    {
+      "id": "event-harvest-scarecrow",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "perception",
+      "damage": 4,
+      "weight": 2,
+      "seasons": ["harvest"]
+    },
+    {
+      "id": "event-harvest-contest",
+      "type": "quiet",
+      "actors": 1,
+      "weight": 2,
+      "seasons": ["harvest"]
+    },
+    {
+      "id": "event-eclipse-dark",
+      "type": "group-hazard",
+      "actors": "group",
+      "skill": "perception",
+      "damage": 5,
+      "weight": 3,
+      "seasons": ["eclipse"]
+    },
+    {
+      "id": "event-eclipse-surge",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "magic",
+      "damage": 5,
+      "inflict": "silenced",
+      "weight": 3,
+      "seasons": ["eclipse"],
+      "when": {
+        "caster": true
+      }
+    },
+    {
+      "id": "event-eclipse-shadows",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "melee",
+      "damage": 5,
+      "inflict": "frightened",
+      "weight": 3,
+      "seasons": ["eclipse"]
+    },
+    {
+      "id": "event-eclipse-omen",
+      "type": "quiet",
+      "actors": 1,
+      "weight": 2,
+      "seasons": ["eclipse"]
+    },
+    {
+      "id": "event-eclipse-curse",
+      "type": "hazard",
+      "actors": 1,
+      "skill": "lore",
+      "damage": 2,
+      "inflict": "cursed",
+      "weight": 2,
+      "seasons": ["eclipse"]
     }
   ],
   "animals": [
@@ -4313,6 +4455,40 @@
         "event-beast-snake": 2
       },
       "animals": ["animal-snake", "animal-hawk", "animal-goat", "animal-lynx"]
+    }
+  ],
+  "seasons": [
+    {
+      "id": "fullmoon",
+      "types": {
+        "beast": 2,
+        "tame": 1.5,
+        "companion-attack": 1.5
+      },
+      "magic": {
+        "night": 10
+      }
+    },
+    {
+      "id": "harvest",
+      "types": {
+        "feed": 2,
+        "forage": 2,
+        "feast": 2,
+        "share": 1.5
+      },
+      "meals": 20
+    },
+    {
+      "id": "eclipse",
+      "types": {
+        "hazard": 1.3,
+        "group-hazard": 1.3
+      },
+      "magic": {
+        "day": -10,
+        "night": -10
+      }
     }
   ]
 }

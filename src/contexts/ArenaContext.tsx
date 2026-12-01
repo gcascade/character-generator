@@ -77,6 +77,8 @@ export type ArenaContextType = {
   setRandomArena: (randomArena: boolean) => void;
   /** The next match of the tournament, from its first round. */
   nextMatch: VoidFunction;
+  /** The season of the games, or none. */
+  setSeason: (season?: string) => void;
   /** The themed arena, or none for the classic one (spec 016). */
   setTheme: (theme?: string) => void;
   /** Autoplay choices, remembered in this browser. */
@@ -183,6 +185,13 @@ export const ArenaProvider: FC<{ children: ReactNode }> = ({ children }) => {
               }
             : s,
         ),
+      setSeason: (season) =>
+        setSetup((s) => {
+          const next = { ...s, shownRounds: 0 };
+          if (season) next.season = season;
+          else delete next.season;
+          return next;
+        }),
       setTheme: (theme) =>
         setSetup((s) => {
           const next = { ...s, shownRounds: 0 };

@@ -41,8 +41,10 @@ import {
   COHESION_START,
   cohesionOf,
   contestantOf,
+  FAVOURITE,
   hasAilment,
   inflict,
+  seasonOf,
   themeOf,
   isCaster,
   type MatchState,
@@ -549,6 +551,7 @@ const candidatesFor = (
   const { characterClass, race } = state.characters[a.id];
   const figures = state.setup.figures ?? [];
   const boost = themeOf(state)?.boost;
+  const seasonTypes = seasonOf(state)?.types;
   for (const kind of kindsFor(state, a, phase)) {
     if (!fitsNow(state, kind, a)) continue;
     // Events with a side character need one of the right occupation (spec 015).
@@ -567,7 +570,8 @@ const candidatesFor = (
       list.push(figure === undefined ? candidate : { ...candidate, figure });
     const when = kind.when ?? NO_WHEN;
     const fighting = FIGHTING.has(kind.type);
-    let weight = kind.weight * (boost?.[kind.id] ?? 1);
+    let weight =
+      kind.weight * (boost?.[kind.id] ?? 1) * (seasonTypes?.[kind.type] ?? 1);
     if (fighting) weight *= 1.5 + state.round * 0.5;
     if (MEALS.includes(kind.type) || kind.effect === 'feed')
       weight *= 1 + Math.max(0, a.hunger - 2) / 2;
@@ -994,6 +998,31 @@ export const simulate = (setup: ArenaSetup): Match => {
         leaveArena(state, f);
         return announce('guest-leaves', [f.id]);
       });
+  // The commentator: first blood, a comeback, the favourite's fall.
+  let bloodied = false;
+  const commentOn = (
+    result: EventResult,
+    before: Round['after'],
+  ): EventResult | undefined => {
+    const byHand = result.defeated.filter((id) => fighters[id].defeatedBy);
+    if (!byHand.length) return undefined;
+    const victim = byHand[0];
+    const killer = fighters[victim].defeatedBy!;
+    if (!bloodied) {
+      bloodied = true;
+      return announce('first-blood', [killer, victim]);
+    }
+    const was = before[killer];
+    if (was && was.standing && was.hp <= was.maxHp / 4)
+      return announce('comeback', [killer, victim]);
+    const fame = before[victim]?.fame ?? 0;
+    const favourite = all.every(
+      (f) => f.id === victim || (before[f.id]?.fame ?? f.fame) <= fame,
+    );
+    if (fame >= FAVOURITE && favourite)
+      return announce('upset', [killer, victim]);
+    return undefined;
+  };
   const sworn = new Set<string>();
   const oaths = (result: EventResult) =>
     result.defeated.slice(0, 1).flatMap((id) => {
@@ -1029,6 +1058,8 @@ export const simulate = (setup: ArenaSetup): Match => {
     // The narrator introduces a themed arena (spec 016).
     if (state.round === 1 && setup.theme && themeOf(state))
       events.push(announce(`theme-${setup.theme}`, []));
+    if (state.round === 1 && setup.season && seasonOf(state))
+      events.push(announce(`season-${setup.season}`, []));
     if (plan?.round === state.round && standingSides(all).size > 2) {
       // The arena masters change the rules (spec 013 FR-005).
       const maxDefeats = Math.max(...all.map((f) => f.defeats));
@@ -1048,6 +1079,8 @@ export const simulate = (setup: ArenaSetup): Match => {
         });
       }
     }
+    // The commentator reacts at most once per period (maintainer feedback).
+    let commented = false;
     const free = state.random
       .shuffle(all.filter((f) => f.standing))
       .sort((x, y) => (lastSeen.get(x.id) ?? 0) - (lastSeen.get(y.id) ?? 0));
@@ -1079,6 +1112,13 @@ export const simulate = (setup: ArenaSetup): Match => {
       events.push(...teamsOut(result));
       events.push(...oaths(result));
       events.push(...multiKills(result));
+      if (!commented) {
+        const comment = commentOn(result, before);
+        if (comment) {
+          events.push(comment);
+          commented = true;
+        }
+      }
       events.push(...guestsLeaving());
       for (const id of result.actors) lastSeen.set(id, state.round);
       state.used[chosen.kind.id] = (state.used[chosen.kind.id] ?? 0) + 1;
@@ -1119,7 +1159,8 @@ export const simulate = (setup: ArenaSetup): Match => {
       // An iron stomach only gets hungry every other period.
       if (!f.standing) continue;
       // Off-screen, everyone looks for food: a survival check (maintainer feedback).
-      if (check(skillValue(state, f, 'survival'), 0, meals).success) {
+      const plenty = seasonOf(state)?.meals ?? 0;
+      if (check(skillValue(state, f, 'survival'), plenty, meals).success) {
         f.hunger = 0;
         continue;
       }

@@ -123,6 +123,8 @@ export type ArenaSetup = {
   figures?: Figure[];
   /** The arena's theme (spec 016); none is the classic arena. */
   theme?: string;
+  /** A season of the games: full moon, harvest, eclipse (maintainer feedback). */
+  season?: string;
   /** A tournament of several matches with the same roster (spec 016). */
   tournament?: Tournament;
   seed: string;

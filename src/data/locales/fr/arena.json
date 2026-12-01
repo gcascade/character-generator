@@ -1842,6 +1842,72 @@
       "defeat": "{a} pousse un rocher dans la pente, sur {others} ; les gardiens emportent {fallen} hors de l'arène.",
       "hurt": "{a} pousse un rocher dans la pente, mais le rocher ne fait qu'écorcher {hurt}.",
       "defeated": "{a} pousse un rocher dans la pente, glisse, et le suit ; les gardiens emportent {fallen} hors de l'arène."
+    },
+    "event-moon-werewolf": {
+      "success": "Une immense silhouette bondit des bois sur {a} : un loup-garou. Un coup sur le museau, et la créature s'enfuit en hurlant.",
+      "failure": "Un loup-garou bondit sur {a}, lui laboure le flanc, et disparaît dans la nuit.",
+      "defeated": "Un loup-garou bondit sur {a}, et ne lâche pas prise ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-moon-silver": {
+      "success": "Quelque chose brille sous la lune : {a} déterre {item}, argenté par la lumière.",
+      "failure": "{a} suit un reflet d'argent sous la lune, et trouve une flaque."
+    },
+    "event-moon-howl": {
+      "success": "Des hurlements cernent {a}, qui garde la main ferme sur son arme jusqu'à l'aube.",
+      "failure": "Des hurlements cernent {a}, qui passe la nuit à trembler de peur.",
+      "defeated": "Des hurlements cernent {a}, qui s'enfuit à l'aveugle, droit dans le vide ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-moon-power": {
+      "only": "Sous la pleine lune, {a} sent la magie monter comme une marée, et les plaies se referment d'elles-mêmes."
+    },
+    "event-moon-duel": {
+      "win": "Sous la pleine lune, {a} et {b} se voient comme en plein jour, et dégainent. {a} repousse {b} dans les ombres.",
+      "lose": "Sous la pleine lune, {a} et {b} se voient comme en plein jour, et dégainent. {b} repousse {a} dans les ombres.",
+      "draw": "Sous la pleine lune, {a} et {b} se voient comme en plein jour, et dégainent. Ils tournent l'un autour de l'autre jusqu'à ce qu'un nuage cache la lune, puis se séparent.",
+      "defeat": "Sous la pleine lune, {a} et {b} se voient comme en plein jour, et dégainent. Lumière d'argent sur l'acier, et les gardiens de l'arène emportent {b} hors de l'arène.",
+      "defeated": "Sous la pleine lune, {a} et {b} se voient comme en plein jour, et dégainent. Lumière d'argent sur l'acier, et les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-harvest-feast": {
+      "only": "On fait descendre dans l'arène des paniers de fruits et du cidre ; {all} posent les armes pour un long repas bruyant."
+    },
+    "event-harvest-cart": {
+      "only": "Une charrette de pommes se renverse près du mur : {a} mange jusqu'à ne plus pouvoir."
+    },
+    "event-harvest-cider": {
+      "success": "{a} trouve un tonneau de cidre, en boit une coupe, et a la sagesse de s'arrêter là.",
+      "failure": "{a} trouve un tonneau de cidre et ne s'arrête pas à une coupe ; le lendemain est long et douloureux.",
+      "defeated": "{a} trouve un tonneau de cidre, le vide, et s'endort dessous ; les gardiens de l'arène emportent {a} hors de l'arène, en ronflant."
+    },
+    "event-harvest-scarecrow": {
+      "success": "{a} remarque que l'épouvantail du champ a bougé, et fait un large détour.",
+      "failure": "L'épouvantail du champ était un piège : une faux balaie l'air, et {a} s'en tire avec une entaille.",
+      "defeated": "L'épouvantail du champ était un piège, et la faux frappe juste ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-harvest-contest": {
+      "only": "{a} participe au concours de la plus grosse citrouille organisé par les tribunes, et finit deuxième. La foule est ravie."
+    },
+    "event-eclipse-dark": {
+      "safe": "La lumière s'éteint sur {all}, qui restent immobiles dans le noir jusqu'à son retour.",
+      "hurt": "La lumière s'éteint sur {all} ; dans le noir, des coups partent au hasard, et quelques-uns atteignent {hurt}.",
+      "defeat": "La lumière s'éteint sur {all}, et quand elle revient, les gardiens emportent {fallen} hors de l'arène."
+    },
+    "event-eclipse-surge": {
+      "success": "{a} sent la magie se tordre pendant l'éclipse, et la lâche avant qu'elle ne morde.",
+      "failure": "{a} lance un sort pendant l'éclipse ; il revient à l'envers, et la magie se tait.",
+      "defeated": "{a} lance un sort pendant l'éclipse, qui explose ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-eclipse-shadows": {
+      "success": "Les ombres se lèvent du sol et encerclent {a}, qui les taille en pièces jusqu'à ce qu'elles fondent.",
+      "failure": "Les ombres se lèvent du sol et agrippent {a}, qui s'arrache à leur étreinte en tremblant.",
+      "defeated": "Les ombres se lèvent du sol et entraînent {a} vers le fond ; les gardiens de l'arène emportent {a} hors de l'arène."
+    },
+    "event-eclipse-omen": {
+      "only": "Dans la pénombre de l'éclipse, {a} voit un oiseau noir se poser sur un crâne, et décide de ne pas y penser."
+    },
+    "event-eclipse-curse": {
+      "success": "{a} garde les yeux fermés pendant l'éclipse, comme le disent les vieilles histoires. Ça marche.",
+      "failure": "{a} regarde le soleil noir en face, et sent la chance s'en aller.",
+      "defeated": "{a} regarde le soleil noir en face, et s'effondre d'un coup ; les gardiens de l'arène emportent {a} hors de l'arène."
     }
   },
   "rounds": {
@@ -1858,6 +1924,12 @@
     "announce-recap-night": "L'aube se lève. Hors de l'arène cette nuit : {all}.",
     "announce-quiet-day": "Le soleil se couche sur une journée sans perte : personne n'a quitté l'arène.",
     "announce-quiet-night": "L'aube se lève après une nuit sans perte : personne n'a quitté l'arène.",
+    "announce-first-blood": "Premier sang ! {a} sort un adversaire des jeux, le tout premier : adieu, {b}.",
+    "announce-comeback": "Quel retournement ! Sur le fil, {a} l'emporte malgré tout face à {b}.",
+    "announce-upset": "Coup de théâtre ! {b}, chouchou du public, tombe sous les coups portés par {a}.",
+    "announce-season-fullmoon": "La pleine lune se lève sur l'arène. Les bêtes s'agitent, la magie bourdonne dans l'air, et au loin, quelque chose hurle.",
+    "announce-season-harvest": "C'est la fête des moissons : les vergers croulent sous les fruits et le cidre coule dans les tribunes. Personne n'aura faim, mais quelqu'un va exagérer.",
+    "announce-season-eclipse": "À midi, la lune avale le soleil. Dans le noir soudain, les sorts s'égarent, et les ombres se mettent à marcher.",
     "announce-multikill": "Les tribunes explosent : {a} vient de mettre {count} adversaires hors de l'arène d'un seul coup !",
     "announce-guest-leaves": "Trois victoires, et la foule scande ce nom : {a} salue les tribunes et quitte les jeux en triomphe.",
     "announce-theme-frozen": "Les portes s'ouvrent sur une étendue de neige et de glace. Le souffle gèle aussitôt : dans cette arène, le froid est le premier ennemi.",
@@ -1931,6 +2003,52 @@
     "desert": {
       "name": "Arène du désert",
       "description": "Soleil, sable et soif, et des nuits plus froides que la glace."
+    }
+  },
+  "seasons": {
+    "fullmoon": {
+      "name": "Pleine lune",
+      "description": "Des nuits de lumière d'argent : les bêtes s'agitent, la magie est forte, et quelque chose hurle."
+    },
+    "harvest": {
+      "name": "Fête des moissons",
+      "description": "Vergers chargés de fruits, cidre qui coule dans les tribunes : personne n'a faim, tout le monde exagère."
+    },
+    "eclipse": {
+      "name": "Éclipse",
+      "description": "Le soleil s'éteint en plein midi : les sorts s'égarent, et les ombres marchent."
+    }
+  },
+  "voices": {
+    "epic": {
+      "announce-finale": "Entendez les tambours ! Il ne reste que {all}, et les dieux eux-mêmes se penchent sur l'arène : la finale commence !",
+      "announce-next-duel": "Pas de repos pour les héros : {a} se tourne, la lame encore fumante, vers {b}.",
+      "announce-team-out": "Chantez le dernier chant de {team} : sa bannière tombe dans la poussière.",
+      "announce-recap-day": "Le soleil meurt dans le sang. L'arène prend aujourd'hui : {all}.",
+      "announce-recap-night": "L'aube se lève sur les vaincus. La nuit a pris : {all}.",
+      "announce-quiet-day": "Le soleil se couche sur une journée d'attente fébrile : personne n'est tombé.",
+      "announce-quiet-night": "La nuit passe, lourde de promesses : personne n'est tombé.",
+      "announce-multikill": "Des légendes naissent aujourd'hui ! {a} vient d'abattre {count} adversaires d'un seul élan !",
+      "announce-restless": "La foule rugit, assoiffée de sang, et l'arène tremble de son impatience !",
+      "announce-oath": "Devant le corps à terre, {a} le jure par tous les dieux : {b} en répondra !",
+      "announce-first-blood": "Du sang sur le sable ! {a} porte le premier coup fatal, et {b} s'effondre.",
+      "announce-comeback": "Du bord de la mort, {a} se relève et triomphe face à {b} !",
+      "announce-upset": "L'idole tombe ! {a} terrasse {b}, chouchou de la foule !"
+    },
+    "sarcastic": {
+      "announce-finale": "Tiens donc : {all} respirent encore. Bon, finissons-en avec cette finale.",
+      "announce-next-duel": "Ni pause ni goûter : {a} se tourne vers {b}. Les syndicats n'apprécieraient pas.",
+      "announce-team-out": "Et voilà, {team}, c'est fini. Personne ne l'avait vu venir. Sauf tout le monde.",
+      "announce-recap-day": "Encore une belle journée. Nous quittent : {all}. Écrivez-nous.",
+      "announce-recap-night": "Bonjour ! Absents au petit-déjeuner : {all}.",
+      "announce-quiet-day": "Une journée entière, et personne n'est parti. La foule demande à être remboursée.",
+      "announce-quiet-night": "Une nuit sans perte. Palpitant. Vraiment.",
+      "announce-multikill": "Oh, {a} en a sorti {count} d'un coup. Il fallait bien se faire remarquer.",
+      "announce-restless": "La foule s'ennuie à mourir. Quelqu'un, par pitié, faites quelque chose.",
+      "announce-oath": "{a} jure vengeance contre {b}. Dramatique. On verra bien.",
+      "announce-first-blood": "Et {a} fait couler le premier sang. {b} ne signera pas d'autographes.",
+      "announce-comeback": "Contre toute attente, et contre tout bon sens, {a} bat {b}.",
+      "announce-upset": "Mauvaise nouvelle pour les parieurs : {b} vient de perdre contre {a}."
     }
   }
 }

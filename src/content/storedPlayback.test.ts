@@ -10,7 +10,17 @@ describe('autoplay choices (maintainer feedback)', () => {
       parseStoredPlayback(
         JSON.stringify({ version: 1, autoStart: true, speed: 'fast' }),
       ),
-    ).toEqual({ autoStart: true, speed: 'fast' });
+    ).toEqual({ autoStart: true, speed: 'fast', voice: 'classic' });
+    expect(
+      parseStoredPlayback(
+        JSON.stringify({
+          version: 1,
+          autoStart: false,
+          speed: 'slow',
+          voice: 'epic',
+        }),
+      ),
+    ).toEqual({ autoStart: false, speed: 'slow', voice: 'epic' });
     expect(parseStoredPlayback(null)).toEqual(defaultPlayback());
     expect(parseStoredPlayback('{oops')).toEqual(defaultPlayback());
     expect(

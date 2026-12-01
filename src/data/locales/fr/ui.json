@@ -454,5 +454,12 @@
   "arena.kill.other": "Tout le reste",
   "arena.highlights": "Les moments forts",
   "arena.showHighlights": "Revoir les moments forts",
-  "arena.replayHighlights": "Revoir"
+  "arena.replayHighlights": "Revoir",
+  "arena.voice": "Narrateur",
+  "arena.voice.classic": "Classique",
+  "arena.voice.epic": "Épique",
+  "arena.voice.sarcastic": "Sarcastique",
+  "arena.season": "Saison",
+  "arena.seasonNone": "Saison ordinaire",
+  "arena.seasonNoneHint": "Rien de particulier cette saison."
 }
