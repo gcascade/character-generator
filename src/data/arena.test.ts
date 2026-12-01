@@ -51,6 +51,7 @@ const OUTCOMES: Record<string, string[]> = {
   'relic-steal': ['success', 'failure', 'caught', 'seized'],
   'relic-return': ['success', 'failure'],
   team: [],
+  rampage: ['multi', 'defeat', 'hurt', 'defeated'],
   remedy: [],
   'pet-sacrifice': ['only'],
   'stray-adopt': ['success', 'failure'],

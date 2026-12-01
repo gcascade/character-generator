@@ -1806,6 +1806,42 @@
       "safe": "The sand trembles under {all}: a giant worm surfaces, and everyone runs for the rocks.",
       "hurt": "A giant worm surfaces under {all}; {hurt} barely escape its jaws.",
       "defeat": "A giant worm surfaces under {all}, and the arena wardens carry {fallen} out of the arena, from what is left."
+    },
+    "event-rampage-charge": {
+      "multi": "{a} charges into {others} with a roar, swinging like a storm; the arena wardens carry {fallen} out of the arena.",
+      "defeat": "{a} charges into {others} with a roar; the arena wardens carry {fallen} out of the arena, and the others scatter.",
+      "hurt": "{a} charges into {others} with a roar; {hurt} take a few blows, but nobody falls.",
+      "defeated": "{a} charges into {others} alone, and they close in; the arena wardens carry {fallen} out of the arena."
+    },
+    "event-rampage-fireball": {
+      "multi": "{a} sees {others} gathered around a fire, and adds a much bigger one; the arena wardens carry {fallen} out of the arena.",
+      "defeat": "{a} hurls a fireball into the middle of {others}; the arena wardens carry {fallen} out of the arena.",
+      "hurt": "{a} hurls a fireball at {others}; singed eyebrows for {hurt}, no more.",
+      "defeated": "{a} hurls a fireball at {others}, who charge through the smoke; the arena wardens carry {fallen} out of the arena."
+    },
+    "event-rampage-volley": {
+      "multi": "From a rooftop, {a} looses arrow after arrow at {others}; the arena wardens carry {fallen} out of the arena.",
+      "defeat": "From a rooftop, {a} looses arrow after arrow at {others}; the arena wardens carry {fallen} out of the arena.",
+      "hurt": "From a rooftop, {a} looses arrow after arrow; {hurt} take cover, grazed.",
+      "defeated": "From a rooftop, {a} looses arrows at {others}, who climb up; the arena wardens carry {fallen} out of the arena."
+    },
+    "event-rampage-trap": {
+      "multi": "{a} spends the night rigging a deadfall over the path, and {others} walk under it; the arena wardens carry {fallen} out of the arena.",
+      "defeat": "{a} rigs a deadfall over the path; it drops on {others}, and the arena wardens carry {fallen} out of the arena.",
+      "hurt": "{a} rigs a deadfall over the path; {hurt} jump clear, bruised.",
+      "defeated": "{a} rigs a deadfall, gets caught by {others} admiring the work, and the arena wardens carry {fallen} out of the arena."
+    },
+    "event-rampage-berserk": {
+      "multi": "A red fury takes {a}: nothing stands in the way, and the arena wardens carry {fallen} out of the arena.",
+      "defeat": "A red fury takes {a}, who falls on {others}; the arena wardens carry {fallen} out of the arena.",
+      "hurt": "A red fury takes {a}, who falls on {others}; {hurt} barely hold the line.",
+      "defeated": "A red fury takes {a}, who falls on {others}, too many at once; the arena wardens carry {fallen} out of the arena."
+    },
+    "event-rampage-rockslide": {
+      "multi": "{a} pushes a boulder down the slope onto {others}, camped below; the arena wardens carry {fallen} out of the arena.",
+      "defeat": "{a} pushes a boulder down the slope onto {others}; the arena wardens carry {fallen} out of the arena.",
+      "hurt": "{a} pushes a boulder down the slope; {hurt} dive aside, scraped.",
+      "defeated": "{a} pushes a boulder down the slope, slips, and follows it; the arena wardens carry {fallen} out of the arena."
     }
   },
   "rounds": {
@@ -1830,6 +1866,8 @@
     "announce-decree-won-champion": "The crowd roars for its champion: the games are over, and the victory goes to {all}.",
     "announce-restless": "Three periods without a single loss: the crowd stamps its feet and whistles. It wants blood, and the arena masters hear it.",
     "announce-oath": "Over the fallen, {a} swears it out loud: {b} will pay for this.",
+    "announce-multikill": "The stands explode: {a} has just put {count} opponents out of the arena in a single blow!",
+    "announce-guest-leaves": "Three victories, and the crowd chants the name of {a}: the guest of the arena bows and leaves the games in triumph.",
     "announce-theme-frozen": "The gates open on a field of snow and ice. Breath turns to frost: in this arena, the cold is the first enemy.",
     "announce-theme-jungle": "The gates open on a wall of green. It is hot, it is wet, and everything that moves here bites.",
     "announce-theme-ruins": "The gates open on the ruins of a forgotten city. Every stone hides a trap, and some of them a curse.",

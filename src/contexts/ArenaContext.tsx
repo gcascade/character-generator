@@ -29,6 +29,7 @@ import {
 import {
   addMatch,
   type ArenaRecord,
+  type ArenaStats,
   parseStoredRecords,
   RECORDS_KEY,
   saveRecords,
@@ -63,6 +64,8 @@ export type ArenaContextType = {
   replace: (setup: ArenaSetup) => void;
   /** Arena results of a saved character (spec 014). */
   recordOf: (sourceId: string) => ArenaRecord | undefined;
+  /** Statistics over all one's finished matches (maintainer feedback). */
+  stats: ArenaStats;
   /** Counts a finished match for the saved characters in it, once. */
   recordMatch: (setup: ArenaSetup, match: Match) => void;
   /** Side characters around the arena (spec 015). */
@@ -70,6 +73,8 @@ export type ArenaContextType = {
   removeFigure: (index: number) => void;
   /** A single match (none) or a tournament of 3 or 5 matches (spec 016). */
   setTournament: (matches?: Tournament['matches']) => void;
+  /** A new arena for each match of the tournament. */
+  setRandomArena: (randomArena: boolean) => void;
   /** The next match of the tournament, from its first round. */
   nextMatch: VoidFunction;
   /** The themed arena, or none for the classic one (spec 016). */
@@ -127,6 +132,7 @@ export const ArenaProvider: FC<{ children: ReactNode }> = ({ children }) => {
         })),
       replace: (next) => setSetup(next),
       recordOf: (sourceId) => records.records[sourceId],
+      stats: records.stats,
       recordMatch: (played, match) =>
         setRecords((r) => addMatch(r, played, match)),
       playback,
@@ -145,10 +151,25 @@ export const ArenaProvider: FC<{ children: ReactNode }> = ({ children }) => {
       setTournament: (matches) =>
         setSetup((s) => {
           const next = { ...s, shownRounds: 0 };
-          if (matches) next.tournament = { matches, current: 0 };
+          if (matches)
+            next.tournament = {
+              matches,
+              current: 0,
+              ...(s.tournament?.randomArena && { randomArena: true }),
+            };
           else delete next.tournament;
           return next;
         }),
+      setRandomArena: (randomArena) =>
+        setSetup((s) =>
+          s.tournament
+            ? {
+                ...s,
+                shownRounds: 0,
+                tournament: { ...s.tournament, randomArena },
+              }
+            : s,
+        ),
       nextMatch: () =>
         setSetup((s) =>
           s.tournament && s.tournament.current < s.tournament.matches - 1

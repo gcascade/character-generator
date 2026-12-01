@@ -2,6 +2,7 @@ import {
   ArrowBack as BackIcon,
   Pause as PauseIcon,
   PlayCircle as PlayIcon,
+  Movie as HighlightsIcon,
   Casino as AgainIcon,
   ExpandMore as ExpandIcon,
   FastForward as SkipIcon,
@@ -42,6 +43,7 @@ import LoadoutPicker from '../../components/arena/loadoutPicker/LoadoutPicker';
 import RosterBuilder from '../../components/arena/rosterBuilder/RosterBuilder';
 import FigurePicker from '../../components/arena/figurePicker/FigurePicker';
 import ThemePicker from '../../components/arena/themePicker/ThemePicker';
+import StatsPanel from '../../components/arena/statsPanel/StatsPanel';
 import FormatPicker from '../../components/arena/formatPicker/FormatPicker';
 import TournamentStandings from '../../components/arena/tournamentStandings/TournamentStandings';
 import { NpcContext } from '../../contexts/NpcContext';
@@ -49,6 +51,7 @@ import { generateNpc } from '../../content/npc';
 import ContestantStatus from '../../components/arena/contestantStatus/ContestantStatus';
 import MatchSummary from '../../components/arena/matchSummary/MatchSummary';
 import RoundView from '../../components/arena/roundView/RoundView';
+import HighlightReel from '../../components/arena/highlightReel/HighlightReel';
 import {
   canStart,
   contestantSkills,
@@ -60,6 +63,7 @@ import {
   summarize,
 } from '../../content/arena';
 import { renderRoundTitle } from '../../content/arenaText';
+import { ARENA_TEXTS } from '../../content/data';
 import { ARENA_PREFIX, arenaUrl, decodeArena } from '../../content/share';
 import { CharacterContext } from '../../contexts/CharacterContext';
 import { DataContext } from '../../contexts/DataContext';
@@ -210,6 +214,8 @@ const MatchView: FC<MatchViewProps> = ({
   const shown = Math.min(shownRounds, total);
   const typingKey = partial === undefined ? undefined : `${shown}:${partial}`;
   const finished = shownRounds > total;
+  const summary = useMemo(() => summarize(setup, match), [setup, match]);
+  const [highlights, setHighlights] = useState(false);
   useEffect(() => {
     if (finished) onFinished?.(match);
   }, [finished, match, onFinished]);
@@ -352,9 +358,24 @@ const MatchView: FC<MatchViewProps> = ({
           typeStep={speed.chars}
         />
       ))}
-      {finished && (
-        <MatchSummary setup={full} summary={summarize(setup, match)} />
-      )}
+      {finished && <MatchSummary setup={full} summary={summary} />}
+      {finished &&
+        (highlights ? (
+          <HighlightReel
+            setup={full}
+            moments={summary.moments}
+            typeStep={speed.chars}
+          />
+        ) : (
+          <Box>
+            <Button
+              startIcon={<HighlightsIcon />}
+              onClick={() => setHighlights(true)}
+            >
+              {t('arena.showHighlights')}
+            </Button>
+          </Box>
+        ))}
       {finished && afterSummary}
       <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
         {!finished && (
@@ -576,6 +597,12 @@ const Arena: FC = () => {
               current: tournament.current + 1,
               total: tournament.matches,
             })}
+            {tournament.randomArena &&
+              ` · ${
+                played.theme
+                  ? ARENA_TEXTS[locale].themes[played.theme]?.name
+                  : t('arena.themeClassic')
+              }`}
           </Typography>
         )}
         <MatchView
@@ -645,14 +672,30 @@ const Arena: FC = () => {
         onRandomLoadouts={arena.randomLoadouts}
         onClear={arena.clear}
       />
+      <StatsPanel stats={arena.stats} />
       <Box
         sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'center' }}
       >
-        <ThemePicker theme={setup.theme} onChange={arena.setTheme} />
+        <ThemePicker
+          theme={setup.theme}
+          onChange={arena.setTheme}
+          disabled={!!setup.tournament?.randomArena}
+        />
         <FormatPicker
           matches={setup.tournament?.matches}
           onChange={arena.setTournament}
         />
+        {setup.tournament && (
+          <FormControlLabel
+            control={
+              <Switch
+                checked={!!setup.tournament.randomArena}
+                onChange={(_, value) => arena.setRandomArena(value)}
+              />
+            }
+            label={t('arena.randomArena')}
+          />
+        )}
       </Box>
       <FigurePicker
         figures={setup.figures ?? []}

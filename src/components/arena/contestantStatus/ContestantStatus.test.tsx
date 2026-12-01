@@ -1,5 +1,6 @@
 import { arenaSetup } from '@Test/stubs/Arena.stubs';
 import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import React from 'react';
 import ContestantStatus from './ContestantStatus';
 
@@ -111,5 +112,33 @@ describe('ContestantStatus', () => {
     expect(within(brom).getByText('Hungry')).toBeInTheDocument();
     expect(within(brom).getByText('Holds the relic')).toBeInTheDocument();
     expect(screen.getAllByRole('listitem', { name: 'Aela' })).toHaveLength(1);
+  });
+
+  it('explains each chip on hover (maintainer feedback)', async () => {
+    const state = {
+      ...base,
+      aela: {
+        ...base.aela,
+        wounds: ['leg' as const],
+        ailments: ['poisoned' as const],
+      },
+    };
+    render(
+      <ContestantStatus
+        setup={arenaSetup}
+        state={state}
+        moment="After Day 2"
+      />,
+    );
+    await userEvent.hover(screen.getByText('Wounded leg'));
+    expect(
+      await screen.findByRole('tooltip', {
+        name: /−10 in Athletics, Stealth until treated/,
+      }),
+    ).toBeInTheDocument();
+    await userEvent.hover(screen.getByText('Poisoned'));
+    expect(
+      await screen.findByRole('tooltip', { name: /until an antidote or care/ }),
+    ).toBeInTheDocument();
   });
 });

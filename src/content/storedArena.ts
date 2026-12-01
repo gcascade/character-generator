@@ -59,6 +59,7 @@ export const arenaSetupSchema = z
       .object({
         matches: z.union([z.literal(3), z.literal(5)]),
         current: z.number().int().min(0).max(4),
+        randomArena: z.boolean().optional(),
       })
       .refine((t) => t.current < t.matches)
       .optional()

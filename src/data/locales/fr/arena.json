@@ -1806,6 +1806,42 @@
       "safe": "Le sable tremble sous {all} : un ver géant surgit, et tout le monde court vers les rochers.",
       "hurt": "Un ver géant surgit sous {all} ; ses mâchoires frôlent {hurt}.",
       "defeat": "Un ver géant surgit sous {all}, et les gardiens emportent {fallen} hors de l'arène, ou ce qu'il en reste."
+    },
+    "event-rampage-charge": {
+      "multi": "{a} charge {others} en rugissant et frappe comme une tempête ; les gardiens emportent {fallen} hors de l'arène.",
+      "defeat": "{a} charge {others} en rugissant ; les gardiens emportent {fallen} hors de l'arène, et les autres se dispersent.",
+      "hurt": "{a} charge {others} en rugissant ; quelques coups pour {hurt}, mais personne ne tombe.",
+      "defeated": "{a} se jette sans renfort contre {others}, qui se referment ; les gardiens emportent {fallen} hors de l'arène."
+    },
+    "event-rampage-fireball": {
+      "multi": "{a} voit {others} réunis autour d'un feu, et en ajoute un bien plus gros ; les gardiens emportent {fallen} hors de l'arène.",
+      "defeat": "{a} lance une boule de feu en plein sur {others} ; les gardiens emportent {fallen} hors de l'arène.",
+      "hurt": "{a} lance une boule de feu sur {others} ; des sourcils roussis pour {hurt}, pas plus.",
+      "defeated": "{a} lance une boule de feu sur {others}, qui chargent à travers la fumée ; les gardiens emportent {fallen} hors de l'arène."
+    },
+    "event-rampage-volley": {
+      "multi": "Depuis un toit, {a} décoche flèche sur flèche vers {others} ; les gardiens emportent {fallen} hors de l'arène.",
+      "defeat": "Depuis un toit, {a} décoche flèche sur flèche vers {others} ; les gardiens emportent {fallen} hors de l'arène.",
+      "hurt": "Depuis un toit, {a} décoche flèche sur flèche, mais les flèches ne font qu'érafler {hurt}.",
+      "defeated": "Depuis un toit, {a} décoche ses flèches vers {others}, qui grimpent à l'assaut ; les gardiens emportent {fallen} hors de l'arène."
+    },
+    "event-rampage-trap": {
+      "multi": "{a} passe la nuit à piéger le chemin avec des troncs, et {others} passent dessous ; les gardiens emportent {fallen} hors de l'arène.",
+      "defeat": "{a} piège le chemin avec des troncs ; ils tombent sur {others}, et les gardiens emportent {fallen} hors de l'arène.",
+      "hurt": "{a} piège le chemin avec des troncs, mais il n'y a que des bleus à soigner pour {hurt}.",
+      "defeated": "{a} piège le chemin, se fait surprendre par {others} en pleine admiration de son œuvre, et les gardiens emportent {fallen} hors de l'arène."
+    },
+    "event-rampage-berserk": {
+      "multi": "{a} entre dans une fureur rouge : rien ne lui résiste, et les gardiens emportent {fallen} hors de l'arène.",
+      "defeat": "{a} entre dans une fureur rouge et fond sur {others} ; les gardiens emportent {fallen} hors de l'arène.",
+      "hurt": "{a} entre dans une fureur rouge et fond sur {others} ; ses coups font reculer {hurt}, sans plus.",
+      "defeated": "{a} entre dans une fureur rouge et fond sur {others}, trop d'adversaires à la fois ; les gardiens emportent {fallen} hors de l'arène."
+    },
+    "event-rampage-rockslide": {
+      "multi": "{a} pousse un rocher dans la pente, sur {others} qui campent en contrebas ; les gardiens emportent {fallen} hors de l'arène.",
+      "defeat": "{a} pousse un rocher dans la pente, sur {others} ; les gardiens emportent {fallen} hors de l'arène.",
+      "hurt": "{a} pousse un rocher dans la pente, mais le rocher ne fait qu'écorcher {hurt}.",
+      "defeated": "{a} pousse un rocher dans la pente, glisse, et le suit ; les gardiens emportent {fallen} hors de l'arène."
     }
   },
   "rounds": {
@@ -1822,6 +1858,8 @@
     "announce-recap-night": "L'aube se lève. Hors de l'arène cette nuit : {all}.",
     "announce-quiet-day": "Le soleil se couche sur une journée sans perte : personne n'a quitté l'arène.",
     "announce-quiet-night": "L'aube se lève après une nuit sans perte : personne n'a quitté l'arène.",
+    "announce-multikill": "Les tribunes explosent : {a} vient de mettre {count} adversaires hors de l'arène d'un seul coup !",
+    "announce-guest-leaves": "Trois victoires, et la foule scande ce nom : {a} salue les tribunes et quitte les jeux en triomphe.",
     "announce-theme-frozen": "Les portes s'ouvrent sur une étendue de neige et de glace. Le souffle gèle aussitôt : dans cette arène, le froid est le premier ennemi.",
     "announce-theme-jungle": "Les portes s'ouvrent sur un mur de verdure. Il fait chaud, il fait humide, et tout ce qui bouge ici mord.",
     "announce-theme-ruins": "Les portes s'ouvrent sur les ruines d'une cité oubliée. Chaque pierre cache un piège, et certaines une malédiction.",

@@ -1044,6 +1044,37 @@ const resolveKind = (
       if (kind.when?.coalition) allyAll(attackers);
       return result('escape');
     }
+    case 'rampage': {
+      // a strikes each foe hard; the survivors answer once (maintainer feedback).
+      const foes = actors.slice(1);
+      const style = (kind.skill as Style | undefined) ?? bestStyle(state, a);
+      const defeated: string[] = [];
+      const hurtIds = new Set<string>();
+      for (const foe of foes) {
+        const damage = strike(state, a, foe, style, modifier + 10);
+        if (!damage) continue;
+        hurtIds.add(foe.id);
+        if (hurt(state, foe, damage + 3, a)) defeated.push(foe.id);
+      }
+      for (const foe of foes) {
+        if (!foe.standing || !a.standing) continue;
+        const back = strike(state, foe, a, bestStyle(state, foe), 0);
+        if (back && hurt(state, a, back, foe)) defeated.push(a.id);
+      }
+      const hurtList = [...hurtIds].filter((id) => !defeated.includes(id));
+      const outcome = defeated.includes(a.id)
+        ? 'defeated'
+        : defeated.length >= 2
+          ? 'multi'
+          : defeated.length === 1
+            ? 'defeat'
+            : 'hurt';
+      return result(outcome, {
+        defeated,
+        ...(hurtList.length && { hurt: hurtList }),
+        notable: defeated.length > 0 || undefined,
+      });
+    }
     case 'group-hazard': {
       const defeated: string[] = [];
       const hurtIds: string[] = [];

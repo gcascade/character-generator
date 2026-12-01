@@ -1,4 +1,4 @@
-import { Box, Chip, LinearProgress, Typography } from '@mui/material';
+import { Box, Chip, LinearProgress, Tooltip, Typography } from '@mui/material';
 import React, { FC } from 'react';
 import { ARENA_TEXTS } from '../../../content/data';
 import { useLocale, useT } from '../../../i18n';
@@ -14,6 +14,13 @@ type ContestantStatusProps = {
   /** "After Night 2", "Before the start". */
   moment: string;
 };
+
+/** A chip that explains itself on hover, focus or tap (maintainer feedback). */
+const HintChip: FC<{ label: string; hint: string }> = ({ label, hint }) => (
+  <Tooltip title={hint} enterTouchDelay={0} arrow>
+    <Chip size="small" label={label} tabIndex={0} aria-description={hint} />
+  </Tooltip>
+);
 
 /**
  * Who is still standing, with hit points and gear, grouped by side as it is
@@ -183,28 +190,28 @@ const ContestantStatus: FC<ContestantStatusProps> = ({
                             }}
                           >
                             {left && (
-                              <Chip
-                                size="small"
+                              <HintChip
                                 label={t('arena.leftTeam', {
                                   team: original.name ?? '',
                                 })}
+                                hint={t('arena.hint.leftTeam')}
                               />
                             )}
                             {allies && (
-                              <Chip
-                                size="small"
+                              <HintChip
                                 label={t('arena.alliance', { names: allies })}
+                                hint={t('arena.hint.alliance')}
                               />
                             )}
                             {notes.map((note) => (
-                              <Chip key={note} size="small" label={note} />
+                              <HintChip key={note.label} {...note} />
                             ))}
                             {now.defeats > 0 && (
-                              <Chip
-                                size="small"
+                              <HintChip
                                 label={t('arena.defeatsCount', {
                                   count: now.defeats,
                                 })}
+                                hint={t('arena.hint.defeats')}
                               />
                             )}
                           </Box>

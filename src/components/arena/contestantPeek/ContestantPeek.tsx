@@ -84,8 +84,13 @@ export const PeekCard: FC<PeekCardProps> = ({ setup, id, state, before }) => {
         </Typography>
       )}
       {stateNotes(contestant, state, texts, t).map((note) => (
-        <Typography key={note} variant="body2" sx={{ fontStyle: 'italic' }}>
-          {note}
+        <Typography key={note.label} variant="body2">
+          <Box component="span" sx={{ fontStyle: 'italic' }}>
+            {note.label}
+          </Box>{' '}
+          <Box component="span" sx={{ color: 'text.secondary' }}>
+            {note.hint}
+          </Box>
         </Typography>
       ))}
       {contestant.perks.map((p) => (

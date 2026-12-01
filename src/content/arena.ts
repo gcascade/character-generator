@@ -327,6 +327,7 @@ const FIGHTS = [
   'melee',
   'gang',
   'companion-attack',
+  'rampage',
 ];
 
 /** How deeds change the crowd's view of the one who acts (spec 014 FR-006). */
@@ -487,6 +488,15 @@ const groupFor = (
       );
       if (!foes.length) return undefined;
       return [random.pick(foes), ...attackers];
+    }
+    case 'rampage': {
+      // One against several foes, who may all fall (multi-kill, maintainer feedback).
+      const group = some(
+        others.filter((f) => !friends(a, f)),
+        2,
+        3,
+      );
+      return group && [a, ...group];
     }
     case 'group-hazard': {
       const group = some(others, 2, 4);
@@ -842,6 +852,9 @@ const makeGuest = (
   return { contestant, side };
 };
 
+/** Victories after which a guest gladiator leaves the arena. */
+export const GUEST_DEFEATS = 3;
+
 /** About one match in six gets a decree (spec 013 clarification). */
 export const DECREE_CHANCE = 1 / 6;
 
@@ -952,6 +965,35 @@ export const simulate = (setup: ArenaSetup): Match => {
       return [announce('team-out', [member.id])];
     });
   // When a teammate or partner falls, someone swears revenge (spec 014 FR-002).
+  // Several foes out at once by the same hand: the narrator cheers (maintainer feedback).
+  const multiKills = (result: EventResult) => {
+    const byKiller = new Map<string, number>();
+    for (const id of result.defeated) {
+      const killer = fighters[id].defeatedBy;
+      if (killer) byKiller.set(killer, (byKiller.get(killer) ?? 0) + 1);
+    }
+    return [...byKiller]
+      .filter(([, n]) => n >= 2)
+      .map(([killer, n]) => ({ ...announce('multikill', [killer]), count: n }));
+  };
+  // A guest gladiator leaves in triumph after three victories, so as not to
+  // crush the match (maintainer feedback).
+  const guestsLeaving = () =>
+    entrants
+      .map((c) => fighters[c.id])
+      .filter(
+        (f) =>
+          f.standing &&
+          f.defeats >= GUEST_DEFEATS &&
+          entrants.find((c) => c.id === f.id)?.guest === 'gladiator' &&
+          standingSides(all).size > 2,
+      )
+      .map((f) => {
+        f.standing = false;
+        f.defeatedRound = state.round;
+        leaveArena(state, f);
+        return announce('guest-leaves', [f.id]);
+      });
   const sworn = new Set<string>();
   const oaths = (result: EventResult) =>
     result.defeated.slice(0, 1).flatMap((id) => {
@@ -1036,6 +1078,8 @@ export const simulate = (setup: ArenaSetup): Match => {
       events.push(result);
       events.push(...teamsOut(result));
       events.push(...oaths(result));
+      events.push(...multiKills(result));
+      events.push(...guestsLeaving());
       for (const id of result.actors) lastSeen.set(id, state.round);
       state.used[chosen.kind.id] = (state.used[chosen.kind.id] ?? 0) + 1;
       const fame = FAME[chosen.kind.type];
@@ -1277,10 +1321,16 @@ export const fillRoster = (
 // --- Tournaments (spec 016) ---------------------------------------------------
 
 /** Match `n` of a tournament: the same roster, its own seed. */
-export const tournamentMatch = (setup: ArenaSetup, n: number): ArenaSetup => ({
-  ...setup,
-  seed: `${setup.seed}:${n}`,
-});
+export const tournamentMatch = (setup: ArenaSetup, n: number): ArenaSetup => {
+  const match = { ...setup, seed: `${setup.seed}:${n}` };
+  if (!setup.tournament?.randomArena) return match;
+  // Each match in an arena drawn from the seed: classic or one of the themes.
+  const arenas = [undefined, ...ARENA.themes.map((t) => t.id)];
+  const theme = createRandom(`${setup.seed}:arena:${n}`).pick(arenas);
+  if (theme) match.theme = theme;
+  else delete match.theme;
+  return match;
+};
 
 /** Points for a match: 5 for a win, 1 per foe defeated, 1 for reaching the finale. */
 export const POINTS = { win: 5, defeat: 1, finale: 1 } as const;

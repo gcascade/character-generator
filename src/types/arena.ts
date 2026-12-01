@@ -112,6 +112,8 @@ export type Tournament = {
   matches: (typeof TOURNAMENT_SIZES)[number];
   /** The match being shown, from 0. */
   current: number;
+  /** A new arena drawn for each match (maintainer feedback). */
+  randomArena?: boolean;
 };
 
 export type ArenaSetup = {

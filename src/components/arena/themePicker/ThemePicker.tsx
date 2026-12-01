@@ -14,12 +14,14 @@ type ThemePickerProps = {
   /** None is the classic arena. */
   theme?: string;
   onChange: (theme?: string) => void;
+  /** The arena is drawn for each match (a tournament). */
+  disabled?: boolean;
 };
 
 const CLASSIC = 'classic';
 
 /** The arena the match takes place in (spec 016). */
-const ThemePicker: FC<ThemePickerProps> = ({ theme, onChange }) => {
+const ThemePicker: FC<ThemePickerProps> = ({ theme, onChange, disabled }) => {
   const t = useT();
   const { locale } = useLocale();
   const texts = ARENA_TEXTS[locale].themes;
@@ -27,7 +29,11 @@ const ThemePicker: FC<ThemePickerProps> = ({ theme, onChange }) => {
   const description =
     value === CLASSIC ? t('arena.themeClassicHint') : texts[value]?.description;
   return (
-    <FormControl size="small" sx={{ minWidth: 240, maxWidth: 420 }}>
+    <FormControl
+      size="small"
+      sx={{ minWidth: 240, maxWidth: 420 }}
+      disabled={disabled}
+    >
       <InputLabel id="arena-theme">{t('arena.theme')}</InputLabel>
       <Select
         labelId="arena-theme"
