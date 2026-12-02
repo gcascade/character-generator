@@ -40,7 +40,18 @@
       "Borrin",
       "Fizwick",
       "Tobbin",
-      "Nedder"
+      "Nedder",
+      "Bimble",
+      "Boddynock",
+      "Dorbin",
+      "Gerbo",
+      "Jebeddo",
+      "Kilmin",
+      "Marvelwhistle",
+      "Obbin",
+      "Pockle",
+      "Quilliam",
+      "Fennick"
     ],
     "female": [
       "Bimpna",
@@ -82,7 +93,21 @@
       "Twinkle",
       "Vella",
       "Wimsy",
-      "Zirra"
+      "Zirra",
+      "Bimsy",
+      "Carlowen",
+      "Dimbly",
+      "Ellywick",
+      "Fizzbin",
+      "Grizzle",
+      "Jilly",
+      "Klemmy",
+      "Lillywhip",
+      "Mipsy",
+      "Nittle",
+      "Pilwicken",
+      "Quibby",
+      "Tilly"
     ],
     "neutral": [
       "Cog",
@@ -124,7 +149,16 @@
       "Glint",
       "Ploof",
       "Snick",
-      "Twitch"
+      "Twitch",
+      "Bramble",
+      "Clank",
+      "Fidget",
+      "Nubbin",
+      "Piston",
+      "Quirk",
+      "Socket",
+      "Toggle",
+      "Cinch"
     ]
   },
   "last": [
@@ -167,6 +201,23 @@
     "Fusebottom",
     "Glimmerbolt",
     "Puddlecog",
-    "Mossgear"
+    "Mossgear",
+    "Brasswhistle",
+    "Clockspring",
+    "Fiddlesprocket",
+    "Gizzlewick",
+    "Glimmergear",
+    "Hatchwheel",
+    "Kettlebrass",
+    "Leverdrum",
+    "Pinwheel",
+    "Puddlejump",
+    "Quickgear",
+    "Ratchetbolt",
+    "Sparkplug",
+    "Thistlecog",
+    "Wobbleknob",
+    "Boltbuckle",
+    "Fizzwidget"
   ]
 }

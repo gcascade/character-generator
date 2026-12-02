@@ -40,7 +40,15 @@
       "Thrand",
       "Urgrim",
       "Varn",
-      "Yorik"
+      "Yorik",
+      "Dolgrin",
+      "Gimrak",
+      "Harnoth",
+      "Kazrik",
+      "Norgrim",
+      "Ostrin",
+      "Skorri",
+      "Brokk"
     ],
     "female": [
       "Amber",
@@ -82,7 +90,16 @@
       "Ulla",
       "Valda",
       "Yrsa",
-      "Brunna"
+      "Brunna",
+      "Brena",
+      "Eldra",
+      "Fenna",
+      "Helga",
+      "Kara",
+      "Nalda",
+      "Oddny",
+      "Werda",
+      "Hildrun"
     ],
     "neutral": [
       "Ari",
@@ -124,7 +141,24 @@
       "Torr",
       "Udo",
       "Brann",
-      "Kesk"
+      "Kesk",
+      "Ask",
+      "Dag",
+      "Frey",
+      "Gunn",
+      "Hald",
+      "Ivar",
+      "Jarl",
+      "Kvist",
+      "Lind",
+      "Malm",
+      "Tor",
+      "Ulv",
+      "Varg",
+      "Ylva",
+      "Berg",
+      "Grett",
+      "Stig"
     ]
   },
   "last": [
@@ -167,6 +201,21 @@
     "Stonebreaker",
     "Thunderanvil",
     "Underpeak",
-    "Copperkettle"
+    "Copperkettle",
+    "Blackforge",
+    "Deepdelver",
+    "Emberfist",
+    "Granitebrow",
+    "Ironbrand",
+    "Mithralmane",
+    "Rockseeker",
+    "Runeforge",
+    "Stonebelly",
+    "Stormanvil",
+    "Thunderbrow",
+    "Underbanks",
+    "Grimhold",
+    "Deepmantle",
+    "Coalbeard"
   ]
 }

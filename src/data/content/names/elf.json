@@ -40,7 +40,20 @@
       "Ylthan",
       "Zaltar",
       "Arannis",
-      "Halamar"
+      "Halamar",
+      "Cylarne",
+      "Daelion",
+      "Folmar",
+      "Gaelion",
+      "Hallarin",
+      "Kethryllian",
+      "Lathlaeril",
+      "Nuvian",
+      "Oraleth",
+      "Sylvar",
+      "Theren",
+      "Vanuath",
+      "Zaltarish"
     ],
     "female": [
       "Adrie",
@@ -82,7 +95,19 @@
       "Viessa",
       "Yrlissa",
       "Zhaenya",
-      "Amarille"
+      "Amarille",
+      "Baelitae",
+      "Daratrine",
+      "Elaith",
+      "Faral",
+      "Gaelira",
+      "Haldira",
+      "Jhessail",
+      "Lianthorn",
+      "Rhiaenna",
+      "Shava",
+      "Thiala",
+      "Yaeldrin"
     ],
     "neutral": [
       "Aerin",
@@ -124,7 +149,23 @@
       "Sirel",
       "Talis",
       "Vael",
-      "Wynel"
+      "Wynel",
+      "Calith",
+      "Elys",
+      "Faelis",
+      "Haelen",
+      "Ilen",
+      "Lirael",
+      "Lysar",
+      "Naeva",
+      "Sylis",
+      "Taelin",
+      "Wynne",
+      "Ysil",
+      "Aeth",
+      "Lior",
+      "Elewyn",
+      "Saeth"
     ]
   },
   "last": [
@@ -167,6 +208,24 @@
     "Crystalbrook",
     "Dewgleam",
     "Elmshade",
-    "Glimmerdawn"
+    "Glimmerdawn",
+    "Brightwater",
+    "Duskmeadow",
+    "Evenwood",
+    "Faerondaerl",
+    "Goldpetal",
+    "Hawkwinter",
+    "Iliathor",
+    "Leafwhisper",
+    "Rainshadow",
+    "Ravenleaf",
+    "Sunbreeze",
+    "Thistlewhite",
+    "Windrivver",
+    "Shadowmere",
+    "Dewglade",
+    "Fernsong",
+    "Brookshade",
+    "Silverthorn"
   ]
 }
