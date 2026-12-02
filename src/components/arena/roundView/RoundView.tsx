@@ -28,6 +28,8 @@ type RoundViewProps = {
   standing?: number;
   /** A title of its own (the highlights), instead of the round's. */
   title?: string;
+  /** No visible title: the section is named by its container. */
+  hideTitle?: boolean;
   /** Shows the dice rolled for each event. */
   showRolls?: boolean;
   /** Only the first events, while the match plays by itself. */
@@ -285,6 +287,7 @@ const RoundView: FC<RoundViewProps> = ({
   finale,
   standing,
   title: ownTitle,
+  hideTitle,
   showRolls = true,
   visible,
   typing = false,
@@ -304,7 +307,14 @@ const RoundView: FC<RoundViewProps> = ({
 
   return (
     <Box component="section" aria-label={title}>
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
+      <Box
+        sx={{
+          display: hideTitle ? 'none' : 'flex',
+          alignItems: 'center',
+          gap: 1,
+          mb: 1,
+        }}
+      >
         <Icon sx={{ color: 'text.secondary' }} />
         <Typography variant="h5" component="h3">
           {title}

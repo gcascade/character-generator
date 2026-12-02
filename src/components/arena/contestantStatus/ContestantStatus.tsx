@@ -168,15 +168,15 @@ const ContestantStatus: FC<ContestantStatusProps> = ({
                             sx={{ height: 4, borderRadius: 2, my: 0.25 }}
                           />
                         )}
-                        <Typography
-                          variant="caption"
-                          component="p"
-                          sx={{ color: 'text.secondary' }}
-                        >
-                          {now.items.length
-                            ? now.items.map((i) => texts.items[i]?.a).join(', ')
-                            : t('arena.noItems')}
-                        </Typography>
+                        {now.items.length > 0 && (
+                          <Typography
+                            variant="caption"
+                            component="p"
+                            sx={{ color: 'text.secondary' }}
+                          >
+                            {now.items.map((i) => texts.items[i]?.a).join(', ')}
+                          </Typography>
+                        )}
                         {(left ||
                           allies ||
                           now.defeats > 0 ||

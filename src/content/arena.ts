@@ -1404,6 +1404,8 @@ export type MatchSummary = {
   shared: boolean;
   /** The decree that changed the end, if any. */
   decree?: Decree['type'];
+  /** The round of the finale, if the match had one. */
+  finaleRound?: number;
 };
 
 const MAX_MOMENTS = 5;
@@ -1452,6 +1454,9 @@ export const summarize = (setup: ArenaSetup, match: Match): MatchSummary => {
     chosen.add(e);
   }
   const moments = events.filter((e) => chosen.has(e)).slice(-MAX_MOMENTS);
+  const finaleRound = match.rounds.find((r) =>
+    r.events.some((e) => e.eventId.startsWith('event-finale')),
+  )?.number;
   return {
     winners,
     rows,
@@ -1459,6 +1464,7 @@ export const summarize = (setup: ArenaSetup, match: Match): MatchSummary => {
     couple: !match.shared && match.winnerSideId.startsWith('couple:'),
     shared: !!match.shared,
     ...(match.decree && { decree: match.decree.type }),
+    ...(finaleRound !== undefined && { finaleRound }),
   };
 };
 

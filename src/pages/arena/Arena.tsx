@@ -2,7 +2,6 @@ import {
   ArrowBack as BackIcon,
   Pause as PauseIcon,
   PlayCircle as PlayIcon,
-  Movie as HighlightsIcon,
   Casino as AgainIcon,
   ExpandMore as ExpandIcon,
   FastForward as SkipIcon,
@@ -320,18 +319,18 @@ const MatchView: FC<MatchViewProps> = ({
 
   const story = (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, minWidth: 0 }}>
-      <FormControlLabel
-        control={
-          <Switch
-            checked={showRolls}
-            onChange={(_, value) => setShowRolls(value)}
-          />
-        }
-        label={t('arena.showRolls')}
-      />
       <Box
         sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'center' }}
       >
+        <FormControlLabel
+          control={
+            <Switch
+              checked={showRolls}
+              onChange={(_, value) => setShowRolls(value)}
+            />
+          }
+          label={t('arena.showRolls')}
+        />
         <FormControlLabel
           control={
             <Switch
@@ -374,24 +373,23 @@ const MatchView: FC<MatchViewProps> = ({
           voice={playback.voice}
         />
       ))}
-      {finished && <MatchSummary setup={full} summary={summary} />}
-      {finished &&
-        (highlights ? (
-          <HighlightReel
-            setup={full}
-            moments={summary.moments}
-            typeStep={speed.chars}
-          />
-        ) : (
-          <Box>
-            <Button
-              startIcon={<HighlightsIcon />}
-              onClick={() => setHighlights(true)}
-            >
-              {t('arena.showHighlights')}
-            </Button>
-          </Box>
-        ))}
+      {finished && (
+        <MatchSummary
+          setup={full}
+          summary={summary}
+          onWatchMoments={() => setHighlights(true)}
+          momentsView={
+            highlights ? (
+              <HighlightReel
+                setup={full}
+                moments={summary.moments}
+                typeStep={speed.chars}
+                embedded
+              />
+            ) : undefined
+          }
+        />
+      )}
       {finished && afterSummary}
       <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
         {!finished && (
@@ -726,40 +724,56 @@ const Arena: FC = () => {
         onRandomLoadouts={arena.randomLoadouts}
         onClear={arena.clear}
       />
-      <ArenaGuide />
-      <StatsPanel stats={arena.stats} />
-      <Box
-        sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'center' }}
-      >
-        <PresetPicker
-          config={arena.config}
-          saved={arena.presets}
-          onApply={arena.setConfig}
-          onSave={arena.savePreset}
-          onDelete={arena.deletePreset}
-        />
-        <ThemePicker
-          theme={arena.config.theme}
-          onChange={(value) =>
-            arena.setConfig({ ...arena.config, theme: value })
-          }
-        />
-        <SeasonPicker
-          season={arena.config.season}
-          onChange={(value) =>
-            arena.setConfig({ ...arena.config, season: value })
-          }
-        />
-        <FormatPicker
-          matches={arena.config.matches}
-          onChange={(value) =>
-            arena.setConfig({ ...arena.config, matches: value })
-          }
-        />
-        <NarratorPicker
-          voice={arena.config.voice}
-          onChange={(voice) => arena.setConfig({ ...arena.config, voice })}
-        />
+      <Box component="section" aria-labelledby="arena-settings">
+        <Typography
+          id="arena-settings"
+          variant="h5"
+          component="h2"
+          sx={{ mb: 2 }}
+        >
+          {t('arena.settings')}
+        </Typography>
+        <Box
+          sx={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: 2,
+            alignItems: 'flex-start',
+            // One choice per line on a phone, all the same width.
+            '& > *': { flex: { xs: '1 1 100%', sm: '0 1 auto' } },
+            '& .MuiFormControl-root': { width: { xs: '100%', sm: 'auto' } },
+          }}
+        >
+          <PresetPicker
+            config={arena.config}
+            saved={arena.presets}
+            onApply={arena.setConfig}
+            onSave={arena.savePreset}
+            onDelete={arena.deletePreset}
+          />
+          <ThemePicker
+            theme={arena.config.theme}
+            onChange={(value) =>
+              arena.setConfig({ ...arena.config, theme: value })
+            }
+          />
+          <SeasonPicker
+            season={arena.config.season}
+            onChange={(value) =>
+              arena.setConfig({ ...arena.config, season: value })
+            }
+          />
+          <FormatPicker
+            matches={arena.config.matches}
+            onChange={(value) =>
+              arena.setConfig({ ...arena.config, matches: value })
+            }
+          />
+          <NarratorPicker
+            voice={arena.config.voice}
+            onChange={(voice) => arena.setConfig({ ...arena.config, voice })}
+          />
+        </Box>
       </Box>
       <FigurePicker
         figures={setup.figures ?? []}
@@ -786,10 +800,12 @@ const Arena: FC = () => {
           </Alert>
         )}
       </Box>
-      <Typography variant="h4" component="h2">
+      <Typography variant="h5" component="h2">
         {t('arena.roster')}
       </Typography>
       <Roster setup={setup} />
+      <ArenaGuide />
+      <StatsPanel stats={arena.stats} />
     </Box>
   );
 };

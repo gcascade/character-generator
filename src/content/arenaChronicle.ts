@@ -1,7 +1,7 @@
 import { translate, type Locale } from '../i18n';
 import type { ArenaSetup, Contestant, Match } from '../types/arena';
 import { isAnnouncement, matchSetup, summarize } from './arena';
-import { renderEvent, renderRoundTitle } from './arenaText';
+import { renderEvent, renderPeriod, renderRoundTitle } from './arenaText';
 import { ARENA_TEXTS } from './data';
 import { label } from './labels';
 import { capitalize } from './renderText';
@@ -158,7 +158,7 @@ export const chronicleOf = (
       fate:
         row.defeatedRound === undefined
           ? t('arena.survived')
-          : t('arena.fellIn', { round: row.defeatedRound }),
+          : renderPeriod(row.defeatedRound, locale, summary.finaleRound),
     })),
   };
 };

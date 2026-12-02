@@ -9,7 +9,10 @@ describe('ArenaGuide (maintainer feedback)', () => {
     await userEvent.click(
       screen.getByRole('button', { name: 'How does the arena work?' }),
     );
-    expect(screen.getAllByRole('heading', { level: 4 })).toHaveLength(7);
+    const topics = screen
+      .getAllByRole('heading', { level: 3 })
+      .filter((heading) => heading.id.startsWith('guide-'));
+    expect(topics).toHaveLength(7);
     expect(
       screen.getByRole('region', { name: 'Skills and dice' }),
     ).toHaveTextContent(/d100/);
