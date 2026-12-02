@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-02
 
-**Status**: Draft
+**Status**: Clarified
 
 **Input**: User description: "Character depth: add a new part to generated character stories, without AI, in English and French. Each character gets a personality trait (how they behave), a weakness or fear (what can make them falter), and a secret (something they hide, which a game master can use). Like the existing story parts (origin, training, turning point, goal, epithet), each is a fragment id chosen from data, rendered per locale with gendered text, rerollable, lockable like other parts, kept in saved characters, and carried by share links (older characters and older links without them must keep working, getting the new parts filled in). Fragments may depend on alignment or class where it makes sense (an evil character's secret differs from a good one's). The new parts appear on the character sheet in their own section, not repeated elsewhere. AI generation, when enabled, may write them too. Also consider whether side characters (NPCs) already have a secret section and keep wording consistent."
 
@@ -75,9 +75,9 @@ table.
 ### User Story 4 - The secret can stay hidden from the player (Priority: P3)
 
 A game master generates a character for a player but does not want the player to read the secret over their
-shoulder or in a shared link. The secret is [NEEDS CLARIFICATION: is the secret shown openly like the other parts,
-hidden until revealed with a click on the sheet, or also left out of share links unless the user chooses to include
-it?].
+shoulder. The secret is hidden on the sheet until someone chooses to reveal it with a click; it can be hidden again.
+A share link still carries the secret, hidden in the same way until the reader reveals it (clarified 2026-12-02,
+option B).
 
 **Why this priority**: a secret is only useful if it can stay secret; but the right behaviour depends on how the
 maintainer uses the sheet.
@@ -86,8 +86,12 @@ maintainer uses the sheet.
 
 **Acceptance Scenarios**:
 
-1. **Given** a character with a secret, **When** the sheet is shown, **Then** the secret is shown or hidden as decided
-   above.
+1. **Given** a character with a secret, **When** the sheet is shown, **Then** the secret's text is hidden and a
+   "Reveal the secret" control is shown in its place.
+2. **Given** the secret is hidden, **When** the user reveals it, **Then** its text is shown and can be hidden again.
+3. **Given** a shared character, **When** someone opens the link, **Then** the secret is hidden until they reveal it.
+4. **Given** a new character is generated or the secret is rerolled, **When** the sheet is shown, **Then** the secret
+   is hidden again.
 
 ---
 
@@ -117,7 +121,7 @@ consistent with the rest of the story. If the AI answer lacks them or is invalid
 - A party of several characters: each member gets their own parts; the party does not need two members with the same
   secret.
 - The trait and the weakness must not contradict each other (for example "fearless" and "afraid of everything").
-- Characters in the arena keep their perk and flaw as they are; this feature does not change arena rules.
+- A character whose weakness has no arena equivalent enters the arena with a flaw drawn as today.
 
 ## Requirements *(mandatory)*
 
@@ -141,16 +145,21 @@ consistent with the rest of the story. If the AI answer lacks them or is invalid
   parts the first time they are loaded, then keep them.
 - **FR-009**: Share links MUST carry the three parts; links made before this feature MUST still open and show fitting
   parts.
-- **FR-010**: The secret MUST be displayed according to the decision in User Story 4.
+- **FR-010**: The secret MUST be hidden on every sheet (generator, saved characters, party members, shared pages)
+  until the user reveals it, and MUST be hidden again for every new or rerolled secret; screen readers MUST announce
+  it as hidden, not read it out.
 - **FR-011**: With an AI provider enabled, the AI MAY write the three parts; any missing or invalid part MUST fall back
   to the generator's content, and AI-written text MUST be validated like the rest of the AI answer.
 - **FR-012**: The content MUST offer, at the start, at least 30 traits, 30 weaknesses and 40 secrets, so that a
   character of any alignment and class can draw from at least 10 of each.
 - **FR-013**: The wording MUST be consistent with side characters: the section names "Secret" / "Secret" already used
   for side characters are reused for the character's secret.
-- **FR-014**: Whether the weakness also gives the character a flaw in the arena is [NEEDS CLARIFICATION: should a
-  character's weakness become their arena flaw when they enter the arena (a fear of fire making them weaker in
-  fire events), or do the arena's perks and flaws stay separate?].
+- **FR-014**: When a character enters the arena, a weakness that has an arena equivalent (for example gluttony,
+  cowardice, a short temper, clumsiness) MUST become their arena flaw, replacing a randomly drawn one; the user can
+  still change it in the roster. Weaknesses without an equivalent leave the arena flaw as it is drawn today
+  (clarified 2026-12-02, option B).
+- **FR-015**: After FR-014, the arena's balance MUST stay within the measured range (class win rates within 13–19%
+  over 2,000 matches).
 
 ### Key Entities
 
@@ -174,6 +183,15 @@ consistent with the rest of the story. If the AI answer lacks them or is invalid
   them.
 - **SC-005**: A game master can read the three parts on one screen without scrolling through the story.
 
+## Clarifications
+
+### Session 2026-12-02
+
+- Q: How is the secret shown? → A: Hidden on the sheet until revealed with a click; share links carry it, hidden
+  the same way (option B).
+- Q: Does the weakness affect the arena? → A: Yes: a weakness with an arena equivalent becomes the arena flaw
+  (option B).
+
 ## Assumptions
 
 - The new parts are shown on the generator's sheet, saved character pages, party members and shared pages, wherever
@@ -181,5 +199,6 @@ consistent with the rest of the story. If the AI answer lacks them or is invalid
 - Locking: the three parts are not locked individually; like the origin or the goal, they follow the character and can
   be rerolled one by one (locks stay on identity: names, race, class, gender, age, alignment, epithet).
 - Side characters keep their own sections (including their secret); only the wording is aligned.
-- The arena's skills, perks and flaws are unchanged unless FR-014 decides otherwise.
+- The arena's skills and perks are unchanged; only the flaw can come from the weakness (FR-014). Characters that never
+  had a weakness (contestants added before this feature, random fills) keep today's behaviour.
 - Party texts and party depth (ties, roles) are not changed by this feature.

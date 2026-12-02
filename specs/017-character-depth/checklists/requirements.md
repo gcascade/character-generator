@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain (2: secret visibility, arena flaw)
+- [x] No [NEEDS CLARIFICATION] markers remain
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -31,4 +31,4 @@
 
 ## Notes
 
-- Two questions wait for the maintainer (User Story 4 / FR-010, FR-014) before `/speckit-plan`.
+- Clarified 2026-12-02: secret hidden until revealed (B); weakness becomes the arena flaw when it has one (B).
