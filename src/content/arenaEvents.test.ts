@@ -58,6 +58,7 @@ const state = (seed: string): MatchState => ({
   causes: {},
   calm: 0,
   strays: [],
+  tried: new Set(),
   round: 1,
   limit: 8,
   random: createRandom(seed),

@@ -52,6 +52,8 @@ export type MatchState = {
   strays: Stray[];
   /** The monster released in the arena, while it lives (maintainer feedback). */
   monster?: MonsterState;
+  /** Remedies that failed, as `kind:contestant`: not tried again. */
+  tried: Set<string>;
   /** The body part named by the event being told: where its wounds go. */
   part?: Wound;
   /** The guest gladiator with a price on their head. */
@@ -84,10 +86,10 @@ export type Stray = {
 };
 
 /** How long ailments last, in periods (none: until cured). */
-const AILMENT_PERIODS: Partial<Record<AilmentId, number>> = {
+export const AILMENT_PERIODS: Partial<Record<AilmentId, number>> = {
   blinded: 2,
   silenced: 3,
-  frightened: 1,
+  frightened: 2,
   bleeding: 2,
   sick: 4,
 };
@@ -1508,6 +1510,8 @@ const resolveKind = (
         removeAilment(a, ailment);
         return result('success');
       }
+      // A failed remedy is not tried again by the same contestant.
+      state.tried.add(`${kind.id}:${a.id}`);
       return result('failure');
     }
     case 'pet-sacrifice': {

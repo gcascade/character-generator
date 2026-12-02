@@ -634,6 +634,10 @@ const candidatesFor = (
     if (kind.type !== 'couple' && kind.type !== 'remedy')
       weight /= 1 + (fighting ? 0.3 : 2) * (state.used[kind.id] ?? 0);
     if (kind.type === 'team') weight *= 2;
+    if (kind.type === 'remedy' && state.tried.has(`${kind.id}:${a.id}`))
+      continue;
+    // A couple's own moments come first while they last.
+    if (when.couple) weight *= 3;
     // A price on a head: coalitions hunt the guest (maintainer feedback).
     if (state.bounty && state.bounty !== a.id && kind.when?.coalition)
       weight *= 4;
@@ -997,6 +1001,7 @@ export const simulate = (setup: ArenaSetup): Match => {
     causes: {},
     calm: 0,
     strays: [],
+    tried: new Set(),
     random: createRandom(`${setup.seed}:match`),
   };
   state.enter = (role, host) => {

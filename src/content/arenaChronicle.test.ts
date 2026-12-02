@@ -21,6 +21,8 @@ describe('arena chronicle (maintainer feedback)', () => {
     const text = chronicleText(chronicle);
     expect(text).not.toMatch(/[{}]/);
     expect(text).toContain(chronicle.verdict.names);
+    expect(chronicle.facts[0]).toBe(`Périodes\u202f: ${match.rounds.length}`);
+    expect(text).toContain('## Le match en chiffres');
   });
 
   it('escapes names in the page', () => {
