@@ -185,5 +185,78 @@
     "f": "la Bonne",
     "n": "au Cœur bon"
   },
-  "epithet-wayfinder": "Trouve-Chemin"
+  "epithet-wayfinder": "Trouve-Chemin",
+  "epithet-ironsong": "Chant-de-Fer",
+  "epithet-mistwalker": "Marche-Brume",
+  "epithet-bright": {
+    "m": "le Radieux",
+    "f": "la Radieuse",
+    "n": "au Visage radieux"
+  },
+  "epithet-tireless": "l'Infatigable",
+  "epithet-ravenfriend": "Ami-des-Corbeaux",
+  "epithet-salt": "des Routes du Sel",
+  "epithet-dawnbringer": "Porte-l'Aube",
+  "epithet-crooked": {
+    "m": "le Tordu",
+    "f": "la Tordue",
+    "n": "au Sourire tordu"
+  },
+  "epithet-lastlight": "Dernière-Lueur",
+  "epithet-wildheart": "Cœur-Sauvage",
+  "epithet-ashen": {
+    "m": "le Cendreux",
+    "f": "la Cendreuse",
+    "n": "aux Mains de cendre"
+  },
+  "epithet-keen": {
+    "m": "l'Avisé",
+    "f": "l'Avisée",
+    "n": "à l'Œil vif"
+  },
+  "epithet-bonecharm": "Charme-d'Os",
+  "epithet-wintermantle": "Manteau-d'Hiver",
+  "epithet-stargazer": {
+    "m": "le Guetteur d'étoiles",
+    "f": "la Guetteuse d'étoiles",
+    "n": "aux Yeux tournés vers les étoiles"
+  },
+  "epithet-ninelives": "Neuf-Vies",
+  "epithet-cinder": "Main-de-Braise",
+  "epithet-loyal": {
+    "m": "le Loyal",
+    "f": "la Loyale",
+    "n": "au Cœur loyal"
+  },
+  "epithet-sly": {
+    "m": "le Rusé",
+    "f": "la Rusée",
+    "n": "à l'Esprit rusé"
+  },
+  "epithet-stormcaller": "Appelle-l'Orage",
+  "epithet-greycloak": "Cape-Grise",
+  "epithet-thousand-roads": "aux Mille Chemins",
+  "epithet-mountain": "la Montagne",
+  "epithet-whisper": "Murmure",
+  "epithet-dragonbane": "Fléau-des-Dragons",
+  "epithet-lucky-coin": "Pièce-Porte-Bonheur",
+  "epithet-quill": "Plume",
+  "epithet-blackthorn": "Épine-Noire",
+  "epithet-shieldbearer": "Porte-Bouclier",
+  "epithet-wanderlust": {
+    "m": "le Voyageur",
+    "f": "la Voyageuse",
+    "n": "aux Semelles de vent"
+  },
+  "epithet-hearthkeeper": "Garde-Foyer",
+  "epithet-bloodmoon": "de la Lune de Sang",
+  "epithet-fair": {
+    "m": "l'Équitable",
+    "f": "l'Équitable",
+    "n": "l'Équitable"
+  },
+  "epithet-ghost": "le Fantôme",
+  "epithet-runecarver": "Grave-Runes",
+  "epithet-songbird": "Oiseau-Chanteur",
+  "epithet-firebrand": "Tison"
 }

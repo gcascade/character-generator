@@ -40,7 +40,17 @@
       "Gaffer",
       "Hobb",
       "Linus",
-      "Toby"
+      "Toby",
+      "Albo",
+      "Bertram",
+      "Dingo",
+      "Eldon",
+      "Ferdinand",
+      "Jago",
+      "Ned",
+      "Sancho",
+      "Wilbur",
+      "Hob"
     ],
     "female": [
       "Amaryl",
@@ -82,7 +92,13 @@
       "Sorrelina",
       "Tilly",
       "Violet",
-      "Winnie"
+      "Winnie",
+      "Camellia",
+      "Dora",
+      "Forsythia",
+      "Hilda",
+      "Lily",
+      "Pearl"
     ],
     "neutral": [
       "Acorn",
@@ -124,7 +140,22 @@
       "Whisk",
       "Yam",
       "Barley",
-      "Pudding"
+      "Pudding",
+      "Almond",
+      "Biscuit",
+      "Clove",
+      "Cobble",
+      "Dumpling",
+      "Jam",
+      "Kettle",
+      "Mint",
+      "Muffin",
+      "Rye",
+      "Sorrel",
+      "Thyme",
+      "Truffle",
+      "Walnut",
+      "Pickle"
     ]
   },
   "last": [
@@ -167,6 +198,10 @@
     "Woolstock",
     "Barleycorn",
     "Bunce",
-    "Copperspoon"
+    "Copperspoon",
+    "Appledore",
+    "Sandheaver",
+    "Honeydew",
+    "Meadowsweet"
   ]
 }

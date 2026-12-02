@@ -235,6 +235,9 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   in every locale with the same placeholders; `src/data/content.test.ts` enforces it.
 - French: neutral phrasing for non-binary characters (no "iel", no point médian); narrow no-break space (U+202F)
   before `: ; ! ?` and inside « »; never put `{firstName}` after an elidable word (de, que, le…).
+- Story content (maintainer feedback): 16 origins per race, 16 trainings per class, 12 turning points per alignment,
+  40 goals, 100 epithets, 44–62 names per list; new ids are appended (old short share slugs still resolve to the first
+  match). Never use names from existing settings (Tolkien, Warcraft, Forgotten Realms…).
 - Interface strings go through `useT()` with keys from `src/data/locales/en/ui.json`; never hard-code UI text.
 
 ## Theme (spec 005)

@@ -1108,5 +1108,1075 @@
   {
     "id": "title-who",
     "category": "title"
+  },
+  {
+    "id": "turning-lg-flood-levy",
+    "category": "turningPoint",
+    "alignment": "Lawful Good"
+  },
+  {
+    "id": "turning-lg-false-witness",
+    "category": "turningPoint",
+    "alignment": "Lawful Good"
+  },
+  {
+    "id": "turning-lg-siege-bread",
+    "category": "turningPoint",
+    "alignment": "Lawful Good"
+  },
+  {
+    "id": "turning-lg-broken-oath",
+    "category": "turningPoint",
+    "alignment": "Lawful Good"
+  },
+  {
+    "id": "turning-lg-tyrant-gate",
+    "category": "turningPoint",
+    "alignment": "Lawful Good"
+  },
+  {
+    "id": "turning-lg-mentor-fall",
+    "category": "turningPoint",
+    "alignment": "Lawful Good"
+  },
+  {
+    "id": "turning-ng-wolf-winter",
+    "category": "turningPoint",
+    "alignment": "Neutral Good"
+  },
+  {
+    "id": "turning-ng-healer-debt",
+    "category": "turningPoint",
+    "alignment": "Neutral Good"
+  },
+  {
+    "id": "turning-ng-enemy-child",
+    "category": "turningPoint",
+    "alignment": "Neutral Good"
+  },
+  {
+    "id": "turning-ng-false-coin",
+    "category": "turningPoint",
+    "alignment": "Neutral Good"
+  },
+  {
+    "id": "turning-ng-fever-ward",
+    "category": "turningPoint",
+    "alignment": "Neutral Good"
+  },
+  {
+    "id": "turning-ng-stolen-lamb",
+    "category": "turningPoint",
+    "alignment": "Neutral Good"
+  },
+  {
+    "id": "turning-cg-forged-pardon",
+    "category": "turningPoint",
+    "alignment": "Chaotic Good"
+  },
+  {
+    "id": "turning-cg-granary-raid",
+    "category": "turningPoint",
+    "alignment": "Chaotic Good"
+  },
+  {
+    "id": "turning-cg-circus-cages",
+    "category": "turningPoint",
+    "alignment": "Chaotic Good"
+  },
+  {
+    "id": "turning-cg-deserter",
+    "category": "turningPoint",
+    "alignment": "Chaotic Good"
+  },
+  {
+    "id": "turning-cg-false-prophet",
+    "category": "turningPoint",
+    "alignment": "Chaotic Good"
+  },
+  {
+    "id": "turning-cg-mine-strike",
+    "category": "turningPoint",
+    "alignment": "Chaotic Good"
+  },
+  {
+    "id": "turning-ln-census",
+    "category": "turningPoint",
+    "alignment": "Lawful Neutral"
+  },
+  {
+    "id": "turning-ln-border-stone",
+    "category": "turningPoint",
+    "alignment": "Lawful Neutral"
+  },
+  {
+    "id": "turning-ln-guild-rules",
+    "category": "turningPoint",
+    "alignment": "Lawful Neutral"
+  },
+  {
+    "id": "turning-ln-executioner",
+    "category": "turningPoint",
+    "alignment": "Lawful Neutral"
+  },
+  {
+    "id": "turning-ln-two-kings",
+    "category": "turningPoint",
+    "alignment": "Lawful Neutral"
+  },
+  {
+    "id": "turning-ln-lighthouse-log",
+    "category": "turningPoint",
+    "alignment": "Lawful Neutral"
+  },
+  {
+    "id": "turning-tn-two-armies",
+    "category": "turningPoint",
+    "alignment": "True Neutral"
+  },
+  {
+    "id": "turning-tn-seasons",
+    "category": "turningPoint",
+    "alignment": "True Neutral"
+  },
+  {
+    "id": "turning-tn-coin-toss",
+    "category": "turningPoint",
+    "alignment": "True Neutral"
+  },
+  {
+    "id": "turning-tn-ferryman",
+    "category": "turningPoint",
+    "alignment": "True Neutral"
+  },
+  {
+    "id": "turning-tn-burned-library",
+    "category": "turningPoint",
+    "alignment": "True Neutral"
+  },
+  {
+    "id": "turning-tn-old-druid",
+    "category": "turningPoint",
+    "alignment": "True Neutral"
+  },
+  {
+    "id": "turning-cn-wrong-wedding",
+    "category": "turningPoint",
+    "alignment": "Chaotic Neutral"
+  },
+  {
+    "id": "turning-cn-three-names",
+    "category": "turningPoint",
+    "alignment": "Chaotic Neutral"
+  },
+  {
+    "id": "turning-cn-cursed-ring",
+    "category": "turningPoint",
+    "alignment": "Chaotic Neutral"
+  },
+  {
+    "id": "turning-cn-mutiny",
+    "category": "turningPoint",
+    "alignment": "Chaotic Neutral"
+  },
+  {
+    "id": "turning-cn-gambling-god",
+    "category": "turningPoint",
+    "alignment": "Chaotic Neutral"
+  },
+  {
+    "id": "turning-cn-burned-letters",
+    "category": "turningPoint",
+    "alignment": "Chaotic Neutral"
+  },
+  {
+    "id": "turning-le-debt-ledger",
+    "category": "turningPoint",
+    "alignment": "Lawful Evil"
+  },
+  {
+    "id": "turning-le-loyal-hound",
+    "category": "turningPoint",
+    "alignment": "Lawful Evil"
+  },
+  {
+    "id": "turning-le-tithe",
+    "category": "turningPoint",
+    "alignment": "Lawful Evil"
+  },
+  {
+    "id": "turning-le-rival-trial",
+    "category": "turningPoint",
+    "alignment": "Lawful Evil"
+  },
+  {
+    "id": "turning-le-contract-soul",
+    "category": "turningPoint",
+    "alignment": "Lawful Evil"
+  },
+  {
+    "id": "turning-le-orphanage",
+    "category": "turningPoint",
+    "alignment": "Lawful Evil"
+  },
+  {
+    "id": "turning-ne-shipwreck",
+    "category": "turningPoint",
+    "alignment": "Neutral Evil"
+  },
+  {
+    "id": "turning-ne-plague-cart",
+    "category": "turningPoint",
+    "alignment": "Neutral Evil"
+  },
+  {
+    "id": "turning-ne-false-friend",
+    "category": "turningPoint",
+    "alignment": "Neutral Evil"
+  },
+  {
+    "id": "turning-ne-poisoned-well",
+    "category": "turningPoint",
+    "alignment": "Neutral Evil"
+  },
+  {
+    "id": "turning-ne-sold-secret",
+    "category": "turningPoint",
+    "alignment": "Neutral Evil"
+  },
+  {
+    "id": "turning-ne-grave-goods",
+    "category": "turningPoint",
+    "alignment": "Neutral Evil"
+  },
+  {
+    "id": "turning-ce-carnival",
+    "category": "turningPoint",
+    "alignment": "Chaotic Evil"
+  },
+  {
+    "id": "turning-ce-bandit-king",
+    "category": "turningPoint",
+    "alignment": "Chaotic Evil"
+  },
+  {
+    "id": "turning-ce-cursed-relic",
+    "category": "turningPoint",
+    "alignment": "Chaotic Evil"
+  },
+  {
+    "id": "turning-ce-dam-wedding",
+    "category": "turningPoint",
+    "alignment": "Chaotic Evil"
+  },
+  {
+    "id": "turning-ce-beast-pit",
+    "category": "turningPoint",
+    "alignment": "Chaotic Evil"
+  },
+  {
+    "id": "turning-ce-mob-spark",
+    "category": "turningPoint",
+    "alignment": "Chaotic Evil"
+  },
+  {
+    "id": "origin-human-bell-tower",
+    "category": "origin",
+    "race": "Human"
+  },
+  {
+    "id": "origin-human-fishing-village",
+    "category": "origin",
+    "race": "Human"
+  },
+  {
+    "id": "origin-human-border-fort",
+    "category": "origin",
+    "race": "Human"
+  },
+  {
+    "id": "origin-human-vineyard",
+    "category": "origin",
+    "race": "Human"
+  },
+  {
+    "id": "origin-human-theatre",
+    "category": "origin",
+    "race": "Human"
+  },
+  {
+    "id": "origin-human-shepherds",
+    "category": "origin",
+    "race": "Human"
+  },
+  {
+    "id": "origin-human-market-town",
+    "category": "origin",
+    "race": "Human"
+  },
+  {
+    "id": "origin-human-plague-city",
+    "category": "origin",
+    "race": "Human"
+  },
+  {
+    "id": "origin-elf-island",
+    "category": "origin",
+    "race": "Elf"
+  },
+  {
+    "id": "origin-elf-grove-singers",
+    "category": "origin",
+    "race": "Elf"
+  },
+  {
+    "id": "origin-elf-border-watch",
+    "category": "origin",
+    "race": "Elf"
+  },
+  {
+    "id": "origin-elf-ruined-city",
+    "category": "origin",
+    "race": "Elf"
+  },
+  {
+    "id": "origin-elf-river-boats",
+    "category": "origin",
+    "race": "Elf"
+  },
+  {
+    "id": "origin-elf-starwell",
+    "category": "origin",
+    "race": "Elf"
+  },
+  {
+    "id": "origin-elf-falconers",
+    "category": "origin",
+    "race": "Elf"
+  },
+  {
+    "id": "origin-elf-human-city",
+    "category": "origin",
+    "race": "Elf"
+  },
+  {
+    "id": "origin-dwarf-deep-temple",
+    "category": "origin",
+    "race": "Dwarf"
+  },
+  {
+    "id": "origin-dwarf-stonecutters",
+    "category": "origin",
+    "race": "Dwarf"
+  },
+  {
+    "id": "origin-dwarf-gem-traders",
+    "category": "origin",
+    "race": "Dwarf"
+  },
+  {
+    "id": "origin-dwarf-mountain-pass",
+    "category": "origin",
+    "race": "Dwarf"
+  },
+  {
+    "id": "origin-dwarf-exiled-clan",
+    "category": "origin",
+    "race": "Dwarf"
+  },
+  {
+    "id": "origin-dwarf-runesmiths",
+    "category": "origin",
+    "race": "Dwarf"
+  },
+  {
+    "id": "origin-dwarf-bridge-builders",
+    "category": "origin",
+    "race": "Dwarf"
+  },
+  {
+    "id": "origin-dwarf-mushroom-caverns",
+    "category": "origin",
+    "race": "Dwarf"
+  },
+  {
+    "id": "origin-orc-mountain-clan",
+    "category": "origin",
+    "race": "Orc"
+  },
+  {
+    "id": "origin-orc-pirate-ship",
+    "category": "origin",
+    "race": "Orc"
+  },
+  {
+    "id": "origin-orc-mercenary-camp",
+    "category": "origin",
+    "race": "Orc"
+  },
+  {
+    "id": "origin-orc-great-hunt",
+    "category": "origin",
+    "race": "Orc"
+  },
+  {
+    "id": "origin-orc-swamp",
+    "category": "origin",
+    "race": "Orc"
+  },
+  {
+    "id": "origin-orc-salt-flats",
+    "category": "origin",
+    "race": "Orc"
+  },
+  {
+    "id": "origin-orc-forge-clan",
+    "category": "origin",
+    "race": "Orc"
+  },
+  {
+    "id": "origin-orc-monastery",
+    "category": "origin",
+    "race": "Orc"
+  },
+  {
+    "id": "origin-halfling-bakery",
+    "category": "origin",
+    "race": "Halfling"
+  },
+  {
+    "id": "origin-halfling-travelling-show",
+    "category": "origin",
+    "race": "Halfling"
+  },
+  {
+    "id": "origin-halfling-market-garden",
+    "category": "origin",
+    "race": "Halfling"
+  },
+  {
+    "id": "origin-halfling-post-house",
+    "category": "origin",
+    "race": "Halfling"
+  },
+  {
+    "id": "origin-halfling-beekeepers",
+    "category": "origin",
+    "race": "Halfling"
+  },
+  {
+    "id": "origin-halfling-big-city",
+    "category": "origin",
+    "race": "Halfling"
+  },
+  {
+    "id": "origin-halfling-cheese-caves",
+    "category": "origin",
+    "race": "Halfling"
+  },
+  {
+    "id": "origin-halfling-shepherds",
+    "category": "origin",
+    "race": "Halfling"
+  },
+  {
+    "id": "origin-gnome-airship",
+    "category": "origin",
+    "race": "Gnome"
+  },
+  {
+    "id": "origin-gnome-toy-maker",
+    "category": "origin",
+    "race": "Gnome"
+  },
+  {
+    "id": "origin-gnome-alchemist",
+    "category": "origin",
+    "race": "Gnome"
+  },
+  {
+    "id": "origin-gnome-printing-press",
+    "category": "origin",
+    "race": "Gnome"
+  },
+  {
+    "id": "origin-gnome-gem-polishers",
+    "category": "origin",
+    "race": "Gnome"
+  },
+  {
+    "id": "origin-gnome-canal-city",
+    "category": "origin",
+    "race": "Gnome"
+  },
+  {
+    "id": "origin-gnome-menagerie",
+    "category": "origin",
+    "race": "Gnome"
+  },
+  {
+    "id": "origin-gnome-illusionists",
+    "category": "origin",
+    "race": "Gnome"
+  },
+  {
+    "id": "origin-half-elf-theatre",
+    "category": "origin",
+    "race": "Half-elf"
+  },
+  {
+    "id": "origin-half-elf-river-ferry",
+    "category": "origin",
+    "race": "Half-elf"
+  },
+  {
+    "id": "origin-half-elf-vineyard",
+    "category": "origin",
+    "race": "Half-elf"
+  },
+  {
+    "id": "origin-half-elf-mercenary-company",
+    "category": "origin",
+    "race": "Half-elf"
+  },
+  {
+    "id": "origin-half-elf-library",
+    "category": "origin",
+    "race": "Half-elf"
+  },
+  {
+    "id": "origin-half-elf-border-inn",
+    "category": "origin",
+    "race": "Half-elf"
+  },
+  {
+    "id": "origin-half-elf-pilgrim-road",
+    "category": "origin",
+    "race": "Half-elf"
+  },
+  {
+    "id": "origin-half-elf-shipyard",
+    "category": "origin",
+    "race": "Half-elf"
+  },
+  {
+    "id": "origin-dark-elf-spider-temple",
+    "category": "origin",
+    "race": "Dark elf"
+  },
+  {
+    "id": "origin-dark-elf-deep-lake",
+    "category": "origin",
+    "race": "Dark elf"
+  },
+  {
+    "id": "origin-dark-elf-surface-orphan",
+    "category": "origin",
+    "race": "Dark elf"
+  },
+  {
+    "id": "origin-dark-elf-revolt",
+    "category": "origin",
+    "race": "Dark elf"
+  },
+  {
+    "id": "origin-dark-elf-shadow-school",
+    "category": "origin",
+    "race": "Dark elf"
+  },
+  {
+    "id": "origin-dark-elf-crystal-caves",
+    "category": "origin",
+    "race": "Dark elf"
+  },
+  {
+    "id": "origin-dark-elf-trade-post",
+    "category": "origin",
+    "race": "Dark elf"
+  },
+  {
+    "id": "origin-dark-elf-convent",
+    "category": "origin",
+    "race": "Dark elf"
+  },
+  {
+    "id": "origin-ashborn-volcano",
+    "category": "origin",
+    "race": "Ashborn"
+  },
+  {
+    "id": "origin-ashborn-forge-city",
+    "category": "origin",
+    "race": "Ashborn"
+  },
+  {
+    "id": "origin-ashborn-witch-hunt",
+    "category": "origin",
+    "race": "Ashborn"
+  },
+  {
+    "id": "origin-ashborn-oasis",
+    "category": "origin",
+    "race": "Ashborn"
+  },
+  {
+    "id": "origin-ashborn-archive",
+    "category": "origin",
+    "race": "Ashborn"
+  },
+  {
+    "id": "origin-ashborn-hidden-village",
+    "category": "origin",
+    "race": "Ashborn"
+  },
+  {
+    "id": "origin-ashborn-smithy",
+    "category": "origin",
+    "race": "Ashborn"
+  },
+  {
+    "id": "origin-ashborn-ship",
+    "category": "origin",
+    "race": "Ashborn"
+  },
+  {
+    "id": "training-warrior-pikeman",
+    "category": "training",
+    "characterClass": "Warrior"
+  },
+  {
+    "id": "training-warrior-siege",
+    "category": "training",
+    "characterClass": "Warrior"
+  },
+  {
+    "id": "training-warrior-caravan-guard",
+    "category": "training",
+    "characterClass": "Warrior"
+  },
+  {
+    "id": "training-warrior-duelist",
+    "category": "training",
+    "characterClass": "Warrior"
+  },
+  {
+    "id": "training-warrior-border-legion",
+    "category": "training",
+    "characterClass": "Warrior"
+  },
+  {
+    "id": "training-warrior-shield-wall",
+    "category": "training",
+    "characterClass": "Warrior"
+  },
+  {
+    "id": "training-warrior-river-patrol",
+    "category": "training",
+    "characterClass": "Warrior"
+  },
+  {
+    "id": "training-warrior-bouncer",
+    "category": "training",
+    "characterClass": "Warrior"
+  },
+  {
+    "id": "training-mage-court-wizard",
+    "category": "training",
+    "characterClass": "Mage"
+  },
+  {
+    "id": "training-mage-alchemy",
+    "category": "training",
+    "characterClass": "Mage"
+  },
+  {
+    "id": "training-mage-dream",
+    "category": "training",
+    "characterClass": "Mage"
+  },
+  {
+    "id": "training-mage-battle-mage",
+    "category": "training",
+    "characterClass": "Mage"
+  },
+  {
+    "id": "training-mage-tower-servant",
+    "category": "training",
+    "characterClass": "Mage"
+  },
+  {
+    "id": "training-mage-storm-pact",
+    "category": "training",
+    "characterClass": "Mage"
+  },
+  {
+    "id": "training-mage-illusion-theatre",
+    "category": "training",
+    "characterClass": "Mage"
+  },
+  {
+    "id": "training-mage-runes",
+    "category": "training",
+    "characterClass": "Mage"
+  },
+  {
+    "id": "training-rogue-assassin",
+    "category": "training",
+    "characterClass": "Rogue"
+  },
+  {
+    "id": "training-rogue-locksmith",
+    "category": "training",
+    "characterClass": "Rogue"
+  },
+  {
+    "id": "training-rogue-fence",
+    "category": "training",
+    "characterClass": "Rogue"
+  },
+  {
+    "id": "training-rogue-con-artist",
+    "category": "training",
+    "characterClass": "Rogue"
+  },
+  {
+    "id": "training-rogue-pirate",
+    "category": "training",
+    "characterClass": "Rogue"
+  },
+  {
+    "id": "training-rogue-tomb-robber",
+    "category": "training",
+    "characterClass": "Rogue"
+  },
+  {
+    "id": "training-rogue-acrobat",
+    "category": "training",
+    "characterClass": "Rogue"
+  },
+  {
+    "id": "training-rogue-informant",
+    "category": "training",
+    "characterClass": "Rogue"
+  },
+  {
+    "id": "training-cleric-hospice",
+    "category": "training",
+    "characterClass": "Cleric"
+  },
+  {
+    "id": "training-cleric-mountain-shrine",
+    "category": "training",
+    "characterClass": "Cleric"
+  },
+  {
+    "id": "training-cleric-funeral",
+    "category": "training",
+    "characterClass": "Cleric"
+  },
+  {
+    "id": "training-cleric-harvest",
+    "category": "training",
+    "characterClass": "Cleric"
+  },
+  {
+    "id": "training-cleric-sea-chapel",
+    "category": "training",
+    "characterClass": "Cleric"
+  },
+  {
+    "id": "training-cleric-exorcist",
+    "category": "training",
+    "characterClass": "Cleric"
+  },
+  {
+    "id": "training-cleric-missionary",
+    "category": "training",
+    "characterClass": "Cleric"
+  },
+  {
+    "id": "training-cleric-scribe-priest",
+    "category": "training",
+    "characterClass": "Cleric"
+  },
+  {
+    "id": "training-ranger-falconer",
+    "category": "training",
+    "characterClass": "Ranger"
+  },
+  {
+    "id": "training-ranger-army-scout",
+    "category": "training",
+    "characterClass": "Ranger"
+  },
+  {
+    "id": "training-ranger-mountain-rescue",
+    "category": "training",
+    "characterClass": "Ranger"
+  },
+  {
+    "id": "training-ranger-poacher",
+    "category": "training",
+    "characterClass": "Ranger"
+  },
+  {
+    "id": "training-ranger-archers",
+    "category": "training",
+    "characterClass": "Ranger"
+  },
+  {
+    "id": "training-ranger-swamp-guide",
+    "category": "training",
+    "characterClass": "Ranger"
+  },
+  {
+    "id": "training-ranger-bounty",
+    "category": "training",
+    "characterClass": "Ranger"
+  },
+  {
+    "id": "training-ranger-beast-tamer",
+    "category": "training",
+    "characterClass": "Ranger"
+  },
+  {
+    "id": "training-paladin-silence",
+    "category": "training",
+    "characterClass": "Paladin"
+  },
+  {
+    "id": "training-paladin-dragon-vow",
+    "category": "training",
+    "characterClass": "Paladin"
+  },
+  {
+    "id": "training-paladin-inquisition",
+    "category": "training",
+    "characterClass": "Paladin"
+  },
+  {
+    "id": "training-paladin-shepherd-knight",
+    "category": "training",
+    "characterClass": "Paladin"
+  },
+  {
+    "id": "training-paladin-bridge-warden",
+    "category": "training",
+    "characterClass": "Paladin"
+  },
+  {
+    "id": "training-paladin-orphan-knight",
+    "category": "training",
+    "characterClass": "Paladin"
+  },
+  {
+    "id": "training-paladin-pilgrim-escort",
+    "category": "training",
+    "characterClass": "Paladin"
+  },
+  {
+    "id": "training-paladin-storm-oath",
+    "category": "training",
+    "characterClass": "Paladin"
+  },
+  {
+    "id": "training-bard-puppeteer",
+    "category": "training",
+    "characterClass": "Bard"
+  },
+  {
+    "id": "training-bard-funeral-singer",
+    "category": "training",
+    "characterClass": "Bard"
+  },
+  {
+    "id": "training-bard-satirist",
+    "category": "training",
+    "characterClass": "Bard"
+  },
+  {
+    "id": "training-bard-grandmother",
+    "category": "training",
+    "characterClass": "Bard"
+  },
+  {
+    "id": "training-bard-war-drummer",
+    "category": "training",
+    "characterClass": "Bard"
+  },
+  {
+    "id": "training-bard-opera",
+    "category": "training",
+    "characterClass": "Bard"
+  },
+  {
+    "id": "training-bard-spy-minstrel",
+    "category": "training",
+    "characterClass": "Bard"
+  },
+  {
+    "id": "training-bard-riddler",
+    "category": "training",
+    "characterClass": "Bard"
+  },
+  {
+    "id": "training-druid-beekeeper",
+    "category": "training",
+    "characterClass": "Druid"
+  },
+  {
+    "id": "training-druid-desert",
+    "category": "training",
+    "characterClass": "Druid"
+  },
+  {
+    "id": "training-druid-moon-cult",
+    "category": "training",
+    "characterClass": "Druid"
+  },
+  {
+    "id": "training-druid-ruined-city",
+    "category": "training",
+    "characterClass": "Druid"
+  },
+  {
+    "id": "training-druid-sea",
+    "category": "training",
+    "characterClass": "Druid"
+  },
+  {
+    "id": "training-druid-fungus",
+    "category": "training",
+    "characterClass": "Druid"
+  },
+  {
+    "id": "training-druid-herbalist",
+    "category": "training",
+    "characterClass": "Druid"
+  },
+  {
+    "id": "training-druid-bear",
+    "category": "training",
+    "characterClass": "Druid"
+  },
+  {
+    "id": "training-barbarian-berserker",
+    "category": "training",
+    "characterClass": "Barbarian"
+  },
+  {
+    "id": "training-barbarian-giant",
+    "category": "training",
+    "characterClass": "Barbarian"
+  },
+  {
+    "id": "training-barbarian-storm-chaser",
+    "category": "training",
+    "characterClass": "Barbarian"
+  },
+  {
+    "id": "training-barbarian-wolf-pack",
+    "category": "training",
+    "characterClass": "Barbarian"
+  },
+  {
+    "id": "training-barbarian-exile",
+    "category": "training",
+    "characterClass": "Barbarian"
+  },
+  {
+    "id": "training-barbarian-shipwreck",
+    "category": "training",
+    "characterClass": "Barbarian"
+  },
+  {
+    "id": "training-barbarian-blood-oath",
+    "category": "training",
+    "characterClass": "Barbarian"
+  },
+  {
+    "id": "training-barbarian-fire-walk",
+    "category": "training",
+    "characterClass": "Barbarian"
+  },
+  {
+    "id": "goal-lighthouse",
+    "category": "goal"
+  },
+  {
+    "id": "goal-map-edge",
+    "category": "goal"
+  },
+  {
+    "id": "goal-true-name",
+    "category": "goal"
+  },
+  {
+    "id": "goal-bell",
+    "category": "goal"
+  },
+  {
+    "id": "goal-garden",
+    "category": "goal"
+  },
+  {
+    "id": "goal-oath-broken",
+    "category": "goal"
+  },
+  {
+    "id": "goal-song",
+    "category": "goal"
+  },
+  {
+    "id": "goal-guild",
+    "category": "goal"
+  },
+  {
+    "id": "goal-star",
+    "category": "goal"
+  },
+  {
+    "id": "goal-twin",
+    "category": "goal"
+  },
+  {
+    "id": "goal-wager",
+    "category": "goal"
+  },
+  {
+    "id": "goal-monster",
+    "category": "goal"
+  },
+  {
+    "id": "goal-peace",
+    "category": "goal"
+  },
+  {
+    "id": "goal-forgotten",
+    "category": "goal"
+  },
+  {
+    "id": "goal-teacher",
+    "category": "goal"
+  },
+  {
+    "id": "goal-ship",
+    "category": "goal"
+  },
+  {
+    "id": "goal-curse-lift",
+    "category": "goal"
+  },
+  {
+    "id": "goal-champion",
+    "category": "goal"
+  },
+  {
+    "id": "goal-archive",
+    "category": "goal"
+  },
+  {
+    "id": "goal-home-again",
+    "category": "goal"
   }
 ]

@@ -40,7 +40,15 @@
       "Severin",
       "Tristan",
       "Wendel",
-      "Anselm"
+      "Anselm",
+      "Desmond",
+      "Everard",
+      "Hollis",
+      "Ignatius",
+      "Matthias",
+      "Roderick",
+      "Warrick",
+      "Yorick"
     ],
     "female": [
       "Adela",
@@ -82,7 +90,20 @@
       "Rhoswen",
       "Selene",
       "Tamsin",
-      "Ysolde"
+      "Ysolde",
+      "Agnes",
+      "Dulcie",
+      "Evangeline",
+      "Florence",
+      "Ginevra",
+      "Hester",
+      "Imogen",
+      "Mathilde",
+      "Philippa",
+      "Seraphine",
+      "Viola",
+      "Winifred",
+      "Margery"
     ],
     "neutral": [
       "Ash",
@@ -124,7 +145,17 @@
       "Yael",
       "Zephyr",
       "Arden",
-      "Corin"
+      "Corin",
+      "Ainsley",
+      "Bellamy",
+      "Dale",
+      "Ember",
+      "Fallon",
+      "Merritt",
+      "Quill",
+      "Reed",
+      "Shiloh",
+      "Vale"
     ]
   },
   "last": [
@@ -167,6 +198,25 @@
     "Penrose",
     "Redfern",
     "Sorrel",
-    "Talbot"
+    "Talbot",
+    "Ashcombe",
+    "Barrowfield",
+    "Coldbrook",
+    "Draycott",
+    "Elsworth",
+    "Fenmoor",
+    "Greystone",
+    "Harrowgate",
+    "Langford",
+    "Merriweather",
+    "Oakhurst",
+    "Pendleton",
+    "Ravensworth",
+    "Stonebridge",
+    "Thornfield",
+    "Westbrook",
+    "Winterbourne",
+    "Ambrose",
+    "Holloway"
   ]
 }
