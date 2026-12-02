@@ -1,6 +1,10 @@
-import { EmojiEvents as TrophyIcon } from '@mui/icons-material';
+import {
+  Movie as HighlightsIcon,
+  EmojiEvents as TrophyIcon,
+} from '@mui/icons-material';
 import {
   Box,
+  Button,
   Card,
   CardContent,
   Table,
@@ -10,17 +14,29 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
-import React, { FC } from 'react';
+import React, { FC, type ReactNode } from 'react';
 import type { MatchSummary as Summary } from '../../../content/arena';
-import { renderEvent } from '../../../content/arenaText';
+import { renderEvent, renderPeriod } from '../../../content/arenaText';
 import { useLocale, useT } from '../../../i18n';
 import type { ArenaSetup } from '../../../types/arena';
 import CharacterImage from '../../character/characterImage/CharacterImage';
 
-type MatchSummaryProps = { setup: ArenaSetup; summary: Summary };
+type MatchSummaryProps = {
+  setup: ArenaSetup;
+  summary: Summary;
+  /** Replays the notable moments in place of their list (maintainer feedback). */
+  onWatchMoments?: () => void;
+  /** What replaces the list while the moments replay. */
+  momentsView?: ReactNode;
+};
 
 /** The end of the match: winner, defeats per contestant and notable moments. */
-const MatchSummary: FC<MatchSummaryProps> = ({ setup, summary }) => {
+const MatchSummary: FC<MatchSummaryProps> = ({
+  setup,
+  summary,
+  onWatchMoments,
+  momentsView,
+}) => {
   const t = useT();
   const { locale } = useLocale();
   const contestant = (id: string) =>
@@ -101,21 +117,42 @@ const MatchSummary: FC<MatchSummaryProps> = ({ setup, summary }) => {
           </Box>
         </Box>
         <Box>
-          <Typography variant="h5" component="h3" sx={{ mb: 1 }}>
-            {t('arena.moments')}
-          </Typography>
-          <Box component="ol" sx={{ m: 0, pl: 3 }}>
-            {summary.moments.map((event, index) => (
-              <Typography
-                component="li"
-                variant="story"
-                key={index}
-                sx={{ mb: 1 }}
+          <Box
+            sx={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              gap: 1,
+              mb: 1,
+            }}
+          >
+            <Typography variant="h5" component="h3">
+              {t('arena.moments')}
+            </Typography>
+            {onWatchMoments && !momentsView && (
+              <Button
+                size="small"
+                startIcon={<HighlightsIcon />}
+                onClick={onWatchMoments}
               >
-                {renderEvent(event, setup, locale)}
-              </Typography>
-            ))}
+                {t('arena.showHighlights')}
+              </Button>
+            )}
           </Box>
+          {momentsView ?? (
+            <Box component="ol" sx={{ m: 0, pl: 3 }}>
+              {summary.moments.map((event, index) => (
+                <Typography
+                  component="li"
+                  variant="story"
+                  key={index}
+                  sx={{ mb: 1 }}
+                >
+                  {renderEvent(event, setup, locale)}
+                </Typography>
+              ))}
+            </Box>
+          )}
         </Box>
         <Box sx={{ overflowX: 'auto' }}>
           <Table size="small">
@@ -134,7 +171,11 @@ const MatchSummary: FC<MatchSummaryProps> = ({ setup, summary }) => {
                   <TableCell>
                     {row.defeatedRound === undefined
                       ? t('arena.survived')
-                      : t('arena.fellIn', { round: row.defeatedRound })}
+                      : renderPeriod(
+                          row.defeatedRound,
+                          locale,
+                          summary.finaleRound,
+                        )}
                   </TableCell>
                 </TableRow>
               ))}

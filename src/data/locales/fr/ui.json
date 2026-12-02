@@ -333,7 +333,6 @@
   "arena.winnerTeam": "Équipe victorieuse",
   "arena.defeats": "Adversaires battus",
   "arena.fell": "Hors jeu",
-  "arena.fellIn": "tour {round}",
   "arena.survived": "Encore debout",
   "arena.moments": "Moments marquants",
   "arena.contestant": "Participant",
@@ -501,5 +500,6 @@
   "arena.chronicle.periods": "Périodes",
   "arena.chronicle.monster": "Monstre",
   "arena.chronicle.monsterSlain": "{monster} : la créature tombe sous les coups des concurrents",
-  "arena.chronicle.monsterLeft": "{monster} : la créature regagne sa fosse"
+  "arena.chronicle.monsterLeft": "{monster} : la créature regagne sa fosse",
+  "arena.settings": "Réglages du match"
 }

@@ -210,6 +210,18 @@ export const renderRoundTitle = (
   );
 };
 
+/** "Day 2", "Night 4" or the finale, from a round number alone. */
+export const renderPeriod = (
+  number: number,
+  locale: Locale,
+  finaleRound?: number,
+): string =>
+  renderRoundTitle(
+    { number, phase: number % 2 ? 'day' : 'night', events: [], after: {} },
+    locale,
+    number === finaleRound,
+  );
+
 /** Event types where the only actor undergoes the event (shown on the right). */
 const UNDERGONE = [
   'hazard',

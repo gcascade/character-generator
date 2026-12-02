@@ -24,13 +24,9 @@ const GUIDE_TOPICS = [
 const ArenaGuide: FC = () => {
   const t = useT();
   return (
-    <Accordion disableGutters variant="outlined">
+    <Accordion disableGutters>
       <AccordionSummary expandIcon={<ExpandIcon />}>
-        <Typography
-          component="span"
-          variant="subtitle1"
-          sx={{ fontWeight: 600 }}
-        >
+        <Typography variant="h6" component="h2">
           {t('arena.guide')}
         </Typography>
       </AccordionSummary>
@@ -49,7 +45,7 @@ const ArenaGuide: FC = () => {
           >
             <Typography
               id={`guide-${topic}`}
-              component="h4"
+              component="h3"
               variant="subtitle2"
               sx={{ fontWeight: 600 }}
             >

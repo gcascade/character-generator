@@ -333,7 +333,6 @@
   "arena.winnerTeam": "Winning team",
   "arena.defeats": "Foes defeated",
   "arena.fell": "Out",
-  "arena.fellIn": "round {round}",
   "arena.survived": "Still standing",
   "arena.moments": "Notable moments",
   "arena.contestant": "Contestant",
@@ -501,5 +500,6 @@
   "arena.chronicle.periods": "Periods",
   "arena.chronicle.monster": "Monster",
   "arena.chronicle.monsterSlain": "{monster}, slain by the contestants",
-  "arena.chronicle.monsterLeft": "{monster}, back to its pit"
+  "arena.chronicle.monsterLeft": "{monster}, back to its pit",
+  "arena.settings": "Match settings"
 }

@@ -11,6 +11,8 @@ type HighlightReelProps = {
   /** Characters typed per tick, and the pause between moments. */
   typeStep?: number;
   pauseMs?: number;
+  /** Inside the summary, under its own heading. */
+  embedded?: boolean;
 };
 
 /** The best moments of the match, replayed one by one (maintainer feedback). */
@@ -19,6 +21,7 @@ const HighlightReel: FC<HighlightReelProps> = ({
   moments,
   typeStep,
   pauseMs = 900,
+  embedded = false,
 }) => {
   const t = useT();
   const [shown, setShown] = useState(1);
@@ -38,6 +41,7 @@ const HighlightReel: FC<HighlightReelProps> = ({
         round={{ number: 0, phase: 'day', events: moments, after: {} }}
         setup={setup}
         title={t('arena.highlights')}
+        hideTitle={embedded}
         showRolls={false}
         visible={shown}
         typing
