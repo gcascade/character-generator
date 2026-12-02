@@ -21,10 +21,14 @@
 
 ## R3. Older saved characters
 
-- **Decision**: `withDepth(character)` adds missing depth ids with fitting picks; `DataContext` applies it on load,
-  like `withIds`, and the effect saves the characters back, so the parts are drawn once and then kept (FR-008). The
-  current character and party members go through the same function where they are loaded.
-- **Rationale**: the zod schema stays a pure parser; random choices happen in one known place.
+- **Decision**: `withDepth(character)` adds missing depth ids with fitting picks drawn from a random stream seeded by the
+  character's identity (names, race, class, gender, alignment, age). The same older character therefore always gets
+  the same parts, wherever it is loaded (saved characters, history, parties, arena rosters, `c1.` links), with no
+  migration step; a character that is saved again stores them.
+- **Rationale**: characters are read in five places; a deterministic fill keeps them stable everywhere (FR-008) without
+  touching every loader, and the zod schemas stay pure parsers.
+- **Alternatives**: filling on load in `DataContext` only (rejected: history, parties and links would draw new parts on
+  every visit).
 
 ## R4. Share links
 
