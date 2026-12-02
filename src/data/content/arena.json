@@ -5,8 +5,8 @@
         "signature": ["melee", "endurance", "athletics"],
         "base": {
           "melee": 66,
-          "endurance": 65,
-          "athletics": 62,
+          "endurance": 60,
+          "athletics": 55,
           "ranged": 40,
           "intimidation": 45,
           "perception": 40,

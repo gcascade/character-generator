@@ -212,6 +212,10 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   data URLs) to print as PDF; `ExportMenu` downloads either once the match is finished.
 - `MatchView` must simulate with everything that changes a match (`figures`, `theme`, `season`), and the standings
   with the tournament's `randomArena`; a page test checks the chosen arena and season are played.
+- Closing pass (maintainer feedback): `ArenaGuide` (folded, under the roster) explains the mechanics; chronicles list
+  the match in numbers (periods, eliminations by `killCause`, the monster); failed remedies are not retried by the same
+  contestant (`state.tried`); a data test checks every event only waits for ailments (lasting > 1 period), items,
+  perks, arenas and seasons that exist. Balance measured over 2,000 matches: class win rates within 13–19%.
 - Invariants tested over 1,000 matches: one winning side within the round limit, teammates never defeat each other,
   good characters never betray; balanced teams beat single-class teams (coverage bonus, `BALANCE_BONUS`).
 
