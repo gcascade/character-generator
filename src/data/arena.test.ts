@@ -1,3 +1,4 @@
+import { AILMENT_PERIODS } from '../content/arenaEvents';
 import { fillActorText } from '../content/arenaText';
 import { ARENA, ARENA_TEXTS } from '../content/data';
 import { Genders } from '../types/character';
@@ -211,5 +212,41 @@ describe('arena content (spec 012)', () => {
     }
     expect(ARENA.perks.length).toBeGreaterThanOrEqual(12);
     expect(ARENA.items.length).toBeGreaterThanOrEqual(15);
+  });
+});
+
+describe('every event can happen (maintainer feedback)', () => {
+  it('only waits for ailments, items, perks, arenas and seasons that exist', () => {
+    const inflicted = new Set(ARENA.events.map((k) => k.inflict));
+    const itemTags = new Set(ARENA.items.flatMap((i) => i.tags ?? []));
+    const perkTags = new Set(ARENA.perks.flatMap((p) => p.tags ?? []));
+    const perks = new Set(ARENA.perks.map((p) => p.id));
+    const themes = new Set(ARENA.themes.map((t) => t.id));
+    const seasons = new Set(ARENA.seasons.map((s) => s.id));
+    for (const kind of ARENA.events) {
+      const when = kind.when ?? {};
+      if (when.ailment) {
+        expect(inflicted.has(when.ailment), kind.id).toBe(true);
+        // It must outlast the period in which it is inflicted.
+        expect(AILMENT_PERIODS[when.ailment] ?? 99, kind.id).toBeGreaterThan(1);
+      }
+      if (when.itemTag) expect(itemTags.has(when.itemTag), kind.id).toBe(true);
+      if (when.perk) expect(perks.has(when.perk), kind.id).toBe(true);
+      if (kind.tool)
+        expect(
+          itemTags.has(kind.tool) || perkTags.has(kind.tool),
+          kind.id,
+        ).toBe(true);
+      for (const t of kind.themes ?? [])
+        expect(themes.has(t), kind.id).toBe(true);
+      for (const s of kind.seasons ?? [])
+        expect(seasons.has(s), kind.id).toBe(true);
+      if (kind.craft)
+        for (const id of [...kind.craft.from, kind.craft.to])
+          expect(
+            ARENA.items.some((i) => i.id === id),
+            kind.id,
+          ).toBe(true);
+    }
   });
 });

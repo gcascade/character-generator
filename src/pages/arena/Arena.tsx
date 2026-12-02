@@ -44,6 +44,7 @@ import RosterBuilder from '../../components/arena/rosterBuilder/RosterBuilder';
 import FigurePicker from '../../components/arena/figurePicker/FigurePicker';
 import ThemePicker from '../../components/arena/themePicker/ThemePicker';
 import StatsPanel from '../../components/arena/statsPanel/StatsPanel';
+import ArenaGuide from '../../components/arena/arenaGuide/ArenaGuide';
 import FormatPicker from '../../components/arena/formatPicker/FormatPicker';
 import SeasonPicker from '../../components/arena/seasonPicker/SeasonPicker';
 import NarratorPicker from '../../components/arena/narratorPicker/NarratorPicker';
@@ -725,6 +726,7 @@ const Arena: FC = () => {
         onRandomLoadouts={arena.randomLoadouts}
         onClear={arena.clear}
       />
+      <ArenaGuide />
       <StatsPanel stats={arena.stats} />
       <Box
         sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'center' }}

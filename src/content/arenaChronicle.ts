@@ -4,6 +4,8 @@ import { isAnnouncement, matchSetup, summarize } from './arena';
 import { renderEvent, renderRoundTitle } from './arenaText';
 import { ARENA_TEXTS } from './data';
 import { label } from './labels';
+import { capitalize } from './renderText';
+import { KILL_CAUSES, killCause } from './storedRecords';
 
 /** A match told from start to end, ready to be written as text or as a page (maintainer feedback). */
 export type Chronicle = {
@@ -17,7 +19,10 @@ export type Chronicle = {
     contestant: string;
     defeats: string;
     fell: string;
+    facts: string;
   };
+  /** The match in numbers: periods, eliminations by cause, the monster. */
+  facts: string[];
   sides: {
     name?: string;
     members: { id: string; name: string; detail: string }[];
@@ -100,6 +105,34 @@ export const chronicleOf = (
             names: `${team} (${winners.join(', ')})`,
           }
         : { label: t('arena.winner'), names: winners[0] };
+  const fact = (name: string, value: string | number) =>
+    t('arena.chronicle.fact', { label: name, value });
+  const causes = new Map<string, number>();
+  for (const e of match.rounds.flatMap((r) => r.events)) {
+    if (!e.defeated.length) continue;
+    const cause = killCause(e.eventId);
+    causes.set(cause, (causes.get(cause) ?? 0) + e.defeated.length);
+  }
+  const monster = match.monster && texts.monsters[match.monster.id];
+  const facts = [
+    fact(t('arena.chronicle.periods'), match.rounds.length),
+    ...KILL_CAUSES.filter((c) => causes.get(c)).map((c) =>
+      fact(t(`arena.kill.${c}`), causes.get(c)!),
+    ),
+    ...(monster
+      ? [
+          fact(
+            t('arena.chronicle.monster'),
+            t(
+              match.monster!.slain
+                ? 'arena.chronicle.monsterSlain'
+                : 'arena.chronicle.monsterLeft',
+              { monster: capitalize(monster.the) },
+            ),
+          ),
+        ]
+      : []),
+  ];
   return {
     title: t('arena.chronicle.title'),
     ...(subtitle && { subtitle }),
@@ -110,7 +143,9 @@ export const chronicleOf = (
       contestant: t('arena.contestant'),
       defeats: t('arena.defeats'),
       fell: t('arena.fell'),
+      facts: t('arena.chronicle.facts'),
     },
+    facts,
     sides,
     rounds,
     verdict: {
@@ -156,6 +191,7 @@ export const chronicleText = (c: Chronicle): string => {
     '| --- | ---: | --- |',
     ...c.rows.map((r) => `| ${r.name} | ${r.defeats} | ${r.fate} |`),
   );
+  out.push('', `## ${c.labels.facts}`, '', ...c.facts.map((f) => `- ${f}`));
   return out.join('\n') + '\n';
 };
 
@@ -237,6 +273,8 @@ ${rounds}
 <h2>${escape(c.labels.summary)}</h2>
 <p class="verdict"><strong>${escape(c.verdict.label)}</strong><br>${escape(c.verdict.names)}</p>
 ${c.verdict.note ? `<p><em>${escape(c.verdict.note)}</em></p>` : ''}
+<h3>${escape(c.labels.facts)}</h3>
+<ul>${c.facts.map((f) => `<li>${escape(f)}</li>`).join('')}</ul>
 <table><thead><tr><th>${escape(c.labels.contestant)}</th><th class="n">${escape(c.labels.defeats)}</th><th>${escape(c.labels.fell)}</th></tr></thead><tbody>${rows}</tbody></table>
 </section>
 </body>
