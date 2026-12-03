@@ -54,11 +54,16 @@ bonus or a malus. A bull charges a member who tries to dodge:
 - **Success**: the member jumps aside; the bull turns round and the encounter goes on for one to three more
   decisions.
 - **Failure**: the member is hurt (a wound), and the encounter goes on.
-- **Critical failure**: the member is gored and now lies under the bull; a new decision comes at once (free
-  yourself, kill the bull, a friend draws it away), and the member is left at death's door.
+- **Critical failure**: the member is gored and now lies under the bull, at death's door; a new decision comes at
+  once (free yourself, kill the bull, a friend draws it away).
 
-A critical failure is severe: a member at death's door who suffers a second critical failure usually dies. A member
-can recover from death's door through care, rest or a healer.
+A critical failure is a severe turn that follows logically from the situation. It does not always hit the one who
+rolled, and it does not disable them: it can hit the whole company or its standing in the world. A negotiation was
+going well? Now the company is an enemy of the kingdom. A cup of tea? The member falls ill. A fight? Death's door.
+Critical failures leave the company in a dire state tied to the situation (death's door, outlawed, cursed, gravely
+ill, a powerful enemy made...). Two in a row usually lead to the worst (a member dies, the company is hunted down),
+but the company can recover from a dire state: care, rest and healers for the body, amends, bribes or a deed for
+standing, a remedy for a curse.
 
 **Why this priority**: the maintainer wants outcomes that tell different stories; it shapes how every situation is
 written.
@@ -73,11 +78,15 @@ to death's door twice in a row.
    company gains a reward that a plain success would not give.
 3. **Given** a success or a failure in a situation that goes on, **When** it is told, **Then** the next decision of
    the same situation follows (one to three more), before the story moves on.
-4. **Given** a critical failure, **When** it is told, **Then** the member is left at death's door and, where the
-   situation allows, a new decision about the immediate danger follows at once.
-5. **Given** a member already at death's door, **When** they suffer another critical failure, **Then** they usually
-   die (unless an item, a passive or a companion's help saves them, as the text says).
-6. **Given** a member at death's door, **When** they are cared for, rest or meet a healer, **Then** they recover.
+4. **Given** a critical failure, **When** it is told, **Then** its consequence follows logically from the situation
+   (a hostile ally, an outlawed company, an illness, death's door in a fight), may hit someone other than the actor or
+   the whole company, and where the situation allows a new decision about the immediate danger follows at once.
+5. **Given** a member at death's door who keeps acting, **When** they suffer another critical failure in a dangerous
+   situation, **Then** they usually die (unless an item, a passive or a companion's help saves them, as the text says).
+6. **Given** a dire state (death's door, outlawed, cursed, gravely ill), **When** the company finds the matching remedy
+   (care, rest, a healer, amends, a bribe, a deed), **Then** the state is lifted.
+7. **Given** a member at death's door, **When** they act, **Then** they still can (a critical failure never disables
+   by itself), with the penalties their state gives.
 
 ---
 
@@ -413,11 +422,14 @@ play.
   MUST be shown.
 - **FR-006b**: A test MUST end in one of four outcomes (critical success, success, failure, critical failure), each
   with its own text and effects; a critical success MUST overcome the danger in an unexpected way and give a reward a
-  success would not; a critical failure MUST leave the member at death's door and MAY open an immediate decision.
+  success would not; a critical failure MUST bring a severe consequence logical to the situation (possibly for another member, the whole
+  company or its standing) and MAY open an immediate decision.
 - **FR-006c**: Situations MUST be able to span several decisions (an encounter that goes on after a success or a
   failure, a new decision after a critical failure) before the story moves on.
-- **FR-006d**: A member at death's door who suffers another critical failure MUST usually die (unless an item, passive
-  or rescue option saves them); death's door MUST be curable by care, rest or a healer.
+- **FR-006d**: Critical failures MUST leave dire states (death's door, outlawed, cursed, gravely ill, sworn enemy...);
+  a second critical failure while a matching dire state holds MUST usually lead to the worst (a member dies, the
+  company is hunted down), unless an item, passive or rescue option saves them; every dire state MUST have remedies
+  (care, rest, healer, amends, bribe, deed). Dire states never disable a member by themselves.
 - **FR-006e**: The story MUST NOT show chapter numbers, arc lengths or a count of remaining steps.
 - **FR-006f**: Outcome thresholds on the d100: 1–10 is always a critical success, 91–100 always a critical failure;
   between them, a roll at or under the chance is a success, above it a failure. The chance shown is the chance of
@@ -471,7 +483,8 @@ play.
   scars, fall) shown on their character page; replaying the same campaign MUST NOT count it twice; the saved
   character itself MUST NOT be changed.
 - **FR-019**: The campaign MUST be a page of its own in the navigation, with interface texts in both languages.
-- **FR-020**: Content MUST grow without AI: at the start, at least 80 scenes spread over the chapter kinds (party and
+- **FR-020**: Content MUST grow without AI, with texts of medium length (a scene in 4–6 sentences, an outcome in 2–3);
+  by the last stage, at least 80 scenes spread over the chapter kinds (party and
   personal), 8 boss fights of 3 or more steps, 12 villains, 12 goals, and outcome texts for every option, in both
   languages, following the project's French rules.
 
@@ -531,8 +544,24 @@ play.
 - Q: World and travel? → A: Choice of roads between situations, named recurring places, no map.
 - Q: Reading? → A: Typewriter, narrator voices, portraits in the scene, a journal.
 - Q: Difficulty? → A: One mode; death is final.
+- Q: Can a member at death's door act? → A: Yes. A critical failure never disables by itself; it is a severe
+  consequence logical to the situation, which can hit the company or its standing (a friendly NPC turns hostile, the
+  kingdom becomes an enemy, tea makes someone ill).
+- Q: Delivery? → A: In playable stages (see Delivery stages).
+- Q: Text length? → A: Medium: a paragraph of 4–6 sentences per scene, 2–3 per outcome.
 - Q: Alignment? → A: Yes: options can clash with members' alignments, with protests, departures, betrayals and
   refusals.
+
+## Delivery stages
+
+1. Party composition and the core loop: situations with four outcomes and follow-up decisions, dire states, the
+   narrator and the journal, saving and resuming.
+2. Time: days, seasons, supplies, fatigue, the villain's advance, roads and named places.
+3. Towns and their buildings.
+4. Boss fights, recruits, progression and item passives, alignment tensions.
+5. Side characters cast, arc links, chronicle, records.
+
+Each stage is playable and grows the content; the 1,000-arc tests run from stage 1.
 
 ## Assumptions
 
