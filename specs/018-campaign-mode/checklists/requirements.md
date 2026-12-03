@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
+- [x] No [NEEDS CLARIFICATION] markers remain
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -31,5 +31,5 @@
 
 ## Notes
 
-- Two clarifications remain (who acts on an option; whether chances are shown before choosing), asked to the maintainer.
+- Clarifications answered on 2026-12-03 (who acts, chances shown, endless arcs, rare boss fights, party composition).
 - References to the arena's mechanics (skills, wounds, items) describe reused behaviour seen by users, not implementation.

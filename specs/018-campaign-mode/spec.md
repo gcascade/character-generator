@@ -13,7 +13,7 @@
 ### User Story 1 - Start a campaign and play its first chapters (Priority: P1)
 
 The user opens the Campaign page and starts a campaign for a party: one saved in My collection, the party currently on
-the party generator, or a new one drawn on the spot. The app presents the campaign: a title, the villain, what is at
+the party generator, or one they compose on the spot (see User Story 1b). The app presents the campaign: a title, the villain, what is at
 stake and where it begins (built from the party's adventure hook). The first chapter is told in a few sentences
 (where the company is, what happens), then 2 or 3 options are offered ("Bargain with the smugglers", "Board the barge
 by night", "Turn back and warn the guard"). The user picks one; the app rolls the dice, shows who acted, the roll and
@@ -32,10 +32,38 @@ scene, option and outcome.
 2. **Given** a chapter with options, **When** the user picks one, **Then** the app shows which member acted, the
    skill tested, the roll against the target and the outcome (success, partial success or failure), then the next
    chapter.
-3. **Given** the same campaign and the same choices, **When** it is played again from the start, **Then** every
+3. **Given** a party event (the whole company faces it), **When** an option is chosen, **Then** the free member with
+   the best value in the tested skill acts; **given** a personal event (it names one member), **Then** that member acts.
+4. **Given** the options of a chapter, **When** they are shown, **Then** each shows its tested skill, its chance of
+   success and the bonuses and penalties behind it (wound, weakness, item, trait).
+5. **Given** the same campaign and the same choices, **When** it is played again from the start, **Then** every
    scene, roll and outcome is the same.
-4. **Given** the interface in French, **When** a chapter is shown, **Then** every text follows the project's French
+6. **Given** the interface in French, **When** a chapter is shown, **Then** every text follows the project's French
    rules and agrees with the characters' genders.
+
+---
+
+### User Story 1b - Compose the party (Priority: P1)
+
+Before starting, the user composes the company on a dedicated screen: they pick members among their saved characters
+(one to six), can draw new random characters to fill the empty places or replace one, and see the party's balance
+(fighting, magic, healing, stealth, talking) as they build it. A saved party can be loaded into this screen and
+changed. The composed party can be saved to My collection.
+
+**Why this priority**: today parties can only be drawn by the party generator; a campaign is played with the
+characters one cares about, so choosing them is part of starting.
+
+**Independent Test**: compose a party from saved characters, fill one place at random, start a campaign with it;
+load a saved party, swap a member, save it.
+
+**Acceptance Scenarios**:
+
+1. **Given** saved characters, **When** the user picks three of them and draws a fourth, **Then** the party has four
+   members, the drawn one fits the party's alignment rule, and the balance updates.
+2. **Given** a saved party loaded into the screen, **When** the user replaces a member and saves, **Then** My
+   collection holds the changed party.
+3. **Given** no saved character, **When** the user opens the screen, **Then** they can still fill every place with
+   drawn characters.
 
 ---
 
@@ -71,6 +99,31 @@ captures, departures and deaths persist and change later chapters.
 
 ---
 
+### User Story 2b - Few fights, but memorable ones (Priority: P2)
+
+Most chapters are not fights: they are journeys, investigations, social scenes, discoveries and dilemmas. When a
+fight happens, it is a special one (a boss, a monster, an ambush by the villain's lieutenant) told in several steps:
+at each step the enemy does something ("the troll throws you into the air") and the user picks how to answer ("cast
+a spell to slow the fall", "grab a branch", "shield a friend"), each with its own skill, chance and consequences. The
+fight ends when the enemy is beaten, flees, or the party flees or falls.
+
+**Why this priority**: the maintainer wants fights rare and distinctive; a fight that is a single roll would feel
+like any other test.
+
+**Independent Test**: play every boss fight in the data with scripted choices; check the steps, the outcomes and
+that fights stay rare.
+
+**Acceptance Scenarios**:
+
+1. **Given** a boss fight, **When** it starts, **Then** it is told over several steps, each with the enemy's move and
+   2 or 3 answers.
+2. **Given** a step's answer fails, **When** the outcome is told, **Then** its consequence (wound, item lost, member
+   thrown out of the fight) applies to later steps and chapters.
+3. **Given** an arc, **When** its chapters are drawn, **Then** fights are at most one chapter in four, and the arc's
+   climax is a boss fight or a decisive scene.
+
+---
+
 ### User Story 3 - Side characters come back (Priority: P2)
 
 The campaign has a cast of side characters: allies, merchants, informants, rivals and a possible traitor. They come
@@ -100,7 +153,9 @@ their returns and their reactions.
 
 ### User Story 4 - Resume, replay, share and keep a chronicle (Priority: P2)
 
-The user stops in the middle of a campaign and comes back later: the campaign is where they left it. They can keep
+A campaign has no fixed end: chapters follow one another, and when an arc ends in victory a new arc begins (a new
+villain and goal, linked to what came before), until the company falls (game over) or the user retires it. The user
+stops in the middle of a campaign and comes back later: the campaign is where they left it. They can keep
 several campaigns at once and see their progress in a list. A finished campaign can be replayed from the start
 (same scenes, other choices possible), shared by link (the receiver sees the same campaign and the same choices), and
 exported as a chronicle in the two formats the arena offers.
@@ -116,9 +171,9 @@ export the chronicle.
    with the same state.
 2. **Given** several campaigns, **When** the user opens the campaign list, **Then** each shows its title, party,
    chapter reached and status (in progress, victory, defeat, bittersweet).
-3. **Given** a finished campaign, **When** the user shares it and someone opens the link, **Then** they see the same
+3. **Given** a campaign, **When** the user shares it and someone opens the link, **Then** they see the same
    campaign and the same choices, in their own language.
-4. **Given** a finished campaign, **When** the user exports it, **Then** the chronicle tells every chapter, choice,
+4. **Given** a campaign, **When** the user exports it, **Then** the chronicle tells every chapter, choice,
    roll and outcome, and ends with the fate of each member.
 
 ---
@@ -163,15 +218,25 @@ play.
 ### Functional Requirements
 
 - **FR-001**: The user MUST be able to start a campaign from a saved party, from the party currently on the party
-  generator, or from a party drawn when the campaign starts.
-- **FR-002**: A campaign MUST be generated without AI, in English and French, with a title, a villain, a goal, a
-  starting place and a sequence of chapters that reuse the party's adventure hook (place, patron, threat).
-- **FR-003**: A campaign MUST have a chosen length: short (about 6 chapters), standard (about 10) or long (about 15),
-  ending with a climax chapter against the villain.
+  generator, or from a party composed on a dedicated screen.
+- **FR-001b**: The composition screen MUST let the user pick 1 to 6 members among saved characters, draw random
+  characters for empty places or to replace a member, show the party's balance, load a saved party, and save the
+  composed party to My collection.
+- **FR-002**: A campaign MUST be generated without AI, in English and French, as a sequence of arcs: the first arc
+  reuses the party's adventure hook (place, patron, threat); each arc has a title, a villain and a goal, and 6 to 12
+  chapters ending with a climax.
+- **FR-003**: A campaign MUST have no fixed length: after an arc won (or survived), a new arc begins, linked to what
+  came before, until game over (no member free to act) or the user retires the company.
 - **FR-004**: Chapters MUST come in varied kinds (journey, encounter, investigation, social scene, fight, discovery,
   rest, twist, climax), and a campaign MUST NOT repeat the same scene within one campaign.
 - **FR-005**: Each chapter MUST offer 2 or 3 options, at least one always available; each option names the approach
   (for example talk, fight, sneak, flee, investigate) and, when it applies, what it needs or costs.
+- **FR-005b**: An event is either a party event, where the free member with the best value in the tested skill acts,
+  or a personal event naming one member, who acts.
+- **FR-005c**: Before choosing, each option MUST show its tested skill, its chance of success and the bonuses and
+  penalties that make it up (wound, ailment, weakness, trait, item, event difficulty).
+- **FR-005d**: Fights MUST be rare (at most one chapter in four) and special: told over several steps, each with the
+  enemy's move and 2 or 3 answers, with consequences carried to later steps and chapters.
 - **FR-006**: The app MUST resolve an option with dice and the members' skills, using the same skills, d100
   roll-under resolution, wounds, items and ailments as the arena; the acting member, skill, target, roll and outcome
   MUST be shown.
@@ -181,8 +246,9 @@ play.
   the text MUST say when it happens.
 - **FR-009**: A campaign MUST include at least one twist chapter that reveals a member's secret (when a member has
   one), changing bonds within the party; a revealed secret MUST be shown as revealed afterwards.
-- **FR-010**: The campaign MUST end in victory, defeat or a bittersweet ending, depending on the climax and the
-  party's state; it MUST end in defeat when no member is free to act.
+- **FR-010**: Each arc MUST end in victory, defeat or a bittersweet ending, depending on the climax and the party's
+  state; the campaign MUST end (game over) when no member is free to act, and the user MAY retire the company at any
+  time, which ends the campaign.
 - **FR-011**: Side characters MUST form a recurring cast (allies, merchants, informants, rivals, a possible traitor)
   who come back and react to what the party did to them.
 - **FR-012**: Every campaign's cast MUST mix saved side characters and newly generated ones on purpose: when the user
@@ -195,14 +261,15 @@ play.
   list showing title, party, progress and status; a campaign MUST be deletable.
 - **FR-016**: A campaign MUST be replayable from the start and shareable by link; the link MUST carry the party, the
   campaign and the choices made, and open read-only for the receiver.
-- **FR-017**: A finished campaign MUST be exportable as a chronicle in the arena's two formats (text and printable
+- **FR-017**: A campaign MUST be exportable at any time as a chronicle in the arena's two formats (text and printable
   page), telling every chapter, choice, roll and outcome and the fate of each member.
-- **FR-018**: Saved characters who took part in a finished campaign MUST keep a record (outcome, titles, lasting
+- **FR-018**: Saved characters who took part in a campaign MUST keep, at the end of each arc and of the campaign, a record (outcome, titles, lasting
   scars, fall) shown on their character page; replaying the same campaign MUST NOT count it twice; the saved
   character itself MUST NOT be changed.
 - **FR-019**: The campaign MUST be a page of its own in the navigation, with interface texts in both languages.
-- **FR-020**: Content MUST grow without AI: at the start, at least 60 scenes spread over the chapter kinds, 10
-  villains, 10 goals, and outcome texts for every option, in both languages, following the project's French rules.
+- **FR-020**: Content MUST grow without AI: at the start, at least 80 scenes spread over the chapter kinds (party and
+  personal), 8 boss fights of 3 or more steps, 12 villains, 12 goals, and outcome texts for every option, in both
+  languages, following the project's French rules.
 
 ### Key Entities
 
@@ -224,28 +291,33 @@ play.
 ### Measurable Outcomes
 
 - **SC-001**: A user can start a campaign and play its first chapter in under one minute.
-- **SC-002**: Over 1,000 simulated campaigns with random choices, every campaign reaches an ending within its length,
-  and no text keeps a placeholder in either language.
-- **SC-003**: Over 1,000 simulated campaigns, all three endings occur, and no ending happens in more than 60% of
-  campaigns.
-- **SC-004**: Over 1,000 simulated campaigns of standard length, no scene appears in more than 25% of them.
+- **SC-002**: Over 1,000 simulated arcs with random choices, every arc reaches its climax within 12 chapters, and no
+  text keeps a placeholder in either language.
+- **SC-003**: Over 1,000 simulated arcs, all three endings occur, and no ending happens in more than 60% of arcs.
+- **SC-004**: Over 1,000 simulated arcs, no scene appears in more than 25% of them, and fights are at most a quarter of
+  chapters.
 - **SC-005**: Replaying a campaign with the same choices gives the same result in 100% of cases.
 - **SC-006**: For a user with saved side characters, 100% of campaigns include at least one newly generated side
   character.
 - **SC-007**: A campaign in progress survives a page reload with no loss in 100% of cases.
 
+## Clarifications
+
+### Session 2026-12-03
+
+- Q: Who acts on an option? → A: Party events use the free member with the best value in the tested skill; personal
+  events name the member who acts.
+- Q: Are chances shown before choosing? → A: Yes, with the bonuses and penalties that make them up.
+- Q: How long is a campaign? → A: Endless: arcs follow one another until game over or retirement; always saved.
+- Q: Fights? → A: Few, and special (bosses) over several steps with answers to the enemy's moves.
+- Q: Party composition? → A: A dedicated screen to compose a party from saved characters and drawn ones.
+
 ## Assumptions
 
-- Choices are made for the whole party; the app picks the free member best suited to the option's skill, so the user
-  does not pick who acts. [NEEDS CLARIFICATION: should the user also choose which member leads each option, or does
-  the app always pick the best-suited free member?]
-- Before choosing, each option shows the skill it tests but not its exact chance. [NEEDS CLARIFICATION: should each
-  option show its chance of success (for example "Stealth, 64%") before the user picks, or stay a surprise until the
-  roll?]
 - Skills are rolled for the campaign from its seed, like arena skills from a match seed; they are not stored on
   characters and are shown only inside the campaign.
 - Deaths, wounds and departures only exist inside the campaign; saved characters are never altered (FR-018).
-- Campaigns are single-party, single-arc; a sequel campaign with the same party is a later feature.
+- One party per campaign; members lost can be replaced by recruits met during the story (see clarifications).
 - AI writing for campaigns is out of scope for this feature; content comes from the generator's data.
 - Gold and reputation are simple counters for the party, not an inventory economy.
 - Sharing opens the campaign read-only; the receiver can start their own campaign from the same party.
