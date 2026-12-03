@@ -124,6 +124,36 @@ that fights stay rare.
 
 ---
 
+### User Story 2c - The company grows: recruits, progress and gear (Priority: P2)
+
+The company changes over a long campaign. New members join only when the story brings them: a prisoner the party
+frees, an ally from the cast who decides to follow them, a stranger met while visiting a town, a saved character from
+My collection crossed on the road, or a stroke of fate (deus ex machina) when all seems lost. Recruits are not an
+automatic replacement for the dead: a recruit scene can happen at any time, more often when the company is small, and
+the user may accept or decline. Members get better with what they live through: a notable success or an arc won
+raises the skill involved a little, up to a ceiling. Items matter beyond single tests: some give lasting bonuses
+while carried (a lucky charm, a sturdy cloak), others unlock passives (sees in the dark, never gets lost, resists
+poison) or new options in some scenes.
+
+**Why this priority**: an endless campaign needs a company that can grow and renew itself, and progress makes long
+campaigns rewarding.
+
+**Independent Test**: play long scripted campaigns; check recruit scenes appear with a narrative reason, skills rise
+within the ceiling, and item passives change chances and options.
+
+**Acceptance Scenarios**:
+
+1. **Given** a recruit scene, **When** it is told, **Then** the newcomer arrives for a reason the story gives (freed,
+   met in town, an ally joining, fate), and the user can accept or decline them; the company never exceeds six.
+2. **Given** a member dies, **When** the next chapter starts, **Then** no newcomer appears just because of it; a recruit
+   needs a recruit scene.
+3. **Given** a member succeeds at a notable test, **When** the outcome is told, **Then** the skill may rise by 2 to 5,
+   shown in the outcome, never above the ceiling.
+4. **Given** a member carries an item with a passive, **When** a scene the passive concerns comes, **Then** the
+   chance shown includes the bonus, or a special option is offered, and the text says why.
+
+---
+
 ### User Story 3 - Side characters come back (Priority: P2)
 
 The campaign has a cast of side characters: allies, merchants, informants, rivals and a possible traitor. They come
@@ -249,6 +279,13 @@ play.
 - **FR-010**: Each arc MUST end in victory, defeat or a bittersweet ending, depending on the climax and the party's
   state; the campaign MUST end (game over) when no member is free to act, and the user MAY retire the company at any
   time, which ends the campaign.
+- **FR-010b**: New members MUST join only through recruit scenes with a narrative reason (freed prisoner, town visit,
+  an ally from the cast, a saved character met on the road, fate); recruit scenes MAY come at any time, more often when
+  the company is small, never as an automatic replacement; the user MAY decline; the company never exceeds six.
+- **FR-010c**: Members MUST progress: a notable success or a won arc raises the skill involved by 2 to 5, up to a
+  ceiling; progress is shown in the outcome and on the campaign sheet.
+- **FR-010d**: Items MUST be able to give lasting bonuses while carried, unlock passives, and unlock options in some
+  scenes; the chance breakdown and the text MUST say when an item counts.
 - **FR-011**: Side characters MUST form a recurring cast (allies, merchants, informants, rivals, a possible traitor)
   who come back and react to what the party did to them.
 - **FR-012**: Every campaign's cast MUST mix saved side characters and newly generated ones on purpose: when the user
@@ -259,8 +296,9 @@ play.
   and outcomes, on every device and in both languages.
 - **FR-015**: Campaigns MUST be kept in the browser: several at once, each resumable at the chapter reached, with a
   list showing title, party, progress and status; a campaign MUST be deletable.
-- **FR-016**: A campaign MUST be replayable from the start and shareable by link; the link MUST carry the party, the
-  campaign and the choices made, and open read-only for the receiver.
+- **FR-016**: A campaign MUST be replayable from the start; an arc (the current one or a chosen one) MUST be shareable
+  by link, carrying what is needed to show it (the company at the start of the arc, the campaign seed and the arc's
+  choices), opening read-only for the receiver; the whole campaign is shared through the chronicle export (FR-017).
 - **FR-017**: A campaign MUST be exportable at any time as a chronicle in the arena's two formats (text and printable
   page), telling every chapter, choice, roll and outcome and the fate of each member.
 - **FR-018**: Saved characters who took part in a campaign MUST keep, at the end of each arc and of the campaign, a record (outcome, titles, lasting
@@ -311,13 +349,17 @@ play.
 - Q: How long is a campaign? → A: Endless: arcs follow one another until game over or retirement; always saved.
 - Q: Fights? → A: Few, and special (bosses) over several steps with answers to the enemy's moves.
 - Q: Party composition? → A: A dedicated screen to compose a party from saved characters and drawn ones.
+- Q: Recruits? → A: Yes, but only through a narrative reason (deus ex machina, town visit, freed prisoner…), not as a
+  direct consequence of a death.
+- Q: Progression? → A: Yes, skills rise a little; items also give bonuses and unlock passives.
+- Q: Sharing an endless campaign? → A: Links share one arc; the chronicle exports the whole campaign.
 
 ## Assumptions
 
 - Skills are rolled for the campaign from its seed, like arena skills from a match seed; they are not stored on
   characters and are shown only inside the campaign.
 - Deaths, wounds and departures only exist inside the campaign; saved characters are never altered (FR-018).
-- One party per campaign; members lost can be replaced by recruits met during the story (see clarifications).
+- One company per campaign; it changes through recruit scenes (FR-010b).
 - AI writing for campaigns is out of scope for this feature; content comes from the generator's data.
 - Gold and reputation are simple counters for the party, not an inventory economy.
 - Sharing opens the campaign read-only; the receiver can start their own campaign from the same party.
