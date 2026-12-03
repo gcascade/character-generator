@@ -2319,11 +2319,7 @@
   {
     "id": "trait-merciful",
     "category": "trait",
-    "alignments": [
-      "Lawful Good",
-      "Neutral Good",
-      "Chaotic Good"
-    ]
+    "alignments": ["Lawful Good", "Neutral Good", "Chaotic Good"]
   },
   {
     "id": "trait-ruthless",
@@ -2356,13 +2352,7 @@
   {
     "id": "trait-arcane-awe",
     "category": "trait",
-    "classes": [
-      "Mage",
-      "Cleric",
-      "Druid",
-      "Bard",
-      "Paladin"
-    ]
+    "classes": ["Mage", "Cleric", "Druid", "Bard", "Paladin"]
   },
   {
     "id": "trait-leader",
@@ -2371,61 +2361,43 @@
   {
     "id": "weakness-gluttony",
     "category": "weakness",
-    "excludes": [
-      "trait-frugal"
-    ],
+    "excludes": ["trait-frugal"],
     "flaw": "flaw-glutton"
   },
   {
     "id": "weakness-cowardice",
     "category": "weakness",
-    "excludes": [
-      "trait-fearless",
-      "trait-protective",
-      "trait-leader"
-    ],
+    "excludes": ["trait-fearless", "trait-protective", "trait-leader"],
     "flaw": "flaw-coward"
   },
   {
     "id": "weakness-temper",
     "category": "weakness",
-    "excludes": [
-      "trait-patient",
-      "trait-quiet"
-    ],
+    "excludes": ["trait-patient", "trait-quiet"],
     "flaw": "flaw-hothead"
   },
   {
     "id": "weakness-clumsy",
     "category": "weakness",
-    "excludes": [
-      "trait-meticulous"
-    ],
+    "excludes": ["trait-meticulous"],
     "flaw": "flaw-clumsy"
   },
   {
     "id": "weakness-gullible",
     "category": "weakness",
-    "excludes": [
-      "trait-scheming",
-      "trait-cautious"
-    ],
+    "excludes": ["trait-scheming", "trait-cautious"],
     "flaw": "flaw-gullible"
   },
   {
     "id": "weakness-animals",
     "category": "weakness",
-    "excludes": [
-      "trait-animal-kindness"
-    ],
+    "excludes": ["trait-animal-kindness"],
     "flaw": "flaw-beast-fear"
   },
   {
     "id": "weakness-loud",
     "category": "weakness",
-    "excludes": [
-      "trait-quiet"
-    ],
+    "excludes": ["trait-quiet"],
     "flaw": "flaw-loud"
   },
   {
@@ -2436,9 +2408,7 @@
   {
     "id": "weakness-greed",
     "category": "weakness",
-    "excludes": [
-      "trait-generous"
-    ],
+    "excludes": ["trait-generous"],
     "flaw": "flaw-greedy"
   },
   {
@@ -2449,9 +2419,7 @@
   {
     "id": "weakness-heavy-sleeper",
     "category": "weakness",
-    "excludes": [
-      "trait-night-owl"
-    ],
+    "excludes": ["trait-night-owl"],
     "flaw": "flaw-heavy-sleeper"
   },
   {
@@ -2469,9 +2437,7 @@
   {
     "id": "weakness-dark",
     "category": "weakness",
-    "excludes": [
-      "trait-night-owl"
-    ]
+    "excludes": ["trait-night-owl"]
   },
   {
     "id": "weakness-water",
@@ -2484,10 +2450,7 @@
   {
     "id": "weakness-trust",
     "category": "weakness",
-    "excludes": [
-      "trait-loyal",
-      "trait-charming"
-    ]
+    "excludes": ["trait-loyal", "trait-charming"]
   },
   {
     "id": "weakness-soft-heart",
@@ -2500,18 +2463,12 @@
       "True Neutral",
       "Chaotic Neutral"
     ],
-    "excludes": [
-      "trait-cold",
-      "trait-ruthless"
-    ]
+    "excludes": ["trait-cold", "trait-ruthless"]
   },
   {
     "id": "weakness-impatience",
     "category": "weakness",
-    "excludes": [
-      "trait-patient",
-      "trait-cautious"
-    ]
+    "excludes": ["trait-patient", "trait-cautious"]
   },
   {
     "id": "weakness-nightmares",
@@ -2520,59 +2477,34 @@
   {
     "id": "weakness-magic-fear",
     "category": "weakness",
-    "classes": [
-      "Warrior",
-      "Barbarian",
-      "Rogue",
-      "Ranger"
-    ],
-    "excludes": [
-      "trait-arcane-awe"
-    ]
+    "classes": ["Warrior", "Barbarian", "Rogue", "Ranger"],
+    "excludes": ["trait-arcane-awe"]
   },
   {
     "id": "weakness-spell-hunger",
     "category": "weakness",
-    "classes": [
-      "Mage",
-      "Druid",
-      "Bard"
-    ]
+    "classes": ["Mage", "Druid", "Bard"]
   },
   {
     "id": "weakness-doubt",
     "category": "weakness",
-    "classes": [
-      "Cleric",
-      "Paladin"
-    ]
+    "classes": ["Cleric", "Paladin"]
   },
   {
     "id": "weakness-cruelty",
     "category": "weakness",
-    "alignments": [
-      "Lawful Evil",
-      "Neutral Evil",
-      "Chaotic Evil"
-    ],
-    "excludes": [
-      "trait-merciful",
-      "trait-protective"
-    ]
+    "alignments": ["Lawful Evil", "Neutral Evil", "Chaotic Evil"],
+    "excludes": ["trait-merciful", "trait-protective"]
   },
   {
     "id": "weakness-vanity",
     "category": "weakness",
-    "excludes": [
-      "trait-frugal"
-    ]
+    "excludes": ["trait-frugal"]
   },
   {
     "id": "weakness-gambling",
     "category": "weakness",
-    "excludes": [
-      "trait-frugal"
-    ]
+    "excludes": ["trait-frugal"]
   },
   {
     "id": "weakness-fire",
@@ -2581,26 +2513,17 @@
   {
     "id": "weakness-crowds",
     "category": "weakness",
-    "excludes": [
-      "trait-charming",
-      "trait-leader"
-    ]
+    "excludes": ["trait-charming", "trait-leader"]
   },
   {
     "id": "weakness-honesty",
     "category": "weakness",
-    "excludes": [
-      "trait-scheming",
-      "trait-storyteller"
-    ]
+    "excludes": ["trait-scheming", "trait-storyteller"]
   },
   {
     "id": "weakness-forgetful",
     "category": "weakness",
-    "excludes": [
-      "trait-meticulous",
-      "trait-scholarly"
-    ]
+    "excludes": ["trait-meticulous", "trait-scholarly"]
   },
   {
     "id": "weakness-stubborn",
@@ -2693,20 +2616,12 @@
   {
     "id": "secret-anonymous-benefactor",
     "category": "secret",
-    "alignments": [
-      "Lawful Good",
-      "Neutral Good",
-      "Chaotic Good"
-    ]
+    "alignments": ["Lawful Good", "Neutral Good", "Chaotic Good"]
   },
   {
     "id": "secret-freed-slaves",
     "category": "secret",
-    "alignments": [
-      "Lawful Good",
-      "Neutral Good",
-      "Chaotic Good"
-    ]
+    "alignments": ["Lawful Good", "Neutral Good", "Chaotic Good"]
   },
   {
     "id": "secret-stolen-identity",
@@ -2751,30 +2666,17 @@
   {
     "id": "secret-fallen-paladin",
     "category": "secret",
-    "classes": [
-      "Paladin",
-      "Cleric"
-    ]
+    "classes": ["Paladin", "Cleric"]
   },
   {
     "id": "secret-forbidden-spell",
     "category": "secret",
-    "classes": [
-      "Mage",
-      "Druid",
-      "Bard",
-      "Cleric"
-    ]
+    "classes": ["Mage", "Druid", "Bard", "Cleric"]
   },
   {
     "id": "secret-guild-thief",
     "category": "secret",
-    "classes": [
-      "Rogue",
-      "Bard",
-      "Ranger",
-      "Warrior"
-    ]
+    "classes": ["Rogue", "Bard", "Ranger", "Warrior"]
   },
   {
     "id": "secret-poisoned-blade",
@@ -2795,20 +2697,12 @@
   {
     "id": "secret-heir-killer",
     "category": "secret",
-    "alignments": [
-      "Lawful Evil",
-      "Neutral Evil",
-      "Chaotic Evil"
-    ]
+    "alignments": ["Lawful Evil", "Neutral Evil", "Chaotic Evil"]
   },
   {
     "id": "secret-master-plan",
     "category": "secret",
-    "alignments": [
-      "Lawful Evil",
-      "Neutral Evil",
-      "Chaotic Evil"
-    ]
+    "alignments": ["Lawful Evil", "Neutral Evil", "Chaotic Evil"]
   },
   {
     "id": "secret-vampire-bite",

@@ -49,7 +49,7 @@ describe('arena setups and presets (maintainer feedback)', () => {
     });
     expect(parseStoredPresets(raw)).toEqual([
       { id: 'a', name: 'Mine', config: { theme: 'ruins', voice: 'epic' } },
-      { id: 'c', name: 'Odd', config: { voice: 'classic' } },
+      { id: 'c', name: 'Odd', config: { voice: 'random' } },
     ]);
     expect(parseStoredPresets('{oops')).toEqual([]);
   });

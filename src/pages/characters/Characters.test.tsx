@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import React from 'react';
 import { characterList } from '../../../test/stubs/Character.stubs';
 import { AlertManagerContext } from '../../contexts/AlertManagerContext';
@@ -57,22 +57,25 @@ describe('Characters', () => {
     ).toThrow('Characters must be used within a DataProvider');
   });
 
-  it('does not display the carousel when there are no characters', () => {
+  it('says when no character is saved', () => {
     renderCharactersWithContext();
-    expect(screen.getByText('My Characters')).toBeInTheDocument();
-    expect(screen.queryByTestId('carousel')).not.toBeInTheDocument();
+    expect(screen.getByText('My collection')).toBeInTheDocument();
+    expect(screen.getByText('No saved character yet')).toBeInTheDocument();
   });
 
-  it('displays the carousel when there are characters', () => {
+  it('lists saved characters in a grid', () => {
     renderCharactersWithContext(characterList);
-    expect(screen.getByText('My Characters')).toBeInTheDocument();
-    expect(screen.getByTestId('carousel')).toBeInTheDocument();
+    expect(screen.getByText('My collection')).toBeInTheDocument();
+    const list = screen.getByRole('list', { name: 'Characters' });
+    expect(within(list).getAllByRole('listitem')).toHaveLength(
+      characterList.length,
+    );
   });
 
   it('shows its title in French', () => {
     renderCharactersWithContext([], 'fr');
     expect(
-      screen.getByRole('heading', { name: 'Mes personnages' }),
+      screen.getByRole('heading', { name: 'Ma collection' }),
     ).toBeInTheDocument();
   });
 

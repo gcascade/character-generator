@@ -108,10 +108,12 @@ export type Figure = {
 
 export const MAX_FIGURES = 6;
 
-export const TOURNAMENT_SIZES = [3, 5] as const;
+/** A tournament has from 2 to 9 matches; one match is a single match. */
+export const MIN_TOURNAMENT = 2;
+export const MAX_TOURNAMENT = 9;
 
 export type Tournament = {
-  matches: (typeof TOURNAMENT_SIZES)[number];
+  matches: number;
   /** The match being shown, from 0. */
   current: number;
   /** A new arena drawn for each match (maintainer feedback). */

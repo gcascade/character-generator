@@ -1,7 +1,11 @@
 import { z } from 'zod';
-import { TOURNAMENT_SIZES, type ArenaSetup } from '../types/arena';
+import {
+  MAX_TOURNAMENT,
+  MIN_TOURNAMENT,
+  type ArenaSetup,
+} from '../types/arena';
 import { ARENA } from './data';
-import { VOICES, type Voice } from './storedPlayback';
+import { VOICE_CHOICES, type VoiceChoice } from './storedPlayback';
 
 /** A choice drawn from the seed for each match. */
 export const RANDOM = 'random';
@@ -13,8 +17,9 @@ export const RANDOM = 'random';
 export type ArenaConfig = {
   theme?: string;
   season?: string;
-  matches?: (typeof TOURNAMENT_SIZES)[number];
-  voice: Voice;
+  /** Two or more for a tournament. */
+  matches?: number;
+  voice: VoiceChoice;
 };
 
 export type Preset = { id: string; name?: string; config: ArenaConfig };
@@ -24,7 +29,7 @@ export const PRESETS: Preset[] = [
   { id: 'classic', config: { voice: 'classic' } },
   {
     id: 'surprise',
-    config: { theme: RANDOM, season: RANDOM, voice: 'sarcastic' },
+    config: { theme: RANDOM, season: RANDOM, voice: RANDOM },
   },
   {
     id: 'grand-tournament',
@@ -41,7 +46,10 @@ export const PRESETS: Preset[] = [
 ];
 
 /** The configuration of a setup, with the narrator's voice. */
-export const configOf = (setup: ArenaSetup, voice: Voice): ArenaConfig => {
+export const configOf = (
+  setup: ArenaSetup,
+  voice: VoiceChoice,
+): ArenaConfig => {
   const theme =
     setup.randomTheme || setup.tournament?.randomArena ? RANDOM : setup.theme;
   const season = setup.randomSeason ? RANDOM : setup.season;
@@ -96,10 +104,13 @@ const presetSchema = z.object({
     theme: choice(ARENA.themes.map((t) => t.id)),
     season: choice(ARENA.seasons.map((s) => s.id)),
     matches: z
-      .union([z.literal(3), z.literal(5)])
+      .number()
+      .int()
+      .min(MIN_TOURNAMENT)
+      .max(MAX_TOURNAMENT)
       .optional()
       .catch(undefined),
-    voice: z.enum(VOICES).catch('classic'),
+    voice: z.enum(VOICE_CHOICES).catch(RANDOM),
   }),
 });
 

@@ -987,11 +987,19 @@ describe('themed arenas (spec 016)', () => {
 });
 
 describe('tournaments (spec 016)', () => {
+  it('has no standings before the roster can start', () => {
+    const setup = {
+      ...emptySetup(),
+      tournament: { matches: 2, current: 0 },
+    };
+    expect(tournamentStandings(setup, 0)).toEqual([]);
+  });
+
   it('gives each match its own seed, and sums the points of every match', () => {
     const setup = {
       ...fillRoster(emptySetup(), 8, 'mixed', 'en'),
       seed: 'cup',
-      tournament: { matches: 3 as const, current: 0 },
+      tournament: { matches: 3, current: 0 },
     };
     expect(tournamentMatch(setup, 1).seed).not.toBe(
       tournamentMatch(setup, 2).seed,
@@ -1099,7 +1107,7 @@ describe('multi-kills, guests and tournament arenas (maintainer feedback)', () =
     const fixed = {
       ...setup,
       theme: 'jungle',
-      tournament: { matches: 3 as const, current: 0 },
+      tournament: { matches: 3, current: 0 },
     };
     expect(tournamentMatch(fixed, 1).theme).toBe('jungle');
   });

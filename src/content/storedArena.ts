@@ -1,5 +1,10 @@
 import { z } from 'zod';
-import { type ArenaSetup, MAX_FIGURES } from '../types/arena';
+import {
+  type ArenaSetup,
+  MAX_FIGURES,
+  MAX_TOURNAMENT,
+  MIN_TOURNAMENT,
+} from '../types/arena';
 import { type Gender, Genders } from '../types/character';
 import { type Occupation, Occupations } from '../types/npc';
 import {
@@ -57,8 +62,12 @@ export const arenaSetupSchema = z
     figures: z.array(figureSchema).max(MAX_FIGURES).optional().catch(undefined),
     tournament: z
       .object({
-        matches: z.union([z.literal(3), z.literal(5)]),
-        current: z.number().int().min(0).max(4),
+        matches: z.number().int().min(MIN_TOURNAMENT).max(MAX_TOURNAMENT),
+        current: z
+          .number()
+          .int()
+          .min(0)
+          .max(MAX_TOURNAMENT - 1),
         randomArena: z.boolean().optional(),
       })
       .refine((t) => t.current < t.matches)

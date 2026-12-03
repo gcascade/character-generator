@@ -284,9 +284,10 @@ describe('Arena page — match (spec 012 US2)', () => {
     await userEvent.click(
       screen.getByRole('button', { name: 'Add 4 random characters' }),
     );
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Tournament of 3' }),
-    );
+    for (let i = 0; i < 2; i++)
+      await userEvent.click(
+        screen.getByRole('button', { name: 'One match more' }),
+      );
     await userEvent.click(
       screen.getByRole('button', { name: 'Start the match' }),
     );

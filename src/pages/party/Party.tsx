@@ -97,15 +97,31 @@ const Party: FC = () => {
               })}
             />
           </Box>
+          {/* A wrapped row, centred: a fourth or fifth member never sits alone on the left. */}
           <Box
             sx={{
-              display: 'grid',
-              gridTemplateColumns: {
-                xs: 'minmax(0, 1fr)',
-                sm: 'repeat(2, minmax(0, 1fr))',
-                lg: 'repeat(3, minmax(0, 1fr))',
-              },
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'center',
               gap: 2.5,
+              '& > article': {
+                flex: {
+                  xs: '0 0 100%',
+                  sm: '0 0 calc((100% - 20px) / 2)',
+                  // Two or four members: two by two rather than a lone card.
+                  lg:
+                    party.members.length % 3 === 0 || party.members.length === 5
+                      ? '0 0 calc((100% - 40px) / 3)'
+                      : '0 0 calc((100% - 20px) / 2)',
+                  xl:
+                    party.members.length === 4
+                      ? '0 0 calc((100% - 60px) / 4)'
+                      : undefined,
+                },
+                minWidth: 0,
+                // Stretched by the row, so cards side by side end together.
+                height: 'auto',
+              },
             }}
           >
             {party.members.map((member) => (

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { createRandom } from './random';
 
 /** How the match view plays by itself, remembered in this browser (maintainer feedback). */
 export const PLAYBACK_KEY = 'arenaPlayback';
@@ -10,11 +11,19 @@ export type Speed = (typeof SPEEDS)[number];
 export const VOICES = ['classic', 'epic', 'sarcastic'] as const;
 export type Voice = (typeof VOICES)[number];
 
+/** A voice, or one drawn from each match's seed (the default). */
+export const VOICE_CHOICES = ['random', ...VOICES] as const;
+export type VoiceChoice = (typeof VOICE_CHOICES)[number];
+
+/** The voice that tells a match: a random choice is drawn from its seed, so a replay keeps it. */
+export const voiceFor = (choice: VoiceChoice, seed: string): Voice =>
+  choice === 'random' ? createRandom(`${seed}:voice`).pick(VOICES) : choice;
+
 export type Playback = {
   /** Autoplay starts as soon as a match starts. */
   autoStart: boolean;
   speed: Speed;
-  voice: Voice;
+  voice: VoiceChoice;
 };
 
 /** Characters typed per tick, and the pause after each line, per speed. */
@@ -24,17 +33,18 @@ export const SPEED_STEPS: Record<Speed, { chars: number; pauseMs: number }> = {
   fast: { chars: 5, pauseMs: 400 },
 };
 
+// Version 1 stored the old default voice (classic) for everyone: it reads as random.
 const playbackSchema = z.object({
-  version: z.literal(1),
+  version: z.union([z.literal(1), z.literal(2)]),
   autoStart: z.boolean(),
   speed: z.enum(SPEEDS),
-  voice: z.enum(VOICES).catch('classic').default('classic'),
+  voice: z.enum(VOICE_CHOICES).catch('random').default('random'),
 });
 
 export const defaultPlayback = (): Playback => ({
   autoStart: false,
   speed: 'normal',
-  voice: 'classic',
+  voice: 'random',
 });
 
 export const parseStoredPlayback = (raw: string | null): Playback => {
@@ -45,7 +55,7 @@ export const parseStoredPlayback = (raw: string | null): Playback => {
       ? {
           autoStart: parsed.data.autoStart,
           speed: parsed.data.speed,
-          voice: parsed.data.voice,
+          voice: parsed.data.version === 1 ? 'random' : parsed.data.voice,
         }
       : defaultPlayback();
   } catch {
@@ -57,7 +67,7 @@ export const savePlayback = (playback: Playback) => {
   try {
     localStorage.setItem(
       PLAYBACK_KEY,
-      JSON.stringify({ version: 1, ...playback }),
+      JSON.stringify({ version: 2, ...playback }),
     );
   } catch {
     // Storage blocked: the choice lasts until the page is closed.

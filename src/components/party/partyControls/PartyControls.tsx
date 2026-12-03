@@ -89,111 +89,128 @@ const PartyControls: FC<PartyControlsProps> = ({
 
   return (
     <Card>
-      <CardContent
-        sx={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: 2,
-          alignItems: 'center',
-          px: { xs: 2, sm: 3 },
-        }}
-      >
-        <FormControl size="small" sx={{ minWidth: 100 }}>
-          <InputLabel id="party-size-label">{t('party.size')}</InputLabel>
-          <Select
-            labelId="party-size-label"
-            label={t('party.size')}
-            value={size}
-            onChange={(event) => setSize(Number(event.target.value))}
-          >
-            {SIZES.map((value) => (
-              <MenuItem key={value} value={value}>
-                {value}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-        {CONSTRAINTS.map(({ key, field, kind, values }) => (
-          <FormControl key={key} size="small" sx={{ minWidth: 150 }}>
-            {/* "Any" is shown as a value, so the label stays raised. */}
-            <InputLabel id={`party-${key}-label`} shrink>
-              {t(field)}
-            </InputLabel>
+      <CardContent sx={{ px: { xs: 2, sm: 3 } }}>
+        {/* Filters share one grid, so their edges line up with the row below. */}
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: {
+              xs: 'repeat(2, minmax(0, 1fr))',
+              sm: 'repeat(3, minmax(0, 1fr))',
+              md: '0.6fr repeat(4, minmax(0, 1fr))',
+            },
+            gap: 2,
+          }}
+        >
+          <FormControl size="small" fullWidth>
+            <InputLabel id="party-size-label">{t('party.size')}</InputLabel>
             <Select
-              labelId={`party-${key}-label`}
-              label={t(field)}
-              notched
-              value={constraints[key] ?? ''}
-              displayEmpty
-              renderValue={(value) =>
-                value
-                  ? label(kind, String(value), 'Male', locale)
-                  : t('party.any')
-              }
-              onChange={(event) =>
-                setConstraint(key, (event.target.value || undefined) as never)
-              }
+              labelId="party-size-label"
+              label={t('party.size')}
+              value={size}
+              onChange={(event) => setSize(Number(event.target.value))}
             >
-              <MenuItem value="">{t('party.any')}</MenuItem>
-              {values.map((value) => (
+              {SIZES.map((value) => (
                 <MenuItem key={value} value={value}>
-                  {label(kind, value, 'Male', locale)}
+                  {value}
                 </MenuItem>
               ))}
             </Select>
           </FormControl>
-        ))}
-        <Box>
-          <Typography
-            id="party-mode-label"
-            component="span"
-            sx={{
-              fontSize: '0.8rem',
-              color: 'text.secondary',
-              display: 'block',
-            }}
-          >
-            {t('party.alignmentMode')}
-          </Typography>
-          <ToggleButtonGroup
-            exclusive
-            size="small"
-            value={alignmentMode}
-            aria-labelledby="party-mode-label"
-            onChange={(_, mode: AlignmentMode | null) =>
-              mode && setAlignmentMode(mode)
-            }
-          >
-            <ToggleButton value="harmonious">
-              {t('party.harmonious')}
-            </ToggleButton>
-            <ToggleButton value="anything">{t('party.anything')}</ToggleButton>
-          </ToggleButtonGroup>
+          {CONSTRAINTS.map(({ key, field, kind, values }) => (
+            <FormControl key={key} size="small" fullWidth>
+              {/* "Any" is shown as a value, so the label stays raised. */}
+              <InputLabel id={`party-${key}-label`} shrink>
+                {t(field)}
+              </InputLabel>
+              <Select
+                labelId={`party-${key}-label`}
+                label={t(field)}
+                notched
+                value={constraints[key] ?? ''}
+                displayEmpty
+                renderValue={(value) =>
+                  value
+                    ? label(kind, String(value), 'Male', locale)
+                    : t('party.any')
+                }
+                onChange={(event) =>
+                  setConstraint(key, (event.target.value || undefined) as never)
+                }
+              >
+                <MenuItem value="">{t('party.any')}</MenuItem>
+                {values.map((value) => (
+                  <MenuItem key={value} value={value}>
+                    {label(kind, value, 'Male', locale)}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+          ))}
         </Box>
         <Box
           sx={{
             display: 'flex',
-            gap: 1.5,
-            ml: { md: 'auto' },
             flexWrap: 'wrap',
+            alignItems: 'flex-end',
+            justifyContent: 'space-between',
+            gap: 2,
+            mt: 2,
           }}
         >
-          <Button
-            variant="contained"
-            startIcon={<PartyIcon />}
-            onClick={onGenerate}
-            disabled={generating}
+          <Box>
+            <Typography
+              id="party-mode-label"
+              component="span"
+              sx={{
+                fontSize: '0.8rem',
+                color: 'text.secondary',
+                display: 'block',
+              }}
+            >
+              {t('party.alignmentMode')}
+            </Typography>
+            <ToggleButtonGroup
+              exclusive
+              size="small"
+              value={alignmentMode}
+              aria-labelledby="party-mode-label"
+              onChange={(_, mode: AlignmentMode | null) =>
+                mode && setAlignmentMode(mode)
+              }
+            >
+              <ToggleButton value="harmonious">
+                {t('party.harmonious')}
+              </ToggleButton>
+              <ToggleButton value="anything">
+                {t('party.anything')}
+              </ToggleButton>
+            </ToggleButtonGroup>
+          </Box>
+          <Box
+            sx={{
+              display: 'flex',
+              gap: 1.5,
+              flexWrap: 'wrap',
+            }}
           >
-            {t('party.generate')}
-          </Button>
-          <Button
-            variant="outlined"
-            startIcon={<SaveIcon />}
-            onClick={onSave}
-            disabled={!party || isSaved || generating}
-          >
-            {isSaved ? t('party.saved') : t('party.save')}
-          </Button>
+            <Button
+              variant="contained"
+              startIcon={<PartyIcon />}
+              onClick={onGenerate}
+              disabled={generating}
+            >
+              {t('party.generate')}
+            </Button>
+            <Button
+              variant="outlined"
+              startIcon={<SaveIcon />}
+              onClick={onSave}
+              disabled={!party || isSaved || generating}
+            >
+              {isSaved ? t('party.saved') : t('party.save')}
+            </Button>
+          </Box>
         </Box>
       </CardContent>
     </Card>

@@ -28,7 +28,7 @@ export const DataContext = createContext<DataContextType | undefined>(
   undefined,
 );
 
-/** Saved characters ("My characters"), identified by id (spec 006). */
+/** Saved characters ("My collection"), identified by id (spec 006). */
 export const DataProvider: FC<DataProviderProps> = ({ children }) => {
   const [characters, setCharacters] = useState<Character[]>(() =>
     withIds(parseStoredCharacters(localStorage.getItem('characters'))),

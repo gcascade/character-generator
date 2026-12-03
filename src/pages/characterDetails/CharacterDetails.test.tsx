@@ -79,7 +79,7 @@ describe('CharacterDetails page', () => {
     ).toHaveAttribute('href', '/characters');
   });
 
-  it('opens from My characters and goes back to the list', async () => {
+  it('opens from My collection and goes back to the list', async () => {
     renderAt('/characters', [hero]);
     await userEvent.click(
       screen.getByRole('link', {
@@ -90,7 +90,7 @@ describe('CharacterDetails page', () => {
     await userEvent.click(
       screen.getByRole('button', { name: 'Back to my characters' }),
     );
-    expect(screen.getByText('My Characters')).toBeInTheDocument();
+    expect(screen.getByText('My collection')).toBeInTheDocument();
   });
 
   it('opens a legacy character saved without an id (SC-002)', async () => {
@@ -121,6 +121,6 @@ describe('CharacterDetails page', () => {
     );
     const stored: Character[] = JSON.parse(localStorage.getItem('characters')!);
     expect(stored.map((c) => c.id)).toEqual(['twin']);
-    expect(screen.getByText('My Characters')).toBeInTheDocument();
+    expect(screen.getByText('My collection')).toBeInTheDocument();
   });
 });

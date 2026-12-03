@@ -44,7 +44,7 @@ Before considering a change done: tests pass, `npm run typecheck` is clean, lint
 ```
 src/
   components/<area>/<component>/   Component.tsx + .test.tsx + .stories.tsx (+ .css)
-  pages/                           Home (generator), Party, Npcs, Arena, Characters (saved, parties, side characters
+  pages/                           Home (generator), Party, Npcs, Arena, Characters ("My collection": saved, parties, side characters
                                    tabs), CharacterDetails, NpcDetails, Share, Settings
   contexts/                        One React context per concern (character, history, settings, ...)
   ai/                              AI provider layer: adapters, validation, prompts, outcome messages, storage
@@ -172,9 +172,9 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
 - Themed arenas (spec 016, `specs/016-arena-themes/`): `setup.theme` (frozen, jungle, ruins, desert; none = classic),
   `ARENA.themes` (weight `boost` by event id, `animals`), kinds with `themes` only in those arenas (filtered in
   `fitsForever`), `announce-theme-<id>` opens round 1; `ThemePicker`; links carry it as a 5th optional element.
-- Tournaments (spec 016): `setup.tournament` = `{ matches: 3 | 5, current }`; match n is `tournamentMatch(setup, n)`
+- Tournaments (spec 016): `setup.tournament` = `{ matches: 2–9, current }`; match n is `tournamentMatch(setup, n)`
   (seed `${seed}:${n}`); `tournamentStandings` replays the matches (5 per win, 1 per foe defeated, 1 for the finale);
-  `FormatPicker` in the roster, `TournamentStandings` and "Next match" under each summary; links share one match.
+  `FormatPicker` (a −/+ stepper; 1 = single match) in the roster, `TournamentStandings` and "Next match" under each summary; links share one match.
 - Multi-kills and guests (maintainer feedback): `rampage` group events (one against 2–3 foes; outcomes multi, defeat,
   hurt, defeated); `announce-multikill` (with `count`) when one hand puts several out at once; after `GUEST_DEFEATS`
   (3) victories a guest gladiator gets a bounty (`state.bounty`, `announce-bounty`): coalitions target them (×4), and
@@ -197,7 +197,7 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
 - Seasons and commentator (maintainer feedback): `setup.season` (fullmoon, harvest, eclipse; `ARENA.seasons`: weight
   by event type, magic bonus by phase, off-screen meal bonus), kinds with `seasons`, `announce-season-<id>`,
   `SeasonPicker`, 6th optional link element. The narrator comments once per period at most (`announce-first-blood`,
-  `-comeback`, `-upset`) and has voices (`playback.voice`: classic, epic, sarcastic; `texts.voices[voice][id]`, same
+  `-comeback`, `-upset`) and has voices (`playback.voice`: random — the default, drawn per match by `voiceFor(choice, seed)` —, classic, epic, sarcastic; `texts.voices[voice][id]`, same
   placeholders as the classic line), passed to `renderEvent`/`eventParts`.
 - Equipment and monsters (maintainer feedback): items have an optional `rarity` (`rare` crafted, `legendary`); loadouts,
   guests and storage only use `STARTING_ITEMS`; `findItem` gives rare items from round 3 (chests more, legendaries
