@@ -4,7 +4,7 @@
       "Warrior": {
         "signature": ["melee", "endurance", "athletics"],
         "base": {
-          "melee": 66,
+          "melee": 64,
           "endurance": 60,
           "athletics": 55,
           "ranged": 40,
