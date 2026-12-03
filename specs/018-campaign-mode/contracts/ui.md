@@ -18,14 +18,14 @@
 
 ## Play view
 
-- Header: the arc's title, villain and goal, and the chapter number. Actions: export (Markdown, HTML), share the arc,
+- Header: the arc's title, villain and goal (no chapter number, no length, FR-006e). Actions: export (Markdown, HTML), share the arc,
   retire the company.
 - `CompanySheet` (folded on phones): each member's portrait, status, wounds, ailments (`HintChip`), items with their
   passives, skill progress, and revealed secret.
 - `ChapterView`: the scene text, then 2–3 option buttons. Each button shows the approach, the acting member, the skill
   and its chance, and opens a `ChanceBreakdown` (base, difficulty, wound, ailment, weakness, trait, item, passive).
   An unavailable option is disabled and gives its reason.
-- `BossFight`: the boss intro, the step counter and a pressure gauge, then the enemy move and its answers (same buttons
+- `BossFight`: the boss intro, a description of how the fight is going (no step counter), then the enemy move and its answers (same buttons
   as `ChapterView`).
 - `OutcomeView`: who acted, the roll against the chance, and the band. Then the told outcome and the consequences as
   chips (gold, reputation, wound, item, attitude, capture, death, progress), followed by "Next chapter".

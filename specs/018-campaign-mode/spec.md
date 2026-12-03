@@ -17,7 +17,8 @@ the party generator, or one they compose on the spot (see User Story 1b). The ap
 stake and where it begins (built from the party's adventure hook). The first chapter is told in a few sentences
 (where the company is, what happens), then 2 or 3 options are offered ("Bargain with the smugglers", "Board the barge
 by night", "Turn back and warn the guard"). The user picks one; the app rolls the dice, shows who acted, the roll and
-the result, tells what happened, and moves on to the next chapter.
+the result, tells what happened, and moves on to the next chapter. The story never shows chapter numbers or how
+long an arc lasts: it reads like a tale, not a progress bar.
 
 **Why this priority**: it is the feature's core loop; everything else builds on it.
 
@@ -30,8 +31,8 @@ scene, option and outcome.
    villain, a goal and a starting place that reuse the party's adventure hook, and the first chapter with 2 or 3
    options.
 2. **Given** a chapter with options, **When** the user picks one, **Then** the app shows which member acted, the
-   skill tested, the roll against the target and the outcome (success, partial success or failure), then the next
-   chapter.
+   skill tested, the roll against the target and the outcome (critical success, success, failure or critical
+   failure), each told with its own text and its own consequences, then what comes next.
 3. **Given** a party event (the whole company faces it), **When** an option is chosen, **Then** the free member with
    the best value in the tested skill acts; **given** a personal event (it names one member), **Then** that member acts.
 4. **Given** the options of a chapter, **When** they are shown, **Then** each shows its tested skill, its chance of
@@ -40,6 +41,121 @@ scene, option and outcome.
    scene, roll and outcome is the same.
 6. **Given** the interface in French, **When** a chapter is shown, **Then** every text follows the project's French
    rules and agrees with the characters' genders.
+
+---
+
+### User Story 1c - Four outcomes, each its own story (Priority: P1)
+
+Every test ends in one of four outcomes, and each one is a different turn in the story, not the same text with a
+bonus or a malus. A bull charges a member who tries to dodge:
+
+- **Critical success**: something close to a miracle. The member leaps over the bull, which runs into a tree; the
+  danger is over and the company gains something it would not have had otherwise (meat, a horn, renown).
+- **Success**: the member jumps aside; the bull turns round and the encounter goes on for one to three more
+  decisions.
+- **Failure**: the member is hurt (a wound), and the encounter goes on.
+- **Critical failure**: the member is gored and now lies under the bull; a new decision comes at once (free
+  yourself, kill the bull, a friend draws it away), and the member is left at death's door.
+
+A critical failure is severe: a member at death's door who suffers a second critical failure usually dies. A member
+can recover from death's door through care, rest or a healer.
+
+**Why this priority**: the maintainer wants outcomes that tell different stories; it shapes how every situation is
+written.
+
+**Independent Test**: play every situation of the data to each of its four outcomes and read the texts; push a member
+to death's door twice in a row.
+
+**Acceptance Scenarios**:
+
+1. **Given** a test, **When** it is resolved, **Then** its outcome is one of four, each with its own text and effects.
+2. **Given** a critical success, **When** it is told, **Then** the danger is overcome in an unexpected way and the
+   company gains a reward that a plain success would not give.
+3. **Given** a success or a failure in a situation that goes on, **When** it is told, **Then** the next decision of
+   the same situation follows (one to three more), before the story moves on.
+4. **Given** a critical failure, **When** it is told, **Then** the member is left at death's door and, where the
+   situation allows, a new decision about the immediate danger follows at once.
+5. **Given** a member already at death's door, **When** they suffer another critical failure, **Then** they usually
+   die (unless an item, a passive or a companion's help saves them, as the text says).
+6. **Given** a member at death's door, **When** they are cared for, rest or meet a healer, **Then** they recover.
+
+---
+
+### User Story 1d - Days, seasons, supplies and fatigue (Priority: P2)
+
+Time passes in the campaign. Journeys take days, and seasons turn: winter makes the mountain passes deadly, summer
+dries up the wells. The company carries supplies that run down as days go by. They are bought in towns, hunted or
+found, and running out brings hunger. Members grow tired from long marches, fights and sleepless nights; fatigue makes
+their tests harder until they rest. Meanwhile the villain does not wait: the longer the company takes, the further
+the threat advances, and the story says so.
+
+**Why this priority**: the maintainer wants a world that moves: managing supplies, rest and time gives weight to the
+choices between scenes.
+
+**Independent Test**: play long journeys with and without supplies; rest and not rest; let days pass and check the
+season and the villain's advance in the texts.
+
+**Acceptance Scenarios**:
+
+1. **Given** a journey of several days, **When** it is told, **Then** days pass, supplies drop accordingly and the
+   date (day and season, never a chapter number) is shown.
+2. **Given** the company has no supplies, **When** days pass, **Then** members suffer hunger (harder tests, then
+   ailments) until they eat.
+3. **Given** a tired member, **When** they take a test, **Then** fatigue lowers the chance, as shown in the breakdown,
+   until the company rests.
+4. **Given** a season, **When** situations are drawn, **Then** some only happen in that season and some are harder or
+   easier in it.
+5. **Given** the company dawdles, **When** enough days pass, **Then** the villain's plan advances (a told event, a
+   harder climax), and acting fast is rewarded.
+
+---
+
+### User Story 1e - Towns (Priority: P2)
+
+On the road the company reaches towns and villages. A town offers its buildings: a merchant (buy and sell items,
+supplies), a blacksmith (repair, improve or forge weapons and armour), a healer or temple (cure wounds, ailments and
+death's door for gold or a service), a tavern (rumours that open situations, recruits, rest), and notable buildings
+that differ from town to town (a library, a mage's tower, a guild hall, stables, an arena...). Each visit can bring
+a situation of its own (a brawl at the tavern, a thief in the market).
+
+**Why this priority**: towns give gold its use, make rest and healing a choice, and anchor the story in places.
+
+**Independent Test**: visit towns of different sizes; buy, sell, forge, heal, listen to rumours; check that each
+building does what it says and costs what it shows.
+
+**Acceptance Scenarios**:
+
+1. **Given** the company enters a town, **When** the visit opens, **Then** the town's buildings are listed and the
+   user picks where to go, or leaves.
+2. **Given** the merchant, **When** the user buys an item, **Then** its price is paid in gold and the item joins a
+   member's belongings; selling gives gold back.
+3. **Given** the blacksmith, **When** the user improves a weapon, **Then** it gives a better bonus from then on.
+4. **Given** the temple, **When** a member at death's door is healed there, **Then** they recover, for the price shown.
+5. **Given** the tavern, **When** the user listens to rumours, **Then** a rumour may open a situation later in the arc.
+
+---
+
+### User Story 1f - Alignment tensions (Priority: P2)
+
+Some options clash with some members' alignments: torturing a prisoner, stealing from the poor, abandoning a wounded
+stranger, breaking an oath. When the company takes such an option, the members it offends protest: bonds drop, and
+if it happens again, a member may leave or turn against the company. A member may refuse to act in a way their
+alignment forbids (a lawful good paladin will not lie under oath).
+
+**Why this priority**: it makes the characters' alignments matter and gives weight to dark choices.
+
+**Independent Test**: take clashing options with a mixed company; check protests, refusals, departures.
+
+**Acceptance Scenarios**:
+
+1. **Given** an option that clashes with a member's alignment, **When** it is shown, **Then** it says who it would
+   offend.
+2. **Given** the company takes it, **When** the outcome is told, **Then** offended members protest and their bonds
+   drop.
+3. **Given** a member offended repeatedly, **When** the threshold is reached, **Then** they leave, or betray the
+   company later, as the story tells.
+4. **Given** an option a member's alignment forbids, **When** that member would be the one to act, **Then** another
+   member acts or the option is unavailable for them, with the reason shown.
 
 ---
 
@@ -270,6 +386,25 @@ play.
 - **FR-006**: The app MUST resolve an option with dice and the members' skills, using the same skills, d100
   roll-under resolution, wounds, items and ailments as the arena; the acting member, skill, target, roll and outcome
   MUST be shown.
+- **FR-006b**: A test MUST end in one of four outcomes (critical success, success, failure, critical failure), each
+  with its own text and effects; a critical success MUST overcome the danger in an unexpected way and give a reward a
+  success would not; a critical failure MUST leave the member at death's door and MAY open an immediate decision.
+- **FR-006c**: Situations MUST be able to span several decisions (an encounter that goes on after a success or a
+  failure, a new decision after a critical failure) before the story moves on.
+- **FR-006d**: A member at death's door who suffers another critical failure MUST usually die (unless an item, passive
+  or rescue option saves them); death's door MUST be curable by care, rest or a healer.
+- **FR-006e**: The story MUST NOT show chapter numbers, arc lengths or a count of remaining steps.
+- **FR-006f**: Outcome thresholds on the d100: 1–10 is always a critical success, 91–100 always a critical failure;
+  between them, a roll at or under the chance is a success, above it a failure. The chance shown is the chance of
+  success or better.
+- **FR-006g**: Time MUST pass in days, with seasons; supplies MUST run down with days and be replenished by buying,
+  hunting or finding; hunger and fatigue MUST lower chances (shown in the breakdown) until the company eats or rests;
+  some situations MUST depend on the season; the villain's plan MUST advance with time.
+- **FR-006h**: Towns MUST offer buildings: merchant, blacksmith, healer or temple, tavern, and notable buildings that
+  vary by town; each with its prices and services, and its own situations.
+- **FR-006i**: Options MAY clash with alignments; a clash MUST be shown before choosing, offended members' bonds MUST
+  drop, repeated clashes MAY make a member leave or betray, and a member MUST NOT act in a way their alignment
+  forbids.
 - **FR-007**: Outcomes MUST have lasting consequences: wounds, ailments, items gained or lost, gold, reputation,
   bonds and grudges between members, captures, rescues, departures and deaths, all affecting later chapters.
 - **FR-008**: A member's weakness MUST make tests it concerns harder, and a member's trait MAY make some tests easier;
@@ -314,10 +449,10 @@ play.
 - **Campaign**: a party (its own copy of the members), a seed, a length, an arc (title, villain, goal, starting
   place), a cast, the choices made so far and a status; the chapters and the party's state are recomputed from the
   seed and the choices.
-- **Chapter**: a scene of a given kind, its text, its options and, once played, the chosen option, the acting
-  member, the roll and the outcome.
-- **Option**: an approach, the skill it tests, what it needs or costs, and its outcomes (success, partial success,
-  failure).
+- **Situation**: a scene of a given kind, possibly spanning several decisions; each decision has its text and
+  options and, once played, the chosen option, the acting member, the roll and one of four outcomes.
+- **Option**: an approach, the skill it tests, what it needs or costs, and its four outcomes (critical success,
+  success, failure, critical failure), each with a text, effects and possibly a next decision.
 - **Party state**: each member's condition (free, wounded, ailing, captured, gone, dead), items, gold, reputation,
   bonds and grudges, revealed secrets.
 - **Cast member**: a side character (saved or generated), a role in the campaign and an attitude toward the party
@@ -353,6 +488,15 @@ play.
   direct consequence of a death.
 - Q: Progression? → A: Yes, skills rise a little; items also give bonuses and unlock passives.
 - Q: Sharing an endless campaign? → A: Links share one arc; the chronicle exports the whole campaign.
+- Q: Outcome bands? → A: Four: critical success (miraculous, extra reward), success, failure, critical failure (death's
+  door; two in a row usually kill; recoverable). Each outcome has its own text and can lead to a different next
+  decision (the bull example).
+- Q: Show progress? → A: Never show chapter numbers or arc lengths; the story stays immersive.
+- Q: Critical thresholds? → A: 1–10 critical success, 91–100 critical failure, whatever the chance.
+- Q: Time and resources? → A: Supplies, fatigue, days and seasons.
+- Q: Towns? → A: Merchant, blacksmith, healer or temple, tavern and rumours, and other notable buildings.
+- Q: Alignment? → A: Yes: options can clash with members' alignments, with protests, departures, betrayals and
+  refusals.
 
 ## Assumptions
 
@@ -361,5 +505,5 @@ play.
 - Deaths, wounds and departures only exist inside the campaign; saved characters are never altered (FR-018).
 - One company per campaign; it changes through recruit scenes (FR-010b).
 - AI writing for campaigns is out of scope for this feature; content comes from the generator's data.
-- Gold and reputation are simple counters for the party, not an inventory economy.
+- Gold and reputation are counters for the company; items are held by members; supplies are a count of days of food.
 - Sharing opens the campaign read-only; the receiver can start their own campaign from the same party.

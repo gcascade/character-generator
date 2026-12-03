@@ -26,11 +26,15 @@
   exhausted, frightened) with the arena's ids and labels; items from `ARENA.items` plus campaign items.
 - **Rationale**: one set of rules across the app, shown by the same chips (`stateNotes`, `HintChip`).
 
-## R4 — Outcomes in three bands
+## R4 — Four outcomes, each a branch
 
-- **Decision**: chance = clamp(skill + scene difficulty + modifiers). Roll ≤ chance → success; roll ≤ chance + 20 →
-  partial success; else failure. Each option lists effects per band.
-- **Rationale**: partial success gives texture without a fourth table; the breakdown is easy to show (FR-005c).
+- **Decision**: chance = clamp(skill + difficulty + modifiers), shown with its breakdown. The roll gives one of four
+  outcomes: critical success, success, failure, critical failure (thresholds: see the open question in the spec's
+  clarifications). Each outcome of each option has its own text, its own effects and an optional `next` decision of
+  the same situation, so a situation is a small graph of decisions (1 to 4 deep).
+- **Rationale**: maintainer's ask: each outcome is a different story (the bull example), not a shared text with a
+  modifier.
+- **Alternatives**: three bands with partial success (rejected by the maintainer).
 
 ## R5 — Who acts
 
@@ -49,7 +53,7 @@
 
 ## R7 — Boss fights in steps
 
-- **Decision**: a boss has 3–5 steps; each step is an enemy move with 2–3 answers (skill, difficulty, effects per
+- **Decision**: a boss fight is a situation like the others, longer and with a boss-specific graph; a boss has 3–5 steps; each step is an enemy move with 2–3 answers (skill, difficulty, effects per
   band); successes add to `pressure` against the boss; it is beaten at its threshold, flees at a lower one after the
   last step, or wins when no member can fight. Members thrown out of the fight (failure effects) skip later steps.
 - **Rationale**: maintainer's ask (fights rare and special, with several outcomes per enemy move).
