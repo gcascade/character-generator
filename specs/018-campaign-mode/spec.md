@@ -159,6 +159,31 @@ alignment forbids (a lawful good paladin will not lie under oath).
 
 ---
 
+### User Story 1g - Choosing the road, reading the tale (Priority: P2)
+
+Between situations the company often chooses where to go: two or three destinations or paths (the snowy pass, the
+forest road, the next town), each with its travel time and its dangers. There is no map on screen, but places have
+names and come back. The tale is read like the arena's matches: each line types itself (at a chosen speed, at once
+with reduced motion), the narrator speaks in a voice (classic, epic, sarcastic, or random), the portraits of the
+member acting and of the side characters present stand beside the text, and a journal keeps everything told since
+the start of the arc, to read again at any time.
+
+**Why this priority**: choosing the road is a decision of its own (time, supplies, danger); the reading comfort makes
+long campaigns pleasant.
+
+**Independent Test**: choose different roads and check their time and dangers; read a situation with each voice and
+speed; open the journal.
+
+**Acceptance Scenarios**:
+
+1. **Given** a crossroads, **When** it is shown, **Then** 2 or 3 destinations are offered with their travel time and a
+   hint of their dangers, and named places come back later.
+2. **Given** a situation, **When** it is told, **Then** the text types itself at the chosen speed (at once with
+   reduced motion) in the chosen narrator voice, with the portraits of who is involved.
+3. **Given** an arc in progress, **When** the journal is opened, **Then** it shows everything told since the arc began.
+
+---
+
 ### User Story 1b - Compose the party (Priority: P1)
 
 Before starting, the user composes the company on a dedicated screen: they pick members among their saved characters
@@ -402,6 +427,12 @@ play.
   some situations MUST depend on the season; the villain's plan MUST advance with time.
 - **FR-006h**: Towns MUST offer buildings: merchant, blacksmith, healer or temple, tavern, and notable buildings that
   vary by town; each with its prices and services, and its own situations.
+- **FR-006j**: Between situations the company MUST often choose among 2–3 destinations or paths, each with travel
+  time and a hint of danger; places are named and recur; there is no map.
+- **FR-006k**: The tale MUST type itself line by line at a chosen speed (at once with reduced motion), with the
+  arena's narrator voices (classic, epic, sarcastic, random), the portraits of the people involved, and a journal of
+  the arc.
+- **FR-006l**: There is one difficulty; death is final within the campaign.
 - **FR-006i**: Options MAY clash with alignments; a clash MUST be shown before choosing, offended members' bonds MUST
   drop, repeated clashes MAY make a member leave or betray, and a member MUST NOT act in a way their alignment
   forbids.
@@ -495,6 +526,11 @@ play.
 - Q: Critical thresholds? → A: 1–10 critical success, 91–100 critical failure, whatever the chance.
 - Q: Time and resources? → A: Supplies, fatigue, days and seasons.
 - Q: Towns? → A: Merchant, blacksmith, healer or temple, tavern and rumours, and other notable buildings.
+- Q: Lethality of fixed criticals? → A: Kept as is: 10% critical failures on every test; the campaign is meant to be
+  dangerous.
+- Q: World and travel? → A: Choice of roads between situations, named recurring places, no map.
+- Q: Reading? → A: Typewriter, narrator voices, portraits in the scene, a journal.
+- Q: Difficulty? → A: One mode; death is final.
 - Q: Alignment? → A: Yes: options can clash with members' alignments, with protests, departures, betrayals and
   refusals.
 
