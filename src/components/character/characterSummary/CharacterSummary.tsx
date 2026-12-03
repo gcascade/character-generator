@@ -4,7 +4,7 @@ import {
   Card,
   CardActionArea,
   CardContent,
-  CardHeader,
+  Box,
   IconButton,
   Tooltip,
   Typography,
@@ -88,7 +88,16 @@ const CharacterSummary: FC<CharacterSummaryProps> = ({
         {...character}
         zoomable={!to}
       />
-      <CardContent style={{ display: 'flex', flexDirection: 'column' }}>
+      <CardContent
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 1,
+          width: '100%',
+          flexGrow: 1,
+        }}
+      >
+        <CharacterHeader character={character} compact headingLevel="h3" />
         {rendered.writtenIn && rendered.writtenBy && (
           <WrittenInNotice
             language={rendered.writtenIn}
@@ -111,35 +120,37 @@ const CharacterSummary: FC<CharacterSummaryProps> = ({
       sx={{
         width: width,
         height: height,
+        position: 'relative',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'start',
       }}
     >
-      <CardHeader
-        sx={{ paddingBottom: 1, alignItems: 'flex-start' }}
-        title={
-          <CharacterHeader character={character} compact headingLevel="h3" />
-        }
-        action={
-          <Tooltip
-            title={confirmDelete ? t('character.confirmDelete') : ''}
-            open={confirmDelete}
-            placement="top"
-            arrow
-          >
-            <IconButton
-              edge="end"
-              aria-label={t('character.delete')}
-              onClick={onDeleteClick}
-              ref={deleteButtonRef}
-              sx={{ marginRight: '5px' }}
-            >
-              <DeleteIcon />
-            </IconButton>
-          </Tooltip>
-        }
-      />
+      {/* The portrait comes first, so cards side by side line up whatever the length of their names. */}
+      <Tooltip
+        title={confirmDelete ? t('character.confirmDelete') : ''}
+        open={confirmDelete}
+        placement="top"
+        arrow
+      >
+        <IconButton
+          aria-label={t('character.delete')}
+          onClick={onDeleteClick}
+          ref={deleteButtonRef}
+          size="small"
+          sx={{
+            position: 'absolute',
+            top: 8,
+            right: 8,
+            zIndex: 1,
+            bgcolor: 'background.paper',
+            boxShadow: 1,
+            '&:hover': { bgcolor: 'background.paper' },
+          }}
+        >
+          <DeleteIcon fontSize="small" />
+        </IconButton>
+      </Tooltip>
       {to ? (
         <CardActionArea
           component={Link}
@@ -159,7 +170,15 @@ const CharacterSummary: FC<CharacterSummaryProps> = ({
           {body}
         </CardActionArea>
       ) : (
-        body
+        <Box
+          sx={{
+            flexGrow: 1,
+            display: 'flex',
+            flexDirection: 'column',
+          }}
+        >
+          {body}
+        </Box>
       )}
     </Card>
   );
