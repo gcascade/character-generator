@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-02
 
-**Status**: Clarified
+**Status**: Implemented
 
 **Input**: User description: "Character depth: add a new part to generated character stories, without AI, in English and French. Each character gets a personality trait (how they behave), a weakness or fear (what can make them falter), and a secret (something they hide, which a game master can use). Like the existing story parts (origin, training, turning point, goal, epithet), each is a fragment id chosen from data, rendered per locale with gendered text, rerollable, lockable like other parts, kept in saved characters, and carried by share links (older characters and older links without them must keep working, getting the new parts filled in). Fragments may depend on alignment or class where it makes sense (an evil character's secret differs from a good one's). The new parts appear on the character sheet in their own section, not repeated elsewhere. AI generation, when enabled, may write them too. Also consider whether side characters (NPCs) already have a secret section and keep wording consistent."
 

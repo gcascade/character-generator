@@ -501,5 +501,14 @@
   "arena.chronicle.monster": "Monstre",
   "arena.chronicle.monsterSlain": "{monster} : la créature tombe sous les coups des concurrents",
   "arena.chronicle.monsterLeft": "{monster} : la créature regagne sa fosse",
-  "arena.settings": "Réglages du match"
+  "arena.settings": "Réglages du match",
+  "depth.title": "Personnalité",
+  "depth.trait": "Trait de caractère",
+  "depth.weakness": "Faiblesse",
+  "depth.secret": "Secret",
+  "depth.reveal": "Révéler le secret",
+  "depth.hide": "Masquer le secret",
+  "reroll.trait": "Relancer le trait de caractère",
+  "reroll.weakness": "Relancer la faiblesse",
+  "reroll.secret": "Relancer le secret"
 }

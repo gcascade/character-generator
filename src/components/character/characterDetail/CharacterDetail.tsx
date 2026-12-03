@@ -22,6 +22,7 @@ import CharacterHeader from '../characterHeader/CharacterHeader';
 import CharacterImage from '../characterImage/CharacterImage';
 import PropertyList from '../propertyList/PropertyList';
 import { storyParagraphSx } from '../storyDialog/StoryDialog';
+import CharacterDepth from '../characterDepth/CharacterDepth';
 import WrittenInNotice from '../writtenInNotice/WrittenInNotice';
 
 type CharacterDetailProps = {
@@ -163,6 +164,12 @@ const CharacterDetail: FC<CharacterDetailProps> = ({
               ))}
             </Box>
           )}
+          <Box sx={{ mt: 3, pt: 2, borderTop: 1, borderColor: 'divider' }}>
+            <CharacterDepth
+              depth={rendered.depth}
+              secretKey={rendered.secretKey}
+            />
+          </Box>
         </CardContent>
         {(onOpenInGenerator || onDelete || onSave || shareAction) && (
           <CardActions

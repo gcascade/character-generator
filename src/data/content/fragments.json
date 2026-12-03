@@ -2178,5 +2178,676 @@
   {
     "id": "goal-home-again",
     "category": "goal"
+  },
+  {
+    "id": "trait-animal-kindness",
+    "category": "trait"
+  },
+  {
+    "id": "trait-dry-humour",
+    "category": "trait"
+  },
+  {
+    "id": "trait-fearless",
+    "category": "trait"
+  },
+  {
+    "id": "trait-patient",
+    "category": "trait"
+  },
+  {
+    "id": "trait-curious",
+    "category": "trait"
+  },
+  {
+    "id": "trait-generous",
+    "category": "trait",
+    "alignments": [
+      "Lawful Good",
+      "Neutral Good",
+      "Chaotic Good",
+      "Lawful Neutral",
+      "True Neutral",
+      "Chaotic Neutral"
+    ]
+  },
+  {
+    "id": "trait-blunt",
+    "category": "trait"
+  },
+  {
+    "id": "trait-charming",
+    "category": "trait"
+  },
+  {
+    "id": "trait-meticulous",
+    "category": "trait"
+  },
+  {
+    "id": "trait-storyteller",
+    "category": "trait"
+  },
+  {
+    "id": "trait-protective",
+    "category": "trait",
+    "alignments": [
+      "Lawful Good",
+      "Neutral Good",
+      "Chaotic Good",
+      "Lawful Neutral",
+      "True Neutral",
+      "Chaotic Neutral"
+    ]
+  },
+  {
+    "id": "trait-cold",
+    "category": "trait",
+    "alignments": [
+      "Lawful Neutral",
+      "True Neutral",
+      "Chaotic Neutral",
+      "Lawful Evil",
+      "Neutral Evil",
+      "Chaotic Evil"
+    ]
+  },
+  {
+    "id": "trait-cheerful",
+    "category": "trait"
+  },
+  {
+    "id": "trait-honourable",
+    "category": "trait",
+    "alignments": [
+      "Lawful Good",
+      "Neutral Good",
+      "Chaotic Good",
+      "Lawful Neutral",
+      "True Neutral",
+      "Chaotic Neutral"
+    ]
+  },
+  {
+    "id": "trait-scheming",
+    "category": "trait"
+  },
+  {
+    "id": "trait-superstitious",
+    "category": "trait"
+  },
+  {
+    "id": "trait-quiet",
+    "category": "trait"
+  },
+  {
+    "id": "trait-competitive",
+    "category": "trait"
+  },
+  {
+    "id": "trait-pious",
+    "category": "trait",
+    "classes": [
+      "Cleric",
+      "Paladin",
+      "Druid",
+      "Warrior",
+      "Ranger",
+      "Bard",
+      "Barbarian"
+    ]
+  },
+  {
+    "id": "trait-scholarly",
+    "category": "trait"
+  },
+  {
+    "id": "trait-restless",
+    "category": "trait"
+  },
+  {
+    "id": "trait-loyal",
+    "category": "trait"
+  },
+  {
+    "id": "trait-vain",
+    "category": "trait"
+  },
+  {
+    "id": "trait-cautious",
+    "category": "trait"
+  },
+  {
+    "id": "trait-merciful",
+    "category": "trait",
+    "alignments": [
+      "Lawful Good",
+      "Neutral Good",
+      "Chaotic Good"
+    ]
+  },
+  {
+    "id": "trait-ruthless",
+    "category": "trait",
+    "alignments": [
+      "Lawful Neutral",
+      "True Neutral",
+      "Chaotic Neutral",
+      "Lawful Evil",
+      "Neutral Evil",
+      "Chaotic Evil"
+    ]
+  },
+  {
+    "id": "trait-collector",
+    "category": "trait"
+  },
+  {
+    "id": "trait-night-owl",
+    "category": "trait"
+  },
+  {
+    "id": "trait-frugal",
+    "category": "trait"
+  },
+  {
+    "id": "trait-gambler",
+    "category": "trait"
+  },
+  {
+    "id": "trait-arcane-awe",
+    "category": "trait",
+    "classes": [
+      "Mage",
+      "Cleric",
+      "Druid",
+      "Bard",
+      "Paladin"
+    ]
+  },
+  {
+    "id": "trait-leader",
+    "category": "trait"
+  },
+  {
+    "id": "weakness-gluttony",
+    "category": "weakness",
+    "excludes": [
+      "trait-frugal"
+    ],
+    "flaw": "flaw-glutton"
+  },
+  {
+    "id": "weakness-cowardice",
+    "category": "weakness",
+    "excludes": [
+      "trait-fearless",
+      "trait-protective",
+      "trait-leader"
+    ],
+    "flaw": "flaw-coward"
+  },
+  {
+    "id": "weakness-temper",
+    "category": "weakness",
+    "excludes": [
+      "trait-patient",
+      "trait-quiet"
+    ],
+    "flaw": "flaw-hothead"
+  },
+  {
+    "id": "weakness-clumsy",
+    "category": "weakness",
+    "excludes": [
+      "trait-meticulous"
+    ],
+    "flaw": "flaw-clumsy"
+  },
+  {
+    "id": "weakness-gullible",
+    "category": "weakness",
+    "excludes": [
+      "trait-scheming",
+      "trait-cautious"
+    ],
+    "flaw": "flaw-gullible"
+  },
+  {
+    "id": "weakness-animals",
+    "category": "weakness",
+    "excludes": [
+      "trait-animal-kindness"
+    ],
+    "flaw": "flaw-beast-fear"
+  },
+  {
+    "id": "weakness-loud",
+    "category": "weakness",
+    "excludes": [
+      "trait-quiet"
+    ],
+    "flaw": "flaw-loud"
+  },
+  {
+    "id": "weakness-frail",
+    "category": "weakness",
+    "flaw": "flaw-frail"
+  },
+  {
+    "id": "weakness-greed",
+    "category": "weakness",
+    "excludes": [
+      "trait-generous"
+    ],
+    "flaw": "flaw-greedy"
+  },
+  {
+    "id": "weakness-bad-luck",
+    "category": "weakness",
+    "flaw": "flaw-unlucky"
+  },
+  {
+    "id": "weakness-heavy-sleeper",
+    "category": "weakness",
+    "excludes": [
+      "trait-night-owl"
+    ],
+    "flaw": "flaw-heavy-sleeper"
+  },
+  {
+    "id": "weakness-pride",
+    "category": "weakness"
+  },
+  {
+    "id": "weakness-drink",
+    "category": "weakness"
+  },
+  {
+    "id": "weakness-heights",
+    "category": "weakness"
+  },
+  {
+    "id": "weakness-dark",
+    "category": "weakness",
+    "excludes": [
+      "trait-night-owl"
+    ]
+  },
+  {
+    "id": "weakness-water",
+    "category": "weakness"
+  },
+  {
+    "id": "weakness-jealousy",
+    "category": "weakness"
+  },
+  {
+    "id": "weakness-trust",
+    "category": "weakness",
+    "excludes": [
+      "trait-loyal",
+      "trait-charming"
+    ]
+  },
+  {
+    "id": "weakness-soft-heart",
+    "category": "weakness",
+    "alignments": [
+      "Lawful Good",
+      "Neutral Good",
+      "Chaotic Good",
+      "Lawful Neutral",
+      "True Neutral",
+      "Chaotic Neutral"
+    ],
+    "excludes": [
+      "trait-cold",
+      "trait-ruthless"
+    ]
+  },
+  {
+    "id": "weakness-impatience",
+    "category": "weakness",
+    "excludes": [
+      "trait-patient",
+      "trait-cautious"
+    ]
+  },
+  {
+    "id": "weakness-nightmares",
+    "category": "weakness"
+  },
+  {
+    "id": "weakness-magic-fear",
+    "category": "weakness",
+    "classes": [
+      "Warrior",
+      "Barbarian",
+      "Rogue",
+      "Ranger"
+    ],
+    "excludes": [
+      "trait-arcane-awe"
+    ]
+  },
+  {
+    "id": "weakness-spell-hunger",
+    "category": "weakness",
+    "classes": [
+      "Mage",
+      "Druid",
+      "Bard"
+    ]
+  },
+  {
+    "id": "weakness-doubt",
+    "category": "weakness",
+    "classes": [
+      "Cleric",
+      "Paladin"
+    ]
+  },
+  {
+    "id": "weakness-cruelty",
+    "category": "weakness",
+    "alignments": [
+      "Lawful Evil",
+      "Neutral Evil",
+      "Chaotic Evil"
+    ],
+    "excludes": [
+      "trait-merciful",
+      "trait-protective"
+    ]
+  },
+  {
+    "id": "weakness-vanity",
+    "category": "weakness",
+    "excludes": [
+      "trait-frugal"
+    ]
+  },
+  {
+    "id": "weakness-gambling",
+    "category": "weakness",
+    "excludes": [
+      "trait-frugal"
+    ]
+  },
+  {
+    "id": "weakness-fire",
+    "category": "weakness"
+  },
+  {
+    "id": "weakness-crowds",
+    "category": "weakness",
+    "excludes": [
+      "trait-charming",
+      "trait-leader"
+    ]
+  },
+  {
+    "id": "weakness-honesty",
+    "category": "weakness",
+    "excludes": [
+      "trait-scheming",
+      "trait-storyteller"
+    ]
+  },
+  {
+    "id": "weakness-forgetful",
+    "category": "weakness",
+    "excludes": [
+      "trait-meticulous",
+      "trait-scholarly"
+    ]
+  },
+  {
+    "id": "weakness-stubborn",
+    "category": "weakness"
+  },
+  {
+    "id": "secret-noble-blood",
+    "category": "secret"
+  },
+  {
+    "id": "secret-debt",
+    "category": "secret"
+  },
+  {
+    "id": "secret-false-name",
+    "category": "secret"
+  },
+  {
+    "id": "secret-stolen-relic",
+    "category": "secret"
+  },
+  {
+    "id": "secret-spy",
+    "category": "secret",
+    "alignments": [
+      "Lawful Neutral",
+      "True Neutral",
+      "Chaotic Neutral",
+      "Lawful Evil",
+      "Neutral Evil",
+      "Chaotic Evil"
+    ]
+  },
+  {
+    "id": "secret-cursed",
+    "category": "secret"
+  },
+  {
+    "id": "secret-lost-child",
+    "category": "secret"
+  },
+  {
+    "id": "secret-witness",
+    "category": "secret"
+  },
+  {
+    "id": "secret-deserter",
+    "category": "secret"
+  },
+  {
+    "id": "secret-poisoner",
+    "category": "secret",
+    "alignments": [
+      "Lawful Neutral",
+      "True Neutral",
+      "Chaotic Neutral",
+      "Lawful Evil",
+      "Neutral Evil",
+      "Chaotic Evil"
+    ]
+  },
+  {
+    "id": "secret-pact",
+    "category": "secret"
+  },
+  {
+    "id": "secret-treasure-map",
+    "category": "secret"
+  },
+  {
+    "id": "secret-imposter-healer",
+    "category": "secret"
+  },
+  {
+    "id": "secret-secret-love",
+    "category": "secret"
+  },
+  {
+    "id": "secret-informer",
+    "category": "secret",
+    "alignments": [
+      "Lawful Neutral",
+      "True Neutral",
+      "Chaotic Neutral",
+      "Lawful Evil",
+      "Neutral Evil",
+      "Chaotic Evil"
+    ]
+  },
+  {
+    "id": "secret-anonymous-benefactor",
+    "category": "secret",
+    "alignments": [
+      "Lawful Good",
+      "Neutral Good",
+      "Chaotic Good"
+    ]
+  },
+  {
+    "id": "secret-freed-slaves",
+    "category": "secret",
+    "alignments": [
+      "Lawful Good",
+      "Neutral Good",
+      "Chaotic Good"
+    ]
+  },
+  {
+    "id": "secret-stolen-identity",
+    "category": "secret"
+  },
+  {
+    "id": "secret-assassin-target",
+    "category": "secret",
+    "alignments": [
+      "Lawful Neutral",
+      "True Neutral",
+      "Chaotic Neutral",
+      "Lawful Evil",
+      "Neutral Evil",
+      "Chaotic Evil"
+    ]
+  },
+  {
+    "id": "secret-cult",
+    "category": "secret"
+  },
+  {
+    "id": "secret-illiterate",
+    "category": "secret"
+  },
+  {
+    "id": "secret-royal-letter",
+    "category": "secret"
+  },
+  {
+    "id": "secret-twin",
+    "category": "secret"
+  },
+  {
+    "id": "secret-dragon-egg",
+    "category": "secret"
+  },
+  {
+    "id": "secret-forged-papers",
+    "category": "secret"
+  },
+  {
+    "id": "secret-fallen-paladin",
+    "category": "secret",
+    "classes": [
+      "Paladin",
+      "Cleric"
+    ]
+  },
+  {
+    "id": "secret-forbidden-spell",
+    "category": "secret",
+    "classes": [
+      "Mage",
+      "Druid",
+      "Bard",
+      "Cleric"
+    ]
+  },
+  {
+    "id": "secret-guild-thief",
+    "category": "secret",
+    "classes": [
+      "Rogue",
+      "Bard",
+      "Ranger",
+      "Warrior"
+    ]
+  },
+  {
+    "id": "secret-poisoned-blade",
+    "category": "secret",
+    "alignments": [
+      "Lawful Neutral",
+      "True Neutral",
+      "Chaotic Neutral",
+      "Lawful Evil",
+      "Neutral Evil",
+      "Chaotic Evil"
+    ]
+  },
+  {
+    "id": "secret-dying",
+    "category": "secret"
+  },
+  {
+    "id": "secret-heir-killer",
+    "category": "secret",
+    "alignments": [
+      "Lawful Evil",
+      "Neutral Evil",
+      "Chaotic Evil"
+    ]
+  },
+  {
+    "id": "secret-master-plan",
+    "category": "secret",
+    "alignments": [
+      "Lawful Evil",
+      "Neutral Evil",
+      "Chaotic Evil"
+    ]
+  },
+  {
+    "id": "secret-vampire-bite",
+    "category": "secret"
+  },
+  {
+    "id": "secret-hidden-faith",
+    "category": "secret"
+  },
+  {
+    "id": "secret-saved-enemy",
+    "category": "secret"
+  },
+  {
+    "id": "secret-shapechanger",
+    "category": "secret"
+  },
+  {
+    "id": "secret-prophecy",
+    "category": "secret"
+  },
+  {
+    "id": "secret-crown-jewel",
+    "category": "secret"
+  },
+  {
+    "id": "secret-burned-village",
+    "category": "secret"
+  },
+  {
+    "id": "secret-rescue-promise",
+    "category": "secret"
+  },
+  {
+    "id": "secret-secret-wealth",
+    "category": "secret"
+  },
+  {
+    "id": "secret-monster-friend",
+    "category": "secret"
   }
 ]

@@ -125,6 +125,9 @@ describe('fragments and names', () => {
       training: 'trainings',
       turningPoint: 'turningPoints',
       goal: 'goals',
+      trait: 'traits',
+      weakness: 'weaknesses',
+      secret: 'secrets',
     };
     for (const fragment of fragments) {
       expect(
@@ -156,6 +159,10 @@ describe('fragments and names', () => {
         alignment,
       ).toBeGreaterThanOrEqual(3);
     }
+    // Spec 017 FR-012.
+    expect(count('trait')).toBeGreaterThanOrEqual(30);
+    expect(count('weakness')).toBeGreaterThanOrEqual(30);
+    expect(count('secret')).toBeGreaterThanOrEqual(40);
   });
 
   it('has at least 40 epithets, in both languages', () => {

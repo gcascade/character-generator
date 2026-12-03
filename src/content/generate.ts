@@ -9,6 +9,13 @@ import {
 } from '../types/character';
 import { EPITHET_IDS, FRAGMENTS, type FragmentCategory, NAMES } from './data';
 import {
+  type DepthPart,
+  keepFitting,
+  pickDepth,
+  rerollDepth,
+  withDepth,
+} from './depth';
+import {
   type CharacterTemplate,
   compatibleRaceGenders,
   firstNamesFor,
@@ -56,6 +63,7 @@ const pickContent = (
   turningPointId: pick(fragmentIds('turningPoint', character)),
   goalId: pick(fragmentIds('goal', character)),
   epithetId: pick(EPITHET_IDS),
+  ...pickDepth(character),
 });
 
 const orPick = <T>(value: T | undefined, items: readonly T[]) =>
@@ -100,7 +108,7 @@ export const generateRandomCharacter = (
 
 /** Content references of a character, created for characters saved by older versions. */
 const contentOf = (character: Character): ContentRefs =>
-  character.content ?? pickContent(character);
+  withDepth(character, character.content ?? pickContent(character));
 
 const withoutBackgroundText = (character: Character): Character => {
   const copy = { ...character };
@@ -163,7 +171,7 @@ export const rerollWithApp = (
         Object.values(CharacterClasses),
         character.characterClass,
       );
-      return {
+      return keepFitting({
         ...withoutBackgroundText(character),
         characterClass,
         content: {
@@ -172,14 +180,14 @@ export const rerollWithApp = (
             fragmentIds('training', { ...character, characterClass }),
           ),
         },
-      };
+      });
     }
     case 'alignment': {
       const alignment = pickOther<CharacterAlignment>(
         Object.values(CharacterAlignments),
         character.alignment,
       );
-      return {
+      return keepFitting({
         ...withoutBackgroundText(character),
         alignment,
         content: {
@@ -188,7 +196,7 @@ export const rerollWithApp = (
             fragmentIds('turningPoint', { ...character, alignment }),
           ),
         },
-      };
+      });
     }
     case 'gender': {
       const genders = fitting('gender', { ...others, race: character.race });
@@ -246,3 +254,7 @@ export const rerollWithApp = (
       return character;
   }
 };
+
+/** Rerolls a trait, weakness or secret alone (spec 017 FR-006): the same character when nothing else fits. */
+export const rerollDepthPart = (character: Character, part: DepthPart) =>
+  rerollDepth(character, part, contentOf(character));

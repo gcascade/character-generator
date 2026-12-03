@@ -2,6 +2,7 @@ import {
   newCharacterSchema,
   storedSettingsSchema,
   validateContribution,
+  validateDepth,
 } from './schemas';
 import { DEFAULT_SETTINGS } from './storage';
 
@@ -89,5 +90,17 @@ describe('storedSettingsSchema', () => {
         ollama: { baseUrl: 'ftp://host', model: 'm' },
       }).success,
     ).toBe(false);
+  });
+});
+
+describe('validateDepth (spec 017)', () => {
+  it('keeps the valid parts and drops the others', () => {
+    expect(
+      validateDepth({
+        depth: { trait: 'Hums a lot.', weakness: '', secret: 'x'.repeat(301) },
+      }),
+    ).toEqual({ trait: 'Hums a lot.' });
+    expect(validateDepth({ depth: { weakness: 42 } })).toBeUndefined();
+    expect(validateDepth({})).toBeUndefined();
   });
 });

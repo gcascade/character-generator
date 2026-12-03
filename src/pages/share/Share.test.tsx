@@ -78,6 +78,18 @@ describe('Share page', () => {
     expect(stored('characters')).toEqual([]);
   });
 
+  it('shows the shared personality, the secret hidden until revealed (spec 017)', async () => {
+    const character = generateRandomCharacter();
+    const { depth } = renderCharacter(character, 'en');
+    renderLink(shareUrl({ kind: 'character', character }, BASE));
+    expect(screen.getByText(depth.trait)).toBeInTheDocument();
+    expect(screen.queryByText(depth.secret)).not.toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Reveal the secret' }),
+    );
+    expect(screen.getByText(depth.secret)).toBeInTheDocument();
+  });
+
   it('shows the story in the visitor language', () => {
     const character = generateRandomCharacter();
     renderLink(shareUrl({ kind: 'character', character }, BASE), 'fr');

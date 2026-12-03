@@ -15,7 +15,7 @@ import {
   translatePrompt,
 } from './prompts';
 import { type AiProvider, withTimeout } from './providers';
-import { type NameField, validateContribution } from './schemas';
+import { type NameField, validateContribution, validateDepth } from './schemas';
 import type {
   AiContributionField,
   ConnectionTestResult,
@@ -115,9 +115,14 @@ export const generateCharacter = async (
     return appOnly(base, new AiError('invalid-answer', provider.type));
   }
   const completedFields = asked.filter((field) => !valid[field]);
+  // Optional: missing or invalid parts keep the app's own (spec 017 FR-011).
+  const depthText = validateDepth(answer);
   return {
     // Missing fields keep the app's values (an epithet from content, rendered in any language).
-    character: writtenByAi({ ...base, ...valid }, locale),
+    character: writtenByAi(
+      { ...base, ...valid, ...(depthText && { depthText }) },
+      locale,
+    ),
     source: completedFields.length ? 'ai-completed' : 'ai',
     completedFields,
   };

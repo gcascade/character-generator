@@ -6,6 +6,7 @@ import {
   Genders,
 } from '../types/character';
 import { NAMES } from './data';
+import { depthFragment, fitsDepth } from './depth';
 import { slug } from './slug';
 import { renderCharacter } from './character';
 import {
@@ -90,10 +91,18 @@ describe('rerollWithApp', () => {
   ] as const)('changes the %s and only the %s', (property, ref) => {
     const next = rerollWithApp(base, property);
     expect(next[property]).not.toBe(base[property]);
-    expect({ ...next.content, [ref]: '' }).toEqual({
+    // Personality parts change only when they no longer fit (spec 017 FR-007).
+    const depth = { traitId: '', weaknessId: '', secretId: '' };
+    expect({ ...next.content, ...depth, [ref]: '' }).toEqual({
       ...base.content,
+      ...depth,
       [ref]: '',
     });
+    for (const key of ['traitId', 'weaknessId', 'secretId'] as const) {
+      const before = depthFragment(base.content?.[key]);
+      if (before && fitsDepth(before, next) && key !== 'weaknessId')
+        expect(next.content?.[key]).toBe(base.content?.[key]);
+    }
   });
 
   it('rerolls the epithet reference only', () => {

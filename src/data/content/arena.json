@@ -4,11 +4,11 @@
       "Warrior": {
         "signature": ["melee", "endurance", "athletics"],
         "base": {
-          "melee": 66,
+          "melee": 64,
           "endurance": 60,
-          "athletics": 55,
+          "athletics": 52,
           "ranged": 40,
-          "intimidation": 45,
+          "intimidation": 40,
           "perception": 40,
           "survival": 40,
           "persuasion": 30,
@@ -242,7 +242,7 @@
     },
     "hp": {
       "Barbarian": 5,
-      "Warrior": 4,
+      "Warrior": 3,
       "Paladin": 5,
       "Ranger": 3,
       "Druid": 2,

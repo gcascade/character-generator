@@ -49,4 +49,27 @@ describe('CharacterBackground', () => {
     render(<ShortContent />);
     expect(screen.queryByRole('button', { name: 'Read the story' })).toBeNull();
   });
+
+  test('shows the personality and rerolls the secret, hidden again (spec 017)', async () => {
+    render(<LongContent />);
+    expect(
+      screen.getByRole('heading', { name: 'Personality' }),
+    ).toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Reveal the secret' }),
+    );
+    const secret = () =>
+      screen.getByRole('button', { name: 'Hide the secret' })
+        .previousElementSibling?.textContent;
+    const before = secret();
+    expect(before).toBeTruthy();
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Reroll the secret' }),
+    );
+    // A new secret starts hidden.
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Reveal the secret' }),
+    );
+    expect(secret()).not.toBe(before);
+  });
 });

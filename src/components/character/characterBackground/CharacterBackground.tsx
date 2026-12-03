@@ -3,7 +3,10 @@ import { Box, Button, Typography } from '@mui/material';
 import React, { FC, useContext, useRef, useState } from 'react';
 import { renderCharacter } from '../../../content/character';
 import { label } from '../../../content/labels';
+import { rerollDepthPart } from '../../../content/generate';
+import { AlertManagerContext } from '../../../contexts/AlertManagerContext';
 import { CharacterContext } from '../../../contexts/CharacterContext';
+import CharacterDepth from '../characterDepth/CharacterDepth';
 import { useLocale, useT } from '../../../i18n';
 import StoryDialog, { storyParagraphSx } from '../storyDialog/StoryDialog';
 import WrittenInNotice from '../writtenInNotice/WrittenInNotice';
@@ -27,13 +30,14 @@ const CharacterBackground: FC<CharacterBackgroundProps> = ({
   const t = useT();
   const { locale } = useLocale();
   const context = useContext(CharacterContext);
+  const alerts = useContext(AlertManagerContext);
 
   if (!context) {
     throw new Error(
       'CharacterBackground must be used within a CharacterProvider',
     );
   }
-  const { character } = context;
+  const { character, setCharacter } = context;
   const rendered = renderCharacter(character, locale);
   const { title, content } = rendered.background;
   const { race, characterClass, gender, alignment } = character;
@@ -87,6 +91,23 @@ const CharacterBackground: FC<CharacterBackgroundProps> = ({
         subtitle={subtitle}
         paragraphs={content}
       />
+      <Box sx={{ mt: 2 }}>
+        <CharacterDepth
+          depth={rendered.depth}
+          secretKey={rendered.secretKey}
+          headingLevel="h3"
+          onReroll={(part) => {
+            const next = rerollDepthPart(character, part);
+            if (next === character)
+              alerts?.addAlert({
+                severity: 'info',
+                title: t('alert.info'),
+                message: t('reroll.nothingElseFits'),
+              });
+            else setCharacter(next);
+          }}
+        />
+      </Box>
     </Box>
   );
 };

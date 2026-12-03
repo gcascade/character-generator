@@ -16,6 +16,7 @@ import {
   CharacterAlignments,
   CharacterClasses,
   type Character,
+  type ContentRefs,
 } from '../types/character';
 import type { Party } from '../types/party';
 import type { Npc } from '../types/npc';
@@ -58,6 +59,7 @@ import {
 import { ARENA, NAMES, STARTING_ITEMS, type ArenaEventKind } from './data';
 import { balanceOf } from './partyDepth';
 import { generateRandomCharacter } from './generate';
+import { depthFragment, withDepth } from './depth';
 import { generateParty, renderParty } from './party';
 import { createRandom, newSeed, type Random } from './random';
 import { check, rollSkills } from './skills';
@@ -84,6 +86,18 @@ export const emptySetup = (): ArenaSetup => ({
   seed: newSeed(),
   shownRounds: 0,
 });
+
+/** The arena flaw a character's weakness becomes, if it has one (spec 017 FR-014). */
+export const weaknessFlaw = (character: Character) => {
+  const content = character.content ?? ({} as ContentRefs);
+  const { weaknessId } = withDepth(character, content);
+  return depthFragment(weaknessId)?.flaw;
+};
+
+const flawPerks = (character: Character) => {
+  const flaw = weaknessFlaw(character);
+  return flaw ? [flaw] : [];
+};
 
 /** A copy of a character for the arena: no saved id, so the roster never edits it. */
 const snapshot = (character: Character): Character => {
@@ -116,7 +130,7 @@ export const addCharacter = (
         id,
         character: snapshot(character),
         sideId: id,
-        perks: [],
+        perks: flawPerks(character),
         items: [],
         sourceId,
       },
@@ -152,7 +166,7 @@ export const addParty = (
     character: snapshot(m.character),
     sideId,
     ...(m.role && { role: m.role }),
-    perks: [],
+    perks: flawPerks(m.character),
     items: [],
     sourceId: `${party.id}:${m.id}`,
   }));
@@ -303,7 +317,11 @@ export const randomLoadouts = (
   shownRounds: 0,
   contestants: setup.contestants.map((c) => ({
     ...c,
-    perks: [random.pick(STRENGTHS), random.pick(FLAWS)],
+    // A weakness with an arena equivalent stays the flaw (spec 017 FR-014).
+    perks: [
+      random.pick(STRENGTHS),
+      weaknessFlaw(c.character) ?? random.pick(FLAWS),
+    ],
     items: random
       .shuffle(STARTING_ITEMS.map((i) => i.id))
       .slice(0, 1 + random.int(MAX_ITEMS)),

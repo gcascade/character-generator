@@ -8,6 +8,7 @@ import {
 } from '../types/character';
 
 const text = z.string().trim().min(1).max(4000);
+const depthLine = z.string().trim().min(1).max(300);
 
 const backgroundSchema = z.object({
   title: z.string().max(400),
@@ -39,8 +40,20 @@ export const storedCharacterSchema = z
         turningPointId: text,
         goalId: text,
         epithetId: text,
+        traitId: text.optional(),
+        weaknessId: text.optional(),
+        secretId: text.optional(),
       })
       .optional(),
+    /** Trait, weakness or secret written by the AI (spec 017). */
+    depthText: z
+      .object({
+        trait: depthLine.optional(),
+        weakness: depthLine.optional(),
+        secret: depthLine.optional(),
+      })
+      .optional()
+      .catch(undefined),
     epithet: z.string().max(400).optional(),
     background: backgroundSchema.optional(),
     textLanguage: z.enum(['en', 'fr']).optional(),
