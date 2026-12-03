@@ -159,8 +159,9 @@ describe('arena roster (spec 012 US1)', () => {
       'item-bow',
       'item-rope',
     ]);
+    // Against no perk at all: a random contestant may enter with its weakness's flaw (spec 017).
     expect(contestantSkills(setPerks(setup, id, ['perk-tough']), id).hp).toBe(
-      contestantSkills(setup, id).hp + 8,
+      contestantSkills(setPerks(setup, id, []), id).hp + 8,
     );
   });
 
