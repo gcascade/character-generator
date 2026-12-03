@@ -88,8 +88,8 @@ description: "Tasks for spec 017: character trait, weakness and secret"
 
 ## Phase 9: Polish
 
-- [ ] T025 Update CLAUDE.md (story parts, `depth.ts`, `c2.` links, hidden secret, arena flaw)
-- [ ] T026 Run `npm run test:run`, `npm run typecheck`, `npm run lint`, `npm run build`, and walk through quickstart.md with screenshots at 1280 and 390 px
+- [x] T025 Update CLAUDE.md (story parts, `depth.ts`, `c2.` links, hidden secret, arena flaw)
+- [x] T026 Run `npm run test:run`, `npm run typecheck`, `npm run lint`, `npm run build`, and walk through quickstart.md with screenshots at 1280 and 390 px
 
 ## Dependencies
 
