@@ -13,4 +13,11 @@ describe('NarratorPicker (maintainer feedback)', () => {
     await userEvent.click(screen.getByRole('option', { name: 'Sarcastic' }));
     expect(onChange).toHaveBeenCalledWith('sarcastic');
   });
+
+  it('offers a narrator drawn for each match', () => {
+    render(<NarratorPicker voice="random" onChange={vi.fn()} />);
+    expect(
+      screen.getByRole('combobox', { name: 'Narrator' }),
+    ).toHaveTextContent('Random');
+  });
 });

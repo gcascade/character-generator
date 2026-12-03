@@ -15,3 +15,4 @@ type Story = StoryObj<typeof meta>;
 
 export const SingleMatch: Story = {};
 export const TournamentOfThree: Story = { args: { matches: 3 } };
+export const LargestTournament: Story = { args: { matches: 9 } };

@@ -1583,6 +1583,8 @@ export const tournamentStandings = (
       { id: c.id, points: 0, wins: 0, defeats: 0 },
     ]),
   );
+  // A roster that cannot start yet (a tournament chosen before adding fighters) has no matches.
+  if (!canStart(setup).ok) return [...rows.values()];
   for (let n = 0; n <= upTo; n++) {
     const played = tournamentMatch(setup, n);
     const match = simulate(played);

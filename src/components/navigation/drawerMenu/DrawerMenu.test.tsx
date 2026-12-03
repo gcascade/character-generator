@@ -17,7 +17,7 @@ describe('DrawerMenu', () => {
     expect(
       screen.getByRole('link', { name: 'Character Generator' }),
     ).toHaveAttribute('href', '/');
-    expect(screen.getByRole('link', { name: 'My Characters' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'My collection' })).toHaveAttribute(
       'href',
       '/characters',
     );
@@ -61,7 +61,7 @@ describe('DrawerMenu language selector', () => {
     fireEvent.click(screen.getByRole('button', { name: 'French' }));
 
     expect(
-      screen.getByRole('link', { name: 'Mes personnages' }),
+      screen.getByRole('link', { name: 'Ma collection' }),
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Français' })).toHaveAttribute(
       'aria-pressed',

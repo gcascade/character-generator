@@ -1,14 +1,17 @@
 import { FormControl, InputLabel, MenuItem, Select } from '@mui/material';
 import React, { FC } from 'react';
-import { VOICES, type Voice } from '../../../content/storedPlayback';
+import {
+  VOICE_CHOICES,
+  type VoiceChoice,
+} from '../../../content/storedPlayback';
 import { useT } from '../../../i18n';
 
 type NarratorPickerProps = {
-  voice: Voice;
-  onChange: (voice: Voice) => void;
+  voice: VoiceChoice;
+  onChange: (voice: VoiceChoice) => void;
 };
 
-/** The narrator's voice, chosen with the rest of the arena (maintainer feedback). */
+/** The narrator's voice, or one drawn for each match (maintainer feedback). */
 const NarratorPicker: FC<NarratorPickerProps> = ({ voice, onChange }) => {
   const t = useT();
   return (
@@ -18,9 +21,9 @@ const NarratorPicker: FC<NarratorPickerProps> = ({ voice, onChange }) => {
         labelId="arena-voice"
         label={t('arena.voice')}
         value={voice}
-        onChange={(event) => onChange(event.target.value as Voice)}
+        onChange={(event) => onChange(event.target.value as VoiceChoice)}
       >
-        {VOICES.map((value) => (
+        {VOICE_CHOICES.map((value) => (
           <MenuItem key={value} value={value}>
             {t(`arena.voice.${value}`)}
           </MenuItem>

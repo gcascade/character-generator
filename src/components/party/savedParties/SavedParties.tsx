@@ -10,6 +10,7 @@ import {
   CardContent,
   Typography,
 } from '@mui/material';
+import CardGrid from '../../common/cardGrid/CardGrid';
 import React, { FC, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { label } from '../../../content/labels';
@@ -115,7 +116,7 @@ const SavedPartyCard: FC<{ party: Party }> = ({ party }) => {
   );
 };
 
-/** The "Parties" tab of My characters (spec 004 US3). */
+/** The "Parties" tab of My collection (spec 004 US3). */
 const SavedParties: FC = () => {
   const t = useT();
   const { savedParties } = useParty();
@@ -129,22 +130,11 @@ const SavedParties: FC = () => {
   }
 
   return (
-    <Box
-      sx={{
-        display: 'grid',
-        gridTemplateColumns: {
-          xs: 'minmax(0, 1fr)',
-          sm: 'repeat(2, minmax(0, 1fr))',
-          lg: 'repeat(3, minmax(0, 1fr))',
-        },
-        gap: 2.5,
-        mt: 3,
-      }}
-    >
+    <CardGrid label={t('characters.tab.parties')}>
       {savedParties.map((party) => (
         <SavedPartyCard key={party.id} party={party} />
       ))}
-    </Box>
+    </CardGrid>
   );
 };
 

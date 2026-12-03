@@ -89,7 +89,7 @@ The **Party** page generates 2 to 6 adventurers at once: classes are all differe
 repeats), alignments are **Harmonious** (never Good with Evil) or **Anything goes**, and no two members share a first
 name. Shared settings (race, class, gender, alignment) apply to every member; keep a member with its padlock, or
 replace just one. The company gets a name and a story in both languages (written by the AI when a provider is set).
-Save a member or the whole party: saved parties are in the **Parties** tab of **My characters**.
+Save a member or the whole party: saved parties are in the **Parties** tab of **My collection**.
 
 Each party also gets:
 
@@ -106,7 +106,7 @@ noble… Each has a name, race, gender, age and one of 20 occupations, plus a sh
 way of speaking, a rumour, a secret and an opinion of adventurers, in both languages. Choose the occupation, race or
 gender (or leave them to chance), reroll any property or section with its die, and lock properties to keep them.
 **Generate 5** shows five quick cards to populate a place; open one to see its full sheet. Saved side characters are
-in the **Side characters** tab of **My characters**, each with its own page, and can be shared by link. With an AI
+in the **Side characters** tab of **My collection**, each with its own page, and can be shared by link. With an AI
 provider, the AI writes the name and the sheet.
 
 # Arena
@@ -146,9 +146,9 @@ the character or party anywhere: everything is in the link, after the `#`, so it
 not private: anyone with the link can see the character. App-made stories open in the visitor's language; AI-written
 text is shown as written. The visitor can save the character or party, or open it in the generator.
 
-# My characters
+# My collection
 
-Saved characters are listed in **My characters**. Click one to open its page (`/characters/<id>`): portrait, every
+Saved characters are listed in **My collection**. Click one to open its page (`/characters/<id>`): portrait, every
 property and the full story. From there you can open it again in the generator, delete it, or translate AI-written
 text.
 

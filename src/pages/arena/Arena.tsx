@@ -76,7 +76,12 @@ import useParty from '../../hooks/useParty';
 import useShare from '../../hooks/useShare';
 import { useLocale, useT } from '../../i18n';
 import type { ArenaSetup, Match, Round } from '../../types/arena';
-import { SPEED_STEPS, SPEEDS, type Speed } from '../../content/storedPlayback';
+import {
+  SPEED_STEPS,
+  SPEEDS,
+  type Speed,
+  voiceFor,
+} from '../../content/storedPlayback';
 
 const Roster: FC<{ setup: ArenaSetup }> = ({ setup }) => {
   const t = useT();
@@ -235,6 +240,8 @@ const MatchView: FC<MatchViewProps> = ({
   }, [finished, match, onFinished]);
   // With the guests who entered (spec 013), for texts, cards and the summary.
   const full = useMemo(() => matchSetup(setup, match), [setup, match]);
+  // A random narrator is drawn from the match's seed, so a replay keeps the same voice.
+  const voice = voiceFor(playback.voice, seed);
   const standingAfter = match.rounds.map(
     (round) => Object.values(round.after).filter((f) => f.standing).length,
   );
@@ -370,7 +377,7 @@ const MatchView: FC<MatchViewProps> = ({
           typing={playing && index === shown - 1 && partial !== undefined}
           onTyped={() => setTyped(typingKey)}
           typeStep={speed.chars}
-          voice={playback.voice}
+          voice={voice}
         />
       ))}
       {finished && (
@@ -432,9 +439,7 @@ const MatchView: FC<MatchViewProps> = ({
         <Button startIcon={<ShareIcon />} onClick={() => void onShare()}>
           {t('arena.share')}
         </Button>
-        {finished && (
-          <ExportMenu setup={setup} match={match} voice={playback.voice} />
-        )}
+        {finished && <ExportMenu setup={setup} match={match} voice={voice} />}
         {onUseRoster && (
           <Button startIcon={<UseIcon />} onClick={onUseRoster}>
             {t('arena.useRoster')}
