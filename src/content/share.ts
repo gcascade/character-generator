@@ -21,6 +21,7 @@ import {
 } from './data';
 import { completeParty } from './partyDepth';
 import { fragmentIds } from './generate';
+import { depthCandidates, withDepth } from './depth';
 import { MAX_PARTY_SIZE, MIN_PARTY_SIZE } from './party';
 import { storedCharacterSchema } from './storedCharacter';
 import { arenaSetupSchema } from './storedArena';
@@ -93,6 +94,10 @@ const REF_KEYS: RefKey[] = [
   'turningPointId',
   'goalId',
   'epithetId',
+  // Spec 017: links made before it carry the first six only.
+  'traitId',
+  'weaknessId',
+  'secretId',
 ];
 
 const candidatesFor = (key: RefKey, character: Character): string[] => {
@@ -109,6 +114,12 @@ const candidatesFor = (key: RefKey, character: Character): string[] => {
       return fragmentIds('goal', character);
     case 'epithetId':
       return [...EPITHET_IDS];
+    case 'traitId':
+      return depthCandidates('trait', character);
+    case 'weaknessId':
+      return depthCandidates('weakness', character);
+    case 'secretId':
+      return depthCandidates('secret', character);
   }
 };
 
@@ -131,37 +142,44 @@ const textSchema = z.tuple([
   z.array(z.string().max(4000)).max(20).nullable(),
 ]);
 
+const refsSchema = z.union([
+  z.array(slug).length(6),
+  z.array(slug).length(REF_KEYS.length),
+  z.literal(0),
+]);
+
+/** Trait, weakness and secret written by the AI (spec 017). */
+const depthTextSchema = z.tuple([
+  z.string().max(300).nullable(),
+  z.string().max(300).nullable(),
+  z.string().max(300).nullable(),
+]);
+
+const identity = [
+  name.min(1),
+  name,
+  index(RACES),
+  index(CLASSES),
+  index(GENDERS),
+  index(ALIGNMENTS),
+  z.number().int().min(0).max(100000),
+  refsSchema,
+] as const;
+
 const characterPayload = z.union([
-  z.tuple([
-    name.min(1),
-    name,
-    index(RACES),
-    index(CLASSES),
-    index(GENDERS),
-    index(ALIGNMENTS),
-    z.number().int().min(0).max(100000),
-    z.union([z.array(slug).length(6), z.literal(0)]),
-  ]),
-  z.tuple([
-    name.min(1),
-    name,
-    index(RACES),
-    index(CLASSES),
-    index(GENDERS),
-    index(ALIGNMENTS),
-    z.number().int().min(0).max(100000),
-    z.union([z.array(slug).length(6), z.literal(0)]),
-    textSchema,
-  ]),
+  z.tuple(identity),
+  z.tuple([...identity, textSchema]),
+  z.tuple([...identity, textSchema.nullable(), depthTextSchema]),
 ]);
 
 type CharacterPayload = z.infer<typeof characterPayload>;
 
 const toPayload = (character: Character): CharacterPayload => {
-  const { content } = character;
+  // Every part is shared, older characters' included (spec 017).
+  const content = character.content && withDepth(character, character.content);
   const refs = content
     ? REF_KEYS.map((key) =>
-        shorten(content[key], candidatesFor(key, character)),
+        shorten(content[key] as string, candidatesFor(key, character)),
       )
     : (0 as const);
   const base = [
@@ -176,23 +194,30 @@ const toPayload = (character: Character): CharacterPayload => {
   ] as const;
   const written =
     character.epithet !== undefined || character.background !== undefined;
-  if (!written) return [...base];
-  return [
-    ...base,
-    [
-      character.textLanguage ?? 'en',
-      character.textSource ?? 'legacy',
-      character.epithet ?? null,
-      character.background?.title ?? null,
-      character.background?.content ?? null,
-    ],
-  ];
+  const text = written
+    ? ([
+        character.textLanguage ?? 'en',
+        character.textSource ?? 'legacy',
+        character.epithet ?? null,
+        character.background?.title ?? null,
+        character.background?.content ?? null,
+      ] as const)
+    : null;
+  const depth = character.depthText;
+  if (depth)
+    return [
+      ...base,
+      text && [...text],
+      [depth.trait ?? null, depth.weakness ?? null, depth.secret ?? null],
+    ];
+  return text ? [...base, [...text]] : [...base];
 };
 
 const fromPayload = (payload: unknown): Character | undefined => {
   const parsed = characterPayload.safeParse(payload);
   if (!parsed.success) return undefined;
-  const [firstName, lastName, r, c, g, a, age, refs, text] = parsed.data;
+  const [firstName, lastName, r, c, g, a, age, refs, text, depthText] =
+    parsed.data;
   const character: Character = {
     firstName,
     lastName,
@@ -203,12 +228,23 @@ const fromPayload = (payload: unknown): Character | undefined => {
     age,
   };
   if (refs !== 0) {
+    // Links without depth get it from the character, the same on every open (spec 017).
     character.content = Object.fromEntries(
-      REF_KEYS.map((key, i) => [
+      REF_KEYS.slice(0, refs.length).map((key, i) => [
         key,
         resolve(refs[i], candidatesFor(key, character)),
       ]),
     ) as ContentRefs;
+  }
+  if (depthText) {
+    const [trait, weakness, secret] = depthText;
+    character.depthText = {
+      ...(trait !== null && { trait }),
+      ...(weakness !== null && { weakness }),
+      ...(secret !== null && { secret }),
+    };
+    character.textLanguage ??= text?.[0] ?? 'en';
+    character.textSource ??= 'ai';
   }
   if (text) {
     const [language, source, epithet, title, paragraphs] = text;
@@ -562,7 +598,8 @@ export const decodeNpc = (data: string): Npc | undefined => {
 };
 
 const PREFIX = {
-  character: 'c1.',
+  character: 'c2.',
+  characterV1: 'c1.',
   party: 'p2.',
   partyV1: 'p1.',
   npc: 'n1.',
@@ -591,9 +628,12 @@ export type SharedContent =
 /** Reads the `#…` part of a share link; `undefined` when it cannot be read (FR-007). */
 export const parseShareHash = (hash: string): SharedContent | undefined => {
   const value = hash.startsWith('#') ? hash.slice(1) : hash;
-  if (value.startsWith(PREFIX.character)) {
-    const character = decodeCharacter(value.slice(PREFIX.character.length));
-    return character && { kind: 'character', character };
+  // c1. links (before spec 017) have six refs; the decoder reads both.
+  for (const prefix of [PREFIX.character, PREFIX.characterV1]) {
+    if (value.startsWith(prefix)) {
+      const character = decodeCharacter(value.slice(prefix.length));
+      return character && { kind: 'character', character };
+    }
   }
   if (value.startsWith(PREFIX.npc)) {
     const npc = decodeNpc(value.slice(PREFIX.npc.length));

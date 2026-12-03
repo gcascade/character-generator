@@ -1305,3 +1305,29 @@ describe('wounds, team gear and the last word (maintainer feedback)', () => {
     expect(shared).toBeGreaterThan(0);
   });
 });
+
+describe('weaknesses become arena flaws (spec 017 FR-014)', () => {
+  it('enters a glutton with the Glutton flaw, and random loadouts keep it', () => {
+    const base = generateRandomCharacter({ alignment: 'True Neutral' });
+    const glutton = {
+      ...base,
+      id: 'saved-glutton',
+      content: {
+        ...base.content!,
+        traitId: 'trait-dry-humour',
+        weaknessId: 'weakness-gluttony',
+      },
+    };
+    const setup = addCharacter(emptySetup(), glutton);
+    expect(setup.contestants[0].perks).toEqual(['flaw-glutton']);
+    const drawn = randomLoadouts(setup, createRandom('loadout'));
+    expect(drawn.contestants[0].perks[1]).toBe('flaw-glutton');
+    // A weakness without an arena equivalent leaves the flaw free.
+    const proud = addCharacter(emptySetup(), {
+      ...glutton,
+      id: 'saved-proud',
+      content: { ...glutton.content, weaknessId: 'weakness-pride' },
+    });
+    expect(proud.contestants[0].perks).toEqual([]);
+  });
+});

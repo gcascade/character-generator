@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { AiContribution, AiContributionField } from './types';
 import { PROVIDER_TYPES } from './types';
+import type { DepthText } from '../types/character';
 
 // --- What an AI provider may write (data-model.md, AiContribution) ---
 
@@ -11,6 +12,29 @@ export const backgroundSchema = z.object({
   title: z.string().trim().min(1).max(120),
   content: z.array(z.string().trim().min(1).max(2000)).min(1).max(10),
 });
+
+/** A trait, weakness or secret written by the AI (spec 017). */
+const depthLineSchema = z.string().trim().min(1).max(300);
+export const depthSchema = z.object({
+  trait: depthLineSchema.optional(),
+  weakness: depthLineSchema.optional(),
+  secret: depthLineSchema.optional(),
+});
+
+/** The valid parts of an answer's `depth`, each on its own (FR-011); nothing when none is valid. */
+export const validateDepth = (answer: unknown): DepthText | undefined => {
+  if (typeof answer !== 'object' || answer === null) return undefined;
+  const depth = (answer as Record<string, unknown>).depth;
+  if (typeof depth !== 'object' || depth === null) return undefined;
+  const valid: DepthText = {};
+  for (const part of ['trait', 'weakness', 'secret'] as const) {
+    const result = depthLineSchema.safeParse(
+      (depth as Record<string, unknown>)[part],
+    );
+    if (result.success) valid[part] = result.data;
+  }
+  return Object.keys(valid).length ? valid : undefined;
+};
 
 export const contributionFieldSchemas = {
   firstName: firstNameSchema,

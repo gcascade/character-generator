@@ -4,6 +4,7 @@ import type { Character } from '../types/character';
 import {
   backgroundRewriteSchema,
   backgroundSchema,
+  depthSchema,
   contributionFieldSchemas,
   type NameField,
   nameRerollSchema,
@@ -103,12 +104,14 @@ export const newCharacterPrompt = (
       asked.map((field) => [field, contributionFieldSchemas[field]]),
     ),
     background: backgroundSchema,
+    depth: depthSchema.optional(),
   });
   const wanted = [
     ...asked.map((field) =>
       field === 'epithet' ? EPITHET_STYLE[locale] : ASK_LABEL[field],
     ),
     'a background',
+    'a personality (depth): one trait, one weakness or fear, and one secret the character hides, one sentence each',
   ];
   return {
     system: SYSTEM_PROMPT,

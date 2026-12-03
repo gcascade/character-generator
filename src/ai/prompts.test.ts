@@ -45,7 +45,9 @@ describe('prompts', () => {
     );
     expect(prompt).toContain('First name: Korvus');
     expect(prompt).toContain('Epithet: the Unyielding');
-    expect(prompt).toContain('Write a last name and a background.');
+    expect(prompt).toContain(
+      'Write a last name, a background and a personality (depth): one trait, one weakness or fear, and one secret the character hides, one sentence each.',
+    );
     expect(prompt).not.toContain('"firstName"');
     expect(prompt).toContain('"lastName"');
     expect(
@@ -62,7 +64,9 @@ describe('prompts', () => {
       'en',
       ['firstName', 'lastName', 'epithet'],
     );
-    expect(prompt).toContain('Write a background.');
+    expect(prompt).toContain(
+      'Write a background and a personality (depth): one trait, one weakness or fear, and one secret the character hides, one sentence each.',
+    );
   });
 
   it('asks only for a background after a rules value changed', () => {

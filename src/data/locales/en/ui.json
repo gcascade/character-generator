@@ -501,5 +501,14 @@
   "arena.chronicle.monster": "Monster",
   "arena.chronicle.monsterSlain": "{monster}, slain by the contestants",
   "arena.chronicle.monsterLeft": "{monster}, back to its pit",
-  "arena.settings": "Match settings"
+  "arena.settings": "Match settings",
+  "depth.title": "Personality",
+  "depth.trait": "Trait",
+  "depth.weakness": "Weakness",
+  "depth.secret": "Secret",
+  "depth.reveal": "Reveal the secret",
+  "depth.hide": "Hide the secret",
+  "reroll.trait": "Reroll the trait",
+  "reroll.weakness": "Reroll the weakness",
+  "reroll.secret": "Reroll the secret"
 }

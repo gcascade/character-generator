@@ -6,7 +6,14 @@ export type ContentRefs = {
   turningPointId: string;
   goalId: string;
   epithetId: string;
+  /** Personality, weakness and secret (spec 017); filled by `withDepth` when absent. */
+  traitId?: string;
+  weaknessId?: string;
+  secretId?: string;
 };
+
+/** Personality parts written as text (by the AI, spec 017); each overrides its fragment. */
+export type DepthText = { trait?: string; weakness?: string; secret?: string };
 
 export type Character = {
   /** Set on saved characters only (spec 006). */
@@ -30,6 +37,8 @@ export type Character = {
   textLanguage?: 'en' | 'fr';
   /** Who wrote the text: the AI, or an older version of the app. */
   textSource?: 'ai' | 'legacy';
+  /** Trait, weakness or secret written as text, in `textLanguage` (spec 017). */
+  depthText?: DepthText;
 };
 
 export const Genders = {

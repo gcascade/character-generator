@@ -5,6 +5,7 @@ import type {
   ContentRefs,
 } from '../types/character';
 import { TEXTS } from './data';
+import { DEPTH_PARTS, type DepthPart, withDepth } from './depth';
 import { capitalize, renderText, selectGender } from './renderText';
 
 /** What the interface shows for a character in a given language. */
@@ -12,6 +13,10 @@ export type RenderedCharacter = {
   /** Epithet as it appears in a sentence, e.g. "the Bold" / "la Hardie". */
   epithet: string;
   background: CharacterBackground;
+  /** Trait, weakness and secret (spec 017), never repeated in the background. */
+  depth: Record<DepthPart, string>;
+  /** Changes whenever the secret changes, so a new secret starts hidden. */
+  secretKey: string;
   /** Language of AI or legacy text, when it differs from the interface language. */
   writtenIn?: Locale;
   /** Who wrote the text shown in another language. */
@@ -59,6 +64,16 @@ export const renderCharacter = (
         }
       : { title: capitalize(epithet), content: [] });
 
+  // Older characters get their parts from a stream seeded by the character (research R3).
+  const refs = withDepth(character, content ?? ({} as ContentRefs));
+  const depth = Object.fromEntries(
+    DEPTH_PARTS.map((part) => [
+      part,
+      character.depthText?.[part] ??
+        text(part, refs[`${part}Id` as const] as string),
+    ]),
+  ) as Record<DepthPart, string>;
+
   const hasText =
     character.epithet !== undefined || character.background !== undefined;
   const textLanguage = character.textLanguage ?? 'en';
@@ -67,6 +82,8 @@ export const renderCharacter = (
   return {
     epithet,
     background,
+    depth,
+    secretKey: character.depthText?.secret ?? refs.secretId ?? '',
     writtenIn: shownInAnotherLanguage ? textLanguage : undefined,
     writtenBy: shownInAnotherLanguage
       ? (character.textSource ?? 'legacy')

@@ -36,7 +36,10 @@ describe('CharacterDetail', () => {
 
   it('shows only the actions it is given', () => {
     render(<CharacterDetail character={korvusBlackiron} />);
-    expect(screen.queryByRole('button')).toBeNull();
+    // Only the secret's own control (spec 017).
+    expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual([
+      'Reveal the secret',
+    ]);
   });
 
   it('runs its actions, asking before deleting', async () => {

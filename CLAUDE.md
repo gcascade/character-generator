@@ -238,6 +238,14 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
 - Story content (maintainer feedback): 16 origins per race, 16 trainings per class, 12 turning points per alignment,
   40 goals, 100 epithets, 44–62 names per list; new ids are appended (old short share slugs still resolve to the first
   match). Never use names from existing settings (Tolkien, Warcraft, Forgotten Realms…).
+- Personality (spec 017, `specs/017-character-depth/`): `trait`, `weakness`, `secret` fragments (optional
+  `alignments`, `classes`; weaknesses may `excludes` traits and name an arena `flaw`), ids in `ContentRefs`
+  (`traitId`…, optional in storage); `src/content/depth.ts` (`pickDepth`, `withDepth` seeded by the character so older
+  characters always get the same parts, `keepFitting` after alignment/class rerolls, `rerollDepth`);
+  `renderCharacter(...).depth` + `secretKey`; `CharacterDepth` shows them once, the secret not rendered until revealed.
+  Character links are written `c2.` (nine refs, optional AI `depthText` element) and `c1.` is still read; party and
+  arena payloads accept six or nine refs. AI may write `depth` (validated per part). A weakness's `flaw` is the arena
+  flaw on entering the roster and in random loadouts (`weaknessFlaw`).
 - Interface strings go through `useT()` with keys from `src/data/locales/en/ui.json`; never hard-code UI text.
 
 ## Theme (spec 005)

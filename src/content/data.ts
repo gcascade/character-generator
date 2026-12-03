@@ -37,6 +37,12 @@ import frOrigins from '../data/locales/fr/origins.json';
 import frTitles from '../data/locales/fr/titles.json';
 import frTrainings from '../data/locales/fr/trainings.json';
 import frTurningPoints from '../data/locales/fr/turningPoints.json';
+import enTraits from '../data/locales/en/traits.json';
+import enWeaknesses from '../data/locales/en/weaknesses.json';
+import enSecrets from '../data/locales/en/secrets.json';
+import frTraits from '../data/locales/fr/traits.json';
+import frWeaknesses from '../data/locales/fr/weaknesses.json';
+import frSecrets from '../data/locales/fr/secrets.json';
 import type { Locale } from '../i18n';
 import type {
   CharacterAlignment,
@@ -58,7 +64,10 @@ import type {
 import type { AgeBand } from './portraitPrompt';
 
 export type FragmentCategory =
-  'title' | 'origin' | 'training' | 'turningPoint' | 'goal';
+  'title' | 'origin' | 'training' | 'turningPoint' | 'goal' | DepthCategory;
+
+/** Personality parts (spec 017). */
+export type DepthCategory = 'trait' | 'weakness' | 'secret';
 
 export type Fragment = {
   id: string;
@@ -66,6 +75,13 @@ export type Fragment = {
   race?: CharacterRace;
   characterClass?: CharacterClass;
   alignment?: CharacterAlignment;
+  /** Depth fragments (spec 017): only these alignments and classes (all when absent). */
+  alignments?: CharacterAlignment[];
+  classes?: CharacterClass[];
+  /** Weaknesses: trait ids they contradict. */
+  excludes?: string[];
+  /** Weaknesses: the arena flaw they become. */
+  flaw?: string;
 };
 
 export const FRAGMENTS = fragments as Fragment[];
@@ -101,6 +117,9 @@ export const TEXTS: Record<
     training: enTrainings,
     turningPoint: enTurningPoints,
     goal: enGoals,
+    trait: enTraits,
+    weakness: enWeaknesses,
+    secret: enSecrets,
     epithet: enEpithets,
   },
   fr: {
@@ -109,6 +128,9 @@ export const TEXTS: Record<
     training: frTrainings,
     turningPoint: frTurningPoints,
     goal: frGoals,
+    trait: frTraits,
+    weakness: frWeaknesses,
+    secret: frSecrets,
     epithet: frEpithets,
   },
 };

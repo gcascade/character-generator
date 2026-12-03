@@ -414,3 +414,25 @@ describe('testConnection', () => {
     });
   });
 });
+
+describe('AI personality (spec 017)', () => {
+  it('uses the parts the AI wrote, and the app’s own for the others', async () => {
+    const { provider } = fakeProvider([
+      { ...fullAnswer, depth: { trait: 'Collects bells.', secret: '' } },
+    ]);
+    const outcome = await generateCharacter(provider, activeSignal(), 'en');
+    expect(outcome.character.depthText).toEqual({ trait: 'Collects bells.' });
+    expect(outcome.character.textSource).toBe('ai');
+    const { depth } = displayed(outcome.character, 'en');
+    expect(depth.trait).toBe('Collects bells.');
+    expect(depth.weakness).toBeTruthy();
+    expect(depth.secret).not.toBe('');
+  });
+
+  it('keeps the app’s parts when the AI writes none', async () => {
+    const { provider } = fakeProvider([fullAnswer]);
+    const outcome = await generateCharacter(provider, activeSignal(), 'en');
+    expect(outcome.character.depthText).toBeUndefined();
+    expect(outcome.character.content?.secretId).toBeTruthy();
+  });
+});
