@@ -13,7 +13,9 @@ type Campaign = {
   company: Member[];          // starting company, 1–6
   partyId?: string;           // saved party it came from, if any
   arcs: Arc[];                // one per arc begun
-  choices: number[][];        // per arc, the option index chosen at each decision (chapter, boss step, recruit)
+  choices: number[][];        // per arc, the option index chosen at each decision (situation node, crossroads,
+                              // town, service, recruit, arc end)
+  startSeason: number;        // seeded
   retired?: boolean;
 };
 
@@ -47,87 +49,134 @@ is replaced by one of the same kind (seeded), as for fragment slugs. At most 20 
 ```ts
 type CampaignState = {
   arc: number;
-  chapter: number;                 // within the arc
+  day: number;                       // season derived from day and the campaign's starting season
+  place: { id: string; kind: PlaceKind; name: string };
+  places: Place[];                   // named places met in the arc
   members: Record<string, MemberState>;
   gold: number;
-  reputation: number;              // −5..+5
+  supplies: number;                  // person-days of food
+  reputation: number;                // −5..+5
+  companyStates: DireState[];        // outlawed, hunted, sworn enemy (with a cast or faction id)
   attitudes: Record<string, number>; // cast id → −3..+3
   bonds: Record<string, number>;     // pair key → −5..+5
-  revealed: string[];               // member ids whose secret is out
-  told: Record<string, number>;     // scene id → last arc told
-  boss?: { id: string; step: number; pressure: number; out: string[] };
-  pending: Decision;                // what the user chooses next
-  log: ChapterResult[];
+  rumours: string[];                 // flags unlocking situations
+  revealed: string[];                // member ids whose secret is out
+  told: Record<string, number>;      // situation id → last arc told
+  villainClock: number;              // advances with days
+  situation?: { id: string; node: string; actor?: string };   // a situation in progress (follow-up decisions)
+  pending: Decision;
+  log: Entry[];                      // the arc's journal
   ending?: 'victory' | 'defeat' | 'bittersweet' | 'gameover' | 'retired';
 };
 
 type MemberState = {
-  status: 'free' | 'captured' | 'gone' | 'dead';
-  skills: Skills;                   // rolled, then raised by progress
+  status: 'free' | 'away' | 'captured' | 'gone' | 'dead';
+  skills: Skills;
   wounds: WoundPart[];
   ailments: { id: AilmentId; until: number }[];
-  items: string[];
+  dire: DireState[];                 // deathsDoor, gravelyIll, cursed
+  fatigue: number;                   // 0–5
+  hunger: number;
+  discontent: number;
+  items: { id: string; level: number }[];   // level raised by the blacksmith
   lastFeatured: number;
 };
 
 type Decision =
-  | { kind: 'scene'; sceneId: string; actor?: string; options: OptionView[] }
-  | { kind: 'boss'; bossId: string; step: number; options: OptionView[] }
-  | { kind: 'recruit'; recruit: string; options: OptionView[] };   // accept / decline
+  | { kind: 'situation'; situationId: string; node: string; actor?: string; options: OptionView[] }
+  | { kind: 'crossroads'; options: OptionView[] }        // destinations
+  | { kind: 'town'; town: string; options: OptionView[] } // buildings, errands, leave
+  | { kind: 'service'; building: string; options: OptionView[] }
+  | { kind: 'recruit'; recruit: string; options: OptionView[] }
+  | { kind: 'arcEnd'; options: OptionView[] };            // next arc or retire
 
 type OptionView = {
-  index: number; approach: string; skill?: Skill; actor?: string;
-  chance?: number; modifiers: { source: string; value: number }[];
-  available: boolean; reason?: string;   // needs gold, reputation, item, passive
+  index: number; id: string; approach?: string; skill?: Skill; actor?: string;
+  chance?: number;                   // success or better: max(chance, 10), capped at 90
+  modifiers: { source: string; value: number }[];
+  risk?: 'clash';                    // alignment clash
+  offends?: string[];                // member ids
+  cost?: { gold?: number; days?: number; supplies?: number };
+  available: boolean; reason?: string;
 };
 
-type ChapterResult = {
+type Outcome = 'critical-success' | 'success' | 'failure' | 'critical-failure' | 'auto';
+
+type Entry = {
   decision: Decision; chosen: number; actor?: string;
-  roll?: number; chance?: number; band: 'success' | 'partial' | 'failure' | 'auto';
-  effects: Effect[];                 // applied, for display and chronicle
-  progress?: { member: string; skill: Skill; by: number }[];
+  roll?: number; chance?: number; outcome: Outcome;
+  effects: Effect[]; day: number;
 };
+
+type DireState = { id: 'deathsDoor' | 'gravelyIll' | 'cursed' | 'outlawed' | 'hunted' | 'swornEnemy';
+                   family: 'body' | 'standing' | 'magic'; target?: string };
 ```
 
 ## Content (`src/data/content/campaign.json`)
 
 ```ts
-type Scene = {
+type Situation = {
   id: string;
-  kind: 'journey' | 'encounter' | 'investigation' | 'social' | 'discovery' | 'rest' | 'twist' | 'recruit' | 'climax';
+  kind: 'journey' | 'encounter' | 'investigation' | 'social' | 'discovery' | 'rest' | 'twist' | 'recruit'
+      | 'town' | 'errand' | 'boss' | 'climax';
   scope: 'party' | 'personal';
   stages: ('opening' | 'middle' | 'twist' | 'climax')[];
-  when?: { classes?: CharacterClass[]; weakness?: string[]; secret?: boolean; cast?: Role[]; minGold?: number;
-           members?: { min?: number; max?: number }; companyHurt?: boolean };
-  notable?: boolean;               // success can raise the skill
-  options: SceneOption[];          // 2–3
+  places?: PlaceKind[]; seasons?: Season[];
+  when?: { classes?: CharacterClass[]; alignments?: AlignmentPart[]; weakness?: string[]; secret?: boolean;
+           cast?: Role[]; rumour?: string; dire?: DireId[]; members?: { min?: number; max?: number };
+           minGold?: number; noSupplies?: boolean };
+  weight?: number;
+  start: string;                     // first node id
+  nodes: Record<string, Node>;       // the situation's graph, 1–4 deep
 };
+
+type Node = { options: SceneOption[] };   // 2–3
 
 type SceneOption = {
   id: string; approach: Approach; skill?: Skill; difficulty: number;   // −30..+20
-  needs?: { gold?: number; reputation?: number; item?: string; passive?: string };
-  bonusFor?: Record<string, number>;   // passive or trait/weakness id → modifier
-  outcomes: { success: Effect[]; partial: Effect[]; failure: Effect[] } | { auto: Effect[] };
+  notable?: boolean;
+  needs?: { gold?: number; reputation?: number; item?: string; passive?: string; season?: Season };
+  cost?: { gold?: number; days?: number; supplies?: number };
+  bonusFor?: Record<string, number>;   // passive, trait, weakness or season id → modifier
+  clashes?: AlignmentPart[];           // offends members with the opposite part
+  forbids?: AlignmentPart[];           // members with this part never act on it
+  outcomes: Record<Exclude<Outcome, 'auto'>, Result> | { auto: Result };
 };
 
-type Effect =
-  | { gold: number } | { reputation: number } | { item: string } | { loseItem: 'random' | string }
-  | { wound: WoundPart } | { ailment: AilmentId } | { heal: 'actor' | 'all' }
-  | { attitude: { role: Role; by: number } } | { bond: number }        // between actor and another member
-  | { capture: 'actor' } | { rescue: true } | { leave: 'actor' } | { death: 'actor' }
-  | { reveal: 'actor' } | { recruit: true } | { pressure: number } | { outOfFight: 'actor' };
+type Result = { effects: Effect[]; next?: string /* node id */; end?: boolean };
 
-type Boss = { id: string; threshold: number; fleeAt: number; steps: BossStep[] };   // 3–5 steps
-type BossStep = { id: string; options: SceneOption[] };                             // enemy move + answers
+type Effect =
+  | { gold: number } | { supplies: number } | { days: number } | { reputation: number }
+  | { item: string } | { loseItem: 'random' | string }
+  | { wound: WoundPart; who?: Who } | { ailment: AilmentId; who?: Who } | { fatigue: number; who?: Who }
+  | { dire: DireId; who?: Who } | { cure: DireId | 'body' | 'all'; who?: Who } | { rest: true }
+  | { attitude: { role: Role; by: number } } | { bond: number } | { rumour: string }
+  | { capture: Who } | { rescue: true } | { leave: Who } | { away: Who } | { rejoin: true } | { death: Who }
+  | { reveal: Who } | { recruit: true } | { pressure: number } | { outOfFight: Who } | { villain: number };
+
+type Who = 'actor' | 'other' | 'all' | 'weakest';
+
+type Boss = { id: string; threshold: number; situation: Situation };   // kind 'boss', 3–5 nodes
 type Villain = { id: string; bossId: string };
 type Goal = { id: string };
-type CampaignItem = { id: string; bonuses?: Partial<Skills>; passives?: string[]; rarity?: 'rare' | 'legendary' };
+type Building = { id: string; kind: 'merchant' | 'blacksmith' | 'temple' | 'tavern' | 'notable';
+                  services: Service[]; situations?: string[] };
+type Service = { id: string; price: number; effects: Effect[]; needs?: SceneOption['needs'] };
+type PlaceKind = 'road' | 'forest' | 'mountain' | 'marsh' | 'river' | 'coast' | 'town' | 'ruins';
+type CampaignItem = { id: string; bonuses?: Partial<Skills>; passives?: string[]; price: number;
+                      rarity?: 'rare' | 'legendary' };
+type Tuning = { startGold: number; startSupplies: number; seasonDays: number; villainDays: number[];
+                fatiguePenalty: number; criticalSuccess: 10; criticalFailure: 91 };
 ```
 
-Texts (`src/data/locales/<locale>/campaign.json`): `scenes[id].text`, `scenes[id].options[optionId]`,
-`scenes[id].outcomes[optionId][band]`, `bosses[id].intro`, `bosses[id].steps[stepId]`, villains (name, epithet),
-goals, items (name, description), passives (label, hint), approaches, endings. Placeholders: `{actor}`, `{other}`,
-`{npc}`, `{villain}`, `{place}`, `{item}`, `{company}`, with per-actor selections `{{actor:m|f|n}}` as in the arena.
+Texts (`src/data/locales/<locale>/campaign.json`):
+
+- situations: `situations[id].nodes[node].text`, `.options[optionId]`, `.outcomes[optionId][outcome]`;
+- the rest: bosses, villains (name, epithet), goals, places (name parts per kind), buildings, services, items,
+  passives, dire states (label, hint), approaches, seasons, endings, epilogue fragments, narrator lines with voices.
+
+Placeholders: `{actor}`, `{other}`, `{npc}`, `{villain}`, `{place}`, `{item}`, `{company}`, `{season}`, and the
+arena's per-actor selections `{{actor:m|f|n}}`. Texts are medium length.
 
 ## Records (`localStorage["campaignRecords"]`)
 

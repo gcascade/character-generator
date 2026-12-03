@@ -6,14 +6,24 @@
 
 ## Summary
 
-A new `/campaign` page plays an endless, choice-driven adventure for a company of one to six characters. A campaign
-is stored as its inputs (seed, starting company, arcs with their cast and recruits, choices made); everything shown
-(chapters, rolls, outcomes, the company's state) is recomputed by a pure, seeded engine, like the arena's matches.
-The engine reuses the arena's skills (`rollSkills`, `check`, d100 roll-under), wounds, ailments and items, and adds
-campaign scenes, boss fights in steps, villains, goals, recruit scenes and campaign-only items with passives, all as
-data in both languages. A composition screen builds a company from saved characters and drawn ones. Cast side
-characters mix saved and generated ones on purpose. Arcs can be shared by link (`#g1.`), the whole campaign exported
-as a chronicle, and saved characters keep a campaign record on their page.
+A new `/campaign` page plays an endless, choice-driven adventure for a company of one to six characters, composed
+from saved and drawn characters.
+
+- **Inputs only**: a campaign stores its seed, starting company, arcs (villain, goal, cast and recruit snapshots) and
+  choices. A pure, seeded engine recomputes everything shown, like the arena's matches.
+- **Rolls**: every test is one d100 with four outcomes (1–10 critical success, 91–100 critical failure, the chance in
+  between). Each outcome is its own branch of a small graph of decisions.
+- **Critical failures** leave dire states tied to the situation (body, standing, magic). They escalate on a second
+  critical failure of the same family and have remedies.
+- **Time**: days and seasons pass; supplies, fatigue and a villain's clock weigh on choices.
+- **Roads and towns**: roads lead to named places, and towns offer buildings.
+- **Company**: alignment tensions, recruits with a narrative reason, progress, item passives and errands change it.
+- **Reading**: the tale types itself with the arena's narrator voices, portraits and a journal.
+- **Cast**: side characters mix saved and generated ones on purpose.
+- **Sharing and records**: arcs are shared by link (`#g1.`), the whole campaign is exported as a chronicle, an epilogue
+  ends it, and saved characters keep a campaign record.
+- **Reuse**: the arena's skills, checks, wounds, ailments, items, playback and chronicle helpers.
+- **Delivery**: five playable stages (spec).
 
 ## Technical Context
 
@@ -34,8 +44,9 @@ as a chronicle, and saved characters keep a campaign record on their page.
 **Constraints**: works without AI; deterministic given the inputs; old campaigns keep loading when content is added
 (unknown scene or item ids are replaced, like fragment slugs); French agreement rules
 
-**Scale/Scope**: about 80 scenes, 8 boss fights, 12 villains, 12 goals, 10 recruit scenes, 20 campaign items at first;
-one new page with a composition screen and about ten components
+**Scale/Scope**: by the last stage about 80 situations (graphs of 1–4 decisions, four outcomes each), 8 bosses, 12
+villains, 12 goals, 10 recruit situations, 20 items, 4 building kinds plus 6 notable ones; one page, a composition
+screen and about twelve components; five delivery stages
 
 ## Constitution Check
 
@@ -86,14 +97,18 @@ src/
   components/campaign/
     partyComposer/                   Compose a company (saved + drawn, balance, load/save party)
     campaignList/                    Campaigns with title, company, progress, status
-    chapterView/                     Scene text, options with ChanceBreakdown
+    taleView/                        Typed text, voices, portraits
+    decisionPanel/                   Options (situations, crossroads, towns, services) with ChanceBreakdown
+    journal/                         The arc's entries
     chanceBreakdown/                 Chance and its modifiers
     outcomeView/                     Who acted, roll, result, consequences
     bossFight/                       Enemy move + answers, step by step
-    companySheet/                    Members: condition, wounds, ailments, items, skills progress, revealed secrets
+    companySheet/                    Members and company: status, wounds, ailments, dire states, fatigue, hunger,
+                                     items, progress, revealed secrets; gold, supplies, reputation, date
     castPanel/                       Side characters, roles, attitudes, save to My collection
     recruitOffer/                    Accept / decline a newcomer
     campaignRecord/                  Record on character pages
+    epilogue/                        What becomes of each member
   data/content/campaign.json         Scenes, bosses, villains, goals, recruits, items, tuning
   data/locales/{en,fr}/campaign.json Texts
 ```

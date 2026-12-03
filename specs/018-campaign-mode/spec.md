@@ -62,7 +62,8 @@ rolled, and it does not disable them: it can hit the whole company or its standi
 going well? Now the company is an enemy of the kingdom. A cup of tea? The member falls ill. A fight? Death's door.
 Critical failures leave the company in a dire state tied to the situation (death's door, outlawed, cursed, gravely
 ill, a powerful enemy made...). Two in a row usually lead to the worst (a member dies, the company is hunted down),
-but the company can recover from a dire state: care, rest and healers for the body, amends, bribes or a deed for
+but only the death of the last free member ends the campaign: a hunted or outlawed company faces a very hard
+situation it can still escape (flee the kingdom, clear its name, change course). The company can recover from a dire state: care, rest and healers for the body, amends, bribes or a deed for
 standing, a remedy for a curse.
 
 **Why this priority**: the maintainer wants outcomes that tell different stories; it shapes how every situation is
@@ -444,7 +445,15 @@ play.
 - **FR-006k**: The tale MUST type itself line by line at a chosen speed (at once with reduced motion), with the
   arena's narrator voices (classic, epic, sarcastic, random), the portraits of the people involved, and a journal of
   the arc.
-- **FR-006l**: There is one difficulty; death is final within the campaign.
+- **FR-006l**: There is one difficulty; death is final within the campaign. Only the loss of every member (dead,
+  captured, gone) ends it: an outlawed or hunted company faces very hard situations it can still escape.
+- **FR-006m**: The company MUST start with each member's class equipment (the arena's starting loadouts), some gold and
+  a few days of supplies.
+- **FR-006n**: The company MAY split: some situations send one member off alone (scouting, a personal errand, a
+  secret meeting), and in towns the user MAY send a member on a personal errand while the others visit; the member
+  rejoins after their situation, which is told in the same tale.
+- **FR-006o**: Retiring the company MUST end the campaign with a short generated epilogue telling what becomes of each
+  member, also used for game over (the fate of the fallen and of the survivors).
 - **FR-006i**: Options MAY clash with alignments; a clash MUST be shown before choosing, offended members' bonds MUST
   drop, repeated clashes MAY make a member leave or betray, and a member MUST NOT act in a way their alignment
   forbids.
@@ -549,6 +558,10 @@ play.
   kingdom becomes an enemy, tea makes someone ill).
 - Q: Delivery? → A: In playable stages (see Delivery stages).
 - Q: Text length? → A: Medium: a paragraph of 4–6 sentences per scene, 2–3 per outcome.
+- Q: The worst for the company? → A: A very hard situation, not a game over; only losing every member ends it.
+- Q: Starting kit? → A: Yes: class equipment, some gold, a few days of supplies.
+- Q: Splitting the company? → A: Yes, as personal situations exist: a member can go off alone and rejoin.
+- Q: Epilogue? → A: Yes, a short one for each member when the company retires (and at game over).
 - Q: Alignment? → A: Yes: options can clash with members' alignments, with protests, departures, betrayals and
   refusals.
 
@@ -558,8 +571,8 @@ play.
    narrator and the journal, saving and resuming.
 2. Time: days, seasons, supplies, fatigue, the villain's advance, roads and named places.
 3. Towns and their buildings.
-4. Boss fights, recruits, progression and item passives, alignment tensions.
-5. Side characters cast, arc links, chronicle, records.
+4. Boss fights, recruits, progression and item passives, alignment tensions, splitting the company.
+5. Side characters cast, arc links, chronicle, records, epilogues.
 
 Each stage is playable and grows the content; the 1,000-arc tests run from stage 1.
 

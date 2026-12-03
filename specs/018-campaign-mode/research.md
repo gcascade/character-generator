@@ -2,102 +2,200 @@
 
 ## R1 — Store inputs, recompute everything
 
-- **Decision**: a campaign stores only its inputs: seed, starting company (character snapshots), arcs (villain, goal,
-  cast snapshots, recruit snapshots offered), and the list of choices. The engine replays them with a pure step
-  function `resolve(state, choice) → state`; the context keeps the last state in memory and steps it forward, and
-  replays from scratch only on load.
-- **Rationale**: same model as the arena (match recomputed, never stored): small storage, determinism (FR-014),
-  shareable arcs, and content fixes apply to old campaigns.
-- **Alternatives**: storing every chapter's text (large, frozen, language-bound); storing state snapshots (drift
-  between engine versions).
+- **Decision**: a campaign stores only its inputs:
+  - the seed and the starting company (character snapshots);
+  - its arcs (villain, goal, cast and recruit snapshots);
+  - the list of choices.
+
+  The engine replays them with a pure step function `resolve(state, choice) → state`. The context keeps the last
+  state in memory and steps it forward; it replays from scratch only on load.
+- **Rationale**: same model as the arena (the match is recomputed, never stored). It gives small storage, determinism
+  (FR-014) and shareable arcs, and content fixes reach old campaigns.
+- **Alternatives**:
+  - storing every chapter's text: large, frozen, tied to one language;
+  - storing state snapshots: drift between engine versions.
 
 ## R2 — What cannot be recomputed is snapshotted
 
-- **Decision**: things that depend on the user's collection (saved side characters in the cast, saved characters met
-  as recruits, the starting company) are copied into the campaign when they enter it. Generated side characters and
-  recruits are generated from the arc's seed stream and also stored as snapshots, so later content changes do not
-  rewrite them.
-- **Rationale**: the user's collection changes (deletions, edits); a campaign must keep playing (spec edge cases).
+- **Decision**: what depends on the user's collection is copied into the campaign when it enters it: the starting
+  company, saved side characters in the cast, and saved characters met as recruits. Generated side characters and
+  recruits are generated inside a seeded scope (R13) and snapshotted too.
+- **Rationale**: the collection changes (deletions, edits), and a campaign must keep playing.
 
 ## R3 — Reuse of the arena's mechanics
 
-- **Decision**: skills from `rollSkills` seeded by `${seed}:skills:${memberId}`; tests with `check` (d100
-  roll-under, 5–95); wounds (leg, arm, head: −10 on two skills) and a subset of ailments (poisoned, sick, cursed,
-  exhausted, frightened) with the arena's ids and labels; items from `ARENA.items` plus campaign items.
-- **Rationale**: one set of rules across the app, shown by the same chips (`stateNotes`, `HintChip`).
+- **Decision**:
+  - skills come from `rollSkills`, seeded by `${seed}:skills:${memberId}`;
+  - each roll is one d100 (`random.roll()`), read against the chance;
+  - wounds (leg, arm, head) and ailments use the arena's ids, labels and chips (`stateNotes`, `HintChip`);
+  - items come from `ARENA.items` plus campaign items;
+  - starting kit: each member's class loadout (`STARTING_ITEMS`), plus starting gold and supplies (FR-006m).
+- **Rationale**: one set of rules across the app.
 
 ## R4 — Four outcomes, each a branch
 
-- **Decision**: chance = clamp(skill + difficulty + modifiers), shown with its breakdown. The roll gives one of four
-  outcomes: critical success, success, failure, critical failure (thresholds: see the open question in the spec's
-  clarifications). Each outcome of each option has its own text, its own effects and an optional `next` decision of
-  the same situation, so a situation is a small graph of decisions (1 to 4 deep).
-- **Rationale**: maintainer's ask: each outcome is a different story (the bull example), not a shared text with a
-  modifier.
-- **Alternatives**: three bands with partial success (rejected by the maintainer).
+- **Decision**: the chance is clamp(skill + difficulty + modifiers), shown with its breakdown, and one d100 roll is
+  read as follows:
 
-## R5 — Who acts
+  | Roll | Outcome |
+  |------|---------|
+  | 1–10 | critical success |
+  | 11 to the chance | success |
+  | above the chance, up to 90 | failure |
+  | 91–100 | critical failure |
 
-- **Decision**: party scenes pick the free member with the highest effective value (ties: least recently featured);
-  personal scenes pick their member when the scene is drawn, preferring the least recently featured member who fits
-  the scene's conditions (class, weakness, secret...).
-- **Rationale**: maintainer's answer (Q1); spreading personal scenes keeps everyone present.
+  The chance shown is the chance of a success or better: max(chance, 10), capped at 90. Each outcome of each option
+  has its own text, its own effects and an optional `next` decision in the same situation. A situation is therefore a
+  small graph of decisions, 1 to 4 deep (the bull).
+- **Rationale**: the maintainer's rules (fixed thresholds kept even though they are lethal; each outcome tells a
+  different story).
 
-## R6 — Chapter drawing
+## R5 — Dire states
 
-- **Decision**: each arc has 6–12 chapters planned by stage (opening, middle, twist, climax). Scenes are drawn by
-  weight among those whose conditions hold (kind, stage, company state, items, gold, reputation, cast roles), never
-  twice in one arc and rarer when told in the last arcs; fights (boss scenes) at most one chapter in four; the climax
-  is the arc's boss fight or decisive scene.
-- **Rationale**: SC-004; same "told kinds get rarer" idea as the arena.
+- **Decision**: critical-failure effects may set a dire state, on a member (`deathsDoor`, `gravelyIll`, `cursed`) or on
+  the company (`outlawed`, `hunted`, `sworn enemy of <cast or faction>`).
+  - Each dire state has a family: body, standing or magic.
+  - A critical failure in a situation of the same family while the state holds escalates to that family's worst: a
+    member dies (body), the company is hunted down (standing), a curse takes hold (magic).
+  - Dire states never disable a member; they give penalties and change which situations come.
+  - Remedies are effects of situations and buildings: care, rest, healer (body); amends, bribe, deed (standing);
+    remedy, priest (magic).
+  - Only the loss of every member ends the campaign.
+- **Rationale**: the maintainer's clarification: a critical failure is a logical severe turn, possibly for the whole
+  company; two in a row lead to the worst, and recovery stays possible.
 
-## R7 — Boss fights in steps
+## R6 — Who acts
 
-- **Decision**: a boss fight is a situation like the others, longer and with a boss-specific graph; a boss has 3–5 steps; each step is an enemy move with 2–3 answers (skill, difficulty, effects per
-  band); successes add to `pressure` against the boss; it is beaten at its threshold, flees at a lower one after the
-  last step, or wins when no member can fight. Members thrown out of the fight (failure effects) skip later steps.
-- **Rationale**: maintainer's ask (fights rare and special, with several outcomes per enemy move).
+- **Decision**:
+  - party situations pick the free member with the highest effective value for the option's skill (ties: the least
+    recently featured);
+  - personal situations name their member when drawn, preferring the least recently featured member who fits their
+    conditions (class, weakness, secret, alignment);
+  - a member whose alignment forbids an option never acts on it (R12).
+- **Rationale**: the maintainer's answer.
 
-## R8 — Recruits with a narrative reason
+## R7 — Time, seasons, supplies, fatigue, the villain's clock
 
-- **Decision**: recruit scenes (freed prisoner, town visit, ally joins, collection character met on the road, fate)
-  are ordinary scenes with a `recruit` effect; their weight grows when the company is small (×3 at one member, ×2 at
-  two) and they never trigger from a death; the user accepts or declines (a choice like any other). Fate scenes only
-  come when every member is captured or wounded, at most once per arc.
-- **Rationale**: maintainer's answer (Q1): recruits need a reason in the story.
+- **Decision**:
+  - The state has `day` (from 1), and the season is derived from it (4 seasons of 90 days, starting at a seeded season).
+  - Roads and situations cost days.
+  - `supplies` is counted in person-days: each day costs one per free member. At 0, hunger rises, as in the arena
+    (penalties, then ailments).
+  - `fatigue` (0–5) per member rises with marches, fights and nights without rest, gives −5 per level, and drops with
+    rest.
+  - Situations may need or favour seasons.
+  - The villain has a clock: past day thresholds per arc, the threat advances (told events, harder climax), and
+    finishing early gives a reward.
+  - The date is shown as day and season, never as a chapter count.
+- **Rationale**: the maintainer's answer (supplies, fatigue, days and seasons).
 
-## R9 — Progress and item passives
+## R8 — Roads and named places
 
-- **Decision**: a success on a scene marked `notable` and an arc won raise the skill involved by 2–5 (seeded), up to
-  the skill's base + 20 and never above 95. Campaign items have `bonuses` (while carried) and `passives` (tags such as
-  `darkvision`, `pathfinder`, `poison-ward`); scenes give bonuses per passive (`bonusFor`) or options needing one
-  (`needs.passive`).
-- **Rationale**: maintainer's answer (Q2).
+- **Decision**:
+  - between situations, a crossroads decision often offers 2–3 destinations; each has a kind (road, forest, mountain,
+    marsh, river, town), a travel time and a danger hint, and decides the kinds of situations drawn next;
+  - places get names drawn from per-kind name parts (data) and are kept in the arc state, so they come back;
+  - there is no map.
+- **Rationale**: the maintainer's answer (choice of roads, no map).
 
-## R10 — Cast mix
+## R9 — Towns and buildings
 
-- **Decision**: each arc gets a cast of 4–6 side characters with roles (ally, merchant, informant, rival, traitor). When
-  the user has saved side characters, at most half of the cast comes from them, chosen by a seeded draw weighted
-  against those used in the user's recent campaigns (a usage count kept with the campaigns); the rest, at least half,
-  is generated with the side character generator from the arc's seed. Attitudes (−3..+3) change with effects.
-- **Rationale**: maintainer's rule: deliberate mix every time, never "saved, otherwise random".
+- **Decision**:
+  - a town visit is a decision listing the town's buildings: merchant, blacksmith, healer or temple, tavern, plus 0–2
+    notable buildings drawn from data (library, mage tower, guild hall, stables, arena, shrine);
+  - each building offers services with prices (buy or sell items and supplies, repair or improve gear, heal, rest,
+    rumours, recruits) and may start a situation of its own;
+  - a rumour is a flag that unlocks a later situation;
+  - prices depend on reputation and on dire states (outlawed: no temple, higher prices).
+- **Rationale**: the maintainer's answer.
 
-## R11 — Sharing and chronicle
+## R10 — Alignment tensions
 
-- **Decision**: a `#g1.` link carries one arc: the company at the arc's start (members as character payloads plus
-  their campaign state: skills progress, wounds, items), the arc record (villain, goal, cast) and the arc's choices,
-  deflate-raw + base64url like arena links. The chronicle covers the whole campaign (Markdown and printable HTML).
-- **Rationale**: maintainer's answer (Q3); endless campaigns would make whole-campaign links too long.
+- **Decision**: options may carry `clashes` (alignment components: lawful, chaotic, good, evil).
+  - Members whose alignment opposes the option are named before choosing.
+  - Taking the option lowers their bonds with the actor and adds to their `discontent`.
+  - At thresholds, a member leaves or, if evil, may later betray (a situation).
+  - A member never acts on an option their alignment forbids (`forbids`, for example a lawful member and `lie`).
+- **Rationale**: the maintainer's answer (tensions).
 
-## R12 — Generated side characters need a seed
+## R11 — Boss fights in steps
 
-- **Decision**: `generateNpc` and the character generator draw from `Math.random`; the cast and recruits are generated
-  once inside a seeded scope (`withSeededRandom(seed, fn)`, the helper tests already use as `seededRoster`) and
-  snapshotted (R2), so determinism does not depend on replaying the generators.
+- **Decision**: a boss fight is a longer situation with a boss-specific graph of 3–5 steps.
+  - Each step is an enemy move with 2–3 answers.
+  - Successes add `pressure`; the boss is beaten at its threshold.
+  - Critical outcomes have their own texts (a miraculous blow, a member thrown out of the fight).
+  - Fights stay rare, at most one situation in four; the arc's climax is its boss fight or a decisive scene.
+  - Pressure is described in words, never as a gauge with numbers.
+- **Rationale**: the maintainer's ask (fights rare and special, immersion).
+
+## R12 — Recruits, progress, item passives, splitting
+
+- **Decision**:
+  - **Recruits** come only from recruit situations (freed prisoner, town tavern, an ally joining, a collection
+    character met on the road, fate).
+    - Their weight rises when the company is small; they never trigger from a death.
+    - The user accepts or declines; the company never exceeds six.
+  - **Progress**: a success or a critical success on a `notable` option, or a won arc, raises the skill used by 2–5,
+    up to base + 20 and never above 95.
+  - **Items** have `bonuses` while carried and `passives`. Options have `bonusFor[passive]` or `needs.passive`. The
+    blacksmith improves an item's bonus by one step.
+  - **Splitting**: personal situations may send their member `away` for one or more decisions; in towns, the user may
+    send a member on an errand (a personal situation) while the others visit. Away members do not act in party
+    situations until they rejoin.
+- **Rationale**: the maintainer's answers.
+
+## R13 — Seeded generation of side characters and recruits
+
+- **Decision**: `generateNpc` and the character generator draw from `Math.random`. The cast and recruits are generated
+  once inside `withSeededRandom(seed, fn)`, which temporarily swaps `Math.random` and `crypto.getRandomValues` (like the
+  tests' `seededRoster`), and are snapshotted (R2).
 - **Rationale**: avoids rewriting the generators to take a `Random`.
 
-## R13 — Content builder
+## R14 — Cast mix
 
-- **Decision**: scenes and texts are produced by a Python builder kept outside the repo, as for the arena, with data
-  tests in the repo (placeholders, French rules, every effect and condition id exists, every scene reachable).
-- **Rationale**: about 300 texts per locale; the builder checks consistency before writing.
+- **Decision**: each arc gets a cast of 4–6 side characters with roles (ally, merchant, informant, rival, traitor).
+  - When the user has saved side characters, at most half of the cast comes from them, drawn with weights against those
+    used recently (a usage count kept with the campaigns).
+  - The rest, at least half, is generated.
+  - Attitudes range from −3 to +3, and critical failures can turn them hostile.
+- **Rationale**: the maintainer's rule: a deliberate mix every time.
+
+## R15 — Reading: typewriter, voices, portraits, journal
+
+- **Decision**:
+  - lines are typed with `useTypewriter`, at the arena's speeds and reduced-motion rules;
+  - narrator lines have voices (`texts.voices[voice][id]`), resolved with `voiceFor(choice, seed)`; scene and outcome
+    texts have a classic version and, optionally, voice variants for narrator asides;
+  - portraits: the actor and the cast members involved;
+  - the journal lists the arc's `log` (texts already rendered), folded on phones.
+- **Rationale**: the maintainer's answer; reuses the arena's playback settings (`arenaPlayback`) for speed and voice.
+
+## R16 — Sharing, chronicle, epilogue
+
+- **Decision**:
+  - a `#g1.` link carries one arc: the company and state at its start, the arc record and its choices (deflate-raw +
+    base64url);
+  - the chronicle covers the whole campaign;
+  - an epilogue (one paragraph per member: fate fragments by status, alignment, bonds and titles) ends the campaign on
+    retirement and on game over.
+- **Rationale**: the maintainer's answers.
+
+## R17 — Content builder and delivery
+
+- **Decision**: scenes and texts come from a Python builder kept outside the repo, as for the arena, with data tests in
+  the repo:
+  - placeholders and French rules;
+  - every effect, condition, item, passive, state, building and boss reference exists;
+  - every situation reachable;
+  - every option has all four outcomes.
+
+  Texts are medium length (a scene in 4–6 sentences, an outcome in 2–3). Content grows over the five delivery stages
+  (spec).
+- **Rationale**: about 600 texts per locale by the last stage.
+
+## R18 — Performance
+
+- **Decision**: the engine is a step function; replay on load is linear in the number of choices. Rendering builds
+  text only for the current decision and the journal, and the chronicle renders everything on demand. Target: under
+  100 ms to replay 1,000 decisions.
+- **Rationale**: endless campaigns.
