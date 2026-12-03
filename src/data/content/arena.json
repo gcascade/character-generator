@@ -6,9 +6,9 @@
         "base": {
           "melee": 64,
           "endurance": 60,
-          "athletics": 50,
+          "athletics": 52,
           "ranged": 40,
-          "intimidation": 45,
+          "intimidation": 40,
           "perception": 40,
           "survival": 40,
           "persuasion": 30,

@@ -159,7 +159,7 @@ describe('fragments and names', () => {
         alignment,
       ).toBeGreaterThanOrEqual(3);
     }
-     // Spec 017 FR-012.
+    // Spec 017 FR-012.
     expect(count('trait')).toBeGreaterThanOrEqual(30);
     expect(count('weakness')).toBeGreaterThanOrEqual(30);
     expect(count('secret')).toBeGreaterThanOrEqual(40);
