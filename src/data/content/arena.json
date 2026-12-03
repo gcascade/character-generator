@@ -242,7 +242,7 @@
     },
     "hp": {
       "Barbarian": 5,
-      "Warrior": 4,
+      "Warrior": 3,
       "Paladin": 5,
       "Ranger": 3,
       "Druid": 2,
