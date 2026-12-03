@@ -58,8 +58,8 @@ describe('locale files', () => {
       );
     });
 
-    // Party, tie, hook and arena texts use their own placeholders, checked elsewhere.
-    if (['party', 'ties', 'hooks', 'arena'].includes(file)) return;
+    // Party, tie, hook, arena and campaign texts use their own placeholders, checked elsewhere.
+    if (['party', 'ties', 'hooks', 'arena', 'campaign'].includes(file)) return;
 
     if (file === 'ui') {
       it('uses the same {params} in both languages', () => {

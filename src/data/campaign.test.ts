@@ -1,0 +1,269 @@
+/**
+ * Campaign content (spec 018, stage 1): every situation is a well-formed graph,
+ * both languages say the same things with the same placeholders, and French
+ * follows the project's rules.
+ */
+import { CAMPAIGN, CAMPAIGN_TEXTS, ARENA } from '../content/data';
+import { AILMENTS, WOUNDS } from '../types/arena';
+import {
+  DIRE_FAMILY,
+  ROLLED_OUTCOMES,
+  type DireFamily,
+  type Effect,
+  type Situation,
+} from '../types/campaign';
+
+const { situations } = CAMPAIGN;
+const en = CAMPAIGN_TEXTS.en;
+const fr = CAMPAIGN_TEXTS.fr;
+
+const params = (text: string) =>
+  [...new Set([...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]))].sort();
+
+/** Every string under a value, with its path. */
+const strings = (value: unknown, path = ''): [string, string][] => {
+  if (typeof value === 'string') return [[path, value]];
+  if (Array.isArray(value)) {
+    return value.flatMap((v, i) => strings(v, `${path}[${i}]`));
+  }
+  if (value && typeof value === 'object') {
+    return Object.entries(value).flatMap(([k, v]) =>
+      strings(v, path ? `${path}.${k}` : k),
+    );
+  }
+  return [];
+};
+
+const sentences = (text: string) =>
+  text
+    .replace(/["«»\u202f]/g, ' ')
+    .trim()
+    .split(/(?<=[.!?])\s+/)
+    .filter(Boolean).length;
+
+const effectsOf = (s: Situation): Effect[] =>
+  Object.values(s.nodes).flatMap((n) =>
+    n.options.flatMap((o) =>
+      Object.values(o.outcomes).flatMap((r) => r?.effects ?? []),
+    ),
+  );
+
+describe('campaign content (spec 018)', () => {
+  it('has the stage-1 minimum counts', () => {
+    const climaxes = situations.filter((s) => s.kind === 'climax');
+    expect(situations.length - climaxes.length).toBeGreaterThanOrEqual(24);
+    expect(climaxes.length).toBeGreaterThanOrEqual(6);
+    expect(CAMPAIGN.villains.length).toBeGreaterThanOrEqual(6);
+    expect(CAMPAIGN.goals.length).toBeGreaterThanOrEqual(6);
+    expect(new Set(situations.map((s) => s.id)).size).toBe(situations.length);
+  });
+
+  it('gives every option its four outcomes (or one automatic), and every next a node', () => {
+    for (const s of situations) {
+      for (const [id, node] of Object.entries(s.nodes)) {
+        expect(node.options.length, `${s.id}.${id}`).toBeGreaterThanOrEqual(2);
+        expect(node.options.length, `${s.id}.${id}`).toBeLessThanOrEqual(3);
+        for (const o of node.options) {
+          const keys = Object.keys(o.outcomes).sort();
+          if (o.outcomes.auto) expect(keys, o.id).toEqual(['auto']);
+          else {
+            expect(keys, `${s.id}.${o.id}`).toEqual(
+              [...ROLLED_OUTCOMES].sort(),
+            );
+            expect(o.skill, `${s.id}.${o.id}`).toBeTruthy();
+          }
+          for (const r of Object.values(o.outcomes)) {
+            if (r?.next)
+              expect(s.nodes, `${s.id}.${o.id}`).toHaveProperty(r.next);
+          }
+        }
+      }
+    }
+  });
+
+  it('reaches every node from the start, in 1 to 4 steps', () => {
+    for (const s of situations) {
+      const seen = new Set([s.start]);
+      let frontier = [s.start];
+      let depth = 1;
+      while (frontier.length) {
+        const next = frontier
+          .flatMap((id) => s.nodes[id].options)
+          .flatMap((o) => Object.values(o.outcomes).map((r) => r?.next))
+          .filter((id): id is string => !!id && !seen.has(id));
+        next.forEach((id) => seen.add(id));
+        if (next.length) depth++;
+        frontier = [...new Set(next)];
+      }
+      expect([...seen].sort(), s.id).toEqual(Object.keys(s.nodes).sort());
+      expect(depth, s.id).toBeLessThanOrEqual(4);
+    }
+  });
+
+  it('ends every climax path with an arc ending', () => {
+    for (const s of situations.filter((x) => x.kind === 'climax')) {
+      for (const node of Object.values(s.nodes)) {
+        for (const o of node.options) {
+          for (const r of Object.values(o.outcomes)) {
+            if (!r?.next) expect(r?.ending, `${s.id}.${o.id}`).toBeTruthy();
+          }
+        }
+      }
+    }
+  });
+
+  it('only names dire states, wounds, ailments and items that exist', () => {
+    const items = new Set(ARENA.items.map((i) => i.id));
+    for (const s of situations) {
+      for (const e of effectsOf(s)) {
+        if ('dire' in e) expect(DIRE_FAMILY, s.id).toHaveProperty(e.dire);
+        if ('wound' in e) expect(WOUNDS, s.id).toContain(e.wound);
+        if ('ailment' in e) expect(AILMENTS, s.id).toContain(e.ailment);
+        if ('item' in e)
+          expect(items.has(e.item), `${s.id} ${e.item}`).toBe(true);
+        if ('cure' in e && e.cure in DIRE_FAMILY) {
+          expect(DIRE_FAMILY, s.id).toHaveProperty(e.cure);
+        }
+      }
+      for (const node of Object.values(s.nodes)) {
+        for (const o of node.options) {
+          if (o.needs?.item) expect(items.has(o.needs.item)).toBe(true);
+        }
+      }
+    }
+    for (const kit of Object.values(CAMPAIGN.kits)) {
+      for (const id of kit) expect(items.has(id), id).toBe(true);
+    }
+  });
+
+  it('offers remedies for every dire family, and critical failures that set dire states', () => {
+    const cured = new Set<DireFamily>();
+    for (const s of situations) {
+      for (const e of effectsOf(s)) {
+        if (!('cure' in e)) continue;
+        if (e.cure === 'all' || e.cure === 'body') cured.add('body');
+        if (e.cure === 'all') cured.add('magic');
+        if (e.cure in DIRE_FAMILY)
+          cured.add(DIRE_FAMILY[e.cure as keyof typeof DIRE_FAMILY]);
+      }
+    }
+    expect([...cured].sort()).toEqual(['body', 'magic', 'standing']);
+    const remedies = situations.filter((s) => s.when?.dire);
+    expect(remedies.length).toBeGreaterThanOrEqual(6);
+    const set = new Set(
+      situations
+        .flatMap(effectsOf)
+        .flatMap((e) => ('dire' in e ? [e.dire] : [])),
+    );
+    for (const id of [
+      'deathsDoor',
+      'gravelyIll',
+      'cursed',
+      'outlawed',
+      'swornEnemy',
+    ]) {
+      expect(set, id).toContain(id);
+    }
+  });
+
+  it('has the same texts and placeholders in both languages', () => {
+    const enStrings = new Map(strings(en));
+    const frStrings = new Map(strings(fr));
+    expect([...frStrings.keys()].sort()).toEqual([...enStrings.keys()].sort());
+    for (const [path, text] of enStrings) {
+      expect(params(frStrings.get(path)!), path).toEqual(params(text));
+    }
+    for (const s of situations) {
+      const texts = en.situations[s.id];
+      expect(texts, s.id).toBeTruthy();
+      for (const [id, node] of Object.entries(s.nodes)) {
+        const t = texts.nodes[id];
+        expect(t.text, `${s.id}.${id}`).toBeTruthy();
+        for (const o of node.options) {
+          expect(t.options[o.id], `${s.id}.${o.id}`).toBeTruthy();
+          expect(Object.keys(t.outcomes[o.id]).sort()).toEqual(
+            Object.keys(o.outcomes).sort(),
+          );
+        }
+      }
+    }
+    for (const v of CAMPAIGN.villains)
+      expect(en.villains[v.id]?.name).toBeTruthy();
+    for (const g of CAMPAIGN.goals) expect(en.goals[g.id]?.title).toBeTruthy();
+  });
+
+  it('only uses the placeholders each kind of text can fill', () => {
+    const allowed = new Set(['actor', 'other', 'villain']);
+    for (const s of situations) {
+      const named = s.when?.members?.min && s.when.members.min >= 2;
+      for (const [path, text] of strings(en.situations[s.id])) {
+        for (const p of params(text))
+          expect(allowed, `${s.id} ${path}`).toContain(p);
+        if (text.includes('{other}')) {
+          expect(
+            named || s.scope === 'personal',
+            `${s.id} ${path}`,
+          ).toBeTruthy();
+          expect(s.kind, s.id).not.toBe('climax');
+        }
+      }
+      // A party scene is told before anyone acts.
+      if (s.scope === 'party') {
+        for (const node of Object.values(en.situations[s.id].nodes)) {
+          expect(node.text, s.id).not.toMatch(/\{(actor|other)\}/);
+        }
+      }
+    }
+  });
+
+  it.each(['en', 'fr'] as const)(
+    'keeps texts medium length in %s: scenes in 4–6 sentences, outcomes in 2–3',
+    (locale) => {
+      const texts = CAMPAIGN_TEXTS[locale];
+      for (const s of situations) {
+        for (const [id, node] of Object.entries(texts.situations[s.id].nodes)) {
+          const count = sentences(node.text);
+          const [low, high] = id === s.start ? [4, 6] : [2, 6];
+          expect(count, `${s.id}.${id}`).toBeGreaterThanOrEqual(low);
+          expect(count, `${s.id}.${id}`).toBeLessThanOrEqual(high);
+          for (const [option, outcomes] of Object.entries(node.outcomes)) {
+            for (const [outcome, text] of Object.entries(outcomes)) {
+              const n = sentences(text!);
+              const max = outcome === 'auto' ? 4 : 3;
+              expect(n, `${s.id}.${option}.${outcome}`).toBeGreaterThanOrEqual(
+                2,
+              );
+              expect(n, `${s.id}.${option}.${outcome}`).toBeLessThanOrEqual(
+                max,
+              );
+            }
+          }
+        }
+      }
+    },
+  );
+
+  it('follows French rules: typography, no elision before a name, neutral forms', () => {
+    for (const [path, text] of strings(fr)) {
+      expect(text, path).not.toMatch(/ [:;!?»]|« /);
+      expect(text, path).not.toMatch(
+        /(?<!\p{L})(de|que|le|la|ne|se|du|jusque|lorsque|puisque) \{(actor|other|villain)\}/iu,
+      );
+      expect(text, path).not.toMatch(
+        /(?<!\p{L})(qu|d|l|jusqu|lorsqu|puisqu)'\{/iu,
+      );
+      expect(text, path).not.toMatch(/\biels?\b|·|\w\.e\b|\(e\)/i);
+    }
+  });
+
+  it('writes three forms in every per-actor selection', () => {
+    for (const locale of [en, fr]) {
+      for (const [path, text] of strings(locale)) {
+        for (const m of text.matchAll(/\{\{(\w+):([^{}]*)\}\}/g)) {
+          expect(['actor', 'other'], path).toContain(m[1]);
+          expect(m[2].split('|'), path).toHaveLength(3);
+        }
+      }
+    }
+  });
+});

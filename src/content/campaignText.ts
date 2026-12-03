@@ -1,0 +1,209 @@
+import type { Locale } from '../i18n';
+import type { Gender } from '../types/character';
+import type {
+  Campaign,
+  CampaignState,
+  Entry,
+  OptionView,
+} from '../types/campaign';
+import { fillActorText, type TextActor } from './arenaText';
+import { arcOf, characterOf, freeMembers } from './campaign';
+import { CAMPAIGN, CAMPAIGN_TEXTS, type NarratorLine } from './data';
+import { createRandom } from './random';
+import type { Voice } from './storedPlayback';
+
+const GENDERS: Record<'m' | 'f' | 'n', Gender> = {
+  m: 'Male',
+  f: 'Female',
+  n: 'Non-binary',
+};
+
+/** The arc's villain as a text actor (`{villain}`, `{{villain:m|f|n}}`). */
+export const villainOf = (campaign: Campaign, arc: number, locale: Locale) => {
+  const { villainId } = arcOf(campaign, arc);
+  const villain = CAMPAIGN.villains.find((v) => v.id === villainId);
+  const texts = CAMPAIGN_TEXTS[locale].villains[villainId];
+  return {
+    name: texts?.name ?? villainId,
+    epithet: texts?.epithet ?? '',
+    gender: GENDERS[villain?.gender ?? 'n'],
+  };
+};
+
+/** The arc's goal: its title is the arc's title (no chapter number, FR-006e). */
+export const goalOf = (campaign: Campaign, arc: number, locale: Locale) => {
+  const { goalId } = arcOf(campaign, arc);
+  const goal = CAMPAIGN_TEXTS[locale].goals[goalId];
+  const villain = villainOf(campaign, arc, locale);
+  return {
+    title: goal?.title ?? goalId,
+    text: goal ? fill(goal.text, [], villain) : '',
+  };
+};
+
+type Named = { actor?: string; other?: string };
+
+const actorFor = (campaign: Campaign, id?: string): TextActor | undefined => {
+  const character = id ? characterOf(campaign, id) : undefined;
+  return (
+    character && { firstName: character.firstName, gender: character.gender }
+  );
+};
+
+/** Campaign placeholders become the arena's: actor → a, other → b, villain → c. */
+const fill = (
+  text: string,
+  actors: (TextActor | undefined)[],
+  villain: { name: string; gender: Gender },
+  extras: Record<string, string> = {},
+) => {
+  let prepared = text
+    .replace(/\{\{actor:/g, '{{a:')
+    .replace(/\{\{other:/g, '{{b:')
+    .replace(/\{\{villain:/g, '{{c:')
+    .replace(/\{actor\}/g, '{a}')
+    .replace(/\{other\}/g, '{b}')
+    .replace(/\{villain\}/g, '{c}');
+  for (const [key, value] of Object.entries(extras)) {
+    prepared = prepared.replaceAll(`{${key}}`, value);
+  }
+  const fallback = actors.find(Boolean) ?? {
+    firstName: '',
+    gender: 'Non-binary' as Gender,
+  };
+  return fillActorText(prepared, [
+    actors[0] ?? fallback,
+    actors[1] ?? actors[0] ?? fallback,
+    { firstName: villain.name, gender: villain.gender },
+  ]);
+};
+
+const namesFor = (
+  state: CampaignState,
+  campaign: Campaign,
+  named: Named,
+): (TextActor | undefined)[] => {
+  const free = freeMembers(state);
+  return [
+    actorFor(campaign, named.actor ?? free[0]),
+    actorFor(campaign, named.other ?? named.actor ?? free[0]),
+  ];
+};
+
+export type RenderedOption = OptionView & {
+  label: string;
+  actorName?: string;
+};
+
+export type RenderedDecision = {
+  kind: 'situation' | 'arcEnd';
+  /** The scene (or follow-up) text; empty for an arc end. */
+  text: string;
+  /** The member the scene names, if any. */
+  actor?: string;
+  options: RenderedOption[];
+};
+
+/** The decision waiting for the player, in words (FR-006, no chapter number). */
+export const renderDecision = (
+  state: CampaignState,
+  campaign: Campaign,
+  locale: Locale,
+): RenderedDecision | undefined => {
+  const pending = state.pending;
+  if (!pending) return undefined;
+  if (pending.kind === 'arcEnd') {
+    return {
+      kind: 'arcEnd',
+      text: '',
+      options: pending.options.map((o) => ({ ...o, label: o.id })),
+    };
+  }
+  const texts =
+    CAMPAIGN_TEXTS[locale].situations[pending.situationId]?.nodes[pending.node];
+  const villain = villainOf(campaign, state.arc, locale);
+  const names = namesFor(state, campaign, {
+    actor: pending.actor,
+    other: state.situation?.other,
+  });
+  return {
+    kind: 'situation',
+    text: texts ? fill(texts.text, names, villain) : '',
+    ...(pending.actor && { actor: pending.actor }),
+    options: pending.options.map((o) => ({
+      ...o,
+      label: texts?.options[o.id] ?? o.id,
+      actorName: o.actor
+        ? characterOf(campaign, o.actor)?.firstName
+        : undefined,
+    })),
+  };
+};
+
+/** What happened, in words: the outcome's own text. */
+export const renderEntry = (
+  entry: Entry,
+  state: CampaignState,
+  campaign: Campaign,
+  locale: Locale,
+  arc = state.arc,
+): string => {
+  if (entry.kind !== 'situation' || !entry.situationId || !entry.node)
+    return '';
+  const texts =
+    CAMPAIGN_TEXTS[locale].situations[entry.situationId]?.nodes[entry.node];
+  const text = texts?.outcomes[entry.option ?? '']?.[entry.outcome];
+  if (!text) return '';
+  return fill(
+    text,
+    namesFor(state, campaign, { actor: entry.actor, other: entry.other }),
+    villainOf(campaign, arc, locale),
+  );
+};
+
+/** The scene text an entry answered (for the journal). */
+export const renderEntryScene = (
+  entry: Entry,
+  state: CampaignState,
+  campaign: Campaign,
+  locale: Locale,
+  arc = state.arc,
+): string => {
+  if (!entry.situationId || !entry.node) return '';
+  const texts =
+    CAMPAIGN_TEXTS[locale].situations[entry.situationId]?.nodes[entry.node];
+  if (!texts) return '';
+  return fill(
+    texts.text,
+    namesFor(state, campaign, { actor: entry.actor, other: entry.other }),
+    villainOf(campaign, arc, locale),
+  );
+};
+
+/** The label of the option an entry chose. */
+export const entryOption = (entry: Entry, locale: Locale) =>
+  (entry.situationId &&
+    entry.node &&
+    entry.option &&
+    CAMPAIGN_TEXTS[locale].situations[entry.situationId]?.nodes[entry.node]
+      ?.options[entry.option]) ||
+  '';
+
+/** A narrator line in a voice, one of its variants drawn from a key (FR-006g). */
+export const narratorLine = (
+  line: NarratorLine,
+  voice: Voice,
+  locale: Locale,
+  campaign: Campaign,
+  arc: number,
+  key: string,
+  actor?: string,
+): string => {
+  const variants =
+    CAMPAIGN_TEXTS[locale].narrator[voice]?.[line] ??
+    CAMPAIGN_TEXTS[locale].narrator.classic[line];
+  const text = createRandom(`${campaign.seed}:narrator:${key}`).pick(variants);
+  const villain = villainOf(campaign, arc, locale);
+  const goal = goalOf(campaign, arc, locale);
+  return fill(text, [actorFor(campaign, actor)], villain, { goal: goal.title });
+};

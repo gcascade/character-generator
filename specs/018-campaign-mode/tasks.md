@@ -42,14 +42,14 @@ tests, and the 1,000-arc simulations start at this stage.
 
 ## Phase 1: Setup
 
-- [ ] T001 Create the campaign types in src/types/campaign.ts from data-model.md:
+- [x] T001 Create the campaign types in src/types/campaign.ts from data-model.md:
   - `Campaign`, `Member`, `Arc`, `CampaignState`, `MemberState`, `Decision`, `OptionView`, `Outcome`, `Entry`,
     `DireState`;
   - the content types `Situation`, `Node`, `SceneOption`, `Result`, `Effect`, `Who`, `Villain`, `Goal`, `Tuning`;
   - later-stage fields stay optional;
   - `Outcome` = `'critical-success' | 'success' | 'failure' | 'critical-failure' | 'auto'`;
   - `Campaign.company` holds 1–6 members.
-- [ ] T002 [P] Add `withSeededRandom(seed, fn)` in src/content/random.ts. It swaps `Math.random` and
+- [x] T002 [P] Add `withSeededRandom(seed, fn)` in src/content/random.ts. It swaps `Math.random` and
   `crypto.getRandomValues` for a `createRandom(seed)` stream while `fn` runs and always restores them (research R13).
   Unit test in src/content/random.test.ts: same seed, same characters from `generateRandomCharacter`; globals restored
   after a throw.
@@ -61,7 +61,7 @@ tests, and the 1,000-arc simulations start at this stage.
 
 ## Phase 2: Foundational (content and engine, blocking every story)
 
-- [ ] T004 Write the stage-1 content with the Python builder (scratchpad, outside the repo):
+- [x] T004 Write the stage-1 content with the Python builder (scratchpad, outside the repo):
   - **Situations**: at least 24, kinds journey, encounter, investigation, social, discovery, rest and twist, mixing
     `party` and `personal` scopes. No cast, no town, no season, no time yet: side characters are unnamed (an old
     ferryman).
@@ -78,9 +78,9 @@ tests, and the 1,000-arc simulations start at this stage.
     `{{actor:m|f|n}}`.
   - **Files**: ids in src/data/content/campaign.json, texts in src/data/locales/en/campaign.json and
     src/data/locales/fr/campaign.json.
-- [ ] T005 Load the campaign data in src/content/data.ts. Export `CAMPAIGN` (situations, villains, goals, climaxes,
+- [x] T005 Load the campaign data in src/content/data.ts. Export `CAMPAIGN` (situations, villains, goals, climaxes,
   tuning) and `CAMPAIGN_TEXTS[locale]`, typed with src/types/campaign.ts.
-- [ ] T006 [P] Data tests in src/data/campaign.test.ts:
+- [x] T006 [P] Data tests in src/data/campaign.test.ts:
   - both locales have the same keys and placeholders;
   - every option has its four outcomes (or `auto`), and every `next` points to a node of the same situation;
   - every node is reachable from `start`;
@@ -89,7 +89,7 @@ tests, and the 1,000-arc simulations start at this stage.
   - at least 24 situations, 6 villains, 6 goals, 6 climaxes;
   - French rules (narrow no-break spaces, no `{actor}` after de/que/le…, neutral non-binary forms);
   - scene texts have 4–6 sentences and outcomes 2–3.
-- [ ] T007 Create the engine in src/content/campaign.ts (pure, seeded, research R1–R6):
+- [x] T007 Create the engine in src/content/campaign.ts (pure, seeded, research R1–R6):
   - **Start**:
     - `startCampaign(company, seed)` returns a `Campaign` with arc 0 (villain and goal drawn from the seed; the first
       arc's place reuses the party's hook when there is one);
@@ -125,13 +125,13 @@ tests, and the 1,000-arc simulations start at this stage.
     - game over when no member is free.
   - **Replay**: `replay(campaign)` folds every choice from `startState`, and `step(state, campaign, choice)` advances
     one choice; both are deterministic.
-- [ ] T008 [P] Text rendering in src/content/campaignText.ts:
+- [x] T008 [P] Text rendering in src/content/campaignText.ts:
   - `renderDecision(state, campaign, locale, voice)` and `renderEntry(entry, ...)` fill `{actor}`, `{other}`,
     `{company}`, `{villain}`, `{place}` and `{item}`, with the arena's per-actor selection rules (reuse
     `fillActorText` helpers from src/content/arenaText.ts);
   - narrator lines use `voiceFor(choice, seed)` from src/content/storedPlayback.ts;
   - no chapter number or length is ever rendered (FR-006e).
-- [ ] T009 Engine unit tests in src/content/campaign.test.ts:
+- [x] T009 Engine unit tests in src/content/campaign.test.ts:
   - determinism: same campaign and choices, same states;
   - thresholds: mocked rolls 1, 10, 11, chance, chance+1, 90, 91 and 100 give the expected outcomes, and the shown
     chance is clamped to 10–90;
@@ -143,7 +143,7 @@ tests, and the 1,000-arc simulations start at this stage.
   - game over only when no member is free;
   - arc end, then a next arc keeping the state;
   - an unknown situation id in stored choices is skipped safely.
-- [ ] T010 1,000-arc simulations in src/content/campaign.sim.test.ts (split if slow, like the arena's heavy tests):
+- [x] T010 1,000-arc simulations in src/content/campaign.sim.test.ts (split if slow, like the arena's heavy tests):
   - with random choices from seeded companies of 1–6 members;
   - every arc reaches its climax or a game over within 12 situations;
   - the three arc endings all occur, none above 60%;
