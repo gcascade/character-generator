@@ -99,6 +99,8 @@ const namesFor = (
 export type RenderedOption = OptionView & {
   label: string;
   actorName?: string;
+  /** Towns: the member a service is for. */
+  memberName?: string;
 };
 
 /** A place's name as told: "the Old Salt Road", "la vieille route du Sel". */
@@ -113,7 +115,7 @@ export const placeTitle = (place: Place, locale: Locale) =>
   capitalized(placeName(place, locale));
 
 export type RenderedDecision = {
-  kind: 'situation' | 'crossroads' | 'arcEnd';
+  kind: 'situation' | 'crossroads' | 'town' | 'service' | 'arcEnd';
   /** The scene (or follow-up) text; empty for an arc end. */
   text: string;
   /** The member the scene names, if any. */
@@ -143,6 +145,24 @@ export const renderDecision = (
       options: pending.options.map((o) => ({
         ...o,
         label: o.destination ? placeTitle(o.destination.place, locale) : o.id,
+      })),
+    };
+  }
+  if (pending.kind === 'town' || pending.kind === 'service') {
+    const towns = CAMPAIGN_TEXTS[locale].towns;
+    const text =
+      pending.kind === 'town'
+        ? (towns.descriptions[pending.place.name] ?? '')
+        : (towns.enter[pending.building]?.[pending.place.name % 2] ?? '');
+    return {
+      kind: pending.kind,
+      text,
+      options: pending.options.map((o) => ({
+        ...o,
+        label: o.building ?? o.service ?? o.id,
+        ...(o.member && {
+          memberName: characterOf(campaign, o.member)?.firstName,
+        }),
       })),
     };
   }
@@ -184,6 +204,9 @@ export const renderEntry = (
       placeName(entry.place, locale),
     );
   }
+  if (entry.kind === 'town' || entry.kind === 'service') {
+    return townLine(entry, campaign, locale);
+  }
   if (entry.kind === 'announcement' && entry.announce) {
     return narratorLine(
       `announce-${entry.announce}`,
@@ -205,6 +228,26 @@ export const renderEntry = (
     namesFor(state, campaign, { actor: entry.actor, other: entry.other }),
     villainOf(campaign, arc, locale),
   );
+};
+
+/** A town visit in words: a building entered, a service bought, the town left (stage 3). */
+const townLine = (entry: Entry, campaign: Campaign, locale: Locale) => {
+  const towns = CAMPAIGN_TEXTS[locale].towns;
+  if (entry.kind === 'town') {
+    if (entry.building) return towns.went[entry.building] ?? '';
+    return entry.place
+      ? towns.leave.replace('{place}', placeName(entry.place, locale))
+      : '';
+  }
+  const line = entry.service ? towns.services[entry.service] : undefined;
+  if (!line) return '';
+  const member = entry.member && characterOf(campaign, entry.member);
+  const item = entry.item;
+  const told = line
+    .replaceAll('{member}', member ? member.firstName : '')
+    .replaceAll('{item}', item ? itemName(item, locale) : '')
+    .replaceAll('{theItem}', item ? itemThe(item, locale) : '');
+  return entry.rumour ? `${told} ${towns.rumours[entry.rumour] ?? ''}` : told;
 };
 
 /** The scene text an entry answered (for the journal). */
@@ -257,6 +300,10 @@ export const narratorLine = (
 /** An item as told: "a sword", "une épée". */
 export const itemName = (id: string, locale: Locale) =>
   CAMPAIGN_TEXTS[locale].items[id] ?? ARENA_TEXTS[locale].items[id]?.a ?? id;
+
+/** An item with its definite article: "the sword", "l'épée". */
+export const itemThe = (id: string, locale: Locale) =>
+  ARENA_TEXTS[locale].items[id]?.the ?? itemName(id, locale);
 
 /** A skill's name: "Melee", "Mêlée". */
 export const skillName = (skill: string, locale: Locale) =>

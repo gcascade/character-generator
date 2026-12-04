@@ -34,10 +34,15 @@ import {
   type Stage,
   type Who,
   type Announcement,
+  type BuildingKind,
+  type CompanyFlag,
+  type CureTarget,
+  type ServiceKind,
+  BUILDINGS,
   PLACE_KINDS,
   SEASONS,
 } from '../types/campaign';
-import { ARENA, CAMPAIGN } from './data';
+import { ARENA, CAMPAIGN, STARTING_ITEMS } from './data';
 import { withDepth } from './depth';
 import { createRandom, newSeed, type Random } from './random';
 import { rollSkills } from './skills';
@@ -163,6 +168,7 @@ export const startState = (campaign: Campaign): CampaignState => {
       fatigue: 0,
       hunger: 0,
       items: kitOf(m.character),
+      upgrades: {},
       lastFeatured: -1,
     };
   }
@@ -185,6 +191,9 @@ export const startState = (campaign: Campaign): CampaignState => {
     companyStates: [],
     revealed: [],
     rumours: [],
+    heard: [],
+    flags: [],
+    clock: 0,
     told: {},
     endings: [],
     log: [],
@@ -266,8 +275,8 @@ export const skillBreakdown = (
 ): { base: number; modifiers: Modifier[] } => {
   const m = state.members[id];
   const modifiers: Modifier[] = [];
-  for (const itemId of m.items) {
-    const bonus = ITEMS.get(itemId)?.bonuses?.[skill];
+  for (const itemId of new Set(m.items)) {
+    const bonus = itemBonus(m, itemId, skill);
     if (bonus) modifiers.push({ source: `item.${itemId}`, value: bonus });
   }
   for (const w of m.wounds) {
@@ -298,7 +307,22 @@ export const skillBreakdown = (
       value: -Math.min(MAX_HUNGER_PENALTY, 5 * (m.hunger - 1)),
     });
   }
+  // Bought in town (stage 3): used by the next test.
+  if (skill === 'lore' && state.flags.includes('studied')) {
+    modifiers.push({ source: 'study', value: T.flagBonus });
+  }
+  if (state.flags.includes('blessed')) {
+    modifiers.push({ source: 'blessing', value: T.flagBonus });
+  }
   return { base: m.skills.values[skill], modifiers };
+};
+
+/** An item's bonus to a skill, with the blacksmith's levels (stage 3). */
+export const itemBonus = (m: MemberState, itemId: string, skill: Skill) => {
+  const own = ITEMS.get(itemId)?.bonuses?.[skill] ?? 0;
+  const level =
+    CAMPAIGN.forge[itemId] === skill ? (m.upgrades?.[itemId] ?? 0) : 0;
+  return own + level * T.forgeStep;
 };
 
 const sum = (modifiers: Modifier[]) =>
@@ -555,6 +579,8 @@ const weightOf = (state: CampaignState, situation: Situation) => {
   // A dire state calls its remedies and its hunters (R5), hunger its food.
   if (situation.when?.dire) weight *= 3;
   if (situation.when?.noSupplies) weight *= 3;
+  // A rumour heard in town leads somewhere (stage 3).
+  if (situation.when?.rumour) weight *= 3;
   // The place shows (R8): its own situations come first, and dangerous roads bring encounters.
   if (situation.places) weight *= 1.5;
   if (state.road && situation.kind === 'encounter') {
@@ -582,7 +608,10 @@ const STAGES: Stage[] = ['opening', 'middle', 'twist', 'climax'];
 /** Situations per stage, climaxes apart, in content order. */
 const BY_STAGE = Object.fromEntries(
   STAGES.map((stage) => {
-    const at = CAMPAIGN.situations.filter((s) => s.stages.includes(stage));
+    // Town situations only start in their buildings (stage 3).
+    const at = CAMPAIGN.situations.filter(
+      (s) => s.stages.includes(stage) && s.kind !== 'town',
+    );
     return [
       stage,
       {
@@ -615,13 +644,20 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
   if (!pool.length && !climax) pool = byStage('middle', false);
   if (!pool.length) {
     pool = CAMPAIGN.situations.filter(
-      (s) => (s.kind === 'climax') === climax && fits(state, campaign, s),
+      (s) =>
+        s.kind !== 'town' &&
+        (s.kind === 'climax') === climax &&
+        fits(state, campaign, s),
     );
   }
   // Never stuck: a party situation without conditions always fits.
   if (!pool.length) {
     pool = CAMPAIGN.situations.filter(
-      (s) => (s.kind === 'climax') === climax && s.scope === 'party' && !s.when,
+      (s) =>
+        s.kind !== 'town' &&
+        (s.kind === 'climax') === climax &&
+        s.scope === 'party' &&
+        !s.when,
     );
   }
   const situation = weightedPick(random, pool, (s) => weightOf(state, s));
@@ -633,6 +669,17 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
     applyEffect(ctx, { reputation: T.swiftReward.reputation });
     announce(state, 'swift', ctx.applied);
   }
+  startSituation(state, campaign, situation, random);
+};
+
+/** A situation begins: who it names, and its first decision. */
+const startSituation = (
+  state: CampaignState,
+  campaign: Campaign,
+  situation: Situation,
+  random: Random,
+  inTown = false,
+) => {
   const fitting = fittingMembers(state, campaign, situation);
   const oldest = Math.min(
     ...fitting.map((id) => state.members[id].lastFeatured),
@@ -647,11 +694,15 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
   const other = others.length ? random.pick(others) : undefined;
   if (actor) state.members[actor].lastFeatured = state.index;
   state.told[situation.id] = state.arc;
+  // The rumour has led here: it is spent.
+  const rumour = situation.when?.rumour;
+  if (rumour) state.rumours = state.rumours.filter((r) => r !== rumour);
   state.situation = {
     id: situation.id,
     node: situation.start,
     ...(actor && { actor }),
     ...(other && { other }),
+    ...(inTown && { inTown }),
   };
   state.pending = situationDecision(state, campaign);
 };
@@ -667,6 +718,8 @@ export const beginSituation = (
   if (!situation) return;
   const others = freeMembers(state).filter((m) => m !== actor);
   state.told[id] = state.arc;
+  const rumour = situation.when?.rumour;
+  if (rumour) state.rumours = state.rumours.filter((r) => r !== rumour);
   state.situation = {
     id,
     node: situation.start,
@@ -826,7 +879,7 @@ const advanceVillain = (ctx: Context) => {
 const addAilment = (ctx: Context, id: string, ailment: AilmentId) => {
   const m = ctx.state.members[id];
   m.ailments = m.ailments.filter((a) => a.id !== ailment);
-  m.ailments.push({ id: ailment, until: ctx.state.index + T.ailmentTurns });
+  m.ailments.push({ id: ailment, until: ctx.state.clock + T.ailmentTurns });
   ctx.applied.push({ kind: 'ailment', ailment, member: id });
 };
 
@@ -840,14 +893,17 @@ const eat = (ctx: Context) => {
 };
 
 /** Days pass (R7): food runs down, hunger bites, seasons turn, the villain moves. */
-const passDays = (ctx: Context, days: number) => {
+const passDays = (ctx: Context, days: number, fed = false) => {
   const { state, campaign } = ctx;
   let worst = 0;
   for (let d = 0; d < days; d++) {
     const season = seasonOf(campaign, state.day);
     state.day += 1;
     const free = freeMembers(state);
-    if (state.supplies >= free.length) {
+    if (fed) {
+      // Someone else cooks: an inn's table (stage 3).
+      eat(ctx);
+    } else if (state.supplies >= free.length) {
       state.supplies -= free.length;
       eat(ctx);
     } else {
@@ -1039,6 +1095,7 @@ const applyEffect = (ctx: Context, effect: Effect) => {
         ? ctx.random.int(items.length)
         : items.indexOf(effect.loseItem);
     const [lost] = items.splice(index, 1);
+    forgetUpgrade(state.members[owner], lost);
     ctx.applied.push({ kind: 'loseItem', item: lost, member: owner });
   } else if ('wound' in effect) {
     for (const id of targets(ctx, effect.who)) {
@@ -1081,6 +1138,11 @@ const applyEffect = (ctx: Context, effect: Effect) => {
     }
   } else if ('death' in effect) {
     for (const id of targets(ctx, effect.death)) kill(ctx, id);
+  } else if ('flag' in effect) {
+    if (!state.flags.includes(effect.flag)) {
+      state.flags.push(effect.flag);
+      ctx.applied.push({ kind: 'flag', flag: effect.flag });
+    }
   }
   // `bond` waits for a later stage (spec 018 stage 4).
 };
@@ -1114,7 +1176,7 @@ export const applyEffects = (
 const expire = (state: CampaignState) => {
   for (const id of state.order) {
     const m = state.members[id];
-    m.ailments = m.ailments.filter((a) => a.until > state.index);
+    m.ailments = m.ailments.filter((a) => a.until > state.clock);
   }
 };
 
@@ -1184,14 +1246,17 @@ export const crossroadsFor = (
     (a, b) =>
       PLACE_KINDS.indexOf(a.place.kind) - PLACE_KINDS.indexOf(b.place.kind),
   );
+  // A cart bought at the stables shortens the next road (stage 3).
+  const saved = state.flags.includes('cart') ? T.cartDays : 0;
   const options: OptionView[] = places.map((destination, index) => {
     const data = CAMPAIGN.places[destination.place.kind];
     const [min, max] = data.travel;
+    const days = min + random.int(max - min + 1);
     return {
       index,
       id: destination.place.kind,
       destination,
-      cost: { days: min + random.int(max - min + 1) },
+      cost: { days: Math.max(1, days - saved) },
       danger: data.danger,
       modifiers: [],
       available: true,
@@ -1258,6 +1323,9 @@ const resolveCrossroads = (
   if (view.destination) {
     visit(state, view.destination.place);
     state.road = view.danger;
+    if (state.flags.includes('cart')) {
+      state.flags = state.flags.filter((f) => f !== 'cart');
+    }
   }
   const entry: Entry = {
     kind: 'crossroads',
@@ -1273,10 +1341,13 @@ const resolveCrossroads = (
   state.log.push(entry);
   state.history.push(entry);
   state.index += 1;
+  state.clock += 1;
   flush(ctx);
   expire(state);
   if (overIfNobody(state)) return true;
-  drawSituation(state, campaign);
+  // A town opens its gates (stage 3); anywhere else, the road goes on.
+  if (view.destination?.place.kind === 'town') enterTown(state, campaign);
+  else drawSituation(state, campaign);
   return true;
 };
 
@@ -1364,6 +1435,7 @@ const resolveSituation = (
     ...(other && { other }),
     ...(roll !== undefined && { roll, chance: view.chance }),
     ...(rolls && { rolls }),
+    ...(current.inTown && { inTown: true }),
     outcome,
     effects: ctx.applied,
     index: state.index,
@@ -1372,6 +1444,13 @@ const resolveSituation = (
   state.log.push(entry);
   state.history.push(entry);
   state.index += 1;
+  state.clock += 1;
+  // Bought in town: spent on this test (stage 3).
+  if (roll !== undefined) {
+    state.flags = state.flags.filter(
+      (f) => f !== 'blessed' && (f !== 'studied' || option.skill !== 'lore'),
+    );
+  }
   flush(ctx);
   expire(state);
   if (overIfNobody(state)) return true;
@@ -1384,7 +1463,600 @@ const resolveSituation = (
     state.pending = situationDecision(state, campaign);
     return true;
   }
+  if (current.inTown && state.town) {
+    // Back in town, where the company was (stage 3).
+    state.situation = undefined;
+    state.pending = state.town.building
+      ? serviceDecision(state, campaign, state.town.building)
+      : townDecision(state);
+    return true;
+  }
   finishSituation(state, campaign, situation, result, outcome);
+  return true;
+};
+
+// --- Towns (stage 3, research R9) -------------------------------------------------
+
+const RECIPES = ARENA.events.flatMap((k) => (k.craft ? [k.craft] : []));
+
+/** A town's size and buildings: fixed per name, so a town that comes back is the same. */
+export const townOf = (place: Place) =>
+  CAMPAIGN.towns[place.name] ?? CAMPAIGN.towns[0];
+
+const forgetUpgrade = (m: MemberState, itemId: string) => {
+  if (!m.items.includes(itemId) && m.upgrades?.[itemId]) {
+    delete m.upgrades[itemId];
+  }
+};
+
+const wanted = (state: CampaignState) =>
+  state.companyStates.some((d) => d.id === 'outlawed' || d.id === 'hunted');
+
+/** What a service or an item costs now: reputation lowers it, a price on the company's head raises it. */
+export const priceOf = (state: CampaignState, base: number) => {
+  const price = Math.round(base * (1 - T.priceStep * state.reputation));
+  return Math.max(1, Math.round(price * (wanted(state) ? T.wantedFactor : 1)));
+};
+
+const basePrice = (id: string) => CAMPAIGN.prices[id] ?? 10;
+
+const servicePrice = (state: CampaignState, id: string) =>
+  priceOf(state, basePrice(`service.${id}`));
+
+/** The skill an item serves: the blacksmith's, else its first bonus. */
+const itemSkill = (itemId: string): Skill | undefined =>
+  CAMPAIGN.forge[itemId] ??
+  (Object.keys(ITEMS.get(itemId)?.bonuses ?? {})[0] as Skill | undefined);
+
+/** Who takes a bought item: the free member who gains most, with room to carry it. */
+export const receiverOf = (state: CampaignState, itemId: string) => {
+  const room = freeMembers(state).filter(
+    (id) => state.members[id].items.length < T.maxItems,
+  );
+  const skill = itemSkill(itemId);
+  let best: string | undefined;
+  for (const id of room) {
+    if (!best) {
+      best = id;
+      continue;
+    }
+    const a = state.members[id];
+    const b = state.members[best];
+    const better = skill
+      ? a.skills.values[skill] > b.skills.values[skill]
+      : a.items.length < b.items.length;
+    if (better) best = id;
+  }
+  return best;
+};
+
+/** The merchant's stock: the same during an arc (`${seed}:stock:${arc}:${name}`). */
+export const stockOf = (
+  state: CampaignState,
+  campaign: Campaign,
+  building: BuildingKind,
+) => {
+  const place = state.town?.place ?? state.place;
+  const data = CAMPAIGN.buildings[building];
+  const random = createRandom(
+    `${campaign.seed}:stock:${state.arc}:${place.name}:${building}`,
+  );
+  if (building === 'merchant') {
+    const size = townOf(place).size;
+    const items = random
+      .shuffle(STARTING_ITEMS.map((i) => i.id))
+      .slice(0, T.stock[size]);
+    if (size === 'city') {
+      const rare = ARENA.items.filter((i) => i.rarity === 'rare');
+      items.push(random.pick(rare).id);
+    }
+    return items;
+  }
+  const sells = data.sells ?? [];
+  return data.stock ? random.shuffle([...sells]).slice(0, data.stock) : sells;
+};
+
+/** The town's buildings, in their order, then "Leave". */
+export const townDecision = (state: CampaignState): Decision => {
+  const place = state.town?.place ?? state.place;
+  const own = townOf(place).buildings;
+  const buildings = BUILDINGS.filter((b) => own.includes(b));
+  return {
+    kind: 'town',
+    place,
+    options: [
+      ...buildings.map((building, index) => ({
+        index,
+        id: building,
+        building,
+        modifiers: [],
+        available: true,
+      })),
+      {
+        index: buildings.length,
+        id: 'leave',
+        service: 'leave' as const,
+        modifiers: [],
+        available: true,
+      },
+    ],
+  };
+};
+
+type Offer = Omit<OptionView, 'index' | 'modifiers' | 'available'> & {
+  available?: boolean;
+  reason?: string;
+};
+
+const cureOffers = (state: CampaignState, building: BuildingKind): Offer[] => {
+  const offers: Offer[] = [];
+  const lifts = building === 'temple' || building === 'mageTower';
+  for (const member of freeMembers(state)) {
+    const m = state.members[member];
+    const add = (cure: CureTarget, price: string) =>
+      offers.push({
+        id: `cure:${member}:${cure.wound ?? cure.ailment ?? cure.dire}`,
+        service: 'cure',
+        member,
+        cure,
+        price: servicePrice(state, price),
+      });
+    if (building !== 'mageTower') {
+      for (const wound of m.wounds) add({ wound }, 'cure.wound');
+      for (const a of m.ailments) add({ ailment: a.id }, 'cure.ailment');
+      for (const d of m.dire) {
+        if (d.family === 'body') add({ dire: d.id }, 'cure.body');
+      }
+    }
+    if (lifts && hasDire(m, 'cursed')) {
+      add(
+        { dire: 'cursed' },
+        building === 'temple' ? 'cure.cursed' : 'cure.cursed.tower',
+      );
+    }
+  }
+  return offers;
+};
+
+const sellOffers = (state: CampaignState, full: boolean): Offer[] => {
+  const seen = new Set<string>();
+  const offers: Offer[] = [];
+  for (const member of freeMembers(state)) {
+    for (const item of state.members[member].items) {
+      if (seen.has(item)) continue;
+      seen.add(item);
+      const base = basePrice(item);
+      offers.push({
+        id: `sell:${item}`,
+        service: 'sell',
+        item,
+        member,
+        price: Math.max(1, full ? base : Math.floor(base * T.sellRate)),
+      });
+    }
+  }
+  return offers;
+};
+
+const buyOffers = (
+  state: CampaignState,
+  campaign: Campaign,
+  building: BuildingKind,
+): Offer[] =>
+  stockOf(state, campaign, building).map((item) => {
+    const member = receiverOf(state, item);
+    return {
+      id: `buy:${item}`,
+      service: 'buy',
+      item,
+      ...(member && { member }),
+      price: priceOf(state, basePrice(item)),
+      ...(!member && { available: false, reason: 'full' }),
+    };
+  });
+
+const smithOffers = (state: CampaignState): Offer[] => {
+  const offers: Offer[] = [];
+  for (const member of freeMembers(state)) {
+    const m = state.members[member];
+    for (const item of new Set(m.items)) {
+      if (!CAMPAIGN.forge[item]) continue;
+      const level = (m.upgrades?.[item] ?? 0) + 1;
+      if (level > T.forgeMax) continue;
+      offers.push({
+        id: `upgrade:${member}:${item}`,
+        service: 'upgrade',
+        member,
+        item,
+        level,
+        price: priceOf(state, T.forgePrice * level),
+      });
+    }
+  }
+  for (const recipe of RECIPES) {
+    const [first, second] = recipe.from;
+    const holder = freeMembers(state).find((id) =>
+      state.members[id].items.includes(first),
+    );
+    const other = freeMembers(state).find((id) => {
+      const items = state.members[id].items;
+      return first === second
+        ? items.filter((i) => i === second).length > (id === holder ? 1 : 0)
+        : items.includes(second);
+    });
+    if (!holder || !other) continue;
+    offers.push({
+      id: `forge:${recipe.to}`,
+      service: 'forge',
+      member: holder,
+      item: first,
+      to: recipe.to,
+      price: priceOf(state, T.craftPrice),
+    });
+  }
+  return offers;
+};
+
+const flagOffer = (
+  state: CampaignState,
+  service: 'study' | 'cart' | 'bless',
+  flag: CompanyFlag,
+): Offer => ({
+  id: service,
+  service,
+  price: servicePrice(state, service),
+  ...(state.flags.includes(flag) && { available: false, reason: 'flag' }),
+});
+
+const rumourOffer = (state: CampaignState, price: string): Offer => ({
+  id: 'rumour',
+  service: 'rumour',
+  price: servicePrice(state, price),
+  ...(CAMPAIGN.rumours.every((r) => state.heard.includes(r)) && {
+    available: false,
+    reason: 'rumours',
+  }),
+});
+
+/** A building's services, each with its price (research R9), then "Back to the town". */
+export const serviceDecision = (
+  state: CampaignState,
+  campaign: Campaign,
+  building: BuildingKind,
+): Decision => {
+  const offers: Offer[] = [];
+  switch (building) {
+    case 'merchant':
+      offers.push(...buyOffers(state, campaign, building), {
+        id: 'supplies',
+        service: 'supplies',
+        price: servicePrice(state, 'supplies'),
+      });
+      offers.push(...sellOffers(state, false));
+      break;
+    case 'blacksmith':
+      offers.push(...smithOffers(state));
+      break;
+    case 'healer':
+      offers.push(...cureOffers(state, building));
+      break;
+    case 'temple': {
+      const refused = state.companyStates.some((d) => d.id === 'outlawed');
+      offers.push(
+        ...cureOffers(state, building).map((o) =>
+          refused ? { ...o, available: false, reason: 'outlawed' } : o,
+        ),
+      );
+      break;
+    }
+    case 'tavern':
+      offers.push(
+        {
+          id: 'inn',
+          service: 'inn',
+          price: priceOf(
+            state,
+            basePrice('service.inn') * freeMembers(state).length,
+          ),
+        },
+        rumourOffer(state, 'rumour'),
+      );
+      break;
+    case 'library':
+      offers.push(rumourOffer(state, 'rumour.library'));
+      offers.push(flagOffer(state, 'study', 'studied'));
+      break;
+    case 'mageTower':
+      offers.push(...cureOffers(state, building));
+      offers.push(...buyOffers(state, campaign, building));
+      break;
+    case 'guildHall':
+      offers.push(...buyOffers(state, campaign, building));
+      offers.push(...sellOffers(state, true));
+      break;
+    case 'stables':
+      offers.push(flagOffer(state, 'cart', 'cart'));
+      break;
+    case 'arena': {
+      const fight = CAMPAIGN.buildings.arena.situations[0];
+      const told = state.told[fight] === state.arc;
+      offers.push({
+        id: 'fight',
+        service: 'fight',
+        price: servicePrice(state, 'fight'),
+        ...(told && { available: false, reason: 'told' }),
+      });
+      break;
+    }
+    case 'shrine':
+      offers.push(flagOffer(state, 'bless', 'blessed'));
+      break;
+  }
+  offers.push({ id: 'back', service: 'back' });
+  const place = state.town?.place ?? state.place;
+  return {
+    kind: 'service',
+    place,
+    building,
+    options: offers.map(({ available, reason, ...offer }, index) => {
+      const short =
+        available !== false &&
+        offer.service !== 'sell' &&
+        (offer.price ?? 0) > state.gold;
+      return {
+        ...offer,
+        index,
+        modifiers: [],
+        available: available !== false && !short,
+        ...((reason || short) && { reason: reason ?? 'gold' }),
+      };
+    }),
+  };
+};
+
+/** The company reaches a town: guards at the gate if it is hunted, else its streets. */
+const enterTown = (state: CampaignState, campaign: Campaign) => {
+  state.town = { place: state.place, entered: [] };
+  const random = createRandom(`${campaign.seed}:guards:${state.index}`);
+  const guards = situationOf(CAMPAIGN.guards);
+  if (
+    guards &&
+    state.companyStates.some((d) => d.id === 'hunted') &&
+    random.next() < T.guardChance &&
+    fits(state, campaign, guards)
+  ) {
+    startSituation(state, campaign, guards, random, true);
+    return;
+  }
+  state.pending = townDecision(state);
+};
+
+const logTown = (state: CampaignState, entry: Omit<Entry, 'index' | 'day'>) => {
+  const full: Entry = { ...entry, index: state.index, day: state.day };
+  state.log.push(full);
+  state.history.push(full);
+  state.index += 1;
+};
+
+/** A building chosen, or the town left (stage 3). */
+const resolveTown = (
+  state: CampaignState,
+  campaign: Campaign,
+  choice: number,
+) => {
+  const view = state.pending?.options[choice];
+  const town = state.town;
+  if (!view || !town) return false;
+  if (view.service === 'leave') {
+    logTown(state, {
+      kind: 'town',
+      option: 'leave',
+      chosen: choice,
+      place: town.place,
+      outcome: 'auto',
+      effects: [],
+    });
+    state.town = undefined;
+    drawSituation(state, campaign);
+    return true;
+  }
+  const building = view.building!;
+  logTown(state, {
+    kind: 'town',
+    option: building,
+    building,
+    chosen: choice,
+    place: town.place,
+    outcome: 'auto',
+    effects: [],
+  });
+  town.building = building;
+  const first = !town.entered.includes(building);
+  if (first) town.entered.push(building);
+  // Sometimes the building has a story of its own (once per visit).
+  const random = createRandom(
+    `${campaign.seed}:visit:${state.index}:${building}`,
+  );
+  const own = CAMPAIGN.buildings[building].situations
+    .filter(
+      (id) =>
+        building !== 'arena' || id !== CAMPAIGN.buildings.arena.situations[0],
+    )
+    .map(situationOf)
+    .filter(
+      (s): s is Situation =>
+        !!s && state.told[s.id] !== state.arc && fits(state, campaign, s),
+    );
+  if (first && own.length && random.next() < T.buildingSituationChance) {
+    startSituation(state, campaign, random.pick(own), random, true);
+    return true;
+  }
+  state.pending = serviceDecision(state, campaign, building);
+  return true;
+};
+
+const takeItem = (state: CampaignState, itemId: string, except?: string) => {
+  const holder =
+    freeMembers(state).find(
+      (id) => id !== except && state.members[id].items.includes(itemId),
+    ) ??
+    freeMembers(state).find((id) => state.members[id].items.includes(itemId));
+  if (!holder) return;
+  const m = state.members[holder];
+  m.items.splice(m.items.indexOf(itemId), 1);
+  forgetUpgrade(m, itemId);
+};
+
+/** A service bought (or an item sold): applied at once, then back to the building. */
+const resolveService = (
+  state: CampaignState,
+  campaign: Campaign,
+  choice: number,
+) => {
+  const pending = state.pending;
+  const view = pending?.options[choice];
+  const town = state.town;
+  if (!view || !view.available || !town || pending?.kind !== 'service') {
+    return false;
+  }
+  const building = pending.building;
+  if (view.service === 'back') {
+    state.index += 1;
+    town.building = undefined;
+    state.pending = townDecision(state);
+    return true;
+  }
+  const ctx = contextFor(state, campaign, 'service');
+  const service = view.service as ServiceKind;
+  let rumour: string | undefined;
+  if (service === 'sell') {
+    takeItem(state, view.item!);
+    ctx.applied.push({ kind: 'sold', item: view.item!, member: view.member! });
+    applyEffect(ctx, { gold: view.price ?? 0 });
+  } else {
+    applyEffect(ctx, { gold: -(view.price ?? 0) });
+  }
+  const member = view.member;
+  const m = member ? state.members[member] : undefined;
+  switch (service) {
+    case 'buy':
+      m!.items.push(view.item!);
+      ctx.applied.push({ kind: 'bought', item: view.item!, member: member! });
+      break;
+    case 'supplies':
+      applyEffect(ctx, { supplies: T.supplyPack });
+      break;
+    case 'upgrade':
+      m!.upgrades = { ...m!.upgrades, [view.item!]: view.level! };
+      ctx.applied.push({
+        kind: 'upgraded',
+        item: view.item!,
+        member: member!,
+        level: view.level!,
+      });
+      break;
+    case 'forge': {
+      const recipe = RECIPES.find((r) => r.to === view.to)!;
+      takeItem(state, recipe.from[0]);
+      takeItem(state, recipe.from[1]);
+      m!.items.push(recipe.to);
+      ctx.applied.push({ kind: 'forged', item: recipe.to, member: member! });
+      break;
+    }
+    case 'cure': {
+      const cure = view.cure!;
+      if (cure.wound) {
+        m!.wounds = m!.wounds.filter((w) => w !== cure.wound);
+        ctx.applied.push({ kind: 'cure', wound: cure.wound, member: member! });
+      } else if (cure.ailment) {
+        m!.ailments = m!.ailments.filter((a) => a.id !== cure.ailment);
+        ctx.applied.push({
+          kind: 'cure',
+          ailment: cure.ailment,
+          member: member!,
+        });
+      } else if (cure.dire) {
+        m!.dire = m!.dire.filter((d) => d.id !== cure.dire);
+        ctx.applied.push({ kind: 'cure', dire: cure.dire, member: member! });
+      }
+      break;
+    }
+    case 'inn':
+      ctx.applied.push({ kind: 'days', value: 1 });
+      passDays(ctx, 1, true);
+      applyEffect(ctx, { rest: true });
+      break;
+    case 'rumour': {
+      const left = CAMPAIGN.rumours.filter((r) => !state.heard.includes(r));
+      rumour = createRandom(
+        `${campaign.seed}:rumour:${state.heard.length}`,
+      ).pick(left);
+      state.heard.push(rumour);
+      state.rumours.push(rumour);
+      ctx.applied.push({ kind: 'rumour', rumour });
+      break;
+    }
+    case 'study':
+    case 'cart':
+    case 'bless': {
+      const flag: CompanyFlag =
+        service === 'study'
+          ? 'studied'
+          : service === 'cart'
+            ? 'cart'
+            : 'blessed';
+      state.flags.push(flag);
+      ctx.applied.push({ kind: 'flag', flag });
+      if (service === 'bless') {
+        for (const id of freeMembers(state)) {
+          const before = state.members[id].ailments.length;
+          state.members[id].ailments = state.members[id].ailments.filter(
+            (a) => a.id !== 'exhausted',
+          );
+          if (state.members[id].ailments.length < before) {
+            ctx.applied.push({
+              kind: 'cure',
+              ailment: 'exhausted',
+              member: id,
+            });
+          }
+        }
+      }
+      break;
+    }
+    default:
+      break;
+  }
+  logTown(state, {
+    kind: 'service',
+    building,
+    service,
+    option: view.id,
+    chosen: choice,
+    place: town.place,
+    ...(view.item && { item: view.to ?? view.item }),
+    ...(member && { member }),
+    ...(view.price !== undefined && { price: view.price }),
+    ...(view.cure && { cure: view.cure }),
+    ...(rumour && { rumour }),
+    outcome: 'auto',
+    effects: ctx.applied,
+  });
+  flush(ctx);
+  if (service === 'fight') {
+    const fight = situationOf(CAMPAIGN.buildings.arena.situations[0]);
+    if (fight) {
+      startSituation(
+        state,
+        campaign,
+        fight,
+        createRandom(`${campaign.seed}:fight:${state.index}`),
+        true,
+      );
+      return true;
+    }
+  }
+  state.pending = serviceDecision(state, campaign, building);
   return true;
 };
 
@@ -1405,6 +2077,7 @@ const advance = (
       index: state.index,
     });
     state.index += 1;
+    state.clock += 1;
     if (choice === 1) {
       state.ending = 'retired';
       state.pending = undefined;
@@ -1415,6 +2088,10 @@ const advance = (
   }
   if (pending.kind === 'crossroads') {
     return resolveCrossroads(state, campaign, choice);
+  }
+  if (pending.kind === 'town') return resolveTown(state, campaign, choice);
+  if (pending.kind === 'service') {
+    return resolveService(state, campaign, choice);
   }
   if (!state.situation) return false;
   return resolveSituation(state, campaign, choice);

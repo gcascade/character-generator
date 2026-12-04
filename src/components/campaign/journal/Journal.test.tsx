@@ -1,7 +1,12 @@
-import { hungryCampaign, playedCampaign } from '@Test/stubs/Campaign.stubs';
+import {
+  hungryCampaign,
+  playedCampaign,
+  shopCampaign,
+} from '@Test/stubs/Campaign.stubs';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
+import { step } from '../../../content/campaign';
 import { renderEntry } from '../../../content/campaignText';
 import Journal from './Journal';
 
@@ -48,5 +53,18 @@ describe('Journal (spec 018)', () => {
     expect(
       screen.getByText('Nothing written yet in this arc.'),
     ).toBeInTheDocument();
+  });
+
+  it('tells what the company bought in town (stage 3)', async () => {
+    const { campaign, state } = shopCampaign('merchant');
+    const food = state.pending!.options.find((o) => o.service === 'supplies')!;
+    const after = step(state, campaign, food.index);
+    const bought = after.log.at(-1)!;
+    expect(bought.kind).toBe('service');
+    render(<Journal campaign={campaign} state={after} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Journal' }));
+    expect(
+      screen.getByText(renderEntry(bought, after, campaign, 'en')),
+    ).toHaveTextContent(/\w/);
   });
 });

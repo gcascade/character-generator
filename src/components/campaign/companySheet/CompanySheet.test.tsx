@@ -1,4 +1,8 @@
-import { hungryCampaign, troubledCampaign } from '@Test/stubs/Campaign.stubs';
+import {
+  hungryCampaign,
+  townCampaign,
+  troubledCampaign,
+} from '@Test/stubs/Campaign.stubs';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
@@ -50,5 +54,14 @@ describe('CompanySheet (spec 018)', () => {
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
     await userEvent.click(toggle);
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('shows reworked items and what the company bought in town (stage 3)', () => {
+    const { campaign, state } = townCampaign();
+    render(<CompanySheet campaign={campaign} state={state} />);
+    const sheet = screen.getByRole('region', { name: 'The company' });
+    expect(within(sheet).getByText('Blessed')).toBeInTheDocument();
+    const korvus = within(sheet).getByRole('listitem', { name: 'Korvus' });
+    expect(within(korvus).getByText(/sword \+1/i)).toBeInTheDocument();
   });
 });

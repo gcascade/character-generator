@@ -1,4 +1,17 @@
 import {
+  AccountBalance as GuildHallIcon,
+  ArrowBack as BackIcon,
+  AutoFixHigh as MageTowerIcon,
+  Church as TempleIcon,
+  ExitToApp as LeaveIcon,
+  Hardware as BlacksmithIcon,
+  LocalHospital as HealerIcon,
+  LocalLibrary as LibraryIcon,
+  Pets as StablesIcon,
+  Spa as ShrineIcon,
+  SportsBar as TavernIcon,
+  SportsMma as ArenaIcon,
+  Storefront as MerchantIcon,
   Fireplace as CampIcon,
   Fort as RuinsIcon,
   Forest as ForestIcon,
@@ -9,15 +22,18 @@ import {
   Terrain as MountainIcon,
   Water as RiverIcon,
 } from '@mui/icons-material';
-import { Box, Button, Chip, Collapse, Link, Typography } from '@mui/material';
-import React, { FC, useState } from 'react';
+import { Box, Button, Chip, Tooltip, Typography } from '@mui/material';
+import React, { FC } from 'react';
+import { CAMPAIGN } from '../../../content/data';
 import {
+  direText,
+  itemName,
   skillName,
   type RenderedDecision,
   type RenderedOption,
 } from '../../../content/campaignText';
-import { useLocale, useT, type MessageKey } from '../../../i18n';
-import type { PlaceKind } from '../../../types/campaign';
+import { useLocale, useT, type Locale, type MessageKey } from '../../../i18n';
+import type { BuildingKind, PlaceKind } from '../../../types/campaign';
 import HintChip from '../../common/hintChip/HintChip';
 import ChanceBreakdown from '../chanceBreakdown/ChanceBreakdown';
 
@@ -31,6 +47,73 @@ export const PLACE_ICONS: Record<PlaceKind, typeof RoadIcon> = {
   coast: CoastIcon,
   town: TownIcon,
   ruins: RuinsIcon,
+};
+
+/** One icon per building (town decisions, header). */
+export const BUILDING_ICONS: Record<BuildingKind, typeof RoadIcon> = {
+  merchant: MerchantIcon,
+  blacksmith: BlacksmithIcon,
+  healer: HealerIcon,
+  temple: TempleIcon,
+  tavern: TavernIcon,
+  library: LibraryIcon,
+  mageTower: MageTowerIcon,
+  guildHall: GuildHallIcon,
+  stables: StablesIcon,
+  arena: ArenaIcon,
+  shrine: ShrineIcon,
+};
+
+type T = ReturnType<typeof useT>;
+
+/** A town service in words: "Buy a rope", "Treat: poisoned" (stage 3). */
+export const serviceLabel = (
+  option: RenderedOption,
+  t: T,
+  locale: Locale,
+): string => {
+  const item = option.item ? itemName(option.item, locale) : '';
+  switch (option.service) {
+    case 'buy':
+    case 'sell':
+      return t(`campaign.service.${option.service}`, { item });
+    case 'supplies':
+      return t('campaign.service.supplies', {
+        count: CAMPAIGN.tuning.supplyPack,
+      });
+    case 'upgrade':
+      return t('campaign.service.upgrade', { item, level: option.level ?? 1 });
+    case 'forge':
+      return t('campaign.service.forge', {
+        item: itemName(option.to ?? '', locale),
+      });
+    case 'cure': {
+      const cure = option.cure ?? {};
+      const what = cure.dire
+        ? direText(cure.dire, locale).label
+        : cure.wound
+          ? t(`arena.wound.${cure.wound}`)
+          : t(`arena.ailment.${cure.ailment}` as MessageKey);
+      return t('campaign.service.cure', { what });
+    }
+    case 'back':
+      return t('campaign.town.back');
+    case 'leave':
+      return t('campaign.town.leave');
+    case undefined:
+      return option.label;
+    default:
+      return t(`campaign.service.${option.service}`);
+  }
+};
+
+/** Who a service is for, who carries what is bought, who gives what is sold. */
+const serviceDetail = (option: RenderedOption, t: T) => {
+  const name = option.memberName;
+  if (!name) return '';
+  if (option.service === 'buy') return t('campaign.service.carrier', { name });
+  if (option.service === 'sell') return t('campaign.service.from', { name });
+  return t('campaign.service.for', { name });
 };
 
 type DecisionPanelProps = {
@@ -47,25 +130,30 @@ const OptionRow: FC<{
 }> = ({ option, onChoose, disabled }) => {
   const t = useT();
   const { locale } = useLocale();
-  const [open, setOpen] = useState(false);
   const name = option.actorName ?? '';
-  const details =
-    option.chance !== undefined && option.skill
-      ? t('campaign.option.roll', {
-          name,
-          skill: skillName(option.skill, locale),
-          chance: option.chance,
-        })
-      : t('campaign.option.auto', { name });
-  const breakdownId = `breakdown-${option.index}`;
-  // "Stealth — Liriel, Stealth, 40%" says it twice: the skill is enough.
+  const rolled = option.chance !== undefined && !!option.skill;
+  const details = rolled
+    ? t('campaign.option.roll', {
+        name,
+        skill: skillName(option.skill!, locale),
+      })
+    : t('campaign.option.auto', { name });
+  // "Stealth — Liriel, Stealth" says it twice: the skill is enough.
   const approachLabel =
     option.approach && t(`campaign.approach.${option.approach}`);
   const approach =
     approachLabel !== (option.skill && skillName(option.skill, locale)) &&
     approachLabel;
   return (
-    <Box component="li" sx={{ display: 'grid', gap: 0.5 }}>
+    <Box
+      component="li"
+      sx={{
+        display: 'grid',
+        gridTemplateColumns: '1fr auto',
+        alignItems: 'center',
+        gap: 1,
+      }}
+    >
       <Button
         variant="outlined"
         onClick={() => onChoose(option.index)}
@@ -91,23 +179,160 @@ const OptionRow: FC<{
               )}
         </Typography>
       </Button>
-      {option.available && option.chance !== undefined && (
-        <>
-          <Link
-            component="button"
-            type="button"
-            variant="body2"
-            aria-expanded={open}
-            aria-controls={breakdownId}
-            onClick={() => setOpen((o) => !o)}
-            sx={{ justifySelf: 'start' }}
-          >
-            {t('campaign.why', { chance: option.chance })}
-          </Link>
-          <Collapse in={open} id={breakdownId} unmountOnExit>
-            <ChanceBreakdown option={option} actorName={name} />
-          </Collapse>
-        </>
+      {option.available && rolled && (
+        <ChanceHint option={option} actorName={name} />
+      )}
+    </Box>
+  );
+};
+
+/** The chance, underlined: its breakdown shows on hover, focus or tap (like the arena's names). */
+const ChanceHint: FC<{ option: RenderedOption; actorName: string }> = ({
+  option,
+  actorName,
+}) => {
+  const t = useT();
+  return (
+    <Tooltip
+      title={<ChanceBreakdown option={option} actorName={actorName} />}
+      enterTouchDelay={0}
+      leaveTouchDelay={8000}
+      arrow
+      slotProps={{
+        tooltip: {
+          sx: {
+            bgcolor: 'background.paper',
+            color: 'text.primary',
+            boxShadow: 3,
+            p: 0,
+            maxWidth: 340,
+            '& .MuiTooltip-arrow': { color: 'background.paper' },
+          },
+        },
+        arrow: { sx: { color: 'background.paper' } },
+      }}
+    >
+      <Typography
+        component="span"
+        tabIndex={0}
+        aria-label={t('campaign.why', { chance: option.chance! })}
+        sx={{
+          fontWeight: 700,
+          fontVariantNumeric: 'tabular-nums',
+          cursor: 'help',
+          textDecoration: 'underline dotted',
+          textUnderlineOffset: '0.2em',
+          px: 0.5,
+          borderRadius: 0.5,
+          '&:hover, &:focus-visible': { bgcolor: 'action.hover' },
+        }}
+      >
+        {t('campaign.chance', { chance: option.chance! })}
+      </Typography>
+    </Tooltip>
+  );
+};
+
+/** A building of the town: its icon, name and what it offers; or the way out. */
+const BuildingRow: FC<{
+  option: RenderedOption;
+  onChoose: (index: number) => void;
+  disabled?: boolean;
+}> = ({ option, onChoose, disabled }) => {
+  const t = useT();
+  const building = option.building;
+  const Icon = building ? BUILDING_ICONS[building] : LeaveIcon;
+  return (
+    <Box component="li">
+      <Button
+        fullWidth
+        variant={building ? 'outlined' : 'text'}
+        onClick={() => onChoose(option.index)}
+        disabled={disabled}
+        startIcon={<Icon />}
+        sx={{
+          justifyContent: 'flex-start',
+          textAlign: 'left',
+          textTransform: 'none',
+          py: 1,
+          height: '100%',
+        }}
+      >
+        <Box component="span" sx={{ display: 'grid', gap: 0.25 }}>
+          <Typography component="span" sx={{ fontWeight: 600 }}>
+            {building
+              ? t(`campaign.building.${building}`)
+              : t('campaign.town.leave')}
+          </Typography>
+          {building && (
+            <Typography component="span" variant="body2" color="text.secondary">
+              {t(`campaign.building.${building}.detail`)}
+            </Typography>
+          )}
+        </Box>
+      </Button>
+    </Box>
+  );
+};
+
+/** A service of a building: what, for whom, and its price (or why it is out of reach). */
+const ServiceRow: FC<{
+  option: RenderedOption;
+  onChoose: (index: number) => void;
+  disabled?: boolean;
+}> = ({ option, onChoose, disabled }) => {
+  const t = useT();
+  const { locale } = useLocale();
+  const back = option.service === 'back';
+  const detail = option.available
+    ? serviceDetail(option, t)
+    : t(`campaign.reason.${option.reason ?? 'forbidden'}` as MessageKey);
+  return (
+    <Box
+      component="li"
+      sx={{
+        display: 'grid',
+        gridTemplateColumns: 'minmax(0, 1fr) 4.5rem',
+        alignItems: 'center',
+        gap: 1,
+      }}
+    >
+      <Button
+        variant={back ? 'text' : 'outlined'}
+        onClick={() => onChoose(option.index)}
+        disabled={disabled || !option.available}
+        startIcon={back ? <BackIcon /> : undefined}
+        sx={{
+          justifyContent: 'flex-start',
+          textAlign: 'left',
+          textTransform: 'none',
+          display: back ? undefined : 'grid',
+          gap: 0.25,
+          py: back ? 0.5 : 0.75,
+          gridColumn: back ? '1 / -1' : undefined,
+          justifySelf: back ? 'start' : undefined,
+        }}
+      >
+        <Typography component="span" sx={{ fontWeight: 600 }}>
+          {serviceLabel(option, t, locale)}
+        </Typography>
+        {detail && (
+          <Typography component="span" variant="body2" color="text.secondary">
+            {detail}
+          </Typography>
+        )}
+      </Button>
+      {option.price !== undefined && (
+        <Box sx={{ justifySelf: 'end' }}>
+          <HintChip
+            label={
+              option.service === 'sell'
+                ? t('campaign.paid', { price: option.price })
+                : t('campaign.price', { price: option.price })
+            }
+            hint={t('campaign.hint.price')}
+          />
+        </Box>
       )}
     </Box>
   );
@@ -203,14 +428,42 @@ const DecisionPanel: FC<DecisionPanelProps> = ({
       >
         {decision.kind === 'crossroads'
           ? t('campaign.crossroads')
-          : t('campaign.decision')}
+          : decision.kind === 'town'
+            ? t('campaign.town.where')
+            : decision.kind === 'service'
+              ? t('campaign.town.what')
+              : t('campaign.decision')}
       </Typography>
       <Box
         component="ul"
-        sx={{ listStyle: 'none', p: 0, m: 0, display: 'grid', gap: 1.5 }}
+        sx={{
+          listStyle: 'none',
+          p: 0,
+          m: 0,
+          display: 'grid',
+          gap: decision.kind === 'town' ? 1 : 1.5,
+          gridTemplateColumns:
+            decision.kind === 'town'
+              ? { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' }
+              : '1fr',
+        }}
       >
         {decision.options.map((o) =>
-          decision.kind === 'crossroads' ? (
+          decision.kind === 'town' ? (
+            <BuildingRow
+              key={o.id}
+              option={o}
+              onChoose={onChoose}
+              disabled={disabled}
+            />
+          ) : decision.kind === 'service' ? (
+            <ServiceRow
+              key={o.id}
+              option={o}
+              onChoose={onChoose}
+              disabled={disabled}
+            />
+          ) : decision.kind === 'crossroads' ? (
             <WayRow
               key={o.index}
               option={o}

@@ -2,6 +2,7 @@
  * Campaign engine, stage 2 (spec 018 US1d, US1g): days and seasons, supplies and hunger, fatigue,
  * the villain's clock, crossroads and named places.
  */
+import { onward } from '../../test/stubs/Campaign.stubs';
 import type { Campaign, CampaignState } from '../types/campaign';
 import type { Character } from '../types/character';
 import {
@@ -52,7 +53,7 @@ const playUntil = (
   let current = { campaign, state };
   for (let i = 0; i < limit && !done(current.state); i++) {
     if (!current.state.pending) break;
-    const option = current.state.pending.options.find((o) => o.available)!;
+    const option = onward(current.state.pending.options);
     current = choose(current.campaign, current.state, option.index);
   }
   return current;

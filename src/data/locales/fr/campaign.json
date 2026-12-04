@@ -2194,6 +2194,606 @@
           }
         }
       }
+    },
+    "smith-wager": {
+      "nodes": {
+        "start": {
+          "text": "Une forgeronne aux larges épaules plaque son avant-bras sur l'enclume et sourit à {actor}. « Un bras de fer, dit-elle. Si tu gagnes, j'affûte ton équipement pour rien. Si tu perds, tu paies double. » Les apprentis prennent déjà les paris.",
+          "options": {
+            "wrestle": "Relever le défi",
+            "cheat": "Distraire la forgeronne, puis pousser",
+            "decline": "Refuser poliment"
+          },
+          "outcomes": {
+            "wrestle": {
+              "critical-success": "{actor} plaque le bras de la forgeronne d'un seul coup, sous les hurlements des apprentis. Elle éclate de rire, règle les paris et offre une bourse de ses gains.",
+              "success": "Une lutte longue et tremblante, et le bras de la forgeronne finit par céder. Les apprentis paient en maugréant.",
+              "failure": "La forgeronne gagne sans même froncer les sourcils. Le pari est payé, et les apprentis applaudissent.",
+              "critical-failure": "Quelque chose craque dans l'épaule avant même que le bras touche l'enclume, et {actor} grimace. La forgeronne cesse de sourire."
+            },
+            "cheat": {
+              "critical-success": "Une remarque bien placée sur la rivale de la forgeronne, et le bras tombe pendant qu'elle bafouille encore. Même les apprentis admirent le culot.",
+              "success": "La ruse fonctionne, de justesse. La forgeronne plisse les yeux, mais paie.",
+              "failure": "La forgeronne voit venir la ruse et abat la main d'un coup sec. Les apprentis huent {actor}.",
+              "critical-failure": "Prise en flagrant délit de tricherie dans une forge pleine de marteaux, la compagnie file en vitesse. L'histoire fait le tour de la ville."
+            },
+            "decline": {
+              "auto": "La forgeronne hausse les épaules et retourne à son enclume. Certains combats ne valent pas les bleus."
+            }
+          }
+        }
+      }
+    },
+    "smith-apprentice": {
+      "nodes": {
+        "start": {
+          "text": "Un apprenti affolé sort en courant de la forge, les mains couvertes d'ampoules. Le maître est absent, un riche client arrive à midi, et la lame sur l'enclume s'est fendue. « Si elle n'est pas réparée, je suis à la rue », dit l'apprenti. Le feu est encore chaud.",
+          "options": {
+            "mend": "Tenir le soufflet et le marteau",
+            "talk": "Parler au client",
+            "leave": "Ce n'est pas l'affaire de la compagnie"
+          },
+          "outcomes": {
+            "mend": {
+              "critical-success": "À midi, la lame est de nouveau entière, et meilleure qu'avant. Le client paie le double, et l'apprenti partage.",
+              "success": "De la sueur, des étincelles et une lame saine à la dernière minute. L'apprenti en pleurerait de soulagement.",
+              "failure": "La soudure ne tient pas. La compagnie laisse l'apprenti affronter seul le client.",
+              "critical-failure": "La lame éclate à la trempe, et un éclat ouvre un avant-bras. Du sang sur l'enclume, et plus de lame."
+            },
+            "talk": {
+              "critical-success": "{actor} transforme le retard en histoire de lame trempée deux fois pour un client si important. Le client repart flatté et paie d'avance.",
+              "success": "Le client grogne, mais accepte de revenir dans trois jours. L'apprenti est sauvé.",
+              "failure": "Le client part furieux, et l'apprenti fait son sac. Certains jours, on n'y peut rien.",
+              "critical-failure": "Le client est un magistrat, et prend très mal l'intervention de la compagnie. La garde retient ses visages."
+            },
+            "leave": {
+              "auto": "La compagnie contourne l'apprenti et attend le maître. Le feu s'éteint lentement."
+            }
+          }
+        }
+      }
+    },
+    "healer-quack": {
+      "nodes": {
+        "start": {
+          "text": "Devant la porte du guérisseur, un homme en manteau de velours vend un remède à tout depuis une charrette peinte. La foule achète avec entrain, et la vraie guérisseuse regarde par la fenêtre, furieuse. Un enfant qui a bu le tonique vomit dans le caniveau. Quelqu'un devrait intervenir.",
+          "options": {
+            "expose": "Démasquer le tonique",
+            "scare": "Chasser le charlatan de la ville"
+          },
+          "outcomes": {
+            "expose": {
+              "critical-success": "{actor} nomme une à une chaque mauvaise herbe de la fiole devant la foule. Le charlatan s'enfuit, et la guérisseuse reconnaissante soigne la compagnie gratuitement.",
+              "success": "La foule se retourne contre le charlatan, qui remballe en hâte. La guérisseuse remercie d'un signe de tête.",
+              "failure": "Le charlatan parle plus vite que tout le monde, et la foule se moque de la compagnie. Le tonique continue de se vendre.",
+              "critical-failure": "Pour en avoir le cœur net, {actor} goûte le tonique. La preuve est faite, et elle est douloureuse."
+            },
+            "scare": {
+              "critical-success": "Un regard suffit, et le charlatan abandonne charrette et recette. La guérisseuse rend l'argent aux familles.",
+              "success": "Le charlatan s'en va en jurant, d'un pas pressé. La rue respire.",
+              "failure": "Le garde du corps du charlatan sort de derrière la charrette. La compagnie recule.",
+              "critical-failure": "Le garde du corps n'est pas seul, et la bagarre déborde dans la boutique de la guérisseuse. Personne ne gagne, surtout pas les bocaux."
+            }
+          }
+        }
+      }
+    },
+    "healer-fever-ward": {
+      "nodes": {
+        "start": {
+          "text": "L'arrière-salle de la guérisseuse est pleine de marins fiévreux, et elle n'a pas dormi depuis deux jours. Elle demande de l'aide à la compagnie : des bras pour faire bouillir le linge, quelqu'un pour veiller les plus atteints. Elle ne peut pas payer grand-chose. La fièvre a l'air contagieuse.",
+          "options": {
+            "nurse": "Aider toute la nuit",
+            "herbs": "Aller chercher de l'écorce de saule fraîche",
+            "decline": "Lui souhaiter bonne chance et partir"
+          },
+          "outcomes": {
+            "nurse": {
+              "critical-success": "À l'aube, la fièvre tombe dans chaque lit. La guérisseuse tient à soigner la compagnie en retour, et les marins jurent de s'en souvenir.",
+              "success": "Une longue nuit, mais personne ne meurt. La guérisseuse glisse quelques pièces dans les mains de la compagnie.",
+              "failure": "Deux marins s'éteignent avant le matin, malgré tout. La compagnie repart épuisée.",
+              "critical-failure": "La fièvre trouve un nouvel hôte. À midi, {actor} grelotte à son tour sur une couchette."
+            },
+            "herbs": {
+              "critical-success": "{actor} revient avec une brassée d'écorce et une rare racine contre la fièvre. La guérisseuse reste bouche bée, puis serre tout le monde dans ses bras.",
+              "success": "Assez d'écorce pour une décoction forte. La fièvre relâche son étreinte.",
+              "failure": "Les saules du bord de l'eau ont déjà été dépouillés par d'autres. La recherche coûte l'après-midi.",
+              "critical-failure": "Une glissade sur la berge boueuse, et un long retour avec la cheville tordue. L'écorce reste sur les arbres."
+            },
+            "decline": {
+              "auto": "La guérisseuse acquiesce sans un mot et retourne à ses marins. La porte se referme doucement."
+            }
+          }
+        }
+      }
+    },
+    "temple-relic": {
+      "nodes": {
+        "start": {
+          "text": "Le temple est en émoi : le reliquaire de son saint a été volé pendant la nuit. Les prêtres soupçonnent un mendiant qui dort sur les marches, et la garde arrive. Le mendiant jure son innocence et montre une éraflure fraîche sur la serrure de la sacristie. Personne ne l'écoute.",
+          "options": {
+            "investigate": "Examiner la serrure et la sacristie",
+            "vouch": "Se porter garant du mendiant"
+          },
+          "outcomes": {
+            "investigate": {
+              "critical-success": "Les éraflures mènent aux bottes d'un sacristain, et les bottes au reliquaire caché sous une latte du plancher. Les prêtres bénissent la compagnie et le mendiant.",
+              "success": "Assez de doutes sont soulevés pour libérer le mendiant. Les prêtres commencent à chercher parmi les leurs.",
+              "failure": "Rien de concluant, et la garde emmène le mendiant. L'éraflure sur la serrure reste un mystère.",
+              "critical-failure": "Les prêtres décident que la compagnie s'y connaît un peu trop en serrures. Il faut une heure et une amende pour quitter le temple."
+            },
+            "vouch": {
+              "critical-success": "{actor} parle si bien que le grand prêtre prend le mendiant comme portier. Le vrai voleur est retrouvé dans la semaine.",
+              "success": "La garde accepte d'attendre une preuve. Le mendiant est libre, pour l'instant.",
+              "failure": "Personne ne croit une bande d'inconnus. On emmène le mendiant, qui proteste encore.",
+              "critical-failure": "La garde se demande à voix haute pourquoi des étrangers défendent un voleur. Les noms de la compagnie finissent dans un registre."
+            }
+          }
+        }
+      }
+    },
+    "temple-confession": {
+      "nodes": {
+        "start": {
+          "text": "Un vieux prêtre arrête {actor} dans la nef et demande, très doucement, à entendre une confession. Ses yeux sont laiteux, mais ils semblent voir beaucoup de choses. « Tu portes quelque chose de lourd, dit-il. Je peux t'en ôter une partie, si tu me laisses faire. »",
+          "options": {
+            "confess": "S'agenouiller et parler",
+            "refuse": "Remercier le prêtre et passer son chemin"
+          },
+          "outcomes": {
+            "confess": {
+              "critical-success": "{actor} parle pendant une heure. En sortant, le poids de toutes ces années a disparu, et ce qui s'accrochait à {actor} a lâché prise.",
+              "success": "Une longue conversation, et une bénédiction discrète. La route à venir semble un peu plus courte.",
+              "failure": "Les mots ne viennent pas à {actor}. Le prêtre tapote doucement une main tendue et n'insiste pas.",
+              "critical-failure": "Quelque chose en {actor} refuse d'être nommé, et toutes les chandelles vacillent à la fois. Le prêtre devient très pâle."
+            },
+            "refuse": {
+              "auto": "Le prêtre acquiesce, comme s'il s'y attendait. L'offre, dit-il, n'a pas de date limite."
+            }
+          }
+        }
+      }
+    },
+    "library-locked-shelf": {
+      "nodes": {
+        "start": {
+          "text": "Derrière une grille de laiton, la bibliothèque garde un rayon de livres interdits. {actor} remarque que l'un d'eux porte la marque de la maison du méchant. La bibliothécaire somnole à son bureau, un trousseau de clés à la ceinture. La serrure de la grille a l'air ancienne.",
+          "options": {
+            "ask": "Demander la permission",
+            "pick": "Emprunter le trousseau"
+          },
+          "outcomes": {
+            "ask": {
+              "critical-success": "La bibliothécaire est si ravie de trouver un lecteur sérieux que tout le rayon est ouvert. {actor} recopie trois pages qui changent tout aux plans du méchant.",
+              "success": "Une heure avec le livre, sous l'œil attentif de la bibliothécaire. Assez pour apprendre quelque chose d'utile.",
+              "failure": "Le règlement, c'est le règlement, dit la bibliothécaire. La grille reste fermée.",
+              "critical-failure": "La bibliothécaire prend la question pour un aveu et appelle la garde. On montre la porte à la compagnie."
+            },
+            "pick": {
+              "critical-success": "Le trousseau part et revient sans un tintement. {actor} lit tout le livre à la lueur d'une lampe et découvre le point faible du méchant.",
+              "success": "Un coup d'œil rapide au bon chapitre avant que la bibliothécaire ne remue. Cela suffit.",
+              "failure": "La bibliothécaire se réveille au tintement des clés. {actor} fait semblant de chercher la sortie.",
+              "critical-failure": "Prise la main sur les clés, la compagnie paie une lourde amende, et l'histoire se répand. Les portes de la bibliothèque lui restent fermées."
+            }
+          }
+        }
+      }
+    },
+    "tower-experiment": {
+      "nodes": {
+        "start": {
+          "text": "Le mage de la tour cherche des volontaires pour une expérience, et paie en or. L'apprenti explique que c'est parfaitement sans danger, tout en cachant un sourcil roussi. Au centre d'un cercle de craie, un cristal bourdonne. Le mage retrousse déjà ses manches.",
+          "options": {
+            "volunteer": "Entrer dans le cercle",
+            "study": "Proposer plutôt de vérifier les calculs du mage"
+          },
+          "outcomes": {
+            "volunteer": {
+              "critical-success": "Le cristal chante, et {actor} sort du cercle dans un bourdonnement de puissance, une bourse bien lourde à la main. Le mage prend des notes avec frénésie.",
+              "success": "Un picotement, un éclair, et un salaire. Rien ne semble avoir changé, sauf l'humeur du mage.",
+              "failure": "Le cristal s'éteint en crachotant. Le mage paie la moitié, en marmonnant contre les mauvais sujets.",
+              "critical-failure": "Le cercle se fend, et quelque chose du cristal en sort avec {actor}. Le mage paie le double, et détourne les yeux."
+            },
+            "study": {
+              "critical-success": "{actor} repère l'erreur qui aurait fait sauter le toit de la tour. Le mage reconnaissant paie le conseil, et le toit.",
+              "success": "Un long après-midi de calculs, et une modeste rémunération. L'expérience attendra.",
+              "failure": "Le mage n'aime pas être corrigé et montre l'escalier à la compagnie. La porte se referme fermement derrière elle.",
+              "critical-failure": "La correction est fausse, le cristal éclate, et la tour sent les cheveux brûlés pendant une semaine. La facture revient à la compagnie."
+            }
+          }
+        }
+      }
+    },
+    "guild-contract": {
+      "nodes": {
+        "start": {
+          "text": "Un commis des guildes fait glisser un contrat sur la table : un coffre à porter jusqu'à l'entrepôt voisin avant le soir, à travers un quartier où les coffres ont tendance à disparaître. La paie est bonne, dit le commis, parce que le risque est réel. Trois hommes en gris observent déjà depuis une porte. Le commis n'a pas l'air surpris.",
+          "options": {
+            "carry": "Le porter ouvertement, armes en vue",
+            "sneak": "Passer par les toits",
+            "refuse": "Refuser le contrat"
+          },
+          "outcomes": {
+            "carry": {
+              "critical-success": "Les hommes en gris jettent un regard et décident de changer de métier. La guilde verse une prime et propose d'autres contrats.",
+              "success": "Une marche tendue, un coffre livré, et une bourse pleine. Le commis lève à peine les yeux.",
+              "failure": "Une échauffourée dans une ruelle, et le coffre arrive cabossé et allégé. La guilde paie la moitié.",
+              "critical-failure": "Le coffre a disparu, avec pas mal de sang. La guilde attend de la compagnie qu'elle le rembourse."
+            },
+            "sneak": {
+              "critical-success": "Le coffre traverse le quartier sans toucher la rue. Le commis compte la paie avec quelque chose qui ressemble à du respect.",
+              "success": "Quelques tuiles qui glissent, mais le coffre arrive à l'heure. Le commis paie sans un mot.",
+              "failure": "Perdue sur les toits jusqu'au soir, la compagnie livre en retard. La guilde paie une misère.",
+              "critical-failure": "Un toit cède. Le coffre atterrit dans une cour pleine d'hommes en gris, et quelqu'un atterrit avec lui."
+            },
+            "refuse": {
+              "auto": "Le commis hausse les épaules et appelle l'aventurier suivant. Il y a toujours quelqu'un de plus affamé."
+            }
+          }
+        }
+      }
+    },
+    "stables-wild-horse": {
+      "nodes": {
+        "start": {
+          "text": "Dans la cour des écuries, une jument grise se cabre et disperse les palefreniers. Personne n'arrive à la seller, dit le propriétaire, et elle est à vendre pour une bouchée de pain à qui y parviendra. {actor} croise le regard de la jument. Elle semble attendre.",
+          "options": {
+            "gentle": "Approcher lentement, en parlant doucement",
+            "ride": "Sauter sur son dos"
+          },
+          "outcomes": {
+            "gentle": {
+              "critical-success": "{actor} tend les mains, et la jument vient y poser la tête. Le propriétaire est si stupéfait que la compagnie obtient une charrette et la jument pour rien.",
+              "success": "Après une heure de patience, la jument accepte un licol. Le propriétaire paie une petite récompense.",
+              "failure": "La jument ne veut rien savoir aujourd'hui. Personne ne prend de coup de sabot, c'est déjà ça.",
+              "critical-failure": "Un sabot fend l'air, et {actor} s'effondre dans la paille. La jument a presque l'air désolée."
+            },
+            "ride": {
+              "critical-success": "Trois ruades, un galop autour de la cour, et la jument s'arrête, domptée et fière. Le propriétaire paie son pari et les palefreniers applaudissent.",
+              "success": "Une chevauchée folle qui se termine sur un match nul. Le propriétaire paie pour le spectacle.",
+              "failure": "Un plongeon dans l'abreuvoir, sous l'hilarité générale. La jument a l'air très contente d'elle.",
+              "critical-failure": "Une ruade, un vol plané contre le mur de l'écurie, et quelque chose craque. Ce n'est pas le mur."
+            }
+          }
+        }
+      }
+    },
+    "arena-prize-fight": {
+      "nodes": {
+        "start": {
+          "text": "Le bookmaker fait descendre la compagnie au bord du sable, où attend une combattante couturée de cicatrices, qui fait rouler une épaule. La foule hurle et lance des coquilles de noix. Les règles sont simples : pas de lames, pas de magie, et la dernière personne debout empoche la bourse. La cloche sonne.",
+          "options": {
+            "brawl": "Se battre de front",
+            "dance": "Esquiver jusqu'à épuiser l'adversaire"
+          },
+          "outcomes": {
+            "brawl": {
+              "critical-success": "{actor} met la combattante à terre en trois coups, et les gradins explosent. La bourse est lourde, et la ville en parlera pendant un mois.",
+              "success": "Un long combat éprouvant, gagné aux points et à l'obstination. La bourse est méritée.",
+              "failure": "La combattante connaît toutes les ruses du sable. {actor} repart sur ses deux jambes, au moins.",
+              "critical-failure": "Un genou dans les côtes, une chute sur la tête, et tout devient noir. La foule hue quand on emporte {actor}."
+            },
+            "dance": {
+              "critical-success": "La combattante frappe dans le vide jusqu'à ne plus pouvoir lever les bras. Une poussée, et c'est fini. La foule rit et paie.",
+              "success": "Un combat lent et malin, gagné à l'usure. La bourse est payée, non sans quelques grognements.",
+              "failure": "La combattante coupe le cercle et accule {actor}. Une défaite, mais brève.",
+              "critical-failure": "Un croc-en-jambe, une chute, et une cheville tordue sous tout le poids de la combattante. La foule acclame le mauvais camp."
+            }
+          }
+        }
+      }
+    },
+    "shrine-pilgrim": {
+      "nodes": {
+        "start": {
+          "text": "Au sanctuaire, une vieille pèlerine peine à nouer un ruban à la plus haute branche, comme le veut la coutume. Elle a marché trois cents lieues pour cela. Il faudrait quelqu'un d'assez grand pour l'aider, ou d'assez patient pour essayer, et {actor} est là. Le gardien observe avec intérêt.",
+          "options": {
+            "climb": "Grimper et nouer le ruban",
+            "listen": "S'asseoir et écouter l'histoire de la pèlerine"
+          },
+          "outcomes": {
+            "climb": {
+              "critical-success": "Le ruban flotte tout en haut, et la pèlerine pleure de joie. Le gardien offre une bénédiction gratuite à la compagnie.",
+              "success": "Noué un peu plus bas que le sommet, mais assez haut. La pèlerine est contente.",
+              "failure": "La branche ploie, le ruban glisse, et la pèlerine soupire. L'an prochain, peut-être.",
+              "critical-failure": "La branche casse, et {actor} tombe avec elle, le ruban à la main. Le gardien a l'air horrifié."
+            },
+            "listen": {
+              "critical-success": "L'histoire de la pèlerine est longue, et se termine par un secret sur les routes à venir. La compagnie en aura besoin.",
+              "success": "Une heure bien employée. La pèlerine bénit la compagnie dans une langue ancienne.",
+              "failure": "L'histoire s'égare, et {actor} décroche un peu. La pèlerine ne semble pas s'en offusquer.",
+              "critical-failure": "La pèlerine prend une question polie pour une insulte au saint, et maudit la compagnie dans cette même langue ancienne. Le gardien n'intervient pas."
+            }
+          }
+        }
+      }
+    },
+    "town-guards": {
+      "nodes": {
+        "start": {
+          "text": "À la porte, les gardes regardent la compagnie, puis une affiche clouée au poteau. Le portrait est mauvais, mais la description est bonne. Le sergent pose la main sur la garde de son épée et appelle du renfort. La rue derrière se vide à toute vitesse.",
+          "options": {
+            "bribe": "Glisser une bourse au sergent",
+            "bluff": "Prétendre être les chasseurs de primes",
+            "fight": "Forcer le passage"
+          },
+          "outcomes": {
+            "bribe": {
+              "auto": "Le sergent soupèse la bourse, puis décide que le portrait est vraiment très mauvais. La compagnie entre, plus pauvre et inaperçue."
+            },
+            "bluff": {
+              "critical-success": "{actor} exige de savoir pourquoi la garde perd son temps alors que les fugitifs sont partis vers le nord. Le sergent s'excuse et envoie une patrouille dans la mauvaise direction.",
+              "success": "La garde n'est pas convaincue, mais pas sûre non plus. Elle laisse passer la compagnie, et continue de surveiller.",
+              "failure": "Le sergent éclate de rire et démasque le bluff. La compagnie doit s'enfuir à travers le marché.",
+              "critical-failure": "Le bluff aggrave tout : la garde sait maintenant que la compagnie ment, en plus du reste. Des flèches la suivent par-dessus le mur."
+            },
+            "fight": {
+              "critical-success": "{actor} désarme le sergent avant que la cloche ne sonne. La garde décide que tout cela dépasse sa solde.",
+              "success": "Une échauffourée brève et laide, et la compagnie est passée. La ville s'en souviendra.",
+              "failure": "Trop de gardes. La compagnie recule, en sang, et se faufile plutôt par un égout.",
+              "critical-failure": "La porte devient un champ de bataille. Qui tombe ici ne se relèvera pas de sitôt."
+            }
+          }
+        }
+      }
+    },
+    "hermit-of-the-wood": {
+      "nodes": {
+        "start": {
+          "text": "La rumeur disait vrai : au fond du bois, une hutte de branches tressées s'appuie contre un vieil if. L'ermite qui y vit n'a plus de dents, beaucoup de chats et des yeux très perçants. « Une malédiction, c'est un nœud, dit l'ermite. Je défais les nœuds, contre un présent qui vous coûte quelque chose. »",
+          "options": {
+            "gift": "Offrir de l'or",
+            "story": "Offrir plutôt une histoire",
+            "herbs": "Échanger des savoirs d'herboriste"
+          },
+          "outcomes": {
+            "gift": {
+              "auto": "L'ermite mord chaque pièce, puis marmonne au-dessus de la compagnie pendant une heure. Ce qui pesait sur elle a disparu."
+            },
+            "story": {
+              "critical-success": "L'histoire que raconte {actor} fait rire l'ermite jusqu'à faire fuir les chats. Chaque nœud est défait, et l'ermite ajoute un charme pour la route.",
+              "success": "L'ermite juge l'histoire suffisante. Le pire de la malédiction est levé.",
+              "failure": "L'ermite connaît déjà cette histoire, et retourne à ses chats. Les nœuds restent noués.",
+              "critical-failure": "L'histoire offense l'ermite, qui noue un nouveau nœud par dépit. Les chats semblent approuver."
+            },
+            "herbs": {
+              "critical-success": "L'ermite est ravi d'un nouveau remède et paie en nature : une guérison, et une bourse de racines rares. Les chats escortent la compagnie jusqu'au sentier.",
+              "success": "Un juste échange de recettes, et une tisane apaisante pour tout le monde. Douleurs et fièvres s'effacent au matin.",
+              "failure": "L'ermite sait déjà tout cela, et le dit longuement. La compagnie repart les oreilles rebattues.",
+              "critical-failure": "La tisane de l'ermite n'est pas faite pour les visiteurs. Les chats regardent la compagnie vomir avec un grand intérêt."
+            }
+          }
+        }
+      }
+    },
+    "sunken-tax-chest": {
+      "nodes": {
+        "start": {
+          "text": "Au méandre dont parlait la rumeur, l'eau ralentit et s'assombrit. Un mât émerge de la vase, à moitié pourri, portant encore le sceau du percepteur. Quelque part en dessous repose le coffre. Le courant est faible aujourd'hui, mais l'eau est froide.",
+          "options": {
+            "dive": "Plonger pour le chercher",
+            "hook": "Le repêcher avec des cordes et des crochets"
+          },
+          "outcomes": {
+            "dive": {
+              "critical-success": "Trois plongées, et le coffre remonte, lourd de vieil argent. Personne ne le réclamera plus.",
+              "success": "Le coffre s'est fendu, mais une bonne poignée de pièces remonte. Le froid laisse sa marque.",
+              "failure": "De la vase, des algues et une serrure rouillée, mais pas de coffre. Le froid s'insinue jusqu'aux os.",
+              "critical-failure": "L'épave bouge et coince une jambe sous l'eau. Les autres tirent de toutes leurs forces, et sortent {actor} de là juste à temps."
+            },
+            "hook": {
+              "critical-success": "Les crochets mordent au premier essai, et le coffre glisse hors de la vase, intact. Même la rivière semble impressionnée.",
+              "success": "Un long après-midi à tirer, et un coffre ruisselant au bout du compte. De l'argent, surtout, et quelques clés rouillées.",
+              "failure": "Les cordes cèdent l'une après l'autre. Le coffre reste où il est.",
+              "critical-failure": "Un crochet revient en arrière et ouvre une main. Le coffre ne vaut pas le sang, pour aujourd'hui."
+            }
+          }
+        }
+      }
+    },
+    "smugglers-cave": {
+      "nodes": {
+        "start": {
+          "text": "À marée basse, la grotte dont parlait la rumeur s'ouvre dans la falaise comme une bouche. À l'intérieur, des caisses s'empilent, et une lanterne brûle. Deux contrebandiers jouent aux dés à côté, et un troisième dort sur un sac. La marée remontera dans moins d'une heure.",
+          "options": {
+            "sneak": "Se glisser à l'intérieur et prendre ce qui peut s'emporter",
+            "deal": "Entrer et proposer un marché",
+            "report": "Prévenir les garde-côtes"
+          },
+          "outcomes": {
+            "sneak": {
+              "critical-success": "{actor} ressort avec une bourse et une lame rare, et les contrebandiers se disputent encore à propos des dés. Personne ne s'en aperçoit avant la marée haute.",
+              "success": "Une caisse de bonne eau-de-vie et une bourse, et personne ne s'aperçoit de rien. La marée efface les traces de pas.",
+              "failure": "Une caisse tombe, les dés s'arrêtent, et la compagnie court vers la plage. Les mains vides.",
+              "critical-failure": "Le contrebandier endormi ne dormait pas. Un couteau brille à la lueur de la lanterne."
+            },
+            "deal": {
+              "critical-success": "{actor} offre aux contrebandiers le silence sur leur grotte, et ils offrent une part de la cargaison en échange. Tout le monde se quitte bons amis.",
+              "success": "Les contrebandiers paient pour le silence, à contrecœur. La marée monte.",
+              "failure": "Les contrebandiers ne traitent pas avec les inconnus. Ils montrent la sortie à la compagnie, couteau à la main.",
+              "critical-failure": "Les contrebandiers décident que des inconnus qui connaissent la grotte doivent y rester. Le combat dans l'eau qui monte est bref et laid."
+            },
+            "report": {
+              "auto": "Les garde-côtes remercient la compagnie avec une petite récompense et un long formulaire à signer. Les contrebandiers auront filé avant le matin, bien sûr."
+            }
+          }
+        }
+      }
+    },
+    "gallows-hoard": {
+      "nodes": {
+        "start": {
+          "text": "Le gibet se dresse là où le disait la rumeur, à un carrefour où personne ne s'arrête. Trois bandits de grand chemin y ont été pendus l'hiver dernier, et leur butin n'a jamais été retrouvé. Sous la potence, le sol est étrangement nu, comme si rien ne voulait y pousser. Des corbeaux observent depuis la traverse.",
+          "options": {
+            "dig": "Creuser sous le gibet à la nuit tombée",
+            "hangman": "Trouver le bourreau et l'interroger"
+          },
+          "outcomes": {
+            "dig": {
+              "critical-success": "Avant minuit, la bêche heurte un coffre, et les corbeaux ne font pas un bruit. La compagnie compte les pièces à la lueur d'une lanterne, et repart avant l'aube.",
+              "success": "Un sac pourri et des pièces éparses, déterrés dans le froid. C'est une part du butin, au moins.",
+              "failure": "Une nuit entière à creuser, et rien que des racines et des pierres. À l'aube, un charretier qui passe regarde le trou et fouette son cheval.",
+              "critical-failure": "Quelque chose de froid monte du trou avec la première pièce, et s'accroche à {actor}. Les corbeaux se mettent à rire."
+            },
+            "hangman": {
+              "critical-success": "Le bourreau a entendu les dernières paroles des trois pendus, et les vend volontiers contre un verre. Le butin n'a jamais été sous le gibet, mais dans la borne de l'autre côté de la route.",
+              "success": "Quelques indices, payés en bière, et un après-midi de recherches. Une bourse apparaît dans un poteau creux.",
+              "failure": "Le bourreau ne se souvient de rien, ou refuse de parler. Le voyage n'a servi à rien.",
+              "critical-failure": "Le bourreau prend la compagnie pour des complices des pendus, et appelle la garde. La compagnie quitte la ville en hâte."
+            }
+          }
+        }
+      }
+    },
+    "dragon-bones": {
+      "nodes": {
+        "start": {
+          "text": "Dans une haute vallée, à demi enfouis sous les éboulis, reposent les ossements dont parlait la rumeur : un crâne aussi grand qu'une charrette, des côtes pareilles aux poutres d'une grande salle. La neige remplit les orbites. Les savants paieraient une fortune pour une dent. La pente au-dessus a l'air instable.",
+          "options": {
+            "tooth": "Arracher une dent",
+            "study": "Étudier les os et prendre des notes"
+          },
+          "outcomes": {
+            "tooth": {
+              "critical-success": "La dent se détache avec un craquement de tonnerre, et la pente tient. Une fortune, enveloppée dans une cape.",
+              "success": "Une dent plus petite, mais une vraie. Les savants paieront quand même bien.",
+              "failure": "Les dents sont enracinées comme des chênes. Des heures de travail, et des mains couvertes d'ampoules.",
+              "critical-failure": "La mâchoire bouge, la pente répond, et les éboulis dévalent. Personne n'y échappe."
+            },
+            "study": {
+              "critical-success": "{actor} lit les os comme un livre : comment le dragon est mort, et ce qui l'a tué. Les notes se vendront, et ce savoir servira contre les bêtes du méchant.",
+              "success": "Des croquis et des mesures soigneuses. Un savant les achètera volontiers.",
+              "failure": "Le froid fige l'encre et engourdit les doigts. Les notes sont illisibles.",
+              "critical-failure": "Une nuit passée trop longtemps parmi les os. Le froid se paie."
+            }
+          }
+        }
+      }
+    },
+    "bog-witch": {
+      "nodes": {
+        "start": {
+          "text": "Sur une butte du marais, une hutte sur des pilotis grêles, et une femme aux cheveux vert de rivière qui fume la pipe sur le seuil. Elle regarde {actor} droit dans les yeux. « Un secret contre une faveur, dit-elle. Le tien contre le mien. Je sais où dort ton ennemi. »",
+          "options": {
+            "trade": "Échanger un secret, vrai ou non",
+            "honest": "Lui confier un vrai secret"
+          },
+          "outcomes": {
+            "trade": {
+              "critical-success": "{actor} invente un secret sur-le-champ, la sorcière en rit, et paie avec un vrai. Les plans du méchant perdent une marche.",
+              "success": "Un échange équitable. Le secret de la sorcière est utile, et celui de la compagnie est en sécurité avec elle, dit-elle.",
+              "failure": "La sorcière voit clair dans le mensonge et ferme sa porte. Le marais se tait.",
+              "critical-failure": "La sorcière prend le secret et garde le sien. Puis elle souffle sa fumée en plein visage, et {actor} tousse pendant une heure."
+            },
+            "honest": {
+              "critical-success": "La sorcière écoute, hoche la tête, et donne plus que promis : le secret de l'ennemi, et un remède pour la route. Elle raccompagne même la compagnie jusqu'à la lisière du marais.",
+              "success": "Un secret contre un secret. La sorcière tient parole.",
+              "failure": "La sorcière trouve le secret ennuyeux et paie avec une devinette à la place. Personne n'y comprend rien.",
+              "critical-failure": "{actor} ignorait ce que valait ce secret. La sorcière le revend avant même que la compagnie ait quitté le marais."
+            }
+          }
+        }
+      }
+    },
+    "lost-patrol": {
+      "nodes": {
+        "start": {
+          "text": "Des branches cassées, un casque abandonné, puis des traces qui quittent le sentier : la patrouille dont parlait la rumeur est passée par ici. Plus loin, un ravin, et de là, des voix faibles qui appellent à l'aide. Des loups hurlent non loin. La nuit tombe.",
+          "options": {
+            "climb": "Descendre avec des cordes",
+            "wolves": "Chasser d'abord les loups"
+          },
+          "outcomes": {
+            "climb": {
+              "critical-success": "Chaque soldat remonte vivant, un par un. Leur capitaine jure que les noms de la compagnie seront acclamés dans toutes les casernes.",
+              "success": "La plupart de la patrouille est sauvée. Le capitaine paie ce que contient sa bourse.",
+              "failure": "Le ravin est trop raide dans le noir. La compagnie doit attendre l'aube, et les loups l'empêchent de dormir.",
+              "critical-failure": "Une corde casse, et {actor} atterrit parmi les soldats, aussi mal en point qu'eux. Sortir tout le monde prend toute la nuit."
+            },
+            "wolves": {
+              "critical-success": "La meute se disperse dans la nuit, et le sauvetage se déroule sans encombre. Les soldats ne l'oublieront pas.",
+              "success": "Un combat difficile dans le noir, mais les loups renoncent. La patrouille est sauvée.",
+              "failure": "Les loups tournent jusqu'à l'aube. Le sauvetage arrive tard, et coûte un soldat.",
+              "critical-failure": "La meute est plus grande qu'on ne l'entendait. Des crocs trouvent une jambe."
+            }
+          }
+        }
+      }
+    },
+    "spy-on-the-trail": {
+      "nodes": {
+        "start": {
+          "text": "La rumeur avait raison : quelqu'un suit la compagnie. Un cavalier qui garde toujours la même distance, un visage croisé deux fois à la même auberge, un caillou posé sur un piquet de clôture qui n'y était pas avant. Qui que ce soit qui paie cet espion, il paie pour des nouvelles de la compagnie. L'espion est doué, mais pas parfait.",
+          "options": {
+            "trap": "Tendre un piège",
+            "feed": "Laisser l'espion entendre de faux plans"
+          },
+          "outcomes": {
+            "trap": {
+              "critical-success": "L'espion tombe droit dedans, et parle avant même qu'on l'interroge. Le méchant perd ses yeux, et la compagnie gagne quelques jours.",
+              "success": "L'espion s'échappe, mais abandonne une sacoche de lettres. Le méchant sera aveugle pendant un moment.",
+              "failure": "Le piège n'attrape qu'un renard. L'espion est passé à autre chose, ou a compris.",
+              "critical-failure": "L'espion retourne le piège contre la compagnie et rapporte tout. Le méchant connaît maintenant ses plans."
+            },
+            "feed": {
+              "critical-success": "{actor} met en scène une dispute bruyante à propos d'une route que la compagnie ne prendra jamais. L'espion file la rapporter.",
+              "success": "Les faux plans partent avec l'espion. Ils coûteront du temps au méchant.",
+              "failure": "L'espion n'est pas dupe, et continue de suivre. La compagnie se sent épiée tout du long.",
+              "critical-failure": "La comédie est si mauvaise que l'espion en déduit les vrais plans. Le méchant gagne une longueur d'avance."
+            }
+          }
+        }
+      }
+    },
+    "buried-library": {
+      "nodes": {
+        "start": {
+          "text": "Sous les ruines, un escalier descend dans le noir, comme le disait la rumeur. En bas, des rayonnages de livres scellés à la cire, aussi secs qu'au jour où on les a rangés. Certaines couvertures portent des sceaux qui font pleurer les yeux. L'air est vicié, et le plafond est fissuré.",
+          "options": {
+            "read": "Lire ce qui peut être lu",
+            "sell": "Choisir les livres les plus précieux pour les vendre"
+          },
+          "outcomes": {
+            "read": {
+              "critical-success": "Une chronique qui nomme les ancêtres du méchant, et leur faiblesse. {actor} recopie tout avant que les lampes ne s'éteignent.",
+              "success": "Quelques pages utiles, et une vieille carte du pays. La carte vaut mieux que toutes celles qu'on vend en ville.",
+              "failure": "L'écriture est trop ancienne pour être lue. La compagnie remonte avec un mal de tête.",
+              "critical-failure": "L'un des livres scellés s'ouvre de lui-même. Ce qui en sort se pose sur {actor}."
+            },
+            "sell": {
+              "critical-success": "Couvertures enluminées, feuille d'or, encres rares. La compagnie repart avec une fortune dans ses sacs.",
+              "success": "Quelques bons livres, qui vaudront un juste prix dans n'importe quelle ville dotée d'une bibliothèque. Les sacs s'alourdissent.",
+              "failure": "Les plus beaux livres tombent en poussière au moindre contact. Rien qui vaille d'être emporté.",
+              "critical-failure": "Le plafond choisit ce moment pour céder. La compagnie se dégage, couverte de bleus."
+            }
+          }
+        }
+      }
+    },
+    "wandering-champion": {
+      "nodes": {
+        "start": {
+          "text": "Une cavalière en armure cabossée barre la route, la lance plantée dans la poussière, comme le promettait la rumeur. « Je défie le meilleur d'entre vous », lance-t-elle, et elle désigne {actor}. « Gagne, et ma bourse est à toi. Perds, et je prends un trophée. » Son cheval a l'air de s'ennuyer.",
+          "options": {
+            "duel": "Accepter le duel",
+            "riddle": "Proposer plutôt un concours de devinettes"
+          },
+          "outcomes": {
+            "duel": {
+              "critical-success": "{actor} désarçonne la cavalière au premier assaut. Elle rit dans la poussière, paie, et demande une leçon.",
+              "success": "Un combat dur et loyal, gagné au dernier moment. La bourse change de mains.",
+              "failure": "La cavalière gagne, prend un trophée, et repart, joyeuse. Le trophée est l'une des affaires de la compagnie.",
+              "critical-failure": "La lance ne manque pas sa cible. La cavalière a l'air sincèrement désolée."
+            },
+            "riddle": {
+              "critical-success": "La cavalière n'avait jamais perdu un concours de devinettes, jusqu'à aujourd'hui. La bourse est payée de bonne grâce.",
+              "success": "Un concours serré, gagné à une réponse près. La cavalière paie et s'éloigne en marmonnant.",
+              "failure": "La cavalière connaît plus de devinettes que quiconque. Elle prend un trophée, poliment.",
+              "critical-failure": "La cavalière prend les devinettes pour une moquerie, et le duel a lieu quand même. Cela finit mal pour la compagnie."
+            }
+          }
+        }
+      }
     }
   },
   "villains": {
@@ -2581,5 +3181,107 @@
     "took": "La compagnie se met en route. Destination : {place}.",
     "back": "La compagnie retourne vers un lieu déjà connu : {place}.",
     "camp": "La compagnie installe le camp pour une journée. On panse les plaies, on fait sécher les bottes, et chacun dort enfin."
+  },
+  "towns": {
+    "descriptions": [
+      "Pontmoulin, c'est une poignée de maisons autour d'un moulin à eau qui grince. Tout le monde connaît tout le monde, et le soir venu, tout le monde connaît la compagnie.",
+      "Herseporte est une cité fortifiée de pierre grise aux cloches bruyantes. Ses rues sentent le pain, le cheval et l'argent.",
+      "Marché-au-Sel vit des péniches de sel : entrepôts, grues, et marchands qui pèsent tout deux fois.",
+      "Havre-du-Chêne est à peine un village : une taverne, un sanctuaire sous un vieux chêne, et une douzaine de toits de mousse.",
+      "Clocheville sonne ses cloches pour chaque heure, chaque mariage et chaque rumeur. La place du marché n'est jamais calme.",
+      "Gué-de-Cuivre a poussé autour d'un gué et d'une mine de cuivre. L'eau y coule verte, et certains mineurs aussi.",
+      "Butte-aux-Lanternes garde ses lampes allumées toute la nuit, et ses savants éveillés. Une tour élancée veille sur les toits.",
+      "Trois-Puits est un village de bergers, bâti autour de trois puits de pierre qui ne tarissent jamais.",
+      "Creux-Gris se niche dans un repli des collines, sous la fumée de ses forges. On s'y bat pour le plaisir et on y prie pour la chance.",
+      "Landebrune est une vaste cité au bord de la lande, toute en flèches, marchés et ruelles où l'on peut tout acheter.",
+      "Beaupré est un bourg agréable de haies, de vergers et de foires aux chevaux, fier de son sanctuaire des moissons.",
+      "Chardonbourg est un hameau de gens rudes, avec une forge et un sanctuaire au bord de la route, et pas grand-chose d'autre."
+    ],
+    "enter": {
+      "merchant": [
+        "L'étal du marchand déborde de marchandises, et le marchand sourit déjà à la bourse de la compagnie.",
+        "Derrière un comptoir encombré, une boutiquière lève les yeux de son registre et prend un air plus aimable."
+      ],
+      "blacksmith": [
+        "La forge gronde, et le forgeron essuie ses mains noires sur son tablier de cuir avant de saluer d'un signe de tête.",
+        "Les étincelles jaillissent de l'enclume. La forgeronne examine les armes de la compagnie avec une désapprobation de professionnelle."
+      ],
+      "healer": [
+        "La maison du guérisseur sent les herbes et le linge bouilli, et une bouilloire chauffe toujours sur le feu.",
+        "Des bottes d'herbes pendent à chaque poutre. La guérisseuse examine la compagnie et soupire."
+      ],
+      "temple": [
+        "Ombre fraîche, chandelles et murmure de prières : le temple accueille ceux qui peuvent payer ses soins.",
+        "Un prêtre en robe usée accueille la compagnie à la porte et demande, avec douceur, ce qui l'afflige."
+      ],
+      "tavern": [
+        "Air chaud, voix fortes et odeur de ragoût : la taverne est pleine, et l'aubergiste fait signe à la compagnie d'entrer.",
+        "La grande salle se tait un instant quand la compagnie entre, puis le vacarme reprend."
+      ],
+      "library": [
+        "Poussière, silence et odeur de vieux papier. Une bibliothécaire lève les yeux comme si les visiteurs étaient une maladie rare.",
+        "Les rayonnages montent jusqu'au plafond, et une salle de lecture luit de lampes derrière une grille de laiton."
+      ],
+      "mageTower": [
+        "La porte de la tour s'ouvre avant qu'on frappe. À l'intérieur, l'air bourdonne, et l'escalier semble plus long que la tour.",
+        "Un apprenti en robe roussie conduit la compagnie jusqu'à une pièce pleine de bocaux qui la regardent."
+      ],
+      "guildHall": [
+        "La maison des guildes n'est que registres, sceaux et gens sérieux qui achètent et vendent au juste prix.",
+        "Sous des bannières peintes, des commis des guildes marchandent à voix basse. Ici, un contrat est un contrat."
+      ],
+      "stables": [
+        "Les chevaux piaffent et s'ébrouent dans les écuries, et un palefrenier propose de trouver une charrette à la compagnie.",
+        "Les écuries sentent le foin et le cuir. Une charrette aux bonnes roues attend d'être louée."
+      ],
+      "arena": [
+        "L'arène est un cercle de gradins de bois autour d'une fosse de sable. On cherche des combattants, et la foule a soif.",
+        "Des cris montent de la fosse. Un bookmaker inscrit les cotes à la craie sur un tableau et toise la compagnie."
+      ],
+      "shrine": [
+        "Un petit sanctuaire de pierre sculptée, couvert de fleurs, de rubans et de pièces. Une gardienne balaie la marche.",
+        "Des chandelles vacillent autour d'une statue usée. Le gardien du sanctuaire propose une bénédiction pour la route."
+      ]
+    },
+    "services": {
+      "buy": "{member} achète {item}.",
+      "sell": "La compagnie vend {item}.",
+      "supplies": "La compagnie achète des vivres pour la route.",
+      "upgrade": "À la forge, on retravaille {theItem}. {member} n'en revient pas du résultat.",
+      "forge": "À la forge, deux objets n'en font plus qu'un : {member} reçoit {item}.",
+      "cure": "Les soins font leur effet : {member} repart en meilleur état.",
+      "inn": "Un repas chaud, un vrai lit et une nuit complète : la compagnie se réveille transformée.",
+      "rumour": "Autour d'un verre, quelqu'un se penche pour partager ce qu'il a entendu.",
+      "study": "Des heures dans la salle de lecture. La prochaine énigme du savoir ancien trouvera la compagnie prête.",
+      "cart": "Une charrette solide et un cheval patient : la prochaine route ira plus vite.",
+      "bless": "La gardienne murmure une bénédiction sur la compagnie, et la fatigue se lève comme une brume.",
+      "fight": "La compagnie s'inscrit au combat à prime et descend dans le sable."
+    },
+    "leave": "La compagnie laisse derrière elle un lieu désormais connu : {place}.",
+    "went": {
+      "merchant": "La compagnie passe chez le marchand.",
+      "blacksmith": "La compagnie se dirige vers la forge.",
+      "healer": "La compagnie frappe à la porte du guérisseur.",
+      "temple": "La compagnie gravit les marches du temple.",
+      "tavern": "La compagnie pousse la porte de la taverne.",
+      "library": "La compagnie se glisse dans la bibliothèque.",
+      "mageTower": "La compagnie monte à la tour du mage.",
+      "guildHall": "La compagnie entre dans la maison des guildes.",
+      "stables": "La compagnie se rend aux écuries.",
+      "arena": "La compagnie descend à l'arène.",
+      "shrine": "La compagnie s'arrête au sanctuaire."
+    },
+    "rumours": {
+      "rumour-hermit": "On dit qu'un ermite des bois peut lever n'importe quelle malédiction, contre le bon présent.",
+      "rumour-sunken-chest": "On dit qu'une barge du percepteur a coulé dans un méandre, et que son coffre n'a jamais été retrouvé.",
+      "rumour-smugglers": "On dit que les contrebandiers cachent leurs marchandises dans une grotte marine, gardée par la marée.",
+      "rumour-hoard": "On dit que les bandits pendus au carrefour ont enterré leur butin sous le gibet.",
+      "rumour-bones": "On dit que les os d'un dragon reposent dans une haute vallée, et que ses dents sont encore tranchantes.",
+      "rumour-bog-witch": "On dit qu'une sorcière vit dans les marais et échange des faveurs contre des secrets.",
+      "rumour-lost-patrol": "On dit qu'une patrouille est partie dans les terres sauvages il y a une semaine, et n'est jamais revenue.",
+      "rumour-spy": "On dit que quelqu'un pose des questions sur la compagnie, et paie bien pour les réponses.",
+      "rumour-buried-library": "On dit qu'une bibliothèque dort sous les vieilles ruines, ses livres encore au sec.",
+      "rumour-champion": "On dit qu'un champion errant défie les voyageurs sur la route, et paie ceux qui le battent."
+    }
   }
 }

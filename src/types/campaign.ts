@@ -137,6 +137,70 @@ export const PLACE_KINDS: readonly PlaceKind[] = [
   'ruins',
 ];
 
+// --- Towns (stage 3, research R9) --------------------------------------------------
+
+export type TownSize = 'village' | 'town' | 'city';
+
+export const CORE_BUILDINGS = [
+  'merchant',
+  'blacksmith',
+  'healer',
+  'temple',
+  'tavern',
+] as const;
+
+export const NOTABLE_BUILDINGS = [
+  'library',
+  'mageTower',
+  'guildHall',
+  'stables',
+  'arena',
+  'shrine',
+] as const;
+
+export type BuildingKind =
+  (typeof CORE_BUILDINGS)[number] | (typeof NOTABLE_BUILDINGS)[number];
+
+/** Every building, in the order a town lists them. */
+export const BUILDINGS: readonly BuildingKind[] = [
+  ...CORE_BUILDINGS,
+  ...NOTABLE_BUILDINGS,
+];
+
+/** A town name's size and buildings (fixed: a town that comes back is the same). */
+export type Town = { size: TownSize; buildings: BuildingKind[] };
+
+export type BuildingData = {
+  /** Situations that may start on entering (research R9). */
+  situations: string[];
+  /** Items for sale besides the merchant's drawn stock. */
+  sells?: string[];
+  /** How many of `sells` are drawn (all when absent). */
+  stock?: number;
+};
+
+export type ServiceKind =
+  | 'buy'
+  | 'sell'
+  | 'supplies'
+  | 'upgrade'
+  | 'forge'
+  | 'cure'
+  | 'inn'
+  | 'rumour'
+  | 'study'
+  | 'cart'
+  | 'bless'
+  | 'fight'
+  | 'back'
+  | 'leave';
+
+/** What a healer or a temple cures on one member. */
+export type CureTarget = { wound?: Wound; ailment?: AilmentId; dire?: DireId };
+
+/** Company flags bought in town, each used once. */
+export type CompanyFlag = 'cart' | 'studied' | 'blessed';
+
 export type Season = 'spring' | 'summer' | 'autumn' | 'winter';
 
 export const SEASONS: readonly Season[] = [
@@ -172,7 +236,9 @@ export type Effect =
   | { rumour: string }
   | { reveal: Who }
   | { death: Who }
-  | { villain: number };
+  | { villain: number }
+  /** Stage 3: a company flag (a cart, a study, a blessing). */
+  | { flag: CompanyFlag };
 
 export type EffectKey = Effect extends infer E
   ? E extends Record<infer K, unknown>
@@ -295,6 +361,31 @@ export type Tuning = {
   travelFatigue: number;
   /** Weight of encounters after a road, by danger. */
   dangerWeight: Record<Danger, number>;
+  /** Stage 3 (research R9): rations in one pack at the merchant. */
+  supplyPack: number;
+  /** Items a member carries at most when buying. */
+  maxItems: number;
+  /** Skill points per blacksmith level, and the highest level. */
+  forgeStep: number;
+  forgeMax: number;
+  /** Blacksmith: price per level reached, and to forge a rare item. */
+  forgePrice: number;
+  craftPrice: number;
+  /** Price change per point of reputation, and the factor while outlawed or hunted. */
+  priceStep: number;
+  wantedFactor: number;
+  /** Share of an item's price a merchant pays. */
+  sellRate: number;
+  /** Chance that entering a building starts one of its situations. */
+  buildingSituationChance: number;
+  /** Chance that guards stop a hunted company at the gate. */
+  guardChance: number;
+  /** Items in the merchant's stock by town size. */
+  stock: Record<TownSize, number>;
+  /** Bonus of the study and blessing flags. */
+  flagBonus: number;
+  /** Shown 1–4 days in the cart: travel days saved. */
+  cartDays: number;
 };
 
 export type PlaceKindData = {
@@ -315,6 +406,17 @@ export type CampaignContent = {
   places: Record<PlaceKind, PlaceKindData>;
   /** Party hook place → the kind of place the first arc starts in. */
   hookPlaces: Record<string, PlaceKind>;
+  /** Stage 3: base prices by item id and by service (`service.<id>`). */
+  prices: Record<string, number>;
+  /** Items the blacksmith improves, and the skill each level raises. */
+  forge: Record<string, Skill>;
+  /** One per town name index. */
+  towns: Town[];
+  buildings: Record<BuildingKind, BuildingData>;
+  /** Rumour ids heard at the tavern or the library. */
+  rumours: string[];
+  /** The situation guards start at the gate of a hunted company. */
+  guards: string;
 };
 
 // --- Engine state (recomputed, never stored) -----------------------------------
@@ -331,6 +433,8 @@ export type MemberState = {
   /** Days without food (stage 2). */
   hunger: number;
   items: string[];
+  /** Blacksmith levels by item id (stage 3). */
+  upgrades: Record<string, number>;
   /** Turn they last acted or were named. */
   lastFeatured: number;
 };
@@ -354,6 +458,18 @@ export type OptionView = {
   destination?: { place: Place; known: boolean };
   cost?: { gold?: number; days?: number; supplies?: number };
   danger?: Danger;
+  /** Towns (stage 3): the building, the service, and what it is about. */
+  building?: BuildingKind;
+  service?: ServiceKind;
+  item?: string;
+  /** Forging: the item made. */
+  to?: string;
+  member?: string;
+  /** Upgrades: the level reached. */
+  level?: number;
+  cure?: CureTarget;
+  /** Gold paid (bought) or received (sold). */
+  price?: number;
   available: boolean;
   reason?: string;
 };
@@ -367,6 +483,13 @@ export type Decision =
       options: OptionView[];
     }
   | { kind: 'crossroads'; options: OptionView[] }
+  | { kind: 'town'; place: Place; options: OptionView[] }
+  | {
+      kind: 'service';
+      place: Place;
+      building: BuildingKind;
+      options: OptionView[];
+    }
   | { kind: 'arcEnd'; ending: ArcEnding; options: OptionView[] };
 
 /** Narrator announcements told by the engine itself (stage 2). */
@@ -379,7 +502,19 @@ export type Announcement =
   | `season-${Season}`;
 
 export type Entry = {
-  kind: 'situation' | 'arcEnd' | 'crossroads' | 'announcement';
+  kind:
+    'situation' | 'arcEnd' | 'crossroads' | 'announcement' | 'town' | 'service';
+  /** Town and service entries (stage 3). */
+  building?: BuildingKind;
+  service?: ServiceKind;
+  item?: string;
+  member?: string;
+  price?: number;
+  cure?: CureTarget;
+  /** Rumours: the one heard. */
+  rumour?: string;
+  /** Situation entries: told in a town's building, outside the arc's count. */
+  inTown?: boolean;
   /** Announcement entries: what the narrator tells. */
   announce?: Announcement;
   /** Crossroads entries: where the company went (camping keeps the place). */
@@ -424,7 +559,12 @@ export type AppliedEffect =
     }
   | { kind: 'death'; member: string }
   | { kind: 'saved'; member: string; item: string }
-  | { kind: 'reveal'; member: string };
+  | { kind: 'reveal'; member: string }
+  | { kind: 'bought' | 'sold'; item: string; member: string }
+  | { kind: 'upgraded'; item: string; member: string; level: number }
+  | { kind: 'forged'; item: string; member: string }
+  | { kind: 'flag'; flag: CompanyFlag }
+  | { kind: 'rumour'; rumour: string };
 
 export type CampaignState = {
   arc: number;
@@ -458,7 +598,21 @@ export type CampaignState = {
   told: Record<string, number>;
   /** The danger of the road just taken (weighs encounters in the next draw). */
   road?: Danger;
-  situation?: { id: string; node: string; actor?: string; other?: string };
+  situation?: {
+    id: string;
+    node: string;
+    actor?: string;
+    other?: string;
+    /** Started in a town's building: the company comes back to the town after it. */
+    inTown?: boolean;
+  };
+  /** Stage 3: the town the company is visiting, and the building it is in. */
+  town?: { place: Place; building?: BuildingKind; entered: BuildingKind[] };
+  flags: CompanyFlag[];
+  /** Rumours heard in the campaign (the open ones are in `rumours`). */
+  heard: string[];
+  /** Decisions outside towns: ailments last a number of them. */
+  clock: number;
   /** Arc endings so far, by arc. */
   endings: ArcEnding[];
   pending?: Decision;

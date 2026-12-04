@@ -275,6 +275,26 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   `when.noSupplies` (food short, ×3). Entries now include `crossroads` and `announcement` (narrator lines
   `announce-*`, rendered with the playback voice) and carry their `day`.
 
+## Campaign stage 3: towns (spec 018)
+
+- A crossroads destination of kind `town` calls `enterTown`: a hunted company may meet `town-guards`
+  (`guardChance`, `${seed}:guards:${index}`); else a `town` decision lists the town's own buildings (`townOf(place)`:
+  12 towns in `CAMPAIGN.towns`, size village/town/city, buildings vary: not every town has a temple or a merchant) in
+  `BUILDINGS` order, then `leave`. A building's first entry in a visit may start one of its situations
+  (`buildingSituationChance`, `${seed}:visit:${index}:${building}`, `inTown`; kind `town` situations are never drawn
+  elsewhere); otherwise a `service` decision lists services with prices, then `back`. Visits never change `turn`.
+- Prices: `priceOf` (−5% per reputation point, ×1.5 when outlawed/hunted); selling pays half (full at the guild hall);
+  reasons `gold`, `full`, `outlawed`, `rumours`, `flag`, `told`. Stock is seeded per arc, town and building.
+- Services: buy (to the best-suited member with room, `maxItems`), sell, supplies, upgrade (+`forgeStep` per level in
+  `MemberState.upgrades`, max `forgeMax`), forge (arena `craft` recipes), cure (wounds, ailments, body dire states;
+  curses at the temple and mage tower; temple refuses outlaws), inn (a fed day + rest), rumour (`heard`, `rumours`;
+  rumoured situations weigh ×3), study/bless/cart (`state.flags`: +5 lore, +5 to the next roll, one day less on the
+  next road), fight (`arena-prize-fight`, once per arc).
+- `state.clock` counts decisions outside towns (ailment expiry). Entries `town` / `service` carry `building`,
+  `service`, `item`, `price`, `inTown`; `DecisionPanel` renders `BuildingRow` / `ServiceRow` (`serviceLabel`,
+  `BUILDING_ICONS`), the page header shows the size and building; stubs `townCampaign()` / `shopCampaign(building)`.
+- The chance of an option is underlined and its breakdown shows in a tooltip (hover, focus or tap), like the arena.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

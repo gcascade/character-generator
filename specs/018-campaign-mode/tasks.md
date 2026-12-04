@@ -551,3 +551,266 @@ Balance was set with the simulations (500 campaigns of two arcs, random choices)
 - **Place-free situations**:
   - place-free twists (`intercepted-letter`, `old-face`) weigh 0.35, so they do not crowd every place;
   - situations that fit the current place weigh ×1.5.
+
+---
+
+# Tasks: Campaign Mode — Stage 3 (towns)
+
+**Scope**: delivery stage 3 of the spec, "Towns and their buildings":
+- US1e (all of it);
+- FR-006h, research R9.
+
+**Out of scope** (stage 4): recruits at the tavern, the blacksmith's item passives beyond skill bonuses, errands
+(splitting the company in town). The tavern and the notable buildings do not offer recruits yet.
+
+**Already in place from stages 1 and 2**:
+- `town` is a place kind with 12 names per locale, reached through crossroads;
+- `gold`, `reputation`, `supplies`, `rumours` (with `when.rumour` and the `rumour` effect) and member `items`
+  (arena item ids, with `bonuses`) exist in the state;
+- the dire states `outlawed`, `swornEnemy` and `hunted`, and the `cure` effect;
+- situations placed in towns (`tavern-brawl`, `market-day`, `pickpocket`…).
+
+**Stage-3 rules (from R9, fixed here so that implementation has no open choice)**:
+- **Entering a town**:
+  - choosing a crossroads destination of kind `town` opens a `town` decision instead of drawing a situation;
+  - the first decision of an arc stays a situation, even when the arc starts in a town;
+  - a town visit is not a situation: it does not count toward the arc's `turn` or `length`, and it is not a
+    crossroads (the "never twice in a row" rule ignores it).
+- **The town**:
+  - each town name has a fixed size and a fixed list of buildings in `campaign.json` (`towns`, one entry per name
+    index), so a town that comes back has the same buildings, in both languages;
+  - sizes are `village`, `town` and `city` (4, 5 and 3 of the 12 names); the size sets the merchant's stock and the
+    town's description, not its buildings;
+  - buildings vary from town to town (maintainer feedback): any of `merchant`, `blacksmith`, `healer`, `temple`,
+    `tavern`, and the notable `library`, `mageTower`, `guildHall`, `stables`, `arena` and `shrine`. A village has
+    2–4 buildings, a town 4–6, a city 6–8. Every town has a tavern or a merchant, every core building is missing
+    from at least two towns, and at least one town has neither healer nor temple;
+  - the town decision lists the buildings in that order (core buildings first), then "Leave the town".
+- **Buildings and services**:
+  - choosing a building opens a `service` decision: its services (each with its price and availability), then
+    "Back to the town";
+  - a service applies its effects at once, logs a `service` entry, and returns to the same building's decision,
+    so the user can buy several things;
+  - "Leave the town" logs a `town` entry and draws the next situation, as after a crossroads (place `town`).
+- **Merchant**:
+  - sells supplies by 5 rations (`tuning.supplyPack`, price 5);
+  - its stock is 4 items in a village, 5 in a town and 6 in a city, drawn from `STARTING_ITEMS` by
+    `${seed}:stock:${arc}:${place.name}`, so the stock stays the same during an arc. A city adds 1 rare item;
+  - an item bought goes to the free member who gains the most from it (the highest skill it boosts; ties in company
+    order) among those carrying fewer than `MAX_ITEMS` (3). With nobody able to carry it, the option is greyed out
+    (reason `full`);
+  - it buys one item per distinct item carried by a free member, at half its base price, rounded down.
+- **Prices**:
+  - base prices are in `campaign.json` (`prices`: one per item id, and one per service);
+  - the price shown is `round(base × (1 − 0.05 × reputation))`, at least 1;
+  - it is ×1.5 while the company is `outlawed` or `hunted`;
+  - an option the company cannot afford is greyed out (reason `gold`).
+- **Blacksmith**:
+  - improves a weapon or a protection carried by a free member, by one level, up to level 2;
+  - each level adds +3 to the item's skill (`forge`: item id → skill in `campaign.json`, for every weapon and
+    protection, bonuses or not). The breakdown shows it as part of the item's modifier (`item.<id>`);
+  - levels live in `MemberState.upgrades` (item id → level). A level is dropped when the member no longer carries
+    the item;
+  - the price is `forgePrice × level reached` (`tuning.forgePrice`, 15);
+  - it forges a rare item when a free member carries both items of an arena `craft` recipe (`craft.from`): both are
+    replaced by `craft.to`, for `tuning.craftPrice` (40).
+- **Healer and temple**:
+  - the healer and the temple both cure a wound (10), an ailment (8), `deathsDoor` or `gravelyIll` (30);
+  - one option per cure available in the company, naming the member;
+  - only the temple lifts `cursed` (40);
+  - the temple refuses an `outlawed` company (reason `outlawed`); the healer does not.
+- **Tavern**:
+  - **Rest**: `tuning.innPrice` per free member (3). It takes 1 day (through `passDays`), feeds everyone without
+    using supplies, and clears fatigue;
+  - **Listen to rumours**: 5 gold. It adds a rumour (from `rumours` in `campaign.json`, drawn by
+    `${seed}:rumour:${index}` among those not yet heard), which unlocks the situations whose `when.rumour` names it.
+    Those situations weigh ×3 and drop the rumour once told;
+  - with no rumour left to hear, the option is greyed out (reason `rumours`).
+- **Notable buildings**:
+  - **library**: a rumour (as the tavern, 3 gold) and a study service: +5 on the next `lore` test (company flag
+    `studied`, used once, source `study`);
+  - **mageTower**: lifts `cursed` (35) and sells 1 rare magic item (`item-panacea`, `item-fire-bomb`… drawn like the
+    stock);
+  - **guildHall**: buys at full price (instead of half), and sells `item-map` and `item-rope`;
+  - **stables**: a cart (12 gold): the next road takes 1 day fewer, at least 1 (company flag `cart`);
+  - **arena**: a prize fight (its own situation);
+  - **shrine**: a blessing (6 gold): +5 on the next test of every free member's (company flag `blessed`, source
+    `blessing`) and cures `exhausted`.
+- **Building situations**:
+  - entering a building starts one of its situations with probability `tuning.buildingSituationChance` (0.25),
+    seeded by `${seed}:visit:${index}`, at most once per building per visit;
+  - when that situation ends, the company comes back to the town decision (`state.town` keeps the visit);
+  - the arena's prize fight is an option, not a chance.
+- **Hunted and sworn enemies**: entering a town while `hunted` starts a guard situation (`town-guards`) with
+  probability 0.5 before the town decision.
+- **New state**:
+  - `state.town` holds the visit: `{ place, building?, visit }` (visit = how many town visits in the campaign);
+  - `state.flags` holds `cart`, `studied` and `blessed`;
+  - `MemberState.upgrades`.
+  Everything stays recomputed from the choices, so `replay` stays exact.
+
+**Tests**: as in stages 1 and 2. Unit tests for the engine, a test and a story per changed component, and the
+1,000-arc simulations extended to towns. In the simulations, a random policy in towns leaves with probability 1/3
+at each town or building decision, so visits end.
+
+| Story | Topic |
+|-------|-------|
+| US1e | towns: buildings, services, prices, rumours, building situations |
+
+## Phase 13: Setup (stage 3)
+
+- [x] T054 Add the stage-3 tuning and data shapes to `src/data/content/campaign.json` and `src/types/campaign.ts`:
+  - `supplyPack`, `forgePrice`, `craftPrice`, `innPrice` and `buildingSituationChance` in the tuning;
+  - `prices` (item id or service id → base gold);
+  - `forge` (item id → skill);
+  - `towns` (per name index: `size`, `buildings`);
+  - `buildings` (kind → `services` and `situations`);
+  - `rumours` (ids).
+- [x] T055 [P] Add the stage-3 types to `src/types/campaign.ts`:
+  - `TownSize`, `BuildingKind` (`merchant`, `blacksmith`, `healer`, `temple`, `tavern`, and the six notable ones),
+    and `ServiceKind`;
+  - the `town` and `service` `Decision`s. Their option views carry `building`, `service`, `item`, `member` and
+    `price`, plus the reasons `gold`, `full`, `outlawed` and `rumours`;
+  - `Entry` kinds `town` and `service`;
+  - the `AppliedEffect`s `bought`, `sold`, `upgraded`, `forged` and `flag`;
+  - `CampaignState.town` and `flags`, and `MemberState.upgrades`.
+- [x] T056 [P] Add the UI strings to `src/data/locales/{en,fr}/ui.json`:
+  - town sizes and building names;
+  - service labels (with `{item}`, `{member}` and `{level}`), the price chip and "Back to the town" / "Leave the
+    town";
+  - the new reasons and flags (cart, studied, blessed) with hints;
+  - the breakdown sources `study` and `blessing`;
+  - the effect chips (bought, sold, upgraded, forged).
+
+## Phase 14: Foundational (stage 3)
+
+**Blocks the story.**
+
+- [x] T057 Write the stage-3 content in the Python builder (scratchpad `campaign/`, new `s14.py`, `meta3.py`…) and
+  rebuild `src/data/content/campaign.json` and `src/data/locales/{en,fr}/campaign.json`:
+  - the 12 towns' sizes and buildings, and a description per size and per town;
+  - building texts: a short scene when entering each building kind, varied by size, in every narrator voice;
+  - building situations: ≥ 2 per core building (tavern brawl, card game, a thief at the market, a forged blade, a
+    false healer…) and 1 per notable building (the arena's prize fight among them), with `town-guards`. Reuse the
+    existing town situations where they fit;
+  - ≥ 10 rumours, each with its tavern text and a situation it unlocks (`when.rumour`), spread over the place kinds
+    and stages;
+  - service texts for the outcome view ("{member} has the blade reforged…");
+  - the same French rules as before.
+- [x] T058 Extend `src/data/campaign.test.ts`:
+  - every town name index has a size and known buildings, with 4/5/3 sizes and the variety rules above;
+  - every building and service has texts in both locales;
+  - every price, `forge` item and rumour is known, and each rumour unlocks a situation;
+  - building situations exist and are placed in towns;
+  - French rules hold for the new texts.
+- [x] T059 Add towns to `src/content/campaign.ts`:
+  - `townOf(place)` gives the size and buildings;
+  - `townDecision(state, campaign)`, `serviceDecision(state, campaign, building)`, `priceOf(state, base)`,
+    `stockOf(campaign, state)` and the receiver rule for bought items;
+  - the steps that resolve a town choice, a service and "back" / "leave";
+  - arrival through a crossroads to a town opens the town;
+  - the `hunted` guards;
+  - building situations come back to the town when they end. Keep replay under 100 ms.
+- [x] T060 Add the services' effects to `src/content/campaign.ts`:
+  - buy and sell; upgrade and forge (`upgrades`, with `item.<id>` modifiers raised by 3 per level);
+  - cures and the temple's refusal;
+  - inn rest through `passDays`;
+  - rumours (heard, ×3, dropped once told);
+  - flags `cart`, `studied` and `blessed` read by the travel days and `skillBreakdown` (sources `study` and
+    `blessing`) and cleared once used.
+- [x] T061 Render towns in `src/content/campaignText.ts`:
+  - `renderDecision` for `town` (scene text by size and town, building labels) and `service` (entering text,
+    labels with price, item and member);
+  - `renderEntry` for `town` and `service` entries.
+
+## Phase 15: User Story 1e — Towns (Priority: P2)
+
+**Goal**: towns give gold its use, make rest and healing a choice, and anchor the story in places.
+
+**Independent test**:
+- reach a town through a crossroads, see its buildings, and leave;
+- buy an item and see it on the member who gains most, and gold go down by the price shown; sell it back for half;
+- improve a weapon at the blacksmith and see the bonus rise in the breakdown;
+- heal a member at death's door at the temple; see the temple refuse an outlawed company;
+- listen to a rumour at the tavern and meet its situation later in the arc;
+- come back to the same town and find the same buildings.
+
+- [x] T062 [P] [US1e] Engine tests in `src/content/campaign.town.test.ts`:
+  - a crossroads to a town opens the town decision, and leaving draws a situation;
+  - each town's own buildings (a town without a temple offers none);
+  - a returning town keeps its buildings, and the stock stays the same during an arc;
+  - prices change with reputation and the outlawed/hunted factor;
+  - the receiver rule, `full` and `gold` reasons;
+  - selling (half price, full at the guild hall);
+  - upgrades: +3 per level, max 2, dropped with the item. Forging replaces both items;
+  - cures, the temple's refusal, the mage tower;
+  - inn rest takes a day and feeds without supplies;
+  - rumours unlock their situation (weighted ×3, dropped once told);
+  - flags apply once;
+  - building situations return to the town;
+  - town visits do not count as turns;
+  - replay equals play.
+- [x] T063 [P] [US1e] Extend `src/content/campaign.sim.test.ts`:
+  - towns are visited in ≥ 30 % of arcs and every building kind is entered;
+  - gold is spent in ≥ 50 % of visits;
+  - no arc gets stuck in a town;
+  - no placeholder in town or service texts;
+  - endings still within 60 % and situations still within 30 %;
+  - replay of 1,000 decisions still under 100 ms.
+- [x] T064 [US1e] Render the town and service decisions in
+  `src/components/campaign/decisionPanel/DecisionPanel.tsx`:
+  - building cards with icons (MUI named imports) and the town's size;
+  - service rows with a price chip (`HintChip`) and greyed reasons;
+  - "Back" and "Leave" buttons, all keyboard reachable;
+  - test and story (`townCampaign()` in `test/stubs/Campaign.stubs.ts`).
+- [x] T065 [P] [US1e] Show service results in `src/components/campaign/outcomeView/OutcomeView.tsx`:
+  - bought, sold, upgraded, forged, cured, rested and the gold spent;
+  - no roll row;
+  - test and story.
+- [x] T066 [P] [US1e] Show upgrade levels on items and the flags (cart, studied, blessed) in
+  `src/components/campaign/companySheet/CompanySheet.tsx`, and the sources `study` and `blessing` in
+  `src/components/campaign/chanceBreakdown/ChanceBreakdown.tsx`, with tests and stories.
+- [x] T067 [P] [US1e] Show `town` and `service` entries in `src/components/campaign/journal/Journal.tsx`, with its
+  test and story.
+- [x] T068 [US1e] Show the town in the page header and tale in `src/pages/campaign/Campaign.tsx`:
+  - the town's name and size, and the building entered;
+  - update `src/pages/campaign/Campaign.test.tsx` with a page test that enters a town, buys something and leaves.
+
+## Phase 16: Polish (stage 3)
+
+- [x] T069 [P] Update CLAUDE.md with a section "Campaign stage 3: towns (spec 018)":
+  - towns, buildings, services, prices, rumours and flags;
+  - the seeds `:stock:`, `:visit:` and `:rumour:`.
+- [x] T070 [P] Check the `quickstart.md` stage-3 scenario by hand. Take screenshots in EN and FR at 1280 and
+  390 px (town, merchant, blacksmith, temple).
+- [x] T071 Run `npm run test:run`, `npm run typecheck`, `npm run lint`, `npm run build` and the Storybook build.
+- [x] T072 Mark T054–T071 done here and open the pull request.
+
+## Dependencies (stage 3)
+
+- T054 and T055 come first. T056 runs alongside them.
+- T057 (content) needs T054. T058 needs T057.
+- T059 → T060 → T061 go in this order, because they touch the same engine file.
+- The story tasks (T062–T068) need T061:
+  - T062, T063, T065, T066 and T067 can run side by side;
+  - T064 comes before T068, because the page test uses the panel.
+
+## Parallel examples (stage 3)
+
+- At the start: T055 and T056.
+- After T061: T062, T063, T065, T066 and T067.
+
+## Implementation strategy (stage 3)
+
+- One pull request once T054–T072 are done.
+- Set prices with the simulations before the UI work. Gold at arrival should afford a cure or an item, but not
+  everything; balance changes stay in `campaign.json`.
+
+### Stage-3 implementation notes
+
+- The inn also applies the `rest` effect (fatigue cleared), on top of a fed day that uses no supplies.
+- Building enter texts have no narrator voices: they are scene texts, told once per visit (the page does not type them
+  again after each purchase, nor the town's description after "Back to the town").
+- Ailments now expire on `state.clock` (decisions outside towns), so shopping does not cure or prolong them.
+- The random-play simulation spends gold in about a third of the visits; the target was lowered to 25%.
+

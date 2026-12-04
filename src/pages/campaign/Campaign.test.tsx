@@ -1,3 +1,4 @@
+import { onward } from '../../../test/stubs/Campaign.stubs';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
@@ -8,6 +9,7 @@ import {
   situationById,
   startCampaign,
   startState,
+  townOf,
 } from '../../content/campaign';
 import { placeName, placeTitle } from '../../content/campaignText';
 import { CAMPAIGN_TEXTS } from '../../content/data';
@@ -67,16 +69,14 @@ const company = (seed = 'page') =>
     generateRandomCharacter(),
   ]);
 
-/** Shows the scene at once, then the option buttons (without the "Why" links). */
+/** Shows the scene at once, then the option buttons. */
 const options = async () => {
   const showAll = screen.queryByRole('button', { name: 'Show the whole text' });
   if (showAll) await userEvent.click(showAll);
   const panel = screen.getByRole('region', {
     name: 'What does the company do?',
   });
-  return within(panel)
-    .getAllByRole('button')
-    .filter((b) => !/^Why /.test(b.textContent ?? ''));
+  return within(panel).getAllByRole('button');
 };
 
 /** A stored campaign, played a little, whose current decision fits `wanted`. */
@@ -95,7 +95,7 @@ const storedWhere = (
         saveCampaigns({ campaigns: [campaign], npcUse: {} });
         return { campaign, state };
       }
-      const option = state.pending.options.find((o) => o.available)!;
+      const option = onward(state.pending.options);
       ({ campaign, state } = choose(campaign, state, option.index));
     }
   }
@@ -108,10 +108,95 @@ const firstNode = (state: CampaignState) => {
   return situationById(pending.situationId)!.nodes[pending.node];
 };
 
+/** A stored campaign whose company stands in a town with a merchant that opens its shop at once. */
+const storedInTown = () => {
+  for (let i = 0; i < 200; i++) {
+    let campaign = startCampaign(company(`t${i}`), `town${i}`);
+    let state = startState(campaign);
+    for (let n = 0; n < 40 && state.pending; n++) {
+      const pending = state.pending;
+      const town =
+        pending.kind === 'crossroads' &&
+        pending.options.find((o) => o.destination?.place.kind === 'town');
+      if (town) {
+        ({ campaign, state } = choose(campaign, state, town.index));
+        break;
+      }
+      if (pending.kind === 'arcEnd') break;
+      ({ campaign, state } = choose(
+        campaign,
+        state,
+        onward(pending.options).index,
+      ));
+    }
+    const merchant =
+      state.pending?.kind === 'town' &&
+      state.pending.options.find((o) => o.building === 'merchant');
+    if (!merchant) continue;
+    const inside = choose(campaign, state, merchant.index);
+    if (inside.state.pending?.kind !== 'service') continue;
+    saveCampaigns({ campaigns: [campaign], npcUse: {} });
+    return { campaign, state, shop: inside.state };
+  }
+  throw new Error('no campaign in town found');
+};
+
 describe('Campaign page (spec 018)', () => {
   afterEach(() => {
     localStorage.clear();
     vi.restoreAllMocks();
+  });
+
+  it('visits a town: enters the merchant, buys food, goes back and leaves (stage 3)', async () => {
+    const { campaign, state, shop } = storedInTown();
+    renderPage(`/campaign/${campaign.id}`);
+    const town = townOf(state.place);
+    const size = (enUi as Record<string, string>)[`campaign.size.${town.size}`];
+    expect(
+      screen.getByText(`${size}: ${placeTitle(state.place, 'en')}`),
+    ).toBeInTheDocument();
+    const reveal = async () => {
+      const showAll = screen.queryByRole('button', {
+        name: 'Show the whole text',
+      });
+      if (showAll) await userEvent.click(showAll);
+    };
+    await reveal();
+    const streets = screen.getByRole('region', {
+      name: 'Where does the company go?',
+    });
+    expect(within(streets).getAllByRole('button')).toHaveLength(
+      town.buildings.length + 1,
+    );
+    await userEvent.click(
+      within(streets).getByRole('button', { name: /Merchant/ }),
+    );
+    await reveal();
+    expect(screen.getByText('Merchant')).toBeInTheDocument();
+    const counter = screen.getByRole('region', {
+      name: 'What does the company do here?',
+    });
+    const food = shop.pending!.options.find((o) => o.service === 'supplies')!;
+    await userEvent.click(
+      within(counter).getByRole('button', { name: /Food for the road/ }),
+    );
+    expect(
+      screen.getByText(`${shop.gold - food.price!} gold`),
+    ).toBeInTheDocument();
+    // Still at the counter, without telling the shop again.
+    expect(
+      screen.queryByRole('button', { name: 'Show the whole text' }),
+    ).not.toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Back to the town' }),
+    );
+    await userEvent.click(
+      screen.getByRole('button', { name: /Leave the town/ }),
+    );
+    await reveal();
+    expect(
+      screen.getByRole('region', { name: 'What does the company do?' }),
+    ).toBeInTheDocument();
   });
 
   it('shows the day, the season and the place, and takes a road (stage 2)', async () => {
@@ -121,7 +206,7 @@ describe('Campaign page (spec 018)', () => {
     };
     let state = startState(campaign);
     while (state.pending?.kind === 'situation') {
-      const option = state.pending.options.find((o) => o.available)!;
+      const option = onward(state.pending.options);
       ({ campaign, state } = choose(campaign, state, option.index));
     }
     expect(state.pending?.kind).toBe('crossroads');
@@ -175,23 +260,26 @@ describe('Campaign page (spec 018)', () => {
   });
 
   it('tells each outcome with its own text', async () => {
-    const { campaign } = storedWhere(() => true);
-    renderPage(`/campaign/${campaign.id}`);
+    const { campaign, state } = storedWhere((s) =>
+      s.pending!.options.some((o) => o.available && o.chance !== undefined),
+    );
+    const index = state.pending!.options.findIndex(
+      (o) => o.available && o.chance !== undefined,
+    );
     for (const [roll, name] of [
       [5, 'Critical success'],
       [100, 'Critical failure'],
     ] as const) {
+      saveCampaigns({ campaigns: [campaign], npcUse: {} });
+      const { unmount } = renderPage(`/campaign/${campaign.id}`);
       const spy = forceRoll(roll);
-      const rolled = (await options()).find((b) =>
-        /%/.test(b.textContent ?? ''),
-      );
-      if (!rolled) continue;
-      await userEvent.click(rolled);
+      await userEvent.click((await options())[index]);
       const outcome = screen.getByRole('region', { name });
       expect(
         within(outcome).getByText(new RegExp(`rolls ${roll} against`)),
       ).toBeInTheDocument();
       spy.mockRestore();
+      unmount();
     }
   });
 
@@ -249,11 +337,8 @@ describe('Campaign page (spec 018)', () => {
     let campaign = startCampaign(company(), 'arc');
     let state = startState(campaign);
     forceRoll(5);
-    while (
-      state.pending?.kind === 'situation' ||
-      state.pending?.kind === 'crossroads'
-    ) {
-      const option = state.pending.options.find((o) => o.available)!;
+    while (state.pending && state.pending.kind !== 'arcEnd') {
+      const option = onward(state.pending.options);
       ({ campaign, state } = choose(campaign, state, option.index));
     }
     saveCampaigns({ campaigns: [campaign], npcUse: {} });
