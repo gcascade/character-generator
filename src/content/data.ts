@@ -67,9 +67,11 @@ import type {
 import type { AgeBand } from './portraitPrompt';
 import type {
   ArcEnding,
+  Announcement,
   CampaignContent,
   DireId,
   Outcome,
+  PlaceKind,
 } from '../types/campaign';
 
 export type FragmentCategory =
@@ -403,7 +405,8 @@ export type NarratorLine =
   | 'escalation'
   | 'death'
   | 'gameover'
-  | 'retired';
+  | 'retired'
+  | `announce-${Announcement}`;
 
 export type CampaignTexts = {
   situations: Record<string, { nodes: Record<string, CampaignNodeTexts> }>;
@@ -413,6 +416,15 @@ export type CampaignTexts = {
   narrator: Record<string, Record<NarratorLine, string[]>>;
   /** Arena items whose name reads wrong on the road ("a map of the arena"). */
   items: Record<string, string>;
+  /** Place names per kind (stage 2); a place stores an index in its kind's list. */
+  places: Record<PlaceKind, string[]>;
+  /** Crossroads: the prompt per place kind, and the journal lines (`{place}`). */
+  roads: {
+    prompt: Record<PlaceKind, string>;
+    took: string;
+    back: string;
+    camp: string;
+  };
 };
 
 export const CAMPAIGN_TEXTS = {

@@ -126,6 +126,31 @@ export type PlaceKind =
   | 'town'
   | 'ruins';
 
+export const PLACE_KINDS: readonly PlaceKind[] = [
+  'road',
+  'forest',
+  'mountain',
+  'marsh',
+  'river',
+  'coast',
+  'town',
+  'ruins',
+];
+
+export type Season = 'spring' | 'summer' | 'autumn' | 'winter';
+
+export const SEASONS: readonly Season[] = [
+  'spring',
+  'summer',
+  'autumn',
+  'winter',
+];
+
+export type Danger = 'low' | 'medium' | 'high';
+
+/** A named place: its name is an index in the locale's names for its kind. */
+export type Place = { kind: PlaceKind; name: number };
+
 export type Who = 'actor' | 'other' | 'all' | 'weakest';
 
 export type ArcEnding = 'victory' | 'bittersweet' | 'defeat';
@@ -180,7 +205,7 @@ export type Needs = {
   reputation?: number;
   item?: string;
   passive?: string;
-  season?: string;
+  season?: Season;
 };
 
 export type SceneOption = {
@@ -213,6 +238,8 @@ export type SituationWhen = {
   dire?: DireId[];
   members?: { min?: number; max?: number };
   minGold?: number;
+  /** Only while food runs short (less than two days left); weighs ×3 then. */
+  noSupplies?: boolean;
 };
 
 export type Situation = {
@@ -223,7 +250,7 @@ export type Situation = {
   /** Escalation (research R5): a critical failure here while a state of this family holds. */
   family?: DireFamily;
   places?: PlaceKind[];
-  seasons?: string[];
+  seasons?: Season[];
   when?: SituationWhen;
   weight?: number;
   start: string;
@@ -244,6 +271,38 @@ export type Tuning = {
   arcMax: number;
   /** Situations an ailment lasts. */
   ailmentTurns: number;
+  /** Stage 2 (research R7): days per season. */
+  seasonDays: number;
+  /** Days between two arcs (the company rests and restocks). */
+  arcGapDays: number;
+  /** Days of food per free member the company has at least when an arc begins. */
+  restockDays: number;
+  /** Days a situation takes. */
+  situationDays: number;
+  /** Days into the arc at which the villain's plan advances. */
+  villainDays: number[];
+  /** Climax penalty per threshold passed. */
+  villainPenalty: number;
+  /** Reaching the climax before the first threshold. */
+  swiftReward: { gold: number; reputation: number };
+  /** Chance of a crossroads between two situations (research R8). */
+  crossroadsChance: number;
+  /** Hunger level from which skills suffer (−5 per level above 1). */
+  hungerFrom: number;
+  /** Hunger level from which starving brings ailments, then illness. */
+  starveFrom: number;
+  /** Travel days in one go before the company tires. */
+  travelFatigue: number;
+  /** Weight of encounters after a road, by danger. */
+  dangerWeight: Record<Danger, number>;
+};
+
+export type PlaceKindData = {
+  /** Travel days, min and max. */
+  travel: [number, number];
+  danger: Danger;
+  /** Names per locale for this kind. */
+  names: number;
 };
 
 export type CampaignContent = {
@@ -253,6 +312,9 @@ export type CampaignContent = {
   goals: Goal[];
   /** Starting items per class (research R3). */
   kits: Record<CharacterClass, string[]>;
+  places: Record<PlaceKind, PlaceKindData>;
+  /** Party hook place → the kind of place the first arc starts in. */
+  hookPlaces: Record<string, PlaceKind>;
 };
 
 // --- Engine state (recomputed, never stored) -----------------------------------
@@ -266,6 +328,8 @@ export type MemberState = {
   ailments: { id: AilmentId; until: number }[];
   dire: DireState[];
   fatigue: number;
+  /** Days without food (stage 2). */
+  hunger: number;
   items: string[];
   /** Turn they last acted or were named. */
   lastFeatured: number;
@@ -286,6 +350,10 @@ export type OptionView = {
   modifiers: Modifier[];
   /** Cursed: the worse of two rolls is kept. */
   worseOfTwo?: boolean;
+  /** Crossroads: where the option leads. */
+  destination?: { place: Place; known: boolean };
+  cost?: { gold?: number; days?: number; supplies?: number };
+  danger?: Danger;
   available: boolean;
   reason?: string;
 };
@@ -298,10 +366,26 @@ export type Decision =
       actor?: string;
       options: OptionView[];
     }
+  | { kind: 'crossroads'; options: OptionView[] }
   | { kind: 'arcEnd'; ending: ArcEnding; options: OptionView[] };
 
+/** Narrator announcements told by the engine itself (stage 2). */
+export type Announcement =
+  | 'villain-1'
+  | 'villain-2'
+  | 'villain-3'
+  | 'swift'
+  | 'hungry'
+  | `season-${Season}`;
+
 export type Entry = {
-  kind: 'situation' | 'arcEnd';
+  kind: 'situation' | 'arcEnd' | 'crossroads' | 'announcement';
+  /** Announcement entries: what the narrator tells. */
+  announce?: Announcement;
+  /** Crossroads entries: where the company went (camping keeps the place). */
+  place?: Place;
+  /** Crossroads entries: the place was known before. */
+  known?: boolean;
   situationId?: string;
   node?: string;
   option?: string;
@@ -320,7 +404,11 @@ export type Entry = {
 
 /** What an effect did, for chips and the journal. */
 export type AppliedEffect =
-  | { kind: 'gold' | 'reputation' | 'supplies'; value: number }
+  | { kind: 'gold' | 'reputation' | 'supplies' | 'days'; value: number }
+  | { kind: 'fatigue'; member: string; value: number }
+  /** The company goes hungry: the worst hunger reached. */
+  | { kind: 'hunger'; value: number }
+  | { kind: 'ate' }
   | { kind: 'item' | 'loseItem'; item: string; member?: string }
   | { kind: 'wound'; wound: Wound; member: string }
   | { kind: 'ailment'; ailment: AilmentId; member: string }
@@ -345,6 +433,15 @@ export type CampaignState = {
   /** Decisions taken in the whole campaign. */
   index: number;
   day: number;
+  /** Day the arc began (the villain's clock counts from it). */
+  arcDay: number;
+  /** Where the company stands, and the places met so far. */
+  place: Place;
+  places: Place[];
+  /** Days the villain has gained in this arc (`villain` effects). */
+  villainBonus: number;
+  /** Villain thresholds passed in this arc. */
+  villainStage: number;
   members: Record<string, MemberState>;
   /** Member ids in company order. */
   order: string[];
@@ -357,6 +454,8 @@ export type CampaignState = {
   rumours: string[];
   /** Situation id → last arc it was told in. */
   told: Record<string, number>;
+  /** The danger of the road just taken (weighs encounters in the next draw). */
+  road?: Danger;
   situation?: { id: string; node: string; actor?: string; other?: string };
   /** Arc endings so far, by arc. */
   endings: ArcEnding[];

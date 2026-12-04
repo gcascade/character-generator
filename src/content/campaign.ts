@@ -1,4 +1,9 @@
-import { SKILL_FAMILIES, type Skill, type Wound } from '../types/arena';
+import {
+  SKILL_FAMILIES,
+  type AilmentId,
+  type Skill,
+  type Wound,
+} from '../types/arena';
 import type { Character } from '../types/character';
 import {
   COMPANY_DIRE,
@@ -20,11 +25,17 @@ import {
   type Modifier,
   type OptionView,
   type Outcome,
+  type Place,
+  type PlaceKind,
   type Result,
+  type Season,
   type SceneOption,
   type Situation,
   type Stage,
   type Who,
+  type Announcement,
+  PLACE_KINDS,
+  SEASONS,
 } from '../types/campaign';
 import { ARENA, CAMPAIGN } from './data';
 import { withDepth } from './depth';
@@ -67,6 +78,7 @@ const STANDING_PENALTY: Partial<Record<DireId, number>> = {
   hunted: 10,
 };
 const SAVING_ITEM = 'item-healing-potion';
+const MAX_HUNGER_PENALTY = 20;
 const ITEMS = new Map(ARENA.items.map((i) => [i.id, i]));
 
 // --- Starting a campaign --------------------------------------------------------
@@ -93,11 +105,25 @@ export const drawArc = (seed: string, n: number, previous: Arc[]): Arc => {
   };
 };
 
+/** The season a campaign starts in (older campaigns get the same draw). */
+export const startSeasonOf = (seed: string) =>
+  createRandom(`${seed}:season`).int(SEASONS.length);
+
+/** The season of a day (research R7): seasons of `seasonDays` days from the starting one. */
+export const seasonOf = (campaign: Campaign, day: number): Season =>
+  SEASONS[
+    ((campaign.startSeason ?? startSeasonOf(campaign.seed)) +
+      Math.floor((day - 1) / T.seasonDays)) %
+      SEASONS.length
+  ];
+
 /** A new campaign from 1–6 characters (spec 018 FR-001). */
 export const startCampaign = (
   company: Character[],
   seed: string = newSeed(),
   partyId?: string,
+  /** The party hook's place: the first arc starts in a place of its kind. */
+  placeId?: string,
 ): Campaign => {
   const now = new Date().toISOString();
   return {
@@ -112,8 +138,9 @@ export const startCampaign = (
       joinedArc: 0,
     })),
     ...(partyId && { partyId }),
-    arcs: [drawArc(seed, 0, [])],
+    arcs: [{ ...drawArc(seed, 0, []), ...(placeId && { placeId }) }],
     choices: [[]],
+    startSeason: startSeasonOf(seed),
   };
 };
 
@@ -134,6 +161,7 @@ export const startState = (campaign: Campaign): CampaignState => {
       ailments: [],
       dire: [],
       fatigue: 0,
+      hunger: 0,
       items: kitOf(m.character),
       lastFeatured: -1,
     };
@@ -144,6 +172,11 @@ export const startState = (campaign: Campaign): CampaignState => {
     length: 0,
     index: 0,
     day: 1,
+    arcDay: 1,
+    place: { kind: 'road', name: 0 },
+    places: [],
+    villainBonus: 0,
+    villainStage: 0,
     members,
     order: campaign.company.map((m) => m.id),
     gold: T.startGold,
@@ -213,9 +246,12 @@ const partsOf = (alignment: string): AlignmentPart[] => {
 const tagsOf = (state: CampaignState, campaign: Campaign, id: string) => {
   const character = characterOf(campaign, id);
   const depth = character ? depthOf(character) : undefined;
-  return [depth?.traitId, depth?.weaknessId, ...state.members[id].items].filter(
-    (tag): tag is string => !!tag,
-  );
+  return [
+    depth?.traitId,
+    depth?.weaknessId,
+    `season.${seasonOf(campaign, state.day)}`,
+    ...state.members[id].items,
+  ].filter((tag): tag is string => !!tag);
 };
 
 const hasDire = (m: MemberState, id: DireId) => m.dire.some((d) => d.id === id);
@@ -256,6 +292,12 @@ export const skillBreakdown = (
   if (m.fatigue > 0) {
     modifiers.push({ source: 'fatigue', value: -5 * m.fatigue });
   }
+  if (m.hunger >= T.hungerFrom) {
+    modifiers.push({
+      source: 'hunger',
+      value: -Math.min(MAX_HUNGER_PENALTY, 5 * (m.hunger - 1)),
+    });
+  }
   return { base: m.skills.values[skill], modifiers };
 };
 
@@ -283,7 +325,9 @@ const optionModifiers = (
       ? 'trait'
       : tag.startsWith('weakness-')
         ? 'weakness'
-        : 'item';
+        : tag.startsWith('season.')
+          ? 'season'
+          : 'item';
     modifiers.push({
       source: kind === 'item' ? `item.${tag}` : kind,
       value,
@@ -380,6 +424,9 @@ export const optionView = (
   if (needs?.item && !hasItem(state, needs.item)) {
     return { ...view, available: false, reason: 'item' };
   }
+  if (needs?.season && seasonOf(campaign, state.day) !== needs.season) {
+    return { ...view, available: false, reason: 'season' };
+  }
   if (!actor || (personal && forbidden(campaign, personal, option))) {
     return { ...view, available: false, reason: 'forbidden' };
   }
@@ -389,6 +436,13 @@ export const optionView = (
     ...own.modifiers,
     ...optionModifiers(state, campaign, actor, option),
   ];
+  // The villain's plan has advanced: the climax is harder (research R7).
+  if (situation.kind === 'climax' && state.villainStage > 0) {
+    modifiers.push({
+      source: 'villain',
+      value: -T.villainPenalty * state.villainStage,
+    });
+  }
   return {
     ...view,
     base: own.base,
@@ -482,6 +536,13 @@ const fits = (
   if (when.minGold && state.gold < when.minGold) return false;
   if (when.rumour && !state.rumours.includes(when.rumour)) return false;
   if (when.dire && !companyHolds(state, when.dire)) return false;
+  if (when.noSupplies && state.supplies >= 2 * free) return false;
+  if (
+    situation.seasons &&
+    !situation.seasons.includes(seasonOf(campaign, state.day))
+  ) {
+    return false;
+  }
   // Without conditions, any free member fits.
   if (!situation.when) return free > 0;
   return fittingMembers(state, campaign, situation).length > 0;
@@ -491,8 +552,14 @@ const weightOf = (state: CampaignState, situation: Situation) => {
   let weight = situation.weight ?? 1;
   const last = state.told[situation.id];
   if (last !== undefined && last >= state.arc - 2) weight *= 0.3;
-  // A dire state calls its remedies and its hunters (R5).
+  // A dire state calls its remedies and its hunters (R5), hunger its food.
   if (situation.when?.dire) weight *= 3;
+  if (situation.when?.noSupplies) weight *= 3;
+  // The place shows (R8): its own situations come first, and dangerous roads bring encounters.
+  if (situation.places) weight *= 1.5;
+  if (state.road && situation.kind === 'encounter') {
+    weight *= T.dangerWeight[state.road];
+  }
   return weight;
 };
 
@@ -535,12 +602,17 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
   const untold = (s: Situation) => state.told[s.id] !== state.arc;
   const climax = stage === 'climax';
   // Cheap checks first: conditions are only read for the stage wanted.
-  const byStage = (wanted: Stage) =>
+  const here = (s: Situation) =>
+    !s.places || s.places.includes(state.place.kind);
+  const byStage = (wanted: Stage, placed: boolean) =>
     BY_STAGE[wanted][climax ? 'climax' : 'other'].filter(
-      (s) => untold(s) && fits(state, campaign, s),
+      (s) => untold(s) && (!placed || here(s)) && fits(state, campaign, s),
     );
-  let pool = byStage(stage);
-  if (!pool.length && !climax) pool = byStage('middle');
+  // The place first (R8), then any place: the arc never gets stuck.
+  let pool = byStage(stage, true);
+  if (!pool.length && !climax) pool = byStage('middle', true);
+  if (!pool.length) pool = byStage(stage, false);
+  if (!pool.length && !climax) pool = byStage('middle', false);
   if (!pool.length) {
     pool = CAMPAIGN.situations.filter(
       (s) => (s.kind === 'climax') === climax && fits(state, campaign, s),
@@ -553,6 +625,14 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
     );
   }
   const situation = weightedPick(random, pool, (s) => weightOf(state, s));
+  state.road = undefined;
+  // Reaching the climax before the villain's plan has moved is rewarded (R7).
+  if (climax && state.villainStage === 0) {
+    const ctx = contextFor(state, campaign, 'swift');
+    applyEffect(ctx, { gold: T.swiftReward.gold });
+    applyEffect(ctx, { reputation: T.swiftReward.reputation });
+    announce(state, 'swift', ctx.applied);
+  }
   const fitting = fittingMembers(state, campaign, situation);
   const oldest = Math.min(
     ...fitting.map((id) => state.members[id].lastFeatured),
@@ -596,12 +676,54 @@ export const beginSituation = (
   state.pending = situationDecision(state, campaign);
 };
 
+/** A new place of a kind, its name not yet used (research R8). */
+const newPlace = (
+  state: CampaignState,
+  random: Random,
+  kind: PlaceKind,
+): Place => {
+  const count = CAMPAIGN.places[kind].names;
+  const used = new Set(
+    state.places.filter((p) => p.kind === kind).map((p) => p.name),
+  );
+  const names = Array.from({ length: count }, (_, i) => i);
+  const fresh = names.filter((n) => !used.has(n));
+  return { kind, name: random.pick(fresh.length ? fresh : names) };
+};
+
+export const samePlace = (a: Place, b: Place) =>
+  a.kind === b.kind && a.name === b.name;
+
+const visit = (state: CampaignState, place: Place) => {
+  state.place = place;
+  if (!state.places.some((p) => samePlace(p, place))) state.places.push(place);
+};
+
 const beginArc = (state: CampaignState, campaign: Campaign, arc: number) => {
   state.arc = arc;
   state.turn = 0;
   state.length = arcPlan(campaign.seed, arc).length;
   state.log = [];
   state.situation = undefined;
+  state.road = undefined;
+  // Between two arcs, weeks pass: the company rests, eats and restocks (R7).
+  if (arc > 0) state.day += T.arcGapDays;
+  for (const id of state.order) {
+    state.members[id].fatigue = 0;
+    state.members[id].hunger = 0;
+  }
+  state.supplies = Math.max(
+    state.supplies,
+    T.restockDays * freeMembers(state).length,
+  );
+  state.arcDay = state.day;
+  state.villainBonus = 0;
+  state.villainStage = 0;
+  const random = createRandom(`${campaign.seed}:place:${arc}`);
+  const hooked = arc === 0 ? arcOf(campaign, 0).placeId : undefined;
+  const kind =
+    (hooked && CAMPAIGN.hookPlaces[hooked]) || random.pick(PLACE_KINDS);
+  visit(state, newPlace(state, random, kind));
   drawSituation(state, campaign);
 };
 
@@ -646,6 +768,108 @@ type Context = {
   other?: string;
   random: Random;
   applied: AppliedEffect[];
+  /** Narrator announcements raised while applying (told after the entry). */
+  announced: Announcement[];
+};
+
+const contextFor = (
+  state: CampaignState,
+  campaign: Campaign,
+  key: string,
+): Context => ({
+  state,
+  campaign,
+  random: createRandom(`${campaign.seed}:${key}:${state.index}`),
+  applied: [],
+  announced: [],
+});
+
+/** A narrator announcement in the journal (no decision). */
+const announce = (
+  state: CampaignState,
+  line: Announcement,
+  effects: AppliedEffect[] = [],
+) => {
+  const entry: Entry = {
+    kind: 'announcement',
+    announce: line,
+    chosen: -1,
+    outcome: 'auto',
+    effects,
+    index: state.index,
+  };
+  state.log.push(entry);
+  state.history.push(entry);
+};
+
+const flush = (ctx: Context) => {
+  for (const line of ctx.announced) announce(ctx.state, line);
+  ctx.announced = [];
+};
+
+/** The villain's clock (R7): days in the arc and what the villain gained. */
+export const villainClock = (state: CampaignState) =>
+  state.day - state.arcDay + state.villainBonus;
+
+const advanceVillain = (ctx: Context) => {
+  const { state } = ctx;
+  while (
+    state.villainStage < T.villainDays.length &&
+    villainClock(state) >= T.villainDays[state.villainStage]
+  ) {
+    state.villainStage += 1;
+    ctx.announced.push(`villain-${state.villainStage}` as Announcement);
+  }
+};
+
+const addAilment = (ctx: Context, id: string, ailment: AilmentId) => {
+  const m = ctx.state.members[id];
+  m.ailments = m.ailments.filter((a) => a.id !== ailment);
+  m.ailments.push({ id: ailment, until: ctx.state.index + T.ailmentTurns });
+  ctx.applied.push({ kind: 'ailment', ailment, member: id });
+};
+
+/** The company eats: hunger is gone. */
+const eat = (ctx: Context) => {
+  const hungry = freeMembers(ctx.state).filter(
+    (id) => ctx.state.members[id].hunger > 0,
+  );
+  for (const id of hungry) ctx.state.members[id].hunger = 0;
+  if (hungry.length) ctx.applied.push({ kind: 'ate' });
+};
+
+/** Days pass (R7): food runs down, hunger bites, seasons turn, the villain moves. */
+const passDays = (ctx: Context, days: number) => {
+  const { state, campaign } = ctx;
+  let worst = 0;
+  for (let d = 0; d < days; d++) {
+    const season = seasonOf(campaign, state.day);
+    state.day += 1;
+    const free = freeMembers(state);
+    if (state.supplies >= free.length) {
+      state.supplies -= free.length;
+      eat(ctx);
+    } else {
+      state.supplies = 0;
+      for (const id of free) {
+        const m = state.members[id];
+        m.hunger += 1;
+        worst = Math.max(worst, m.hunger);
+        if (m.hunger === T.hungerFrom && !ctx.announced.includes('hungry')) {
+          ctx.announced.push('hungry');
+        }
+        // Starving (R7): ailments, never death; they last until the company eats.
+        const starving = m.hunger - T.starveFrom;
+        if (starving >= 0 && starving % 2 === 0) {
+          addAilment(ctx, id, starving % 4 === 0 ? 'exhausted' : 'sick');
+        }
+      }
+    }
+    const now = seasonOf(campaign, state.day);
+    if (now !== season) ctx.announced.push(`season-${now}`);
+    advanceVillain(ctx);
+  }
+  if (worst > 0) ctx.applied.push({ kind: 'hunger', value: worst });
 };
 
 const targets = (ctx: Context, who: Who = 'actor'): string[] => {
@@ -770,9 +994,20 @@ const applyEffect = (ctx: Context, effect: Effect) => {
     state.gold += value;
     if (value) ctx.applied.push({ kind: 'gold', value });
   } else if ('supplies' in effect) {
-    state.supplies = Math.max(0, state.supplies + effect.supplies);
+    const next = Math.max(0, state.supplies + effect.supplies);
+    if (next !== state.supplies) {
+      ctx.applied.push({ kind: 'supplies', value: next - state.supplies });
+    }
+    state.supplies = next;
+    if (effect.supplies > 0) eat(ctx);
   } else if ('days' in effect) {
-    state.day += effect.days;
+    if (effect.days > 0) {
+      ctx.applied.push({ kind: 'days', value: effect.days });
+      passDays(ctx, effect.days);
+    }
+  } else if ('villain' in effect) {
+    state.villainBonus += effect.villain;
+    advanceVillain(ctx);
   } else if ('reputation' in effect) {
     const next = Math.max(
       -5,
@@ -813,23 +1048,10 @@ const applyEffect = (ctx: Context, effect: Effect) => {
     }
   } else if ('ailment' in effect) {
     for (const id of targets(ctx, effect.who)) {
-      const m = state.members[id];
-      m.ailments = m.ailments.filter((a) => a.id !== effect.ailment);
-      m.ailments.push({
-        id: effect.ailment,
-        until: state.index + T.ailmentTurns,
-      });
-      ctx.applied.push({
-        kind: 'ailment',
-        ailment: effect.ailment,
-        member: id,
-      });
+      addAilment(ctx, id, effect.ailment);
     }
   } else if ('fatigue' in effect) {
-    for (const id of targets(ctx, effect.who)) {
-      const m = state.members[id];
-      m.fatigue = Math.max(0, Math.min(5, m.fatigue + effect.fatigue));
-    }
+    for (const id of targets(ctx, effect.who)) tire(ctx, id, effect.fatigue);
   } else if ('dire' in effect) {
     if (COMPANY_DIRE.includes(effect.dire)) setDire(ctx, effect.dire);
     else
@@ -859,7 +1081,16 @@ const applyEffect = (ctx: Context, effect: Effect) => {
   } else if ('death' in effect) {
     for (const id of targets(ctx, effect.death)) kill(ctx, id);
   }
-  // `bond` and `villain` wait for later stages (spec 018 stages 2 and 4).
+  // `bond` waits for a later stage (spec 018 stage 4).
+};
+
+const tire = (ctx: Context, id: string, by: number) => {
+  const m = ctx.state.members[id];
+  const next = Math.max(0, Math.min(5, m.fatigue + by));
+  if (next !== m.fatigue) {
+    ctx.applied.push({ kind: 'fatigue', member: id, value: next - m.fatigue });
+  }
+  m.fatigue = next;
 };
 
 /** Applies effects outside a roll (later stages: services; tests). */
@@ -870,13 +1101,11 @@ export const applyEffects = (
   named: { actor?: string; other?: string } = {},
 ): AppliedEffect[] => {
   const ctx: Context = {
-    state,
-    campaign,
+    ...contextFor(state, campaign, 'effects'),
     ...named,
-    random: createRandom(`${campaign.seed}:effects:${state.index}`),
-    applied: [],
   };
   for (const effect of effects) applyEffect(ctx, effect);
+  flush(ctx);
   return ctx.applied;
 };
 
@@ -912,6 +1141,71 @@ const endingOf = (state: CampaignState, result: Result, outcome: Outcome) => {
   return told === 'victory' && lost ? 'bittersweet' : told;
 };
 
+/** Nobody is left free: the campaign is over. */
+const overIfNobody = (state: CampaignState) => {
+  if (freeMembers(state).length) return false;
+  state.ending = 'gameover';
+  state.situation = undefined;
+  state.pending = undefined;
+  return true;
+};
+
+/** Whether a crossroads comes before the next situation (R8). */
+const crossroadsNow = (state: CampaignState, campaign: Campaign) =>
+  state.turn > 0 &&
+  stageAt(state, campaign.seed) !== 'climax' &&
+  createRandom(`${campaign.seed}:road:${state.arc}:${state.turn}`).next() <
+    T.crossroadsChance;
+
+/** 2–3 destinations of distinct kinds, sometimes a known place, and a camp when tired (R8). */
+const crossroadsDecision = (
+  state: CampaignState,
+  campaign: Campaign,
+): Decision => {
+  const random = createRandom(
+    `${campaign.seed}:road:${state.arc}:${state.turn}:ways`,
+  );
+  const count = 2 + random.int(2);
+  const places: { place: Place; known: boolean }[] = [];
+  const known = state.places.filter((p) => !samePlace(p, state.place));
+  if (known.length && random.next() < 1 / 3) {
+    places.push({ place: random.pick(known), known: true });
+  }
+  const kinds = PLACE_KINDS.filter((k) => !places.some((p) => p.place.kind === k));
+  while (places.length < count) {
+    const kind = random.pick(kinds);
+    kinds.splice(kinds.indexOf(kind), 1);
+    places.push({ place: newPlace(state, random, kind), known: false });
+  }
+  places.sort((a, b) => PLACE_KINDS.indexOf(a.place.kind) - PLACE_KINDS.indexOf(b.place.kind));
+  const options: OptionView[] = places.map((destination, index) => {
+    const data = CAMPAIGN.places[destination.place.kind];
+    const [min, max] = data.travel;
+    return {
+      index,
+      id: destination.place.kind,
+      destination,
+      cost: { days: min + random.int(max - min + 1) },
+      danger: data.danger,
+      modifiers: [],
+      available: true,
+    };
+  });
+  const tired = freeMembers(state).some(
+    (id) => state.members[id].fatigue >= 2,
+  );
+  if (tired) {
+    options.push({
+      index: options.length,
+      id: 'camp',
+      cost: { days: 1 },
+      modifiers: [],
+      available: true,
+    });
+  }
+  return { kind: 'crossroads', options };
+};
+
 const finishSituation = (
   state: CampaignState,
   campaign: Campaign,
@@ -921,13 +1215,63 @@ const finishSituation = (
 ) => {
   state.situation = undefined;
   state.turn += 1;
+  // A situation takes its time (R7).
+  const ctx = contextFor(state, campaign, 'day');
+  passDays(ctx, T.situationDays);
+  flush(ctx);
+  if (overIfNobody(state)) return;
   if (situation.kind === 'climax') {
     const ending = endingOf(state, result, outcome);
     state.endings[state.arc] = ending;
     state.pending = arcEndDecision(ending);
     return;
   }
+  if (crossroadsNow(state, campaign)) {
+    state.pending = crossroadsDecision(state, campaign);
+    return;
+  }
   drawSituation(state, campaign);
+};
+
+/** The road chosen at a crossroads, or a day's camp (R8). */
+const resolveCrossroads = (
+  state: CampaignState,
+  campaign: Campaign,
+  choice: number,
+) => {
+  const view = state.pending?.options[choice];
+  if (!view) return false;
+  const ctx = contextFor(state, campaign, 'road');
+  const days = view.cost?.days ?? 0;
+  if (view.id === 'camp') applyEffect(ctx, { rest: true });
+  ctx.applied.push({ kind: 'days', value: days });
+  passDays(ctx, days);
+  // Long marches tire.
+  if (days > T.travelFatigue) {
+    for (const id of freeMembers(state)) tire(ctx, id, days - T.travelFatigue);
+  }
+  if (view.destination) {
+    visit(state, view.destination.place);
+    state.road = view.danger;
+  }
+  const entry: Entry = {
+    kind: 'crossroads',
+    option: view.id,
+    chosen: choice,
+    ...(view.destination && { place: view.destination.place }),
+    ...(view.destination?.known && { known: true }),
+    outcome: 'auto',
+    effects: ctx.applied,
+    index: state.index,
+  };
+  state.log.push(entry);
+  state.history.push(entry);
+  state.index += 1;
+  flush(ctx);
+  expire(state);
+  if (overIfNobody(state)) return true;
+  drawSituation(state, campaign);
+  return true;
 };
 
 const resolveSituation = (
@@ -963,9 +1307,30 @@ const resolveSituation = (
     outcome = outcomeOf(roll, view.chance);
   }
   const result = resultFor(option, outcome);
-  const ctx: Context = { state, campaign, actor, other, random, applied: [] };
+  const ctx: Context = {
+    state,
+    campaign,
+    actor,
+    other,
+    random,
+    applied: [],
+    announced: [],
+  };
   if (option.cost?.gold) applyEffect(ctx, { gold: -option.cost.gold });
+  if (option.cost?.supplies) {
+    applyEffect(ctx, { supplies: -option.cost.supplies });
+  }
+  if (option.cost?.days) applyEffect(ctx, { days: option.cost.days });
   for (const effect of result.effects) applyEffect(ctx, effect);
+  // A lost fight tires whoever fought it.
+  if (
+    actor &&
+    (option.skill === 'melee' || option.skill === 'ranged') &&
+    (outcome === 'failure' || outcome === 'critical-failure') &&
+    state.members[actor].status === 'free'
+  ) {
+    tire(ctx, actor, 1);
+  }
   // A second critical failure of the same family (R5), when the text set no state itself.
   const family = situation.family;
   if (
@@ -999,13 +1364,9 @@ const resolveSituation = (
   state.log.push(entry);
   state.history.push(entry);
   state.index += 1;
+  flush(ctx);
   expire(state);
-  if (!freeMembers(state).length) {
-    state.ending = 'gameover';
-    state.situation = undefined;
-    state.pending = undefined;
-    return true;
-  }
+  if (overIfNobody(state)) return true;
   if (result.next && situation.nodes[result.next]) {
     state.situation = { ...current, node: result.next };
     // The member named by a personal situation may have fallen: someone else steps in.
@@ -1043,6 +1404,9 @@ const advance = (
     }
     beginArc(state, campaign, state.arc + 1);
     return true;
+  }
+  if (pending.kind === 'crossroads') {
+    return resolveCrossroads(state, campaign, choice);
   }
   if (!state.situation) return false;
   return resolveSituation(state, campaign, choice);

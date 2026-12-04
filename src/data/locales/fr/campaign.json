@@ -1556,6 +1556,644 @@
           }
         }
       }
+    },
+    "wreckers": {
+      "nodes": {
+        "start": {
+          "text": "Au sommet de la falaise, quelqu'un a allumé une lanterne là où ne se dresse aucun phare. Au large, un navire marchand vire dans sa direction, droit sur les rochers. En bas, dans le noir, des ombres munies de crochets et de cordes attendent le naufrage. Le vent porte le bruit des vagues qui se brisent sur le récif.",
+          "options": {
+            "douse": "Ramper jusqu'au faux feu et l'éteindre",
+            "fight": "Descendre affronter les naufrageurs",
+            "signal": "Prévenir le navire avec une autre lumière"
+          },
+          "outcomes": {
+            "douse": {
+              "critical-success": "{actor} atteint la lanterne sans se faire remarquer et la brise. Le navire reprend le large, et à l'aube son capitaine envoie à terre une chaloupe avec une bourse bien garnie.",
+              "success": "La lanterne s'éteint. Le navire s'écarte des rochers, et en contrebas les naufrageurs jurent dans le noir.",
+              "failure": "Un guetteur aperçoit {actor} au dernier moment. Une bagarre éclate au bord de la falaise avant que la lanterne ne tombe à la mer.",
+              "critical-failure": "Les guetteurs attendaient. {actor} est roué de coups et jeté au bas de la pente, et le navire se brise malgré tout sur les rochers."
+            },
+            "fight": {
+              "critical-success": "Les naufrageurs se dispersent devant la charge de la compagnie, abandonnant leurs crochets et un coffre de butins passés sur les galets. Une partie du butin porte encore les marques de marchands honnêtes.",
+              "success": "Un combat rude sur les pierres mouillées, et les naufrageurs s'enfuient dans les grottes. Sans personne pour le haler, le navire dérive au large.",
+              "failure": "Ils sont plus nombreux qu'il n'y paraissait. La compagnie doit reculer, meurtrie, pendant que les naufrageurs guettent la mer.",
+              "critical-failure": "{actor} glisse sur le varech et tombe sous trois crochets. La compagnie parvient à tirer {actor} de là, mais la blessure est profonde."
+            },
+            "signal": {
+              "critical-success": "{actor} balance une lumière selon le vieux code de la côte. Le navire répond, vire de bord, et au matin son équipage débarque pour remercier la compagnie et traquer les naufrageurs.",
+              "success": "Le navire aperçoit la seconde lumière, hésite, puis reprend le large. Les naufrageurs rentrent les mains vides.",
+              "failure": "Le navire ne comprend pas le signal, mais les naufrageurs, eux, le comprennent. Des pierres se mettent à pleuvoir dans le noir.",
+              "critical-failure": "Le navire prend la lumière de la compagnie pour celle du port et s'échoue. À l'aube, toute la côte raconte que c'est la compagnie qui l'a attiré."
+            }
+          }
+        }
+      }
+    },
+    "shore-gleaning": {
+      "nodes": {
+        "start": {
+          "text": "La marée s'est retirée très loin, laissant des flaques entre les rochers, des bancs de moules et une étendue de sable mouillé qui scintille jusqu'à l'horizon. Les ventres sont vides, et la mer a mis la table. Les mouettes se disputent les flaques. Les cabanes de pêcheurs sur la dune sont fermées, et personne ne semble se soucier de quelques inconnus sur le sable.",
+          "options": {
+            "glean": "Ramasser moules et crabes",
+            "dive": "Plonger entre les rochers pour les crabes",
+            "trade": "Acheter du poisson aux gens de la grève"
+          },
+          "outcomes": {
+            "glean": {
+              "critical-success": "Des moules, des crabes, une grosse plie prise dans une flaque : la compagnie mange comme des seigneurs et fume le reste pour la route. C'est le meilleur repas depuis des semaines.",
+              "success": "Une bonne récolte de coquillages. Ce n'est pas un festin, mais c'est de quoi manger.",
+              "failure": "La marée remonte plus vite que prévu. La compagnie revient en courant, avec quelques poignées et les bottes trempées.",
+              "critical-failure": "Certaines moules étaient gâtées. La nuit est longue, et fort désagréable."
+            },
+            "dive": {
+              "critical-success": "{actor} remonte encore et encore avec des crabes grands comme des boucliers. Des pêcheurs qui regardaient depuis la falaise applaudissent.",
+              "success": "De l'eau glacée, des doigts entaillés et un sac de crabes. Ça valait la peine.",
+              "failure": "{actor} revient en grelottant, presque les mains vides. Les crabes restent dans les rochers.",
+              "critical-failure": "Une vague projette {actor} contre les rochers. Les crabes gagnent cette manche."
+            },
+            "trade": {
+              "auto": "Une veuve de pêcheur vend du poisson fumé et du pain d'algues, et y ajoute quelques conseils sur les flaques à éviter. Le poisson est salé, mais il se conservera."
+            }
+          }
+        }
+      }
+    },
+    "tide-caves": {
+      "nodes": {
+        "start": {
+          "text": "À marée basse, le pied de la falaise s'ouvre sur une rangée de grottes. L'une d'elles a des anneaux de fer scellés dans la roche et des marches taillées de main humaine : des contrebandiers. La mer sera de retour dans deux heures. Des traces de pas fraîches dans le sable disent que les propriétaires ne sont pas loin.",
+          "options": {
+            "search": "Fouiller la grotte avec soin",
+            "grab": "Prendre ce qu'on peut et courir",
+            "leave": "Laisser les contrebandiers à leurs affaires"
+          },
+          "outcomes": {
+            "search": {
+              "critical-success": "Derrière une pierre descellée, {actor} trouve la cachette des contrebandiers : de l'argent, une belle lame, et un registre plein de noms intéressants. La compagnie est repartie avant la marée, et avant les propriétaires.",
+              "success": "Quelques tonnelets et une bourse oubliée sur une corniche. La compagnie ressort avant le retour de la mer.",
+              "failure": "Rien que des cordes et des tonneaux vides, et l'eau arrive déjà aux chevilles à la sortie. Le retour est froid et mouillé.",
+              "critical-failure": "Les contrebandiers reviennent plus tôt que prévu. Ils sortent leurs couteaux sans poser de questions."
+            },
+            "grab": {
+              "critical-success": "{actor} hisse deux lourds tonnelets en haut des marches au moment où la première vague arrive. L'un est plein d'eau-de-vie, l'autre de pièces.",
+              "success": "Un sac de poisson séché et un petit tonneau. Pas grand-chose, mais c'était gratuit.",
+              "failure": "Le sac se déchire dans les marches et tout roule à la mer. La compagnie remonte les mains vides.",
+              "critical-failure": "La marée surprend {actor} sur la dernière marche et l'entraîne sous l'eau. La compagnie repêche un corps à moitié noyé."
+            },
+            "leave": {
+              "auto": "Certaines grottes sont mieux laissées tranquilles. La compagnie remonte vers le sentier de la falaise."
+            }
+          }
+        }
+      }
+    },
+    "market-day": {
+      "nodes": {
+        "start": {
+          "text": "C'est jour de marché, et la place est pleine : jambons fumés, sacs de fèves, meules de fromage, pain encore tiède. Les marchands crient leurs prix, et chacun a remarqué les sacs vides de la compagnie. Un pickpocket ou deux se glissent dans la foule. Quelque part, un cochon s'est échappé, et personne ne se donne beaucoup de mal pour le rattraper.",
+          "options": {
+            "buy": "Acheter des vivres pour la route",
+            "haggle": "Marchander âprement",
+            "work": "Décharger des charrettes contre un repas"
+          },
+          "outcomes": {
+            "buy": {
+              "auto": "Les sacs se remplissent de pain, de fromage et de viande fumée. Pour la première fois depuis des jours, personne ne s'inquiète du prochain repas."
+            },
+            "haggle": {
+              "critical-success": "{actor} monte les marchands les uns contre les autres jusqu'à ce qu'ils paient presque la compagnie pour emporter la nourriture. Le marché en parlera pendant une semaine.",
+              "success": "Une bonne affaire, et même un peu mieux. Les sacs sont de nouveau pleins.",
+              "failure": "Les marchands font front commun. La compagnie paie le prix fort pour moins qu'elle n'espérait.",
+              "critical-failure": "{actor} marchande si grossièrement que tout le marché refuse de vendre. La compagnie repart avec un seul pain rassis et une mauvaise réputation."
+            },
+            "work": {
+              "critical-success": "{actor} décharge trois charrettes avant midi. Les marchands reconnaissants paient en nourriture et en monnaie.",
+              "success": "Une matinée de dur labeur, payée en pain et en saucisses. Les dos sont douloureux, mais les ventres sont pleins.",
+              "failure": "Le travail est long et la paie maigre. C'est toujours mieux que rien.",
+              "critical-failure": "Un tonneau glisse, et {actor} le reçoit sur le pied. Le marchand rend la compagnie responsable du tonneau brisé."
+            }
+          }
+        }
+      }
+    },
+    "harvest-fair": {
+      "nodes": {
+        "start": {
+          "text": "La moisson est rentrée, et le village fait la fête : tonneaux de cidre, jeux sur le pré, cochon qui tourne à la broche. La femme d'un fermier fait signe à la compagnie : il y a des prix pour le bras le plus fort et la plus belle chanson. Des enfants courent entre les tréteaux, les mains collantes. Même le prêtre est un peu ivre.",
+          "options": {
+            "wrestle": "Participer au bras de fer",
+            "sing": "Chanter pour le village",
+            "help": "Aider à rentrer les dernières charrettes"
+          },
+          "outcomes": {
+            "wrestle": {
+              "critical-success": "{actor} bat le forgeron du village, puis le meunier, puis les deux à la fois. Le prix est un jambon gros comme un enfant.",
+              "success": "Une victoire serrée contre un garçon de ferme rougeaud. Le prix est un panier de pommes et une tournée de cidre.",
+              "failure": "Le forgeron l'emporte sans peine, et tout le monde rit, y compris {actor}. Le forgeron paie la tournée suivante.",
+              "critical-failure": "{actor} sent quelque chose craquer dans son épaule, et ce n'est pas la table. La guérisseuse du village secoue la tête."
+            },
+            "sing": {
+              "critical-success": "{actor} chante une vieille chanson de moisson, et dès le deuxième couplet tout le village reprend en chœur. À manger, à boire, et un lit pour chacun.",
+              "success": "Des applaudissements polis et une assiette pleine pour chaque membre de la compagnie. Personne ne réclame de bis.",
+              "failure": "La chanson n'est pas bien reçue. Les villageois retournent à leur cidre.",
+              "critical-failure": "{actor} choisit une chanson qui se moque du seigneur local, et l'intendant du seigneur est dans la foule. Le visage de l'intendant passe du rouge au violet."
+            },
+            "help": {
+              "auto": "Un après-midi de travail honnête, et les fermiers remplissent les sacs de la compagnie en remerciement. Tout le monde dort bien cette nuit-là."
+            }
+          }
+        }
+      }
+    },
+    "roadside-inn": {
+      "nodes": {
+        "start": {
+          "text": "Une auberge basse se dresse au bord de la route, la fumée s'échappant de la cheminée et une odeur de ragoût flottant jusqu'à la porte. L'aubergiste examine la compagnie, boue comprise, et annonce un prix. Par la fenêtre, la salle commune paraît chaude et bruyante. Cela fait longtemps que personne n'a dormi dans un lit.",
+          "options": {
+            "rooms": "Prendre des chambres et un repas chaud",
+            "sing": "Payer en chansons et en histoires",
+            "barn": "Dormir gratuitement dans la grange"
+          },
+          "outcomes": {
+            "rooms": {
+              "auto": "Un ragoût chaud, de la paille propre, un toit. La compagnie dort comme une souche et repart avec du pain pour la route."
+            },
+            "sing": {
+              "critical-success": "{actor} fait rire la salle commune jusqu'à minuit. L'aubergiste refuse tout paiement et prépare un panier pour le matin.",
+              "success": "Les histoires plaisent assez pour valoir un souper et une place près du feu. Le lit est un banc, mais il est au chaud.",
+              "failure": "L'aubergiste n'aime pas les histoires. La compagnie dort à l'écurie.",
+              "critical-failure": "Un ivrogne se vexe d'une histoire, et la soirée finit en bagarre, avec un banc cassé à rembourser. Personne ne dort beaucoup."
+            },
+            "barn": {
+              "auto": "De la paille, des souris et un toit qui fuit, mais c'est assez sec. Chacun dort quelques heures."
+            }
+          }
+        }
+      }
+    },
+    "pilgrims": {
+      "nodes": {
+        "start": {
+          "text": "Une file de pèlerins avance péniblement sur la route, maigres et gris de poussière. Leur guide, une vieille femme munie d'un bâton, demande de quoi manger au nom de tous les saints qu'elle connaît. Les enfants, à l'arrière, ne demandent rien ; ils regardent. Leur sanctuaire est encore à une semaine de marche.",
+          "options": {
+            "share": "Partager les vivres de la compagnie",
+            "guide": "Leur montrer où trouver de quoi manger",
+            "refuse": "Garder les vivres et continuer"
+          },
+          "outcomes": {
+            "share": {
+              "auto": "Les pèlerins mangent, prient et bénissent longuement la compagnie. L'histoire des généreux inconnus la précède sur la route."
+            },
+            "guide": {
+              "critical-success": "{actor} conduit les pèlerins vers un creux plein de pommes sauvages et un ruisseau plein de truites. Tout le monde mange, compagnie comprise.",
+              "success": "Quelques buissons de baies et une bonne source. Les pèlerins sont reconnaissants et repartent.",
+              "failure": "Les buissons sont vides. Les pèlerins remercient poliment la compagnie et repartent le ventre creux.",
+              "critical-failure": "Les baies n'étaient pas comestibles. Les malédictions des pèlerins poursuivent la compagnie sur des lieues."
+            },
+            "refuse": {
+              "auto": "La compagnie passe devant les mains tendues. Personne ne dit rien pendant un long moment."
+            }
+          }
+        }
+      }
+    },
+    "hunt": {
+      "nodes": {
+        "start": {
+          "text": "Les sacs sont presque vides, mais le pays, lui, ne l'est pas. Des traces fraîches croisent le chemin, des oiseaux s'envolent des fourrés, et quelque part tout près un ruisseau court sur les pierres. Il faut aller chasser. La lumière commence déjà à dorer.",
+          "options": {
+            "track": "Pister un cerf",
+            "shoot": "Tirer des oiseaux en vol",
+            "snares": "Poser des collets et attendre un jour"
+          },
+          "outcomes": {
+            "track": {
+              "critical-success": "{actor} suit les traces pendant une heure et revient avec un cerf sur les épaules. De la viande fraîche ce soir, et de la viande fumée pour la route.",
+              "success": "Un jeune chevreuil, abattu proprement. De quoi tenir plusieurs jours.",
+              "failure": "Les traces tournent en rond. Une journée entière perdue pour deux lapins.",
+              "critical-failure": "Le cerf était un sanglier, et le sanglier n'a pas apprécié. La compagnie grimpe dans un arbre et attend que le sanglier se lasse."
+            },
+            "shoot": {
+              "critical-success": "Trois flèches, trois oiseaux. {actor} ne semble même pas s'en réjouir : c'était trop facile.",
+              "success": "Une paire de pigeons et un gros canard. Le souper est sauvé.",
+              "failure": "Des flèches dans la cime des arbres, des oiseaux dans le ciel. Rien pour la marmite.",
+              "critical-failure": "Une flèche s'égare et tue l'oie d'un fermier. Le fermier veut être payé, et le fait savoir."
+            },
+            "snares": {
+              "auto": "Une journée à réparer l'équipement pendant que les collets travaillent. Le soir venu, il y a des lapins pour un moment."
+            }
+          }
+        }
+      }
+    },
+    "forage": {
+      "nodes": {
+        "start": {
+          "text": "La faim marche désormais avec la compagnie. Le long du chemin, il y a des haies, une ferme sur la colline et quelques champs pas encore glanés. La fierté et l'estomac vide se disputent à voix basse. Personne ne le dit à voix haute, mais chacun compte les heures depuis le dernier repas.",
+          "options": {
+            "forage": "Fouiller les haies",
+            "beg": "Demander à la ferme",
+            "berries": "Cueillir les dernières mûres"
+          },
+          "outcomes": {
+            "forage": {
+              "critical-success": "Des noix, des champignons, des poireaux sauvages, une ruche dans un tronc creux : {actor} rapporte un festin. Même les abeilles pardonnent le larcin.",
+              "success": "Des racines et des baies, de quoi calmer les ventres un jour ou deux. Personne ne se plaint.",
+              "failure": "Quelques baies acides. Ça ne valait guère les égratignures.",
+              "critical-failure": "Les champignons avaient l'air bons. Ils ne l'étaient pas."
+            },
+            "beg": {
+              "critical-success": "La famille du fermier a pitié, puis se prend d'amitié : de la soupe, du pain, et un sac de navets pour la route. Les enfants saluent la compagnie au départ.",
+              "success": "Un pain et un peu de fromage, donnés sur le seuil avec une moue. C'est assez pour ce soir.",
+              "failure": "La porte reste fermée, et on lâche le chien. La compagnie repart plus vite qu'elle n'est venue.",
+              "critical-failure": "Le fermier prend la compagnie pour des voleurs et fait venir le bailli. Le soir venu, toute la vallée connaît l'histoire."
+            },
+            "berries": {
+              "auto": "Les ronces croulent sous les fruits. Doigts violets, ventres pleins."
+            }
+          }
+        }
+      }
+    },
+    "mushroom-glade": {
+      "nodes": {
+        "start": {
+          "text": "Après la pluie, une clairière sous les hêtres s'est couverte de champignons : cèpes, girolles, et quelques chapeaux rouges à pois blancs que tout le monde sait éviter. En principe. L'odeur de la terre et des feuilles mouillées est partout. Un écureuil observe la scène depuis une branche, les joues pleines, comme pour dire qu'il est arrivé le premier.",
+          "options": {
+            "pick": "Les cueillir avec soin",
+            "feast": "Tout ramasser et trier plus tard",
+            "pass": "Laisser les champignons tranquilles"
+          },
+          "outcomes": {
+            "pick": {
+              "critical-success": "{actor} trie le bon du mauvais avec un œil de savant et trouve en plus une mousse rare qui soigne. La compagnie mange bien et s'en porte mieux.",
+              "success": "Des paniers de cèpes. La soupe de ce soir restera dans les mémoires.",
+              "failure": "Des champignons douteux, presque tous jetés par prudence. Mieux vaut prudence que regrets.",
+              "critical-failure": "Un champignon douteux a fini dans la soupe. Tout le monde le paie."
+            },
+            "feast": {
+              "critical-success": "Une récolte chanceuse, et le tri à la lueur du feu se passe bien. Soupe aux champignons, ragoût aux champignons, tourte aux champignons.",
+              "success": "De quoi manger en abondance, une fois les pires jetés. La soupe est épaisse et bonne.",
+              "failure": "Le tri prend la moitié de la nuit, et la moitié du panier finit au feu. L'aube arrive trop tôt.",
+              "critical-failure": "Des visions, des crampes, et une nuit dont personne ne veut parler. La compagnie perd une journée à être malade dans les fourrés."
+            },
+            "pass": {
+              "auto": "Mieux vaut le ventre creux que l'empoisonnement. La compagnie poursuit sa route."
+            }
+          }
+        }
+      }
+    },
+    "snowed-pass": {
+      "nodes": {
+        "start": {
+          "text": "La neige a fermé le col pendant la nuit. Le chemin est enfoui jusqu'à la taille, le vent se lève, et le prochain abri est de l'autre côté. Redescendre, c'est perdre deux jours. Quelque part au-dessus, la neige gémit sur la pente.",
+          "options": {
+            "push": "Forcer le passage dans les congères",
+            "wait": "Attendre dans une grotte que la neige se tasse",
+            "around": "Trouver un passage plus bas"
+          },
+          "outcomes": {
+            "push": {
+              "critical-success": "{actor} trace la piste pendant des heures sans un mot, et la compagnie passe avant la tempête. Derrière, la tempête ferme le col pour une semaine.",
+              "success": "Une montée brutale, mais la compagnie passe. Au sommet, personne n'a la force de parler.",
+              "failure": "La tempête surprend la compagnie près du sommet. Elle passe, gelée et épuisée.",
+              "critical-failure": "Des engelures et une chute dans la neige. La compagnie passe, mais pas tout le monde en un seul morceau."
+            },
+            "wait": {
+              "auto": "Trois jours dans une grotte, à rationner la nourriture et à raconter des histoires. Puis le soleil revient, et le col s'ouvre."
+            },
+            "around": {
+              "critical-success": "{actor} trouve un sentier de bergers à flanc de vallée, à l'abri du vent. À peine une journée de perdue.",
+              "success": "Un long détour, mais sûr. La vallée est calme et le chemin dégagé.",
+              "failure": "Le passage du bas est bloqué lui aussi. Trois jours de perdus, et la patience avec.",
+              "critical-failure": "La compagnie se perd dans le blanc. Quand elle retrouve le chemin, des jours ont passé et le froid a mordu profondément."
+            }
+          }
+        }
+      }
+    },
+    "shepherd-hut": {
+      "nodes": {
+        "start": {
+          "text": "Une cabane de pierre s'accroche à la pente, de la fumée s'échappant du toit. Une vieille bergère regarde arriver la compagnie, un chien à ses pieds et une houlette à la main. Derrière la cabane, le troupeau est éparpillé sur tout le versant. Des nuages s'amassent au-dessus des sommets.",
+          "options": {
+            "ask": "Demander l'hospitalité",
+            "flock": "Aider à rassembler le troupeau",
+            "pass": "La remercier et poursuivre"
+          },
+          "outcomes": {
+            "ask": {
+              "critical-success": "La bergère partage son feu, son fromage et ses histoires de la montagne. Tout le monde dort au chaud.",
+              "success": "Un coin de la cabane et un bol de caillé. Cela suffit.",
+              "failure": "La bergère laisse la compagnie dormir dans la bergerie, avec les moutons. Les moutons, au moins, tiennent chaud.",
+              "critical-failure": "Le chien n'aime pas la compagnie, et la bergère fait confiance à son chien. La compagnie dort sous un rocher, dans le vent."
+            },
+            "flock": {
+              "critical-success": "{actor} court les pentes avec le chien jusqu'à ce que chaque mouton soit rentré. La bergère tue un agneau pour le souper et offre un fromage pour la route.",
+              "success": "Le troupeau est rentré à la nuit tombée. Le souper et un toit servent de paie.",
+              "failure": "Les moutons s'éparpillent plus qu'avant. La bergère soupire et offre quand même la bergerie.",
+              "critical-failure": "{actor} dévale un éboulis en poursuivant un bélier. Le bélier regarde d'en haut, nullement impressionné."
+            },
+            "pass": {
+              "auto": "La bergère indique le meilleur chemin pour descendre. La compagnie poursuit sa route."
+            }
+          }
+        }
+      }
+    },
+    "eel-traps": {
+      "nodes": {
+        "start": {
+          "text": "Parmi les roseaux, des nasses d'osier flottent sur l'eau noire, et une cabane sur pilotis fume au bord de la mare. Des anguilles, donc : en abondance, pour qui a de la patience, ou de quoi payer. L'homme aux anguilles fait signe depuis sa porte, la pipe au bec. Il n'a l'air pressé de rien.",
+          "options": {
+            "traps": "Poser ses propres nasses et attendre un jour",
+            "grab": "Les attraper à la main",
+            "buy": "Acheter des anguilles fumées à l'homme de la cabane"
+          },
+          "outcomes": {
+            "traps": {
+              "auto": "Une journée d'attente au milieu des moucherons, et les nasses remontent lourdes et grouillantes. Ragoût d'anguille au souper, et anguille fumée pour la route."
+            },
+            "grab": {
+              "critical-success": "{actor} entre dans l'eau et ressort avec une anguille dans chaque poing et une autre autour du cou. L'homme aux anguilles rit tellement qu'il en offre une fumée à la compagnie.",
+              "success": "Un travail glissant, mais un bon panier au bout du compte. L'odeur mettra des jours à quitter les vêtements.",
+              "failure": "Les anguilles gagnent, pour l'essentiel. Deux petites pour la marmite.",
+              "critical-failure": "{actor} s'enfonce jusqu'à la taille dans la vase et en ressort en grelottant, les jambes couvertes de sangsues et sans la moindre anguille. L'homme aux anguilles rit aux larmes."
+            },
+            "buy": {
+              "auto": "L'homme aux anguilles enveloppe un chapelet d'anguilles fumées dans des feuilles et y ajoute quelques conseils sur les chemins. Il met aussi la compagnie en garde contre les lumières du crépuscule."
+            }
+          }
+        }
+      }
+    },
+    "will-o-wisps": {
+      "nodes": {
+        "start": {
+          "text": "Au crépuscule, des lueurs pâles s'élèvent au-dessus du marais et flottent devant la compagnie, juste hors de portée. Elles semblent attendre quand elle s'arrête, et faire signe quand elle avance. Hors de la chaussée, l'eau est profonde et immobile. Personne ne se souvient bien des vieilles histoires, seulement qu'elles finissaient mal.",
+          "options": {
+            "follow": "Suivre les lumières",
+            "ignore": "Garder les yeux sur la chaussée",
+            "banish": "Les bannir"
+          },
+          "outcomes": {
+            "follow": {
+              "critical-success": "Les lumières mènent à un sanctuaire englouti, et sur son autel repose une offrande que personne n'a réclamée depuis un siècle. Les lumières s'éteignent une à une, comme satisfaites.",
+              "success": "Les lumières s'éteignent, et la compagnie se retrouve sur une île sèche, en sécurité mais loin du chemin. Il faut une journée pour retrouver la chaussée.",
+              "failure": "Des heures à patauger en rond avant que les lumières ne disparaissent avec un bruit de rire. Tout le monde est trempé et furieux.",
+              "critical-failure": "{actor} quitte la chaussée derrière la lumière la plus vive et disparaît sous l'eau. Quand la compagnie parvient à tirer {actor} de là, quelque chose de froid a suivi."
+            },
+            "ignore": {
+              "critical-success": "{actor} ouvre la marche les yeux rivés sur les pierres, en fredonnant fort. Les lumières renoncent et s'éloignent.",
+              "success": "Une nuit longue et tendue, mais personne ne quitte le chemin. À l'aube, les lumières ont disparu.",
+              "failure": "Quelqu'un s'égare, et il faut des heures pour le retrouver. Les lumières semblent rire.",
+              "critical-failure": "Les lumières chuchotent toute la nuit, et au matin quelqu'un dans la compagnie n'est plus tout à fait dans son état normal. La moindre ombre les fait sursauter."
+            },
+            "banish": {
+              "critical-success": "{actor} prononce un mot de liaison, et les lumières se rassemblent en une seule étincelle qui tombe, inoffensive, dans sa paume. Elle est tiède, et elle bourdonne.",
+              "success": "Les lumières vacillent et s'éteignent, une à une. Le marais redevient sombre et ordinaire.",
+              "failure": "Le sort ne fait que les irriter. Elles se mettent à tourbillonner, et la compagnie s'enfuit.",
+              "critical-failure": "Le sort se retourne contre qui l'a lancé. Toute la nuit, {actor} voit les lumières danser autour de sa tête."
+            }
+          }
+        }
+      }
+    },
+    "spring-flood": {
+      "nodes": {
+        "start": {
+          "text": "La fonte des neiges a gonflé la rivière : le gué a disparu sous une eau brune, des branches filent à toute allure, et l'autre rive paraît très loin. Le pont le plus proche est à trois jours en aval. Sur l'autre rive, un enfant fait de grands signes, comme si traverser était facile. Derrière la compagnie, la route n'est que boue.",
+          "options": {
+            "swim": "Traverser à la nage avec une corde",
+            "raft": "Construire un radeau",
+            "bridge": "Descendre jusqu'au pont"
+          },
+          "outcomes": {
+            "swim": {
+              "critical-success": "{actor} traverse le flot à la nage, attache la corde à un aulne, et toute la compagnie passe à la force des bras. Sur l'autre rive, l'enfant applaudit.",
+              "success": "Une traversée glaciale et effrayante, mais tout le monde arrive de l'autre côté. Un feu sur l'autre rive fait sécher les vêtements.",
+              "failure": "Le courant arrache des sacs. La compagnie traverse, allégée et trempée.",
+              "critical-failure": "Le courant emporte {actor}, qu'on repêche une lieue plus bas, entre la vie et la mort. La compagnie passe la nuit à réchauffer {actor}."
+            },
+            "raft": {
+              "critical-success": "Un radeau solide à midi, et une traversée sans histoire. Un meunier reconnaissant rachète même le radeau pour quelques pièces.",
+              "success": "Une journée de travail, et le radeau tient juste assez longtemps. Il coule en gargouillant derrière eux.",
+              "failure": "Le premier radeau se disloque. Le second tient.",
+              "critical-failure": "Le radeau se retourne au milieu de la rivière. Tout le monde atteint la berge, mais les sacs sont plus légers et la nuit est froide."
+            },
+            "bridge": {
+              "auto": "Trois jours le long de la berge, et le pont tient toujours. Lent, mais sûr."
+            }
+          }
+        }
+      }
+    },
+    "fishing-village": {
+      "nodes": {
+        "start": {
+          "text": "Une poignée de maisons, des filets qui sèchent sur des perches, des barques tirées sur les galets. Les pêcheurs observent la compagnie avec la méfiance patiente des gens qui vivent au gré du temps. Des poissons fument sur un feu d'algues. Un vieil homme qui ravaude un filet salue la compagnie d'un signe de tête sans s'interrompre.",
+          "options": {
+            "haul": "Aider à haler les filets",
+            "trade": "Acheter du poisson séché",
+            "stories": "Échanger des nouvelles contre un lit"
+          },
+          "outcomes": {
+            "haul": {
+              "critical-success": "{actor} hale aussi bien que les meilleurs, et la prise est la plus grosse de la saison. Le village la partage, avec un lit près du feu.",
+              "success": "Des bras douloureux et une part de la pêche. Les pêcheurs hochent la tête avec respect.",
+              "failure": "Les filets remontent presque vides. Les pêcheurs haussent les épaules et partagent ce qu'il y a.",
+              "critical-failure": "{actor} passe par-dessus bord avec le filet. Il faut trois pêcheurs pour sortir {actor} de l'eau."
+            },
+            "trade": {
+              "auto": "Du poisson séché, du sel et des biscuits durs : pas délicieux, mais cela se garde des semaines. Les pêcheurs y ajoutent un sourire, ce qui est plus rare."
+            },
+            "stories": {
+              "critical-success": "Les pêcheurs écoutent chaque mot et offrent leurs meilleurs lits à la compagnie, ainsi qu'une rumeur de leur cru. Un étranger venu de l'est, disent-ils, pose des questions.",
+              "success": "Un grenier sec et une marmite de soupe de poisson. Le toit fuit, mais à peine.",
+              "failure": "Les pêcheurs ont déjà tout entendu. Une nuit dans les barques, sous une voile.",
+              "critical-failure": "Les nouvelles de la compagnie déplaisent au seigneur du village, et le village ne veut pas d'ennuis. On prie la compagnie de partir avant la nuit."
+            }
+          }
+        }
+      }
+    },
+    "buried-vault": {
+      "nodes": {
+        "start": {
+          "text": "Sous les pierres effondrées, un escalier descend vers une porte de fer couverte de sceaux usés. La serrure est vieille, les gonds plus encore, et une faible chaleur s'échappe des fentes, comme si quelque chose à l'intérieur respirait encore. Les pierres autour de l'escalier sont noircies, comme par un ancien incendie. Personne n'est passé par ici depuis très longtemps.",
+          "options": {
+            "lock": "Crocheter la serrure",
+            "sigils": "Lire d'abord les sceaux",
+            "force": "Briser les gonds"
+          },
+          "outcomes": {
+            "lock": {
+              "critical-success": "La serrure cède avec un soupir. À l'intérieur, des pièces, une coupe sertie de pierres, et les os de qui l'a scellée, très poliment morts.",
+              "success": "Quelques vieilles pièces et une lampe qui fonctionne encore. Le reste se trouve derrière une autre porte, scellée plus solidement encore.",
+              "failure": "La serrure ne bouge pas, et la chaleur qui sort des fentes devient inconfortable. La compagnie s'en va avant que cela n'empire.",
+              "critical-failure": "Une aiguille dans la serrure. Le bras s'engourdit jusqu'à l'épaule."
+            },
+            "sigils": {
+              "critical-success": "{actor} déchiffre la protection, prononce l'ancien mot de passe, et la porte s'ouvre d'elle-même. Un trésor, et aucun piège.",
+              "success": "Les sceaux préviennent d'une malédiction contre les voleurs. La compagnie ne prend que ce qui se trouve devant la porte.",
+              "failure": "Les sceaux sont dans une langue que personne ne connaît. Une journée perdue en conjectures.",
+              "critical-failure": "Lire une protection à voix haute, c'est ainsi qu'on la réveille. La protection s'éveille, et elle se souvient de la voix qui l'a réveillée."
+            },
+            "force": {
+              "critical-success": "Trois coups et la porte tombe dans un nuage de rouille. Ce qui respirait à l'intérieur est parti.",
+              "success": "La porte cède, et le plafond aussi, un peu. La compagnie prend ce qu'elle peut.",
+              "failure": "Les gonds tiennent. Les bras sont douloureux, les lames ébréchées.",
+              "critical-failure": "L'escalier s'effondre sous les coups. La compagnie se dégage des gravats, meurtrie et toussant."
+            }
+          }
+        }
+      }
+    },
+    "scavengers": {
+      "nodes": {
+        "start": {
+          "text": "Quelqu'un d'autre fouille les ruines : une demi-douzaine de pilleurs avec des pelles, des pieds-de-biche et une charrette. Leur cheffe, une femme à la lèvre balafrée, plante un fanion dans les gravats. « C'est à nous, dit-elle. Trouvez-vous un autre tas de pierres. »",
+          "options": {
+            "bluff": "Revendiquer les ruines au nom d'un seigneur",
+            "fight": "Les chasser",
+            "share": "Proposer de fouiller ensemble et de partager"
+          },
+          "outcomes": {
+            "bluff": {
+              "critical-success": "{actor} sort un parchemin impressionnant et un froncement de sourcils plus impressionnant encore. Les pilleurs abandonnent leur charrette et leurs trouvailles.",
+              "success": "Les pilleurs ronchonnent, remballent et s'en vont. Dans leur hâte, ils laissent quelques trouvailles derrière eux.",
+              "failure": "La cheffe éclate de rire. « Bien essayé. » La compagnie leur laisse les ruines.",
+              "critical-failure": "Les pilleurs connaissent le vrai seigneur, et ils vont lui parler des imposteurs. À la ville suivante, la compagnie est recherchée."
+            },
+            "fight": {
+              "critical-success": "Les pelles ne font pas le poids face à l'acier. Les pilleurs fuient, et leur charrette est pleine.",
+              "success": "Une courte bagarre parmi les pierres, et le terrain appartient à la compagnie. La charrette des pilleurs contient quelques objets utiles.",
+              "failure": "Les pieds-de-biche font mal. La compagnie se retire.",
+              "critical-failure": "Un coup de pied-de-biche sur la tête, et les pilleurs prennent aussi la bourse de la compagnie. Ils sont partis avant que quiconque puisse se relever."
+            },
+            "share": {
+              "auto": "Une journée à creuser côte à côte. Les pilleurs ne sont pas de mauvaise compagnie, et ils partagent honnêtement."
+            }
+          }
+        }
+      }
+    },
+    "summer-drought": {
+      "nodes": {
+        "start": {
+          "text": "La chaleur a asséché tous les ruisseaux du chemin. Les outres sont presque vides, la poussière se lève à chaque pas, et le prochain village est à deux jours, si son puits n'est pas tari lui aussi. Les cigales hurlent dans l'herbe sèche. Les chevaux baissent la tête.",
+          "options": {
+            "water": "Chercher de l'eau",
+            "night": "Marcher la nuit, se reposer le jour",
+            "push": "Avancer en pleine chaleur"
+          },
+          "outcomes": {
+            "water": {
+              "critical-success": "{actor} lit les saules et trouve une source sous les pierres. Tout le monde boit, et les outres sont pleines.",
+              "success": "Une mare boueuse, mais de l'eau tout de même. Filtrée dans un tissu, elle est presque buvable.",
+              "failure": "Rien que de la boue craquelée. La compagnie continue, assoiffée.",
+              "critical-failure": "La seule eau était croupie. La fièvre arrive dans la nuit."
+            },
+            "night": {
+              "critical-success": "Des nuits fraîches, des journées à l'ombre. La compagnie arrive fatiguée mais entière.",
+              "success": "On avance lentement, mais personne ne s'effondre. Le puits du village est encore plein.",
+              "failure": "Dormir dans la chaleur est impossible. Tout le monde arrive épuisé.",
+              "critical-failure": "Une cheville tordue dans le noir et un long boitillement assoiffé. Le village est atteint avec un jour de retard."
+            },
+            "push": {
+              "auto": "La compagnie marche sous la chaleur et atteint le village, brûlée de soleil et titubante. Les villageois versent de l'eau sur toutes les têtes."
+            }
+          }
+        }
+      }
+    },
+    "wildfire": {
+      "nodes": {
+        "start": {
+          "text": "De la fumée dans le vent, puis un grondement : la forêt brûle, et le feu descend la pente plus vite qu'on ne peut marcher. Au-dessus, les oiseaux volent tous dans la même direction. Des cendres commencent à tomber comme une neige grise. Quelque part en contrebas, il y a une rivière.",
+          "options": {
+            "run": "Le distancer",
+            "firebreak": "Allumer un contre-feu",
+            "river": "S'abriter dans la rivière"
+          },
+          "outcomes": {
+            "run": {
+              "critical-success": "{actor} trouve la ligne entre la fumée et le vent, et la compagnie s'en sort avec de la marge. Derrière, la forêt rugit et s'effondre.",
+              "success": "Une course désespérée, des cheveux roussis, et le salut à l'orée du bois. Personne ne regarde en arrière.",
+              "failure": "On lâche les sacs pour courir plus vite. Le feu les dévore avant que quiconque puisse y retourner.",
+              "critical-failure": "Une branche en feu s'abat en travers du chemin. La compagnie tire la victime des flammes, mais c'est très grave."
+            },
+            "firebreak": {
+              "critical-success": "{actor} allume un petit feu contre le vent, et le grand meurt sur les cendres. Un hameau voisin est sauvé.",
+              "success": "La compagnie s'abrite sur la terre brûlée pendant que le feu passe autour. La chaleur est terrible, mais personne ne brûle.",
+              "failure": "Le contre-feu est trop petit. La compagnie fuit à travers la fumée.",
+              "critical-failure": "Le petit feu rejoint le grand. La compagnie s'échappe, mais une ferme brûle, et les fermiers ont vu qui a allumé le feu."
+            },
+            "river": {
+              "auto": "Des heures dans l'eau pendant que la forêt brûle au-dessus. Tout le monde survit, mais tout ne reste pas au sec."
+            }
+          }
+        }
+      }
+    },
+    "frozen-lake": {
+      "nodes": {
+        "start": {
+          "text": "Le lac a gelé, et l'autre rive est à une heure de marche sur la glace, ou à deux jours en faisant le tour. La glace est grise et craque sous le vent. Sous la surface, des formes sombres dérivent lentement. Des trous de pêche, gelés depuis longtemps, parsèment la glace comme des yeux.",
+          "options": {
+            "test": "Sonder la glace pas à pas",
+            "run": "Traverser vite, en s'écartant",
+            "around": "Faire le tour"
+          },
+          "outcomes": {
+            "test": {
+              "critical-success": "{actor} lit la glace comme une carte : les plaques sombres, les crêtes blanches. La compagnie traverse à pied sec et trouve un poisson pris dans la glace pour le souper.",
+              "success": "Une traversée lente et prudente, et personne ne tombe à l'eau. L'autre rive se rapproche lentement.",
+              "failure": "Trop de fissures. La compagnie fait demi-tour et contourne le lac.",
+              "critical-failure": "La glace cède sous {actor}. La compagnie tire la victime de l'eau, mais le froid a pénétré jusqu'aux os."
+            },
+            "run": {
+              "critical-success": "Une traversée rapide et légère, et l'autre rive avant midi. Personne n'entend même un craquement.",
+              "success": "La glace gémit, mais tient. Sur l'autre rive, tout le monde respire de nouveau.",
+              "failure": "Une fissure s'ouvre derrière la compagnie et engloutit un sac. La compagnie atteint la rive sans lui.",
+              "critical-failure": "{actor} passe à travers la glace et en ressort livide. Un sac disparaît avec la glace."
+            },
+            "around": {
+              "auto": "Deux jours le long de la rive gelée. Froid, mais sûr."
+            }
+          }
+        }
+      }
+    },
+    "nesting-season": {
+      "nodes": {
+        "start": {
+          "text": "Le printemps a rempli chaque haie et chaque falaise de nids. Les oiseaux crient après la compagnie de tous côtés, et le sol est parsemé de plumes, de coquilles et des pointes vertes des herbes nouvelles. Un héron se tient sur une patte et fixe la compagnie. L'air sent la sève et le sel.",
+          "options": {
+            "eggs": "Grimper pour dénicher des œufs",
+            "herbs": "Cueillir les herbes nouvelles",
+            "pass": "Laisser les oiseaux en paix"
+          },
+          "outcomes": {
+            "eggs": {
+              "critical-success": "{actor} grimpe comme un écureuil et redescend avec un chapeau plein d'œufs, tous intacts. L'omelette du soir est légendaire.",
+              "success": "Quelques œufs et quelques coups de bec. Les oiseaux s'en souviendront.",
+              "failure": "Les oiseaux défendent leurs nids avec acharnement. Des griffures, et une omelette par terre.",
+              "critical-failure": "Une branche casse. {actor} retombe mal entre les racines."
+            },
+            "herbs": {
+              "critical-success": "{actor} cueille les premières pousses de toutes les herbes qui soignent. Les vieilles douleurs s'effacent.",
+              "success": "Des herbes fraîches pour les tisanes et les cataplasmes. Les petites douleurs s'apaisent.",
+              "failure": "De jolies feuilles, mais rien d'utile. La compagnie poursuit sa route.",
+              "critical-failure": "Ce n'était pas du cerfeuil. Une nuit de crampes s'ensuit."
+            },
+            "pass": {
+              "auto": "La compagnie poursuit sa route sous un concert de chants furieux. Même les mouettes semblent approuver."
+            }
+          }
+        }
+      }
     }
   },
   "villains": {
@@ -1666,6 +2304,33 @@
       ],
       "retired": [
         "La compagnie dépose les armes. Le récit s'arrête ici, par choix, ce qui est plus rare qu'on ne le croit."
+      ],
+      "announce-villain-1": [
+        "Le temps passe, et {villain} ne le perd pas. On apprend que le plan a fait un pas de plus."
+      ],
+      "announce-villain-2": [
+        "Les rumeurs s'assombrissent de jour en jour. Pendant que la compagnie est sur les routes, {villain} gagne en puissance."
+      ],
+      "announce-villain-3": [
+        "Les derniers avertissements arrivent. {villain} a presque achevé ses préparatifs, et l'affrontement n'en sera que plus dur."
+      ],
+      "announce-swift": [
+        "La compagnie a fait vite, et {villain} n'a rien vu venir. Ceux qui l'ont vue passer récompensent sa hâte."
+      ],
+      "announce-hungry": [
+        "Les sacs sont vides. Les ventres grondent, les humeurs s'aigrissent, et chaque pas coûte plus que le précédent."
+      ],
+      "announce-season-spring": [
+        "La neige fond et les ruisseaux gonflent : le printemps est arrivé."
+      ],
+      "announce-season-summer": [
+        "Les jours s'allongent et la chaleur monte : voici l'été."
+      ],
+      "announce-season-autumn": [
+        "Les feuilles changent de couleur et les soirées fraîchissent : l'automne est arrivé."
+      ],
+      "announce-season-winter": [
+        "Du givre sur l'herbe, de la buée dans l'air : l'hiver est arrivé."
       ]
     },
     "epic": {
@@ -1697,6 +2362,33 @@
       ],
       "retired": [
         "Les héros raccrochent leurs épées, leurs exploits écrits à jamais dans les étoiles !"
+      ],
+      "announce-villain-1": [
+        "Prenez garde ! Tandis que les héros errent, {villain} rassemble ses forces dans l'ombre !"
+      ],
+      "announce-villain-2": [
+        "L'ombre s'étend ! Chaque jour perdu est un jour offert à {villain} !"
+      ],
+      "announce-villain-3": [
+        "L'heure approche ! {villain} a achevé ses préparatifs, et la bataille finale sera terrible !"
+      ],
+      "announce-swift": [
+        "Rapide comme le vent ! La compagnie frappe, et {villain} n'a pas eu le temps de se préparer ! Le pays acclame son nom !"
+      ],
+      "announce-hungry": [
+        "La faim, la plus ancienne des ennemies, marche désormais avec la compagnie ! Le courage durera-t-il plus que le pain ?"
+      ],
+      "announce-season-spring": [
+        "Réjouissez-vous ! Le printemps revient, et le monde renaît !"
+      ],
+      "announce-season-summer": [
+        "Voici l'été brûlant, saison des longues routes et des batailles plus longues encore !"
+      ],
+      "announce-season-autumn": [
+        "L'automne arrive, tout d'or et de pourpre, comme si la terre elle-même saignait de gloire !"
+      ],
+      "announce-season-winter": [
+        "L'hiver descend, blanc et impitoyable ! Seuls les plus braves poursuivent leur marche !"
       ]
     },
     "sarcastic": {
@@ -1728,10 +2420,166 @@
       ],
       "retired": [
         "Ils arrêtent tant qu'ils sont encore en vie. Le geste le plus intelligent de toute la campagne."
+      ],
+      "announce-villain-1": [
+        "Pendant ce temps, {villain} travaille. Contrairement à certains que je ne nommerai pas."
+      ],
+      "announce-villain-2": [
+        "Encore une semaine de tourisme. {villain} vous remercie chaleureusement pour ce délai."
+      ],
+      "announce-villain-3": [
+        "Prenez votre temps, vraiment. {villain} a fini son plan, repassé sa cape, et attend maintenant."
+      ],
+      "announce-swift": [
+        "Tiens, une compagnie qui se dépêche. {villain} ne s'y attendait pas, et moi non plus."
+      ],
+      "announce-hungry": [
+        "Personne n'a emporté assez de vivres. Évidemment que personne n'a emporté assez de vivres."
+      ],
+      "announce-season-spring": [
+        "Le printemps. De la boue, de la pluie et des fleurs. Surtout de la boue."
+      ],
+      "announce-season-summer": [
+        "L'été. La sueur, les mouches et les armures qui cuisent leur porteur. Charmant."
+      ],
+      "announce-season-autumn": [
+        "L'automne. De jolies feuilles, des jours plus courts et les premières toux."
+      ],
+      "announce-season-winter": [
+        "L'hiver. Saison idéale pour dormir dehors, a dit absolument personne."
       ]
     }
   },
   "items": {
     "item-map": "une vieille carte"
+  },
+  "places": {
+    "road": [
+      "la vieille route du Sel",
+      "le chemin des Bouviers",
+      "la route de Milleroi",
+      "la chaussée Cendrée",
+      "la piste des Pèlerins",
+      "la route du Cuivre",
+      "le chemin des Longues Haies",
+      "le carrefour du Gibet",
+      "la route de Péagemare",
+      "la route des Tisserands",
+      "les Sept Bornes",
+      "le Mille rouge"
+    ],
+    "forest": [
+      "le bois de Brumeval",
+      "la forêt d'Écorcecreuse",
+      "les fourrés des Saules gris",
+      "le Roncier",
+      "le bois des Fougères profondes",
+      "le Creux-aux-Chouettes",
+      "le Manteau de mousse",
+      "le fourré du Sanglier",
+      "les Pins silencieux",
+      "le bois des Ramures",
+      "la forêt des Feuilles-lanternes",
+      "les Vieux Chênes"
+    ],
+    "mountain": [
+      "le col de la Dent-du-Loup",
+      "les Flèches grises",
+      "le Cornenuée",
+      "la crête du Dos-de-Fer",
+      "la selle du Berger",
+      "le pic Creux",
+      "les Marches de l'Aigle",
+      "les hauteurs de Givremare",
+      "la Couronne brisée",
+      "la porte d'Ardoise",
+      "la montée de la Veuve",
+      "les Hauts Cairns"
+    ],
+    "marsh": [
+      "le marais des Chagrins",
+      "la mare aux Roseaux",
+      "les tourbières de Noireau",
+      "les fagnes aux Lanternes",
+      "les Prés noyés",
+      "le marais des Hérons",
+      "la chaussée qui s'enfonce",
+      "les Eaux-aux-Anguilles",
+      "les champs de Fange",
+      "les Laîches murmurantes",
+      "les Bas-fonds gris",
+      "la fondrière des Crapauds"
+    ],
+    "river": [
+      "la Coulargent",
+      "le gué des Trois Pierres",
+      "la vallée du Bief",
+      "l'Eau-Lente",
+      "le coude du Bac",
+      "les rives du Martin-pêcheur",
+      "le gué des Aulnes",
+      "les Rapides jumeaux",
+      "le bief de la Loutre",
+      "la digue de l'Éclusier",
+      "le ruisseau des Saules",
+      "les gorges de l'Eau-Verte"
+    ],
+    "coast": [
+      "les falaises aux Mouettes",
+      "la grève des Prés-salés",
+      "l'anse des Naufrageurs",
+      "les rochers aux Phoques",
+      "la pointe du Phare",
+      "le rivage d'Ambre",
+      "la plage aux Varechs",
+      "le port des Pêcheurs",
+      "le cap de la Veille-aux-Tempêtes",
+      "la baie des Coquillages",
+      "les Sables noirs",
+      "la Porte des marées"
+    ],
+    "town": [
+      "Pontmoulin",
+      "Herseporte",
+      "Marché-au-Sel",
+      "Havre-du-Chêne",
+      "Clocheville",
+      "Gué-de-Cuivre",
+      "Butte-aux-Lanternes",
+      "Trois-Puits",
+      "Creux-Gris",
+      "Landebrune",
+      "Beaupré",
+      "Chardonbourg"
+    ],
+    "ruins": [
+      "l'abbaye engloutie",
+      "la tour brisée",
+      "les salles de Varn",
+      "le donjon effondré",
+      "le vieux fortin de guet",
+      "le cercle des tertres",
+      "la chapelle cendrée",
+      "la colonnade sous la lune",
+      "la bibliothèque brûlée",
+      "les marches des Géants",
+      "le cloître silencieux",
+      "le temple noyé"
+    ]
+  },
+  "roads": {
+    "prompt": {
+      "road": "La route bifurque devant une vieille borne usée. Chaque chemin promet quelque chose de différent, et aucun ne promet le confort.",
+      "forest": "Les arbres s'éclaircissent là où plusieurs sentiers se croisent. La compagnie doit choisir par où quitter le bois.",
+      "mountain": "Depuis la crête, le pays s'étend en contrebas. Il existe plusieurs façons de descendre, chacune avec son prix.",
+      "marsh": "Une butte sèche émerge des roseaux, et de là-haut la compagnie distingue plusieurs chemins possibles.",
+      "river": "Au bord de l'eau, le poteau d'un passeur marque l'endroit où les chemins se séparent : vers l'amont, vers l'aval, ou loin du fleuve.",
+      "coast": "Le sentier de la falaise se divise au-dessus des vagues. Vers l'intérieur des terres ou le long du rivage, il faut choisir.",
+      "town": "À la porte de la ville, un charretier énumère les routes avec beaucoup d'assurance et une exactitude douteuse.",
+      "ruins": "Du haut d'un mur effondré, la compagnie contemple le pays et se demande où aller ensuite."
+    },
+    "took": "La compagnie se met en route. Destination : {place}.",
+    "back": "La compagnie retourne vers un lieu déjà connu : {place}.",
+    "camp": "La compagnie installe le camp pour une journée. On panse les plaies, on fait sécher les bottes, et chacun dort enfin."
   }
 }
