@@ -1,10 +1,11 @@
-import { Box, Chip, LinearProgress, Tooltip, Typography } from '@mui/material';
+import { Box, LinearProgress, Typography } from '@mui/material';
 import React, { FC } from 'react';
 import { ARENA_TEXTS } from '../../../content/data';
 import { useLocale, useT } from '../../../i18n';
 import type { ArenaSetup, FighterState } from '../../../types/arena';
 import ContestantPeek, { PeekCard } from '../contestantPeek/ContestantPeek';
 import PortraitStack from '../portraitStack/PortraitStack';
+import HintChip from '../../common/hintChip/HintChip';
 import { stateNotes } from '../contestantPeek/stateNotes';
 
 type ContestantStatusProps = {
@@ -14,13 +15,6 @@ type ContestantStatusProps = {
   /** "After Night 2", "Before the start". */
   moment: string;
 };
-
-/** A chip that explains itself on hover, focus or tap (maintainer feedback). */
-const HintChip: FC<{ label: string; hint: string }> = ({ label, hint }) => (
-  <Tooltip title={hint} enterTouchDelay={0} arrow>
-    <Chip size="small" label={label} tabIndex={0} aria-description={hint} />
-  </Tooltip>
-);
 
 /**
  * Who is still standing, with hit points and gear, grouped by side as it is

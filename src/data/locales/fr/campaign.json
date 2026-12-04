@@ -1,0 +1,1737 @@
+{
+  "situations": {
+    "bull": {
+      "nodes": {
+        "start": {
+          "text": "La route traverse un pâturage clos de piquets tordus. À mi-chemin, le sol se met à trembler. Un taureau noir, énorme et couturé de cicatrices, baisse la tête au bout du champ. Il gratte deux fois la terre, souffle bruyamment et charge droit sur la compagnie.",
+          "options": {
+            "dodge": "Esquiver la charge",
+            "stand": "Tenir bon et rugir",
+            "fence": "Courir vers la clôture"
+          },
+          "outcomes": {
+            "dodge": {
+              "critical-success": "{actor} bondit par-dessus les cornes baissées et retombe en roulant. Le taureau poursuit sa course et plante ses deux cornes dans un chêne, où il reste coincé en beuglant. À son licol pend une bourse qu'un bouvier a perdue il y a longtemps.",
+              "success": "{actor} se jette de côté au dernier moment, et le taureau passe dans une gerbe de boue. Il fait volte-face au bout du champ, toujours furieux.",
+              "failure": "{actor} saute trop tard. Une corne accroche une jambe et envoie rouler {{actor:le malheureux|la malheureuse|la pauvre victime}} dans l'herbe, tandis que le taureau revient pour un second passage.",
+              "critical-failure": "{actor} glisse dans la boue. La corne du taureau entre sous les côtes et soulève sa victime du sol, embrochée, hurlante. La bête secoue la tête, et chaque secousse est pire que la précédente."
+            },
+            "stand": {
+              "critical-success": "{actor} se campe sur ses deux pieds et pousse un rugissement plus fort que tous ceux du taureau. La bête dérape et s'arrête à un pouce, cligne des yeux, puis s'éloigne bouder près de la clôture.",
+              "success": "{actor} tient bon et crie. Le taureau dévie au dernier moment, hésitant, et la compagnie passe pendant qu'il se décide.",
+              "failure": "Le taureau n'est pas impressionné. Il renverse {actor} au passage et fait demi-tour, fumant.",
+              "critical-failure": "{actor} tient bon, et le taureau ne dévie pas. Les cornes s'enfoncent, la bête relève la tête, et le champ s'emplit de cris."
+            },
+            "fence": {
+              "auto": "La compagnie escalade les piquets avec le souffle du taureau dans le dos. Personne n'est blessé, mais les sacs sont déchirés et quelque chose de lourd reste dans l'herbe."
+            }
+          }
+        },
+        "again": {
+          "text": "Le taureau gratte à nouveau le sol, tête basse, l'œil rouge. Cette fois, il a choisi sa cible. La clôture est encore loin, et la bête se tient entre la compagnie et la route.",
+          "options": {
+            "lure": "L'attirer dans le fossé",
+            "fight": "L'abattre"
+          },
+          "outcomes": {
+            "lure": {
+              "critical-success": "{actor} agite une cape et recule en dansant jusqu'au bord du fossé. Le taureau suit, bascule et reste sur le dos, à ruer contre le ciel.",
+              "success": "{actor} entraîne le taureau dans la terre meuble au bord du fossé, où il s'enfonce jusqu'aux genoux. La compagnie s'éloigne pendant qu'il se débat.",
+              "failure": "Le taureau ne se laisse pas berner. Il percute {actor} d'un coup d'épaule avant que la compagnie n'atteigne la clôture et ne s'échappe, couverte de bleus.",
+              "critical-failure": "Le taureau ignore la cape et fonce sur {other}. Quand on parvient enfin à le chasser, {other} gît dans la boue, le flanc ouvert."
+            },
+            "fight": {
+              "critical-success": "Un seul coup net derrière les cornes, et le taureau s'effondre comme un arbre abattu. La compagnie mange bien ce soir-là et vend la peau à la ferme suivante.",
+              "success": "Il faut un long combat sans gloire, mais le taureau finit par tomber. {actor} se tient au-dessus, le souffle court, couvert de boue et de sang.",
+              "failure": "Chaque coup glisse sur son cuir. Le taureau piétine {actor} avant d'abandonner et de s'éloigner.",
+              "critical-failure": "Le taureau encaisse le coup et continue. Quand tout est fini, {actor} gît sous le poids de la bête, les os brisés."
+            }
+          }
+        },
+        "gored": {
+          "text": "Le taureau a toujours un corps sur les cornes et aucune intention de lâcher prise. Le sang ruisselle sur son cou. Chaque battement de cœur compte, et la bête tourne en rond, folle de rage.",
+          "options": {
+            "free": "Dégager la victime",
+            "kill": "Tuer la bête"
+          },
+          "outcomes": {
+            "free": {
+              "critical-success": "{actor} saisit la corne, tourne et dégage la victime d'un seul geste, puis bourre la plaie avant que le sang ne coule trop. Elle guérira proprement.",
+              "success": "{actor} arrache le corps aux cornes et le tire hors d'atteinte. La plaie est profonde, mais le saignement ralentit.",
+              "failure": "{actor} dégage la victime mais reçoit un coup de sabot dans les côtes. Le taureau finit par s'enfuir à travers champ.",
+              "critical-failure": "{actor} tire au mauvais moment, et la corne déchire plus profond. Le taureau jette son fardeau et se retourne contre le sauveteur."
+            },
+            "kill": {
+              "critical-success": "{actor} plonge une lame dans le cou du taureau, qui s'effondre aussitôt et relâche son fardeau doucement, comme honteux. Sa peau et ses cornes se vendront bien.",
+              "success": "Trois coups, quatre, et le taureau tombe à genoux. La compagnie dégage le blessé des cornes.",
+              "failure": "Le taureau encaisse les coups et blesse {actor} au passage avant de s'effondrer enfin, trop tard pour s'en réjouir. Personne n'a le cœur à fêter ça.",
+              "critical-failure": "Le coup ne fait qu'enrager la bête. Elle se débat, et quand elle tombe enfin, c'est sur {actor}."
+            }
+          }
+        }
+      }
+    },
+    "ferryman": {
+      "nodes": {
+        "start": {
+          "text": "La rivière est haute et brune des pluies de printemps. Un unique bac plat attend à l'embarcadère, attaché à une corde tendue au-dessus de l'eau. Son propriétaire, un vieil homme avec une pipe et sans dents, est assis sur un tonneau renversé. Il annonce un prix à faire ciller un seigneur. Derrière lui, le courant arrache les roseaux.",
+          "options": {
+            "pay": "Payer son prix",
+            "haggle": "Marchander",
+            "swim": "Traverser le long de la corde"
+          },
+          "outcomes": {
+            "pay": {
+              "auto": "Le vieil homme compte les pièces deux fois, en mord une et pousse le bac. La traversée est lente et sûre, et il fredonne tout du long."
+            },
+            "haggle": {
+              "critical-success": "{actor} parle de rivières, d'épouses et de genoux fatigués jusqu'à ce que le vieil homme rie à en lâcher sa pipe. Il leur fait traverser pour rien et leur offre un pot de ragoût d'anguille.",
+              "success": "Après un long marchandage, le vieil homme accepte un prix honnête. Il grommelle contre la jeunesse pendant toute la traversée.",
+              "failure": "Le vieil homme crache dans l'eau et double son prix pour le temps perdu. {actor} paie, rouge jusqu'aux oreilles.",
+              "critical-failure": "{actor} perd patience et traite le vieil homme de voleur, assez fort pour que tout l'embarcadère l'entende. Il se trouve être le père du bailli. Le soir même, la compagnie est recherchée pour avoir menacé un ancien."
+            },
+            "swim": {
+              "critical-success": "{actor} avance main après main le long de la corde et revient chercher chacun des autres en riant. Sur l'autre rive, les roseaux cachent la cache d'un contrebandier.",
+              "success": "Trempée jusqu'aux os et grelottante, la compagnie se hisse sur l'autre rive. Le vieil homme leur crie quelque chose de grossier.",
+              "failure": "Le courant arrache {actor} à la corde. {actor} atteint la rive loin en aval, {{actor:à demi noyé|à demi noyée|au bord de la noyade}}, malade de l'eau de la rivière.",
+              "critical-failure": "La corde casse. {actor} disparaît sous l'eau brune et en ressort un mille plus bas, les lèvres bleues, le souffle à peine perceptible, avec une fièvre qui monte déjà."
+            }
+          }
+        }
+      }
+    },
+    "rope-bridge": {
+      "nodes": {
+        "start": {
+          "text": "Une gorge coupe le sentier de montagne en deux. Le seul passage est un pont de corde qui s'affaisse comme un sourire fatigué. La moitié de ses planches sont grises de pourriture, et le vent le fait tanguer. Tout en bas, un torrent gronde entre des rochers noirs. Le contourner coûterait deux jours d'escalade.",
+          "options": {
+            "cross": "Traverser prudemment",
+            "rig": "Installer une ligne de sécurité",
+            "around": "Faire le détour"
+          },
+          "outcomes": {
+            "cross": {
+              "critical-success": "{actor} passe en premier, teste chaque planche et marque les bonnes à la craie. Toute la compagnie traverse sans un grincement, et de l'autre côté un vieux sanctuaire abrite une offrande oubliée.",
+              "success": "Lentement, un par un, la compagnie traverse. Le pont gémit mais tient bon.",
+              "failure": "Une planche cède sous {actor}, qui reste suspendu par un bras, le temps que les autres tirent sur la corde. L'épaule fera mal pendant des jours.",
+              "critical-failure": "Une corde lâche d'un côté. {actor} tombe, heurte une corniche et y reste, les os brisés, jusqu'à ce que la compagnie descende chercher ce corps qui, on ne sait comment, respire encore."
+            },
+            "rig": {
+              "critical-success": "{actor} installe une ligne si ingénieuse que le pont en devient presque confortable. La compagnie traverse en bon ordre et reposée.",
+              "success": "Avec une ligne tendue de poteau en poteau, la traversée est lente mais sûre. Personne ne regarde en bas.",
+              "failure": "Les nœuds glissent, et la compagnie traverse accrochée aux cordes, secouée. Le sac de quelqu'un tombe dans la gorge.",
+              "critical-failure": "La ligne arrache le poteau pourri du rocher. Tout le pont se tord, et {other} heurte violemment la falaise."
+            },
+            "around": {
+              "auto": "Deux jours d'éboulis et d'air rare. La compagnie arrive de l'autre côté épuisée et affamée, mais entière."
+            }
+          }
+        }
+      }
+    },
+    "wolves": {
+      "nodes": {
+        "start": {
+          "text": "La nuit tombe sur la forêt, et le feu est à peine allumé quand les premiers yeux brillent entre les arbres. Puis une autre paire, et une autre. Une meute de loups gris, maigres après un hiver rude, tourne autour du camp sans un bruit. Les chevaux hennissent et tirent sur leurs longes.",
+          "options": {
+            "fire": "Dresser un cercle de feu",
+            "fight": "Faire front",
+            "scare": "Les effrayer"
+          },
+          "outcomes": {
+            "fire": {
+              "critical-success": "{actor} allume un cercle de tisons si vif que les loups disparaissent aussitôt. Au matin, un louveteau dort près des braises, et personne n'a le cœur de le chasser.",
+              "success": "Le feu les tient à distance jusqu'à l'aube. Personne ne dort beaucoup.",
+              "failure": "Le bois humide fume plus qu'il ne brûle. Un loup surgit, mord {actor} et s'enfuit avec la moitié des vivres.",
+              "critical-failure": "Le feu gagne l'herbe sèche, et dans la fumée et la panique, les loups frappent. Trois d'entre eux plaquent {actor} au sol avant que les autres ne puissent aider."
+            },
+            "fight": {
+              "critical-success": "{actor} tue le chef de meute d'un seul coup, et les autres se fondent dans la nuit. La fourrure vaut une belle somme.",
+              "success": "L'acier et les cris chassent les loups après un combat court et sauvage. Le reste de la nuit est calme.",
+              "failure": "Les loups sont nombreux et rapides. {actor} les repousse, mais pas avant de recevoir une morsure profonde au bras.",
+              "critical-failure": "La meute se jette sur {actor} d'un seul élan. La compagnie finit par la repousser, mais les blessures sont nombreuses, et sales."
+            },
+            "scare": {
+              "critical-success": "{actor} leur hurle en retour, un son si sauvage que les loups s'enfuient et que les chevaux se taisent. Même la compagnie a un peu peur.",
+              "success": "À grand bruit de casseroles et de cris, la compagnie fait assez de vacarme pour décourager le loup le plus affamé. La meute se fond de nouveau dans les arbres.",
+              "failure": "Les loups ne reculent qu'un peu. Ils suivent la compagnie pendant deux jours, volant des vivres à chaque halte.",
+              "critical-failure": "Les cris affolent les chevaux, qui fuient dans la forêt avec les loups à leurs trousses. {actor} leur court après. À l'aube, on découvre un corps lacéré qui respire encore."
+            }
+          }
+        }
+      }
+    },
+    "toll-knights": {
+      "nodes": {
+        "start": {
+          "text": "Une barrière de rondins peints barre la route, gardée par quatre chevaliers aux tabards boueux. Leur capitaine, un homme lourd au nez cassé, demande des papiers, et un péage. Personne n'a jamais entendu parler de ce péage. Il sourit en parlant, et sa main ne quitte jamais son épée.",
+          "options": {
+            "pay": "Payer le péage",
+            "bluff": "Montrer de faux papiers",
+            "cow": "Dénoncer leur bluff"
+          },
+          "outcomes": {
+            "pay": {
+              "auto": "Le capitaine empoche les pièces sans les compter et lève la barrière avec une courbette. Les chevaliers rient dans le dos de la compagnie."
+            },
+            "bluff": {
+              "critical-success": "{actor} produit une lettre couverte de tant de sceaux que le capitaine salue et propose une escorte. La compagnie refuse poliment et accepte en cadeau les rations de réserve des chevaliers.",
+              "success": "Le capitaine plisse les yeux sur les papiers, hausse les épaules et laisse passer la compagnie. Derrière la barrière, la route est libre.",
+              "failure": "Le capitaine rit des papiers et double le péage pour l'insulte. La compagnie paie, sous quatre épées tirées.",
+              "critical-failure": "Le sceau copié par {actor} appartient au baron même que servent ces chevaliers, et le baron est mort. Les épées sortent, la compagnie fuit dans les bois, et à la tombée de la nuit son signalement est cloué à chaque poteau."
+            },
+            "cow": {
+              "critical-success": "{actor} dit au capitaine ce qu'il est, un déserteur qui tient un faux péage. Les chevaliers se regardent, et un à un ils jettent leurs tabards et s'en vont. Leur coffre reste derrière eux.",
+              "success": "{actor} soutient le regard du capitaine jusqu'à ce qu'il lève la barrière en jurant. Les chevaliers ne suivent pas.",
+              "failure": "Le capitaine ne recule pas. La compagnie paie, et {actor} reçoit un poing ganté de fer en pleine figure pour sa peine.",
+              "critical-failure": "Les mots deviennent de l'acier. Quand c'est fini, un chevalier gît mort sur la route, et les autres partent au galop raconter à leur seigneur qui a fait ça."
+            }
+          }
+        }
+      }
+    },
+    "wagon": {
+      "nodes": {
+        "start": {
+          "text": "Un chariot de marchand est couché dans le fossé, une roue tournant encore. Un homme est coincé dessous et gémit, et sa mule se tient à côté, à mâchonner comme si de rien n'était. Des rouleaux de tissu et des jarres brisées jonchent la route. Quelque chose dans le silence des bois alentour sonne faux.",
+          "options": {
+            "lift": "Soulever le chariot",
+            "look": "Regarder autour d'abord",
+            "heal": "Soigner d'abord le marchand"
+          },
+          "outcomes": {
+            "lift": {
+              "critical-success": "{actor} redresse le chariot à la seule force des bras. Le marchand, en larmes de gratitude, presse une belle cape et une bourse dans les mains de la compagnie.",
+              "success": "Au prix d'un grand effort, la compagnie soulève le chariot et dégage le marchand. Il les paie avec ce qui n'est pas cassé.",
+              "failure": "Le chariot retombe. {actor} se tord le dos à dégager le marchand, qui meurt de ses blessures le soir même malgré tout.",
+              "critical-failure": "Pendant que tout le monde force sous l'essieu, les bandits qui ont renversé le chariot sortent des arbres. Le premier coup tombe avant que quiconque ne puisse se retourner."
+            },
+            "look": {
+              "critical-success": "{actor} repère les archers dans les arbres et la corde tendue en travers de la route. La compagnie retourne l'embuscade et laisse les bandits ligotés à leur propre piège, et le marchand reconnaissant paie bien.",
+              "success": "{actor} remarque des traces fraîches et un reflet dans les arbres. Les bandits, se voyant repérés, s'éclipsent, et le marchand est libéré.",
+              "failure": "{actor} ne voit rien. Pendant que la compagnie soulève le chariot, une flèche venue des arbres atteint {other} à la jambe.",
+              "critical-failure": "{actor} s'enfonce dans les arbres pour voir, droit dans le camp des bandits. Le retour se fait au pas de course, une flèche plantée dans le dos, et la bourse du marchand a disparu."
+            },
+            "heal": {
+              "critical-success": "{actor} remet sa jambe cassée si bien qu'il marche le lendemain. C'est un marchand d'épices, et il tient à payer en poivre qui vaut son poids d'argent.",
+              "success": "{actor} apaise la douleur du marchand pendant que les autres le dégagent. Il les remercie d'une bénédiction et d'un pot de miel.",
+              "failure": "{actor} n'a pas le savoir qu'il faudrait. Le marchand meurt en lui tenant la main.",
+              "critical-failure": "La fièvre du marchand est contagieuse. En un jour, {actor} brûle à son tour."
+            }
+          }
+        }
+      }
+    },
+    "whispering-idol": {
+      "nodes": {
+        "start": {
+          "text": "À l'écart du chemin, à moitié avalé par le lierre, se dresse le sanctuaire d'un dieu dont personne ne se souvient. Son idole est un visage de pierre à la bouche ouverte, et de cette bouche sort un murmure trop bas pour être compris. Des pièces et des bagues gisent à ses pieds, vertes de vieillesse. Les oiseaux refusent de se poser sur le toit. Le murmure semble prononcer un nom, et c'est peut-être l'un des vôtres.",
+          "options": {
+            "study": "Étudier les inscriptions",
+            "take": "Prendre les offrandes",
+            "leave": "Passer son chemin"
+          },
+          "outcomes": {
+            "study": {
+              "critical-success": "{actor} lit l'écriture ancienne à voix haute, et le murmure devient une voix claire qui remercie la compagnie de s'être souvenue. Une chaleur se pose sur chacun, et les vieilles douleurs s'effacent.",
+              "success": "{actor} en déchiffre assez pour savoir qu'il s'agissait d'un dieu des voyageurs. La compagnie laisse une pièce et repart, étrangement plus légère.",
+              "failure": "L'écriture n'a aucun sens, et la fixer donne à {actor} une migraine qui dure jusqu'au soir. Le murmure ne s'arrête jamais.",
+              "critical-failure": "{actor} lit un mot de trop. Le murmure s'arrête, et le visage de pierre tourne, très lentement, pour regarder droit vers la personne qui lisait. Quelque chose de froid suit la compagnie dès lors."
+            },
+            "take": {
+              "critical-success": "{actor} fait glisser les pièces dans un sac si adroitement que même le dieu ne remarque rien. Les bagues sont en vieil argent, et l'une d'elles est encore tiède.",
+              "success": "{actor} empoche une poignée de pièces ternies. Le murmure enfle un peu, mais rien d'autre ne se passe.",
+              "failure": "Les pièces brûlent comme de la glace. {actor} les lâche et garde une main couverte de cloques en souvenir.",
+              "critical-failure": "Au moment où {actor} referme la main sur les bagues, le murmure devient un hurlement. Toutes les bougies du sanctuaire s'allument d'un coup, et l'ombre du voleur ne suit pas quand {actor} ressort."
+            },
+            "leave": {
+              "auto": "La compagnie s'éloigne sans un mot. Le murmure la suit sur un mille, puis s'éteint, et personne n'en reparle."
+            }
+          }
+        }
+      }
+    },
+    "fog-marsh": {
+      "nodes": {
+        "start": {
+          "text": "La chaussée qui traverse le marais disparaît dans un brouillard si épais qu'on pourrait s'y adosser. En une heure, personne ne sait plus de quel côté allait la route. L'eau alentour est noire et immobile, et des choses bougent dessous. Puis, devant, de petites lumières bleues apparaissent et dansent comme pour dire : par ici.",
+          "options": {
+            "navigate": "Trouver la route par les roseaux",
+            "lights": "Suivre les lumières",
+            "wait": "Attendre que le brouillard se lève"
+          },
+          "outcomes": {
+            "navigate": {
+              "critical-success": "{actor} lit les roseaux couchés et la mousse comme une carte et trouve un sentier sec que personne n'a emprunté depuis des années. En chemin, le sac d'un voyageur noyé livre quelques objets utiles.",
+              "success": "Lentement, en sondant le sol avec des bâtons, la compagnie retrouve la chaussée à la tombée de la nuit. Tout le monde est trempé et las.",
+              "failure": "La compagnie tourne en rond jusqu'à l'aube. Le froid gagne {actor}, qui se met à tousser et ne s'arrête plus.",
+              "critical-failure": "Le sol s'ouvre sous {actor}, qui s'enfonce jusqu'à la poitrine dans une boue qui aspire. Quand les autres parviennent à tirer {actor} de là, le froid est entré profond, et une fièvre des marais suit."
+            },
+            "lights": {
+              "critical-success": "{actor} parle aux lumières dans une vieille langue, et elles se rassemblent comme des lucioles. Elles mènent la compagnie droit hors du marais et laissent derrière elles une pierre luisante.",
+              "success": "Les lumières dansent devant, et {actor} les suit avec prudence. Elles sont espiègles, mais finissent par mener dehors.",
+              "failure": "Les lumières mènent plus loin dans le marais. La compagnie en sort deux jours plus tard, affamée et piquée de partout.",
+              "critical-failure": "Les lumières encerclent {actor} de plus en plus vite, en riant, puis elles s'enfoncent dans sa poitrine. Elles y sont toujours. Parfois, la nuit, elles rient."
+            },
+            "wait": {
+              "auto": "La compagnie s'assoit sur une butte pendant un jour et une nuit, humide et misérable. Le brouillard se lève enfin, et la chaussée était à dix pas depuis le début."
+            }
+          }
+        }
+      }
+    },
+    "tavern-brawl": {
+      "nodes": {
+        "start": {
+          "text": "L'auberge du bord de route est chaude et bruyante, et la bière vaut mieux que la route ne le méritait. Puis un tabouret traverse la salle. En un souffle, deux tablées de bouviers se sautent à la gorge, et l'aubergiste appelle à l'aide. Un ivrogne titube vers la compagnie, une bouteille à la main.",
+          "options": {
+            "stop": "Séparer les bagarreurs",
+            "join": "Se joindre à la fête",
+            "slip": "S'éclipser discrètement"
+          },
+          "outcomes": {
+            "stop": {
+              "critical-success": "{actor} cogne deux têtes l'une contre l'autre et exige le silence, et toute la salle obéit. L'aubergiste refuse d'être payé pour la nuit et sert le bon vin.",
+              "success": "Quelques bourrades et quelques cris calment les esprits. Les bouviers boudent dans leurs coins, et la soirée continue.",
+              "failure": "La bagarre engloutit {actor}. La compagnie sort sa recrue du tas avec une lèvre fendue et la tête qui sonne.",
+              "critical-failure": "{actor} pousse le mauvais homme, qui se fend le crâne contre l'âtre et ne se relève pas. Les bouviers jurent sur leurs mères qu'ils verront la compagnie pendue."
+            },
+            "join": {
+              "critical-success": "{actor} gagne la bagarre à soi seul, debout sur une table, un gigot à la main. Les bouviers portent {actor} en triomphe autour de la salle et paient chaque tournée.",
+              "success": "Une bonne bagarre honnête. Tout le monde se serre la main ensuite, couvert de bleus et content.",
+              "failure": "{actor} choisit le plus gros des bouviers et le regrette aussitôt. L'aubergiste ajoute les chaises cassées à la note.",
+              "critical-failure": "Quelqu'un sort un couteau, et dans l'obscurité il trouve {actor}. Le guet arrive et découvre du sang par terre et la compagnie debout au milieu."
+            },
+            "slip": {
+              "critical-success": "{actor} fait sortir tout le monde par la cuisine, en ramassant au passage un jambon et une bourse oubliée. Personne ne remarque même leur présence.",
+              "success": "La compagnie sort par l'arrière et passe la nuit à l'écurie, plus calme. Les chevaux n'y voient pas d'inconvénient.",
+              "failure": "Un bouvier bloque la porte de derrière et frappe {actor}, qui tombe lourdement. La compagnie finit par sortir, avec une bosse pour seul souvenir.",
+              "critical-failure": "S'éclipser ressemble exactement à s'enfuir avec quelque chose. L'aubergiste crie au voleur, et au matin toute la vallée le croit."
+            }
+          }
+        }
+      }
+    },
+    "card-game": {
+      "nodes": {
+        "start": {
+          "text": "Dans un relais, un inconnu au manteau de velours bat les cartes de ses longs doigts habiles. Il regarde {actor} droit dans les yeux et sourit. « Une petite partie ? Les enjeux sont faibles, la compagnie agréable, et la nuit est longue. » Sa bourse, sur la table, est bien grasse. Ses yeux sont très calmes.",
+          "options": {
+            "honest": "Jouer honnêtement, et l'observer",
+            "cheat": "Le tricher en premier",
+            "decline": "Refuser poliment"
+          },
+          "outcomes": {
+            "honest": {
+              "critical-success": "{actor} repère les cartes marquées de l'inconnu à la troisième donne et ne dit rien, se contentant de mieux les jouer que lui. À minuit, la grosse bourse a changé de mains.",
+              "success": "Une longue partie prudente. {actor} quitte la table la bourse un peu plus lourde et les paupières beaucoup plus.",
+              "failure": "L'inconnu gagne main après main, poliment, et {actor} ne voit pas comment. La bourse de la compagnie est plus légère au matin.",
+              "critical-failure": "{actor} continue de jouer, encore et encore, et se réveille à l'aube : l'inconnu est parti, et la bourse de la compagnie avec lui. Il reste aussi un papier signé qui promet bien davantage."
+            },
+            "cheat": {
+              "critical-success": "{actor} triche mieux que le tricheur, si habilement qu'il s'incline et paie en riant. Avant de partir, il glisse un petit outil du métier dans sa main.",
+              "success": "Une carte dans la manche, un coup d'œil rapide, et {actor} remporte une mise modeste. L'inconnu plisse les yeux mais laisse passer.",
+              "failure": "L'inconnu repère le tour et sourit encore plus largement. {actor} paie double pour qu'il se taise.",
+              "critical-failure": "L'inconnu attrape {actor} par le poignet, et une carte tombe. Tout le relais se retourne. C'est le fils d'un magistrat, et il se souviendra des visages de la compagnie."
+            },
+            "decline": {
+              "auto": "{actor} secoue la tête et va se coucher. L'inconnu hausse les épaules et trouve un autre joueur, qui part à l'aube sans ses bottes."
+            }
+          }
+        }
+      }
+    },
+    "bitter-well": {
+      "nodes": {
+        "start": {
+          "text": "Le village au bord de la route est trop calme pour midi. Les gens sont assis sur le pas de leur porte, le teint gris, et un enfant pleure quelque part. Le puits de la place sent vaguement l'amande. Une vieille femme raconte que l'eau a tourné il y a trois jours, le jour où un étranger est passé. Personne n'a la force de partir.",
+          "options": {
+            "treat": "Soigner les malades",
+            "investigate": "Trouver ce qui l'a empoisonné",
+            "move-on": "Passer son chemin"
+          },
+          "outcomes": {
+            "treat": {
+              "critical-success": "{actor} prépare une purge d'écorce de saule et de charbon, et le soir les enfants réclament à manger. Le village donne à la compagnie tout ce qu'il peut.",
+              "success": "{actor} passe de maison en maison avec de l'eau propre et des herbes. La plupart vivront.",
+              "failure": "Il y a trop de malades, et {actor} travaille toute la nuit pour peu de chose. L'épuisement vient à l'aube, et avec lui une toux.",
+              "critical-failure": "{actor} boit dans une tasse qui n'a pas été rincée. À la tombée de la nuit, c'est à son tour de rester couché sur un seuil."
+            },
+            "investigate": {
+              "critical-success": "{actor} descend une lanterne et découvre un sac de cloche-de-nuit écrasée, lesté de pierres. Les traces de bottes de l'étranger mènent vers l'est, et l'ancien du village sait exactement à qui elles appartiennent.",
+              "success": "{actor} trouve le poison et le fait remonter. L'eau sera claire dans quelques jours.",
+              "failure": "{actor} descend dans le puits et n'y trouve qu'une migraine due aux vapeurs. Le village regarde partir la compagnie sans un mot.",
+              "critical-failure": "La corde glisse, et {actor} tombe dans l'eau empoisonnée. Quand on parvient à remonter {actor}, la toux ne cesse pas : la gorgée a été longue."
+            },
+            "move-on": {
+              "auto": "La compagnie remplit ses outres en amont et repart. Personne ne se retourne vers les seuils, et personne ne parle pendant longtemps."
+            }
+          }
+        }
+      }
+    },
+    "collapsed-mine": {
+      "nodes": {
+        "start": {
+          "text": "Un garçon dévale la colline, blanc de poussière, en criant. La mine d'argent au-dessus du village s'est effondrée, et son père est à l'intérieur avec quatre autres. Par une fente dans les rochers tombés, on entend de faibles coups. Les étais encore debout grincent à chaque coup de vent. Les femmes des mineurs creusent déjà à mains nues.",
+          "options": {
+            "dig": "Creuser",
+            "shore": "Étayer d'abord"
+          },
+          "outcomes": {
+            "dig": {
+              "critical-success": "{actor} trouve la pierre clé de l'éboulement et la fait basculer, et les gravats glissent de côté comme une porte qui s'ouvre. Les cinq mineurs sortent sur leurs propres jambes, et le village refuse que la compagnie paie quoi que ce soit.",
+              "success": "Des heures de travail ouvrent un passage assez large pour un corps. Quelqu'un doit y entrer pour guider les mineurs dehors.",
+              "failure": "Le travail avance lentement, et une pierre qui tombe heurte {actor} à la tête. Un passage étroit finit par s'ouvrir, mais la roche au-dessus gémit.",
+              "critical-failure": "{actor} retire la mauvaise pierre. Le reste de la colline s'effondre, ensevelissant à jamais les coups et {actor} jusqu'à la poitrine."
+            },
+            "shore": {
+              "critical-success": "{actor} refait les étais en maître d'œuvre, et la mine cesse aussitôt de gémir. Les mineurs sont dégagés sans risque, et leur contremaître offre une part du prochain argent.",
+              "success": "Le toit sécurisé, on peut creuser pour de bon. Un passage s'ouvre le soir, et quelqu'un doit s'y glisser.",
+              "failure": "Les étais sont mal posés, et le travail avance lentement. Un passage finit par s'ouvrir, mais il ressemble à une bouche.",
+              "critical-failure": "Un étai en train d'être enfoncé se fend en deux. Le toit s'affaisse, et {actor} reçoit une poutre en travers du dos."
+            }
+          }
+        },
+        "inside": {
+          "text": "Le passage laisse à peine passer un corps. À l'intérieur, à la lueur d'une seule lampe, cinq mineurs se serrent contre la roche. L'un d'eux a la jambe écrasée. De la poussière tombe du plafond, et personne ne sait combien de temps il tiendra.",
+          "options": {
+            "carry": "Les sortir un par un",
+            "splint": "Éclisser la jambe avant de le bouger"
+          },
+          "outcomes": {
+            "carry": {
+              "critical-success": "{actor} sort le mineur blessé sur une épaule et retourne deux fois chercher les autres. Le plafond tombe à l'instant où le dernier est dehors, comme s'il avait poliment attendu.",
+              "success": "Un par un, les mineurs rampent dehors. Le blessé hurle tout du long, mais il vit.",
+              "failure": "Quatre sortent. Le cinquième, celui à la jambe écrasée, ne s'en sort pas, et {actor} ressort en dernier, les mains tremblantes.",
+              "critical-failure": "Le toit s'effondre avec {actor} encore à l'intérieur. Les mineurs déterrent eux-mêmes leur sauveteur, brisé, respirant à peine."
+            },
+            "splint": {
+              "critical-success": "{actor} éclisse la jambe avec un manche de pioche et les ceintures des mineurs. Il remarchera à l'été, et sa fille apporte à la compagnie une cape tissée de ses mains.",
+              "success": "La jambe bandée, le mineur peut être déplacé sans hurler. Tout le monde sort.",
+              "failure": "L'attelle prend trop de temps. Une pluie de pierres frappe {actor} au bras avant que tout le monde ne soit sorti.",
+              "critical-failure": "Alors que tout le monde est agenouillé près du blessé, le plafond cède. On ne sort qu'un survivant, et ce n'est pas le mineur."
+            }
+          }
+        }
+      }
+    },
+    "ambush": {
+      "nodes": {
+        "start": {
+          "text": "La route se resserre entre deux talus de ronces. Un arbre est tombé en travers, trop proprement. Avant que quiconque ait pu le dire, des hommes sortent des épines avec des lances et des arbalètes, des chiffons sur le visage. Leur cheffe est une femme maigre à la lèvre balafrée. « Vos bourses, vos bottes, et personne ne saigne. »",
+          "options": {
+            "fight": "Les charger",
+            "shoot": "Tirer sur leur cheffe",
+            "talk": "Les raisonner"
+          },
+          "outcomes": {
+            "fight": {
+              "critical-success": "{actor} est au milieu d'eux avant que la première arbalète ne claque. Les bandits s'égaillent dans les ronces, abandonnant la bourse de leur cheffe et une bonne lame.",
+              "success": "Une mêlée brève et sanglante, et les bandits fuient. Ils y réfléchiront à deux fois avant de recommencer.",
+              "failure": "Les bandits sont plus nombreux qu'il n'y paraissait. Ils finissent par rompre, mais pas avant qu'une lance n'ouvre une jambe à {actor}.",
+              "critical-failure": "Un carreau d'arbalète frappe {actor} en pleine poitrine à dix pas. Les bandits s'enfuient, effrayés par leur propre geste, et la compagnie reste à genoux sur la route."
+            },
+            "shoot": {
+              "critical-success": "{actor} tire, et le trait fend l'arbalète de la cheffe entre ses mains. Elle la regarde, puis regarde la compagnie, et ordonne aux siens de rentrer dans les épines.",
+              "success": "La cheffe tombe, un carreau dans l'épaule, et sa bande l'emporte en la traînant. La route est libre.",
+              "failure": "Le tir part à côté, et la volée en retour, non. {actor} reçoit un carreau dans le bras.",
+              "critical-failure": "Le tir manque la cheffe et touche un garçon de douze ans debout derrière elle. Les bandits fuient en l'emportant, et ils raconteront à chaque village ce qu'a fait la compagnie."
+            },
+            "talk": {
+              "critical-success": "{actor} apprend que ce sont des paysans chassés de leurs terres, et promet de plaider leur cause. Ils baissent leurs lances, partagent leur soupe et indiquent à la compagnie un sentier secret.",
+              "success": "Quelques pièces et beaucoup de paroles, et les bandits laissent passer la compagnie. Personne ne saigne.",
+              "failure": "La cheffe n'est pas d'humeur. La compagnie garde ses bottes mais perd sa bourse.",
+              "critical-failure": "{actor} dit ce qu'il ne fallait pas sur la lèvre de la cheffe. Les arbalètes répondent, et {other} s'effondre."
+            }
+          }
+        }
+      }
+    },
+    "haunted-mill": {
+      "nodes": {
+        "start": {
+          "text": "La veuve du meunier paiera bien, dit-elle, si quelqu'un passe une nuit dans son moulin. Depuis que son mari s'est noyé dans le bief, la roue tourne seule à minuit, à contre-courant. Sa farine est devenue grise, et ses clients ne viennent plus. Elle refuse d'approcher l'endroit après la tombée de la nuit. Le chien aussi.",
+          "options": {
+            "watch": "Veiller toute la nuit",
+            "ask": "Interroger les villageois"
+          },
+          "outcomes": {
+            "watch": {
+              "critical-success": "{actor} remarque ce que personne n'avait vu : la roue tourne parce que quelqu'un a caché une vanne derrière, pour chasser la veuve de ses terres. Le voisin responsable la rembourse entièrement, et la veuve paie la compagnie.",
+              "success": "À minuit, la roue se met à grincer, et une forme pâle se tient, ruisselante, près de la meule. Elle regarde la compagnie, puis montre le bief du doigt.",
+              "failure": "{actor} s'endort pendant la veille et se réveille avec les mains mouillées du fantôme sur son visage. Tout le monde est bien réveillé à présent.",
+              "critical-failure": "{actor} descend sans personne au bief pour regarder, et quelque chose tire sa proie sous l'eau. Quand la compagnie parvient à sortir {actor} de là, les yeux sont ouverts, la peau glacée, et une voix de noyé murmure par cette bouche."
+            },
+            "ask": {
+              "critical-success": "Autour d'une bière, {actor} apprend que le meunier a été poussé, et par qui. Mis face à ses actes, le meurtrier avoue, et la roue s'arrête cette nuit même.",
+              "success": "Les villageois disent que le meunier a caché quelque chose dans le moulin avant de mourir. La compagnie y entre au crépuscule pour le trouver.",
+              "failure": "Personne ne veut parler du meunier à des étrangers. La compagnie doit tout de même passer la nuit au moulin.",
+              "critical-failure": "{actor} interroge la mauvaise famille, celle qui l'a noyé. Cette nuit-là, quelqu'un met le feu à la chambre de la compagnie à l'auberge."
+            }
+          }
+        },
+        "ghost": {
+          "text": "Le meunier noyé se tient près de sa roue, l'eau ruisselant de sa barbe, et l'air du moulin est si froid qu'on voit son souffle. Il ne semble pas en colère, seulement perdu. Derrière lui, la roue tourne et tourne à contre-courant.",
+          "options": {
+            "banish": "Le bannir",
+            "listen": "Lui demander ce qu'il veut"
+          },
+          "outcomes": {
+            "banish": {
+              "critical-success": "{actor} prononce les mots, et le fantôme s'incline avant de se dissiper comme une brume matinale. La roue s'arrête, la farine redevient blanche, et la veuve pleure de soulagement.",
+              "success": "Le sort est long et coûteux, mais le fantôme finit par s'effacer. La veuve paie ce qu'elle a promis.",
+              "failure": "Le fantôme résiste et hurle, et toutes les fenêtres du moulin éclatent. Il a disparu au matin, mais le sommeil aussi, pour une semaine.",
+              "critical-failure": "Le bannissement tourne mal, et le fantôme ne quitte pas le monde : il quitte le moulin et entre en {actor}. Une main froide repose désormais sur ce cœur."
+            },
+            "listen": {
+              "critical-success": "{actor} comprend enfin : le meunier veut que son alliance soit rendue à sa femme. On la trouve sous la meule, et le fantôme sourit avant de disparaître.",
+              "success": "Le fantôme montre une planche disjointe. Dessous, une boîte d'économies destinée à sa femme. Il s'efface une fois qu'elle est entre ses mains.",
+              "failure": "Les paroles du fantôme ne sont que gargouillis. Il s'efface à l'aube, insatisfait, et la roue tournera encore la nuit prochaine.",
+              "critical-failure": "{actor} se penche pour entendre, et le fantôme souffle l'eau de la rivière dans cette bouche ouverte. La toux dure des jours, et elle a le goût du bief."
+            }
+          }
+        }
+      }
+    },
+    "drowning-child": {
+      "nodes": {
+        "start": {
+          "text": "Un cri monte de la rivière. Une fillette a glissé des pierres de gué et le courant l'emporte, sa tête disparaissant et réapparaissant. Sa mère court le long de la berge en hurlant. {actor} est la personne la plus proche, et il n'y a pas le temps de réfléchir.",
+          "options": {
+            "dive": "Plonger pour la rattraper",
+            "rope": "Lancer une corde"
+          },
+          "outcomes": {
+            "dive": {
+              "critical-success": "{actor} fend l'eau comme une loutre, attrape la fillette et se laisse porter par le courant jusqu'à un banc de sable. Sa mère, une tisserande, donne à la compagnie tout ce qu'elle a sur son étal.",
+              "success": "{actor} la rattrape, et l'enfant et son sauveteur ressortent un demi-mille plus bas, toussant, mais en vie. La mère ne cesse plus de remercier.",
+              "failure": "{actor} sort la fillette de l'eau mais heurte un rocher au passage. Le genou enfle comme un melon.",
+              "critical-failure": "La rivière emporte l'enfant et son sauveteur. On retrouve la fillette accrochée à une branche, vivante. On retrouve {actor} beaucoup plus loin, le corps glacé, le souffle à peine perceptible."
+            },
+            "rope": {
+              "critical-success": "La corde tombe en travers des bras de la fillette au premier lancer. {actor} la ramène comme un poisson, et tout le village sort applaudir.",
+              "success": "Le troisième lancer l'atteint. Elle s'accroche à la corde, et {actor} la tire sur la berge.",
+              "failure": "La corde tombe trop court, encore et encore. Un pêcheur en aval rattrape la fillette dans son filet, et la mère regarde {actor} d'un œil froid.",
+              "critical-failure": "{actor} se penche trop pour lancer et tombe la tête la première. Les pêcheurs sortent l'enfant et {actor} de l'eau, mais l'eau de la rivière est entrée profond, et une fièvre suit."
+            }
+          }
+        }
+      }
+    },
+    "old-face": {
+      "nodes": {
+        "start": {
+          "text": "Sur un marché de carrefour, une personne inconnue laisse tomber un panier de pommes et fixe {actor}. La reconnaissance, puis la peur, puis quelque chose comme de la colère passent sur ce visage. « Je te connais, murmure-t-elle, et je sais ce que tu as fait. » Autour, les gens se tournent pour écouter. La compagnie n'a jamais entendu cette histoire.",
+          "options": {
+            "deny": "Tout nier",
+            "confess": "Dire la vérité",
+            "threaten": "Faire taire l'inconnue"
+          },
+          "outcomes": {
+            "deny": {
+              "critical-success": "{actor} en rit avec tant de chaleur que l'inconnue se met à douter et s'excuse. Le secret reste enterré, et le marché oublie en une heure.",
+              "success": "L'inconnue hésite, puis s'éloigne en marmonnant. La compagnie ne pose pas de questions, mais elle a remarqué.",
+              "failure": "Personne ne croit ce démenti, la compagnie encore moins. Ce soir-là, autour du feu, il faut dire la vérité.",
+              "critical-failure": "L'inconnue crie toute l'histoire au marché, avec noms et dates, et la foule devient menaçante. La compagnie doit fuir, et l'histoire court devant elle."
+            },
+            "confess": {
+              "critical-success": "{actor} raconte tout, à l'inconnue comme à la compagnie, sans excuses. L'inconnue écoute, pleure, et finit par tendre la main. Quelque chose de lourd vient d'être posé.",
+              "success": "La vérité sort, par à-coups. L'inconnue part sans pardonner, mais sans crier non plus.",
+              "failure": "L'aveu ne fait qu'attiser la colère de l'inconnue, et le marché entend chaque mot. La compagnie s'éloigne sous des regards lourds.",
+              "critical-failure": "La vérité est pire que ce que l'inconnue savait. Une foule s'amasse, des pierres volent, et l'une d'elles atteint sa cible."
+            },
+            "threaten": {
+              "critical-success": "Quelques mots à voix basse à l'oreille, et le visage de l'inconnue se vide de ses couleurs. Le panier est ramassé, et l'inconnue quitte le marché, puis la ville.",
+              "success": "L'inconnue se tait et recule. La compagnie ne dit rien, mais elle regarde {actor} autrement.",
+              "failure": "La menace est trop forte, et le marché l'entend. Désormais, chacun se demande ce qu'il y a à cacher.",
+              "critical-failure": "L'inconnue court droit à la garde de la ville, qui connaît bien la vieille histoire. La compagnie part par les portes de derrière, sa tête mise à prix."
+            }
+          }
+        }
+      }
+    },
+    "duel": {
+      "nodes": {
+        "start": {
+          "text": "Un jeune bretteur au beau manteau barre le pont et pointe sa lame vers {actor}. Il a entendu des histoires, dit-il, et veut savoir si elles sont vraies. Ses amis rient derrière lui. Il est très rapide et très fier, et il ne laissera pas passer la compagnie sans réponse.",
+          "options": {
+            "fight": "Accepter le duel",
+            "talk": "L'en dissuader",
+            "refuse": "Le contourner"
+          },
+          "outcomes": {
+            "fight": {
+              "critical-success": "Trois passes, et l'épée du jeune homme vole dans la rivière. Il rit, s'incline profondément et tient à offrir le dîner à la compagnie. C'est un fils de seigneur, et il racontera bien l'histoire.",
+              "success": "{actor} l'emporte au premier sang, une égratignure sur la joue du jeune homme. Il rengaine, rouge mais beau joueur.",
+              "failure": "Le jeune homme est plus rapide qu'il n'y paraissait. Il entaille un bras à {actor} et s'éloigne en sifflant, sous les acclamations de ses amis.",
+              "critical-failure": "Le duel cesse d'être un jeu. Une estocade passe sous la garde, et le jeune homme regarde sa lame rouge, soudain très pâle."
+            },
+            "talk": {
+              "critical-success": "{actor} le flatte, puis lui raconte une histoire de guerre si terrible qu'il en oublie le duel. Il accompagne la compagnie jusqu'à la ville suivante et paie l'auberge.",
+              "success": "Le jeune homme se laisse convaincre qu'il n'y a là aucune gloire. Il s'écarte, un peu déçu.",
+              "failure": "Il traite {actor} de lâche devant tout le monde, et l'histoire se répandra. La compagnie traverse sous les huées.",
+              "critical-failure": "Les paroles ne font que piquer son orgueil, et il se fend malgré tout. Ses amis s'en mêlent, et la compagnie traverse le pont en saignant."
+            },
+            "refuse": {
+              "auto": "{actor} contourne le jeune homme sans un mot. Il crie des insultes un moment, puis s'ennuie et rentre chez lui."
+            }
+          }
+        }
+      }
+    },
+    "grimoire": {
+      "nodes": {
+        "start": {
+          "text": "Dans les cendres d'un ermitage incendié, {actor} trouve un livre qui n'a pas brûlé. Sa couverture est tiède au toucher, et le fermoir est une petite main de bronze qui le tient clos. À l'intérieur, quelque chose tourne une page tout seul. Le reste de la compagnie garde ses distances. Même fermé, le livre sent l'orage.",
+          "options": {
+            "read": "L'ouvrir et le lire",
+            "seal": "Étudier d'abord le fermoir",
+            "burn": "Le rejeter au feu"
+          },
+          "outcomes": {
+            "read": {
+              "critical-success": "La main de bronze s'ouvre pour {actor} comme celle d'un ami. Le livre contient les charmes de guérison d'un ermite, et les vieilles blessures de la compagnie se referment à mesure que les mots sont prononcés.",
+              "success": "{actor} lit quelques pages avant que le fermoir ne se referme. Les mots restent, bourdonnant au fond de l'esprit, et ils serviront.",
+              "failure": "Les mots se tordent sur la page et refusent d'être lus. {actor} referme le livre avec une migraine terrible et le nez qui saigne.",
+              "critical-failure": "La main de bronze lâche le livre et se referme sur le poignet qui l'a touchée. Impossible de la détacher, et la nuit ses doigts se resserrent."
+            },
+            "seal": {
+              "critical-success": "{actor} reconnaît la main : une protection contre les voleurs, pas contre les lecteurs. Ouvert comme il faut, le livre livre une carte de lieux cachés et une fleur séchée qui sent encore le printemps.",
+              "success": "Le fermoir cède à la patience. Le livre est le journal d'un ermite, triste et sans danger, et un érudit en donnera quelques pièces plus tard.",
+              "failure": "{actor} étudie le fermoir toute la nuit sans rien apprendre. Le livre reste dans les cendres, tournant toujours ses pages.",
+              "critical-failure": "Une rune mal lue déclenche le fermoir. La foudre jaillit du livre, et la compagnie est projetée à travers les cendres."
+            },
+            "burn": {
+              "auto": "{actor} allume un feu et y jette le livre. Il met toute la nuit à brûler, et il crie un peu à la fin. Personne ne dort, mais tout le monde se sent mieux."
+            }
+          }
+        }
+      }
+    },
+    "avalanche": {
+      "nodes": {
+        "start": {
+          "text": "Le col est encore enfoui sous la neige, et le soleil chauffe les pentes depuis le matin. À mi-traversée, une longue fissure court le long du névé au-dessus, avec un bruit de porte qui claque. Puis tout le flanc de la montagne se met à glisser. Il reste peut-être dix respirations avant qu'il n'arrive.",
+          "options": {
+            "run": "Courir vers les rochers",
+            "shelter": "S'enterrer sur place",
+            "spell": "Détourner la neige"
+          },
+          "outcomes": {
+            "run": {
+              "critical-success": "{actor} repère un surplomb rocheux et y pousse tout le monde un souffle avant que la neige ne passe dans un grondement. Quand c'est fini, la pente en contrebas a mis au jour le sac d'un voyageur gelé.",
+              "success": "La compagnie atteint les rochers alors que la neige passe en rugissant, assez près pour en sentir le souffle. Personne ne parle pendant un long moment.",
+              "failure": "Le bord de la coulée attrape {actor} et l'envoie rouler dans la pente comme une poupée. La compagnie parvient à dégager {actor}, une jambe en vrac.",
+              "critical-failure": "La neige ensevelit {actor} entièrement. Il faut une heure à creuser frénétiquement pour trouver une main, et le corps dessous est bleu et immobile."
+            },
+            "shelter": {
+              "critical-success": "{actor} crie le vieux truc des montagnards : sacs en l'air, dos à la pente, bras sur la tête. La neige passe sur la compagnie comme une vague et laisse tout le monde secoué, mais entier.",
+              "success": "La compagnie s'accroupit, et la neige l'ensevelit jusqu'aux épaules. Se dégager prend le reste de la journée.",
+              "failure": "Le truc ne marche qu'à moitié. Tout le monde est dégagé, mais {other} a une main gelée et de la fièvre le soir venu.",
+              "critical-failure": "La neige est plus profonde que prévu. Quand la compagnie se dégage à grand-peine, la moitié des sacs ont disparu, et {other} ne répond pas."
+            },
+            "spell": {
+              "critical-success": "{actor} lève les deux mains et fend l'avalanche comme une rivière autour d'une pierre. La compagnie se tient dans un cercle sec tandis que la montagne passe en rugissant de part et d'autre.",
+              "success": "Le sort fait juste assez dévier la coulée. La compagnie est éclaboussée de neige mais indemne.",
+              "failure": "Le sort ralentit la neige sans l'arrêter. Tout le monde est renversé, et {actor} n'a plus aucune force.",
+              "critical-failure": "Le sort s'emballe et fait tomber l'autre pente aussi. La neige des deux pentes recouvre {actor}."
+            }
+          }
+        }
+      }
+    },
+    "sleeping-giant": {
+      "nodes": {
+        "start": {
+          "text": "La route monte entre deux collines, et l'une des collines respire. Un géant dort en travers du chemin, la tête sur un rocher et les bottes dans un ruisseau. Il est grand comme une grange, et ses ronflements font rouler les cailloux de la pente. À son cou, au bout d'une corde, pend une cloche grosse comme un chaudron.",
+          "options": {
+            "sneak": "Passer sur la pointe des pieds",
+            "wake": "Le réveiller poliment",
+            "around": "Prendre le long chemin"
+          },
+          "outcomes": {
+            "sneak": {
+              "critical-success": "{actor} mène la compagnie si silencieusement que même la cloche reste immobile. De l'autre côté se trouve la besace du géant, pleine de fromage, avec un anneau d'or qui ne lui manquera sans doute pas.",
+              "success": "La compagnie passe à pas de loup, en retenant son souffle. Le géant marmonne dans son sommeil mais ne se réveille pas.",
+              "failure": "Un caillou roule, la cloche tinte, et le géant frappe le bruit dans son sommeil. Le géant envoie {actor} voler dans le ruisseau.",
+              "critical-failure": "La cloche sonne comme un temple. Le géant se réveille de très mauvaise humeur et donne un coup de pied à la première chose qu'il voit : {actor}."
+            },
+            "wake": {
+              "critical-success": "{actor} s'éclaircit la gorge et s'incline. Le géant, ravi qu'on lui demande au lieu de se faufiler, porte toute la compagnie par-dessus le col sur ses épaules en parlant de navets tout du long.",
+              "success": "Le géant bâille, grommelle et roule sur le côté pour laisser passer la compagnie. Il se rendort avant que le dernier ne soit passé.",
+              "failure": "Le géant se réveille grincheux et exige un péage en nourriture. Il avale la moitié des vivres de la compagnie d'une bouchée.",
+              "critical-failure": "Le géant se réveille embrouillé et prend la compagnie pour un cauchemar. Il saisit {actor} et lance sa prise du haut de la colline avant de s'enfuir en pleurant."
+            },
+            "around": {
+              "auto": "La compagnie escalade l'épaule de la colline, qui se révèle n'être qu'une colline. Cela prend presque toute la journée et pas mal de jurons."
+            }
+          }
+        }
+      }
+    },
+    "false-guide": {
+      "nodes": {
+        "start": {
+          "text": "Le guide engagé au dernier village est nerveux depuis le matin. Au crépuscule, dans une vallée étroite, la compagnie découvre pourquoi : des cavaliers ferment le chemin devant et derrière, et leurs couleurs sont celles de l'ennemi : {villain} les envoie. Le guide marche déjà vers eux, la main tendue pour la récompense. Les cavaliers ont des arbalètes, et des ordres.",
+          "options": {
+            "fight": "Forcer le passage",
+            "talk": "Prétendre être de leur côté",
+            "hide": "Disparaître dans les rochers"
+          },
+          "outcomes": {
+            "fight": {
+              "critical-success": "{actor} charge les cavaliers de l'arrière avant qu'ils ne rechargent, et la ligne se rompt. La compagnie s'échappe par le haut de la vallée avec deux chevaux et la prime du guide.",
+              "success": "Un combat brutal dans la pénombre, et la compagnie se libère. Personne ne la suit, pour l'instant.",
+              "failure": "La compagnie se taille un chemin, mais un carreau atteint {actor} à l'épaule, et les cavaliers connaissent désormais les visages de la compagnie. Ils s'en souviendront.",
+              "critical-failure": "Les cavaliers n'attendaient que ça. {actor} tombe sous leurs chevaux, et la compagnie ne s'échappe qu'en abandonnant ses sacs. Au matin, elle est recherchée pour le meurtre du guide, qui se porte pourtant très bien."
+            },
+            "talk": {
+              "critical-success": "{actor} raconte une histoire si convaincante d'ordres secrets que les cavaliers arrêtent le guide à la place. Leur capitaine partage même quelques détails sur les plans de l'ennemi.",
+              "success": "Les cavaliers ne sont pas sûrs, et pendant qu'ils se disputent, la compagnie s'éclipse dans l'obscurité. Personne ne suit.",
+              "failure": "Le mensonge ne tient pas. La compagnie est désarmée et dépouillée avant d'être relâchée avec un avertissement.",
+              "critical-failure": "Le capitaine des cavaliers sait exactement qui est la compagnie. Elle est enchaînée, et seul un éboulement nocturne lui permet de s'échapper, ses noms désormais sur la liste de l'ennemi."
+            },
+            "hide": {
+              "critical-success": "{actor} trouve une piste de chèvres dans le noir et y mène tout le monde en silence. D'en haut, la compagnie regarde les cavaliers rosser le guide pour l'avoir perdue.",
+              "success": "La compagnie s'éparpille dans les rochers et se regroupe à minuit, transie et affamée, mais libre. Les cavaliers fouillent jusqu'à l'aube, en vain.",
+              "failure": "La plupart s'échappent, mais {other} se fait prendre et ne s'enfuit qu'après une raclée. Les bleus dureront une semaine.",
+              "critical-failure": "Une pierre qui roule trahit la compagnie. Dans la poursuite, {other} tombe dans un ravin."
+            }
+          }
+        }
+      }
+    },
+    "intercepted-letter": {
+      "nodes": {
+        "start": {
+          "text": "Un cheval de courrier arrive au galop sur la route, sans cavalier. Dans la sacoche se trouve une lettre scellée d'une marque redoutée : celle qu'utilise {villain}. La cire est encore molle. Quelque part derrière, le courrier doit courir en boitant après son cheval, et quelqu'un viendra bientôt chercher la lettre.",
+          "options": {
+            "decipher": "L'ouvrir et la déchiffrer",
+            "forge": "Écrire une fausse lettre",
+            "follow": "Laisser repartir le cheval et le suivre"
+          },
+          "outcomes": {
+            "decipher": {
+              "critical-success": "{actor} soulève le sceau sans le briser et lit le chiffre comme un livre d'enfant. La compagnie sait désormais où sera {villain}, et quand.",
+              "success": "Le chiffre prend presque toute la nuit, mais {actor} en saisit l'essentiel : un rendez-vous, un lieu, un mot de passe. C'est un début.",
+              "failure": "Le chiffre résiste, et le sceau brisé ne peut être caché. La lettre finit au feu, sans avoir été lue.",
+              "critical-failure": "La lettre était un piège : une poudre cachée dans les plis éclate au visage. Les yeux brûlent pendant des jours, et l'ennemi sait désormais que quelqu'un l'a lue."
+            },
+            "forge": {
+              "critical-success": "{actor} réécrit la lettre de la même main, envoyant les alliés de l'ennemi dans la mauvaise vallée. Il leur faudra des semaines pour s'en apercevoir.",
+              "success": "Le faux est acceptable. Le cheval repart avec une lettre qui ne dit rien d'utile.",
+              "failure": "Le faux est maladroit. Quiconque le lira saura que la lettre a été trafiquée. Il faudra se méfier.",
+              "critical-failure": "Le courrier surgit pendant que la plume court encore, avec trois amis armés. La compagnie s'échappe, mais le courrier racontera à tous qui a volé le courrier."
+            },
+            "follow": {
+              "critical-success": "Le cheval mène {actor} droit à un camp caché des gens de l'ennemi. Depuis les buissons, la compagnie compte leurs effectifs et vole leur meilleure carte.",
+              "success": "Le cheval mène à une ferme où attendent des hommes en gris. La compagnie observe, retient quelques visages et s'éclipse.",
+              "failure": "Le cheval s'égare dans les bois et sème la compagnie dans une tourbière. Une journée de perdue.",
+              "critical-failure": "Le cheval mène droit dans une embuscade. {actor} reçoit une flèche avant que la compagnie ne puisse se replier."
+            }
+          }
+        }
+      }
+    },
+    "burning-farm": {
+      "nodes": {
+        "start": {
+          "text": "De la fumée s'élève derrière la colline suivante, noire et épaisse. Une ferme brûle, et le chaume rugit comme une fournaise. Dans la cour, une femme hurle que son père est encore à l'intérieur, à l'étage, trop vieux pour marcher. Le puits est à cinquante pas, et la chaîne de seaux ne compte que deux personnes.",
+          "options": {
+            "rescue": "Entrer le chercher",
+            "chain": "Organiser la chaîne de seaux",
+            "magic": "Appeler la pluie"
+          },
+          "outcomes": {
+            "rescue": {
+              "critical-success": "{actor} traverse la fumée et ressort avec le vieillard sur le dos, toussant mais sans brûlure. La famille a peu, mais elle donne son meilleur bélier et sa bénédiction.",
+              "success": "{actor} ramène le vieillard dehors, tous deux noirs de suie et suffoquant. La maison est perdue, mais la famille est entière.",
+              "failure": "{actor} sort le vieillard, mais une poutre en flammes frappe un bras au passage. La brûlure est vilaine.",
+              "critical-failure": "L'escalier s'effondre. La compagnie tire {actor} des flammes, et le souffle est encore là, mais les brûlures sont terribles."
+            },
+            "chain": {
+              "critical-success": "{actor} rallie tout le hameau en une minute, et la chaîne de seaux repousse le feu avant qu'il n'atteigne l'escalier. Le vieillard sort tout seul, en jurant contre tout le monde.",
+              "success": "Les voisins accourent, et le feu recule assez pour qu'on puisse sortir le vieillard. La maison est perdue, mais il vit.",
+              "failure": "Les voisins arrivent trop lentement. La maison brûle jusqu'aux fondations, et le vieillard avec. Personne ne parle sur le chemin du retour.",
+              "critical-failure": "Dans la confusion, quelqu'un accuse les étrangers d'avoir mis le feu. Une foule se forme, et la compagnie quitte le hameau sous une grêle de pierres."
+            },
+            "magic": {
+              "critical-success": "{actor} appelle, et les nuages répondent par une averse si soudaine que le feu s'éteint en sifflant. Les paysans tombent à genoux, et le vieillard demande une bénédiction.",
+              "success": "Un vent froid et une courte averse ralentissent le feu assez longtemps pour qu'on sorte le vieillard. L'effort laisse des traces.",
+              "failure": "Le ciel reste sec, et {actor} reste là, bras levés, pendant que le toit s'effondre. Les paysans évitent de regarder la compagnie.",
+              "critical-failure": "Le sort appelle le vent au lieu de la pluie. Le feu saute à la grange et à la maison voisine, et tout le hameau brûle."
+            }
+          }
+        }
+      }
+    },
+    "lords-hunt": {
+      "nodes": {
+        "start": {
+          "text": "Une partie de chasse en vert et or sort des arbres, les chiens aboyant. Leur seigneur, un homme au visage rouge avec un faucon au poing, se prend aussitôt d'affection pour la compagnie. Il insiste pour qu'elle se joigne à la chasse d'un cerf blanc qui lui échappe depuis des années. Refuser un seigneur sur ses propres terres n'est pas toujours sage.",
+          "options": {
+            "shoot": "Tirer sur le cerf",
+            "flatter": "Chevaucher à ses côtés et le flatter",
+            "decline": "Décliner poliment"
+          },
+          "outcomes": {
+            "shoot": {
+              "critical-success": "{actor} abat le cerf blanc d'une seule flèche à deux cents pas. Le seigneur pleure de joie et donne à la compagnie une bourse, un arc et son amitié.",
+              "success": "{actor} blesse le cerf, et les chiens l'achèvent. Le seigneur est content et paie le dîner de la compagnie.",
+              "failure": "La flèche manque, et le cerf disparaît pour une année de plus. Le seigneur boude, et la compagnie n'est pas invitée au dîner.",
+              "critical-failure": "La flèche manque le cerf et touche le chien préféré du seigneur. Il tire l'épée, et seuls ses veneurs le retiennent. Il jure que la compagnie le paiera."
+            },
+            "flatter": {
+              "critical-success": "{actor} chevauche aux côtés du seigneur toute la journée, louant son faucon, son cheval et sa poésie atroce. Le soir, la compagnie est logée dans sa grande salle comme de vieux amis.",
+              "success": "Le seigneur apprécie la compagnie, et la compagnie apprécie son vin. Une journée agréable, quoique longue.",
+              "failure": "{actor} rit au mauvais moment, et le seigneur s'en offusque. La compagnie est renvoyée sans dîner.",
+              "critical-failure": "{actor} confond l'épouse du seigneur avec sa fille, à voix haute. L'insulte est impardonnable, et ses gardes escortent la compagnie hors de ses terres l'épée au clair."
+            },
+            "decline": {
+              "auto": "La compagnie s'incline et décline, invoquant une affaire urgente. Le seigneur fronce les sourcils, puis hausse les épaules et repart. Il ne se souviendra pas d'elle, et c'est peut-être mieux."
+            }
+          }
+        }
+      }
+    },
+    "hedge-witch": {
+      "nodes": {
+        "start": {
+          "text": "À l'orée d'un bois de bouleaux se dresse une chaumière de travers, des bottes d'herbes pendues à chaque poutre. La femme qui y vit a un œil bleu et un œil brun, et elle savait que la compagnie viendrait. Elle propose du thé, des remèdes et des prédictions, le tout contre un prix. Son chat observe depuis le toit sans cligner des yeux.",
+          "options": {
+            "trade": "Marchander des remèdes",
+            "help": "Lui proposer de l'aide",
+            "steal": "La voler pendant qu'elle parle"
+          },
+          "outcomes": {
+            "trade": {
+              "critical-success": "{actor} charme si bien la sorcière qu'elle ajoute un antidote et une lecture de l'avenir, étonnamment pleine d'espoir. Les douleurs de chacun s'effacent avec son thé.",
+              "success": "Un échange honnête : une bourse d'herbes contre une poignée de pièces. Le thé est infect mais efficace.",
+              "failure": "La sorcière est dure en affaires, et les herbes se révèlent être surtout des orties. {actor} les a payées deux fois leur prix.",
+              "critical-failure": "{actor} marchande trop dur, et les yeux de la sorcière deviennent ternes. « Alors prends ceci gratuitement », dit-elle, et elle souffle une pincée de poussière au visage."
+            },
+            "help": {
+              "critical-success": "{actor} passe une journée à l'aider avec ses herbes et en apprend plus qu'en un an d'études. Elle renvoie la compagnie avec des remèdes et un baiser sur chaque front.",
+              "success": "La sorcière accepte l'aide et paie en thé et en une bonne nuit de sommeil sous son toit. Son chat dort sur les sacs de la compagnie.",
+              "failure": "{actor} confond deux bocaux, et la sorcière chasse la compagnie à coups de balai. Le chat semble ravi.",
+              "critical-failure": "{actor} renverse un bocal qui n'aurait jamais dû être ouvert. Quelque chose de gris et de vif s'en échappe, et la sorcière hurle à la compagnie de partir et de ne jamais revenir."
+            },
+            "steal": {
+              "critical-success": "{actor} subtilise une potion et une cuillère d'argent pendant que la sorcière lit les lignes de la main. Le chat voit tout, mais il ne semble pas l'aimer beaucoup non plus.",
+              "success": "{actor} empoche quelques herbes. Personne ne remarque rien, ou personne ne dit rien.",
+              "failure": "Le chat miaule, et la sorcière se retourne. La compagnie part précipitamment, les mains vides.",
+              "critical-failure": "La sorcière attrape la main dans le bocal et sourit. « Garde-le, alors. » La main ne cesse plus de démanger, et quelque chose suit les traces de la compagnie."
+            }
+          }
+        }
+      }
+    },
+    "storm-cave": {
+      "nodes": {
+        "start": {
+          "text": "Un orage éclate sur les collines, de ceux qui changent les sentiers en rivières. La compagnie court vers une grotte à flanc de colline et y entre juste quand la grêle commence. Elle est sèche, profonde, et sent l'animal. Des os sont éparpillés plus loin. Quelque chose a respiré, là-bas au fond, ou peut-être était-ce le vent.",
+          "options": {
+            "rest": "Se reposer près de l'entrée",
+            "explore": "Explorer la grotte"
+          },
+          "outcomes": {
+            "rest": {
+              "auto": "La compagnie fait un feu à l'entrée de la grotte et dort à tour de rôle. Ce qui vit au fond les laisse tranquilles, et chacun se réveille reposé."
+            },
+            "explore": {
+              "critical-success": "Au fond, {actor} trouve un vieil ours endormi, et derrière lui la cache d'un contrebandier que personne n'a touchée depuis des années. La compagnie prend la cache et laisse l'ours rêver.",
+              "success": "{actor} trouve une source souterraine et un coin sec. La compagnie dort bien.",
+              "failure": "{actor} trébuche sur les os dans le noir et se tord la cheville. La nuit est longue.",
+              "critical-failure": "La respiration n'était pas le vent. Un ours des cavernes se réveille et lacère {actor} avant que la compagnie ne le chasse dans l'orage."
+            }
+          }
+        }
+      }
+    },
+    "pickpocket": {
+      "nodes": {
+        "start": {
+          "text": "Le marché est bondé, bruyant, et sent la pâte frite. Une petite main se glisse dans la bourse que porte {actor} à la ceinture et ressort, si vite que c'en est presque une caresse. Un garçon pieds nus file déjà entre les étals avec la bourse. Il a peut-être neuf ans, et il est très rapide.",
+          "options": {
+            "chase": "Le poursuivre",
+            "grab": "Lui attraper le poignet",
+            "let": "Le laisser filer"
+          },
+          "outcomes": {
+            "chase": {
+              "critical-success": "{actor} rattrape le garçon en trois ruelles et, au lieu d'appeler le guet, lui paie un repas. Il rend la bourse et raconte à la compagnie tout ce qui se passe en ville.",
+              "success": "{actor} le coince près du puits et récupère la bourse. Le garçon disparaît par-dessus un mur en riant.",
+              "failure": "Le garçon est trop rapide. {actor} renverse un étal de fruits et doit aussi payer les dégâts.",
+              "critical-failure": "Pendant la poursuite, {actor} renverse une vieille femme, qui se brise la hanche. Le marché se retourne contre la compagnie, et la bourse est la moindre de ses pertes."
+            },
+            "grab": {
+              "critical-success": "{actor} attrape la petite main en plein vol avant qu'elle ne quitte la bourse. Le garçon sourit et, en beau perdant, tend une autre bourse volée plus tôt.",
+              "success": "{actor} l'attrape par le col. Il lâche la bourse et se tortille pour s'échapper.",
+              "failure": "La main est déjà partie, et la bourse avec. {actor} n'attrape que du vent.",
+              "critical-failure": "{actor} attrape la mauvaise enfant, la fille d'un marchand, qui hurle. La garde traîne la compagnie devant le bailli pour l'après-midi."
+            },
+            "let": {
+              "auto": "{actor} regarde le garçon s'éloigner et secoue la tête. Il en avait sûrement plus besoin. La compagnie mangera un peu moins ce soir."
+            }
+          }
+        }
+      }
+    },
+    "fever-camp": {
+      "nodes": {
+        "start": {
+          "text": "Un camp de réfugiés s'étend au bord de la route : charrettes, tentes et trop de gens sans nulle part où aller. Beaucoup ont une fièvre qui les fait grelotter en plein soleil. Une femme arrête la compagnie et demande, sans espoir, si quelqu'un connaît la médecine. Derrière elle, un enfant tousse dans un chiffon qui ressort rouge.",
+          "options": {
+            "heal": "Soigner les malades",
+            "give": "Leur laisser vivres et argent",
+            "cause": "Trouver d'où vient la fièvre"
+          },
+          "outcomes": {
+            "heal": {
+              "critical-success": "{actor} reconnaît la fièvre et connaît son remède : l'écorce des saules du ruisseau. En deux jours, le camp rit de nouveau, et on partage le peu qu'on a.",
+              "success": "{actor} travaille toute la journée, et il meurt moins de gens qu'il n'en serait mort. Le camp remercie la compagnie avec des larmes.",
+              "failure": "Il y a trop peu de moyens. {actor} fait ce qui peut être fait, et repart à bout de forces.",
+              "critical-failure": "La fièvre gagne {actor}. Deux jours plus tard, c'est la compagnie qui a besoin d'un guérisseur."
+            },
+            "give": {
+              "auto": "La compagnie vide une bonne partie de ses sacs et de sa bourse entre les mains du camp. Cela ne guérira pas la fièvre, mais les enfants mangeront ce soir."
+            },
+            "cause": {
+              "critical-success": "{actor} remonte la fièvre jusqu'à un bœuf mort dans le ruisseau où boit le camp. Installé en amont, le camp se rétablit, et un ancien donne à la compagnie une vieille carte de la région.",
+              "success": "{actor} trouve l'eau souillée et déplace le point d'eau du camp. Cela aidera, avec le temps.",
+              "failure": "{actor} ne trouve rien, et les anciens du camp commencent à accuser les étrangers. La compagnie part avant que cela n'empire.",
+              "critical-failure": "{actor} goûte l'eau pour en avoir le cœur net. C'était bien l'eau. La fièvre arrive le soir même."
+            }
+          }
+        }
+      }
+    },
+    "stranger-east": {
+      "nodes": {
+        "start": {
+          "text": "Les traces de bottes du village empoisonné mènent vers l'est, jusqu'à une ferme isolée aux volets clos. De la fumée sort de la cheminée, mais personne ne répond à la porte. Dans la grange, des sacs de la même cloche-de-nuit écrasée s'entassent jusqu'aux chevrons. Quiconque a empoisonné le puits a ici de quoi en empoisonner une douzaine.",
+          "options": {
+            "search": "Fouiller la maison",
+            "wait": "Attendre le retour de l'empoisonneur"
+          },
+          "outcomes": {
+            "search": {
+              "critical-success": "{actor} trouve le registre de l'empoisonneur sous une latte du plancher : noms, dates, paiements, et un sceau qui appartient à {villain}. Le bailli sera très intéressé, et ceux qui ont payé aussi.",
+              "success": "{actor} trouve des lettres et une bourse de paiement. Les sacs sont brûlés, et les villages sont à l'abri pour l'instant.",
+              "failure": "La maison ne contient rien d'utile. La compagnie brûle les sacs et s'en va. Le poison, au moins, ne servira plus.",
+              "critical-failure": "L'empoisonneur se cachait dans le grenier et jette un sac de poudre sur {actor}. La poussière brûle la gorge et les poumons."
+            },
+            "wait": {
+              "critical-success": "Au crépuscule, l'empoisonneur revient, et {actor} le maîtrise sans un bruit. Il échange tout ce qu'il sait contre sa vie, et la compagnie en apprend beaucoup sur {villain}.",
+              "success": "L'empoisonneur revient et s'enfuit à la vue de la compagnie, abandonnant son cheval et son stock. Le poison est brûlé le soir même.",
+              "failure": "Personne ne vient. Après deux jours d'attente, la compagnie brûle la grange et repart.",
+              "critical-failure": "L'empoisonneur revient avec des amis et trouve la compagnie endormie. Elle se réveille ligotée, dépouillée, et accusée de l'empoisonnement."
+            }
+          }
+        }
+      }
+    },
+    "wandering-healer": {
+      "nodes": {
+        "start": {
+          "text": "Une charrette peinte se tient au bord de la route, et un écriteau sur son flanc promet un remède à chaque mal. Sa propriétaire est une grande femme aux doigts tachés et à la voix calme, une guérisseuse qui va de village en village. Elle jette un regard à la compagnie et fronce les sourcils. Quelqu'un ici, dit-elle, ne passera pas la semaine sans aide.",
+          "options": {
+            "pay": "Payer ses soins",
+            "assist": "Travailler à ses côtés",
+            "decline": "La remercier et repartir"
+          },
+          "outcomes": {
+            "pay": {
+              "auto": "La guérisseuse travaille toute une journée avec aiguilles, cataplasmes et breuvages amers. Le soir, le pire est passé, et elle empoche son dû sans le compter."
+            },
+            "assist": {
+              "critical-success": "{actor} l'assiste si bien que la guérisseuse ne demande rien et offre une fiole de son meilleur tonique. Toute la compagnie repart guérie.",
+              "success": "À eux deux, les pires blessures sont nettoyées et refermées. La guérisseuse accepte quelques pièces pour ses herbes.",
+              "failure": "{actor} gêne plus qu'aide, et la guérisseuse en travaille plus lentement. Les soins coûtent plus cher et prennent plus longtemps.",
+              "critical-failure": "{actor} lui tend la mauvaise fiole, et le malade est pris de convulsions. La guérisseuse sauve la situation, de justesse, et repart le lendemain matin sans un mot."
+            },
+            "decline": {
+              "auto": "La compagnie remercie la guérisseuse et repart. Elle les regarde s'éloigner, les bras croisés, comme si elle comptait les jours."
+            }
+          }
+        }
+      }
+    },
+    "quiet-valley": {
+      "nodes": {
+        "start": {
+          "text": "La route plonge dans une vallée cachée, verte et abritée, avec un ruisseau clair et une cabane de berger abandonnée. Les abeilles bourdonnent dans la bruyère. Rien n'a suivi la compagnie jusqu'ici, et rien ne semble devoir le faire. Pour la première fois depuis des semaines, il serait possible de s'arrêter.",
+          "options": {
+            "rest": "Rester quelques jours",
+            "forage": "Cueillir des herbes et se reposer un jour"
+          },
+          "outcomes": {
+            "rest": {
+              "auto": "La compagnie se repose quatre jours, dort tard et mange des truites du ruisseau. Les plaies se referment et les fièvres tombent, et la route paraît moins longue ensuite."
+            },
+            "forage": {
+              "critical-success": "{actor} trouve de la grande camomille, de la consoude et du miel sauvage, tout ce qu'un guérisseur pourrait vouloir. En une seule journée, la compagnie est soignée et bien nourrie.",
+              "success": "{actor} rapporte assez d'herbes pour soulager le pire. Une journée de repos fait le reste.",
+              "failure": "{actor} cueille les mauvaises feuilles, et personne ne se sent beaucoup mieux. Au moins, la vallée est calme.",
+              "critical-failure": "Les jolies fleurs violettes rapportées sont de la ciguë. Quelqu'un s'en aperçoit juste à temps, mais pas avant la première gorgée."
+            }
+          }
+        }
+      }
+    },
+    "amends": {
+      "nodes": {
+        "start": {
+          "text": "Une cavalière aux couleurs d'un magistrat rattrape la compagnie à un gué. Elle porte une lettre scellée et une proposition. Les accusations contre la compagnie, dit-elle, pourraient être oubliées. Il y a une amende à payer, ou un service à rendre : un pont en aval a été emporté, et le village là-bas a besoin de bras solides.",
+          "options": {
+            "fine": "Payer l'amende",
+            "plead": "Plaider la cause de la compagnie",
+            "bridge": "Reconstruire le pont"
+          },
+          "outcomes": {
+            "fine": {
+              "auto": "La cavalière compte les pièces, rédige un reçu avec grand soin et brise le sceau de la lettre. Le nom de la compagnie est de nouveau propre, du moins sur le papier."
+            },
+            "plead": {
+              "critical-success": "{actor} parle si bien, et si sincèrement, que la cavalière déchire la lettre sur-le-champ. Elle indique même où la compagnie pourrait trouver un travail honnête.",
+              "success": "La cavalière écoute et accepte de réduire l'amende. La compagnie paie, et son nom est lavé.",
+              "failure": "La cavalière reste de marbre. L'offre tient toujours, dit-elle, mais le prix n'a pas changé. Elle repart au trot.",
+              "critical-failure": "{actor} plaide, puis discute, puis crie. La cavalière s'en va, et la semaine suivante les affiches doublent la récompense."
+            },
+            "bridge": {
+              "critical-success": "{actor} dirige les travaux, et le pont est debout en trois jours, plus solide qu'avant. Le village organise un festin, le magistrat abandonne toutes les accusations, et l'histoire de la compagnie se répand cette fois pour de bonnes raisons.",
+              "success": "Une semaine de dur labeur, et le pont tient debout. Le magistrat tient parole.",
+              "failure": "Le travail traîne et la rivière ne cesse de monter. Une poutre qui tombe heurte {actor}, et le pont n'est toujours pas fini.",
+              "critical-failure": "Le pont à moitié construit s'effondre sous la première charrette, et le charretier se noie. Le magistrat ajoute une nouvelle accusation aux anciennes."
+            }
+          }
+        }
+      }
+    },
+    "bounty-hunters": {
+      "nodes": {
+        "start": {
+          "text": "Ils arrivent à l'aube : six cavaliers en gris, avec arbalètes, filets et une affiche où les visages de la compagnie sont plutôt bien dessinés. Leur chef, un homme calme muni d'un registre, lit les accusations et la récompense. Il les préférerait vivants, dit-il, mais l'affiche n'insiste pas là-dessus. Derrière eux, la route est la seule issue.",
+          "options": {
+            "fight": "Les combattre",
+            "hide": "Les semer dans les collines",
+            "deal": "Leur proposer une meilleure affaire"
+          },
+          "outcomes": {
+            "fight": {
+              "critical-success": "{actor} abat le chef avant qu'il n'ait refermé son registre, et les autres perdent courage. Parmi ses papiers se trouve la preuve que les accusations ont été achetées par {villain} : la traque est finie.",
+              "success": "Un combat sauvage, et les chasseurs se replient avec leurs blessés. Ils reviendront, mais pas tout de suite.",
+              "failure": "Les chasseurs se battent bien, et salement. La compagnie se dégage, mais {actor} emporte un carreau d'arbalète dans la chair.",
+              "critical-failure": "Les filets tombent, et les arbalètes suivent. La compagnie finit par s'échapper, mais {actor} reste sur la route, perdant beaucoup de sang."
+            },
+            "hide": {
+              "critical-success": "{actor} mène la compagnie à travers un dédale de ravins et revient en arrière en passant par le camp même des chasseurs, leur volant leurs chevaux au passage. Ils marcheront une semaine.",
+              "success": "Trois jours de cachettes et de fausses pistes, et les chasseurs perdent la trace. Pour l'instant.",
+              "failure": "Les chasseurs sont patients. La compagnie leur échappe, mais seulement en abandonnant la moitié de ses affaires.",
+              "critical-failure": "Les chasseurs attendaient au bout du ravin. Un filet s'abat sur {other}, qu'on emmène, et seul un raid désespéré de nuit ramène {other}, couvert de coups."
+            },
+            "deal": {
+              "critical-success": "{actor} fait remarquer que celui qui paie la prime est {villain}, et que cet ennemi ne paie jamais. Le chef réfléchit, ferme son registre et en arrache une page. La traque est finie.",
+              "success": "Les chasseurs acceptent de regarder ailleurs, contre un prix. La compagnie paie, et les affiches disparaissent.",
+              "failure": "Le chef rit et note quelque chose dans son registre. La compagnie s'enfuit en perdant des affaires en route.",
+              "critical-failure": "Le chef fait mine d'accepter, et le filet tombe pendant qu'on se serre la main. On capture {actor}, qu'il faut libérer la nuit seulement après un sauvetage sanglant."
+            }
+          }
+        }
+      }
+    },
+    "hermit": {
+      "nodes": {
+        "start": {
+          "text": "En haut d'une colline, dans une hutte de pierres et de mousse, vit un ermite que toute la vallée craint et visite pourtant. Il jette un regard à la compagnie et dit qu'il voit la malédiction, comme une ombre qui se tiendrait un peu trop près. Il peut la lever, dit-il. Cela fera mal, ou cela coûtera, ou les deux.",
+          "options": {
+            "ordeal": "Subir son épreuve",
+            "pay": "Payer son prix",
+            "study": "Apprendre le rite et l'accomplir soi-même"
+          },
+          "outcomes": {
+            "ordeal": {
+              "critical-success": "{actor} reste assis dans la fumée de l'ermite une nuit et un jour sans broncher. À l'aube, l'ombre s'arrache avec un bruit d'étoffe déchirée, et l'ermite hoche la tête, impressionné.",
+              "success": "L'épreuve est longue et pénible, mais elle fonctionne. La malédiction est partie, et une bonne nuit de sommeil avec.",
+              "failure": "{actor} craque avant la fin. L'ermite hausse les épaules : la malédiction est affaiblie, mais elle est toujours là.",
+              "critical-failure": "La fumée monte à la tête, et dans un accès de folie la hutte prend feu. L'ermite maudit aussi la compagnie, pour faire bonne mesure."
+            },
+            "pay": {
+              "auto": "L'ermite prend l'or, marmonne au-dessus d'un bol d'eau et le vide sur le sol. L'eau est noire. La malédiction est partie."
+            },
+            "study": {
+              "critical-success": "{actor} apprend le rite si vite que l'ermite en est presque vexé. La malédiction est levée, et l'ermite cède un vieux bâton dont il n'a plus besoin.",
+              "success": "Avec l'aide de l'ermite, {actor} accomplit le rite. Cela fonctionne, maladroitement.",
+              "failure": "{actor} se trompe dans les mots, et rien ne se passe. L'ermite soupire et réclame tout de même un paiement.",
+              "critical-failure": "Le rite, mal fait, nourrit la malédiction au lieu de l'affamer. L'ombre devient plus sombre. L'ermite s'enferme dans sa hutte."
+            }
+          }
+        }
+      }
+    },
+    "wayside-shrine": {
+      "nodes": {
+        "start": {
+          "text": "À un carrefour se dresse un petit sanctuaire dédié à une sainte des voyageurs, fraîchement blanchi à la chaux, des fleurs à ses pieds. Une source coule sous l'autel jusqu'à une vasque de pierre. Les pèlerins disent que l'eau guérit ce qui va mal dans le corps et ce qui va mal dans l'âme. Une cloche pend au toit, attendant qu'on la sonne.",
+          "options": {
+            "pray": "Prier et sonner la cloche",
+            "offer": "Laisser une offrande",
+            "bathe": "Se baigner dans la source glacée"
+          },
+          "outcomes": {
+            "pray": {
+              "critical-success": "La cloche sonne clair, et un instant chaque membre de la compagnie entend une femme rire avec bonté. Les malédictions tombent, les fièvres cèdent, et l'eau a un goût de miel.",
+              "success": "{actor} prie longtemps et bien. Quelque chose répond, doucement, et le pire se dissipe.",
+              "failure": "La cloche sonne fêlée, et rien ne répond. L'eau est froide, et seulement froide. La compagnie repart en silence.",
+              "critical-failure": "La cloche se détache de sa poutre et frappe {actor}. Peut-être la sainte n'apprécie-t-elle pas la compagnie de la compagnie."
+            },
+            "offer": {
+              "auto": "Les pièces s'enfoncent dans la vasque, et l'eau tiédit un instant. Les fièvres s'apaisent, mais la malédiction, s'il y en a une, demeure."
+            },
+            "bathe": {
+              "critical-success": "{actor} plonge et ressort hors d'haleine et purifié de tout. Les autres suivent, et tous se sentent comme neufs.",
+              "success": "L'eau froide vole le souffle, puis la fièvre. C'est déjà ça. Le reste suivra peut-être.",
+              "failure": "L'eau est trop froide. {actor} ressort en grelottant et en toussant. La sainte, ce jour-là, ne répond pas.",
+              "critical-failure": "Le froid arrête le cœur un instant. La compagnie sort {actor} de l'eau, et le souffle revient, mais à peine."
+            }
+          }
+        }
+      }
+    },
+    "true-culprit": {
+      "nodes": {
+        "start": {
+          "text": "Dans une taverne pleine de fumée, un greffier ivre se vante des fausses accusations qu'il a rédigées contre bonne monnaie. Il ne reconnaît pas la compagnie. Il nomme l'hôtel de ville où sont gardés les papiers, et le prix qu'on lui a payé, et il rit. Si l'on trouvait ces papiers, la traque prendrait fin.",
+          "options": {
+            "steal": "Voler les papiers",
+            "confront": "Faire avouer le greffier"
+          },
+          "outcomes": {
+            "steal": {
+              "critical-success": "{actor} se glisse de nuit dans l'hôtel de ville et en ressort avec les papiers, le registre du greffier et la bourse qu'on lui a payée. Le magistrat lit le tout au petit-déjeuner et abandonne toutes les accusations.",
+              "success": "Les papiers sont trouvés et remis au magistrat. Cela prend une semaine, mais la traque est levée.",
+              "failure": "Les papiers ne sont pas là où le greffier l'a dit. La compagnie repart les mains vides, et la traque continue.",
+              "critical-failure": "Un garde surprend {actor} la main dans les archives de la ville. Désormais, les accusations sont vraies. La compagnie fuit avant l'aube."
+            },
+            "confront": {
+              "critical-success": "{actor} s'assoit à côté du greffier et lui explique, très calmement, ce qui arrive aux menteurs d'après l'expérience de la compagnie. Il écrit une confession complète sur-le-champ et la signe deux fois.",
+              "success": "Le greffier dessoûle vite et avoue, devant témoins. Cela suffira. La traque sera levée.",
+              "failure": "Le greffier appelle à l'aide, et la compagnie doit partir en hâte. L'occasion est perdue.",
+              "critical-failure": "Les amis du greffier sont le guet de la ville. La compagnie se fraie un chemin à coups de poing, et la récompense de l'affiche augmente encore."
+            }
+          }
+        }
+      }
+    },
+    "villain-meeting": {
+      "nodes": {
+        "start": {
+          "text": "Grâce à ce que la compagnie a appris, elle sait où se réunissent ce soir les fidèles qui servent {villain} : une tour de guet abandonnée au-dessus de la rivière. Depuis les arbres, on voit déjà des lanternes bouger à l'intérieur. Le mot de passe est connu, ou à moitié connu. Il n'y aura pas d'autre occasion comme celle-ci.",
+          "options": {
+            "infiltrate": "Entrer avec le mot de passe",
+            "raid": "Prendre la tour d'assaut"
+          },
+          "outcomes": {
+            "infiltrate": {
+              "critical-success": "{actor} entre, s'assoit parmi les lieutenants de l'ennemi et écoute tout le plan. À minuit, la compagnie connaît les trois prochains coups de l'adversaire, et la bourse de son trésorier.",
+              "success": "{actor} entre et en entend assez avant de s'éclipser. La compagnie sera prête.",
+              "failure": "Le mot de passe est faux, et il faut s'enfuir. Les lieutenants se dispersent, et la réunion est perdue.",
+              "critical-failure": "Ils savaient que quelqu'un viendrait. On saisit {actor}, on frappe, on jette le corps à la rivière, et la compagnie repêche le corps en aval, à peine vivant."
+            },
+            "raid": {
+              "critical-success": "La compagnie prend la tour d'assaut avant que les lanternes ne s'éteignent. Les lieutenants de l'ennemi sont pris, et avec eux un coffre et leurs ordres.",
+              "success": "Un dur combat dans l'escalier, et les lieutenants s'enfuient par la rivière. Ils abandonnent leurs papiers.",
+              "failure": "La tour est mieux défendue qu'il n'y paraissait. La compagnie se replie, et {actor} emporte une blessure.",
+              "critical-failure": "C'était un piège, et les portes se referment derrière la compagnie. Elle s'échappe en sautant de la tour dans la rivière, et {actor} heurte les rochers."
+            }
+          }
+        }
+      }
+    },
+    "climax-tower": {
+      "nodes": {
+        "start": {
+          "text": "Enfin, la compagnie se tient devant la forteresse où se terre {villain} : une tour noire sur un piton rocheux, sa porte close, ses murs bordés de torches. Quelque part au sommet, l'ennemi attend, et sait que la compagnie est là. Toutes les routes de ce récit menaient à cette porte. Il y a la porte, la falaise, et la grille d'égout près de la rivière.",
+          "options": {
+            "gate": "Enfoncer la porte",
+            "climb": "Escalader la falaise",
+            "sewer": "Entrer par les égouts"
+          },
+          "outcomes": {
+            "gate": {
+              "critical-success": "{actor} brise la barre de la porte d'un seul coup, et les gardes derrière jettent leurs armes. La compagnie monte l'escalier sans rencontrer de résistance, et {villain}, voyant cela, se rend sans combattre.",
+              "success": "La porte cède après une longue lutte, et la compagnie se fraie un chemin étage par étage. Au sommet, {villain} attend.",
+              "failure": "La porte résiste trop longtemps, et les archers des remparts font des ravages. Une flèche atteint {actor} avant que la compagnie n'entre.",
+              "critical-failure": "De l'huile bouillante tombe des assommoirs sur {actor}. La compagnie traîne son camarade couvert de brûlures à l'intérieur et poursuit l'ascension, des cris résonnant dans l'escalier."
+            },
+            "climb": {
+              "critical-success": "{actor} trouve des prises que personne d'autre ne voyait et lance une corde aux autres. La compagnie entre par une fenêtre au sommet et surprend {villain} à son bureau, la plume à la main.",
+              "success": "Une longue escalade terrifiante dans le vent, et la compagnie se glisse par une fenêtre près du sommet. Personne ne l'a encore vue.",
+              "failure": "Une prise s'effrite, et {actor} glisse de vingt pieds avant de se rattraper à une corniche. L'escalade continue, plus lente et plus sanglante.",
+              "critical-failure": "{actor} tombe à mi-hauteur et s'écrase sur les rochers en contrebas. Les autres finissent l'escalade dans un silence sinistre, laissant le corps brisé en attendant de revenir le chercher, s'il y a un après."
+            },
+            "sewer": {
+              "critical-success": "{actor} mène la compagnie à travers les égouts, droit dans le trésor de l'ennemi. Avec l'or de la tour en main, les gardes sont achetés, et la trahison vient de gens payés pour être loyaux.",
+              "success": "Dans la fange jusqu'aux genoux, la compagnie atteint les caves sans être vue et monte vers le sommet. Personne ne voudra s'en approcher pendant une semaine.",
+              "failure": "Les égouts sont pleins de rats et de pire encore. {actor} en sort avec une fièvre qui monte déjà.",
+              "critical-failure": "La grille était piégée. Elle s'abat sur {actor}, et les cloches d'alarme sonnent dans toute la tour."
+            }
+          }
+        },
+        "top": {
+          "text": "Le sommet de la tour est une salle ronde pleine de cartes et de bougies, ouverte au vent d'un côté. {villain} se tient au bord, calme, une lame à la main et le sourire aux lèvres. « Vous êtes venus de si loin, dit l'ennemi. Voyons si cela en valait la peine. »",
+          "options": {
+            "duel": "Croiser le fer",
+            "talk": "Retourner les gens de l'ennemi"
+          },
+          "outcomes": {
+            "duel": {
+              "critical-success": "{actor} désarme {villain} en trois passes et tient la lame sous la gorge de l'ennemi. Le récit s'achève sur une reddition, et le trésor de la tour s'ouvre pour la compagnie.",
+              "success": "Un long duel désespéré, et {villain} finit par tomber. La tour se tait, et c'est fini.",
+              "failure": "{villain} est trop habile. La compagnie ne l'emporte que lorsque l'ennemi recule dans le vide plutôt que d'être pris, et {actor} saigne d'une profonde entaille.",
+              "critical-failure": "La lame de l'ennemi trouve le cœur de la personne en face, ou presque. {villain} s'enfuit dans la nuit en riant, et la tour brûle derrière la compagnie."
+            },
+            "talk": {
+              "critical-success": "{actor} ne parle pas à {villain} mais aux gardes près de la porte, et ils écoutent. Un à un, ils baissent leurs armes, et l'ennemi se retrouve seul.",
+              "success": "Assez de gardes hésitent pour faire pencher la balance. La compagnie capture {villain}.",
+              "failure": "Les gardes vacillent mais ne changent pas de camp. Le combat qui suit est laid, et {villain} s'échappe dans le chaos.",
+              "critical-failure": "Les gardes éclatent de rire. La compagnie est jetée dans l'escalier, et {villain} garde la tour."
+            }
+          }
+        }
+      }
+    },
+    "climax-bridge": {
+      "nodes": {
+        "start": {
+          "text": "La poursuite s'achève sur un vieux pont de pierre au-dessus d'une gorge, en pleine tempête. {villain} attend au milieu, entouré de lames à gages, et derrière l'ennemi l'autre bout du pont s'effrite déjà. La rivière gronde cent pieds plus bas. Les éclairs montrent tous les visages, puis les reprennent.",
+          "options": {
+            "charge": "Charger sur le pont",
+            "shoot": "Tirer depuis la rive",
+            "talk": "Interpeller les lames à gages"
+          },
+          "outcomes": {
+            "charge": {
+              "critical-success": "{actor} traverse les lames à gages comme une vague, et elles s'enfuient par où elles sont venues. Au milieu d'un pont qui meurt, il ne reste à {villain} d'autre choix que de se rendre.",
+              "success": "Les lames à gages reculent pas à pas. Bientôt, seul l'ennemi se tient entre la compagnie et la fin du récit.",
+              "failure": "Les lames à gages tiennent bon, et {actor} reçoit une entaille sur les pierres glissantes. La compagnie avance malgré tout.",
+              "critical-failure": "{actor} glisse sur la pierre mouillée et passe par-dessus le parapet, s'y retenant d'une main. La compagnie hisse la personne qui tombait, couverte de sang, sous le regard souriant de l'ennemi."
+            },
+            "shoot": {
+              "critical-success": "{actor} tire : le premier trait coupe la corde de fuite de l'ennemi, le second cloue sa cape au parapet. C'est fini avant que les lames à gages ne comprennent.",
+              "success": "À l'abri des flèches tirées par {actor}, la compagnie traverse jusqu'au milieu du pont. L'ennemi attend.",
+              "failure": "Le vent emporte les flèches. La compagnie doit traverser sous les lames des mercenaires. {actor} en garde une estafilade.",
+              "critical-failure": "Un carreau répond depuis le pont et frappe {actor} en pleine poitrine. La compagnie avance sans attendre, parce qu'il n'y a pas le temps."
+            },
+            "talk": {
+              "critical-success": "{actor} rappelle aux mercenaires que les morts ne touchent pas de solde. Ils regardent le pont qui s'effrite, puis {villain}, et s'en vont en emmenant l'ennemi comme prisonnier à vendre.",
+              "success": "La moitié des mercenaires perd courage et s'en va. Le reste ne fait pas le poids face à la compagnie.",
+              "failure": "Les mercenaires rient, et la compagnie doit les affronter sur le pont. {actor} y gagne une entaille.",
+              "critical-failure": "Les cris enragent les mercenaires, qui chargent aussitôt. Un coup terrasse {actor} dès le premier assaut."
+            }
+          }
+        },
+        "middle": {
+          "text": "Désormais, seul {villain} se tient au milieu du pont, et les pierres derrière l'ennemi tombent dans la gorge une à une. Il n'y a plus nulle part où fuir. L'ennemi lève une main, et quelque chose y luit.",
+          "options": {
+            "rush": "Foncer avant le sort",
+            "ward": "Répondre à la magie par la magie"
+          },
+          "outcomes": {
+            "rush": {
+              "critical-success": "{actor} franchit le dernier tronçon en trois bonds et fait tomber l'objet luisant dans la rivière. L'ennemi est pris, et le pont s'effondre un instant après que tout le monde l'a quitté.",
+              "success": "{actor} atteint {villain} au moment où le sort s'étouffe. L'ennemi est traîné hors du pont avant qu'il ne tombe.",
+              "failure": "Le sort éclate, et le pont avec lui. {villain} tombe dans la gorge, emportant les réponses que cherchait la compagnie, et {actor} reste suspendu à une pierre brisée jusqu'à ce qu'on vienne à l'aide.",
+              "critical-failure": "Le sort frappe {actor} en pleine poitrine. {villain} saute du bord sur une corde qui l'attendait et disparaît dans la tempête en riant."
+            },
+            "ward": {
+              "critical-success": "Le bouclier dressé par {actor} renvoie le sort à son lanceur. {villain} tombe à genoux sur les pierres dans un nuage de fumée, et la tempête semble se calmer aussitôt.",
+              "success": "Le sort rencontre le sort, et la lumière s'éteint entre eux. La compagnie s'empare de l'ennemi, à bout de forces.",
+              "failure": "Le bouclier se brise, et le souffle projette la compagnie en arrière. Quand la fumée se dissipe, {villain} a disparu, et la moitié du pont aussi.",
+              "critical-failure": "Les deux sorts s'emmêlent et explosent. La compagnie est projetée du pont dans la rivière, et on repêche {actor} à peine en vie."
+            }
+          }
+        }
+      }
+    },
+    "climax-rite": {
+      "nodes": {
+        "start": {
+          "text": "Dans la chapelle en ruine au cœur des plans de l'ennemi, le rite a déjà commencé. Des silhouettes en robe psalmodient autour d'un cercle de bougies noires, et l'air a un goût de fer. Au centre se tient {villain}, bras levés, et les ombres sur les murs bougent toutes seules. Les portes ne sont pas gardées : personne n'imaginait qu'on oserait.",
+          "options": {
+            "break": "Briser le cercle par un contre-sort",
+            "rush": "Charger les psalmodieurs",
+            "candles": "Se glisser et souffler les bougies"
+          },
+          "outcomes": {
+            "break": {
+              "critical-success": "Le contre-sort lancé par {actor} souffle toutes les bougies noires d'un coup. Les psalmodieurs s'égaillent, les ombres s'immobilisent, et {villain} reste dans le noir, soudain très ordinaire.",
+              "success": "Le cercle se fissure, et le chant faiblit. {villain} se retourne, ivre de rage.",
+              "failure": "Le contre-sort entame à peine le cercle, et le contrecoup laisse {actor} sans souffle. Le cercle tient encore, à peine.",
+              "critical-failure": "Le rite boit le contre-sort et s'en trouve renforcé. Une ombre du mur se glisse dans la bouche ouverte, et {actor} la sent descendre."
+            },
+            "rush": {
+              "critical-success": "{actor} charge à travers les psalmodieurs en renversant les bougies, et le rite s'effondre en cris. La compagnie cueille {villain} dans la mêlée des robes en fuite.",
+              "success": "Les psalmodieurs rompent et s'enfuient. Seul reste l'ennemi, au centre d'un cercle mourant.",
+              "failure": "Les psalmodieurs se défendent au couteau. Une lame entaille {actor}, mais le cercle est brisé.",
+              "critical-failure": "Entrer dans le cercle était une erreur. Les ombres se referment sur {actor}, qui ressort de l'autre côté, hors d'haleine, une marque noire sur la peau."
+            },
+            "candles": {
+              "critical-success": "{actor} éteint les bougies une à une dans le dos des psalmodieurs. Quand la dernière meurt, le rite meurt avec elle, et {villain} reste à hurler dans le noir.",
+              "success": "La moitié des bougies s'éteignent avant que quiconque ne s'en aperçoive. Le rite trébuche.",
+              "failure": "Un psalmodieur repère {actor} et donne l'alerte. La compagnie doit se battre pour atteindre le centre.",
+              "critical-failure": "{actor} souffle une bougie qui ne devait pas l'être. Quelque chose dans le rite se tourne et regarde la main qui l'a soufflée."
+            }
+          }
+        },
+        "heart": {
+          "text": "Au cœur du cercle brisé, {villain} psalmodie toujours, plus vite à présent, et les dalles du sol se fendent. Ce que le rite appelait est très proche. Il y a le temps pour une chose, peut-être deux.",
+          "options": {
+            "silence": "Faire taire l'ennemi",
+            "seal": "Sceller les fissures avec les bons mots"
+          },
+          "outcomes": {
+            "silence": {
+              "critical-success": "{actor} frappe avant le dernier mot, et le chant s'arrête. Les fissures du sol se referment comme des plaies qui guérissent, et les ombres redeviennent des ombres.",
+              "success": "Le chant se brise en un cri. {villain} tombe, et le rite s'achève sur un soupir.",
+              "failure": "Le chant s'arrête, mais pas avant que quelque chose ne se glisse par les fissures et ne s'enfuie dans la nuit. La compagnie l'emporte, et se demande pour combien de temps.",
+              "critical-failure": "{villain} achève le dernier mot. Le sol s'ouvre, la chapelle s'écroule, et la compagnie sort des décombres à l'aube, la marque du rite gravée sur {actor}."
+            },
+            "seal": {
+              "critical-success": "{actor} trouve les mots de clôture dans le livre même du rite et les lit à l'envers. Les fissures se scellent, le chant tombe en cendres dans la bouche de l'ennemi, et la chapelle n'est plus qu'une ruine.",
+              "success": "Les mots retiennent les fissures assez longtemps pour que le rite échoue. La compagnie capture {villain}, qui délire.",
+              "failure": "Les mots ne marchent qu'à moitié. Les fissures se referment, mais la chapelle s'écroule, et {villain} s'échappe sous la poussière.",
+              "critical-failure": "Le mauvais mot élargit les fissures. La compagnie fuit la chapelle qui s'effondre, et {actor} en ramène quelque chose qui aurait dû rester en dessous."
+            }
+          }
+        }
+      }
+    },
+    "climax-chase": {
+      "nodes": {
+        "start": {
+          "text": "{villain} a pris la fuite, et la compagnie talonne l'ennemi à travers une forêt nocturne, guidée par le bruit des sabots et l'éclat d'une lanterne. Les branches fouettent les visages, les racines accrochent les pieds, et la rivière n'est pas loin : une fois qu'elle sera franchie, la piste sera perdue à jamais. La lanterne est encore en vue. À peine.",
+          "options": {
+            "run": "Rattraper l'ennemi à la course",
+            "track": "Prendre le raccourci vers le gué",
+            "shoot": "Tirer sur la lanterne"
+          },
+          "outcomes": {
+            "run": {
+              "critical-success": "{actor} coupe par un ravin et ressort devant le cheval, saisissant la bride au passage. La chute envoie {villain} dans les fougères, et la compagnie tient l'ennemi aussitôt.",
+              "success": "La compagnie tient le rythme, les poumons en feu, et atteint la berge au moment où le cheval trébuche dans les hauts-fonds. L'ennemi est à portée.",
+              "failure": "{actor} trébuche sur une racine en pleine course et se relève en boitant. La compagnie atteint la rivière en retard.",
+              "critical-failure": "{actor} court droit dans un à-pic invisible dans le noir et s'écrase sur les pierres en contrebas. La compagnie doit choisir entre l'ennemi et les siens, et choisit les deux, mal."
+            },
+            "track": {
+              "critical-success": "{actor} sait où le cheval doit traverser, et la compagnie attend au gué quand {villain} arrive. L'ennemi tire sur les rênes, voit les lames et met pied à terre sans un mot.",
+              "success": "Le raccourci fonctionne, presque. La compagnie et {villain} atteignent le gué au même instant.",
+              "failure": "Le raccourci est une tourbière. La compagnie s'en extirpe et atteint la rivière alors que l'ennemi est déjà dans l'eau.",
+              "critical-failure": "Le raccourci mène à une fosse de chasseur garnie de pieux. {actor} y tombe, et il faut tirer {actor} de là sans une seconde à perdre."
+            },
+            "shoot": {
+              "critical-success": "{actor} tire, et la flèche fracasse la lanterne ; le cheval, aveuglé et brûlé, désarçonne son cavalier. On trouve {villain} pris dans les ronces, à jurer.",
+              "success": "La lanterne s'éteint, et le cheval ralentit dans le noir. La compagnie rattrape l'ennemi à la rivière.",
+              "failure": "La flèche manque, et l'ennemi sait désormais exactement où est la compagnie. Un carreau revient de l'obscurité et effleure {actor}.",
+              "critical-failure": "La flèche touche la lanterne, qui met le feu à la forêt sèche. La compagnie court à travers les flammes, et les flammes marquent cruellement {actor}."
+            }
+          }
+        },
+        "river": {
+          "text": "La rivière est haute et rapide, et {villain} est au milieu, le cheval luttant contre le courant. Sur l'autre rive, les alliés de l'ennemi attendent avec des torches. C'est maintenant ou jamais.",
+          "options": {
+            "wade": "Se jeter à l'eau",
+            "call": "Interpeller les alliés de l'ennemi"
+          },
+          "outcomes": {
+            "wade": {
+              "critical-success": "{actor} lutte contre le courant, atteint le cheval et ramène {villain} sur la berge par le col. Les torches de l'autre rive s'éteignent une à une tandis que les alliés de l'ennemi s'éclipsent.",
+              "success": "Une lutte brutale dans l'eau froide, et l'ennemi est ramené sur la berge, à moitié noyé et vaincu. Les torches de l'autre rive s'éteignent.",
+              "failure": "Le courant est trop fort. {villain} atteint l'autre rive et ses alliés, et la compagnie reste de son côté, trempée et les mains vides. Les plans de l'ennemi, au moins, sont ruinés.",
+              "critical-failure": "La rivière emporte {actor} sous l'eau. Quand la compagnie parvient à sortir {actor} de là, l'autre rive est sombre et vide, et l'ennemi a disparu."
+            },
+            "call": {
+              "critical-success": "{actor} crie par-dessus l'eau le prix de la tête de l'ennemi, et qui le paie. Les torches de l'autre rive se tournent vers {villain}, et la compagnie n'a plus qu'à attendre.",
+              "success": "Les alliés de l'autre rive hésitent assez longtemps pour que la compagnie entre dans l'eau et ramène {villain}. C'est fini.",
+              "failure": "Les alliés de l'autre rive sortent {villain} de l'eau et disparaissent dans les arbres. La compagnie a arrêté le plan, mais pas l'ennemi.",
+              "critical-failure": "Une volée répond depuis l'autre rive. {actor} s'effondre sur les galets, et {villain} disparaît au galop dans la nuit."
+            }
+          }
+        }
+      }
+    },
+    "climax-parley": {
+      "nodes": {
+        "start": {
+          "text": "{villain} a demandé à parlementer, dans la grande salle d'un seigneur neutre, devant témoins. Les nobles se pressent sur les bancs, les gardes longent les murs, et l'on sert un vin que personne ne boit. L'ennemi sourit de l'autre côté de la longue table et propose ses conditions. Chacun dans la salle sait que ce qui sera dit ce soir décidera de la fin.",
+          "options": {
+            "expose": "Dévoiler les mensonges de l'ennemi",
+            "sway": "Rallier les nobles",
+            "threaten": "Défier l'ennemi du regard"
+          },
+          "outcomes": {
+            "expose": {
+              "critical-success": "{actor} expose les preuves une à une, si clairement que les nobles se lèvent un par un et tournent le dos à {villain}. Les gardes du seigneur font le reste.",
+              "success": "Les preuves ébranlent la salle. {villain} cesse de sourire. Il faut maintenant porter le coup final.",
+              "failure": "Les preuves sont minces, et les nobles murmurent. {villain} sourit plus largement. La partie est loin d'être gagnée.",
+              "critical-failure": "La preuve principale apportée par {actor} se révèle être un faux glissé par l'ennemi. La salle retient son souffle, et c'est la compagnie qui se retrouve accusée."
+            },
+            "sway": {
+              "critical-success": "{actor} parle des villages, des puits, des morts, et la salle se tait. Le seigneur neutre se lève et se range aux côtés de la compagnie, et l'on met {villain} aux fers.",
+              "success": "La moitié des nobles penche vers la compagnie. L'autre moitié attend la réponse de l'ennemi.",
+              "failure": "Les nobles ont été achetés, et ils bâillent pendant le discours. L'ennemi a l'avantage.",
+              "critical-failure": "{actor} insulte l'hôte par mégarde, et la bienveillance du seigneur se change en glace. L'ennemi saute sur la bévue."
+            },
+            "threaten": {
+              "critical-success": "{actor} ne dit rien, se contente de fixer l'ennemi, et la salle regarde {villain} pâlir, bafouiller et finalement avouer devant tous. Les gardes n'ont besoin d'aucun ordre de plus.",
+              "success": "Le sourire de l'ennemi vacille un instant, et les nobles le remarquent. La salle se tend.",
+              "failure": "L'ennemi éclate de rire, et la salle rit avec lui. La compagnie passe pour une bande de brutes parmi les nobles.",
+              "critical-failure": "Un garde prend ce regard pour une menace et tire l'épée. Dans la bousculade, un coup abat {actor}, et la compagnie passe pour l'agresseur."
+            }
+          }
+        },
+        "verdict": {
+          "text": "Le seigneur neutre lève la main pour demander le silence. Chacun a parlé, et la salle attend un dernier mot avant le verdict. {villain} se renverse dans son siège, sûr de soi. La compagnie a une dernière chance de faire pencher la balance.",
+          "options": {
+            "final-word": "Prononcer le dernier mot",
+            "witness": "Faire entrer un témoin surprise"
+          },
+          "outcomes": {
+            "final-word": {
+              "critical-success": "{actor} parle brièvement et simplement, et le seigneur hoche la tête avant la fin. Le verdict tombe : l'ennemi est dépouillé de tout, et la compagnie est remerciée devant toute la cour.",
+              "success": "Les mots suffisent. Le seigneur tranche contre {villain}, et les gardes s'approchent.",
+              "failure": "Le seigneur coupe la poire en deux : l'ennemi est banni, mais garde vie et fortune. C'est déjà ça.",
+              "critical-failure": "Le seigneur donne raison à {villain}. La compagnie est escortée hors de la salle, et au matin elle est recherchée dans toutes les villes de la région."
+            },
+            "witness": {
+              "critical-success": "{actor} a gardé un témoin caché toute la soirée : un des propres serviteurs de l'ennemi, qui raconte tout. La salle explose, et les gardes emmènent {villain} avant la fin des cris.",
+              "success": "Le témoin est nerveux mais convaincant. Le seigneur tranche contre {villain}.",
+              "failure": "Le témoin perd courage et marmonne. La sentence est le bannissement, sans autre châtiment.",
+              "critical-failure": "Le témoin regarde {villain}, puis la compagnie, et ment. La salle se retourne, et la compagnie s'échappe de justesse."
+            }
+          }
+        }
+      }
+    },
+    "climax-flood": {
+      "nodes": {
+        "start": {
+          "text": "Le barrage au-dessus de la vallée a été miné, et {villain} attend sur la crête, une torche à la main, prêt à allumer la mèche. En contrebas, toute une ville dort. La compagnie atteint le pied du barrage alors que la pluie tourne à l'orage. L'eau derrière le mur déborde déjà par le haut.",
+          "options": {
+            "stairs": "Gravir l'escalier en courant",
+            "fuse": "Trouver et couper la mèche",
+            "warn": "Réveiller d'abord la ville"
+          },
+          "outcomes": {
+            "stairs": {
+              "critical-success": "{actor} monte les marches trois par trois et atteint la crête avant que la torche ne s'abaisse. Une bourrade, et voilà {villain} à terre, la torche s'éteignant en sifflant dans une flaque.",
+              "success": "La compagnie atteint la crête à bout de souffle, au moment où {villain} se retourne pour lui faire face. L'orage hurle autour d'eux.",
+              "failure": "Les marches sont glissantes, et {actor} fait une lourde chute à mi-hauteur. Les autres continuent.",
+              "critical-failure": "Une partie de l'escalier s'effondre sous {actor}, qui tombe dans le déversoir. Les autres entendent le cri par-dessus l'orage et continuent de monter, parce que la ville passe avant."
+            },
+            "fuse": {
+              "critical-success": "{actor} suit la mèche jusqu'aux charges et les retire une à une. Quand {villain} allume la torche, rien ne se passe, et l'ennemi n'a que le temps de jurer avant l'arrivée de la compagnie.",
+              "success": "{actor} coupe la mèche principale. Il ne reste que quelques charges, et {villain} tient toujours la torche.",
+              "failure": "Les mèches sont nombreuses et cachées dans le noir. {actor} en coupe quelques-unes, et le reste dépend de qui atteindra la crête à temps.",
+              "critical-failure": "Une charge explose, et {actor} prend le souffle en pleine figure. Tout le monde est renversé, et le barrage gémit."
+            },
+            "warn": {
+              "critical-success": "{actor} sonne la cloche de la ville et fait monter tout le monde sur les hauteurs en un temps record. Puis les habitants, furieux, gravissent le barrage avec la compagnie, et {villain} disparaît sous une foule de boulangers en colère.",
+              "success": "La ville se réveille et fuit vers les hauteurs. La compagnie peut maintenant affronter {villain} sans craindre pour les dormeurs.",
+              "failure": "Réveiller la ville prend trop de temps, et la panique ralentit tout. La compagnie gravit le barrage en retard.",
+              "critical-failure": "La panique tourne à la bousculade dans les rues étroites, et des gens sont piétinés. Quelqu'un en accuse la compagnie, et le cri est repris."
+            }
+          }
+        },
+        "crest": {
+          "text": "Sur la crête du barrage, dans le vent hurlant, {villain} tient la torche au-dessus de la dernière mèche. L'eau se déverse sur les pierres de part et d'autre. L'ennemi regarde la compagnie et rit : un pas de plus, et la torche tombe.",
+          "options": {
+            "grab": "Bondir sur la torche",
+            "talk": "Convaincre l'ennemi de renoncer"
+          },
+          "outcomes": {
+            "grab": {
+              "critical-success": "{actor} bondit, attrape la torche en pleine chute et la jette dans le réservoir. On saisit {villain} avant que la vapeur ne se dissipe, et le barrage tient.",
+              "success": "{actor} écarte la torche, qui s'éteint sous la pluie. La compagnie capture {villain}.",
+              "failure": "La torche tombe, et une charge explose. Le barrage se fissure mais tient, la moitié de la vallée est inondée, et {villain} s'échappe dans la confusion.",
+              "critical-failure": "Le barrage cède. La compagnie est emportée avec le mur, et on retrouve {actor} à l'aube dans les champs noyés, respirant à peine. De l'ennemi, aucune trace."
+            },
+            "talk": {
+              "critical-success": "{actor} parle de la ville en contrebas, des enfants qui y dorment, et la torche tremble. Enfin, {villain} la jette à l'eau et s'assoit sur les pierres, à bout.",
+              "success": "L'ennemi hésite assez longtemps pour que la compagnie s'approche et prenne la torche. En contrebas, la ville dort, sans rien savoir.",
+              "failure": "L'ennemi écoute, puis lâche quand même la torche et saute du barrage. La charge est petite, la ville est sauvée, mais les réponses se noient avec {villain}.",
+              "critical-failure": "L'ennemi rit et laisse tomber la torche. Le barrage éclate, et la compagnie survit de justesse au déluge. {actor} en porte les marques."
+            }
+          }
+        }
+      }
+    },
+    "turncoat": {
+      "nodes": {
+        "start": {
+          "text": "Le sympathique rétameur qui partage le feu de la compagnie depuis trois nuits n'est pas un rétameur. Ce soir, quelqu'un le surprend à écrire une lettre près des braises, et la lettre est adressée à {villain}. Il ne s'enfuit pas. Il plie la lettre, sourit d'un air las, et dit que tout le monde a un prix, et que le sien peut encore être payé.",
+          "options": {
+            "pay": "Le payer pour qu'il change de camp",
+            "press": "Le faire parler",
+            "trap": "Le laisser envoyer une fausse lettre"
+          },
+          "outcomes": {
+            "pay": {
+              "auto": "Le rétameur compte les pièces, brûle la lettre et en écrit une autre pleine de mensonges. À l'aube, il est parti, et la compagnie ne saura jamais quelle lettre il a vraiment envoyée."
+            },
+            "press": {
+              "critical-success": "{actor} n'élève pas la voix une seule fois, et le rétameur dit tout : noms, lieux, prochain coup de l'ennemi. Il rend même ce qu'il a volé dans les sacs.",
+              "success": "Le rétameur parle, à contrecœur, et la compagnie en apprend assez pour se méfier. On le renvoie sans ses bottes.",
+              "failure": "Le rétameur se moque des menaces et rit. Au matin, il a disparu, et un sac avec lui.",
+              "critical-failure": "Le rétameur tire un couteau caché dans sa manche et ouvre le flanc à {actor} avant de disparaître dans la nuit. Sa lettre, enfin envoyée, donne le nom de chacun dans la compagnie."
+            },
+            "trap": {
+              "critical-success": "{actor} laisse croire au rétameur qu'il n'a pas été vu et glisse une fausse page dans sa lettre. Des semaines plus tard, les gens de l'ennemi chercheront encore dans la mauvaise vallée.",
+              "success": "La fausse page part avec la lettre. Cela aidera peut-être, ou non. Le rétameur part à l'aube, sans se douter de rien.",
+              "failure": "Le rétameur remarque l'échange et part dans la nuit avec la vraie lettre. La compagnie n'a rien gagné.",
+              "critical-failure": "Le rétameur trouve la fausse page et comprend tout. Sa lettre suivante dit à l'ennemi exactement où dort la compagnie. Des cavaliers arrivent avant l'aube."
+            }
+          }
+        }
+      }
+    },
+    "razed-village": {
+      "nodes": {
+        "start": {
+          "text": "Le village où la compagnie avait été accueillie il y a une semaine n'est plus que cendres. Seules les cheminées tiennent encore debout, noires contre le ciel. Les survivants campent dans le verger, et tous se tournent vers la compagnie. Une femme aux mains brûlées raconte que des cavaliers sont venus le lendemain du départ de la compagnie, demandant qui l'avait aidée. Le verger devient très silencieux.",
+          "options": {
+            "rebuild": "Rester aider à reconstruire",
+            "speak": "Parler aux survivants",
+            "track": "Suivre la piste des cavaliers"
+          },
+          "outcomes": {
+            "rebuild": {
+              "critical-success": "{actor} dirige les travaux de l'aube au crépuscule, et en quelques jours les premiers toits sont debout. Les villageois pardonnent, puis font mieux : ils jurent de surveiller les routes pour la compagnie.",
+              "success": "Quelques jours de dur labeur, et le pire est déblayé. Les villageois ne pardonnent pas, mais ils comprennent.",
+              "failure": "Le travail est trop lourd, et une poutre calcinée tombe sur {actor}. Les villageois regardent sans aider.",
+              "critical-failure": "Un mur s'effondre sur {actor} dans les ruines. Les villageois disent que c'est un jugement, et certains le disent assez fort pour que toute la route l'entende."
+            },
+            "speak": {
+              "critical-success": "{actor} ne cherche pas d'excuses, ne fait que des promesses, et les survivants écoutent. Quand la compagnie repart, un vieil homme lui donne l'épée de son fils et demande qu'elle serve bien.",
+              "success": "Les survivants écoutent en silence. Personne ne jette rien, et c'est déjà ça.",
+              "failure": "Les mots sonnent creux au-dessus des cendres. La compagnie repart, tous les regards dans le dos.",
+              "critical-failure": "Un père en deuil attaque {actor} avec une fourche, et les autres ne l'arrêtent pas. L'histoire qui suit raconte que la compagnie a amené les cavaliers exprès."
+            },
+            "track": {
+              "critical-success": "{actor} suit les traces de sabots jusqu'au camp des cavaliers, et la compagnie le prend de nuit. Les biens volés aux villageois leur sont rendus, avec les intérêts.",
+              "success": "Les traces mènent à un feu de camp éteint et à une sacoche oubliée contenant des ordres. La compagnie sait maintenant qui les a donnés.",
+              "failure": "La piste se perd dans une rivière. Deux jours de perdus pour rien.",
+              "critical-failure": "Les cavaliers attendaient qu'on les suive. La compagnie entre droit dans leur camp, et {actor} paie l'erreur."
+            }
+          }
+        }
+      }
+    },
+    "envoy": {
+      "nodes": {
+        "start": {
+          "text": "Une personne à cheval, vêtue de gris, attend au carrefour sous un drapeau blanc. L'émissaire vient de la part de l'ennemi, {villain}, et l'offre est simple : un coffre d'or, assez pour que chaque membre de la compagnie vive tranquille des années, en échange de son renoncement. Le coffre est ouvert, et il est bien réel. L'émissaire attend une réponse et ne semble pas s'inquiéter de laquelle.",
+          "options": {
+            "refuse": "Refuser, et dire pourquoi",
+            "take": "Prendre l'or",
+            "feint": "Faire mine d'accepter, et suivre"
+          },
+          "outcomes": {
+            "refuse": {
+              "critical-success": "{actor} refuse si simplement et si fièrement que l'escorte de l'émissaire s'agite, mal à l'aise. L'un d'eux reste en arrière après son départ, et dit à la compagnie où se trouve la faiblesse de l'ennemi.",
+              "success": "L'émissaire referme le coffre, s'incline et repart. La compagnie regarde l'or s'éloigner, et personne ne dit rien.",
+              "failure": "Le refus sort avec colère, et l'émissaire sourit comme si c'était le but. La compagnie a montré son caractère.",
+              "critical-failure": "{actor} insulte l'émissaire, sa famille et {villain} d'une seule traite. Le drapeau blanc tombe, et l'escorte tire l'acier."
+            },
+            "take": {
+              "auto": "La compagnie prend le coffre. L'émissaire sourit et s'en va, sûr de son marché. Que la compagnie tienne parole est une autre histoire, et {villain} sera très en colère de l'apprendre."
+            },
+            "feint": {
+              "critical-success": "{actor} accepte sans sourciller, puis suit l'escorte de l'émissaire jusqu'à ses maîtres. L'or reste à la compagnie, et les secrets de l'ennemi aussi.",
+              "success": "L'émissaire croit le mensonge, pour l'instant. La compagnie empoche une bourse en avance et poursuit sa route.",
+              "failure": "L'émissaire voit clair dans le mensonge et repart avec le coffre. Désormais, {villain} sait que la compagnie ne s'achète pas.",
+              "critical-failure": "L'émissaire voit clair dans le mensonge et fait un signe. Des arbalètes répondent depuis les haies, et {actor} reçoit un carreau destiné à tous."
+            }
+          }
+        }
+      }
+    }
+  },
+  "villains": {
+    "villain-lantern-widow": {
+      "name": "Vessaline Crowe",
+      "epithet": "la Veuve aux lanternes"
+    },
+    "villain-saltless-king": {
+      "name": "Orrin Malhallow",
+      "epithet": "le Roi sans sel"
+    },
+    "villain-grey-ledger": {
+      "name": "Thaddeus Ilvarric",
+      "epithet": "Gardien du Registre gris"
+    },
+    "villain-bog-abbess": {
+      "name": "Mère Sorrowmere",
+      "epithet": "l'Abbesse des tourbières"
+    },
+    "villain-smiling-knife": {
+      "name": "Kestrel Vane",
+      "epithet": "le Couteau qui sourit"
+    },
+    "villain-hundred-voices": {
+      "name": "Aubrel Sallow",
+      "epithet": "l'Homme aux cent voix"
+    }
+  },
+  "goals": {
+    "goal-reliquary": {
+      "title": "Le Reliquaire volé",
+      "text": "Le reliquaire des chapelles de montagne a disparu, et toutes les pistes mènent à {villain}. Sans lui, les cols ne rouvriront pas au printemps."
+    },
+    "goal-bitter-wells": {
+      "title": "Les Puits amers",
+      "text": "Un à un, les puits de la vallée deviennent amers. Les villageois murmurent un nom : {villain}. Il faut trouver la source avant la saison sèche."
+    },
+    "goal-lost-heir": {
+      "title": "L'Héritière perdue",
+      "text": "L'héritière d'une petite baronnie a été enlevée dans son lit, et la demande de rançon porte le sceau suivant : {villain}. Sa famille n'a pas d'armée, seulement vous."
+    },
+    "goal-red-ledger": {
+      "title": "Dettes à l'encre rouge",
+      "text": "Tout un bourg marchand a vendu son âme, ligne après ligne, dans un registre tenu par {villain}. Brûlez le registre, et le bourg sera libre."
+    },
+    "goal-barrows": {
+      "title": "Les Tertres sans repos",
+      "text": "Les vieux tertres de la lande ont commencé à s'ouvrir, et ce qui en sort obéit à {villain}. Le rite doit être brisé avant la prochaine lune noire."
+    },
+    "goal-march-fires": {
+      "title": "Feux sur la marche",
+      "text": "Deux baronnies sont à une étincelle de la guerre, et {villain} ne cesse d'allumer des feux sur leur frontière. Il faut le prouver, et y mettre fin."
+    }
+  },
+  "dire": {
+    "deathsDoor": {
+      "label": "Aux portes de la mort",
+      "hint": "Blessures graves : −15 à toutes les compétences. Un autre échec critique du corps tue, sauf si une potion de soin retient au bord du gouffre. Le repos, un guérisseur ou des soins peuvent réparer cela."
+    },
+    "gravelyIll": {
+      "label": "Gravement malade",
+      "hint": "Une fièvre qui ne tombe pas : −10 à toutes les compétences. Un autre échec critique du corps peut tuer. Un guérisseur, des herbes ou un long repos en viennent à bout."
+    },
+    "cursed": {
+      "label": "Maudit",
+      "hint": "Chaque jet est lancé deux fois et le pire est gardé. Un autre désastre magique et la malédiction s'enracine (−10 à toutes les compétences). Un ermite, un sanctuaire ou un rite peuvent la lever."
+    },
+    "outlawed": {
+      "label": "Hors-la-loi",
+      "hint": "La compagnie est recherchée : −5 aux compétences sociales. Un autre coup porté à sa réputation, et elle sera traquée. Réparer ses torts, payer une amende ou une bonne action lavent son nom."
+    },
+    "hunted": {
+      "label": "Traqués",
+      "hint": "Des chasseurs de primes suivent la piste : −10 aux compétences sociales, et ils viendront. Seules la preuve de votre innocence ou une entente y mettent fin."
+    },
+    "swornEnemy": {
+      "label": "Ennemi juré",
+      "hint": "Quelqu'un de puissant a juré la perte de la compagnie : −5 aux compétences sociales. Réparer ses torts ou un haut fait peuvent arranger cela ; un autre coup, et vous serez traqués."
+    }
+  },
+  "narrator": {
+    "classic": {
+      "opening": [
+        "Une nouvelle route s'ouvre devant la compagnie. Quelque part au bout attend {villain}, et commence le récit suivant : {goal}.",
+        "La compagnie reprend la route. Des nouvelles sont arrivées, un nom revient sans cesse : {villain}. Une affaire en découle : {goal}."
+      ],
+      "end-victory": [
+        "C'est accompli. Pour un temps, les routes seront plus calmes grâce à la compagnie.",
+        "Victoire, nette et durement gagnée. La compagnie se repose, et le pays respire."
+      ],
+      "end-bittersweet": [
+        "C'est terminé, mais pas comme on l'espérait. La compagnie repart, le cœur plus lourd.",
+        "Une victoire, en quelque sorte, payée au prix fort. Certaines dettes ne se règlent qu'au coin du feu, des années plus tard."
+      ],
+      "end-defeat": [
+        "La compagnie a échoué. Le pays s'en souviendra, et la compagnie aussi.",
+        "Défaite. Pas la fin de la route, mais un long et amer détour."
+      ],
+      "dire": [
+        "Un tournant grave. Ce qui s'est passé ici suivra la compagnie."
+      ],
+      "escalation": ["Le malheur s'ajoute au malheur, et le pire arrive."],
+      "death": [
+        "La compagnie vient de perdre {actor}. Elle enterre un ami et repart, parce qu'il le faut."
+      ],
+      "gameover": [
+        "Il ne reste personne pour porter le récit. La route se tait."
+      ],
+      "retired": [
+        "La compagnie dépose les armes. Le récit s'arrête ici, par choix, ce qui est plus rare qu'on ne le croit."
+      ]
+    },
+    "epic": {
+      "opening": [
+        "Écoutez le récit suivant : {goal} ! {villain} étend son ombre sur le pays, et seule la compagnie se dresse contre elle !",
+        "Affûtez vos lames et vos esprits : {villain} s'éveille, et une quête appelle la compagnie à la gloire : {goal} !"
+      ],
+      "end-victory": [
+        "Chantez-le dans toutes les salles ! La compagnie a triomphé, et son nom résonne sur les collines !",
+        "Gloire, gloire éternelle ! Les ténèbres se brisent devant la compagnie !"
+      ],
+      "end-bittersweet": [
+        "Triomphe, oui, mais acheté de sang et de larmes. Les chants seront chantés à voix basse.",
+        "La compagnie l'a emporté, et le prix fut lourd. Ainsi va la voie des héros."
+      ],
+      "end-defeat": [
+        "Hélas ! Les ténèbres l'emportent ce jour. Mais les héros renaissent de leurs cendres !",
+        "À terre, mais pas brisée ! La compagnie reviendra, et le monde tremblera !"
+      ],
+      "dire": [
+        "Le destin lui-même se retourne contre la compagnie ! Résistera-t-elle à cette épreuve ?"
+      ],
+      "escalation": ["Le malheur annoncé frappe enfin, implacable et absolu !"],
+      "death": [
+        "La compagnie perd {actor} ! Que les bardes gravent ce nom dans la pierre des légendes !"
+      ],
+      "gameover": [
+        "La dernière lumière s'éteint. Le récit s'achève dans le silence, et dans la légende."
+      ],
+      "retired": [
+        "Les héros raccrochent leurs épées, leurs exploits écrits à jamais dans les étoiles !"
+      ]
+    },
+    "sarcastic": {
+      "opening": [
+        "Chouette, un nouveau méchant. Cette fois, c'est {villain}, et l'affaire s'appelle {goal}. Essayez de ne pas mourir la première semaine.",
+        "Nos héros, à court de meilleures idées, se lancent dans une affaire nommée {goal}. {villain} en tremble sûrement déjà."
+      ],
+      "end-victory": [
+        "Ils ont vraiment réussi. Personne n'est plus surpris que moi.",
+        "Victoire ! Surtout par accident, mais les livres d'histoire n'en diront rien."
+      ],
+      "end-bittersweet": [
+        "Une victoire, techniquement. Demandez aux survivants ce qu'ils en pensent.",
+        "Mission accomplie, à quelques catastrophes près."
+      ],
+      "end-defeat": [
+        "Bon, ça s'est passé exactement aussi mal que prévu.",
+        "Défaite. Côté positif, les attentes sont désormais très basses."
+      ],
+      "dire": ["Ce n'était pas fameux. Que quelqu'un le note, pour l'enquête."],
+      "escalation": [
+        "Et quand on croyait que ça ne pouvait pas être pire. Si, ça pouvait."
+      ],
+      "death": [
+        "La compagnie perd {actor}. J'avais prévenu. Personne n'écoute jamais le narrateur."
+      ],
+      "gameover": [
+        "Tout le monde est mort ou parti. Impressionnant, dans son genre."
+      ],
+      "retired": [
+        "Ils arrêtent tant qu'ils sont encore en vie. Le geste le plus intelligent de toute la campagne."
+      ]
+    }
+  },
+  "items": {
+    "item-map": "une vieille carte"
+  }
+}

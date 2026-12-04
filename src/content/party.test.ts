@@ -1,6 +1,8 @@
 import type { AlignmentMode, Party } from '../types/party';
 import {
   checkParty,
+  composeParty,
+  drawMember,
   generateParty,
   matchesConstraints,
   MAX_PARTY_SIZE,
@@ -176,4 +178,27 @@ describe('renderParty', () => {
     });
     expect(renderParty(party, 'fr').writtenIn).toBeUndefined();
   });
+});
+
+describe('composeParty and drawMember (spec 018)', () => {
+  it('builds a party from chosen characters, with roles, ties and a hook', () => {
+    const { members } = generateParty({ size: 3 });
+    const party = composeParty(members.map((m) => m.character));
+    expect(party.members.map((m) => m.character)).toEqual(
+      members.map((m) => m.character),
+    );
+    expect(party.members.every((m) => m.role)).toBe(true);
+    expect(party.hook).toBeTruthy();
+    expect(party.ties).toBeDefined();
+  });
+
+  it.each(Array.from({ length: 50 }, (_, i) => i))(
+    'draws members that follow the alignment rule and repeat no first name (%i)',
+    () => {
+      const others = generateParty({ size: 3 }).members.map((m) => m.character);
+      const drawn = drawMember(others);
+      expect(others.map((c) => c.firstName)).not.toContain(drawn.firstName);
+      expect(checkParty(composeParty([...others, drawn]))).toEqual([]);
+    },
+  );
 });

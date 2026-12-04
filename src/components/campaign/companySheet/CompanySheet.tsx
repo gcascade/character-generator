@@ -1,0 +1,174 @@
+import { ExpandMore as ExpandIcon } from '@mui/icons-material';
+import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
+  Box,
+  Chip,
+  Typography,
+  useMediaQuery,
+  useTheme,
+} from '@mui/material';
+import React, { FC } from 'react';
+import { characterOf } from '../../../content/campaign';
+import { direText, itemName } from '../../../content/campaignText';
+import { renderCharacter } from '../../../content/character';
+import { label } from '../../../content/labels';
+import { useLocale, useT, type MessageKey } from '../../../i18n';
+import type { Campaign, CampaignState } from '../../../types/campaign';
+import PortraitStack from '../../arena/portraitStack/PortraitStack';
+import HintChip from '../../common/hintChip/HintChip';
+
+type CompanySheetProps = { campaign: Campaign; state: CampaignState };
+
+/** The company: each member's state, gold, food and standing (spec 018). */
+const CompanySheet: FC<CompanySheetProps> = ({ campaign, state }) => {
+  const t = useT();
+  const { locale } = useLocale();
+  const theme = useTheme();
+  const phone = useMediaQuery(theme.breakpoints.down('sm'));
+
+  return (
+    <Accordion
+      component="section"
+      aria-label={t('campaign.company')}
+      defaultExpanded={!phone}
+      disableGutters
+      slotProps={{ heading: { component: 'h2' } }}
+    >
+      <AccordionSummary expandIcon={<ExpandIcon />}>
+        <Typography variant="h6" component="span">
+          {t('campaign.company')}
+        </Typography>
+      </AccordionSummary>
+      <AccordionDetails sx={{ display: 'grid', gap: 2 }}>
+        <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+          <Chip size="small" label={t('campaign.gold', { gold: state.gold })} />
+          <Chip
+            size="small"
+            label={t('campaign.supplies', { supplies: state.supplies })}
+          />
+          <Chip
+            size="small"
+            label={t('campaign.reputation', {
+              value:
+                state.reputation > 0
+                  ? `+${state.reputation}`
+                  : state.reputation,
+            })}
+          />
+          {state.companyStates.map((d) => {
+            const dire = direText(d.id, locale);
+            return (
+              <HintChip
+                key={d.id}
+                label={dire.label}
+                hint={dire.hint}
+                color="error"
+              />
+            );
+          })}
+        </Box>
+        <Box
+          component="ul"
+          sx={{ listStyle: 'none', p: 0, m: 0, display: 'grid', gap: 2 }}
+        >
+          {state.order.map((id) => {
+            const character = characterOf(campaign, id);
+            const m = state.members[id];
+            if (!character || !m) return null;
+            const secret =
+              state.revealed.includes(id) &&
+              renderCharacter(character, locale).depth.secret;
+            return (
+              <Box
+                component="li"
+                key={id}
+                aria-label={character.firstName}
+                sx={{
+                  display: 'grid',
+                  gridTemplateColumns: 'auto 1fr',
+                  gap: 1.5,
+                  opacity: m.status === 'dead' ? 0.6 : 1,
+                }}
+              >
+                <PortraitStack
+                  characters={[character]}
+                  size={48}
+                  faded={[m.status === 'dead']}
+                />
+                <Box sx={{ display: 'grid', gap: 0.5, minWidth: 0 }}>
+                  <Typography sx={{ fontWeight: 600 }}>
+                    {character.firstName}{' '}
+                    <Typography
+                      component="span"
+                      variant="body2"
+                      color="text.secondary"
+                    >
+                      {label(
+                        'class',
+                        character.characterClass,
+                        character.gender,
+                        locale,
+                      )}{' '}
+                      — {t(`campaign.member.${m.status}`)}
+                    </Typography>
+                  </Typography>
+                  <Box sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap' }}>
+                    {m.dire.map((d) => {
+                      const dire = direText(d.id, locale);
+                      return (
+                        <HintChip
+                          key={d.id}
+                          label={dire.label}
+                          hint={dire.hint}
+                          color="error"
+                        />
+                      );
+                    })}
+                    {m.wounds.map((w) => (
+                      <HintChip
+                        key={w}
+                        label={t(`arena.wound.${w}`)}
+                        hint={t('campaign.hint.wound')}
+                      />
+                    ))}
+                    {m.ailments.map((a) => (
+                      <HintChip
+                        key={a.id}
+                        label={t(`arena.ailment.${a.id}` as MessageKey)}
+                        hint={t('campaign.hint.ailment')}
+                      />
+                    ))}
+                    {m.fatigue > 0 && (
+                      <HintChip
+                        label={t('campaign.fatigue', { value: m.fatigue })}
+                        hint={t('campaign.hint.fatigue')}
+                      />
+                    )}
+                  </Box>
+                  <Typography variant="body2" color="text.secondary">
+                    {m.items.length
+                      ? t('campaign.itemsList', {
+                          items: m.items
+                            .map((i) => itemName(i, locale))
+                            .join(', '),
+                        })
+                      : t('campaign.noItems')}
+                  </Typography>
+                  {secret && (
+                    <Typography variant="body2">
+                      <strong>{t('campaign.secret')}</strong> — {secret}
+                    </Typography>
+                  )}
+                </Box>
+              </Box>
+            );
+          })}
+        </Box>
+      </AccordionDetails>
+    </Accordion>
+  );
+};
+
+export default CompanySheet;

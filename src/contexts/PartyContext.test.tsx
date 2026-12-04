@@ -1,6 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import React, { ReactNode } from 'react';
 import { PARTIES_KEY, PARTY_KEY } from '../content/storedParty';
+import { composeParty, generateParty } from '../content/party';
 import useParty from '../hooks/useParty';
 import { PartyProvider } from './PartyContext';
 
@@ -63,6 +64,22 @@ describe('PartyProvider', () => {
     expect(reloaded.current.isSaved).toBe(true);
     act(() => reloaded.current.deleteParty(savedId));
     expect(reloaded.current.savedParties).toEqual([]);
+  });
+
+  it('saves a composed party once, then updates it (spec 018)', () => {
+    const { result } = renderHook(useParty, { wrapper });
+    const party = composeParty(
+      generateParty({ size: 2 }).members.map((m) => m.character),
+    );
+    act(() => result.current.saveComposedParty(party));
+    act(() =>
+      result.current.saveComposedParty({
+        ...party,
+        members: party.members.slice(0, 1),
+      }),
+    );
+    expect(result.current.savedParties).toHaveLength(1);
+    expect(result.current.savedParties[0].members).toHaveLength(1);
   });
 
   it('throws without a provider', () => {

@@ -1,0 +1,44 @@
+import { troubledCampaign } from '@Test/stubs/Campaign.stubs';
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import React from 'react';
+import CompanySheet from './CompanySheet';
+
+describe('CompanySheet (spec 018)', () => {
+  it("shows each member's state, items, and the company's means", () => {
+    const { campaign, state } = troubledCampaign();
+    render(<CompanySheet campaign={campaign} state={state} />);
+    const sheet = screen.getByRole('region', { name: 'The company' });
+    expect(within(sheet).getByText(`${state.gold} gold`)).toBeInTheDocument();
+    expect(within(sheet).getByText('Outlawed')).toBeInTheDocument();
+    const korvus = within(sheet).getByRole('listitem', { name: 'Korvus' });
+    for (const chip of ['Gravely ill', 'Wounded arm', 'Tired (1)']) {
+      expect(within(korvus).getByText(chip)).toBeInTheDocument();
+    }
+    expect(within(korvus).getByText(/Ready/)).toBeInTheDocument();
+    expect(
+      within(sheet).getByRole('listitem', { name: 'Eira' }),
+    ).toBeInTheDocument();
+  });
+
+  it('shows a revealed secret and the fallen', () => {
+    const { campaign, state } = troubledCampaign();
+    state.revealed = ['m2'];
+    state.members.m3.status = 'dead';
+    render(<CompanySheet campaign={campaign} state={state} />);
+    const eryndor = screen.getByRole('listitem', { name: 'Eryndor' });
+    expect(within(eryndor).getByText('Secret revealed')).toBeInTheDocument();
+    expect(
+      within(screen.getByRole('listitem', { name: 'Eira' })).getByText(/Dead/),
+    ).toBeInTheDocument();
+  });
+
+  it('folds and unfolds', async () => {
+    const { campaign, state } = troubledCampaign();
+    render(<CompanySheet campaign={campaign} state={state} />);
+    const toggle = screen.getByRole('button', { name: 'The company' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  });
+});

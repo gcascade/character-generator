@@ -1,0 +1,57 @@
+import { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
+import DecisionPanel from './DecisionPanel';
+
+const meta = {
+  title: 'Campaign/DecisionPanel',
+  component: DecisionPanel,
+  tags: ['autodocs'],
+  args: {
+    onChoose: fn(),
+    decision: {
+      kind: 'situation',
+      text: '',
+      options: [
+        {
+          index: 0,
+          id: 'cross',
+          label: 'Cross one by one',
+          approach: 'finesse',
+          skill: 'athletics',
+          actorName: 'Mira',
+          base: 50,
+          chance: 50,
+          modifiers: [{ source: 'difficulty', value: -10 }],
+          available: true,
+        },
+        {
+          index: 1,
+          id: 'rope',
+          label: 'Rig a rope first',
+          approach: 'wits',
+          skill: 'lore',
+          actorName: 'Korvus',
+          base: 40,
+          chance: 55,
+          modifiers: [{ source: 'item.item-rope', value: 15 }],
+          available: true,
+        },
+        {
+          index: 2,
+          id: 'pay',
+          label: 'Pay the ferryman',
+          approach: 'give',
+          modifiers: [],
+          available: false,
+          reason: 'gold',
+        },
+      ],
+    },
+  },
+} satisfies Meta<typeof DecisionPanel>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+export const Waiting: Story = { args: { disabled: true } };

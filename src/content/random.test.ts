@@ -1,4 +1,5 @@
-import { createRandom, newSeed } from './random';
+import { generateRandomCharacter } from './generate';
+import { createRandom, newSeed, withSeededRandom } from './random';
 
 describe('seeded random (spec 012 R1)', () => {
   it('gives the same sequence for the same seed', () => {
@@ -42,5 +43,30 @@ describe('seeded random (spec 012 R1)', () => {
 
   it('makes 8-character seeds', () => {
     expect(newSeed()).toMatch(/^[0-9a-z]{8}$/);
+  });
+});
+
+describe('withSeededRandom (spec 018 R13)', () => {
+  it('gives the same character for the same seed', () => {
+    const a = withSeededRandom('company', () => generateRandomCharacter());
+    const b = withSeededRandom('company', () => generateRandomCharacter());
+    expect(b).toEqual(a);
+    const ids = withSeededRandom('ids', () => [crypto.randomUUID(), newSeed()]);
+    expect(
+      withSeededRandom('ids', () => [crypto.randomUUID(), newSeed()]),
+    ).toEqual(ids);
+  });
+
+  it('restores the globals, even after a throw', () => {
+    const random = Math.random;
+    const values = crypto.getRandomValues;
+    expect(() =>
+      withSeededRandom('boom', () => {
+        throw new Error('boom');
+      }),
+    ).toThrow('boom');
+    expect(Math.random).toBe(random);
+    expect(crypto.getRandomValues).toBe(values);
+    expect(crypto.randomUUID()).not.toBe(crypto.randomUUID());
   });
 });

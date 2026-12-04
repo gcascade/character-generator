@@ -1,4 +1,7 @@
 import arena from '../data/content/arena.json';
+import campaign from '../data/content/campaign.json';
+import enCampaign from '../data/locales/en/campaign.json';
+import frCampaign from '../data/locales/fr/campaign.json';
 import enArena from '../data/locales/en/arena.json';
 import frArena from '../data/locales/fr/arena.json';
 import epithetIds from '../data/content/epithets.json';
@@ -62,6 +65,12 @@ import type {
   SkillFamily,
 } from '../types/arena';
 import type { AgeBand } from './portraitPrompt';
+import type {
+  ArcEnding,
+  CampaignContent,
+  DireId,
+  Outcome,
+} from '../types/campaign';
 
 export type FragmentCategory =
   'title' | 'origin' | 'training' | 'turningPoint' | 'goal' | DepthCategory;
@@ -375,3 +384,38 @@ export const ARENA_TEXTS = { en: enArena, fr: frArena } as unknown as Record<
   Locale,
   ArenaTexts
 >;
+
+// --- Campaign (spec 018) ------------------------------------------------------
+
+export const CAMPAIGN = campaign as unknown as CampaignContent;
+
+export type CampaignNodeTexts = {
+  text: string;
+  options: Record<string, string>;
+  outcomes: Record<string, Partial<Record<Outcome, string>>>;
+};
+
+/** The narrator's lines: arc opening, arc ends, dire states, deaths, game over, retiring. */
+export type NarratorLine =
+  | 'opening'
+  | `end-${ArcEnding}`
+  | 'dire'
+  | 'escalation'
+  | 'death'
+  | 'gameover'
+  | 'retired';
+
+export type CampaignTexts = {
+  situations: Record<string, { nodes: Record<string, CampaignNodeTexts> }>;
+  villains: Record<string, { name: string; epithet: string }>;
+  goals: Record<string, { title: string; text: string }>;
+  dire: Record<DireId, { label: string; hint: string }>;
+  narrator: Record<string, Record<NarratorLine, string[]>>;
+  /** Arena items whose name reads wrong on the road ("a map of the arena"). */
+  items: Record<string, string>;
+};
+
+export const CAMPAIGN_TEXTS = {
+  en: enCampaign,
+  fr: frCampaign,
+} as unknown as Record<Locale, CampaignTexts>;

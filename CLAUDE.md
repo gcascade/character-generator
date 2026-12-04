@@ -44,7 +44,7 @@ Before considering a change done: tests pass, `npm run typecheck` is clean, lint
 ```
 src/
   components/<area>/<component>/   Component.tsx + .test.tsx + .stories.tsx (+ .css)
-  pages/                           Home (generator), Party, Npcs, Arena, Characters ("My collection": saved, parties, side characters
+  pages/                           Home (generator), Party, Npcs, Arena, Campaign, Characters ("My collection": saved, parties, side characters
                                    tabs), CharacterDetails, NpcDetails, Share, Settings
   contexts/                        One React context per concern (character, history, settings, ...)
   ai/                              AI provider layer: adapters, validation, prompts, outcome messages, storage
@@ -218,6 +218,41 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   perks, arenas and seasons that exist. Balance measured over 2,000 matches: class win rates within 13–19%.
 - Invariants tested over 1,000 matches: one winning side within the round limit, teammates never defeat each other,
   good characters never betray; balanced teams beat single-class teams (coverage bonus, `BALANCE_BONUS`).
+
+## Campaign (spec 018, stage 1)
+
+- `/campaign` (list), `/campaign/new` (`PartyComposer`: 1–6 members from My collection or drawn with `drawMember`;
+  `composeParty` + `saveComposedParty` save it as a party), `/campaign/:id` (play). Nav item between Arena and My
+  collection. Specs and later stages: `specs/018-campaign-mode/`.
+- Types in `src/types/campaign.ts`. A `Campaign` stores only its inputs (seed, company snapshot with member ids
+  `m1`…, arcs with villain and goal, `choices` per arc, `retired`); `replay(campaign)` folds `step` over the choices
+  (`advance` mutates one copy, so 1,000 decisions replay in well under 100 ms). `choose` records a choice and draws
+  the next arc; `retire` works at an arc end or mid-arc. The state is never stored.
+- Engine `src/content/campaign.ts`, pure and seeded per step: `${seed}:draw:${arc}:${turn}`, `${seed}:roll:${index}`
+  (through `campaignDice.stream`, which tests mock), `${seed}:arc:${n}` (length 6–12 and twist, never shown),
+  `${seed}:villain:${n}`, `${seed}:skills:${memberId}` (arena skills). Rolls: d100, 1–10 critical success, 91–100
+  critical failure, ≤ chance success; the chance shown is clamped to 10–90 and `ChanceBreakdown` lists every source.
+  Cursed members roll twice and keep the worse.
+- Dire states: body (deathsDoor −15, gravelyIll −10; escalation kills unless a healing potion saves), standing
+  (company: outlawed, swornEnemy −5 social, hunted −10; escalation adds hunted), magic (cursed; escalation makes it
+  `held`, −10 everywhere). Escalation also comes from a critical failure in a situation whose `family` is held.
+  Remedy situations (`when.dire`) weigh ×3. Arc endings come from the climax (a victory with a death is bittersweet);
+  game over when nobody is free.
+- Content: `src/data/content/campaign.json` (tuning, kits per class, situations with nodes, options, four outcomes or
+  `auto`, `next` follow-ups) and `src/data/locales/<locale>/campaign.json` (texts, villains, goals, dire labels,
+  narrator lines per voice). Placeholders `{actor}`, `{other}`, `{villain}` (rendered by `campaignText.ts` with the
+  arena's `fillActorText`); party scenes name nobody; `{other}` needs `members.min ≥ 2` or a personal scene.
+  `src/data/campaign.test.ts` checks graphs, parity and French rules (never `{actor}` after de/que/le…). Content is
+  built by a Python builder kept outside the repo.
+- Storage: `localStorage["campaigns"]` = `{ version: 1, campaigns, npcUse }` (`storedCampaigns.ts`, zod per campaign,
+  at most 20, unknown villains and goals redrawn from the seed). `CampaignProvider` replays a campaign once when it is
+  opened, then steps it.
+- UI: `CompanySheet`, `DecisionPanel`, `ChanceBreakdown`, `OutcomeView` (outcome colours `outcome.<id>` in the
+  palette), `TaleView` (lines typed with `useTypewriter`, now in `src/hooks/`, speed and voice from the arena's
+  playback), `Journal`, `CampaignList`; `HintChip` moved to `src/components/common/`. Never show a chapter number or
+  an arc length.
+- `withSeededRandom(seed, fn)` (`random.ts`) swaps `Math.random` and `crypto` while `fn` runs (seeded characters in
+  tests and simulations); `campaign.sim.test.ts` plays 1,000 arcs.
 
 ## Share links (spec 007)
 

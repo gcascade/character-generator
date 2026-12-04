@@ -1,0 +1,73 @@
+import { ExpandMore as ExpandIcon } from '@mui/icons-material';
+import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
+  Box,
+  Typography,
+} from '@mui/material';
+import React, { FC } from 'react';
+import { characterOf } from '../../../content/campaign';
+import { entryOption, renderEntry } from '../../../content/campaignText';
+import { useLocale, useT } from '../../../i18n';
+import { outcomeToken } from '../../../themes/palette';
+import type { Campaign, CampaignState } from '../../../types/campaign';
+
+type JournalProps = { campaign: Campaign; state: CampaignState };
+
+/** The arc so far, folded, newest last (spec 018 US1g). */
+const Journal: FC<JournalProps> = ({ campaign, state }) => {
+  const t = useT();
+  const { locale } = useLocale();
+  const entries = state.log.filter((e) => e.kind === 'situation');
+  return (
+    <Accordion disableGutters slotProps={{ heading: { component: 'h2' } }}>
+      <AccordionSummary expandIcon={<ExpandIcon />}>
+        <Typography variant="h6" component="span">
+          {t('campaign.journal')}
+        </Typography>
+      </AccordionSummary>
+      <AccordionDetails>
+        {entries.length === 0 ? (
+          <Typography color="text.secondary">
+            {t('campaign.journal.empty')}
+          </Typography>
+        ) : (
+          <Box component="ol" sx={{ m: 0, pl: 3, display: 'grid', gap: 1.5 }}>
+            {entries.map((entry) => {
+              const name =
+                (entry.actor &&
+                  characterOf(campaign, entry.actor)?.firstName) ||
+                '';
+              return (
+                <li key={entry.index}>
+                  <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                    {entryOption(entry, locale)}
+                    {name && ` — ${name}`}{' '}
+                    <Box
+                      component="span"
+                      sx={{
+                        px: 0.75,
+                        borderRadius: 1,
+                        bgcolor: outcomeToken(entry.outcome),
+                        color: 'badgeText.main',
+                        fontWeight: 700,
+                      }}
+                    >
+                      {t(`campaign.outcome.${entry.outcome}`)}
+                    </Box>
+                  </Typography>
+                  <Typography variant="body2">
+                    {renderEntry(entry, state, campaign, locale)}
+                  </Typography>
+                </li>
+              );
+            })}
+          </Box>
+        )}
+      </AccordionDetails>
+    </Accordion>
+  );
+};
+
+export default Journal;

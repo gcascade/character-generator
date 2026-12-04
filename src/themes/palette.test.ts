@@ -1,6 +1,13 @@
 import { CharacterClasses, CharacterRaces } from '../types/character';
 import { contrastRatio } from './contrast';
-import { classColor, type Mode, raceColor, TOKENS } from './palette';
+import {
+  BADGE_TEXT,
+  classColor,
+  type Mode,
+  OUTCOME,
+  raceColor,
+  TOKENS,
+} from './palette';
 
 const AA = 4.5;
 
@@ -30,6 +37,12 @@ describe.each(['light', 'dark'] as Mode[])('%s palette (WCAG AA)', (mode) => {
   it.each(Object.values(CharacterClasses))('%s badge', (characterClass) => {
     const { main, contrastText } = classColor(characterClass, mode);
     expect(contrastRatio(contrastText, main)).toBeGreaterThanOrEqual(AA);
+    expect(contrastRatio(main, t.paper)).toBeGreaterThanOrEqual(3);
+  });
+
+  it.each(Object.keys(OUTCOME[mode]))('%s outcome badge', (outcome) => {
+    const main = OUTCOME[mode][outcome as keyof (typeof OUTCOME)['light']];
+    expect(contrastRatio(BADGE_TEXT[mode], main)).toBeGreaterThanOrEqual(AA);
     expect(contrastRatio(main, t.paper)).toBeGreaterThanOrEqual(3);
   });
 });

@@ -17,7 +17,7 @@ import ContestantPeek, { PeekCard } from '../contestantPeek/ContestantPeek';
 import { useLocale, useT } from '../../../i18n';
 import type { ArenaSetup, EventResult, Round } from '../../../types/arena';
 import PortraitStack from '../portraitStack/PortraitStack';
-import { useTypewriter } from './useTypewriter';
+import { useTypewriter } from '../../../hooks/useTypewriter';
 
 type RoundViewProps = {
   round: Round;

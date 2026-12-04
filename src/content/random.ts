@@ -72,3 +72,57 @@ export const newSeed = () => {
   const bytes = crypto.getRandomValues(new Uint8Array(8));
   return Array.from(bytes, (byte) => (byte % 36).toString(36)).join('');
 };
+
+type Swappable = Pick<Crypto, 'getRandomValues' | 'randomUUID'>;
+
+/**
+ * Runs `fn` with `Math.random`, `crypto.getRandomValues` and `crypto.randomUUID`
+ * drawn from a seeded stream (spec 018 research R13), so generators that use
+ * them give the same result for the same seed. The globals are always restored.
+ */
+export const withSeededRandom = <T>(seed: string, fn: () => T): T => {
+  const random = createRandom(seed);
+  const target = crypto as unknown as Record<keyof Swappable, unknown>;
+  const mathRandom = Math.random;
+  const own = (['getRandomValues', 'randomUUID'] as const).map(
+    (key) => [key, Object.getOwnPropertyDescriptor(target, key)] as const,
+  );
+  const fill = <A extends ArrayBufferView | null>(array: A): A => {
+    if (array) {
+      const bytes = new Uint8Array(
+        array.buffer,
+        array.byteOffset,
+        array.byteLength,
+      );
+      for (let i = 0; i < bytes.length; i++) bytes[i] = random.int(256);
+    }
+    return array;
+  };
+  const uuid = () => {
+    const hex = Array.from({ length: 32 }, () => random.int(16).toString(16));
+    hex[12] = '4';
+    hex[16] = ((random.int(4) + 8) as number).toString(16);
+    const s = hex.join('');
+    return `${s.slice(0, 8)}-${s.slice(8, 12)}-${s.slice(12, 16)}-${s.slice(16, 20)}-${s.slice(20)}`;
+  };
+  Math.random = () => random.next();
+  Object.defineProperty(target, 'getRandomValues', {
+    value: fill,
+    configurable: true,
+    writable: true,
+  });
+  Object.defineProperty(target, 'randomUUID', {
+    value: uuid,
+    configurable: true,
+    writable: true,
+  });
+  try {
+    return fn();
+  } finally {
+    Math.random = mathRandom;
+    for (const [key, descriptor] of own) {
+      if (descriptor) Object.defineProperty(target, key, descriptor);
+      else delete target[key];
+    }
+  }
+};

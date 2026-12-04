@@ -290,3 +290,45 @@ export const renderParty = (party: Party, locale: Locale): RenderedParty => {
     story: [fill(party.content.meetingId), fill(party.content.goalId)],
   };
 };
+
+/**
+ * A party from chosen characters (spec 018 FR-001): roles, ties and an adventure
+ * hook are drawn as for a generated party.
+ */
+export const composeParty = (
+  characters: readonly Character[],
+  alignmentMode: AlignmentMode = 'harmonious',
+): Party => {
+  const members = assignRoles(
+    characters.map((character) => ({
+      id: crypto.randomUUID(),
+      character,
+      locked: false,
+    })),
+  );
+  return {
+    id: crypto.randomUUID(),
+    members,
+    constraints: {},
+    alignmentMode,
+    content: pickContent(),
+    ties: drawTies(members, []),
+    hook: drawHook(),
+  };
+};
+
+/**
+ * One drawn member for the composer: the least represented class, the alignment
+ * rule, and a first name nobody in `others` has.
+ */
+export const drawMember = (
+  others: readonly Character[],
+  constraints: PartyConstraints = {},
+  alignmentMode: AlignmentMode = 'harmonious',
+): Character =>
+  newMember(
+    constraints,
+    nextClass(constraints, others),
+    allowedAlignments(alignmentMode, constraints, others),
+    others,
+  ).character;
