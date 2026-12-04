@@ -15,6 +15,7 @@ import {
   type DireState,
   type Effect,
   type Entry,
+  type Member,
   type MemberState,
   type Modifier,
   type OptionView,
@@ -162,9 +163,22 @@ export const startState = (campaign: Campaign): CampaignState => {
 
 // --- Members ----------------------------------------------------------------------
 
-const memberOf = (campaign: Campaign, id: string) =>
-  campaign.company.find((m) => m.id === id) ??
-  campaign.arcs.flatMap((a) => a.recruits ?? []).find((m) => m.id === id);
+const members = new WeakMap<Campaign, Map<string, Member>>();
+
+/** A member by id (cached per campaign object: asked for every option). */
+const memberOf = (campaign: Campaign, id: string) => {
+  let byId = members.get(campaign);
+  if (!byId) {
+    byId = new Map(
+      [
+        ...campaign.company,
+        ...campaign.arcs.flatMap((a) => a.recruits ?? []),
+      ].map((m) => [m.id, m]),
+    );
+    members.set(campaign, byId);
+  }
+  return byId.get(id);
+};
 
 export const characterOf = (campaign: Campaign, id: string) =>
   memberOf(campaign, id)?.character;
@@ -468,6 +482,8 @@ const fits = (
   if (when.minGold && state.gold < when.minGold) return false;
   if (when.rumour && !state.rumours.includes(when.rumour)) return false;
   if (when.dire && !companyHolds(state, when.dire)) return false;
+  // Without conditions, any free member fits.
+  if (!situation.when) return free > 0;
   return fittingMembers(state, campaign, situation).length > 0;
 };
 
@@ -494,6 +510,22 @@ const weightedPick = <T>(
   return items[items.length - 1];
 };
 
+const STAGES: Stage[] = ['opening', 'middle', 'twist', 'climax'];
+
+/** Situations per stage, climaxes apart, in content order. */
+const BY_STAGE = Object.fromEntries(
+  STAGES.map((stage) => {
+    const at = CAMPAIGN.situations.filter((s) => s.stages.includes(stage));
+    return [
+      stage,
+      {
+        climax: at.filter((s) => s.kind === 'climax'),
+        other: at.filter((s) => s.kind !== 'climax'),
+      },
+    ];
+  }),
+) as Record<Stage, { climax: Situation[]; other: Situation[] }>;
+
 /** The next situation of the arc, by weight among those whose stage and conditions hold. */
 const drawSituation = (state: CampaignState, campaign: Campaign) => {
   const random = createRandom(
@@ -501,13 +533,11 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
   );
   const stage = stageAt(state, campaign.seed);
   const untold = (s: Situation) => state.told[s.id] !== state.arc;
-  const usable = CAMPAIGN.situations.filter(
-    (s) => untold(s) && fits(state, campaign, s),
-  );
   const climax = stage === 'climax';
+  // Cheap checks first: conditions are only read for the stage wanted.
   const byStage = (wanted: Stage) =>
-    usable.filter(
-      (s) => s.stages.includes(wanted) && (s.kind === 'climax') === climax,
+    BY_STAGE[wanted][climax ? 'climax' : 'other'].filter(
+      (s) => untold(s) && fits(state, campaign, s),
     );
   let pool = byStage(stage);
   if (!pool.length && !climax) pool = byStage('middle');
