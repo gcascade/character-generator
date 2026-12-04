@@ -4,8 +4,17 @@ import {
   startCampaign,
   startState,
 } from '../../src/content/campaign';
-import type { Campaign, CampaignState } from '../../src/types/campaign';
+import type {
+  Campaign,
+  CampaignState,
+  OptionView,
+} from '../../src/types/campaign';
 import { eiraKragnir, eryndorThorne, korvusBlackiron } from './Character.stubs';
+
+/** The option that moves the story on: leaving a town, else the first one available. */
+export const onward = (options: OptionView[]) =>
+  options.find((o) => o.service === 'leave' || o.service === 'back') ??
+  options.find((o) => o.available)!;
 
 /** A campaign of three, a few decisions in, with a wound and a dire state. */
 export const playedCampaign = (
@@ -27,7 +36,7 @@ export const playedCampaign = (
   };
   let state = startState(campaign);
   for (let i = 0; i < decisions && state.pending?.kind === 'situation'; i++) {
-    const option = state.pending.options.find((o) => o.available)!;
+    const option = onward(state.pending.options);
     ({ campaign, state } = choose(campaign, state, option.index));
   }
   campaign = { ...campaign, playedAt: '2026-11-03T18:30:00.000Z' };
@@ -59,7 +68,7 @@ export const roadCampaign = (): {
 } => {
   let { campaign, state } = playedCampaign(0);
   for (let i = 0; i < 60 && state.pending?.kind === 'situation'; i++) {
-    const option = state.pending.options.find((o) => o.available)!;
+    const option = onward(state.pending.options);
     ({ campaign, state } = choose(campaign, state, option.index));
   }
   return { campaign, state };

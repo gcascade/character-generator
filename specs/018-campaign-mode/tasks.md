@@ -577,13 +577,14 @@ Balance was set with the simulations (500 campaigns of two arcs, random choices)
   - a town visit is not a situation: it does not count toward the arc's `turn` or `length`, and it is not a
     crossroads (the "never twice in a row" rule ignores it).
 - **The town**:
-  - each town name has a fixed size and fixed notable buildings in `campaign.json` (`towns`, one entry per name
+  - each town name has a fixed size and a fixed list of buildings in `campaign.json` (`towns`, one entry per name
     index), so a town that comes back has the same buildings, in both languages;
-  - sizes are `village`, `town` and `city`. Over the 12 names: 4 villages, 5 towns, 3 cities;
-  - a village has a merchant, a healer and a tavern;
-  - a town has a merchant, a blacksmith, a temple, a tavern and 1 notable building;
-  - a city has the same as a town, with 2 notable buildings;
-  - the notable buildings are `library`, `mageTower`, `guildHall`, `stables`, `arena` and `shrine`;
+  - sizes are `village`, `town` and `city` (4, 5 and 3 of the 12 names); the size sets the merchant's stock and the
+    town's description, not its buildings;
+  - buildings vary from town to town (maintainer feedback): any of `merchant`, `blacksmith`, `healer`, `temple`,
+    `tavern`, and the notable `library`, `mageTower`, `guildHall`, `stables`, `arena` and `shrine`. A village has
+    2–4 buildings, a town 4–6, a city 6–8. Every town has a tavern or a merchant, every core building is missing
+    from at least two towns, and at least one town has neither healer nor temple;
   - the town decision lists the buildings in that order (core buildings first), then "Leave the town".
 - **Buildings and services**:
   - choosing a building opens a `service` decision: its services (each with its price and availability), then
@@ -662,7 +663,7 @@ at each town or building decision, so visits end.
   - `supplyPack`, `forgePrice`, `craftPrice`, `innPrice` and `buildingSituationChance` in the tuning;
   - `prices` (item id or service id → base gold);
   - `forge` (item id → skill);
-  - `towns` (per name index: `size`, `notables`);
+  - `towns` (per name index: `size`, `buildings`);
   - `buildings` (kind → `services` and `situations`);
   - `rumours` (ids).
 - [ ] T055 [P] Add the stage-3 types to `src/types/campaign.ts`:
@@ -687,7 +688,7 @@ at each town or building decision, so visits end.
 
 - [ ] T057 Write the stage-3 content in the Python builder (scratchpad `campaign/`, new `s14.py`, `meta3.py`…) and
   rebuild `src/data/content/campaign.json` and `src/data/locales/{en,fr}/campaign.json`:
-  - the 12 towns' sizes and notables, and a description per size and per town;
+  - the 12 towns' sizes and buildings, and a description per size and per town;
   - building texts: a short scene when entering each building kind, varied by size, in every narrator voice;
   - building situations: ≥ 2 per core building (tavern brawl, card game, a thief at the market, a forged blade, a
     false healer…) and 1 per notable building (the arena's prize fight among them), with `town-guards`. Reuse the
@@ -697,7 +698,7 @@ at each town or building decision, so visits end.
   - service texts for the outcome view ("{member} has the blade reforged…");
   - the same French rules as before.
 - [ ] T058 Extend `src/data/campaign.test.ts`:
-  - every town name index has a size and known notables, with 4/5/3 sizes;
+  - every town name index has a size and known buildings, with 4/5/3 sizes and the variety rules above;
   - every building and service has texts in both locales;
   - every price, `forge` item and rumour is known, and each rumour unlocks a situation;
   - building situations exist and are placed in towns;
@@ -736,7 +737,7 @@ at each town or building decision, so visits end.
 
 - [ ] T062 [P] [US1e] Engine tests in `src/content/campaign.town.test.ts`:
   - a crossroads to a town opens the town decision, and leaving draws a situation;
-  - village, town and city buildings;
+  - each town's own buildings (a town without a temple offers none);
   - a returning town keeps its buildings, and the stock stays the same during an arc;
   - prices change with reputation and the outlawed/hunted factor;
   - the receiver rule, `full` and `gold` reasons;

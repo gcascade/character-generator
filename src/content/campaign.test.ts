@@ -2,6 +2,7 @@
  * Campaign engine (spec 018, stage 1): rolls, branches, who acts, chances and
  * their sources, dire states, arc ends and replay.
  */
+import { onward } from '../../test/stubs/Campaign.stubs';
 import type { Campaign, CampaignState } from '../types/campaign';
 import type { Character } from '../types/character';
 import {
@@ -54,7 +55,7 @@ const playUntil = (
 ) => {
   let current = { campaign, state };
   for (let i = 0; i < limit && !done(current.state); i++) {
-    const option = current.state.pending!.options.find((o) => o.available)!;
+    const option = onward(current.state.pending!.options);
     current = choose(current.campaign, current.state, option.index);
   }
   return current;

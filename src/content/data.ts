@@ -67,11 +67,13 @@ import type {
 import type { AgeBand } from './portraitPrompt';
 import type {
   ArcEnding,
+  BuildingKind,
   Announcement,
   CampaignContent,
   DireId,
   Outcome,
   PlaceKind,
+  ServiceKind,
 } from '../types/campaign';
 
 export type FragmentCategory =
@@ -424,6 +426,15 @@ export type CampaignTexts = {
     took: string;
     back: string;
     camp: string;
+  };
+  /** Stage 3: town descriptions (by name index), building scenes and journal lines. */
+  towns: {
+    descriptions: string[];
+    enter: Record<BuildingKind, string[]>;
+    services: Partial<Record<ServiceKind, string>>;
+    leave: string;
+    went: Record<BuildingKind, string>;
+    rumours: Record<string, string>;
   };
 };
 

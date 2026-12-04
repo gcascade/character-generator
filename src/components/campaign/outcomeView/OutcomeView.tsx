@@ -125,6 +125,32 @@ export const effectText = (
       };
     case 'reveal':
       return { label: t('effect.reveal', { name }), hint: '' };
+    case 'bought':
+    case 'sold':
+    case 'forged':
+      return {
+        label: t(`effect.${effect.kind}`, {
+          name,
+          item: itemName(effect.item, locale),
+        }),
+        hint: '',
+      };
+    case 'upgraded':
+      return {
+        label: t('effect.upgraded', {
+          name,
+          item: itemName(effect.item, locale),
+          level: effect.level,
+        }),
+        hint: t('campaign.hint.level'),
+      };
+    case 'flag':
+      return {
+        label: t(`effect.flag.${effect.flag}`),
+        hint: t(`campaign.hint.flag.${effect.flag}`),
+      };
+    case 'rumour':
+      return { label: t('effect.rumour'), hint: '' };
   }
 };
 
@@ -162,8 +188,9 @@ const OutcomeView: FC<OutcomeViewProps> = ({ entry, text, campaign }) => {
   const Icon = ICONS[entry.outcome];
   const name =
     (entry.actor && characterOf(campaign, entry.actor)?.firstName) || '';
-  // A road taken: no roll, the journey is the outcome.
+  // A road taken or a town visited: no roll, the journey is the outcome.
   const road = entry.kind === 'crossroads';
+  const town = entry.kind === 'town' || entry.kind === 'service';
   const roll =
     entry.roll === undefined
       ? t('campaign.noRoll', { name })
@@ -185,13 +212,17 @@ const OutcomeView: FC<OutcomeViewProps> = ({ entry, text, campaign }) => {
       component="section"
       aria-live="polite"
       aria-label={
-        road ? t('campaign.road') : t(`campaign.outcome.${entry.outcome}`)
+        road
+          ? t('campaign.road')
+          : town
+            ? t('campaign.inTown')
+            : t(`campaign.outcome.${entry.outcome}`)
       }
       sx={{ display: 'grid', gap: 1 }}
     >
       <Box
         sx={{
-          display: road ? 'none' : 'flex',
+          display: road || town ? 'none' : 'flex',
           gap: 1,
           alignItems: 'center',
           flexWrap: 'wrap',

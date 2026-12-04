@@ -83,7 +83,7 @@ describe('DecisionPanel (spec 018)', () => {
     expect(screen.getByText('Dangerous')).toBeInTheDocument();
     expect(screen.getByText('Quiet')).toBeInTheDocument();
     expect(screen.getByText('Known place')).toBeInTheDocument();
-    expect(screen.queryByText(/Why/)).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/why/)).not.toBeInTheDocument();
     await userEvent.click(
       screen.getByRole('button', { name: /Make camp for a day/ }),
     );
@@ -94,9 +94,13 @@ describe('DecisionPanel (spec 018)', () => {
     const onChoose = vi.fn();
     render(<DecisionPanel decision={decision} onChoose={onChoose} />);
     const cross = screen.getByRole('button', { name: /Cross one by one/ });
-    expect(cross).toHaveTextContent('Finesse — Mira, Athletics, 50%');
-    await userEvent.click(screen.getByRole('button', { name: 'Why 50%?' }));
-    expect(screen.getByText("Mira's Athletics")).toBeInTheDocument();
+    expect(cross).toHaveTextContent('Finesse — Mira, Athletics');
+    const chance = screen.getByLabelText('50% — why?');
+    expect(chance).toHaveTextContent('50%');
+    await userEvent.hover(chance);
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(
+      "Mira's Athletics",
+    );
     await userEvent.click(cross);
     expect(onChoose).toHaveBeenCalledWith(0);
   });
@@ -114,7 +118,7 @@ describe('DecisionPanel (spec 018)', () => {
     );
     expect(
       screen.getByRole('button', { name: /Cross one by one/ }),
-    ).toHaveTextContent(/one by oneMira, Stealth, 50%/);
+    ).toHaveTextContent(/one by oneMira, Stealth$/);
   });
 
   it('disables what the company cannot do, with the reason', () => {

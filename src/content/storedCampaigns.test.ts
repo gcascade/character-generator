@@ -1,3 +1,4 @@
+import { onward } from '../../test/stubs/Campaign.stubs';
 import { korvusBlackiron } from '@Test/stubs/Character.stubs';
 import { generateRandomCharacter } from './generate';
 import { withSeededRandom } from './random';
@@ -17,7 +18,7 @@ const played = () => {
   let campaign = startCampaign(company, 'stored');
   let state = startState(campaign);
   for (let i = 0; i < 6; i++) {
-    const option = state.pending!.options.find((o) => o.available)!;
+    const option = onward(state.pending!.options);
     ({ campaign, state } = choose(campaign, state, option.index));
   }
   return { campaign, state };

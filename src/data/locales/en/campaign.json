@@ -2194,6 +2194,606 @@
           }
         }
       }
+    },
+    "smith-wager": {
+      "nodes": {
+        "start": {
+          "text": "A broad-shouldered smith slams a forearm on the anvil and grins at {actor}. \"Arm-wrestle me,\" the smith says. \"Win, and I sharpen your gear for nothing. Lose, and you pay double.\" The apprentices are already placing bets.",
+          "options": {
+            "wrestle": "Take the challenge",
+            "cheat": "Distract the smith, then push",
+            "decline": "Decline politely"
+          },
+          "outcomes": {
+            "wrestle": {
+              "critical-success": "{actor} pins the smith's arm in one go, to roars from the apprentices. The smith laughs, pays the bets, and throws in a purse of their winnings.",
+              "success": "A long, trembling struggle, and the smith's arm finally goes down. The apprentices pay up with bad grace.",
+              "failure": "The smith wins without even frowning. The bet is paid, and the apprentices cheer.",
+              "critical-failure": "Something cracks in {actor}'s shoulder before the arm hits the anvil. The smith winces and stops grinning."
+            },
+            "cheat": {
+              "critical-success": "A well-timed remark about the smith's rival, and the arm goes down while the smith is still sputtering. Even the apprentices admire the nerve.",
+              "success": "The trick works, just. The smith narrows their eyes but pays.",
+              "failure": "The smith sees it coming and slams {actor}'s hand down. The apprentices boo.",
+              "critical-failure": "Caught cheating in a smithy full of hammers. The company leaves fast, and the story goes round the town."
+            },
+            "decline": {
+              "auto": "The smith shrugs and goes back to the anvil. Some fights are not worth the bruises."
+            }
+          }
+        }
+      }
+    },
+    "smith-apprentice": {
+      "nodes": {
+        "start": {
+          "text": "A frightened apprentice runs out of the forge, hands blistered. The master is away, a rich client is due at noon, and the blade on the anvil has cracked. \"If it is not mended, I'm out on the street,\" the apprentice says. The fire is still hot.",
+          "options": {
+            "mend": "Work the bellows and the hammer",
+            "talk": "Talk to the client",
+            "leave": "It is not the company's business"
+          },
+          "outcomes": {
+            "mend": {
+              "critical-success": "By noon the blade is whole again, and better than before. The client pays the apprentice double, and the apprentice shares it.",
+              "success": "Sweat, sparks and a sound blade at the last minute. The apprentice is close to tears with relief.",
+              "failure": "The weld does not hold. The company leaves the apprentice to face the client alone.",
+              "critical-failure": "The blade shatters in the quench, and a shard opens a forearm. Blood on the anvil, and no blade."
+            },
+            "talk": {
+              "critical-success": "{actor} turns the delay into a story of a blade tempered twice for a client so important. The client leaves flattered and pays in advance.",
+              "success": "The client grumbles, but agrees to come back in three days. The apprentice is saved.",
+              "failure": "The client storms off, and the apprentice packs a bag. Some days nothing can be done.",
+              "critical-failure": "The client is a magistrate, and takes the company's meddling very badly. The guards take note of its faces."
+            },
+            "leave": {
+              "auto": "The company steps around the apprentice and waits for the master. The fire slowly dies."
+            }
+          }
+        }
+      }
+    },
+    "healer-quack": {
+      "nodes": {
+        "start": {
+          "text": "Outside the healer's door, a man in a velvet coat sells a cure for everything from a painted cart. The crowd buys eagerly, and the real healer watches from the window, furious. A child who drank the tonic is being sick in the gutter. Someone should do something.",
+          "options": {
+            "expose": "Expose the tonic for what it is",
+            "scare": "Run the quack out of town"
+          },
+          "outcomes": {
+            "expose": {
+              "critical-success": "{actor} names every weed in the bottle, one by one, to the crowd. The quack flees, and the grateful healer treats the company for free.",
+              "success": "The crowd turns on the quack, who packs up in a hurry. The healer nods her thanks.",
+              "failure": "The quack talks faster than anyone, and the crowd laughs at the company. The tonic keeps selling.",
+              "critical-failure": "{actor} tastes the tonic to prove a point. It proves several, all of them painful."
+            },
+            "scare": {
+              "critical-success": "One look, and the quack leaves the cart and the takings behind. The healer gives the money back to the families.",
+              "success": "The quack leaves, cursing, at a brisk walk. The street breathes again.",
+              "failure": "The quack's bodyguard steps out from behind the cart. The company backs off.",
+              "critical-failure": "The bodyguard is not alone, and the brawl spills into the healer's shop. Nobody wins, least of all the jars."
+            }
+          }
+        }
+      }
+    },
+    "healer-fever-ward": {
+      "nodes": {
+        "start": {
+          "text": "The healer's back room is full of fevered sailors, and the healer has not slept in two days. She asks the company for help: hands to boil linen, someone to sit with the worst ones. She cannot pay much. The fever looks catching.",
+          "options": {
+            "nurse": "Help through the night",
+            "herbs": "Fetch fresh willow bark",
+            "decline": "Wish her luck and leave"
+          },
+          "outcomes": {
+            "nurse": {
+              "critical-success": "By dawn the fever breaks in every bed. The healer insists on treating the company in return, and the sailors swear to remember it.",
+              "success": "A long night, but nobody dies. The healer presses a few coins into the company's hands.",
+              "failure": "Two sailors are lost before morning, despite everything. The company leaves exhausted.",
+              "critical-failure": "The fever finds a new host. By noon {actor} is shivering on a cot of their own."
+            },
+            "herbs": {
+              "critical-success": "{actor} comes back with an armful of bark and a rare fever-root. The healer stares, then hugs everyone.",
+              "success": "Enough bark for a strong brew. The fever loosens its grip.",
+              "failure": "The willows by the river have been stripped bare by others. The search costs the afternoon.",
+              "critical-failure": "A slip on the muddy bank, and a long walk back with a twisted ankle. The bark stays on the trees."
+            },
+            "decline": {
+              "auto": "The healer nods without a word and goes back to her sailors. The door closes softly."
+            }
+          }
+        }
+      }
+    },
+    "temple-relic": {
+      "nodes": {
+        "start": {
+          "text": "The temple is in uproar: the reliquary of its saint has been stolen during the night. The priests suspect a beggar who sleeps on the steps, and the guards are on their way. The beggar swears innocence and points at a fresh scratch on the vestry lock. Nobody is listening.",
+          "options": {
+            "investigate": "Look at the lock and the vestry",
+            "vouch": "Vouch for the beggar"
+          },
+          "outcomes": {
+            "investigate": {
+              "critical-success": "The scratches lead to a sacristan's boots, and the boots lead to the reliquary under a floorboard. The priests bless the company and the beggar alike.",
+              "success": "Enough doubt is raised to free the beggar. The priests start looking among their own.",
+              "failure": "Nothing conclusive, and the guards take the beggar away. The scratch on the lock stays a mystery.",
+              "critical-failure": "The priests decide the company knows too much about locks. It takes an hour and a fine to leave the temple."
+            },
+            "vouch": {
+              "critical-success": "{actor} speaks so well that the high priest takes the beggar in as a doorkeeper. The real thief is found within the week.",
+              "success": "The guards agree to wait for proof. The beggar is free, for now.",
+              "failure": "Nobody believes a band of strangers. The beggar is dragged away, still protesting.",
+              "critical-failure": "The guards wonder aloud why strangers defend a thief. The company's names go into a ledger."
+            }
+          }
+        }
+      }
+    },
+    "temple-confession": {
+      "nodes": {
+        "start": {
+          "text": "An old priest stops {actor} in the nave and asks, very gently, to hear a confession. The priest's eyes are milky, but they seem to see a great deal. \"You carry something heavy,\" the priest says. \"I can lift some of it, if you let me.\"",
+          "options": {
+            "confess": "Kneel and speak",
+            "refuse": "Thank the priest and move on"
+          },
+          "outcomes": {
+            "confess": {
+              "critical-success": "{actor} speaks for an hour, and leaves lighter than in years. Whatever clung to {actor} has let go.",
+              "success": "A long talk, and a quiet blessing. The road ahead seems a little shorter.",
+              "failure": "The words will not come. The priest pats {actor}'s hand and lets it be.",
+              "critical-failure": "Something in {actor} does not want to be named, and the candles gutter all at once. The priest goes very pale."
+            },
+            "refuse": {
+              "auto": "The priest nods, as if expecting it. The offer, the priest says, does not expire."
+            }
+          }
+        }
+      }
+    },
+    "library-locked-shelf": {
+      "nodes": {
+        "start": {
+          "text": "Behind a brass grille, the library keeps a shelf of books nobody may read. {actor} notices that one of them bears the mark of the villain's house. The librarian dozes at the desk, a key ring on the belt. The grille's lock looks old.",
+          "options": {
+            "ask": "Ask for permission",
+            "pick": "Borrow the key ring"
+          },
+          "outcomes": {
+            "ask": {
+              "critical-success": "The librarian is so delighted by a serious reader that the whole shelf is opened. {actor} copies three pages that change everything about the villain's plans.",
+              "success": "An hour with the book, under the librarian's watchful eye. It is enough to learn something useful.",
+              "failure": "Rules are rules, says the librarian. The grille stays closed.",
+              "critical-failure": "The librarian takes the question as a confession of intent and calls the guards. The company is shown the door."
+            },
+            "pick": {
+              "critical-success": "The key ring goes and comes back without a jingle. {actor} reads the whole book by lamplight and learns the villain's weak point.",
+              "success": "A quick look at the right chapter before the librarian stirs. It is enough.",
+              "failure": "The librarian wakes up as the keys jingle. {actor} pretends to be looking for the way out.",
+              "critical-failure": "Caught with a hand on the keys. The fine is steep, and the story spreads."
+            }
+          }
+        }
+      }
+    },
+    "tower-experiment": {
+      "nodes": {
+        "start": {
+          "text": "The mage of the tower needs volunteers for an experiment, and pays in gold. The apprentice explains that it is perfectly safe, while hiding a singed eyebrow. Inside a circle of chalk, a crystal hums. The mage is already rolling up both sleeves.",
+          "options": {
+            "volunteer": "Step into the circle",
+            "study": "Offer to check the mage's sums instead"
+          },
+          "outcomes": {
+            "volunteer": {
+              "critical-success": "The crystal sings, and {actor} steps out humming with power and with a heavy purse. The mage takes notes in a frenzy.",
+              "success": "A tingling, a flash, and a fee. Nothing seems to have changed, except the mage's mood.",
+              "failure": "The crystal sputters out. The mage pays half, muttering about bad subjects.",
+              "critical-failure": "The circle cracks, and something from the crystal comes out with {actor}. The mage pays double, and looks away."
+            },
+            "study": {
+              "critical-success": "{actor} spots the error that would have blown the tower's roof off. The grateful mage pays for the advice and the roof.",
+              "success": "A long afternoon of numbers, and a modest fee. The experiment will wait.",
+              "failure": "The mage does not like being corrected and shows the company the stairs. The door closes firmly behind it.",
+              "critical-failure": "The correction is wrong, the crystal bursts, and the tower smells of burnt hair for a week. The bill goes to the company."
+            }
+          }
+        }
+      }
+    },
+    "guild-contract": {
+      "nodes": {
+        "start": {
+          "text": "A guild clerk slides a contract across the table: a strongbox to carry to the next warehouse before dusk, through a quarter where boxes tend to disappear. The pay is good, the clerk says, because the risk is real. Three men in grey are already watching from a doorway. The clerk does not look surprised.",
+          "options": {
+            "carry": "Carry it openly, weapons showing",
+            "sneak": "Take the rooftops",
+            "refuse": "Refuse the contract"
+          },
+          "outcomes": {
+            "carry": {
+              "critical-success": "The men in grey take one look and decide on another career. The guild pays a bonus and offers more work.",
+              "success": "A tense walk, a delivered box, and a full purse. The clerk barely looks up.",
+              "failure": "A scuffle in an alley, and the box arrives dented and light. The guild pays half.",
+              "critical-failure": "The box is gone, and so is a good deal of blood. The guild expects the company to repay it."
+            },
+            "sneak": {
+              "critical-success": "The box crosses the quarter without touching the street. The clerk counts out the pay with something like respect.",
+              "success": "A few slipping tiles, but the box arrives on time. The clerk pays without a word.",
+              "failure": "Lost on the roofs until dusk. The guild pays a pittance for a late delivery.",
+              "critical-failure": "A roof gives way. The box lands in a courtyard full of grey men, and someone lands with it."
+            },
+            "refuse": {
+              "auto": "The clerk shrugs and calls the next adventurer. There is always someone hungrier."
+            }
+          }
+        }
+      }
+    },
+    "stables-wild-horse": {
+      "nodes": {
+        "start": {
+          "text": "In the stable yard, a grey mare rears and scatters the hands. Nobody can saddle her, says the owner, and she is for sale cheap to whoever can. {actor} meets the mare's eye. She seems to be waiting.",
+          "options": {
+            "gentle": "Approach slowly, speaking softly",
+            "ride": "Jump on her back"
+          },
+          "outcomes": {
+            "gentle": {
+              "critical-success": "The mare lowers her head into {actor}'s hands. The owner is so stunned that the company gets a cart and the mare for nothing.",
+              "success": "After an hour of patience, the mare accepts a halter. The owner pays a small reward.",
+              "failure": "The mare will not have it today. Nobody gets kicked, which is something.",
+              "critical-failure": "A hoof flashes, and {actor} goes down in the straw. The mare looks almost sorry."
+            },
+            "ride": {
+              "critical-success": "Three bucks, a gallop round the yard, and the mare stops, tamed and proud. The owner pays a bet and the stable hands cheer.",
+              "success": "A wild ride that ends in a tie. The owner pays for the show.",
+              "failure": "Thrown into the water trough, to general hilarity. The mare looks pleased with herself.",
+              "critical-failure": "Thrown against the stable wall. Something cracks, and it is not the wall."
+            }
+          }
+        }
+      }
+    },
+    "arena-prize-fight": {
+      "nodes": {
+        "start": {
+          "text": "The bookmaker leads the company down to the edge of the sand, where a scarred pit fighter waits, rolling a shoulder. The crowd roars and throws nutshells. The rules are simple: no blades, no magic, and the last one standing takes the purse. The bell rings.",
+          "options": {
+            "brawl": "Fight head-on",
+            "dance": "Dodge until the fighter tires"
+          },
+          "outcomes": {
+            "brawl": {
+              "critical-success": "{actor} drops the pit fighter in three blows, and the stands go wild. The purse is heavy, and the town will talk about it for a month.",
+              "success": "A long, bruising fight, won on points and stubbornness. The purse is earned.",
+              "failure": "The pit fighter knows every trick of the sand. {actor} leaves on their own feet, at least.",
+              "critical-failure": "A knee to the ribs, a fall on the head, and the world goes dark. The crowd boos as {actor} is carried out."
+            },
+            "dance": {
+              "critical-success": "The pit fighter swings at air until the swings stop. One push, and it is over. The crowd laughs and pays.",
+              "success": "A slow, clever fight that wins on exhaustion. The purse is paid, with some grumbling.",
+              "failure": "The pit fighter cuts off the ring and corners {actor}. A loss, but a short one.",
+              "critical-failure": "A trip, a fall, and an ankle twisted under the full weight of the pit fighter. The crowd cheers the wrong side."
+            }
+          }
+        }
+      }
+    },
+    "shrine-pilgrim": {
+      "nodes": {
+        "start": {
+          "text": "At the shrine, an old pilgrim is struggling to tie a ribbon to the highest branch, as custom demands. The pilgrim has walked three hundred miles for this. {actor} is the only one tall enough to help, or patient enough to try. The keeper watches with interest.",
+          "options": {
+            "climb": "Climb up and tie it",
+            "listen": "Sit and listen to the pilgrim's story"
+          },
+          "outcomes": {
+            "climb": {
+              "critical-success": "The ribbon flies from the very top, and the pilgrim weeps with joy. The keeper offers the company a blessing for free.",
+              "success": "Tied a little lower than the top, but high enough. The pilgrim is content.",
+              "failure": "The branch bends, the ribbon slips, and the pilgrim sighs. Next year, perhaps.",
+              "critical-failure": "The branch breaks, and {actor} falls with it, ribbon in hand. The keeper looks appalled."
+            },
+            "listen": {
+              "critical-success": "The pilgrim's story is long, and ends with a secret about the roads ahead. The company will need it.",
+              "success": "An hour well spent. The pilgrim blesses the company in an old tongue.",
+              "failure": "The story wanders, and so does {actor}'s attention. The pilgrim does not seem to mind.",
+              "critical-failure": "The pilgrim takes a polite question for an insult to the saint, and curses the company in that same old tongue. The keeper does not intervene."
+            }
+          }
+        }
+      }
+    },
+    "town-guards": {
+      "nodes": {
+        "start": {
+          "text": "At the gate, the guards look at the company, then at a poster nailed to the post. The likeness is poor, but the description is good. The sergeant puts a hand on a sword hilt and calls for more men. The street behind empties fast.",
+          "options": {
+            "bribe": "Slip the sergeant a purse",
+            "bluff": "Claim to be the bounty hunters",
+            "fight": "Force the gate"
+          },
+          "outcomes": {
+            "bribe": {
+              "auto": "The sergeant weighs the purse, then decides the likeness is very poor indeed. The company walks in, poorer and unnoticed."
+            },
+            "bluff": {
+              "critical-success": "{actor} demands to know why the guards are wasting time when the fugitives went north. The sergeant apologises and sends a patrol the wrong way.",
+              "success": "The guards are not convinced, but not sure either. They let the company pass, and keep watching.",
+              "failure": "The sergeant laughs and calls the bluff. The company has to run through the market.",
+              "critical-failure": "The bluff makes things worse: now the guards know the company lies, too. Arrows follow it over the wall."
+            },
+            "fight": {
+              "critical-success": "{actor} disarms the sergeant before the bell can ring. The guards decide this is above their pay.",
+              "success": "A short, ugly scuffle, and the company is through. The town will remember it.",
+              "failure": "Too many guards. The company retreats, bloodied, and slips in through a sewer instead.",
+              "critical-failure": "The gate becomes a battle. Whoever falls here is not getting up soon."
+            }
+          }
+        }
+      }
+    },
+    "hermit-of-the-wood": {
+      "nodes": {
+        "start": {
+          "text": "The rumour was true: deep in the wood, a hut of woven branches leans against an old yew. The hermit inside has no teeth, many cats and very sharp eyes. \"A curse is a knot,\" the hermit says. \"I untie knots, for a gift that costs you something.\"",
+          "options": {
+            "gift": "Offer gold",
+            "story": "Offer a story instead",
+            "herbs": "Trade herb lore"
+          },
+          "outcomes": {
+            "gift": {
+              "auto": "The hermit bites every coin, then mutters over the company for an hour. Whatever weighed on it is gone."
+            },
+            "story": {
+              "critical-success": "{actor}'s story makes the hermit laugh until the cats flee. Every knot is untied, and the hermit adds a charm for the road.",
+              "success": "The hermit judges the story fair payment. The worst of the curse is lifted.",
+              "failure": "The hermit has heard that one before, and goes back to the cats. The knots stay tied.",
+              "critical-failure": "The story offends the hermit, who ties a new knot out of spite. The cats seem to approve."
+            },
+            "herbs": {
+              "critical-success": "The hermit is delighted with a new remedy and pays in kind: a cure, and a pouch of rare roots. The cats escort the company to the path.",
+              "success": "A fair trade of recipes, and a soothing brew for everyone. Aches and fevers fade by morning.",
+              "failure": "The hermit knows all of it already, and says so at length. The company leaves with sore ears.",
+              "critical-failure": "The hermit's brew is not meant for visitors. The cats watch the company being sick with great interest."
+            }
+          }
+        }
+      }
+    },
+    "sunken-tax-chest": {
+      "nodes": {
+        "start": {
+          "text": "At the river bend the rumour spoke of, the water turns slow and dark. A mast sticks out of the mud, half-rotten, with the tax office's seal still on it. Somewhere below lies the chest. The current is weak today, but the water is cold.",
+          "options": {
+            "dive": "Dive for it",
+            "hook": "Fish it out with ropes and hooks"
+          },
+          "outcomes": {
+            "dive": {
+              "critical-success": "Three dives, and the chest comes up, heavy with old silver. Nobody will claim it now.",
+              "success": "The chest has split, but a good handful of coins comes up. The cold leaves its mark.",
+              "failure": "Mud, weeds and a rusty lock, but no chest. The cold sinks into the bones.",
+              "critical-failure": "The wreck shifts and pins a leg underwater. The others pull hard, and get {actor} out just in time."
+            },
+            "hook": {
+              "critical-success": "The hooks bite at the first try, and the chest slides out of the mud whole. Even the river seems impressed.",
+              "success": "A long afternoon of hauling, and a dripping chest at the end of it. Silver, mostly, and a few rusted keys.",
+              "failure": "The ropes snap one after the other. The chest stays where it is.",
+              "critical-failure": "A hook swings back and opens a hand. The chest is not worth the blood, for today."
+            }
+          }
+        }
+      }
+    },
+    "smugglers-cave": {
+      "nodes": {
+        "start": {
+          "text": "At low tide, the cave the rumour spoke of opens in the cliff like a mouth. Inside, crates are stacked high, and a lantern burns. Two smugglers play dice by it, and a third sleeps on a sack. The tide will come back in less than an hour.",
+          "options": {
+            "sneak": "Slip in and take what can be carried",
+            "deal": "Walk in and offer a deal",
+            "report": "Tell the coast guard"
+          },
+          "outcomes": {
+            "sneak": {
+              "critical-success": "{actor} comes out with a purse and a rare blade, and the smugglers are still arguing about the dice. Nobody notices until the tide is in.",
+              "success": "A crate of good brandy and a purse, and nobody the wiser. The tide covers the footprints.",
+              "failure": "A crate falls, the dice stop, and the company runs for the beach. Empty-handed.",
+              "critical-failure": "The sleeping smuggler was not asleep. A knife flashes in the lantern light."
+            },
+            "deal": {
+              "critical-success": "{actor} offers the smugglers silence about their cave, and they offer a share of the cargo for it. Everyone parts friends.",
+              "success": "The smugglers pay for silence, grudgingly. The tide is coming in.",
+              "failure": "The smugglers do not deal with strangers. They show the company the way out, knives in hand.",
+              "critical-failure": "The smugglers decide that strangers who know about the cave should stay in it. The fight in the rising water is short and ugly."
+            },
+            "report": {
+              "auto": "The coast guard thanks the company with a small reward and a long form to sign. The smugglers will be gone by morning, of course."
+            }
+          }
+        }
+      }
+    },
+    "gallows-hoard": {
+      "nodes": {
+        "start": {
+          "text": "The gallows stand where the rumour said, at a crossroads where nobody stops. Three highwaymen were hanged here last winter, and their loot was never found. The ground under the gibbet is oddly bare, as if nothing wants to grow there. Crows watch from the crossbeam.",
+          "options": {
+            "dig": "Dig under the gallows at night",
+            "hangman": "Find the hangman and ask"
+          },
+          "outcomes": {
+            "dig": {
+              "critical-success": "Before midnight the spade strikes a strongbox, and the crows do not make a sound. The company counts the coins by lantern light, and leaves before dawn.",
+              "success": "A rotten sack and a scattering of coins, dug up in the cold. It is a share of the loot, at least.",
+              "failure": "A whole night of digging, and nothing but roots and stones. At dawn, a carter passing by stares at the hole and whips his horse.",
+              "critical-failure": "Something cold rises from the hole with the first coin, and clings to {actor}. The crows start laughing."
+            },
+            "hangman": {
+              "critical-success": "The hangman heard the last words of all three, and is happy to sell them for a drink. The loot was never under the gallows, but in the milestone across the road.",
+              "success": "A few hints, paid for in ale, and an afternoon of searching. A purse turns up in a hollow post.",
+              "failure": "The hangman remembers nothing, or will not say. The trip was for nothing.",
+              "critical-failure": "The hangman takes the company for the dead men's friends, and shouts for the guards. The company leaves town in a hurry."
+            }
+          }
+        }
+      }
+    },
+    "dragon-bones": {
+      "nodes": {
+        "start": {
+          "text": "In a high valley, half buried in scree, lie the bones the rumour spoke of: a skull as big as a cart, ribs like the beams of a hall. Snow lies in the eye sockets. Scholars would pay a fortune for a tooth. The slope above looks loose.",
+          "options": {
+            "tooth": "Pry out a tooth",
+            "study": "Study the bones and take notes"
+          },
+          "outcomes": {
+            "tooth": {
+              "critical-success": "The tooth comes free with a crack like thunder, and the slope holds. A fortune, wrapped in a cloak.",
+              "success": "A smaller tooth, but a real one. Scholars will still pay well.",
+              "failure": "The teeth are rooted like oaks. Hours of work, and blistered hands.",
+              "critical-failure": "The jaw shifts, the slope answers, and the scree comes down. Everyone is caught in it."
+            },
+            "study": {
+              "critical-success": "{actor} reads the bones like a book: how the dragon died, and what killed it. The notes will sell, and the knowledge will serve against the villain's beasts.",
+              "success": "Careful sketches and measurements. A scholar will buy them gladly.",
+              "failure": "The cold makes the ink freeze and the fingers useless. The notes are unreadable.",
+              "critical-failure": "A night spent too long among the bones. The cold takes its toll."
+            }
+          }
+        }
+      }
+    },
+    "bog-witch": {
+      "nodes": {
+        "start": {
+          "text": "On a hummock in the fen, a hut on chicken-thin stilts, and a woman with river-green hair smoking a pipe on the step. She looks straight at {actor}. \"A secret for a favour,\" she says. \"Yours for mine. I know where your enemy sleeps.\"",
+          "options": {
+            "trade": "Trade a secret, true or not",
+            "honest": "Tell her a true secret"
+          },
+          "outcomes": {
+            "trade": {
+              "critical-success": "The witch laughs at {actor}'s secret, invented on the spot, and pays with a real one. The villain's plans lose a step.",
+              "success": "A fair trade. The witch's secret is useful, and the company's is safe with her, she says.",
+              "failure": "The witch sees through the lie and closes her door. The fen goes quiet.",
+              "critical-failure": "The witch takes the secret and keeps hers. Then she blows smoke into {actor}'s face, and the coughing lasts an hour."
+            },
+            "honest": {
+              "critical-success": "The witch listens, nods, and gives more than she promised: the enemy's secret, and a remedy for the road. She even walks the company to the edge of the fen.",
+              "success": "A secret for a secret. The witch keeps her word.",
+              "failure": "The witch finds the secret dull and pays with a riddle instead. Nobody understands it.",
+              "critical-failure": "{actor} did not know what that secret was worth. The witch sells it on before the company has even left the fen."
+            }
+          }
+        }
+      }
+    },
+    "lost-patrol": {
+      "nodes": {
+        "start": {
+          "text": "Broken branches, a dropped helmet, then tracks that leave the path: the patrol the rumour spoke of came this way. Farther on, a ravine, and from it, faint voices calling for help. Wolves howl not far off. Night is coming.",
+          "options": {
+            "climb": "Climb down with ropes",
+            "wolves": "Drive off the wolves first"
+          },
+          "outcomes": {
+            "climb": {
+              "critical-success": "Every soldier comes up alive, one by one. Their captain swears the company's names will be toasted in every barracks.",
+              "success": "Most of the patrol is saved. The captain pays what the purse holds.",
+              "failure": "The ravine is too steep in the dark. The company has to wait for dawn, and the wolves keep it awake.",
+              "critical-failure": "A rope snaps, and {actor} lands among the soldiers, hurt as badly as they are. Getting everyone out takes all night."
+            },
+            "wolves": {
+              "critical-success": "The pack scatters into the night, and the rescue goes smoothly. The soldiers will not forget it.",
+              "success": "A hard fight in the dark, but the wolves give up. The patrol is saved.",
+              "failure": "The wolves keep circling until dawn. The rescue comes late, and costs a soldier.",
+              "critical-failure": "The pack is bigger than it sounded. Teeth find a leg."
+            }
+          }
+        }
+      }
+    },
+    "spy-on-the-trail": {
+      "nodes": {
+        "start": {
+          "text": "The rumour was right: someone is following the company. A rider who keeps the same distance, a face seen twice at the same inn, a pebble on a fence post that was not there before. Whoever pays this spy pays for news of the company. The spy is good, but not perfect.",
+          "options": {
+            "trap": "Set a trap",
+            "feed": "Let the spy hear false plans"
+          },
+          "outcomes": {
+            "trap": {
+              "critical-success": "The spy walks straight into it, and talks before being asked. The villain loses eyes, and the company gains a few days.",
+              "success": "The spy escapes, but leaves behind a satchel of letters. The villain will be blind for a while.",
+              "failure": "The trap catches only a fox. The spy has moved on, or learned.",
+              "critical-failure": "The spy turns the trap around and reports everything. The villain knows the company's plans now."
+            },
+            "feed": {
+              "critical-success": "{actor} stages a loud quarrel about a road the company will never take. The spy rides off to report it.",
+              "success": "The false plans go out with the spy. They will cost the villain time.",
+              "failure": "The spy is not fooled, and keeps following. The company feels watched all the way.",
+              "critical-failure": "The act is so bad that the spy understands the real plans from it. The villain gains a step."
+            }
+          }
+        }
+      }
+    },
+    "buried-library": {
+      "nodes": {
+        "start": {
+          "text": "Under the ruins, a stair goes down into the dark, as the rumour said. At the bottom, shelves of books sealed in wax, dry as the day they were stored. Some covers bear sigils that make the eyes water. The air is stale, and the ceiling is cracked.",
+          "options": {
+            "read": "Read what can be read",
+            "sell": "Pick the most valuable books to sell"
+          },
+          "outcomes": {
+            "read": {
+              "critical-success": "A chronicle that names the villain's ancestors, and their weakness. {actor} copies it all before the lamps go out.",
+              "success": "A few useful pages, and an old map of the country. The map is better than any sold in town.",
+              "failure": "The script is too old to read. The company climbs back out with a headache.",
+              "critical-failure": "One of the sealed books opens itself. What comes out of it settles on {actor}."
+            },
+            "sell": {
+              "critical-success": "Illuminated covers, gold leaf, rare inks. The company leaves with a fortune in its packs.",
+              "success": "A few good books, worth a fair price in any town with a library. The packs grow heavy.",
+              "failure": "The best-looking books crumble at a touch. Nothing worth carrying.",
+              "critical-failure": "The ceiling chooses that moment to give way. The company digs itself out, bruised."
+            }
+          }
+        }
+      }
+    },
+    "wandering-champion": {
+      "nodes": {
+        "start": {
+          "text": "A rider in battered armour blocks the road, lance planted in the dust, as the rumour promised. \"I challenge the best of you,\" the champion calls, and points at {actor}. \"Win, and my purse is yours. Lose, and I take a trophy.\" The champion's horse looks bored.",
+          "options": {
+            "duel": "Accept the duel",
+            "riddle": "Propose a contest of riddles instead"
+          },
+          "outcomes": {
+            "duel": {
+              "critical-success": "{actor} unhorses the champion at the first pass. The champion laughs from the dust, pays, and asks for a lesson.",
+              "success": "A hard, honest fight, won at the last moment. The purse changes hands.",
+              "failure": "The champion wins, takes a trophy, and rides on, cheerful. The trophy is one of the company's things.",
+              "critical-failure": "The lance does not miss. The champion looks genuinely sorry."
+            },
+            "riddle": {
+              "critical-success": "The champion has never lost a riddle contest, until today. The purse is paid with good grace.",
+              "success": "A close contest, won by a single answer. The champion pays and rides off muttering.",
+              "failure": "The champion knows more riddles than anyone. A trophy is taken, politely.",
+              "critical-failure": "The champion takes the riddles as mockery, and the duel happens anyway. It ends badly for the company."
+            }
+          }
+        }
+      }
     }
   },
   "villains": {
@@ -2575,5 +3175,107 @@
     "took": "The company sets off for {place}.",
     "back": "The company heads back to {place}, a place it already knows.",
     "camp": "The company makes camp for a day. Wounds are dressed, boots are dried, and everyone sleeps at last."
+  },
+  "towns": {
+    "descriptions": [
+      "Millbridge is a handful of houses around a creaking watermill. Everyone knows everyone, and by evening everyone knows the company.",
+      "Harrowgate is a walled city of grey stone and loud bells. Its streets smell of bread, horses and money.",
+      "Saltmarket lives off the salt barges: warehouses, cranes, and merchants who weigh everything twice.",
+      "Oakhaven is barely a village: a tavern, a shrine under an old oak, and a dozen roofs of moss.",
+      "Bellwick rings its bells for every hour, every wedding and every rumour. The market square is never quiet.",
+      "Copperford grew around a ford and a copper mine. The water runs green, and so do some of the miners.",
+      "Lantern Hill keeps its lamps lit all night, and its scholars awake. A slim tower watches over the roofs.",
+      "Three Wells is a village of shepherds, built around three stone wells that never run dry.",
+      "Greyhollow sits in a fold of the hills, under the smoke of its forges. Its people fight for sport and pray for luck.",
+      "Duskmoor is a sprawling city on the edge of the moor, all spires, markets and alleys where you can buy anything.",
+      "Fairmeadow is a pleasant market town of hedges, orchards and horse fairs, proud of its shrine to the harvest.",
+      "Thistledown is a hamlet of tough people, a smithy and a roadside shrine, and not much else."
+    ],
+    "enter": {
+      "merchant": [
+        "The merchant's stall is heaped with goods, and the merchant is already smiling at the company's purse.",
+        "Behind a cluttered counter, a shopkeeper looks up from a ledger and puts on a better face."
+      ],
+      "blacksmith": [
+        "The forge roars, and the smith wipes black hands on a leather apron before nodding a greeting.",
+        "Sparks fly from the anvil. The smith eyes the company's weapons with professional disapproval."
+      ],
+      "healer": [
+        "The healer's house smells of herbs and boiled linen, and a kettle is always on the fire.",
+        "Bundles of herbs hang from every beam. The healer looks the company over and sighs."
+      ],
+      "temple": [
+        "Cool shadows, candles and a murmur of prayer: the temple welcomes those who can pay for its care.",
+        "A priest in a worn robe meets the company at the door and asks, gently, what ails it."
+      ],
+      "tavern": [
+        "Warm air, loud voices and the smell of stew: the tavern is full, and the innkeeper waves the company in.",
+        "The common room falls quiet for a moment as the company enters, then the noise starts again."
+      ],
+      "library": [
+        "Dust, silence and the smell of old paper. A librarian looks up as if visitors were a rare disease.",
+        "Shelves climb to the ceiling, and a reading room glows with lamps behind a brass grille."
+      ],
+      "mageTower": [
+        "The tower's door opens before anyone knocks. Inside, the air hums, and the stairs seem longer than the tower.",
+        "An apprentice in singed robes leads the company up to a room full of jars that look back."
+      ],
+      "guildHall": [
+        "The guild hall is all ledgers, seals and serious people who buy and sell at fair prices.",
+        "Under painted banners, guild clerks haggle in low voices. Here, a contract is a contract."
+      ],
+      "stables": [
+        "Horses stamp and snort in the stables, and a stable hand offers to find the company a cart.",
+        "The stables smell of hay and leather. A cart with good wheels stands ready for hire."
+      ],
+      "arena": [
+        "The arena is a ring of wooden stands around a sand pit. Fighters are wanted, and the crowd is thirsty.",
+        "Shouts rise from the pit. A bookmaker chalks the odds on a board and looks the company up and down."
+      ],
+      "shrine": [
+        "A small shrine of carved stone, heaped with flowers, ribbons and coins. A keeper sweeps the step.",
+        "Candles flicker around a weathered statue. The shrine's keeper offers a blessing for the road."
+      ]
+    },
+    "services": {
+      "buy": "{member} buys {item}.",
+      "sell": "The company sells {item}.",
+      "supplies": "The company buys food for the road.",
+      "upgrade": "The smith reworks {theItem}, and {member} weighs it with a grin.",
+      "forge": "The smith hammers two things into one, and {member} receives {item}.",
+      "cure": "{member} is looked after, and leaves in better shape.",
+      "inn": "A hot meal, a real bed and a full night's sleep: the company wakes up a different crew.",
+      "rumour": "Over a drink, someone leans in to share what they have heard.",
+      "study": "Hours in the reading room. The next riddle of old lore will find the company ready.",
+      "cart": "A sturdy cart and a patient horse: the next road will go faster.",
+      "bless": "The keeper murmurs a blessing over the company, and weariness lifts like mist.",
+      "fight": "The company signs up for the prize fight and steps down into the sand."
+    },
+    "leave": "The company leaves {place} behind.",
+    "went": {
+      "merchant": "The company calls on the merchant.",
+      "blacksmith": "The company heads for the forge.",
+      "healer": "The company knocks at the healer's door.",
+      "temple": "The company climbs the temple steps.",
+      "tavern": "The company pushes open the tavern door.",
+      "library": "The company slips into the library.",
+      "mageTower": "The company climbs to the mage's tower.",
+      "guildHall": "The company enters the guild hall.",
+      "stables": "The company walks over to the stables.",
+      "arena": "The company goes down to the arena.",
+      "shrine": "The company stops at the shrine."
+    },
+    "rumours": {
+      "rumour-hermit": "They say a hermit in the woods can lift any curse, for the right gift.",
+      "rumour-sunken-chest": "They say a tax barge sank at a river bend, and its chest was never found.",
+      "rumour-smugglers": "They say the smugglers hide their goods in a sea cave, and the tide guards it.",
+      "rumour-hoard": "They say the highwaymen hanged at the crossroads buried their loot under the gallows.",
+      "rumour-bones": "They say a dragon's bones lie in a high valley, and that its teeth are still sharp.",
+      "rumour-bog-witch": "They say a witch lives in the fens and trades favours for secrets.",
+      "rumour-lost-patrol": "They say a patrol went into the wilds a week ago and never came back.",
+      "rumour-spy": "They say someone has been asking about the company, and paying well for answers.",
+      "rumour-buried-library": "They say a library lies buried under the old ruins, its books still dry.",
+      "rumour-champion": "They say a wandering champion challenges travellers on the road, and pays those who win."
+    }
   }
 }

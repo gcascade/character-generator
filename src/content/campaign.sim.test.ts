@@ -1,11 +1,12 @@
 /**
  * Campaign simulations (spec 018, stages 1 and 2): 1,000 arcs played with random choices.
  */
-import type {
-  Campaign,
-  CampaignState,
-  ArcEnding,
-  Entry,
+import {
+  BUILDINGS,
+  type Campaign,
+  type CampaignState,
+  type ArcEnding,
+  type Entry,
 } from '../types/campaign';
 import {
   choose,
@@ -52,8 +53,14 @@ const play = (i: number, arcs: number): Played => {
       continue;
     }
     const options = decision.options.filter((o) => o.available);
+    // In town, the company sometimes leaves (or steps back out) so visits end.
+    const onward = options.find(
+      (o) => o.service === 'leave' || o.service === 'back',
+    );
+    const picked =
+      onward && random.next() < 1 / 3 ? onward : random.pick(options);
     const before = state.history.length;
-    ({ campaign, state } = choose(campaign, state, random.pick(options).index));
+    ({ campaign, state } = choose(campaign, state, picked.index));
     for (const entry of state.history.slice(before)) {
       texts.push(
         renderEntry(entry, state, campaign, locale, state.arc, 'epic'),
@@ -62,6 +69,9 @@ const play = (i: number, arcs: number): Played => {
   }
   return { campaign, state, texts };
 };
+
+/** Situations started in a town's building (they do not count as the arc's). */
+const inTown = (e: Entry) => e.kind === 'situation' && !!e.inTown;
 
 describe('campaign simulations (spec 018)', () => {
   // 1,000 arcs: 500 campaigns of two arcs (or fewer, when the company falls).
@@ -76,7 +86,7 @@ describe('campaign simulations (spec 018)', () => {
           arc++;
           continue;
         }
-        if (e.kind !== 'situation') continue;
+        if (e.kind !== 'situation' || inTown(e)) continue;
         if (!arcs.has(arc)) arcs.set(arc, new Set());
         arcs.get(arc)!.add(`${e.situationId}`);
       }
@@ -204,7 +214,13 @@ describe('campaign simulations (spec 018)', () => {
     for (const { state } of runs) {
       for (const arc of arcsOf(state)) {
         arcs++;
-        const decisions = arc.filter((e) => e.kind !== 'announcement');
+        const decisions = arc.filter(
+          (e) =>
+            e.kind !== 'announcement' &&
+            e.kind !== 'town' &&
+            e.kind !== 'service' &&
+            !inTown(e),
+        );
         if (decisions.some((e) => e.kind === 'crossroads')) withRoads++;
         decisions.forEach((e, i) => {
           if (e.kind !== 'crossroads') return;
@@ -229,5 +245,45 @@ describe('campaign simulations (spec 018)', () => {
     expect(kinds.size).toBe(8);
     // The road taken decides what comes next (the rest: a fallback when nothing fits).
     expect(share(fitting, after)).toBeGreaterThan(0.95);
+  });
+
+  it('visits towns, enters every kind of building and spends gold there (stage 3)', () => {
+    let arcs = 0;
+    let withTown = 0;
+    let visits = 0;
+    let spending = 0;
+    let rumoured = 0;
+    const entered = new Set<string>();
+    for (const { state } of runs) {
+      for (const arc of arcsOf(state)) {
+        arcs++;
+        if (arc.some((e) => e.kind === 'town')) withTown++;
+        // A visit runs from a building entered (or a service) to leaving the town.
+        let spent = false;
+        let inVisit = false;
+        for (const e of arc) {
+          if (e.kind === 'town' && e.building) {
+            entered.add(e.building);
+            if (!inVisit) visits++;
+            inVisit = true;
+          }
+          if (e.kind === 'service' && e.service !== 'sell' && e.price) {
+            spent = true;
+          }
+          if (e.kind === 'town' && e.option === 'leave') {
+            if (spent) spending++;
+            spent = false;
+            inVisit = false;
+          }
+          const s = e.situationId && situationById(e.situationId);
+          if (s && s.when?.rumour && e.node === s.start) rumoured++;
+        }
+      }
+    }
+    expect(share(withTown, arcs)).toBeGreaterThanOrEqual(0.3);
+    expect(entered.size).toBe(BUILDINGS.length);
+    // Random choices leave a third of the time: half the visits would be a steadier player's.
+    expect(share(spending, visits)).toBeGreaterThanOrEqual(0.25);
+    expect(rumoured).toBeGreaterThan(0);
   });
 });

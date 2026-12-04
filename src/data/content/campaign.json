@@ -27,7 +27,25 @@
       "low": 0.5,
       "medium": 1,
       "high": 2
-    }
+    },
+    "supplyPack": 5,
+    "maxItems": 4,
+    "forgeStep": 3,
+    "forgeMax": 2,
+    "forgePrice": 15,
+    "craftPrice": 40,
+    "priceStep": 0.05,
+    "wantedFactor": 1.5,
+    "sellRate": 0.5,
+    "buildingSituationChance": 0.25,
+    "guardChance": 0.5,
+    "stock": {
+      "village": 4,
+      "town": 5,
+      "city": 6
+    },
+    "flagBonus": 5,
+    "cartDays": 1
   },
   "situations": [
     {
@@ -8739,6 +8757,2223 @@
           ]
         }
       }
+    },
+    {
+      "id": "smith-wager",
+      "kind": "town",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "start",
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "wrestle",
+              "approach": "force",
+              "difficulty": -10,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 20
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "cheat",
+              "approach": "trick",
+              "difficulty": -5,
+              "skill": "deception",
+              "forbids": ["lawful"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 15
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 8
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "decline",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "smith-apprentice",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle"],
+      "start": "start",
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "mend",
+              "approach": "force",
+              "difficulty": -10,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 15
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "talk",
+              "approach": "charm",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 10
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "healer-quack",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle"],
+      "start": "start",
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "expose",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "healing",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "cure": "wounds",
+                      "who": "all"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "poisoned"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "scare",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "intimidation",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "healer-fever-ward",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle"],
+      "start": "start",
+      "family": "body",
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "nurse",
+              "approach": "care",
+              "difficulty": 0,
+              "skill": "healing",
+              "cost": {
+                "days": 1
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "cure": "body",
+                      "who": "all"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 6
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "gravelyIll"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "herbs",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 10
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "decline",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "temple-relic",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle"],
+      "start": "start",
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "investigate",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "vouch",
+              "approach": "charm",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -2
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "temple-confession",
+      "kind": "town",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "start",
+      "family": "magic",
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "confess",
+              "approach": "care",
+              "difficulty": 0,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "cure": "cursed"
+                    },
+                    {
+                      "cure": "ailments"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "cure": "ailments"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "cursed"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "refuse",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "library-locked-shelf",
+      "kind": "town",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "start",
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "ask",
+              "approach": "charm",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -3
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "villain": -2
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pick",
+              "approach": "trick",
+              "difficulty": -10,
+              "skill": "stealth",
+              "forbids": ["lawful"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -4
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "villain": -2
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -15
+                    },
+                    {
+                      "reputation": -2
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "tower-experiment",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle"],
+      "start": "start",
+      "family": "magic",
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "volunteer",
+              "approach": "magic",
+              "difficulty": -5,
+              "skill": "magic",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 25
+                    },
+                    {
+                      "cure": "cursed"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 15
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": 7
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": 30
+                    },
+                    {
+                      "dire": "cursed"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "study",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 20
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 8
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -15
+                    },
+                    {
+                      "wound": "head"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "guild-contract",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle"],
+      "start": "start",
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "carry",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "intimidation",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 30
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 20
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": 8
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm",
+                      "who": "weakest"
+                    },
+                    {
+                      "gold": -15
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "sneak",
+              "approach": "trick",
+              "difficulty": -5,
+              "skill": "stealth",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 30
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 20
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": 5
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg",
+                      "who": "actor"
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "refuse",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "stables-wild-horse",
+      "kind": "town",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "start",
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "gentle",
+              "approach": "care",
+              "difficulty": -5,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "flag": "cart"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 8
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "ride",
+              "approach": "force",
+              "difficulty": -15,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 15
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 5
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "arena-prize-fight",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle"],
+      "start": "start",
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "brawl",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 40
+                    },
+                    {
+                      "reputation": 2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 25
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 2
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    },
+                    {
+                      "fatigue": 2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "dance",
+              "approach": "trick",
+              "difficulty": -5,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 35
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 20
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shrine-pilgrim",
+      "kind": "town",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "start",
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "climb",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "cure": "ailments",
+                      "who": "all"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "listen",
+              "approach": "care",
+              "difficulty": 5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "cure": "ailments"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "cursed"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "town-guards",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle"],
+      "start": "start",
+      "family": "standing",
+      "places": ["town"],
+      "when": {
+        "dire": ["hunted"]
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "bribe",
+              "approach": "give",
+              "difficulty": 0,
+              "cost": {
+                "gold": 15
+              },
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "cure": "hunted"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "bluff",
+              "approach": "trick",
+              "difficulty": -10,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "cure": "hunted"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    },
+                    {
+                      "loseItem": "random"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm",
+                      "who": "weakest"
+                    },
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "fight",
+              "approach": "force",
+              "difficulty": -15,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": -2
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "ailment": "sick",
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    },
+                    {
+                      "reputation": -2
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "hermit-of-the-wood",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": ["middle"],
+      "start": "start",
+      "family": "magic",
+      "places": ["forest"],
+      "when": {
+        "rumour": "rumour-hermit"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "gift",
+              "approach": "give",
+              "difficulty": 0,
+              "cost": {
+                "gold": 15
+              },
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "cure": "cursed",
+                      "who": "all"
+                    },
+                    {
+                      "cure": "ailments",
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "story",
+              "approach": "charm",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "cure": "cursed",
+                      "who": "all"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "cure": "cursed",
+                      "who": "all"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "cursed"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "herbs",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "healing",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "cure": "body",
+                      "who": "all"
+                    },
+                    {
+                      "item": "item-antidote"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "cure": "ailments",
+                      "who": "all"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "poisoned",
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sunken-tax-chest",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": ["middle"],
+      "start": "start",
+      "places": ["river"],
+      "when": {
+        "rumour": "rumour-sunken-chest"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "dive",
+              "approach": "force",
+              "difficulty": -10,
+              "skill": "endurance",
+              "bonusFor": {
+                "season.summer": 10,
+                "season.winter": -15
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 45
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 20
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "hook",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "survival",
+              "bonusFor": {
+                "item-rope": 10,
+                "item-grappling-hook": 10
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 40
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 30
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "smugglers-cave",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": ["middle"],
+      "start": "start",
+      "places": ["coast"],
+      "when": {
+        "rumour": "rumour-smugglers"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "sneak",
+              "approach": "trick",
+              "difficulty": -5,
+              "skill": "stealth",
+              "forbids": ["lawful"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 25
+                    },
+                    {
+                      "item": "item-blessed-blade"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 20
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "dire": "swornEnemy"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "deal",
+              "approach": "charm",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 30
+                    },
+                    {
+                      "supplies": 6
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 15
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg",
+                      "who": "weakest"
+                    },
+                    {
+                      "loseItem": "random"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "report",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "gold": 8
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gallows-hoard",
+      "kind": "investigation",
+      "scope": "party",
+      "stages": ["middle"],
+      "start": "start",
+      "family": "magic",
+      "places": ["road"],
+      "when": {
+        "rumour": "rumour-hoard"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "dig",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 40
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 20
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": 10
+                    },
+                    {
+                      "dire": "cursed"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "hangman",
+              "approach": "charm",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "cost": {
+                "days": 1
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 35
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 15
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -2
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dragon-bones",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": ["middle"],
+      "start": "start",
+      "places": ["mountain"],
+      "when": {
+        "rumour": "rumour-bones"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "tooth",
+              "approach": "force",
+              "difficulty": -10,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 50
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 30
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg",
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "study",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 20
+                    },
+                    {
+                      "villain": -2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 15
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick",
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-witch",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "start",
+      "family": "magic",
+      "places": ["marsh"],
+      "when": {
+        "rumour": "rumour-bog-witch"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "trade",
+              "approach": "charm",
+              "difficulty": -5,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -4
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "villain": -2
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "cursed"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "honest",
+              "approach": "care",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -3
+                    },
+                    {
+                      "item": "item-antidote"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "villain": -2
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "villain": 2
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "lost-patrol",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": ["middle"],
+      "start": "start",
+      "places": ["forest", "mountain"],
+      "when": {
+        "rumour": "rumour-lost-patrol"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "climb",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "athletics",
+              "bonusFor": {
+                "item-rope": 10,
+                "item-climbing-kit": 15
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    },
+                    {
+                      "gold": 20
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "wolves",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "ailment": "bleeding"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "spy-on-the-trail",
+      "kind": "investigation",
+      "scope": "party",
+      "stages": ["middle"],
+      "start": "start",
+      "when": {
+        "rumour": "rumour-spy"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "trap",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -4
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "villain": -2
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "villain": 3
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "feed",
+              "approach": "trick",
+              "difficulty": 0,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -4
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "villain": -2
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "villain": 2
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "buried-library",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": ["middle"],
+      "start": "start",
+      "places": ["ruins"],
+      "when": {
+        "rumour": "rumour-buried-library"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "read",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -4
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "villain": -2
+                    },
+                    {
+                      "item": "item-map"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "cursed"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "sell",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 45
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 25
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head",
+                      "who": "weakest"
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "wandering-champion",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "start",
+      "places": ["road"],
+      "when": {
+        "rumour": "rumour-champion"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "duel",
+              "approach": "force",
+              "difficulty": -10,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 35
+                    },
+                    {
+                      "reputation": 2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 25
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "loseItem": "random"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "loseItem": "random"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "riddle",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 30
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 20
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "loseItem": "random"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "villains": [
@@ -8853,5 +11088,205 @@
     "hook-place-border-fort": "road",
     "hook-place-festival": "town",
     "hook-place-tomb": "ruins"
-  }
+  },
+  "prices": {
+    "item-sword": 20,
+    "item-axe": 18,
+    "item-spear": 16,
+    "item-dagger": 10,
+    "item-bow": 20,
+    "item-crossbow": 24,
+    "item-throwing-knives": 12,
+    "item-wand": 26,
+    "item-staff": 22,
+    "item-shield": 16,
+    "item-chain-shirt": 28,
+    "item-cloak": 14,
+    "item-rope": 4,
+    "item-lantern": 6,
+    "item-map": 10,
+    "item-lockpick": 8,
+    "item-healing-potion": 15,
+    "item-rations": 4,
+    "item-smoke-bomb": 10,
+    "item-holy-water": 10,
+    "item-flint": 3,
+    "item-net": 6,
+    "item-antidote": 10,
+    "item-bird-call": 4,
+    "item-waterskin": 3,
+    "item-grappling-hook": 8,
+    "item-trident": 45,
+    "item-blessed-blade": 50,
+    "item-climbing-kit": 35,
+    "item-panacea": 40,
+    "item-fire-bomb": 30,
+    "item-snares": 30,
+    "item-hydra-fang": 120,
+    "item-golem-plate": 120,
+    "item-manticore-quills": 120,
+    "item-wyrm-scale": 120,
+    "item-storm-staff": 120,
+    "item-phoenix-feather": 120,
+    "service.supplies": 5,
+    "service.cure.wound": 10,
+    "service.cure.ailment": 8,
+    "service.cure.body": 30,
+    "service.cure.cursed": 40,
+    "service.cure.cursed.tower": 35,
+    "service.inn": 3,
+    "service.rumour": 5,
+    "service.rumour.library": 3,
+    "service.study": 4,
+    "service.cart": 12,
+    "service.bless": 6,
+    "service.fight": 5
+  },
+  "forge": {
+    "item-sword": "melee",
+    "item-axe": "melee",
+    "item-spear": "melee",
+    "item-dagger": "stealth",
+    "item-bow": "ranged",
+    "item-crossbow": "ranged",
+    "item-throwing-knives": "ranged",
+    "item-wand": "magic",
+    "item-staff": "magic",
+    "item-shield": "athletics",
+    "item-chain-shirt": "endurance",
+    "item-cloak": "stealth",
+    "item-trident": "melee",
+    "item-blessed-blade": "melee"
+  },
+  "towns": [
+    {
+      "size": "village",
+      "buildings": ["merchant", "healer", "tavern"]
+    },
+    {
+      "size": "city",
+      "buildings": [
+        "merchant",
+        "blacksmith",
+        "temple",
+        "tavern",
+        "library",
+        "guildHall",
+        "arena"
+      ]
+    },
+    {
+      "size": "city",
+      "buildings": [
+        "merchant",
+        "blacksmith",
+        "healer",
+        "tavern",
+        "guildHall",
+        "stables"
+      ]
+    },
+    {
+      "size": "village",
+      "buildings": ["tavern", "shrine"]
+    },
+    {
+      "size": "town",
+      "buildings": ["merchant", "blacksmith", "temple", "tavern", "library"]
+    },
+    {
+      "size": "town",
+      "buildings": ["merchant", "blacksmith", "tavern", "stables"]
+    },
+    {
+      "size": "town",
+      "buildings": ["merchant", "healer", "temple", "tavern", "mageTower"]
+    },
+    {
+      "size": "village",
+      "buildings": ["merchant", "healer", "stables", "shrine"]
+    },
+    {
+      "size": "town",
+      "buildings": ["blacksmith", "temple", "tavern", "arena", "shrine"]
+    },
+    {
+      "size": "city",
+      "buildings": [
+        "merchant",
+        "blacksmith",
+        "healer",
+        "temple",
+        "tavern",
+        "library",
+        "mageTower",
+        "arena"
+      ]
+    },
+    {
+      "size": "town",
+      "buildings": ["merchant", "healer", "tavern", "stables", "shrine"]
+    },
+    {
+      "size": "village",
+      "buildings": ["merchant", "blacksmith", "shrine"]
+    }
+  ],
+  "buildings": {
+    "merchant": {
+      "situations": ["pickpocket", "market-day"]
+    },
+    "blacksmith": {
+      "situations": ["smith-wager", "smith-apprentice"]
+    },
+    "healer": {
+      "situations": ["healer-quack", "healer-fever-ward"]
+    },
+    "temple": {
+      "situations": ["temple-relic", "temple-confession"]
+    },
+    "tavern": {
+      "situations": ["tavern-brawl", "card-game"]
+    },
+    "library": {
+      "situations": ["library-locked-shelf"]
+    },
+    "mageTower": {
+      "situations": ["tower-experiment"],
+      "sells": [
+        "item-wand",
+        "item-staff",
+        "item-panacea",
+        "item-fire-bomb",
+        "item-holy-water"
+      ],
+      "stock": 2
+    },
+    "guildHall": {
+      "situations": ["guild-contract"],
+      "sells": ["item-map", "item-rope", "item-lantern", "item-grappling-hook"]
+    },
+    "stables": {
+      "situations": ["stables-wild-horse"]
+    },
+    "arena": {
+      "situations": ["arena-prize-fight"]
+    },
+    "shrine": {
+      "situations": ["shrine-pilgrim"]
+    }
+  },
+  "rumours": [
+    "rumour-hermit",
+    "rumour-sunken-chest",
+    "rumour-smugglers",
+    "rumour-hoard",
+    "rumour-bones",
+    "rumour-bog-witch",
+    "rumour-lost-patrol",
+    "rumour-spy",
+    "rumour-buried-library",
+    "rumour-champion"
+  ],
+  "guards": "town-guards"
 }

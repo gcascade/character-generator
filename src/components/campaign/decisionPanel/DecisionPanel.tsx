@@ -9,8 +9,8 @@ import {
   Terrain as MountainIcon,
   Water as RiverIcon,
 } from '@mui/icons-material';
-import { Box, Button, Chip, Collapse, Link, Typography } from '@mui/material';
-import React, { FC, useState } from 'react';
+import { Box, Button, Chip, Tooltip, Typography } from '@mui/material';
+import React, { FC } from 'react';
 import {
   skillName,
   type RenderedDecision,
@@ -47,25 +47,30 @@ const OptionRow: FC<{
 }> = ({ option, onChoose, disabled }) => {
   const t = useT();
   const { locale } = useLocale();
-  const [open, setOpen] = useState(false);
   const name = option.actorName ?? '';
-  const details =
-    option.chance !== undefined && option.skill
-      ? t('campaign.option.roll', {
-          name,
-          skill: skillName(option.skill, locale),
-          chance: option.chance,
-        })
-      : t('campaign.option.auto', { name });
-  const breakdownId = `breakdown-${option.index}`;
-  // "Stealth — Liriel, Stealth, 40%" says it twice: the skill is enough.
+  const rolled = option.chance !== undefined && !!option.skill;
+  const details = rolled
+    ? t('campaign.option.roll', {
+        name,
+        skill: skillName(option.skill!, locale),
+      })
+    : t('campaign.option.auto', { name });
+  // "Stealth — Liriel, Stealth" says it twice: the skill is enough.
   const approachLabel =
     option.approach && t(`campaign.approach.${option.approach}`);
   const approach =
     approachLabel !== (option.skill && skillName(option.skill, locale)) &&
     approachLabel;
   return (
-    <Box component="li" sx={{ display: 'grid', gap: 0.5 }}>
+    <Box
+      component="li"
+      sx={{
+        display: 'grid',
+        gridTemplateColumns: '1fr auto',
+        alignItems: 'center',
+        gap: 1,
+      }}
+    >
       <Button
         variant="outlined"
         onClick={() => onChoose(option.index)}
@@ -91,25 +96,57 @@ const OptionRow: FC<{
               )}
         </Typography>
       </Button>
-      {option.available && option.chance !== undefined && (
-        <>
-          <Link
-            component="button"
-            type="button"
-            variant="body2"
-            aria-expanded={open}
-            aria-controls={breakdownId}
-            onClick={() => setOpen((o) => !o)}
-            sx={{ justifySelf: 'start' }}
-          >
-            {t('campaign.why', { chance: option.chance })}
-          </Link>
-          <Collapse in={open} id={breakdownId} unmountOnExit>
-            <ChanceBreakdown option={option} actorName={name} />
-          </Collapse>
-        </>
+      {option.available && rolled && (
+        <ChanceHint option={option} actorName={name} />
       )}
     </Box>
+  );
+};
+
+/** The chance, underlined: its breakdown shows on hover, focus or tap (like the arena's names). */
+const ChanceHint: FC<{ option: RenderedOption; actorName: string }> = ({
+  option,
+  actorName,
+}) => {
+  const t = useT();
+  return (
+    <Tooltip
+      title={<ChanceBreakdown option={option} actorName={actorName} />}
+      enterTouchDelay={0}
+      leaveTouchDelay={8000}
+      arrow
+      slotProps={{
+        tooltip: {
+          sx: {
+            bgcolor: 'background.paper',
+            color: 'text.primary',
+            boxShadow: 3,
+            p: 0,
+            maxWidth: 340,
+            '& .MuiTooltip-arrow': { color: 'background.paper' },
+          },
+        },
+        arrow: { sx: { color: 'background.paper' } },
+      }}
+    >
+      <Typography
+        component="span"
+        tabIndex={0}
+        aria-label={t('campaign.why', { chance: option.chance! })}
+        sx={{
+          fontWeight: 700,
+          fontVariantNumeric: 'tabular-nums',
+          cursor: 'help',
+          textDecoration: 'underline dotted',
+          textUnderlineOffset: '0.2em',
+          px: 0.5,
+          borderRadius: 0.5,
+          '&:hover, &:focus-visible': { bgcolor: 'action.hover' },
+        }}
+      >
+        {t('campaign.chance', { chance: option.chance! })}
+      </Typography>
+    </Tooltip>
   );
 };
 
