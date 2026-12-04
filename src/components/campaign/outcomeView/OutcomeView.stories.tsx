@@ -45,3 +45,21 @@ export const CriticalFailure: Story = {
     },
   },
 };
+export const Road: Story = {
+  args: {
+    text: 'The company sets off for the Sorrowfen.',
+    entry: {
+      kind: 'crossroads',
+      chosen: 0,
+      option: 'marsh',
+      place: { kind: 'marsh', name: 0 },
+      outcome: 'auto',
+      effects: [
+        { kind: 'days', value: 3 },
+        { kind: 'hunger', value: 2 },
+        { kind: 'fatigue', member: 'm1', value: 1 },
+      ],
+      index: 5,
+    },
+  },
+};

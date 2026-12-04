@@ -1,4 +1,8 @@
-import { playedCampaign, troubledCampaign } from '@Test/stubs/Campaign.stubs';
+import {
+  hungryCampaign,
+  playedCampaign,
+  troubledCampaign,
+} from '@Test/stubs/Campaign.stubs';
 import { Box } from '@mui/material';
 import { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
@@ -23,3 +27,4 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const InTrouble: Story = { args: troubledCampaign() };
+export const Hungry: Story = { args: hungryCampaign() };

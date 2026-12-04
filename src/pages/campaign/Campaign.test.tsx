@@ -9,7 +9,9 @@ import {
   startCampaign,
   startState,
 } from '../../content/campaign';
+import { placeName, placeTitle } from '../../content/campaignText';
 import { CAMPAIGN_TEXTS } from '../../content/data';
+import enUi from '../../data/locales/en/ui.json';
 import { generateRandomCharacter } from '../../content/generate';
 import { createRandom, withSeededRandom } from '../../content/random';
 import { saveCampaigns } from '../../content/storedCampaigns';
@@ -23,6 +25,8 @@ import type {
   CampaignState,
 } from '../../types/campaign';
 import Campaign from './Campaign';
+
+const t = (kind: string) => (enUi as Record<string, string>)[`place.${kind}`];
 
 const SwitchToFrench = () => {
   const { setLocale } = useLocale();
@@ -82,8 +86,12 @@ const storedWhere = (
   for (let i = 0; i < 200; i++) {
     let campaign = startCampaign(company(`c${i}`), `seed${i}`);
     let state = startState(campaign);
-    for (let n = 0; n < 12 && state.pending?.kind === 'situation'; n++) {
-      if (wanted(state)) {
+    for (
+      let n = 0;
+      n < 12 && state.pending && state.pending.kind !== 'arcEnd';
+      n++
+    ) {
+      if (state.pending.kind === 'situation' && wanted(state)) {
         saveCampaigns({ campaigns: [campaign], npcUse: {} });
         return { campaign, state };
       }
@@ -104,6 +112,44 @@ describe('Campaign page (spec 018)', () => {
   afterEach(() => {
     localStorage.clear();
     vi.restoreAllMocks();
+  });
+
+  it('shows the day, the season and the place, and takes a road (stage 2)', async () => {
+    let campaign: CampaignData = {
+      ...startCampaign(company('road'), 'road'),
+      startSeason: 3,
+    };
+    let state = startState(campaign);
+    while (state.pending?.kind === 'situation') {
+      const option = state.pending.options.find((o) => o.available)!;
+      ({ campaign, state } = choose(campaign, state, option.index));
+    }
+    expect(state.pending?.kind).toBe('crossroads');
+    saveCampaigns({ campaigns: [campaign], npcUse: {} });
+    renderPage(`/campaign/${campaign.id}`);
+    expect(screen.getByText(`Day ${state.day} · Winter`)).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        `${t(state.place.kind)}: ${placeTitle(state.place, 'en')}`,
+      ),
+    ).toBeInTheDocument();
+    const showAll = screen.queryByRole('button', {
+      name: 'Show the whole text',
+    });
+    if (showAll) await userEvent.click(showAll);
+    const panel = screen.getByRole('region', { name: 'Which way?' });
+    const way = state.pending!.options.find((o) => o.destination)!;
+    const title = placeTitle(way.destination!.place, 'en');
+    await userEvent.click(
+      within(panel).getByRole('button', { name: new RegExp(title) }),
+    );
+    expect(
+      screen.getByText(`${t(way.destination!.place.kind)}: ${title}`),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('region', { name: 'On the road' }),
+    ).toHaveTextContent(placeName(way.destination!.place, 'en'));
+    expect(screen.queryByText(/Chapter/i)).not.toBeInTheDocument();
   });
 
   it('composes a company and starts a campaign, without chapter numbers', async () => {
@@ -203,7 +249,10 @@ describe('Campaign page (spec 018)', () => {
     let campaign = startCampaign(company(), 'arc');
     let state = startState(campaign);
     forceRoll(5);
-    while (state.pending?.kind === 'situation') {
+    while (
+      state.pending?.kind === 'situation' ||
+      state.pending?.kind === 'crossroads'
+    ) {
       const option = state.pending.options.find((o) => o.available)!;
       ({ campaign, state } = choose(campaign, state, option.index));
     }

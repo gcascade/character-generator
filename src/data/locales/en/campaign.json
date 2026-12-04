@@ -1556,6 +1556,644 @@
           }
         }
       }
+    },
+    "wreckers": {
+      "nodes": {
+        "start": {
+          "text": "On the cliff top, someone has lit a lantern where no lighthouse stands. Out at sea, a merchant ship is turning towards it, straight for the rocks. In the dark below, shadows with hooks and ropes wait for the wreck. The wind carries the sound of the waves breaking on the reef.",
+          "options": {
+            "douse": "Creep up and put out the false light",
+            "fight": "Go down and fight the wreckers",
+            "signal": "Signal the ship with a light of your own"
+          },
+          "outcomes": {
+            "douse": {
+              "critical-success": "{actor} reaches the lantern unseen and smashes it. The ship turns back to open sea, and at dawn its captain sends a boat ashore with a heavy purse.",
+              "success": "The lantern goes out. The ship veers away from the rocks, and the wreckers curse in the dark below.",
+              "failure": "A watchman spots {actor} at the last moment. There is a scuffle at the cliff edge before the lantern falls into the sea.",
+              "critical-failure": "The watchmen were waiting. {actor} is beaten and thrown down the slope, and the ship breaks on the rocks all the same."
+            },
+            "fight": {
+              "critical-success": "The wreckers scatter before the company's charge, leaving their hooks and a chest of earlier plunder on the shingle. Some of the plunder still bears the marks of honest merchants.",
+              "success": "A hard fight on the wet stones, and the wreckers flee into the caves. With nobody to haul it in, the ship drifts clear.",
+              "failure": "There are more of them than it seemed. The company has to back off, bruised, while the wreckers watch the sea.",
+              "critical-failure": "{actor} slips on the seaweed and goes down under three hooks. The company drags {{actor:him|her|them}} out, but the wound is deep."
+            },
+            "signal": {
+              "critical-success": "{actor} swings a light in the old code of the coast. The ship answers, turns, and in the morning its crew comes ashore to thank the company and hunt the wreckers down.",
+              "success": "The ship sees the second light, hesitates, and stands out to sea. The wreckers go home empty-handed.",
+              "failure": "The ship does not understand the signal, but the wreckers do. Stones start flying from the dark.",
+              "critical-failure": "The ship takes the company's light for the harbour and runs aground. By dawn, the whole coast says the company lured it in."
+            }
+          }
+        }
+      }
+    },
+    "shore-gleaning": {
+      "nodes": {
+        "start": {
+          "text": "The tide has gone out far, leaving rock pools, mussel beds and a stretch of wet sand that glitters to the horizon. Bellies are empty, and the sea has laid its table. Gulls quarrel over the pools. The fishers' huts on the dune are shut, and nobody seems to mind a few strangers on the sand.",
+          "options": {
+            "glean": "Gather mussels and crabs",
+            "dive": "Dive among the rocks for crabs",
+            "trade": "Buy fish from the shore folk"
+          },
+          "outcomes": {
+            "glean": {
+              "critical-success": "Mussels, crabs, a fat flatfish caught in a pool: the company eats like lords and smokes the rest for the road. It is the best meal in weeks.",
+              "success": "A good haul of shellfish. It is not a feast, but it is food.",
+              "failure": "The tide turns faster than expected. The company runs back with a few handfuls and wet boots.",
+              "critical-failure": "Some of the mussels were bad. The night is long, and very unpleasant."
+            },
+            "dive": {
+              "critical-success": "{actor} comes up again and again with crabs the size of shields. Fishers watching from the cliff applaud.",
+              "success": "Cold water, cut fingers, and a sack of crabs. Worth it.",
+              "failure": "{actor} comes back blue with cold and nearly empty-handed. The crabs stay in the rocks.",
+              "critical-failure": "A wave slams {actor} against the rocks. The crabs win this one."
+            },
+            "trade": {
+              "auto": "A fisher's widow sells smoked fish and seaweed bread, and adds some advice about which pools to avoid. The fish is salty, but it will keep."
+            }
+          }
+        }
+      }
+    },
+    "tide-caves": {
+      "nodes": {
+        "start": {
+          "text": "At low tide, the foot of the cliff opens onto a row of caves. One of them has iron rings set in the rock, and steps cut by human hands: smugglers. The sea will be back in two hours. Fresh footprints in the sand say the owners are not far.",
+          "options": {
+            "search": "Search the cave carefully",
+            "grab": "Grab what you can and run",
+            "leave": "Leave the smugglers' business alone"
+          },
+          "outcomes": {
+            "search": {
+              "critical-success": "Behind a loose stone, {actor} finds the smugglers' cache: coin, a fine blade, and a ledger with interesting names in it. The company is gone before the tide, and before the owners.",
+              "success": "A few kegs and a purse forgotten on a ledge. The company is out before the sea comes back.",
+              "failure": "Nothing but rope and empty barrels, and the water is already at the ankles on the way out. The walk back is cold and wet.",
+              "critical-failure": "The smugglers come back early. They do not ask questions before drawing their knives."
+            },
+            "grab": {
+              "critical-success": "{actor} hauls two heavy kegs up the steps just as the first wave rolls in. One is full of brandy, the other of coins.",
+              "success": "A sack of dried fish and a small cask. Not much, but it was free.",
+              "failure": "The sack splits on the steps and everything rolls into the sea. The company climbs back empty-handed.",
+              "critical-failure": "The tide catches {actor} on the lowest step and drags {{actor:him|her|them}} under. The company pulls a half-drowned body out."
+            },
+            "leave": {
+              "auto": "Some caves are best left alone. The company climbs back to the cliff path."
+            }
+          }
+        }
+      }
+    },
+    "market-day": {
+      "nodes": {
+        "start": {
+          "text": "It is market day, and the square is full: smoked hams, sacks of beans, wheels of cheese, bread still warm. Merchants shout their prices, and every one of them has spotted the company's empty packs. A pickpocket or two drifts through the crowd. Somewhere, a pig has escaped, and nobody is trying very hard to catch it.",
+          "options": {
+            "buy": "Buy food for the road",
+            "haggle": "Haggle hard",
+            "work": "Unload carts for a meal"
+          },
+          "outcomes": {
+            "buy": {
+              "auto": "The packs are filled with bread, cheese and smoked meat. For the first time in days, nobody worries about the next meal."
+            },
+            "haggle": {
+              "critical-success": "{actor} plays the merchants against each other until they are practically paying the company to take the food. The market will talk about it for a week.",
+              "success": "A fair deal, and a little better than fair. The packs are full again.",
+              "failure": "The merchants close ranks. The company pays full price for less than it hoped.",
+              "critical-failure": "{actor} haggles so rudely that the whole market refuses to sell. The company leaves with a single stale loaf and a bad name."
+            },
+            "work": {
+              "critical-success": "{actor} unloads three carts before noon. The grateful merchants pay in food and coin.",
+              "success": "A morning of hard work, paid in bread and sausage. Backs ache, but bellies are full.",
+              "failure": "The work is long and the pay is meagre. Still, it is better than nothing.",
+              "critical-failure": "A barrel slips and lands on {actor}'s foot. The merchant blames the company for the broken barrel."
+            }
+          }
+        }
+      }
+    },
+    "harvest-fair": {
+      "nodes": {
+        "start": {
+          "text": "The harvest is in, and the village is celebrating: barrels of cider, games on the green, a pig turning on a spit. A farmer's wife waves the company over: there are prizes for the strongest arm and the best song. Children run between the trestles with sticky hands. Even the priest is a little drunk.",
+          "options": {
+            "wrestle": "Enter the arm-wrestling contest",
+            "sing": "Sing for the village",
+            "help": "Help with the last carts"
+          },
+          "outcomes": {
+            "wrestle": {
+              "critical-success": "{actor} beats the village blacksmith, then the miller, then both at once. The prize is a ham the size of a child.",
+              "success": "A narrow win against a red-faced farmhand. The prize is a basket of apples and a round of cider.",
+              "failure": "The smith wins easily, and everybody laughs, {actor} included. The smith buys the next round.",
+              "critical-failure": "Something cracks in {actor}'s shoulder, and it is not the table. The village healer shakes her head."
+            },
+            "sing": {
+              "critical-success": "{actor} sings an old harvest song, and by the second verse the whole village is singing along. Food, drink and a bed for everyone.",
+              "success": "Polite applause and a full plate for every member of the company. Nobody asks for an encore.",
+              "failure": "The song is not well received. The villagers go back to their cider.",
+              "critical-failure": "{actor} picks a song mocking the local lord, and the lord's steward is in the crowd. The steward's face goes from red to purple."
+            },
+            "help": {
+              "auto": "An afternoon of honest work, and the farmers fill the company's packs in thanks. Everyone sleeps well that night."
+            }
+          }
+        }
+      }
+    },
+    "roadside-inn": {
+      "nodes": {
+        "start": {
+          "text": "A low inn stands at the roadside, smoke curling from its chimney and the smell of stew drifting from the door. The innkeeper looks the company over, mud and all, and names a price. Through the window, the common room glows warm and noisy. It has been a long time since anyone slept in a bed.",
+          "options": {
+            "rooms": "Take rooms and a hot meal",
+            "sing": "Pay with songs and stories",
+            "barn": "Sleep in the barn for free"
+          },
+          "outcomes": {
+            "rooms": {
+              "auto": "Hot stew, clean straw, a roof. The company sleeps like the dead and leaves with bread for the road."
+            },
+            "sing": {
+              "critical-success": "{actor} keeps the common room laughing until midnight. The innkeeper refuses any money and packs a basket for the morning.",
+              "success": "The stories go down well enough to earn supper and a place by the fire. The bed is a bench, but it is a warm one.",
+              "failure": "The innkeeper is not a lover of stories. The company sleeps in the stable.",
+              "critical-failure": "A drunk takes offence at one of the stories, and the evening ends in a brawl and a broken bench to pay for. Nobody sleeps much."
+            },
+            "barn": {
+              "auto": "Straw, mice and a leaking roof, but it is dry enough. Everyone gets a few hours of sleep."
+            }
+          }
+        }
+      }
+    },
+    "pilgrims": {
+      "nodes": {
+        "start": {
+          "text": "A file of pilgrims trudges along the road, thin and grey with dust. Their leader, an old woman with a staff, asks the company for food in the name of every saint she knows. The children at the back do not ask; they just look. Their shrine is still a week away.",
+          "options": {
+            "share": "Share the company's food",
+            "guide": "Show them where to find food",
+            "refuse": "Keep the food and walk on"
+          },
+          "outcomes": {
+            "share": {
+              "auto": "The pilgrims eat, pray, and bless the company at length. The story of the generous strangers travels ahead of it."
+            },
+            "guide": {
+              "critical-success": "{actor} leads the pilgrims to a hollow full of wild apples and a stream full of trout. Everyone eats, the company included.",
+              "success": "A few berry bushes and a good spring. The pilgrims are grateful and move on.",
+              "failure": "The bushes are bare. The pilgrims thank the company politely and leave hungry.",
+              "critical-failure": "The berries were not the edible kind. The pilgrims' curses follow the company for miles."
+            },
+            "refuse": {
+              "auto": "The company walks past the outstretched hands. Nobody says anything for a long while."
+            }
+          }
+        }
+      }
+    },
+    "hunt": {
+      "nodes": {
+        "start": {
+          "text": "The packs are almost empty, but the land is not. Fresh tracks cross the path, birds rise from the thickets, and somewhere nearby a stream runs over stones. Someone has to go hunting. The light is already turning golden.",
+          "options": {
+            "track": "Track a deer",
+            "shoot": "Shoot birds on the wing",
+            "snares": "Set snares and wait a day"
+          },
+          "outcomes": {
+            "track": {
+              "critical-success": "{actor} follows the tracks for an hour and comes back with a deer across the shoulders. Fresh meat tonight, and smoked meat for the road.",
+              "success": "A young buck, cleanly taken. Enough for several days.",
+              "failure": "The tracks lead in circles. A whole day lost for two rabbits.",
+              "critical-failure": "The deer was a boar, and the boar was not pleased. The company climbs a tree and waits for the boar to lose interest."
+            },
+            "shoot": {
+              "critical-success": "Three arrows, three birds. {actor} does not even look pleased; it was too easy.",
+              "success": "A brace of pigeons and a fat duck. Supper is saved.",
+              "failure": "Arrows in the treetops, birds in the sky. Nothing for the pot.",
+              "critical-failure": "An arrow goes astray and kills a farmer's goose. The farmer wants paying, and loudly."
+            },
+            "snares": {
+              "auto": "A day spent mending gear while the snares do the work. By evening, there are rabbits enough for a while."
+            }
+          }
+        }
+      }
+    },
+    "forage": {
+      "nodes": {
+        "start": {
+          "text": "Hunger walks with the company now. Along the path, there are hedgerows, a farm on the hill, and a few fields not yet gleaned. Pride and an empty stomach argue quietly. Nobody says it aloud, but everyone is counting the hours since the last meal.",
+          "options": {
+            "forage": "Search the hedgerows",
+            "beg": "Ask at the farm",
+            "berries": "Pick the late blackberries"
+          },
+          "outcomes": {
+            "forage": {
+              "critical-success": "Nuts, mushrooms, wild leeks, a beehive in a hollow trunk: {actor} brings back a feast. Even the bees forgive the theft.",
+              "success": "Roots and berries, enough to quiet the bellies for a day or two. Nobody complains.",
+              "failure": "A few sour berries. Hardly worth the scratches.",
+              "critical-failure": "The mushrooms looked fine. They were not."
+            },
+            "beg": {
+              "critical-success": "The farmer's family takes pity, then takes a liking: soup, bread, and a sack of turnips for the road. The children wave the company goodbye.",
+              "success": "A loaf and some cheese, given at the door with a frown. It is enough for tonight.",
+              "failure": "The door stays shut, and the dog is let out. The company leaves faster than it came.",
+              "critical-failure": "The farmer takes the company for thieves and sends for the bailiff. By evening, the whole valley knows the story."
+            },
+            "berries": {
+              "auto": "The brambles are heavy with fruit. Purple fingers, full bellies."
+            }
+          }
+        }
+      }
+    },
+    "mushroom-glade": {
+      "nodes": {
+        "start": {
+          "text": "After the rain, a glade under the beeches is carpeted with mushrooms: ceps, chanterelles, and a few red caps with white spots that everyone knows to avoid. Probably. The smell of earth and wet leaves is everywhere. A squirrel watches from a branch, cheeks full, as if to say it got there first.",
+          "options": {
+            "pick": "Pick them with care",
+            "feast": "Gather everything and sort later",
+            "pass": "Leave the mushrooms be"
+          },
+          "outcomes": {
+            "pick": {
+              "critical-success": "{actor} sorts the good from the bad with a scholar's eye and finds a rare healing moss besides. The company eats well and feels better for it.",
+              "success": "Baskets of ceps. Tonight's soup will be remembered.",
+              "failure": "Doubtful mushrooms, most thrown away to be safe. Better safe than sorry.",
+              "critical-failure": "One doubtful mushroom made it into the soup. Everyone pays for it."
+            },
+            "feast": {
+              "critical-success": "A lucky haul, and the sorting by firelight goes well. Mushroom soup, mushroom stew, mushroom pie.",
+              "success": "Plenty of food, once the worst are thrown out. The soup is thick and good.",
+              "failure": "The sorting takes half the night, and half the basket goes in the fire. Dawn comes too soon.",
+              "critical-failure": "Visions, cramps and a night nobody wants to talk about. The company loses a day being sick in the bushes."
+            },
+            "pass": {
+              "auto": "Better hungry than poisoned. The company walks on."
+            }
+          }
+        }
+      }
+    },
+    "snowed-pass": {
+      "nodes": {
+        "start": {
+          "text": "Snow has closed the pass overnight. The path is buried waist-deep, the wind is rising, and the next shelter is on the far side. Going back down means two days lost. Somewhere above, the snow groans on the slope.",
+          "options": {
+            "push": "Push through the drifts",
+            "wait": "Wait in a cave for the snow to settle",
+            "around": "Find a lower way round"
+          },
+          "outcomes": {
+            "push": {
+              "critical-success": "{actor} breaks the trail for hours without a word, and the company crosses before the storm. Behind them, the storm closes the pass for a week.",
+              "success": "A brutal climb, but the company makes it over. Nobody has the strength to speak at the top.",
+              "failure": "The storm catches the company near the top. It gets through, frozen and spent.",
+              "critical-failure": "Frostbite and a fall in the snow. The company crosses, but not everyone is whole."
+            },
+            "wait": {
+              "auto": "Three days in a cave, rationing food and telling stories. Then the sun comes out, and the pass is open."
+            },
+            "around": {
+              "critical-success": "{actor} finds a shepherds' path along the valley side, sheltered from the wind. Barely a day lost.",
+              "success": "A long way round, but a safe one. The valley is quiet and the path is clear.",
+              "failure": "The lower way is blocked too. Three days lost, and tempers with them.",
+              "critical-failure": "The company gets lost in the white. When it finds the path again, days have passed and the cold has bitten deep."
+            }
+          }
+        }
+      }
+    },
+    "shepherd-hut": {
+      "nodes": {
+        "start": {
+          "text": "A stone hut clings to the slope, smoke rising from its roof. An old shepherd watches the company come, a dog at her feet and a crook in her hand. Beyond the hut, the flock is scattered all over the hillside. Clouds are gathering over the peaks.",
+          "options": {
+            "ask": "Ask for shelter",
+            "flock": "Help gather the flock",
+            "pass": "Thank her and walk on"
+          },
+          "outcomes": {
+            "ask": {
+              "critical-success": "The shepherd shares her fire, her cheese and her stories of the mountain. Everyone sleeps warm.",
+              "success": "A corner of the hut and a bowl of curds. It is enough.",
+              "failure": "The shepherd lets the company sleep in the fold, with the sheep. The sheep are warm, at least.",
+              "critical-failure": "The dog does not like the company, and the shepherd trusts her dog. The company sleeps under a rock, in the wind."
+            },
+            "flock": {
+              "critical-success": "{actor} runs the slopes with the dog until every sheep is in. The shepherd kills a lamb for supper and gives a cheese for the road.",
+              "success": "The flock is in by nightfall. Supper and a roof are the pay.",
+              "failure": "The sheep scatter worse than before. The shepherd sighs and offers the fold anyway.",
+              "critical-failure": "{actor} falls down a scree slope chasing a ram. The ram watches from the top, unimpressed."
+            },
+            "pass": {
+              "auto": "The shepherd points out the best path down. The company walks on."
+            }
+          }
+        }
+      }
+    },
+    "eel-traps": {
+      "nodes": {
+        "start": {
+          "text": "Among the reeds, wicker traps bob on the black water, and a hut on stilts smokes at the edge of the pool. Eels, then: plenty of them, if you have the patience, or the coin. The eel-man waves from his door, pipe in mouth. He does not seem in a hurry about anything.",
+          "options": {
+            "traps": "Set traps of your own and wait a day",
+            "grab": "Catch them by hand",
+            "buy": "Buy smoked eels from the eel-man"
+          },
+          "outcomes": {
+            "traps": {
+              "auto": "A day of waiting among the midges, and the traps come up heavy and writhing. Eel stew for supper, and smoked eel for the road."
+            },
+            "grab": {
+              "critical-success": "{actor} wades in and comes out with an eel in each fist and one round the neck. The eel-man laughs so hard he gives the company a smoked one too.",
+              "success": "Slippery work, but a good basketful in the end. The smell will take days to leave the clothes.",
+              "failure": "The eels win, mostly. A couple of small ones for the pot.",
+              "critical-failure": "{actor} sinks to the waist in the mud and comes out shivering, with leeches and no eels. The eel-man laughs until he cries."
+            },
+            "buy": {
+              "auto": "The eel-man wraps a string of smoked eels in leaves and throws in some advice about the paths. He also warns the company about the lights at dusk."
+            }
+          }
+        }
+      }
+    },
+    "will-o-wisps": {
+      "nodes": {
+        "start": {
+          "text": "At dusk, pale lights rise over the marsh and drift ahead of the company, just out of reach. They seem to wait when it stops, and to beckon when it walks. Off the causeway, the water is deep and still. Nobody remembers the old stories clearly, only that they ended badly.",
+          "options": {
+            "follow": "Follow the lights",
+            "ignore": "Keep eyes on the causeway",
+            "banish": "Banish them"
+          },
+          "outcomes": {
+            "follow": {
+              "critical-success": "The lights lead to a drowned shrine, and on its altar lies an offering nobody has claimed for a century. The lights go out one by one, as if satisfied.",
+              "success": "The lights fade, and the company finds itself on a dry island, safe but far from the path. It takes a day to find the causeway again.",
+              "failure": "Hours of wading in circles before the lights vanish with a sound like laughter. Everyone is soaked and furious.",
+              "critical-failure": "{actor} steps off the causeway after the brightest light and goes under. When the company drags {{actor:him|her|them}} out, something cold has followed."
+            },
+            "ignore": {
+              "critical-success": "{actor} leads the way with eyes on the stones, humming loudly. The lights give up and drift off.",
+              "success": "A long, tense night, but nobody leaves the path. At dawn, the lights are gone.",
+              "failure": "Someone wanders, and it takes hours to find them again. The lights seem to laugh.",
+              "critical-failure": "The lights whisper all night, and by morning one of the company is not quite right. Every shadow makes them jump."
+            },
+            "banish": {
+              "critical-success": "{actor} speaks a word of binding, and the lights gather into a single spark that drops, harmless, into {{actor:his|her|their}} palm. It is warm, and it hums.",
+              "success": "The lights flicker and go out, one by one. The marsh is dark and ordinary again.",
+              "failure": "The spell does nothing but anger them. They swarm, and the company runs.",
+              "critical-failure": "The spell turns back on its caster. The lights dance around {actor} all night long."
+            }
+          }
+        }
+      }
+    },
+    "spring-flood": {
+      "nodes": {
+        "start": {
+          "text": "The snowmelt has swollen the river: the ford is gone under brown water, branches race past, and the far bank looks very far. The next bridge is three days downstream. On the far bank, a child waves, as if crossing were easy. Behind the company, the road is all mud.",
+          "options": {
+            "swim": "Swim across with a rope",
+            "raft": "Build a raft",
+            "bridge": "Walk down to the bridge"
+          },
+          "outcomes": {
+            "swim": {
+              "critical-success": "{actor} swims the flood, ties the rope to an alder, and the whole company crosses hand over hand. The child on the far bank cheers.",
+              "success": "A cold, frightening crossing, but everyone makes it. A fire on the far bank dries the clothes.",
+              "failure": "The current tears packs away. The company crosses, lighter and soaked.",
+              "critical-failure": "{actor} is swept away and pulled out a mile downstream, more dead than alive. The company spends the night keeping {actor} warm."
+            },
+            "raft": {
+              "critical-success": "A sturdy raft by noon, and a smooth crossing. The raft even fetches a few coins from a grateful miller.",
+              "success": "A day of work, and the raft holds just long enough. It sinks with a gurgle behind them.",
+              "failure": "The first raft breaks apart. The second one holds.",
+              "critical-failure": "The raft overturns in the middle of the river. Everyone reaches the bank, but the packs are lighter and the night is cold."
+            },
+            "bridge": {
+              "auto": "Three days along the bank, and the bridge is still standing. Slow, but safe."
+            }
+          }
+        }
+      }
+    },
+    "fishing-village": {
+      "nodes": {
+        "start": {
+          "text": "A handful of houses, nets drying on poles, and boats pulled up on the shingle. The fishers watch the company with the patient suspicion of people who live by the weather. Fish are smoking over a fire of seaweed. An old man mending a net nods at the company without stopping his work.",
+          "options": {
+            "haul": "Help haul the nets",
+            "trade": "Buy dried fish",
+            "stories": "Trade news for a bed"
+          },
+          "outcomes": {
+            "haul": {
+              "critical-success": "{actor} hauls with the best of them, and the catch is the biggest of the season. The village shares it, and a bed by the fire.",
+              "success": "Sore arms and a share of the catch. The fishers nod with respect.",
+              "failure": "The nets come up nearly empty. The fishers shrug and share what there is.",
+              "critical-failure": "{actor} goes overboard tangled in the net. It takes three fishers to pull {{actor:him|her|them}} out."
+            },
+            "trade": {
+              "auto": "Dried fish, salt and hard biscuits: not delicious, but it will keep for weeks. The fishers throw in a smile, which is rarer."
+            },
+            "stories": {
+              "critical-success": "The fishers listen to every word and give the company their best beds, and a rumour of their own. A stranger from the east, they say, has been asking questions.",
+              "success": "A dry loft and a pot of fish stew. The roof leaks, but only a little.",
+              "failure": "The fishers have heard it all before. A night on the boats, under a sail.",
+              "critical-failure": "The news the company brings is bad for the village's lord, and the village does not want trouble. The company is asked to leave before dark."
+            }
+          }
+        }
+      }
+    },
+    "buried-vault": {
+      "nodes": {
+        "start": {
+          "text": "Under the fallen stones, a stair leads down to an iron door covered in worn sigils. The lock is old, the hinges older, and a faint warmth comes from the cracks, as if something inside were still breathing. The stones around the stair are blackened, as if by an old fire. Nobody has come this way for a very long time.",
+          "options": {
+            "lock": "Pick the lock",
+            "sigils": "Read the sigils first",
+            "force": "Break the hinges"
+          },
+          "outcomes": {
+            "lock": {
+              "critical-success": "The lock gives with a sigh. Inside, coins, a jewelled cup, and the bones of whoever sealed it, very politely dead.",
+              "success": "A few old coins and a lamp that still works. The rest is behind another door, sealed even tighter.",
+              "failure": "The lock will not budge, and the warmth from the cracks grows uncomfortable. The company leaves before it grows worse.",
+              "critical-failure": "A needle in the lock. The arm goes numb to the shoulder."
+            },
+            "sigils": {
+              "critical-success": "{actor} reads the warding, speaks the old password, and the door opens on its own. Treasure, and no trap.",
+              "success": "The sigils warn of a curse on thieves. The company takes only what lies outside the door.",
+              "failure": "The sigils are in a tongue nobody knows. A day lost in guesses.",
+              "critical-failure": "Reading a warding aloud is how you wake it. The warding wakes, and it remembers the voice that woke it."
+            },
+            "force": {
+              "critical-success": "Three blows and the door falls in a cloud of rust. Whatever breathed inside has gone.",
+              "success": "The door gives, and so does the ceiling, a little. The company grabs what it can.",
+              "failure": "The hinges hold. Arms ache, blades are notched.",
+              "critical-failure": "The stair collapses under the blows. The company digs itself out, bruised and coughing."
+            }
+          }
+        }
+      }
+    },
+    "scavengers": {
+      "nodes": {
+        "start": {
+          "text": "Someone else is digging in the ruins: half a dozen scavengers with spades, crowbars and a cart. Their leader, a woman with a scarred lip, plants a flag in the rubble. \"Ours,\" she says. \"Find your own pile of stones.\"",
+          "options": {
+            "bluff": "Claim the ruins in a lord's name",
+            "fight": "Drive them off",
+            "share": "Offer to dig together and share"
+          },
+          "outcomes": {
+            "bluff": {
+              "critical-success": "{actor} produces an impressive scroll and an even more impressive frown. The scavengers leave their cart and their finds.",
+              "success": "The scavengers grumble, pack up and leave. They leave a few finds behind in their hurry.",
+              "failure": "The leader laughs. \"Nice try.\" The company leaves the ruins to them.",
+              "critical-failure": "The scavengers know the real lord, and they will tell him about the impostors. By the next town, the company is wanted."
+            },
+            "fight": {
+              "critical-success": "Spades are no match for steel. The scavengers flee, and their cart is full.",
+              "success": "A short brawl among the stones, and the field is the company's. The scavengers' cart holds a few useful things.",
+              "failure": "Crowbars hurt. The company withdraws.",
+              "critical-failure": "A crowbar to the head, and the scavengers take the company's purse as well. They are gone before anyone can stand up."
+            },
+            "share": {
+              "auto": "A day of digging side by side. The scavengers are not bad company, and they share fairly."
+            }
+          }
+        }
+      }
+    },
+    "summer-drought": {
+      "nodes": {
+        "start": {
+          "text": "The heat has dried every stream along the way. The waterskins are nearly empty, the dust rises at every step, and the next village is two days away, if its well has not run dry too. Cicadas scream in the dry grass. The horses' heads hang low.",
+          "options": {
+            "water": "Look for water",
+            "night": "Walk by night, rest by day",
+            "push": "Push on in the heat"
+          },
+          "outcomes": {
+            "water": {
+              "critical-success": "{actor} reads the willows and finds a spring under the stones. Everyone drinks, and the skins are full.",
+              "success": "A muddy pool, but water all the same. Strained through a cloth, it is almost drinkable.",
+              "failure": "Nothing but cracked mud. The company walks on, parched.",
+              "critical-failure": "The only water was foul. The fever comes that night."
+            },
+            "night": {
+              "critical-success": "Cool nights, shaded days. The company arrives tired but whole.",
+              "success": "Slow going, but nobody collapses. The village well is still full.",
+              "failure": "Sleeping in the heat is impossible. Everyone arrives exhausted.",
+              "critical-failure": "A twisted ankle in the dark and a long, thirsty limp. The village is reached a day late."
+            },
+            "push": {
+              "auto": "The company marches through the heat and reaches the village, burnt and staggering. The villagers pour water over everyone's heads."
+            }
+          }
+        }
+      }
+    },
+    "wildfire": {
+      "nodes": {
+        "start": {
+          "text": "Smoke on the wind, then a roar: the forest is burning, and the fire is coming down the slope faster than anyone can walk. Birds fly overhead, all in the same direction. Ash starts to fall like grey snow. Somewhere below, there is a river.",
+          "options": {
+            "run": "Outrun it",
+            "firebreak": "Burn a firebreak",
+            "river": "Shelter in the river"
+          },
+          "outcomes": {
+            "run": {
+              "critical-success": "{actor} finds the line between smoke and wind, and the company runs clear with time to spare. Behind them, the forest roars and falls.",
+              "success": "A desperate run, singed hair, and safety at the forest's edge. Nobody looks back.",
+              "failure": "The packs are dropped to run faster. The fire eats them before anyone can go back.",
+              "critical-failure": "A burning branch falls across the path. The company pulls the victim out of the flames, but it is very bad."
+            },
+            "firebreak": {
+              "critical-success": "{actor} sets a small fire against the wind, and the great one dies on the ashes. A nearby hamlet is saved.",
+              "success": "The company shelters on the burnt ground while the fire passes around. The heat is terrible, but nobody burns.",
+              "failure": "The firebreak is too small. The company flees through the smoke.",
+              "critical-failure": "The small fire joins the big one. The company escapes, but a farm burns, and the farmers saw who lit the fire."
+            },
+            "river": {
+              "auto": "Hours in the water while the forest burns above. Everyone lives, but not everything stays dry."
+            }
+          }
+        }
+      }
+    },
+    "frozen-lake": {
+      "nodes": {
+        "start": {
+          "text": "The lake has frozen over, and the far shore is an hour's walk across the ice, or two days around. The ice is grey and creaks in the wind. Under the surface, dark shapes drift slowly. Fishing holes, long frozen, dot the ice like eyes.",
+          "options": {
+            "test": "Test the ice step by step",
+            "run": "Cross fast and spread out",
+            "around": "Walk around"
+          },
+          "outcomes": {
+            "test": {
+              "critical-success": "{actor} reads the ice like a map: the dark patches, the white ridges. The company crosses dry-footed and finds a fish frozen at the surface for supper.",
+              "success": "A slow, careful crossing, and nobody falls in. The far shore comes slowly closer.",
+              "failure": "Too many cracks. The company turns back and walks around.",
+              "critical-failure": "The ice breaks under {actor}. The company pulls the victim out, but the cold has gone deep."
+            },
+            "run": {
+              "critical-success": "A fast, light crossing, and the far shore before noon. Nobody even hears a crack.",
+              "success": "The ice groans, but holds. On the far shore, everyone breathes again.",
+              "failure": "A crack opens behind the company, swallowing a pack. The company reaches the shore without it.",
+              "critical-failure": "{actor} goes through the ice and comes out blue. A pack goes down with the ice."
+            },
+            "around": {
+              "auto": "Two days along the frozen shore. Cold, but safe."
+            }
+          }
+        }
+      }
+    },
+    "nesting-season": {
+      "nodes": {
+        "start": {
+          "text": "Spring has filled every hedge and cliff with nests. Birds scream at the company from all sides, and the ground is speckled with feathers, shells and the green tips of new herbs. A heron stands on one leg and stares. The air smells of sap and sea salt.",
+          "options": {
+            "eggs": "Climb for eggs",
+            "herbs": "Gather the new herbs",
+            "pass": "Leave the birds in peace"
+          },
+          "outcomes": {
+            "eggs": {
+              "critical-success": "{actor} climbs like a squirrel and comes down with a hat full of eggs, unbroken. The omelette that evening is legendary.",
+              "success": "A few eggs and a few pecks. The birds will remember.",
+              "failure": "The birds defend their nests fiercely. Scratches, and an omelette on the ground.",
+              "critical-failure": "A branch breaks. {actor} lands badly among the roots."
+            },
+            "herbs": {
+              "critical-success": "{actor} gathers the first shoots of every healing herb in the book. Old pains fade.",
+              "success": "Fresh herbs for tea and poultices. Small pains ease.",
+              "failure": "Pretty leaves, but nothing useful. The company moves on.",
+              "critical-failure": "That was not chervil. A night of cramps follows."
+            },
+            "pass": {
+              "auto": "The company walks on to a chorus of furious birdsong. Even the gulls seem to approve."
+            }
+          }
+        }
+      }
     }
   },
   "villains": {
@@ -1664,6 +2302,31 @@
       "gameover": ["No one is left to carry the tale. The road falls silent."],
       "retired": [
         "The company lays down its arms. The tale ends here, by choice, which is rarer than you would think."
+      ],
+      "announce-villain-1": [
+        "Time passes, and {villain} does not waste it. Word comes that the plan has moved a step forward."
+      ],
+      "announce-villain-2": [
+        "The rumours grow darker every day. While the company is on the road, {villain} grows stronger."
+      ],
+      "announce-villain-3": [
+        "The last warnings come in. {villain} is nearly ready, and the reckoning will be all the harder for it."
+      ],
+      "announce-swift": [
+        "The company has moved fast, and {villain} has been caught unready. Those who saw it pass reward its haste."
+      ],
+      "announce-hungry": [
+        "The packs are empty. Bellies growl, tempers fray, and every step costs more than the last."
+      ],
+      "announce-season-spring": [
+        "The snow melts and the streams swell: spring has come."
+      ],
+      "announce-season-summer": ["The days grow long and hot: summer is here."],
+      "announce-season-autumn": [
+        "The leaves turn and the evenings cool: autumn has come."
+      ],
+      "announce-season-winter": [
+        "Frost on the grass, breath in the air: winter has come."
       ]
     },
     "epic": {
@@ -1697,6 +2360,33 @@
       ],
       "retired": [
         "The heroes hang up their swords, their deeds written in the stars forever!"
+      ],
+      "announce-villain-1": [
+        "Beware! While the heroes wander, {villain} gathers strength in the dark!"
+      ],
+      "announce-villain-2": [
+        "The shadow spreads! Every day lost is a day won by {villain}!"
+      ],
+      "announce-villain-3": [
+        "The hour is nearly upon us! {villain} stands ready, and the final battle will be terrible!"
+      ],
+      "announce-swift": [
+        "Swift as the wind! The company strikes before {villain} can prepare, and the land cheers its name!"
+      ],
+      "announce-hungry": [
+        "Hunger, oldest of foes, marches with the company now! Will their courage outlast their bread?"
+      ],
+      "announce-season-spring": [
+        "Rejoice! Spring returns, and the world is born anew!"
+      ],
+      "announce-season-summer": [
+        "Behold the blazing summer, season of long roads and longer battles!"
+      ],
+      "announce-season-autumn": [
+        "Autumn comes in gold and crimson, as if the land itself were bleeding glory!"
+      ],
+      "announce-season-winter": [
+        "Winter descends, merciless and white! Only the bravest march on!"
       ]
     },
     "sarcastic": {
@@ -1726,10 +2416,164 @@
       "gameover": ["Everyone is dead or gone. Impressive, in a way."],
       "retired": [
         "They quit while they were still alive. Smartest move of the whole campaign."
+      ],
+      "announce-villain-1": [
+        "Meanwhile, {villain} has been busy. Unlike some people I could name."
+      ],
+      "announce-villain-2": [
+        "Another week of sightseeing. {villain} sends warm thanks for the extra time."
+      ],
+      "announce-villain-3": [
+        "Take your time, really. {villain} has finished the plan, ironed the cape and is now just waiting."
+      ],
+      "announce-swift": [
+        "Look at that, a company that hurries. {villain} did not see it coming, and neither did I."
+      ],
+      "announce-hungry": [
+        "Nobody packed enough food. Of course nobody packed enough food."
+      ],
+      "announce-season-spring": ["Spring. Mud, rain and flowers. Mostly mud."],
+      "announce-season-summer": [
+        "Summer. Sweat, flies and armour that cooks its wearer. Lovely."
+      ],
+      "announce-season-autumn": [
+        "Autumn. Pretty leaves, shorter days, and the first coughs."
+      ],
+      "announce-season-winter": [
+        "Winter. Wonderful season for sleeping outside. Said nobody, ever."
       ]
     }
   },
   "items": {
     "item-map": "a worn map"
+  },
+  "places": {
+    "road": [
+      "the Old Salt Road",
+      "the Drovers' Way",
+      "the Kingsmile Road",
+      "the Ashen Causeway",
+      "the Pilgrims' Track",
+      "the Copper Road",
+      "the Long Hedge Lane",
+      "the Gallows Crossing",
+      "the Tollmere Road",
+      "the Weavers' Road",
+      "the Seven Milestones",
+      "the Red Mile"
+    ],
+    "forest": [
+      "the Mistvale Wood",
+      "the Hollowbark Forest",
+      "the Greywillow Thickets",
+      "the Thornwick",
+      "the Deepfern Wood",
+      "the Owlhollow",
+      "the Mossmantle",
+      "the Boar Covert",
+      "the Silent Pines",
+      "the Antler Wood",
+      "the Lanternleaf Forest",
+      "the Old Oaks"
+    ],
+    "mountain": [
+      "the Wolfstooth Pass",
+      "the Grey Spires",
+      "the Cloudhorn",
+      "the Ironback Ridge",
+      "the Shepherd's Saddle",
+      "the Hollow Peak",
+      "the Eagle Steps",
+      "the Frostmere Heights",
+      "the Broken Crown",
+      "the Slate Gate",
+      "the Widow's Climb",
+      "the High Cairns"
+    ],
+    "marsh": [
+      "the Sorrowfen",
+      "the Reedmere",
+      "the Blackwater Bogs",
+      "the Lantern Fens",
+      "the Drowned Meadows",
+      "the Heronmarsh",
+      "the Sinking Causeway",
+      "the Eelwater",
+      "the Mirefields",
+      "the Whispering Sedge",
+      "the Grey Shallows",
+      "the Toad Mire"
+    ],
+    "river": [
+      "the Silverrun",
+      "the Ford of Three Stones",
+      "the Millrace Valley",
+      "the Slowwater",
+      "the Ferry Bend",
+      "the Kingfisher Banks",
+      "the Alder Ford",
+      "the Twin Rapids",
+      "the Otter's Reach",
+      "the Lockkeeper's Weir",
+      "the Willowbrook",
+      "the Greenwater Gorge"
+    ],
+    "coast": [
+      "the Gull Cliffs",
+      "the Saltmarsh Strand",
+      "the Wreckers' Cove",
+      "the Seal Rocks",
+      "the Lighthouse Point",
+      "the Amber Shore",
+      "the Kelp Strand",
+      "the Fishers' Harbour",
+      "the Stormwatch Head",
+      "the Shell Bay",
+      "the Black Sands",
+      "the Tidegate"
+    ],
+    "town": [
+      "Millbridge",
+      "Harrowgate",
+      "Saltmarket",
+      "Oakhaven",
+      "Bellwick",
+      "Copperford",
+      "Lantern Hill",
+      "Three Wells",
+      "Greyhollow",
+      "Duskmoor",
+      "Fairmeadow",
+      "Thistledown"
+    ],
+    "ruins": [
+      "the Sunken Abbey",
+      "the Broken Tower",
+      "the Halls of Varn",
+      "the Fallen Keep",
+      "the Old Watchfort",
+      "the Barrow Circle",
+      "the Ashen Chapel",
+      "the Moonlit Colonnade",
+      "the Burnt Library",
+      "the Giants' Steps",
+      "the Silent Cloister",
+      "the Drowned Temple"
+    ]
+  },
+  "roads": {
+    "prompt": {
+      "road": "The road forks at a weathered milestone. Each way promises something different, and none of them promises comfort.",
+      "forest": "The trees thin out where several paths meet. The company must choose which way to leave the wood.",
+      "mountain": "From the ridge, the land spreads out below. There are several ways down, each with its own price.",
+      "marsh": "A dry hummock rises out of the reeds, and from it the company can make out several ways on.",
+      "river": "At the water's edge, a ferryman's post marks where the paths part: upstream, downstream, or away from the river.",
+      "coast": "The cliff path splits above the waves. Inland or along the shore, the company has to choose.",
+      "town": "At the town gate, a carter lists the roads out with great authority and doubtful accuracy.",
+      "ruins": "From the top of a fallen wall, the company looks out over the country and weighs where to go next."
+    },
+    "took": "The company sets off for {place}.",
+    "back": "The company heads back to {place}, a place it already knows.",
+    "camp": "The company makes camp for a day. Wounds are dressed, boots are dried, and everyone sleeps at last."
   }
 }

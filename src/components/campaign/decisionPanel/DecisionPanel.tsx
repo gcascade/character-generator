@@ -1,4 +1,15 @@
-import { Box, Button, Collapse, Link, Typography } from '@mui/material';
+import {
+  Fireplace as CampIcon,
+  Fort as RuinsIcon,
+  Forest as ForestIcon,
+  Grass as MarshIcon,
+  LocationCity as TownIcon,
+  Sailing as CoastIcon,
+  Signpost as RoadIcon,
+  Terrain as MountainIcon,
+  Water as RiverIcon,
+} from '@mui/icons-material';
+import { Box, Button, Chip, Collapse, Link, Typography } from '@mui/material';
 import React, { FC, useState } from 'react';
 import {
   skillName,
@@ -6,7 +17,21 @@ import {
   type RenderedOption,
 } from '../../../content/campaignText';
 import { useLocale, useT, type MessageKey } from '../../../i18n';
+import type { PlaceKind } from '../../../types/campaign';
+import HintChip from '../../common/hintChip/HintChip';
 import ChanceBreakdown from '../chanceBreakdown/ChanceBreakdown';
+
+/** One icon per kind of place (crossroads, header). */
+export const PLACE_ICONS: Record<PlaceKind, typeof RoadIcon> = {
+  road: RoadIcon,
+  forest: ForestIcon,
+  mountain: MountainIcon,
+  marsh: MarshIcon,
+  river: RiverIcon,
+  coast: CoastIcon,
+  town: TownIcon,
+  ruins: RuinsIcon,
+};
 
 type DecisionPanelProps = {
   decision: RenderedDecision;
@@ -88,6 +113,63 @@ const OptionRow: FC<{
   );
 };
 
+/** A destination at a crossroads: where, how far, how dangerous; or a day's camp (R8). */
+const WayRow: FC<{
+  option: RenderedOption;
+  onChoose: (index: number) => void;
+  disabled?: boolean;
+}> = ({ option, onChoose, disabled }) => {
+  const t = useT();
+  const days = option.cost?.days ?? 0;
+  const kind = option.destination?.place.kind;
+  const Icon = kind ? PLACE_ICONS[kind] : CampIcon;
+  return (
+    <Box component="li" sx={{ display: 'grid', gap: 0.5 }}>
+      <Button
+        variant="outlined"
+        onClick={() => onChoose(option.index)}
+        disabled={disabled}
+        startIcon={<Icon />}
+        sx={{
+          justifyContent: 'flex-start',
+          textAlign: 'left',
+          textTransform: 'none',
+          py: 1,
+        }}
+      >
+        <Box component="span" sx={{ display: 'grid', gap: 0.25 }}>
+          <Typography component="span" sx={{ fontWeight: 600 }}>
+            {kind ? option.label : t('campaign.camp')}
+          </Typography>
+          <Typography component="span" variant="body2" color="text.secondary">
+            {kind
+              ? `${t(`place.${kind}`)} — ${
+                  days === 1
+                    ? t('campaign.travel.one')
+                    : t('campaign.travel', { days })
+                }`
+              : t('campaign.camp.detail')}
+          </Typography>
+        </Box>
+      </Button>
+      {(option.danger || option.destination?.known) && (
+        <Box sx={{ display: 'flex', gap: 0.75, flexWrap: 'wrap' }}>
+          {option.danger && (
+            <HintChip
+              label={t(`campaign.danger.${option.danger}`)}
+              hint={t('campaign.hint.danger')}
+              color={option.danger === 'high' ? 'error' : 'default'}
+            />
+          )}
+          {option.destination?.known && (
+            <Chip size="small" variant="outlined" label={t('campaign.known')} />
+          )}
+        </Box>
+      )}
+    </Box>
+  );
+};
+
 /** The 2–3 options of a decision, with who acts and the chance (spec 018). */
 const DecisionPanel: FC<DecisionPanelProps> = ({
   decision,
@@ -119,20 +201,31 @@ const DecisionPanel: FC<DecisionPanelProps> = ({
         component="h2"
         sx={{ mb: 1 }}
       >
-        {t('campaign.decision')}
+        {decision.kind === 'crossroads'
+          ? t('campaign.crossroads')
+          : t('campaign.decision')}
       </Typography>
       <Box
         component="ul"
         sx={{ listStyle: 'none', p: 0, m: 0, display: 'grid', gap: 1.5 }}
       >
-        {decision.options.map((o) => (
-          <OptionRow
-            key={o.id}
-            option={o}
-            onChoose={onChoose}
-            disabled={disabled}
-          />
-        ))}
+        {decision.options.map((o) =>
+          decision.kind === 'crossroads' ? (
+            <WayRow
+              key={o.index}
+              option={o}
+              onChoose={onChoose}
+              disabled={disabled}
+            />
+          ) : (
+            <OptionRow
+              key={o.id}
+              option={o}
+              onChoose={onChoose}
+              disabled={disabled}
+            />
+          ),
+        )}
       </Box>
     </Box>
   );

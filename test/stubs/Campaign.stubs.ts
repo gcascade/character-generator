@@ -51,3 +51,26 @@ export const troubledCampaign = () => {
   );
   return { campaign, state: copy };
 };
+
+/** A campaign waiting at a crossroads (stage 2). */
+export const roadCampaign = (): {
+  campaign: Campaign;
+  state: CampaignState;
+} => {
+  let { campaign, state } = playedCampaign(0);
+  for (let i = 0; i < 60 && state.pending?.kind === 'situation'; i++) {
+    const option = state.pending.options.find((o) => o.available)!;
+    ({ campaign, state } = choose(campaign, state, option.index));
+  }
+  return { campaign, state };
+};
+
+/** The company out of food for a few days, the first member tired (stage 2). */
+export const hungryCampaign = () => {
+  const { campaign, state } = playedCampaign();
+  const copy = structuredClone(state);
+  copy.supplies = 0;
+  applyEffects(copy, campaign, [{ days: 3 }]);
+  applyEffects(copy, campaign, [{ fatigue: 2 }], { actor: copy.order[0] });
+  return { campaign, state: copy };
+};

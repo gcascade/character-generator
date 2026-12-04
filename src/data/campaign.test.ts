@@ -1,5 +1,5 @@
 /**
- * Campaign content (spec 018, stage 1): every situation is a well-formed graph,
+ * Campaign content (spec 018, stages 1 and 2): every situation is a well-formed graph,
  * both languages say the same things with the same placeholders, and French
  * follows the project's rules.
  */
@@ -7,7 +7,9 @@ import { CAMPAIGN, CAMPAIGN_TEXTS, ARENA } from '../content/data';
 import { AILMENTS, WOUNDS } from '../types/arena';
 import {
   DIRE_FAMILY,
+  PLACE_KINDS,
   ROLLED_OUTCOMES,
+  SEASONS,
   type DireFamily,
   type Effect,
   type Situation,
@@ -256,6 +258,10 @@ describe('campaign content (spec 018)', () => {
         /(?<!\p{L})(qu|d|l|jusqu|lorsqu|puisqu)'\{/iu,
       );
       expect(text, path).not.toMatch(/\biels?\b|·|\w\.e\b|\(e\)/i);
+      // Place names carry their own article ("la forêt de Brumeval"): never after à, de, le…
+      expect(text, path).not.toMatch(
+        /(?<!\p{L})(à|de|du|des|le|la|les|au|aux)\s\{place\}/iu,
+      );
     }
   });
 
@@ -265,6 +271,89 @@ describe('campaign content (spec 018)', () => {
         for (const m of text.matchAll(/\{\{(\w+):([^{}]*)\}\}/g)) {
           expect(['actor', 'other'], path).toContain(m[1]);
           expect(m[2].split('|'), path).toHaveLength(3);
+        }
+      }
+    }
+  });
+
+  it('names every kind of place in both languages, and maps every party hook place (stage 2)', () => {
+    for (const kind of PLACE_KINDS) {
+      const data = CAMPAIGN.places[kind];
+      expect(data, kind).toBeTruthy();
+      expect(data.names, kind).toBeGreaterThanOrEqual(12);
+      expect(en.places[kind]).toHaveLength(data.names);
+      expect(fr.places[kind]).toHaveLength(data.names);
+      expect(new Set(en.places[kind]).size).toBe(data.names);
+      expect(en.roads.prompt[kind], kind).toBeTruthy();
+      const [min, max] = data.travel;
+      expect(min).toBeGreaterThanOrEqual(1);
+      expect(max).toBeGreaterThanOrEqual(min);
+    }
+    for (const kind of Object.values(CAMPAIGN.hookPlaces)) {
+      expect(PLACE_KINDS).toContain(kind);
+    }
+    for (const line of [en.roads.took, en.roads.back, fr.roads.took]) {
+      expect(params(line)).toEqual(['place']);
+    }
+  });
+
+  it('only names seasons and places that exist (stage 2)', () => {
+    const seasonal = (tag: string) =>
+      !tag.startsWith('season.') ||
+      SEASONS.includes(tag.slice(7) as (typeof SEASONS)[number]);
+    for (const s of situations) {
+      for (const k of s.places ?? []) expect(PLACE_KINDS, s.id).toContain(k);
+      for (const k of s.seasons ?? []) expect(SEASONS, s.id).toContain(k);
+      for (const node of Object.values(s.nodes)) {
+        for (const o of node.options) {
+          for (const tag of Object.keys(o.bonusFor ?? {}))
+            expect(seasonal(tag), `${s.id}.${o.id} ${tag}`).toBe(true);
+          if (o.needs?.season) expect(SEASONS).toContain(o.needs.season);
+        }
+      }
+    }
+  });
+
+  it('gives every place at least two situations at the start and in the middle of an arc (stage 2)', () => {
+    for (const kind of PLACE_KINDS) {
+      for (const stage of ['opening', 'middle'] as const) {
+        const here = situations.filter(
+          (s) =>
+            s.kind !== 'climax' &&
+            s.stages.includes(stage) &&
+            !s.seasons &&
+            !s.when &&
+            (!s.places || s.places.includes(kind)),
+        );
+        expect(here.length, `${kind} ${stage}`).toBeGreaterThanOrEqual(2);
+      }
+    }
+    // Every season has its own situations, and hunger its remedies.
+    for (const season of SEASONS) {
+      expect(
+        situations.filter((s) => s.seasons?.includes(season)).length,
+        season,
+      ).toBeGreaterThanOrEqual(2);
+    }
+    expect(
+      situations.filter((s) => s.when?.noSupplies).length,
+    ).toBeGreaterThanOrEqual(4);
+  });
+
+  it('tells time in every voice (stage 2)', () => {
+    const lines = [
+      ...[1, 2, 3].map((n) => `announce-villain-${n}`),
+      'announce-swift',
+      'announce-hungry',
+      ...SEASONS.map((s) => `announce-season-${s}`),
+    ];
+    for (const texts of [en, fr]) {
+      for (const voice of Object.values(texts.narrator)) {
+        for (const line of lines) {
+          expect(
+            (voice as Record<string, string[]>)[line]?.length,
+            line,
+          ).toBeGreaterThan(0);
         }
       }
     }

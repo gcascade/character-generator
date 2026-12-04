@@ -47,10 +47,23 @@ export const effectText = (
     case 'gold':
     case 'supplies':
     case 'reputation':
+    case 'days':
       return {
         label: t(`effect.${effect.kind}`, { value: signed(effect.value) }),
-        hint: '',
+        hint: effect.kind === 'supplies' ? t('campaign.hint.supplies') : '',
       };
+    case 'fatigue':
+      return {
+        label: t('effect.fatigue', { name, value: signed(effect.value) }),
+        hint: t('campaign.hint.fatigue'),
+      };
+    case 'hunger':
+      return {
+        label: t('effect.hunger', { value: effect.value }),
+        hint: t('campaign.hint.hunger'),
+      };
+    case 'ate':
+      return { label: t('effect.ate'), hint: '' };
     case 'item':
     case 'loseItem':
       return {
@@ -121,6 +134,9 @@ const isBad = (effect: AppliedEffect) => {
     case 'supplies':
     case 'reputation':
       return effect.value < 0;
+    case 'fatigue':
+      return effect.value > 0;
+    case 'hunger':
     case 'wound':
     case 'ailment':
     case 'dire':
@@ -146,6 +162,8 @@ const OutcomeView: FC<OutcomeViewProps> = ({ entry, text, campaign }) => {
   const Icon = ICONS[entry.outcome];
   const name =
     (entry.actor && characterOf(campaign, entry.actor)?.firstName) || '';
+  // A road taken: no roll, the journey is the outcome.
+  const road = entry.kind === 'crossroads';
   const roll =
     entry.roll === undefined
       ? t('campaign.noRoll', { name })
@@ -166,11 +184,18 @@ const OutcomeView: FC<OutcomeViewProps> = ({ entry, text, campaign }) => {
     <Box
       component="section"
       aria-live="polite"
-      aria-label={t(`campaign.outcome.${entry.outcome}`)}
+      aria-label={
+        road ? t('campaign.road') : t(`campaign.outcome.${entry.outcome}`)
+      }
       sx={{ display: 'grid', gap: 1 }}
     >
       <Box
-        sx={{ display: 'flex', gap: 1, alignItems: 'center', flexWrap: 'wrap' }}
+        sx={{
+          display: road ? 'none' : 'flex',
+          gap: 1,
+          alignItems: 'center',
+          flexWrap: 'wrap',
+        }}
       >
         <Chip
           icon={<Icon />}

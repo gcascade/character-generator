@@ -24,6 +24,41 @@ const entry: Entry = {
 };
 
 describe('OutcomeView (spec 018)', () => {
+  it('tells a road taken without a roll, with the days, food and fatigue (stage 2)', () => {
+    render(
+      <OutcomeView
+        entry={{
+          kind: 'crossroads',
+          chosen: 0,
+          option: 'marsh',
+          place: { kind: 'marsh', name: 0 },
+          outcome: 'auto',
+          effects: [
+            { kind: 'days', value: 3 },
+            { kind: 'hunger', value: 2 },
+            { kind: 'fatigue', member: 'm1', value: 1 },
+            { kind: 'supplies', value: 6 },
+            { kind: 'ate' },
+          ],
+          index: 5,
+        }}
+        text="The company sets off for the Sorrowfen."
+        campaign={campaign}
+      />,
+    );
+    expect(screen.getByRole('region', { name: 'On the road' })).toBeVisible();
+    expect(screen.queryByText(/without a roll/)).not.toBeVisible();
+    for (const chip of [
+      'Days +3',
+      'Hunger: 2',
+      'Korvus: fatigue +1',
+      '+6 rations',
+      'The company eats',
+    ]) {
+      expect(screen.getByText(chip)).toBeInTheDocument();
+    }
+  });
+
   it('tells the roll, the outcome and its consequences, politely announced', () => {
     render(
       <OutcomeView entry={entry} text="The rope snaps." campaign={campaign} />,

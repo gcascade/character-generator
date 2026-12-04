@@ -17,10 +17,12 @@ import TaleView, {
   type TaleLine,
 } from '../../components/campaign/taleView/TaleView';
 import PageTitle from '../../components/common/pageTitle/PageTitle';
-import { characterOf } from '../../content/campaign';
+import { PLACE_ICONS } from '../../components/campaign/decisionPanel/DecisionPanel';
+import { characterOf, seasonOf } from '../../content/campaign';
 import {
   goalOf,
   narratorLine,
+  placeTitle,
   renderDecision,
   renderEntry,
   villainOf,
@@ -28,12 +30,27 @@ import {
 import { SPEED_STEPS, voiceFor } from '../../content/storedPlayback';
 import useArena from '../../hooks/useArena';
 import useCampaign from '../../hooks/useCampaign';
+import useParty from '../../hooks/useParty';
 import { useLocale, useT } from '../../i18n';
 import type {
   Campaign as CampaignData,
   CampaignState,
+  Entry,
 } from '../../types/campaign';
 import type { Character } from '../../types/character';
+
+/** The last decision taken (a situation's choice or a road), and what the narrator told after it. */
+const lastDecision = (state: CampaignState) => {
+  const announced: Entry[] = [];
+  for (let i = state.history.length - 1; i >= 0; i--) {
+    const entry = state.history[i];
+    if (entry.kind !== 'announcement') {
+      return { entry, announced: announced.reverse() };
+    }
+    announced.push(entry);
+  }
+  return { entry: undefined, announced: announced.reverse() };
+};
 
 /** The narrator's lines and the scene, for the decision now waiting. */
 const taleLines = (
@@ -59,8 +76,8 @@ const taleLines = (
     ),
   });
   const lines: TaleLine[] = [];
-  const last = state.history.at(-1);
-  if (last?.kind === 'situation') {
+  const { entry: last, announced } = lastDecision(state);
+  if (last?.kind === 'situation' || last?.kind === 'crossroads') {
     const death = last.effects.find((e) => e.kind === 'death');
     if (death && 'member' in death) lines.push(say('death', death.member));
     else if (last.effects.some((e) => e.kind === 'dire' && e.escalated)) {
@@ -68,6 +85,13 @@ const taleLines = (
     } else if (last.effects.some((e) => e.kind === 'dire')) {
       lines.push(say('dire', last.actor));
     }
+  }
+  // Time told by the narrator: the season, hunger, the adversary's advance (stage 2).
+  for (const entry of announced) {
+    lines.push({
+      narrator: true,
+      text: renderEntry(entry, state, campaign, locale, state.arc, voice),
+    });
   }
   if (state.ending) {
     lines.push(say(state.ending));
@@ -102,10 +126,8 @@ const Play: FC<{ id: string }> = ({ id }) => {
     const { campaign, state } = playing;
     const decision = renderDecision(state, campaign, locale);
     const last = state.log.at(-1);
-    const shownOutcome =
-      state.history.at(-1)?.kind === 'situation'
-        ? state.history.at(-1)
-        : undefined;
+    const { entry: decided } = lastDecision(state);
+    const shownOutcome = decided?.kind !== 'arcEnd' ? decided : undefined;
     return {
       decision,
       outcome: shownOutcome && {
@@ -140,6 +162,7 @@ const Play: FC<{ id: string }> = ({ id }) => {
     .filter((c): c is Character => !!c);
   const counts = (ending: string) =>
     state.endings.filter((e) => e === ending).length;
+  const PlaceIcon = PLACE_ICONS[state.place.kind];
 
   return (
     <Box sx={{ display: 'grid', gap: 2 }}>
@@ -174,9 +197,34 @@ const Play: FC<{ id: string }> = ({ id }) => {
         </Typography>
         <Typography variant="body2" color="text.secondary">
           {t('campaign.villain')} — {villain.name}
-          {villain.epithet && `, ${villain.epithet}`} ·{' '}
-          {t('campaign.day', { day: state.day })}
+          {villain.epithet && `, ${villain.epithet}`}
         </Typography>
+        <Box
+          sx={{
+            display: 'flex',
+            gap: 0.75,
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            color: 'text.secondary',
+          }}
+        >
+          <Typography variant="body2" sx={{ fontWeight: 600 }}>
+            {t('campaign.date', {
+              day: state.day,
+              season: t(`season.${seasonOf(campaign, state.day)}`),
+            })}
+          </Typography>
+          <Typography variant="body2" aria-hidden>
+            ·
+          </Typography>
+          <PlaceIcon fontSize="small" aria-hidden />
+          <Typography variant="body2">
+            {t('campaign.place', {
+              kind: t(`place.${state.place.kind}`),
+              place: placeTitle(state.place, locale),
+            })}
+          </Typography>
+        </Box>
         <Typography sx={{ mt: 1 }}>{goal.text}</Typography>
       </Box>
       <Box
@@ -236,7 +284,7 @@ const Play: FC<{ id: string }> = ({ id }) => {
               </Box>
             )}
           </Paper>
-          <Journal campaign={campaign} state={state} />
+          <Journal campaign={campaign} state={state} voice={voice} />
         </Box>
         <CompanySheet campaign={campaign} state={state} />
       </Box>
@@ -251,6 +299,7 @@ const Campaign: FC = () => {
   const { pathname } = useLocation();
   const { id } = useParams();
   const { campaigns, start, remove } = useCampaign();
+  const { savedParties } = useParty();
   const composing = pathname.replace(/\/$/, '').endsWith('/campaign/new');
 
   return (
@@ -259,7 +308,13 @@ const Campaign: FC = () => {
       {composing ? (
         <PartyComposer
           onStart={(company, partyId) =>
-            navigate(`/campaign/${start(company, partyId)}`)
+            navigate(
+              `/campaign/${start(
+                company,
+                partyId,
+                savedParties.find((p) => p.id === partyId)?.hook?.placeId,
+              )}`,
+            )
           }
         />
       ) : id ? (

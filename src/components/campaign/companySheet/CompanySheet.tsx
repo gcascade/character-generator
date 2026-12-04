@@ -10,7 +10,7 @@ import {
   useTheme,
 } from '@mui/material';
 import React, { FC } from 'react';
-import { characterOf } from '../../../content/campaign';
+import { characterOf, freeMembers } from '../../../content/campaign';
 import { direText, itemName } from '../../../content/campaignText';
 import { renderCharacter } from '../../../content/character';
 import { label } from '../../../content/labels';
@@ -44,9 +44,15 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state }) => {
       <AccordionDetails sx={{ display: 'grid', gap: 2 }}>
         <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
           <Chip size="small" label={t('campaign.gold', { gold: state.gold })} />
-          <Chip
-            size="small"
-            label={t('campaign.supplies', { supplies: state.supplies })}
+          <HintChip
+            label={t('campaign.supplies', {
+              supplies: state.supplies,
+              days: Math.floor(
+                state.supplies / Math.max(1, freeMembers(state).length),
+              ),
+            })}
+            hint={t('campaign.hint.supplies')}
+            color={state.supplies ? 'default' : 'error'}
           />
           <Chip
             size="small"
@@ -144,6 +150,13 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state }) => {
                       <HintChip
                         label={t('campaign.fatigue', { value: m.fatigue })}
                         hint={t('campaign.hint.fatigue')}
+                      />
+                    )}
+                    {m.hunger > 0 && (
+                      <HintChip
+                        label={t('campaign.hunger', { value: m.hunger })}
+                        hint={t('campaign.hint.hunger')}
+                        color="error"
                       />
                     )}
                   </Box>

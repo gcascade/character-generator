@@ -8,7 +8,26 @@
     "maxShown": 90,
     "arcMin": 6,
     "arcMax": 12,
-    "ailmentTurns": 3
+    "ailmentTurns": 3,
+    "seasonDays": 90,
+    "arcGapDays": 20,
+    "restockDays": 10,
+    "situationDays": 0,
+    "villainDays": [8, 13, 18],
+    "villainPenalty": 5,
+    "swiftReward": {
+      "gold": 15,
+      "reputation": 1
+    },
+    "crossroadsChance": 0.6,
+    "hungerFrom": 2,
+    "starveFrom": 5,
+    "travelFatigue": 2,
+    "dangerWeight": {
+      "low": 0.5,
+      "medium": 1,
+      "high": 2
+    }
   },
   "situations": [
     {
@@ -18,6 +37,7 @@
       "stages": ["opening", "middle"],
       "start": "start",
       "family": "body",
+      "places": ["road"],
       "when": {
         "members": {
           "min": 2
@@ -265,6 +285,7 @@
       "stages": ["opening", "middle"],
       "start": "start",
       "family": "standing",
+      "places": ["river"],
       "nodes": {
         "start": {
           "options": [
@@ -328,6 +349,10 @@
               "approach": "force",
               "difficulty": -15,
               "skill": "athletics",
+              "bonusFor": {
+                "season.winter": -15,
+                "season.summer": 10
+              },
               "outcomes": {
                 "critical-success": {
                   "effects": [
@@ -371,6 +396,7 @@
       "stages": ["opening", "middle"],
       "start": "start",
       "family": "body",
+      "places": ["mountain", "river"],
       "when": {
         "members": {
           "min": 2
@@ -476,6 +502,7 @@
       "stages": ["opening", "middle"],
       "start": "start",
       "family": "body",
+      "places": ["forest", "mountain"],
       "nodes": {
         "start": {
           "options": [
@@ -527,6 +554,9 @@
               "approach": "force",
               "difficulty": -5,
               "skill": "melee",
+              "bonusFor": {
+                "season.winter": -10
+              },
               "outcomes": {
                 "critical-success": {
                   "effects": [
@@ -562,6 +592,9 @@
               "approach": "force",
               "difficulty": -10,
               "skill": "intimidation",
+              "bonusFor": {
+                "season.winter": -10
+              },
               "outcomes": {
                 "critical-success": {
                   "effects": [
@@ -603,6 +636,7 @@
       "stages": ["opening", "middle"],
       "start": "start",
       "family": "standing",
+      "places": ["road", "town"],
       "nodes": {
         "start": {
           "options": [
@@ -704,6 +738,7 @@
       "stages": ["opening", "middle"],
       "start": "start",
       "family": "body",
+      "places": ["road"],
       "when": {
         "members": {
           "min": 2
@@ -837,6 +872,7 @@
       "stages": ["opening", "middle"],
       "start": "start",
       "family": "magic",
+      "places": ["ruins", "forest"],
       "nodes": {
         "start": {
           "options": [
@@ -938,6 +974,7 @@
       "stages": ["opening", "middle"],
       "start": "start",
       "family": "body",
+      "places": ["marsh"],
       "nodes": {
         "start": {
           "options": [
@@ -946,6 +983,10 @@
               "approach": "wits",
               "difficulty": -5,
               "skill": "survival",
+              "bonusFor": {
+                "season.autumn": -10,
+                "season.summer": 10
+              },
               "outcomes": {
                 "critical-success": {
                   "effects": [
@@ -1047,6 +1088,7 @@
       "stages": ["opening", "middle"],
       "start": "start",
       "family": "standing",
+      "places": ["town", "road"],
       "nodes": {
         "start": {
           "options": [
@@ -1176,6 +1218,7 @@
       "stages": ["opening", "middle"],
       "start": "start",
       "family": "standing",
+      "places": ["town"],
       "nodes": {
         "start": {
           "options": [
@@ -1291,6 +1334,7 @@
       "stages": ["opening", "middle"],
       "start": "start",
       "family": "body",
+      "places": ["road", "town"],
       "nodes": {
         "start": {
           "options": [
@@ -1407,6 +1451,7 @@
       "stages": ["opening", "middle"],
       "start": "start",
       "family": "body",
+      "places": ["mountain"],
       "nodes": {
         "start": {
           "options": [
@@ -1592,6 +1637,7 @@
       "stages": ["opening", "middle"],
       "start": "start",
       "family": "body",
+      "places": ["road", "forest"],
       "when": {
         "members": {
           "min": 2
@@ -1727,6 +1773,7 @@
       "stages": ["opening", "middle"],
       "start": "start",
       "family": "magic",
+      "places": ["river"],
       "nodes": {
         "start": {
           "options": [
@@ -1910,6 +1957,7 @@
       "stages": ["opening", "middle"],
       "start": "start",
       "family": "body",
+      "places": ["river", "coast"],
       "nodes": {
         "start": {
           "options": [
@@ -1918,6 +1966,10 @@
               "approach": "force",
               "difficulty": -10,
               "skill": "athletics",
+              "bonusFor": {
+                "season.winter": -10,
+                "season.spring": -5
+              },
               "outcomes": {
                 "critical-success": {
                   "effects": [
@@ -2010,7 +2062,7 @@
       "when": {
         "secret": true
       },
-      "weight": 0.7,
+      "weight": 0.35,
       "nodes": {
         "start": {
           "options": [
@@ -2150,6 +2202,7 @@
       "stages": ["opening", "middle"],
       "start": "start",
       "family": "body",
+      "places": ["town"],
       "nodes": {
         "start": {
           "options": [
@@ -2263,6 +2316,7 @@
       "stages": ["opening", "middle"],
       "start": "start",
       "family": "magic",
+      "places": ["ruins", "town"],
       "when": {
         "classes": ["Mage", "Cleric", "Druid", "Bard", "Paladin"]
       },
@@ -2383,6 +2437,7 @@
       "stages": ["opening", "middle"],
       "start": "start",
       "family": "body",
+      "places": ["mountain"],
       "when": {
         "members": {
           "min": 2
@@ -2396,6 +2451,9 @@
               "approach": "force",
               "difficulty": -10,
               "skill": "athletics",
+              "bonusFor": {
+                "season.winter": -10
+              },
               "outcomes": {
                 "critical-success": {
                   "effects": [
@@ -2530,6 +2588,7 @@
       "stages": ["opening", "middle"],
       "start": "start",
       "family": "body",
+      "places": ["mountain", "ruins"],
       "nodes": {
         "start": {
           "options": [
@@ -2776,7 +2835,7 @@
       "stages": ["twist", "middle"],
       "start": "start",
       "family": "standing",
-      "weight": 0.7,
+      "weight": 0.35,
       "nodes": {
         "start": {
           "options": [
@@ -2899,6 +2958,7 @@
       "stages": ["opening", "middle"],
       "start": "start",
       "family": "body",
+      "places": ["road"],
       "nodes": {
         "start": {
           "options": [
@@ -3049,6 +3109,7 @@
       "stages": ["opening", "middle"],
       "start": "start",
       "family": "standing",
+      "places": ["forest"],
       "nodes": {
         "start": {
           "options": [
@@ -3057,6 +3118,9 @@
               "approach": "finesse",
               "difficulty": -10,
               "skill": "ranged",
+              "bonusFor": {
+                "season.autumn": 10
+              },
               "outcomes": {
                 "critical-success": {
                   "effects": [
@@ -3159,6 +3223,7 @@
       "stages": ["opening", "middle"],
       "start": "start",
       "family": "magic",
+      "places": ["forest", "marsh"],
       "nodes": {
         "start": {
           "options": [
@@ -3291,6 +3356,7 @@
       "stages": ["middle"],
       "start": "start",
       "family": "body",
+      "places": ["coast", "mountain"],
       "nodes": {
         "start": {
           "options": [
@@ -3358,6 +3424,7 @@
       "stages": ["opening", "middle"],
       "start": "start",
       "family": "standing",
+      "places": ["town"],
       "nodes": {
         "start": {
           "options": [
@@ -3462,6 +3529,7 @@
       "stages": ["opening", "middle"],
       "start": "start",
       "family": "body",
+      "places": ["road", "town", "river"],
       "nodes": {
         "start": {
           "options": [
@@ -6206,6 +6274,2471 @@
           ]
         }
       }
+    },
+    {
+      "id": "wreckers",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "places": ["coast"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "douse",
+              "approach": "stealth",
+              "difficulty": -5,
+              "skill": "stealth",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 15
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "fight",
+              "approach": "force",
+              "difficulty": -10,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 20
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "signal",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "perception",
+              "bonusFor": {
+                "item-lantern": 15
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 10
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "head",
+                      "who": "weakest"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shore-gleaning",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "places": ["coast"],
+      "when": {
+        "noSupplies": true
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "glean",
+              "approach": "care",
+              "difficulty": 10,
+              "skill": "survival",
+              "bonusFor": {
+                "season.summer": 10,
+                "season.winter": -10
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 14
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 8
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": 3
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick",
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "dive",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 12
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 7
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": 2
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "trade",
+              "approach": "give",
+              "difficulty": 0,
+              "cost": {
+                "gold": 5
+              },
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "supplies": 9
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "tide-caves",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": ["middle"],
+      "start": "start",
+      "places": ["coast"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "search",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 20
+                    },
+                    {
+                      "item": "item-dagger"
+                    },
+                    {
+                      "rumour": "villain-plans"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 10
+                    },
+                    {
+                      "supplies": 4
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "loseItem": "random"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "grab",
+              "approach": "force",
+              "difficulty": 5,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 18
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 6
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "gravelyIll"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "market-day",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "places": ["town"],
+      "weight": 1.5,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "buy",
+              "approach": "give",
+              "difficulty": 0,
+              "cost": {
+                "gold": 10
+              },
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "supplies": 15
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "haggle",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "cost": {
+                "gold": 6
+              },
+              "bonusFor": {
+                "season.autumn": 10,
+                "season.winter": -10
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 18
+                    },
+                    {
+                      "gold": 4
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 13
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": 7
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "supplies": 2
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "work",
+              "approach": "force",
+              "difficulty": 5,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 10
+                    },
+                    {
+                      "gold": 5
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 7
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": 3
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "gold": -5
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "harvest-fair",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "places": ["town", "road"],
+      "seasons": ["autumn"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "wrestle",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 12
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 6
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": 2
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "sing",
+              "approach": "words",
+              "difficulty": 5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 10
+                    },
+                    {
+                      "rest": true
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 6
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "dire": "swornEnemy"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "help",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "supplies": 8
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "roadside-inn",
+      "kind": "rest",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "places": ["road", "town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "rooms",
+              "approach": "give",
+              "difficulty": 0,
+              "cost": {
+                "gold": 8
+              },
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "rest": true
+                    },
+                    {
+                      "supplies": 4
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "sing",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "bonusFor": {
+                "season.winter": 10
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rest": true
+                    },
+                    {
+                      "supplies": 6
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": -1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -5
+                    },
+                    {
+                      "wound": "head"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "barn",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "fatigue": -2,
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "pilgrims",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "places": ["road"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "share",
+              "approach": "give",
+              "difficulty": 0,
+              "cost": {
+                "supplies": 6
+              },
+              "clashes": ["evil"],
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "guide",
+              "approach": "wits",
+              "difficulty": 5,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 6
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "refuse",
+              "approach": "wait",
+              "difficulty": 0,
+              "clashes": ["good"],
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "hunt",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "places": ["forest", "mountain", "marsh", "road"],
+      "when": {
+        "noSupplies": true
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "track",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "survival",
+              "bonusFor": {
+                "season.autumn": 10,
+                "season.winter": -10
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 15
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 9
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": 3
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "shoot",
+              "approach": "finesse",
+              "difficulty": 0,
+              "skill": "ranged",
+              "bonusFor": {
+                "season.spring": 5,
+                "season.autumn": 5
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 6
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -6
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "snares",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "days": 1
+                    },
+                    {
+                      "supplies": 7
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "forage",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "places": ["road", "forest", "river"],
+      "when": {
+        "noSupplies": true
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "forage",
+              "approach": "care",
+              "difficulty": 5,
+              "skill": "survival",
+              "bonusFor": {
+                "season.autumn": 10,
+                "season.winter": -15
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 6
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": 2
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "poisoned",
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "beg",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 9
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 5
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "berries",
+              "approach": "care",
+              "difficulty": 0,
+              "needs": {
+                "season": "autumn"
+              },
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "supplies": 6
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mushroom-glade",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "places": ["forest"],
+      "seasons": ["autumn"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "pick",
+              "approach": "care",
+              "difficulty": 5,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 10
+                    },
+                    {
+                      "cure": "ailments",
+                      "who": "all"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 7
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": 2
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "poisoned",
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "feast",
+              "approach": "force",
+              "difficulty": -10,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 12
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 7
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": 3
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "poisoned",
+                      "who": "all"
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pass",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "snowed-pass",
+      "kind": "journey",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "places": ["mountain"],
+      "seasons": ["winter"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "push",
+              "approach": "force",
+              "difficulty": -10,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 2,
+                      "who": "all"
+                    },
+                    {
+                      "ailment": "exhausted",
+                      "who": "weakest"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "gravelyIll",
+                      "who": "weakest"
+                    },
+                    {
+                      "fatigue": 2,
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "days": 3
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "around",
+              "approach": "wits",
+              "difficulty": 5,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "days": 2
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 3
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "days": 3
+                    },
+                    {
+                      "ailment": "sick",
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shepherd-hut",
+      "kind": "rest",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "places": ["mountain"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "ask",
+              "approach": "words",
+              "difficulty": 10,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rest": true
+                    },
+                    {
+                      "supplies": 5
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": -2,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": []
+                }
+              }
+            },
+            {
+              "id": "flock",
+              "approach": "care",
+              "difficulty": 0,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rest": true
+                    },
+                    {
+                      "supplies": 9
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rest": true
+                    },
+                    {
+                      "supplies": 3
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": -1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pass",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eel-traps",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "places": ["marsh", "river"],
+      "when": {
+        "noSupplies": true
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "traps",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "days": 1
+                    },
+                    {
+                      "supplies": 8
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "grab",
+              "approach": "force",
+              "difficulty": -10,
+              "skill": "athletics",
+              "bonusFor": {
+                "season.summer": 10,
+                "season.winter": -10
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 6
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": 2
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "buy",
+              "approach": "give",
+              "difficulty": 0,
+              "cost": {
+                "gold": 4
+              },
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "supplies": 8
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "will-o-wisps",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "family": "magic",
+      "places": ["marsh"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "follow",
+              "approach": "wits",
+              "difficulty": -10,
+              "skill": "perception",
+              "bonusFor": {
+                "season.autumn": -10
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 25
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 2
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "cursed"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "ignore",
+              "approach": "care",
+              "difficulty": 5,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": []
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "frightened",
+                      "who": "weakest"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "banish",
+              "approach": "magic",
+              "difficulty": 0,
+              "skill": "magic",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "cursed"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "spring-flood",
+      "kind": "journey",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "places": ["river"],
+      "seasons": ["spring"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "swim",
+              "approach": "force",
+              "difficulty": -10,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": -5
+                    },
+                    {
+                      "loseItem": "random"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "raft",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "days": 1
+                    },
+                    {
+                      "gold": 5
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 2
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    },
+                    {
+                      "supplies": -6
+                    },
+                    {
+                      "ailment": "sick",
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "bridge",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "days": 3
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fishing-village",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "places": ["river", "coast"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "haul",
+              "approach": "force",
+              "difficulty": 5,
+              "skill": "athletics",
+              "bonusFor": {
+                "season.winter": -10
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 10
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 6
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": 2
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick"
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "trade",
+              "approach": "give",
+              "difficulty": 0,
+              "cost": {
+                "gold": 6
+              },
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "supplies": 12
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "stories",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rest": true
+                    },
+                    {
+                      "rumour": "stranger-east"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": -1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "buried-vault",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "family": "magic",
+      "places": ["ruins"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "lock",
+              "approach": "finesse",
+              "difficulty": -5,
+              "skill": "stealth",
+              "bonusFor": {
+                "item-lockpick": 15
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 30
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 12
+                    },
+                    {
+                      "item": "item-lantern"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "poisoned"
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "sigils",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 25
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 8
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "cursed"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "force",
+              "approach": "force",
+              "difficulty": -10,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 20
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "wound": "head",
+                      "who": "other"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scavengers",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "places": ["ruins"],
+      "when": {
+        "members": {
+          "min": 2
+        }
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "bluff",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 18
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 6
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "fight",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 15
+                    },
+                    {
+                      "supplies": 5
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 8
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "share",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "days": 1
+                    },
+                    {
+                      "gold": 8
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "summer-drought",
+      "kind": "journey",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "places": ["road", "forest"],
+      "seasons": ["summer"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "water",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "survival",
+              "bonusFor": {
+                "item-waterskin": 15
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": []
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "weakest"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick",
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "night",
+              "approach": "care",
+              "difficulty": 5,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "days": 1
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "weakest"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    },
+                    {
+                      "fatigue": 2,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "days": 2
+                    },
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "push",
+              "approach": "force",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "fatigue": 2,
+                      "who": "all"
+                    },
+                    {
+                      "ailment": "exhausted",
+                      "who": "weakest"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "wildfire",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "family": "body",
+      "places": ["forest"],
+      "seasons": ["summer"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "run",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": []
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": -6
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor",
+                      "who": "weakest"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "firebreak",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "ailment": "exhausted",
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "river",
+              "approach": "flee",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "loseItem": "random"
+                    },
+                    {
+                      "supplies": -4
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "frozen-lake",
+      "kind": "journey",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "places": ["marsh", "river"],
+      "seasons": ["winter"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "test",
+              "approach": "wits",
+              "difficulty": 5,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 4
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 2
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "gravelyIll"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "run",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": []
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": -5
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "gravelyIll"
+                    },
+                    {
+                      "loseItem": "random"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "around",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "days": 2
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "nesting-season",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "places": ["forest", "coast"],
+      "seasons": ["spring"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "eggs",
+              "approach": "finesse",
+              "difficulty": -5,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 8
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 5
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "herbs",
+              "approach": "care",
+              "difficulty": 5,
+              "skill": "healing",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "cure": "ailments",
+                      "who": "all"
+                    },
+                    {
+                      "cure": "gravelyIll",
+                      "who": "all"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "cure": "ailments",
+                      "who": "all"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "poisoned"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pass",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "villains": [
@@ -6264,5 +8797,61 @@
     "Bard": ["item-dagger", "item-bird-call"],
     "Druid": ["item-spear", "item-antidote"],
     "Barbarian": ["item-axe", "item-waterskin"]
+  },
+  "places": {
+    "road": {
+      "travel": [1, 2],
+      "danger": "low",
+      "names": 12
+    },
+    "forest": {
+      "travel": [1, 3],
+      "danger": "medium",
+      "names": 12
+    },
+    "mountain": {
+      "travel": [2, 4],
+      "danger": "high",
+      "names": 12
+    },
+    "marsh": {
+      "travel": [2, 3],
+      "danger": "high",
+      "names": 12
+    },
+    "river": {
+      "travel": [1, 3],
+      "danger": "medium",
+      "names": 12
+    },
+    "coast": {
+      "travel": [2, 3],
+      "danger": "medium",
+      "names": 12
+    },
+    "town": {
+      "travel": [1, 2],
+      "danger": "low",
+      "names": 12
+    },
+    "ruins": {
+      "travel": [1, 3],
+      "danger": "high",
+      "names": 12
+    }
+  },
+  "hookPlaces": {
+    "hook-place-marsh": "marsh",
+    "hook-place-wolfstooth": "mountain",
+    "hook-place-capital": "town",
+    "hook-place-abbey": "ruins",
+    "hook-place-docks": "coast",
+    "hook-place-mistwood": "forest",
+    "hook-place-oasis": "road",
+    "hook-place-mining-town": "mountain",
+    "hook-place-fog-island": "coast",
+    "hook-place-border-fort": "road",
+    "hook-place-festival": "town",
+    "hook-place-tomb": "ruins"
   }
 }

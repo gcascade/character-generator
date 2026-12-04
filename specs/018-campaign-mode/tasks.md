@@ -286,3 +286,268 @@ and its remedy, an arc end and a next arc.
 - If the diff grows too large, split it after Phase 4 (engine and play view) and land reading and storage in a second
   pull request.
 - Later stages each get a tasks section appended to this file before they start.
+
+---
+
+# Tasks: Campaign Mode — Stage 2 (time and roads)
+
+**Scope**: delivery stage 2 of the spec, "Time: days, seasons, supplies, fatigue, the villain's advance, roads and
+named places":
+- US1d (all of it);
+- the roads part of US1g: crossroads with 2–3 destinations, recurring named places, no map;
+- FR-006g, FR-006j, research R7 and R8.
+
+Towns and their buildings (R9, stage 3) stay out. `town` can appear as a destination kind, but it leads to ordinary
+situations of that kind, with no buildings.
+
+**Already in place from stage 1**:
+- state: `day` (starts at 1), `supplies` (`startSupplies`), and `fatigue` per member (0–5, −5 per level in
+  `skillBreakdown`);
+- effects: `days`, `supplies`, `fatigue`, `rest`;
+- types: `Campaign.startSeason?`, `Situation.places` / `seasons`, `needs.season`, `Arc.placeId?`, `PlaceKind`;
+- the header already shows the day.
+
+**Stage-2 rules (from R7 and R8, fixed here so that implementation has no open choice)**:
+- **Date and seasons**:
+  - season = `(startSeason + floor((day − 1) / seasonDays)) mod 4`, with `seasonDays` = 90;
+  - the seasons are spring, summer, autumn and winter;
+  - `startSeason` is drawn from `${seed}:season` when the campaign starts;
+  - older campaigns without it get the same draw on load.
+- **Supplies**:
+  - every day passed (a `days` effect, a travel time, a cost) costs one supply per free member;
+  - supplies never go below 0.
+- **Hunger**:
+  - each day without food raises every free member's `hunger` by 1;
+  - from 2, a hunger modifier of −5 per level over 1 applies to all skills (source `hunger`, shown in the breakdown);
+  - from 4, each further day gives the `exhausted` ailment, then `gravelyIll` (body family, so escalation applies);
+  - eating (a `supplies` gain that leaves supplies > 0, or a `rest` with supplies) resets hunger to 0;
+  - situations with `when.noSupplies` (hunting, foraging, begging) weigh ×3 while supplies are 0.
+- **Fatigue**:
+  - +1 per travel day over 2 in one go, and +1 after a fight (option skill `melee` or `ranged` that ends in failure
+    or critical failure), on top of the existing `fatigue` effects;
+  - `rest` clears it, as in stage 1.
+- **Villain clock**:
+  - `villainClock` = days spent in the arc, plus `{ villain: n }` effects;
+  - each threshold of `tuning.villainDays` (e.g. `[12, 24, 36]`) passed once tells an `announce-villain-<n>` narrator
+    line (a journal entry, no decision) and adds −5 per threshold to the climax's options (source `villain`);
+  - an arc whose climax starts before the first threshold gives a reward (`tuning.swiftReward`: gold and
+    reputation +1, told by `announce-swift`).
+- **Crossroads**:
+  - between two situations (not inside one, not before the climax, and not twice in a row), a crossroads decision
+    comes up with probability `tuning.crossroadsChance` (≈ 0.6), seeded by `${seed}:road:${arc}:${turn}`;
+  - it offers 2–3 destinations of distinct kinds (never the current place's kind twice), sometimes a known place of
+    the arc (≈ 1 in 3 when one exists);
+  - each option has `cost.days` (1–4 by kind), a danger hint (`low` | `medium` | `high`, from the kind's weight of
+    encounter situations), the kind and the place name;
+  - choosing moves `state.place`, adds it to `state.places` if new, applies the days, and draws the next situation
+    among those whose `places` include the kind (or that have no `places`).
+- **Place names**:
+  - drawn from per-kind name parts in the locale texts (`places.<kind>.first` / `.second`, or full names);
+  - stored in the state as part indexes, so they render in both languages;
+  - seeded by `${seed}:place:${arc}:${n}`;
+  - arc 0's first place comes from the party hook's place when it has one (`Arc.placeId`).
+- **Seasons in situations**:
+  - `seasons` restricts a situation;
+  - `bonusFor` with a season id (`season.winter`) is applied as a modifier with source `season`;
+  - `needs.season` greys an option out with a reason.
+
+Every rule is a pure function of the state and seeded streams, so `replay` stays exact. Choices at a crossroads are
+recorded in `choices` like any other decision.
+
+**Tests**: as for stage 1. Unit tests for the engine, a test and a story per changed component, and the 1,000-arc
+simulations extended to check time.
+
+| Story | Topic |
+|-------|-------|
+| US1d | time: date, seasons, supplies, hunger, fatigue, the villain's clock |
+| US1g | roads: crossroads, named places (stage-2 part) |
+
+## Phase 8: Setup (stage 2)
+
+- [x] T030 Add the stage-2 tuning to `src/data/content/campaign.json` and its type in `src/types/campaign.ts`:
+  - `seasonDays` (90), `villainDays`, `swiftReward`, `crossroadsChance`, `hungerFrom` (2), `starveFrom` (4);
+  - `travel` days per `PlaceKind` (min–max);
+  - `danger` per kind.
+- [x] T031 [P] Add the stage-2 types to `src/types/campaign.ts`:
+  - `Season` (`'spring' | 'summer' | 'autumn' | 'winter'`) and `Place` (`{ id; kind; name: number[] }`);
+  - state fields `place`, `places`, `villainClock` and `thresholds` (passed), and member `hunger`;
+  - the `crossroads` `Decision` and its option view (`destination: { kind; placeId; known }`, `cost.days`,
+    `danger`);
+  - `Entry` kinds `crossroads` and `announcement` (narrator id).
+- [x] T032 [P] Add the UI strings to `src/data/locales/{en,fr}/ui.json`:
+  - the date (`campaign.date`: day and season);
+  - season names, hunger (chip and hint), the `hunger` / `season` / `villain` breakdown sources;
+  - danger hints, destination kinds, travel time ("{days} days" / "1 day");
+  - the crossroads prompt, "known place", "out of season" reasons, and the supplies chip as days of food.
+
+## Phase 9: Foundational (stage 2)
+
+**Blocks every story of stage 2.**
+
+- [x] T033 Write the stage-2 content in the Python builder (scratchpad `campaign/`, new `s10.py`…) and rebuild
+  `src/data/content/campaign.json` and `src/data/locales/{en,fr}/campaign.json`:
+  - place name parts per kind (8 kinds, ≥ 12 names or parts each, no names from existing settings);
+  - `places` on the existing situations where they fit;
+  - ≥ 16 new road situations spread over the kinds;
+  - ≥ 8 seasonal situations (≥ 2 per season) and seasonal `bonusFor` on ≥ 10 options;
+  - ≥ 4 `noSupplies` situations (hunt, forage, fish, beg);
+  - ≥ 3 rest situations (camp, inn, shelter) with `rest` and costs;
+  - crossroads texts (prompt per current kind, destination lines);
+  - narrator lines `announce-villain-1..3`, `announce-swift`, `announce-hungry`, `announce-season-<id>` in every
+    voice;
+  - French rules as in stage 1 (U+202F, no `{place}` after de/à/le…: place names carry their own article form).
+- [x] T034 Extend `src/data/campaign.test.ts`:
+  - place parts exist per kind and locale with the same counts;
+  - every `seasons`, `places`, `bonusFor` season id and `needs.season` is known;
+  - every kind has ≥ 2 situations reachable at every stage that is not the climax;
+  - narrator lines exist in every voice;
+  - French rules hold for `{place}` and `{season}`.
+- [x] T035 Add the calendar to `src/content/campaign.ts`:
+  - `seasonOf(campaign, day)`;
+  - `startSeason` drawn in `startCampaign`, and filled for older campaigns in `src/content/storedCampaigns.ts`
+    (optional in zod, seeded fill);
+  - one `passDays(state, campaign, days)` used by every `days` effect and travel cost. It handles supplies, hunger,
+    starvation, the villain's clock and threshold announcements, and returns the entries to log.
+- [x] T036 Add hunger and seasons to `skillBreakdown` in `src/content/campaign.ts`:
+  - the `hunger` modifier (per T030 thresholds);
+  - the `season` modifier from `bonusFor`;
+  - the `villain` modifier on climax options;
+  - `needs.season` availability with a reason;
+  - the `seasons` filter and the `noSupplies` weight in `fits` / the situation draw. Keep the `BY_STAGE` fast path,
+    so replay stays under 100 ms.
+- [x] T037 Add places and crossroads to `src/content/campaign.ts`:
+  - `placeName` draws, with the first place from the hook;
+  - `crossroadsFor(state, campaign)` builds 2–3 destinations (distinct kinds, known places, days, danger);
+  - the step that resolves a crossroads choice;
+  - `places` used as a filter (with a fallback to place-free situations when none fits);
+  - crossroads inserted between situations per the rules above.
+- [x] T038 Add `renderPlace` and the crossroads and announcement rendering to `src/content/campaignText.ts`:
+  - `{place}` and `{season}` placeholders;
+  - `renderDecision` for `crossroads` (options labelled with kind, name, days, danger);
+  - `renderEntry` for crossroads and announcement entries.
+
+## Phase 10: User Story 1d — time (Priority: P2)
+
+**Goal**: days pass, seasons turn, food runs out, the company tires, and the villain does not wait.
+
+**Independent test**:
+- play an arc and watch the date and supplies drop;
+- starve the company and see the hunger modifier, then the ailments, then recovery after eating;
+- tire a member and see the fatigue modifier until a rest;
+- see a seasonal situation only in its season;
+- dawdle past the villain's thresholds and see the announcements and a harder climax, or finish early and get the
+  reward.
+
+- [x] T039 [P] [US1d] Engine tests in `src/content/campaign.test.ts`:
+  - season from day and start (wraps after 360 days);
+  - supplies drop by free members per day;
+  - hunger rises at 0 supplies, shows in the breakdown, brings `exhausted` then `gravelyIll`, and resets on eating;
+  - travel and failed fights add fatigue, and rest clears it;
+  - seasonal filter and `bonusFor`, `needs.season` reason;
+  - villain thresholds tell once each and weigh on the climax;
+  - the swift reward;
+  - replay still equals play.
+- [x] T040 [P] [US1d] Extend `src/content/campaign.sim.test.ts`:
+  - every arc's days are > 0 and its supplies never negative;
+  - ≥ 1 % of arcs see hunger and ≥ 5 % pass a villain threshold, but ≤ 50 % reach the last one;
+  - every season is played somewhere;
+  - the swift reward happens and stays below 40 %;
+  - endings still within 60 %;
+  - replay of 1,000 decisions still under 100 ms.
+- [x] T041 [US1d] Show the date as day and season in the page header in `src/pages/campaign/Campaign.tsx`:
+  - never a chapter number or an arc length;
+  - update `src/pages/campaign/Campaign.test.tsx`.
+- [x] T042 [P] [US1d] Show time in `src/components/campaign/companySheet/CompanySheet.tsx`, with its test and story:
+  - hunger chips with a hint;
+  - supplies as days of food for the free members;
+  - fatigue already shown.
+- [x] T043 [P] [US1d] Add the `hunger`, `season` and `villain` sources to
+  `src/components/campaign/chanceBreakdown/ChanceBreakdown.tsx`, with its test and story.
+- [x] T044 [P] [US1d] Show the days and supplies chips in `src/components/campaign/outcomeView/OutcomeView.tsx`
+  (hunger and starvation consequences, season reason for greyed options in
+  `src/components/campaign/decisionPanel/DecisionPanel.tsx`), with tests and stories.
+- [x] T045 [P] [US1d] Show announcement entries (villain advance, swift, hunger, new season) in
+  `src/components/campaign/taleView/TaleView.tsx` and `src/components/campaign/journal/Journal.tsx`, typed like
+  narrator lines, with tests and stories.
+
+## Phase 11: User Story 1g — roads (Priority: P2, stage-2 part)
+
+**Goal**: the company often chooses where to go next; places have names and come back.
+
+**Independent test**:
+- reach a crossroads, see 2–3 destinations with kind, travel time and danger, and pick one;
+- the next situation fits that kind;
+- a named place met earlier in the arc is offered again by name.
+
+- [x] T046 [P] [US1g] Engine tests in `src/content/campaign.test.ts`:
+  - crossroads appear between situations only, never twice in a row nor before the climax;
+  - 2–3 distinct kinds, days within the kind's range;
+  - the chosen kind filters the next situation;
+  - known places come back with the same name in both locales;
+  - arc 0 starts at the hook's place;
+  - unknown place ids in stored data are redrawn.
+- [x] T047 [P] [US1g] Extend `src/content/campaign.sim.test.ts`:
+  - ≥ 1 crossroads in ≥ 80 % of arcs;
+  - every place kind visited;
+  - no placeholder in crossroads texts;
+  - no arc stuck (a situation always fits after a crossroads).
+- [x] T048 [US1g] Render crossroads in `src/components/campaign/decisionPanel/DecisionPanel.tsx`:
+  - one card per destination: kind icon (MUI named imports), place name, "known place" mark, travel time and danger
+    hint (`HintChip`);
+  - no chance or roll, and keyboard reachable;
+  - test and story (`test/stubs/Campaign.stubs.ts` gets a `crossroadsCampaign()`).
+- [x] T049 [P] [US1g] Show the current place (name and kind) under the date in `src/pages/campaign/Campaign.tsx` and
+  in `src/components/campaign/journal/Journal.tsx` entries (the road taken), with tests.
+
+## Phase 12: Polish (stage 2)
+
+- [x] T050 [P] Update CLAUDE.md ("Campaign (spec 018, stage 2)"): calendar, supplies and hunger, fatigue, the
+  villain's clock, crossroads and place names, the seeds (`${seed}:season`, `:road:`, `:place:`).
+- [x] T051 [P] Check the `quickstart.md` stage-2 scenario by hand: choose roads, watch days and supplies, rest.
+  Take screenshots in EN and FR at 1280 and 390 px (crossroads, hungry company, villain announcement).
+- [x] T052 Run `npm run test:run`, `npm run typecheck`, `npm run lint`, `npm run build` and the Storybook build.
+  Check the palette contrast test if a colour was added (danger chips use existing tokens).
+- [x] T053 Mark T030–T052 done here and open the pull request.
+
+## Dependencies (stage 2)
+
+- T030 and T031 come before everything else. T032 runs alongside them.
+- T033 (content) needs T030 and T031. T034 needs T033.
+- T035 → T036 → T037 → T038: they touch the same engine file in that order.
+- US1d (T039–T045) needs T035, T036 and T038.
+- US1g (T046–T049) needs T037 and T038. The two stories can then run side by side, except T041 and T049 (same page)
+  and T044 and T048 (same panel), which go one after the other.
+
+## Parallel examples (stage 2)
+
+- At the start: T031 and T032.
+- After T038: T039, T040, T042, T043, T045, T046 and T047.
+
+## Implementation strategy (stage 2)
+
+- One pull request once T030–T053 are done.
+- If it grows too large, land US1d first (time, without crossroads: situations still drawn as in stage 1), then US1g.
+- Tuning (thresholds, chances) is checked with the simulations before the UI work, so balance changes stay in
+  `campaign.json`.
+
+## Implementation notes (stage 2)
+
+Balance was set with the simulations (500 campaigns of two arcs, random choices), and changed a few rules above:
+- **Starving** gives `exhausted`, then `sick`, every other day from `starveFrom` (5). It never gives `gravelyIll`:
+  that made hunger the first cause of death. The hunger penalty stops at −20.
+- **Days**:
+  - a situation takes no day of its own (`situationDays` 0): days come from roads and `days` effects;
+  - arcs start 20 days apart (`arcGapDays`), with at least 10 days of food per member (`restockDays`).
+- **The villain's clock** is `[8, 13, 18]` days, which gives these shares of arcs:
+
+  | Event | Arcs |
+  |-------|------|
+  | first threshold passed | 69 % |
+  | last threshold passed | 9 % |
+  | swift reward | 31 % |
+  | hunger | 31 % |
+- **Place names** are whole names per kind, 12 per kind. French names carry their article, so `{place}` never follows
+  à or de.
+- **Place-free situations**:
+  - place-free twists (`intercepted-letter`, `old-face`) weigh 0.35, so they do not crowd every place;
+  - situations that fit the current place weigh ×1.5.

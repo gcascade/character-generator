@@ -40,6 +40,29 @@ describe('ChanceBreakdown (spec 018)', () => {
     expect(screen.queryByText(/rolled twice/)).not.toBeInTheDocument();
   });
 
+  it("lists hunger, the season and the adversary's advance (stage 2)", () => {
+    render(
+      <ChanceBreakdown
+        option={{
+          ...option,
+          modifiers: [
+            { source: 'hunger', value: -10 },
+            { source: 'season', value: -10 },
+            { source: 'villain', value: -15 },
+          ],
+        }}
+        actorName="Mira"
+      />,
+    );
+    for (const [label, value] of [
+      ['Hunger', '-10'],
+      ['Season', '-10'],
+      ["The adversary's advance", '-15'],
+    ]) {
+      expect(screen.getByRole('region')).toHaveTextContent(`${label}${value}`);
+    }
+  });
+
   it('explains clamped chances and the cursed roll', () => {
     render(
       <ChanceBreakdown

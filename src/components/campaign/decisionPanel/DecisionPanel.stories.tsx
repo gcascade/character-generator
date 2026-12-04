@@ -55,3 +55,41 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const Waiting: Story = { args: { disabled: true } };
+export const Crossroads: Story = {
+  args: {
+    decision: {
+      kind: 'crossroads',
+      text: '',
+      options: [
+        {
+          index: 0,
+          id: 'marsh',
+          label: 'The Sorrowfen',
+          destination: { place: { kind: 'marsh', name: 0 }, known: true },
+          cost: { days: 2 },
+          danger: 'high',
+          modifiers: [],
+          available: true,
+        },
+        {
+          index: 1,
+          id: 'river',
+          label: 'The Silverrun',
+          destination: { place: { kind: 'river', name: 0 }, known: false },
+          cost: { days: 3 },
+          danger: 'medium',
+          modifiers: [],
+          available: true,
+        },
+        {
+          index: 2,
+          id: 'camp',
+          label: 'camp',
+          cost: { days: 1 },
+          modifiers: [],
+          available: true,
+        },
+      ],
+    },
+  },
+};

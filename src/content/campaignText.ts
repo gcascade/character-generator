@@ -5,6 +5,7 @@ import type {
   CampaignState,
   Entry,
   OptionView,
+  Place,
 } from '../types/campaign';
 import { fillActorText, type TextActor } from './arenaText';
 import { arcOf, characterOf, freeMembers } from './campaign';
@@ -100,8 +101,19 @@ export type RenderedOption = OptionView & {
   actorName?: string;
 };
 
+/** A place's name as told: "the Old Salt Road", "la vieille route du Sel". */
+export const placeName = (place: Place, locale: Locale) =>
+  CAMPAIGN_TEXTS[locale].places[place.kind]?.[place.name] ?? place.kind;
+
+const capitalized = (text: string) =>
+  text.charAt(0).toLocaleUpperCase() + text.slice(1);
+
+/** A place's name as a title: "The Old Salt Road". */
+export const placeTitle = (place: Place, locale: Locale) =>
+  capitalized(placeName(place, locale));
+
 export type RenderedDecision = {
-  kind: 'situation' | 'arcEnd';
+  kind: 'situation' | 'crossroads' | 'arcEnd';
   /** The scene (or follow-up) text; empty for an arc end. */
   text: string;
   /** The member the scene names, if any. */
@@ -122,6 +134,16 @@ export const renderDecision = (
       kind: 'arcEnd',
       text: '',
       options: pending.options.map((o) => ({ ...o, label: o.id })),
+    };
+  }
+  if (pending.kind === 'crossroads') {
+    return {
+      kind: 'crossroads',
+      text: CAMPAIGN_TEXTS[locale].roads.prompt[state.place.kind] ?? '',
+      options: pending.options.map((o) => ({
+        ...o,
+        label: o.destination ? placeTitle(o.destination.place, locale) : o.id,
+      })),
     };
   }
   const texts =
@@ -145,14 +167,33 @@ export const renderDecision = (
   };
 };
 
-/** What happened, in words: the outcome's own text. */
+/** What happened, in words: the outcome's own text, a road taken, a narrator line. */
 export const renderEntry = (
   entry: Entry,
   state: CampaignState,
   campaign: Campaign,
   locale: Locale,
   arc = state.arc,
+  voice: Voice = 'classic',
 ): string => {
+  if (entry.kind === 'crossroads') {
+    const roads = CAMPAIGN_TEXTS[locale].roads;
+    if (!entry.place) return roads.camp;
+    return (entry.known ? roads.back : roads.took).replace(
+      '{place}',
+      placeName(entry.place, locale),
+    );
+  }
+  if (entry.kind === 'announcement' && entry.announce) {
+    return narratorLine(
+      `announce-${entry.announce}`,
+      voice,
+      locale,
+      campaign,
+      arc,
+      `${arc}:${entry.index}:${entry.announce}`,
+    );
+  }
   if (entry.kind !== 'situation' || !entry.situationId || !entry.node)
     return '';
   const texts =
