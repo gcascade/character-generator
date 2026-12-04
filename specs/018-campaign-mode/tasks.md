@@ -895,13 +895,24 @@ characters and characters from My collection.
   - an option with `clashes` offends the free members, other than the actor, whose alignment has the opposite part
     (lawful ↔ chaotic, good ↔ evil). The option view lists them (`offends`) and the panel says "Would offend
     Liriel" before choosing;
-  - taking it: each offended member gets `discontent + 1` and a bond `− 1` with the actor (`state.bonds`, pair key
-    `m1|m2` sorted, −5..+5); applied effect `offended`;
+  - taking it lowers each offended member's bond with the actor by 1 (`state.bonds`, pair key `m1|m2` sorted,
+    −5..+5) and fills their hidden discontent gauge (maintainer feedback: the gauge is never shown and must not be
+    guessable):
+    - each member has a hidden `tolerance`, drawn once from `${seed}:tolerance:${id}` between `toleranceMin` (4) and
+      `toleranceMax` (9);
+    - each clash adds a hidden amount of 1–3 (`${seed}:clash:${index}:${id}`), so the number of clashes says nothing;
+    - once `discontent ≥ tolerance`, every later clash (and the clash that crosses it) has a `breakChance` (0.5,
+      `${seed}:break:${index}:${id}`) of breaking: an evil member then plans a betrayal (`state.betrayer`), which
+      makes a betrayal situation (kind `twist`, `when.betrayer`, ≥ 2 situations) weigh ×5, with no announcement
+      before it happens; anyone else leaves after the outcome (status `gone`, applied effect `left`, narrator line
+      `announce-departure`);
+    - a victory soothes every gauge by a hidden 0–2 (`${seed}:soothe:${arc}:${id}`), an arc end by 1;
+    - nothing shows the gauge: no mood chip, no number, no breakdown source. The applied effect `offended` only
+      says the member disapproves, with a protest line drawn among several (`${seed}:protest:${index}`) that does not
+      depend on the gauge; tests read the state, the UI never does;
   - the `bond` effect now works (actor and `other`, or actor and every free member for party scenes);
-  - a bond ≤ −3 between the actor and the scene's `other` gives −5 (source `bond`); a bond ≥ 3 gives +5;
-  - at `discontent ≥ 3`: an evil member plans a betrayal (`state.betrayer`), which makes a betrayal situation
-    (kind `twist`, `when.betrayer`, ≥ 2 situations) weigh ×5; anyone else leaves after the outcome (status `gone`,
-    applied effect `left`, narrator line `announce-departure`). A victory lowers every discontent by 1;
+  - bonds are visible (they are relationships, not the gauge): a bond ≤ −3 between the actor and the scene's `other`
+    gives −5 (source `bond`), a bond ≥ 3 gives +5, and the sheet says "at odds with" / "close to";
   - content: ≥ 20 options with `clashes`, ≥ 15 with `forbids`.
 - **Splitting the company** (FR-006n, R12):
   - a new effect `{ away: Who, turns: n }` sends a member off (status `away`, `awayUntil` = situations left); they
@@ -912,7 +923,7 @@ characters and characters from My collection.
     errand (kind `errand`, personal, ≥ 6 situations) is played before the next draw; it rejoins them when it ends;
   - content: ≥ 4 personal situations with `away` (scouting, a secret meeting…).
 - **New state** (all recomputed from the choices, so `replay` stays exact): `MemberState.base`, `discontent`,
-  `awayUntil`; `CampaignState.bonds`, `betrayer`, `lastDeath`, `errand`; `situation.pressure` and `situation.out`;
+  `tolerance`, `awayUntil`; `CampaignState.bonds`, `betrayer`, `lastDeath`, `errand`; `situation.pressure` and `situation.out`;
   `Arc.recruits` is an input (stored).
 
 **Tests**: as in stages 1–3. The 1,000-arc simulations add bosses, recruits, progress, departures and errands; their
@@ -930,16 +941,17 @@ random policy takes clashing options with probability 1/2 and accepts recruits w
 - [ ] T073 Add the stage-4 shapes to `src/types/campaign.ts`:
   - `Boss`, `Villain.bossId`, `CampaignContent.bosses` and `passives`, the tuning (`recruitWeights`,
     `recruitCooldown`, `progressMin`/`progressMax`, `progressCeiling` 20, `skillMax` 95, `victoryProgress` 2,
-    `discontentLimit` 3, `bondLimit` 5, `bondModifier` 5, `bossClimaxChance` 0.5, `fightShare` 0.25);
+    `toleranceMin` 4, `toleranceMax` 9, `clashMin` 1, `clashMax` 3, `breakChance` 0.5, `sootheMax` 2, `bondLimit` 5, `bondModifier` 5, `bossClimaxChance` 0.5, `fightShare` 0.25);
   - `SituationWhen.desperate`, `betrayer`, `collection`; effects `outOfFight`, `away`, `recruit`;
-  - `MemberState.base`, `discontent`, `awayUntil`; `CampaignState.bonds`, `betrayer`, `lastDeath`, `errand`;
+  - `MemberState.base`, `discontent`, `tolerance`, `awayUntil`; `CampaignState.bonds`, `betrayer`, `lastDeath`, `errand`;
     `situation.pressure`, `situation.out`;
   - `OptionView.offends`, reason `passive`; the `recruit` decision; entries `recruit`, `rejoin`, `departure`;
   - `AppliedEffect`s `progress`, `offended`, `left`, `betrayed`, `joined`, `away`, `rejoined`, `outOfFight`,
     `resisted`, `bond`.
 - [ ] T074 [P] Add the UI strings to `src/data/locales/{en,fr}/ui.json`:
   - pressure words, "Would offend {names}", the recruit card (accept, decline, "{name} would join"), errands;
-  - member states (away, uneasy, resentful, at odds with {name}, close to {name}) with hints;
+  - member states (away, at odds with {name}, close to {name}) with hints; protest lines (several per locale), no
+    mood words for the hidden gauge;
   - the breakdown sources `passive.*` and `bond`, the reason `passive`, passive names and hints;
   - effect chips for every new applied effect.
 - [ ] T075 [P] Accept `Arc.recruits` in `src/content/storedCampaigns.ts` (zod, the same `Member` schema as the
@@ -1003,11 +1015,13 @@ the ceiling, passives change chances and options.
 
 **Independent test**: take clashing options with a mixed company; check warnings, protests, departures, betrayals.
 
-- [ ] T089 [P] [US1f] Engine tests in `src/content/campaign.tension.test.ts`: who is offended, bonds and discontent,
-  a departure at the limit, an evil member's betrayal situation, `bond` modifiers, a victory soothing discontent,
-  `forbids` still respected.
+- [ ] T089 [P] [US1f] Engine tests in `src/content/campaign.tension.test.ts`: who is offended, bonds, the hidden gauge
+  (tolerance within its range, 1–3 per clash, no break below the tolerance, breaks only by chance above it, the
+  same campaign always breaking at the same clash), an evil member's betrayal situation, `bond` modifiers, victories
+  soothing, `forbids` still respected. A component test checks that no rendered text or attribute depends on
+  `discontent` or `tolerance` (two states differing only there render the same sheet and panel).
 - [ ] T090 [US1f] `DecisionPanel`: "Would offend …" under clashing options (a `HintChip` explaining bonds);
-  `CompanySheet`: uneasy / resentful, at odds / close; `Journal` and the tale: departures and betrayals. Tests and
+  `CompanySheet`: at odds / close (never the gauge); `Journal` and the tale: departures and betrayals. Tests and
   stories.
 
 ## Phase 22: Splitting the company (FR-006n)
@@ -1042,4 +1056,4 @@ the ceiling, passives change chances and options.
 - One pull request once T073–T097 are done.
 - Bosses first (they change climaxes), then growth, then tensions and splitting.
 - Tune weights with the simulations before the UI work: about one arc in two ends on a boss, one recruit offered
-  every two or three arcs in a full company, departures rare (a few per hundred arcs with random play).
+  every two or three arcs in a full company, departures rare (a few per hundred arcs with random play) and spread out (no fixed number of clashes before one).
