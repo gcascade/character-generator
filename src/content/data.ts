@@ -411,6 +411,8 @@ export type CampaignTexts = {
   goals: Record<string, { title: string; text: string }>;
   dire: Record<DireId, { label: string; hint: string }>;
   narrator: Record<string, Record<NarratorLine, string[]>>;
+  /** Arena items whose name reads wrong on the road ("a map of the arena"). */
+  items: Record<string, string>;
 };
 
 export const CAMPAIGN_TEXTS = {

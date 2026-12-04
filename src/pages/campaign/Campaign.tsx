@@ -265,7 +265,7 @@ const Campaign: FC = () => {
       ) : id ? (
         <Play id={id} />
       ) : (
-        <Box sx={{ display: 'grid', gap: 2 }}>
+        <Box sx={{ '& > * + *': { mt: 2 } }}>
           <Typography>{t('campaign.intro')}</Typography>
           <Box>
             <Button

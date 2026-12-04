@@ -16,8 +16,10 @@ export const sourceLabel = (source: string, t: T, locale: Locale) => {
       return t(`arena.ailment.${id}` as MessageKey);
     case 'dire':
       return direText(id, locale).label;
-    case 'item':
-      return itemName(id, locale);
+    case 'item': {
+      const name = itemName(id, locale);
+      return name.charAt(0).toUpperCase() + name.slice(1);
+    }
     default:
       return t(`breakdown.${kind}` as MessageKey);
   }

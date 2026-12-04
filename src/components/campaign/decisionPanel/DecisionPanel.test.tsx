@@ -45,6 +45,22 @@ describe('DecisionPanel (spec 018)', () => {
     expect(onChoose).toHaveBeenCalledWith(0);
   });
 
+  it('does not repeat an approach named like its skill', () => {
+    const [cross] = decision.options;
+    render(
+      <DecisionPanel
+        decision={{
+          ...decision,
+          options: [{ ...cross, approach: 'stealth', skill: 'stealth' }],
+        }}
+        onChoose={vi.fn()}
+      />,
+    );
+    expect(
+      screen.getByRole('button', { name: /Cross one by one/ }),
+    ).toHaveTextContent(/one by oneMira, Stealth, 50%/);
+  });
+
   it('disables what the company cannot do, with the reason', () => {
     render(<DecisionPanel decision={decision} onChoose={vi.fn()} />);
     const pay = screen.getByRole('button', { name: /Pay the ferryman/ });

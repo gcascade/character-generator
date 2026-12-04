@@ -264,7 +264,7 @@ and its remedy, an arc end and a next arc.
 
 - [x] T028 Update CLAUDE.md: a Campaign section (spec 018, stage 1) covering types, engine, data, storage key
   `campaigns`, outcome thresholds, dire families, `withSeededRandom` and the moved `useTypewriter`.
-- [ ] T029 Run `npm run test:run`, `npm run typecheck`, `npm run lint` and `npm run build`. Walk through quickstart.md
+- [x] T029 Run `npm run test:run`, `npm run typecheck`, `npm run lint` and `npm run build`. Walk through quickstart.md
   (stage-1 items) with screenshots at 1280 px and 390 px in EN and FR.
 
 ## Dependencies

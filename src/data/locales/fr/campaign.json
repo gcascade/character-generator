@@ -1730,5 +1730,8 @@
         "Ils arrêtent tant qu'ils sont encore en vie. Le geste le plus intelligent de toute la campagne."
       ]
     }
+  },
+  "items": {
+    "item-map": "une vieille carte"
   }
 }

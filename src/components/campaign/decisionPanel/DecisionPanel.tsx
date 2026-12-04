@@ -33,6 +33,12 @@ const OptionRow: FC<{
         })
       : t('campaign.option.auto', { name });
   const breakdownId = `breakdown-${option.index}`;
+  // "Stealth — Liriel, Stealth, 40%" says it twice: the skill is enough.
+  const approachLabel =
+    option.approach && t(`campaign.approach.${option.approach}`);
+  const approach =
+    approachLabel !== (option.skill && skillName(option.skill, locale)) &&
+    approachLabel;
   return (
     <Box component="li" sx={{ display: 'grid', gap: 0.5 }}>
       <Button
@@ -52,7 +58,7 @@ const OptionRow: FC<{
           {option.label}
         </Typography>
         <Typography component="span" variant="body2" color="text.secondary">
-          {option.approach && `${t(`campaign.approach.${option.approach}`)} — `}
+          {approach && `${approach} — `}
           {option.available
             ? details
             : t(

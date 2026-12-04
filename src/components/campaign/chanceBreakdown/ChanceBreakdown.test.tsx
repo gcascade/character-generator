@@ -31,7 +31,7 @@ describe('ChanceBreakdown (spec 018)', () => {
       ['Difficulty', '-10'],
       ['Wounded leg', '-10'],
       ['Gravely ill', '-10'],
-      ['a rope', '+5'],
+      ['A rope', '+5'],
       ['Fatigue', '-5'],
     ]) {
       expect(screen.getByText(label)).toBeInTheDocument();

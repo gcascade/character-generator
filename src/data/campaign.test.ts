@@ -131,6 +131,9 @@ describe('campaign content (spec 018)', () => {
         }
       }
     }
+    for (const id of Object.keys(en.items)) {
+      expect(items.has(id), id).toBe(true);
+    }
     for (const kit of Object.values(CAMPAIGN.kits)) {
       for (const id of kit) expect(items.has(id), id).toBe(true);
     }

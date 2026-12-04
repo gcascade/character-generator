@@ -1728,5 +1728,8 @@
         "They quit while they were still alive. Smartest move of the whole campaign."
       ]
     }
+  },
+  "items": {
+    "item-map": "a worn map"
   }
 }

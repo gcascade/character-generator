@@ -215,7 +215,7 @@ export const narratorLine = (
 
 /** An item as told: "a sword", "une épée". */
 export const itemName = (id: string, locale: Locale) =>
-  ARENA_TEXTS[locale].items[id]?.a ?? id;
+  CAMPAIGN_TEXTS[locale].items[id] ?? ARENA_TEXTS[locale].items[id]?.a ?? id;
 
 /** A skill's name: "Melee", "Mêlée". */
 export const skillName = (skill: string, locale: Locale) =>
