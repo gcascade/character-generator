@@ -1038,6 +1038,12 @@ the ceiling, passives change chances and options.
 - [ ] T093 Extend `src/content/campaign.sim.test.ts`: fights ≤ 1/4 of situations, bosses beaten and lost, recruits
   (never > 6), progress within ceilings, departures happen, away members never act, endings still mixed, replay of
   1,000 decisions < 100 ms.
+- [ ] T098 Openings (maintainer feedback): when a campaign starts, the tale opens with a prologue (the goal, the
+  villain, the place and the season, then each member introduced in a sentence: name, race and class, a trait, why
+  they are on the road); when a new arc starts, an opening tells the time passed, the new goal and villain, and who
+  is still in the company (and who is gone). Texts per narrator voice, built from fragments (`prologue`, `arcOpening`,
+  `introduce` per class and per trait kind) in `src/data/locales/<locale>/campaign.json`; `taleLines` shows them
+  before the first scene; a page test checks every member is named.
 - [ ] T094 [P] Update CLAUDE.md with a section "Campaign stage 4: bosses, recruits, tensions (spec 018)".
 - [ ] T095 [P] Check the `quickstart.md` stage-4 scenario by hand; screenshots EN/FR at 1280 and 390 px (a boss
   step, a recruit card, a protest after a clashing option, an errand).
