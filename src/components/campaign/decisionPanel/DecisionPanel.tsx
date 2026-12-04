@@ -1,6 +1,7 @@
 import {
   AccountBalance as GuildHallIcon,
   ArrowBack as BackIcon,
+  DirectionsWalk as ErrandIcon,
   AutoFixHigh as MageTowerIcon,
   Church as TempleIcon,
   ExitToApp as LeaveIcon,
@@ -36,6 +37,7 @@ import { useLocale, useT, type Locale, type MessageKey } from '../../../i18n';
 import type { BuildingKind, PlaceKind } from '../../../types/campaign';
 import HintChip from '../../common/hintChip/HintChip';
 import ChanceBreakdown from '../chanceBreakdown/ChanceBreakdown';
+import RecruitCard from '../recruitCard/RecruitCard';
 
 /** One icon per kind of place (crossroads, header). */
 export const PLACE_ICONS: Record<PlaceKind, typeof RoadIcon> = {
@@ -241,12 +243,17 @@ const BuildingRow: FC<{
 }> = ({ option, onChoose, disabled }) => {
   const t = useT();
   const building = option.building;
-  const Icon = building ? BUILDING_ICONS[building] : LeaveIcon;
+  const errand = option.service === 'errand';
+  const Icon = building
+    ? BUILDING_ICONS[building]
+    : errand
+      ? ErrandIcon
+      : LeaveIcon;
   return (
     <Box component="li">
       <Button
         fullWidth
-        variant={building ? 'outlined' : 'text'}
+        variant={building || errand ? 'outlined' : 'text'}
         onClick={() => onChoose(option.index)}
         disabled={disabled}
         startIcon={<Icon />}
@@ -262,11 +269,15 @@ const BuildingRow: FC<{
           <Typography component="span" sx={{ fontWeight: 600 }}>
             {building
               ? t(`campaign.building.${building}`)
-              : t('campaign.town.leave')}
+              : errand
+                ? t('campaign.errand', { name: option.memberName ?? '' })
+                : t('campaign.town.leave')}
           </Typography>
-          {building && (
+          {(building || errand) && (
             <Typography component="span" variant="body2" color="text.secondary">
-              {t(`campaign.building.${building}.detail`)}
+              {building
+                ? t(`campaign.building.${building}.detail`)
+                : t('campaign.errand.detail')}
             </Typography>
           )}
         </Box>
@@ -402,6 +413,16 @@ const DecisionPanel: FC<DecisionPanelProps> = ({
   disabled,
 }) => {
   const t = useT();
+  if (decision.kind === 'recruit' && decision.newcomer) {
+    return (
+      <RecruitCard
+        character={decision.newcomer.character}
+        collection={decision.newcomer.collection}
+        onChoose={onChoose}
+        disabled={disabled}
+      />
+    );
+  }
   if (decision.kind === 'arcEnd') {
     return (
       <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
@@ -434,6 +455,17 @@ const DecisionPanel: FC<DecisionPanelProps> = ({
               ? t('campaign.town.what')
               : t('campaign.decision')}
       </Typography>
+      {decision.pressure !== undefined && (
+        <Box sx={{ mb: 1.5 }}>
+          <HintChip
+            label={t(
+              `campaign.pressure.${Math.min(3, decision.pressure)}` as MessageKey,
+            )}
+            hint={t('campaign.hint.pressure')}
+            color={decision.pressure >= 2 ? 'success' : 'default'}
+          />
+        </Box>
+      )}
       <Box
         component="ul"
         sx={{

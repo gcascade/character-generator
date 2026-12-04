@@ -2,6 +2,7 @@ import React, {
   FC,
   ReactNode,
   createContext,
+  useContext,
   useEffect,
   useMemo,
   useState,
@@ -21,6 +22,7 @@ import {
   type StoredCampaigns,
 } from '../content/storedCampaigns';
 import type { Campaign, CampaignState } from '../types/campaign';
+import { DataContext } from './DataContext';
 import type { Character } from '../types/character';
 
 export type CampaignContextType = {
@@ -66,6 +68,8 @@ export const CampaignProvider: FC<{ children: ReactNode }> = ({ children }) => {
   }));
 
   useEffect(() => saveCampaigns(data.stored), [data.stored]);
+  // My collection: characters the company may meet and recruit (stage 4). Optional: none outside the app.
+  const pool = useContext(DataContext)?.characters;
 
   const value = useMemo<CampaignContextType>(() => {
     const play =
@@ -90,7 +94,13 @@ export const CampaignProvider: FC<{ children: ReactNode }> = ({ children }) => {
       campaigns: [...data.stored.campaigns].sort(byPlayed),
       current: data.playing,
       start: (company, partyId, placeId) => {
-        const campaign = startCampaign(company, undefined, partyId, placeId);
+        const campaign = startCampaign(
+          company,
+          undefined,
+          partyId,
+          placeId,
+          pool,
+        );
         const state = startState(campaign);
         setData((previous) => ({
           stored: withCampaign(previous.stored, campaign),
@@ -112,7 +122,7 @@ export const CampaignProvider: FC<{ children: ReactNode }> = ({ children }) => {
             playing: { campaign, state: replay(campaign) },
           };
         }),
-      choose: (index) => play((c, s) => chooseOption(c, s, index))(),
+      choose: (index) => play((c, s) => chooseOption(c, s, index, pool))(),
       retire: play(retireCompany),
       remove: (id) =>
         setData((previous) => ({
@@ -129,7 +139,7 @@ export const CampaignProvider: FC<{ children: ReactNode }> = ({ children }) => {
             previous.playing?.campaign.id === id ? undefined : previous.playing,
         })),
     };
-  }, [data]);
+  }, [data, pool]);
 
   return (
     <CampaignContext.Provider value={value}>

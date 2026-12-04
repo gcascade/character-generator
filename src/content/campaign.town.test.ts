@@ -126,7 +126,10 @@ describe('campaign towns (spec 018 US1e)', () => {
     const { state } = setup();
     for (let name = 0; name < CAMPAIGN.towns.length; name++) {
       const decision = inTown(state, name).pending!;
-      const ids = decision.options.map((o) => o.id);
+      // Errands (stage 4) are not buildings.
+      const ids = decision.options
+        .filter((o) => o.service !== 'errand')
+        .map((o) => o.id);
       expect(ids.at(-1)).toBe('leave');
       expect(new Set(ids.slice(0, -1))).toEqual(
         new Set(townOf({ kind: 'town', name }).buildings),
@@ -135,7 +138,8 @@ describe('campaign towns (spec 018 US1e)', () => {
     // Oakhaven: a tavern and a shrine, nothing else.
     expect(
       inTown(state, 3)
-        .pending!.options.map((o) => o.id)
+        .pending!.options.filter((o) => o.service !== 'errand')
+        .map((o) => o.id)
         .sort(),
     ).toEqual(['leave', 'shrine', 'tavern']);
   });

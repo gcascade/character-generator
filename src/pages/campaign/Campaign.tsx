@@ -25,6 +25,7 @@ import { characterOf, seasonOf, townOf } from '../../content/campaign';
 import {
   goalOf,
   narratorLine,
+  openingLines,
   placeTitle,
   renderDecision,
   renderEntry,
@@ -104,7 +105,12 @@ const taleLines = (
     lines.push(say(`end-${state.pending.ending}`));
     return lines;
   }
-  if (!state.log.length) lines.push(say('opening'));
+  if (!state.log.length) {
+    // The campaign or the arc opens: the season, the place, the company (maintainer feedback).
+    for (const text of openingLines(campaign, state, locale))
+      lines.push({ text });
+    lines.push(say('opening'));
+  }
   // In town, the streets and a building are described once, not after every purchase (stage 3).
   const inTown = last?.kind === 'town' || last?.kind === 'service';
   const told =

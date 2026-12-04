@@ -2794,6 +2794,1269 @@
           }
         }
       }
+    },
+    "boss-lantern-widow": {
+      "nodes": {
+        "start": {
+          "text": "The stairs of the drowned lighthouse end in a round room open to the storm. {villain} waits by the great lens, a lantern of green glass raised high. Inside the glass, faces press and twist: every soul the widow ever took. The light swells into a gale of pale, screaming shapes. They rush at the company all at once.",
+          "options": {
+            "hold": "Hold the line against the faces",
+            "ward": "Answer the light with a ward",
+            "shadow": "Slip into the shadows the light misses"
+          },
+          "outcomes": {
+            "hold": {
+              "critical-success": "{actor} plants both feet, and the screaming faces break like water on a rock. The widow's light flickers for the first time.",
+              "success": "The faces claw and wail, but the company holds. The gale passes and leaves frost on every blade.",
+              "failure": "The cold goes right through {actor}, numb to the bone. The widow laughs softly.",
+              "critical-failure": "A face sinks its teeth into {actor}'s shoulder and drags {{actor:him|her|them}} down. When the gale passes, {actor} cannot stand."
+            },
+            "ward": {
+              "critical-success": "A circle of white fire springs up around the company, and the faces burst against it like moths. {villain} steps back, shielding the lantern.",
+              "success": "The ward holds, thin and trembling, and the faces slide around it. {actor} keeps it up until the gale is spent.",
+              "failure": "The ward cracks at the first blow. The faces pour through and chill everyone they touch.",
+              "critical-failure": "The ward turns inside out and the spell bites back. {actor} falls with the green light still dancing in {{actor:his|her|their}} eyes."
+            },
+            "shadow": {
+              "critical-success": "{actor} finds the one blind spot behind the lantern and is suddenly at the widow's elbow. The lantern swings wild, and the faces lose their way.",
+              "success": "{actor} drifts from shadow to shadow while the faces hunt the others. The widow has to turn her back on the stairs to search.",
+              "failure": "The light finds {actor} at once and pins {{actor:him|her|them}} in place. The faces swarm before anyone can help.",
+              "critical-failure": "{actor} steps into a shadow that is not a shadow at all, and falls through the rotten floor. A dull thud rises from far below."
+            }
+          }
+        },
+        "step2": {
+          "text": "{villain} hurls a smaller lantern at the company's feet. It shatters, and burning oil runs across the stones in green, hungry rivulets.",
+          "options": {
+            "leap": "Leap through the flames",
+            "smother": "Smother the oil with sand and cloaks"
+          },
+          "outcomes": {
+            "leap": {
+              "critical-success": "{actor} clears the fire in one bound and lands close enough to strike. The widow's smile slips.",
+              "success": "A singed cloak and a hard landing, but {actor} is across. The others follow the same path.",
+              "failure": "The green fire catches {actor}'s boots. It takes precious moments to beat it out.",
+              "critical-failure": "{actor} slips in the burning oil and goes down in the flames. The others drag the body clear, smoking."
+            },
+            "smother": {
+              "critical-success": "{actor} knows exactly how this fire breathes, and chokes it in three moves. The widow's trick dies in a hiss of smoke.",
+              "success": "Sand, cloaks and stamping boots: the fire dies down to a sullen glow. The way forward is clear.",
+              "failure": "The oil keeps burning, and the company has to go around the long way. The widow uses the time well.",
+              "critical-failure": "A cloak catches, then a sleeve, then a whole arm. {actor} rolls on the stones, screaming."
+            }
+          }
+        },
+        "step3": {
+          "text": "Chains of cold light lash out from the lantern and close around a throat. The widow pulls, and the chain tightens.",
+          "options": {
+            "cut": "Cut the chain",
+            "shoot": "Shoot the lantern's hook"
+          },
+          "outcomes": {
+            "cut": {
+              "critical-success": "{actor}'s blade sings through the chain of light, and the backlash throws the widow against the wall. Her lantern dims.",
+              "success": "Two blows, three, and the chain parts with a sound like breaking ice. The captive gasps for air.",
+              "failure": "The blade passes through the light without touching it. The chain only tightens.",
+              "critical-failure": "The chain leaps from one throat to {actor}'s. When it lets go, {actor} lies still, breathing in thin whistles."
+            },
+            "shoot": {
+              "critical-success": "The shot rings off the hook and the lantern spins on its chain. Every chain of light goes slack at once.",
+              "success": "A hit, and the chain of light flickers long enough to pull free. The widow hisses.",
+              "failure": "The shot goes wide into the dark. The chain pulls harder.",
+              "critical-failure": "The shot ricochets off the glass and comes straight back. {actor} goes down clutching a bloody arm."
+            }
+          }
+        },
+        "step4": {
+          "text": "Cornered against the great lens, {villain} lifts the last and largest lantern, the one that holds every soul. \"Break it,\" the widow whispers, \"and you break them all.\" It may even be true.",
+          "options": {
+            "smash": "Smash the lantern",
+            "free": "Call the souls by their names",
+            "read": "Read the binding etched on the frame"
+          },
+          "outcomes": {
+            "smash": {
+              "critical-success": "The lantern bursts, and a thousand lights rise through the broken roof into the night. None of them screams anymore.",
+              "success": "The glass cracks under the blow but holds by a thread. The widow staggers back, wounded and furious, and flees down the stairs with what is left.",
+              "failure": "The blow glances off the glass. The widow swings the lantern, and the whole company is thrown down the stairs.",
+              "critical-failure": "The lantern drinks {actor}'s light instead. The company carries a grey, cold body out of the tower."
+            },
+            "free": {
+              "critical-success": "{actor} speaks to the faces, not to the widow, and one by one they turn. The lantern goes dark from the inside.",
+              "success": "Some souls listen and slip free, enough to weaken the light. The widow escapes into the storm, clutching a dimmer lantern.",
+              "failure": "The faces do not listen; they only scream. Their grief drives the company out of the tower.",
+              "critical-failure": "A face answers, and it knows {actor}'s name too. Something of {actor} stays behind in the glass."
+            },
+            "read": {
+              "critical-success": "{actor} reads the binding backwards, word by word, and the lantern opens like a flower. The widow screams as her souls leave her.",
+              "success": "Half the binding comes undone before the widow tears the lantern away. She flees, but her light is failing.",
+              "failure": "The words are in a tongue older than any book {actor} has read. The widow smiles, and the light floods the room.",
+              "critical-failure": "{actor} reads one word aloud, and the binding takes hold of the reader. The company flees, carrying a raving companion."
+            }
+          }
+        },
+        "beaten": {
+          "text": "The last light goes out. {villain} kneels among the broken glass, suddenly old and very small. The drowned lighthouse is only a ruin now, and the sea is quiet.",
+          "options": {
+            "finish": "It is over"
+          },
+          "outcomes": {
+            "finish": {
+              "auto": "The company stands among the wreckage, breathing hard. Nobody speaks for a long moment."
+            }
+          }
+        }
+      }
+    },
+    "boss-salt-colossus": {
+      "nodes": {
+        "start": {
+          "text": "The dry lake cracks open with a sound like a broken bell. Something rises from beneath the white crust: a colossus of salt, three times the height of a house. In its chest, behind a window of crystal, sits {villain} on a throne. Each step of the giant sends a wave of brine and grit across the flats. The king raises a hand, and the colossus turns toward the company.",
+          "options": {
+            "scatter": "Scatter and dodge the stride",
+            "water": "Look for water: salt melts",
+            "climb": "Climb the colossus' leg"
+          },
+          "outcomes": {
+            "scatter": {
+              "critical-success": "The company scatters like sparrows, and the giant's foot stamps empty ground. It stumbles, and a whole slab of its leg breaks off.",
+              "success": "Everyone rolls clear in time, salt in their eyes and mouths. The colossus turns slowly, searching.",
+              "failure": "The wave of brine catches {actor} and throws {{actor:him|her|them}} across the flats. The salt stings every scratch.",
+              "critical-failure": "The foot comes down a hand's breadth away, and the blast of salt does the rest. {actor} lies half buried and does not rise."
+            },
+            "water": {
+              "critical-success": "{actor} remembers the old spring under the jetty and breaks its cap open. Fresh water floods the flats, and the colossus' feet begin to soften.",
+              "success": "A cistern, half full, tipped over at the right moment. The colossus steps into the mud and slows.",
+              "failure": "There is no water here; the king made sure of it long ago. Time is lost, and the giant closes in.",
+              "critical-failure": "{actor} finds water at last, and drinks it before thinking. It is brine, and it burns all the way down."
+            },
+            "climb": {
+              "critical-success": "Rope, hook and nerve: {actor} is on the giant's knee before it notices, hacking at the joint. Salt rains down in great chunks.",
+              "success": "Halfway up, {actor} clings on and strikes where the salt is thinnest. The giant shakes, and shakes again.",
+              "failure": "The salt crumbles under {actor}'s hands. A long slide back down tears skin on the crystals.",
+              "critical-failure": "{actor} reaches the hip, then the giant swats the climber away like a fly. The fall onto hard salt is very long."
+            }
+          }
+        },
+        "step2": {
+          "text": "The colossus tears a boulder of salt from its own shoulder and hurls it. The rock bursts on landing, and a storm of white shards fills the air.",
+          "options": {
+            "shield": "Shield the others",
+            "cover": "Read where it will fall and take cover"
+          },
+          "outcomes": {
+            "shield": {
+              "critical-success": "{actor} takes the storm on a raised shield and a broad back, and nobody else is touched. The giant has torn a piece of itself away for nothing.",
+              "success": "Cuts and grazes, nothing worse. The company is still standing, and the giant is a little smaller.",
+              "failure": "The shards find every gap. {actor} is bleeding from a dozen small wounds.",
+              "critical-failure": "A shard as long as a dagger strikes {actor} on the temple. {actor} drops without a sound."
+            },
+            "cover": {
+              "critical-success": "{actor} calls the spot before the rock leaves the giant's hand, and the company is behind a dune when it bursts. Not one scratch.",
+              "success": "Down, behind the old salt wagons: the storm passes overhead. The company comes up white as ghosts.",
+              "failure": "Wrong guess, and the rock bursts right beside the company. Salt gets everywhere, in eyes and wounds.",
+              "critical-failure": "The rock lands exactly where {actor} pointed. {actor} is right under it."
+            }
+          }
+        },
+        "step3": {
+          "text": "The giant kneels and plunges its fists into the lake bed, and the ground begins to turn to salt beneath the company's feet. Boots stick, then legs.",
+          "options": {
+            "run": "Tear free and run up its arm",
+            "spell": "Turn the salt back into sea"
+          },
+          "outcomes": {
+            "run": {
+              "critical-success": "{actor} rips free and runs up the giant's arm like a bridge, straight to the king in its chest. {villain} has to raise both hands to defend.",
+              "success": "A boot is lost, but the company tears loose. The giant has to pull its fists out to follow.",
+              "failure": "The salt holds {actor}'s legs fast. It takes precious moments to chip free.",
+              "critical-failure": "The salt climbs to {actor}'s chest before the others break it. {actor} is alive, but cannot feel {{actor:his|her|their}} legs."
+            },
+            "spell": {
+              "critical-success": "{actor} speaks to the salt in the voice of the old sea, and it remembers. The lake bed floods, and the giant sinks to the waist.",
+              "success": "The ground softens into slush around the company. The giant's grip loosens.",
+              "failure": "The salt does not listen. It keeps climbing.",
+              "critical-failure": "The spell turns the other way, and {actor}'s own hands crust over with white. The others pull the caster out, shaking."
+            }
+          }
+        },
+        "step4": {
+          "text": "In the colossus' chest, behind the crystal window, {villain} laughs on a throne of salt. One blow at the right place could end it. One mistake, and the giant closes its fist.",
+          "options": {
+            "strike": "Break the crystal window",
+            "taunt": "Taunt the king into coming out"
+          },
+          "outcomes": {
+            "strike": {
+              "critical-success": "The crystal shatters, and the giant shatters with it, from the chest outwards. Salt falls like snow over the whole lake.",
+              "success": "The crystal cracks, the giant falters, and the king flees through a tunnel of salt. The colossus crumbles behind him, but he is gone.",
+              "failure": "The blow rings on the crystal and does nothing. The fist comes down, and the company is swept off the lake bed.",
+              "critical-failure": "The fist closes around {actor}. When it opens again, the company has to carry the body away."
+            },
+            "taunt": {
+              "critical-success": "{actor} mocks the king's crown until his pride breaks before his giant does. {villain} climbs out to fight, and the colossus, without its master, falls apart.",
+              "success": "The king leans out to shout back, and the giant stops for a moment. The company slips away with the king's spilled coffers, and he with his life.",
+              "failure": "The king only laughs louder. The giant's fist sweeps the flats.",
+              "critical-failure": "The king answers with the giant's foot. {actor} is caught under it."
+            }
+          }
+        },
+        "beaten": {
+          "text": "The colossus falls in a long, slow avalanche of white. When the dust settles, {villain} lies in the ruins of the throne, a crown of salt crumbling in the wind.",
+          "options": {
+            "finish": "It is over"
+          },
+          "outcomes": {
+            "finish": {
+              "auto": "The company stands among the wreckage, breathing hard. Nobody speaks for a long moment."
+            }
+          }
+        }
+      }
+    },
+    "boss-ledger-golem": {
+      "nodes": {
+        "start": {
+          "text": "The vault of the counting house smells of ink and cold iron. {villain} stands behind a lectern and opens the Grey Ledger. Behind the keeper, something wakes: a golem of brass coins and chained ledgers. Every debt in the city is written on its plates. \"Collect,\" says the keeper, without looking up.",
+          "options": {
+            "meet": "Meet its first blow",
+            "audit": "Read the debts written on its plates",
+            "dark": "Douse the lamps: it counts by sight"
+          },
+          "outcomes": {
+            "meet": {
+              "critical-success": "{actor} turns the golem's fist aside and strikes the hinge of its arm; coins spill like blood. The golem lists to one side.",
+              "success": "Iron rings on steel, and {actor} holds. The golem pauses to count its damage.",
+              "failure": "The blow lands like a falling door. {actor}'s arm goes numb.",
+              "critical-failure": "The golem's fist sends {actor} into a wall of strongboxes. The boxes win."
+            },
+            "audit": {
+              "critical-success": "{actor} finds a debt already paid but never struck out, and reads it aloud. A whole plate falls from the golem's chest.",
+              "success": "The writing is a mess of forgeries, and the golem slows each time {actor} points one out. Even iron hates a sloppy ledger.",
+              "failure": "Too many numbers, too little time. The golem steps over {actor}'s reasoning and swings.",
+              "critical-failure": "{actor} reads one line too many and finds a debt in {{actor:his|her|their}} own name. The golem turns to collect it."
+            },
+            "dark": {
+              "critical-success": "In the dark, the golem stands frozen, counting nothing. {actor} walks around it and opens the vault door for the others.",
+              "success": "Two lamps out, the third flickering. The golem swings at shadows.",
+              "failure": "The keeper lights a new lamp at once. Nothing is gained.",
+              "critical-failure": "In the dark, it is {actor} who walks into the golem. The sound is terrible."
+            }
+          }
+        },
+        "step2": {
+          "text": "The golem opens its chest, and a hail of coins bursts out like grapeshot. Copper, silver, gold: the whole city's debts are flying.",
+          "options": {
+            "dive": "Dive behind the counters",
+            "net": "Throw a cloak or a net over its chest"
+          },
+          "outcomes": {
+            "dive": {
+              "critical-success": "The company dives behind oak counters, and the hail spends itself on the wood. {actor} comes up with a fistful of gold.",
+              "success": "Coins hammer the wood, but nobody is hit. The golem's chest stands empty for a moment.",
+              "failure": "A silver piece strikes {actor} above the eye. Blood and money spill all over the floor.",
+              "critical-failure": "A fistful of gold breaks {actor}'s ribs. Rich for a moment, and unable to breathe."
+            },
+            "net": {
+              "critical-success": "{actor} throws the net at the right moment, and the coins burst inside it. The golem chokes on its own wealth.",
+              "success": "The cloak catches half the hail. The other half is merely painful.",
+              "failure": "The cloak is torn to rags at once. Coins fly everywhere.",
+              "critical-failure": "Too close: {actor} takes the whole hail point-blank. The others drag the body behind a counter."
+            }
+          }
+        },
+        "step3": {
+          "text": "{villain} writes a name in the Grey Ledger, and the golem turns toward that one person: a debt has been assigned. The chains on its arms unroll toward the chosen one.",
+          "options": {
+            "grab": "Grab the chains and pull",
+            "lie": "Claim the debt is already paid"
+          },
+          "outcomes": {
+            "grab": {
+              "critical-success": "{actor} wraps the chains around a pillar and pulls, and the golem's own weight tears its arm off. The keeper's pen stops.",
+              "success": "The chains go taut and the golem stumbles. Its target slips free.",
+              "failure": "The chains drag {actor} across the floor like a sack of grain. The golem barely slows.",
+              "critical-failure": "The chains wind around {actor} instead, and squeeze. When the others cut them, the breathing is very faint."
+            },
+            "lie": {
+              "critical-success": "{actor} produces a receipt from thin air, stamped and signed, and the golem stops dead. Even the keeper squints at it.",
+              "success": "The golem hesitates, gears grinding. Its target gets away.",
+              "failure": "The golem does not argue. Golems never argue.",
+              "critical-failure": "The lie is entered in the ledger, with interest. The golem collects from {actor}."
+            }
+          }
+        },
+        "step4": {
+          "text": "The golem stands between the company and {villain}, who writes faster and faster. Every line in the ledger gives the iron clerk new strength.",
+          "options": {
+            "ledger": "Shoot the ledger from the keeper's hands",
+            "burn": "Set the ledger on fire"
+          },
+          "outcomes": {
+            "ledger": {
+              "critical-success": "The shot pins the Grey Ledger to the wall, and the golem freezes mid-stride. Without its book, it is only scrap.",
+              "success": "The ledger falls, its pages scattering, and the keeper snatches half of them and runs. The golem slumps, but the debts are still out there.",
+              "failure": "The shot misses, and the golem steps forward. The company is thrown out of the vault, the doors slamming behind it.",
+              "critical-failure": "The golem catches the shot and throws it back. {actor} falls, and the keeper writes the debt down."
+            },
+            "burn": {
+              "critical-success": "The Grey Ledger bursts into flame in the keeper's hands, and every debt it held goes up with it. The golem melts into a puddle of coins.",
+              "success": "Half the ledger burns before the keeper smothers it and flees. The golem stops, its plates blank.",
+              "failure": "The fire catches the curtains instead. The company flees the smoke, empty-handed.",
+              "critical-failure": "The fire catches {actor}'s sleeve, then the rest. The company drags its burning companion out of the vault."
+            }
+          }
+        },
+        "beaten": {
+          "text": "The golem collapses into a heap of coins and chains. {villain} stares at what is left of the Grey Ledger, and for the first time in years owes nothing and is owed nothing.",
+          "options": {
+            "finish": "It is over"
+          },
+          "outcomes": {
+            "finish": {
+              "auto": "The company stands among the wreckage, breathing hard. Nobody speaks for a long moment."
+            }
+          }
+        }
+      }
+    },
+    "boss-bog-mother": {
+      "nodes": {
+        "start": {
+          "text": "At the heart of the marsh, the mist parts around a black pool. {villain} stands on a dry stone in the middle and sings. The bog answers. Something enormous rises from the water: a mother of eels, roots and drowned bones. It has the abbess's voice in its throat.",
+          "options": {
+            "stand": "Stand on firm ground and fight",
+            "fire": "Light the marsh gas",
+            "song": "Sing against her song"
+          },
+          "outcomes": {
+            "stand": {
+              "critical-success": "{actor} finds the one firm hummock and hews at every tendril that comes. The bog-mother draws back, hissing.",
+              "success": "Roots fall, eels writhe, and the company keeps its footing. The creature circles warily.",
+              "failure": "A root wraps around {actor}'s ankle and pulls. It takes two others to keep the fighter out of the water.",
+              "critical-failure": "{actor} is dragged under the black water. The others haul out a choking, half-drowned body."
+            },
+            "fire": {
+              "critical-success": "{actor} strikes a spark over the bubbling water, and a sheet of blue fire races across the bog. The creature shrieks with the abbess's voice.",
+              "success": "The gas catches in a few places. The creature flinches from the flames.",
+              "failure": "The damp wins. Not even a spark catches.",
+              "critical-failure": "The gas catches all at once, right in {actor}'s face. Eyebrows, hair and skin go up in one blue flash."
+            },
+            "song": {
+              "critical-success": "{actor} sings the old marsh lullaby the abbess stole, and the bog remembers who taught it first. The creature sways, confused.",
+              "success": "Two songs tangle in the mist. For a while, the creature obeys neither.",
+              "failure": "The abbess's voice drowns out {actor}'s song. The creature comes on.",
+              "critical-failure": "The abbess catches the song and twists it. {actor} walks into the water, smiling."
+            }
+          }
+        },
+        "step2": {
+          "text": "The creature spits a cloud of black spores over the company. Where they settle, skin itches, then burns.",
+          "options": {
+            "breathe": "Cover mouths and treat the burns",
+            "charge": "Charge through the cloud"
+          },
+          "outcomes": {
+            "breathe": {
+              "critical-success": "{actor} has wet cloths over every face before the cloud lands, and a salve for every burn. Nobody falls.",
+              "success": "Coughs and red eyes, but the spores do little harm. The company presses on.",
+              "failure": "The spores get in. Everyone feels sick and slow.",
+              "critical-failure": "{actor} breathes in a lungful and falls to the moss, coughing black. The cough does not stop."
+            },
+            "charge": {
+              "critical-success": "{actor} bursts out of the cloud and buries a blade in the creature's heart of roots. It reels.",
+              "success": "Eyes streaming, {actor} reaches the creature and strikes. The spores settle behind.",
+              "failure": "Halfway through, {actor} has to stop, retching. The creature's tail does the rest.",
+              "critical-failure": "{actor} never comes out of the cloud. The others find a body face down in the moss."
+            }
+          }
+        },
+        "step3": {
+          "text": "The bog itself rises: the water climbs, the paths sink, and the company stands on islands that shrink by the moment. The abbess laughs on her dry stone.",
+          "options": {
+            "bridge": "Find the old causeway under the water",
+            "swim": "Swim for her rock"
+          },
+          "outcomes": {
+            "bridge": {
+              "critical-success": "{actor} spots the line of old stones under the water and leads the company straight to the abbess's rock. She stops laughing.",
+              "success": "A causeway, broken but there. The company crosses, wet to the knees.",
+              "failure": "The causeway ends in deep water. Back, and around the long way.",
+              "critical-failure": "{actor} steps off the causeway into nothing. The bog swallows the unlucky one to the neck before anyone can pull."
+            },
+            "swim": {
+              "critical-success": "{actor} cuts through the black water like an otter and climbs onto the abbess's stone. The bog stops rising.",
+              "success": "A hard swim, with eels brushing past, but {actor} gets there. The abbess has to step back.",
+              "failure": "Halfway, {actor} has to turn back. The cold water drains every bit of strength.",
+              "critical-failure": "The eels find {actor} halfway. The others drag back a body covered in bites."
+            }
+          }
+        },
+        "step4": {
+          "text": "The creature curls around the abbess's stone to shield her, and {villain} begins the last verse of the song. When it ends, the whole marsh will belong to her.",
+          "options": {
+            "silence": "Roar over the song",
+            "strike": "Shoot the singer"
+          },
+          "outcomes": {
+            "silence": {
+              "critical-success": "{actor} lets out a roar that silences birds for a mile, and the song breaks on its last note. The creature falls apart into roots and water.",
+              "success": "The song falters and the creature sinks back. The abbess flees into the reeds, hoarse and furious.",
+              "failure": "The song goes on, louder. The bog closes over the paths, and the company barely escapes.",
+              "critical-failure": "The creature answers the roar with its own, and a root sweeps {actor} away. The company carries a broken body out of the marsh."
+            },
+            "strike": {
+              "critical-success": "The shot takes the abbess in the shoulder mid-verse. The song dies, and the creature sinks with a long, sad groan.",
+              "success": "A graze, and the song breaks. The abbess escapes, but her creature sinks into the mud forever.",
+              "failure": "The creature takes the shot on a root. The last verse rings out, and the marsh closes in.",
+              "critical-failure": "The shot misses, and a root lashes {actor} into the black water. The company fishes out a body that barely breathes."
+            }
+          }
+        },
+        "beaten": {
+          "text": "The bog falls quiet. {villain} kneels on the wet stone, voiceless, and the marsh birds begin to sing again, their own songs this time.",
+          "options": {
+            "finish": "It is over"
+          },
+          "outcomes": {
+            "finish": {
+              "auto": "The company stands among the wreckage, breathing hard. Nobody speaks for a long moment."
+            }
+          }
+        }
+      }
+    },
+    "boss-smiling-knife": {
+      "nodes": {
+        "start": {
+          "text": "The roof of the old granary is slick with night rain. {villain} waits at the far end, a knife in each hand and that famous smile on the lips. \"Just us,\" says the Smiling Knife. The crossbows glinting on the rooftops around say otherwise. Somewhere below, a dog stops barking.",
+          "options": {
+            "spot": "Spot the crossbows first",
+            "rush": "Rush the Knife before the bolts fly"
+          },
+          "outcomes": {
+            "spot": {
+              "critical-success": "{actor} counts the crossbows aloud, one by one, pointing at each. The hidden archers lose their nerve and slip away.",
+              "success": "Three crossbows spotted, three volleys dodged. The smile thins.",
+              "failure": "A bolt from nowhere cuts {actor}'s arm. The Knife laughs from the far end of the roof.",
+              "critical-failure": "A bolt takes {actor} in the leg, and the tiles slide. The fall ends in the street below."
+            },
+            "rush": {
+              "critical-success": "{actor} is on the Knife before the first bolt is loosed, and the archers dare not shoot. Steel rings on steel.",
+              "success": "A wild charge, a clash of blades, and the Knife has to give ground. The archers lower their aim, unsure.",
+              "failure": "The Knife sidesteps, laughing. A bolt whistles past {actor}'s ear.",
+              "critical-failure": "The Knife steps aside, and {actor} runs straight into a volley. The others drag the body behind a chimney."
+            }
+          }
+        },
+        "step2": {
+          "text": "The Knife throws a pouch of powder into the wind, and the rooftop vanishes in a stinging grey fog. Somewhere inside it, footsteps circle, light and quick.",
+          "options": {
+            "listen": "Listen for the steps",
+            "smoke": "Vanish into the fog too"
+          },
+          "outcomes": {
+            "listen": {
+              "critical-success": "{actor} closes stinging eyes and strikes at the sound of a breath. The Knife cries out in the fog.",
+              "success": "Back to back, ears straining: when the Knife comes, the company is ready. The blade meets steel instead of flesh.",
+              "failure": "Every sound seems to come from everywhere. A knife flashes and is gone, and {actor} is bleeding.",
+              "critical-failure": "The steps were a trick: the blow comes from above. {actor} falls without seeing the hand that struck."
+            },
+            "smoke": {
+              "critical-success": "Two can play this game. {actor} melts into the fog, and the Knife walks right into an ambush.",
+              "success": "Hunter and hunted in the grey. Neither finds the other, and the fog thins.",
+              "failure": "{actor} trips over a chimney pot. The Knife hears it.",
+              "critical-failure": "{actor} hides in the fog, and so does the Knife: in the same place. Only one of them walks out."
+            }
+          }
+        },
+        "step3": {
+          "text": "The fog clears. The Knife stands at the edge of the roof with a hostage, a frightened granary boy, blade at his throat. \"Drop your weapons,\" says the smile.",
+          "options": {
+            "talk": "Talk the Knife down",
+            "shot": "A single shot past the boy's ear"
+          },
+          "outcomes": {
+            "talk": {
+              "critical-success": "{actor} talks about the boy's mother, about old debts, about getting out alive. The Knife lets the boy go, and looks almost relieved.",
+              "success": "The blade lowers an inch. It is enough for the boy to wriggle free.",
+              "failure": "The Knife only presses harder. Weapons clatter on the tiles.",
+              "critical-failure": "The Knife pushes the boy off the roof. {actor} dives after him and catches him, and the street catches them both."
+            },
+            "shot": {
+              "critical-success": "The shot takes the knife clean out of the Knife's hand. The boy runs, and the smile is gone at last.",
+              "success": "The shot grazes the Knife's wrist. The boy breaks free.",
+              "failure": "The shot goes wide, and the blade bites deeper. The boy whimpers.",
+              "critical-failure": "The shot hits the boy. The Knife laughs, and the whole street turns against the company."
+            }
+          }
+        },
+        "step4": {
+          "text": "No more tricks, no more archers: only the Knife, a blade in each hand, and the long drop on every side. \"Finally,\" says {villain}, and smiles for real.",
+          "options": {
+            "duel": "Fight the Knife blade to blade",
+            "trick": "Fake a fall and strike"
+          },
+          "outcomes": {
+            "duel": {
+              "critical-success": "{actor} matches every feint, then invents one. The Knife's blades skitter across the tiles.",
+              "success": "Blood on both sides, and the Knife leaps to the next roof and is gone into the night. The city is rid of the Knife, for now.",
+              "failure": "Faster, smarter, crueller: the Knife wins every exchange. The company retreats down the ladder, bleeding.",
+              "critical-failure": "A blade finds {actor}'s side, and the smile widens. The company flees with a dying companion."
+            },
+            "trick": {
+              "critical-success": "{actor} slips, the Knife lunges, and finds a blade waiting. A trick worthy of the Knife.",
+              "success": "The feint half works: a wound, a curse, and the Knife flees across the rooftops. Nobody will see that smile in this city again.",
+              "failure": "The Knife has seen that trick before, and invented it. The company is driven off the roof.",
+              "critical-failure": "{actor} fakes a fall, and the Knife helps it along. The street is very far below."
+            }
+          }
+        },
+        "beaten": {
+          "text": "The Knife lies on the tiles, disarmed, the smile gone. {villain} looks up at the stars and laughs once, without any joy. The rooftops are quiet.",
+          "options": {
+            "finish": "It is over"
+          },
+          "outcomes": {
+            "finish": {
+              "auto": "The company stands among the wreckage, breathing hard. Nobody speaks for a long moment."
+            }
+          }
+        }
+      }
+    },
+    "boss-troll": {
+      "nodes": {
+        "start": {
+          "text": "The road crosses a river on an old stone bridge, green with moss. Under the arch, something wakes and stretches. It is a troll, with moss on its shoulders and a tree trunk in its fist. It sniffs the air and grins. Then it climbs onto the road to block the way.",
+          "options": {
+            "strike": "Strike its knees",
+            "riddle": "Offer it a riddle",
+            "befriend": "Show it you mean no harm"
+          },
+          "outcomes": {
+            "strike": {
+              "critical-success": "{actor} chops at the troll's knee, and the giant topples with a roar. It gets up again, but limping.",
+              "success": "A deep cut on the leg. The troll stamps and bellows.",
+              "failure": "The trunk swings, and {actor} is knocked flat. The troll laughs like a rockslide.",
+              "critical-failure": "The troll grabs {actor} and throws the poor fighter into the air. The landing is very hard."
+            },
+            "riddle": {
+              "critical-success": "The troll loves riddles, and hates losing. While it thinks, scratching its head, the company strikes.",
+              "success": "The troll stops to think, mouth open. It is long enough to circle it.",
+              "failure": "The troll answers at once, and wrong. It is furious anyway.",
+              "critical-failure": "The troll does not like the riddle. It says so with the tree trunk."
+            },
+            "befriend": {
+              "critical-success": "{actor} sits down on the road and shares a loaf. The troll sits too, puzzled, and forgets to fight.",
+              "success": "The troll hesitates, sniffing the bread. It is less angry, at least.",
+              "failure": "The troll eats the bread, then charges anyway. Kindness only goes so far with trolls.",
+              "critical-failure": "The troll eats the bread, and tries to eat {actor} as well. The others pull their companion out of its jaws."
+            }
+          }
+        },
+        "step2": {
+          "text": "The troll tears a slab from the bridge's parapet and lifts it over its head. It means to throw the whole wall at the company.",
+          "options": {
+            "dodge": "Dodge and strike as it throws",
+            "shoot": "Shoot its eye"
+          },
+          "outcomes": {
+            "dodge": {
+              "critical-success": "The slab smashes the road, and {actor} is already under the troll's arm, striking. It howls.",
+              "success": "A leap aside, a blow to the ribs. The troll grunts.",
+              "failure": "Stone chips fly, and one finds {actor}. Blood runs into one eye.",
+              "critical-failure": "The slab lands on {actor}'s leg. Something breaks with a sound everyone hears."
+            },
+            "shoot": {
+              "critical-success": "The arrow takes the troll in the eye, and the slab falls on its own foot. It roars and staggers.",
+              "success": "A hit on the cheek. The troll drops the slab to clutch its face.",
+              "failure": "The arrow bounces off its thick hide. The slab flies.",
+              "critical-failure": "The slab arrives before the arrow does. {actor} is buried under broken stone."
+            }
+          }
+        },
+        "step3": {
+          "text": "Bleeding and furious, the troll charges, head down. It comes on like a falling hillside.",
+          "options": {
+            "brace": "Brace and meet the charge",
+            "flee": "Run for the far bank"
+          },
+          "outcomes": {
+            "brace": {
+              "critical-success": "{actor} sets a spear against the road, and the troll runs onto it. It falls into the river and does not come up.",
+              "success": "The charge breaks against the company, and the troll limps back under its bridge to lick its wounds. The road is open.",
+              "failure": "The charge scatters the company like skittles. It takes the rest of the day to get past.",
+              "critical-failure": "The troll tramples {actor} into the mud and goes back to sleep. The company carries its companion away."
+            },
+            "flee": {
+              "critical-success": "The company is across before the troll turns, and it is too slow to follow. Its roar echoes behind for a long time.",
+              "success": "A wild run and a long detour, but nobody is caught. The troll keeps its bridge.",
+              "failure": "Everyone gets away, but the packs stay behind. The troll will eat well tonight.",
+              "critical-failure": "{actor} is the last to run, and the troll's hand closes. {actor} wriggles free, but leaves something precious behind."
+            }
+          }
+        },
+        "beaten": {
+          "text": "The troll sits down heavily on the road, sighs like a bellows, and rolls back under its bridge. It will not bother travellers for a long while. Under the arch, the company finds its hoard.",
+          "options": {
+            "finish": "It is over"
+          },
+          "outcomes": {
+            "finish": {
+              "auto": "The company stands among the wreckage, breathing hard. Nobody speaks for a long moment."
+            }
+          }
+        }
+      }
+    },
+    "boss-wyrm": {
+      "nodes": {
+        "start": {
+          "text": "The wind drops, and the birds go silent. A shadow crosses the sun, then the ground. A young wyrm lands on the rocks ahead, its scales the colour of old copper. It folds its wings and studies the company with yellow eyes. Then it opens a mouth full of heat.",
+          "options": {
+            "cover": "Find cover before the fire",
+            "ward": "Turn the fire aside"
+          },
+          "outcomes": {
+            "cover": {
+              "critical-success": "{actor} pulls everyone behind a slab of rock a heartbeat before the fire comes. The wyrm, puzzled, lands to look.",
+              "success": "Scorched cloaks, but no burns. The wyrm circles above.",
+              "failure": "The fire licks {actor}'s back. The smell of burnt cloth fills the air.",
+              "critical-failure": "{actor} is caught full in the flame. The others smother the fire with their cloaks, too late."
+            },
+            "ward": {
+              "critical-success": "{actor}'s spell splits the fire like a river around a stone. The wyrm stares, then hisses.",
+              "success": "The flames bend away. Only the grass burns.",
+              "failure": "The spell holds for a heartbeat, then breaks. Everyone is singed.",
+              "critical-failure": "The spell draws the fire instead of turning it. {actor} burns like a torch for a terrible moment."
+            }
+          }
+        },
+        "step2": {
+          "text": "The wyrm lands and lashes its tail, a whip of scales that cracks stone. It is fast, and it is learning.",
+          "options": {
+            "wing": "Go for a wing",
+            "climb": "Get onto its back"
+          },
+          "outcomes": {
+            "wing": {
+              "critical-success": "{actor} slashes the wing membrane wide open. The wyrm shrieks: it will not fly today.",
+              "success": "A cut in the wing. The wyrm backs off, wary.",
+              "failure": "The tail catches {actor} mid-swing. The blow knocks the wind out of every lung.",
+              "critical-failure": "The tail throws {actor} against the rocks. The body lies still where it lands."
+            },
+            "climb": {
+              "critical-success": "{actor} lands between the wings and holds on to the horns. The wyrm bucks and spins, blind with rage.",
+              "success": "A few heartbeats on its back, a few blows to its neck, then a jump to safety. The wyrm bleeds.",
+              "failure": "{actor} slides off the scales and lands hard. The wyrm barely notices.",
+              "critical-failure": "The wyrm rolls, and {actor} is under it. The crunch is terrible."
+            }
+          }
+        },
+        "step3": {
+          "text": "The wyrm rears up and draws a long, whistling breath. Its throat glows white.",
+          "options": {
+            "throat": "Shoot into its open throat",
+            "run": "Scatter and run"
+          },
+          "outcomes": {
+            "throat": {
+              "critical-success": "The shot flies into the glowing throat, and the fire chokes inside it. The wyrm crashes down, smoking.",
+              "success": "The shot stings, the fire goes wild, and the wyrm takes to the air, wounded. It will not come back here.",
+              "failure": "The fire comes. The company runs, smouldering, and loses half its gear.",
+              "critical-failure": "The fire finds {actor}. The wyrm flies away, satisfied, leaving smoke and screams behind."
+            },
+            "run": {
+              "critical-success": "The company scatters into the rocks, and the wyrm, confused, burns empty ground. It flies off hungry.",
+              "success": "Everyone gets away, scorched and breathless. Behind them, the hillside burns.",
+              "failure": "The fire catches the packs. Half the food goes up in smoke.",
+              "critical-failure": "{actor} trips, and the fire does not. The others come back for a smoking body."
+            }
+          }
+        },
+        "beaten": {
+          "text": "The wyrm crashes into the rocks and lies still, smoke curling from its nostrils. In the crevice where it nested, among bones, something glints.",
+          "options": {
+            "finish": "It is over"
+          },
+          "outcomes": {
+            "finish": {
+              "auto": "The company stands among the wreckage, breathing hard. Nobody speaks for a long moment."
+            }
+          }
+        }
+      }
+    },
+    "boss-lieutenant": {
+      "nodes": {
+        "start": {
+          "text": "Hooves drum on the road ahead. Riders appear, too many and too well armed for bandits. They spread out to close every way of escape. At their head, a scarred lieutenant raises a gloved hand. \"{villain} sends regards,\" the lieutenant says, and the ambush closes.",
+          "options": {
+            "form": "Close ranks and stare them down",
+            "woods": "Break for the trees"
+          },
+          "outcomes": {
+            "form": {
+              "critical-success": "{actor} steps forward with such cold fury that the horses balk. Half the riders decide this was not worth the pay.",
+              "success": "The company stands shoulder to shoulder. The riders hesitate.",
+              "failure": "The riders laugh and charge. {actor} takes the first blow.",
+              "critical-failure": "A rider's mace finds {actor} before the line forms. The body falls under the hooves."
+            },
+            "woods": {
+              "critical-success": "The company melts into the woods, and the horses are useless among the trunks. Now the fight is on the company's ground.",
+              "success": "Into the trees, just in time. The riders dismount, cursing.",
+              "failure": "Too slow: the riders cut the company off. Everyone is winded before the fight even starts.",
+              "critical-failure": "A lance catches {actor} at the edge of the trees. The others drag their companion into the brush."
+            }
+          }
+        },
+        "step2": {
+          "text": "The lieutenant draws a long sword and calls for a duel: champion against champion, and the riders will keep out of it. Or so the lieutenant says.",
+          "options": {
+            "duel": "Accept the duel",
+            "refuse": "Refuse and watch the riders"
+          },
+          "outcomes": {
+            "duel": {
+              "critical-success": "{actor} disarms the lieutenant in four passes. The riders look at each other, unsure whom they serve now.",
+              "success": "A hard, even fight, until the lieutenant takes a cut and steps back. The riders mutter.",
+              "failure": "The lieutenant is better. {actor} retreats, bleeding.",
+              "critical-failure": "The duel was a lie: a rider strikes {actor} from behind. The lieutenant does not even look surprised."
+            },
+            "refuse": {
+              "critical-success": "{actor} sees the crossbow under a rider's cloak and calls it out. The lieutenant's own riders turn on the cheat.",
+              "success": "No duel, and no surprise either. The company sees the trap and keeps clear of it.",
+              "failure": "The lieutenant shrugs, and the riders charge. {actor} is knocked down in the rush.",
+              "critical-failure": "A crossbow bolt answers the refusal. {actor} falls without a word."
+            }
+          }
+        },
+        "step3": {
+          "text": "The riders regroup for one last charge. The lieutenant, bloodied, shouts that {villain} pays double for every head.",
+          "options": {
+            "break": "Break the charge",
+            "bribe": "Outbid the master"
+          },
+          "outcomes": {
+            "break": {
+              "critical-success": "The charge shatters on the company like a wave on rocks. The lieutenant is unhorsed and taken, and talks a great deal about the plans of {villain}.",
+              "success": "The riders break and scatter, the lieutenant among them. They will think twice before coming back.",
+              "failure": "The company is overrun and must flee, leaving its packs behind. The riders ride off to report.",
+              "critical-failure": "The charge tramples {actor}, and the riders ride on, laughing. The company gathers its wounded in the dust."
+            },
+            "bribe": {
+              "critical-success": "{actor} offers less than double, and a better future. The riders take the gold and ride off with their lieutenant tied to a saddle.",
+              "success": "The riders take the money and go. The lieutenant goes with them, swearing.",
+              "failure": "The riders take the money, and charge anyway. Gold buys nothing from such people.",
+              "critical-failure": "The riders take the money, and {actor} as well, for a ransom. The company buys its companion back at a terrible price."
+            }
+          }
+        },
+        "beaten": {
+          "text": "The riders scatter, and the lieutenant kneels in the dust, sword thrown down. Among the saddlebags are orders sealed by {villain}, and a heavy purse.",
+          "options": {
+            "finish": "It is over"
+          },
+          "outcomes": {
+            "finish": {
+              "auto": "The company stands among the wreckage, breathing hard. Nobody speaks for a long moment."
+            }
+          }
+        }
+      }
+    },
+    "recruit-cage": {
+      "nodes": {
+        "start": {
+          "text": "Off the road, a thin column of smoke rises from a bandit camp. The bandits are out hunting, all but one who dozes by the fire. At the edge of the camp hangs a wooden cage. Inside sits {other}, bruised and filthy, who meets {actor}'s eyes without a word. The guard snores on.",
+          "options": {
+            "pick": "Sneak in and open the cage",
+            "fight": "Knock the guard out",
+            "leave": "It is not our business"
+          },
+          "outcomes": {
+            "pick": {
+              "critical-success": "{actor} slips past the guard, lifts the bar and is gone with {other} before the snoring even changes. They also take the bandits' purse.",
+              "success": "The bar is stiff, but it gives. {other} climbs out on shaking legs and follows {actor} into the trees.",
+              "failure": "The guard wakes as the cage creaks open. {actor} and {other} run, with a crossbow bolt for company.",
+              "critical-failure": "The guard was never asleep. {actor} barely gets away, and the cage stays shut behind."
+            },
+            "fight": {
+              "critical-success": "One blow, and the guard sleeps for real. {other} is out of the cage and armed from the bandits' rack before the others come back.",
+              "success": "A short scuffle, and the guard is tied to a tree. {other} rubs sore wrists and thanks {actor} quietly.",
+              "failure": "The guard fights back and shouts. {actor} breaks the cage open just as the hunters come running.",
+              "critical-failure": "The guard's shout brings the whole band back. {actor} flees alone, leaving {other} behind the bars."
+            },
+            "leave": {
+              "auto": "{actor} turns away from the cage. The prisoner's silent stare follows a long way down the road."
+            }
+          }
+        }
+      }
+    },
+    "recruit-mine": {
+      "nodes": {
+        "start": {
+          "text": "The old mine should be empty, but chains rattle somewhere below. Down a crooked shaft, {actor} finds a chained worker: {other}, sold to the mine by a debt nobody remembers. The foreman's whistle echoes from the next gallery. The lock on the chain is old and rusted. There is not much time.",
+          "options": {
+            "break": "Break the rusted chain",
+            "debt": "Buy out the debt"
+          },
+          "outcomes": {
+            "break": {
+              "critical-success": "The chain snaps at the first pull. {other} is free, and grins for the first time in a year.",
+              "success": "Three heaves, and the old iron gives. {other} limps out of the shaft beside {actor}.",
+              "failure": "The chain holds, then breaks with a crack that brings the foreman. A long run up the ladders follows.",
+              "critical-failure": "The chain holds, and the foreman's men arrive. {actor} has to climb out alone, under a hail of stones."
+            },
+            "debt": {
+              "critical-success": "The foreman takes the coins and, ashamed, forgets the interest. {other} walks out free and owes nobody anything.",
+              "success": "A fair price, grudgingly accepted. {other} leaves the mine with {actor}, rubbing raw ankles.",
+              "failure": "The foreman takes the money and asks for more. {actor} pays it, and {other} never forgets.",
+              "critical-failure": "The foreman takes the money and laughs. The chain stays where it is."
+            }
+          }
+        }
+      }
+    },
+    "recruit-tavern-dice": {
+      "nodes": {
+        "start": {
+          "text": "In the corner of the tavern, a stranger is winning at dice, far too often. The losers are starting to mutter, and one of them fingers a knife. The stranger is {other}, who catches {actor}'s eye and winks. \"Care for a game?\" The muttering grows louder.",
+          "options": {
+            "play": "Sit down and watch the hands",
+            "defend": "Stand by the stranger when the knives come out"
+          },
+          "outcomes": {
+            "play": {
+              "critical-success": "{actor} spots the trick and quietly beats {other} at it. Laughing, the stranger pays up and asks to come along.",
+              "success": "A friendly game, a few coins either way. By the end of the night, {other} is talking about joining.",
+              "failure": "{actor} loses a little, then a little more. {other} grins and offers to make it up on the road.",
+              "critical-failure": "{actor} loses a lot, and {other} vanishes before the bill comes. So does the purse."
+            },
+            "defend": {
+              "critical-success": "One look from {actor}, and the losers sit back down. {other} buys the next round and asks where the company is headed.",
+              "success": "A few shoves, a broken stool, and the losers leave. {other} owes {actor} one, and means to pay it back.",
+              "failure": "The fight spreads to the whole room. {actor} and {other} are thrown out together, laughing.",
+              "critical-failure": "A knife finds {actor}'s arm, and {other} slips away in the confusion. The innkeeper wants damages."
+            }
+          }
+        }
+      }
+    },
+    "recruit-tavern-song": {
+      "nodes": {
+        "start": {
+          "text": "A traveller sits alone by the hearth, singing an old marching song in a cracked voice. Nobody else in the tavern knows the words. When {actor} hums along, the singer looks up. It is {other}, who has walked a long road and has nowhere left to go. \"You know that one?\" the singer asks, surprised.",
+          "options": {
+            "listen": "Sit down and share stories",
+            "buy": "Pay for a meal and a bed"
+          },
+          "outcomes": {
+            "listen": {
+              "critical-success": "The night passes in stories, and by dawn it feels as if {other} has always been one of the company. The question is asked before {actor} can ask it.",
+              "success": "Two cups, three songs, a few old roads in common. {other} asks, shyly, whether there is room for one more.",
+              "failure": "{actor} says the wrong thing about the song, and the singer falls silent. Still, at dawn, {other} is waiting by the door.",
+              "critical-failure": "The talk turns sour, and {other} leaves without a word. Only the cracked song remains in the air."
+            },
+            "buy": {
+              "auto": "A hot meal, a real bed, and no questions asked. In the morning {other} is up first, pack ready, waiting for {actor}."
+            }
+          }
+        }
+      }
+    },
+    "recruit-ally-ferry": {
+      "nodes": {
+        "start": {
+          "text": "The ferry is sinking, and its passengers are screaming. {actor} wades into the cold water to help. The last one out is {other}, tangled in a rope, half drowned. The others have already run off. The river pulls hard.",
+          "options": {
+            "swim": "Dive and cut the rope",
+            "pole": "Reach out with a pole"
+          },
+          "outcomes": {
+            "swim": {
+              "critical-success": "{actor} cuts the rope in one stroke and drags {other} ashore. Coughing, the survivor swears to repay the debt with a sword arm.",
+              "success": "A struggle in the cold water, and both reach the bank. {other} says nothing, but follows when the company moves on.",
+              "failure": "{actor} gets {other} out, but swallows half the river doing it. Both shiver by the fire all evening.",
+              "critical-failure": "The current takes them both. {actor} crawls out alone, far downstream."
+            },
+            "pole": {
+              "critical-success": "The pole lands right in {other}'s hands. Safe on the bank, the survivor asks where the company is headed, and whether it needs one more.",
+              "success": "Slow and careful, {actor} hauls {other} out. A wet handshake seals a new friendship.",
+              "failure": "The pole breaks, and {actor} has to go in after all. Both come out soaked and bruised.",
+              "critical-failure": "The pole slips, and {other} is swept away. {actor} watches the river close over the place."
+            }
+          }
+        }
+      }
+    },
+    "recruit-ally-oath": {
+      "nodes": {
+        "start": {
+          "text": "At a roadside shrine, a lone guard has held off three of the villain's thugs all morning. {other} is bleeding, and the thugs are closing in again. They wear the colours of {villain}. {actor} has a moment to choose. The guard looks up, too tired to ask for help.",
+          "options": {
+            "join": "Fight beside the guard",
+            "scare": "Scare the thugs off with a lie about reinforcements"
+          },
+          "outcomes": {
+            "join": {
+              "critical-success": "Back to back, {actor} and {other} drive the thugs off in moments. When the dust settles, the guard pledges to follow the company to the end.",
+              "success": "The thugs flee, cursing the name of {villain}. {other} wipes a blade and asks to come along.",
+              "failure": "A hard fight, and {actor} takes a cut, but the thugs give up. {other} binds the wound and offers to stay.",
+              "critical-failure": "The thugs overwhelm them both. {other} is dragged away, and {actor} is left in the dust."
+            },
+            "scare": {
+              "critical-success": "{actor} shouts orders to an army that does not exist, and the thugs run. {other} laughs until the wound hurts, and decides to stay.",
+              "success": "The thugs hesitate, then back off. {other} nods to {actor}: a debt is a debt.",
+              "failure": "The thugs see through it, and it comes to blows anyway. Bruised, {other} still offers to follow.",
+              "critical-failure": "The thugs laugh at the bluff and take what they came for. {other} is gone with them."
+            }
+          }
+        }
+      }
+    },
+    "recruit-known-face": {
+      "nodes": {
+        "start": {
+          "text": "A familiar silhouette waits at the crossroads, leaning on a milestone. It is {other}, whose story the company has heard told more than once. Their paths have never crossed until today. {other} looks at {actor} for a long moment. \"I heard you were on this road,\" comes the greeting.",
+          "options": {
+            "welcome": "Walk over and talk",
+            "test": "Offer a friendly bout first"
+          },
+          "outcomes": {
+            "welcome": {
+              "critical-success": "The talk is easy, as if they had always known each other. By the end of it, {other} has shouldered a pack and is waiting.",
+              "success": "A few careful words, then a few honest ones. {other} asks whether the company would take one more.",
+              "failure": "{actor} is gruff, and {other} is wary. Still, the offer is made, if a little stiffly.",
+              "critical-failure": "An old rumour comes up, and both take offence. {other} walks away down another road."
+            },
+            "test": {
+              "critical-success": "A fine bout, and {actor} wins it by a hair. {other} laughs, rubs a bruised shoulder and asks to join.",
+              "success": "Neither wins, both sweat. Respect is earned, and {other} offers to come along.",
+              "failure": "{other} wins easily, and {actor}'s pride hurts more than the bruises. Still, the newcomer offers to come along.",
+              "critical-failure": "The bout turns nasty, and both walk away bleeding. There will be no fellowship here."
+            }
+          }
+        }
+      }
+    },
+    "recruit-fate": {
+      "nodes": {
+        "start": {
+          "text": "The night is cold, and the fire is small, built for one. {actor} sits alone, thinking of the others. Footsteps crunch on the frost, and a figure steps into the light. It is {other}, carrying a bundle of dry wood. \"Saw your fire,\" says the stranger. \"Mind the company?\"",
+          "options": {
+            "share": "Share the fire and the bread",
+            "wary": "Watch the stranger closely"
+          },
+          "outcomes": {
+            "share": {
+              "critical-success": "They talk until dawn, and the loneliness lifts like fog. {other} has nowhere to be, and decides that {actor}'s road will do.",
+              "success": "Bread, silence, then a few words. By morning, it seems natural that {other} walks alongside {actor}.",
+              "failure": "{actor} is too tired and too wary to talk. Still, {other} is there at dawn, and does not ask permission to follow.",
+              "critical-failure": "{actor} wakes to find the stranger gone, and the bread with them. The fire is ash."
+            },
+            "wary": {
+              "critical-success": "{actor} reads an honest face behind the dust. When {other} offers to stay a while, the answer is easy.",
+              "success": "Nothing hidden, nothing false. {other} is just another lost traveller, looking for a road worth walking.",
+              "failure": "{actor} stays awake all night, watching. {other} sleeps like a child, and offers to help in the morning.",
+              "critical-failure": "{actor} stares too hard, and the stranger leaves, offended. The night grows colder still."
+            }
+          }
+        }
+      }
+    },
+    "betrayal-purse": {
+      "nodes": {
+        "start": {
+          "text": "The company sleeps around a dying fire. Only {actor} is awake, sitting very still. The common purse lies within reach, and so does the road. Too many choices have gone the wrong way, too many words were swallowed. Tonight, {actor} has stopped arguing with the thought.",
+          "options": {
+            "take": "Take the purse and slip away",
+            "gear": "Take the best gear instead"
+          },
+          "outcomes": {
+            "take": {
+              "critical-success": "Not a coin clinks, not a twig snaps. By morning, {actor} and half the gold are a day's walk away.",
+              "success": "A careful hand, a quiet step. When the company wakes, the purse is lighter and a bedroll is empty.",
+              "failure": "A coin falls, and someone stirs. {actor} runs into the dark with only a handful.",
+              "critical-failure": "The purse slips and spills across the stones. {actor} flees empty-handed, and everyone knows why."
+            },
+            "gear": {
+              "critical-success": "{actor} chooses carefully, and leaves with the finest thing the company owns. Nobody hears a thing.",
+              "success": "A pack lighter, a bedroll empty. The company wakes to a quiet, ugly morning.",
+              "failure": "A buckle rattles, and {actor} has to run before choosing. The company keeps its gear, and loses a friend.",
+              "critical-failure": "{actor} trips over a sleeper and is gone in a flurry of curses. The company will not forget that face."
+            }
+          }
+        }
+      }
+    },
+    "betrayal-villain": {
+      "nodes": {
+        "start": {
+          "text": "A messenger waits behind the inn, hooded and patient. Weeks ago, the colours of {villain} would have made {actor} reach for a blade. Now they only offer a way out, and a fat purse. The messenger names a price for the company's road. {actor} listens.",
+          "options": {
+            "sell": "Sell the company's plans",
+            "lie": "Feed the messenger lies, then vanish"
+          },
+          "outcomes": {
+            "sell": {
+              "critical-success": "{actor} tells everything, and leaves with the messenger at dawn. The villain's plans move faster now.",
+              "success": "A few secrets for a purse, and a horse for the road. {actor} does not look back.",
+              "failure": "{actor} haggles too long, and the messenger leaves with half the story. {actor} goes anyway, ashamed.",
+              "critical-failure": "The messenger takes the secrets and pays in steel. {actor} is never seen again, and the company learns why later."
+            },
+            "lie": {
+              "critical-success": "{actor} sells a false road and a false plan, then disappears with the purse. Even in leaving, a last gift to the company.",
+              "success": "Half truths, half lies, and a long road alone. The company will never know which half mattered.",
+              "failure": "The messenger is no fool. {actor} has to tell the truth to get away alive.",
+              "critical-failure": "The lie unravels, and {actor} runs from both sides at once. Nobody knows where {{actor:he|she|they}} went."
+            }
+          }
+        }
+      }
+    },
+    "errand-herbs": {
+      "nodes": {
+        "start": {
+          "text": "{actor} went to the herb market alone, a list in hand. The stalls were crowded and the prices high. One old woman sold the right roots, but she wanted a story before she would sell. Another sold cheap ones that smelled wrong. {actor} had to choose.",
+          "options": {
+            "story": "Tell the old woman a story",
+            "cheap": "Sort the good from the bad at the cheap stall"
+          },
+          "outcomes": {
+            "story": {
+              "critical-success": "The story makes her laugh until she cries, and she fills the bag for nothing. {actor} comes back with remedies and a new friend.",
+              "success": "A good enough story, and a fair price. {actor} comes back with what the company needed.",
+              "failure": "She has heard better, and charges double. The roots are good, at least.",
+              "critical-failure": "The story offends her somehow, and she spits on the ground. {actor} comes back empty-handed, and late."
+            },
+            "cheap": {
+              "critical-success": "{actor} picks out the few good roots among the rotten ones and pays almost nothing. A bargain worth telling.",
+              "success": "Most of the roots are good. The company will not complain.",
+              "failure": "Half of what {actor} bought goes in the ditch on the way back. Money wasted.",
+              "critical-failure": "{actor} tastes one root to check it, and spends the night retching. The stall-keeper is long gone."
+            }
+          }
+        }
+      }
+    },
+    "errand-rumours": {
+      "nodes": {
+        "start": {
+          "text": "While the others shopped, {actor} spent the day in the back rooms of the town. Dockhands, servants and gamblers all had something to say about {villain}. Most of it was lies, and some of it was dangerous to hear. A one-eyed porter offered to tell more, for a price. A watchman seemed to notice the questions.",
+          "options": {
+            "listen": "Listen more than you ask",
+            "pay": "Pay the one-eyed porter"
+          },
+          "outcomes": {
+            "listen": {
+              "critical-success": "{actor} sits quietly, and the room forgets the stranger in the corner. Something overheard there sets the villain's plans back.",
+              "success": "A few useful scraps, pieced together over cheap ale. The company will know a little more.",
+              "failure": "Nothing but gossip and tall tales. {actor} comes back with a headache.",
+              "critical-failure": "The watchman follows {actor} back to the inn. Word of the company's questions will travel."
+            },
+            "pay": {
+              "critical-success": "The porter knows more than anyone in town, and tells it all. A hidden storehouse of the villain's burns that very night.",
+              "success": "The porter earns the coin honestly. {actor} brings back a name and a place.",
+              "failure": "The porter tells a long story worth exactly nothing. The coin is gone.",
+              "critical-failure": "The porter sells {actor}'s questions to the villain's men the same evening. The company will pay for it."
+            }
+          }
+        }
+      }
+    },
+    "errand-sell": {
+      "nodes": {
+        "start": {
+          "text": "{actor} took the company's spoils to the back streets, where nobody asks questions. A fence with silver rings looked the goods over and named a price. It was an insult. A merchant across the street watched with interest. {actor} had to decide how to haggle.",
+          "options": {
+            "haggle": "Haggle hard",
+            "threat": "Remind the fence who you travel with"
+          },
+          "outcomes": {
+            "haggle": {
+              "critical-success": "{actor} plays the fence against the merchant until both are bidding. The company's purse grows fat.",
+              "success": "A fair price in the end, after a lot of shouting. {actor} comes back pleased.",
+              "failure": "The fence will not budge. {actor} sells for the insult, and sulks all the way back.",
+              "critical-failure": "The fence's friends follow {actor} out and take the money back. A lesson in back streets."
+            },
+            "threat": {
+              "critical-success": "One look at {actor}'s face, and the fence doubles the price without being asked. Nobody argues in that street afterwards.",
+              "success": "The fence decides a fair price is cheaper than trouble. {actor} walks back with the purse.",
+              "failure": "The fence shrugs, and so do the two large friends behind him. {actor} takes the low price.",
+              "critical-failure": "The watch hears of threats in the back streets. The company's name goes on a list."
+            }
+          }
+        }
+      }
+    },
+    "errand-old-friend": {
+      "nodes": {
+        "start": {
+          "text": "{actor} slipped away to find an old friend who once lived in this town. The house was still there, but older, and the friend greyer. They shared a meal and a long silence. The friend had heard of the company's road, and of {villain}. \"I can help,\" said the friend, \"if you let me.\"",
+          "options": {
+            "accept": "Accept the help",
+            "warn": "Warn the friend to leave town"
+          },
+          "outcomes": {
+            "accept": {
+              "critical-success": "The friend opens an old chest and hands over a gift kept for years. {actor} comes back with a lighter heart and heavier pack.",
+              "success": "A warm meal, a full pack, and an embrace at the door. {actor} comes back rested.",
+              "failure": "The friend gives what little there is, and {actor} feels ashamed to take it. The pack is a little fuller.",
+              "critical-failure": "Old grudges come back over the wine. {actor} leaves in anger, with nothing."
+            },
+            "warn": {
+              "critical-success": "The friend listens, packs, and leaves with a promise to spread the word against the villain. Towns along the road will be friendlier.",
+              "success": "The friend promises to be careful. It is all {actor} can ask.",
+              "failure": "The friend laughs it off. {actor} leaves with a bad feeling.",
+              "critical-failure": "The friend is offended, and the door closes hard. Some roads cannot be walked back."
+            }
+          }
+        }
+      }
+    },
+    "errand-forge-gate": {
+      "nodes": {
+        "start": {
+          "text": "{actor} was sent to scout the town gates for the road ahead. The guards were bored, the toll was steep, and a caravan was about to leave the same way. Its master needed another pair of eyes. In return, the company could travel cheaper. The caravan master looked {actor} up and down.",
+          "options": {
+            "guard": "Offer to keep watch for the caravan",
+            "sneak": "Find a way around the toll"
+          },
+          "outcomes": {
+            "guard": {
+              "critical-success": "{actor} spots a cracked axle before it breaks, and the caravan master is grateful. The company rides with the wagons and pays nothing.",
+              "success": "A deal is struck: a few hours of watching for a seat on the wagons. The road will be easier.",
+              "failure": "The caravan master finds someone cheaper. {actor} comes back with only the toll prices.",
+              "critical-failure": "{actor} argues with the guards about the toll and earns a night in the cells. The others pay the fine."
+            },
+            "sneak": {
+              "critical-success": "A gap in the old wall, a path through the tanners' yard: the company will leave for free. {actor} even finds a dropped purse.",
+              "success": "A side gate, poorly watched. Nobody will pay the toll.",
+              "failure": "Every gap is watched. The toll will have to be paid.",
+              "critical-failure": "The guards catch {actor} on the wall. The fine is heavy, and the name is noted."
+            }
+          }
+        }
+      }
+    },
+    "errand-temple-vigil": {
+      "nodes": {
+        "start": {
+          "text": "{actor} spent the night in the town's small temple, alone with the candles. The priest had asked for someone to keep the vigil for the dead of the plague year. Few people came anymore. In the silence, old memories came back. Near dawn, a cold draught moved through the nave, though every door was shut.",
+          "options": {
+            "pray": "Keep the vigil to the end",
+            "search": "Follow the draught"
+          },
+          "outcomes": {
+            "pray": {
+              "critical-success": "At dawn the candles burn straight and tall, and the priest blesses {actor} with tears in his eyes. Something heavy has been lifted.",
+              "success": "The night passes, long and quiet. {actor} comes back tired, but at peace.",
+              "failure": "{actor} dozes off before dawn, and wakes to a disappointed priest. Nothing is lost but sleep.",
+              "critical-failure": "The cold draught finds {actor} in the dark and leaves something behind. The priest will not meet those eyes."
+            },
+            "search": {
+              "critical-success": "Behind a loose stone, a forgotten reliquary and a few old coins. The priest insists that the company keeps the coins.",
+              "success": "A crack in the old wall, nothing more. {actor} plugs it with wax, and the candles stop guttering.",
+              "failure": "The draught leads nowhere. The vigil is broken, and the priest sighs.",
+              "critical-failure": "{actor} pries at the wrong stone, and a statue falls. The temple will not welcome the company again soon."
+            }
+          }
+        }
+      }
+    },
+    "away-scout": {
+      "nodes": {
+        "start": {
+          "text": "The road ahead splits into a maze of tracks, and nobody knows which one is safe. {actor} offers to go ahead alone and scout. It will take a day or two, and the others will have to manage without. Fresh tracks on the trail suggest the villain's riders passed recently. {actor} checks the straps and waits for a word.",
+          "options": {
+            "go": "Go ahead and scout",
+            "stay": "Stay together"
+          },
+          "outcomes": {
+            "go": {
+              "critical-success": "{actor} sets off at a lope and is gone into the hills. A trail of clear marks will guide the others.",
+              "success": "{actor} sets off, promising to be back soon. The company watches until the trees swallow the figure.",
+              "failure": "{actor} sets off, but the trail is harder than it looked. It will be a long absence.",
+              "critical-failure": "{actor} sets off and walks straight into the riders' camp. Escape costs a wound and a long detour."
+            },
+            "stay": {
+              "auto": "The company picks a track by guesswork and walks on together. It is slower, but nobody walks alone."
+            }
+          }
+        }
+      }
+    },
+    "away-meeting": {
+      "nodes": {
+        "start": {
+          "text": "A note was slipped under {actor}'s bedroll in the night. Someone from {actor}'s past wants to meet, alone, at a ruined chapel a day's walk away. The note mentions {villain} and a secret worth knowing. It could be a trap. It could also be the key to everything.",
+          "options": {
+            "go": "Go to the meeting, eyes open",
+            "burn": "Burn the note"
+          },
+          "outcomes": {
+            "go": {
+              "critical-success": "{actor} sets off before dawn, and the meeting is real. The secret will cost the villain dearly.",
+              "success": "{actor} leaves for the chapel, promising to catch up. The company goes on a little emptier.",
+              "failure": "{actor} leaves, and the meeting turns out to be a long, wary dance. It will take longer than expected.",
+              "critical-failure": "It was a trap, and {actor} has to fight free and hide for days. The villain now knows the company's road."
+            },
+            "burn": {
+              "auto": "The note curls in the fire, and {actor} stays with the company. Some doors are better left closed."
+            }
+          }
+        }
+      }
+    },
+    "away-help": {
+      "nodes": {
+        "start": {
+          "text": "The company is short of everything: food, bandages, news. A village lies two days back, off the road. Someone could go and fetch what is needed while the others hold their ground here. {actor} is the obvious choice, and knows it. The weather is turning.",
+          "options": {
+            "fetch": "Go back for supplies",
+            "ration": "Stay and ration instead"
+          },
+          "outcomes": {
+            "fetch": {
+              "critical-success": "{actor} sets off at a fast march and will be back with a mule laden with food. The villagers even send their blessing.",
+              "success": "{actor} leaves with an empty pack and a list. The others will manage until the return.",
+              "failure": "The rain slows {actor} to a crawl. The trip will take longer, and bring back less.",
+              "critical-failure": "{actor} falls ill on the way and spends days in a villager's barn. The supplies are paid for in fever."
+            },
+            "ration": {
+              "critical-success": "{actor} stretches every crumb, and nobody goes hungry. Nobody has to leave either.",
+              "success": "Thin meals, but enough. The company stays together.",
+              "failure": "The rationing fails, and stomachs growl. Tempers grow short.",
+              "critical-failure": "A badly kept sack spoils overnight. The company wakes to less than nothing."
+            }
+          }
+        }
+      }
+    },
+    "away-track": {
+      "nodes": {
+        "start": {
+          "text": "In the mud by the stream, {actor} finds footprints: small, bare and fresh. They lead away from the road, toward the old ruins. Someone was dragged that way, not long ago. Following them would mean leaving the company for a while. {actor} kneels, studying the prints.",
+          "options": {
+            "follow": "Follow the tracks alone",
+            "ignore": "Leave it be"
+          },
+          "outcomes": {
+            "follow": {
+              "critical-success": "{actor} follows the trail at a run and finds a lost child at the ruins' edge, then heads for the nearest farm. The story will spread.",
+              "success": "{actor} sets off on the trail. The company waits, then moves on, leaving marks to follow.",
+              "failure": "The tracks fade in a bog. {actor} searches for a long time before turning back.",
+              "critical-failure": "The tracks were bait, and {actor} walks into a snare. It takes days to limp back."
+            },
+            "ignore": {
+              "auto": "{actor} stands, wipes the mud off, and walks on with the others. The prints are soon washed away by rain."
+            }
+          }
+        }
+      }
     }
   },
   "villains": {
@@ -2927,6 +4190,26 @@
       ],
       "announce-season-winter": [
         "Frost on the grass, breath in the air: winter has come."
+      ],
+      "announce-boss": [
+        "This is no ordinary fight. The company will have to answer blow for blow, and keep its nerve.",
+        "Weapons out, breath held. What stands before the company will not fall to a single stroke."
+      ],
+      "announce-departure": [
+        "{actor} is gone by morning: an empty bedroll, a few words scratched in the dirt. The company walks on with one shadow fewer.",
+        "{actor} has had enough. No shouting, no farewell: just the sound of steps walking away down the road."
+      ],
+      "announce-rejoin": [
+        "{actor} comes back down the road, dusty and tired, and drops a pack by the fire as if nothing happened.",
+        "A familiar whistle in the dusk: {actor} is back with the company."
+      ],
+      "announce-recruit": [
+        "{actor} joins the company. One more pack, one more voice by the fire.",
+        "The company grows by one: {actor} falls into step with the others."
+      ],
+      "announce-betrayal": [
+        "{actor} is gone, and so is the company's trust. Some wounds do not show.",
+        "By the time anyone understands, {actor} is far away. The road feels colder."
       ]
     },
     "epic": {
@@ -2987,6 +4270,26 @@
       ],
       "announce-season-winter": [
         "Winter descends, merciless and white! Only the bravest march on!"
+      ],
+      "announce-boss": [
+        "Behold the foe! Here a legend will be written in steel, or in blood!",
+        "The ground trembles and the sky darkens! A battle worthy of the old songs begins!"
+      ],
+      "announce-departure": [
+        "{actor} turns away from the company, and a thread of the tale is cut! Fare well, wanderer, on a road of your own!",
+        "With a heavy heart, {actor} leaves the fellowship! Not every oath survives the long road!"
+      ],
+      "announce-rejoin": [
+        "Rejoice! {actor} returns, bearing the dust of distant paths!",
+        "The company is whole again: {actor} strides back into the firelight like a hero of old!"
+      ],
+      "announce-recruit": [
+        "Hail {actor}, new sword of the fellowship! The tale gains a hero!",
+        "A new oath is sworn under the stars: {actor} marches with the company!"
+      ],
+      "announce-betrayal": [
+        "Treachery! {actor} has turned from the light, and the fellowship bleeds!",
+        "Woe! The bond is broken, and {actor} walks the dark road alone!"
       ]
     },
     "sarcastic": {
@@ -3041,6 +4344,26 @@
       ],
       "announce-season-winter": [
         "Winter. Wonderful season for sleeping outside. Said nobody, ever."
+      ],
+      "announce-boss": [
+        "Ah, a big one. Do try to hit it with the pointy end this time.",
+        "Boss fight. Somebody write a will, quickly."
+      ],
+      "announce-departure": [
+        "{actor} has left. Can't think why. Surely not the company's charming decisions.",
+        "And {actor} is off. Took the good blanket, too."
+      ],
+      "announce-rejoin": [
+        "{actor} is back. Try to look pleased.",
+        "Oh look, {actor} found the way back. Nobody missed {{actor:him|her|them}}, obviously."
+      ],
+      "announce-recruit": [
+        "{actor} has joined. Someone explain the rules about the cooking.",
+        "Another mouth to feed: welcome, {actor}."
+      ],
+      "announce-betrayal": [
+        "{actor} has betrayed the company. Who could have guessed. Everyone, apparently.",
+        "And {actor} sold everyone out. Lovely. Truly a fine judge of character, this company."
       ]
     }
   },
@@ -3277,5 +4600,43 @@
       "rumour-buried-library": "They say a library lies buried under the old ruins, its books still dry.",
       "rumour-champion": "They say a wandering champion challenges travellers on the road, and pays those who win."
     }
+  },
+  "openings": {
+    "prologue": [
+      "It is {season}, and the company gathers at {place}. Packs are tied, boots are laced, and nobody quite says what they are afraid of.",
+      "The tale begins in {season}, at {place}. A fire, a few packs, and people who chose to walk the same road.",
+      "The tale opens at {place}, in {season}. The company is still new, and its members still watch one another a little."
+    ],
+    "members": {
+      "one": ["One traveller sets out alone:"],
+      "many": [
+        "Around the fire sit {count} companions:",
+        "The company counts {count} souls:"
+      ]
+    },
+    "member": "{name}, {class} ({race}).",
+    "arc": [
+      "Weeks have passed since the last road. It is {season} now, and the company sets out again from {place}.",
+      "Time has done its quiet work: wounds have closed, packs are full again. In {season}, the company leaves {place} behind."
+    ],
+    "still": "Still on the road together: {names}.",
+    "alone": "Only {names} is left to carry on.",
+    "missing": "Missing from the fire: {names}.",
+    "seasons": {
+      "spring": "spring",
+      "summer": "summer",
+      "autumn": "autumn",
+      "winter": "winter"
+    }
+  },
+  "recruits": {
+    "prompt": [
+      "{actor} waits for an answer. Will the company make room by its fire?",
+      "{actor} has said what there was to say. Now the company must decide whether the road is shared."
+    ],
+    "declined": [
+      "The company thanks {actor} and moves on without a new face.",
+      "{actor} nods, a little stung, and takes another road."
+    ]
   }
 }

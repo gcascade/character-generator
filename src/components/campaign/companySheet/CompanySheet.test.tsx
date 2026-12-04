@@ -1,11 +1,15 @@
 import {
+  bossCampaign,
   hungryCampaign,
+  splitCampaign,
   townCampaign,
   troubledCampaign,
 } from '@Test/stubs/Campaign.stubs';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
+import DecisionPanel from '../decisionPanel/DecisionPanel';
+import { renderDecision } from '../../../content/campaignText';
 import CompanySheet from './CompanySheet';
 
 describe('CompanySheet (spec 018)', () => {
@@ -63,5 +67,41 @@ describe('CompanySheet (spec 018)', () => {
     expect(within(sheet).getByText('Blessed')).toBeInTheDocument();
     const korvus = within(sheet).getByRole('listitem', { name: 'Korvus' });
     expect(within(korvus).getByText(/sword \+1/i)).toBeInTheDocument();
+  });
+
+  it('shows grown skills, passives, bonds and who is away (stage 4)', () => {
+    const { campaign, state } = splitCampaign();
+    render(<CompanySheet campaign={campaign} state={state} />);
+    const korvus = screen.getByRole('listitem', { name: 'Korvus' });
+    expect(within(korvus).getByText('Stealth +5')).toBeInTheDocument();
+    expect(within(korvus).getByText('Light in the dark')).toBeInTheDocument();
+    expect(within(korvus).getByText('Close to Eryndor')).toBeInTheDocument();
+    expect(within(korvus).getByText('At odds with Eira')).toBeInTheDocument();
+    const eira = screen.getByRole('listitem', { name: 'Eira' });
+    expect(within(eira).getByText(/Away/)).toBeInTheDocument();
+  });
+
+  it('never shows the hidden gauges (stage 4)', () => {
+    const { campaign, state } = bossCampaign('boss-troll');
+    const other = structuredClone(state);
+    for (const id of other.order) {
+      other.members[id].discontent = 7;
+      other.members[id].tolerance = 2;
+    }
+    const html = (s: typeof state) => {
+      const { container, unmount } = render(
+        <>
+          <CompanySheet campaign={campaign} state={s} />
+          <DecisionPanel
+            decision={renderDecision(s, campaign, 'en')!}
+            onChoose={() => {}}
+          />
+        </>,
+      );
+      const out = container.innerHTML;
+      unmount();
+      return out;
+    };
+    expect(html(other)).toBe(html(state));
   });
 });

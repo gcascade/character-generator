@@ -12,8 +12,10 @@ import {
   choose,
   crossroadsFor,
   freeMembers,
+  isClimax,
   replay,
   seasonOf,
+  situationById,
   skillBreakdown,
   startCampaign,
   startSeasonOf,
@@ -181,7 +183,7 @@ describe('campaign time (spec 018 US1d)', () => {
     const done = playUntil(
       campaign,
       state,
-      (s) => s.situation?.id.startsWith('climax') ?? false,
+      (s) => !!s.situation && isClimax(situationById(s.situation.id)!),
     );
     const swift = done.state.log.find((e) => e.announce === 'swift');
     expect(swift?.effects).toContainEqual({

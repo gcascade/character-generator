@@ -110,4 +110,36 @@ describe('OutcomeView (spec 018)', () => {
     );
     expect(screen.getByText('Korvus acts without a roll')).toBeInTheDocument();
   });
+
+  it('tells protests, departures, newcomers and growth (stage 4)', () => {
+    render(
+      <OutcomeView
+        entry={{
+          ...entry,
+          outcome: 'success',
+          roll: 20,
+          effects: [
+            { kind: 'offended', member: 'm2' },
+            { kind: 'bond', member: 'm1', other: 'm2', value: -1 },
+            { kind: 'left', member: 'm3' },
+            { kind: 'progress', member: 'm1', skill: 'stealth', value: 3 },
+            { kind: 'outOfFight', member: 'm1' },
+            { kind: 'resisted', member: 'm2', ailment: 'poisoned' },
+          ],
+        }}
+        text="Done."
+        campaign={campaign}
+      />,
+    );
+    for (const label of [
+      'Eryndor protests',
+      'Korvus and Eryndor drift apart',
+      'Eira leaves the company',
+      'Korvus: Stealth +3',
+      'Korvus is out of the fight',
+    ]) {
+      expect(screen.getByText(label)).toBeInTheDocument();
+    }
+    expect(screen.getByText(/Eryndor resists/)).toBeInTheDocument();
+  });
 });

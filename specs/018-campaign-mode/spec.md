@@ -158,12 +158,12 @@ alignment forbids (a lawful good paladin will not lie under oath).
 
 **Acceptance Scenarios**:
 
-1. **Given** an option that clashes with a member's alignment, **When** it is shown, **Then** it says who it would
-   offend.
+1. **Given** an option that clashes with a member's alignment, **When** it is shown, **Then** nothing tells it
+   apart from other options: the clash is a surprise (maintainer feedback).
 2. **Given** the company takes it, **When** the outcome is told, **Then** offended members protest and their bonds
    drop.
-3. **Given** a member offended repeatedly, **When** the threshold is reached, **Then** they leave, or betray the
-   company later, as the story tells.
+3. **Given** a member offended repeatedly, **When** their hidden patience runs out, **Then** they leave, or betray
+   the company later, as the story tells; nothing shows how close they are.
 4. **Given** an option a member's alignment forbids, **When** that member would be the one to act, **Then** another
    member acts or the option is unavailable for them, with the reason shown.
 
@@ -454,8 +454,8 @@ play.
   rejoins after their situation, which is told in the same tale.
 - **FR-006o**: Retiring the company MUST end the campaign with a short generated epilogue telling what becomes of each
   member, also used for game over (the fate of the fallen and of the survivors).
-- **FR-006i**: Options MAY clash with alignments; a clash MUST be shown before choosing, offended members' bonds MUST
-  drop, repeated clashes MAY make a member leave or betray, and a member MUST NOT act in a way their alignment
+- **FR-006i**: Options MAY clash with alignments; a clash MUST NOT be shown before choosing (it is told in the
+  outcome), offended members' bonds MUST drop, their discontent is a hidden gauge never shown nor guessable, repeated clashes MAY make a member leave or betray, and a member MUST NOT act in a way their alignment
   forbids.
 - **FR-007**: Outcomes MUST have lasting consequences: wounds, ailments, items gained or lost, gold, reputation,
   bonds and grudges between members, captures, rescues, departures and deaths, all affecting later chapters.
@@ -564,6 +564,8 @@ play.
 - Q: Epilogue? → A: Yes, a short one for each member when the company retires (and at game over).
 - Q: Alignment? → A: Yes: options can clash with members' alignments, with protests, departures, betrayals and
   refusals.
+- Q: Show clashes and discontent? → A: No. Clashes are not announced before choosing (surprises), and discontent is a
+  hidden gauge with a hidden, per-member threshold: nothing lets the player guess when someone will leave.
 
 ## Delivery stages
 

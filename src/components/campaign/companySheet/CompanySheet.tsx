@@ -10,8 +10,14 @@ import {
   useTheme,
 } from '@mui/material';
 import React, { FC } from 'react';
-import { characterOf, freeMembers } from '../../../content/campaign';
-import { direText, itemName } from '../../../content/campaignText';
+import {
+  bondOf,
+  characterOf,
+  freeMembers,
+  passivesOf,
+} from '../../../content/campaign';
+import { CAMPAIGN } from '../../../content/data';
+import { direText, itemName, skillName } from '../../../content/campaignText';
 import { renderCharacter } from '../../../content/character';
 import { label } from '../../../content/labels';
 import { useLocale, useT, type MessageKey } from '../../../i18n';
@@ -93,6 +99,32 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state }) => {
             const secret =
               state.revealed.includes(id) &&
               renderCharacter(character, locale).depth.secret;
+            // Bonds are shown once they matter (stage 4); discontent never is.
+            const present = (other: string) =>
+              other !== id &&
+              ['free', 'away', 'captured'].includes(
+                state.members[other]?.status,
+              );
+            const bonded = (sign: 1 | -1) =>
+              state.order
+                .filter(
+                  (other) =>
+                    present(other) &&
+                    sign * bondOf(state, id, other) >= CAMPAIGN.tuning.bondAt,
+                )
+                .map((other) => characterOf(campaign, other)?.firstName)
+                .join(', ');
+            const close = bonded(1);
+            const odds = bonded(-1);
+            const lost = m.status === 'dead' || m.status === 'gone';
+            // Skills grown since joining (stage 4).
+            const grown = Object.entries(m.base ?? {})
+              .map(([skill, base]) => ({
+                skill,
+                value:
+                  m.skills.values[skill as keyof typeof m.skills.values] - base,
+              }))
+              .filter((g) => g.value > 0);
             return (
               <Box
                 component="li"
@@ -102,13 +134,13 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state }) => {
                   display: 'grid',
                   gridTemplateColumns: 'auto 1fr',
                   gap: 1.5,
-                  opacity: m.status === 'dead' ? 0.6 : 1,
+                  opacity: lost ? 0.6 : 1,
                 }}
               >
                 <PortraitStack
                   characters={[character]}
                   size={48}
-                  faded={[m.status === 'dead']}
+                  faded={[lost]}
                 />
                 <Box sx={{ display: 'grid', gap: 0.5, minWidth: 0 }}>
                   <Typography sx={{ fontWeight: 600 }}>
@@ -163,6 +195,37 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state }) => {
                       <HintChip
                         label={t('campaign.hunger', { value: m.hunger })}
                         hint={t('campaign.hint.hunger')}
+                        color="error"
+                      />
+                    )}
+                    {grown.map((g) => (
+                      <HintChip
+                        key={g.skill}
+                        label={t('campaign.grown', {
+                          skill: skillName(g.skill, locale),
+                          value: g.value,
+                        })}
+                        hint={t('campaign.hint.progress')}
+                        color="success"
+                      />
+                    ))}
+                    {passivesOf(m).map((p) => (
+                      <HintChip
+                        key={p}
+                        label={t(`campaign.passive.${p}`)}
+                        hint={t(`campaign.passive.${p}.hint`)}
+                      />
+                    ))}
+                    {close && (
+                      <HintChip
+                        label={t('campaign.bond.close', { names: close })}
+                        hint={t('campaign.hint.bond')}
+                      />
+                    )}
+                    {odds && (
+                      <HintChip
+                        label={t('campaign.bond.odds', { names: odds })}
+                        hint={t('campaign.hint.bond')}
                         color="error"
                       />
                     )}

@@ -1,4 +1,9 @@
-import { shopCampaign, townCampaign } from '@Test/stubs/Campaign.stubs';
+import {
+  bossCampaign,
+  recruitCampaign,
+  shopCampaign,
+  townCampaign,
+} from '@Test/stubs/Campaign.stubs';
 import { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 import { renderDecision } from '../../../content/campaignText';
@@ -111,4 +116,12 @@ export const Blacksmith: Story = {
 };
 export const Temple: Story = {
   args: { decision: decisionOf(shopCampaign('temple')) },
+};
+
+const decisionFor = ({ campaign, state }: ReturnType<typeof bossCampaign>) =>
+  renderDecision(state, campaign, 'en')!;
+
+export const Boss: Story = { args: { decision: decisionFor(bossCampaign()) } };
+export const Recruit: Story = {
+  args: { decision: decisionFor(recruitCampaign()) },
 };

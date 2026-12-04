@@ -1,5 +1,5 @@
 /**
- * Campaign content (spec 018, stages 1 and 2): every situation is a well-formed graph,
+ * Campaign content (spec 018, stages 1 to 4): every situation is a well-formed graph,
  * both languages say the same things with the same placeholders, and French
  * follows the project's rules.
  */
@@ -7,6 +7,7 @@ import { CAMPAIGN, CAMPAIGN_TEXTS, ARENA } from '../content/data';
 import { AILMENTS, WOUNDS } from '../types/arena';
 import {
   DIRE_FAMILY,
+  PASSIVES,
   PLACE_KINDS,
   ROLLED_OUTCOMES,
   SEASONS,
@@ -63,7 +64,11 @@ describe('campaign content (spec 018)', () => {
   it('gives every option its four outcomes (or one automatic), and every next a node', () => {
     for (const s of situations) {
       for (const [id, node] of Object.entries(s.nodes)) {
-        expect(node.options.length, `${s.id}.${id}`).toBeGreaterThanOrEqual(2);
+        // A boss's `beaten` node is a single automatic close.
+        const min = s.kind === 'boss' && id === 'beaten' ? 1 : 2;
+        expect(node.options.length, `${s.id}.${id}`).toBeGreaterThanOrEqual(
+          min,
+        );
         expect(node.options.length, `${s.id}.${id}`).toBeLessThanOrEqual(3);
         for (const o of node.options) {
           const keys = Object.keys(o.outcomes).sort();
@@ -83,9 +88,11 @@ describe('campaign content (spec 018)', () => {
     }
   });
 
-  it('reaches every node from the start, in 1 to 4 steps', () => {
+  it('reaches every node from the start, in 1 to 4 steps (bosses: 3 to 5, then beaten)', () => {
     for (const s of situations) {
-      const seen = new Set([s.start]);
+      const boss = s.kind === 'boss';
+      // The pressure, not an outcome, leads to a boss's `beaten` node.
+      const seen = new Set(boss ? [s.start, 'beaten'] : [s.start]);
       let frontier = [s.start];
       let depth = 1;
       while (frontier.length) {
@@ -98,12 +105,17 @@ describe('campaign content (spec 018)', () => {
         frontier = [...new Set(next)];
       }
       expect([...seen].sort(), s.id).toEqual(Object.keys(s.nodes).sort());
-      expect(depth, s.id).toBeLessThanOrEqual(4);
+      if (boss) {
+        expect(depth, s.id).toBeGreaterThanOrEqual(3);
+        expect(depth, s.id).toBeLessThanOrEqual(5);
+      } else expect(depth, s.id).toBeLessThanOrEqual(4);
     }
   });
 
   it('ends every climax path with an arc ending', () => {
-    for (const s of situations.filter((x) => x.kind === 'climax')) {
+    for (const s of situations.filter(
+      (x) => x.kind === 'climax' || x.stages.includes('climax'),
+    )) {
       for (const node of Object.values(s.nodes)) {
         for (const o of node.options) {
           for (const r of Object.values(o.outcomes)) {
@@ -357,5 +369,170 @@ describe('campaign content (spec 018)', () => {
         }
       }
     }
+  });
+
+  describe('stage 4: bosses, recruits, tensions, splitting', () => {
+    const options = situations.flatMap((s) =>
+      Object.values(s.nodes).flatMap((n) => n.options),
+    );
+    const bosses = situations.filter((s) => s.kind === 'boss');
+
+    it('has eight bosses of 3 to 5 steps that their pressure can beat', () => {
+      expect(bosses).toHaveLength(8);
+      expect(bosses.filter((s) => s.stages.includes('climax'))).toHaveLength(5);
+      for (const s of bosses) {
+        const steps = Object.keys(s.nodes).filter((id) => id !== 'beaten');
+        expect(steps.length, s.id).toBeGreaterThanOrEqual(3);
+        expect(steps.length, s.id).toBeLessThanOrEqual(5);
+        expect(s.threshold, s.id).toBeGreaterThan(0);
+        // Critical successes (+2 each) beat it before its last step.
+        expect(2 * (steps.length - 1), s.id).toBeGreaterThanOrEqual(
+          s.threshold!,
+        );
+        const close = s.nodes.beaten.options;
+        expect(close, s.id).toHaveLength(1);
+        expect(close[0].outcomes.auto, s.id).toBeTruthy();
+        if (s.stages.includes('climax')) {
+          expect(close[0].outcomes.auto?.ending, s.id).toBe('victory');
+        }
+        for (const id of steps) {
+          const n = s.nodes[id].options.length;
+          expect(n, `${s.id}.${id}`).toBeGreaterThanOrEqual(2);
+        }
+      }
+      const ids = new Set(bosses.map((s) => s.id));
+      const villainBosses = CAMPAIGN.villains.filter((v) => v.bossId);
+      expect(villainBosses).toHaveLength(CAMPAIGN.villains.length - 1);
+      for (const v of villainBosses)
+        expect(ids.has(v.bossId!), v.id).toBe(true);
+    });
+
+    it('lends passives through items that exist, and asks only for passives an item gives', () => {
+      const items = new Set(ARENA.items.map((i) => i.id));
+      const given = new Set<string>();
+      for (const [item, passives] of Object.entries(CAMPAIGN.passives)) {
+        expect(items.has(item), item).toBe(true);
+        for (const p of passives) {
+          expect(PASSIVES, item).toContain(p);
+          given.add(p);
+        }
+      }
+      for (const o of options) {
+        if (o.needs?.passive)
+          expect(given.has(o.needs.passive), o.id).toBe(true);
+      }
+    });
+
+    it('spreads notable options, clashes, refusals and passives', () => {
+      const passive = (o: (typeof options)[number]) =>
+        Object.keys(o.bonusFor ?? {}).some((k) =>
+          (PASSIVES as readonly string[]).includes(k),
+        );
+      expect(options.filter((o) => o.notable).length).toBeGreaterThanOrEqual(
+        40,
+      );
+      expect(
+        options.filter((o) => o.clashes?.length).length,
+      ).toBeGreaterThanOrEqual(20);
+      expect(
+        options.filter((o) => o.forbids?.length).length,
+      ).toBeGreaterThanOrEqual(15);
+      expect(options.filter(passive).length).toBeGreaterThanOrEqual(15);
+      expect(
+        options.filter((o) => o.needs?.passive).length,
+      ).toBeGreaterThanOrEqual(6);
+      for (const o of options) {
+        if (o.notable) expect(o.outcomes.auto, o.id).toBeUndefined();
+      }
+    });
+
+    it('has recruits, betrayals, errands and members sent away', () => {
+      const recruits = situations.filter((s) => s.when?.recruit);
+      expect(recruits.length).toBeGreaterThanOrEqual(8);
+      expect(
+        recruits.filter((s) => s.when?.recruit === 'collection').length,
+      ).toBeGreaterThanOrEqual(1);
+      expect(
+        recruits.filter((s) => s.when?.desperate).length,
+      ).toBeGreaterThanOrEqual(1);
+      const taverns = CAMPAIGN.buildings.tavern.situations ?? [];
+      expect(
+        recruits.filter((s) => taverns.includes(s.id)).length,
+      ).toBeGreaterThanOrEqual(2);
+      for (const s of recruits) {
+        expect(s.scope, s.id).toBe('personal');
+        const results = Object.values(s.nodes).flatMap((n) =>
+          n.options.flatMap((o) => Object.values(o.outcomes)),
+        );
+        // The offer comes after the scene: only results that end it make one.
+        for (const r of results) {
+          if (r?.effects.some((e) => 'recruit' in e))
+            expect(r.next, s.id).toBeUndefined();
+        }
+        expect(
+          results.some((r) => r?.effects.some((e) => 'recruit' in e)),
+          s.id,
+        ).toBe(true);
+      }
+      for (const s of situations.filter((x) => !x.when?.recruit)) {
+        expect(
+          effectsOf(s).some((e) => 'recruit' in e),
+          s.id,
+        ).toBe(false);
+      }
+      const betrayals = situations.filter((s) => s.when?.betrayer);
+      expect(betrayals.length).toBeGreaterThanOrEqual(2);
+      for (const s of betrayals) {
+        expect(s.scope, s.id).toBe('personal');
+        expect(
+          effectsOf(s).some((e) => 'leave' in e),
+          s.id,
+        ).toBe(true);
+      }
+      const errands = situations.filter((s) => s.kind === 'errand');
+      expect(errands.length).toBeGreaterThanOrEqual(6);
+      for (const s of errands) expect(s.scope, s.id).toBe('personal');
+      const away = situations.filter((s) =>
+        effectsOf(s).some((e) => 'away' in e),
+      );
+      expect(away.length).toBeGreaterThanOrEqual(4);
+      for (const s of away) {
+        expect(s.scope, s.id).toBe('personal');
+        expect(s.when?.members?.min, s.id).toBeGreaterThanOrEqual(2);
+      }
+    });
+
+    it('announces bosses, recruits, departures, betrayals and returns in every voice', () => {
+      const lines = ['boss', 'recruit', 'departure', 'betrayal', 'rejoin'].map(
+        (a) => `announce-${a}`,
+      );
+      for (const texts of [en, fr]) {
+        for (const voice of Object.values(texts.narrator)) {
+          for (const line of lines) {
+            expect(
+              (voice as Record<string, string[]>)[line]?.length,
+              line,
+            ).toBeGreaterThan(0);
+          }
+        }
+      }
+    });
+
+    it('opens campaigns and arcs in both languages', () => {
+      for (const texts of [en, fr]) {
+        const o = texts.openings;
+        expect(o.prologue.length).toBeGreaterThan(0);
+        for (const line of o.prologue)
+          expect(params(line)).toEqual(['place', 'season']);
+        for (const line of o.arc)
+          expect(params(line)).toEqual(['place', 'season']);
+        for (const line of o.members.many)
+          expect(params(line)).toEqual(['count']);
+        expect(params(o.member)).toEqual(['class', 'name', 'race']);
+        for (const line of [o.still, o.alone, o.missing])
+          expect(params(line)).toEqual(['names']);
+        for (const season of SEASONS) expect(o.seasons[season]).toBeTruthy();
+      }
+    });
   });
 });

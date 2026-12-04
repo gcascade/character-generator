@@ -73,6 +73,7 @@ import type {
   DireId,
   Outcome,
   PlaceKind,
+  Season,
   ServiceKind,
 } from '../types/campaign';
 
@@ -436,6 +437,19 @@ export type CampaignTexts = {
     went: Record<BuildingKind, string>;
     rumours: Record<string, string>;
   };
+  /** Stage 4 (maintainer feedback): the company introduced at a campaign's start, and who is left at an arc's. */
+  openings: {
+    prologue: string[];
+    members: { one: string[]; many: string[] };
+    member: string;
+    arc: string[];
+    still: string;
+    alone: string;
+    missing: string;
+    seasons: Record<Season, string>;
+  };
+  /** Stage 4: a newcomer's question, and the company's refusal (`{actor}` = the recruit). */
+  recruits: { prompt: string[]; declined: string[] };
 };
 
 export const CAMPAIGN_TEXTS = {

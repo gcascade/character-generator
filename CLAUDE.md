@@ -295,6 +295,34 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   `BUILDING_ICONS`), the page header shows the size and building; stubs `townCampaign()` / `shopCampaign(building)`.
 - The chance of an option is underlined and its breakdown shows in a tooltip (hover, focus or tap), like the arena.
 
+## Campaign stage 4: bosses, recruits, tensions (spec 018)
+
+- Bosses: situations of kind `boss` with a `threshold`. Villains with a `bossId` may end their arc on it
+  (`villainBossOf`, `bossClimaxChance`); roaming bosses (`middle`/`twist`, at most one per arc, from `bossFromTurn`).
+  `situation.pressure` (success +1, critical +2, `{ pressure }` effects) jumps to node `beaten`; `outOfFight` members
+  never act again in that fight (`fighters`). `DecisionPanel` shows `pressureLevel` as words (`campaign.pressure.0–3`).
+  `isClimax(situation)` replaces `kind === 'climax'` everywhere.
+- Recruits: `Arc.recruits` (`recruitsFor`: one generated with `${seed}:recruit:${arc}`, one from My collection via
+  `pool`, ids go on `m{n}`); `startCampaign(..., pool)` and `choose(..., pool)` draw them (the next arc is drawn
+  before it begins). Recruit scenes (`when.recruit`) keep the newcomer as `{other}`; a `{ recruit: true }` outcome
+  sets `state.offer`, then a `recruit` decision (`RecruitCard`); `resolveRecruit` adds the member (`joinState`).
+  Weights by company size (`recruitWeights`, 0 at six), `recruitCooldown` after a death. Storage fills missing
+  recruits from the seed.
+- Growth: notable options raise the skill on success (`progressMin`–`progressMax`, ceiling `base + progressCeiling`
+  and `skillMax`); a climax victory raises each member's most used skill (`state.used`). Item passives
+  (`CAMPAIGN.passives`, `passivesOf`): `bonusFor` / `needs.passive` (reason `passive`), `pathfinder` (−1 day on wild
+  roads), `poisonResist`.
+- Tensions (never shown before choosing): `clashes` offend members with that alignment part (`offended` chips),
+  bond −1, hidden `discontent` +1–3 against a hidden `tolerance` (4–9); past it, `breakChance` breaks them: the evil
+  become `state.betrayer` (betrayal scenes, `when.betrayer`), the others leave. Arc ends soothe the gauge. Bonds
+  (`bondOf`, ±`bondModifier` at `bondAt` in scenes naming `{other}`) show on the sheet as close / at odds. Never render
+  `discontent` or `tolerance` (a test compares renders).
+- Splitting: `{ away, turns }` (someone always stays), `awayUntil` counted in `state.situations`, rejoin with
+  `announce-rejoin`; errands in town (`errand:<member>` options, one per visit) are played on leaving, outside the
+  arc's `turn` count. Arc starts bring everyone back.
+- Announcements may name a member (`Entry.member`). Openings (`openingLines`, texts `openings`) start the tale at a
+  campaign's and each arc's start. Stubs: `bossCampaign`, `recruitCampaign`, `splitCampaign`.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

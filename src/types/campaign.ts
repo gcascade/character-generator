@@ -10,6 +10,8 @@ export type Member = {
   character: Character;
   /** 0 for the starting company. */
   joinedArc: number;
+  /** Stage 4: a recruit from My collection (else generated, or the starting company). */
+  origin?: 'collection' | 'generated';
 };
 
 export type CastRole = 'ally' | 'merchant' | 'informant' | 'rival' | 'traitor';
@@ -192,6 +194,8 @@ export type ServiceKind =
   | 'cart'
   | 'bless'
   | 'fight'
+  /** Stage 4: a member sent on an errand while the others visit. */
+  | 'errand'
   | 'back'
   | 'leave';
 
@@ -200,6 +204,19 @@ export type CureTarget = { wound?: Wound; ailment?: AilmentId; dire?: DireId };
 
 /** Company flags bought in town, each used once. */
 export type CompanyFlag = 'cart' | 'studied' | 'blessed';
+
+/** Stage 4: what carried items lend their bearer (research R12). */
+export const PASSIVES = [
+  'darkvision',
+  'climber',
+  'pathfinder',
+  'poisonResist',
+  'unseen',
+  'ward',
+  'firestarter',
+  'beastfriend',
+] as const;
+export type Passive = (typeof PASSIVES)[number];
 
 export type Season = 'spring' | 'summer' | 'autumn' | 'winter';
 
@@ -236,6 +253,12 @@ export type Effect =
   | { rumour: string }
   | { reveal: Who }
   | { death: Who }
+  /** Stage 4: boss fights, recruits, departures, members sent away. */
+  | { pressure: number }
+  | { outOfFight: Who }
+  | { recruit: true }
+  | { leave: Who; betrayed?: boolean }
+  | { away: Who; turns: number }
   | { villain: number }
   /** Stage 3: a company flag (a cart, a study, a blessing). */
   | { flag: CompanyFlag };
@@ -306,6 +329,12 @@ export type SituationWhen = {
   minGold?: number;
   /** Only while food runs short (less than two days left); weighs ×3 then. */
   noSupplies?: boolean;
+  /** Stage 4: recruit situations offer a generated recruit, or one from My collection. */
+  recruit?: 'generated' | 'collection';
+  /** Only when a single member is left free (fate sends help). */
+  desperate?: boolean;
+  /** Only for the member planning a betrayal (personal). */
+  betrayer?: boolean;
 };
 
 export type Situation = {
@@ -319,11 +348,18 @@ export type Situation = {
   seasons?: Season[];
   when?: SituationWhen;
   weight?: number;
+  /** Boss fights (stage 4): the pressure that beats the enemy (node `beaten`). */
+  threshold?: number;
   start: string;
   nodes: Record<string, SceneNode>;
 };
 
-export type Villain = { id: string; gender: 'm' | 'f' | 'n' };
+export type Villain = {
+  id: string;
+  gender: 'm' | 'f' | 'n';
+  /** Stage 4: the boss fight that may be this villain's climax. */
+  bossId?: string;
+};
 export type Goal = { id: string };
 
 export type Tuning = {
@@ -386,6 +422,32 @@ export type Tuning = {
   flagBonus: number;
   /** Shown 1–4 days in the cart: travel days saved. */
   cartDays: number;
+  /** Stage 4: chance that a villain with a boss ends the arc with it. */
+  bossClimaxChance: number;
+  /** Roaming bosses: not before this turn of the arc. */
+  bossFromTurn: number;
+  /** Recruit weight by company size (index = members alive and in the company). */
+  recruitWeights: number[];
+  /** Situations after a death without a recruit scene. */
+  recruitCooldown: number;
+  /** Progress on a notable success, and the ceilings. */
+  progressMin: number;
+  progressMax: number;
+  progressCeiling: number;
+  skillMax: number;
+  victoryProgress: number;
+  /** Hidden discontent (never shown). */
+  toleranceMin: number;
+  toleranceMax: number;
+  clashMin: number;
+  clashMax: number;
+  breakChance: number;
+  sootheMax: number;
+  bondLimit: number;
+  /** Bond at which a scene for two gets easier or harder, and by how much. */
+  bondAt: number;
+  bondModifier: number;
+  betrayalWeight: number;
 };
 
 export type PlaceKindData = {
@@ -417,6 +479,8 @@ export type CampaignContent = {
   rumours: string[];
   /** The situation guards start at the gate of a hunted company. */
   guards: string;
+  /** Stage 4: item id → passives while carried (research R12). */
+  passives: Record<string, Passive[]>;
 };
 
 // --- Engine state (recomputed, never stored) -----------------------------------
@@ -437,6 +501,13 @@ export type MemberState = {
   upgrades: Record<string, number>;
   /** Turn they last acted or were named. */
   lastFeatured: number;
+  /** Stage 4: skills on joining (progress ceiling). */
+  base: Record<Skill, number>;
+  /** Hidden: discontent, and how much of it they bear (never shown). */
+  discontent: number;
+  tolerance: number;
+  /** Away: back once this many situations have been told in the campaign. */
+  awayUntil?: number;
 };
 
 export type Modifier = { source: string; value: number };
@@ -480,9 +551,13 @@ export type Decision =
       situationId: string;
       node: string;
       actor?: string;
+      /** Boss fights (stage 4): how shaken the enemy is, 0–3 (told in words). */
+      pressure?: number;
       options: OptionView[];
     }
   | { kind: 'crossroads'; options: OptionView[] }
+  /** Stage 4: a newcomer the company may welcome (options `accept`, `decline`). */
+  | { kind: 'recruit'; recruit: string; options: OptionView[] }
   | { kind: 'town'; place: Place; options: OptionView[] }
   | {
       kind: 'service';
@@ -499,11 +574,25 @@ export type Announcement =
   | 'villain-3'
   | 'swift'
   | 'hungry'
-  | `season-${Season}`;
+  | `season-${Season}`
+  /** Stage 4 (the entry names the member). */
+  | 'boss'
+  | 'departure'
+  | 'rejoin'
+  | 'recruit'
+  | 'betrayal';
 
 export type Entry = {
   kind:
-    'situation' | 'arcEnd' | 'crossroads' | 'announcement' | 'town' | 'service';
+    | 'situation'
+    | 'arcEnd'
+    | 'crossroads'
+    | 'announcement'
+    | 'town'
+    | 'service'
+    | 'recruit';
+  /** Recruit entries (stage 4): whether the newcomer was welcomed. */
+  accepted?: boolean;
   /** Town and service entries (stage 3). */
   building?: BuildingKind;
   service?: ServiceKind;
@@ -564,7 +653,13 @@ export type AppliedEffect =
   | { kind: 'upgraded'; item: string; member: string; level: number }
   | { kind: 'forged'; item: string; member: string }
   | { kind: 'flag'; flag: CompanyFlag }
-  | { kind: 'rumour'; rumour: string };
+  | { kind: 'rumour'; rumour: string }
+  /** Stage 4. */
+  | { kind: 'progress'; member: string; skill: Skill; value: number }
+  | { kind: 'offended' | 'left' | 'betrayed' | 'joined'; member: string }
+  | { kind: 'away' | 'rejoined' | 'outOfFight'; member: string }
+  | { kind: 'resisted'; member: string; ailment: AilmentId }
+  | { kind: 'bond'; member: string; other: string; value: number };
 
 export type CampaignState = {
   arc: number;
@@ -605,7 +700,27 @@ export type CampaignState = {
     other?: string;
     /** Started in a town's building: the company comes back to the town after it. */
     inTown?: boolean;
+    /** Boss fights (stage 4): pressure gained, members out of the fight. */
+    pressure?: number;
+    out?: string[];
   };
+  /** Stage 4: bonds between members (pair key `m1|m2`, sorted), −5..+5. */
+  bonds: Record<string, number>;
+  /** A member planning a betrayal (hidden). */
+  betrayer?: string;
+  /** Where the last death happened (recruits wait a little). */
+  lastDeath?: { arc: number; turn: number };
+  /** Recruits already offered (never twice), and the arc of the last one welcomed. */
+  offered: string[];
+  recruitedArc?: number;
+  /** A recruit scene has ended on its newcomer: the recruit decision. */
+  offer?: { member: string; situationId: string; inTown?: boolean };
+  /** A member on an errand in town, played when the company leaves. */
+  errand?: string;
+  /** Situations told in the campaign (members away count them). */
+  situations: number;
+  /** Skills used in this arc by member (victory progress). */
+  used: Record<string, Partial<Record<Skill, number>>>;
   /** Stage 3: the town the company is visiting, and the building it is in. */
   town?: { place: Place; building?: BuildingKind; entered: BuildingKind[] };
   flags: CompanyFlag[];

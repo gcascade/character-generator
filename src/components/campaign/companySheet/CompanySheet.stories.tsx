@@ -1,6 +1,7 @@
 import {
   hungryCampaign,
   playedCampaign,
+  splitCampaign,
   townCampaign,
   troubledCampaign,
 } from '@Test/stubs/Campaign.stubs';
@@ -30,3 +31,4 @@ export const Default: Story = {};
 export const InTrouble: Story = { args: troubledCampaign() };
 export const Hungry: Story = { args: hungryCampaign() };
 export const InTown: Story = { args: townCampaign() };
+export const Bonds: Story = { args: splitCampaign() };

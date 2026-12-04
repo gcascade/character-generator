@@ -10,6 +10,8 @@ import {
 } from '../types/campaign';
 import {
   choose,
+  companySize,
+  isClimax,
   replay,
   seasonOf,
   situationById,
@@ -17,6 +19,7 @@ import {
   startState,
 } from './campaign';
 import { narratorLine, renderDecision, renderEntry } from './campaignText';
+import { CAMPAIGN } from './data';
 import { generateRandomCharacter } from './generate';
 import { createRandom, withSeededRandom } from './random';
 
@@ -71,7 +74,8 @@ const play = (i: number, arcs: number): Played => {
 };
 
 /** Situations started in a town's building (they do not count as the arc's). */
-const inTown = (e: Entry) => e.kind === 'situation' && !!e.inTown;
+const inTown = (e: Entry) =>
+  (e.kind === 'situation' || e.kind === 'recruit') && !!e.inTown;
 
 describe('campaign simulations (spec 018)', () => {
   // 1,000 arcs: 500 campaigns of two arcs (or fewer, when the company falls).
@@ -87,6 +91,8 @@ describe('campaign simulations (spec 018)', () => {
           continue;
         }
         if (e.kind !== 'situation' || inTown(e)) continue;
+        // Errands are told on the way out of a town, outside the arc's count (stage 4).
+        if (situationById(e.situationId!)?.kind === 'errand') continue;
         if (!arcs.has(arc)) arcs.set(arc, new Set());
         arcs.get(arc)!.add(`${e.situationId}`);
       }
@@ -226,7 +232,8 @@ describe('campaign simulations (spec 018)', () => {
           if (e.kind !== 'crossroads') return;
           // Never first, never twice in a row, never right before the climax.
           expect(i).toBeGreaterThan(0);
-          expect(decisions[i - 1].kind).toBe('situation');
+          // A recruit's answer closes the scene before (stage 4).
+          expect(['situation', 'recruit']).toContain(decisions[i - 1].kind);
           const next = decisions[i + 1];
           if (!next) return;
           expect(next.kind).toBe('situation');
@@ -285,5 +292,73 @@ describe('campaign simulations (spec 018)', () => {
     // Random choices leave a third of the time: half the visits would be a steadier player's.
     expect(share(spending, visits)).toBeGreaterThanOrEqual(0.25);
     expect(rumoured).toBeGreaterThan(0);
+  });
+
+  it('stage 4: bosses won and lost, recruits, growth within ceilings, departures', () => {
+    const T = CAMPAIGN.tuning;
+    let told = 0;
+    let fights = 0;
+    let beaten = 0;
+    let unbeaten = 0;
+    let joined = 0;
+    let declined = 0;
+    let departures = 0;
+    let away = 0;
+    for (const { state } of runs) {
+      // Never seven members, never above a skill's ceiling.
+      expect(companySize(state)).toBeLessThanOrEqual(6);
+      for (const id of state.order) {
+        const m = state.members[id];
+        for (const [skill, base] of Object.entries(m.base)) {
+          const value = m.skills.values[skill as keyof typeof m.base];
+          expect(value).toBeLessThanOrEqual(
+            Math.max(base, Math.min(T.skillMax, base + T.progressCeiling)),
+          );
+        }
+      }
+      let arc = 0;
+      const roaming = new Map<number, number>();
+      const bosses = new Map<string, boolean>();
+      for (const e of state.history) {
+        if (e.kind === 'arcEnd') {
+          arc++;
+          continue;
+        }
+        if (e.kind === 'recruit') {
+          if (e.accepted) joined++;
+          else declined++;
+        }
+        for (const x of e.effects) {
+          if (x.kind === 'left' || x.kind === 'betrayed') departures++;
+          if (x.kind === 'away') away++;
+        }
+        if (e.kind !== 'situation' || !e.situationId) continue;
+        const situation = situationById(e.situationId)!;
+        if (e.node === 'start' && !e.inTown) {
+          told++;
+          if (situation.kind === 'encounter' || situation.kind === 'boss')
+            fights++;
+        }
+        if (situation.kind !== 'boss') continue;
+        const key = `${arc}:${e.situationId}`;
+        if (e.node === 'start' && !isClimax(situation)) {
+          roaming.set(arc, (roaming.get(arc) ?? 0) + 1);
+        }
+        bosses.set(key, (bosses.get(key) ?? false) || e.node === 'beaten');
+      }
+      for (const count of roaming.values())
+        expect(count).toBeLessThanOrEqual(1);
+      for (const won of bosses.values()) {
+        if (won) beaten++;
+        else unbeaten++;
+      }
+    }
+    expect(fights / told).toBeLessThanOrEqual(0.25);
+    expect(beaten).toBeGreaterThan(0);
+    expect(unbeaten).toBeGreaterThan(0);
+    expect(joined).toBeGreaterThan(0);
+    expect(declined).toBeGreaterThan(0);
+    expect(departures).toBeGreaterThan(0);
+    expect(away).toBeGreaterThan(0);
   });
 });

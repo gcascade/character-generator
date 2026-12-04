@@ -8,7 +8,7 @@ import {
 import { Box, Chip, Typography } from '@mui/material';
 import React, { FC } from 'react';
 import { characterOf } from '../../../content/campaign';
-import { direText, itemName } from '../../../content/campaignText';
+import { direText, itemName, skillName } from '../../../content/campaignText';
 import { useLocale, useT, type Locale, type MessageKey } from '../../../i18n';
 import { outcomeToken } from '../../../themes/palette';
 import type {
@@ -151,6 +151,51 @@ export const effectText = (
       };
     case 'rumour':
       return { label: t('effect.rumour'), hint: '' };
+    case 'progress':
+      return {
+        label: t('effect.progress', {
+          name,
+          skill: skillName(effect.skill, locale),
+          value: effect.value,
+        }),
+        hint: t('campaign.hint.progress'),
+      };
+    case 'offended':
+      return {
+        label: t('effect.offended', { name }),
+        hint: t('campaign.hint.offended'),
+      };
+    case 'left':
+    case 'betrayed':
+    case 'joined':
+    case 'rejoined':
+      return { label: t(`effect.${effect.kind}`, { name }), hint: '' };
+    case 'away':
+      return {
+        label: t('effect.away', { name }),
+        hint: t('campaign.hint.away'),
+      };
+    case 'outOfFight':
+      return {
+        label: t('effect.outOfFight', { name }),
+        hint: t('campaign.hint.outOfFight'),
+      };
+    case 'resisted':
+      return {
+        label: t('effect.resisted', {
+          name,
+          ailment: t(`arena.ailment.${effect.ailment}` as MessageKey),
+        }),
+        hint: '',
+      };
+    case 'bond':
+      return {
+        label: t(effect.value > 0 ? 'effect.bond.up' : 'effect.bond.down', {
+          name,
+          other: characterOf(campaign, effect.other)?.firstName ?? '',
+        }),
+        hint: t('campaign.hint.bond'),
+      };
   }
 };
 
@@ -168,7 +213,13 @@ const isBad = (effect: AppliedEffect) => {
     case 'dire':
     case 'death':
     case 'loseItem':
+    case 'offended':
+    case 'left':
+    case 'betrayed':
+    case 'outOfFight':
       return true;
+    case 'bond':
+      return effect.value < 0;
     default:
       return false;
   }
@@ -190,7 +241,10 @@ const OutcomeView: FC<OutcomeViewProps> = ({ entry, text, campaign }) => {
     (entry.actor && characterOf(campaign, entry.actor)?.firstName) || '';
   // A road taken or a town visited: no roll, the journey is the outcome.
   const road = entry.kind === 'crossroads';
-  const town = entry.kind === 'town' || entry.kind === 'service';
+  const town =
+    entry.kind === 'town' ||
+    entry.kind === 'service' ||
+    entry.kind === 'recruit';
   const roll =
     entry.roll === undefined
       ? t('campaign.noRoll', { name })

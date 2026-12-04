@@ -814,3 +814,267 @@ at each town or building decision, so visits end.
 - Ailments now expire on `state.clock` (decisions outside towns), so shopping does not cure or prolong them.
 - The random-play simulation spends gold in about a third of the visits; the target was lowered to 25%.
 
+
+---
+
+# Tasks: Campaign Mode — Stage 4 (bosses, recruits, progress, tensions, splitting)
+
+**Scope**: delivery stage 4 of the spec, "Boss fights, recruits, progression and item passives, alignment tensions,
+splitting the company":
+- US2b (boss fights), US2c (recruits, progress, gear), US1f (alignment tensions);
+- FR-006i, FR-006n, FR-010b, FR-010c, FR-010d; research R10, R11, R12, R13.
+
+**Out of scope** (stage 5): the recurring cast of side characters (US3, R14), share links, the chronicle and the
+epilogue, more villains and goals (12 each). Recruits from the cast wait for stage 5; stage 4 recruits are generated
+characters and characters from My collection.
+
+**Already in place from stages 1–3**:
+- `SceneOption` has `notable`, `clashes`, `forbids`, `needs.passive` and `bonusFor`; `forbids` already keeps a member
+  from acting (3 options use `clashes`, 10 use `forbids`, none is `notable` yet);
+- `MemberStatus` has `away`, `captured` and `gone`; `freeMembers` only returns `free` members;
+- `Arc.recruits?: Member[]` exists in the types (unused); the `bond` effect exists and does nothing yet;
+- the situation kinds `recruit` and `boss` exist in the types, with no situation of either kind;
+- items carry the arena's `bonuses`; the blacksmith raises them (`upgrades`);
+- 6 villains, 6 goals, 6 climaxes (decisive scenes), 91 situations.
+
+**Stage-4 rules (from R10–R13, fixed here so that implementation has no open choice)**:
+- **Boss fights** (US2b, R11):
+  - `campaign.json` gets `bosses` (8): `{ id, threshold, climax, situation }`, where `situation` has kind `boss` and
+    3–5 step nodes; each step is the enemy's move (its node text) with 2–3 answers;
+  - 5 bosses are villain bosses (`climax: true`): villains get an optional `bossId`. When the arc's villain has one,
+    its climax is the boss fight with probability 0.5, drawn from `${seed}:arc:${n}` (the twist draw), else a
+    decisive scene as today;
+  - 3 bosses roam (a beast, a monster, the villain's lieutenant): they are drawn like encounters, at most once per
+    arc, never in the first two situations, never right after another fight;
+  - `state.situation.pressure` starts at 0. A success adds 1, a critical success 2, failures add nothing (the texts
+    and effects carry the cost). When `pressure ≥ threshold`, the fight ends at once on the boss's `beaten` node
+    (a single `auto` option whose result has `ending: victory` for a climax, rewards otherwise); a death in the fight
+    makes a climax victory bittersweet, as today;
+  - a step without `next` and the threshold not reached ends the fight on its own result (`ending: defeat` for a
+    climax; for a roaming boss, the company flees with its wounds);
+  - a new effect `{ outOfFight: Who }` takes a member out of the rest of this fight (`state.situation.out`): they no
+    longer act in it, and come back free after it;
+  - fights (kinds `encounter` with the `fight` tag, and `boss`) stay at most one situation in four (simulation);
+  - pressure is never shown as a number: the panel shows a word (`campaign.pressure.0..3`: untouched, shaken,
+    reeling, about to fall) computed from `pressure / threshold`.
+- **Recruits** (US2c, FR-010b, R12, R13):
+  - when an arc begins (`startCampaign`, and `choose` when it draws the next arc), it snapshots its recruits in
+    `Arc.recruits`: one generated character (`withSeededRandom(`${seed}:recruit:${arc}`, generateRandomCharacter)`)
+    and, when the user has saved characters outside the company, one of them, drawn with `${seed}:collection:${arc}`
+    and weights against those already offered in this campaign. `startCampaign` and `choose` take an optional
+    `pool: Character[]` that `CampaignProvider` fills from My collection; member ids continue (`m7`, `m8`…);
+  - recruits join only through recruit situations (kind `recruit`, ≥ 8): a freed prisoner (2), a stranger at the
+    tavern (2, tavern building situations), an ally who decides to follow (2), a collection character met on the road
+    (1, only when the arc has one), fate (1, `when.desperate`: one free member left). A recruit situation ends on a
+    `recruit` decision showing the newcomer, with "Welcome them" and "Part ways";
+  - weight ×3 with 1–2 members in the company (free, away or captured), ×2 with 3, ×1 with 4–5; never with 6; never
+    in the two situations that follow a death (`state.lastDeath`); at most one recruit accepted per arc;
+  - a recruit joins with the arena's skills (`${seed}:skills:${id}`), their class kit, no hunger, fed, rested; the
+    entry is `recruit` with `accepted`;
+  - older stored arcs without `recruits` get the generated one on load (`storedCampaigns.ts`, same seed), and no
+    collection character.
+- **Progress** (US2c, FR-010c, R12):
+  - a success or critical success on a `notable` option raises the skill used by 2–5 (`${seed}:progress:${index}`;
+    a critical success adds 1, still ≤ 5);
+  - a victory raises, for every free member, the skill they used most in the arc (ties: the higher value) by 2;
+  - the ceiling is `base + 20` and 95, where `MemberState.base` keeps the skills at joining; the applied effect
+    `progress { member, skill, value }` shows the real gain (none at the ceiling);
+  - content: ≥ 40 notable options, about one per situation, never on `auto` options.
+- **Item passives** (US2c, FR-010d, R12):
+  - `campaign.json` gets `passives`: item id → passive ids: lantern `darkvision`, rope and grappling hook
+    `climber`, map `pathfinder`, antidote `poisonResist`, cloak `unseen`, holy water `ward`, flint `firestarter`,
+    bird call `beastfriend`;
+  - a passive counts while a free member carries the item: `bonusFor[passive]` adds its modifier to the member who
+    has it (source `passive.<id>`, named in the breakdown), and `needs.passive` greys out an option nobody has
+    (reason `passive`);
+  - two passives also act in the engine: `pathfinder` takes a day off roads through forest, mountain and marsh
+    (minimum 1, shown at the crossroads like the cart), and `poisonResist` stops `poisoned` (applied effect
+    `resisted`);
+  - content: ≥ 15 options with `bonusFor` a passive, ≥ 6 with `needs.passive`.
+- **Alignment tensions** (US1f, FR-006i, R10):
+  - an option with `clashes` offends the free members, other than the actor, whose alignment has the opposite part
+    (lawful ↔ chaotic, good ↔ evil). Nothing tells it before choosing (maintainer feedback: surprises): the option
+    view has no `offends`, the panel shows a clashing option like any other, and the offended members are only
+    known from the outcome;
+  - taking it lowers each offended member's bond with the actor by 1 (`state.bonds`, pair key `m1|m2` sorted,
+    −5..+5) and fills their hidden discontent gauge (maintainer feedback: the gauge is never shown and must not be
+    guessable):
+    - each member has a hidden `tolerance`, drawn once from `${seed}:tolerance:${id}` between `toleranceMin` (4) and
+      `toleranceMax` (9);
+    - each clash adds a hidden amount of 1–3 (`${seed}:clash:${index}:${id}`), so the number of clashes says nothing;
+    - once `discontent ≥ tolerance`, every later clash (and the clash that crosses it) has a `breakChance` (0.5,
+      `${seed}:break:${index}:${id}`) of breaking: an evil member then plans a betrayal (`state.betrayer`), which
+      makes a betrayal situation (kind `twist`, `when.betrayer`, ≥ 2 situations) weigh ×5, with no announcement
+      before it happens; anyone else leaves after the outcome (status `gone`, applied effect `left`, narrator line
+      `announce-departure`);
+    - a victory soothes every gauge by a hidden 0–2 (`${seed}:soothe:${arc}:${id}`), an arc end by 1;
+    - nothing shows the gauge: no mood chip, no number, no breakdown source. The applied effect `offended` only
+      says the member disapproves, with a protest line drawn among several (`${seed}:protest:${index}`) that does not
+      depend on the gauge; tests read the state, the UI never does;
+  - the `bond` effect now works (actor and `other`, or actor and every free member for party scenes);
+  - bonds are visible (they are relationships, not the gauge): a bond ≤ −3 between the actor and the scene's `other`
+    gives −5 (source `bond`), a bond ≥ 3 gives +5, and the sheet says "at odds with" / "close to";
+  - content: ≥ 20 options with `clashes`, ≥ 15 with `forbids`.
+- **Splitting the company** (FR-006n, R12):
+  - a new effect `{ away: Who, turns: n }` sends a member off (status `away`, `awayUntil` = situations left); they
+    rejoin when it expires (entry `rejoin`), or at the arc's end. Away members never act, are not offended, do not
+    eat (they fend for themselves) and are not counted for recruits;
+  - in a town of a company of 2 or more, the town decision offers "Send {name} on an errand" for each free member,
+    once per visit: the member is away during the visit (services skip them), and when the company leaves, their
+    errand (kind `errand`, personal, ≥ 6 situations) is played before the next draw; it rejoins them when it ends;
+  - content: ≥ 4 personal situations with `away` (scouting, a secret meeting…).
+- **New state** (all recomputed from the choices, so `replay` stays exact): `MemberState.base`, `discontent`,
+  `tolerance`, `awayUntil`; `CampaignState.bonds`, `betrayer`, `lastDeath`, `errand`; `situation.pressure` and `situation.out`;
+  `Arc.recruits` is an input (stored).
+
+**Tests**: as in stages 1–3. The 1,000-arc simulations add bosses, recruits, progress, departures and errands; their
+random policy takes clashing options with probability 1/2 and accepts recruits with probability 1/2.
+
+| Story | Topic |
+|-------|-------|
+| US2b | boss fights in steps, pressure, out of the fight |
+| US2c | recruits, progress, item passives |
+| US1f | alignment clashes, bonds, discontent, departures and betrayals |
+| FR-006n | members away, errands in town |
+
+## Phase 17: Setup (stage 4)
+
+- [x] T073 Add the stage-4 shapes to `src/types/campaign.ts`:
+  - `Boss`, `Villain.bossId`, `CampaignContent.bosses` and `passives`, the tuning (`recruitWeights`,
+    `recruitCooldown`, `progressMin`/`progressMax`, `progressCeiling` 20, `skillMax` 95, `victoryProgress` 2,
+    `toleranceMin` 4, `toleranceMax` 9, `clashMin` 1, `clashMax` 3, `breakChance` 0.5, `sootheMax` 2, `bondLimit` 5, `bondModifier` 5, `bossClimaxChance` 0.5, `fightShare` 0.25);
+  - `SituationWhen.desperate`, `betrayer`, `collection`; effects `outOfFight`, `away`, `recruit`;
+  - `MemberState.base`, `discontent`, `tolerance`, `awayUntil`; `CampaignState.bonds`, `betrayer`, `lastDeath`, `errand`;
+    `situation.pressure`, `situation.out`;
+  - reason `passive` (no `offends` on option views: clashes are never shown before choosing); the `recruit` decision; entries `recruit`, `rejoin`, `departure`;
+  - `AppliedEffect`s `progress`, `offended`, `left`, `betrayed`, `joined`, `away`, `rejoined`, `outOfFight`,
+    `resisted`, `bond`.
+- [x] T074 [P] Add the UI strings to `src/data/locales/{en,fr}/ui.json`:
+  - pressure words, the recruit card (accept, decline, "{name} would join"), errands;
+  - member states (away, at odds with {name}, close to {name}) with hints; protest lines (several per locale), no
+    mood words for the hidden gauge;
+  - the breakdown sources `passive.*` and `bond`, the reason `passive`, passive names and hints;
+  - effect chips for every new applied effect.
+- [x] T075 [P] Accept `Arc.recruits` in `src/content/storedCampaigns.ts` (zod, the same `Member` schema as the
+  company) and fill missing generated recruits from the seed on load.
+
+## Phase 18: Foundational (stage 4)
+
+**Blocks the stories.**
+
+- [x] T076 Write the stage-4 content in the Python builder (scratchpad `campaign/`, new `meta4.py`, `s17.py`…) and
+  rebuild `src/data/content/campaign.json` and `src/data/locales/{en,fr}/campaign.json`:
+  - 8 bosses of 3–5 steps (5 villain bosses, one per villain but one; 3 roaming), each step with 2–3 answers and four
+    outcomes, a `beaten` node, critical texts (a miraculous blow, a member thrown out of the fight);
+  - ≥ 8 recruit situations, ≥ 2 betrayal situations, ≥ 6 errands, ≥ 4 personal situations with `away`;
+  - `notable` on ≥ 40 options, `clashes` on ≥ 20, `forbids` on ≥ 15, passives in `bonusFor` on ≥ 15 and in
+    `needs.passive` on ≥ 6, spread over the existing situations;
+  - narrator lines (every voice): `announce-boss`, `announce-recruit`, `announce-departure`, `announce-betrayal`,
+    `announce-rejoin`; texts for departures and betrayals per alignment;
+  - the same French rules as before (never `{actor}` or `{recruit}` after de/que/le…).
+- [x] T077 Extend `src/data/campaign.test.ts`:
+  - every boss has 3–5 steps, 2–3 answers each, a `beaten` node, a threshold it can reach;
+  - every villain `bossId` and passive id exists; every `needs.passive` has an item that gives it;
+  - the counts above, and parity of texts and placeholders in both locales.
+- [x] T078 Add bosses to `src/content/campaign.ts`: the climax choice, roaming bosses in the draw, `pressure`,
+  `beaten`, `outOfFight`, the fight share.
+- [x] T079 Add recruits to `src/content/campaign.ts`: snapshots in `startCampaign` / `choose` (`pool`), weights,
+  cooldown, the `recruit` decision, joining.
+- [x] T080 Add progress, passives and tensions to `src/content/campaign.ts`: `progress`, `base`, the ceiling; passive
+  modifiers, `needs.passive`, `pathfinder`, `poisonResist`; offended members, the hidden `discontent`, bonds, departures, betrayals.
+- [x] T081 Add splitting to `src/content/campaign.ts`: the `away` effect, `awayUntil`, rejoining, errands in town.
+- [x] T082 Render the new decisions and entries in `src/content/campaignText.ts`: the recruit decision, boss steps
+  (the enemy's move), pressure words, recruit / departure / betrayal / rejoin lines, `{recruit}` placeholder.
+
+### Notes from the implementation (stage 4)
+
+- Bosses are situations of kind `boss` with a `threshold` (no separate `bosses` list); villain bosses have stage
+  `climax`, roaming ones `middle`/`twist`. Successes add 1 pressure, critical successes 2, plus `{ pressure }` effects;
+  at the threshold the fight jumps to `beaten`. The fight share is checked by the simulations (≤ 1/4), not tuned.
+- Clashes offend members whose alignment has the listed part (`clashes: ['lawful']` offends the lawful), as in the
+  existing `forbids` data.
+- Tavern recruits are kind `town` situations with `when.recruit`; the recruit is the scene's `{other}` (no
+  `{recruit}` placeholder). Recruit weights count away and captured members too (`companySize`).
+- Declining a newcomer gets a line from `recruits.declined`; a welcome is told by `announce-recruit`.
+- Openings (T098) are built from `openings` texts (prologue, goal, one line per member with their trait; at an arc's
+  start, who is still there and who is missing) and the narrator's `opening` line, not per voice.
+
+## Phase 19: User Story 2b — Boss fights (Priority: P2)
+
+**Independent test**: play every boss with scripted rolls; check steps, pressure, `beaten`, defeats and the member
+out of the fight.
+
+- [x] T083 [P] [US2b] Engine tests in `src/content/campaign.boss.test.ts`: every boss beaten with critical successes
+  before its last step, lost with failures, a member out of the fight never acts again in it, a climax victory with a
+  death is bittersweet, roaming bosses at most once per arc.
+- [x] T084 [US2b] Show the enemy's move and the pressure word in `DecisionPanel` and `TaleView`; `announce-boss`
+  opens the fight. Tests and stories.
+
+## Phase 20: User Story 2c — Recruits, progress, passives (Priority: P2)
+
+**Independent test**: long scripted campaigns; recruits appear with a reason and can be declined, skills rise within
+the ceiling, passives change chances and options.
+
+- [x] T085 [P] [US2c] Engine tests in `src/content/campaign.growth.test.ts`: recruit snapshots (generated and from the
+  pool, never a company member), weights, cooldown after a death, never seven members, declining; progress amounts,
+  ceiling at base + 20 and 95, victory progress; passive modifiers and reasons, `pathfinder`, `poisonResist`.
+- [x] T086 [US2c] A `RecruitCard` component (`src/components/campaign/recruitCard/`: portrait, name, race, class,
+  alignment, trait, why they join) used by `DecisionPanel` for the recruit decision. Test and story.
+- [x] T087 [P] [US2c] `CompanySheet`: skill progress ("Stealth +5"), passives as chips with hints, newcomers.
+  `ChanceBreakdown`: passive and bond sources. `OutcomeView`: the new effect chips. Tests and stories.
+- [x] T088 [US2c] `CampaignProvider` passes My collection (saved characters outside the company) as `pool`; a page
+  test accepts a recruit and sees them in the company.
+
+## Phase 21: User Story 1f — Alignment tensions (Priority: P2)
+
+**Independent test**: take clashing options with a mixed company; check that nothing warns before choosing, then protests, departures, betrayals.
+
+- [x] T089 [P] [US1f] Engine tests in `src/content/campaign.tension.test.ts`: who is offended, bonds, the hidden gauge
+  (tolerance within its range, 1–3 per clash, no break below the tolerance, breaks only by chance above it, the
+  same campaign always breaking at the same clash), an evil member's betrayal situation, `bond` modifiers, victories
+  soothing, `forbids` still respected. A component test checks that no rendered text or attribute depends on
+  `discontent` or `tolerance` (two states differing only there render the same sheet and panel).
+- [x] T090 [US1f] `DecisionPanel` shows clashing options like any other (a test renders an option with and
+  without `clashes` and finds the same output); `OutcomeView`: the protests (`offended` chips naming who
+  disapproves); `CompanySheet`: at odds / close (never the gauge); `Journal` and the tale: departures and betrayals. Tests and
+  stories.
+
+## Phase 22: Splitting the company (FR-006n)
+
+- [x] T091 [P] Engine tests in `src/content/campaign.split.test.ts`: away members never act, do not eat and rejoin;
+  an errand in town is played on leaving and rejoins its member; arc ends bring everyone back.
+- [x] T092 Errand options in the town decision (`BuildingRow`-like row with the member's portrait), "Away" on the
+  company sheet, rejoin lines. Tests and stories.
+
+## Phase 23: Polish (stage 4)
+
+- [x] T093 Extend `src/content/campaign.sim.test.ts`: fights ≤ 1/4 of situations, bosses beaten and lost, recruits
+  (never > 6), progress within ceilings, departures happen, away members never act, endings still mixed, replay of
+  1,000 decisions < 100 ms.
+- [x] T098 Openings (maintainer feedback): when a campaign starts, the tale opens with a prologue (the goal, the
+  villain, the place and the season, then each member introduced in a sentence: name, race and class, a trait, why
+  they are on the road); when a new arc starts, an opening tells the time passed, the new goal and villain, and who
+  is still in the company (and who is gone). Texts per narrator voice, built from fragments (`prologue`, `arcOpening`,
+  `introduce` per class and per trait kind) in `src/data/locales/<locale>/campaign.json`; `taleLines` shows them
+  before the first scene; a page test checks every member is named.
+- [x] T094 [P] Update CLAUDE.md with a section "Campaign stage 4: bosses, recruits, tensions (spec 018)".
+- [x] T095 [P] Check the `quickstart.md` stage-4 scenario by hand; screenshots EN/FR at 1280 and 390 px (a boss
+  step, a recruit card, a protest after a clashing option, an errand).
+- [x] T096 Run `npm run test:run`, `npm run typecheck`, `npm run lint`, `npm run build` and the Storybook build.
+- [x] T097 Mark T073–T096 done here and open the pull request.
+
+## Dependencies (stage 4)
+
+- T073 first; T074 and T075 alongside it.
+- T076 (content) needs T073; T077 needs T076.
+- T078 → T079 → T080 → T081 → T082 in this order (same engine file).
+- Each story's engine tests (T083, T085, T089, T091) can run side by side after T082; each story's UI task follows
+  its tests. T088 needs T086.
+- T093 needs every story.
+
+## Implementation strategy (stage 4)
+
+- One pull request once T073–T097 are done.
+- Bosses first (they change climaxes), then growth, then tensions and splitting.
+- Tune weights with the simulations before the UI work: about one arc in two ends on a boss, one recruit offered
+  every two or three arcs in a full company, departures rare (a few per hundred arcs with random play) and spread out (no fixed number of clashes before one).

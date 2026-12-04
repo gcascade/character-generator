@@ -38,13 +38,16 @@ import {
   type CompanyFlag,
   type CureTarget,
   type ServiceKind,
+  type Passive,
   BUILDINGS,
+  PASSIVES,
   PLACE_KINDS,
   SEASONS,
 } from '../types/campaign';
-import { ARENA, CAMPAIGN, STARTING_ITEMS } from './data';
+import { ARENA, CAMPAIGN, CAMPAIGN_TEXTS, STARTING_ITEMS } from './data';
 import { withDepth } from './depth';
-import { createRandom, newSeed, type Random } from './random';
+import { generateRandomCharacter } from './generate';
+import { createRandom, newSeed, withSeededRandom, type Random } from './random';
 import { rollSkills } from './skills';
 
 // --- Tuning ---------------------------------------------------------------------
@@ -129,49 +132,107 @@ export const startCampaign = (
   partyId?: string,
   /** The party hook's place: the first arc starts in a place of its kind. */
   placeId?: string,
+  /** My collection: characters who may be met on the road (stage 4). */
+  pool: Character[] = [],
 ): Campaign => {
   const now = new Date().toISOString();
+  const members: Member[] = company.map((character, i) => ({
+    id: `m${i + 1}`,
+    character,
+    joinedArc: 0,
+  }));
+  const first = { ...drawArc(seed, 0, []), ...(placeId && { placeId }) };
   return {
     id: crypto.randomUUID(),
     name: '',
     seed,
     createdAt: now,
     playedAt: now,
-    company: company.map((character, i) => ({
-      id: `m${i + 1}`,
-      character,
-      joinedArc: 0,
-    })),
+    company: members,
     ...(partyId && { partyId }),
-    arcs: [{ ...drawArc(seed, 0, []), ...(placeId && { placeId }) }],
+    arcs: [{ ...first, recruits: recruitsFor(seed, 0, members, [], pool) }],
     choices: [[]],
     startSeason: startSeasonOf(seed),
   };
 };
 
+/** The generated recruit of an arc (the same for a seed and an arc). */
+export const generatedRecruit = (seed: string, arc: number, id: string) => ({
+  id,
+  character: withSeededRandom(`${seed}:recruit:${arc}`, () =>
+    generateRandomCharacter(),
+  ),
+  joinedArc: arc,
+  origin: 'generated' as const,
+});
+
+/**
+ * The newcomers an arc may meet (research R12, R13): one generated character and, when My collection holds
+ * characters outside the company, one of them (not offered before when possible). Ids continue the company's.
+ */
+export const recruitsFor = (
+  seed: string,
+  arc: number,
+  company: Member[],
+  previous: Arc[],
+  pool: Character[],
+): Member[] => {
+  const earlier = previous.flatMap((a) => a.recruits ?? []);
+  let next = company.length + earlier.length;
+  const newId = () => `m${++next}`;
+  const recruits: Member[] = [generatedRecruit(seed, arc, newId())];
+  const taken = new Set(
+    [...company, ...earlier]
+      .map((m) => m.character.id)
+      .filter((id): id is string => !!id),
+  );
+  const outside = pool.filter((c) => !c.id || !taken.has(c.id));
+  if (outside.length) {
+    const random = createRandom(`${seed}:collection:${arc}`);
+    recruits.push({
+      id: newId(),
+      character: random.pick(outside),
+      joinedArc: arc,
+      origin: 'collection',
+    });
+  }
+  return recruits;
+};
+
 const kitOf = (character: Character) =>
   (CAMPAIGN.kits[character.characterClass] ?? []).filter((id) => ITEMS.has(id));
+
+/** A member as they join: arena skills, their class kit, fed and rested, a hidden tolerance (stage 4). */
+const joinState = (seed: string, m: Member): MemberState => {
+  const skills = rollSkills(
+    m.character,
+    createRandom(`${seed}:skills:${m.id}`),
+  );
+  return {
+    status: 'free',
+    skills,
+    wounds: [],
+    ailments: [],
+    dire: [],
+    fatigue: 0,
+    hunger: 0,
+    items: kitOf(m.character),
+    upgrades: {},
+    lastFeatured: -1,
+    base: { ...skills.values },
+    discontent: 0,
+    tolerance:
+      T.toleranceMin +
+      createRandom(`${seed}:tolerance:${m.id}`).int(
+        T.toleranceMax - T.toleranceMin + 1,
+      ),
+  };
+};
 
 /** The company before its first decision: skills, kits, gold (research R3). */
 export const startState = (campaign: Campaign): CampaignState => {
   const members: Record<string, MemberState> = {};
-  for (const m of campaign.company) {
-    members[m.id] = {
-      status: 'free',
-      skills: rollSkills(
-        m.character,
-        createRandom(`${campaign.seed}:skills:${m.id}`),
-      ),
-      wounds: [],
-      ailments: [],
-      dire: [],
-      fatigue: 0,
-      hunger: 0,
-      items: kitOf(m.character),
-      upgrades: {},
-      lastFeatured: -1,
-    };
-  }
+  for (const m of campaign.company) members[m.id] = joinState(campaign.seed, m);
   const state: CampaignState = {
     arc: 0,
     turn: 0,
@@ -198,6 +259,10 @@ export const startState = (campaign: Campaign): CampaignState => {
     endings: [],
     log: [],
     history: [],
+    bonds: {},
+    offered: [],
+    situations: 0,
+    used: {},
   };
   beginArc(state, campaign, 0);
   return state;
@@ -251,15 +316,31 @@ const partsOf = (alignment: string): AlignmentPart[] => {
   );
 };
 
-/** Ids that `bonusFor` can name: trait, weakness, items. */
+/** What a member's items lend them (stage 4, research R12). */
+export const passivesOf = (m: MemberState): Passive[] => [
+  ...new Set(m.items.flatMap((item) => CAMPAIGN.passives[item] ?? [])),
+];
+
+const isPassive = (tag: string): tag is Passive =>
+  (PASSIVES as readonly string[]).includes(tag);
+
+/** A free member carries something that lends this passive. */
+const companyHas = (state: CampaignState, passive: Passive) =>
+  freeMembers(state).some((id) =>
+    passivesOf(state.members[id]).includes(passive),
+  );
+
+/** Ids that `bonusFor` can name: trait, weakness, items, passives. */
 const tagsOf = (state: CampaignState, campaign: Campaign, id: string) => {
   const character = characterOf(campaign, id);
   const depth = character ? depthOf(character) : undefined;
+  const m = state.members[id];
   return [
     depth?.traitId,
     depth?.weaknessId,
     `season.${seasonOf(campaign, state.day)}`,
-    ...state.members[id].items,
+    ...m.items,
+    ...passivesOf(m),
   ].filter((tag): tag is string => !!tag);
 };
 
@@ -351,13 +432,54 @@ const optionModifiers = (
         ? 'weakness'
         : tag.startsWith('season.')
           ? 'season'
-          : 'item';
+          : isPassive(tag)
+            ? 'passive'
+            : 'item';
     modifiers.push({
-      source: kind === 'item' ? `item.${tag}` : kind,
+      source:
+        kind === 'item'
+          ? `item.${tag}`
+          : kind === 'passive'
+            ? `passive.${tag}`
+            : kind,
       value,
     });
   }
+  // Bonds are visible (stage 4): close friends help, rivals hinder, when the scene names the other.
+  const other = state.situation?.other;
+  if (other && other !== id && NAMES_OTHER.has(state.situation!.id)) {
+    const bond = bondOf(state, id, other);
+    if (Math.abs(bond) >= T.bondAt) {
+      modifiers.push({
+        source: 'bond',
+        value: Math.sign(bond) * T.bondModifier,
+      });
+    }
+  }
   return modifiers;
+};
+
+/** Situations whose texts name the scene's other member. */
+const NAMES_OTHER = new Set(
+  Object.entries(CAMPAIGN_TEXTS.en.situations)
+    .filter(([, texts]) => JSON.stringify(texts).includes('{other}'))
+    .map(([id]) => id),
+);
+
+const bondKey = (a: string, b: string) => [a, b].sort().join('|');
+
+export const bondOf = (state: CampaignState, a: string, b: string) =>
+  state.bonds[bondKey(a, b)] ?? 0;
+
+const addBond = (state: CampaignState, a: string, b: string, by: number) => {
+  const key = bondKey(a, b);
+  const next = Math.max(
+    -T.bondLimit,
+    Math.min(T.bondLimit, (state.bonds[key] ?? 0) + by),
+  );
+  const value = next - (state.bonds[key] ?? 0);
+  state.bonds[key] = next;
+  return value;
 };
 
 const valueFor = (
@@ -383,13 +505,21 @@ const forbidden = (campaign: Campaign, id: string, option: SceneOption) => {
   return option.forbids.some((p) => parts.includes(p));
 };
 
+/** Free members still in the fight (stage 4: a boss may throw some out); everyone when nobody is left. */
+const fighters = (state: CampaignState) => {
+  const free = freeMembers(state);
+  const out = state.situation?.out ?? [];
+  const left = free.filter((id) => !out.includes(id));
+  return left.length ? left : free;
+};
+
 /** Who acts on a party option: the best free member, ties to the least recently featured (R6). */
 export const bestActor = (
   state: CampaignState,
   campaign: Campaign,
   option: SceneOption,
 ): string | undefined => {
-  const candidates = freeMembers(state).filter(
+  const candidates = fighters(state).filter(
     (id) => !forbidden(campaign, id, option),
   );
   let best: string | undefined;
@@ -451,6 +581,13 @@ export const optionView = (
   if (needs?.season && seasonOf(campaign, state.day) !== needs.season) {
     return { ...view, available: false, reason: 'season' };
   }
+  if (
+    needs?.passive &&
+    isPassive(needs.passive) &&
+    !companyHas(state, needs.passive)
+  ) {
+    return { ...view, available: false, reason: 'passive' };
+  }
   if (!actor || (personal && forbidden(campaign, personal, option))) {
     return { ...view, available: false, reason: 'forbidden' };
   }
@@ -461,7 +598,7 @@ export const optionView = (
     ...optionModifiers(state, campaign, actor, option),
   ];
   // The villain's plan has advanced: the climax is harder (research R7).
-  if (situation.kind === 'climax' && state.villainStage > 0) {
+  if (isClimax(situation) && state.villainStage > 0) {
     modifiers.push({
       source: 'villain',
       value: -T.villainPenalty * state.villainStage,
@@ -490,11 +627,25 @@ const situationDecision = (
     situationId: situation.id,
     node: current.node,
     ...(current.actor && { actor: current.actor }),
+    ...(situation.kind === 'boss' && {
+      pressure: pressureLevel(current.pressure ?? 0, situation.threshold ?? 1),
+    }),
     options: node.options.map((o, i) =>
       optionView(state, campaign, situation, o, i),
     ),
   };
 };
+
+/** How shaken a boss is, in words only (0 untouched … 3 about to fall): never a number. */
+export const pressureLevel = (pressure: number, threshold: number) => {
+  if (pressure <= 0) return 0;
+  const share = pressure / threshold;
+  return share < 0.4 ? 1 : share < 0.75 ? 2 : 3;
+};
+
+/** A climax: the decisive scene, or a villain's boss fight (stage 4). */
+export const isClimax = (s: Situation) =>
+  s.kind === 'climax' || (s.kind === 'boss' && s.stages.includes('climax'));
 
 // --- Drawing situations -------------------------------------------------------------
 
@@ -520,6 +671,7 @@ const fittingMembers = (
   return freeMembers(state).filter((id) => {
     const character = characterOf(campaign, id);
     if (!character) return false;
+    if (when.betrayer && id !== state.betrayer) return false;
     if (when.classes && !when.classes.includes(character.characterClass)) {
       return false;
     }
@@ -561,6 +713,21 @@ const fits = (
   if (when.rumour && !state.rumours.includes(when.rumour)) return false;
   if (when.dire && !companyHolds(state, when.dire)) return false;
   if (when.noSupplies && state.supplies >= 2 * free) return false;
+  if (when.desperate && free !== 1) return false;
+  if (
+    when.betrayer &&
+    !(state.betrayer && freeMembers(state).includes(state.betrayer))
+  ) {
+    return false;
+  }
+  if (when.recruit && !recruitFor(state, campaign, when.recruit)) return false;
+  if (
+    situation.kind === 'boss' &&
+    !isClimax(situation) &&
+    !roamingFits(state)
+  ) {
+    return false;
+  }
   if (
     situation.seasons &&
     !situation.seasons.includes(seasonOf(campaign, state.day))
@@ -572,8 +739,55 @@ const fits = (
   return fittingMembers(state, campaign, situation).length > 0;
 };
 
+/** Members the company counts (free, away or captured): recruits fill it up to six. */
+export const companySize = (state: CampaignState) =>
+  state.order.filter((id) =>
+    ['free', 'away', 'captured'].includes(state.members[id].status),
+  ).length;
+
+/** The newcomer a recruit scene would bring now, if any (research R12, R13). */
+const recruitFor = (
+  state: CampaignState,
+  campaign: Campaign,
+  origin: 'generated' | 'collection',
+) => {
+  if (!T.recruitWeights[companySize(state)]) return undefined;
+  if (state.recruitedArc === state.arc) return undefined;
+  const death = state.lastDeath;
+  if (
+    death &&
+    death.arc === state.arc &&
+    state.turn - death.turn < T.recruitCooldown
+  ) {
+    return undefined;
+  }
+  return arcOf(campaign, state.arc).recruits?.find(
+    (m) =>
+      (m.origin ?? 'generated') === origin &&
+      !state.offered.includes(m.id) &&
+      !state.members[m.id],
+  );
+};
+
+/** The last situation told in this arc. */
+const lastSituation = (state: CampaignState) => {
+  const entry = state.log.findLast((e) => e.kind === 'situation' && !e.inTown);
+  return entry?.situationId ? situationOf(entry.situationId) : undefined;
+};
+
+/** Roaming bosses: from the third situation, once per arc, never right after a fight. */
+const roamingFits = (state: CampaignState) => {
+  if (state.turn < T.bossFromTurn) return false;
+  if (ROAMING.some((s) => state.told[s.id] === state.arc)) return false;
+  const last = lastSituation(state);
+  return !last || (last.kind !== 'boss' && last.kind !== 'encounter');
+};
+
 const weightOf = (state: CampaignState, situation: Situation) => {
   let weight = situation.weight ?? 1;
+  // Small companies meet more newcomers (R12); the betrayer's hour comes fast.
+  if (situation.when?.recruit) weight *= T.recruitWeights[companySize(state)];
+  if (situation.when?.betrayer) weight *= T.betrayalWeight;
   const last = state.told[situation.id];
   if (last !== undefined && last >= state.arc - 2) weight *= 0.3;
   // A dire state calls its remedies and its hunters (R5), hunger its food.
@@ -605,22 +819,43 @@ const weightedPick = <T>(
 
 const STAGES: Stage[] = ['opening', 'middle', 'twist', 'climax'];
 
+/** Situations the arc draws by itself. */
+const drawable = (s: Situation) => s.kind !== 'town' && s.kind !== 'errand';
+
 /** Situations per stage, climaxes apart, in content order. */
 const BY_STAGE = Object.fromEntries(
   STAGES.map((stage) => {
-    // Town situations only start in their buildings (stage 3).
+    // Town situations only start in their buildings (stage 3), errands when leaving a town (stage 4).
     const at = CAMPAIGN.situations.filter(
-      (s) => s.stages.includes(stage) && s.kind !== 'town',
+      (s) => s.stages.includes(stage) && drawable(s),
     );
     return [
       stage,
       {
+        // Villain bosses come with their villain, never at random.
         climax: at.filter((s) => s.kind === 'climax'),
-        other: at.filter((s) => s.kind !== 'climax'),
+        other: at.filter((s) => !isClimax(s)),
       },
     ];
   }),
 ) as Record<Stage, { climax: Situation[]; other: Situation[] }>;
+
+/** Bosses that roam the roads (stage 4). */
+const ROAMING = CAMPAIGN.situations.filter(
+  (s) => s.kind === 'boss' && !isClimax(s),
+);
+
+/** The arc's climax is its villain's boss fight, half the time (`${seed}:arc:${n}:boss`). */
+export const villainBossOf = (campaign: Campaign, arc: number) => {
+  const villain = CAMPAIGN.villains.find(
+    (v) => v.id === arcOf(campaign, arc).villainId,
+  );
+  if (!villain?.bossId) return undefined;
+  const drawn =
+    createRandom(`${campaign.seed}:arc:${arc}:boss`).next() <
+    T.bossClimaxChance;
+  return drawn ? situationOf(villain.bossId) : undefined;
+};
 
 /** The next situation of the arc, by weight among those whose stage and conditions hold. */
 const drawSituation = (state: CampaignState, campaign: Campaign) => {
@@ -645,7 +880,8 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
   if (!pool.length) {
     pool = CAMPAIGN.situations.filter(
       (s) =>
-        s.kind !== 'town' &&
+        drawable(s) &&
+        s.kind !== 'boss' &&
         (s.kind === 'climax') === climax &&
         fits(state, campaign, s),
     );
@@ -654,13 +890,16 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
   if (!pool.length) {
     pool = CAMPAIGN.situations.filter(
       (s) =>
-        s.kind !== 'town' &&
+        drawable(s) &&
+        s.kind !== 'boss' &&
         (s.kind === 'climax') === climax &&
         s.scope === 'party' &&
         !s.when,
     );
   }
-  const situation = weightedPick(random, pool, (s) => weightOf(state, s));
+  const situation =
+    (climax && villainBossOf(campaign, state.arc)) ||
+    weightedPick(random, pool, (s) => weightOf(state, s));
   state.road = undefined;
   // Reaching the climax before the villain's plan has moved is rewarded (R7).
   if (climax && state.villainStage === 0) {
@@ -679,8 +918,12 @@ const startSituation = (
   situation: Situation,
   random: Random,
   inTown = false,
+  /** Errands (stage 4): the member sent on it. */
+  forced?: string,
 ) => {
-  const fitting = fittingMembers(state, campaign, situation);
+  const fitting = forced
+    ? [forced]
+    : fittingMembers(state, campaign, situation);
   const oldest = Math.min(
     ...fitting.map((id) => state.members[id].lastFeatured),
   );
@@ -691,7 +934,13 @@ const startSituation = (
         )
       : undefined;
   const others = freeMembers(state).filter((id) => id !== actor);
-  const other = others.length ? random.pick(others) : undefined;
+  // A recruit scene's other is the newcomer (stage 4).
+  const recruit = situation.when?.recruit
+    ? recruitFor(state, campaign, situation.when.recruit)?.id
+    : undefined;
+  if (recruit) state.offered.push(recruit);
+  const other = recruit ?? (others.length ? random.pick(others) : undefined);
+  if (situation.kind === 'boss') announce(state, 'boss');
   if (actor) state.members[actor].lastFeatured = state.index;
   state.told[situation.id] = state.arc;
   // The rumour has led here: it is spent.
@@ -703,6 +952,7 @@ const startSituation = (
     ...(actor && { actor }),
     ...(other && { other }),
     ...(inTown && { inTown }),
+    ...(situation.kind === 'boss' && { pressure: 0, out: [] }),
   };
   state.pending = situationDecision(state, campaign);
 };
@@ -720,11 +970,18 @@ export const beginSituation = (
   state.told[id] = state.arc;
   const rumour = situation.when?.rumour;
   if (rumour) state.rumours = state.rumours.filter((r) => r !== rumour);
+  // A recruit scene names its newcomer (stage 4).
+  const recruit = situation.when?.recruit
+    ? recruitFor(state, campaign, situation.when.recruit)?.id
+    : undefined;
+  if (recruit) state.offered.push(recruit);
+  const other = recruit ?? others[0];
   state.situation = {
     id,
     node: situation.start,
     ...(actor && { actor }),
-    ...(others[0] && { other: others[0] }),
+    ...(other && { other }),
+    ...(situation.kind === 'boss' && { pressure: 0, out: [] }),
   };
   state.pending = situationDecision(state, campaign);
 };
@@ -762,9 +1019,17 @@ const beginArc = (state: CampaignState, campaign: Campaign, arc: number) => {
   // Between two arcs, weeks pass: the company rests, eats and restocks (R7).
   if (arc > 0) state.day += T.arcGapDays;
   for (const id of state.order) {
-    state.members[id].fatigue = 0;
-    state.members[id].hunger = 0;
+    const m = state.members[id];
+    m.fatigue = 0;
+    m.hunger = 0;
+    // Those sent away are back (stage 4).
+    if (m.status === 'away') {
+      m.status = 'free';
+      delete m.awayUntil;
+    }
   }
+  state.used = {};
+  state.errand = undefined;
   state.supplies = Math.max(
     state.supplies,
     T.restockDays * freeMembers(state).length,
@@ -821,8 +1086,8 @@ type Context = {
   other?: string;
   random: Random;
   applied: AppliedEffect[];
-  /** Narrator announcements raised while applying (told after the entry). */
-  announced: Announcement[];
+  /** Narrator announcements raised while applying (told after the entry), with the member they name. */
+  announced: (Announcement | [Announcement, string])[];
 };
 
 const contextFor = (
@@ -842,10 +1107,12 @@ const announce = (
   state: CampaignState,
   line: Announcement,
   effects: AppliedEffect[] = [],
+  member?: string,
 ) => {
   const entry: Entry = {
     kind: 'announcement',
     announce: line,
+    ...(member && { member }),
     chosen: -1,
     outcome: 'auto',
     effects,
@@ -857,7 +1124,10 @@ const announce = (
 };
 
 const flush = (ctx: Context) => {
-  for (const line of ctx.announced) announce(ctx.state, line);
+  for (const line of ctx.announced) {
+    if (typeof line === 'string') announce(ctx.state, line);
+    else announce(ctx.state, line[0], [], line[1]);
+  }
   ctx.announced = [];
 };
 
@@ -878,6 +1148,11 @@ const advanceVillain = (ctx: Context) => {
 
 const addAilment = (ctx: Context, id: string, ailment: AilmentId) => {
   const m = ctx.state.members[id];
+  // An antidote carried keeps poison away (stage 4).
+  if (ailment === 'poisoned' && passivesOf(m).includes('poisonResist')) {
+    ctx.applied.push({ kind: 'resisted', member: id, ailment });
+    return;
+  }
   m.ailments = m.ailments.filter((a) => a.id !== ailment);
   m.ailments.push({ id: ailment, until: ctx.state.clock + T.ailmentTurns });
   ctx.applied.push({ kind: 'ailment', ailment, member: id });
@@ -959,7 +1234,19 @@ const kill = (ctx: Context, id: string) => {
     return;
   }
   m.status = 'dead';
+  ctx.state.lastDeath = { arc: ctx.state.arc, turn: ctx.state.turn };
+  if (ctx.state.betrayer === id) ctx.state.betrayer = undefined;
   ctx.applied.push({ kind: 'death', member: id });
+};
+
+/** A member leaves the company: in anger, or with a betrayal (stage 4). */
+const depart = (ctx: Context, id: string, betrayed = false) => {
+  const m = ctx.state.members[id];
+  if (m.status !== 'free' && m.status !== 'away') return;
+  m.status = 'gone';
+  if (ctx.state.betrayer === id) ctx.state.betrayer = undefined;
+  ctx.applied.push({ kind: betrayed ? 'betrayed' : 'left', member: id });
+  ctx.announced.push([betrayed ? 'betrayal' : 'departure', id]);
 };
 
 /** The family's worst (R5): death, the hunt, a curse that takes hold. */
@@ -1143,8 +1430,110 @@ const applyEffect = (ctx: Context, effect: Effect) => {
       state.flags.push(effect.flag);
       ctx.applied.push({ kind: 'flag', flag: effect.flag });
     }
+  } else if ('pressure' in effect) {
+    if (state.situation) {
+      state.situation.pressure =
+        (state.situation.pressure ?? 0) + effect.pressure;
+    }
+  } else if ('outOfFight' in effect) {
+    if (state.situation?.out) {
+      for (const id of targets(ctx, effect.outOfFight)) {
+        if (state.situation.out.includes(id)) continue;
+        state.situation.out.push(id);
+        ctx.applied.push({ kind: 'outOfFight', member: id });
+      }
+    }
+  } else if ('recruit' in effect) {
+    const recruit = ctx.other;
+    if (recruit && !state.members[recruit] && state.situation) {
+      state.offer = {
+        member: recruit,
+        situationId: state.situation.id,
+        ...(state.situation.inTown && { inTown: true }),
+      };
+    }
+  } else if ('leave' in effect) {
+    for (const id of targets(ctx, effect.leave)) {
+      depart(ctx, id, effect.betrayed);
+    }
+  } else if ('away' in effect) {
+    for (const id of targets(ctx, effect.away)) {
+      // Someone always stays with the company.
+      if (freeMembers(state).length < 2) break;
+      state.members[id].status = 'away';
+      state.members[id].awayUntil = state.situations + effect.turns;
+      ctx.applied.push({ kind: 'away', member: id });
+    }
+  } else if ('bond' in effect) {
+    const actor = ctx.actor;
+    if (!actor) return;
+    const named =
+      ctx.other && state.situation && NAMES_OTHER.has(state.situation.id)
+        ? [ctx.other]
+        : freeMembers(state).filter((id) => id !== actor);
+    for (const id of named) {
+      if (!state.members[id]) continue;
+      const value = addBond(state, actor, id, effect.bond);
+      if (value)
+        ctx.applied.push({ kind: 'bond', member: actor, other: id, value });
+    }
   }
-  // `bond` waits for a later stage (spec 018 stage 4).
+};
+
+/** A skill grows (stage 4): never past `base + progressCeiling`, nor `skillMax`. */
+const grow = (ctx: Context, id: string, skill: Skill, by: number) => {
+  const m = ctx.state.members[id];
+  const ceiling = Math.min(
+    T.skillMax,
+    (m.base?.[skill] ?? m.skills.values[skill]) + T.progressCeiling,
+  );
+  const before = m.skills.values[skill];
+  const after = Math.max(before, Math.min(ceiling, before + by));
+  if (after === before) return;
+  m.skills.values[skill] = after;
+  ctx.applied.push({
+    kind: 'progress',
+    member: id,
+    skill,
+    value: after - before,
+  });
+};
+
+/**
+ * Alignment clashes (research R10): members with a part the option offends disapprove. Their hidden discontent
+ * fills by a hidden 1–3; once past their hidden tolerance, a clash may break them: the evil plan a betrayal, the
+ * others leave. Nothing of it is shown, only the protest.
+ */
+const clash = (ctx: Context, option: SceneOption) => {
+  const { state, campaign, actor } = ctx;
+  if (!option.clashes?.length || !actor) return;
+  const seed = campaign.seed;
+  for (const id of freeMembers(state)) {
+    if (id === actor) continue;
+    const character = characterOf(campaign, id);
+    if (!character) continue;
+    const parts = partsOf(character.alignment);
+    if (!option.clashes.some((p) => parts.includes(p))) continue;
+    ctx.applied.push({ kind: 'offended', member: id });
+    addBond(state, actor, id, -1);
+    const m = state.members[id];
+    m.discontent +=
+      T.clashMin +
+      createRandom(`${seed}:clash:${state.index}:${id}`).int(
+        T.clashMax - T.clashMin + 1,
+      );
+    if (m.discontent < m.tolerance) continue;
+    if (
+      createRandom(`${seed}:break:${state.index}:${id}`).next() >= T.breakChance
+    ) {
+      continue;
+    }
+    if (parts.includes('evil')) {
+      state.betrayer ??= id;
+    } else if (freeMembers(state).length > 1) {
+      depart(ctx, id);
+    }
+  }
 };
 
 const tire = (ctx: Context, id: string, by: number) => {
@@ -1246,12 +1635,17 @@ export const crossroadsFor = (
     (a, b) =>
       PLACE_KINDS.indexOf(a.place.kind) - PLACE_KINDS.indexOf(b.place.kind),
   );
-  // A cart bought at the stables shortens the next road (stage 3).
-  const saved = state.flags.includes('cart') ? T.cartDays : 0;
+  // A cart bought at the stables shortens the next road (stage 3), a map the wild ones (stage 4).
+  const cart = state.flags.includes('cart') ? T.cartDays : 0;
+  const pathfinder = companyHas(state, 'pathfinder');
   const options: OptionView[] = places.map((destination, index) => {
     const data = CAMPAIGN.places[destination.place.kind];
     const [min, max] = data.travel;
     const days = min + random.int(max - min + 1);
+    const wild = ['forest', 'mountain', 'marsh'].includes(
+      destination.place.kind,
+    );
+    const saved = cart + (pathfinder && wild ? 1 : 0);
     return {
       index,
       id: destination.place.kind,
@@ -1283,15 +1677,34 @@ const finishSituation = (
   outcome: Outcome,
 ) => {
   state.situation = undefined;
-  state.turn += 1;
+  // Errands are told on the way out of a town, outside the arc's count (stage 4).
+  if (situation.kind !== 'errand') state.turn += 1;
+  state.situations += 1;
+  // The betrayer's scene is over, whatever happened.
+  if (situation.when?.betrayer) state.betrayer = undefined;
   // A situation takes its time (R7).
   const ctx = contextFor(state, campaign, 'day');
   passDays(ctx, T.situationDays);
+  // Those sent away come back (stage 4).
+  for (const id of state.order) {
+    const m = state.members[id];
+    if (
+      m.status === 'away' &&
+      m.awayUntil !== undefined &&
+      m.awayUntil <= state.situations
+    ) {
+      m.status = 'free';
+      delete m.awayUntil;
+      ctx.applied.push({ kind: 'rejoined', member: id });
+      ctx.announced.push(['rejoin', id]);
+    }
+  }
   flush(ctx);
   if (overIfNobody(state)) return;
-  if (situation.kind === 'climax') {
+  if (isClimax(situation)) {
     const ending = endingOf(state, result, outcome);
     state.endings[state.arc] = ending;
+    closeArc(state, campaign, ending);
     state.pending = arcEndDecision(ending);
     return;
   }
@@ -1300,6 +1713,35 @@ const finishSituation = (
     return;
   }
   drawSituation(state, campaign);
+};
+
+/**
+ * An arc's end (stage 4): a victory raises everyone's most used skill and soothes the hidden gauges a little more;
+ * any end soothes them by one. The growth shows on the arc's last entry.
+ */
+const closeArc = (
+  state: CampaignState,
+  campaign: Campaign,
+  ending: ArcEnding,
+) => {
+  const last = state.log.at(-1);
+  const ctx = contextFor(state, campaign, 'arcEnd');
+  for (const id of freeMembers(state)) {
+    const m = state.members[id];
+    let soothe = 1;
+    if (ending === 'victory') {
+      soothe += createRandom(`${campaign.seed}:soothe:${state.arc}:${id}`).int(
+        T.sootheMax + 1,
+      );
+      const used = Object.entries(state.used[id] ?? {}) as [Skill, number][];
+      used.sort(
+        (a, b) => b[1] - a[1] || m.skills.values[b[0]] - m.skills.values[a[0]],
+      );
+      if (used.length) grow(ctx, id, used[0][0], T.victoryProgress);
+    }
+    m.discontent = Math.max(0, m.discontent - soothe);
+  }
+  if (last) last.effects.push(...ctx.applied);
 };
 
 /** The road chosen at a crossroads, or a day's camp (R8). */
@@ -1364,8 +1806,12 @@ const resolveSituation = (
   const random = campaignDice.stream(`${campaign.seed}:roll:${state.index}`);
   const actor = view.actor;
   const others = freeMembers(state).filter((id) => id !== actor);
+  // A recruit scene keeps its newcomer, who is not (yet) one of the company.
+  const keepsOther = !!situation.when?.recruit && !!current.other;
   const other =
-    current.other && current.other !== actor && others.includes(current.other)
+    current.other &&
+    current.other !== actor &&
+    (keepsOther || others.includes(current.other))
       ? current.other
       : others.length
         ? random.pick(others)
@@ -1400,6 +1846,27 @@ const resolveSituation = (
   }
   if (option.cost?.days) applyEffect(ctx, { days: option.cost.days });
   for (const effect of result.effects) applyEffect(ctx, effect);
+  // Stage 4: someone may disapprove (never told before the choice), skills grow with use.
+  clash(ctx, option);
+  const succeeded = outcome === 'success' || outcome === 'critical-success';
+  if (actor && option.skill && roll !== undefined) {
+    const used = (state.used[actor] ??= {});
+    used[option.skill] = (used[option.skill] ?? 0) + 1;
+    if (option.notable && succeeded && state.members[actor].status === 'free') {
+      const gain =
+        T.progressMin +
+        createRandom(`${campaign.seed}:progress:${state.index}`).int(
+          T.progressMax - T.progressMin + 1,
+        ) +
+        (outcome === 'critical-success' ? 1 : 0);
+      grow(ctx, actor, option.skill, Math.min(T.progressMax, gain));
+    }
+  }
+  // A boss gives way under pressure (research R11).
+  if (current.pressure !== undefined) {
+    if (outcome === 'critical-success') current.pressure += 2;
+    else if (outcome === 'success') current.pressure += 1;
+  }
   // A lost fight tires whoever fought it.
   if (
     actor &&
@@ -1454,13 +1921,27 @@ const resolveSituation = (
   flush(ctx);
   expire(state);
   if (overIfNobody(state)) return true;
-  if (result.next && situation.nodes[result.next]) {
-    state.situation = { ...current, node: result.next };
+  const beaten =
+    situation.threshold !== undefined &&
+    current.node !== 'beaten' &&
+    (current.pressure ?? 0) >= situation.threshold &&
+    situation.nodes.beaten
+      ? 'beaten'
+      : undefined;
+  const nextNode = beaten ?? result.next;
+  if (nextNode && situation.nodes[nextNode]) {
+    state.situation = { ...current, node: nextNode };
     // The member named by a personal situation may have fallen: someone else steps in.
     if (current.actor && state.members[current.actor].status !== 'free') {
       state.situation.actor = freeMembers(state)[0];
     }
     state.pending = situationDecision(state, campaign);
+    return true;
+  }
+  // The newcomer waits for the company's answer (stage 4).
+  if (state.offer && situationOf(state.offer.situationId)) {
+    state.situation = undefined;
+    state.pending = recruitDecision(state.offer.member);
     return true;
   }
   if (current.inTown && state.town) {
@@ -1475,7 +1956,68 @@ const resolveSituation = (
   return true;
 };
 
+// --- Recruits (stage 4, research R12) ---------------------------------------------
+
+const recruitDecision = (recruit: string): Decision => ({
+  kind: 'recruit',
+  recruit,
+  options: ['accept', 'decline'].map((id, index) => ({
+    index,
+    id,
+    modifiers: [],
+    available: true,
+  })),
+});
+
+/** The newcomer welcomed or not; then the road (or the town) goes on. */
+const resolveRecruit = (
+  state: CampaignState,
+  campaign: Campaign,
+  choice: number,
+) => {
+  const offer = state.offer;
+  const member = offer && memberOf(campaign, offer.member);
+  if (!offer || !member || choice > 1) return false;
+  const accepted = choice === 0;
+  const effects: AppliedEffect[] = [];
+  if (accepted && !state.members[member.id]) {
+    state.members[member.id] = joinState(campaign.seed, member);
+    state.order.push(member.id);
+    state.recruitedArc = state.arc;
+    effects.push({ kind: 'joined', member: member.id });
+  }
+  const entry: Entry = {
+    kind: 'recruit',
+    situationId: offer.situationId,
+    member: member.id,
+    accepted,
+    chosen: choice,
+    ...(offer.inTown && { inTown: true }),
+    outcome: 'auto',
+    effects,
+    index: state.index,
+    day: state.day,
+  };
+  state.log.push(entry);
+  state.history.push(entry);
+  state.index += 1;
+  state.offer = undefined;
+  if (accepted) announce(state, 'recruit', [], member.id);
+  if (offer.inTown && state.town) {
+    state.pending = state.town.building
+      ? serviceDecision(state, campaign, state.town.building)
+      : townDecision(state);
+    return true;
+  }
+  // Recruit scenes are never a climax: their outcome no longer matters.
+  const situation = situationOf(offer.situationId)!;
+  finishSituation(state, campaign, situation, { effects: [] }, 'auto');
+  return true;
+};
+
 // --- Towns (stage 3, research R9) -------------------------------------------------
+
+const ERRANDS = CAMPAIGN.situations.filter((s) => s.kind === 'errand');
 
 const RECIPES = ARENA.events.flatMap((k) => (k.craft ? [k.craft] : []));
 
@@ -1561,6 +2103,16 @@ export const townDecision = (state: CampaignState): Decision => {
   const place = state.town?.place ?? state.place;
   const own = townOf(place).buildings;
   const buildings = BUILDINGS.filter((b) => own.includes(b));
+  // Stage 4: one member may go about their own business while the others visit.
+  const free = freeMembers(state);
+  const errands =
+    free.length >= 2 && !state.errand
+      ? free.map((member) => ({
+          id: `errand:${member}`,
+          service: 'errand' as const,
+          member,
+        }))
+      : [];
   return {
     kind: 'town',
     place,
@@ -1572,8 +2124,14 @@ export const townDecision = (state: CampaignState): Decision => {
         modifiers: [],
         available: true,
       })),
+      ...errands.map((errand, i) => ({
+        ...errand,
+        index: buildings.length + i,
+        modifiers: [],
+        available: true,
+      })),
       {
-        index: buildings.length,
+        index: buildings.length + errands.length,
         id: 'leave',
         service: 'leave' as const,
         modifiers: [],
@@ -1857,7 +2415,43 @@ const resolveTown = (
       effects: [],
     });
     state.town = undefined;
+    const errand = state.errand;
+    if (errand) {
+      // The member sent away comes back with a story of their own (stage 4).
+      state.errand = undefined;
+      const m = state.members[errand];
+      if (m.status === 'away') m.status = 'free';
+      const random = createRandom(`${campaign.seed}:errand:${state.index}`);
+      const pool = ERRANDS.filter((s) => state.told[s.id] !== state.arc);
+      if (m.status === 'free' && pool.length) {
+        startSituation(
+          state,
+          campaign,
+          random.pick(pool),
+          random,
+          false,
+          errand,
+        );
+        return true;
+      }
+    }
     drawSituation(state, campaign);
+    return true;
+  }
+  if (view.service === 'errand' && view.member) {
+    state.members[view.member].status = 'away';
+    state.errand = view.member;
+    logTown(state, {
+      kind: 'town',
+      option: 'errand',
+      service: 'errand',
+      member: view.member,
+      chosen: choice,
+      place: town.place,
+      outcome: 'auto',
+      effects: [{ kind: 'away', member: view.member }],
+    });
+    state.pending = townDecision(state);
     return true;
   }
   const building = view.building!;
@@ -2090,6 +2684,8 @@ const advance = (
     return resolveCrossroads(state, campaign, choice);
   }
   if (pending.kind === 'town') return resolveTown(state, campaign, choice);
+  if (pending.kind === 'recruit')
+    return resolveRecruit(state, campaign, choice);
   if (pending.kind === 'service') {
     return resolveService(state, campaign, choice);
   }
@@ -2152,22 +2748,33 @@ export const choose = (
   campaign: Campaign,
   state: CampaignState,
   choice: number,
+  /** My collection: characters who may be met in the next arc (stage 4). */
+  pool: Character[] = [],
 ): { campaign: Campaign; state: CampaignState } => {
-  const next = step(state, campaign, choice);
+  let arcs = campaign.arcs;
+  // A new arc is drawn before it begins, with its recruits (the state reads them).
+  const n = state.arc + 1;
+  if (state.pending?.kind === 'arcEnd' && choice === 0 && !arcs[n]) {
+    arcs = [
+      ...arcs,
+      {
+        ...drawArc(campaign.seed, n, arcs),
+        recruits: recruitsFor(campaign.seed, n, campaign.company, arcs, pool),
+      },
+    ];
+  }
+  const played = arcs === campaign.arcs ? campaign : { ...campaign, arcs };
+  const next = step(state, played, choice);
   if (next === state) return { campaign, state };
   const choices = campaign.choices.map((c) => [...c]);
   while (choices.length <= state.arc) choices.push([]);
   choices[state.arc].push(choice);
-  let arcs = campaign.arcs;
   if (next.arc > state.arc) {
     while (choices.length <= next.arc) choices.push([]);
-    if (!arcs[next.arc])
-      arcs = [...arcs, drawArc(campaign.seed, next.arc, arcs)];
   }
   return {
     campaign: {
-      ...campaign,
-      arcs,
+      ...played,
       choices,
       playedAt: new Date().toISOString(),
       ...(next.ending === 'retired' && { retired: true }),
