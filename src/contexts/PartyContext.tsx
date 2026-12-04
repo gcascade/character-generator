@@ -53,6 +53,8 @@ export type PartyContextType = PartySettings & {
   saveParty: VoidFunction;
   /** Saves a party received through a share link (spec 007). */
   saveSharedParty: (party: Party) => void;
+  /** Saves a party built in the campaign composer (spec 018), or updates it. */
+  saveComposedParty: (party: Party) => void;
   isSaved: boolean;
   openParty: (id: string) => void;
   deleteParty: (id: string) => void;
@@ -151,6 +153,12 @@ export const PartyProvider: FC<{ children: ReactNode }> = ({ children }) => {
         }
       },
       saveSharedParty: (shared) => setSavedParties((list) => [...list, shared]),
+      saveComposedParty: (composed) =>
+        setSavedParties((list) =>
+          list.some((p) => p.id === composed.id)
+            ? list.map((p) => (p.id === composed.id ? composed : p))
+            : [...list, composed],
+        ),
       isSaved: !!party && savedParties.some((p) => p.id === party.id),
       openParty: (id) => {
         const found = savedParties.find((p) => p.id === id);

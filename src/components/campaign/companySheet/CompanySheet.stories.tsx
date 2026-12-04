@@ -1,0 +1,25 @@
+import { playedCampaign, troubledCampaign } from '@Test/stubs/Campaign.stubs';
+import { Box } from '@mui/material';
+import { Meta, StoryObj } from '@storybook/react-vite';
+import React from 'react';
+import CompanySheet from './CompanySheet';
+
+const meta = {
+  title: 'Campaign/CompanySheet',
+  component: CompanySheet,
+  tags: ['autodocs'],
+  decorators: [
+    (Story) => (
+      <Box sx={{ maxWidth: 420 }}>
+        <Story />
+      </Box>
+    ),
+  ],
+  args: playedCampaign(),
+} satisfies Meta<typeof CompanySheet>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+export const InTrouble: Story = { args: troubledCampaign() };

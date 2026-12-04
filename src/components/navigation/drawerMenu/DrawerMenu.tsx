@@ -1,5 +1,6 @@
 import { Group as GroupIcon } from '@mui/icons-material';
 import { SportsKabaddi as ArenaIcon } from '@mui/icons-material';
+import { Explore as CampaignIcon } from '@mui/icons-material';
 import { Groups as PartyIcon } from '@mui/icons-material';
 import { Home as HomeIcon } from '@mui/icons-material';
 import { Storefront as NpcIcon } from '@mui/icons-material';
@@ -113,6 +114,12 @@ const DrawerMenu: React.FC<DrawerMenuProps> = ({
             <ArenaIcon />
           </ListItemIcon>
           <ListItemText primary={t('nav.arena')} />
+        </ListItemButton>
+        <ListItemButton {...item('/campaign')}>
+          <ListItemIcon className="listItemIcon">
+            <CampaignIcon />
+          </ListItemIcon>
+          <ListItemText primary={t('nav.campaign')} />
         </ListItemButton>
         <ListItemButton {...item('/characters')}>
           <ListItemIcon className="listItemIcon">

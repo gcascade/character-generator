@@ -9,6 +9,7 @@ import Party from './pages/party/Party';
 import Settings from './pages/settings/Settings';
 import Share from './pages/share/Share';
 import Arena from './pages/arena/Arena';
+import Campaign from './pages/campaign/Campaign';
 
 const routes: RouteObject[] = [
   { path: '/', element: <Home /> },
@@ -18,6 +19,9 @@ const routes: RouteObject[] = [
   { path: '/npcs', element: <Npcs /> },
   { path: '/npcs/:id', element: <NpcDetails /> },
   { path: '/arena', element: <Arena /> },
+  { path: '/campaign', element: <Campaign /> },
+  { path: '/campaign/new', element: <Campaign /> },
+  { path: '/campaign/:id', element: <Campaign /> },
   { path: '/settings', element: <Settings /> },
   { path: '/share', element: <Share /> },
   { path: '*', element: <Navigate to="/" replace /> },

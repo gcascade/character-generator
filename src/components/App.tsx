@@ -29,6 +29,7 @@ import { PartyProvider } from '../contexts/PartyContext';
 import { NpcProvider } from '../contexts/NpcContext';
 import { PortraitProvider } from '../contexts/PortraitContext';
 import { ArenaProvider } from '../contexts/ArenaContext';
+import { CampaignProvider } from '../contexts/CampaignContext';
 import AlertManager from './common/alert/AlertManager';
 import ErrorBoundary from './common/error/ErrorBoundary';
 import DrawerMenu from './navigation/drawerMenu/DrawerMenu';
@@ -118,11 +119,13 @@ const App: React.FC = () => {
                           <NpcProvider>
                             <PortraitProvider>
                               <ArenaProvider>
-                                <BrowserRouter
-                                  basename={import.meta.env.BASE_URL}
-                                >
-                                  <AppLayout />
-                                </BrowserRouter>
+                                <CampaignProvider>
+                                  <BrowserRouter
+                                    basename={import.meta.env.BASE_URL}
+                                  >
+                                    <AppLayout />
+                                  </BrowserRouter>
+                                </CampaignProvider>
                               </ArenaProvider>
                             </PortraitProvider>
                           </NpcProvider>

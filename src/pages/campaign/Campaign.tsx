@@ -1,0 +1,290 @@
+import {
+  Add as NewIcon,
+  ArrowBack as BackIcon,
+  Flag as RetireIcon,
+} from '@mui/icons-material';
+import { Box, Button, Paper, Typography } from '@mui/material';
+import React, { FC, useEffect, useMemo, useState } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router';
+import NarratorPicker from '../../components/arena/narratorPicker/NarratorPicker';
+import CampaignList from '../../components/campaign/campaignList/CampaignList';
+import CompanySheet from '../../components/campaign/companySheet/CompanySheet';
+import DecisionPanel from '../../components/campaign/decisionPanel/DecisionPanel';
+import Journal from '../../components/campaign/journal/Journal';
+import OutcomeView from '../../components/campaign/outcomeView/OutcomeView';
+import PartyComposer from '../../components/campaign/partyComposer/PartyComposer';
+import TaleView, {
+  type TaleLine,
+} from '../../components/campaign/taleView/TaleView';
+import PageTitle from '../../components/common/pageTitle/PageTitle';
+import { characterOf } from '../../content/campaign';
+import {
+  goalOf,
+  narratorLine,
+  renderDecision,
+  renderEntry,
+  villainOf,
+} from '../../content/campaignText';
+import { SPEED_STEPS, voiceFor } from '../../content/storedPlayback';
+import useArena from '../../hooks/useArena';
+import useCampaign from '../../hooks/useCampaign';
+import { useLocale, useT } from '../../i18n';
+import type {
+  Campaign as CampaignData,
+  CampaignState,
+} from '../../types/campaign';
+import type { Character } from '../../types/character';
+
+/** The narrator's lines and the scene, for the decision now waiting. */
+const taleLines = (
+  campaign: CampaignData,
+  state: CampaignState,
+  voice: ReturnType<typeof voiceFor>,
+  locale: ReturnType<typeof useLocale>['locale'],
+  scene: string,
+): TaleLine[] => {
+  const say = (
+    line: Parameters<typeof narratorLine>[0],
+    actor?: string,
+  ): TaleLine => ({
+    narrator: true,
+    text: narratorLine(
+      line,
+      voice,
+      locale,
+      campaign,
+      state.arc,
+      `${state.index}:${line}`,
+      actor,
+    ),
+  });
+  const lines: TaleLine[] = [];
+  const last = state.history.at(-1);
+  if (last?.kind === 'situation') {
+    const death = last.effects.find((e) => e.kind === 'death');
+    if (death && 'member' in death) lines.push(say('death', death.member));
+    else if (last.effects.some((e) => e.kind === 'dire' && e.escalated)) {
+      lines.push(say('escalation', last.actor));
+    } else if (last.effects.some((e) => e.kind === 'dire')) {
+      lines.push(say('dire', last.actor));
+    }
+  }
+  if (state.ending) {
+    lines.push(say(state.ending));
+    return lines;
+  }
+  if (state.pending?.kind === 'arcEnd') {
+    lines.push(say(`end-${state.pending.ending}`));
+    return lines;
+  }
+  if (!state.log.length) lines.push(say('opening'));
+  if (scene) lines.push({ text: scene });
+  return lines;
+};
+
+const Play: FC<{ id: string }> = ({ id }) => {
+  const t = useT();
+  const { locale } = useLocale();
+  const navigate = useNavigate();
+  const { current, open, choose, retire, campaigns } = useCampaign();
+  const { playback, setPlayback } = useArena();
+  const [readyAt, setReadyAt] = useState(-1);
+  const [confirmRetire, setConfirmRetire] = useState(false);
+
+  useEffect(() => {
+    if (current?.campaign.id !== id) open(id);
+  }, [id, current?.campaign.id, open]);
+
+  const playing = current?.campaign.id === id ? current : undefined;
+  const voice = voiceFor(playback.voice, playing?.campaign.seed ?? '');
+  const view = useMemo(() => {
+    if (!playing) return undefined;
+    const { campaign, state } = playing;
+    const decision = renderDecision(state, campaign, locale);
+    const last = state.log.at(-1);
+    const shownOutcome =
+      state.history.at(-1)?.kind === 'situation'
+        ? state.history.at(-1)
+        : undefined;
+    return {
+      decision,
+      outcome: shownOutcome && {
+        entry: shownOutcome,
+        text: renderEntry(shownOutcome, state, campaign, locale),
+      },
+      lines: taleLines(campaign, state, voice, locale, decision?.text ?? ''),
+      last,
+    };
+  }, [playing, locale, voice]);
+
+  if (!playing || !view) {
+    const known = campaigns.some((c) => c.id === id);
+    return known ? null : (
+      <Box sx={{ display: 'grid', gap: 2, justifyItems: 'start' }}>
+        <Typography>{t('campaign.notFound')}</Typography>
+        <Button startIcon={<BackIcon />} onClick={() => navigate('/campaign')}>
+          {t('campaign.back')}
+        </Button>
+      </Box>
+    );
+  }
+
+  const { campaign, state } = playing;
+  const goal = goalOf(campaign, state.arc, locale);
+  const villain = villainOf(campaign, state.arc, locale);
+  const ready = readyAt === state.index;
+  const pendingActor =
+    state.pending?.kind === 'situation' ? state.pending.actor : undefined;
+  const sceneCharacters = [pendingActor]
+    .map((m) => (m ? characterOf(campaign, m) : undefined))
+    .filter((c): c is Character => !!c);
+  const counts = (ending: string) =>
+    state.endings.filter((e) => e === ending).length;
+
+  return (
+    <Box sx={{ display: 'grid', gap: 2 }}>
+      <Box
+        sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', alignItems: 'center' }}
+      >
+        <Button startIcon={<BackIcon />} onClick={() => navigate('/campaign')}>
+          {t('campaign.back')}
+        </Button>
+        <Box sx={{ flexGrow: 1 }} />
+        <NarratorPicker
+          voice={playback.voice}
+          onChange={(choice) => setPlayback({ ...playback, voice: choice })}
+        />
+        {!state.ending && (
+          <Button
+            color={confirmRetire ? 'error' : 'inherit'}
+            startIcon={<RetireIcon />}
+            onClick={() => {
+              if (confirmRetire) retire();
+              setConfirmRetire(!confirmRetire);
+            }}
+            onBlur={() => setConfirmRetire(false)}
+          >
+            {confirmRetire ? t('campaign.retireConfirm') : t('campaign.retire')}
+          </Button>
+        )}
+      </Box>
+      <Box component="header">
+        <Typography variant="h4" component="h2" sx={{ color: 'primary.main' }}>
+          {goal.title}
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          {t('campaign.villain')} — {villain.name}
+          {villain.epithet && `, ${villain.epithet}`} ·{' '}
+          {t('campaign.day', { day: state.day })}
+        </Typography>
+        <Typography sx={{ mt: 1 }}>{goal.text}</Typography>
+      </Box>
+      <Box
+        sx={{
+          display: 'grid',
+          gap: 2,
+          alignItems: 'start',
+          gridTemplateColumns: {
+            xs: 'minmax(0, 1fr)',
+            md: 'minmax(0, 2fr) minmax(0, 1fr)',
+          },
+        }}
+      >
+        <Box sx={{ display: 'grid', gap: 2, minWidth: 0 }}>
+          <Paper
+            variant="outlined"
+            sx={{ p: { xs: 1.5, sm: 2.5 }, display: 'grid', gap: 2.5 }}
+          >
+            {view.outcome && (
+              <OutcomeView
+                entry={view.outcome.entry}
+                text={view.outcome.text}
+                campaign={campaign}
+              />
+            )}
+            <TaleView
+              key={`${state.index}-${locale}`}
+              lines={view.lines}
+              characters={sceneCharacters}
+              step={SPEED_STEPS[playback.speed].chars}
+              onDone={() => setReadyAt(state.index)}
+            />
+            {state.pending?.kind === 'arcEnd' && (
+              <Typography variant="h5" component="p">
+                {t(`arcEnd.title.${state.pending.ending}`)}
+              </Typography>
+            )}
+            {view.decision && (
+              <DecisionPanel
+                decision={view.decision}
+                onChoose={choose}
+                disabled={!ready}
+              />
+            )}
+            {state.ending && (
+              <Box sx={{ display: 'grid', gap: 1 }}>
+                <Typography variant="h5" component="p">
+                  {t(`campaign.over.${state.ending}`)}
+                </Typography>
+                <Typography color="text.secondary">
+                  {t('campaign.endings', {
+                    victories: counts('victory'),
+                    bitter: counts('bittersweet'),
+                    defeats: counts('defeat'),
+                  })}
+                </Typography>
+              </Box>
+            )}
+          </Paper>
+          <Journal campaign={campaign} state={state} />
+        </Box>
+        <CompanySheet campaign={campaign} state={state} />
+      </Box>
+    </Box>
+  );
+};
+
+/** Campaign mode (spec 018): the list, the composer and the play view. */
+const Campaign: FC = () => {
+  const t = useT();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const { id } = useParams();
+  const { campaigns, start, remove } = useCampaign();
+  const composing = pathname.replace(/\/$/, '').endsWith('/campaign/new');
+
+  return (
+    <Box sx={{ maxWidth: 1400, mx: 'auto' }}>
+      <PageTitle>{t('page.campaign')}</PageTitle>
+      {composing ? (
+        <PartyComposer
+          onStart={(company, partyId) =>
+            navigate(`/campaign/${start(company, partyId)}`)
+          }
+        />
+      ) : id ? (
+        <Play id={id} />
+      ) : (
+        <Box sx={{ display: 'grid', gap: 2 }}>
+          <Typography>{t('campaign.intro')}</Typography>
+          <Box>
+            <Button
+              variant="contained"
+              startIcon={<NewIcon />}
+              onClick={() => navigate('/campaign/new')}
+            >
+              {t('campaign.new')}
+            </Button>
+          </Box>
+          <CampaignList
+            campaigns={campaigns}
+            onResume={(campaignId) => navigate(`/campaign/${campaignId}`)}
+            onDelete={remove}
+          />
+        </Box>
+      )}
+    </Box>
+  );
+};
+
+export default Campaign;

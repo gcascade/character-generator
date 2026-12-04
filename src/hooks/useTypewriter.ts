@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 export const TYPE_STEP = 2;
 export const TYPE_TICK_MS = 20;
 
-const reducedMotion = () =>
+/** The user asked for less motion: text appears at once. */
+export const reducedMotion = () =>
   typeof window !== 'undefined' &&
   !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 

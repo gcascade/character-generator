@@ -8,7 +8,12 @@ import type {
 } from '../types/campaign';
 import { fillActorText, type TextActor } from './arenaText';
 import { arcOf, characterOf, freeMembers } from './campaign';
-import { CAMPAIGN, CAMPAIGN_TEXTS, type NarratorLine } from './data';
+import {
+  ARENA_TEXTS,
+  CAMPAIGN,
+  CAMPAIGN_TEXTS,
+  type NarratorLine,
+} from './data';
 import { createRandom } from './random';
 import type { Voice } from './storedPlayback';
 
@@ -207,3 +212,20 @@ export const narratorLine = (
   const goal = goalOf(campaign, arc, locale);
   return fill(text, [actorFor(campaign, actor)], villain, { goal: goal.title });
 };
+
+/** An item as told: "a sword", "une épée". */
+export const itemName = (id: string, locale: Locale) =>
+  ARENA_TEXTS[locale].items[id]?.a ?? id;
+
+/** A skill's name: "Melee", "Mêlée". */
+export const skillName = (skill: string, locale: Locale) =>
+  (ARENA_TEXTS[locale].skills as Record<string, string>)[skill] ?? skill;
+
+/** A dire state's name and what it does. */
+export const direText = (id: string, locale: Locale) =>
+  (
+    CAMPAIGN_TEXTS[locale].dire as Record<
+      string,
+      { label: string; hint: string }
+    >
+  )[id] ?? { label: id, hint: '' };

@@ -13,6 +13,7 @@ import {
   choose,
   outcomeOf,
   replay,
+  retire,
   shownChance,
   situationById,
   skillBreakdown,
@@ -291,6 +292,15 @@ describe('campaign engine (spec 018)', () => {
     expect(retired.state.ending).toBe('retired');
     expect(retired.campaign.retired).toBe(true);
     expect(campaignStatus(retired.state)).toBe('retired');
+  });
+
+  it('retires in the middle of an arc, and stays retired after a reload', () => {
+    const { campaign, state } = setup(2);
+    const retired = retire(campaign, state);
+    expect(retired.state.ending).toBe('retired');
+    expect(retired.state.pending).toBeUndefined();
+    expect(replay(retired.campaign)).toEqual(retired.state);
+    expect(retire(retired.campaign, retired.state)).toEqual(retired);
   });
 
   it('skips choices and ids it does not know', () => {

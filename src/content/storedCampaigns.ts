@@ -1,0 +1,154 @@
+import { z } from 'zod';
+import {
+  MAX_COMPANY,
+  MIN_COMPANY,
+  type Arc,
+  type Campaign,
+  type CastMember,
+  type Member,
+} from '../types/campaign';
+import { drawArc } from './campaign';
+import { CAMPAIGN } from './data';
+import { storedCharacterSchema } from './storedCharacter';
+import { parseNpc } from './storedNpc';
+
+export const CAMPAIGNS_KEY = 'campaigns';
+/** Campaigns kept in this browser (spec 018 FR-016). */
+export const MAX_CAMPAIGNS = 20;
+const MAX_ARCS = 200;
+const MAX_DECISIONS = 400;
+
+const id = z.string().min(1).max(100);
+
+const memberSchema = z.object({
+  id: z.string().min(1).max(20),
+  character: storedCharacterSchema,
+  joinedArc: z.number().int().min(0).max(MAX_ARCS).catch(0),
+});
+
+const castSchema = z
+  .object({
+    id,
+    npc: z.unknown(),
+    sourceId: z.string().max(220).optional(),
+    role: z.enum(['ally', 'merchant', 'informant', 'rival', 'traitor']),
+  })
+  .transform((cast): CastMember | undefined => {
+    const npc = parseNpc(cast.npc);
+    return npc && { ...cast, npc };
+  });
+
+const arcSchema = z.object({
+  villainId: z.string().max(80),
+  goalId: z.string().max(80),
+  placeId: z.string().max(80).optional().catch(undefined),
+  cast: z
+    .array(castSchema)
+    .max(20)
+    .transform((list) => list.filter((c): c is CastMember => !!c))
+    .optional()
+    .catch(undefined),
+  recruits: z.array(memberSchema).max(6).optional().catch(undefined),
+});
+
+const isoDate = z.string().max(40);
+
+export const campaignSchema = z
+  .object({
+    id,
+    name: z.string().max(200).catch(''),
+    seed: z.string().min(1).max(40),
+    createdAt: isoDate,
+    playedAt: isoDate.optional().catch(undefined),
+    company: z.array(memberSchema).min(MIN_COMPANY).max(MAX_COMPANY),
+    partyId: z.string().max(100).optional().catch(undefined),
+    arcs: z.array(arcSchema).min(1).max(MAX_ARCS),
+    choices: z
+      .array(z.array(z.number().int().min(0).max(9)).max(MAX_DECISIONS))
+      .max(MAX_ARCS),
+    startSeason: z.number().int().min(0).max(3).optional().catch(undefined),
+    retired: z.boolean().optional().catch(undefined),
+  })
+  .refine((c) => new Set(c.company.map((m) => m.id)).size === c.company.length)
+  .transform((campaign): Campaign => {
+    // Unknown villains or goals (content changed) are drawn again from the seed.
+    const arcs: Arc[] = [];
+    campaign.arcs.forEach((arc, n) => {
+      const drawn = drawArc(campaign.seed, n, arcs);
+      const villainId = CAMPAIGN.villains.some((v) => v.id === arc.villainId)
+        ? arc.villainId
+        : drawn.villainId;
+      const goalId = CAMPAIGN.goals.some((g) => g.id === arc.goalId)
+        ? arc.goalId
+        : drawn.goalId;
+      const repaired: Arc = { ...arc, villainId, goalId };
+      if (!repaired.placeId) delete repaired.placeId;
+      if (!repaired.cast) delete repaired.cast;
+      if (!repaired.recruits) delete repaired.recruits;
+      arcs.push(repaired);
+    });
+    const result: Campaign = {
+      ...campaign,
+      company: campaign.company as Member[],
+      arcs,
+    };
+    for (const key of [
+      'playedAt',
+      'partyId',
+      'startSeason',
+      'retired',
+    ] as const) {
+      if (result[key] === undefined) delete result[key];
+    }
+    return result;
+  });
+
+export type StoredCampaigns = {
+  campaigns: Campaign[];
+  /** Saved side characters used by campaigns (stage 5): NPC id → campaign ids. */
+  npcUse: Record<string, string[]>;
+};
+
+export const EMPTY_CAMPAIGNS: StoredCampaigns = { campaigns: [], npcUse: {} };
+
+const storedSchema = z.object({
+  version: z.literal(1),
+  campaigns: z.array(z.unknown()).max(MAX_CAMPAIGNS * 2),
+  npcUse: z
+    .record(
+      z.string().max(100),
+      z.array(z.string().max(100)).max(MAX_CAMPAIGNS),
+    )
+    .catch({}),
+});
+
+/** Stored campaigns: invalid ones are dropped, unknown content ids repaired. */
+export const parseStoredCampaigns = (raw: string | null): StoredCampaigns => {
+  if (!raw) return EMPTY_CAMPAIGNS;
+  try {
+    const parsed = storedSchema.safeParse(JSON.parse(raw));
+    if (!parsed.success) return EMPTY_CAMPAIGNS;
+    const campaigns = parsed.data.campaigns
+      .map((c) => campaignSchema.safeParse(c))
+      .flatMap((r) => (r.success ? [r.data] : []))
+      .slice(0, MAX_CAMPAIGNS);
+    return { campaigns, npcUse: parsed.data.npcUse };
+  } catch {
+    return EMPTY_CAMPAIGNS;
+  }
+};
+
+export const saveCampaigns = (stored: StoredCampaigns) => {
+  try {
+    localStorage.setItem(
+      CAMPAIGNS_KEY,
+      JSON.stringify({
+        version: 1,
+        campaigns: stored.campaigns.slice(0, MAX_CAMPAIGNS),
+        npcUse: stored.npcUse,
+      }),
+    );
+  } catch {
+    // Storage full or blocked: campaigns simply won't survive a reload.
+  }
+};

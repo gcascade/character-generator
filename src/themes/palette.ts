@@ -82,6 +82,30 @@ export const CLASS: Record<Mode, Record<CharacterClass, string>> = {
   },
 };
 
+/** Roll outcomes in the campaign (spec 018): badges with `BADGE_TEXT`. */
+export const OUTCOME: Record<
+  Mode,
+  Record<
+    'critical-success' | 'success' | 'failure' | 'critical-failure' | 'auto',
+    string
+  >
+> = {
+  light: {
+    'critical-success': '#6E4F00',
+    success: '#2E6B34',
+    failure: '#8A4B12',
+    'critical-failure': '#9B1C1C',
+    auto: '#5E4D3B',
+  },
+  dark: {
+    'critical-success': '#E8C35A',
+    success: '#7FC98A',
+    failure: '#E8A06A',
+    'critical-failure': '#F08A8A',
+    auto: '#C2B095',
+  },
+};
+
 export const BADGE_TEXT: Record<Mode, string> = {
   light: '#FFFFFF',
   dark: '#17120D',
@@ -110,6 +134,11 @@ const byToken = (colors: Record<string, string>) =>
 
 export const raceTokens = (mode: Mode) => byToken(RACE[mode]);
 export const classTokens = (mode: Mode) => byToken(CLASS[mode]);
+export const outcomeTokens = (mode: Mode) => byToken(OUTCOME[mode]);
+
+/** sx colour of a roll outcome, e.g. `outcome.criticalsuccess`. */
+export const outcomeToken = (outcome: keyof (typeof OUTCOME)['light']) =>
+  `outcome.${tokenKey(outcome)}`;
 
 /** sx colour of a race, e.g. `race.Darkelf`. */
 export const raceToken = (race: CharacterRace) => `race.${tokenKey(race)}`;

@@ -1,0 +1,47 @@
+import { playedCampaign } from '@Test/stubs/Campaign.stubs';
+import { Meta, StoryObj } from '@storybook/react-vite';
+import OutcomeView from './OutcomeView';
+
+const { campaign } = playedCampaign(0);
+
+const meta = {
+  title: 'Campaign/OutcomeView',
+  component: OutcomeView,
+  tags: ['autodocs'],
+  args: {
+    campaign,
+    text: 'Korvus reaches the far side as the planks give way behind; the others follow on the rope.',
+    entry: {
+      kind: 'situation',
+      chosen: 0,
+      actor: 'm1',
+      roll: 7,
+      chance: 55,
+      outcome: 'critical-success',
+      effects: [
+        { kind: 'gold', value: 15 },
+        { kind: 'item', item: 'item-rope', member: 'm1' },
+      ],
+      index: 2,
+    },
+  },
+} satisfies Meta<typeof OutcomeView>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const CriticalSuccess: Story = {};
+export const CriticalFailure: Story = {
+  args: {
+    text: 'The planks give way. Korvus hangs by one hand above the gorge.',
+    entry: {
+      ...meta.args.entry,
+      roll: 97,
+      outcome: 'critical-failure',
+      effects: [
+        { kind: 'wound', wound: 'arm', member: 'm1' },
+        { kind: 'dire', dire: 'deathsDoor', member: 'm1' },
+      ],
+    },
+  },
+};

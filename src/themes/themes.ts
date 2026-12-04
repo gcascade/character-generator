@@ -7,6 +7,7 @@ import {
   BADGE_TEXT,
   classTokens,
   type Mode,
+  outcomeTokens,
   raceTokens,
   TOKENS,
 } from './palette';
@@ -16,12 +17,14 @@ declare module '@mui/material/styles' {
     menu: { main: string; contrastText: string };
     race: Record<string, string>;
     characterClass: Record<string, string>;
+    outcome: Record<string, string>;
     badgeText: { main: string };
   }
   interface PaletteOptions {
     menu?: { main: string; contrastText: string };
     race?: Record<string, string>;
     characterClass?: Record<string, string>;
+    outcome?: Record<string, string>;
     badgeText?: { main: string };
   }
   interface TypographyVariants {
@@ -54,6 +57,7 @@ const palette = (mode: Mode) => {
     // Race and class colours, read as `race.Elf` (see raceToken) / `characterClass.Mage` in sx (research R7).
     race: raceTokens(mode),
     characterClass: classTokens(mode),
+    outcome: outcomeTokens(mode),
     badgeText: { main: BADGE_TEXT[mode] },
   };
 };

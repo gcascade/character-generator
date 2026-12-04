@@ -1038,7 +1038,34 @@ export const replay = (campaign: Campaign): CampaignState => {
       advance(state, campaign, choice);
     }
   }
+  // Retired between two decisions (the company stops where it stands).
+  if (campaign.retired && !state.ending) retireNow(state);
   return state;
+};
+
+const retireNow = (state: CampaignState) => {
+  state.ending = 'retired';
+  state.pending = undefined;
+  state.situation = undefined;
+};
+
+/** Retires the company now, at an arc's end or in the middle of one (FR-016). */
+export const retire = (
+  campaign: Campaign,
+  state: CampaignState,
+): { campaign: Campaign; state: CampaignState } => {
+  if (state.ending) return { campaign, state };
+  if (state.pending?.kind === 'arcEnd') return choose(campaign, state, 1);
+  const next = structuredClone(state);
+  retireNow(next);
+  return {
+    campaign: {
+      ...campaign,
+      retired: true,
+      playedAt: new Date().toISOString(),
+    },
+    state: next,
+  };
 };
 
 /** Records a choice and steps the state; a new arc gets its villain and goal stored. */
