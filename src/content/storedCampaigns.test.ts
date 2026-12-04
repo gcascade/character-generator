@@ -1,5 +1,4 @@
 import { onward } from '../../test/stubs/Campaign.stubs';
-import { korvusBlackiron } from '@Test/stubs/Character.stubs';
 import { generateRandomCharacter } from './generate';
 import { withSeededRandom } from './random';
 import { choose, replay, startCampaign, startState } from './campaign';
@@ -73,7 +72,10 @@ describe('stored campaigns (spec 018)', () => {
     });
     const [repaired] = parseStoredCampaigns(raw).campaigns;
     expect(repaired.arcs[0]).toEqual(
-      startCampaign([korvusBlackiron], campaign.seed).arcs[0],
+      startCampaign(
+        campaign.company.map((m) => m.character),
+        campaign.seed,
+      ).arcs[0],
     );
   });
 

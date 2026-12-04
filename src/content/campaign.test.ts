@@ -12,6 +12,7 @@ import {
   campaignDice,
   campaignStatus,
   choose,
+  isClimax,
   outcomeOf,
   replay,
   retire,
@@ -273,7 +274,7 @@ describe('campaign engine (spec 018)', () => {
       .filter((e) => e.situationId)
       .map((e) => e.situationId);
     expect(new Set(situations).size).toBeLessThanOrEqual(12);
-    expect(situationById(situations.at(-1)!)!.kind).toBe('climax');
+    expect(isClimax(situationById(situations.at(-1)!)!)).toBe(true);
     expect(ended.state.endings).toEqual(['victory']);
     expect(renderDecision(ended.state, ended.campaign, 'en')?.kind).toBe(
       'arcEnd',

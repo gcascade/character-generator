@@ -165,8 +165,9 @@ describe('Campaign page (spec 018)', () => {
     const streets = screen.getByRole('region', {
       name: 'Where does the company go?',
     });
+    // The buildings, an errand per member when two or more are free (stage 4), and the way out.
     expect(within(streets).getAllByRole('button')).toHaveLength(
-      town.buildings.length + 1,
+      state.pending!.options.length,
     );
     await userEvent.click(
       within(streets).getByRole('button', { name: /Merchant/ }),
@@ -297,9 +298,11 @@ describe('Campaign page (spec 018)', () => {
       typeof state.pending,
       { kind: 'situation' }
     >;
-    forceRoll(11);
     renderPage(`/campaign/${campaign.id}`);
-    await userEvent.click((await options())[index]);
+    // The dice are forced once the campaign is replayed (earlier rolls stay as they were).
+    const buttons = await options();
+    forceRoll(11);
+    await userEvent.click(buttons[index]);
     const label = Object.values(
       CAMPAIGN_TEXTS.en.situations[pending.situationId].nodes[next].options,
     )[0];
@@ -316,8 +319,9 @@ describe('Campaign page (spec 018)', () => {
       firstNode(s).options.some((_, i) => sets(s, i)),
     );
     const index = firstNode(state).options.findIndex((_, i) => sets(state, i));
-    forceRoll(100);
+    const roll = forceRoll(100);
     const after = choose(campaign, state, index).state;
+    roll.mockRestore();
     const labels = [
       ...after.companyStates,
       ...Object.values(after.members).flatMap((m) =>
@@ -326,7 +330,9 @@ describe('Campaign page (spec 018)', () => {
     ].map((d) => CAMPAIGN_TEXTS.en.dire[d.id].label);
     expect(labels).not.toHaveLength(0);
     renderPage(`/campaign/${campaign.id}`);
-    await userEvent.click((await options())[index]);
+    const buttons = await options();
+    forceRoll(100);
+    await userEvent.click(buttons[index]);
     const sheet = screen.getByRole('region', { name: 'The company' });
     for (const label of labels) {
       expect(within(sheet).getAllByText(label).length).toBeGreaterThan(0);
@@ -379,6 +385,59 @@ describe('Campaign page (spec 018)', () => {
     if (showAll) await userEvent.click(showAll);
     expect(
       screen.getByRole('heading', { name: 'Que fait la compagnie ?' }),
+    ).toBeInTheDocument();
+  });
+
+  it('opens the tale with the season, the place and every member (stage 4)', async () => {
+    const campaign = startCampaign(company('opening'), 'opening');
+    saveCampaigns({ campaigns: [campaign], npcUse: {} });
+    renderPage(`/campaign/${campaign.id}`);
+    await options();
+    const tale = screen.getByRole('region', { name: 'The tale' });
+    for (const member of campaign.company) {
+      expect(
+        within(tale).getAllByText(new RegExp(member.character.firstName))
+          .length,
+      ).toBeGreaterThan(0);
+    }
+  });
+
+  it('meets a newcomer, welcomes them, and sees them in the company (stage 4)', async () => {
+    let found: { campaign: CampaignData; state: CampaignState } | undefined;
+    for (let i = 0; i < 300 && !found; i++) {
+      let campaign = startCampaign(company(`r${i}`), `recruit${i}`);
+      let state = startState(campaign);
+      for (let n = 0; n < 40 && state.pending; n++) {
+        if (state.pending.kind === 'recruit') {
+          found = { campaign, state };
+          break;
+        }
+        if (state.pending.kind === 'arcEnd') break;
+        ({ campaign, state } = choose(
+          campaign,
+          state,
+          onward(state.pending.options).index,
+        ));
+      }
+    }
+    const { campaign, state } = found!;
+    saveCampaigns({ campaigns: [campaign], npcUse: {} });
+    const pending = state.pending!;
+    const recruit = pending.kind === 'recruit' && pending.recruit;
+    const name = campaign.arcs
+      .flatMap((a) => a.recruits ?? [])
+      .find((m) => m.id === recruit)!.character.firstName;
+    renderPage(`/campaign/${campaign.id}`);
+    const showAll = screen.queryByRole('button', {
+      name: 'Show the whole text',
+    });
+    if (showAll) await userEvent.click(showAll);
+    await userEvent.click(
+      screen.getByRole('button', { name: `Welcome ${name}` }),
+    );
+    const sheet = screen.getByRole('region', { name: 'The company' });
+    expect(
+      within(sheet).getByRole('listitem', { name: name }),
     ).toBeInTheDocument();
   });
 

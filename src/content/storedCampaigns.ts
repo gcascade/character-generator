@@ -7,7 +7,7 @@ import {
   type CastMember,
   type Member,
 } from '../types/campaign';
-import { drawArc } from './campaign';
+import { drawArc, recruitsFor } from './campaign';
 import { CAMPAIGN } from './data';
 import { storedCharacterSchema } from './storedCharacter';
 import { parseNpc } from './storedNpc';
@@ -24,6 +24,7 @@ const memberSchema = z.object({
   id: z.string().min(1).max(20),
   character: storedCharacterSchema,
   joinedArc: z.number().int().min(0).max(MAX_ARCS).catch(0),
+  origin: z.enum(['collection', 'generated']).optional().catch(undefined),
 });
 
 const castSchema = z
@@ -84,7 +85,14 @@ export const campaignSchema = z
       const repaired: Arc = { ...arc, villainId, goalId };
       if (!repaired.placeId) delete repaired.placeId;
       if (!repaired.cast) delete repaired.cast;
-      if (!repaired.recruits) delete repaired.recruits;
+      // Arcs from before stage 4 meet their generated recruit (the same for a seed and an arc).
+      repaired.recruits =
+        (arc.recruits as Member[] | undefined)?.map((m) => {
+          const member = { ...m };
+          if (!member.origin) delete member.origin;
+          return member;
+        }) ??
+        recruitsFor(campaign.seed, n, campaign.company as Member[], arcs, []);
       arcs.push(repaired);
     });
     const result: Campaign = {

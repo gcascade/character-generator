@@ -4634,5 +4634,15 @@
       "autumn": "automne",
       "winter": "hiver"
     }
+  },
+  "recruits": {
+    "prompt": [
+      "{actor} attend une réponse. La compagnie fera-t-elle une place à son feu ?",
+      "{actor} a dit ce qu'il y avait à dire. Reste à savoir si la route se partage."
+    ],
+    "declined": [
+      "La compagnie remercie {actor} et repart sans nouveau visage.",
+      "{actor} hoche la tête, sans un mot de plus, et prend une autre route."
+    ]
   }
 }

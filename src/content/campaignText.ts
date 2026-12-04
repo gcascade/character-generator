@@ -1,5 +1,5 @@
 import type { Locale } from '../i18n';
-import type { Gender } from '../types/character';
+import type { Character, Gender } from '../types/character';
 import type {
   Campaign,
   CampaignState,
@@ -8,13 +8,15 @@ import type {
   Place,
 } from '../types/campaign';
 import { fillActorText, type TextActor } from './arenaText';
-import { arcOf, characterOf, freeMembers } from './campaign';
+import { arcOf, characterOf, freeMembers, seasonOf } from './campaign';
 import {
   ARENA_TEXTS,
   CAMPAIGN,
   CAMPAIGN_TEXTS,
   type NarratorLine,
 } from './data';
+import { renderCharacter } from './character';
+import { label } from './labels';
 import { createRandom } from './random';
 import type { Voice } from './storedPlayback';
 
@@ -115,11 +117,15 @@ export const placeTitle = (place: Place, locale: Locale) =>
   capitalized(placeName(place, locale));
 
 export type RenderedDecision = {
-  kind: 'situation' | 'crossroads' | 'town' | 'service' | 'arcEnd';
+  kind: 'situation' | 'crossroads' | 'town' | 'service' | 'arcEnd' | 'recruit';
   /** The scene (or follow-up) text; empty for an arc end. */
   text: string;
   /** The member the scene names, if any. */
   actor?: string;
+  /** Boss fights (stage 4): how shaken the enemy is, 0–3. */
+  pressure?: number;
+  /** A recruit decision (stage 4): the newcomer, and whether they come from My collection. */
+  newcomer?: { character: Character; collection: boolean };
   options: RenderedOption[];
 };
 
@@ -146,6 +152,30 @@ export const renderDecision = (
         ...o,
         label: o.destination ? placeTitle(o.destination.place, locale) : o.id,
       })),
+    };
+  }
+  if (pending.kind === 'recruit') {
+    const newcomer = campaign.arcs
+      .flatMap((a) => a.recruits ?? [])
+      .find((m) => m.id === pending.recruit);
+    const prompt = createRandom(`${campaign.seed}:recruit:${state.index}`).pick(
+      CAMPAIGN_TEXTS[locale].recruits.prompt,
+    );
+    return {
+      kind: 'recruit',
+      text: fill(
+        prompt,
+        [actorFor(campaign, pending.recruit)],
+        villainOf(campaign, state.arc, locale),
+      ),
+      actor: pending.recruit,
+      ...(newcomer && {
+        newcomer: {
+          character: newcomer.character,
+          collection: newcomer.origin === 'collection',
+        },
+      }),
+      options: pending.options.map((o) => ({ ...o, label: o.id })),
     };
   }
   if (pending.kind === 'town' || pending.kind === 'service') {
@@ -177,6 +207,7 @@ export const renderDecision = (
     kind: 'situation',
     text: texts ? fill(texts.text, names, villain) : '',
     ...(pending.actor && { actor: pending.actor }),
+    ...(pending.pressure !== undefined && { pressure: pending.pressure }),
     options: pending.options.map((o) => ({
       ...o,
       label: texts?.options[o.id] ?? o.id,
@@ -215,6 +246,19 @@ export const renderEntry = (
       campaign,
       arc,
       `${arc}:${entry.index}:${entry.announce}`,
+      entry.member,
+    );
+  }
+  if (entry.kind === 'recruit') {
+    // A welcome is told by the narrator; a refusal by the company.
+    if (entry.accepted) return '';
+    const line = createRandom(`${campaign.seed}:declined:${entry.index}`).pick(
+      CAMPAIGN_TEXTS[locale].recruits.declined,
+    );
+    return fill(
+      line,
+      [actorFor(campaign, entry.member)],
+      villainOf(campaign, arc, locale),
     );
   }
   if (entry.kind !== 'situation' || !entry.situationId || !entry.node)
@@ -317,3 +361,79 @@ export const direText = (id: string, locale: Locale) =>
       { label: string; hint: string }
     >
   )[id] ?? { label: id, hint: '' };
+
+const names = (campaign: Campaign, ids: string[], locale: Locale) => {
+  const first = ids.map((id) => characterOf(campaign, id)?.firstName ?? '');
+  if (first.length < 2) return first.join('');
+  const and = locale === 'fr' ? ' et ' : ' and ';
+  return `${first.slice(0, -1).join(', ')}${and}${first.at(-1)}`;
+};
+
+/**
+ * How a campaign or an arc opens (maintainer feedback): the season and the place, then the company introduced
+ * (at the start) or who is still there and who is missing (at an arc's start).
+ */
+export const openingLines = (
+  campaign: Campaign,
+  state: CampaignState,
+  locale: Locale,
+): string[] => {
+  const texts = CAMPAIGN_TEXTS[locale].openings;
+  const random = createRandom(`${campaign.seed}:opening:${state.arc}`);
+  const extras = {
+    season: texts.seasons[seasonOf(campaign, state.day)],
+    place: placeName(state.place, locale),
+  };
+  const villain = villainOf(campaign, state.arc, locale);
+  const free = state.order.filter((id) => state.members[id].status === 'free');
+  // The arc's goal, the adversary named.
+  const goal = goalOf(campaign, state.arc, locale).text;
+  if (state.arc === 0) {
+    const lines = [
+      fill(random.pick(texts.prologue), [], villain, extras),
+      ...(goal ? [goal] : []),
+      fill(
+        random.pick(free.length === 1 ? texts.members.one : texts.members.many),
+        [],
+        villain,
+        { count: String(free.length) },
+      ),
+    ];
+    for (const id of free) {
+      const character = characterOf(campaign, id);
+      if (!character) continue;
+      const { gender } = character;
+      const trait = renderCharacter(character, locale).depth.trait;
+      const introduced = texts.member
+        .replace('{name}', character.firstName)
+        .replace(
+          '{class}',
+          label('class', character.characterClass, gender, locale),
+        )
+        .replace('{race}', label('race', character.race, gender, locale));
+      lines.push(trait ? `${introduced} ${trait}` : introduced);
+    }
+    return lines;
+  }
+  const lines = [
+    fill(random.pick(texts.arc), [], villain, extras),
+    ...(goal ? [goal] : []),
+  ];
+  if (free.length) {
+    lines.push(
+      (free.length === 1 ? texts.alone : texts.still).replace(
+        '{names}',
+        names(campaign, free, locale),
+      ),
+    );
+  }
+  const missing = state.order.filter((id) =>
+    ['dead', 'gone'].includes(state.members[id].status),
+  );
+  if (missing.length) {
+    lines.push(
+      texts.missing.replace('{names}', names(campaign, missing, locale)),
+    );
+  }
+  return lines;
+};

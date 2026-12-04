@@ -25,7 +25,10 @@ type JournalProps = {
 const Journal: FC<JournalProps> = ({ campaign, state, voice = 'classic' }) => {
   const t = useT();
   const { locale } = useLocale();
-  const entries = state.log.filter((e) => e.kind !== 'arcEnd');
+  // A welcomed recruit is told by the narrator's line that follows.
+  const entries = state.log.filter(
+    (e) => e.kind !== 'arcEnd' && !(e.kind === 'recruit' && e.accepted),
+  );
   return (
     <Accordion disableGutters slotProps={{ heading: { component: 'h2' } }}>
       <AccordionSummary expandIcon={<ExpandIcon />}>

@@ -20,6 +20,8 @@ export const sourceLabel = (source: string, t: T, locale: Locale) => {
       const name = itemName(id, locale);
       return name.charAt(0).toUpperCase() + name.slice(1);
     }
+    case 'passive':
+      return t(`campaign.passive.${id}` as MessageKey);
     default:
       return t(`breakdown.${kind}` as MessageKey);
   }

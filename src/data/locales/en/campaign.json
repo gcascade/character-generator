@@ -4628,5 +4628,15 @@
       "autumn": "autumn",
       "winter": "winter"
     }
+  },
+  "recruits": {
+    "prompt": [
+      "{actor} waits for an answer. Will the company make room by its fire?",
+      "{actor} has said what there was to say. Now the company must decide whether the road is shared."
+    ],
+    "declined": [
+      "The company thanks {actor} and moves on without a new face.",
+      "{actor} nods, a little stung, and takes another road."
+    ]
   }
 }

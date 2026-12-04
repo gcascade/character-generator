@@ -1,7 +1,10 @@
+import { vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import {
+  bossCampaign,
+  recruitCampaign,
   shopCampaign,
   townCampaign,
 } from '../../../../test/stubs/Campaign.stubs';
@@ -197,7 +200,8 @@ describe('DecisionPanel (spec 018)', () => {
     await userEvent.click(
       screen.getByRole('button', { name: 'Leave the town' }),
     );
-    expect(onChoose).toHaveBeenCalledWith(2);
+    // After the buildings, one errand per member (stage 4), then the way out.
+    expect(onChoose).toHaveBeenCalledWith(state.pending!.options.length - 1);
   });
 
   it('lists the services of a building with their prices and reasons', async () => {
@@ -244,5 +248,71 @@ describe('DecisionPanel (spec 018)', () => {
       expect(cure).toBeDisabled();
       expect(cure).toHaveTextContent('The temple turns outlaws away');
     }
+  });
+
+  it('tells how shaken a boss is, in words (stage 4)', () => {
+    const { campaign, state } = bossCampaign('boss-troll');
+    render(
+      <DecisionPanel
+        decision={renderDecision(state, campaign, 'en')!}
+        onChoose={() => {}}
+      />,
+    );
+    expect(screen.getByText('The enemy stands firm')).toBeInTheDocument();
+  });
+
+  it('asks whether to welcome a newcomer (stage 4)', async () => {
+    const { campaign, state } = recruitCampaign();
+    const onChoose = vi.fn();
+    const name = campaign.arcs[0].recruits![0].character.firstName;
+    render(
+      <DecisionPanel
+        decision={renderDecision(state, campaign, 'en')!}
+        onChoose={onChoose}
+      />,
+    );
+    await userEvent.click(
+      screen.getByRole('button', { name: `Welcome ${name}` }),
+    );
+    expect(onChoose).toHaveBeenCalledWith(0);
+  });
+
+  it('offers an errand to each member in town (stage 4)', async () => {
+    const { campaign, state } = townCampaign();
+    const onChoose = vi.fn();
+    render(
+      <DecisionPanel
+        decision={renderDecision(state, campaign, 'en')!}
+        onChoose={onChoose}
+      />,
+    );
+    await userEvent.click(
+      screen.getByRole('button', { name: /Korvus goes off alone/ }),
+    );
+    const errand = state.pending!.options.find(
+      (o) => o.service === 'errand' && o.member === 'm1',
+    )!;
+    expect(onChoose).toHaveBeenCalledWith(errand.index);
+  });
+
+  it('shows a clashing option like any other (no warning before choosing)', () => {
+    const shown = (clashes?: ('lawful' | 'good')[]) => {
+      const { container, unmount } = render(
+        <DecisionPanel
+          decision={{
+            ...decision,
+            options: decision.options.map((o) => ({
+              ...o,
+              ...(clashes && { clashes }),
+            })),
+          }}
+          onChoose={() => {}}
+        />,
+      );
+      const html = container.innerHTML;
+      unmount();
+      return html;
+    };
+    expect(shown(['lawful', 'good'])).toBe(shown());
   });
 });

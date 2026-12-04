@@ -13067,7 +13067,7 @@
       "start": "start",
       "family": "body",
       "places": ["road", "river", "mountain", "forest"],
-      "weight": 0.6,
+      "weight": 0.4,
       "threshold": 2,
       "nodes": {
         "start": {
@@ -13372,7 +13372,7 @@
       "start": "start",
       "family": "body",
       "places": ["mountain", "ruins", "coast"],
-      "weight": 0.5,
+      "weight": 0.35,
       "threshold": 2,
       "nodes": {
         "start": {
@@ -13637,7 +13637,7 @@
       "stages": ["middle", "twist"],
       "start": "start",
       "family": "body",
-      "weight": 0.6,
+      "weight": 0.4,
       "threshold": 2,
       "nodes": {
         "start": {
@@ -15605,6 +15605,7 @@
           "min": 2
         }
       },
+      "weight": 0.5,
       "nodes": {
         "start": {
           "options": [
@@ -15686,6 +15687,7 @@
           "min": 2
         }
       },
+      "weight": 0.5,
       "nodes": {
         "start": {
           "options": [

@@ -448,6 +448,8 @@ export type CampaignTexts = {
     missing: string;
     seasons: Record<Season, string>;
   };
+  /** Stage 4: a newcomer's question, and the company's refusal (`{actor}` = the recruit). */
+  recruits: { prompt: string[]; declined: string[] };
 };
 
 export const CAMPAIGN_TEXTS = {

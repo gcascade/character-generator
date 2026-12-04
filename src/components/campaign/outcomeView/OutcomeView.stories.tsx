@@ -63,3 +63,18 @@ export const Road: Story = {
     },
   },
 };
+export const Tensions: Story = {
+  args: {
+    text: 'Korvus talks the knights out of the toll with a story nobody believes.',
+    entry: {
+      ...meta.args.entry,
+      roll: 30,
+      outcome: 'success',
+      effects: [
+        { kind: 'offended', member: 'm2' },
+        { kind: 'bond', member: 'm1', other: 'm2', value: -1 },
+        { kind: 'progress', member: 'm1', skill: 'deception', value: 4 },
+      ],
+    },
+  },
+};

@@ -16,6 +16,8 @@ const option: OptionView = {
     { source: 'dire.gravelyIll', value: -10 },
     { source: 'item.item-rope', value: 5 },
     { source: 'fatigue', value: -5 },
+    { source: 'passive.climber', value: 10 },
+    { source: 'bond', value: 5 },
   ],
   available: true,
 };
@@ -84,5 +86,11 @@ describe('ChanceBreakdown (spec 018)', () => {
       />,
     );
     expect(container).toBeEmptyDOMElement();
+  });
+
+  it('names passives and bonds (stage 4)', () => {
+    render(<ChanceBreakdown option={option} actorName="Mira" />);
+    expect(screen.getByText('Climbing gear')).toBeInTheDocument();
+    expect(screen.getByText('Bond')).toBeInTheDocument();
   });
 });

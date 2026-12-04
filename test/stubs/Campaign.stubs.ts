@@ -1,5 +1,6 @@
 import {
   applyEffects,
+  beginSituation,
   choose,
   serviceDecision,
   startCampaign,
@@ -110,4 +111,47 @@ export const shopCampaign = (building: BuildingKind = 'merchant', name = 9) => {
   state.town = { ...state.town!, building, entered: [building] };
   state.pending = serviceDecision(state, campaign, building);
   return { campaign, state };
+};
+
+/** A boss fight just begun (stage 4): the troll of the high road by default. */
+export const bossCampaign = (id = 'boss-troll') => {
+  const { campaign, state } = playedCampaign(0);
+  const copy = structuredClone(state);
+  beginSituation(copy, campaign, id);
+  return { campaign, state: copy };
+};
+
+/** A newcomer waiting for the company's answer (stage 4): the arc's generated recruit. */
+export const recruitCampaign = () => {
+  const { campaign, state } = playedCampaign(0);
+  const copy = structuredClone(state);
+  const recruit = campaign.arcs[0].recruits![0].id;
+  copy.situation = undefined;
+  copy.offered = [recruit];
+  copy.offer = { member: recruit, situationId: 'recruit-cage' };
+  copy.pending = {
+    kind: 'recruit',
+    recruit,
+    options: ['accept', 'decline'].map((id, index) => ({
+      index,
+      id,
+      modifiers: [],
+      available: true,
+    })),
+  };
+  return { campaign, state: copy };
+};
+
+/** A company grown closer and apart, a skill grown, a member away (stage 4). */
+export const splitCampaign = () => {
+  const { campaign, state } = playedCampaign(0);
+  const copy = structuredClone(state);
+  const [first, second, third] = copy.order;
+  copy.bonds = { [[first, second].sort().join('|')]: 4 };
+  copy.bonds[[first, third].sort().join('|')] = -3;
+  copy.members[first].skills.values.stealth += 5;
+  copy.members[first].items = [...copy.members[first].items, 'item-lantern'];
+  copy.members[third].status = 'away';
+  copy.members[third].awayUntil = copy.situations + 2;
+  return { campaign, state: copy };
 };
