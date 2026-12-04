@@ -94,8 +94,6 @@ type OptionView = {
   index: number; id: string; approach?: string; skill?: Skill; actor?: string;
   chance?: number;                   // success or better: max(chance, 10), capped at 90
   modifiers: { source: string; value: number }[];
-  risk?: 'clash';                    // alignment clash
-  offends?: string[];                // member ids
   cost?: { gold?: number; days?: number; supplies?: number };
   available: boolean; reason?: string;
 };

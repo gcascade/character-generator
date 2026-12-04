@@ -893,8 +893,9 @@ characters and characters from My collection.
   - content: ≥ 15 options with `bonusFor` a passive, ≥ 6 with `needs.passive`.
 - **Alignment tensions** (US1f, FR-006i, R10):
   - an option with `clashes` offends the free members, other than the actor, whose alignment has the opposite part
-    (lawful ↔ chaotic, good ↔ evil). The option view lists them (`offends`) and the panel says "Would offend
-    Liriel" before choosing;
+    (lawful ↔ chaotic, good ↔ evil). Nothing tells it before choosing (maintainer feedback: surprises): the option
+    view has no `offends`, the panel shows a clashing option like any other, and the offended members are only
+    known from the outcome;
   - taking it lowers each offended member's bond with the actor by 1 (`state.bonds`, pair key `m1|m2` sorted,
     −5..+5) and fills their hidden discontent gauge (maintainer feedback: the gauge is never shown and must not be
     guessable):
@@ -945,11 +946,11 @@ random policy takes clashing options with probability 1/2 and accepts recruits w
   - `SituationWhen.desperate`, `betrayer`, `collection`; effects `outOfFight`, `away`, `recruit`;
   - `MemberState.base`, `discontent`, `tolerance`, `awayUntil`; `CampaignState.bonds`, `betrayer`, `lastDeath`, `errand`;
     `situation.pressure`, `situation.out`;
-  - `OptionView.offends`, reason `passive`; the `recruit` decision; entries `recruit`, `rejoin`, `departure`;
+  - reason `passive` (no `offends` on option views: clashes are never shown before choosing); the `recruit` decision; entries `recruit`, `rejoin`, `departure`;
   - `AppliedEffect`s `progress`, `offended`, `left`, `betrayed`, `joined`, `away`, `rejoined`, `outOfFight`,
     `resisted`, `bond`.
 - [ ] T074 [P] Add the UI strings to `src/data/locales/{en,fr}/ui.json`:
-  - pressure words, "Would offend {names}", the recruit card (accept, decline, "{name} would join"), errands;
+  - pressure words, the recruit card (accept, decline, "{name} would join"), errands;
   - member states (away, at odds with {name}, close to {name}) with hints; protest lines (several per locale), no
     mood words for the hidden gauge;
   - the breakdown sources `passive.*` and `bond`, the reason `passive`, passive names and hints;
@@ -980,7 +981,7 @@ random policy takes clashing options with probability 1/2 and accepts recruits w
 - [ ] T079 Add recruits to `src/content/campaign.ts`: snapshots in `startCampaign` / `choose` (`pool`), weights,
   cooldown, the `recruit` decision, joining.
 - [ ] T080 Add progress, passives and tensions to `src/content/campaign.ts`: `progress`, `base`, the ceiling; passive
-  modifiers, `needs.passive`, `pathfinder`, `poisonResist`; `offends`, `discontent`, bonds, departures, betrayals.
+  modifiers, `needs.passive`, `pathfinder`, `poisonResist`; offended members, the hidden `discontent`, bonds, departures, betrayals.
 - [ ] T081 Add splitting to `src/content/campaign.ts`: the `away` effect, `awayUntil`, rejoining, errands in town.
 - [ ] T082 Render the new decisions and entries in `src/content/campaignText.ts`: the recruit decision, boss steps
   (the enemy's move), pressure words, recruit / departure / betrayal / rejoin lines, `{recruit}` placeholder.
@@ -1013,15 +1014,16 @@ the ceiling, passives change chances and options.
 
 ## Phase 21: User Story 1f — Alignment tensions (Priority: P2)
 
-**Independent test**: take clashing options with a mixed company; check warnings, protests, departures, betrayals.
+**Independent test**: take clashing options with a mixed company; check that nothing warns before choosing, then protests, departures, betrayals.
 
 - [ ] T089 [P] [US1f] Engine tests in `src/content/campaign.tension.test.ts`: who is offended, bonds, the hidden gauge
   (tolerance within its range, 1–3 per clash, no break below the tolerance, breaks only by chance above it, the
   same campaign always breaking at the same clash), an evil member's betrayal situation, `bond` modifiers, victories
   soothing, `forbids` still respected. A component test checks that no rendered text or attribute depends on
   `discontent` or `tolerance` (two states differing only there render the same sheet and panel).
-- [ ] T090 [US1f] `DecisionPanel`: "Would offend …" under clashing options (a `HintChip` explaining bonds);
-  `CompanySheet`: at odds / close (never the gauge); `Journal` and the tale: departures and betrayals. Tests and
+- [ ] T090 [US1f] `DecisionPanel` shows clashing options like any other (a test renders an option with and
+  without `clashes` and finds the same output); `OutcomeView`: the protests (`offended` chips naming who
+  disapproves); `CompanySheet`: at odds / close (never the gauge); `Journal` and the tale: departures and betrayals. Tests and
   stories.
 
 ## Phase 22: Splitting the company (FR-006n)
@@ -1038,7 +1040,7 @@ the ceiling, passives change chances and options.
   1,000 decisions < 100 ms.
 - [ ] T094 [P] Update CLAUDE.md with a section "Campaign stage 4: bosses, recruits, tensions (spec 018)".
 - [ ] T095 [P] Check the `quickstart.md` stage-4 scenario by hand; screenshots EN/FR at 1280 and 390 px (a boss
-  step, a recruit card, an offending option, an errand).
+  step, a recruit card, a protest after a clashing option, an errand).
 - [ ] T096 Run `npm run test:run`, `npm run typecheck`, `npm run lint`, `npm run build` and the Storybook build.
 - [ ] T097 Mark T073–T096 done here and open the pull request.
 

@@ -112,9 +112,10 @@
 ## R10 — Alignment tensions
 
 - **Decision**: options may carry `clashes` (alignment components: lawful, chaotic, good, evil).
-  - Members whose alignment opposes the option are named before choosing.
+  - Nothing marks a clashing option before choosing; the offended members protest in the outcome (maintainer
+    feedback: surprises).
   - Taking the option lowers their bonds with the actor and adds to their `discontent`.
-  - At thresholds, a member leaves or, if evil, may later betray (a situation).
+  - Discontent is a hidden gauge with a hidden per-member tolerance; past it, a member may leave or, if evil, may later betray (a situation).
   - A member never acts on an option their alignment forbids (`forbids`, for example a lawful member and `lie`).
 - **Rationale**: the maintainer's answer (tensions).
 
