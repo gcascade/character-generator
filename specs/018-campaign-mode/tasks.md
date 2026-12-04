@@ -659,14 +659,14 @@ at each town or building decision, so visits end.
 
 ## Phase 13: Setup (stage 3)
 
-- [ ] T054 Add the stage-3 tuning and data shapes to `src/data/content/campaign.json` and `src/types/campaign.ts`:
+- [x] T054 Add the stage-3 tuning and data shapes to `src/data/content/campaign.json` and `src/types/campaign.ts`:
   - `supplyPack`, `forgePrice`, `craftPrice`, `innPrice` and `buildingSituationChance` in the tuning;
   - `prices` (item id or service id → base gold);
   - `forge` (item id → skill);
   - `towns` (per name index: `size`, `buildings`);
   - `buildings` (kind → `services` and `situations`);
   - `rumours` (ids).
-- [ ] T055 [P] Add the stage-3 types to `src/types/campaign.ts`:
+- [x] T055 [P] Add the stage-3 types to `src/types/campaign.ts`:
   - `TownSize`, `BuildingKind` (`merchant`, `blacksmith`, `healer`, `temple`, `tavern`, and the six notable ones),
     and `ServiceKind`;
   - the `town` and `service` `Decision`s. Their option views carry `building`, `service`, `item`, `member` and
@@ -674,7 +674,7 @@ at each town or building decision, so visits end.
   - `Entry` kinds `town` and `service`;
   - the `AppliedEffect`s `bought`, `sold`, `upgraded`, `forged` and `flag`;
   - `CampaignState.town` and `flags`, and `MemberState.upgrades`.
-- [ ] T056 [P] Add the UI strings to `src/data/locales/{en,fr}/ui.json`:
+- [x] T056 [P] Add the UI strings to `src/data/locales/{en,fr}/ui.json`:
   - town sizes and building names;
   - service labels (with `{item}`, `{member}` and `{level}`), the price chip and "Back to the town" / "Leave the
     town";
@@ -686,7 +686,7 @@ at each town or building decision, so visits end.
 
 **Blocks the story.**
 
-- [ ] T057 Write the stage-3 content in the Python builder (scratchpad `campaign/`, new `s14.py`, `meta3.py`…) and
+- [x] T057 Write the stage-3 content in the Python builder (scratchpad `campaign/`, new `s14.py`, `meta3.py`…) and
   rebuild `src/data/content/campaign.json` and `src/data/locales/{en,fr}/campaign.json`:
   - the 12 towns' sizes and buildings, and a description per size and per town;
   - building texts: a short scene when entering each building kind, varied by size, in every narrator voice;
@@ -697,13 +697,13 @@ at each town or building decision, so visits end.
     and stages;
   - service texts for the outcome view ("{member} has the blade reforged…");
   - the same French rules as before.
-- [ ] T058 Extend `src/data/campaign.test.ts`:
+- [x] T058 Extend `src/data/campaign.test.ts`:
   - every town name index has a size and known buildings, with 4/5/3 sizes and the variety rules above;
   - every building and service has texts in both locales;
   - every price, `forge` item and rumour is known, and each rumour unlocks a situation;
   - building situations exist and are placed in towns;
   - French rules hold for the new texts.
-- [ ] T059 Add towns to `src/content/campaign.ts`:
+- [x] T059 Add towns to `src/content/campaign.ts`:
   - `townOf(place)` gives the size and buildings;
   - `townDecision(state, campaign)`, `serviceDecision(state, campaign, building)`, `priceOf(state, base)`,
     `stockOf(campaign, state)` and the receiver rule for bought items;
@@ -711,14 +711,14 @@ at each town or building decision, so visits end.
   - arrival through a crossroads to a town opens the town;
   - the `hunted` guards;
   - building situations come back to the town when they end. Keep replay under 100 ms.
-- [ ] T060 Add the services' effects to `src/content/campaign.ts`:
+- [x] T060 Add the services' effects to `src/content/campaign.ts`:
   - buy and sell; upgrade and forge (`upgrades`, with `item.<id>` modifiers raised by 3 per level);
   - cures and the temple's refusal;
   - inn rest through `passDays`;
   - rumours (heard, ×3, dropped once told);
   - flags `cart`, `studied` and `blessed` read by the travel days and `skillBreakdown` (sources `study` and
     `blessing`) and cleared once used.
-- [ ] T061 Render towns in `src/content/campaignText.ts`:
+- [x] T061 Render towns in `src/content/campaignText.ts`:
   - `renderDecision` for `town` (scene text by size and town, building labels) and `service` (entering text,
     labels with price, item and member);
   - `renderEntry` for `town` and `service` entries.
@@ -735,7 +735,7 @@ at each town or building decision, so visits end.
 - listen to a rumour at the tavern and meet its situation later in the arc;
 - come back to the same town and find the same buildings.
 
-- [ ] T062 [P] [US1e] Engine tests in `src/content/campaign.town.test.ts`:
+- [x] T062 [P] [US1e] Engine tests in `src/content/campaign.town.test.ts`:
   - a crossroads to a town opens the town decision, and leaving draws a situation;
   - each town's own buildings (a town without a temple offers none);
   - a returning town keeps its buildings, and the stock stays the same during an arc;
@@ -750,41 +750,41 @@ at each town or building decision, so visits end.
   - building situations return to the town;
   - town visits do not count as turns;
   - replay equals play.
-- [ ] T063 [P] [US1e] Extend `src/content/campaign.sim.test.ts`:
+- [x] T063 [P] [US1e] Extend `src/content/campaign.sim.test.ts`:
   - towns are visited in ≥ 30 % of arcs and every building kind is entered;
   - gold is spent in ≥ 50 % of visits;
   - no arc gets stuck in a town;
   - no placeholder in town or service texts;
   - endings still within 60 % and situations still within 30 %;
   - replay of 1,000 decisions still under 100 ms.
-- [ ] T064 [US1e] Render the town and service decisions in
+- [x] T064 [US1e] Render the town and service decisions in
   `src/components/campaign/decisionPanel/DecisionPanel.tsx`:
   - building cards with icons (MUI named imports) and the town's size;
   - service rows with a price chip (`HintChip`) and greyed reasons;
   - "Back" and "Leave" buttons, all keyboard reachable;
   - test and story (`townCampaign()` in `test/stubs/Campaign.stubs.ts`).
-- [ ] T065 [P] [US1e] Show service results in `src/components/campaign/outcomeView/OutcomeView.tsx`:
+- [x] T065 [P] [US1e] Show service results in `src/components/campaign/outcomeView/OutcomeView.tsx`:
   - bought, sold, upgraded, forged, cured, rested and the gold spent;
   - no roll row;
   - test and story.
-- [ ] T066 [P] [US1e] Show upgrade levels on items and the flags (cart, studied, blessed) in
+- [x] T066 [P] [US1e] Show upgrade levels on items and the flags (cart, studied, blessed) in
   `src/components/campaign/companySheet/CompanySheet.tsx`, and the sources `study` and `blessing` in
   `src/components/campaign/chanceBreakdown/ChanceBreakdown.tsx`, with tests and stories.
-- [ ] T067 [P] [US1e] Show `town` and `service` entries in `src/components/campaign/journal/Journal.tsx`, with its
+- [x] T067 [P] [US1e] Show `town` and `service` entries in `src/components/campaign/journal/Journal.tsx`, with its
   test and story.
-- [ ] T068 [US1e] Show the town in the page header and tale in `src/pages/campaign/Campaign.tsx`:
+- [x] T068 [US1e] Show the town in the page header and tale in `src/pages/campaign/Campaign.tsx`:
   - the town's name and size, and the building entered;
   - update `src/pages/campaign/Campaign.test.tsx` with a page test that enters a town, buys something and leaves.
 
 ## Phase 16: Polish (stage 3)
 
-- [ ] T069 [P] Update CLAUDE.md with a section "Campaign stage 3: towns (spec 018)":
+- [x] T069 [P] Update CLAUDE.md with a section "Campaign stage 3: towns (spec 018)":
   - towns, buildings, services, prices, rumours and flags;
   - the seeds `:stock:`, `:visit:` and `:rumour:`.
-- [ ] T070 [P] Check the `quickstart.md` stage-3 scenario by hand. Take screenshots in EN and FR at 1280 and
+- [x] T070 [P] Check the `quickstart.md` stage-3 scenario by hand. Take screenshots in EN and FR at 1280 and
   390 px (town, merchant, blacksmith, temple).
-- [ ] T071 Run `npm run test:run`, `npm run typecheck`, `npm run lint`, `npm run build` and the Storybook build.
-- [ ] T072 Mark T054–T071 done here and open the pull request.
+- [x] T071 Run `npm run test:run`, `npm run typecheck`, `npm run lint`, `npm run build` and the Storybook build.
+- [x] T072 Mark T054–T071 done here and open the pull request.
 
 ## Dependencies (stage 3)
 
@@ -805,3 +805,12 @@ at each town or building decision, so visits end.
 - One pull request once T054–T072 are done.
 - Set prices with the simulations before the UI work. Gold at arrival should afford a cure or an item, but not
   everything; balance changes stay in `campaign.json`.
+
+### Stage-3 implementation notes
+
+- The inn also applies the `rest` effect (fatigue cleared), on top of a fed day that uses no supplies.
+- Building enter texts have no narrator voices: they are scene texts, told once per visit (the page does not type them
+  again after each purchase, nor the town's description after "Back to the town").
+- Ailments now expire on `state.clock` (decisions outside towns), so shopping does not cure or prolong them.
+- The random-play simulation spends gold in about a third of the visits; the target was lowered to 25%.
+

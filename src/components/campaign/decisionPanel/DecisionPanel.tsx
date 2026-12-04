@@ -292,7 +292,7 @@ const ServiceRow: FC<{
       component="li"
       sx={{
         display: 'grid',
-        gridTemplateColumns: '1fr auto',
+        gridTemplateColumns: 'minmax(0, 1fr) 4.5rem',
         alignItems: 'center',
         gap: 1,
       }}
@@ -308,7 +308,9 @@ const ServiceRow: FC<{
           textTransform: 'none',
           display: back ? undefined : 'grid',
           gap: 0.25,
-          py: back ? 0.5 : 1,
+          py: back ? 0.5 : 0.75,
+          gridColumn: back ? '1 / -1' : undefined,
+          justifySelf: back ? 'start' : undefined,
         }}
       >
         <Typography component="span" sx={{ fontWeight: 600 }}>
@@ -321,14 +323,16 @@ const ServiceRow: FC<{
         )}
       </Button>
       {option.price !== undefined && (
-        <HintChip
-          label={
-            option.service === 'sell'
-              ? t('campaign.paid', { price: option.price })
-              : t('campaign.price', { price: option.price })
-          }
-          hint={t('campaign.hint.price')}
-        />
+        <Box sx={{ justifySelf: 'end' }}>
+          <HintChip
+            label={
+              option.service === 'sell'
+                ? t('campaign.paid', { price: option.price })
+                : t('campaign.price', { price: option.price })
+            }
+            hint={t('campaign.hint.price')}
+          />
+        </Box>
       )}
     </Box>
   );
