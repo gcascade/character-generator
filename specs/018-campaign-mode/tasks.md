@@ -925,7 +925,7 @@ random policy takes clashing options with probability 1/2 and accepts recruits w
 | US1f | alignment clashes, bonds, discontent, departures and betrayals |
 | FR-006n | members away, errands in town |
 
-## Phase 16: Setup (stage 4)
+## Phase 17: Setup (stage 4)
 
 - [ ] T073 Add the stage-4 shapes to `src/types/campaign.ts`:
   - `Boss`, `Villain.bossId`, `CampaignContent.bosses` and `passives`, the tuning (`recruitWeights`,
@@ -945,7 +945,7 @@ random policy takes clashing options with probability 1/2 and accepts recruits w
 - [ ] T075 [P] Accept `Arc.recruits` in `src/content/storedCampaigns.ts` (zod, the same `Member` schema as the
   company) and fill missing generated recruits from the seed on load.
 
-## Phase 17: Foundational (stage 4)
+## Phase 18: Foundational (stage 4)
 
 **Blocks the stories.**
 
@@ -973,7 +973,7 @@ random policy takes clashing options with probability 1/2 and accepts recruits w
 - [ ] T082 Render the new decisions and entries in `src/content/campaignText.ts`: the recruit decision, boss steps
   (the enemy's move), pressure words, recruit / departure / betrayal / rejoin lines, `{recruit}` placeholder.
 
-## Phase 18: User Story 2b — Boss fights (Priority: P2)
+## Phase 19: User Story 2b — Boss fights (Priority: P2)
 
 **Independent test**: play every boss with scripted rolls; check steps, pressure, `beaten`, defeats and the member
 out of the fight.
@@ -984,7 +984,7 @@ out of the fight.
 - [ ] T084 [US2b] Show the enemy's move and the pressure word in `DecisionPanel` and `TaleView`; `announce-boss`
   opens the fight. Tests and stories.
 
-## Phase 19: User Story 2c — Recruits, progress, passives (Priority: P2)
+## Phase 20: User Story 2c — Recruits, progress, passives (Priority: P2)
 
 **Independent test**: long scripted campaigns; recruits appear with a reason and can be declined, skills rise within
 the ceiling, passives change chances and options.
@@ -999,7 +999,7 @@ the ceiling, passives change chances and options.
 - [ ] T088 [US2c] `CampaignProvider` passes My collection (saved characters outside the company) as `pool`; a page
   test accepts a recruit and sees them in the company.
 
-## Phase 20: User Story 1f — Alignment tensions (Priority: P2)
+## Phase 21: User Story 1f — Alignment tensions (Priority: P2)
 
 **Independent test**: take clashing options with a mixed company; check warnings, protests, departures, betrayals.
 
@@ -1010,14 +1010,14 @@ the ceiling, passives change chances and options.
   `CompanySheet`: uneasy / resentful, at odds / close; `Journal` and the tale: departures and betrayals. Tests and
   stories.
 
-## Phase 21: Splitting the company (FR-006n)
+## Phase 22: Splitting the company (FR-006n)
 
 - [ ] T091 [P] Engine tests in `src/content/campaign.split.test.ts`: away members never act, do not eat and rejoin;
   an errand in town is played on leaving and rejoins its member; arc ends bring everyone back.
 - [ ] T092 Errand options in the town decision (`BuildingRow`-like row with the member's portrait), "Away" on the
   company sheet, rejoin lines. Tests and stories.
 
-## Phase 22: Polish (stage 4)
+## Phase 23: Polish (stage 4)
 
 - [ ] T093 Extend `src/content/campaign.sim.test.ts`: fights ≤ 1/4 of situations, bosses beaten and lost, recruits
   (never > 6), progress within ceilings, departures happen, away members never act, endings still mixed, replay of
