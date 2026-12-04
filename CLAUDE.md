@@ -254,6 +254,27 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
 - `withSeededRandom(seed, fn)` (`random.ts`) swaps `Math.random` and `crypto` while `fn` runs (seeded characters in
   tests and simulations); `campaign.sim.test.ts` plays 1,000 arcs.
 
+## Campaign stage 2: time and roads (spec 018)
+
+- Calendar: `seasonOf(campaign, day)` (seasons of `tuning.seasonDays` from `startSeason`, drawn from `${seed}:season`;
+  older campaigns get the same draw). Every day passes through `passDays`: one ration per free member (`supplies` are
+  person-days), hunger without food (−5 per level from 2, capped at −20; from `starveFrom`, `exhausted`/`sick` every
+  other day, never death), season changes and the villain's clock. Arcs start `arcGapDays` later, rested, fed and
+  restocked to `restockDays` per member.
+- Villain's clock: `villainClock = day − arcDay + villainBonus` (`{ villain: n }` effects); each `villainDays`
+  threshold is told once (`announce-villain-<n>`) and gives −`villainPenalty` to climax options (source `villain`);
+  a climax reached before the first one gives `swiftReward` (`announce-swift`).
+- Fatigue: travel days over `travelFatigue`, and lost melee/ranged rolls; `rest` clears it.
+- Crossroads (`crossroadsFor`, `${seed}:road:${arc}:${turn}`): between two situations (never first, never before the
+  climax), 2–3 destinations of distinct kinds (sometimes a known place), travel days and danger from
+  `CAMPAIGN.places`, plus a day's camp when someone's fatigue is ≥ 2. The kind filters the next draw (`places`,
+  place-free situations everywhere, fallback to any place); danger weighs encounters (`dangerWeight`).
+- Places are `{ kind, name }` (an index into `places.<kind>` of the locale texts, names carry their article: never
+  `{place}` after à/de/le); the first arc starts in the party hook's kind (`hookPlaces`, `Arc.placeId`).
+- Situations: `seasons` (only then), `bonusFor` `season.<id>` (source `season`), `needs.season` (reason `season`),
+  `when.noSupplies` (food short, ×3). Entries now include `crossroads` and `announcement` (narrator lines
+  `announce-*`, rendered with the playback voice) and carry their `day`.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

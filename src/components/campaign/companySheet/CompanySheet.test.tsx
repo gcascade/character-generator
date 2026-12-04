@@ -1,4 +1,4 @@
-import { troubledCampaign } from '@Test/stubs/Campaign.stubs';
+import { hungryCampaign, troubledCampaign } from '@Test/stubs/Campaign.stubs';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
@@ -19,6 +19,16 @@ describe('CompanySheet (spec 018)', () => {
     expect(
       within(sheet).getByRole('listitem', { name: 'Eira' }),
     ).toBeInTheDocument();
+  });
+
+  it('shows rations as days of food, and who is hungry', () => {
+    const { campaign, state } = hungryCampaign();
+    render(<CompanySheet campaign={campaign} state={state} />);
+    const sheet = screen.getByRole('region', { name: 'The company' });
+    expect(within(sheet).getByText('0 rations (0 days)')).toBeInTheDocument();
+    const korvus = within(sheet).getByRole('listitem', { name: 'Korvus' });
+    expect(within(korvus).getByText('Hunger (3)')).toBeInTheDocument();
+    expect(within(korvus).getByText('Tired (2)')).toBeInTheDocument();
   });
 
   it('shows a revealed secret and the fallen', () => {

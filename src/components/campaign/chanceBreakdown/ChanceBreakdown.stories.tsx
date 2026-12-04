@@ -32,3 +32,17 @@ export const Cursed: Story = {
     option: { ...meta.args.option, base: 5, chance: 10, worseOfTwo: true },
   },
 };
+export const HungryInWinter: Story = {
+  args: {
+    option: {
+      ...meta.args.option,
+      chance: 25,
+      modifiers: [
+        { source: 'difficulty', value: -10 },
+        { source: 'fatigue', value: -10 },
+        { source: 'hunger', value: -10 },
+        { source: 'season', value: -10 },
+      ],
+    },
+  },
+};

@@ -1,4 +1,4 @@
-import { playedCampaign } from '@Test/stubs/Campaign.stubs';
+import { hungryCampaign, playedCampaign } from '@Test/stubs/Campaign.stubs';
 import { Meta, StoryObj } from '@storybook/react-vite';
 import Journal from './Journal';
 
@@ -14,3 +14,4 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const Empty: Story = { args: playedCampaign(0) };
+export const Hungry: Story = { args: hungryCampaign() };

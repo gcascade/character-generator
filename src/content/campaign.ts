@@ -797,6 +797,7 @@ const announce = (
     outcome: 'auto',
     effects,
     index: state.index,
+    day: state.day,
   };
   state.log.push(entry);
   state.history.push(entry);
@@ -1158,7 +1159,7 @@ const crossroadsNow = (state: CampaignState, campaign: Campaign) =>
     T.crossroadsChance;
 
 /** 2–3 destinations of distinct kinds, sometimes a known place, and a camp when tired (R8). */
-const crossroadsDecision = (
+export const crossroadsFor = (
   state: CampaignState,
   campaign: Campaign,
 ): Decision => {
@@ -1171,13 +1172,18 @@ const crossroadsDecision = (
   if (known.length && random.next() < 1 / 3) {
     places.push({ place: random.pick(known), known: true });
   }
-  const kinds = PLACE_KINDS.filter((k) => !places.some((p) => p.place.kind === k));
+  const kinds = PLACE_KINDS.filter(
+    (k) => !places.some((p) => p.place.kind === k),
+  );
   while (places.length < count) {
     const kind = random.pick(kinds);
     kinds.splice(kinds.indexOf(kind), 1);
     places.push({ place: newPlace(state, random, kind), known: false });
   }
-  places.sort((a, b) => PLACE_KINDS.indexOf(a.place.kind) - PLACE_KINDS.indexOf(b.place.kind));
+  places.sort(
+    (a, b) =>
+      PLACE_KINDS.indexOf(a.place.kind) - PLACE_KINDS.indexOf(b.place.kind),
+  );
   const options: OptionView[] = places.map((destination, index) => {
     const data = CAMPAIGN.places[destination.place.kind];
     const [min, max] = data.travel;
@@ -1191,9 +1197,7 @@ const crossroadsDecision = (
       available: true,
     };
   });
-  const tired = freeMembers(state).some(
-    (id) => state.members[id].fatigue >= 2,
-  );
+  const tired = freeMembers(state).some((id) => state.members[id].fatigue >= 2);
   if (tired) {
     options.push({
       index: options.length,
@@ -1227,7 +1231,7 @@ const finishSituation = (
     return;
   }
   if (crossroadsNow(state, campaign)) {
-    state.pending = crossroadsDecision(state, campaign);
+    state.pending = crossroadsFor(state, campaign);
     return;
   }
   drawSituation(state, campaign);
@@ -1243,6 +1247,7 @@ const resolveCrossroads = (
   if (!view) return false;
   const ctx = contextFor(state, campaign, 'road');
   const days = view.cost?.days ?? 0;
+  const day = state.day;
   if (view.id === 'camp') applyEffect(ctx, { rest: true });
   ctx.applied.push({ kind: 'days', value: days });
   passDays(ctx, days);
@@ -1263,6 +1268,7 @@ const resolveCrossroads = (
     outcome: 'auto',
     effects: ctx.applied,
     index: state.index,
+    day,
   };
   state.log.push(entry);
   state.history.push(entry);
@@ -1293,6 +1299,7 @@ const resolveSituation = (
       : others.length
         ? random.pick(others)
         : undefined;
+  const day = state.day;
   let outcome: Outcome = 'auto';
   let roll: number | undefined;
   let rolls: number[] | undefined;
@@ -1360,6 +1367,7 @@ const resolveSituation = (
     outcome,
     effects: ctx.applied,
     index: state.index,
+    day,
   };
   state.log.push(entry);
   state.history.push(entry);

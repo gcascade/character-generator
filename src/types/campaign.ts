@@ -400,6 +400,8 @@ export type Entry = {
   effects: AppliedEffect[];
   /** Index of the decision in the campaign. */
   index: number;
+  /** The day the decision was taken (stage 2). */
+  day?: number;
 };
 
 /** What an effect did, for chips and the journal. */

@@ -33,7 +33,63 @@ const decision: RenderedDecision = {
   ],
 };
 
+const ways: RenderedDecision = {
+  kind: 'crossroads',
+  text: 'The road forks at a weathered milestone.',
+  options: [
+    {
+      index: 0,
+      id: 'marsh',
+      label: 'The Sorrowfen',
+      destination: { place: { kind: 'marsh', name: 0 }, known: true },
+      cost: { days: 2 },
+      danger: 'high',
+      modifiers: [],
+      available: true,
+    },
+    {
+      index: 1,
+      id: 'town',
+      label: 'Millbridge',
+      destination: { place: { kind: 'town', name: 0 }, known: false },
+      cost: { days: 1 },
+      danger: 'low',
+      modifiers: [],
+      available: true,
+    },
+    {
+      index: 2,
+      id: 'camp',
+      label: 'camp',
+      cost: { days: 1 },
+      modifiers: [],
+      available: true,
+    },
+  ],
+};
+
 describe('DecisionPanel (spec 018)', () => {
+  it('offers the ways of a crossroads: where, how long, how dangerous (stage 2)', async () => {
+    const onChoose = vi.fn();
+    render(<DecisionPanel decision={ways} onChoose={onChoose} />);
+    expect(
+      screen.getByRole('heading', { name: 'Which way?' }),
+    ).toBeInTheDocument();
+    const marsh = screen.getByRole('button', { name: /The Sorrowfen/ });
+    expect(marsh).toHaveTextContent('Marsh — 2 days on the road');
+    expect(
+      screen.getByRole('button', { name: /Millbridge/ }),
+    ).toHaveTextContent('Town — 1 day on the road');
+    expect(screen.getByText('Dangerous')).toBeInTheDocument();
+    expect(screen.getByText('Quiet')).toBeInTheDocument();
+    expect(screen.getByText('Known place')).toBeInTheDocument();
+    expect(screen.queryByText(/Why/)).not.toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole('button', { name: /Make camp for a day/ }),
+    );
+    expect(onChoose).toHaveBeenCalledWith(2);
+  });
+
   it('shows who acts and the chance, and explains it', async () => {
     const onChoose = vi.fn();
     render(<DecisionPanel decision={decision} onChoose={onChoose} />);

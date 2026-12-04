@@ -11,15 +11,21 @@ import { characterOf } from '../../../content/campaign';
 import { entryOption, renderEntry } from '../../../content/campaignText';
 import { useLocale, useT } from '../../../i18n';
 import { outcomeToken } from '../../../themes/palette';
+import type { Voice } from '../../../content/storedPlayback';
 import type { Campaign, CampaignState } from '../../../types/campaign';
 
-type JournalProps = { campaign: Campaign; state: CampaignState };
+type JournalProps = {
+  campaign: Campaign;
+  state: CampaignState;
+  /** The narrator's voice for announcements. */
+  voice?: Voice;
+};
 
 /** The arc so far, folded, newest last (spec 018 US1g). */
-const Journal: FC<JournalProps> = ({ campaign, state }) => {
+const Journal: FC<JournalProps> = ({ campaign, state, voice = 'classic' }) => {
   const t = useT();
   const { locale } = useLocale();
-  const entries = state.log.filter((e) => e.kind === 'situation');
+  const entries = state.log.filter((e) => e.kind !== 'arcEnd');
   return (
     <Accordion disableGutters slotProps={{ heading: { component: 'h2' } }}>
       <AccordionSummary expandIcon={<ExpandIcon />}>
@@ -34,13 +40,37 @@ const Journal: FC<JournalProps> = ({ campaign, state }) => {
           </Typography>
         ) : (
           <Box component="ol" sx={{ m: 0, pl: 3, display: 'grid', gap: 1.5 }}>
-            {entries.map((entry) => {
+            {entries.map((entry, i) => {
+              if (entry.kind !== 'situation') {
+                // A road taken, or the narrator telling time passing.
+                return (
+                  <li key={`${entry.index}-${i}`}>
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        fontStyle:
+                          entry.kind === 'announcement' ? 'italic' : 'normal',
+                        color: 'text.secondary',
+                      }}
+                    >
+                      {renderEntry(
+                        entry,
+                        state,
+                        campaign,
+                        locale,
+                        state.arc,
+                        voice,
+                      )}
+                    </Typography>
+                  </li>
+                );
+              }
               const name =
                 (entry.actor &&
                   characterOf(campaign, entry.actor)?.firstName) ||
                 '';
               return (
-                <li key={entry.index}>
+                <li key={`${entry.index}-${i}`}>
                   <Typography variant="body2" sx={{ fontWeight: 600 }}>
                     {entryOption(entry, locale)}
                     {name && ` — ${name}`}{' '}
