@@ -939,7 +939,7 @@ random policy takes clashing options with probability 1/2 and accepts recruits w
 
 ## Phase 17: Setup (stage 4)
 
-- [ ] T073 Add the stage-4 shapes to `src/types/campaign.ts`:
+- [x] T073 Add the stage-4 shapes to `src/types/campaign.ts`:
   - `Boss`, `Villain.bossId`, `CampaignContent.bosses` and `passives`, the tuning (`recruitWeights`,
     `recruitCooldown`, `progressMin`/`progressMax`, `progressCeiling` 20, `skillMax` 95, `victoryProgress` 2,
     `toleranceMin` 4, `toleranceMax` 9, `clashMin` 1, `clashMax` 3, `breakChance` 0.5, `sootheMax` 2, `bondLimit` 5, `bondModifier` 5, `bossClimaxChance` 0.5, `fightShare` 0.25);
@@ -949,20 +949,20 @@ random policy takes clashing options with probability 1/2 and accepts recruits w
   - reason `passive` (no `offends` on option views: clashes are never shown before choosing); the `recruit` decision; entries `recruit`, `rejoin`, `departure`;
   - `AppliedEffect`s `progress`, `offended`, `left`, `betrayed`, `joined`, `away`, `rejoined`, `outOfFight`,
     `resisted`, `bond`.
-- [ ] T074 [P] Add the UI strings to `src/data/locales/{en,fr}/ui.json`:
+- [x] T074 [P] Add the UI strings to `src/data/locales/{en,fr}/ui.json`:
   - pressure words, the recruit card (accept, decline, "{name} would join"), errands;
   - member states (away, at odds with {name}, close to {name}) with hints; protest lines (several per locale), no
     mood words for the hidden gauge;
   - the breakdown sources `passive.*` and `bond`, the reason `passive`, passive names and hints;
   - effect chips for every new applied effect.
-- [ ] T075 [P] Accept `Arc.recruits` in `src/content/storedCampaigns.ts` (zod, the same `Member` schema as the
+- [x] T075 [P] Accept `Arc.recruits` in `src/content/storedCampaigns.ts` (zod, the same `Member` schema as the
   company) and fill missing generated recruits from the seed on load.
 
 ## Phase 18: Foundational (stage 4)
 
 **Blocks the stories.**
 
-- [ ] T076 Write the stage-4 content in the Python builder (scratchpad `campaign/`, new `meta4.py`, `s17.py`…) and
+- [x] T076 Write the stage-4 content in the Python builder (scratchpad `campaign/`, new `meta4.py`, `s17.py`…) and
   rebuild `src/data/content/campaign.json` and `src/data/locales/{en,fr}/campaign.json`:
   - 8 bosses of 3–5 steps (5 villain bosses, one per villain but one; 3 roaming), each step with 2–3 answers and four
     outcomes, a `beaten` node, critical texts (a miraculous blow, a member thrown out of the fight);
@@ -972,29 +972,42 @@ random policy takes clashing options with probability 1/2 and accepts recruits w
   - narrator lines (every voice): `announce-boss`, `announce-recruit`, `announce-departure`, `announce-betrayal`,
     `announce-rejoin`; texts for departures and betrayals per alignment;
   - the same French rules as before (never `{actor}` or `{recruit}` after de/que/le…).
-- [ ] T077 Extend `src/data/campaign.test.ts`:
+- [x] T077 Extend `src/data/campaign.test.ts`:
   - every boss has 3–5 steps, 2–3 answers each, a `beaten` node, a threshold it can reach;
   - every villain `bossId` and passive id exists; every `needs.passive` has an item that gives it;
   - the counts above, and parity of texts and placeholders in both locales.
-- [ ] T078 Add bosses to `src/content/campaign.ts`: the climax choice, roaming bosses in the draw, `pressure`,
+- [x] T078 Add bosses to `src/content/campaign.ts`: the climax choice, roaming bosses in the draw, `pressure`,
   `beaten`, `outOfFight`, the fight share.
-- [ ] T079 Add recruits to `src/content/campaign.ts`: snapshots in `startCampaign` / `choose` (`pool`), weights,
+- [x] T079 Add recruits to `src/content/campaign.ts`: snapshots in `startCampaign` / `choose` (`pool`), weights,
   cooldown, the `recruit` decision, joining.
-- [ ] T080 Add progress, passives and tensions to `src/content/campaign.ts`: `progress`, `base`, the ceiling; passive
+- [x] T080 Add progress, passives and tensions to `src/content/campaign.ts`: `progress`, `base`, the ceiling; passive
   modifiers, `needs.passive`, `pathfinder`, `poisonResist`; offended members, the hidden `discontent`, bonds, departures, betrayals.
-- [ ] T081 Add splitting to `src/content/campaign.ts`: the `away` effect, `awayUntil`, rejoining, errands in town.
-- [ ] T082 Render the new decisions and entries in `src/content/campaignText.ts`: the recruit decision, boss steps
+- [x] T081 Add splitting to `src/content/campaign.ts`: the `away` effect, `awayUntil`, rejoining, errands in town.
+- [x] T082 Render the new decisions and entries in `src/content/campaignText.ts`: the recruit decision, boss steps
   (the enemy's move), pressure words, recruit / departure / betrayal / rejoin lines, `{recruit}` placeholder.
+
+### Notes from the implementation (stage 4)
+
+- Bosses are situations of kind `boss` with a `threshold` (no separate `bosses` list); villain bosses have stage
+  `climax`, roaming ones `middle`/`twist`. Successes add 1 pressure, critical successes 2, plus `{ pressure }` effects;
+  at the threshold the fight jumps to `beaten`. The fight share is checked by the simulations (≤ 1/4), not tuned.
+- Clashes offend members whose alignment has the listed part (`clashes: ['lawful']` offends the lawful), as in the
+  existing `forbids` data.
+- Tavern recruits are kind `town` situations with `when.recruit`; the recruit is the scene's `{other}` (no
+  `{recruit}` placeholder). Recruit weights count away and captured members too (`companySize`).
+- Declining a newcomer gets a line from `recruits.declined`; a welcome is told by `announce-recruit`.
+- Openings (T098) are built from `openings` texts (prologue, goal, one line per member with their trait; at an arc's
+  start, who is still there and who is missing) and the narrator's `opening` line, not per voice.
 
 ## Phase 19: User Story 2b — Boss fights (Priority: P2)
 
 **Independent test**: play every boss with scripted rolls; check steps, pressure, `beaten`, defeats and the member
 out of the fight.
 
-- [ ] T083 [P] [US2b] Engine tests in `src/content/campaign.boss.test.ts`: every boss beaten with critical successes
+- [x] T083 [P] [US2b] Engine tests in `src/content/campaign.boss.test.ts`: every boss beaten with critical successes
   before its last step, lost with failures, a member out of the fight never acts again in it, a climax victory with a
   death is bittersweet, roaming bosses at most once per arc.
-- [ ] T084 [US2b] Show the enemy's move and the pressure word in `DecisionPanel` and `TaleView`; `announce-boss`
+- [x] T084 [US2b] Show the enemy's move and the pressure word in `DecisionPanel` and `TaleView`; `announce-boss`
   opens the fight. Tests and stories.
 
 ## Phase 20: User Story 2c — Recruits, progress, passives (Priority: P2)
@@ -1002,53 +1015,53 @@ out of the fight.
 **Independent test**: long scripted campaigns; recruits appear with a reason and can be declined, skills rise within
 the ceiling, passives change chances and options.
 
-- [ ] T085 [P] [US2c] Engine tests in `src/content/campaign.growth.test.ts`: recruit snapshots (generated and from the
+- [x] T085 [P] [US2c] Engine tests in `src/content/campaign.growth.test.ts`: recruit snapshots (generated and from the
   pool, never a company member), weights, cooldown after a death, never seven members, declining; progress amounts,
   ceiling at base + 20 and 95, victory progress; passive modifiers and reasons, `pathfinder`, `poisonResist`.
-- [ ] T086 [US2c] A `RecruitCard` component (`src/components/campaign/recruitCard/`: portrait, name, race, class,
+- [x] T086 [US2c] A `RecruitCard` component (`src/components/campaign/recruitCard/`: portrait, name, race, class,
   alignment, trait, why they join) used by `DecisionPanel` for the recruit decision. Test and story.
-- [ ] T087 [P] [US2c] `CompanySheet`: skill progress ("Stealth +5"), passives as chips with hints, newcomers.
+- [x] T087 [P] [US2c] `CompanySheet`: skill progress ("Stealth +5"), passives as chips with hints, newcomers.
   `ChanceBreakdown`: passive and bond sources. `OutcomeView`: the new effect chips. Tests and stories.
-- [ ] T088 [US2c] `CampaignProvider` passes My collection (saved characters outside the company) as `pool`; a page
+- [x] T088 [US2c] `CampaignProvider` passes My collection (saved characters outside the company) as `pool`; a page
   test accepts a recruit and sees them in the company.
 
 ## Phase 21: User Story 1f — Alignment tensions (Priority: P2)
 
 **Independent test**: take clashing options with a mixed company; check that nothing warns before choosing, then protests, departures, betrayals.
 
-- [ ] T089 [P] [US1f] Engine tests in `src/content/campaign.tension.test.ts`: who is offended, bonds, the hidden gauge
+- [x] T089 [P] [US1f] Engine tests in `src/content/campaign.tension.test.ts`: who is offended, bonds, the hidden gauge
   (tolerance within its range, 1–3 per clash, no break below the tolerance, breaks only by chance above it, the
   same campaign always breaking at the same clash), an evil member's betrayal situation, `bond` modifiers, victories
   soothing, `forbids` still respected. A component test checks that no rendered text or attribute depends on
   `discontent` or `tolerance` (two states differing only there render the same sheet and panel).
-- [ ] T090 [US1f] `DecisionPanel` shows clashing options like any other (a test renders an option with and
+- [x] T090 [US1f] `DecisionPanel` shows clashing options like any other (a test renders an option with and
   without `clashes` and finds the same output); `OutcomeView`: the protests (`offended` chips naming who
   disapproves); `CompanySheet`: at odds / close (never the gauge); `Journal` and the tale: departures and betrayals. Tests and
   stories.
 
 ## Phase 22: Splitting the company (FR-006n)
 
-- [ ] T091 [P] Engine tests in `src/content/campaign.split.test.ts`: away members never act, do not eat and rejoin;
+- [x] T091 [P] Engine tests in `src/content/campaign.split.test.ts`: away members never act, do not eat and rejoin;
   an errand in town is played on leaving and rejoins its member; arc ends bring everyone back.
-- [ ] T092 Errand options in the town decision (`BuildingRow`-like row with the member's portrait), "Away" on the
+- [x] T092 Errand options in the town decision (`BuildingRow`-like row with the member's portrait), "Away" on the
   company sheet, rejoin lines. Tests and stories.
 
 ## Phase 23: Polish (stage 4)
 
-- [ ] T093 Extend `src/content/campaign.sim.test.ts`: fights ≤ 1/4 of situations, bosses beaten and lost, recruits
+- [x] T093 Extend `src/content/campaign.sim.test.ts`: fights ≤ 1/4 of situations, bosses beaten and lost, recruits
   (never > 6), progress within ceilings, departures happen, away members never act, endings still mixed, replay of
   1,000 decisions < 100 ms.
-- [ ] T098 Openings (maintainer feedback): when a campaign starts, the tale opens with a prologue (the goal, the
+- [x] T098 Openings (maintainer feedback): when a campaign starts, the tale opens with a prologue (the goal, the
   villain, the place and the season, then each member introduced in a sentence: name, race and class, a trait, why
   they are on the road); when a new arc starts, an opening tells the time passed, the new goal and villain, and who
   is still in the company (and who is gone). Texts per narrator voice, built from fragments (`prologue`, `arcOpening`,
   `introduce` per class and per trait kind) in `src/data/locales/<locale>/campaign.json`; `taleLines` shows them
   before the first scene; a page test checks every member is named.
-- [ ] T094 [P] Update CLAUDE.md with a section "Campaign stage 4: bosses, recruits, tensions (spec 018)".
-- [ ] T095 [P] Check the `quickstart.md` stage-4 scenario by hand; screenshots EN/FR at 1280 and 390 px (a boss
+- [x] T094 [P] Update CLAUDE.md with a section "Campaign stage 4: bosses, recruits, tensions (spec 018)".
+- [x] T095 [P] Check the `quickstart.md` stage-4 scenario by hand; screenshots EN/FR at 1280 and 390 px (a boss
   step, a recruit card, a protest after a clashing option, an errand).
-- [ ] T096 Run `npm run test:run`, `npm run typecheck`, `npm run lint`, `npm run build` and the Storybook build.
-- [ ] T097 Mark T073–T096 done here and open the pull request.
+- [x] T096 Run `npm run test:run`, `npm run typecheck`, `npm run lint`, `npm run build` and the Storybook build.
+- [x] T097 Mark T073–T096 done here and open the pull request.
 
 ## Dependencies (stage 4)
 
