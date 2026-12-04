@@ -63,6 +63,13 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state }) => {
                   : state.reputation,
             })}
           />
+          {(state.flags ?? []).map((flag) => (
+            <HintChip
+              key={flag}
+              label={t(`campaign.flag.${flag}`)}
+              hint={t(`campaign.hint.flag.${flag}`)}
+            />
+          ))}
           {state.companyStates.map((d) => {
             const dire = direText(d.id, locale);
             return (
@@ -164,7 +171,14 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state }) => {
                     {m.items.length
                       ? t('campaign.itemsList', {
                           items: m.items
-                            .map((i) => itemName(i, locale))
+                            .map((i) =>
+                              m.upgrades?.[i]
+                                ? t('campaign.level', {
+                                    item: itemName(i, locale),
+                                    level: m.upgrades[i],
+                                  })
+                                : itemName(i, locale),
+                            )
                             .join(', '),
                         })
                       : t('campaign.noItems')}

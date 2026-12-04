@@ -1,7 +1,15 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
-import type { RenderedDecision } from '../../../content/campaignText';
+import {
+  shopCampaign,
+  townCampaign,
+} from '../../../../test/stubs/Campaign.stubs';
+import { townOf } from '../../../content/campaign';
+import {
+  renderDecision,
+  type RenderedDecision,
+} from '../../../content/campaignText';
 import DecisionPanel from './DecisionPanel';
 
 const decision: RenderedDecision = {
@@ -160,5 +168,81 @@ describe('DecisionPanel (spec 018)', () => {
     expect(
       screen.getByRole('button', { name: 'Set out again' }),
     ).toBeInTheDocument();
+  });
+
+  it("lists the town's own buildings, then the way out (stage 3)", async () => {
+    const { campaign, state } = townCampaign(3);
+    const onChoose = vi.fn();
+    render(
+      <DecisionPanel
+        decision={renderDecision(state, campaign, 'en')!}
+        onChoose={onChoose}
+      />,
+    );
+    expect(
+      screen.getByRole('heading', { name: 'Where does the company go?' }),
+    ).toBeInTheDocument();
+    // Oakhaven is a village with a tavern and a shrine: no merchant, no temple.
+    expect(townOf(state.place).buildings).toEqual(['tavern', 'shrine']);
+    expect(screen.getByRole('button', { name: /Tavern/ })).toHaveTextContent(
+      "A night's rest and rumours",
+    );
+    expect(screen.getByRole('button', { name: /Shrine/ })).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: /Merchant/ }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: /Temple/ }),
+    ).not.toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Leave the town' }),
+    );
+    expect(onChoose).toHaveBeenCalledWith(2);
+  });
+
+  it('lists the services of a building with their prices and reasons', async () => {
+    const { campaign, state } = shopCampaign('merchant');
+    const onChoose = vi.fn();
+    const rendered = renderDecision(state, campaign, 'en')!;
+    render(<DecisionPanel decision={rendered} onChoose={onChoose} />);
+    expect(
+      screen.getByRole('heading', { name: 'What does the company do here?' }),
+    ).toBeInTheDocument();
+    const food = screen.getByRole('button', { name: /Food for the road/ });
+    expect(food).toHaveTextContent('5 rations');
+    const supplies = rendered.options.find((o) => o.service === 'supplies')!;
+    expect(
+      screen.getAllByText(`${supplies.price} gold`).length,
+    ).toBeGreaterThan(0);
+    const buy = rendered.options.find((o) => o.service === 'buy')!;
+    if (buy.available) {
+      expect(
+        screen.getAllByText(new RegExp(`${buy.memberName} will carry it`))
+          .length,
+      ).toBeGreaterThan(0);
+    }
+    expect(
+      screen.getByRole('button', { name: /Sell a sword/i }),
+    ).toHaveTextContent(/From /);
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Back to the town' }),
+    );
+    expect(onChoose).toHaveBeenCalledWith(rendered.options.at(-1)!.index);
+  });
+
+  it('turns an outlawed company away from the temple, and names the cure', () => {
+    const { campaign, state } = shopCampaign('temple');
+    render(
+      <DecisionPanel
+        decision={renderDecision(state, campaign, 'en')!}
+        onChoose={vi.fn()}
+      />,
+    );
+    const cures = screen.getAllByRole('button', { name: /Treat:/ });
+    expect(cures.length).toBeGreaterThan(0);
+    for (const cure of cures) {
+      expect(cure).toBeDisabled();
+      expect(cure).toHaveTextContent('The temple turns outlaws away');
+    }
   });
 });

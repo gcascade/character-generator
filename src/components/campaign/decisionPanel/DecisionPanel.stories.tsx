@@ -1,5 +1,7 @@
+import { shopCampaign, townCampaign } from '@Test/stubs/Campaign.stubs';
 import { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
+import { renderDecision } from '../../../content/campaignText';
 import DecisionPanel from './DecisionPanel';
 
 const meta = {
@@ -92,4 +94,21 @@ export const Crossroads: Story = {
       ],
     },
   },
+};
+
+const decisionOf = ({ campaign, state }: ReturnType<typeof townCampaign>) =>
+  renderDecision(state, campaign, 'en')!;
+
+export const Town: Story = { args: { decision: decisionOf(townCampaign()) } };
+export const Village: Story = {
+  args: { decision: decisionOf(townCampaign(3)) },
+};
+export const Merchant: Story = {
+  args: { decision: decisionOf(shopCampaign('merchant')) },
+};
+export const Blacksmith: Story = {
+  args: { decision: decisionOf(shopCampaign('blacksmith')) },
+};
+export const Temple: Story = {
+  args: { decision: decisionOf(shopCampaign('temple')) },
 };

@@ -1,6 +1,7 @@
 import {
   hungryCampaign,
   playedCampaign,
+  townCampaign,
   troubledCampaign,
 } from '@Test/stubs/Campaign.stubs';
 import { Box } from '@mui/material';
@@ -28,3 +29,4 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const InTrouble: Story = { args: troubledCampaign() };
 export const Hungry: Story = { args: hungryCampaign() };
+export const InTown: Story = { args: townCampaign() };

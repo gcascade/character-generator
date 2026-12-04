@@ -17,8 +17,11 @@ import TaleView, {
   type TaleLine,
 } from '../../components/campaign/taleView/TaleView';
 import PageTitle from '../../components/common/pageTitle/PageTitle';
-import { PLACE_ICONS } from '../../components/campaign/decisionPanel/DecisionPanel';
-import { characterOf, seasonOf } from '../../content/campaign';
+import {
+  BUILDING_ICONS,
+  PLACE_ICONS,
+} from '../../components/campaign/decisionPanel/DecisionPanel';
+import { characterOf, seasonOf, townOf } from '../../content/campaign';
 import {
   goalOf,
   narratorLine,
@@ -102,7 +105,12 @@ const taleLines = (
     return lines;
   }
   if (!state.log.length) lines.push(say('opening'));
-  if (scene) lines.push({ text: scene });
+  // In town, the streets and a building are described once, not after every purchase (stage 3).
+  const inTown = last?.kind === 'town' || last?.kind === 'service';
+  const told =
+    (state.pending?.kind === 'town' && inTown) ||
+    (state.pending?.kind === 'service' && last?.kind === 'service');
+  if (scene && !told) lines.push({ text: scene });
   return lines;
 };
 
@@ -163,6 +171,9 @@ const Play: FC<{ id: string }> = ({ id }) => {
   const counts = (ending: string) =>
     state.endings.filter((e) => e === ending).length;
   const PlaceIcon = PLACE_ICONS[state.place.kind];
+  const town = state.town && townOf(state.town.place);
+  const building = state.pending?.kind === 'service' && state.pending.building;
+  const BuildingIcon = building && BUILDING_ICONS[building];
 
   return (
     <Box sx={{ display: 'grid', gap: 2 }}>
@@ -220,10 +231,23 @@ const Play: FC<{ id: string }> = ({ id }) => {
           <PlaceIcon fontSize="small" aria-hidden />
           <Typography variant="body2">
             {t('campaign.place', {
-              kind: t(`place.${state.place.kind}`),
+              kind: town
+                ? t(`campaign.size.${town.size}`)
+                : t(`place.${state.place.kind}`),
               place: placeTitle(state.place, locale),
             })}
           </Typography>
+          {building && BuildingIcon && (
+            <>
+              <Typography variant="body2" aria-hidden>
+                ·
+              </Typography>
+              <BuildingIcon fontSize="small" aria-hidden />
+              <Typography variant="body2">
+                {t(`campaign.building.${building}`)}
+              </Typography>
+            </>
+          )}
         </Box>
         <Typography sx={{ mt: 1 }}>{goal.text}</Typography>
       </Box>
