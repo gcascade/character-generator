@@ -7,6 +7,7 @@ import {
 import type { Character } from '../types/character';
 import { Occupations, type Npc, type Occupation } from '../types/npc';
 import {
+  type Danger,
   COMPANY_DIRE,
   DIRE_FAMILY,
   type AlignmentPart,
@@ -591,9 +592,10 @@ const optionModifiers = (
   if (option.difficulty) {
     modifiers.push({ source: 'difficulty', value: option.difficulty });
   }
-  const peril = state.situation?.peril;
-  if (peril && T.dangerDifficulty[peril]) {
-    modifiers.push({ source: 'danger', value: T.dangerDifficulty[peril] });
+  // Where the company is (maintainer feedback): every roll in a dangerous place is harder, not in town.
+  const danger = T.dangerDifficulty[dangerOf(state.place)];
+  if (danger && !state.situation?.inTown) {
+    modifiers.push({ source: 'danger', value: danger });
   }
   const tags = tagsOf(state, campaign, id);
   for (const [tag, value] of Object.entries(option.bonusFor ?? {})) {
@@ -630,6 +632,10 @@ const optionModifiers = (
   }
   return modifiers;
 };
+
+/** How dangerous a place is (its kind's danger): weighs encounters and hardens every roll there. */
+export const dangerOf = (place: Place): Danger =>
+  CAMPAIGN.places[place.kind]?.danger ?? 'low';
 
 /** Situations whose texts name the scene's other member. */
 const NAMES_OTHER = new Set(
@@ -1002,8 +1008,8 @@ const weightOf = (
   if (situation.when?.rumour) weight *= 3;
   // The place shows (R8): its own situations come first, and dangerous roads bring encounters.
   if (situation.places) weight *= 1.5;
-  if (state.road && situation.kind === 'encounter') {
-    weight *= T.dangerWeight[state.road];
+  if (situation.kind === 'encounter') {
+    weight *= T.dangerWeight[dangerOf(state.place)];
   }
   return weight;
 };
@@ -1115,7 +1121,6 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
     announce(state, 'swift', ctx.applied);
   }
   startSituation(state, campaign, situation, random);
-  state.road = undefined;
 };
 
 /** A situation begins: who it names, and its first decision. */
@@ -1163,10 +1168,6 @@ const startSituation = (
     ...(inTown && { inTown }),
     ...(cast && { cast }),
     ...(situation.kind === 'boss' && { pressure: 0, out: [] }),
-    // A dangerous road makes the scene it leads to harder (maintainer feedback), never the climax.
-    ...(state.road &&
-      T.dangerDifficulty[state.road] &&
-      !isClimax(situation) && { peril: state.road }),
   };
   state.pending = situationDecision(state, campaign);
 };
@@ -1233,7 +1234,6 @@ const beginArc = (state: CampaignState, campaign: Campaign, arc: number) => {
   state.length = arcPlan(campaign.seed, arc).length;
   state.log = [];
   state.situation = undefined;
-  state.road = undefined;
   // Between two arcs, weeks pass: the company rests, eats and restocks (R7).
   if (arc > 0) state.day += T.arcGapDays;
   for (const id of state.order) {
@@ -2016,7 +2016,6 @@ const resolveCrossroads = (
   passDays(ctx, days);
   if (view.destination) {
     visit(state, view.destination.place);
-    state.road = view.danger;
     if (state.flags.includes('cart')) {
       state.flags = state.flags.filter((f) => f !== 'cart');
     }

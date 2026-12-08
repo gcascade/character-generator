@@ -82,18 +82,17 @@ describe('CompanySheet (spec 018)', () => {
     expect(within(eira).getByText(/Away/)).toBeInTheDocument();
   });
 
-  it("opens a member's skills in words, marking what grew (maintainer feedback)", async () => {
+  it("opens a member's exact skills, as in the arena (maintainer feedback)", async () => {
     const { campaign, state } = splitCampaign();
     render(<CompanySheet campaign={campaign} state={state} />);
     await userEvent.click(
       screen.getByRole('button', { name: "See Korvus's skills" }),
     );
     const dialog = screen.getByRole('dialog', { name: "Korvus's skills" });
-    expect(within(dialog).getByText('Stealth')).toBeInTheDocument();
-    expect(
-      within(dialog).getAllByTitle('grown since joining').length,
-    ).toBeGreaterThan(0);
-    expect(dialog).not.toHaveTextContent(/\d/);
+    const korvus = state.members[state.order[0]];
+    const grid = within(dialog).getByRole('group', { name: /Korvus/ });
+    expect(within(grid).getByText('Stealth')).toBeInTheDocument();
+    expect(grid).toHaveTextContent(`Stealth${korvus.skills.values.stealth}`);
   });
 
   it('explains reputation and items in hints (maintainer feedback)', () => {

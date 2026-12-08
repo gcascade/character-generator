@@ -65,6 +65,15 @@ describe('CampaignProvider (spec 018)', () => {
     );
   });
 
+  it("keeps a saved party's name as the company's", () => {
+    const { result } = renderHook(useCampaign, { wrapper });
+    act(() => {
+      result.current.start(company(), 'party-1', undefined, 'The Iron Hymn');
+    });
+    expect(result.current.current!.campaign.name).toBe('The Iron Hymn');
+    expect(result.current.current!.campaign.partyId).toBe('party-1');
+  });
+
   it('retires, deletes, and ignores unknown ids', () => {
     const { result } = renderHook(useCampaign, { wrapper });
     let id = '';

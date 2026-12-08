@@ -44,7 +44,7 @@ import type { Campaign, CampaignState } from '../../../types/campaign';
 import PortraitStack from '../../arena/portraitStack/PortraitStack';
 import HintChip from '../../common/hintChip/HintChip';
 import CastList from '../castList/CastList';
-import MemberSkills from '../memberSkills/MemberSkills';
+import SkillGrid from '../../arena/skillGrid/SkillGrid';
 import type { MemberState } from '../../../types/campaign';
 
 type CompanySheetProps = {
@@ -402,12 +402,30 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state, onRename }) => {
           />
         )}
         {shown && skillsOf && (
-          <MemberSkills
-            name={characterOf(campaign, skillsOf)?.firstName ?? ''}
-            member={shown}
+          <Dialog
             open
             onClose={() => setSkillsOf(undefined)}
-          />
+            fullWidth
+            maxWidth="sm"
+          >
+            <DialogTitle>
+              {t('campaign.skills', {
+                name: characterOf(campaign, skillsOf)?.firstName ?? '',
+              })}
+            </DialogTitle>
+            <DialogContent>
+              <SkillGrid
+                skills={shown.skills}
+                name={characterOf(campaign, skillsOf)?.firstName ?? ''}
+                hideHp
+              />
+            </DialogContent>
+            <DialogActions>
+              <Button onClick={() => setSkillsOf(undefined)}>
+                {t('campaign.skills.close')}
+              </Button>
+            </DialogActions>
+          </Dialog>
         )}
       </AccordionDetails>
     </Accordion>

@@ -1,11 +1,6 @@
-/** Campaign texts (maintainer feedback): company names, risk words, skill words, item descriptions. */
+/** Campaign texts (maintainer feedback): company names, item descriptions. */
 import { playedCampaign } from '../../test/stubs/Campaign.stubs';
-import {
-  companyNameOf,
-  itemDescription,
-  riskOf,
-  skillLevelOf,
-} from './campaignText';
+import { companyNameOf, itemDescription } from './campaignText';
 import { CAMPAIGN_TEXTS } from './data';
 
 describe('campaign texts', () => {
@@ -23,27 +18,6 @@ describe('campaign texts', () => {
     expect(CAMPAIGN_TEXTS.fr.companyNames).toHaveLength(
       CAMPAIGN_TEXTS.en.companyNames.length,
     );
-  });
-
-  it('tells chances and skills in words', () => {
-    expect([90, 75, 74, 50, 49, 30, 29, 10].map(riskOf)).toEqual([
-      'favourable',
-      'favourable',
-      'uncertain',
-      'uncertain',
-      'risky',
-      'risky',
-      'desperate',
-      'desperate',
-    ]);
-    expect([5, 25, 45, 65, 80, 95].map(skillLevelOf)).toEqual([
-      'poor',
-      'fair',
-      'good',
-      'strong',
-      'superb',
-      'superb',
-    ]);
   });
 
   it('describes items without their arena numbers', () => {

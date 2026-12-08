@@ -101,18 +101,14 @@ describe('DecisionPanel (spec 018)', () => {
     expect(onChoose).toHaveBeenCalledWith(2);
   });
 
-  it('shows who acts and the chance, and explains it', async () => {
+  it('shows who acts, and nothing about the odds (maintainer feedback)', async () => {
     const onChoose = vi.fn();
     render(<DecisionPanel decision={decision} onChoose={onChoose} />);
     const cross = screen.getByRole('button', { name: /Cross one by one/ });
     expect(cross).toHaveTextContent('Finesse — Mira, Athletics');
-    const chance = screen.getByLabelText('Uncertain — why?');
-    expect(chance).toHaveTextContent('Uncertain');
-    expect(cross).not.toHaveTextContent('%');
-    await userEvent.hover(chance);
-    expect(await screen.findByRole('tooltip')).toHaveTextContent(
-      "Mira's Athletics",
-    );
+    const list = screen.getByRole('list');
+    expect(list).not.toHaveTextContent(/%|\d|Uncertain|Risky/);
+    expect(screen.queryByLabelText(/why/)).not.toBeInTheDocument();
     await userEvent.click(cross);
     expect(onChoose).toHaveBeenCalledWith(0);
   });

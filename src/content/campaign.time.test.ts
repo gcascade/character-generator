@@ -11,6 +11,7 @@ import {
   campaignDice,
   choose,
   crossroadsFor,
+  dangerOf,
   freeMembers,
   isClimax,
   replay,
@@ -281,7 +282,7 @@ describe('campaign roads (spec 018 US1g)', () => {
     expect(found).toBe(true);
   });
 
-  it('makes a dangerous road harder at the end, never more tiring (maintainer feedback)', () => {
+  it('hardens every roll where the company is, after a road that never tires (maintainer feedback)', () => {
     let checked = 0;
     for (let i = 0; i < 40 && checked < 3; i++) {
       const { state, campaign } = atCrossroads(`danger:${i}`);
@@ -289,27 +290,57 @@ describe('campaign roads (spec 018 US1g)', () => {
         (o) => o.destination && o.danger === 'high',
       );
       if (!way) continue;
-      const after = step(state, campaign, way.index);
+      let after = step(state, campaign, way.index);
       for (const id of state.order) {
         expect(after.members[id].fatigue).toBeLessThanOrEqual(
           state.members[id].fatigue,
         );
       }
-      if (after.pending?.kind !== 'situation') continue;
-      if (isClimax(situationById(after.situation!.id)!)) continue;
-      checked++;
-      expect(after.situation!.peril).toBe('high');
-      const rolled = after.pending.options.filter(
-        (o) => o.chance !== undefined,
-      );
-      for (const o of rolled) {
-        expect(o.modifiers).toContainEqual({
-          source: 'danger',
-          value: T.dangerDifficulty.high,
-        });
+      expect(dangerOf(after.place)).toBe('high');
+      // Every scene while the company stays there, not only the first one.
+      for (let scenes = 0; scenes < 4; scenes++) {
+        if (after.pending?.kind !== 'situation' || after.situation?.inTown) {
+          break;
+        }
+        if (dangerOf(after.place) !== 'high') break;
+        const rolled = after.pending.options.filter(
+          (o) => o.chance !== undefined,
+        );
+        for (const o of rolled) {
+          expect(o.modifiers).toContainEqual({
+            source: 'danger',
+            value: T.dangerDifficulty.high,
+          });
+        }
+        checked++;
+        after = step(after, campaign, onward(after.pending.options).index);
       }
     }
-    expect(checked).toBeGreaterThan(0);
+    expect(checked).toBeGreaterThan(1);
+  });
+
+  it('leaves rolls alone in quiet places and in town', () => {
+    let { campaign, state } = setup(3, 'quiet');
+    let seen = 0;
+    for (let i = 0; i < 80; i++) {
+      const pending = state.pending;
+      if (!pending) break;
+      if (
+        pending.kind === 'situation' &&
+        (dangerOf(state.place) === 'low' || state.situation?.inTown)
+      ) {
+        seen++;
+        for (const o of pending.options) {
+          expect(o.modifiers.map((m) => m.source)).not.toContain('danger');
+        }
+      }
+      ({ campaign, state } = choose(
+        campaign,
+        state,
+        onward(pending.options).index,
+      ));
+    }
+    expect(seen).toBeGreaterThan(0);
   });
 
   it('offers a day of camp to a tired company', () => {

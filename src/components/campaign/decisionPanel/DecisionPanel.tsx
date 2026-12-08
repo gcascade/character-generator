@@ -23,13 +23,12 @@ import {
   Terrain as MountainIcon,
   Water as RiverIcon,
 } from '@mui/icons-material';
-import { Box, Button, Chip, Tooltip, Typography } from '@mui/material';
+import { Box, Button, Chip, Typography } from '@mui/material';
 import React, { FC } from 'react';
 import { CAMPAIGN } from '../../../content/data';
 import {
   direText,
   itemName,
-  riskOf,
   skillName,
   type RenderedDecision,
   type RenderedOption,
@@ -37,9 +36,6 @@ import {
 import { useLocale, useT, type Locale, type MessageKey } from '../../../i18n';
 import type { BuildingKind, PlaceKind } from '../../../types/campaign';
 import HintChip from '../../common/hintChip/HintChip';
-import ChanceBreakdown, {
-  RISK_COLOR,
-} from '../chanceBreakdown/ChanceBreakdown';
 import RecruitCard from '../recruitCard/RecruitCard';
 
 /** One icon per kind of place (crossroads, header). */
@@ -154,9 +150,6 @@ const OptionRow: FC<{
       component="li"
       sx={{
         display: 'grid',
-        gridTemplateColumns: '1fr auto',
-        alignItems: 'center',
-        gap: 1,
       }}
     >
       <Button
@@ -184,58 +177,7 @@ const OptionRow: FC<{
               )}
         </Typography>
       </Button>
-      {option.available && rolled && (
-        <ChanceHint option={option} actorName={name} />
-      )}
     </Box>
-  );
-};
-
-/** The chance, underlined: its breakdown shows on hover, focus or tap (like the arena's names). */
-const ChanceHint: FC<{ option: RenderedOption; actorName: string }> = ({
-  option,
-  actorName,
-}) => {
-  const t = useT();
-  const risk = riskOf(option.chance!);
-  return (
-    <Tooltip
-      title={<ChanceBreakdown option={option} actorName={actorName} />}
-      enterTouchDelay={0}
-      leaveTouchDelay={8000}
-      arrow
-      slotProps={{
-        tooltip: {
-          sx: {
-            bgcolor: 'background.paper',
-            color: 'text.primary',
-            boxShadow: 3,
-            p: 0,
-            maxWidth: 340,
-            '& .MuiTooltip-arrow': { color: 'background.paper' },
-          },
-        },
-        arrow: { sx: { color: 'background.paper' } },
-      }}
-    >
-      <Typography
-        component="span"
-        tabIndex={0}
-        aria-label={t('campaign.why', { risk: t(`risk.${risk}`) })}
-        sx={{
-          fontWeight: 700,
-          color: RISK_COLOR[risk],
-          cursor: 'help',
-          textDecoration: 'underline dotted',
-          textUnderlineOffset: '0.2em',
-          px: 0.5,
-          borderRadius: 0.5,
-          '&:hover, &:focus-visible': { bgcolor: 'action.hover' },
-        }}
-      >
-        {t(`risk.${risk}`)}
-      </Typography>
-    </Tooltip>
   );
 };
 
