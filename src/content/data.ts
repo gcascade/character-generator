@@ -414,6 +414,8 @@ export type NarratorLine =
   | `announce-${Announcement}`;
 
 export type CampaignTexts = {
+  /** Maintainer feedback: names for a company (same count in every locale, one drawn per campaign). */
+  companyNames: string[];
   situations: Record<string, { nodes: Record<string, CampaignNodeTexts> }>;
   villains: Record<string, { name: string; epithet: string }>;
   goals: Record<string, { title: string; text: string }>;
@@ -445,6 +447,10 @@ export type CampaignTexts = {
     members: { one: string[]; many: string[] };
     member: string;
     arc: string[];
+    /** Maintainer feedback: scenes by season and by place kind (`{Place}` = the place as a title), rumours (`{villain}`). */
+    seasonScenes: Record<Season, string[]>;
+    placeScenes: Record<PlaceKind, string[]>;
+    rumours: string[];
     still: string;
     alone: string;
     missing: string;

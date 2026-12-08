@@ -46,10 +46,15 @@ export type CampaignContextType = {
   open: (id: string) => void;
   choose: (index: number) => void;
   retire: VoidFunction;
+  /** Names the current campaign's company (an empty name draws one from the seed again). */
+  rename: (name: string) => void;
   remove: (id: string) => void;
   /** A saved character's campaign record (stage 5), if they ever lived an arc. */
   recordOf: (characterId: string) => CampaignRecord | undefined;
 };
+
+/** A company's name, at most (the stored schema allows 200). */
+export const MAX_NAME = 60;
 
 export const CampaignContext = createContext<CampaignContextType | undefined>(
   undefined,
@@ -183,6 +188,19 @@ export const CampaignProvider: FC<{ children: ReactNode }> = ({ children }) => {
       choose: (index) =>
         play((c, s) => chooseOption(c, s, index, pool, npcs, npcUse))(),
       retire: play(retireCompany),
+      rename: (name) =>
+        setData((previous) => {
+          if (!previous.playing) return previous;
+          const campaign = {
+            ...previous.playing.campaign,
+            name: name.trim().slice(0, MAX_NAME),
+          };
+          return {
+            ...previous,
+            stored: withCampaign(previous.stored, campaign),
+            playing: { ...previous.playing, campaign },
+          };
+        }),
       remove: (id) =>
         setData((previous) => ({
           ...previous,

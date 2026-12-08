@@ -29,6 +29,7 @@ import { CAMPAIGN } from '../../../content/data';
 import {
   direText,
   itemName,
+  riskOf,
   skillName,
   type RenderedDecision,
   type RenderedOption,
@@ -36,7 +37,9 @@ import {
 import { useLocale, useT, type Locale, type MessageKey } from '../../../i18n';
 import type { BuildingKind, PlaceKind } from '../../../types/campaign';
 import HintChip from '../../common/hintChip/HintChip';
-import ChanceBreakdown from '../chanceBreakdown/ChanceBreakdown';
+import ChanceBreakdown, {
+  RISK_COLOR,
+} from '../chanceBreakdown/ChanceBreakdown';
 import RecruitCard from '../recruitCard/RecruitCard';
 
 /** One icon per kind of place (crossroads, header). */
@@ -194,6 +197,7 @@ const ChanceHint: FC<{ option: RenderedOption; actorName: string }> = ({
   actorName,
 }) => {
   const t = useT();
+  const risk = riskOf(option.chance!);
   return (
     <Tooltip
       title={<ChanceBreakdown option={option} actorName={actorName} />}
@@ -217,10 +221,10 @@ const ChanceHint: FC<{ option: RenderedOption; actorName: string }> = ({
       <Typography
         component="span"
         tabIndex={0}
-        aria-label={t('campaign.why', { chance: option.chance! })}
+        aria-label={t('campaign.why', { risk: t(`risk.${risk}`) })}
         sx={{
           fontWeight: 700,
-          fontVariantNumeric: 'tabular-nums',
+          color: RISK_COLOR[risk],
           cursor: 'help',
           textDecoration: 'underline dotted',
           textUnderlineOffset: '0.2em',
@@ -229,7 +233,7 @@ const ChanceHint: FC<{ option: RenderedOption; actorName: string }> = ({
           '&:hover, &:focus-visible': { bgcolor: 'action.hover' },
         }}
       >
-        {t('campaign.chance', { chance: option.chance! })}
+        {t(`risk.${risk}`)}
       </Typography>
     </Tooltip>
   );

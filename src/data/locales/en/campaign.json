@@ -5243,9 +5243,9 @@
   },
   "openings": {
     "prologue": [
-      "It is {season}, and the company gathers at {place}. Packs are tied, boots are laced, and nobody quite says what they are afraid of.",
-      "The tale begins in {season}, at {place}. A fire, a few packs, and people who chose to walk the same road.",
-      "The tale opens at {place}, in {season}. The company is still new, and its members still watch one another a little."
+      "Packs are tied, boots are laced, and nobody quite says what they are afraid of.",
+      "Someone has lit a fire, someone else has burnt the bread, and for one evening that is the only trouble in the world.",
+      "They met by chance, or by something that looked like it. Tomorrow they walk the same road."
     ],
     "members": {
       "one": ["One traveller sets out alone:"],
@@ -5256,8 +5256,9 @@
     },
     "member": "{name}, {class} ({race}).",
     "arc": [
-      "Weeks have passed since the last road. It is {season} now, and the company sets out again from {place}.",
-      "Time has done its quiet work: wounds have closed, packs are full again. In {season}, the company leaves {place} behind."
+      "Weeks have passed since the last road. Wounds have closed and packs are full again.",
+      "Time has done its quiet work. The company has rested, argued, mended its gear, and it is ready.",
+      "Between two tales there are always quiet weeks. They end the way they always do: with news, and a road."
     ],
     "still": "Still on the road together: {names}.",
     "alone": "Only {names} is left to carry on.",
@@ -5267,7 +5268,69 @@
       "summer": "summer",
       "autumn": "autumn",
       "winter": "winter"
-    }
+    },
+    "seasonScenes": {
+      "spring": [
+        "Spring has come back to the land: the ditches run full, the fields smell of wet earth, and every path is half mud.",
+        "The thaw is over. Birds argue in the hedges and the evenings stay light a little longer each day.",
+        "Blossom drifts across the road like late snow, and the air is mild enough to sleep outside."
+      ],
+      "summer": [
+        "Summer lies heavy on the land. The dust rises at every step and the crickets never stop.",
+        "The days are long and gold, the nights short and warm, and every well has a queue.",
+        "Heat shimmers over the fields. Travellers walk at dawn and dusk, and rest in the shade at noon."
+      ],
+      "autumn": [
+        "Autumn has turned the hills to rust. The wind smells of smoke and wet leaves.",
+        "The harvest is in, the geese are leaving, and the first cold mornings bite through cloaks.",
+        "Fog lies in the hollows until noon, and the trees drop their leaves on every path."
+      ],
+      "winter": [
+        "Winter holds the land in its fist. Breath steams, fingers ache, and the sun barely clears the trees.",
+        "Snow has hidden the roads and quietened the world. Only smoke from far chimneys moves.",
+        "The nights are long and bitter. Every inn is full, and every stranger is watched."
+      ]
+    },
+    "placeScenes": {
+      "road": [
+        "{Place} runs on ahead, rutted by carts and marked by old milestones.",
+        "{Place} is busy at this hour: a drover, a pedlar, a priest on a tired mule."
+      ],
+      "forest": [
+        "{Place} closes in around the camp, all moss, roots and green half-light.",
+        "{Place} creaks and whispers overhead, and something small runs away through the ferns."
+      ],
+      "mountain": [
+        "{Place} rises above everything, grey stone and thin air, with snow on the highest ledges.",
+        "{Place} towers over the valley. The path up is narrow, and the wind already sings in it."
+      ],
+      "marsh": [
+        "{Place} spreads out in pools and reeds, and the mist never quite lifts.",
+        "{Place} gurgles and stinks. Frogs fall silent whenever someone moves."
+      ],
+      "river": [
+        "{Place} rolls by, broad and brown, carrying branches and the sound of distant mills.",
+        "{Place} glitters in the low light. The ferryman's bell rings somewhere downstream."
+      ],
+      "coast": [
+        "{Place} smells of salt and tar. Gulls quarrel over the boats drawn up on the shingle.",
+        "{Place} is all wind and spray, and the sea keeps throwing itself at the rocks."
+      ],
+      "town": [
+        "{Place} is noisy with carts, bells and hawkers, and nobody looks twice at another band of travellers.",
+        "{Place} huddles behind its walls. The guards at the gate look bored, and the taverns look busy."
+      ],
+      "ruins": [
+        "{Place} lies broken and silent, its old stones furred with ivy.",
+        "{Place} keeps its secrets under rubble and nettles. Crows watch from what is left of a tower."
+      ]
+    },
+    "rumours": [
+      "In every tavern, people lower their voices when they speak of {villain}.",
+      "A pedlar swears that {villain} has been seen again, and this time nobody laughs.",
+      "Children play a game where one of them is {villain}. Their parents make them stop.",
+      "The notice on the inn door is torn and faded, but the name on it is clear: {villain}."
+    ]
   },
   "recruits": {
     "prompt": [
@@ -5422,5 +5485,47 @@
     "title": "Those who tell the tale still give {name} a hard-won name: {title}.",
     "bond": "{name} and {friend} never quite lost sight of each other.",
     "heading": "What became of them"
-  }
+  },
+  "companyNames": [
+    "The Ashen Lanterns",
+    "The Company of the Broken Ford",
+    "The Grey Wayfarers",
+    "The Salt Wolves",
+    "The Order of the Last Candle",
+    "The Thornwardens",
+    "The Cinder Crows",
+    "The Wandering Oaths",
+    "The Lantern Bearers of Hollowmere",
+    "The Iron Thistles",
+    "The Company of the Long Road",
+    "The Bramble Knights",
+    "The Owls of the Ninth Hour",
+    "The Mudlark Company",
+    "The Riverstone Pact",
+    "The Hearthless",
+    "The Company of the Split Shield",
+    "The Copper Hounds",
+    "The Blackwater Rovers",
+    "The Last Watch",
+    "The Sons and Daughters of Nobody",
+    "The Kettle and Blade",
+    "The Moth Company",
+    "The Wardens of the Dim Pass",
+    "The Company of the Crooked Star",
+    "The Pale Ravens",
+    "The Ember Oath",
+    "The Stray Lanterns",
+    "The Rook and Rowan",
+    "The Company of the Wet Boots",
+    "The Stormfallow Band",
+    "The Quiet Spears",
+    "The Weathered Banner",
+    "The Gravel Saints",
+    "The Company of the Unlit Hearth",
+    "The Ninefold Road",
+    "The Bellringers",
+    "The Company of the Bent Nail",
+    "The Hollow Oak Fellowship",
+    "The Dusk Harriers"
+  ]
 }

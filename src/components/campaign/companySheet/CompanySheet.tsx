@@ -1,15 +1,27 @@
-import { ExpandMore as ExpandIcon } from '@mui/icons-material';
+import {
+  Edit as EditIcon,
+  ExpandMore as ExpandIcon,
+  Insights as SkillsIcon,
+} from '@mui/icons-material';
 import {
   Accordion,
   AccordionDetails,
   AccordionSummary,
   Box,
+  Button,
   Chip,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  IconButton,
+  TextField,
+  Tooltip,
   Typography,
   useMediaQuery,
   useTheme,
 } from '@mui/material';
-import React, { FC } from 'react';
+import React, { FC, useState } from 'react';
 import {
   bondOf,
   characterOf,
@@ -17,7 +29,14 @@ import {
   passivesOf,
 } from '../../../content/campaign';
 import { CAMPAIGN } from '../../../content/data';
-import { direText, itemName, skillName } from '../../../content/campaignText';
+import {
+  companyNameOf,
+  direText,
+  itemDescription,
+  itemName,
+  skillName,
+} from '../../../content/campaignText';
+import { ARENA } from '../../../content/data';
 import { renderCharacter } from '../../../content/character';
 import { label } from '../../../content/labels';
 import { useLocale, useT, type MessageKey } from '../../../i18n';
@@ -25,15 +44,111 @@ import type { Campaign, CampaignState } from '../../../types/campaign';
 import PortraitStack from '../../arena/portraitStack/PortraitStack';
 import HintChip from '../../common/hintChip/HintChip';
 import CastList from '../castList/CastList';
+import MemberSkills from '../memberSkills/MemberSkills';
+import type { MemberState } from '../../../types/campaign';
 
-type CompanySheetProps = { campaign: Campaign; state: CampaignState };
+type CompanySheetProps = {
+  campaign: Campaign;
+  state: CampaignState;
+  /** Renames the company; without it (shared arcs) the name cannot be edited. */
+  onRename?: (name: string) => void;
+};
+
+const capitalized = (text: string) =>
+  text.charAt(0).toUpperCase() + text.slice(1);
+
+/** An item as a chip whose hint says what it is and what it helps with (maintainer feedback). */
+const ItemChip: FC<{ item: string; member: MemberState }> = ({
+  item,
+  member,
+}) => {
+  const t = useT();
+  const { locale } = useLocale();
+  const level = member.upgrades?.[item] ?? 0;
+  const name = capitalized(itemName(item, locale));
+  const skills = Object.keys(
+    ARENA.items.find((i) => i.id === item)?.bonuses ?? {},
+  ).map((skill) => skillName(skill, locale));
+  const hint = [
+    itemDescription(item, locale),
+    skills.length
+      ? t('campaign.item.helps', { skills: skills.join(', ') })
+      : '',
+    ...(CAMPAIGN.passives[item] ?? []).map((p) =>
+      t(`campaign.passive.${p}.hint`),
+    ),
+    level ? t('campaign.item.level', { level }) : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+  return (
+    <HintChip
+      label={level ? t('campaign.level', { item: name, level }) : name}
+      hint={hint}
+      variant="outlined"
+    />
+  );
+};
+
+/** The rename dialog: an empty name draws one from the seed again. */
+const RenameDialog: FC<{
+  name: string;
+  open: boolean;
+  onClose: VoidFunction;
+  onSave: (name: string) => void;
+}> = ({ name, open, onClose, onSave }) => {
+  const t = useT();
+  const [value, setValue] = useState(name);
+  return (
+    <Dialog
+      open={open}
+      onClose={onClose}
+      fullWidth
+      maxWidth="xs"
+      slotProps={{
+        paper: {
+          component: 'form',
+          onSubmit: (event: React.FormEvent) => {
+            event.preventDefault();
+            onSave(value);
+            onClose();
+          },
+        },
+      }}
+    >
+      <DialogTitle>{t('campaign.rename.title')}</DialogTitle>
+      <DialogContent>
+        <TextField
+          autoFocus
+          fullWidth
+          margin="dense"
+          label={t('campaign.rename.label')}
+          helperText={t('campaign.rename.help')}
+          value={value}
+          onChange={(event) => setValue(event.target.value)}
+          slotProps={{ htmlInput: { maxLength: 60 } }}
+        />
+      </DialogContent>
+      <DialogActions>
+        <Button onClick={onClose}>{t('campaign.rename.cancel')}</Button>
+        <Button type="submit" variant="contained">
+          {t('campaign.rename.save')}
+        </Button>
+      </DialogActions>
+    </Dialog>
+  );
+};
 
 /** The company: each member's state, gold, food and standing (spec 018). */
-const CompanySheet: FC<CompanySheetProps> = ({ campaign, state }) => {
+const CompanySheet: FC<CompanySheetProps> = ({ campaign, state, onRename }) => {
   const t = useT();
   const { locale } = useLocale();
   const theme = useTheme();
   const phone = useMediaQuery(theme.breakpoints.down('sm'));
+  const [renaming, setRenaming] = useState(false);
+  const [skillsOf, setSkillsOf] = useState<string>();
+  const name = companyNameOf(campaign, locale);
+  const shown = skillsOf ? state.members[skillsOf] : undefined;
 
   return (
     <Accordion
@@ -45,11 +160,29 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state }) => {
     >
       <AccordionSummary expandIcon={<ExpandIcon />}>
         <Typography variant="h6" component="span">
-          {t('campaign.company')}
+          {name}
         </Typography>
       </AccordionSummary>
       <AccordionDetails sx={{ display: 'grid', gap: 2 }}>
-        <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+        <Box
+          sx={{
+            display: 'flex',
+            gap: 1,
+            flexWrap: 'wrap',
+            alignItems: 'center',
+          }}
+        >
+          {onRename && (
+            <Tooltip title={t('campaign.rename')}>
+              <IconButton
+                size="small"
+                aria-label={t('campaign.rename')}
+                onClick={() => setRenaming(true)}
+              >
+                <EditIcon fontSize="small" />
+              </IconButton>
+            </Tooltip>
+          )}
           <Chip size="small" label={t('campaign.gold', { gold: state.gold })} />
           <HintChip
             label={t('campaign.supplies', {
@@ -61,14 +194,14 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state }) => {
             hint={t('campaign.hint.supplies')}
             color={state.supplies ? 'default' : 'error'}
           />
-          <Chip
-            size="small"
+          <HintChip
             label={t('campaign.reputation', {
               value:
                 state.reputation > 0
                   ? `+${state.reputation}`
                   : state.reputation,
             })}
+            hint={t('campaign.hint.reputation')}
           />
           {(state.flags ?? []).map((flag) => (
             <HintChip
@@ -118,14 +251,6 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state }) => {
             const close = bonded(1);
             const odds = bonded(-1);
             const lost = m.status === 'dead' || m.status === 'gone';
-            // Skills grown since joining (stage 4).
-            const grown = Object.entries(m.base ?? {})
-              .map(([skill, base]) => ({
-                skill,
-                value:
-                  m.skills.values[skill as keyof typeof m.skills.values] - base,
-              }))
-              .filter((g) => g.value > 0);
             return (
               <Box
                 component="li"
@@ -144,8 +269,16 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state }) => {
                   faded={[lost]}
                 />
                 <Box sx={{ display: 'grid', gap: 0.5, minWidth: 0 }}>
-                  <Typography sx={{ fontWeight: 600 }}>
-                    {character.firstName}{' '}
+                  <Typography
+                    sx={{
+                      fontWeight: 600,
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 0.5,
+                      flexWrap: 'wrap',
+                    }}
+                  >
+                    {character.firstName}
                     <Typography
                       component="span"
                       variant="body2"
@@ -159,6 +292,21 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state }) => {
                       )}{' '}
                       — {t(`campaign.member.${m.status}`)}
                     </Typography>
+                    <Tooltip
+                      title={t('campaign.skills.open', {
+                        name: character.firstName,
+                      })}
+                    >
+                      <IconButton
+                        size="small"
+                        aria-label={t('campaign.skills.open', {
+                          name: character.firstName,
+                        })}
+                        onClick={() => setSkillsOf(id)}
+                      >
+                        <SkillsIcon fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
                   </Typography>
                   <Box sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap' }}>
                     {m.dire.map((d) => {
@@ -199,17 +347,6 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state }) => {
                         color="error"
                       />
                     )}
-                    {grown.map((g) => (
-                      <HintChip
-                        key={g.skill}
-                        label={t('campaign.grown', {
-                          skill: skillName(g.skill, locale),
-                          value: g.value,
-                        })}
-                        hint={t('campaign.hint.progress')}
-                        color="success"
-                      />
-                    ))}
                     {passivesOf(m).map((p) => (
                       <HintChip
                         key={p}
@@ -231,22 +368,20 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state }) => {
                       />
                     )}
                   </Box>
-                  <Typography variant="body2" color="text.secondary">
-                    {m.items.length
-                      ? t('campaign.itemsList', {
-                          items: m.items
-                            .map((i) =>
-                              m.upgrades?.[i]
-                                ? t('campaign.level', {
-                                    item: itemName(i, locale),
-                                    level: m.upgrades[i],
-                                  })
-                                : itemName(i, locale),
-                            )
-                            .join(', '),
-                        })
-                      : t('campaign.noItems')}
-                  </Typography>
+                  {m.items.length ? (
+                    <Box
+                      sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap' }}
+                      aria-label={t('campaign.items')}
+                    >
+                      {m.items.map((item, i) => (
+                        <ItemChip key={`${item}-${i}`} item={item} member={m} />
+                      ))}
+                    </Box>
+                  ) : (
+                    <Typography variant="body2" color="text.secondary">
+                      {t('campaign.noItems')}
+                    </Typography>
+                  )}
                   {secret && (
                     <Typography variant="body2">
                       <strong>{t('campaign.secret')}</strong> — {secret}
@@ -258,6 +393,22 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state }) => {
           })}
         </Box>
         <CastList campaign={campaign} state={state} />
+        {onRename && renaming && (
+          <RenameDialog
+            name={campaign.name}
+            open
+            onClose={() => setRenaming(false)}
+            onSave={onRename}
+          />
+        )}
+        {shown && skillsOf && (
+          <MemberSkills
+            name={characterOf(campaign, skillsOf)?.firstName ?? ''}
+            member={shown}
+            open
+            onClose={() => setSkillsOf(undefined)}
+          />
+        )}
       </AccordionDetails>
     </Accordion>
   );

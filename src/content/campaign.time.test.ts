@@ -281,6 +281,37 @@ describe('campaign roads (spec 018 US1g)', () => {
     expect(found).toBe(true);
   });
 
+  it('makes a dangerous road harder at the end, never more tiring (maintainer feedback)', () => {
+    let checked = 0;
+    for (let i = 0; i < 40 && checked < 3; i++) {
+      const { state, campaign } = atCrossroads(`danger:${i}`);
+      const way = state.pending?.options.find(
+        (o) => o.destination && o.danger === 'high',
+      );
+      if (!way) continue;
+      const after = step(state, campaign, way.index);
+      for (const id of state.order) {
+        expect(after.members[id].fatigue).toBeLessThanOrEqual(
+          state.members[id].fatigue,
+        );
+      }
+      if (after.pending?.kind !== 'situation') continue;
+      if (isClimax(situationById(after.situation!.id)!)) continue;
+      checked++;
+      expect(after.situation!.peril).toBe('high');
+      const rolled = after.pending.options.filter(
+        (o) => o.chance !== undefined,
+      );
+      for (const o of rolled) {
+        expect(o.modifiers).toContainEqual({
+          source: 'danger',
+          value: T.dangerDifficulty.high,
+        });
+      }
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+
   it('offers a day of camp to a tired company', () => {
     const { state, campaign } = atCrossroads();
     const [a] = state.order;

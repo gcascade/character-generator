@@ -6,10 +6,11 @@ type HintChipProps = {
   hint: string;
   color?: ChipProps['color'];
   icon?: ChipProps['icon'];
+  variant?: ChipProps['variant'];
 };
 
 /** A small chip that explains itself on hover, focus or tap. */
-const HintChip: FC<HintChipProps> = ({ label, hint, color, icon }) => (
+const HintChip: FC<HintChipProps> = ({ label, hint, color, icon, variant }) => (
   <Tooltip title={hint} enterTouchDelay={0} arrow>
     <Chip
       size="small"
@@ -18,6 +19,7 @@ const HintChip: FC<HintChipProps> = ({ label, hint, color, icon }) => (
       aria-description={hint}
       {...(color && { color })}
       {...(icon && { icon })}
+      {...(variant && { variant })}
     />
   </Tooltip>
 );

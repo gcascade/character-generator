@@ -5249,9 +5249,9 @@
   },
   "openings": {
     "prologue": [
-      "Nous sommes à la saison suivante : {season}. La compagnie se rassemble, et le lieu se nomme ainsi : {place}. On noue les sacs, on lace les bottes, et personne ne dit vraiment ce qui lui fait peur.",
-      "Le récit commence. Saison : {season}. Lieu : {place}. Un feu, quelques sacs, et des gens qui ont choisi la même route.",
-      "Le récit s'ouvre. Saison : {season}. Lieu : {place}. La compagnie est encore neuve, et chacun observe encore un peu les autres."
+      "On noue les sacs, on lace les bottes, et personne ne dit vraiment ce qui lui fait peur.",
+      "Quelqu'un a allumé un feu, quelqu'un d'autre a brûlé le pain, et pour ce soir, c'est le seul souci au monde.",
+      "Ils se sont rencontrés par hasard, ou par quelque chose qui y ressemble. Demain, ils prendront la même route."
     ],
     "members": {
       "one": ["Une seule personne prend la route :"],
@@ -5262,8 +5262,9 @@
     },
     "member": "{name}, {class} ({race}).",
     "arc": [
-      "Des semaines ont passé depuis la dernière route. Saison : {season}. La compagnie repart, et le point de départ se nomme ainsi : {place}.",
-      "Le temps a fait son œuvre discrète : les blessures se sont refermées, les sacs sont de nouveau pleins. Saison : {season}. Point de départ : {place}."
+      "Des semaines ont passé depuis la dernière route. Les plaies se sont refermées et les sacs sont de nouveau pleins.",
+      "Le temps a fait son œuvre en silence. La compagnie s'est reposée, s'est disputée, a réparé son équipement, et la voilà prête.",
+      "Entre deux récits, il y a toujours des semaines tranquilles. Elles finissent comme toujours : par une nouvelle, et une route."
     ],
     "still": "Toujours ensemble sur la route : {names}.",
     "alone": "Il ne reste plus que {names} pour continuer.",
@@ -5273,7 +5274,69 @@
       "summer": "été",
       "autumn": "automne",
       "winter": "hiver"
-    }
+    },
+    "seasonScenes": {
+      "spring": [
+        "Le printemps est revenu sur le pays. Les fossés débordent, les champs sentent la terre mouillée, et chaque chemin est à moitié boue.",
+        "Le dégel est fini. Les oiseaux se disputent dans les haies et les soirs durent un peu plus chaque jour.",
+        "Les fleurs des vergers volent sur la route comme une neige tardive, et l'air est assez doux pour dormir dehors."
+      ],
+      "summer": [
+        "L'été pèse sur le pays. La poussière se lève à chaque pas et les grillons ne se taisent jamais.",
+        "Les jours sont longs et dorés, les nuits courtes et tièdes, et l'on fait la queue à chaque puits.",
+        "La chaleur tremble au-dessus des champs. On marche à l'aube et au crépuscule, et l'on dort à l'ombre à midi."
+      ],
+      "autumn": [
+        "L'automne a rouillé les collines. Le vent sent la fumée et les feuilles mouillées.",
+        "Les moissons sont rentrées, les oies s'en vont, et les premiers matins froids mordent à travers les capes.",
+        "Le brouillard traîne dans les creux jusqu'à midi, et les arbres sèment leurs feuilles sur tous les chemins."
+      ],
+      "winter": [
+        "L'hiver tient le pays dans son poing. Le souffle fume, les doigts font mal, et le soleil dépasse à peine les arbres.",
+        "La neige a caché les routes et fait taire le monde. Seule la fumée des cheminées lointaines bouge encore.",
+        "Les nuits sont longues et âpres. Chaque auberge est pleine, et chaque inconnu est observé."
+      ]
+    },
+    "placeScenes": {
+      "road": [
+        "{Place} file droit devant, creusée d'ornières et jalonnée de vieilles bornes.",
+        "{Place} s'anime à cette heure-ci : un bouvier, un colporteur, un prêtre sur une mule fatiguée."
+      ],
+      "forest": [
+        "{Place} se referme autour du camp, toute en mousse, en racines et en pénombre verte.",
+        "{Place} craque et chuchote au-dessus des têtes, et une petite bête détale dans les fougères."
+      ],
+      "mountain": [
+        "{Place} domine tout, pierre grise et air rare, avec de la neige sur les plus hautes corniches.",
+        "{Place} écrase la vallée de sa masse. Le sentier qui monte est étroit, et le vent y chante déjà."
+      ],
+      "marsh": [
+        "{Place} s'étale en mares et en roseaux, et la brume ne se lève jamais tout à fait.",
+        "{Place} gargouille et empeste. Les grenouilles se taisent dès que quelqu'un bouge."
+      ],
+      "river": [
+        "{Place} coule tout près, large et brune, charriant des branches et le bruit de moulins lointains.",
+        "{Place} scintille dans la lumière basse. Quelque part en aval, la cloche du passeur sonne."
+      ],
+      "coast": [
+        "{Place} sent le sel et le goudron. Les mouettes se disputent au-dessus des barques tirées sur les galets.",
+        "{Place} n'est que vent et embruns, et la mer ne cesse de se jeter contre les rochers."
+      ],
+      "town": [
+        "{Place} résonne de charrettes, de cloches et de marchands, et personne ne remarque une bande de voyageurs de plus.",
+        "{Place} se blottit derrière ses murailles. Les gardes à la porte s'ennuient, les tavernes, elles, ne désemplissent pas."
+      ],
+      "ruins": [
+        "{Place} gît, brisée et silencieuse, ses vieilles pierres mangées de lierre.",
+        "{Place} garde ses secrets sous les gravats et les orties. Des corneilles observent depuis ce qui reste d'une tour."
+      ]
+    },
+    "rumours": [
+      "Dans chaque taverne, un nom fait baisser les voix : {villain}.",
+      "Un colporteur jure avoir revu {villain}, et cette fois, personne ne rit.",
+      "Les enfants jouent à un jeu où l'un d'eux fait {villain}. Les parents les font arrêter.",
+      "L'avis cloué sur la porte de l'auberge est déchiré et délavé, mais le nom reste lisible : {villain}."
+    ]
   },
   "recruits": {
     "prompt": [
@@ -5428,5 +5491,47 @@
     "title": "Ceux qui racontent le récit donnent encore à {name} un nom durement gagné : {title}.",
     "bond": "{name} et {friend} ne se perdent jamais tout à fait de vue.",
     "heading": "Ce qu'il advint d'eux"
-  }
+  },
+  "companyNames": [
+    "Les Lanternes de Cendre",
+    "La Compagnie du Gué Brisé",
+    "Les Voyageurs Gris",
+    "Les Loups de Sel",
+    "L'Ordre de la Dernière Chandelle",
+    "Les Gardiens des Ronces",
+    "Les Corbeaux de Braise",
+    "Les Serments Errants",
+    "Les Porte-Lanternes de Creusemare",
+    "Les Chardons de Fer",
+    "La Compagnie de la Longue Route",
+    "Les Chevaliers des Mûriers",
+    "Les Hiboux de la Neuvième Heure",
+    "La Compagnie des Fouille-Vase",
+    "Le Pacte de la Pierre-du-Fleuve",
+    "Les Sans-Foyer",
+    "La Compagnie du Bouclier Fendu",
+    "Les Chiens de Cuivre",
+    "Les Rôdeurs d'Eau-Noire",
+    "La Dernière Veille",
+    "Les Enfants de Personne",
+    "La Marmite et la Lame",
+    "La Compagnie des Phalènes",
+    "Les Gardiens du Col Sombre",
+    "La Compagnie de l'Étoile Tordue",
+    "Les Corbeaux Pâles",
+    "Le Serment des Braises",
+    "Les Lanternes Égarées",
+    "La Corneille et le Sorbier",
+    "La Compagnie des Bottes Mouillées",
+    "La Bande de Friche-Orage",
+    "Les Lances Silencieuses",
+    "La Bannière Délavée",
+    "Les Saints du Gravier",
+    "La Compagnie de l'Âtre Éteint",
+    "La Route aux Neuf Détours",
+    "Les Sonneurs de Cloches",
+    "La Compagnie du Clou Tordu",
+    "La Confrérie du Chêne Creux",
+    "Les Busards du Crépuscule"
+  ]
 }

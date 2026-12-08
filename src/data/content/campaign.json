@@ -22,7 +22,11 @@
     "crossroadsChance": 0.6,
     "hungerFrom": 2,
     "starveFrom": 5,
-    "travelFatigue": 2,
+    "dangerDifficulty": {
+      "low": 0,
+      "medium": -5,
+      "high": -10
+    },
     "dangerWeight": {
       "low": 0.5,
       "medium": 1,

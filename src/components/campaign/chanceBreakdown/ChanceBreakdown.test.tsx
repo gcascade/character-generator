@@ -22,27 +22,27 @@ const option: OptionView = {
   available: true,
 };
 
-describe('ChanceBreakdown (spec 018)', () => {
-  it('lists the skill and every modifier', () => {
+describe('ChanceBreakdown (spec 018, in words)', () => {
+  it('tells the odds, the skill and every modifier without a number', () => {
     render(<ChanceBreakdown option={option} actorName="Mira" />);
-    expect(
-      screen.getByText('Chance of success or better: 30%'),
-    ).toBeInTheDocument();
-    expect(screen.getByText("Mira's Athletics")).toBeInTheDocument();
-    for (const [label, value] of [
-      ['Difficulty', '-10'],
-      ['Wounded leg', '-10'],
-      ['Gravely ill', '-10'],
-      ['A rope', '+5'],
-      ['Fatigue', '-5'],
+    expect(screen.getByText('Odds: Risky')).toBeInTheDocument();
+    expect(screen.getByText("Mira's Athletics: good")).toBeInTheDocument();
+    for (const [label, word] of [
+      ['Difficulty', '▼▼ hinders a lot'],
+      ['Wounded leg', '▼▼ hinders a lot'],
+      ['Gravely ill', '▼▼ hinders a lot'],
+      ['A rope', '▲ helps'],
+      ['Fatigue', '▼ hinders'],
+      ['Climbing gear', '▲▲ helps a lot'],
+      ['Bond', '▲ helps'],
     ]) {
-      expect(screen.getByText(label)).toBeInTheDocument();
-      expect(screen.getByRole('region')).toHaveTextContent(`${label}${value}`);
+      expect(screen.getByRole('region')).toHaveTextContent(`${label}${word}`);
     }
+    expect(screen.getByRole('region')).not.toHaveTextContent(/\d/);
     expect(screen.queryByText(/rolled twice/)).not.toBeInTheDocument();
   });
 
-  it("lists hunger, the season and the adversary's advance (stage 2)", () => {
+  it("names hunger, the season, the adversary's advance and dangerous ground", () => {
     render(
       <ChanceBreakdown
         option={{
@@ -51,17 +51,19 @@ describe('ChanceBreakdown (spec 018)', () => {
             { source: 'hunger', value: -10 },
             { source: 'season', value: -10 },
             { source: 'villain', value: -15 },
+            { source: 'danger', value: -5 },
           ],
         }}
         actorName="Mira"
       />,
     );
-    for (const [label, value] of [
-      ['Hunger', '-10'],
-      ['Season', '-10'],
-      ["The adversary's advance", '-15'],
+    for (const label of [
+      'Hunger',
+      'Season',
+      "The adversary's advance",
+      'Dangerous ground',
     ]) {
-      expect(screen.getByRole('region')).toHaveTextContent(`${label}${value}`);
+      expect(screen.getByText(label)).toBeInTheDocument();
     }
   });
 
@@ -72,7 +74,8 @@ describe('ChanceBreakdown (spec 018)', () => {
         actorName="Mira"
       />,
     );
-    expect(screen.getByText(/Always between 10% and 90%/)).toBeInTheDocument();
+    expect(screen.getByText('Odds: Desperate')).toBeInTheDocument();
+    expect(screen.getByText(/Nothing is ever certain/)).toBeInTheDocument();
     expect(
       screen.getByText(/rolled twice and the worse is kept/),
     ).toBeInTheDocument();
@@ -86,11 +89,5 @@ describe('ChanceBreakdown (spec 018)', () => {
       />,
     );
     expect(container).toBeEmptyDOMElement();
-  });
-
-  it('names passives and bonds (stage 4)', () => {
-    render(<ChanceBreakdown option={option} actorName="Mira" />);
-    expect(screen.getByText('Climbing gear')).toBeInTheDocument();
-    expect(screen.getByText('Bond')).toBeInTheDocument();
   });
 });

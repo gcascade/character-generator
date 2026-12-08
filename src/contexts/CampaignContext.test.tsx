@@ -50,6 +50,21 @@ describe('CampaignProvider (spec 018)', () => {
     expect(reloaded.current.current!.state).toEqual(state);
   });
 
+  it('renames the company and keeps the name (maintainer feedback)', () => {
+    const { result, unmount } = renderHook(useCampaign, { wrapper });
+    let id = '';
+    act(() => {
+      id = result.current.start(company());
+    });
+    act(() => result.current.rename('  The Ashen Lanterns  '));
+    expect(result.current.current!.campaign.name).toBe('The Ashen Lanterns');
+    unmount();
+    const reloaded = renderHook(useCampaign, { wrapper }).result;
+    expect(reloaded.current.campaigns.find((c) => c.id === id)!.name).toBe(
+      'The Ashen Lanterns',
+    );
+  });
+
   it('retires, deletes, and ignores unknown ids', () => {
     const { result } = renderHook(useCampaign, { wrapper });
     let id = '';

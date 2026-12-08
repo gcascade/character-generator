@@ -369,6 +369,21 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
 - `CampaignMap` (folded "Map" section on the play page, and in `SharedArc` as at the end of the shared arc) never shows
   untaken destinations; a hidden ordered list gives the itinerary to screen readers.
 
+## Campaign feedback (maintainer feedback, after spec 019)
+
+- No percentages before a choice: `riskOf(chance)` (favourable ≥ 75, uncertain ≥ 50, risky ≥ 30, desperate) coloured
+  with outcome tokens (`RISK_COLOR`); `ChanceBreakdown` tells the skill level (`skillLevelOf`) and each modifier as
+  ▲/▼ (doubled from 10). The dice still show numbers after the choice.
+- Company name: `companyNameOf(campaign, locale)` = `campaign.name` or one of `companyNames` (parallel lists per
+  locale, `${seed}:company`); `rename` in `CampaignContext` (≤ 60 characters, empty draws again); shown as the sheet
+  title, the list cards and the chronicle title. Story texts still say "the company".
+- `CompanySheet`: reputation and items are `HintChip`s (item hint: arena description without its numbers, skills
+  helped, passives, forge level); `MemberSkills` (dialog) shows the 13 skills in words, ▲ on those grown since
+  joining. Growth is permanent (`effect.progress` says so); no growth chips.
+- Roads no longer tire: a road's danger sets `situation.peril` on the next non-climax scene, and every roll there
+  gets `dangerDifficulty` (source `danger`).
+- Openings: `openings.seasonScenes`, `placeScenes` (start with `{Place}`), `rumours` (`{villain}`) build the scene.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

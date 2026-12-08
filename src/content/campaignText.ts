@@ -131,6 +131,51 @@ export type RenderedOption = OptionView & {
   memberName?: string;
 };
 
+/** How an option's chance is told instead of a number (maintainer feedback: no percentages). */
+export const RISKS = ['favourable', 'uncertain', 'risky', 'desperate'] as const;
+export type Risk = (typeof RISKS)[number];
+export const riskOf = (chance: number): Risk =>
+  chance >= 75
+    ? 'favourable'
+    : chance >= 50
+      ? 'uncertain'
+      : chance >= 30
+        ? 'risky'
+        : 'desperate';
+
+/** How a skill value is told: poor, fair, good, strong, superb. */
+export const SKILL_LEVELS = [
+  'poor',
+  'fair',
+  'good',
+  'strong',
+  'superb',
+] as const;
+export type SkillLevel = (typeof SKILL_LEVELS)[number];
+export const skillLevelOf = (value: number): SkillLevel =>
+  value < 25
+    ? 'poor'
+    : value < 45
+      ? 'fair'
+      : value < 65
+        ? 'good'
+        : value < 80
+          ? 'strong'
+          : 'superb';
+
+/** An item's description without its arena numbers: "A reliable blade." */
+export const itemDescription = (id: string, locale: Locale) =>
+  (ARENA_TEXTS[locale].items[id]?.description ?? '')
+    .replace(/\s*\([^)]*\)/g, '')
+    .trim();
+
+/** The company's name (maintainer feedback): the one given by the player, else one drawn from the seed. */
+export const companyNameOf = (campaign: Campaign, locale: Locale) => {
+  if (campaign.name.trim()) return campaign.name.trim();
+  const names = CAMPAIGN_TEXTS[locale].companyNames;
+  return names[createRandom(`${campaign.seed}:company`).int(names.length)];
+};
+
 /** A place's name as told: "the Old Salt Road", "la vieille route du Sel". */
 export const placeName = (place: Place, locale: Locale) =>
   CAMPAIGN_TEXTS[locale].places[place.kind]?.[place.name] ?? place.kind;
@@ -429,17 +474,26 @@ export const openingLines = (
 ): string[] => {
   const texts = CAMPAIGN_TEXTS[locale].openings;
   const random = createRandom(`${campaign.seed}:opening:${state.arc}`);
+  const season = seasonOf(campaign, state.day);
   const extras = {
-    season: texts.seasons[seasonOf(campaign, state.day)],
+    season: texts.seasons[season],
     place: placeName(state.place, locale),
+    Place: placeTitle(state.place, locale),
   };
   const villain = villainOf(campaign, state.arc, locale);
   const free = state.order.filter((id) => state.members[id].status === 'free');
   // The arc's goal, the adversary named.
   const goal = goalOf(campaign, state.arc, locale).text;
+  // A scene first (maintainer feedback): the season, the place, the talk of the villain.
+  const scene = [
+    random.pick(texts.seasonScenes[season]),
+    fill(random.pick(texts.placeScenes[state.place.kind]), [], villain, extras),
+  ].join(' ');
+  const rumour = fill(random.pick(texts.rumours), [], villain, extras);
   if (state.arc === 0) {
     const lines = [
-      fill(random.pick(texts.prologue), [], villain, extras),
+      scene,
+      `${rumour} ${random.pick(texts.prologue)}`,
       ...(goal ? [goal] : []),
       fill(
         random.pick(free.length === 1 ? texts.members.one : texts.members.many),
@@ -465,7 +519,8 @@ export const openingLines = (
     return lines;
   }
   const lines = [
-    fill(random.pick(texts.arc), [], villain, extras),
+    `${random.pick(texts.arc)} ${scene}`,
+    rumour,
     ...(goal ? [goal] : []),
   ];
   if (free.length) {

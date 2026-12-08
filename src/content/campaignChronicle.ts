@@ -5,6 +5,7 @@ import { characterOf, startState } from './campaign';
 import { effectText } from './campaignEffects';
 import { epilogueOf } from './campaignEpilogue';
 import {
+  companyNameOf,
   entryOption,
   goalOf,
   narratorLine,
@@ -202,7 +203,7 @@ export const chronicleOf = (
     t('campaign.map.label'),
   );
   return {
-    title: campaign.name || goalOf(campaign, 0, locale).title,
+    title: companyNameOf(campaign, locale),
     subtitle: t(`campaign.status.${state.ending ?? 'playing'}`),
     lang: locale,
     labels: {

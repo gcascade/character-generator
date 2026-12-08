@@ -2,11 +2,12 @@ import { playedCampaign } from '@Test/stubs/Campaign.stubs';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
-import { goalOf } from '../../../content/campaignText';
+import { companyNameOf, goalOf } from '../../../content/campaignText';
 import CampaignList from './CampaignList';
 
 const { campaign } = playedCampaign();
 const title = goalOf(campaign, 0, 'en').title;
+const company = companyNameOf(campaign, 'en');
 
 describe('CampaignList (spec 018)', () => {
   it('shows each campaign with its arc, company, date and status', async () => {
@@ -18,7 +19,8 @@ describe('CampaignList (spec 018)', () => {
         onDelete={vi.fn()}
       />,
     );
-    const [first, second] = screen.getAllByRole('article', { name: title });
+    const [first, second] = screen.getAllByRole('article', { name: company });
+    expect(within(first).getByText(title)).toBeInTheDocument();
     expect(within(first).getByText('In progress')).toBeInTheDocument();
     expect(
       within(first).getByText('Last played Nov 3, 2026'),

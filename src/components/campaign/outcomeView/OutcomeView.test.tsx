@@ -135,7 +135,7 @@ describe('OutcomeView (spec 018)', () => {
       'Eryndor protests',
       'Korvus and Eryndor drift apart',
       'Eira leaves the company',
-      'Korvus: Stealth +3',
+      'Korvus has learned for good: Stealth improves.',
       'Korvus is out of the fight',
     ]) {
       expect(screen.getByText(label)).toBeInTheDocument();

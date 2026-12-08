@@ -529,10 +529,23 @@ describe('campaign content (spec 018)', () => {
       for (const texts of [en, fr]) {
         const o = texts.openings;
         expect(o.prologue.length).toBeGreaterThan(0);
-        for (const line of o.prologue)
-          expect(params(line)).toEqual(['place', 'season']);
-        for (const line of o.arc)
-          expect(params(line)).toEqual(['place', 'season']);
+        // Maintainer feedback: scenes by season and place kind, then talk of the villain.
+        for (const line of [...o.prologue, ...o.arc])
+          expect(params(line)).toEqual([]);
+        for (const season of SEASONS) {
+          expect(o.seasonScenes[season].length).toBeGreaterThanOrEqual(3);
+          for (const line of o.seasonScenes[season])
+            expect(params(line)).toEqual([]);
+        }
+        for (const kind of PLACE_KINDS) {
+          expect(o.placeScenes[kind].length).toBeGreaterThanOrEqual(2);
+          for (const line of o.placeScenes[kind]) {
+            expect(line.startsWith('{Place}')).toBe(true);
+            expect(params(line)).toEqual(['Place']);
+          }
+        }
+        expect(o.rumours.length).toBeGreaterThanOrEqual(4);
+        for (const line of o.rumours) expect(params(line)).toEqual(['villain']);
         for (const line of o.members.many)
           expect(params(line)).toEqual(['count']);
         expect(params(o.member)).toEqual(['class', 'name', 'race']);
