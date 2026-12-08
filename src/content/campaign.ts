@@ -829,51 +829,59 @@ const companyHolds = (state: CampaignState, ids: readonly DireId[]) =>
   );
 
 /** Members a personal situation may name (its `when` read for one member). */
+/** Whether a free member may act in a situation. */
+const memberFits = (
+  state: CampaignState,
+  campaign: Campaign,
+  situation: Situation,
+  id: string,
+) => {
+  const when = situation.when ?? {};
+  const character = characterOf(campaign, id);
+  if (!character) return false;
+  if (when.betrayer && id !== state.betrayer) return false;
+  if (when.classes && !when.classes.includes(character.characterClass)) {
+    return false;
+  }
+  if (
+    when.alignments &&
+    !when.alignments.some((p) => partsOf(character.alignment).includes(p))
+  ) {
+    return false;
+  }
+  const depth = depthOf(character);
+  if (when.weakness && !when.weakness.includes(depth?.weaknessId ?? '')) {
+    return false;
+  }
+  if (when.trait && !when.trait.includes(depth?.traitId ?? '')) return false;
+  if (when.secret && (!depth?.secretId || state.revealed.includes(id))) {
+    return false;
+  }
+  if (
+    situation.scope === 'personal' &&
+    when.dire &&
+    !state.members[id].dire.some((d) => when.dire!.includes(d.id))
+  ) {
+    return false;
+  }
+  return true;
+};
+
 const fittingMembers = (
   state: CampaignState,
   campaign: Campaign,
   situation: Situation,
-) => {
-  const when = situation.when ?? {};
-  return freeMembers(state).filter((id) => {
-    const character = characterOf(campaign, id);
-    if (!character) return false;
-    if (when.betrayer && id !== state.betrayer) return false;
-    if (when.classes && !when.classes.includes(character.characterClass)) {
-      return false;
-    }
-    if (
-      when.alignments &&
-      !when.alignments.some((p) => partsOf(character.alignment).includes(p))
-    ) {
-      return false;
-    }
-    const depth = depthOf(character);
-    if (when.weakness && !when.weakness.includes(depth?.weaknessId ?? '')) {
-      return false;
-    }
-    if (when.trait && !when.trait.includes(depth?.traitId ?? '')) return false;
-    if (when.secret && (!depth?.secretId || state.revealed.includes(id))) {
-      return false;
-    }
-    if (
-      situation.scope === 'personal' &&
-      when.dire &&
-      !state.members[id].dire.some((d) => when.dire!.includes(d.id))
-    ) {
-      return false;
-    }
-    return true;
-  });
-};
+) =>
+  freeMembers(state).filter((id) => memberFits(state, campaign, situation, id));
 
 const fits = (
   state: CampaignState,
   campaign: Campaign,
   situation: Situation,
+  // Counted once per draw by the caller (replays draw thousands of times).
+  free = freeMembers(state).length,
 ) => {
   const when = situation.when ?? {};
-  const free = freeMembers(state).length;
   if (when.members?.min && free < when.members.min) return false;
   if (when.members?.max && free > when.members.max) return false;
   if (when.minGold && state.gold < when.minGold) return false;
@@ -904,7 +912,11 @@ const fits = (
   }
   // Without conditions, any free member fits.
   if (!situation.when) return free > 0;
-  return fittingMembers(state, campaign, situation).length > 0;
+  return state.order.some(
+    (id) =>
+      state.members[id].status === 'free' &&
+      memberFits(state, campaign, situation, id),
+  );
 };
 
 /** Whether a situation could be drawn now (tests). */
@@ -1056,9 +1068,11 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
   // Cheap checks first: conditions are only read for the stage wanted.
   const here = (s: Situation) =>
     !s.places || s.places.includes(state.place.kind);
+  const free = freeMembers(state).length;
   const byStage = (wanted: Stage, placed: boolean) =>
     BY_STAGE[wanted][climax ? 'climax' : 'other'].filter(
-      (s) => untold(s) && (!placed || here(s)) && fits(state, campaign, s),
+      (s) =>
+        (!placed || here(s)) && untold(s) && fits(state, campaign, s, free),
     );
   // The place first (R8), then any place: the arc never gets stuck.
   let pool = byStage(stage, true);
