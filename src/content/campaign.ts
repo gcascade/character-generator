@@ -404,6 +404,7 @@ export const startState = (campaign: Campaign): CampaignState => {
     arcDay: 1,
     place: { kind: 'road', name: 0 },
     places: [],
+    trail: [],
     villainBonus: 0,
     villainStage: 0,
     members,
@@ -1214,6 +1215,7 @@ export const samePlace = (a: Place, b: Place) =>
 
 const visit = (state: CampaignState, place: Place) => {
   state.place = place;
+  state.trail.push({ place, arc: state.arc });
   if (!state.places.some((p) => samePlace(p, place))) state.places.push(place);
 };
 

@@ -842,5 +842,15 @@
   "campaign.dice.tensDie": "Dé des dizaines",
   "campaign.dice.unitsDie": "Dé des unités",
   "campaign.dice.cursed": "Malédiction : le pire jet compte",
-  "campaign.dice.result": "{name} : {roll}, {outcome}"
+  "campaign.dice.result": "{name} : {roll}, {outcome}",
+  "campaign.map": "Carte",
+  "campaign.map.label": "Carte des voyages de la compagnie",
+  "campaign.map.here": "La compagnie est ici",
+  "campaign.map.ended": "Là où le récit s'est achevé",
+  "campaign.map.reached": "Atteint lors de l'arc {arc}",
+  "campaign.map.itinerary": "Itinéraire",
+  "campaign.map.arc": "Arc {arc}",
+  "campaign.map.again": "de retour",
+  "campaign.map.hereAt": "La compagnie est ici : {place}",
+  "campaign.map.endedAt": "Le récit s'est achevé ici : {place}"
 }

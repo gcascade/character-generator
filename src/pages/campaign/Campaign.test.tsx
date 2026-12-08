@@ -250,6 +250,38 @@ describe('Campaign page (spec 018)', () => {
     expect(screen.queryByText(/Chapter/i)).not.toBeInTheDocument();
   });
 
+  it('opens the map of the places reached, the current one marked (spec 019)', async () => {
+    let campaign = startCampaign(company('road'), 'road');
+    let state = startState(campaign);
+    while (state.pending?.kind === 'situation') {
+      ({ campaign, state } = choose(
+        campaign,
+        state,
+        onward(state.pending.options).index,
+      ));
+    }
+    const way = state.pending!.options.find((o) => o.destination)!;
+    const start = state.place;
+    const moved = choose(campaign, state, way.index);
+    saveCampaigns({ campaigns: [moved.campaign], npcUse: {} });
+    renderPage(`/campaign/${campaign.id}`);
+    expect(
+      screen.queryByRole('img', { name: "Map of the company's travels" }),
+    ).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Map' }));
+    const map = screen.getByRole('img', {
+      name: "Map of the company's travels",
+    });
+    expect(
+      within(map).getByLabelText(new RegExp(`^${placeTitle(start, 'en')} \\(`)),
+    ).not.toHaveAttribute('aria-current');
+    expect(
+      within(map).getByLabelText(
+        new RegExp(`^${placeTitle(way.destination!.place, 'en')} .*here`),
+      ),
+    ).toHaveAttribute('aria-current', 'location');
+  });
+
   it('composes a company and starts a campaign, without chapter numbers', async () => {
     renderPage('/campaign');
     expect(

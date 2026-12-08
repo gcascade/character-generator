@@ -245,6 +245,9 @@ export type Danger = 'low' | 'medium' | 'high';
 /** A named place: its name is an index in the locale's names for its kind. */
 export type Place = { kind: PlaceKind; name: number };
 
+/** An arrival on the map (spec 019): arc starts and crossroads destinations, in order. */
+export type Stop = { place: Place; arc: number };
+
 export type Who = 'actor' | 'other' | 'all' | 'weakest';
 
 export type ArcEnding = 'victory' | 'bittersweet' | 'defeat';
@@ -709,6 +712,8 @@ export type CampaignState = {
   /** Where the company stands, and the places met so far. */
   place: Place;
   places: Place[];
+  /** Every arrival in order (spec 019): replayed, never stored. */
+  trail: Stop[];
   /** Days the villain has gained in this arc (`villain` effects). */
   villainBonus: number;
   /** Villain thresholds passed in this arc. */
