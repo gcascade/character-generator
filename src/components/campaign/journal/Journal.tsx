@@ -75,7 +75,7 @@ const Journal: FC<JournalProps> = ({ campaign, state, voice = 'classic' }) => {
               return (
                 <li key={`${entry.index}-${i}`}>
                   <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                    {entryOption(entry, locale)}
+                    {entryOption(entry, locale, campaign)}
                     {name && ` — ${name}`}{' '}
                     <Box
                       component="span"

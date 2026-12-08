@@ -396,8 +396,17 @@ describe('campaign towns (spec 018 US1e)', () => {
     expect(story).toBeDefined();
     expect(story!.situation?.inTown).toBe(true);
     let s = story!;
-    for (let n = 0; n < 10 && s.pending?.kind === 'situation'; n++) {
-      s = step(s, campaign, onward(s.pending.options).index);
+    for (
+      let n = 0;
+      n < 10 &&
+      (s.pending?.kind === 'situation' || s.pending?.kind === 'recruit');
+      n++
+    ) {
+      // A newcomer met in the tavern is turned down (stage 4).
+      s =
+        s.pending.kind === 'recruit'
+          ? step(s, campaign, optionOf(s.pending, 'decline').index)
+          : step(s, campaign, onward(s.pending.options).index);
     }
     expect(s.pending).toMatchObject({ kind: 'service', building: 'tavern' });
     expect(s.turn).toBe(state.turn);

@@ -14,6 +14,9 @@ import {
   type DireFamily,
   type Effect,
   type Situation,
+  type AlignmentPart,
+  type CastRole,
+  type Fate,
 } from '../types/campaign';
 
 const { situations } = CAMPAIGN;
@@ -211,11 +214,14 @@ describe('campaign content (spec 018)', () => {
 
   it('only uses the placeholders each kind of text can fill', () => {
     const allowed = new Set(['actor', 'other', 'villain']);
+    // Stage 5: cast scenes also name their side character.
+    const withCast = new Set([...allowed, 'npc', 'npcRole']);
     for (const s of situations) {
       const named = s.when?.members?.min && s.when.members.min >= 2;
+      const fill = s.when?.cast ? withCast : allowed;
       for (const [path, text] of strings(en.situations[s.id])) {
         for (const p of params(text))
-          expect(allowed, `${s.id} ${path}`).toContain(p);
+          expect(fill, `${s.id} ${path}`).toContain(p);
         if (text.includes('{other}')) {
           expect(
             named || s.scope === 'personal',
@@ -264,7 +270,7 @@ describe('campaign content (spec 018)', () => {
     for (const [path, text] of strings(fr)) {
       expect(text, path).not.toMatch(/ [:;!?»]|« /);
       expect(text, path).not.toMatch(
-        /(?<!\p{L})(de|que|le|la|ne|se|du|jusque|lorsque|puisque) \{(actor|other|villain)\}/iu,
+        /(?<!\p{L})(de|que|le|la|ne|se|du|jusque|lorsque|puisque) \{(actor|other|villain|npc|name|friend)\}/iu,
       );
       expect(text, path).not.toMatch(
         /(?<!\p{L})(qu|d|l|jusqu|lorsqu|puisqu)'\{/iu,
@@ -402,7 +408,8 @@ describe('campaign content (spec 018)', () => {
       }
       const ids = new Set(bosses.map((s) => s.id));
       const villainBosses = CAMPAIGN.villains.filter((v) => v.bossId);
-      expect(villainBosses).toHaveLength(CAMPAIGN.villains.length - 1);
+      // Stage 5 villains have no boss of their own.
+      expect(villainBosses).toHaveLength(5);
       for (const v of villainBosses)
         expect(ids.has(v.bossId!), v.id).toBe(true);
     });
@@ -532,6 +539,97 @@ describe('campaign content (spec 018)', () => {
         for (const line of [o.still, o.alone, o.missing])
           expect(params(line)).toEqual(['names']);
         for (const season of SEASONS) expect(o.seasons[season]).toBeTruthy();
+      }
+    });
+  });
+  describe('stage 5: cast, villains, epilogues', () => {
+    const castScenes = situations.filter((s) => s.when?.cast);
+    const byRole = (role: CastRole) =>
+      castScenes.filter((s) => s.when!.cast!.includes(role));
+
+    it('has twelve villains and twelve goals, named in both languages', () => {
+      expect(CAMPAIGN.villains).toHaveLength(12);
+      expect(CAMPAIGN.goals).toHaveLength(12);
+      for (const locale of [en, fr]) {
+        for (const v of CAMPAIGN.villains) {
+          expect(locale.villains[v.id]?.epithet, v.id).toBeTruthy();
+        }
+        for (const g of CAMPAIGN.goals) {
+          expect(locale.goals[g.id]?.text, g.id).toContain('{villain}');
+        }
+      }
+    });
+
+    it('has at least twenty cast scenes, for every role and both attitudes', () => {
+      expect(castScenes.length).toBeGreaterThanOrEqual(20);
+      for (const role of ['ally', 'merchant', 'informant', 'rival'] as const) {
+        expect(byRole(role).length, role).toBeGreaterThanOrEqual(3);
+      }
+      const reveals = castScenes.filter(
+        (s) => s.when!.cast!.length === 1 && s.when!.cast![0] === 'traitor',
+      );
+      expect(reveals.length).toBeGreaterThanOrEqual(2);
+      for (const s of reveals) expect(s.stages).toEqual(['twist']);
+      for (const attitude of ['hostile', 'friendly'] as const) {
+        expect(
+          castScenes.filter((s) => s.when!.attitude === attitude).length,
+          attitude,
+        ).toBeGreaterThanOrEqual(4);
+      }
+      for (const s of castScenes) expect(s.scope, s.id).toBe('personal');
+    });
+
+    it('names a side character only in cast scenes, and moves attitudes there', () => {
+      for (const s of situations) {
+        const texts = strings(en.situations[s.id]).map(([, t]) => t);
+        const named = texts.some((t) => /\{npc(Role)?\}/.test(t));
+        expect(named, s.id).toBe(!!s.when?.cast);
+        const moves = effectsOf(s).some((e) => 'attitude' in e);
+        if (!s.when?.cast) expect(moves, s.id).toBe(false);
+      }
+      for (const s of castScenes.filter(
+        (x) => x.when!.cast![0] !== 'traitor',
+      )) {
+        expect(
+          effectsOf(s).some((e) => 'attitude' in e),
+          s.id,
+        ).toBe(true);
+      }
+    });
+
+    it('writes epilogues for every fate and alignment part, and titles', () => {
+      const fates: Fate[] = [
+        'free',
+        'away',
+        'captured',
+        'gone',
+        'betrayed',
+        'dead',
+      ];
+      const parts: AlignmentPart[] = ['lawful', 'chaotic', 'good', 'evil'];
+      for (const locale of [en, fr]) {
+        for (const fate of fates) {
+          for (const part of parts) {
+            const lines = locale.epilogues.fates[fate][part];
+            expect(lines.length, `${fate}.${part}`).toBeGreaterThanOrEqual(3);
+            for (const line of lines) expect(line).toContain('{name}');
+          }
+        }
+        expect(locale.epilogues.title).toContain('{title}');
+        expect(locale.epilogues.bond).toContain('{friend}');
+        expect(locale.titles.bane).toContain('{villain}');
+        expect(locale.titles.veteran).toBeTruthy();
+        expect(locale.titles.lastStanding).toBeTruthy();
+      }
+    });
+
+    it('unmasks traitors in every voice', () => {
+      for (const texts of [en, fr]) {
+        for (const voice of Object.values(texts.narrator)) {
+          const lines = voice['announce-traitor'];
+          expect(lines?.length).toBeGreaterThanOrEqual(2);
+          for (const line of lines) expect(line).toContain('{npc}');
+        }
       }
     });
   });

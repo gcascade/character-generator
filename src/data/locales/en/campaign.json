@@ -4057,6 +4057,586 @@
           }
         }
       }
+    },
+    "cast-ally-shelter": {
+      "nodes": {
+        "start": {
+          "text": "At dusk, {npc}, {npcRole}, waves the company off the road toward a lit window. There is a barn with dry straw, a pot of soup, and a fire that nobody has to guard. Over the soup, {npc} speaks low about the road ahead. Riders in grey have been asking questions, and they pay in silver. {actor} is the one {npc} keeps looking at.",
+          "options": {
+            "listen": "Listen closely to every detail",
+            "help": "Repay the welcome with a hard evening's work",
+            "decline": "Thank them and keep walking"
+          },
+          "outcomes": {
+            "listen": {
+              "critical-success": "{actor} pieces the warnings together: the riders watch the fords, not the hills. The company sleeps well and leaves by a path they will never think of.",
+              "success": "{actor} remembers the names and the places. The night is quiet, and the company sets out rested.",
+              "failure": "{actor} nods along, but the details slip away with the soup's warmth. At least the straw is dry.",
+              "critical-failure": "{actor} doubts every word aloud, and {npc} goes quiet. The barn feels colder by morning."
+            },
+            "help": {
+              "critical-success": "{actor} mends the fence, splits the wood and carries the water. {npc} fills a sack with bread and smoked meat for the road.",
+              "success": "The work is done before full dark. {npc} watches {actor} with a new kind of respect.",
+              "failure": "The work drags on past midnight. {actor} falls asleep sore and wakes up worse.",
+              "critical-failure": "A beam slips, and the barn door comes down on {actor}'s arm. {npc} binds it in silence, and the welcome cools."
+            },
+            "decline": {
+              "auto": "{actor} thanks {npc} and the company walks on into the dark. Behind them, the lit window closes."
+            }
+          }
+        }
+      }
+    },
+    "cast-ally-wolves": {
+      "nodes": {
+        "start": {
+          "text": "{npc}, {npcRole}, comes running up the track, out of breath. Wolves have taken two goats this week, and tonight they are circling the last of the flock. Nobody in the hamlet can draw a bow. In exchange, {npc} offers all that is left in the larder. {actor} looks at the treeline, where grey shapes are already moving.",
+          "options": {
+            "hunt": "Hunt the pack leader",
+            "guard": "Stand guard among the goats",
+            "refuse": "Say the company has no time"
+          },
+          "outcomes": {
+            "hunt": {
+              "critical-success": "One arrow, and the pack leader drops. The others scatter for good, and {npc} empties the larder into the company's packs.",
+              "success": "A long night, but the wolves give up before dawn. {npc} keeps the promise and loads the company with food.",
+              "failure": "The wolves take another goat in the dark. {npc} still pays, though with a heavy face.",
+              "critical-failure": "A wolf comes out of nowhere and its teeth find {actor}'s leg. The flock is lost, and {npc} has nothing left to give."
+            },
+            "guard": {
+              "critical-success": "{actor} meets the first wolf blade first, and the pack thinks better of it. {npc} talks about it for weeks.",
+              "success": "A few snarls, a few blows, and the night is safe. {npc} sends the company off with bread and cheese.",
+              "failure": "The wolves are bolder than expected. {actor} keeps them off, but at the cost of a sleepless night.",
+              "critical-failure": "The pack slips around {actor} and scatters the flock. Claws rake an arm, and the hamlet's thanks never come."
+            },
+            "refuse": {
+              "auto": "{actor} shakes their head. {npc} turns away without a word, and the howling follows the company for a long time."
+            }
+          }
+        }
+      }
+    },
+    "cast-ally-vouch": {
+      "nodes": {
+        "start": {
+          "text": "{npc}, {npcRole}, is waiting at the crossroads with someone else: {other}, travel-worn, with a pack and a steady look. {npc} speaks first. This one can be trusted, and has a score to settle with {villain}. {other} only asks to walk with the company for a while. {actor} is the one who has to decide.",
+          "options": {
+            "talk": "Ask the newcomer a few hard questions",
+            "spar": "Test the newcomer with a friendly bout",
+            "decline": "Thank {npc}, but keep the company as it is"
+          },
+          "outcomes": {
+            "talk": {
+              "critical-success": "{other} answers everything, even what was not asked. {npc} smiles: the vouching was right, and the company has a new member.",
+              "success": "The answers are short but honest. {actor} nods, and {other} falls into step.",
+              "failure": "The questions turn sharp, and {npc} bristles at the doubt. {other} joins anyway, a little stiffly.",
+              "critical-failure": "{actor} as good as calls the newcomer a spy. {other} walks away, and {npc} with them."
+            },
+            "spar": {
+              "critical-success": "The bout is quick, fair and fun to watch. {other} joins the company with a bruise and a grin.",
+              "success": "{other} holds their own, and that is enough. The company has one more blade.",
+              "failure": "{actor} wins, but not gracefully. {other} still joins, rubbing a sore shoulder.",
+              "critical-failure": "The bout turns ugly, and blood is drawn. {other} leaves in anger, and {npc} will not forget it."
+            },
+            "decline": {
+              "auto": "{actor} declines politely. {npc} shrugs, and the two of them take another road."
+            }
+          }
+        }
+      }
+    },
+    "cast-ally-gift": {
+      "nodes": {
+        "start": {
+          "text": "{npc}, {npcRole}, has walked half a day to find the company. There is a bundle under one arm, and a worried look. The grey riders of {villain} have been seen on the old road, and {npc} knows a way around them. A cousin keeps a ferry nobody uses. {actor} is offered the bundle, and the way.",
+          "options": {
+            "ferry": "Take the secret ferry",
+            "accept": "Accept the bundle with thanks",
+            "warn": "Tell {npc} to hide until it is over"
+          },
+          "outcomes": {
+            "ferry": {
+              "critical-success": "The ferry crosses in mist, and the company comes out a day ahead of the riders. {npc} waves from the bank until they are gone.",
+              "success": "The crossing is slow but safe. The riders wait at the wrong ford.",
+              "failure": "The ferry leaks, and the crossing takes all afternoon. At least nobody follows.",
+              "critical-failure": "The ferry tips in the current, and packs go into the water. {actor} is pulled out cold and coughing."
+            },
+            "accept": {
+              "auto": "Inside the bundle: a healing draught and a loaf still warm. {actor} promises to come back, and {npc} believes it."
+            },
+            "warn": {
+              "critical-success": "{npc} listens, and promises to spread the word among friends. Soon, every barn on the road is closed to the riders.",
+              "success": "{npc} agrees to lie low. It is one worry less for the company.",
+              "failure": "{npc} laughs it off: nobody bothers people like them. {actor} is not so sure.",
+              "critical-failure": "The warning sounds like an order, and {npc} takes offence. The parting is stiffer than it should be."
+            }
+          }
+        }
+      }
+    },
+    "cast-ally-cold": {
+      "nodes": {
+        "start": {
+          "text": "{npc}, {npcRole}, is waiting by the road, arms crossed. The friendship is gone from that face. Since the company passed, the grey riders have come asking, and someone paid the price. Now {npc} wants something back, or else the riders will hear where the company sleeps. {actor} steps forward to answer.",
+          "options": {
+            "apologize": "Apologize, and mean it",
+            "threaten": "Make it clear what talking would cost",
+            "pay": "Pay for the harm done"
+          },
+          "outcomes": {
+            "apologize": {
+              "critical-success": "{actor} does not argue, and does not hide. Something thaws, and {npc} offers a hand, then a warning.",
+              "success": "The words are clumsy but honest. {npc} lets the company go, and the threat with it.",
+              "failure": "{npc} hears the words and does not believe them. The company leaves under a cold stare.",
+              "critical-failure": "The apology turns into a quarrel. That night, riders are seen on the company's trail."
+            },
+            "threaten": {
+              "critical-success": "{npc} goes pale and swears silence. The promise will hold, but nothing else will.",
+              "success": "The threat lands. {npc} steps aside, eyes full of hate.",
+              "failure": "{npc} does not flinch. By evening, the riders know the company's road.",
+              "critical-failure": "{npc} shouts for help, and half a hamlet comes running. The company leaves with stones at its back and a name to clear."
+            },
+            "pay": {
+              "auto": "{actor} counts out the coins without a word. {npc} takes them, and the anger goes out of the moment."
+            }
+          }
+        }
+      }
+    },
+    "cast-merchant-wagon": {
+      "nodes": {
+        "start": {
+          "text": "A loaded wagon sits axle-deep in the mud, and {npc}, {npcRole}, is pushing it alone and swearing. The mules have given up. The cargo is cloth, salt and a crate that rattles. {npc} looks up at the company with the face of someone who has run out of patience. {actor} rolls up their sleeves, or does not.",
+          "options": {
+            "push": "Put a shoulder to the wheel",
+            "lever": "Cut branches and lever the wheels out",
+            "pass": "Walk past"
+          },
+          "outcomes": {
+            "push": {
+              "critical-success": "One great heave and the wagon rolls free. {npc} pays in silver and promises a fair price in any town.",
+              "success": "It takes an hour, but the wheels find solid ground. {npc} hands over a few coins and a smile.",
+              "failure": "The wagon moves a little, then sinks again. Everyone ends up covered in mud and tired.",
+              "critical-failure": "The wagon lurches back onto {actor}'s foot. The crate splits, and {npc} blames the company for every broken jar."
+            },
+            "lever": {
+              "critical-success": "A clever lever and a bed of branches, and the wagon rolls out as if by magic. {npc} insists on paying, and adds a bag of salt.",
+              "success": "The branches hold, and the wheels climb out. {npc} thanks {actor} warmly.",
+              "failure": "The branches snap one after another. The company leaves {npc} to wait for oxen.",
+              "critical-failure": "A snapping lever sends mud and splinters flying. {npc} is furious, and says so to everyone on the road."
+            },
+            "pass": {
+              "auto": "The company walks around the wagon. The swearing follows it a long way."
+            }
+          }
+        }
+      }
+    },
+    "cast-merchant-bargain": {
+      "nodes": {
+        "start": {
+          "text": "{npc}, {npcRole}, has set up a little stall at the roadside: a cloth, a lantern, and a few curious goods. A healing draught catches {actor}'s eye, blue and clear. The price, {npc} says, is eight silver and not a copper less. The smile says otherwise. Haggling, here, is half the pleasure.",
+          "options": {
+            "haggle": "Haggle with good humour",
+            "trick": "Pay with a story and a sleight of hand",
+            "browse": "Just look, and move on"
+          },
+          "outcomes": {
+            "haggle": {
+              "critical-success": "{actor} haggles so well that the seller laughs and gives in. The draught goes for half its price, with a story thrown in.",
+              "success": "A fair price is found. {npc} wraps the draught carefully.",
+              "failure": "Neither side gives way. {actor} pays the full price, and {npc} pockets it smugly.",
+              "critical-failure": "The haggling turns to insults. {npc} packs the stall and refuses to sell anything."
+            },
+            "trick": {
+              "critical-success": "{actor} spins a tale of a great lord's debt, and walks away with the draught for a few coppers. {npc} never notices.",
+              "success": "The trick works, mostly. {npc} frowns at the coins later, but the company is gone.",
+              "failure": "{npc} catches the sleight of hand and snatches the draught back. The stall closes in the company's face.",
+              "critical-failure": "{npc} shouts thief, and travellers gather. The company leaves fast, its name dirtier than before."
+            },
+            "browse": {
+              "auto": "{actor} admires the goods and buys nothing. {npc} sighs, but not unkindly."
+            }
+          }
+        }
+      }
+    },
+    "cast-merchant-credit": {
+      "nodes": {
+        "start": {
+          "text": "{npc}, {npcRole}, catches up with the company on a fresh mule, cheerful as ever. Business has been good, and {npc} has not forgotten who helped. There is a spare sack of provisions, and an offer. A partner of {npc}'s has a sick mule and no healer in reach. If the company can help, there will be more than thanks.",
+          "options": {
+            "heal": "Look after the sick mule",
+            "trade": "Talk business: routes, prices, rumours",
+            "thank": "Take the provisions with thanks"
+          },
+          "outcomes": {
+            "heal": {
+              "critical-success": "{actor} finds the thorn festering in the hoof and draws it out. The partner pays in silver, and {npc} adds a vial of antidote.",
+              "success": "The mule is on its feet by evening. {npc} keeps the promise and pays well.",
+              "failure": "The mule does not get better, but it does not get worse. {npc} pays for the effort anyway.",
+              "critical-failure": "The mule kicks, and {actor} goes down hard. The partner is not pleased, and {npc} is embarrassed."
+            },
+            "trade": {
+              "critical-success": "{npc} shares everything: the safe roads, the greedy tolls, and a smugglers' path worth knowing. The company leaves richer in every way.",
+              "success": "A good talk, a few tips, and a coin for luck. {npc} rides off whistling.",
+              "failure": "The talk wanders and leads nowhere. Still, it was pleasant.",
+              "critical-failure": "{actor} lets slip a rude word about traders, and the mood sours. {npc} leaves early."
+            },
+            "thank": {
+              "auto": "The sack is heavy with bread and dried fruit. {npc} waves away any payment."
+            }
+          }
+        }
+      }
+    },
+    "cast-merchant-slander": {
+      "nodes": {
+        "start": {
+          "text": "Everywhere the company goes, doors close a little faster. The reason is soon clear: {npc}, {npcRole}, has been telling every inn that the company steals and does not pay. Tonight {npc} is in the common room, holding court. A dozen travellers listen with cold eyes. {actor} pushes the door open.",
+          "options": {
+            "answer": "Answer in front of everyone",
+            "scare": "Have a quiet word outside",
+            "ignore": "Let them talk"
+          },
+          "outcomes": {
+            "answer": {
+              "critical-success": "{actor} answers calmly, with names and dates, and the room turns. Even {npc} ends up laughing, and buys a round.",
+              "success": "The travellers hear both sides and shrug. The slander loses its bite.",
+              "failure": "{npc} has the better stories, and the room stays cold. The company sleeps in the stable.",
+              "critical-failure": "{actor} loses their temper, which proves {npc} right in everyone's eyes. The company is shown the door."
+            },
+            "scare": {
+              "critical-success": "Outside, {actor} speaks very softly. {npc} goes back in and tells a very different story.",
+              "success": "{npc} stops talking about the company. At least, where it can hear.",
+              "failure": "{npc} refuses to step outside. The travellers notice the threat.",
+              "critical-failure": "A watchman sees {actor} looming over the trader. The company spends the night explaining itself."
+            },
+            "ignore": {
+              "auto": "{actor} turns around and leaves the inn. The rumours follow the company to the next town."
+            }
+          }
+        }
+      }
+    },
+    "cast-informant-whisper": {
+      "nodes": {
+        "start": {
+          "text": "In a corner of the market, {npc}, {npcRole}, beckons {actor} closer. Word is that the company is after {villain}, and {npc} hears things. Who comes and goes, which roads are watched, where the money goes. Nothing is free, of course. But a friend of the right people pays less.",
+          "options": {
+            "listen": "Listen, and read between the lines",
+            "press": "Press for everything, now",
+            "pay": "Pay the price asked"
+          },
+          "outcomes": {
+            "listen": {
+              "critical-success": "{actor} hears what is said, and what is not. The company now knows where {villain} will be, and when.",
+              "success": "A few names, a few roads. It is enough to save a little time.",
+              "failure": "{npc} talks a great deal and says very little. {actor} leaves with a headache.",
+              "critical-failure": "{actor} trusts the wrong tip and leads the company down a dead end. A day is lost."
+            },
+            "press": {
+              "critical-success": "{npc} talks fast and true, and asks for nothing. The company gains a day.",
+              "success": "{npc} gives up a few names, sulking. They will do.",
+              "failure": "{npc} slips away into the crowd. That door is closed for now.",
+              "critical-failure": "{npc} cries for the guards. The company is chased out of the market."
+            },
+            "pay": {
+              "auto": "{npc} counts the coins twice, then talks. It is good information, honestly sold."
+            }
+          }
+        }
+      }
+    },
+    "cast-informant-letter": {
+      "nodes": {
+        "start": {
+          "text": "{npc}, {npcRole}, needs a favour. A sealed letter has to reach a friend inside a house watched by {villain}'s people. {npc} cannot go: those people know the face. Someone new could walk in and out without a second look. In return, {npc} promises the best news of the season.",
+          "options": {
+            "sneak": "Slip in through the back",
+            "bluff": "Walk in the front door with a story",
+            "refuse": "Refuse: too risky"
+          },
+          "outcomes": {
+            "sneak": {
+              "critical-success": "{actor} is in and out like a shadow. The friend sends back a map of the enemy's comings and goings.",
+              "success": "The letter is delivered, unseen. {npc} is grateful, and pays with news.",
+              "failure": "A watcher notices {actor} leaving. The letter arrived, but the house will be harder to use now.",
+              "critical-failure": "{actor} is caught at the door, and the letter is lost. {npc} has lost a friend, and blames the company."
+            },
+            "bluff": {
+              "critical-success": "{actor} walks in as a tax collector and walks out with a receipt. The letter is delivered, and nobody suspects a thing.",
+              "success": "The guards buy the story. The letter reaches the right hands.",
+              "failure": "The story is thin, and {actor} has to leave before delivering it. {npc} sighs and takes the letter back.",
+              "critical-failure": "The guards see through it at once. {actor} runs, and the enemy learns that the company is close."
+            },
+            "refuse": {
+              "auto": "{actor} hands the letter back. {npc} nods, disappointed, and will remember it."
+            }
+          }
+        }
+      }
+    },
+    "cast-informant-secret": {
+      "nodes": {
+        "start": {
+          "text": "{npc}, {npcRole}, finds the company at dawn, with news that cannot wait. There is something {villain} wants hidden, and {npc} knows where. The old records speak of it, if one can read them. {npc} has copied what could be copied. {actor} unrolls the pages by the fire.",
+          "options": {
+            "read": "Decipher the old records",
+            "ask": "Ask {npc} what else is being whispered",
+            "thank": "Thank {npc} and keep the pages"
+          },
+          "outcomes": {
+            "read": {
+              "critical-success": "The pages speak of a spy in the enemy's own household, and of a buried library. {npc} grins: this was worth the trouble.",
+              "success": "{actor} makes out a name and a place. It is a lead worth following.",
+              "failure": "The copy is too poor to read. {npc} promises to try again.",
+              "critical-failure": "{actor} drops the pages into the fire by accident. {npc} watches them burn, speechless."
+            },
+            "ask": {
+              "critical-success": "{npc} tells everything, laughing: who owes whom, who hides what. Among it all, a treasure is mentioned.",
+              "success": "A few rumours, half of them useful. {npc} enjoys the telling.",
+              "failure": "The gossip is old and the trails are cold. Still, it passes the time.",
+              "critical-failure": "{actor} asks one question too many, and {npc} wonders who is spying on whom. The talk ends badly."
+            },
+            "thank": {
+              "auto": "{actor} folds the pages away for later. {npc} leaves before the sun is fully up."
+            }
+          }
+        }
+      }
+    },
+    "cast-informant-sold": {
+      "nodes": {
+        "start": {
+          "text": "The road is too quiet. {actor} remembers that {npc}, {npcRole}, knew which way the company would go, and has not forgiven it. Birds rise from the hedge ahead all at once. Someone has sold the company's road. There is very little time.",
+          "options": {
+            "spot": "Find the ambush before it springs",
+            "chase": "Go after {npc}, who must be close",
+            "back": "Turn back and take the long way"
+          },
+          "outcomes": {
+            "spot": {
+              "critical-success": "{actor} spots the hidden bowmen and leads the company around them. Among their packs, a purse with {npc}'s mark.",
+              "success": "{actor} sees the trap in time. The company takes another road.",
+              "failure": "Arrows fly from the hedge. The company breaks through, bruised and shaken.",
+              "critical-failure": "The ambush springs on the company from both sides. {actor} takes an arrow, and packs are lost in the rout."
+            },
+            "chase": {
+              "critical-success": "{actor} catches {npc} in a ditch, watching. A long talk follows, and {npc} calls off the ambush, ashamed.",
+              "success": "{npc} runs, and the ambushers lose their nerve without their guide. The road is clear.",
+              "failure": "{npc} is gone, and the ambush comes anyway. The company fights its way through.",
+              "critical-failure": "{actor} runs straight into the ambushers. Blows rain down before the company can help."
+            },
+            "back": {
+              "auto": "The company turns back without a fight. The detour costs a day, and the hedge stays silent behind them."
+            }
+          }
+        }
+      }
+    },
+    "cast-rival-race": {
+      "nodes": {
+        "start": {
+          "text": "On the road ahead, {npc}, {npcRole}, is hurrying the same way. Word is that {npc} also wants to bring down {villain}, for the reward, and does not share. Both parties have heard of the same clue, in a ruined watchtower a day's walk away. {npc} looks back, smiles, and starts to run. {actor} has to answer.",
+          "options": {
+            "race": "Race for the tower",
+            "trick": "Send {npc} the wrong way",
+            "share": "Call out and offer to share the clue"
+          },
+          "outcomes": {
+            "race": {
+              "critical-success": "{actor} reaches the tower first, by a long way, and finds the clue. {npc} arrives panting and, despite everything, bows.",
+              "success": "{actor} gets there just ahead. The clue is the company's, and {npc} curses.",
+              "failure": "{npc} is faster. By the time {actor} arrives, the tower is empty.",
+              "critical-failure": "{actor} trips on the rocky path and twists an ankle. {npc} waves from the tower with the clue in hand."
+            },
+            "trick": {
+              "critical-success": "A word to a shepherd, and {npc} heads off to the wrong valley. The company takes the clue at leisure.",
+              "success": "The trick works, for a while. The clue is the company's, but {npc} will know.",
+              "failure": "{npc} sees through the trick and laughs. The race is lost.",
+              "critical-failure": "The trick backfires, and {npc} tells the whole road how the company plays. It is not flattering."
+            },
+            "share": {
+              "auto": "{npc} stops, surprised, then shrugs. The two parties read the clue together, warily."
+            }
+          }
+        }
+      }
+    },
+    "cast-rival-duel": {
+      "nodes": {
+        "start": {
+          "text": "{npc}, {npcRole}, blocks the bridge, sword drawn, with a crowd of curious villagers behind. There is only room for one party to hunt {villain}, {npc} says loudly. A duel, first blood, and the loser goes home. The villagers are already taking bets. {actor} steps onto the bridge.",
+          "options": {
+            "fight": "Accept the duel",
+            "talk": "Talk {npc} out of it in front of the crowd",
+            "around": "Ford the river elsewhere"
+          },
+          "outcomes": {
+            "fight": {
+              "critical-success": "Three passes, and {npc}'s blade flies into the river. The villagers cheer, and {npc}, red-faced, offers a hand.",
+              "success": "{actor} draws first blood, a scratch. {npc} sheathes the sword with a bitter face.",
+              "failure": "{npc} draws first blood. The villagers jeer, and the company leaves by another bridge.",
+              "critical-failure": "The duel goes badly wrong, and {actor} is carried off the bridge. {npc} gloats for the whole valley to hear."
+            },
+            "talk": {
+              "critical-success": "{actor} turns the crowd's laughter on the duel itself. {npc} has to laugh too, and steps aside.",
+              "success": "The villagers lose interest. {npc} lets the company pass with a sneer.",
+              "failure": "The crowd boos the refusal. {npc} wins without a blow.",
+              "critical-failure": "The words sound like cowardice, and the whole village hears it. {npc} will tell it everywhere."
+            },
+            "around": {
+              "auto": "The company wades through cold water a mile downstream. {npc}'s laughter carries a long way."
+            }
+          }
+        }
+      }
+    },
+    "cast-rival-sabotage": {
+      "nodes": {
+        "start": {
+          "text": "In the morning, the company's packs have been slit open and half the food is gone. The tracks lead off into the brush, and a dropped glove has a familiar stitch. {npc}, {npcRole}, has been here in the night. The rival wants the company hungry and slow. {actor} kneels by the tracks.",
+          "options": {
+            "track": "Follow the tracks",
+            "confront": "Find {npc} and demand it back",
+            "let": "Tighten belts and move on"
+          },
+          "outcomes": {
+            "track": {
+              "critical-success": "The tracks lead to a cache where {npc} hid the food, and more besides. The company takes back everything, with interest.",
+              "success": "{actor} finds most of the food under a fallen tree. It will do.",
+              "failure": "The tracks vanish in a stream. The food is gone.",
+              "critical-failure": "The tracks were a trap: {actor} steps into a snare. The food is gone, and the leg hurts."
+            },
+            "confront": {
+              "critical-success": "{actor} finds {npc} at breakfast with the company's bread. The bread comes back, and so does an apology, of sorts.",
+              "success": "{npc} denies everything but leaves a sack behind when going. Most of the food is in it.",
+              "failure": "{npc} laughs and walks away. Nothing can be proven.",
+              "critical-failure": "The confrontation turns into a brawl, and friends of the rival join in. The food is lost, and blood is spilled."
+            },
+            "let": {
+              "auto": "{actor} ties up the slit packs and says nothing. The company walks on, hungrier."
+            }
+          }
+        }
+      }
+    },
+    "cast-rival-night": {
+      "nodes": {
+        "start": {
+          "text": "The rivalry has turned to hatred. In the dead of night, a twig snaps near the camp, then another. {npc}, {npcRole}, has come with hired blades, to finish what words began. {actor} is on watch, and the others are asleep. The first shadow steps into the firelight.",
+          "options": {
+            "defend": "Shout the alarm and fight",
+            "parley": "Call {npc} by name and talk",
+            "flee": "Wake everyone and slip away"
+          },
+          "outcomes": {
+            "defend": {
+              "critical-success": "The first blow drops the first hireling, and the rest flee. {npc} is left alone in the firelight, and yields.",
+              "success": "A short, ugly fight, and the attackers run. {npc} goes with them, cursing.",
+              "failure": "The company wakes too slowly. The attackers are driven off, but not before they hurt someone.",
+              "critical-failure": "{actor} is struck down at the first blow, and the camp is plundered. {npc} disappears laughing into the dark."
+            },
+            "parley": {
+              "critical-success": "{actor} speaks of {villain}, the real enemy, until the blades lower. {npc} sits down by the fire, and the hirelings are sent away.",
+              "success": "The hirelings were not paid enough for this. They leave, and {npc} has to follow.",
+              "failure": "{npc} answers with a thrown knife. The fight starts anyway, on worse terms.",
+              "critical-failure": "While {actor} talks, the hirelings circle around. They take the purse and vanish."
+            },
+            "flee": {
+              "auto": "The company leaves the camp at a run, half dressed. The attackers find only a dying fire and a few lost things."
+            }
+          }
+        }
+      }
+    },
+    "cast-rival-truce": {
+      "nodes": {
+        "start": {
+          "text": "{npc}, {npcRole}, walks into the camp unarmed and sits by the fire uninvited. The rivalry has softened into something like respect. {villain} is too strong for either party alone, {npc} says. A truce, until it is over. {actor} weighs the offer.",
+          "options": {
+            "accept": "Agree, and set the terms",
+            "spar": "Seal it with a friendly bout",
+            "decline": "Thank {npc}, but go alone"
+          },
+          "outcomes": {
+            "accept": {
+              "critical-success": "The terms are fair and the handshake firm. {npc} shares maps, and the company gains a day on {villain}.",
+              "success": "A truce it is. {npc} points out a shortcut before leaving.",
+              "failure": "The haggling over terms drags on until neither side trusts the other. The truce is only half a truce.",
+              "critical-failure": "{actor} asks too much, and {npc} feels mocked. The old rivalry comes back, sharper."
+            },
+            "spar": {
+              "critical-success": "The bout is a joy to watch, and ends in laughter. {npc} leaves a fine whetstone and a promise.",
+              "success": "A good bout, honestly fought. The truce holds.",
+              "failure": "The bout turns a little too serious. The truce holds, barely.",
+              "critical-failure": "A blow lands too hard, and the old anger flares. {npc} leaves without a truce."
+            },
+            "decline": {
+              "auto": "{actor} declines, politely. {npc} shrugs and wishes the company luck, and seems to mean it."
+            }
+          }
+        }
+      }
+    },
+    "cast-traitor-letter": {
+      "nodes": {
+        "start": {
+          "text": "{npc}, {npcRole}, left a satchel by the fire and stepped away for a moment. A letter sticks out of it, sealed with a mark {actor} has seen before: the mark of {villain}. The letter describes the company's road, its numbers, its weaknesses. Every kindness {npc} showed was a lie. Footsteps are coming back.",
+          "options": {
+            "confront": "Wait with the letter in hand",
+            "swap": "Swap the letter for a false one",
+            "leave": "Wake the others and leave at once"
+          },
+          "outcomes": {
+            "confront": {
+              "critical-success": "{npc} sees the letter and breaks at once, telling everything: the plan, the meeting place, the price. The company knows the enemy's next move.",
+              "success": "{npc} denies nothing and flees into the night. At least the letter never reaches its reader.",
+              "failure": "{npc} grabs the satchel and runs. The letter is gone, and so is the company's secret.",
+              "critical-failure": "{npc} draws a hidden knife before {actor} can speak. Then the traitor is gone, and {actor} is bleeding."
+            },
+            "swap": {
+              "critical-success": "{actor} rewrites the letter in a perfect hand. The enemy will wait at the wrong place, on the wrong day.",
+              "success": "The false letter is good enough. {npc} carries it off, none the wiser.",
+              "failure": "There is no time to finish the forgery. {actor} slips the real letter back, and {npc} leaves with it.",
+              "critical-failure": "{npc} comes back and notices the ink: {actor} has stained fingers. {npc} runs, and warns the enemy that the company knows."
+            },
+            "leave": {
+              "auto": "The company breaks camp in silence and leaves before the traitor returns. The road ahead is no longer safe, but at least it is theirs."
+            }
+          }
+        }
+      }
+    },
+    "cast-traitor-ambush": {
+      "nodes": {
+        "start": {
+          "text": "{npc}, {npcRole}, has offered to guide the company through a narrow gorge, a shortcut known to few. Halfway through, {npc} stops and steps back. Armed figures appear on the ridges above, wearing the colours of {villain}. {npc} does not even look ashamed. {actor} is the closest.",
+          "options": {
+            "fight": "Seize {npc} before the trap closes",
+            "climb": "Climb the gorge wall and turn the ambush",
+            "back": "Run back the way the company came"
+          },
+          "outcomes": {
+            "fight": {
+              "critical-success": "{actor} grabs {npc} and holds a blade close. The ambushers hesitate, and the company walks out of the gorge with a hostage.",
+              "success": "{npc} slips away, but the ambush loses its moment. The company fights its way out.",
+              "failure": "{npc} is gone, and the arrows come. The company escapes, bloodied.",
+              "critical-failure": "{actor} lunges and falls under a hail of arrows. The company drags its own out of the gorge."
+            },
+            "climb": {
+              "critical-success": "{actor} reaches the ridge and takes the bowmen from behind. They flee, and {npc} with them, the treachery wasted.",
+              "success": "The climb draws the ambushers' eyes, and the company runs through. Nobody falls.",
+              "failure": "{actor} slips halfway up. The company escapes, but slowly, and the gorge takes its toll.",
+              "critical-failure": "{actor} falls from the wall onto the rocks below. The company carries its own out under fire."
+            },
+            "back": {
+              "auto": "The company runs back down the gorge before the trap is fully set. The way forward is lost, and {npc} with it."
+            }
+          }
+        }
+      }
     }
   },
   "villains": {
@@ -4083,6 +4663,30 @@
     "villain-hundred-voices": {
       "name": "Aubrel Sallow",
       "epithet": "the Man of a Hundred Voices"
+    },
+    "villain-ash-cartographer": {
+      "name": "Ilsabet Morrow",
+      "epithet": "the Ash Cartographer"
+    },
+    "villain-tithe-taker": {
+      "name": "Corvin Haddeley",
+      "epithet": "the Tithe-Taker"
+    },
+    "villain-glass-child": {
+      "name": "Wren Ottery",
+      "epithet": "the Glass Child"
+    },
+    "villain-thorn-margrave": {
+      "name": "Aldous Venner",
+      "epithet": "the Thorn Margrave"
+    },
+    "villain-drowned-choir": {
+      "name": "Odile Fennick",
+      "epithet": "Mistress of the Drowned Choir"
+    },
+    "villain-rust-prophet": {
+      "name": "Hollis Grane",
+      "epithet": "the Rust Prophet"
     }
   },
   "goals": {
@@ -4109,6 +4713,30 @@
     "goal-march-fires": {
       "title": "Fires on the March",
       "text": "Two baronies are a spark away from war, and {villain} keeps lighting fires on the border between them. Prove it, and stop it."
+    },
+    "goal-burned-maps": {
+      "title": "The Burned Maps",
+      "text": "Archive after archive, the maps of the old roads are burning, and {villain} is seen near every fire. Without them, the caravans will lose their way before winter."
+    },
+    "goal-empty-granaries": {
+      "title": "The Empty Granaries",
+      "text": "The granaries of three villages stand empty, taken in the name of a tithe nobody ever voted. The collectors answer to {villain}, and the first frost is near."
+    },
+    "goal-shattered-bell": {
+      "title": "The Shattered Bell",
+      "text": "The bell that kept an old shrine's ward has been broken, and its shards carried off by servants of {villain}. Gather them before the ward fails for good."
+    },
+    "goal-thorn-wall": {
+      "title": "The Wall of Thorns",
+      "text": "Each night, a hedge of black thorns grows a little more around a free town and closes another of its roads. Behind the hedge, {villain} waits for the town to starve and kneel."
+    },
+    "goal-silent-river": {
+      "title": "The Silent River",
+      "text": "The river has gone silent: no fish, no frogs, no birds on its banks. Fishers say a choir sings under the water at night, and that the song belongs to {villain}."
+    },
+    "goal-rust-plague": {
+      "title": "The Rust Plague",
+      "text": "In the hill villages, tools, locks and blades rust overnight, and a wandering preacher calls it judgment. The preacher is {villain}, and the rust follows every sermon."
     }
   },
   "dire": {
@@ -4210,6 +4838,10 @@
       "announce-betrayal": [
         "{actor} is gone, and so is the company's trust. Some wounds do not show.",
         "By the time anyone understands, {actor} is far away. The road feels colder."
+      ],
+      "announce-traitor": [
+        "So {npc} was never a friend. Every kind word, every shared fire, was a step toward this.",
+        "The mask falls: {npc} has been working against the company from the start."
       ]
     },
     "epic": {
@@ -4290,6 +4922,10 @@
       "announce-betrayal": [
         "Treachery! {actor} has turned from the light, and the fellowship bleeds!",
         "Woe! The bond is broken, and {actor} walks the dark road alone!"
+      ],
+      "announce-traitor": [
+        "Treachery unveiled! {npc} casts off the mask and stands with the enemy!",
+        "Lo, the false friend! {npc} has sold the company's trust to the darkness!"
       ]
     },
     "sarcastic": {
@@ -4364,6 +5000,10 @@
       "announce-betrayal": [
         "{actor} has betrayed the company. Who could have guessed. Everyone, apparently.",
         "And {actor} sold everyone out. Lovely. Truly a fine judge of character, this company."
+      ],
+      "announce-traitor": [
+        "Surprise: {npc} was a traitor. Who could have seen that coming? Anyone with eyes.",
+        "And {npc} turns out to be on the other side. Shocking. Truly. Write it down."
       ]
     }
   },
@@ -4638,5 +5278,149 @@
       "The company thanks {actor} and moves on without a new face.",
       "{actor} nods, a little stung, and takes another road."
     ]
+  },
+  "titles": {
+    "bane": "Bane of {villain}",
+    "veteran": "Veteran of five roads",
+    "lastStanding": "The Last One Standing"
+  },
+  "epilogues": {
+    "fates": {
+      "free": {
+        "lawful": [
+          "{name} went home and kept every promise made on the road, even the foolish ones.",
+          "{name} took a post with a small town's watch, and the town has slept better ever since.",
+          "{name} wrote down the company's laws of the road, and young travellers still copy them."
+        ],
+        "chaotic": [
+          "{name} never settled anywhere for more than a season, and liked it that way.",
+          "{name} spent the gold quickly, the stories slowly, and never paid for a drink again.",
+          "{name} vanished one spring with a borrowed horse and a grin, and sends a letter now and then."
+        ],
+        "good": [
+          "{name} came back to the villages the company had saved, and found a door open in each.",
+          "{name} gave most of the gold away, and kept only enough for a roof and a garden.",
+          "{name} still walks the roads in bad winters, carrying bread to those snowed in."
+        ],
+        "evil": [
+          "{name} bought a hall with the company's gold, and nobody asks where the rest went.",
+          "{name} found a lord who pays well for hard work, and never asked what the work was for.",
+          "{name} keeps a ledger of every favour owed, and calls them in one by one."
+        ]
+      },
+      "away": {
+        "lawful": [
+          "{name} was still away on the company's business when the tale ended, and kept to the task.",
+          "{name} never came back from the errand, but a letter arrived: the work was done, as agreed.",
+          "{name} stayed where duty held them, and the company's name is respected there."
+        ],
+        "chaotic": [
+          "{name} was off on some road of their own when the tale ended, and probably still is.",
+          "{name} sent word from a port nobody had heard of, and then no more word at all.",
+          "{name} turned the errand into an adventure, then into three, and lost count."
+        ],
+        "good": [
+          "{name} stayed behind to help a village through the winter, and the village kept them.",
+          "{name} was still out there when the tale closed, mending what the company had left broken.",
+          "{name} never came back, because someone along the way needed them more."
+        ],
+        "evil": [
+          "{name} was away when the tale ended, and used the time to make friends in low places.",
+          "{name} found a better offer on the errand, and took it without a second thought.",
+          "{name} kept the purse sent along with the errand, and the road was wide."
+        ]
+      },
+      "captured": {
+        "lawful": [
+          "{name} stood trial with a straight back, and the judges still argue about the sentence.",
+          "{name} spent long months in a cell, counting the days and the laws broken by the jailers.",
+          "{name} was released at last on a magistrate's word, older and very quiet."
+        ],
+        "chaotic": [
+          "{name} escaped twice, was caught twice, and the third time nobody saw how it was done.",
+          "{name} made friends with the guards, then with their keys, and was gone by midsummer.",
+          "{name} is still a prisoner somewhere, if the songs are true, and still singing them."
+        ],
+        "good": [
+          "{name} shared bread with every prisoner in the cells, and walked out with their blessings.",
+          "{name} was freed by a village the company had once helped, which came with pitchforks.",
+          "{name} kept hope in a dark cell, and others kept hope because of it."
+        ],
+        "evil": [
+          "{name} bargained with the captors, and walked free with a new master.",
+          "{name} sold every secret the company had, and bought a door with them.",
+          "{name} rotted in a cell for a while, then made a deal nobody should have made."
+        ]
+      },
+      "gone": {
+        "lawful": [
+          "{name} left the company with a proper farewell, and went where an oath called.",
+          "{name} parted ways over a matter of principle, and never regretted it aloud.",
+          "{name} took up service elsewhere, and speaks of the company with a careful respect."
+        ],
+        "chaotic": [
+          "{name} walked off one morning, and the road took them somewhere better, or worse.",
+          "{name} left without a word, as such people do, and turned up in other tales.",
+          "{name} found the company too slow, and the world too wide to waste."
+        ],
+        "good": [
+          "{name} left to care for someone who needed it, and never thought it was a sacrifice.",
+          "{name} could not bear what the company had become, and left to stay true to what was right.",
+          "{name} went away quietly, and still prays for those who walked on."
+        ],
+        "evil": [
+          "{name} left with more than a fair share of the gold, and a smile.",
+          "{name} found the company too soft, and went looking for harder people.",
+          "{name} went off to settle old scores, and settled a great many."
+        ]
+      },
+      "betrayed": {
+        "lawful": [
+          "{name} betrayed the company for a law they thought higher, and found it cold comfort.",
+          "{name} handed the company over to the authorities, and was paid in full, and in shame.",
+          "{name} told the magistrates everything, and never stopped believing it was the right thing."
+        ],
+        "chaotic": [
+          "{name} sold out the company on a whim, and spent the money on an even worse whim.",
+          "{name} betrayed everyone, then betrayed the buyer too, and vanished laughing.",
+          "{name} broke faith with the company, and with every other company after that."
+        ],
+        "good": [
+          "{name} betrayed the company to save someone else, and carries both choices still.",
+          "{name} turned on the company to stop a greater harm, or so the story goes.",
+          "{name} betrayed the company, and has spent every day since trying to make it right."
+        ],
+        "evil": [
+          "{name} betrayed the company for gold, and got it, and found it was never enough.",
+          "{name} sold the company to its enemies, and rose high in their service.",
+          "{name} betrayed everyone, and sleeps very well, which is the worst of it."
+        ]
+      },
+      "dead": {
+        "lawful": [
+          "{name} lies under a plain stone, with an oath carved on it that was kept to the end.",
+          "{name} fell keeping a promise, and the promise was kept anyway.",
+          "{name} was buried with honours, by people who had never met them and had heard the tale."
+        ],
+        "chaotic": [
+          "{name} died the way they lived: suddenly, loudly, and in the middle of something.",
+          "{name} has no grave, but every inn on the old road has a mug with their name scratched on it.",
+          "{name} fell on the road, and the road still tells the story wrong, which would have pleased them."
+        ],
+        "good": [
+          "{name} gave their life so others could keep theirs, and those others named children after them.",
+          "{name} lies on a green hill, and people leave flowers there without knowing why.",
+          "{name} died a friend to many, and the many still gather on the day."
+        ],
+        "evil": [
+          "{name} died unmourned by most, and secretly mourned by a few.",
+          "{name} fell, and some of those {name} had wronged came to make sure.",
+          "{name} lies in an unmarked grave, and the debts went to the grave too."
+        ]
+      }
+    },
+    "title": "Those who tell the tale still give {name} a hard-won name: {title}.",
+    "bond": "{name} and {friend} never quite lost sight of each other.",
+    "heading": "What became of them"
   }
 }

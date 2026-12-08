@@ -7,7 +7,11 @@ import {
 } from '@mui/icons-material';
 import { Box, Chip, Typography } from '@mui/material';
 import React, { FC } from 'react';
-import { characterOf } from '../../../content/campaign';
+import {
+  attitudeWord,
+  castMember,
+  characterOf,
+} from '../../../content/campaign';
 import { direText, itemName, skillName } from '../../../content/campaignText';
 import { useLocale, useT, type Locale, type MessageKey } from '../../../i18n';
 import { outcomeToken } from '../../../themes/palette';
@@ -196,6 +200,14 @@ export const effectText = (
         }),
         hint: t('campaign.hint.bond'),
       };
+    case 'attitude':
+      return {
+        label: t('effect.attitude', {
+          name: castMember(campaign, effect.cast)?.npc.firstName ?? '',
+          word: t(`campaign.attitude.${attitudeWord(effect.value)}`),
+        }),
+        hint: t('campaign.hint.attitude'),
+      };
   }
 };
 
@@ -220,6 +232,8 @@ const isBad = (effect: AppliedEffect) => {
       return true;
     case 'bond':
       return effect.value < 0;
+    case 'attitude':
+      return effect.by < 0;
     default:
       return false;
   }

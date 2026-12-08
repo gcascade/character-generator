@@ -5,6 +5,7 @@ import {
   type Wound,
 } from '../types/arena';
 import type { Character } from '../types/character';
+import { Occupations, type Npc, type Occupation } from '../types/npc';
 import {
   COMPANY_DIRE,
   DIRE_FAMILY,
@@ -39,6 +40,9 @@ import {
   type CureTarget,
   type ServiceKind,
   type Passive,
+  type CastMember,
+  type CastRole,
+  type AttitudeWord,
   BUILDINGS,
   PASSIVES,
   PLACE_KINDS,
@@ -47,6 +51,7 @@ import {
 import { ARENA, CAMPAIGN, CAMPAIGN_TEXTS, STARTING_ITEMS } from './data';
 import { withDepth } from './depth';
 import { generateRandomCharacter } from './generate';
+import { generateNpc } from './npc';
 import { createRandom, newSeed, withSeededRandom, type Random } from './random';
 import { rollSkills } from './skills';
 
@@ -134,6 +139,9 @@ export const startCampaign = (
   placeId?: string,
   /** My collection: characters who may be met on the road (stage 4). */
   pool: Character[] = [],
+  /** Saved side characters who may come back in the cast (stage 5), and how often each was used. */
+  npcs: Npc[] = [],
+  npcUse: Record<string, number> = {},
 ): Campaign => {
   const now = new Date().toISOString();
   const members: Member[] = company.map((character, i) => ({
@@ -150,7 +158,13 @@ export const startCampaign = (
     playedAt: now,
     company: members,
     ...(partyId && { partyId }),
-    arcs: [{ ...first, recruits: recruitsFor(seed, 0, members, [], pool) }],
+    arcs: [
+      {
+        ...first,
+        recruits: recruitsFor(seed, 0, members, [], pool),
+        cast: castFor(seed, 0, npcs, npcUse),
+      },
+    ],
     choices: [[]],
     startSeason: startSeasonOf(seed),
   };
@@ -197,6 +211,152 @@ export const recruitsFor = (
     });
   }
   return recruits;
+};
+
+// --- Cast (stage 5, research R13, R14) ---------------------------------------------
+
+/** Trades that fit a role (a traitor passes for an ally). */
+const ROLE_OCCUPATIONS: Record<CastRole, Occupation[]> = {
+  ally: [
+    Occupations.Farmer,
+    Occupations.Innkeeper,
+    Occupations.Healer,
+    Occupations.Priest,
+    Occupations.Miller,
+    Occupations.Baker,
+    Occupations.Hunter,
+    Occupations.Fisher,
+    Occupations.Stablehand,
+  ],
+  merchant: [
+    Occupations.Merchant,
+    Occupations.Tailor,
+    Occupations.Blacksmith,
+    Occupations.Alchemist,
+  ],
+  informant: [
+    Occupations.Scribe,
+    Occupations.Beggar,
+    Occupations.Minstrel,
+    Occupations.Gravedigger,
+    Occupations.Sailor,
+  ],
+  rival: [
+    Occupations.Noble,
+    Occupations.Guard,
+    Occupations.Hunter,
+    Occupations.Sailor,
+  ],
+  traitor: [],
+};
+ROLE_OCCUPATIONS.traitor = ROLE_OCCUPATIONS.ally;
+
+const BASE_ROLES: CastRole[] = ['ally', 'merchant', 'informant', 'rival'];
+
+/**
+ * An arc's side characters (R13): one ally, merchant, informant and rival, 0–2 more roles, a traitor in about one
+ * arc in three. At most half of them are saved side characters (the least used first, by weight); the others are
+ * generated from the seed, so the same arc always has the same cast.
+ */
+export const castFor = (
+  seed: string,
+  arc: number,
+  npcs: Npc[] = [],
+  npcUse: Record<string, number> = {},
+): CastMember[] => {
+  const random = createRandom(`${seed}:cast:${arc}`);
+  const size = T.castMin + random.int(T.castMax - T.castMin + 1);
+  const roles: CastRole[] = [...BASE_ROLES];
+  if (random.next() < T.traitorChance) roles.push('traitor');
+  while (roles.length < size) roles.push(random.pick(BASE_ROLES));
+  // Saved side characters take random places (never more than half).
+  const saved = Math.min(Math.floor(roles.length / 2), npcs.length);
+  const places = roles.map((_, i) => i);
+  for (let i = places.length - 1; i > 0; i--) {
+    const j = random.int(i + 1);
+    [places[i], places[j]] = [places[j], places[i]];
+  }
+  const fromSaved = new Map<number, Npc>();
+  const left = [...npcs];
+  for (const place of places.slice(0, saved)) {
+    const npc = weightedPick(
+      random,
+      left,
+      (n) => 1 / (1 + (npcUse[n.id ?? ''] ?? 0)),
+    );
+    left.splice(left.indexOf(npc), 1);
+    fromSaved.set(place, npc);
+  }
+  return roles.map((role, i) => {
+    const id = `c${arc}-${i + 1}`;
+    const saved = fromSaved.get(i);
+    if (saved) {
+      const { portraitId: _portrait, ...npc } = saved;
+      return { id, npc, ...(saved.id && { sourceId: saved.id }), role };
+    }
+    const occupation = random.pick(ROLE_OCCUPATIONS[role]);
+    const npc = withSeededRandom(`${seed}:npc:${arc}:${i}`, () =>
+      generateNpc({ occupation }),
+    );
+    return { id, npc, role };
+  });
+};
+
+/** A side character's attitude when the arc begins: allies (and hidden traitors) like the company, rivals do not. */
+const startAttitude = (role: CastRole) =>
+  role === 'ally' || role === 'traitor' ? 1 : role === 'rival' ? -1 : 0;
+
+/** An attitude in words (−3..+3). */
+export const attitudeWord = (value: number): AttitudeWord =>
+  value <= -2
+    ? 'hostile'
+    : value < 0
+      ? 'wary'
+      : value === 0
+        ? 'neutral'
+        : value < 3
+          ? 'friendly'
+          : 'loyal';
+
+export const isHostile = (value: number) => value <= -2;
+export const isFriendly = (value: number) => value >= 2;
+
+/** The arc's side characters. */
+export const castOf = (campaign: Campaign, arc: number): CastMember[] =>
+  campaign.arcs[arc]?.cast ?? [];
+
+export const castMember = (campaign: Campaign, id: string) => {
+  for (const arc of campaign.arcs) {
+    const found = arc.cast?.find((c) => c.id === id);
+    if (found) return found;
+  }
+  return undefined;
+};
+
+/** Unmasked traitors are known by everyone (`revealed` holds `cast:<id>`). */
+export const isRevealed = (state: CampaignState, id: string) =>
+  state.revealed.includes(`cast:${id}`);
+
+/** The side character a cast scene would name now: fitting role and attitude, least recently seen. */
+const castFit = (
+  state: CampaignState,
+  campaign: Campaign,
+  situation: Situation,
+) => {
+  const when = situation.when;
+  if (!when?.cast) return undefined;
+  const fitting = castOf(campaign, state.arc).filter((c) => {
+    if (!when.cast!.includes(c.role)) return false;
+    // A traitor plays the ally until the twist unmasks them, once.
+    if (c.role === 'traitor' && isRevealed(state, c.id)) return false;
+    const attitude = state.attitudes[c.id] ?? 0;
+    if (when.attitude === 'hostile' && !isHostile(attitude)) return false;
+    if (when.attitude === 'friendly' && !isFriendly(attitude)) return false;
+    return true;
+  });
+  if (!fitting.length) return undefined;
+  const seen = (c: CastMember) => state.lastSeen[c.id] ?? -1;
+  return fitting.reduce((a, b) => (seen(b) < seen(a) ? b : a));
 };
 
 const kitOf = (character: Character) =>
@@ -263,6 +423,11 @@ export const startState = (campaign: Campaign): CampaignState => {
     offered: [],
     situations: 0,
     used: {},
+    attitudes: {},
+    lastSeen: {},
+    informed: [],
+    arcEnds: [],
+    fallen: {},
   };
   beginArc(state, campaign, 0);
   return state;
@@ -309,7 +474,7 @@ const depthOf = (character: Character) => {
   return depths.get(character);
 };
 
-const partsOf = (alignment: string): AlignmentPart[] => {
+export const partsOf = (alignment: string): AlignmentPart[] => {
   const lower = alignment.toLowerCase();
   return (['lawful', 'chaotic', 'good', 'evil'] as const).filter((p) =>
     lower.includes(p),
@@ -721,6 +886,7 @@ const fits = (
     return false;
   }
   if (when.recruit && !recruitFor(state, campaign, when.recruit)) return false;
+  if (when.cast && !castFit(state, campaign, situation)) return false;
   if (
     situation.kind === 'boss' &&
     !isClimax(situation) &&
@@ -783,8 +949,18 @@ const roamingFits = (state: CampaignState) => {
   return !last || (last.kind !== 'boss' && last.kind !== 'encounter');
 };
 
-const weightOf = (state: CampaignState, situation: Situation) => {
+const weightOf = (
+  state: CampaignState,
+  campaign: Campaign,
+  situation: Situation,
+) => {
   let weight = situation.weight ?? 1;
+  // Side characters come back (stage 5): first those not met yet, then the ones whose feelings have turned.
+  if (situation.when?.cast) {
+    const cast = castFit(state, campaign, situation);
+    if (cast && state.lastSeen[cast.id] === undefined) weight *= T.castWeight;
+    if (situation.when.attitude) weight *= T.attitudeWeight;
+  }
   // Small companies meet more newcomers (R12); the betrayer's hour comes fast.
   if (situation.when?.recruit) weight *= T.recruitWeights[companySize(state)];
   if (situation.when?.betrayer) weight *= T.betrayalWeight;
@@ -899,7 +1075,7 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
   }
   const situation =
     (climax && villainBossOf(campaign, state.arc)) ||
-    weightedPick(random, pool, (s) => weightOf(state, s));
+    weightedPick(random, pool, (s) => weightOf(state, campaign, s));
   state.road = undefined;
   // Reaching the climax before the villain's plan has moved is rewarded (R7).
   if (climax && state.villainStage === 0) {
@@ -940,6 +1116,8 @@ const startSituation = (
     : undefined;
   if (recruit) state.offered.push(recruit);
   const other = recruit ?? (others.length ? random.pick(others) : undefined);
+  const cast = castFit(state, campaign, situation)?.id;
+  if (cast) state.lastSeen[cast] = state.index;
   if (situation.kind === 'boss') announce(state, 'boss');
   if (actor) state.members[actor].lastFeatured = state.index;
   state.told[situation.id] = state.arc;
@@ -952,6 +1130,7 @@ const startSituation = (
     ...(actor && { actor }),
     ...(other && { other }),
     ...(inTown && { inTown }),
+    ...(cast && { cast }),
     ...(situation.kind === 'boss' && { pressure: 0, out: [] }),
   };
   state.pending = situationDecision(state, campaign);
@@ -976,11 +1155,14 @@ export const beginSituation = (
     : undefined;
   if (recruit) state.offered.push(recruit);
   const other = recruit ?? others[0];
+  const cast = castFit(state, campaign, situation)?.id;
+  if (cast) state.lastSeen[cast] = state.index;
   state.situation = {
     id,
     node: situation.start,
     ...(actor && { actor }),
     ...(other && { other }),
+    ...(cast && { cast }),
     ...(situation.kind === 'boss' && { pressure: 0, out: [] }),
   };
   state.pending = situationDecision(state, campaign);
@@ -1030,6 +1212,10 @@ const beginArc = (state: CampaignState, campaign: Campaign, arc: number) => {
   }
   state.used = {};
   state.errand = undefined;
+  // The arc's side characters (stage 5).
+  for (const c of castOf(campaign, arc)) {
+    state.attitudes[c.id] ??= startAttitude(c.role);
+  }
   state.supplies = Math.max(
     state.supplies,
     T.restockDays * freeMembers(state).length,
@@ -1084,6 +1270,8 @@ type Context = {
   campaign: Campaign;
   actor?: string;
   other?: string;
+  /** Stage 5: the scene's side character. */
+  cast?: string;
   random: Random;
   applied: AppliedEffect[];
   /** Narrator announcements raised while applying (told after the entry), with the member they name. */
@@ -1108,11 +1296,13 @@ const announce = (
   line: Announcement,
   effects: AppliedEffect[] = [],
   member?: string,
+  cast?: string,
 ) => {
   const entry: Entry = {
     kind: 'announcement',
     announce: line,
     ...(member && { member }),
+    ...(cast && { cast }),
     chosen: -1,
     outcome: 'auto',
     effects,
@@ -1235,6 +1425,8 @@ const kill = (ctx: Context, id: string) => {
   }
   m.status = 'dead';
   ctx.state.lastDeath = { arc: ctx.state.arc, turn: ctx.state.turn };
+  // Where they fell (records, stage 5).
+  ctx.state.fallen[id] = { arc: ctx.state.arc, place: ctx.state.place };
   if (ctx.state.betrayer === id) ctx.state.betrayer = undefined;
   ctx.applied.push({ kind: 'death', member: id });
 };
@@ -1349,6 +1541,8 @@ const applyEffect = (ctx: Context, effect: Effect) => {
       ctx.applied.push({ kind: 'days', value: effect.days });
       passDays(ctx, effect.days);
     }
+  } else if ('attitude' in effect) {
+    changeAttitude(ctx, effect.attitude);
   } else if ('villain' in effect) {
     state.villainBonus += effect.villain;
     advanceVillain(ctx);
@@ -1478,6 +1672,17 @@ const applyEffect = (ctx: Context, effect: Effect) => {
         ctx.applied.push({ kind: 'bond', member: actor, other: id, value });
     }
   }
+};
+
+/** The scene's side character warms up or cools down (stage 5), within −3..+3. */
+const changeAttitude = (ctx: Context, by: number) => {
+  const cast = ctx.cast;
+  if (!cast || !by) return;
+  const before = ctx.state.attitudes[cast] ?? 0;
+  const value = Math.max(-3, Math.min(3, before + by));
+  if (value === before) return;
+  ctx.state.attitudes[cast] = value;
+  ctx.applied.push({ kind: 'attitude', cast, value, by: value - before });
 };
 
 /** A skill grows (stage 4): never past `base + progressCeiling`, nor `skillMax`. */
@@ -1726,6 +1931,21 @@ const closeArc = (
 ) => {
   const last = state.log.at(-1);
   const ctx = contextFor(state, campaign, 'arcEnd');
+  // What the arc's end leaves (records and epilogues, stage 5).
+  const present = state.order.filter((id) =>
+    ['free', 'away', 'captured'].includes(state.members[id].status),
+  );
+  state.arcEnds.push({
+    arc: state.arc,
+    ending,
+    free: freeMembers(state),
+    present,
+    wounds: Object.fromEntries(
+      present
+        .filter((id) => state.members[id].wounds.length)
+        .map((id) => [id, [...new Set(state.members[id].wounds)]]),
+    ),
+  });
   for (const id of freeMembers(state)) {
     const m = state.members[id];
     let soothe = 1;
@@ -1831,11 +2051,13 @@ const resolveSituation = (
     outcome = outcomeOf(roll, view.chance);
   }
   const result = resultFor(option, outcome);
+  const cast = current.cast;
   const ctx: Context = {
     state,
     campaign,
     actor,
     other,
+    ...(cast && { cast }),
     random,
     applied: [],
     announced: [],
@@ -1846,6 +2068,8 @@ const resolveSituation = (
   }
   if (option.cost?.days) applyEffect(ctx, { days: option.cost.days });
   for (const effect of result.effects) applyEffect(ctx, effect);
+  // A side character remembers a blunder (stage 5).
+  if (cast && outcome === 'critical-failure') changeAttitude(ctx, -1);
   // Stage 4: someone may disapprove (never told before the choice), skills grow with use.
   clash(ctx, option);
   const succeeded = outcome === 'success' || outcome === 'critical-success';
@@ -1900,6 +2124,7 @@ const resolveSituation = (
     chosen: choice,
     ...(actor && { actor }),
     ...(other && { other }),
+    ...(cast && { cast }),
     ...(roll !== undefined && { roll, chance: view.chance }),
     ...(rolls && { rolls }),
     ...(current.inTown && { inTown: true }),
@@ -1919,6 +2144,16 @@ const resolveSituation = (
     );
   }
   flush(ctx);
+  // The twist unmasks a traitor (stage 5): the narrator says it once.
+  if (
+    cast &&
+    situation.when?.cast?.length === 1 &&
+    situation.when.cast[0] === 'traitor' &&
+    !isRevealed(state, cast)
+  ) {
+    state.revealed.push(`cast:${cast}`);
+    announce(state, 'traitor', [], undefined, cast);
+  }
   expire(state);
   if (overIfNobody(state)) return true;
   const beaten =
@@ -2196,22 +2431,54 @@ const sellOffers = (state: CampaignState, full: boolean): Offer[] => {
   return offers;
 };
 
+/** The arc's merchants (stage 5): a friendly one lowers the prices, a hostile one turns the company away. */
+export const merchantMood = (state: CampaignState, campaign: Campaign) => {
+  const moods = castOf(campaign, state.arc)
+    .filter((c) => c.role === 'merchant')
+    .map((c) => state.attitudes[c.id] ?? 0);
+  if (moods.some(isFriendly)) return 'friendly' as const;
+  if (moods.some(isHostile)) return 'hostile' as const;
+  return undefined;
+};
+
+const merchantPrice = (
+  state: CampaignState,
+  campaign: Campaign,
+  base: number,
+) =>
+  merchantMood(state, campaign) === 'friendly'
+    ? Math.max(1, Math.round(priceOf(state, base) * (1 - T.friendlyDiscount)))
+    : priceOf(state, base);
+
 const buyOffers = (
   state: CampaignState,
   campaign: Campaign,
   building: BuildingKind,
-): Offer[] =>
-  stockOf(state, campaign, building).map((item) => {
+): Offer[] => {
+  const merchant = building === 'merchant';
+  const refused = merchant && merchantMood(state, campaign) === 'hostile';
+  return stockOf(state, campaign, building).map((item) => {
     const member = receiverOf(state, item);
     return {
       id: `buy:${item}`,
       service: 'buy',
       item,
       ...(member && { member }),
-      price: priceOf(state, basePrice(item)),
+      price: merchant
+        ? merchantPrice(state, campaign, basePrice(item))
+        : priceOf(state, basePrice(item)),
       ...(!member && { available: false, reason: 'full' }),
+      ...(refused && { available: false, reason: 'hostile' }),
     };
   });
+};
+
+/** A friendly informant tells one rumour per arc for nothing (stage 5). */
+export const informantFree = (state: CampaignState, campaign: Campaign) =>
+  !state.informed.includes(state.arc) &&
+  castOf(campaign, state.arc).some(
+    (c) => c.role === 'informant' && isFriendly(state.attitudes[c.id] ?? 0),
+  );
 
 const smithOffers = (state: CampaignState): Offer[] => {
   const offers: Offer[] = [];
@@ -2266,10 +2533,14 @@ const flagOffer = (
   ...(state.flags.includes(flag) && { available: false, reason: 'flag' }),
 });
 
-const rumourOffer = (state: CampaignState, price: string): Offer => ({
+const rumourOffer = (
+  state: CampaignState,
+  campaign: Campaign,
+  price: string,
+): Offer => ({
   id: 'rumour',
   service: 'rumour',
-  price: servicePrice(state, price),
+  price: informantFree(state, campaign) ? 0 : servicePrice(state, price),
   ...(CAMPAIGN.rumours.every((r) => state.heard.includes(r)) && {
     available: false,
     reason: 'rumours',
@@ -2288,7 +2559,11 @@ export const serviceDecision = (
       offers.push(...buyOffers(state, campaign, building), {
         id: 'supplies',
         service: 'supplies',
-        price: servicePrice(state, 'supplies'),
+        price: merchantPrice(state, campaign, basePrice('service.supplies')),
+        ...(merchantMood(state, campaign) === 'hostile' && {
+          available: false,
+          reason: 'hostile',
+        }),
       });
       offers.push(...sellOffers(state, false));
       break;
@@ -2317,11 +2592,11 @@ export const serviceDecision = (
             basePrice('service.inn') * freeMembers(state).length,
           ),
         },
-        rumourOffer(state, 'rumour'),
+        rumourOffer(state, campaign, 'rumour'),
       );
       break;
     case 'library':
-      offers.push(rumourOffer(state, 'rumour.library'));
+      offers.push(rumourOffer(state, campaign, 'rumour.library'));
       offers.push(flagOffer(state, 'study', 'studied'));
       break;
     case 'mageTower':
@@ -2588,6 +2863,7 @@ const resolveService = (
       state.heard.push(rumour);
       state.rumours.push(rumour);
       ctx.applied.push({ kind: 'rumour', rumour });
+      if (view.price === 0) state.informed.push(state.arc);
       break;
     }
     case 'study':
@@ -2750,6 +3026,9 @@ export const choose = (
   choice: number,
   /** My collection: characters who may be met in the next arc (stage 4). */
   pool: Character[] = [],
+  /** Saved side characters who may come back in the next arc's cast (stage 5). */
+  npcs: Npc[] = [],
+  npcUse: Record<string, number> = {},
 ): { campaign: Campaign; state: CampaignState } => {
   let arcs = campaign.arcs;
   // A new arc is drawn before it begins, with its recruits (the state reads them).
@@ -2760,6 +3039,7 @@ export const choose = (
       {
         ...drawArc(campaign.seed, n, arcs),
         recruits: recruitsFor(campaign.seed, n, campaign.company, arcs, pool),
+        cast: castFor(campaign.seed, n, npcs, npcUse),
       },
     ];
   }

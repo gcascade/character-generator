@@ -16,6 +16,19 @@ export type Member = {
 
 export type CastRole = 'ally' | 'merchant' | 'informant' | 'rival' | 'traitor';
 
+/** Roles in link order (stage 5 arc links store their index): append only. */
+export const CAST_ROLES: readonly CastRole[] = [
+  'ally',
+  'merchant',
+  'informant',
+  'rival',
+  'traitor',
+];
+
+/** How a side character feels about the company, from its attitude (−3..+3). */
+export type AttitudeWord =
+  'hostile' | 'wary' | 'neutral' | 'friendly' | 'loyal';
+
 /** A side character of an arc (stage 5). */
 export type CastMember = {
   id: string;
@@ -261,7 +274,9 @@ export type Effect =
   | { away: Who; turns: number }
   | { villain: number }
   /** Stage 3: a company flag (a cart, a study, a blessing). */
-  | { flag: CompanyFlag };
+  | { flag: CompanyFlag }
+  /** Stage 5: the scene's side character warms up or cools down. */
+  | { attitude: number };
 
 export type EffectKey = Effect extends infer E
   ? E extends Record<infer K, unknown>
@@ -335,6 +350,10 @@ export type SituationWhen = {
   desperate?: boolean;
   /** Only for the member planning a betrayal (personal). */
   betrayer?: boolean;
+  /** Stage 5: a scene with one of the arc's side characters in these roles (`{npc}`, `{npcRole}`). */
+  cast?: CastRole[];
+  /** Only once that side character's attitude has gone this far. */
+  attitude?: 'hostile' | 'friendly';
 };
 
 export type Situation = {
@@ -448,6 +467,15 @@ export type Tuning = {
   bondAt: number;
   bondModifier: number;
   betrayalWeight: number;
+  /** Stage 5: side characters per arc, the chance of a traitor among them. */
+  castMin: number;
+  castMax: number;
+  traitorChance: number;
+  /** Weight of a cast scene whose side character has not appeared in the arc yet, and of a matching variant. */
+  castWeight: number;
+  attitudeWeight: number;
+  /** A friendly merchant's discount. */
+  friendlyDiscount: number;
 };
 
 export type PlaceKindData = {
@@ -580,7 +608,9 @@ export type Announcement =
   | 'departure'
   | 'rejoin'
   | 'recruit'
-  | 'betrayal';
+  | 'betrayal'
+  /** Stage 5 (the entry names the side character). */
+  | 'traitor';
 
 export type Entry = {
   kind:
@@ -613,6 +643,8 @@ export type Entry = {
   situationId?: string;
   node?: string;
   option?: string;
+  /** Stage 5: the side character a scene names (or the traitor an announcement unmasks). */
+  cast?: string;
   chosen: number;
   actor?: string;
   other?: string;
@@ -659,7 +691,9 @@ export type AppliedEffect =
   | { kind: 'offended' | 'left' | 'betrayed' | 'joined'; member: string }
   | { kind: 'away' | 'rejoined' | 'outOfFight'; member: string }
   | { kind: 'resisted'; member: string; ailment: AilmentId }
-  | { kind: 'bond'; member: string; other: string; value: number };
+  | { kind: 'bond'; member: string; other: string; value: number }
+  /** Stage 5: a side character's attitude changed (the new value). */
+  | { kind: 'attitude'; cast: string; value: number; by: number };
 
 export type CampaignState = {
   arc: number;
@@ -703,7 +737,24 @@ export type CampaignState = {
     /** Boss fights (stage 4): pressure gained, members out of the fight. */
     pressure?: number;
     out?: string[];
+    /** Stage 5: the side character the scene names. */
+    cast?: string;
   };
+  /** Stage 5: side characters' attitudes (−3..+3) and the index they were last seen at. */
+  attitudes: Record<string, number>;
+  lastSeen: Record<string, number>;
+  /** Arcs in which a friendly informant has given a rumour. */
+  informed: number[];
+  /** Stage 5: each arc's end, who was free or still in the company, and their wounds (records). */
+  arcEnds: {
+    arc: number;
+    ending: ArcEnding;
+    free: string[];
+    present: string[];
+    wounds: Record<string, Wound[]>;
+  }[];
+  /** Where each dead member fell. */
+  fallen: Record<string, { arc: number; place: Place }>;
   /** Stage 4: bonds between members (pair key `m1|m2`, sorted), −5..+5. */
   bonds: Record<string, number>;
   /** A member planning a betrayal (hidden). */
@@ -736,4 +787,17 @@ export type CampaignState = {
   /** The whole campaign's journal. */
   history: Entry[];
   ending?: 'gameover' | 'retired';
+};
+
+/** What became of a member (epilogues, stage 5). */
+export type Fate = 'free' | 'away' | 'captured' | 'gone' | 'betrayed' | 'dead';
+
+/** Titles a member may earn (records and epilogues). */
+export type CampaignTitle = `bane:${string}` | 'veteran' | 'lastStanding';
+
+export type Epilogue = {
+  member: string;
+  fate: Fate;
+  /** The fate's paragraph, then a title line and a bond line when earned. */
+  parts: string[];
 };

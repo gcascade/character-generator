@@ -64,7 +64,13 @@
     "bondLimit": 5,
     "bondAt": 3,
     "bondModifier": 5,
-    "betrayalWeight": 5
+    "betrayalWeight": 5,
+    "castMin": 4,
+    "castMax": 6,
+    "traitorChance": 0.33,
+    "castWeight": 2,
+    "attitudeWeight": 3,
+    "friendlyDiscount": 0.1
   },
   "situations": [
     {
@@ -15868,6 +15874,2381 @@
           ]
         }
       }
+    },
+    {
+      "id": "cast-ally-shelter",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "when": {
+        "cast": ["ally", "traitor"]
+      },
+      "weight": 0.5,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "listen",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rest": true
+                    },
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "help",
+              "approach": "force",
+              "difficulty": 5,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 4
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "decline",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cast-ally-wolves",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "start",
+      "places": ["forest", "mountain", "road", "river"],
+      "when": {
+        "cast": ["ally", "traitor"]
+      },
+      "weight": 0.5,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "hunt",
+              "approach": "finesse",
+              "difficulty": -5,
+              "skill": "ranged",
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 5
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 3
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": 2
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "guard",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 4
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 3
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "supplies": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "refuse",
+              "approach": "wait",
+              "difficulty": 0,
+              "clashes": ["good"],
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cast-ally-vouch",
+      "kind": "recruit",
+      "scope": "personal",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "when": {
+        "cast": ["ally", "traitor"],
+        "recruit": "generated"
+      },
+      "weight": 0.5,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "talk",
+              "approach": "words",
+              "difficulty": 5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "recruit": true
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "recruit": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "recruit": true
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "spar",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "recruit": true
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "recruit": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "recruit": true
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "decline",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cast-ally-gift",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["twist", "middle"],
+      "start": "start",
+      "when": {
+        "cast": ["ally"],
+        "attitude": "friendly"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "ferry",
+              "approach": "wits",
+              "difficulty": 10,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -2
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "supplies": -3
+                    },
+                    {
+                      "ailment": "sick"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "accept",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "item": "item-healing-potion"
+                    },
+                    {
+                      "supplies": 2
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "warn",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cast-ally-cold",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["twist", "middle"],
+      "start": "start",
+      "when": {
+        "cast": ["ally"],
+        "attitude": "hostile"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "apologize",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "attitude": 2
+                    },
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "threaten",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "intimidation",
+              "clashes": ["good"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -2
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pay",
+              "approach": "give",
+              "difficulty": 0,
+              "needs": {
+                "gold": 10
+              },
+              "cost": {
+                "gold": 10
+              },
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cast-merchant-wagon",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "places": ["road", "marsh", "forest", "river"],
+      "when": {
+        "cast": ["merchant"]
+      },
+      "weight": 0.5,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "push",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 8
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 3
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "lever",
+              "approach": "wits",
+              "difficulty": 5,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 5
+                    },
+                    {
+                      "supplies": 2
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pass",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cast-merchant-bargain",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "start",
+      "when": {
+        "cast": ["merchant"]
+      },
+      "weight": 0.5,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "haggle",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "needs": {
+                "gold": 8
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": -4
+                    },
+                    {
+                      "item": "item-healing-potion"
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": -6
+                    },
+                    {
+                      "item": "item-healing-potion"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -8
+                    },
+                    {
+                      "item": "item-healing-potion"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "trick",
+              "approach": "finesse",
+              "difficulty": -5,
+              "skill": "deception",
+              "forbids": ["lawful"],
+              "clashes": ["lawful", "good"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": -1
+                    },
+                    {
+                      "item": "item-healing-potion"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": -3
+                    },
+                    {
+                      "item": "item-healing-potion"
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -2
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "browse",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cast-merchant-credit",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["twist", "middle"],
+      "start": "start",
+      "when": {
+        "cast": ["merchant"],
+        "attitude": "friendly"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "heal",
+              "approach": "care",
+              "difficulty": 0,
+              "skill": "healing",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 6
+                    },
+                    {
+                      "item": "item-antidote"
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 5
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": 2
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "trade",
+              "approach": "words",
+              "difficulty": 5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rumour": "rumour-smugglers"
+                    },
+                    {
+                      "gold": 4
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 3
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "thank",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "supplies": 4
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cast-merchant-slander",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["twist", "middle"],
+      "start": "start",
+      "when": {
+        "cast": ["merchant"],
+        "attitude": "hostile"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "answer",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "attitude": 2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -2
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "scare",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "intimidation",
+              "clashes": ["good"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -2
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "ignore",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cast-informant-whisper",
+      "kind": "investigation",
+      "scope": "personal",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "when": {
+        "cast": ["informant"]
+      },
+      "weight": 0.5,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "listen",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -2
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "press",
+              "approach": "force",
+              "difficulty": 5,
+              "skill": "intimidation",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -2
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pay",
+              "approach": "give",
+              "difficulty": 0,
+              "needs": {
+                "gold": 6
+              },
+              "cost": {
+                "gold": 6
+              },
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cast-informant-letter",
+      "kind": "investigation",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "start",
+      "when": {
+        "cast": ["informant"]
+      },
+      "weight": 0.5,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "sneak",
+              "approach": "finesse",
+              "difficulty": 0,
+              "skill": "stealth",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "item": "item-map"
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    },
+                    {
+                      "attitude": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "bluff",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "gold": 3
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "refuse",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cast-informant-secret",
+      "kind": "investigation",
+      "scope": "personal",
+      "stages": ["twist", "middle"],
+      "start": "start",
+      "when": {
+        "cast": ["informant"],
+        "attitude": "friendly"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "read",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rumour": "rumour-spy"
+                    },
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rumour": "rumour-spy"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "ask",
+              "approach": "words",
+              "difficulty": 5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rumour": "rumour-hoard"
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rumour": "rumour-hoard"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "thank",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "rumour": "rumour-spy"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cast-informant-sold",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": ["twist", "middle"],
+      "start": "start",
+      "when": {
+        "cast": ["informant"],
+        "attitude": "hostile"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "spot",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 8
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "supplies": -3
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "chase",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "attitude": 2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "back",
+              "approach": "flee",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cast-rival-race",
+      "kind": "journey",
+      "scope": "personal",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "when": {
+        "cast": ["rival"]
+      },
+      "weight": 0.5,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "race",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "athletics",
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "trick",
+              "approach": "finesse",
+              "difficulty": 0,
+              "skill": "deception",
+              "clashes": ["lawful"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "attitude": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "share",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cast-rival-duel",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "start",
+      "when": {
+        "cast": ["rival"]
+      },
+      "weight": 0.5,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "fight",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "melee",
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "talk",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "around",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cast-rival-sabotage",
+      "kind": "investigation",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "start",
+      "when": {
+        "cast": ["rival"]
+      },
+      "weight": 0.5,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "track",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 6
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 3
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": -3
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "supplies": -3
+                    },
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "confront",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "intimidation",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 4
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 3
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": -3
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "supplies": -3
+                    },
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "let",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "supplies": -3
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cast-rival-night",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": ["twist", "middle"],
+      "start": "start",
+      "when": {
+        "cast": ["rival"],
+        "attitude": "hostile"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "defend",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "melee",
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 6
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm",
+                      "who": "weakest"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    },
+                    {
+                      "gold": -8
+                    },
+                    {
+                      "supplies": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "parley",
+              "approach": "words",
+              "difficulty": -10,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "attitude": 3
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "flee",
+              "approach": "flee",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "supplies": -2
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cast-rival-truce",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["twist", "middle"],
+      "start": "start",
+      "when": {
+        "cast": ["rival"],
+        "attitude": "friendly"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "accept",
+              "approach": "words",
+              "difficulty": 5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "item": "item-map"
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "spar",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "attitude": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "decline",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cast-traitor-letter",
+      "kind": "twist",
+      "scope": "personal",
+      "stages": ["twist"],
+      "start": "start",
+      "when": {
+        "cast": ["traitor"]
+      },
+      "weight": 2,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "confront",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "intimidation",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "swap",
+              "approach": "finesse",
+              "difficulty": -5,
+              "skill": "deception",
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -3
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "villain": -2
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "villain": 2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "approach": "flee",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cast-traitor-ambush",
+      "kind": "twist",
+      "scope": "personal",
+      "stages": ["twist"],
+      "start": "start",
+      "when": {
+        "cast": ["traitor"]
+      },
+      "weight": 2,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "fight",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "melee",
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "gold": 5
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm",
+                      "who": "weakest"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "climb",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "athletics",
+              "bonusFor": {
+                "climber": 10
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    },
+                    {
+                      "supplies": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "back",
+              "approach": "flee",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "days": 1
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "villains": [
@@ -15899,6 +18280,30 @@
     {
       "id": "villain-hundred-voices",
       "gender": "m"
+    },
+    {
+      "id": "villain-ash-cartographer",
+      "gender": "f"
+    },
+    {
+      "id": "villain-tithe-taker",
+      "gender": "m"
+    },
+    {
+      "id": "villain-glass-child",
+      "gender": "n"
+    },
+    {
+      "id": "villain-thorn-margrave",
+      "gender": "m"
+    },
+    {
+      "id": "villain-drowned-choir",
+      "gender": "f"
+    },
+    {
+      "id": "villain-rust-prophet",
+      "gender": "m"
     }
   ],
   "goals": [
@@ -15919,6 +18324,24 @@
     },
     {
       "id": "goal-march-fires"
+    },
+    {
+      "id": "goal-burned-maps"
+    },
+    {
+      "id": "goal-empty-granaries"
+    },
+    {
+      "id": "goal-shattered-bell"
+    },
+    {
+      "id": "goal-thorn-wall"
+    },
+    {
+      "id": "goal-silent-river"
+    },
+    {
+      "id": "goal-rust-plague"
     }
   ],
   "kits": {

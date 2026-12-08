@@ -7,7 +7,7 @@ import {
   type CastMember,
   type Member,
 } from '../types/campaign';
-import { drawArc, recruitsFor } from './campaign';
+import { castFor, drawArc, recruitsFor } from './campaign';
 import { CAMPAIGN } from './data';
 import { storedCharacterSchema } from './storedCharacter';
 import { parseNpc } from './storedNpc';
@@ -84,7 +84,9 @@ export const campaignSchema = z
         : drawn.goalId;
       const repaired: Arc = { ...arc, villainId, goalId };
       if (!repaired.placeId) delete repaired.placeId;
-      if (!repaired.cast) delete repaired.cast;
+      // Arcs from before stage 5 meet a generated cast (the same for a seed and an arc).
+      repaired.cast =
+        (arc.cast as CastMember[] | undefined) ?? castFor(campaign.seed, n);
       // Arcs from before stage 4 meet their generated recruit (the same for a seed and an arc).
       repaired.recruits =
         (arc.recruits as Member[] | undefined)?.map((m) => {
