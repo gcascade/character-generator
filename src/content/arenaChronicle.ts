@@ -195,7 +195,8 @@ export const chronicleText = (c: Chronicle): string => {
   return out.join('\n') + '\n';
 };
 
-const escape = (text: string) =>
+/** Text made safe for a standalone page. */
+export const escapeHtml = (text: string): string =>
   text
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -212,22 +213,22 @@ export const chronicleHtml = (
 ): string => {
   const member = (m: Chronicle['sides'][number]['members'][number]) => {
     const src = portrait(m.id);
-    return `<li>${src ? `<img src="${escape(src)}" alt="">` : ''}<span><strong>${escape(m.name)}</strong><br><small>${escape(m.detail)}</small></span></li>`;
+    return `<li>${src ? `<img src="${escapeHtml(src)}" alt="">` : ''}<span><strong>${escapeHtml(m.name)}</strong><br><small>${escapeHtml(m.detail)}</small></span></li>`;
   };
   const sides = c.sides
     .map(
       (side) =>
-        `<section class="side">${side.name ? `<h3>${escape(side.name)}</h3>` : ''}<ul>${side.members.map(member).join('')}</ul></section>`,
+        `<section class="side">${side.name ? `<h3>${escapeHtml(side.name)}</h3>` : ''}<ul>${side.members.map(member).join('')}</ul></section>`,
     )
     .join('');
   const rounds = c.rounds
     .map(
       (round) =>
-        `<section><h2>${escape(round.title)}</h2>${round.lines
+        `<section><h2>${escapeHtml(round.title)}</h2>${round.lines
           .map((line) =>
             line.narrator
-              ? `<p class="narrator">${escape(line.text)}</p>`
-              : `<p>${escape(line.text)}</p>`,
+              ? `<p class="narrator">${escapeHtml(line.text)}</p>`
+              : `<p>${escapeHtml(line.text)}</p>`,
           )
           .join('')}</section>`,
     )
@@ -235,7 +236,7 @@ export const chronicleHtml = (
   const rows = c.rows
     .map(
       (r) =>
-        `<tr><td>${escape(r.name)}</td><td class="n">${r.defeats}</td><td>${escape(r.fate)}</td></tr>`,
+        `<tr><td>${escapeHtml(r.name)}</td><td class="n">${r.defeats}</td><td>${escapeHtml(r.fate)}</td></tr>`,
     )
     .join('');
   return `<!doctype html>
@@ -243,7 +244,7 @@ export const chronicleHtml = (
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escape(c.title)}</title>
+<title>${escapeHtml(c.title)}</title>
 <style>
 body { font-family: Georgia, 'Times New Roman', serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.55; color: #1f1a14; background: #fbf7ef; }
 h1 { text-align: center; margin-bottom: 0.25rem; }
@@ -264,18 +265,18 @@ th, td { text-align: left; padding: 0.25rem 0.5rem; border-bottom: 1px solid #dd
 </style>
 </head>
 <body>
-<h1>${escape(c.title)}</h1>
-${c.subtitle ? `<p class="subtitle">${escape(c.subtitle)}</p>` : ''}
-<h2>${escape(c.labels.contestants)}</h2>
+<h1>${escapeHtml(c.title)}</h1>
+${c.subtitle ? `<p class="subtitle">${escapeHtml(c.subtitle)}</p>` : ''}
+<h2>${escapeHtml(c.labels.contestants)}</h2>
 <div class="sides">${sides}</div>
 ${rounds}
 <section>
-<h2>${escape(c.labels.summary)}</h2>
-<p class="verdict"><strong>${escape(c.verdict.label)}</strong><br>${escape(c.verdict.names)}</p>
-${c.verdict.note ? `<p><em>${escape(c.verdict.note)}</em></p>` : ''}
-<h3>${escape(c.labels.facts)}</h3>
-<ul>${c.facts.map((f) => `<li>${escape(f)}</li>`).join('')}</ul>
-<table><thead><tr><th>${escape(c.labels.contestant)}</th><th class="n">${escape(c.labels.defeats)}</th><th>${escape(c.labels.fell)}</th></tr></thead><tbody>${rows}</tbody></table>
+<h2>${escapeHtml(c.labels.summary)}</h2>
+<p class="verdict"><strong>${escapeHtml(c.verdict.label)}</strong><br>${escapeHtml(c.verdict.names)}</p>
+${c.verdict.note ? `<p><em>${escapeHtml(c.verdict.note)}</em></p>` : ''}
+<h3>${escapeHtml(c.labels.facts)}</h3>
+<ul>${c.facts.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}</ul>
+<table><thead><tr><th>${escapeHtml(c.labels.contestant)}</th><th class="n">${escapeHtml(c.labels.defeats)}</th><th>${escapeHtml(c.labels.fell)}</th></tr></thead><tbody>${rows}</tbody></table>
 </section>
 </body>
 </html>

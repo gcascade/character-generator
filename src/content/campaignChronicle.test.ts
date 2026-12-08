@@ -1,0 +1,125 @@
+import { describe, expect, it } from 'vitest';
+import {
+  eiraKragnir,
+  eryndorThorne,
+  korvusBlackiron,
+} from '../../test/stubs/Character.stubs';
+import type { CampaignState } from '../types/campaign';
+import { choose, retire, startCampaign, startState } from './campaign';
+import { chronicleHtml, chronicleOf, chronicleText } from './campaignChronicle';
+import { epilogueOf, fateOf } from './campaignEpilogue';
+import { createRandom } from './random';
+
+/** A campaign played through two arcs, then retired. */
+const finished = (seed = 'chronicle') => {
+  let campaign = startCampaign(
+    [
+      { ...korvusBlackiron, id: 'korvus' },
+      { ...eryndorThorne, id: 'eryndor', firstName: 'Eryn<dor>' },
+      { ...eiraKragnir, id: 'eira' },
+    ],
+    seed,
+  );
+  let state: CampaignState = startState(campaign);
+  const random = createRandom(`${seed}:choices`);
+  for (let n = 0; n < 3000 && state.pending && !state.ending; n++) {
+    if (state.pending.kind === 'arcEnd') {
+      if (state.arc >= 1) break;
+      ({ campaign, state } = choose(campaign, state, 0));
+      continue;
+    }
+    const open = state.pending.options.filter((o) => o.available);
+    ({ campaign, state } = choose(campaign, state, random.pick(open).index));
+  }
+  return retire(campaign, state);
+};
+
+describe('campaign chronicle (spec 018 US4)', () => {
+  it.each(['en', 'fr'] as const)(
+    'tells every decision, roll and narrator line in %s',
+    (locale) => {
+      const { campaign, state } = finished();
+      const chronicle = chronicleOf(campaign, state, locale);
+      expect(chronicle.arcs.length).toBe(state.arc + 1);
+      const lines = chronicle.arcs.flatMap((a) => a.lines);
+      const situations = state.history.filter((e) => e.kind === 'situation');
+      expect(lines.filter((l) => l.kind === 'choice')).toHaveLength(
+        situations.length,
+      );
+      const announcements = state.history.filter(
+        (e) => e.kind === 'announcement',
+      ).length;
+      expect(
+        lines.filter((l) => l.kind === 'narrator').length,
+      ).toBeGreaterThanOrEqual(announcements);
+      for (const line of lines) {
+        expect(line.text).not.toMatch(/\{\w+\}|undefined/);
+      }
+      expect(chronicle.ending).toBeTruthy();
+      expect(chronicle.epilogue).toHaveLength(state.order.length);
+      expect(chronicle.facts.length).toBeGreaterThanOrEqual(5);
+      const text = chronicleText(chronicle);
+      expect(text).toContain(`# ${chronicle.title}`);
+      expect(text).toContain(`## ${chronicle.labels.epilogue}`);
+    },
+  );
+
+  it('writes a standalone page with every text escaped', () => {
+    const { campaign, state } = finished();
+    const html = chronicleHtml(chronicleOf(campaign, state, 'en'), (id) =>
+      id === 'm1' ? 'https://example.org/k.png' : undefined,
+    );
+    expect(html).toMatch(/^<!doctype html>/);
+    expect(html).toContain('Eryn&lt;dor&gt;');
+    expect(html).not.toContain('Eryn<dor>');
+    expect(html).toContain('src="https://example.org/k.png"');
+  });
+
+  it('has no epilogue while the campaign goes on', () => {
+    const campaign = startCampaign([korvusBlackiron], 'ongoing');
+    const chronicle = chronicleOf(campaign, startState(campaign), 'en');
+    expect(chronicle.epilogue).toEqual([]);
+    expect(chronicle.ending).toBeUndefined();
+  });
+});
+
+describe('campaign epilogues (spec 018 FR-006o)', () => {
+  it.each(['en', 'fr'] as const)(
+    'names every member once, by their fate, in %s',
+    (locale) => {
+      const { campaign, state } = finished('epilogue');
+      const epilogue = epilogueOf(campaign, state, locale);
+      expect(epilogue.map((e) => e.member)).toEqual(state.order);
+      for (const e of epilogue) {
+        expect(e.fate).toBe(fateOf(state, e.member));
+        const name = campaign.company
+          .concat(campaign.arcs.flatMap((a) => a.recruits ?? []))
+          .find((m) => m.id === e.member)!.character.firstName;
+        expect(e.parts[0]).toContain(name);
+        for (const part of e.parts) expect(part).not.toMatch(/\{\w+\}/);
+      }
+    },
+  );
+
+  it('is the same every time, and tells betrayals apart from departures', () => {
+    const { campaign, state } = finished('epilogue');
+    expect(epilogueOf(campaign, state, 'en')).toEqual(
+      epilogueOf(campaign, state, 'en'),
+    );
+    const copy = structuredClone(state);
+    const [first, second] = copy.order;
+    copy.members[first].status = 'gone';
+    copy.members[second].status = 'gone';
+    copy.history.push({
+      kind: 'situation',
+      chosen: 0,
+      outcome: 'auto',
+      effects: [{ kind: 'betrayed', member: second }],
+      index: 9999,
+    });
+    expect(fateOf(copy, first)).toBe('gone');
+    expect(fateOf(copy, second)).toBe('betrayed');
+    const fates = epilogueOf(campaign, copy, 'fr').map((e) => e.fate);
+    expect(fates.slice(0, 2)).toEqual(['gone', 'betrayed']);
+  });
+});

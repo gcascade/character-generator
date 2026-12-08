@@ -827,5 +827,12 @@
   "campaign.record.fell": "Fell in {campaign}, at {place}",
   "campaign.record.hint.bane": "Won an arc against this villain while still free",
   "campaign.record.hint.veteran": "Lived through five arcs",
-  "campaign.record.hint.lastStanding": "The only one still free at a victory"
+  "campaign.record.hint.lastStanding": "The only one still free at a victory",
+  "campaign.chronicle.company": "The company",
+  "campaign.chronicle.numbers": "The campaign in numbers",
+  "campaign.chronicle.effects": "Consequences:",
+  "campaign.chronicle.days": "Days on the road: {count}",
+  "campaign.chronicle.deaths": "Deaths: {count}",
+  "campaign.chronicle.recruits": "Newcomers welcomed: {count}",
+  "campaign.chronicle.bosses": "Great foes beaten: {count}"
 }

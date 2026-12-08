@@ -16,7 +16,9 @@ export const CAMPAIGNS_KEY = 'campaigns';
 /** Campaigns kept in this browser (spec 018 FR-016). */
 export const MAX_CAMPAIGNS = 20;
 const MAX_ARCS = 200;
-const MAX_DECISIONS = 400;
+// Town visits add many decisions, and a shop lists many options (stage 3).
+const MAX_DECISIONS = 2000;
+export const MAX_OPTIONS = 99;
 
 const id = z.string().min(1).max(100);
 
@@ -65,7 +67,9 @@ export const campaignSchema = z
     partyId: z.string().max(100).optional().catch(undefined),
     arcs: z.array(arcSchema).min(1).max(MAX_ARCS),
     choices: z
-      .array(z.array(z.number().int().min(0).max(9)).max(MAX_DECISIONS))
+      .array(
+        z.array(z.number().int().min(0).max(MAX_OPTIONS)).max(MAX_DECISIONS),
+      )
       .max(MAX_ARCS),
     startSeason: z.number().int().min(0).max(3).optional().catch(undefined),
     retired: z.boolean().optional().catch(undefined),

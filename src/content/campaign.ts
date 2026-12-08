@@ -905,6 +905,16 @@ const fits = (
   return fittingMembers(state, campaign, situation).length > 0;
 };
 
+/** Whether a situation could be drawn now (tests). */
+export const situationFits = (
+  state: CampaignState,
+  campaign: Campaign,
+  id: string,
+) => {
+  const situation = situationOf(id);
+  return !!situation && fits(state, campaign, situation);
+};
+
 /** Members the company counts (free, away or captured): recruits fill it up to six. */
 export const companySize = (state: CampaignState) =>
   state.order.filter((id) =>

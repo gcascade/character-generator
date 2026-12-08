@@ -827,5 +827,12 @@
   "campaign.record.fell": "Chute dans {campaign}. Lieu : {place}",
   "campaign.record.hint.bane": "A remporté un arc contre ce méchant en restant libre",
   "campaign.record.hint.veteran": "A traversé cinq arcs",
-  "campaign.record.hint.lastStanding": "Le seul membre encore libre lors d'une victoire"
+  "campaign.record.hint.lastStanding": "Le seul membre encore libre lors d'une victoire",
+  "campaign.chronicle.company": "La compagnie",
+  "campaign.chronicle.numbers": "La campagne en chiffres",
+  "campaign.chronicle.effects": "Conséquences :",
+  "campaign.chronicle.days": "Jours sur la route : {count}",
+  "campaign.chronicle.deaths": "Morts : {count}",
+  "campaign.chronicle.recruits": "Nouveaux venus accueillis : {count}",
+  "campaign.chronicle.bosses": "Grands ennemis vaincus : {count}"
 }
