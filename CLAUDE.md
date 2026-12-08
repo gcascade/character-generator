@@ -349,6 +349,11 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
 - Chronicle: `campaignChronicle.ts` (`chronicleOf`, `chronicleText`, `chronicleHtml`, `escapeHtml` from the arena's);
   `ExportMenu` is now common (`src/components/common/exportMenu/`, labels + `text()` + `page(portrait)`), the arena's
   is a wrapper.
+- Dice with suspense (maintainer feedback): after a choice with a roll, `DiceRoll` shows two percentile d10
+  (`percentileDice`, `src/content/dice.ts`: tens 00–90 + units 0–9, "00" + "0" = 100, never 0); the tens die stops
+  first, then the units die, then the result (criticals shake and glow); a cursed member rolls two pairs, the better
+  one dimmed. Duration follows the playback speed (`DICE_PACE`); skipped by click, key or "Skip", and with reduced
+  motion; not replayed when a campaign is opened again.
 - Stored choices allow up to `MAX_OPTIONS` (99) per decision (shops can list more than 9 options).
 
 ## Share links (spec 007)
