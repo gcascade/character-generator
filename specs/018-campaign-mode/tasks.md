@@ -1164,73 +1164,73 @@ state.
 
 ## Phase 24: Setup (stage 5)
 
-- [ ] T099 Add the stage-5 shapes to `src/types/campaign.ts`: `CastMember` unchanged; `SituationWhen.cast`,
+- [x] T099 Add the stage-5 shapes to `src/types/campaign.ts`: `CastMember` unchanged; `SituationWhen.cast`,
   `attitude`; effect `{ attitude: number }`; `CampaignState.attitudes`, `lastSeen`, `situation.cast`; reason
   `hostile`; `AppliedEffect` `attitude { cast, value }`; announcement `traitor`; `Epilogue` (member, fate, text
   parts); tuning `castMin` 4, `castMax` 6, `traitorChance`, `castWeight`, `attitudeWeight`, `friendlyDiscount` 0.1.
-- [ ] T100 [P] Add the UI strings to `src/data/locales/{en,fr}/ui.json`: cast section, roles, attitude words
+- [x] T100 [P] Add the UI strings to `src/data/locales/{en,fr}/ui.json`: cast section, roles, attitude words
   (hostile, wary, neutral, friendly, loyal) with hints, "Save to My collection", share arc / unreadable link /
   start my own campaign, export, record labels (arcs, won, titles, scars, fell), title names, reason `hostile`.
-- [ ] T101 [P] `src/content/storedCampaignRecords.ts` (zod, field by field, `counted` capped at 2,000 keys) and the
+- [x] T101 [P] `src/content/storedCampaignRecords.ts` (zod, field by field, `counted` capped at 2,000 keys) and the
   cast in `storedCampaigns.ts` (already parsed; fill a missing cast from the seed for arcs stored before stage 5,
   generated only).
 
 ## Phase 25: Foundational (stage 5)
 
-- [ ] T102 Write the stage-5 content in the Python builder (scratchpad `campaign/`, new `meta5.py`, `s21.py`…) and
+- [x] T102 Write the stage-5 content in the Python builder (scratchpad `campaign/`, new `meta5.py`, `s21.py`…) and
   rebuild the campaign JSON files: the 6 villains and 6 goals, the cast scenes, the epilogue fragments, title texts,
   `announce-traitor`; extend `lint.py` to `{npc}`.
-- [ ] T103 Extend `src/data/campaign.test.ts`: 12 villains and goals, cast scene counts per role and attitude,
+- [x] T103 Extend `src/data/campaign.test.ts`: 12 villains and goals, cast scene counts per role and attitude,
   `{npc}` only in cast scenes, French rules for `{npc}`, epilogue fragments for every fate × alignment part, titles
   for every villain.
-- [ ] T104 The cast in `src/content/campaign.ts`: `castFor(seed, arc, npcs, npcUse)` (snapshot, mix, roles,
+- [x] T104 The cast in `src/content/campaign.ts`: `castFor(seed, arc, npcs, npcUse)` (snapshot, mix, roles,
   occupations), `startCampaign` / `choose` with `npcs`, attitudes, `when.cast` / `when.attitude` in `fits` and
   `weightOf`, `situation.cast`, the `attitude` effect, merchant and informant reactions, the traitor reveal.
-- [ ] T105 `src/content/campaignText.ts`: `{npc}`, `{npcRole}` in scenes and outcomes, attitude effects in words,
+- [x] T105 `src/content/campaignText.ts`: `{npc}`, `{npcRole}` in scenes and outcomes, attitude effects in words,
   the traitor line; `src/content/campaignEpilogue.ts`: `epilogueOf(campaign, state, locale)`.
 
 ## Phase 26: User Story 3 — The cast (Priority: P2)
 
-- [ ] T106 [P] [US3] Engine tests in `src/content/campaign.cast.test.ts`: cast size and mix (none, few and many saved
+- [x] T106 [P] [US3] Engine tests in `src/content/campaign.cast.test.ts`: cast size and mix (none, few and many saved
   NPCs; never more than half saved; usage weights), the same cast for a seed, attitudes moving and clamped, hostile
   and friendly variants drawn, the traitor revealed once, merchant prices and refusals, replay exact.
-- [ ] T107 [US3] A `CastList` component (`src/components/campaign/castList/`: each side character met in the arc
+- [x] T107 [US3] A `CastList` component (`src/components/campaign/castList/`: each side character met in the arc
   with name, occupation, role once known, attitude word with hint, "Save to My collection" for generated ones) in the
   company sheet; `OutcomeView` attitude chips. Tests and stories.
-- [ ] T108 [US3] `CampaignProvider` passes saved side characters (`NpcContext`, optional like `DataContext`) and
+- [x] T108 [US3] `CampaignProvider` passes saved side characters (`NpcContext`, optional like `DataContext`) and
   updates `npcUse`; a page test saves a generated side character and finds it in My collection.
 
 ## Phase 27: User Story 4 — Arc links and chronicle (Priority: P2)
 
-- [ ] T109 [P] [US4] `encodeCampaignArc` / `decodeCampaignArc` in `src/content/share.ts` (`#g1.`), with tests: round
+- [x] T109 [P] [US4] `encodeCampaignArc` / `decodeCampaignArc` in `src/content/share.ts` (`#g1.`), with tests: round
   trip, replay of the decoded campaign equals the original state at the arc's end, unknown slugs, truncated and
   forged payloads, size of a 10-arc campaign's link.
-- [ ] T110 [US4] `CampaignShared` read-only view (route `/campaign` with a `#g1.` hash, like the arena), a "Share this
+- [x] T110 [US4] `CampaignShared` read-only view (route `/campaign` with a `#g1.` hash, like the arena), a "Share this
   arc" button on the campaign page (current arc, or a finished one from the list), "Start my own campaign". Tests,
   stories, a page test opening a link.
-- [ ] T111 [P] [US4] `src/content/campaignChronicle.ts` (`chronicleOf`, `chronicleText`, `chronicleHtml`) with tests:
+- [x] T111 [P] [US4] `src/content/campaignChronicle.ts` (`chronicleOf`, `chronicleText`, `chronicleHtml`) with tests:
   every entry told, rolls and outcomes in both locales, the epilogue at the end, HTML escaped.
-- [ ] T112 [US4] `ExportMenu` on the campaign page (reuse the arena's component, generalised to take the two
+- [x] T112 [US4] `ExportMenu` on the campaign page (reuse the arena's component, generalised to take the two
   renderers). Tests and stories.
 
 ## Phase 28: User Story 5 and epilogues (Priority: P3)
 
-- [ ] T113 [P] [US5] Tests for records: counted once per arc (replay, reload), titles, scars, falls, saved characters
+- [x] T113 [P] [US5] Tests for records: counted once per arc (replay, reload), titles, scars, falls, saved characters
   untouched; tests for `epilogueOf` (every member, every fate, both locales, deterministic).
-- [ ] T114 [US5] Records in `CampaignProvider` (on each arc end and campaign end) and a `CampaignRecord` component on
+- [x] T114 [US5] Records in `CampaignProvider` (on each arc end and campaign end) and a `CampaignRecord` component on
   the character page. Tests and stories.
-- [ ] T115 Epilogue in the tale (after the narrator's last line, on retirement and game over) and in the journal.
+- [x] T115 Epilogue in the tale (after the narrator's last line, on retirement and game over) and in the journal.
   Tests.
 
 ## Phase 29: Polish (stage 5)
 
-- [ ] T116 Extend `src/content/campaign.sim.test.ts` with the stage-5 checks above.
-- [ ] T117 [P] Update CLAUDE.md with a section "Campaign stage 5: cast, links, chronicle, records (spec 018)", and
+- [x] T116 Extend `src/content/campaign.sim.test.ts` with the stage-5 checks above.
+- [x] T117 [P] Update CLAUDE.md with a section "Campaign stage 5: cast, links, chronicle, records (spec 018)", and
   `contracts/share-link-g1.md` with the payload actually used.
-- [ ] T118 [P] Check the `quickstart.md` stage-5 scenario by hand; screenshots EN/FR at 1280 and 390 px (the cast
+- [x] T118 [P] Check the `quickstart.md` stage-5 scenario by hand; screenshots EN/FR at 1280 and 390 px (the cast
   list, a hostile side character's scene, a shared arc, the chronicle page, an epilogue, a character's record).
-- [ ] T119 Run `npm run test:run`, `npm run typecheck`, `npm run lint`, `npm run build` and the Storybook build.
-- [ ] T120 Mark T099–T119 done here and open the pull request.
+- [x] T119 Run `npm run test:run`, `npm run typecheck`, `npm run lint`, `npm run build` and the Storybook build.
+- [x] T120 Mark T099–T119 done here and open the pull request.
 
 ## Dependencies (stage 5)
 
