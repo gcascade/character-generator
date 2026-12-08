@@ -22,6 +22,8 @@ export type MapPlace = {
   last: number;
   /** Discovery order (0-based). */
   order: number;
+  /** The painted icon (`public/images/map/<icon>.webp`), a variant drawn from the seed. */
+  icon: string;
   x: number;
   y: number;
   current: boolean;
@@ -58,10 +60,10 @@ export type Itinerary = {
 // --- Geometry (research R2), in pixels at the map's fixed scale --------------------
 
 /** Distance from the place the company came from. */
-export const STEP = 120;
+export const STEP = 140;
 /** Distance between the end of an arc and the start of the next. */
-export const ARC_STEP = 170;
-export const SYMBOL = 32;
+export const ARC_STEP = 190;
+export const SYMBOL = 56;
 export const LABEL_HEIGHT = 16;
 export const LABEL_GAP = 4;
 /** Estimated width of a label character at 12 px. */
@@ -142,6 +144,29 @@ const crosses = (
 };
 
 const keyOf = (place: Place) => `${place.kind}:${place.name}`;
+
+/** Painted icons per kind and town size (spec 019): `<id>-<n>`, n from 1. */
+export const ICON_VARIANTS: Record<GlyphId, number> = {
+  road: 2,
+  forest: 3,
+  mountain: 3,
+  marsh: 2,
+  river: 2,
+  coast: 2,
+  ruins: 3,
+  village: 2,
+  town: 2,
+  city: 2,
+};
+
+/** The icon of a place: always the same variant for the same place in the same campaign. */
+export const iconOf = (seed: string, place: Place) => {
+  const id: GlyphId = place.kind === 'town' ? townOf(place).size : place.kind;
+  const n = createRandom(`${seed}:map:icon:${keyOf(place)}`).int(
+    ICON_VARIANTS[id],
+  );
+  return `${id}-${n + 1}`;
+};
 
 // --- Layout -------------------------------------------------------------------------
 
@@ -224,6 +249,7 @@ export const mapOf = (
         arc: stop.arc,
         last: stop.arc,
         order,
+        icon: iconOf(campaign.seed, stop.place),
         x,
         y,
         current: false,
@@ -337,13 +363,19 @@ export const GLYPHS: Record<GlyphId, string[]> = {
 export const glyphOf = (place: MapPlace): GlyphId =>
   place.place.kind === 'town' ? (place.size ?? 'town') : place.place.kind;
 
-/** A road as a gentle curve between two places. */
-export const roadPath = (a: MapPlace, b: MapPlace, bend: number) => {
+/** A road as a gentle curve between two places, stopping `trim` short of each (the icon's edge). */
+export const roadPath = (a: MapPlace, b: MapPlace, bend: number, trim = 0) => {
   const mx = (a.x + b.x) / 2;
   const my = (a.y + b.y) / 2;
   const cx = Math.round(mx - (b.y - a.y) * bend);
   const cy = Math.round(my + (b.x - a.x) * bend);
-  return `M${a.x} ${a.y}Q${cx} ${cy} ${b.x} ${b.y}`;
+  // Each end moves toward the control point (the curve's tangent there).
+  const end = (x: number, y: number) => {
+    const d = Math.hypot(cx - x, cy - y) || 1;
+    const t = Math.min(trim, d / 2) / d;
+    return `${Math.round(x + (cx - x) * t)} ${Math.round(y + (cy - y) * t)}`;
+  };
+  return `M${end(a.x, a.y)}Q${cx} ${cy} ${end(b.x, b.y)}`;
 };
 
 /** The map as a standalone SVG for the chronicle page: black ink, prints in black and white (R3). */
@@ -357,7 +389,12 @@ export const mapSvg = (
   const { x, y, width, height } = map.box;
   const roads = map.roads
     .map((r) => {
-      const d = roadPath(byKey.get(r.from)!, byKey.get(r.to)!, r.bend);
+      const d = roadPath(
+        byKey.get(r.from)!,
+        byKey.get(r.to)!,
+        r.bend,
+        SYMBOL / 2,
+      );
       const dash = r.kind === 'arc' ? ' stroke-dasharray="2 6"' : '';
       return `<path d="${d}" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round"${dash}/>`;
     })
@@ -371,7 +408,7 @@ export const mapSvg = (
       return (
         `<g transform="translate(${p.x} ${p.y})">${ring}` +
         `<circle r="${SYMBOL / 2}" fill="#fff" stroke="#000" stroke-width="1.5"/>` +
-        `<g fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" transform="scale(0.85)">${glyph}</g>` +
+        `<g fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" transform="scale(1.5)">${glyph}</g>` +
         `<text y="${SYMBOL / 2 + LABEL_GAP + 12}" text-anchor="middle" font-size="12"${p.current ? ' font-weight="bold"' : ''}>${e(label(p))}</text></g>`
       );
     })

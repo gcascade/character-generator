@@ -56,3 +56,14 @@
 - **Decision**: the map reads only `trail`; untaken crossroads destinations, upcoming situations and arc lengths are
   never read. The arc is shown as "Arc n" only on the tooltip of a place ("Reached in the first arc"), using ordinal
   words already in use for arcs, never a chapter count.
+
+## R8. Painted icons and parchment (maintainer feedback)
+
+- **Decision**: the app draws painted icons (`public/images/map/<kind or size>-<n>.webp`, 128 px, transparent) instead
+  of line glyphs, 2–3 variants per kind and town size (`ICON_VARIANTS`, variant drawn from
+  `${seed}:map:icon:<place>`), on a seamless parchment tile (`parchment.webp`, veiled with the paper colour in dark
+  mode). Painted once with Cloudflare Workers AI (FLUX.2 [dev], "hand-drawn fantasy cartography icon, ink and
+  watercolour, plain white background"), white keyed to alpha with Pillow; the parchment tile is cross-faded to be
+  seamless. Roads stop at the icon's edge.
+- **Rationale**: the maintainer asked for a map background and better icons with variants, using the AI setup.
+- **Kept**: the line glyphs (`GLYPHS`) stay for the chronicle page (offline, prints in black and white).

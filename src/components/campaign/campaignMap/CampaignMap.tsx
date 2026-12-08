@@ -4,7 +4,6 @@ import {
   type CampaignMap as Map,
   type Itinerary,
   type MapPlace,
-  GLYPHS,
   LABEL_GAP,
   SYMBOL,
   glyphOf,
@@ -61,14 +60,20 @@ const CampaignMap: FC<CampaignMapProps> = ({ map, itinerary }) => {
       <Box
         ref={frame}
         data-testid="campaign-map"
-        sx={{
+        sx={(theme) => ({
           overflow: 'auto',
           maxHeight: 440,
           border: 1,
           borderColor: 'divider',
           borderRadius: 1,
           bgcolor: 'background.paper',
-        }}
+          backgroundImage: `url(${import.meta.env.BASE_URL}images/map/parchment.webp)`,
+          backgroundSize: '512px',
+          // Dark mode: the parchment under a veil of the paper colour (theme token).
+          ...theme.applyStyles('dark', {
+            backgroundImage: `linear-gradient(color-mix(in srgb, var(--mui-palette-background-paper) 82%, transparent), color-mix(in srgb, var(--mui-palette-background-paper) 82%, transparent)), url(${import.meta.env.BASE_URL}images/map/parchment.webp)`,
+          }),
+        })}
       >
         <Box
           component="svg"
@@ -84,7 +89,12 @@ const CampaignMap: FC<CampaignMapProps> = ({ map, itinerary }) => {
               <path
                 key={`${r.from}|${r.to}`}
                 data-kind={r.kind}
-                d={roadPath(byKey.get(r.from)!, byKey.get(r.to)!, r.bend)}
+                d={roadPath(
+                  byKey.get(r.from)!,
+                  byKey.get(r.to)!,
+                  r.bend,
+                  SYMBOL * 0.4,
+                )}
                 fill="none"
                 stroke="currentColor"
                 strokeWidth={2}
@@ -107,38 +117,29 @@ const CampaignMap: FC<CampaignMapProps> = ({ map, itinerary }) => {
                   color: p.current ? 'primary.main' : 'text.primary',
                   cursor: 'default',
                   outline: 'none',
-                  '&:focus-visible circle.disc': { strokeWidth: 3 },
+                  '&:focus-visible image': {
+                    filter: 'drop-shadow(0 0 3px currentColor)',
+                  },
                 }}
               >
                 {p.current && (
                   <circle
-                    r={SYMBOL / 2 + 4}
+                    r={SYMBOL / 2 + 2}
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth={2}
+                    strokeWidth={2.5}
+                    strokeDasharray="6 4"
                   />
                 )}
-                <Box
-                  component="circle"
-                  className="disc"
-                  r={SYMBOL / 2}
-                  stroke="currentColor"
-                  strokeWidth={1.5}
-                  sx={{ fill: 'var(--mui-palette-background-paper)' }}
-                />
-                <g
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={1.5}
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
-                  transform="scale(0.85)"
+                <image
+                  href={`${import.meta.env.BASE_URL}images/map/${p.icon}.webp`}
+                  x={-SYMBOL / 2}
+                  y={-SYMBOL / 2}
+                  width={SYMBOL}
+                  height={SYMBOL}
                   data-glyph={glyphOf(p)}
-                >
-                  {GLYPHS[glyphOf(p)].map((d) => (
-                    <path key={d} d={d} />
-                  ))}
-                </g>
+                  aria-hidden
+                />
                 <Box
                   component="text"
                   y={SYMBOL / 2 + LABEL_GAP + 12}
