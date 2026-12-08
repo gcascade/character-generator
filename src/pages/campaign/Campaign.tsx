@@ -52,7 +52,13 @@ import {
   BUILDING_ICONS,
   PLACE_ICONS,
 } from '../../components/campaign/decisionPanel/DecisionPanel';
-import { characterOf, seasonOf, townOf } from '../../content/campaign';
+import {
+  characterOf,
+  dangerOf,
+  seasonOf,
+  townOf,
+} from '../../content/campaign';
+import HintChip from '../../components/common/hintChip/HintChip';
 import {
   goalOf,
   narratorLine,
@@ -66,6 +72,7 @@ import { SPEED_STEPS, voiceFor } from '../../content/storedPlayback';
 import useArena from '../../hooks/useArena';
 import useCampaign from '../../hooks/useCampaign';
 import useParty from '../../hooks/useParty';
+import { renderParty } from '../../content/party';
 import { useLocale, useT } from '../../i18n';
 import type {
   Campaign as CampaignData,
@@ -320,6 +327,13 @@ const Play: FC<{ id: string }> = ({ id }) => {
               place: placeTitle(state.place, locale),
             })}
           </Typography>
+          {!building && dangerOf(state.place) !== 'low' && (
+            <HintChip
+              label={t(`campaign.danger.${dangerOf(state.place)}`)}
+              hint={t('campaign.hint.placeDanger')}
+              color={dangerOf(state.place) === 'high' ? 'error' : 'default'}
+            />
+          )}
           {building && BuildingIcon && (
             <>
               <Typography variant="body2" aria-hidden>
@@ -473,6 +487,7 @@ const Campaign: FC = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const { id } = useParams();
+  const { locale } = useLocale();
   const { campaigns, start, remove } = useCampaign();
   const { savedParties } = useParty();
   const composing = pathname.replace(/\/$/, '').endsWith('/campaign/new');
@@ -504,15 +519,18 @@ const Campaign: FC = () => {
         </Box>
       ) : composing ? (
         <PartyComposer
-          onStart={(company, partyId) =>
+          onStart={(company, partyId) => {
+            // A saved party keeps its name as the company's (maintainer feedback).
+            const party = savedParties.find((p) => p.id === partyId);
             navigate(
               `/campaign/${start(
                 company,
                 partyId,
-                savedParties.find((p) => p.id === partyId)?.hook?.placeId,
+                party?.hook?.placeId,
+                party && renderParty(party, locale).name,
               )}`,
-            )
-          }
+            );
+          }}
         />
       ) : id ? (
         <Play id={id} />

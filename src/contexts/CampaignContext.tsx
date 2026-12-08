@@ -41,7 +41,13 @@ export type CampaignContextType = {
   current?: { campaign: Campaign; state: CampaignState };
   /** A new campaign from 1–6 characters; returns its id. */
   /** `placeId`: the party hook's place, where the first arc starts (stage 2). */
-  start: (company: Character[], partyId?: string, placeId?: string) => string;
+  start: (
+    company: Character[],
+    partyId?: string,
+    placeId?: string,
+    /** The saved party's name, kept as the company's. */
+    name?: string,
+  ) => string;
   /** Opens a stored campaign (nothing when the id is unknown). */
   open: (id: string) => void;
   choose: (index: number) => void;
@@ -154,8 +160,8 @@ export const CampaignProvider: FC<{ children: ReactNode }> = ({ children }) => {
     return {
       campaigns: [...data.stored.campaigns].sort(byPlayed),
       current: data.playing,
-      start: (company, partyId, placeId) => {
-        const campaign = startCampaign(
+      start: (company, partyId, placeId, name) => {
+        const started = startCampaign(
           company,
           undefined,
           partyId,
@@ -164,6 +170,9 @@ export const CampaignProvider: FC<{ children: ReactNode }> = ({ children }) => {
           npcs,
           npcUse,
         );
+        const campaign = name?.trim()
+          ? { ...started, name: name.trim().slice(0, MAX_NAME) }
+          : started;
         const state = startState(campaign);
         setData((previous) => ({
           stored: withNpcUse(withCampaign(previous.stored, campaign), campaign),

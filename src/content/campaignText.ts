@@ -131,38 +131,6 @@ export type RenderedOption = OptionView & {
   memberName?: string;
 };
 
-/** How an option's chance is told instead of a number (maintainer feedback: no percentages). */
-export const RISKS = ['favourable', 'uncertain', 'risky', 'desperate'] as const;
-export type Risk = (typeof RISKS)[number];
-export const riskOf = (chance: number): Risk =>
-  chance >= 75
-    ? 'favourable'
-    : chance >= 50
-      ? 'uncertain'
-      : chance >= 30
-        ? 'risky'
-        : 'desperate';
-
-/** How a skill value is told: poor, fair, good, strong, superb. */
-export const SKILL_LEVELS = [
-  'poor',
-  'fair',
-  'good',
-  'strong',
-  'superb',
-] as const;
-export type SkillLevel = (typeof SKILL_LEVELS)[number];
-export const skillLevelOf = (value: number): SkillLevel =>
-  value < 25
-    ? 'poor'
-    : value < 45
-      ? 'fair'
-      : value < 65
-        ? 'good'
-        : value < 80
-          ? 'strong'
-          : 'superb';
-
 /** An item's description without its arena numbers: "A reliable blade." */
 export const itemDescription = (id: string, locale: Locale) =>
   (ARENA_TEXTS[locale].items[id]?.description ?? '')

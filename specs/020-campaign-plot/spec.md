@@ -1,0 +1,421 @@
+# Feature Specification: Campaign plot
+
+**Feature Branch**: `claude/cool-keller-vpldvo`
+
+**Created**: 2026-12-08
+
+**Status**: Draft
+
+**Input**: User description: "Campaign plot (spec 020): give each campaign arc a clear storyline the player can follow. Each arc runs in three acts: the lead (the company learns of the adversary's scheme and picks up a trail), the hunt (it gathers clues and closes in, the adversary strikes back), the confrontation (it faces the adversary). Clues are gathered through scenes and choices; they make the confrontation easier and unlock better endings; missing them makes it harder. An always-visible quest card shows, in words only (never numbers, chapter counts or arc lengths), the goal, the adversary, the current act, the clues found and what remains unknown. The narrator signposts every act change. Before the confrontation the company reaches a point of no return that the player chooses (go now, or prepare a little more at a cost of time while the adversary advances). The adversary is tied to the story: lieutenants, schemes, places and earlier scenes that refer back to them, and the adversary's own moves between acts. Consequences and transitions are told clearly: every scene ends with an exit line that tells what the outcome means (a failed roll at the miller says what was lost, and the company leaves the miller before a crossroads appears), and narration is richer (three to five lines per scene instead of two). Many new scenes and consequences never developed before (lasting injuries with stories, debts, favours owed, reputation in specific towns, lieutenants who return, rival companies, omens). Also propose page layout and UI mockups for the play page (quest card placement, tale, decisions, company sheet, on phone and desktop). Works without AI, in English and French, light and dark mode; older stored campaigns still open."
+
+## Context
+
+Maintainer feedback after playing the campaign (spec 018, stages 1–5, and the map of spec 019):
+
+- "I struggle to keep the main quest in view, and at some point I am in the final confrontation without
+  realising it."
+- At a miller's, a failed roll ended with "Ella nods, but the details drift away with the steam of the soup. At
+  least the straw is dry." The player could not tell what had been lost. Then a crossroads appeared with no line
+  saying that the company left the miller.
+- "Two lines of narration each time is too little."
+- Add many new events and consequences that were never developed.
+- Propose a page layout and mockups.
+
+Today an arc is a run of situations drawn one after another, ending in a climax. The player is never shown how
+far along the arc is (by design: no chapter numbers, no arc length), but nothing replaces that information with a
+story the player can follow.
+
+## User Scenarios & Testing *(mandatory)*
+
+### User Story 1 - An arc tells one story in three acts (Priority: P1)
+
+A player starts an arc and is told what the adversary is doing and what the company sets out to do. The first act
+(the lead) puts the company on a trail. The second act (the hunt) has it gather clues while the adversary strikes
+back. The third act (the confrontation) brings the company to the adversary. The narrator marks each change of act
+with a line of its own. The player always knows which act they are in and never reaches the confrontation without
+being told it is coming.
+
+**Why this priority**: This is the core complaint. Without a visible storyline the rest of the feature has nothing
+to hang on.
+
+**Independent Test**: Play several arcs from start to end. Each arc goes through the three acts in order. Each act
+change is announced by the narrator. The confrontation is announced before it starts.
+
+**Acceptance Scenarios**:
+
+1. **Given** a new arc, **When** it opens, **Then** the tale names the adversary, the scheme the adversary is
+   pursuing and the company's goal, and the first act begins.
+2. **Given** the lead act, **When** the company picks up the trail, **Then** the narrator announces the hunt in a
+   line that names what the company is now after.
+3. **Given** the hunt act, **When** the company is close enough, **Then** it reaches the point of no return (Story 3)
+   before any confrontation scene.
+4. **Given** any arc, **When** it ends, **Then** every scene of the confrontation came after the narrator's
+   announcement of the confrontation.
+5. **Given** an arc of any length, **When** it is played, **Then** no screen shows a number of acts, scenes,
+   chapters or remaining steps.
+
+---
+
+### User Story 2 - The quest card keeps the main quest in view (Priority: P1)
+
+While playing, the player sees a quest card at all times: the goal, the adversary, the current act told as a
+sentence ("The company is on the trail of the drowned bells"), the clues found so far, what is still unknown, and
+the adversary's latest move. It updates as the story moves on and is written in words only.
+
+**Why this priority**: It answers "I struggle to keep the main quest in view" directly, and it is where clues and
+acts become visible.
+
+**Independent Test**: Open any arc in progress on phone and desktop. The card is visible without opening anything,
+matches the current act, lists the clues found and shows no number.
+
+**Acceptance Scenarios**:
+
+1. **Given** an arc in progress, **When** the play page is shown on desktop, **Then** the quest card is visible next
+   to the tale without scrolling past the decision.
+2. **Given** the play page on a phone, **When** the player scrolls the tale, **Then** a compact form of the card
+   (adversary, act sentence) stays reachable and expands into the full card on a tap.
+3. **Given** a clue just found, **When** the outcome is shown, **Then** the card lists it and briefly highlights it.
+4. **Given** the confrontation act, **When** the card is shown, **Then** it says so plainly ("The confrontation:
+   face Mother Sorrowmere at the drowned chapel").
+5. **Given** any state, **When** the card is rendered, **Then** it contains no digit, percentage or count of
+   remaining scenes.
+
+---
+
+### User Story 3 - Clues and the point of no return (Priority: P1)
+
+During the lead and the hunt, some scenes and choices yield clues about the adversary: a weakness, a hidden way in,
+an ally inside, the true plan, a lieutenant's name. Before the confrontation the company reaches a point of no
+return: the player chooses to strike now, or to prepare a little more (one more scene to look for a clue, to rest,
+to resupply) at a cost of time while the adversary's plan advances. Clues found make the confrontation easier and
+open better endings; missing them makes it harder and can lead to a costlier victory.
+
+**Why this priority**: It turns the storyline into decisions that matter and makes the final confrontation feel
+earned rather than sudden.
+
+**Independent Test**: Play the same arc twice from the same seed, once gathering clues and once avoiding them. The
+confrontation is harder without clues, the endings differ, and both runs offered the point of no return.
+
+**Acceptance Scenarios**:
+
+1. **Given** a scene that yields a clue, **When** it is resolved with a success, **Then** the outcome names the
+   clue and the quest card lists it.
+2. **Given** a failed clue scene, **When** the outcome is shown, **Then** the exit line tells what was missed and
+   the clue stays among the unknowns (it may be found again later).
+3. **Given** the end of the hunt, **When** the point of no return is reached, **Then** the player chooses between
+   striking now and preparing more, and each choice says what it costs in words.
+4. **Given** "prepare more", **When** it is chosen, **Then** time passes, the adversary makes a move that the
+   narrator tells, and one more scene is played before the point of no return comes back.
+5. **Given** "prepare more" chosen twice, **When** the point of no return comes back, **Then** only "strike now"
+   remains (the adversary will not wait forever).
+6. **Given** the confrontation, **When** its options are shown, **Then** each clue found makes at least one option
+   easier or opens an option that would otherwise be closed, and the breakdown names the clue.
+7. **Given** the arc's end, **When** it is told, **Then** the ending reflects the clues found (for example all key
+   clues: a clean victory is possible; none: a victory is costly at best).
+
+---
+
+### User Story 4 - Every scene ends clearly, with richer narration (Priority: P1)
+
+Every scene ends with an exit line that tells what the outcome means for the company, then a line that takes the
+company away from where it was before anything else (a crossroads, a town, the next scene). Each scene's narration
+runs three to five lines instead of two: setting, what happens, the outcome, its meaning, the leaving.
+
+**Why this priority**: The miller example: today a failed roll gives a vague line and the company jumps to a
+crossroads without leaving the scene. This is the second most visible problem after the storyline.
+
+**Independent Test**: Play scenes with every outcome. Each ends with a line saying what was gained or lost and a
+line taking the company away. No crossroads or town appears right after a scene without such a line.
+
+**Acceptance Scenarios**:
+
+1. **Given** the miller's scene failed, **When** the outcome is told, **Then** a line says what was lost (for
+   example "Without the miller's directions, the company will have to find the ford alone") and a line tells the
+   company leaving the mill.
+2. **Given** any scene that ends, **When** a crossroads follows, **Then** the tale shows a leaving line naming the
+   place or person left behind before the crossroads text.
+3. **Given** any scene, **When** it is told from start to end, **Then** at least three lines of narration are shown
+   (opening, outcome, exit), and at most five before the next decision.
+4. **Given** each outcome (critical success, success, failure, critical failure), **When** its exit line is shown,
+   **Then** the line differs by outcome and states its consequence in words, without numbers.
+5. **Given** French, **When** these lines are shown, **Then** they follow the project's French rules.
+
+---
+
+### User Story 5 - The adversary is part of the story (Priority: P2)
+
+The adversary has one or two lieutenants, a scheme with stages, and favourite places. Scenes refer back to them:
+a lieutenant met in the lead may return in the hunt or guard the confrontation; a place where the adversary struck
+may be visited; between acts the adversary makes a move that the narrator tells and that changes what comes next
+(a lieutenant sent after the company, a town turned against it, a hostage taken). An adversary who survives an arc
+may come back later.
+
+**Why this priority**: It answers "more ties to the villain" and makes the three acts feel like one story.
+
+**Independent Test**: Over many arcs, count references: each arc names its adversary's lieutenant at least once
+before the confrontation and tells at least one move of the adversary between acts.
+
+**Acceptance Scenarios**:
+
+1. **Given** an arc, **When** the lead begins, **Then** the adversary's scheme is told in its first stage.
+2. **Given** the change from lead to hunt and from hunt to confrontation, **When** it happens, **Then** the
+   adversary makes a move, told by the narrator, that affects the next act.
+3. **Given** a lieutenant met and beaten earlier in the arc, **When** the confrontation begins, **Then** that
+   lieutenant does not stand guard again; one met and spared or escaped may return.
+4. **Given** an adversary who escaped at an arc's end, **When** a later arc begins, **Then** that adversary may
+   return with a new scheme, and the tale recalls the earlier meeting.
+
+---
+
+### User Story 6 - New scenes and lasting consequences (Priority: P2)
+
+Many new scenes, and consequences that outlive the scene:
+
+- lasting injuries with a story (a scar told in the epilogue, a limp that slows the road);
+- debts and favours owed (a moneylender who comes to collect, a favour called in at the worst time);
+- reputation in specific towns (welcome in one, barred from another), separate from the general reputation;
+- lieutenants who return;
+- rival companies after the same prize;
+- omens that foretell a scene or a danger and come true.
+
+**Why this priority**: The maintainer asked for "plenty of new events and consequences never developed"; it makes
+long campaigns varied. It builds on Stories 1–5.
+
+**Independent Test**: Over a thousand simulated arcs, every new consequence kind appears, is told when it arises,
+is shown on the company sheet or quest card while it lasts, and comes back at least once in a later scene.
+
+**Acceptance Scenarios**:
+
+1. **Given** a debt taken, **When** the company later visits a town, **Then** the creditor may come to collect,
+   and the debt shows on the company sheet until paid or broken.
+2. **Given** a favour owed to the company, **When** a hard scene comes, **Then** the player may call it in, and it
+   is used up.
+3. **Given** a town where the company did harm, **When** it returns, **Then** that town is cold or closed to it,
+   while other towns are not.
+4. **Given** a rival company met, **When** later scenes are drawn, **Then** the rivals may reappear, race the
+   company to a clue or the confrontation, and be told in the epilogue.
+5. **Given** an omen told, **When** the matching scene happens later, **Then** the tale recalls the omen.
+6. **Given** a lasting injury, **When** the epilogue is told, **Then** the member's paragraph mentions it.
+
+---
+
+### User Story 7 - A clearer play page (Priority: P2)
+
+The play page is reorganised around the story: the quest card, the tale, the decision, then the company. Mockups are
+proposed for desktop and phone before any code is written, and the maintainer picks one.
+
+**Why this priority**: The maintainer asked for layout proposals. It is mainly presentation and can follow the
+engine work.
+
+**Independent Test**: Compare the page on desktop (1280 px) and phone (390 px) in light and dark mode with the chosen
+mockup.
+
+**Acceptance Scenarios**:
+
+1. **Given** desktop, **When** the play page is shown, **Then** the quest card, tale and decision follow the chosen
+   mockup and the decision is visible without scrolling on a 900 px tall window after the tale has been read.
+2. **Given** a phone, **When** the page is shown, **Then** the decision is never hidden behind the quest card or the
+   company sheet, and both can be opened from the page.
+3. **Given** dark mode, **When** the page is shown, **Then** every colour meets the project's contrast rules.
+
+### Edge Cases
+
+- An arc where the company splits up, loses members or has a single member left: acts, clues and the point of no
+  return still work; scenes that need two members are skipped.
+- A boss situation that would end the arc (spec 018 stage 4): it becomes the confrontation of the third act, never a
+  surprise in the hunt.
+- Time spent in towns does not move the acts forward; it does move the adversary's clock.
+- The company retires mid-arc: the quest card shows the last act reached; the chronicle tells the acts played.
+- A clue that cannot be found any more (its scene's place no longer reachable): another scene may yield it, or it
+  stays unknown without blocking the arc.
+- "Prepare more" while starving, hunted or with the adversary's clock about to strike: the option says the risk in
+  words; it stays available at most twice.
+- Older stored campaigns: arcs started before this feature are replayed and shown as they were told; the three acts
+  apply from their next arc. Shared links of older arcs still open.
+- Shared arcs (read-only) show the quest card as it was at the end of the shared arc.
+- The narrator's voices (classic, epic, sarcastic, random) all have the new lines.
+
+## Requirements *(mandatory)*
+
+### Functional Requirements
+
+**Acts**
+
+- **FR-001**: Every arc started after this feature MUST run through three acts in order: lead, hunt, confrontation.
+- **FR-002**: Each act MUST contain at least one scene; the lead and the hunt MUST each be long enough for at least
+  two scenes and the whole arc MUST stay within the current arc lengths (six to twelve decisions outside towns).
+- **FR-003**: The narrator MUST announce each act change with a line that names what the company now pursues; every
+  narrator voice MUST have its own lines.
+- **FR-004**: No screen, tale line, chronicle or share view MUST show a number of acts, scenes, chapters or
+  remaining steps.
+
+**Quest card**
+
+- **FR-005**: The play page MUST show a quest card with the goal, the adversary, the current act as a sentence, the
+  clues found, the unknowns still to discover and the adversary's latest move.
+- **FR-006**: The quest card MUST be visible without any action on desktop and reachable in one tap on a phone.
+- **FR-007**: The quest card MUST contain words only (no digits, percentages or counts).
+- **FR-008**: The shared arc view and the chronicle MUST show the quest as it stood at the end of the arc.
+
+**Clues and point of no return**
+
+- **FR-009**: Each arc MUST define three to four clues drawn from its adversary and goal (kinds: weakness, way in,
+  inside ally, true plan, lieutenant's name).
+- **FR-010**: Clue scenes MUST yield their clue on success or better; a failure MUST leave it unknown and tell what
+  was missed; a later scene MAY offer it again.
+- **FR-011**: At the end of the hunt, the company MUST reach a point of no return offering "strike now" and "prepare
+  more"; "prepare more" MUST pass time, advance the adversary's plan with a told move and play one more scene; it
+  MUST be offered at most twice per arc.
+- **FR-012**: In the confrontation, each clue found MUST make at least one option easier or open an option, and the
+  chance breakdown MUST name the clue; missing clues MUST make the confrontation harder.
+- **FR-013**: The arc's ending MUST depend on the clues found as well as on the confrontation's outcome.
+
+**Transitions and narration**
+
+- **FR-014**: Every scene MUST end with an exit line specific to its outcome that states the consequence in words.
+- **FR-015**: Before a crossroads, a town or the next scene, the tale MUST show a leaving line that names the place,
+  person or situation left behind.
+- **FR-016**: Each scene MUST be told in three to five lines before its next decision (opening, outcome, exit and
+  leaving included), in every language.
+- **FR-017**: Existing scenes MUST get exit lines for every outcome; vague outcome lines MUST be rewritten so that
+  the loss or gain is explicit (the miller's case is the reference).
+
+**Adversary**
+
+- **FR-018**: Each adversary MUST have a scheme in three stages, one or two lieutenants and favourite places; the
+  scheme's stage MUST follow the acts and the adversary's clock.
+- **FR-019**: Between acts, and on each "prepare more", the adversary MUST make a move that is told and changes the
+  next act (a lieutenant sent, a place closed, a hostage, a bounty, a ward, a new ally).
+- **FR-020**: Lieutenants MUST be remembered: beaten ones do not return in that arc, spared or escaped ones may.
+- **FR-021**: An adversary who escapes MAY return in a later arc with a new scheme; the tale MUST recall the earlier
+  meeting.
+- **FR-022**: All existing adversaries MUST get schemes and lieutenants; at least six new adversaries MUST be added.
+
+**New scenes and consequences**
+
+- **FR-023**: The feature MUST add at least sixty new scenes across acts, including clue scenes for every clue kind,
+  lieutenant scenes, adversary moves, rival company scenes, debt and favour scenes, omen scenes and town reputation
+  scenes.
+- **FR-024**: New consequence kinds MUST be added and shown while they last: lasting injury with a story, debt (to a
+  named creditor), favour owed to or by the company, town standing (welcome or barred in one town), rival company,
+  omen.
+- **FR-025**: Each consequence kind MUST come back in at least one later scene (a debt collected, a favour called in,
+  a barred town refusing entry, rivals racing the company, an omen fulfilled, an injury slowing the road).
+- **FR-026**: The epilogue MUST mention lasting injuries, unpaid debts, rivals and the adversary's fate.
+
+**Page layout**
+
+- **FR-027**: Before any page code, mockups for desktop and phone MUST be proposed and one chosen by the maintainer.
+- **FR-028**: The play page MUST follow the chosen mockup in light and dark mode, on phone and desktop, and keep the
+  decision visible and never covered.
+
+**Compatibility and quality**
+
+- **FR-029**: Everything MUST work without AI, in English and French, with the same placeholders in every language
+  and the project's French rules.
+- **FR-030**: Stored campaigns MUST still open; arcs started before this feature MUST replay as they were told, and
+  the acts apply from their next arc. Older share links MUST still open.
+- **FR-031**: The hidden discontent and tolerance gauges MUST still never be shown, and clashes never before a
+  choice.
+
+### Key Entities
+
+- **Act**: one of lead, hunt, confrontation; each arc is in exactly one at a time. Told as a sentence, never as a
+  number.
+- **Clue**: something the company can learn about its adversary (kind, text); found or unknown; may make
+  confrontation options easier or open them.
+- **Scheme**: what the adversary pursues, in three stages that follow the acts.
+- **Lieutenant**: a named servant of the adversary; met, beaten, spared or escaped.
+- **Adversary move**: what the adversary does between acts or while the company prepares; changes the next act.
+- **Point of no return**: the decision between striking now and preparing more.
+- **Exit line / leaving line**: the end of a scene: what the outcome means, then the company leaving.
+- **Consequence** (new kinds): lasting injury, debt, favour, town standing, rival company, omen; each with what
+  brings it back later.
+- **Quest card**: the always-visible summary of the arc's story.
+
+## UI layout proposals *(for FR-027)*
+
+Three options, to be shown as rendered mockups (desktop 1280 px and phone 390 px) before the maintainer chooses.
+
+**A. Quest card on top, sheet on the side** (closest to today)
+
+```
+Desktop                                              Phone
++--------------------------------------------------+  +----------------------+
+| Toolbar: back · narrator · share · export        |  | [Quest: on the trail]|  <- sticky bar, tap = card
++--------------------------------------------------+  +----------------------+
+| QUEST CARD (full width)                          |  | Tale                 |
+|  Goal · Adversary · "On the trail of ..."        |  | ...                  |
+|  Clues: ✓ ✓ ? ?   Adversary's move: ...          |  | Decision             |
++--------------------------+-----------------------+  |  [option] Risky      |
+| Tale                     | Company (folded on    |  |  [option] Uncertain  |
+|  ...                     |  small screens)       |  +----------------------+
+| Decision                 |                       |  | Company ▸  Journal ▸ |
+|  [option]  Uncertain     | Map (folded)          |  | Map ▸                |
++--------------------------+-----------------------+  +----------------------+
+```
+
+**B. Three columns: quest · tale · company** (desktop) and tabs on phone
+
+```
++------------+----------------------------+--------------+     Phone: tabs at the bottom
+| QUEST      | Tale                       | Company      |     [Story] [Quest] [Company] [Map]
+| Goal       |  ...                       |  members     |     Story = tale + decision
+| Adversary  | Decision                   |  items       |
+| Act        |  [option]  Risky           |              |
+| Clues      |                            | Map (mini)   |
++------------+----------------------------+--------------+
+```
+
+**C. Book layout: the quest card as a chapter header**
+
+```
++--------------------------------------------------+
+| ~ The hunt ~                                      |  <- act banner, changes with the narrator's line
+| "Mother Sorrowmere's bells ring under the marsh."|
+| Clues  ✓ The bell-ringer's name   ? The way in   |
++--------------------------------------------------+
+| Tale (book column, centred, max 70 characters)   |
+| Decision                                          |
++--------------------------------------------------+
+| Company · Journal · Map (folded rows below)       |
++--------------------------------------------------+
+```
+
+Recommended: **A** on desktop (it keeps everything the player already knows and adds the card where the eye
+starts), with the sticky compact bar of A on phone.
+
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
+
+- **SC-001**: In 1,000 simulated arcs, 100% go through lead, hunt and confrontation in order, with the narrator's act
+  lines, and 100% of confrontation scenes come after the point of no return.
+- **SC-002**: In 1,000 simulated arcs, at least one clue is found in 80% of arcs and all clues in at least 15%; the
+  confrontation's average chance of success is at least 15 points higher with all clues than with none.
+- **SC-003**: Every scene, old and new, has an exit line for each of its outcomes in both languages (checked by a
+  content test), and no crossroads, town or next scene follows a scene without a leaving line.
+- **SC-004**: A scene is told in three to five lines before the next decision in at least 95% of scenes in the
+  simulations.
+- **SC-005**: At least sixty new scenes and six new adversaries exist in both languages, and every new consequence
+  kind appears and comes back at least once in 1,000 simulated arcs.
+- **SC-006**: The quest card and every new screen contain no digit, in both languages (checked by tests on the
+  rendered text).
+- **SC-007**: All campaigns stored before the feature open, and their earlier arcs replay to the same journal.
+- **SC-008**: Replaying a campaign of 1,000 decisions stays under the current limit (well under 100 ms).
+- **SC-009**: The maintainer, playing an arc, can tell at any time which act they are in and what is left to find,
+  and is never surprised by the confrontation.
+
+## Assumptions
+
+- The arc lengths, the villain's clock, towns, recruits, cast, bosses and the map from spec 018 and 019 stay; the
+  acts are laid over them. Boss climaxes become confrontations.
+- Act boundaries are drawn from the seed like today's arc length and twist, never shown.
+- Clue counts (three to four per arc) and the "prepare more" limit (twice) are defaults that can be tuned after
+  playtests.
+- Town visits do not count as scenes for the acts, as today.
+- The new content is written in English and French with the existing builder kept outside the repository, and
+  follows the existing French rules (no placeholder names after elidable words, narrow no-break spaces).
+- Mockups are rendered as images for review; the chosen one is noted in the plan before page work starts.
+- The work can be delivered in stages (acts and quest card, then clues and point of no return, then transitions and
+  narration, then adversary ties, then new consequences, then layout), each with its own pull request.
