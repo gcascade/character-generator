@@ -154,3 +154,16 @@ describe('character depth (spec 017)', () => {
       for (const id of f.excludes ?? []) expect(traits.has(id), id).toBe(true);
   });
 });
+
+describe('rerolling a part of an older character (no content refs)', () => {
+  it('never draws the part already shown', () => {
+    expect(korvusBlackiron.content).toBeUndefined();
+    for (const part of ['trait', 'weakness', 'secret'] as const) {
+      const shown = renderCharacter(korvusBlackiron, 'en').depth[part];
+      for (let i = 0; i < 300; i++) {
+        const next = rerollDepthPart(korvusBlackiron, part);
+        expect(renderCharacter(next, 'en').depth[part]).not.toBe(shown);
+      }
+    }
+  });
+});

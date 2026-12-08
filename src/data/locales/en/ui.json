@@ -834,5 +834,13 @@
   "campaign.chronicle.days": "Days on the road: {count}",
   "campaign.chronicle.deaths": "Deaths: {count}",
   "campaign.chronicle.recruits": "Newcomers welcomed: {count}",
-  "campaign.chronicle.bosses": "Great foes beaten: {count}"
+  "campaign.chronicle.bosses": "Great foes beaten: {count}",
+  "campaign.dice.rolling": "{name} rolls the dice…",
+  "campaign.dice.needs": "{chance} or less to succeed",
+  "campaign.dice.tens": "Tens: {tens}…",
+  "campaign.dice.skip": "Skip",
+  "campaign.dice.tensDie": "Tens die",
+  "campaign.dice.unitsDie": "Units die",
+  "campaign.dice.cursed": "Cursed: the worse roll counts",
+  "campaign.dice.result": "{name}: {roll}, {outcome}"
 }

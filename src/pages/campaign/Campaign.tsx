@@ -19,6 +19,8 @@ import CampaignList from '../../components/campaign/campaignList/CampaignList';
 import CompanySheet from '../../components/campaign/companySheet/CompanySheet';
 import DecisionPanel from '../../components/campaign/decisionPanel/DecisionPanel';
 import { epilogueOf } from '../../content/campaignEpilogue';
+import DiceRoll from '../../components/campaign/diceRoll/DiceRoll';
+import { reducedMotion } from '../../hooks/useTypewriter';
 import Journal from '../../components/campaign/journal/Journal';
 import SharedArc from '../../components/campaign/sharedArc/SharedArc';
 import ExportMenu from '../../components/common/exportMenu/ExportMenu';
@@ -78,6 +80,9 @@ const lastDecision = (state: CampaignState) => {
   }
   return { entry: undefined, announced: announced.reverse() };
 };
+
+/** The dice take longer when the tale is told slowly. */
+const DICE_PACE = { slow: 1.3, normal: 1, fast: 0.6 } as const;
 
 /** The narrator's lines and the scene, for the decision now waiting. */
 const taleLines = (
@@ -155,6 +160,9 @@ const Play: FC<{ id: string }> = ({ id }) => {
   const { playback, setPlayback } = useArena();
   const { share, fallbackUrl, closeFallback } = useShare();
   const [readyAt, setReadyAt] = useState(-1);
+  // The dice are rolled with suspense after a choice made here, not when a campaign is opened again.
+  const [choseAt, setChoseAt] = useState<number>();
+  const [rolledAt, setRolledAt] = useState(-1);
   const [confirmRetire, setConfirmRetire] = useState(false);
 
   useEffect(() => {
@@ -197,6 +205,12 @@ const Play: FC<{ id: string }> = ({ id }) => {
   const goal = goalOf(campaign, state.arc, locale);
   const villain = villainOf(campaign, state.arc, locale);
   const ready = readyAt === state.index;
+  const rolling =
+    choseAt !== undefined &&
+    choseAt !== state.index &&
+    rolledAt !== state.index &&
+    view.outcome?.entry.roll !== undefined &&
+    !reducedMotion();
   const pendingActor =
     state.pending?.kind === 'situation' ? state.pending.actor : undefined;
   const sceneCharacters = [pendingActor]
@@ -330,31 +344,52 @@ const Play: FC<{ id: string }> = ({ id }) => {
             variant="outlined"
             sx={{ p: { xs: 1.5, sm: 2.5 }, display: 'grid', gap: 2.5 }}
           >
-            {view.outcome && (
-              <OutcomeView
-                entry={view.outcome.entry}
-                text={view.outcome.text}
-                campaign={campaign}
+            {rolling && view.outcome ? (
+              <DiceRoll
+                key={state.index}
+                name={
+                  characterOf(campaign, view.outcome.entry.actor ?? '')
+                    ?.firstName ?? ''
+                }
+                roll={view.outcome.entry.roll!}
+                rolls={view.outcome.entry.rolls}
+                chance={view.outcome.entry.chance ?? 0}
+                outcome={view.outcome.entry.outcome}
+                pace={DICE_PACE[playback.speed]}
+                onDone={() => setRolledAt(state.index)}
               />
-            )}
-            <TaleView
-              key={`${state.index}-${locale}`}
-              lines={view.lines}
-              characters={sceneCharacters}
-              step={SPEED_STEPS[playback.speed].chars}
-              onDone={() => setReadyAt(state.index)}
-            />
-            {state.pending?.kind === 'arcEnd' && (
-              <Typography variant="h5" component="p">
-                {t(`arcEnd.title.${state.pending.ending}`)}
-              </Typography>
-            )}
-            {view.decision && (
-              <DecisionPanel
-                decision={view.decision}
-                onChoose={choose}
-                disabled={!ready}
-              />
+            ) : (
+              <>
+                {view.outcome && (
+                  <OutcomeView
+                    entry={view.outcome.entry}
+                    text={view.outcome.text}
+                    campaign={campaign}
+                  />
+                )}
+                <TaleView
+                  key={`${state.index}-${locale}`}
+                  lines={view.lines}
+                  characters={sceneCharacters}
+                  step={SPEED_STEPS[playback.speed].chars}
+                  onDone={() => setReadyAt(state.index)}
+                />
+                {state.pending?.kind === 'arcEnd' && (
+                  <Typography variant="h5" component="p">
+                    {t(`arcEnd.title.${state.pending.ending}`)}
+                  </Typography>
+                )}
+                {view.decision && (
+                  <DecisionPanel
+                    decision={view.decision}
+                    onChoose={(index) => {
+                      setChoseAt(state.index);
+                      choose(index);
+                    }}
+                    disabled={!ready}
+                  />
+                )}
+              </>
             )}
             {state.ending && (
               <Box sx={{ display: 'grid', gap: 1 }}>

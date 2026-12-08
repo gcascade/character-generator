@@ -834,5 +834,13 @@
   "campaign.chronicle.days": "Jours sur la route : {count}",
   "campaign.chronicle.deaths": "Morts : {count}",
   "campaign.chronicle.recruits": "Nouveaux venus accueillis : {count}",
-  "campaign.chronicle.bosses": "Grands ennemis vaincus : {count}"
+  "campaign.chronicle.bosses": "Grands ennemis vaincus : {count}",
+  "campaign.dice.rolling": "{name} lance les dés…",
+  "campaign.dice.needs": "Il faut {chance} ou moins",
+  "campaign.dice.tens": "Dizaines : {tens}…",
+  "campaign.dice.skip": "Passer",
+  "campaign.dice.tensDie": "Dé des dizaines",
+  "campaign.dice.unitsDie": "Dé des unités",
+  "campaign.dice.cursed": "Malédiction : le pire jet compte",
+  "campaign.dice.result": "{name} : {roll}, {outcome}"
 }

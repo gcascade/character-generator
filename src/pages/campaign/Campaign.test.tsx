@@ -75,6 +75,12 @@ const company = (seed = 'page') =>
     generateRandomCharacter(),
   ]);
 
+/** Skips the dice, if a roll is being shown. */
+const skipDice = async () => {
+  const skip = screen.queryByRole('button', { name: 'Skip' });
+  if (skip) await userEvent.click(skip);
+};
+
 /** Shows the scene at once, then the option buttons. */
 const options = async () => {
   const showAll = screen.queryByRole('button', { name: 'Show the whole text' });
@@ -281,6 +287,12 @@ describe('Campaign page (spec 018)', () => {
       const { unmount } = renderPage(`/campaign/${campaign.id}`);
       const spy = forceRoll(roll);
       await userEvent.click((await options())[index]);
+      // The dice roll first, with suspense: the two dice, then the result (maintainer feedback).
+      const dice = screen.getByRole('status');
+      expect(within(dice).getByText(/rolls the dice/)).toBeInTheDocument();
+      expect(within(dice).getAllByRole('img')).toHaveLength(2);
+      expect(screen.queryByRole('region', { name })).not.toBeInTheDocument();
+      await skipDice();
       const outcome = screen.getByRole('region', { name });
       expect(
         within(outcome).getByText(new RegExp(`rolls ${roll} against`)),
@@ -309,6 +321,7 @@ describe('Campaign page (spec 018)', () => {
     const buttons = await options();
     forceRoll(11);
     await userEvent.click(buttons[index]);
+    await skipDice();
     const label = Object.values(
       CAMPAIGN_TEXTS.en.situations[pending.situationId].nodes[next].options,
     )[0];

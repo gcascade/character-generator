@@ -107,8 +107,17 @@ export const generateRandomCharacter = (
 };
 
 /** Content references of a character, created for characters saved by older versions. */
-const contentOf = (character: Character): ContentRefs =>
-  withDepth(character, character.content ?? pickContent(character));
+const contentOf = (character: Character): ContentRefs => {
+  if (character.content) return withDepth(character, character.content);
+  // Older characters show parts seeded by the character: keep those, so a reroll never draws the one shown.
+  const shown = withDepth(character, {} as ContentRefs);
+  return {
+    ...pickContent(character),
+    traitId: shown.traitId,
+    weaknessId: shown.weaknessId,
+    secretId: shown.secretId,
+  };
+};
 
 const withoutBackgroundText = (character: Character): Character => {
   const copy = { ...character };
