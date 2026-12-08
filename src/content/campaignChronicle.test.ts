@@ -75,6 +75,29 @@ describe('campaign chronicle (spec 018 US4)', () => {
     expect(html).toContain('src="https://example.org/k.png"');
   });
 
+  it.each(['en', 'fr'] as const)(
+    'draws the map and lists the itinerary by arc in %s (spec 019)',
+    (locale) => {
+      const { campaign, state } = finished();
+      const chronicle = chronicleOf(campaign, state, locale);
+      expect(chronicle.itinerary).toHaveLength(state.arc + 1);
+      expect(chronicle.itinerary.flatMap((g) => g.places)).toHaveLength(
+        state.trail.length,
+      );
+      const text = chronicleText(chronicle);
+      expect(text).toContain(`## ${chronicle.labels.itinerary}`);
+      expect(text).toContain(`### ${chronicle.itinerary[1].title}`);
+      const html = chronicleHtml(chronicle);
+      expect(html).toContain('<section class="map">');
+      expect(html).toContain('<svg xmlns="http://www.w3.org/2000/svg"');
+      // Offline: no image or font fetched for the map.
+      const map = html.slice(html.indexOf('<section class="map">'));
+      expect(map.slice(0, map.indexOf('</section>'))).not.toMatch(
+        /href=|url\(|src=/,
+      );
+    },
+  );
+
   it('has no epilogue while the campaign goes on', () => {
     const campaign = startCampaign([korvusBlackiron], 'ongoing');
     const chronicle = chronicleOf(campaign, startState(campaign), 'en');

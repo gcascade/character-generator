@@ -9,19 +9,31 @@ import {
   goalOf,
   narratorLine,
   openingLines,
+  placeTitle,
   renderEntry,
   renderEntryScene,
   villainOf,
 } from './campaignText';
 import { escapeHtml } from './arenaChronicle';
 import { label } from './labels';
+import { itineraryOf, mapOf, mapSvg } from './campaignMap';
 
 /** A campaign told from its start to now (spec 018 FR-017, research R16): text or a page to print. */
 export type CampaignChronicle = {
   title: string;
   subtitle: string;
   lang: Locale;
-  labels: { company: string; epilogue: string; numbers: string };
+  labels: {
+    company: string;
+    epilogue: string;
+    numbers: string;
+    map: string;
+    itinerary: string;
+  };
+  /** The map of the travels (spec 019) as a standalone SVG, line glyphs only (prints in black and white). */
+  map: string;
+  /** The places in travel order, by arc (spec 019). */
+  itinerary: { title: string; places: string[] }[];
   company: { id: string; name: string; detail: string }[];
   arcs: {
     title: string;
@@ -172,6 +184,23 @@ export const chronicleOf = (
         text: e.parts.join(' '),
       }))
     : [];
+  const kindOf = (kind: string, size?: string) =>
+    size
+      ? t(`campaign.size.${size}` as MessageKey)
+      : t(`place.${kind}` as MessageKey);
+  const itinerary = itineraryOf(state).map((group) => ({
+    title: t('campaign.map.arc', { arc: group.arc + 1 }),
+    places: group.places.map(
+      (stop) =>
+        `${placeTitle(stop.place, locale)} (${kindOf(stop.place.kind, stop.size)})` +
+        (stop.known ? ` (${t('campaign.map.again')})` : ''),
+    ),
+  }));
+  const map = mapSvg(
+    mapOf(campaign, state),
+    (p) => placeTitle(p.place, locale),
+    t('campaign.map.label'),
+  );
   return {
     title: campaign.name || goalOf(campaign, 0, locale).title,
     subtitle: t(`campaign.status.${state.ending ?? 'playing'}`),
@@ -180,7 +209,11 @@ export const chronicleOf = (
       company: t('campaign.chronicle.company'),
       epilogue: t('campaign.epilogue'),
       numbers: t('campaign.chronicle.numbers'),
+      map: t('campaign.map'),
+      itinerary: t('campaign.map.itinerary'),
     },
+    map,
+    itinerary,
     company: state.order.map((id) => {
       const c = characterOf(campaign, id)!;
       return {
@@ -223,6 +256,17 @@ export const chronicleText = (c: CampaignChronicle): string => {
     out.push('', `## ${c.labels.epilogue}`, '');
     for (const e of c.epilogue) out.push(`**${e.name}.** ${e.text}`, '');
     out.pop();
+  }
+  if (c.itinerary.length) {
+    out.push('', `## ${c.labels.itinerary}`);
+    for (const group of c.itinerary) {
+      out.push(
+        '',
+        `### ${group.title}`,
+        '',
+        ...group.places.map((p) => `- ${p}`),
+      );
+    }
   }
   out.push('', `## ${c.labels.numbers}`, '', ...c.facts.map((f) => `- ${f}`));
   return out.join('\n') + '\n';
@@ -271,6 +315,7 @@ h2 { border-bottom: 1px solid #b9a882; padding-bottom: 0.2rem; margin-top: 2rem;
 .company img { width: 48px; height: 48px; object-fit: cover; object-position: top; border-radius: 4px; }
 .narrator { font-style: italic; border-left: 3px solid #b9a882; padding-left: 0.75rem; }
 .choice { font-weight: bold; margin-bottom: 0.2rem; }
+.map svg { display: block; margin: 0 auto; }
 .ending { font-size: 1.2rem; font-weight: bold; text-align: center; }
 @media print { body { background: none; margin: 0; } section { break-inside: auto; } }
 </style>
@@ -280,6 +325,7 @@ h2 { border-bottom: 1px solid #b9a882; padding-bottom: 0.2rem; margin-top: 2rem;
 <p class="subtitle">${e(c.subtitle)}</p>
 <h2>${e(c.labels.company)}</h2>
 <ul class="company">${company}</ul>
+${c.itinerary.length ? `<section class="map"><h2>${e(c.labels.map)}</h2>${c.map}</section>` : ''}
 ${arcs}
 ${c.ending ? `<p class="narrator">${e(c.ending)}</p>` : ''}
 ${epilogue}

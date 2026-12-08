@@ -356,6 +356,19 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   motion; not replayed when a campaign is opened again.
 - Stored choices allow up to `MAX_OPTIONS` (99) per decision (shops can list more than 9 options).
 
+## Campaign map (spec 019)
+
+- `CampaignState.trail` (`Stop = { place, arc }`, pushed by `visit()`: arc starts and crossroads destinations) is replayed,
+  never stored. `src/content/campaignMap.ts`: `mapOf(campaign, state)` places each new place near the one the company
+  came from (seeded `${seed}:map:<order>`, boxes for icon and label sized on the longer of the en/fr names, no overlap,
+  positions never move), roads (`road`, or dashed `arc` between arcs), `itineraryOf`, and `mapSvg` (line `GLYPHS`, print
+  palette) for the chronicle page; the text chronicle lists the itinerary.
+- Painted icons `public/images/map/<kind or town size>-<n>.webp` (`ICON_VARIANTS`, variant from
+  `${seed}:map:icon:<place>`) on `parchment.webp` (veiled in dark mode); painted once with Cloudflare Workers AI
+  (research R8). Roads fade under icons and labels through an SVG mask.
+- `CampaignMap` (folded "Map" section on the play page, and in `SharedArc` as at the end of the shared arc) never shows
+  untaken destinations; a hidden ordered list gives the itinerary to screen readers.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

@@ -1,5 +1,5 @@
 import { Box, Tooltip } from '@mui/material';
-import React, { FC, useEffect, useRef } from 'react';
+import React, { FC, useEffect, useId, useRef } from 'react';
 import {
   type CampaignMap as Map,
   type Itinerary,
@@ -7,6 +7,7 @@ import {
   LABEL_GAP,
   SYMBOL,
   glyphOf,
+  labelRect,
   roadPath,
 } from '../../../content/campaignMap';
 import { placeTitle } from '../../../content/campaignText';
@@ -31,6 +32,7 @@ const CampaignMap: FC<CampaignMapProps> = ({ map, itinerary }) => {
   const t = useT();
   const { locale } = useLocale();
   const frame = useRef<HTMLDivElement>(null);
+  const halo = `map-halo-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const byKey = new globalThis.Map(map.places.map((p) => [p.key, p]));
   const current = map.places.find((p) => p.current);
   const { x, y, width, height } = map.box;
@@ -84,7 +86,44 @@ const CampaignMap: FC<CampaignMapProps> = ({ map, itinerary }) => {
           height={height}
           sx={{ display: 'block', mx: 'auto' }}
         >
-          <Box component="g" sx={{ color: 'text.secondary' }}>
+          {/* Roads fade out under icons and labels (a soft mask, no colour needed). */}
+          <defs>
+            <filter id={`${halo}-blur`}>
+              <feGaussianBlur stdDeviation={5} />
+            </filter>
+            <mask
+              id={halo}
+              maskUnits="userSpaceOnUse"
+              x={x}
+              y={y}
+              width={width}
+              height={height}
+            >
+              <rect x={x} y={y} width={width} height={height} fill="white" />
+              <g fill="black" filter={`url(#${halo}-blur)`}>
+                {map.places.map((p) => {
+                  const label = labelRect(p.place, p.x, p.y);
+                  return (
+                    <React.Fragment key={p.key}>
+                      <circle cx={p.x} cy={p.y} r={SYMBOL * 0.42} />
+                      <rect
+                        x={p.x - label.width * 0.42}
+                        y={label.y + 2}
+                        width={label.width * 0.84}
+                        height={label.height - 2}
+                        rx={6}
+                      />
+                    </React.Fragment>
+                  );
+                })}
+              </g>
+            </mask>
+          </defs>
+          <Box
+            component="g"
+            mask={`url(#${halo})`}
+            sx={{ color: 'text.secondary' }}
+          >
             {map.roads.map((r) => (
               <path
                 key={`${r.from}|${r.to}`}
@@ -93,7 +132,7 @@ const CampaignMap: FC<CampaignMapProps> = ({ map, itinerary }) => {
                   byKey.get(r.from)!,
                   byKey.get(r.to)!,
                   r.bend,
-                  SYMBOL * 0.4,
+                  SYMBOL * 0.25,
                 )}
                 fill="none"
                 stroke="currentColor"

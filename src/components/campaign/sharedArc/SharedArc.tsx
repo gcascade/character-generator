@@ -3,6 +3,8 @@ import { Box, Button, Paper, Typography } from '@mui/material';
 import React, { FC, useMemo } from 'react';
 import { characterOf, replay } from '../../../content/campaign';
 import { chronicleOf } from '../../../content/campaignChronicle';
+import { itineraryOf, mapOf } from '../../../content/campaignMap';
+import CampaignMap from '../campaignMap/CampaignMap';
 import type { Voice } from '../../../content/storedPlayback';
 import { useLocale, useT } from '../../../i18n';
 import type { Campaign } from '../../../types/campaign';
@@ -27,7 +29,7 @@ const SharedArc: FC<SharedArcProps> = ({
 }) => {
   const t = useT();
   const { locale } = useLocale();
-  const { chronicle, company } = useMemo(() => {
+  const { chronicle, company, map, itinerary } = useMemo(() => {
     const state = replay(campaign);
     const members = state.order
       .map((id) => characterOf(campaign, id))
@@ -35,6 +37,9 @@ const SharedArc: FC<SharedArcProps> = ({
     return {
       chronicle: chronicleOf(campaign, state, locale, voice),
       company: members,
+      // The map as it stood at the end of the shared arc (spec 019).
+      map: mapOf(campaign, state),
+      itinerary: itineraryOf(state),
     };
   }, [campaign, locale, voice]);
   const told = chronicle.arcs[arc] ?? chronicle.arcs.at(-1);
@@ -65,6 +70,12 @@ const SharedArc: FC<SharedArcProps> = ({
             {chronicle.company.map((c) => c.name).join(', ')}
           </Typography>
         </Box>
+      </Box>
+      <Box component="section" aria-label={t('campaign.map')}>
+        <Typography variant="h6" component="h3" sx={{ mb: 1 }}>
+          {t('campaign.map')}
+        </Typography>
+        <CampaignMap map={map} itinerary={itinerary} />
       </Box>
       {told && (
         <Paper

@@ -409,7 +409,7 @@ export const mapSvg = (
         `<g transform="translate(${p.x} ${p.y})">${ring}` +
         `<circle r="${SYMBOL / 2}" fill="#fff" stroke="#000" stroke-width="1.5"/>` +
         `<g fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" transform="scale(1.5)">${glyph}</g>` +
-        `<text y="${SYMBOL / 2 + LABEL_GAP + 12}" text-anchor="middle" font-size="12"${p.current ? ' font-weight="bold"' : ''}>${e(label(p))}</text></g>`
+        `<text y="${SYMBOL / 2 + LABEL_GAP + 12}" text-anchor="middle" font-size="12" stroke="#fff" stroke-width="3" paint-order="stroke"${p.current ? ' font-weight="bold"' : ''}>${e(label(p))}</text></g>`
       );
     })
     .join('');

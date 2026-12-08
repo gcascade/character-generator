@@ -21,6 +21,8 @@ adds nothing). Older campaigns get it by replay.
 | `size` | `TownSize?` | towns only (`townOf(place).size`) |
 | `arc` | `number` | arc first reached |
 | `order` | `number` | discovery order (0-based) |
+| `last` | `number` | latest arc in which the company stood there |
+| `icon` | `string` | painted icon `<kind or size>-<n>`, variant seeded by `${seed}:map:icon:<key>` |
 | `x`, `y` | `number` | abstract units, fixed once placed |
 | `current` | `boolean` | the company's place (or where the tale ended) |
 

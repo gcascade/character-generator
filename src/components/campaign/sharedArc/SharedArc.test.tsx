@@ -1,9 +1,10 @@
 import { endedArcCampaign, playedCampaign } from '@Test/stubs/Campaign.stubs';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { characterOf, replay } from '../../../content/campaign';
 import { chronicleOf } from '../../../content/campaignChronicle';
+import { placeTitle } from '../../../content/campaignText';
 import SharedArc from './SharedArc';
 
 describe('SharedArc (spec 018 stage 5)', () => {
@@ -30,6 +31,21 @@ describe('SharedArc (spec 018 stage 5)', () => {
     expect(company.every((c: { id?: string }) => c.id === undefined)).toBe(
       true,
     );
+  });
+
+  it('shows the map as it stood at the end of the arc (spec 019)', () => {
+    const { campaign } = endedArcCampaign();
+    const state = replay(campaign);
+    render(<SharedArc campaign={campaign} arc={0} onStart={() => {}} />);
+    const map = screen.getByRole('img', {
+      name: "Map of the company's travels",
+    });
+    expect(
+      within(map).getByLabelText(
+        new RegExp(`^${placeTitle(state.place, 'en')} .*here`),
+      ),
+    ).toHaveAttribute('aria-current', 'location');
+    expect(screen.getAllByRole('listitem')).toHaveLength(state.trail.length);
   });
 
   it('says when the arc is not over yet', () => {
