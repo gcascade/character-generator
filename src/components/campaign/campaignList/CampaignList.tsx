@@ -13,7 +13,11 @@ import {
 } from '@mui/material';
 import React, { FC, useMemo, useState } from 'react';
 import { campaignStatus, replay } from '../../../content/campaign';
-import { goalOf, villainOf } from '../../../content/campaignText';
+import {
+  companyNameOf,
+  goalOf,
+  villainOf,
+} from '../../../content/campaignText';
 import { useLocale, useT } from '../../../i18n';
 import type { Campaign } from '../../../types/campaign';
 import PortraitStack from '../../arena/portraitStack/PortraitStack';
@@ -58,13 +62,14 @@ const CampaignList: FC<CampaignListProps> = ({
           <Card
             key={campaign.id}
             component="article"
-            aria-label={goal.title}
+            aria-label={companyNameOf(campaign, locale)}
             variant="outlined"
           >
             <CardContent sx={{ display: 'grid', gap: 1 }}>
               <Typography variant="h6" component="h3">
-                {goal.title}
+                {companyNameOf(campaign, locale)}
               </Typography>
+              <Typography variant="body2">{goal.title}</Typography>
               <Typography variant="body2" color="text.secondary">
                 {t('campaign.villain')} — {villain.name}
               </Typography>

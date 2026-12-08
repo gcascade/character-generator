@@ -415,8 +415,8 @@ export type Tuning = {
   hungerFrom: number;
   /** Hunger level from which starving brings ailments, then illness. */
   starveFrom: number;
-  /** Travel days in one go before the company tires. */
-  travelFatigue: number;
+  /** Maintainer feedback: what a road's danger does to the rolls of the scene it leads to (0 or less). */
+  dangerDifficulty: Record<Danger, number>;
   /** Weight of encounters after a road, by danger. */
   dangerWeight: Record<Danger, number>;
   /** Stage 3 (research R9): rations in one pack at the merchant. */
@@ -744,6 +744,8 @@ export type CampaignState = {
     out?: string[];
     /** Stage 5: the side character the scene names. */
     cast?: string;
+    /** Reached by a dangerous road: every roll in it is harder. */
+    peril?: Danger;
   };
   /** Stage 5: side characters' attitudes (−3..+3) and the index they were last seen at. */
   attitudes: Record<string, number>;

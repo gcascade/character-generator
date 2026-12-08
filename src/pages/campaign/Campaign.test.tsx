@@ -299,8 +299,11 @@ describe('Campaign page (spec 018)', () => {
     await userEvent.click(start);
     expect(await options()).not.toHaveLength(0);
     expect(
-      screen.getByRole('heading', { name: 'The company' }),
-    ).toBeInTheDocument();
+      within(screen.getByRole('region', { name: 'The company' })).getByRole(
+        'heading',
+        { level: 2 },
+      ),
+    ).not.toHaveTextContent('The company');
     expect(document.body.textContent).not.toMatch(/chapter/i);
   });
 

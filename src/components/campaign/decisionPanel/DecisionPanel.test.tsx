@@ -106,8 +106,9 @@ describe('DecisionPanel (spec 018)', () => {
     render(<DecisionPanel decision={decision} onChoose={onChoose} />);
     const cross = screen.getByRole('button', { name: /Cross one by one/ });
     expect(cross).toHaveTextContent('Finesse — Mira, Athletics');
-    const chance = screen.getByLabelText('50% — why?');
-    expect(chance).toHaveTextContent('50%');
+    const chance = screen.getByLabelText('Uncertain — why?');
+    expect(chance).toHaveTextContent('Uncertain');
+    expect(cross).not.toHaveTextContent('%');
     await userEvent.hover(chance);
     expect(await screen.findByRole('tooltip')).toHaveTextContent(
       "Mira's Athletics",

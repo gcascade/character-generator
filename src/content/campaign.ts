@@ -591,6 +591,10 @@ const optionModifiers = (
   if (option.difficulty) {
     modifiers.push({ source: 'difficulty', value: option.difficulty });
   }
+  const peril = state.situation?.peril;
+  if (peril && T.dangerDifficulty[peril]) {
+    modifiers.push({ source: 'danger', value: T.dangerDifficulty[peril] });
+  }
   const tags = tagsOf(state, campaign, id);
   for (const [tag, value] of Object.entries(option.bonusFor ?? {})) {
     if (!tags.includes(tag)) continue;
@@ -1103,7 +1107,6 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
   const situation =
     (climax && villainBossOf(campaign, state.arc)) ||
     weightedPick(random, pool, (s) => weightOf(state, campaign, s));
-  state.road = undefined;
   // Reaching the climax before the villain's plan has moved is rewarded (R7).
   if (climax && state.villainStage === 0) {
     const ctx = contextFor(state, campaign, 'swift');
@@ -1112,6 +1115,7 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
     announce(state, 'swift', ctx.applied);
   }
   startSituation(state, campaign, situation, random);
+  state.road = undefined;
 };
 
 /** A situation begins: who it names, and its first decision. */
@@ -1159,6 +1163,10 @@ const startSituation = (
     ...(inTown && { inTown }),
     ...(cast && { cast }),
     ...(situation.kind === 'boss' && { pressure: 0, out: [] }),
+    // A dangerous road makes the scene it leads to harder (maintainer feedback), never the climax.
+    ...(state.road &&
+      T.dangerDifficulty[state.road] &&
+      !isClimax(situation) && { peril: state.road }),
   };
   state.pending = situationDecision(state, campaign);
 };
@@ -2006,10 +2014,6 @@ const resolveCrossroads = (
   if (view.id === 'camp') applyEffect(ctx, { rest: true });
   ctx.applied.push({ kind: 'days', value: days });
   passDays(ctx, days);
-  // Long marches tire.
-  if (days > T.travelFatigue) {
-    for (const id of freeMembers(state)) tire(ctx, id, days - T.travelFatigue);
-  }
   if (view.destination) {
     visit(state, view.destination.place);
     state.road = view.danger;

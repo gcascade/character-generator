@@ -32,3 +32,6 @@ export const InTrouble: Story = { args: troubledCampaign() };
 export const Hungry: Story = { args: hungryCampaign() };
 export const InTown: Story = { args: townCampaign() };
 export const Bonds: Story = { args: splitCampaign() };
+export const Renamable: Story = {
+  args: { ...playedCampaign(), onRename: () => {} },
+};

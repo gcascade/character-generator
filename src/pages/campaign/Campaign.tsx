@@ -162,7 +162,7 @@ const Play: FC<{ id: string }> = ({ id }) => {
   const t = useT();
   const { locale } = useLocale();
   const navigate = useNavigate();
-  const { current, open, choose, retire, campaigns } = useCampaign();
+  const { current, open, choose, retire, rename, campaigns } = useCampaign();
   const { playback, setPlayback } = useArena();
   const { share, fallbackUrl, closeFallback } = useShare();
   const [readyAt, setReadyAt] = useState(-1);
@@ -433,7 +433,7 @@ const Play: FC<{ id: string }> = ({ id }) => {
             </AccordionDetails>
           </Accordion>
         </Box>
-        <CompanySheet campaign={campaign} state={state} />
+        <CompanySheet campaign={campaign} state={state} onRename={rename} />
       </Box>
       <ShareDialog url={fallbackUrl} onClose={closeFallback} />
     </Box>

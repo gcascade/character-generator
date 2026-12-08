@@ -9,7 +9,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import DecisionPanel from '../decisionPanel/DecisionPanel';
-import { renderDecision } from '../../../content/campaignText';
+import { companyNameOf, renderDecision } from '../../../content/campaignText';
 import CompanySheet from './CompanySheet';
 
 describe('CompanySheet (spec 018)', () => {
@@ -54,7 +54,9 @@ describe('CompanySheet (spec 018)', () => {
   it('folds and unfolds', async () => {
     const { campaign, state } = troubledCampaign();
     render(<CompanySheet campaign={campaign} state={state} />);
-    const toggle = screen.getByRole('button', { name: 'The company' });
+    const toggle = screen.getByRole('button', {
+      name: companyNameOf(campaign, 'en'),
+    });
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
     await userEvent.click(toggle);
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
@@ -66,19 +68,70 @@ describe('CompanySheet (spec 018)', () => {
     const sheet = screen.getByRole('region', { name: 'The company' });
     expect(within(sheet).getByText('Blessed')).toBeInTheDocument();
     const korvus = within(sheet).getByRole('listitem', { name: 'Korvus' });
-    expect(within(korvus).getByText(/sword \+1/i)).toBeInTheDocument();
+    expect(within(korvus).getAllByText('A sword +1').length).toBeGreaterThan(0);
   });
 
   it('shows grown skills, passives, bonds and who is away (stage 4)', () => {
     const { campaign, state } = splitCampaign();
     render(<CompanySheet campaign={campaign} state={state} />);
     const korvus = screen.getByRole('listitem', { name: 'Korvus' });
-    expect(within(korvus).getByText('Stealth +5')).toBeInTheDocument();
     expect(within(korvus).getByText('Light in the dark')).toBeInTheDocument();
     expect(within(korvus).getByText('Close to Eryndor')).toBeInTheDocument();
     expect(within(korvus).getByText('At odds with Eira')).toBeInTheDocument();
     const eira = screen.getByRole('listitem', { name: 'Eira' });
     expect(within(eira).getByText(/Away/)).toBeInTheDocument();
+  });
+
+  it("opens a member's skills in words, marking what grew (maintainer feedback)", async () => {
+    const { campaign, state } = splitCampaign();
+    render(<CompanySheet campaign={campaign} state={state} />);
+    await userEvent.click(
+      screen.getByRole('button', { name: "See Korvus's skills" }),
+    );
+    const dialog = screen.getByRole('dialog', { name: "Korvus's skills" });
+    expect(within(dialog).getByText('Stealth')).toBeInTheDocument();
+    expect(
+      within(dialog).getAllByTitle('grown since joining').length,
+    ).toBeGreaterThan(0);
+    expect(dialog).not.toHaveTextContent(/\d/);
+  });
+
+  it('explains reputation and items in hints (maintainer feedback)', () => {
+    const { campaign, state } = townCampaign();
+    render(<CompanySheet campaign={campaign} state={state} />);
+    // A hint chip is labelled by its hint (tooltip), its text is the label.
+    expect(screen.getByLabelText(/lowers prices/)).toHaveTextContent(
+      /^Reputation/,
+    );
+    const [sword] = screen.getAllByLabelText(
+      /trusty blade.*Helps with: Melee.*forge/,
+    );
+    expect(sword).toHaveTextContent('A sword +1');
+    expect(sword).not.toHaveAccessibleName(/damage/);
+  });
+
+  it('renames the company, and an empty name draws one again', async () => {
+    const { campaign, state } = troubledCampaign();
+    const onRename = vi.fn();
+    render(
+      <CompanySheet campaign={campaign} state={state} onRename={onRename} />,
+    );
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Rename the company' }),
+    );
+    const field = screen.getByRole('textbox', { name: 'Name' });
+    await userEvent.clear(field);
+    await userEvent.type(field, 'The Ashen Lanterns');
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(onRename).toHaveBeenCalledWith('The Ashen Lanterns');
+  });
+
+  it('cannot be renamed without onRename (shared arcs)', () => {
+    const { campaign, state } = troubledCampaign();
+    render(<CompanySheet campaign={campaign} state={state} />);
+    expect(
+      screen.queryByRole('button', { name: 'Rename the company' }),
+    ).not.toBeInTheDocument();
   });
 
   it('never shows the hidden gauges (stage 4)', () => {
