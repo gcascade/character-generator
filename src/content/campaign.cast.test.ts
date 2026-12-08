@@ -171,8 +171,7 @@ describe('campaign cast (spec 018 US3)', () => {
       value: 1,
       by: 1,
     });
-    const told = renderEntry(entry, next, campaign, 'fr');
-    expect(told).not.toMatch(/\{npc/);
+    expect(renderEntry(entry, next, campaign, 'fr')).not.toMatch(/\{npc/);
   });
 
   it('lowers the attitude once more on a critical failure, never below −3', () => {

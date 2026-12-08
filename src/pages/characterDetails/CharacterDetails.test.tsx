@@ -8,7 +8,9 @@ import {
   CharacterContext,
   CharacterProvider,
 } from '../../contexts/CharacterContext';
+import { CampaignProvider } from '../../contexts/CampaignContext';
 import { DataProvider } from '../../contexts/DataContext';
+import { CAMPAIGN_RECORDS_KEY } from '../../content/storedCampaignRecords';
 import { HistoryContext, HistoryProvider } from '../../contexts/HistoryContext';
 import { RequestProvider } from '../../contexts/RequestContext';
 import type { Character } from '../../types/character';
@@ -38,14 +40,16 @@ const renderAt = (path: string, saved: Character[]) => {
           <CharacterProvider initCharacter={current}>
             <HistoryProvider>
               <DataProvider>
-                <Routes>
-                  <Route path="/" element={<HomeProbe />} />
-                  <Route path="/characters" element={<Characters />} />
-                  <Route
-                    path="/characters/:id"
-                    element={<CharacterDetails />}
-                  />
-                </Routes>
+                <CampaignProvider>
+                  <Routes>
+                    <Route path="/" element={<HomeProbe />} />
+                    <Route path="/characters" element={<Characters />} />
+                    <Route
+                      path="/characters/:id"
+                      element={<CharacterDetails />}
+                    />
+                  </Routes>
+                </CampaignProvider>
               </DataProvider>
             </HistoryProvider>
           </CharacterProvider>
@@ -69,6 +73,21 @@ describe('CharacterDetails page', () => {
         name: `${hero.firstName} ${hero.lastName}`,
       }),
     ).toBeInTheDocument();
+  });
+
+  it('shows the campaign record of a saved character (spec 018 stage 5)', () => {
+    localStorage.setItem(
+      CAMPAIGN_RECORDS_KEY,
+      JSON.stringify({
+        version: 1,
+        counted: [],
+        records: { hero: { arcs: 3, won: 1, titles: [], scars: [] } },
+      }),
+    );
+    renderAt('/characters/hero', [hero]);
+    expect(
+      screen.getByRole('region', { name: 'Campaign record' }),
+    ).toHaveTextContent('Arcs: 3, won: 1');
   });
 
   it('shows "not found" for an unknown address', () => {

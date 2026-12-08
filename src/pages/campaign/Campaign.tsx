@@ -2,15 +2,38 @@ import {
   Add as NewIcon,
   ArrowBack as BackIcon,
   Flag as RetireIcon,
+  Share as ShareIcon,
 } from '@mui/icons-material';
-import { Box, Button, Paper, Typography } from '@mui/material';
+import {
+  Alert,
+  Box,
+  Button,
+  CircularProgress,
+  Paper,
+  Typography,
+} from '@mui/material';
 import React, { FC, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router';
 import NarratorPicker from '../../components/arena/narratorPicker/NarratorPicker';
 import CampaignList from '../../components/campaign/campaignList/CampaignList';
 import CompanySheet from '../../components/campaign/companySheet/CompanySheet';
 import DecisionPanel from '../../components/campaign/decisionPanel/DecisionPanel';
+import { epilogueOf } from '../../content/campaignEpilogue';
 import Journal from '../../components/campaign/journal/Journal';
+import SharedArc from '../../components/campaign/sharedArc/SharedArc';
+import ExportMenu from '../../components/common/exportMenu/ExportMenu';
+import ShareDialog from '../../components/common/share/ShareDialog';
+import {
+  chronicleHtml,
+  chronicleOf,
+  chronicleText,
+} from '../../content/campaignChronicle';
+import {
+  CAMPAIGN_PREFIX,
+  campaignArcUrl,
+  decodeCampaignArc,
+} from '../../content/share';
+import useShare from '../../hooks/useShare';
 import OutcomeView from '../../components/campaign/outcomeView/OutcomeView';
 import PartyComposer from '../../components/campaign/partyComposer/PartyComposer';
 import TaleView, {
@@ -99,6 +122,10 @@ const taleLines = (
   }
   if (state.ending) {
     lines.push(say(state.ending));
+    // What became of everyone (stage 5), after the narrator's last word.
+    for (const epilogue of epilogueOf(campaign, state, locale)) {
+      lines.push({ text: epilogue.parts.join(' ') });
+    }
     return lines;
   }
   if (state.pending?.kind === 'arcEnd') {
@@ -126,6 +153,7 @@ const Play: FC<{ id: string }> = ({ id }) => {
   const navigate = useNavigate();
   const { current, open, choose, retire, campaigns } = useCampaign();
   const { playback, setPlayback } = useArena();
+  const { share, fallbackUrl, closeFallback } = useShare();
   const [readyAt, setReadyAt] = useState(-1);
   const [confirmRetire, setConfirmRetire] = useState(false);
 
@@ -193,6 +221,35 @@ const Play: FC<{ id: string }> = ({ id }) => {
         <NarratorPicker
           voice={playback.voice}
           onChange={(choice) => setPlayback({ ...playback, voice: choice })}
+        />
+        <Button
+          startIcon={<ShareIcon />}
+          onClick={async () =>
+            share({
+              title: goal.title,
+              url: await campaignArcUrl(campaign, state.arc),
+              copied: 'campaign.share.copied',
+            })
+          }
+        >
+          {t('campaign.share.arc')}
+        </Button>
+        <ExportMenu
+          labels={{
+            button: t('campaign.export'),
+            page: t('campaign.exportPage'),
+            text: t('campaign.exportText'),
+          }}
+          file={`campaign-${campaign.seed.replace(/[^\w-]/g, '').slice(0, 24)}`}
+          text={() =>
+            chronicleText(chronicleOf(campaign, state, locale, voice))
+          }
+          page={(portrait) =>
+            chronicleHtml(chronicleOf(campaign, state, locale, voice), (m) => {
+              const c = characterOf(campaign, m);
+              return c && portrait(c);
+            })
+          }
         />
         {!state.ending && (
           <Button
@@ -318,8 +375,36 @@ const Play: FC<{ id: string }> = ({ id }) => {
         </Box>
         <CompanySheet campaign={campaign} state={state} />
       </Box>
+      <ShareDialog url={fallbackUrl} onClose={closeFallback} />
     </Box>
   );
+};
+
+type Shared =
+  | 'loading'
+  | 'unreadable'
+  | { campaign: CampaignData; arc: number }
+  | undefined;
+
+/** An arc opened from a `#g1.` link (stage 5), decoded once per link. */
+const useSharedArc = (): Shared => {
+  const { hash } = useLocation();
+  const data = hash.startsWith(`#${CAMPAIGN_PREFIX}`)
+    ? hash.slice(CAMPAIGN_PREFIX.length + 1)
+    : undefined;
+  const [result, setResult] = useState<{ data: string; shared: Shared }>();
+  useEffect(() => {
+    if (!data) return;
+    let active = true;
+    void decodeCampaignArc(data).then((shared) => {
+      if (active) setResult({ data, shared: shared ?? 'unreadable' });
+    });
+    return () => {
+      active = false;
+    };
+  }, [data]);
+  if (!data) return undefined;
+  return result?.data === data ? result.shared : 'loading';
 };
 
 /** Campaign mode (spec 018): the list, the composer and the play view. */
@@ -331,11 +416,33 @@ const Campaign: FC = () => {
   const { campaigns, start, remove } = useCampaign();
   const { savedParties } = useParty();
   const composing = pathname.replace(/\/$/, '').endsWith('/campaign/new');
+  const shared = useSharedArc();
+  const { playback } = useArena();
 
   return (
     <Box sx={{ maxWidth: 1400, mx: 'auto' }}>
       <PageTitle>{t('page.campaign')}</PageTitle>
-      {composing ? (
+      {shared && !id && !composing ? (
+        <Box sx={{ display: 'grid', gap: 2 }}>
+          <Typography variant="h5" component="p">
+            {t('campaign.share.title')}
+          </Typography>
+          {shared === 'loading' && (
+            <CircularProgress aria-label={t('campaign.share.title')} />
+          )}
+          {shared === 'unreadable' && (
+            <Alert severity="error">{t('campaign.share.unreadable')}</Alert>
+          )}
+          {typeof shared === 'object' && (
+            <SharedArc
+              campaign={shared.campaign}
+              arc={shared.arc}
+              voice={voiceFor(playback.voice, shared.campaign.seed)}
+              onStart={(company) => navigate(`/campaign/${start(company)}`)}
+            />
+          )}
+        </Box>
+      ) : composing ? (
         <PartyComposer
           onStart={(company, partyId) =>
             navigate(

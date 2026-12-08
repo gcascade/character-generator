@@ -8,6 +8,7 @@ import {
 } from '@mui/material';
 import React, { FC } from 'react';
 import { characterOf } from '../../../content/campaign';
+import { epilogueOf } from '../../../content/campaignEpilogue';
 import { entryOption, renderEntry } from '../../../content/campaignText';
 import { useLocale, useT } from '../../../i18n';
 import { outcomeToken } from '../../../themes/palette';
@@ -96,6 +97,22 @@ const Journal: FC<JournalProps> = ({ campaign, state, voice = 'classic' }) => {
                 </li>
               );
             })}
+          </Box>
+        )}
+        {state.ending && (
+          <Box
+            component="section"
+            aria-label={t('campaign.epilogue')}
+            sx={{ mt: 2 }}
+          >
+            <Typography variant="subtitle2" component="h3" sx={{ mb: 1 }}>
+              {t('campaign.epilogue')}
+            </Typography>
+            {epilogueOf(campaign, state, locale).map((epilogue) => (
+              <Typography key={epilogue.member} variant="body2" sx={{ mb: 1 }}>
+                {epilogue.parts.join(' ')}
+              </Typography>
+            ))}
           </Box>
         )}
       </AccordionDetails>

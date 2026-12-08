@@ -19,6 +19,10 @@ import {
   startState,
 } from './campaign';
 import { narratorLine, renderDecision, renderEntry } from './campaignText';
+import { epilogueOf } from './campaignEpilogue';
+import { decodeCampaignArc, encodeCampaignArc } from './share';
+import type { Npc } from '../types/npc';
+import { brennaThistledown } from '../../test/stubs/Npc.stubs';
 import { CAMPAIGN } from './data';
 import { generateRandomCharacter } from './generate';
 import { createRandom, withSeededRandom } from './random';
@@ -28,12 +32,19 @@ type Played = { campaign: Campaign; state: CampaignState; texts: string[] };
 const LEFTOVER = /\{[^{}]*\}|\{\{|\}\}/;
 
 /** One campaign of up to `arcs` arcs, random choices, every text rendered. */
-const play = (i: number, arcs: number): Played => {
+const play = (i: number, arcs: number, npcs: Npc[] = []): Played => {
   const random = createRandom(`sim:${i}`);
   const company = withSeededRandom(`sim:company:${i}`, () =>
     Array.from({ length: 1 + random.int(6) }, () => generateRandomCharacter()),
   );
-  let campaign = startCampaign(company, `sim:seed:${i}`);
+  let campaign = startCampaign(
+    company,
+    `sim:seed:${i}`,
+    undefined,
+    undefined,
+    [],
+    npcs,
+  );
   let state = startState(campaign);
   const texts: string[] = [];
   for (let guard = 0; guard < 400 && !state.ending; guard++) {
@@ -52,7 +63,7 @@ const play = (i: number, arcs: number): Played => {
         ),
       );
       if (state.arc + 1 >= arcs) break;
-      ({ campaign, state } = choose(campaign, state, 0));
+      ({ campaign, state } = choose(campaign, state, 0, [], npcs));
       continue;
     }
     const options = decision.options.filter((o) => o.available);
@@ -360,5 +371,80 @@ describe('campaign simulations (spec 018)', () => {
     expect(declined).toBeGreaterThan(0);
     expect(departures).toBeGreaterThan(0);
     expect(away).toBeGreaterThan(0);
+  });
+});
+
+describe('campaign simulations: people met, epilogues, links (spec 018 stage 5)', () => {
+  const npcs: Npc[] = Array.from({ length: 5 }, (_, i) => ({
+    ...brennaThistledown,
+    id: `saved-${i}`,
+    firstName: `Saved${i}`,
+  }));
+  const runs = Array.from({ length: 200 }, (_, i) =>
+    play(1000 + i, 3, i % 2 ? npcs : []),
+  );
+
+  it('casts 4–6 people per arc, at most half from My collection', () => {
+    for (const { campaign } of runs) {
+      for (const arc of campaign.arcs) {
+        const cast = arc.cast!;
+        expect(cast.length).toBeGreaterThanOrEqual(CAMPAIGN.tuning.castMin);
+        expect(cast.length).toBeLessThanOrEqual(CAMPAIGN.tuning.castMax);
+        const saved = cast.filter((c) => c.sourceId).length;
+        expect(saved).toBeLessThanOrEqual(cast.length / 2);
+      }
+    }
+    expect(
+      runs.some(({ campaign }) =>
+        campaign.arcs.some((a) => a.cast!.some((c) => c.sourceId)),
+      ),
+    ).toBe(true);
+  });
+
+  it('keeps attitudes within −3..+3 and reveals each traitor at most once', () => {
+    let reveals = 0;
+    let met = 0;
+    for (const { state } of runs) {
+      for (const value of Object.values(state.attitudes)) {
+        expect(value).toBeGreaterThanOrEqual(-3);
+        expect(value).toBeLessThanOrEqual(3);
+      }
+      met += Object.keys(state.lastSeen).length;
+      const told = state.history.filter(
+        (e) => e.kind === 'announcement' && e.announce === 'traitor',
+      );
+      reveals += told.length;
+      const ids = told.map((e) => e.cast);
+      expect(new Set(ids).size).toBe(ids.length);
+    }
+    expect(met).toBeGreaterThan(0);
+    expect(reveals).toBeGreaterThan(0);
+  });
+
+  it('gives an epilogue to everyone ever in the company, in both languages', () => {
+    for (const { campaign, state } of runs) {
+      for (const locale of ['en', 'fr'] as const) {
+        const epilogues = epilogueOf(campaign, state, locale);
+        expect(epilogues.map((e) => e.member)).toEqual(state.order);
+        for (const e of epilogues) {
+          expect(e.parts.join(' ')).not.toMatch(LEFTOVER);
+        }
+      }
+    }
+  });
+
+  it('replays a decoded arc link exactly', async () => {
+    for (const { campaign } of runs.slice(0, 40)) {
+      const arc = campaign.arcs.length - 1;
+      const decoded = await decodeCampaignArc(
+        await encodeCampaignArc(campaign, arc),
+      );
+      expect(decoded?.arc).toBe(arc);
+      const a = replay(campaign);
+      const b = replay(decoded!.campaign);
+      expect(b.history).toEqual(a.history);
+      expect(b.attitudes).toEqual(a.attitudes);
+      expect(b.pending).toEqual(a.pending);
+    }
   });
 });

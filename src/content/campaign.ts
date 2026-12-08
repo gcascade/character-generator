@@ -291,7 +291,9 @@ export const castFor = (
     const id = `c${arc}-${i + 1}`;
     const saved = fromSaved.get(i);
     if (saved) {
-      const { portraitId: _portrait, ...npc } = saved;
+      // Painted portraits stay in this browser.
+      const npc = { ...saved };
+      delete npc.portraitId;
       return { id, npc, ...(saved.id && { sourceId: saved.id }), role };
     }
     const occupation = random.pick(ROLE_OCCUPATIONS[role]);
