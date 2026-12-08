@@ -20,6 +20,7 @@ import {
 } from './campaign';
 import { narratorLine, renderDecision, renderEntry } from './campaignText';
 import { epilogueOf } from './campaignEpilogue';
+import { labelRect, mapOf, overlaps, symbolRect } from './campaignMap';
 import { decodeCampaignArc, encodeCampaignArc } from './share';
 import type { Npc } from '../types/npc';
 import { brennaThistledown } from '../../test/stubs/Npc.stubs';
@@ -371,6 +372,42 @@ describe('campaign simulations (spec 018)', () => {
     expect(declined).toBeGreaterThan(0);
     expect(departures).toBeGreaterThan(0);
     expect(away).toBeGreaterThan(0);
+  });
+
+  it('draws every travel on the map, without overlaps, quickly (spec 019)', () => {
+    let slowest = 0;
+    for (const { campaign, state } of runs) {
+      const started = performance.now();
+      const map = mapOf(campaign, state);
+      slowest = Math.max(slowest, performance.now() - started);
+      const keys = map.places.map((p) => p.key);
+      expect(new Set(keys).size).toBe(keys.length);
+      const visited = new Set(
+        state.trail.map((s) => `${s.place.kind}:${s.place.name}`),
+      );
+      expect(keys.length).toBe(visited.size);
+      const roads = new Set(map.roads.map((r) => `${r.from}|${r.to}`));
+      state.trail.forEach((stop, i) => {
+        const previous = state.trail[i - 1];
+        if (!previous || previous.arc !== stop.arc) return;
+        const pair = [previous.place, stop.place]
+          .map((p) => `${p.kind}:${p.name}`)
+          .sort();
+        if (pair[0] !== pair[1]) expect(roads.has(pair.join('|'))).toBe(true);
+      });
+      const rects = map.places.map((p) => [
+        symbolRect(p.x, p.y),
+        labelRect(p.place, p.x, p.y),
+      ]);
+      rects.forEach((a, i) =>
+        rects.slice(i + 1).forEach((b) => {
+          for (const ra of a)
+            for (const rb of b) expect(overlaps(ra, rb)).toBe(false);
+        }),
+      );
+      expect(map.places.filter((p) => p.current)).toHaveLength(1);
+    }
+    expect(slowest).toBeLessThan(50);
   });
 });
 

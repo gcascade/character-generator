@@ -191,3 +191,23 @@ export const endedArcCampaign = (seed = 'ended') => {
   }
   return { campaign, state };
 };
+
+/** A campaign played over `arcs` arcs with seeded random choices, stopped at the last arc's end (spec 019). */
+export const travelledCampaign = (arcs = 2, seed = 'travels') => {
+  let { campaign, state } = playedCampaign(0);
+  const random = createRandom(`${seed}:choices`);
+  for (let n = 0; n < 4000 && !state.ending && state.pending; n++) {
+    if (state.pending.kind === 'arcEnd') {
+      if (state.arc + 1 >= arcs) break;
+      ({ campaign, state } = choose(campaign, state, 0));
+      continue;
+    }
+    const open = state.pending.options.filter((o) => o.available);
+    const leave = open.find(
+      (o) => o.service === 'leave' || o.service === 'back',
+    );
+    const picked = leave && random.next() < 0.5 ? leave : random.pick(open);
+    ({ campaign, state } = choose(campaign, state, picked.index));
+  }
+  return { campaign, state };
+};

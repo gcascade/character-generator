@@ -1,10 +1,14 @@
 import {
   Add as NewIcon,
   ArrowBack as BackIcon,
+  ExpandMore as ExpandIcon,
   Flag as RetireIcon,
   Share as ShareIcon,
 } from '@mui/icons-material';
 import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
   Alert,
   Box,
   Button,
@@ -22,6 +26,8 @@ import { epilogueOf } from '../../content/campaignEpilogue';
 import DiceRoll from '../../components/campaign/diceRoll/DiceRoll';
 import { reducedMotion } from '../../hooks/useTypewriter';
 import Journal from '../../components/campaign/journal/Journal';
+import CampaignMap from '../../components/campaign/campaignMap/CampaignMap';
+import { itineraryOf, mapOf } from '../../content/campaignMap';
 import SharedArc from '../../components/campaign/sharedArc/SharedArc';
 import ExportMenu from '../../components/common/exportMenu/ExportMenu';
 import ShareDialog from '../../components/common/share/ShareDialog';
@@ -407,6 +413,25 @@ const Play: FC<{ id: string }> = ({ id }) => {
             )}
           </Paper>
           <Journal campaign={campaign} state={state} voice={voice} />
+          <Accordion
+            disableGutters
+            slotProps={{
+              heading: { component: 'h2' },
+              transition: { unmountOnExit: true },
+            }}
+          >
+            <AccordionSummary expandIcon={<ExpandIcon />}>
+              <Typography component="span" variant="h6">
+                {t('campaign.map')}
+              </Typography>
+            </AccordionSummary>
+            <AccordionDetails>
+              <CampaignMap
+                map={mapOf(campaign, state)}
+                itinerary={itineraryOf(state)}
+              />
+            </AccordionDetails>
+          </Accordion>
         </Box>
         <CompanySheet campaign={campaign} state={state} />
       </Box>
