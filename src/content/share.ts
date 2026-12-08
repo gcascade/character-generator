@@ -26,6 +26,13 @@ import { MAX_PARTY_SIZE, MIN_PARTY_SIZE } from './party';
 import { storedCharacterSchema } from './storedCharacter';
 import { arenaSetupSchema } from './storedArena';
 import type { ArenaSetup } from '../types/arena';
+import {
+  CAST_ROLES,
+  type Campaign,
+  type CastRole,
+  type Member,
+} from '../types/campaign';
+import { MAX_OPTIONS, campaignSchema } from './storedCampaigns';
 
 /*
  * Share links (spec 007): `<app>/share#c1.<data>`, `#p2.<data>` or (spec 010) `#n1.<data>`. The data is
@@ -539,7 +546,7 @@ const npcPayload = z.union([
   ]),
 ]);
 
-export const encodeNpc = (npc: Npc) => {
+const npcToPayload = (npc: Npc) => {
   const refs = NPC_SECTIONS.map((section) =>
     shorten(npc.content[section], npcFragmentIds(section, npc.occupation)),
   );
@@ -552,21 +559,24 @@ export const encodeNpc = (npc: Npc) => {
     OCCUPATIONS.indexOf(npc.occupation),
     refs,
   ];
-  return toBase64Url(
-    npc.text
-      ? [
-          ...base,
-          [
-            npc.text.language,
-            ...NPC_SECTIONS.map((section) => npc.text![section]),
-          ],
-        ]
-      : base,
-  );
+  return npc.text
+    ? [
+        ...base,
+        [
+          npc.text.language,
+          ...NPC_SECTIONS.map((section) => npc.text![section]),
+        ],
+      ]
+    : base;
 };
 
-export const decodeNpc = (data: string): Npc | undefined => {
-  const parsed = npcPayload.safeParse(fromBase64Url(data));
+export const encodeNpc = (npc: Npc) => toBase64Url(npcToPayload(npc));
+
+export const decodeNpc = (data: string): Npc | undefined =>
+  npcFromPayload(fromBase64Url(data));
+
+const npcFromPayload = (payload: unknown): Npc | undefined => {
+  const parsed = npcPayload.safeParse(payload);
   if (!parsed.success) return undefined;
   const [firstName, lastName, r, g, age, o, refs, text] = parsed.data;
   const occupation = OCCUPATIONS[o];
@@ -843,3 +853,175 @@ export const arenaUrl = async (
   setup: ArenaSetup,
   base = `${location.origin}${import.meta.env.BASE_URL}`,
 ) => `${base}arena#${ARENA_PREFIX}${await encodeArena(setup)}`;
+
+// --- campaign arcs (spec 018 stage 5, research R16) ---------------------------------
+
+const CAST_ROLE_LIST: readonly CastRole[] = CAST_ROLES;
+
+/** Villain and goal ids travel without their prefix. */
+const short = (id: string, prefix: string) =>
+  id.startsWith(prefix) ? id.slice(prefix.length) : id;
+
+const memberPayload = z.tuple([
+  z.string().min(1).max(20),
+  z.unknown(),
+  z.number().int().min(0).max(200),
+  z.union([z.literal(0), z.literal(1), z.literal(2)]),
+]);
+
+const campaignPayload = z.tuple([
+  z.string().min(1).max(40),
+  z.number().int().min(0).max(3),
+  z.string().max(200),
+  z.array(memberPayload).min(1).max(6),
+  z
+    .array(
+      z.tuple([
+        z.string().max(80),
+        z.string().max(80),
+        z.string().max(80).nullable(),
+        z.array(memberPayload).max(6),
+        z
+          .array(
+            z.tuple([
+              z.string().min(1).max(20),
+              z.unknown(),
+              z.number().int().min(0),
+              z.union([z.literal(0), z.literal(1)]),
+            ]),
+          )
+          .max(20),
+      ]),
+    )
+    .min(1)
+    .max(200),
+  z.array(z.array(z.number().int().min(0).max(MAX_OPTIONS)).max(2000)).max(200),
+  z.union([z.literal(0), z.literal(1)]),
+]);
+
+const ORIGINS = [undefined, 'collection', 'generated'] as const;
+
+const toMember = (m: Member) => [
+  m.id,
+  toPayload(arenaCharacter(m.character)),
+  m.joinedArc,
+  ORIGINS.indexOf(m.origin),
+];
+
+/**
+ * A campaign up to arc `arc`, for a link (research R16): its inputs only (seed, season, company, arcs with their
+ * recruits and cast, choices); the receiver replays them, so no state travels.
+ */
+export const encodeCampaignArc = async (campaign: Campaign, arc: number) => {
+  const last = Math.max(0, Math.min(arc, campaign.arcs.length - 1));
+  const arcs = campaign.arcs.slice(0, last + 1);
+  const payload = [
+    campaign.seed,
+    campaign.startSeason ?? 0,
+    campaign.name,
+    campaign.company.map(toMember),
+    arcs.map((a) => [
+      short(a.villainId, 'villain-'),
+      short(a.goalId, 'goal-'),
+      a.placeId ?? null,
+      (a.recruits ?? []).map(toMember),
+      (a.cast ?? []).map((c) => [
+        c.id,
+        npcToPayload(c.npc),
+        CAST_ROLE_LIST.indexOf(c.role),
+        c.sourceId ? 1 : 0,
+      ]),
+    ]),
+    // An earlier arc stops at its end: the choice that began the next arc stays behind.
+    campaign.choices
+      .slice(0, last + 1)
+      .map((c, i) =>
+        i === last && last < campaign.arcs.length - 1 ? c.slice(0, -1) : c,
+      ),
+    // A finished campaign shared at its last arc ends the same way.
+    campaign.retired && last === campaign.arcs.length - 1 ? 1 : 0,
+  ];
+  return bytesToBase64Url(await compress(JSON.stringify(payload)));
+};
+
+const fromMember = ([id, character, joinedArc, origin]: z.infer<
+  typeof memberPayload
+>) => {
+  const decoded = fromPayload(character);
+  return (
+    decoded && {
+      id,
+      character: decoded,
+      joinedArc,
+      ...(ORIGINS[origin] && { origin: ORIGINS[origin] }),
+    }
+  );
+};
+
+/** A shared arc: the campaign to replay, and the arc shown; undefined when unreadable. */
+export const decodeCampaignArc = async (
+  data: string,
+): Promise<{ campaign: Campaign; arc: number } | undefined> => {
+  try {
+    const parsed = campaignPayload.safeParse(
+      JSON.parse(await decompress(base64UrlToBytes(data))),
+    );
+    if (!parsed.success) return undefined;
+    const [seed, startSeason, campaignName, company, arcs, choices, retired] =
+      parsed.data;
+    const members = company.map(fromMember);
+    if (members.some((m) => !m)) return undefined;
+    const decodedArcs = arcs.map(
+      ([villain, goal, placeId, recruits, cast]) => ({
+        villainId: `villain-${villain}`,
+        goalId: `goal-${goal}`,
+        ...(placeId !== null && { placeId }),
+        recruits: recruits.map(fromMember).filter((m) => !!m),
+        cast: cast.flatMap(([id, npc, role, saved]) => {
+          const decoded = npcFromPayload(npc);
+          const castRole = CAST_ROLE_LIST[role];
+          return decoded && castRole
+            ? [
+                {
+                  id,
+                  npc: decoded,
+                  role: castRole,
+                  ...(saved === 1 && { sourceId: 'shared' }),
+                },
+              ]
+            : [];
+        }),
+      }),
+    );
+    if (decodedArcs.some((a, i) => a.recruits.length !== arcs[i][3].length)) {
+      return undefined;
+    }
+    const now = new Date().toISOString();
+    // The same rules as for stored campaigns; unknown villains and goals are drawn again from the seed.
+    const checked = campaignSchema.safeParse({
+      id: 'shared',
+      name: campaignName,
+      seed,
+      createdAt: now,
+      company: members,
+      arcs: decodedArcs,
+      choices,
+      startSeason,
+      ...(retired === 1 && { retired: true }),
+    });
+    if (!checked.success) return undefined;
+    return { campaign: checked.data, arc: decodedArcs.length - 1 };
+  } catch {
+    return undefined;
+  }
+};
+
+export const CAMPAIGN_PREFIX = 'g1.';
+
+/** `<app>/campaign#g1.<data>` */
+export const campaignArcUrl = async (
+  campaign: Campaign,
+  arc: number,
+  base = `${location.origin}${import.meta.env.BASE_URL}`,
+) =>
+  `${base}campaign#${CAMPAIGN_PREFIX}${await encodeCampaignArc(campaign, arc)}`;

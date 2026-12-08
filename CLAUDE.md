@@ -323,6 +323,34 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
 - Announcements may name a member (`Entry.member`). Openings (`openingLines`, texts `openings`) start the tale at a
   campaign's and each arc's start. Stubs: `bossCampaign`, `recruitCampaign`, `splitCampaign`.
 
+## Campaign stage 5: cast, links, chronicle, records (spec 018)
+
+- Cast: each arc has 4–6 side characters (`Arc.cast`, `castFor(seed, arc, npcs, npcUse)`, ids `c<arc>-<n>`): roles
+  ally, merchant, informant, rival and sometimes a traitor (`CAST_ROLES`, append only); at most half come from saved
+  NPCs (fewest uses first, `npcUse` = `${campaignId}:${arc}` lists in `localStorage["campaigns"]`), the others are
+  generated from `${seed}:npc:${arc}:${i}`. Cast members never join the company; the ally recruit scene vouches for
+  the arc's generated recruit.
+- Attitudes −3..+3 (`state.attitudes`, `attitudeWord`: hostile ≤ −2, friendly ≥ 2), `{ attitude }` effects (a critical
+  failure takes one more), cast scenes `when.cast` / `when.attitude` (least recently seen first, `state.lastSeen`).
+  Friendly merchants −10%, hostile ones refuse (reason `hostile`); a friendly informant gives a rumour for free. A
+  traitor looks like an ally until revealed (`cast:<id>` in `revealed`, `announce-traitor` once). Texts use `{npc}`
+  (first name) and `{npcRole}` (occupation, lowercase), only in cast scenes; never after de/que/le….
+- 6 more villains (no boss) and goals. `CastList` (in `CompanySheet`) shows the people met, role, attitude, and
+  "Save to My collection" for generated ones (`NpcContext.saveSharedNpc`, optional context).
+- Epilogue (`campaignEpilogue.ts`): `epilogueOf` gives every member ever in the company a paragraph by `fateOf` and
+  alignment, a title (`titlesIn`: `bane:<villain>`, `lastStanding`, `veteran` at 5 arcs) and the closest bond, seeded by
+  `${seed}:epilogue:${id}`; told after the narrator's last line and in the Journal.
+- Records: `localStorage["campaignRecords"]` (`storedCampaignRecords.ts`, `addCampaign` once per
+  `${id}:${arc}` / `:end` / `:fell:<member>`, kept in `CampaignProvider`'s state), shown by `CampaignRecord` on
+  character pages next to `ArenaRecord`. `state.arcEnds` and `state.fallen` feed them.
+- Links: `<app>/campaign#g1.<deflate-raw base64url>` (`encodeCampaignArc` / `decodeCampaignArc`, contract in
+  `specs/018-campaign-mode/contracts/share-link-g1.md`): inputs up to the arc, replayed exactly; `SharedArc` shows it
+  read-only and can start a campaign with that company. "Share this arc" on the play page.
+- Chronicle: `campaignChronicle.ts` (`chronicleOf`, `chronicleText`, `chronicleHtml`, `escapeHtml` from the arena's);
+  `ExportMenu` is now common (`src/components/common/exportMenu/`, labels + `text()` + `page(portrait)`), the arena's
+  is a wrapper.
+- Stored choices allow up to `MAX_OPTIONS` (99) per decision (shops can list more than 9 options).
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

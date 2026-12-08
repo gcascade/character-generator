@@ -2,9 +2,16 @@ import { act, renderHook } from '@testing-library/react';
 import React, { ReactNode } from 'react';
 import { generateRandomCharacter } from '../content/generate';
 import { withSeededRandom } from '../content/random';
-import { CAMPAIGNS_KEY } from '../content/storedCampaigns';
+import {
+  CAMPAIGNS_KEY,
+  parseStoredCampaigns,
+} from '../content/storedCampaigns';
+import { CAMPAIGN_RECORDS_KEY } from '../content/storedCampaignRecords';
+import { saveNpcs } from '../content/storedNpc';
+import { brennaThistledown } from '../../test/stubs/Npc.stubs';
 import useCampaign from '../hooks/useCampaign';
 import { CampaignProvider } from './CampaignContext';
+import { NpcProvider } from './NpcContext';
 
 const wrapper = ({ children }: { children: ReactNode }) => (
   <CampaignProvider>{children}</CampaignProvider>
@@ -56,6 +63,43 @@ describe('CampaignProvider (spec 018)', () => {
     expect(result.current.current).toBeUndefined();
     act(() => result.current.remove(id));
     expect(result.current.campaigns).toEqual([]);
+  });
+
+  it('casts saved side characters, notes their use, and keeps records (stage 5)', () => {
+    saveNpcs(
+      ['a', 'b', 'c', 'd'].map((id) => ({
+        ...brennaThistledown,
+        id,
+        firstName: `Saved-${id}`,
+      })),
+    );
+    const withNpcs = ({ children }: { children: ReactNode }) => (
+      <NpcProvider>
+        <CampaignProvider>{children}</CampaignProvider>
+      </NpcProvider>
+    );
+    const { result, unmount } = renderHook(useCampaign, { wrapper: withNpcs });
+    const members = company().map((c, i) => ({ ...c, id: `saved-${i}` }));
+    let id = '';
+    act(() => {
+      id = result.current.start(members);
+    });
+    const cast = result.current.current!.campaign.arcs[0].cast!;
+    const fromCollection = cast.filter((c) => c.sourceId);
+    expect(fromCollection.length).toBeGreaterThan(0);
+    expect(fromCollection.length).toBeLessThanOrEqual(cast.length / 2);
+    act(() => result.current.retire());
+    expect(result.current.recordOf('saved-0')?.arcs).toBe(1);
+    unmount();
+    const stored = parseStoredCampaigns(localStorage.getItem(CAMPAIGNS_KEY));
+    for (const c of fromCollection) {
+      expect(stored.npcUse[c.sourceId!]).toEqual([`${id}:0`]);
+    }
+    expect(localStorage.getItem(CAMPAIGN_RECORDS_KEY)).toContain('saved-0');
+    // Deleting the campaign forgets its use.
+    const again = renderHook(useCampaign, { wrapper: withNpcs }).result;
+    act(() => again.current.remove(id));
+    expect(again.current.recordOf('saved-0')?.arcs).toBe(1);
   });
 
   it('throws without a provider', () => {

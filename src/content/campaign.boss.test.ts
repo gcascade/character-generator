@@ -118,12 +118,10 @@ describe('campaign bosses (spec 018 US2b)', () => {
     expect(after.endings[0]).toBe('bittersweet');
   });
 
-  it('gives most villains a boss of their own', () => {
+  it('gives the first villains a boss of their own (stage 5 villains have none)', () => {
     const bossIds = new Set(BOSSES.map((b) => b.id));
     const withBoss = CAMPAIGN.villains.filter((v) => v.bossId);
-    expect(withBoss.length).toBeGreaterThanOrEqual(
-      CAMPAIGN.villains.length - 1,
-    );
+    expect(withBoss.length).toBeGreaterThanOrEqual(5);
     for (const v of withBoss) expect(bossIds.has(v.bossId!)).toBe(true);
   });
 });

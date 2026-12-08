@@ -24,6 +24,7 @@ import { useLocale, useT, type MessageKey } from '../../../i18n';
 import type { Campaign, CampaignState } from '../../../types/campaign';
 import PortraitStack from '../../arena/portraitStack/PortraitStack';
 import HintChip from '../../common/hintChip/HintChip';
+import CastList from '../castList/CastList';
 
 type CompanySheetProps = { campaign: Campaign; state: CampaignState };
 
@@ -256,6 +257,7 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state }) => {
             );
           })}
         </Box>
+        <CastList campaign={campaign} state={state} />
       </AccordionDetails>
     </Accordion>
   );

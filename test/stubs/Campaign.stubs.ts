@@ -13,6 +13,7 @@ import type {
   CampaignState,
   OptionView,
 } from '../../src/types/campaign';
+import { createRandom } from '../../src/content/random';
 import { eiraKragnir, eryndorThorne, korvusBlackiron } from './Character.stubs';
 
 /** The option that moves the story on: leaving a town, else the first one available. */
@@ -154,4 +155,39 @@ export const splitCampaign = () => {
   copy.members[third].status = 'away';
   copy.members[third].awayUntil = copy.situations + 2;
   return { campaign, state: copy };
+};
+
+/**
+ * People met on the road (stage 5): a revealed traitor, a hidden one, a side character from My collection, and
+ * attitudes from hostile to loyal. The last one has not been met.
+ */
+export const castCampaign = () => {
+  const played = playedCampaign(0);
+  const campaign = structuredClone(played.campaign);
+  const state = structuredClone(played.state);
+  const cast = campaign.arcs[0].cast!;
+  const roles = ['traitor', 'traitor', 'merchant', 'informant'] as const;
+  roles.forEach((role, i) => (cast[i].role = role));
+  cast[2].sourceId = 'saved-npc';
+  const values = [-3, 3, 2, -1];
+  cast.slice(0, 4).forEach((c, i) => {
+    state.attitudes[c.id] = values[i];
+    state.lastSeen[c.id] = i;
+  });
+  state.revealed = [...state.revealed, `cast:${cast[0].id}`];
+  for (const c of cast.slice(4)) delete state.lastSeen[c.id];
+  return { campaign, state };
+};
+
+/** A campaign played to the end of its first arc, choices drawn from a seed (stage 5 links). */
+export const endedArcCampaign = (seed = 'ended') => {
+  let { campaign, state } = playedCampaign(0);
+  campaign = { ...campaign, name: 'The long road' };
+  const random = createRandom(`${seed}:choices`);
+  for (let n = 0; n < 2000 && state.pending?.kind !== 'arcEnd'; n++) {
+    if (!state.pending || state.ending) break;
+    const open = state.pending.options.filter((o) => o.available);
+    ({ campaign, state } = choose(campaign, state, random.pick(open).index));
+  }
+  return { campaign, state };
 };

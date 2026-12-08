@@ -1,0 +1,116 @@
+import { PlayArrow as StartIcon } from '@mui/icons-material';
+import { Box, Button, Paper, Typography } from '@mui/material';
+import React, { FC, useMemo } from 'react';
+import { characterOf, replay } from '../../../content/campaign';
+import { chronicleOf } from '../../../content/campaignChronicle';
+import type { Voice } from '../../../content/storedPlayback';
+import { useLocale, useT } from '../../../i18n';
+import type { Campaign } from '../../../types/campaign';
+import type { Character } from '../../../types/character';
+import PortraitStack from '../../arena/portraitStack/PortraitStack';
+
+type SharedArcProps = {
+  campaign: Campaign;
+  /** The arc the link tells. */
+  arc: number;
+  voice?: Voice;
+  /** Starts a new campaign of one's own with this company. */
+  onStart: (company: Character[]) => void;
+};
+
+/** An arc received through a `#g1.` link (spec 018 stage 5): replayed exactly, read-only. */
+const SharedArc: FC<SharedArcProps> = ({
+  campaign,
+  arc,
+  voice = 'classic',
+  onStart,
+}) => {
+  const t = useT();
+  const { locale } = useLocale();
+  const { chronicle, company } = useMemo(() => {
+    const state = replay(campaign);
+    const members = state.order
+      .map((id) => characterOf(campaign, id))
+      .filter((c): c is Character => !!c);
+    return {
+      chronicle: chronicleOf(campaign, state, locale, voice),
+      company: members,
+    };
+  }, [campaign, locale, voice]);
+  const told = chronicle.arcs[arc] ?? chronicle.arcs.at(-1);
+
+  return (
+    <Box sx={{ display: 'grid', gap: 2 }}>
+      {told && (
+        <Box component="header">
+          <Typography
+            variant="h4"
+            component="h2"
+            sx={{ color: 'primary.main' }}
+          >
+            {told.title}
+          </Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            {t('campaign.villain')} — {told.meta}
+          </Typography>
+        </Box>
+      )}
+      <Box component="section" aria-label={t('campaign.share.company')}>
+        <Typography variant="h6" component="h3" sx={{ mb: 1 }}>
+          {t('campaign.share.company')}
+        </Typography>
+        <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
+          <PortraitStack characters={company} />
+          <Typography>
+            {chronicle.company.map((c) => c.name).join(', ')}
+          </Typography>
+        </Box>
+      </Box>
+      {told && (
+        <Paper
+          variant="outlined"
+          sx={{ p: { xs: 1.5, sm: 2.5 }, display: 'grid', gap: 1 }}
+        >
+          {told.lines.map((line, i) => (
+            <Typography
+              key={i}
+              variant={line.kind === 'choice' ? 'body2' : 'body1'}
+              sx={{
+                fontWeight: line.kind === 'choice' ? 600 : 400,
+                fontStyle: line.kind === 'narrator' ? 'italic' : 'normal',
+                color:
+                  line.kind === 'narrator' ? 'text.secondary' : 'text.primary',
+              }}
+            >
+              {line.text}
+            </Typography>
+          ))}
+          <Typography variant="h5" component="p" sx={{ mt: 1 }}>
+            {told.ending ?? t('campaign.share.unfinished')}
+          </Typography>
+        </Paper>
+      )}
+      <Box>
+        <Button
+          variant="contained"
+          startIcon={<StartIcon />}
+          onClick={() =>
+            onStart(
+              company.map((c) => {
+                // A new company: not the sender's saved characters, nor their portraits.
+                const copy = { ...c };
+                delete copy.id;
+                delete copy.portraitId;
+                return copy;
+              }),
+            )
+          }
+        >
+          {t('campaign.share.start')}
+        </Button>
+      </Box>
+    </Box>
+  );
+};
+
+export default SharedArc;

@@ -1,0 +1,56 @@
+import { castCampaign } from '@Test/stubs/Campaign.stubs';
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import React from 'react';
+import { NPCS_KEY } from '../../../content/storedNpc';
+import { NpcProvider } from '../../../contexts/NpcContext';
+import CastList from './CastList';
+
+describe('CastList (spec 018 stage 5)', () => {
+  afterEach(() => localStorage.clear());
+
+  it('lists the people met, their attitude, and a traitor only once revealed', () => {
+    const { campaign, state } = castCampaign();
+    const cast = campaign.arcs[0].cast!;
+    render(<CastList campaign={campaign} state={state} />);
+    const items = screen.getAllByRole('listitem');
+    expect(items).toHaveLength(4);
+    const [revealed, hidden, saved] = items;
+    expect(within(revealed).getByText('Traitor')).toBeInTheDocument();
+    expect(within(revealed).getByText('Hostile')).toBeInTheDocument();
+    expect(within(hidden).getByText('Ally')).toBeInTheDocument();
+    expect(within(hidden).queryByText('Traitor')).not.toBeInTheDocument();
+    expect(within(hidden).getByText('Loyal')).toBeInTheDocument();
+    expect(within(saved).getByText('From My collection')).toBeInTheDocument();
+    expect(within(saved).getByText('Friendly')).toBeInTheDocument();
+    // The one not met yet is not named; without NPC storage, nothing to save.
+    expect(screen.queryByText(new RegExp(cast[4].npc.lastName))).toBeNull();
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it('saves a newly met side character to My collection', async () => {
+    const { campaign, state } = castCampaign();
+    const npc = campaign.arcs[0].cast![0].npc;
+    render(
+      <NpcProvider>
+        <CastList campaign={campaign} state={state} />
+      </NpcProvider>,
+    );
+    await userEvent.click(
+      screen.getByRole('button', {
+        name: `Save to My collection: ${npc.firstName} ${npc.lastName}`,
+      }),
+    );
+    expect(screen.getByText('Saved to My collection')).toBeInTheDocument();
+    // Re-rendered and saved by the provider's effect.
+    expect(localStorage.getItem(NPCS_KEY)).toContain(npc.firstName);
+  });
+
+  it('says when nobody has been met', () => {
+    const { campaign, state } = castCampaign();
+    render(<CastList campaign={campaign} state={{ ...state, lastSeen: {} }} />);
+    expect(
+      screen.getByText('Nobody met yet on this road.'),
+    ).toBeInTheDocument();
+  });
+});

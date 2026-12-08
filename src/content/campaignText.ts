@@ -8,7 +8,13 @@ import type {
   Place,
 } from '../types/campaign';
 import { fillActorText, type TextActor } from './arenaText';
-import { arcOf, characterOf, freeMembers, seasonOf } from './campaign';
+import {
+  arcOf,
+  castMember,
+  characterOf,
+  freeMembers,
+  seasonOf,
+} from './campaign';
 import {
   ARENA_TEXTS,
   CAMPAIGN,
@@ -50,6 +56,26 @@ export const goalOf = (campaign: Campaign, arc: number, locale: Locale) => {
 };
 
 type Named = { actor?: string; other?: string };
+
+/** A side character's name and trade (`{npc}`, `{npcRole}`, stage 5); empty when the scene names none. */
+export const castExtras = (
+  campaign: Campaign,
+  id: string | undefined,
+  locale: Locale,
+): Record<string, string> => {
+  const cast = id ? castMember(campaign, id) : undefined;
+  if (!cast) return {};
+  const { npc } = cast;
+  return {
+    npc: npc.firstName,
+    npcRole: label(
+      'occupation',
+      npc.occupation,
+      npc.gender,
+      locale,
+    ).toLocaleLowerCase(locale),
+  };
+};
 
 const actorFor = (campaign: Campaign, id?: string): TextActor | undefined => {
   const character = id ? characterOf(campaign, id) : undefined;
@@ -122,6 +148,8 @@ export type RenderedDecision = {
   text: string;
   /** The member the scene names, if any. */
   actor?: string;
+  /** Stage 5: the side character the scene names. */
+  cast?: string;
   /** Boss fights (stage 4): how shaken the enemy is, 0–3. */
   pressure?: number;
   /** A recruit decision (stage 4): the newcomer, and whether they come from My collection. */
@@ -203,14 +231,18 @@ export const renderDecision = (
     actor: pending.actor,
     other: state.situation?.other,
   });
+  const extras = castExtras(campaign, state.situation?.cast, locale);
   return {
     kind: 'situation',
-    text: texts ? fill(texts.text, names, villain) : '',
+    text: texts ? fill(texts.text, names, villain, extras) : '',
     ...(pending.actor && { actor: pending.actor }),
+    ...(state.situation?.cast && { cast: state.situation.cast }),
     ...(pending.pressure !== undefined && { pressure: pending.pressure }),
     options: pending.options.map((o) => ({
       ...o,
-      label: texts?.options[o.id] ?? o.id,
+      label: texts?.options[o.id]
+        ? fill(texts.options[o.id], names, villain, extras)
+        : o.id,
       actorName: o.actor
         ? characterOf(campaign, o.actor)?.firstName
         : undefined,
@@ -247,6 +279,7 @@ export const renderEntry = (
       arc,
       `${arc}:${entry.index}:${entry.announce}`,
       entry.member,
+      entry.cast,
     );
   }
   if (entry.kind === 'recruit') {
@@ -271,6 +304,7 @@ export const renderEntry = (
     text,
     namesFor(state, campaign, { actor: entry.actor, other: entry.other }),
     villainOf(campaign, arc, locale),
+    castExtras(campaign, entry.cast, locale),
   );
 };
 
@@ -310,17 +344,27 @@ export const renderEntryScene = (
     texts.text,
     namesFor(state, campaign, { actor: entry.actor, other: entry.other }),
     villainOf(campaign, arc, locale),
+    castExtras(campaign, entry.cast, locale),
   );
 };
 
-/** The label of the option an entry chose. */
-export const entryOption = (entry: Entry, locale: Locale) =>
-  (entry.situationId &&
-    entry.node &&
-    entry.option &&
-    CAMPAIGN_TEXTS[locale].situations[entry.situationId]?.nodes[entry.node]
-      ?.options[entry.option]) ||
-  '';
+/** The label of the option an entry chose (a side character's name filled in). */
+export const entryOption = (
+  entry: Entry,
+  locale: Locale,
+  campaign?: Campaign,
+) => {
+  const label =
+    (entry.situationId &&
+      entry.node &&
+      entry.option &&
+      CAMPAIGN_TEXTS[locale].situations[entry.situationId]?.nodes[entry.node]
+        ?.options[entry.option]) ||
+    '';
+  if (!campaign || !entry.cast) return label;
+  const extras = castExtras(campaign, entry.cast, locale);
+  return label.replace(/\{(npc|npcRole)\}/g, (_, key: string) => extras[key]);
+};
 
 /** A narrator line in a voice, one of its variants drawn from a key (FR-006g). */
 export const narratorLine = (
@@ -331,6 +375,8 @@ export const narratorLine = (
   arc: number,
   key: string,
   actor?: string,
+  /** Stage 5: the side character the line names. */
+  cast?: string,
 ): string => {
   const variants =
     CAMPAIGN_TEXTS[locale].narrator[voice]?.[line] ??
@@ -338,7 +384,10 @@ export const narratorLine = (
   const text = createRandom(`${campaign.seed}:narrator:${key}`).pick(variants);
   const villain = villainOf(campaign, arc, locale);
   const goal = goalOf(campaign, arc, locale);
-  return fill(text, [actorFor(campaign, actor)], villain, { goal: goal.title });
+  return fill(text, [actorFor(campaign, actor)], villain, {
+    goal: goal.title,
+    ...castExtras(campaign, cast, locale),
+  });
 };
 
 /** An item as told: "a sword", "une épée". */

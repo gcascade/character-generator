@@ -17,8 +17,12 @@ import enUi from '../../data/locales/en/ui.json';
 import { generateRandomCharacter } from '../../content/generate';
 import { createRandom, withSeededRandom } from '../../content/random';
 import { saveCampaigns } from '../../content/storedCampaigns';
+import { epilogueOf } from '../../content/campaignEpilogue';
+import { CAMPAIGN_PREFIX, encodeCampaignArc } from '../../content/share';
+import { retire } from '../../content/campaign';
 import { ArenaProvider } from '../../contexts/ArenaContext';
 import { CampaignProvider } from '../../contexts/CampaignContext';
+import { AlertManagerProvider } from '../../contexts/AlertManagerContext';
 import { DataProvider } from '../../contexts/DataContext';
 import { PartyProvider } from '../../contexts/PartyContext';
 import { LocaleProvider, useLocale } from '../../i18n';
@@ -39,20 +43,22 @@ const renderPage = (entry = '/campaign') =>
   render(
     <MemoryRouter initialEntries={[entry]}>
       <LocaleProvider initial="en">
-        <DataProvider>
-          <PartyProvider>
-            <ArenaProvider>
-              <CampaignProvider>
-                <SwitchToFrench />
-                <Routes>
-                  <Route path="/campaign" element={<Campaign />} />
-                  <Route path="/campaign/new" element={<Campaign />} />
-                  <Route path="/campaign/:id" element={<Campaign />} />
-                </Routes>
-              </CampaignProvider>
-            </ArenaProvider>
-          </PartyProvider>
-        </DataProvider>
+        <AlertManagerProvider>
+          <DataProvider>
+            <PartyProvider>
+              <ArenaProvider>
+                <CampaignProvider>
+                  <SwitchToFrench />
+                  <Routes>
+                    <Route path="/campaign" element={<Campaign />} />
+                    <Route path="/campaign/new" element={<Campaign />} />
+                    <Route path="/campaign/:id" element={<Campaign />} />
+                  </Routes>
+                </CampaignProvider>
+              </ArenaProvider>
+            </PartyProvider>
+          </DataProvider>
+        </AlertManagerProvider>
       </LocaleProvider>
     </MemoryRouter>,
   );
@@ -438,6 +444,58 @@ describe('Campaign page (spec 018)', () => {
     const sheet = screen.getByRole('region', { name: 'The company' });
     expect(
       within(sheet).getByRole('listitem', { name: name }),
+    ).toBeInTheDocument();
+  });
+
+  it('tells what became of everyone after the last word (stage 5)', async () => {
+    const started = startCampaign(company(), 'epilogue');
+    const { campaign, state } = retire(started, startState(started));
+    saveCampaigns({ campaigns: [campaign], npcUse: {} });
+    renderPage(`/campaign/${campaign.id}`);
+    const showAll = screen.queryByRole('button', {
+      name: 'Show the whole text',
+    });
+    if (showAll) await userEvent.click(showAll);
+    for (const epilogue of epilogueOf(campaign, state, 'en')) {
+      expect(
+        screen.getAllByText(epilogue.parts.join(' ')).length,
+      ).toBeGreaterThan(0);
+    }
+    expect(
+      screen.getByRole('button', { name: 'Share this arc' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Export the chronicle' }),
+    ).toBeInTheDocument();
+  });
+
+  it('opens a shared arc read-only and starts a campaign with its company (stage 5)', async () => {
+    let campaign = startCampaign(company(), 'shared');
+    let state = startState(campaign);
+    while (state.pending && state.pending.kind !== 'arcEnd' && !state.ending) {
+      const option = onward(state.pending.options);
+      ({ campaign, state } = choose(campaign, state, option.index));
+    }
+    const data = await encodeCampaignArc(campaign, 0);
+    renderPage(`/campaign#${CAMPAIGN_PREFIX}${data}`);
+    expect(await screen.findByText('A shared arc')).toBeInTheDocument();
+    const start = await screen.findByRole('button', {
+      name: 'Start my own campaign with this company',
+    });
+    const ending = state.endings[0];
+    expect(
+      screen.getByText(
+        (enUi as Record<string, string>)[`arcEnd.title.${ending}`],
+      ),
+    ).toBeInTheDocument();
+    await userEvent.click(start);
+    expect(await options()).not.toHaveLength(0);
+  });
+
+  it('says when a shared arc cannot be read', async () => {
+    renderPage(`/campaign#${CAMPAIGN_PREFIX}broken`);
+    expect(
+      await screen.findByText('This campaign link cannot be read.'),
     ).toBeInTheDocument();
   });
 

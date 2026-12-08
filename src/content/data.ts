@@ -66,11 +66,13 @@ import type {
 } from '../types/arena';
 import type { AgeBand } from './portraitPrompt';
 import type {
+  AlignmentPart,
   ArcEnding,
   BuildingKind,
   Announcement,
   CampaignContent,
   DireId,
+  Fate,
   Outcome,
   PlaceKind,
   Season,
@@ -450,6 +452,15 @@ export type CampaignTexts = {
   };
   /** Stage 4: a newcomer's question, and the company's refusal (`{actor}` = the recruit). */
   recruits: { prompt: string[]; declined: string[] };
+  /** Stage 5: titles a member may earn (`{villain}` = the villain's name). */
+  titles: Record<'bane' | 'veteran' | 'lastStanding', string>;
+  /** Stage 5: what became of each member (`{name}`, `{title}`, `{friend}`). */
+  epilogues: {
+    fates: Record<Fate, Record<AlignmentPart, string[]>>;
+    title: string;
+    bond: string;
+    heading: string;
+  };
 };
 
 export const CAMPAIGN_TEXTS = {

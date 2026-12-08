@@ -6,7 +6,8 @@ import {
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
-import { step } from '../../../content/campaign';
+import { retire, step } from '../../../content/campaign';
+import { epilogueOf } from '../../../content/campaignEpilogue';
 import { renderEntry } from '../../../content/campaignText';
 import Journal from './Journal';
 
@@ -44,6 +45,18 @@ describe('Journal (spec 018)', () => {
     expect(
       screen.getByText(renderEntry(hungry, state, campaign, 'en')),
     ).toBeInTheDocument();
+  });
+
+  it('tells what became of everyone once the campaign is over (stage 5)', async () => {
+    const played = playedCampaign(3);
+    const { campaign, state } = retire(played.campaign, played.state);
+    render(<Journal campaign={campaign} state={state} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Journal' }));
+    const section = screen.getByRole('region', { name: 'What became of them' });
+    for (const epilogue of epilogueOf(campaign, state, 'en')) {
+      expect(section).toHaveTextContent(epilogue.parts.join(' '));
+    }
+    expect(epilogueOf(campaign, state, 'en')).toHaveLength(state.order.length);
   });
 
   it('says when nothing happened yet', async () => {

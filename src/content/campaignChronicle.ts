@@ -1,0 +1,293 @@
+import { translate, type Locale, type MessageKey } from '../i18n';
+import type { Campaign, CampaignState, Entry } from '../types/campaign';
+import type { Voice } from './storedPlayback';
+import { characterOf, startState } from './campaign';
+import { effectText } from './campaignEffects';
+import { epilogueOf } from './campaignEpilogue';
+import {
+  entryOption,
+  goalOf,
+  narratorLine,
+  openingLines,
+  renderEntry,
+  renderEntryScene,
+  villainOf,
+} from './campaignText';
+import { escapeHtml } from './arenaChronicle';
+import { label } from './labels';
+
+/** A campaign told from its start to now (spec 018 FR-017, research R16): text or a page to print. */
+export type CampaignChronicle = {
+  title: string;
+  subtitle: string;
+  lang: Locale;
+  labels: { company: string; epilogue: string; numbers: string };
+  company: { id: string; name: string; detail: string }[];
+  arcs: {
+    title: string;
+    meta: string;
+    lines: { text: string; kind: 'scene' | 'choice' | 'narrator' | 'plain' }[];
+    ending?: string;
+  }[];
+  ending?: string;
+  epilogue: { name: string; text: string }[];
+  facts: string[];
+};
+
+/** The whole history, arc by arc: an arc ends with its arc-end decision. */
+const byArc = (state: CampaignState): Entry[][] => {
+  const arcs: Entry[][] = [[]];
+  for (const entry of state.history) {
+    arcs.at(-1)!.push(entry);
+    if (entry.kind === 'arcEnd') arcs.push([]);
+  }
+  return arcs.slice(0, state.arc + 1);
+};
+
+export const chronicleOf = (
+  campaign: Campaign,
+  state: CampaignState,
+  locale: Locale,
+  voice: Voice = 'classic',
+): CampaignChronicle => {
+  const t = (key: MessageKey, params?: Record<string, string | number>) =>
+    translate(locale, key, params);
+  const nameOf = (id: string) => {
+    const c = characterOf(campaign, id);
+    return c ? `${c.firstName} ${c.lastName}`.trim() : id;
+  };
+  const say = (
+    line: Parameters<typeof narratorLine>[0],
+    arc: number,
+    key: string,
+  ) => narratorLine(line, voice, locale, campaign, arc, key);
+  const arcs = byArc(state).map((entries, arc) => {
+    const goal = goalOf(campaign, arc, locale);
+    const villain = villainOf(campaign, arc, locale);
+    const lines: CampaignChronicle['arcs'][number]['lines'] = [];
+    if (arc === 0) {
+      for (const text of openingLines(campaign, startState(campaign), locale)) {
+        lines.push({ text, kind: 'plain' });
+      }
+    } else {
+      lines.push({ text: goal.text, kind: 'plain' });
+    }
+    let scene = '';
+    for (const entry of entries) {
+      if (entry.kind === 'arcEnd') continue;
+      if (entry.kind === 'announcement') {
+        lines.push({
+          text: renderEntry(entry, state, campaign, locale, arc, voice),
+          kind: 'narrator',
+        });
+        continue;
+      }
+      if (entry.kind === 'situation') {
+        const text = renderEntryScene(entry, state, campaign, locale, arc);
+        const key = `${entry.situationId}:${entry.node}`;
+        if (text && key !== scene) lines.push({ text, kind: 'scene' });
+        scene = key;
+        const actor = entry.actor ? nameOf(entry.actor) : '';
+        const roll =
+          entry.roll !== undefined
+            ? entry.rolls
+              ? t('campaign.rolls', {
+                  name: actor,
+                  first: entry.rolls[0],
+                  second: entry.rolls[1],
+                  roll: entry.roll,
+                  chance: `${entry.chance}%`,
+                })
+              : t('campaign.roll', {
+                  name: actor,
+                  roll: entry.roll,
+                  chance: `${entry.chance}%`,
+                })
+            : actor;
+        const option = entryOption(entry, locale, campaign);
+        lines.push({
+          text: [option, roll, t(`campaign.outcome.${entry.outcome}`)]
+            .filter(Boolean)
+            .join(' — '),
+          kind: 'choice',
+        });
+      } else {
+        scene = '';
+      }
+      const told = renderEntry(entry, state, campaign, locale, arc, voice);
+      if (told) lines.push({ text: told, kind: 'plain' });
+      const effects = entry.effects
+        .map((e) => effectText(e, campaign, t, locale).label)
+        .filter(Boolean);
+      if (effects.length) {
+        lines.push({
+          text: `${t('campaign.chronicle.effects')} ${effects.join(', ')}.`,
+          kind: 'plain',
+        });
+      }
+    }
+    const ending = state.endings[arc];
+    if (ending) {
+      lines.push({
+        text: say(`end-${ending}`, arc, `${arc}:end`),
+        kind: 'narrator',
+      });
+    }
+    return {
+      title: goal.title,
+      meta: villain.epithet
+        ? `${villain.name}, ${villain.epithet}`
+        : villain.name,
+      lines,
+      ...(ending && { ending: t(`arcEnd.title.${ending}`) }),
+    };
+  });
+  const count = (ending: string) =>
+    state.endings.filter((e) => e === ending).length;
+  const deaths = state.order.filter(
+    (id) => state.members[id].status === 'dead',
+  );
+  const recruits = state.history.filter(
+    (e) => e.kind === 'recruit' && e.accepted,
+  );
+  const bosses = new Set(
+    state.history
+      .filter((e) => e.kind === 'situation' && e.node === 'beaten')
+      .map((e) => `${e.situationId}:${e.index}`),
+  );
+  const facts = [
+    t('campaign.endings', {
+      victories: count('victory'),
+      bitter: count('bittersweet'),
+      defeats: count('defeat'),
+    }),
+    t('campaign.chronicle.days', { count: state.day }),
+    t('campaign.chronicle.deaths', { count: deaths.length }),
+    t('campaign.chronicle.recruits', { count: recruits.length }),
+    t('campaign.chronicle.bosses', { count: bosses.size }),
+  ];
+  const epilogue = state.ending
+    ? epilogueOf(campaign, state, locale).map((e) => ({
+        name: nameOf(e.member),
+        text: e.parts.join(' '),
+      }))
+    : [];
+  return {
+    title: campaign.name || goalOf(campaign, 0, locale).title,
+    subtitle: t(`campaign.status.${state.ending ?? 'playing'}`),
+    lang: locale,
+    labels: {
+      company: t('campaign.chronicle.company'),
+      epilogue: t('campaign.epilogue'),
+      numbers: t('campaign.chronicle.numbers'),
+    },
+    company: state.order.map((id) => {
+      const c = characterOf(campaign, id)!;
+      return {
+        id,
+        name: nameOf(id),
+        detail: `${label('class', c.characterClass, c.gender, locale)}, ${label('race', c.race, c.gender, locale)}`,
+      };
+    }),
+    arcs,
+    ...(state.ending && {
+      ending: say(state.ending, state.arc, `${state.arc}:${state.ending}`),
+    }),
+    epilogue,
+    facts,
+  };
+};
+
+/** The chronicle in Markdown. */
+export const chronicleText = (c: CampaignChronicle): string => {
+  const out: string[] = [`# ${c.title}`, '', `_${c.subtitle}_`, ''];
+  out.push(`## ${c.labels.company}`, '');
+  for (const m of c.company) out.push(`- **${m.name}** (${m.detail})`);
+  for (const arc of c.arcs) {
+    out.push('', `## ${arc.title}`, '', `_${arc.meta}_`, '');
+    for (const line of arc.lines) {
+      out.push(
+        line.kind === 'narrator'
+          ? `> ${line.text}`
+          : line.kind === 'choice'
+            ? `**${line.text}**`
+            : line.text,
+        '',
+      );
+    }
+    if (arc.ending) out.push(`**${arc.ending}**`, '');
+    out.pop();
+  }
+  if (c.ending) out.push('', `> ${c.ending}`);
+  if (c.epilogue.length) {
+    out.push('', `## ${c.labels.epilogue}`, '');
+    for (const e of c.epilogue) out.push(`**${e.name}.** ${e.text}`, '');
+    out.pop();
+  }
+  out.push('', `## ${c.labels.numbers}`, '', ...c.facts.map((f) => `- ${f}`));
+  return out.join('\n') + '\n';
+};
+
+/** The chronicle as a standalone page, to keep or print as PDF; `portrait` gives each member's image URL. */
+export const chronicleHtml = (
+  c: CampaignChronicle,
+  portrait: (id: string) => string | undefined = () => undefined,
+): string => {
+  const e = escapeHtml;
+  const company = c.company
+    .map((m) => {
+      const src = portrait(m.id);
+      return `<li>${src ? `<img src="${e(src)}" alt="">` : ''}<span><strong>${e(m.name)}</strong><br><small>${e(m.detail)}</small></span></li>`;
+    })
+    .join('');
+  const arcs = c.arcs
+    .map(
+      (arc) =>
+        `<section><h2>${e(arc.title)}</h2><p class="meta">${e(arc.meta)}</p>${arc.lines
+          .map((line) => `<p class="${line.kind}">${e(line.text)}</p>`)
+          .join(
+            '',
+          )}${arc.ending ? `<p class="ending">${e(arc.ending)}</p>` : ''}</section>`,
+    )
+    .join('');
+  const epilogue = c.epilogue.length
+    ? `<section><h2>${e(c.labels.epilogue)}</h2>${c.epilogue
+        .map((x) => `<p><strong>${e(x.name)}.</strong> ${e(x.text)}</p>`)
+        .join('')}</section>`
+    : '';
+  return `<!doctype html>
+<html lang="${c.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${e(c.title)}</title>
+<style>
+body { font-family: Georgia, 'Times New Roman', serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.55; color: #1f1a14; background: #fbf7ef; }
+h1 { text-align: center; margin-bottom: 0.25rem; }
+.subtitle, .meta { text-align: center; font-style: italic; margin-top: 0; }
+h2 { border-bottom: 1px solid #b9a882; padding-bottom: 0.2rem; margin-top: 2rem; break-after: avoid; }
+.company { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.company li { display: flex; gap: 0.5rem; align-items: center; flex: 1 1 12rem; }
+.company img { width: 48px; height: 48px; object-fit: cover; object-position: top; border-radius: 4px; }
+.narrator { font-style: italic; border-left: 3px solid #b9a882; padding-left: 0.75rem; }
+.choice { font-weight: bold; margin-bottom: 0.2rem; }
+.ending { font-size: 1.2rem; font-weight: bold; text-align: center; }
+@media print { body { background: none; margin: 0; } section { break-inside: auto; } }
+</style>
+</head>
+<body>
+<h1>${e(c.title)}</h1>
+<p class="subtitle">${e(c.subtitle)}</p>
+<h2>${e(c.labels.company)}</h2>
+<ul class="company">${company}</ul>
+${arcs}
+${c.ending ? `<p class="narrator">${e(c.ending)}</p>` : ''}
+${epilogue}
+<section>
+<h2>${e(c.labels.numbers)}</h2>
+<ul>${c.facts.map((f) => `<li>${e(f)}</li>`).join('')}</ul>
+</section>
+</body>
+</html>
+`;
+};
