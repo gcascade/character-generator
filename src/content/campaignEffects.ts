@@ -177,10 +177,16 @@ export const effectText = (
       };
     case 'attitude':
       return {
-        label: t('effect.attitude', {
-          name: castMember(campaign, effect.cast)?.npc.firstName ?? '',
-          word: t(`campaign.attitude.${attitudeWord(effect.value)}`),
-        }),
+        // Which way they moved, and where they stand now (one chip even when a critical failure took one more).
+        label: t(
+          effect.by < 0 ? 'effect.attitude.down' : 'effect.attitude.up',
+          {
+            name: castMember(campaign, effect.cast)?.npc.firstName ?? '',
+            word: t(
+              `campaign.attitude.${attitudeWord(effect.value)}`,
+            ).toLowerCase(),
+          },
+        ),
         hint: t('campaign.hint.attitude'),
       };
     case 'clue':
@@ -236,4 +242,26 @@ export const isBad = (effect: AppliedEffect) => {
     default:
       return false;
   }
+};
+
+/**
+ * The effects as told: several attitude changes of one side character in a single outcome (a critical failure takes
+ * one more) read as one change, from where they were to where they stand.
+ */
+export const shownEffects = (effects: AppliedEffect[]): AppliedEffect[] => {
+  const shown: AppliedEffect[] = [];
+  for (const effect of effects) {
+    if (effect.kind === 'attitude') {
+      const at = shown.findIndex(
+        (e) => e.kind === 'attitude' && e.cast === effect.cast,
+      );
+      if (at >= 0) {
+        const before = shown[at] as typeof effect;
+        shown[at] = { ...effect, by: before.by + effect.by };
+        continue;
+      }
+    }
+    shown.push(effect);
+  }
+  return shown;
 };

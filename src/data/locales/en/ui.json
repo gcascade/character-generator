@@ -765,7 +765,6 @@
   "campaign.passive.ward.hint": "Helps against curses and the restless dead.",
   "campaign.passive.firestarter.hint": "Helps when fire is needed; some options need it.",
   "campaign.passive.beastfriend.hint": "Helps with animals.",
-  "effect.attitude": "{name}: {word}",
   "campaign.hint.attitude": "How this side character feels about the company. Friendly ones help, hostile ones get in the way.",
   "campaign.attitude.hostile": "Hostile",
   "campaign.attitude.wary": "Wary",
@@ -881,5 +880,7 @@
   "campaign.skyCounted.storm": "The storm counted against them.",
   "campaign.skyCounted.snow": "The snow counted against them.",
   "campaign.skyCounted.night": "The dark counted against them.",
-  "campaign.skyCounted.nightCover": "The dark hid them."
+  "campaign.skyCounted.nightCover": "The dark hid them.",
+  "effect.attitude.up": "{name} warms to the company: {word}",
+  "effect.attitude.down": "{name} cools towards the company: {word}"
 }

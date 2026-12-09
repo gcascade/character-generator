@@ -4,7 +4,7 @@ import { rulesOf } from './campaignPlot';
 import { CAMPAIGN_TEXTS } from './data';
 import type { Voice } from './storedPlayback';
 import { characterOf, startState } from './campaign';
-import { effectText } from './campaignEffects';
+import { effectText, shownEffects } from './campaignEffects';
 import { epilogueOf } from './campaignEpilogue';
 import {
   companyNameOf,
@@ -172,7 +172,7 @@ export const chronicleOf = (
       }
       const exit = exitOf(state, campaign, index, locale, arc);
       if (exit) lines.push({ text: exit, kind: 'plain' });
-      const effects = entry.effects
+      const effects = shownEffects(entry.effects)
         .map((e) => effectText(e, campaign, t, locale).label)
         .filter(Boolean);
       if (effects.length) {

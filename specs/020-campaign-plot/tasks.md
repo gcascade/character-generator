@@ -807,6 +807,36 @@ one move; beaten lieutenants never return; escaped villains return in some later
       « Ses gens »), with fate words and an emblem; a hostage shows a "held" chip with a hint in words. Tests and a
       story `Lieutenants`.
 
+### Maintainer feedback (after stage 3, played campaign)
+
+The maintainer played an arc: two failed rolls in the confrontation ended it as "a bitter victory" while the text
+said the enemy simply vanished; and "sworn enemy" only warned that another blow would make things worse, where they
+want the person who swore it to come back with harmful scenes.
+
+- [ ] T122 [US5] Villain fate per ending: tag every non-victory arc-ending outcome in `src/data/content/campaign.json`
+      (climaxes and boss steps, 57 today, plus new ones) with `fate: 'escaped' | 'fallen' | 'banished' | 'holds'`
+      read from its text (fled or vanished → escaped; fell or drowned → fallen; banished; the enemy keeps the place →
+      holds); `arcFate(state, arc)` in `campaignAdversary.ts` reads the arc's last entry. Content test: every
+      non-victory ending has a fate, and texts tagged `escaped` say so in both locales.
+- [ ] T123 [US5] Clear arc endings (rendering only, every arc): the arc-end title and the narrator's end line depend on
+      the ending and the fate (`arcEnd.title.<ending>.<fate>` in `ui.json`, narrator `end-<ending>-<fate>` in every
+      voice, falling back to today's keys): a bittersweet ending with an escaped enemy reads "The plan is stopped, the
+      enemy is not" (never "a bitter victory") and says the enemy may come back; a defeat with an escaped enemy says
+      what the enemy got away with. `Campaign.tsx`, `Journal`, chronicles and `SharedArc` use it. T110 marks a villain
+      `escaped` in `foes` only when `arcFate` is `escaped`. Page test from a stub ending on an escape.
+- [ ] T124 [US5] Sworn enemies with a face (rules ≥ 4): when a `swornEnemy` dire state is gained, the entry records who
+      swore it (`swornBy`: the scene's cast member, else a group named in the scene's locale `swornBy` text, e.g. "the
+      drovers"; every situation that can give `swornEnemy` gets one, in both locales); `state.sworn = { by, since }`
+      (replayed). At least 6 revenge situations (`when.sworn: true`, `since: 4`, weight ×3 while sworn): an ambush on
+      the road, slander in a town (dearer prices for the visit), sabotage at camp, hired blades, a public challenge, a
+      friend turned away; they name `{foe}` (never after an elidable word). Making amends (the existing remedy scenes)
+      ends it and tells it. The dire state's hint says in words who swore the company's ruin and that they will come
+      back (no number; generic wording for older arcs), and the company sheet shows the name.
+- [ ] T125 [P] [US5] Tests: `campaign.adversary.test.ts` (a sworn enemy's revenge scene comes, names the foe; amends
+      end it; rules-3 arcs unchanged), content test (`swornBy` texts for every situation giving `swornEnemy`, revenge
+      scenes with exits and leaves, French rules for `{foe}`), and the 1,000-arc simulation (every arc with a sworn
+      enemy that goes on for two more scenes meets at least one revenge scene in 80% of cases).
+
 **Checkpoint**: rules-4 arcs have schemes, lieutenants, moves and returns; older arcs unchanged.
 
 ## Phase 21: User Story 10 — Dialogues with the people met (P3)
@@ -840,17 +870,17 @@ languages; the plain text remains for chronicles and screen readers.
 
 ## Phase 22: Polish (stage 4)
 
-- [ ] T122 [P] `SharedArc` shows the scheme, the people and the moves of a rules-4 arc (links carry `rules`, so they
+- [ ] T126 [P] `SharedArc` shows the scheme, the people and the moves of a rules-4 arc (links carry `rules`, so they
       are replayed exactly); share links of rules-4 arcs round-trip (`share.test.ts`); storage keeps `rules: 4`.
-- [ ] T123 [P] Update CLAUDE.md with a "Campaign plot (spec 020), stage 4" section: `PLOT_RULES = 4`, rules-3
+- [ ] T127 [P] Update CLAUDE.md with a "Campaign plot (spec 020), stage 4" section: `PLOT_RULES = 4`, rules-3
       fixtures, `campaignAdversary.ts` (streams, `schemeStage`, `lieutenantsOf`, `moveFor`/`applyMove`, `foes`,
       `drawArc` with `foes` only for new rules-4 arcs), move effects, lieutenant fates, guard node, returning
       openings, `{lieutenant}`, dialogues (`dialogueOf`, `DialogueView`), new stubs.
-- [ ] T124 Run `npm run test:run`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run build-storybook`;
+- [ ] T128 Run `npm run test:run`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run build-storybook`;
       fix anything red.
-- [ ] T125 Small screenshots (desktop 1280 px light, phone 390 px dark) of a move told before the hunt, the journal's
+- [ ] T129 Small screenshots (desktop 1280 px light, phone 390 px dark) of a move told before the hunt, the journal's
       "adversary's people", and a dialogue scene, sent to the maintainer.
-- [ ] T126 Commit, push, open the PR "Spec 020 stage 4: the adversary and dialogues", wait for green CI,
+- [ ] T130 Commit, push, open the PR "Spec 020 stage 4: the adversary and dialogues", wait for green CI,
       squash-merge, then `git fetch origin master && git merge origin/master` and push.
 
 ## Dependencies (stage 4)
@@ -862,12 +892,13 @@ languages; the plain text remains for chronicles and screen readers.
   scenes); tests T112–T113 after the engine; stubs T114 before UI tests; UI T115–T117 after T114.
 - US10 needs T105's lieutenant scenes only for lieutenant dialogues; otherwise independent of US5 (cast scenes exist
   since spec 018 stage 5). T118 → T119 → T120 → T121.
+- Maintainer feedback T122–T125 after T110 (fates feed returns); T124 needs T105's builder modules.
 - Polish after both stories.
 
 ## Parallel opportunities (stage 4)
 
 - T102, T103, T104, T105 and T118 are separate builder data modules.
-- T112 with T113; T116 with T117; T122 with T123.
+- T112 with T113; T116 with T117; T126 with T127.
 - US10 (Phase 21) can run alongside US5's interface tasks once T119's text function exists.
 
 ## Implementation strategy (stage 4)
