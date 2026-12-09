@@ -110,7 +110,10 @@ describe('campaign engine (spec 018)', () => {
       node: 'inside',
     });
     expect(after.pending).toMatchObject({ kind: 'situation', node: 'inside' });
-    expect(after.log.at(-1)).toMatchObject({ outcome: 'success', roll: 11 });
+    expect(after.log.findLast((e) => e.kind === 'situation')).toMatchObject({
+      outcome: 'success',
+      roll: 11,
+    });
     const done = step(after, campaign, 0);
     expect(done.situation?.id).not.toBe('collapsed-mine');
     expect(done.turn).toBe(state.turn + 1);

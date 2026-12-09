@@ -10,9 +10,12 @@ import {
   startCampaign,
   startState,
 } from './campaign';
+import { PLOT_RULES } from './campaignPlot';
+import { CAMPAIGN } from './data';
 import { generateRandomCharacter } from './generate';
 import { createRandom, withSeededRandom } from './random';
 
+const T = CAMPAIGN.tuning;
 const ARCS = 3;
 const CAMPAIGNS = 334;
 
@@ -23,7 +26,7 @@ const play = (i: number) => {
   );
   let campaign: Campaign = startCampaign(company, `plot:seed:${i}`);
   let state: CampaignState = startState(campaign);
-  for (let guard = 0; guard < 600 && !state.ending && state.pending; guard++) {
+  for (let guard = 0; guard < 900 && !state.ending && state.pending; guard++) {
     if (state.pending.kind === 'arcEnd') {
       if (state.arc + 1 >= ARCS) break;
       ({ campaign, state } = choose(campaign, state, 0));
@@ -65,12 +68,23 @@ describe('campaign plot simulations (spec 020)', () => {
     for (const { campaign, state } of runs) {
       arcsOf(state).forEach((entries, arc) => {
         arcs++;
-        expect(campaign.arcs[arc].rules).toBe(1);
+        expect(campaign.arcs[arc].rules).toBe(PLOT_RULES);
         const counts = { lead: 0, hunt: 0, confrontation: 0 };
         let act: keyof typeof counts = 'lead';
         let vigils = 0;
         let vigilOpen = false;
+        let prepared = 0;
+        let noReturn = false;
         for (const e of entries) {
+          // Stage 2: the point of no return comes before the confrontation's vigil.
+          if (e.kind === 'noReturn') {
+            expect(act).toBe('hunt');
+            noReturn = e.option === 'strike';
+            if (e.option === 'prepare') prepared++;
+          }
+          if (e.kind === 'vigil' && act === 'hunt') {
+            expect(noReturn, 'the point of no return first').toBe(true);
+          }
           if (e.kind === 'vigil') {
             vigils++;
             vigilOpen = true;
@@ -105,8 +119,9 @@ describe('campaign plot simulations (spec 020)', () => {
           expect(counts.lead).toBeGreaterThanOrEqual(2);
           expect(counts.hunt).toBeGreaterThanOrEqual(2);
           expect(counts.confrontation).toBe(1);
+          expect(prepared).toBeLessThanOrEqual(T.prepareMax);
           expect(counts.lead + counts.hunt + 1).toBe(
-            arcPlan(campaign.seed, arc).length,
+            arcPlan(campaign.seed, arc).length + prepared,
           );
         }
       });

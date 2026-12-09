@@ -6,6 +6,7 @@ import {
 } from '../../test/stubs/Character.stubs';
 import {
   bossCampaign,
+  knowing,
   onward,
   playedCampaign,
   recruitCampaign,
@@ -130,8 +131,9 @@ describe('campaign progress (spec 018 US2c)', () => {
     const view = copy.pending!.options[0];
     forceRoll(roll);
     const after = choose(campaign, copy, 0).state;
+    // Spec 020 stage 2: a clue found adds the narrator's line after the scene.
     const progress = after.log
-      .at(-1)!
+      .findLast((e) => e.kind === 'situation')!
       .effects.filter((e) => e.kind === 'progress');
     return { before: copy, after, view, progress };
   };
@@ -184,6 +186,7 @@ describe('campaign progress (spec 018 US2c)', () => {
   it("raises everyone's most used skill after a victory", () => {
     forceRoll(1);
     let { campaign, state } = bossCampaign('boss-ledger-golem');
+    knowing(campaign, state);
     for (let i = 0; i < 10 && state.pending?.kind === 'situation'; i++) {
       ({ campaign, state } = choose(
         campaign,

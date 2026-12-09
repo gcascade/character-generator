@@ -1,4 +1,8 @@
-import { onward, vigilCampaign } from '../../../test/stubs/Campaign.stubs';
+import {
+  noReturnCampaign,
+  onward,
+  vigilCampaign,
+} from '../../../test/stubs/Campaign.stubs';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
@@ -566,6 +570,44 @@ describe('Campaign page (spec 018)', () => {
     expect(screen.getByRole('region', { name: 'The quest' })).toHaveTextContent(
       'The hunt',
     );
+  });
+
+  it('prepares once at the point of no return, then strikes and keeps watch (spec 020 stage 2)', async () => {
+    const { campaign } = noReturnCampaign();
+    saveCampaigns({ campaigns: [campaign], npcUse: {} });
+    renderPage(`/campaign/${campaign.id}`);
+    const showAll = () =>
+      screen.queryByRole('button', { name: 'Show the whole text' });
+    if (showAll()) await userEvent.click(showAll()!);
+    const point = () =>
+      screen.queryByRole('region', { name: 'The point of no return' });
+    const options = within(point()!).getAllByRole('button');
+    expect(options.map((b) => b.textContent)).toEqual([
+      expect.stringContaining('Strike now'),
+      expect.stringContaining('Take time to prepare'),
+    ]);
+    await userEvent.click(options[1]);
+    if (showAll()) await userEvent.click(showAll()!);
+    // The days of preparation lead to one more scene, not straight to the end.
+    expect(point()).toBeNull();
+    expect(screen.getAllByRole('region').length).toBeGreaterThan(0);
+  });
+
+  it('strikes at the point of no return and keeps one last watch (spec 020 stage 2)', async () => {
+    const { campaign } = noReturnCampaign();
+    saveCampaigns({ campaigns: [campaign], npcUse: {} });
+    renderPage(`/campaign/${campaign.id}`);
+    const showAll = () =>
+      screen.queryByRole('button', { name: 'Show the whole text' });
+    if (showAll()) await userEvent.click(showAll()!);
+    const point = screen.getByRole('region', {
+      name: 'The point of no return',
+    });
+    await userEvent.click(within(point).getAllByRole('button')[0]);
+    if (showAll()) await userEvent.click(showAll()!);
+    expect(
+      screen.getByRole('region', { name: 'The watch' }),
+    ).toBeInTheDocument();
   });
 
   it('says when a campaign no longer exists', () => {

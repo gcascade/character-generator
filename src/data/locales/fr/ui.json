@@ -855,5 +855,16 @@
   "campaign.vigil.hint.mend": "Tout le monde se repose, et on trouve un peu de vivres",
   "campaign.trail.label": "La quête",
   "campaign.trail.lair": "Le repaire de l'adversaire",
-  "campaign.trail.done": "Quêtes passées"
+  "campaign.trail.done": "Quêtes passées",
+  "effect.clue": "Une chose apprise",
+  "effect.studied": "Examiné de près",
+  "campaign.noReturn.title": "Le point de non-retour",
+  "campaign.vigil.hint.study": "Revenir sur ce qu'on a appris",
+  "campaign.knew": "Ce que savait la compagnie a compté : {fact}",
+  "campaign.quest.known": "Ce que sait la compagnie",
+  "campaign.quest.shadow": "Encore dans l'ombre",
+  "campaign.quest.notebook": "Le carnet de quête",
+  "campaign.reason.noReturn": "La compagnie a assez attendu",
+  "campaign.quest.day": "Jour {day}",
+  "campaign.journal.tale": "Ce qui s'est passé"
 }

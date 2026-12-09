@@ -9,6 +9,7 @@ import { PLOT_RULES } from '../content/campaignPlot';
 import {
   ACTS,
   CAMP_ACTIONS,
+  CLUE_KINDS,
   DIRE_FAMILY,
   PASSIVES,
   PLACE_KINDS,
@@ -50,6 +51,9 @@ const sentences = (text: string) =>
     .split(/(?<=[.!?])\s+/)
     .filter(Boolean).length;
 
+const isClimaxOrBoss = (s: Situation) =>
+  s.kind === 'climax' || s.kind === 'boss';
+
 const effectsOf = (s: Situation): Effect[] =>
   Object.values(s.nodes).flatMap((n) =>
     n.options.flatMap((o) =>
@@ -75,7 +79,9 @@ describe('campaign content (spec 018)', () => {
         expect(node.options.length, `${s.id}.${id}`).toBeGreaterThanOrEqual(
           min,
         );
-        expect(node.options.length, `${s.id}.${id}`).toBeLessThanOrEqual(3);
+        // Spec 020 stage 2: an option opened by a clue stands in its partner's place, never beside it.
+        const shown = node.options.filter((o) => !o.needs?.clue);
+        expect(shown.length, `${s.id}.${id}`).toBeLessThanOrEqual(3);
         for (const o of node.options) {
           const keys = Object.keys(o.outcomes).sort();
           if (o.outcomes.auto) expect(keys, o.id).toEqual(['auto']);
@@ -720,6 +726,115 @@ describe('campaign content (spec 018)', () => {
           expect(s.since, s.id).toBeLessThanOrEqual(PLOT_RULES);
         }
         for (const act of s.acts ?? []) expect(ACTS, s.id).toContain(act);
+      }
+    });
+  });
+
+  describe('plot (spec 020, stage 2)', () => {
+    it('gives every villain a weakness, and every clue its four texts in both languages', () => {
+      for (const v of CAMPAIGN.villains) {
+        const clues = v.clues ?? [];
+        expect(
+          clues.some((c) => c.kind === 'weakness'),
+          v.id,
+        ).toBe(true);
+        for (const c of clues) {
+          expect(CLUE_KINDS, c.id).toContain(c.kind);
+          for (const texts of [en, fr]) {
+            const t = texts.clues[c.id];
+            for (const part of [
+              'found',
+              'unknown',
+              'option',
+              'study',
+            ] as const) {
+              expect(t?.[part], `${c.id}.${part}`).toBeTruthy();
+              expect(t[part], `${c.id}.${part}`).not.toMatch(/\d/);
+              expect(params(t[part]), `${c.id}.${part}`).toEqual(
+                params(en.clues[c.id][part]),
+              );
+              for (const p of params(t[part])) expect(['villain']).toContain(p);
+            }
+          }
+        }
+      }
+    });
+
+    it('opens options only in place of a plain partner of the same node', () => {
+      let openers = 0;
+      for (const s of situations) {
+        for (const [id, node] of Object.entries(s.nodes)) {
+          for (const o of node.options) {
+            if (!o.needs?.clue) continue;
+            openers++;
+            expect(isClimaxOrBoss(s), `${s.id}.${o.id}`).toBe(true);
+            const partner = node.options.find((p) => p.id === o.replaces);
+            expect(partner, `${s.id}.${id}.${o.id}`).toBeTruthy();
+            expect(partner!.needs?.clue, `${s.id}.${o.id}`).toBeUndefined();
+            expect(
+              node.options.filter((p) => p.replaces === o.replaces),
+              `${s.id}.${o.id}`,
+            ).toHaveLength(1);
+          }
+          for (const o of node.options)
+            for (const kind of o.clues ?? [])
+              expect(CLUE_KINDS).toContain(kind);
+        }
+      }
+      expect(openers).toBeGreaterThanOrEqual(12);
+      for (const s of situations.filter((x) => x.kind === 'climax')) {
+        const start = s.nodes[s.start].options;
+        expect(start.filter((o) => o.needs?.clue).length, s.id).toBe(2);
+      }
+    });
+
+    it('marks clue scenes as new, two at least per kind', () => {
+      for (const kind of CLUE_KINDS) {
+        const scenes = situations.filter((s) => s.when?.clue === kind);
+        expect(scenes.length, kind).toBeGreaterThanOrEqual(2);
+        for (const s of scenes) {
+          expect(s.since, s.id).toBe(2);
+          expect(
+            effectsOf(s).some((e) => 'clue' in e && e.clue === kind),
+            s.id,
+          ).toBe(true);
+        }
+      }
+    });
+
+    it('tells the point of no return, the preparation and a clue found, in every voice', () => {
+      for (const texts of [en, fr]) {
+        for (const voice of Object.values(texts.narrator)) {
+          for (const id of [
+            'announce-noReturn',
+            'announce-prepare',
+            'announce-clue',
+          ] as const) {
+            expect(voice[id]?.length, id).toBeGreaterThanOrEqual(3);
+          }
+        }
+        const n = texts.noReturn;
+        expect(n.prompt.length).toBeGreaterThanOrEqual(3);
+        for (const text of [
+          n.options.strike,
+          n.options.prepare,
+          ...Object.values(n.hints),
+          ...n.told.strike,
+          ...n.told.prepare,
+          ...n.prompt,
+        ]) {
+          expect(text).toBeTruthy();
+          expect(text).not.toMatch(/\d/);
+          for (const p of params(text)) expect(['villain']).toContain(p);
+        }
+        for (const line of texts.vigil.camp.study) {
+          expect(line).toContain('{actor}');
+          expect(line).toContain('{clue}');
+        }
+        expect(texts.vigil.seen.length).toBeGreaterThanOrEqual(4);
+        for (const line of texts.vigil.seen) expect(line).not.toMatch(/\d|\{/);
+        for (const lines of Object.values(texts.advice))
+          for (const line of lines!) expect(line).toContain('{npc}');
       }
     });
   });

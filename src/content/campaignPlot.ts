@@ -10,7 +10,7 @@ import { createRandom } from './random';
  * The plot rules new arcs begin with. Each delivery stage of spec 020 raises it; an arc keeps the rules it began with,
  * so arcs begun earlier replay exactly as they were told (research R1).
  */
-export const PLOT_RULES = 1;
+export const PLOT_RULES = 2;
 
 /** The plot rules of an arc (0: begun before spec 020). */
 export const rulesOf = (campaign: Campaign, arc: number) =>
@@ -24,9 +24,15 @@ export type ActPlan = { huntAt: number; confrontAt: number };
 
 /**
  * Where the hunt and the confrontation begin, in situations (research R2): the lead from `leadMin` to half the arc,
- * the hunt at least `huntMin`, the confrontation is the climax. Its own stream, so `arcPlan` is unchanged.
+ * the hunt at least `huntMin`, the confrontation is the climax. Its own stream, so `arcPlan` is unchanged. Each
+ * "prepare more" at the point of no return (stage 2) puts the confrontation one situation later.
  */
-export const actPlan = (seed: string, arc: number, length: number): ActPlan => {
+export const actPlan = (
+  seed: string,
+  arc: number,
+  length: number,
+  prepared = 0,
+): ActPlan => {
   const T = CAMPAIGN.tuning;
   const confrontAt = length - 1;
   const most = Math.max(
@@ -34,7 +40,10 @@ export const actPlan = (seed: string, arc: number, length: number): ActPlan => {
     Math.min(Math.floor((length - 1) / 2), confrontAt - T.huntMin),
   );
   const random = createRandom(`${seed}:acts:${arc}`);
-  return { huntAt: T.leadMin + random.int(most - T.leadMin + 1), confrontAt };
+  return {
+    huntAt: T.leadMin + random.int(most - T.leadMin + 1),
+    confrontAt: confrontAt + prepared,
+  };
 };
 
 /** The act of a situation's turn. */

@@ -58,6 +58,15 @@ import { generateNpc } from './npc';
 import { createRandom, newSeed, withSeededRandom, type Random } from './random';
 import { rollSkills } from './skills';
 import { actAt, actPlan, actsOf, PLOT_RULES, rulesOf } from './campaignPlot';
+import {
+  clueModifiers,
+  cluesFor,
+  clueWanted,
+  endingWithClues,
+  foundClues,
+  revealClue,
+  withClueSlots,
+} from './campaignClues';
 
 // --- Tuning ---------------------------------------------------------------------
 
@@ -440,6 +449,11 @@ export const startState = (campaign: Campaign): CampaignState => {
     arcEnds: [],
     fallen: {},
     actStart: 0,
+    clues: [],
+    cluesFound: {},
+    prepared: 0,
+    studied: [],
+    seen: [],
   };
   beginArc(state, campaign, 0);
   return state;
@@ -790,6 +804,12 @@ export const optionView = (
       value: -T.villainPenalty * state.villainStage,
     });
   }
+  // Stage 2: what the company knows (never shown before the roll).
+  if (isClimax(situation) || situation.kind === 'boss') {
+    modifiers.push(
+      ...clueModifiers(campaign, state, option, isClimax(situation)),
+    );
+  }
   return {
     ...view,
     base: own.base,
@@ -816,8 +836,11 @@ const situationDecision = (
     ...(situation.kind === 'boss' && {
       pressure: pressureLevel(current.pressure ?? 0, situation.threshold ?? 1),
     }),
-    options: node.options.map((o, i) =>
-      optionView(state, campaign, situation, o, i),
+    options: withClueSlots(
+      campaign,
+      state,
+      node.options,
+      node.options.map((o, i) => optionView(state, campaign, situation, o, i)),
     ),
   };
 };
@@ -836,7 +859,8 @@ export const isClimax = (s: Situation) =>
 // --- Drawing situations -------------------------------------------------------------
 
 const stageAt = (state: CampaignState, seed: string): Stage => {
-  if (state.turn >= state.length - 1) return 'climax';
+  // Each "prepare more" (stage 2) puts the climax one situation later.
+  if (state.turn >= state.length - 1 + state.prepared) return 'climax';
   if (state.turn === 0) return 'opening';
   return state.turn === arcPlan(seed, state.arc).twistAt ? 'twist' : 'middle';
 };
@@ -916,6 +940,8 @@ const fits = (
   }
   if (when.recruit && !recruitFor(state, campaign, when.recruit)) return false;
   if (when.cast && !castFit(state, campaign, situation)) return false;
+  // Stage 2: a clue scene only while such a clue is still to be found.
+  if (when.clue && !clueWanted(campaign, state, when.clue)) return false;
   if (
     situation.kind === 'boss' &&
     !isClimax(situation) &&
@@ -1014,6 +1040,8 @@ const weightOf = (
   if (situation.when?.noSupplies) weight *= 3;
   // A rumour heard in town leads somewhere (stage 3).
   if (situation.when?.rumour) weight *= 3;
+  // Stage 2: the trail leads to what is still unknown.
+  if (situation.when?.clue) weight *= T.clueWeight;
   // The place shows (R8): its own situations come first, and dangerous roads bring encounters.
   if (situation.places) weight *= 1.5;
   if (situation.kind === 'encounter') {
@@ -1282,6 +1310,11 @@ const beginArc = (state: CampaignState, campaign: Campaign, arc: number) => {
   state.act = rulesOf(campaign, arc) >= 1 ? 'lead' : undefined;
   state.actStart = state.index;
   state.vigil = undefined;
+  // Stage 2: a new arc, new clues to find.
+  state.clues = [];
+  state.prepared = 0;
+  state.studied = [];
+  state.seen = [];
   const random = createRandom(`${campaign.seed}:place:${arc}`);
   const hooked = arc === 0 ? arcOf(campaign, 0).placeId : undefined;
   const kind =
@@ -1582,9 +1615,32 @@ const cure = (
   }
 };
 
+/** Stage 2: the clues that counted in a roll (`clue:<kind>` sources), as entry ids to tell after it. */
+const knewOf = (
+  campaign: Campaign,
+  state: CampaignState,
+  view: OptionView,
+): { knew?: string[] } => {
+  const kinds = view.modifiers
+    .filter((m) => m.source.startsWith('clue:'))
+    .map((m) => m.source.slice(5));
+  if (!kinds.length) return {};
+  const knew = cluesFor(campaign, state.arc)
+    .filter((c) => kinds.includes(c.kind))
+    .map((c) => c.id);
+  return knew.length ? { knew } : {};
+};
+
 const applyEffect = (ctx: Context, effect: Effect) => {
   const { state } = ctx;
-  if ('gold' in effect) {
+  if ('clue' in effect) {
+    // Stage 2: something learned about the adversary (nothing in arcs without clues).
+    const clue = revealClue(ctx.campaign, state, effect.clue);
+    if (clue) {
+      ctx.applied.push({ kind: 'clue', clue });
+      ctx.announced.push('clue');
+    }
+  } else if ('gold' in effect) {
     const value = Math.max(-state.gold, effect.gold);
     state.gold += value;
     if (value) ctx.applied.push({ kind: 'gold', value });
@@ -1966,7 +2022,12 @@ const finishSituation = (
   flush(ctx);
   if (overIfNobody(state)) return;
   if (isClimax(situation)) {
-    const ending = endingOf(state, result, outcome);
+    const ending = endingWithClues(
+      endingOf(state, result, outcome),
+      outcome,
+      campaign,
+      state,
+    );
     state.endings[state.arc] = ending;
     closeArc(state, campaign, ending);
     state.pending = arcEndDecision(ending);
@@ -1976,9 +2037,15 @@ const finishSituation = (
   if (state.act) {
     const act = actAt(
       state.turn,
-      actPlan(campaign.seed, state.arc, state.length),
+      actPlan(campaign.seed, state.arc, state.length, state.prepared),
     );
     if (act !== state.act) {
+      // Stage 2: before the confrontation, the point of no return.
+      if (act === 'confrontation' && rulesOf(campaign, state.arc) >= 2) {
+        state.pending = noReturnDecision(state);
+        announce(state, 'noReturn');
+        return;
+      }
       beginVigil(state, campaign, act);
       return;
     }
@@ -2193,6 +2260,7 @@ const resolveSituation = (
     ...(roll !== undefined && { roll, chance: view.chance }),
     ...(rolls && { rolls }),
     ...(current.inTown && { inTown: true }),
+    ...(roll !== undefined && knewOf(campaign, state, view)),
     outcome,
     effects: ctx.applied,
     index: state.index,
@@ -2470,6 +2538,19 @@ const resolveWatch = (
   if (outcome === 'critical-success') {
     // A quiet night, well kept: everyone wakes rested.
     for (const id of free) tire(ctx, id, -state.members[id].fatigue);
+    // Stage 2: the watch saw something: a clue, or something worth knowing.
+    if (rulesOf(campaign, state.arc) >= 2) {
+      const look = createRandom(`${campaign.seed}:watch:clue:${state.index}`);
+      if (
+        clueWanted(campaign, state, 'any') &&
+        look.next() < T.watchClueChance
+      ) {
+        applyEffect(ctx, { clue: 'any' });
+      } else {
+        const seen = look.pick(CAMPAIGN_TEXTS.en.vigil.seen.map((_, i) => i));
+        state.seen.push(`${state.arc}:${seen}`);
+      }
+    }
   } else if (outcome === 'failure') {
     applyEffect(ctx, { supplies: -T.watchLoss * free.length });
   } else if (outcome === 'critical-failure') {
@@ -2495,14 +2576,26 @@ const resolveWatch = (
   flush(ctx);
   expire(state);
   if (overIfNobody(state)) return true;
-  state.pending = campDecision(act);
+  state.pending = campDecision(state, campaign, act);
   return true;
 };
 
-const campDecision = (act: Act): Decision => ({
+/** A clue found and not studied yet (stage 2): the vigil may look into it. */
+const toStudy = (state: CampaignState, campaign: Campaign) =>
+  rulesOf(campaign, state.arc) >= 2
+    ? foundClues(campaign, state).find((id) => !state.studied.includes(id))
+    : undefined;
+
+const campDecision = (
+  state: CampaignState,
+  campaign: Campaign,
+  act: Act,
+): Decision => ({
   kind: 'camp',
   act,
-  options: CAMP_ACTIONS.map((id, index) => ({
+  options: CAMP_ACTIONS.filter(
+    (id) => id !== 'study' || !!toStudy(state, campaign),
+  ).map((id, index) => ({
     index,
     id,
     modifiers: [],
@@ -2536,6 +2629,13 @@ const resolveCamp = (
     } else {
       for (const id of free) tire(ctx, id, -state.members[id].fatigue);
     }
+  } else if (view.id === 'study') {
+    // Stage 2: the company goes over what it learned: one more fact, a firmer grip on it.
+    const clue = toStudy(state, campaign);
+    if (clue) {
+      state.studied.push(clue);
+      ctx.applied.push({ kind: 'clue', clue, studied: true });
+    }
   } else {
     // Gear mended, boots dried, food gathered around the camp.
     for (const id of free) tire(ctx, id, -state.members[id].fatigue);
@@ -2555,6 +2655,60 @@ const resolveCamp = (
   flush(ctx);
   state.vigil = undefined;
   startAct(state, campaign, act);
+  return true;
+};
+
+// --- The point of no return (spec 020 stage 2, research R5) ---------------------------
+
+const noReturnDecision = (state: CampaignState): Decision => ({
+  kind: 'noReturn',
+  options: [
+    { index: 0, id: 'strike', modifiers: [], available: true },
+    {
+      index: 1,
+      id: 'prepare',
+      modifiers: [],
+      available: state.prepared < T.prepareMax,
+      ...(state.prepared >= T.prepareMax && { reason: 'noReturn' }),
+    },
+  ],
+});
+
+/** Strike now (the vigil, then the confrontation), or prepare a little more while the adversary moves. */
+const resolveNoReturn = (
+  state: CampaignState,
+  campaign: Campaign,
+  choice: number,
+) => {
+  const view = state.pending?.options[choice];
+  if (state.pending?.kind !== 'noReturn' || !view?.available) return false;
+  const ctx = contextFor(state, campaign, 'noReturn');
+  const day = state.day;
+  if (view.id === 'prepare') {
+    passDays(ctx, T.prepareDays);
+    applyEffect(ctx, { villain: T.prepareVillain });
+    ctx.announced.push('prepare');
+  }
+  pushEntry(state, {
+    kind: 'noReturn',
+    option: view.id,
+    chosen: choice,
+    outcome: 'auto',
+    effects: ctx.applied,
+    index: state.index,
+    day,
+  });
+  state.index += 1;
+  state.clock += 1;
+  flush(ctx);
+  expire(state);
+  if (overIfNobody(state)) return true;
+  if (view.id === 'strike') {
+    beginVigil(state, campaign, 'confrontation');
+    return true;
+  }
+  state.prepared += 1;
+  drawSituation(state, campaign);
   return true;
 };
 
@@ -3280,6 +3434,9 @@ const advance = (
     return resolveRecruit(state, campaign, choice);
   if (pending.kind === 'watch') return resolveWatch(state, campaign, choice);
   if (pending.kind === 'camp') return resolveCamp(state, campaign, choice);
+  if (pending.kind === 'noReturn') {
+    return resolveNoReturn(state, campaign, choice);
+  }
   if (pending.kind === 'service') {
     return resolveService(state, campaign, choice);
   }

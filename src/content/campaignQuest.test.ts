@@ -1,4 +1,8 @@
-import { actCampaign, playedCampaign } from '../../test/stubs/Campaign.stubs';
+import {
+  actCampaign,
+  clueCampaign,
+  playedCampaign,
+} from '../../test/stubs/Campaign.stubs';
 import { replay } from './campaign';
 import { questOf, type QuestView } from './campaignQuest';
 import { CAMPAIGN_TEXTS } from './data';
@@ -52,5 +56,59 @@ describe('the quest in words (spec 020)', () => {
     expect(quest.actName).toBeUndefined();
     expect(quest.sentence).toContain(quest.adversary.name);
     expect(words(quest)).not.toMatch(/\d/);
+    expect(quest.clues).toEqual([]);
+    expect(quest.knowledge).toEqual([]);
+  });
+
+  it.each(['en', 'fr'] as const)(
+    'tells clues as facts once found, as shadows until then, in %s (stage 2)',
+    (locale) => {
+      const texts = CAMPAIGN_TEXTS[locale];
+      const progress: number[] = [];
+      for (const found of ['none', 1, 'all'] as const) {
+        const { campaign, state } = clueCampaign(found);
+        const quest = questOf(campaign, state, locale);
+        expect(words(quest)).not.toMatch(/\d/);
+        for (const text of [
+          ...quest.clues.map((c) => c.text),
+          ...quest.knowledge,
+        ])
+          expect(text).not.toMatch(/\{/);
+        const count =
+          found === 'none' ? 0 : found === 'all' ? quest.clues.length : 1;
+        expect(quest.clues.filter((c) => c.found)).toHaveLength(count);
+        for (const clue of quest.clues) {
+          const id = state.clues.find((c) => c.endsWith(`-${clue.kind}`));
+          if (clue.found) {
+            expect(clue.text).not.toBe('');
+            expect(
+              Object.values(texts.clues).some(
+                (c) => c.found && clue.text.startsWith(c.found.slice(0, 12)),
+              ),
+            ).toBe(true);
+            expect(id).toBeTruthy();
+          } else {
+            expect(id).toBeUndefined();
+          }
+        }
+        progress.push(quest.progress);
+      }
+      expect(progress[0]).toBeLessThanOrEqual(progress[1]);
+      expect(progress[1]).toBeLessThanOrEqual(progress[2]);
+    },
+  );
+
+  it('lists what the company knows besides the clues: studies, rumours, what the watch saw', () => {
+    const { campaign, state } = clueCampaign('all');
+    const copy = structuredClone(state);
+    copy.studied = [copy.clues[0]];
+    copy.rumours = ['rumour-hermit'];
+    copy.seen = [`${copy.arc}:0`, `${copy.arc + 1}:1`];
+    const texts = CAMPAIGN_TEXTS.en;
+    const quest = questOf(campaign, copy, 'en');
+    expect(quest.knowledge).toContain(texts.towns.rumours['rumour-hermit']);
+    expect(quest.knowledge).toContain(texts.vigil.seen[0]);
+    expect(quest.knowledge).not.toContain(texts.vigil.seen[1]);
+    expect(quest.knowledge.length).toBeGreaterThanOrEqual(3);
   });
 });

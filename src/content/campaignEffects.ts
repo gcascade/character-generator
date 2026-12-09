@@ -1,7 +1,8 @@
 import type { Locale, MessageKey, MessageParams } from '../i18n';
 import type { AppliedEffect, Campaign } from '../types/campaign';
 import { attitudeWord, castMember, characterOf } from './campaign';
-import { direText, itemName, skillName } from './campaignText';
+import { clueText, direText, itemName, skillName } from './campaignText';
+import { CAMPAIGN } from './data';
 
 /* What a choice did, in words (chips, journal and chronicle; spec 018). */
 
@@ -182,8 +183,31 @@ export const effectText = (
         }),
         hint: t('campaign.hint.attitude'),
       };
+    case 'clue':
+      // Spec 020 stage 2: told after the choice, the fact itself as the hint.
+      return {
+        label: t(effect.studied ? 'effect.studied' : 'effect.clue'),
+        hint: clueText(
+          campaign,
+          clueArc(campaign, effect.clue),
+          effect.clue,
+          effect.studied ? 'study' : 'found',
+          locale,
+        ),
+      };
   }
 };
+
+/** The arc whose adversary a clue is about. */
+export const clueArc = (campaign: Campaign, id: string) =>
+  Math.max(
+    0,
+    campaign.arcs.findIndex((a) =>
+      CAMPAIGN.villains
+        .find((v) => v.id === a.villainId)
+        ?.clues?.some((c) => c.id === id),
+    ),
+  );
 
 /** A consequence the company would rather avoid (red chips). */
 export const isBad = (effect: AppliedEffect) => {

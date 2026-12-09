@@ -9,6 +9,7 @@ import { epilogueOf } from './campaignEpilogue';
 import {
   companyNameOf,
   entryOption,
+  clueText,
   goalOf,
   narratorLine,
   openingLines,
@@ -32,6 +33,8 @@ export type CampaignChronicle = {
     numbers: string;
     map: string;
     itinerary: string;
+    /** Spec 020 stage 2: what the company learned in an arc. */
+    learned: string;
   };
   /** The map of the travels (spec 019) as a standalone SVG, line glyphs only (prints in black and white). */
   map: string;
@@ -47,6 +50,8 @@ export type CampaignChronicle = {
       kind: 'scene' | 'choice' | 'narrator' | 'plain' | 'act';
     }[];
     ending?: string;
+    /** Spec 020 stage 2: the clues found in the arc, as facts. */
+    learned?: string[];
   }[];
   ending?: string;
   epilogue: { name: string; text: string }[];
@@ -173,6 +178,11 @@ export const chronicleOf = (
         : villain.name,
       lines,
       ...(ending && { ending: t(`arcEnd.title.${ending}`) }),
+      ...(state.cluesFound[arc]?.length && {
+        learned: state.cluesFound[arc].map((id) =>
+          clueText(campaign, arc, id, 'found', locale),
+        ),
+      }),
     };
   });
   const count = (ending: string) =>
@@ -232,6 +242,7 @@ export const chronicleOf = (
       numbers: t('campaign.chronicle.numbers'),
       map: t('campaign.map'),
       itinerary: t('campaign.map.itinerary'),
+      learned: t('campaign.quest.known'),
     },
     map,
     itinerary,
@@ -268,6 +279,14 @@ export const chronicleText = (c: CampaignChronicle): string => {
             : line.kind === 'choice'
               ? `**${line.text}**`
               : line.text,
+        '',
+      );
+    }
+    if (arc.learned) {
+      out.push(
+        `### ${c.labels.learned}`,
+        '',
+        ...arc.learned.map((l) => `- ${l}`),
         '',
       );
     }
@@ -316,9 +335,11 @@ export const chronicleHtml = (
               ? `<h3 class="act">${e(line.text)}</h3>`
               : `<p class="${line.kind}">${e(line.text)}</p>`,
           )
-          .join(
-            '',
-          )}${arc.ending ? `<p class="ending">${e(arc.ending)}</p>` : ''}</section>`,
+          .join('')}${
+          arc.learned
+            ? `<h3 class="act">${e(c.labels.learned)}</h3><ul>${arc.learned.map((l) => `<li>${e(l)}</li>`).join('')}</ul>`
+            : ''
+        }${arc.ending ? `<p class="ending">${e(arc.ending)}</p>` : ''}</section>`,
     )
     .join('');
   const epilogue = c.epilogue.length

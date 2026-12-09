@@ -13,7 +13,8 @@ const ROAD = 'M 2 14 C 22 2, 38 26, 58 14 S 86 4, 96 14';
 
 /**
  * The quest's trail (spec 020): the act, the quest's title and one sentence, and the company's banner on a road
- * that ends at the adversary's lair. No number, no step: the banner's place is all there is.
+ * that ends at the adversary's lair, with a seal for each clue found on the way (stage 2). No number, no step: the
+ * banner's place and the seals are all there is.
  */
 const Trail: FC<TrailProps> = ({ quest }) => {
   const t = useT();
@@ -40,6 +41,7 @@ const Trail: FC<TrailProps> = ({ quest }) => {
         sx={{
           color: 'text.secondary',
           '& .trail-banner': { color: 'primary.main' },
+          '& .trail-seal': { color: 'secondary.main' },
           '& .trail-lair': { color: 'error.main' },
         }}
       >
@@ -53,6 +55,22 @@ const Trail: FC<TrailProps> = ({ quest }) => {
             vectorEffect="non-scaling-stroke"
           />
         </svg>
+        {/* Stage 2: a seal for each clue found, on the road already travelled; never a count. */}
+        {quest.clues
+          .filter((c) => c.found)
+          .map((c, i, found) => (
+            <span
+              key={c.kind}
+              className="trail-seal"
+              style={
+                {
+                  '--seal': (i + 1) / (found.length + 1),
+                } as React.CSSProperties
+              }
+            >
+              ◈
+            </span>
+          ))}
         <span className="trail-banner">⚑</span>
         <span className="trail-lair" title={t('campaign.trail.lair')}>
           ☗

@@ -60,7 +60,7 @@ describe('the vigil (spec 020)', () => {
     const watch = lastOf(quiet, 'watch');
     expect(watch.actor).toBe(state.pending!.options[0].actor);
     expect(watch.roll).toBe(50);
-    if (watch.outcome === 'failure') {
+    if (watch.outcome === 'failure' && supplies > 0) {
       expect(quiet.supplies).toBeLessThan(supplies);
     }
     vi.restoreAllMocks();
@@ -74,7 +74,10 @@ describe('the vigil (spec 020)', () => {
 
   it('ends with a camp action, then the narrator opens the hunt', () => {
     const { campaign, state } = vigilCampaign('camp');
-    expect(state.pending!.options.map((o) => o.id)).toEqual(['tend', 'mend']);
+    // Spec 020 stage 2: `study` comes last, only with a clue found and not yet studied.
+    const ids = state.pending!.options.map((o) => o.id);
+    expect(ids.slice(0, 2)).toEqual(['tend', 'mend']);
+    expect(ids.length === 2 || ids[2] === 'study').toBe(true);
     const supplies = state.supplies;
     const next = choose(campaign, state, 1).state;
     expect(lastOf(next, 'camp').option).toBe('mend');

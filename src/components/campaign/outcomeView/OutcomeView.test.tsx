@@ -142,4 +142,24 @@ describe('OutcomeView (spec 018)', () => {
     }
     expect(screen.getByText(/Eryndor resists/)).toBeInTheDocument();
   });
+
+  it('tells what the company knew after the roll (spec 020 stage 2)', () => {
+    const villain = campaign.arcs[0].villainId.replace('villain-', '');
+    render(
+      <OutcomeView
+        entry={{
+          ...entry,
+          roll: 12,
+          outcome: 'success',
+          effects: [],
+          knew: [`clue-${villain}-weakness`],
+        }}
+        text="The plan works."
+        campaign={campaign}
+      />,
+    );
+    expect(
+      screen.getByText(/^What the company knew counted: .+\./),
+    ).toBeVisible();
+  });
 });

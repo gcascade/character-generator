@@ -3,9 +3,12 @@
  * chronicle show. Words only: no field holds a number except the notebook's days.
  */
 import { translate, type Locale } from '../i18n';
-import type { Act, Campaign, CampaignState } from '../types/campaign';
+import type { Act, Campaign, CampaignState, ClueKind } from '../types/campaign';
+import { castOf, isFriendly } from './campaign';
+import { cluesFor } from './campaignClues';
+import { rulesOf } from './campaignPlot';
 import { CAMPAIGN_TEXTS } from './data';
-import { goalOf, villainOf } from './campaignText';
+import { clueText, goalOf, villainOf } from './campaignText';
 import { createRandom } from './random';
 
 export type QuestView = {
@@ -21,6 +24,10 @@ export type QuestView = {
   done: { title: string; ending: string }[];
   /** Dated notes (the only numbers). */
   notebook: { day: number; text: string }[];
+  /** Stage 2: the arc's clues in order, as facts once found and as shadows until then. */
+  clues: { kind: ClueKind; found: boolean; text: string }[];
+  /** Stage 2: what else the company knows: studies, open rumours, friendly advice, what the watch saw. */
+  knowledge: string[];
 };
 
 /** Where the company's banner stands on the trail (never shown as a number). */
@@ -28,6 +35,47 @@ const PROGRESS: Record<Act, number> = {
   lead: 0.15,
   hunt: 0.5,
   confrontation: 0.9,
+};
+
+/** Stage 2: the banner moves on as clues are found, within its act's stretch of road. */
+const STRETCH: Record<Act, [number, number]> = {
+  lead: [0.08, 0.3],
+  hunt: [0.38, 0.78],
+  confrontation: [0.9, 0.9],
+};
+
+/** Stage 2: what the company knows besides the clues, in words. */
+const knowledgeOf = (
+  campaign: Campaign,
+  state: CampaignState,
+  locale: Locale,
+  name: string,
+): string[] => {
+  const texts = CAMPAIGN_TEXTS[locale];
+  const arc = state.arc;
+  const studied = state.studied.map((id) =>
+    clueText(campaign, arc, id, 'study', locale),
+  );
+  const rumours = state.rumours
+    .map((id) => texts.towns.rumours[id])
+    .filter(Boolean);
+  // Friendly allies and informants give a word of advice, the same one each time.
+  const advice = castOf(campaign, arc).flatMap((member) => {
+    const lines = texts.advice[member.role];
+    if (!lines?.length || !isFriendly(state.attitudes[member.id] ?? 0))
+      return [];
+    return [
+      createRandom(`${campaign.seed}:advice:${member.id}`)
+        .pick(lines)
+        .replaceAll('{npc}', member.npc.firstName)
+        .replaceAll('{villain}', name),
+    ];
+  });
+  const seen = state.seen
+    .filter((s) => s.startsWith(`${arc}:`))
+    .map((s) => texts.vigil.seen[Number(s.split(':')[1])])
+    .filter(Boolean);
+  return [...studied, ...rumours, ...advice, ...seen];
 };
 
 /** The quest of the current arc as it stands. */
@@ -56,14 +104,46 @@ export const questOf = (
       day: e.day ?? state.day,
       text: texts.acts[e.announce!.slice(4) as Act].name,
     }));
+  const plotted = rulesOf(campaign, arc) >= 2;
+  const clues = cluesFor(campaign, arc).map((c) => {
+    const found = state.clues.includes(c.id);
+    return {
+      kind: c.kind,
+      found,
+      text: clueText(campaign, arc, c.id, found ? 'found' : 'unknown', locale),
+    };
+  });
+  // Clues found in this arc, with the day each was found.
+  const learned = plotted
+    ? state.log.flatMap((e) =>
+        e.effects
+          .filter((x) => x.kind === 'clue' && !x.studied)
+          .map((x) => ({
+            day: e.day ?? state.day,
+            text:
+              x.kind === 'clue'
+                ? clueText(campaign, arc, x.clue, 'found', locale)
+                : '',
+          })),
+      )
+    : [];
   const base = {
     title: goal.title,
     adversary: { name: villain.name, epithet: villain.epithet },
     done,
+    clues,
+    knowledge: plotted
+      ? knowledgeOf(campaign, state, locale, villain.name)
+      : [],
   };
   if (!act) {
     return { ...base, sentence: goal.text, progress: 0, notebook };
   }
+  const share = clues.length
+    ? clues.filter((c) => c.found).length / clues.length
+    : 0;
+  const [from, to] = STRETCH[act];
+  const progress = plotted ? from + (to - from) * share : PROGRESS[act];
   const sentence = createRandom(`${campaign.seed}:trail:${arc}:${act}`)
     .pick(texts.acts[act].sentence)
     .replaceAll('{villain}', villain.name);
@@ -73,12 +153,13 @@ export const questOf = (
     act,
     actName: texts.acts[act].name,
     sentence,
-    progress: PROGRESS[act],
+    progress,
     notebook: [
       ...(first !== undefined
         ? [{ day: first, text: texts.acts.lead.name }]
         : []),
       ...notebook,
-    ],
+      ...learned,
+    ].sort((a, b) => a.day - b.day),
   };
 };

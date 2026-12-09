@@ -9,11 +9,58 @@ import {
 import React, { FC } from 'react';
 import { characterOf } from '../../../content/campaign';
 import { epilogueOf } from '../../../content/campaignEpilogue';
+import { questOf, type QuestView } from '../../../content/campaignQuest';
 import { entryOption, renderEntry } from '../../../content/campaignText';
 import { useLocale, useT } from '../../../i18n';
 import { outcomeToken } from '../../../themes/palette';
 import type { Voice } from '../../../content/storedPlayback';
 import type { Campaign, CampaignState } from '../../../types/campaign';
+
+/** A heading and its lines, in the quest section. */
+const QuestList: FC<{ title: string; lines: string[] }> = ({ title, lines }) =>
+  lines.length ? (
+    <Box component="section" aria-label={title}>
+      <Typography variant="subtitle2" component="h3" sx={{ mb: 0.5 }}>
+        {title}
+      </Typography>
+      <Box component="ul" sx={{ m: 0, pl: 3, display: 'grid', gap: 0.5 }}>
+        {lines.map((line, i) => (
+          <li key={i}>
+            <Typography variant="body2">{line}</Typography>
+          </li>
+        ))}
+      </Box>
+    </Box>
+  ) : null;
+
+/**
+ * Spec 020 stage 2: the quest so far: what is known (clues as facts, then other knowledge), what remains in
+ * shadow, and the dated notebook. Arcs begun before stage 2 show the notebook only.
+ */
+const QuestSection: FC<{ quest: QuestView }> = ({ quest }) => {
+  const t = useT();
+  return (
+    <Box sx={{ display: 'grid', gap: 1.5, mb: 2 }}>
+      <QuestList
+        title={t('campaign.quest.known')}
+        lines={[
+          ...quest.clues.filter((c) => c.found).map((c) => c.text),
+          ...quest.knowledge,
+        ]}
+      />
+      <QuestList
+        title={t('campaign.quest.shadow')}
+        lines={quest.clues.filter((c) => !c.found).map((c) => c.text)}
+      />
+      <QuestList
+        title={t('campaign.quest.notebook')}
+        lines={quest.notebook.map(
+          (n) => `${t('campaign.quest.day', { day: n.day })} · ${n.text}`,
+        )}
+      />
+    </Box>
+  );
+};
 
 type JournalProps = {
   campaign: Campaign;
@@ -38,12 +85,17 @@ const Journal: FC<JournalProps> = ({ campaign, state, voice = 'classic' }) => {
         </Typography>
       </AccordionSummary>
       <AccordionDetails>
+        {state.act && <QuestSection quest={questOf(campaign, state, locale)} />}
         {entries.length === 0 ? (
           <Typography color="text.secondary">
             {t('campaign.journal.empty')}
           </Typography>
         ) : (
-          <Box component="ol" sx={{ m: 0, pl: 3, display: 'grid', gap: 1.5 }}>
+          <Box
+            component="ol"
+            aria-label={t('campaign.journal.tale')}
+            sx={{ m: 0, pl: 3, display: 'grid', gap: 1.5 }}
+          >
             {entries.map((entry, i) => {
               if (entry.kind !== 'situation') {
                 // A road taken, or the narrator telling time passing.

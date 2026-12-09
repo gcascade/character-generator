@@ -81,6 +81,23 @@ const SharedArc: FC<SharedArcProps> = ({
         <CampaignMap map={map} itinerary={itinerary} />
       </Box>
       <Trail quest={quest} />
+      {quest.clues.some((c) => c.found) && (
+        // Spec 020 stage 2: what the company had learned by the end of the shared arc.
+        <Box component="section" aria-label={t('campaign.quest.known')}>
+          <Typography variant="h6" component="h3" sx={{ mb: 1 }}>
+            {t('campaign.quest.known')}
+          </Typography>
+          <Box component="ul" sx={{ m: 0, pl: 3, display: 'grid', gap: 0.5 }}>
+            {quest.clues
+              .filter((c) => c.found)
+              .map((c) => (
+                <li key={c.kind}>
+                  <Typography variant="body2">{c.text}</Typography>
+                </li>
+              ))}
+          </Box>
+        </Box>
+      )}
       {told && (
         <Paper
           variant="outlined"

@@ -1,9 +1,10 @@
 import {
+  clueCampaign,
   hungryCampaign,
   playedCampaign,
   shopCampaign,
 } from '@Test/stubs/Campaign.stubs';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { retire, step } from '../../../content/campaign';
@@ -18,7 +19,9 @@ describe('Journal (spec 018)', () => {
     const toggle = screen.getByRole('button', { name: 'Journal' });
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await userEvent.click(toggle);
-    const items = screen.getAllByRole('listitem');
+    const items = within(
+      screen.getByRole('list', { name: 'What happened' }),
+    ).getAllByRole('listitem');
     expect(items).toHaveLength(state.log.length);
     expect(items.at(-1)).toHaveTextContent(
       renderEntry(state.log.at(-1)!, state, campaign, 'en'),
@@ -79,5 +82,28 @@ describe('Journal (spec 018)', () => {
     expect(
       screen.getByText(renderEntry(bought, after, campaign, 'en')),
     ).toHaveTextContent(/\w/);
+  });
+
+  it('opens with the quest: what is known, what is in shadow, the notebook (spec 020 stage 2)', async () => {
+    const { campaign, state } = clueCampaign(1);
+    render(<Journal campaign={campaign} state={state} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Journal' }));
+    const known = screen.getByRole('region', {
+      name: 'What the company knows',
+    });
+    expect(
+      within(known).getAllByRole('listitem').length,
+    ).toBeGreaterThanOrEqual(1);
+    const shadow = screen.getByRole('region', { name: 'Still in shadow' });
+    expect(
+      within(shadow).getAllByRole('listitem').length,
+    ).toBeGreaterThanOrEqual(2);
+    const notebook = screen.getByRole('region', { name: 'The quest notebook' });
+    expect(within(notebook).getAllByRole('listitem')[0]).toHaveTextContent(
+      /^Day \d+ · /,
+    );
+    // Only the notebook carries numbers.
+    expect(known.textContent).not.toMatch(/\d/);
+    expect(shadow.textContent).not.toMatch(/\d/);
   });
 });

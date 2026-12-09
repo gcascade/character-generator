@@ -77,7 +77,15 @@
     "friendlyDiscount": 0.1,
     "leadMin": 2,
     "huntMin": 2,
-    "watchLoss": 1
+    "watchLoss": 1,
+    "clueCount": [3, 4],
+    "clueWeight": 2,
+    "clueBonus": 10,
+    "missingClue": -10,
+    "prepareDays": 2,
+    "prepareVillain": 2,
+    "prepareMax": 2,
+    "watchClueChance": 0.8
   },
   "situations": [
     {
@@ -107,11 +115,18 @@
                   "effects": [
                     {
                       "gold": 12
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": [],
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ],
                   "next": "again"
                 },
                 "failure": {
@@ -142,11 +157,18 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -194,11 +216,18 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -230,6 +259,9 @@
                     },
                     {
                       "supplies": 6
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -237,6 +269,9 @@
                   "effects": [
                     {
                       "supplies": 4
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -271,11 +306,18 @@
                     {
                       "cure": "deathsDoor",
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -304,11 +346,18 @@
                   "effects": [
                     {
                       "gold": 10
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -368,6 +417,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -375,6 +427,9 @@
                   "effects": [
                     {
                       "gold": -4
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -411,6 +466,9 @@
                   "effects": [
                     {
                       "gold": 15
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -419,6 +477,9 @@
                     {
                       "fatigue": 1,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -469,11 +530,18 @@
                   "effects": [
                     {
                       "item": "item-rope"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -501,11 +569,18 @@
                   "effects": [
                     {
                       "rest": true
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -577,6 +652,9 @@
                     },
                     {
                       "rest": true
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -585,6 +663,9 @@
                     {
                       "fatigue": 1,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -620,11 +701,18 @@
                   "effects": [
                     {
                       "gold": 8
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -658,11 +746,18 @@
                   "effects": [
                     {
                       "rest": true
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -726,11 +821,18 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -759,11 +861,18 @@
                   "effects": [
                     {
                       "gold": 20
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -821,6 +930,9 @@
                     },
                     {
                       "gold": 10
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -828,6 +940,9 @@
                   "effects": [
                     {
                       "gold": 6
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -863,6 +978,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -870,6 +988,9 @@
                   "effects": [
                     {
                       "gold": 4
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -900,6 +1021,9 @@
                   "effects": [
                     {
                       "gold": 18
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -907,6 +1031,9 @@
                   "effects": [
                     {
                       "supplies": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -949,6 +1076,9 @@
                     {
                       "cure": "all",
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -956,6 +1086,9 @@
                   "effects": [
                     {
                       "gold": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -987,6 +1120,9 @@
                   "effects": [
                     {
                       "gold": 25
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -994,6 +1130,9 @@
                   "effects": [
                     {
                       "gold": 10
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1059,6 +1198,9 @@
                     },
                     {
                       "gold": 5
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1067,6 +1209,9 @@
                     {
                       "fatigue": 1,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1102,11 +1247,18 @@
                   "effects": [
                     {
                       "item": "item-lantern"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -1173,11 +1325,18 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -1213,11 +1372,18 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -1254,11 +1420,18 @@
                     },
                     {
                       "gold": 6
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -1307,6 +1480,9 @@
                   "effects": [
                     {
                       "gold": 30
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1314,6 +1490,9 @@
                   "effects": [
                     {
                       "gold": 8
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1355,6 +1534,9 @@
                     },
                     {
                       "item": "item-lockpick"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1362,6 +1544,9 @@
                   "effects": [
                     {
                       "gold": 10
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1425,6 +1610,9 @@
                     },
                     {
                       "reputation": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1432,6 +1620,9 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1473,6 +1664,9 @@
                     },
                     {
                       "gold": 6
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1483,6 +1677,9 @@
                     },
                     {
                       "rumour": "stranger-east"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1548,6 +1745,9 @@
                     },
                     {
                       "gold": 10
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1556,6 +1756,9 @@
                     {
                       "fatigue": 1,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ],
                   "next": "inside"
@@ -1593,11 +1796,18 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": [],
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ],
                   "next": "inside"
                 },
                 "failure": {
@@ -1635,6 +1845,9 @@
                     },
                     {
                       "gold": 8
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1642,6 +1855,9 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1674,6 +1890,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1681,6 +1900,9 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1737,11 +1959,18 @@
                     },
                     {
                       "item": "item-sword"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -1769,11 +1998,18 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -1810,6 +2046,9 @@
                     },
                     {
                       "rumour": "bandit-friends"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1817,6 +2056,9 @@
                   "effects": [
                     {
                       "gold": -5
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1869,11 +2111,18 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": [],
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ],
                   "next": "ghost"
                 },
                 "failure": {
@@ -1907,11 +2156,18 @@
                     },
                     {
                       "reputation": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": [],
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ],
                   "next": "ghost"
                 },
                 "failure": {
@@ -1951,6 +2207,9 @@
                     {
                       "cure": "cursed",
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1961,6 +2220,9 @@
                     },
                     {
                       "ailment": "exhausted"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2000,6 +2262,9 @@
                     {
                       "cure": "cursed",
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2010,6 +2275,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2058,6 +2326,9 @@
                     },
                     {
                       "reputation": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2068,6 +2339,9 @@
                     },
                     {
                       "fatigue": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2109,6 +2383,9 @@
                     },
                     {
                       "supplies": 3
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2116,6 +2393,9 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2310,6 +2590,9 @@
                     },
                     {
                       "gold": 10
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2317,6 +2600,9 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2352,11 +2638,18 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -2430,6 +2723,9 @@
                     },
                     {
                       "item": "item-staff"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2437,6 +2733,9 @@
                   "effects": [
                     {
                       "item": "item-staff"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2469,6 +2768,9 @@
                     },
                     {
                       "rest": true
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2476,6 +2778,9 @@
                   "effects": [
                     {
                       "gold": 12
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2551,6 +2856,9 @@
                     },
                     {
                       "item": "item-flint"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2559,6 +2867,9 @@
                     {
                       "fatigue": 1,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2591,6 +2902,9 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2598,6 +2912,9 @@
                   "effects": [
                     {
                       "days": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2636,6 +2953,9 @@
                   "effects": [
                     {
                       "reputation": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2643,6 +2963,9 @@
                   "effects": [
                     {
                       "ailment": "exhausted"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2695,11 +3018,18 @@
                     },
                     {
                       "supplies": 5
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -2730,11 +3060,18 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -3074,6 +3411,9 @@
                     },
                     {
                       "reputation": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3084,6 +3424,9 @@
                     },
                     {
                       "ailment": "exhausted"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3119,6 +3462,9 @@
                     },
                     {
                       "gold": 5
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3126,6 +3472,9 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3161,6 +3510,9 @@
                     },
                     {
                       "supplies": 4
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3171,6 +3523,9 @@
                     },
                     {
                       "ailment": "exhausted"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3228,6 +3583,9 @@
                     },
                     {
                       "reputation": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3238,6 +3596,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3269,6 +3630,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3276,6 +3640,9 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3341,6 +3708,9 @@
                     {
                       "cure": "body",
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3349,6 +3719,9 @@
                     {
                       "cure": "ailments",
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3382,6 +3755,9 @@
                     {
                       "cure": "all",
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3389,6 +3765,9 @@
                   "effects": [
                     {
                       "rest": true
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3420,6 +3799,9 @@
                     },
                     {
                       "gold": 8
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3428,6 +3810,9 @@
                     {
                       "cure": "ailments",
                       "who": "actor"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3541,11 +3926,18 @@
                     },
                     {
                       "rumour": "street-friend"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -3576,11 +3968,18 @@
                   "effects": [
                     {
                       "gold": 10
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -3649,6 +4048,9 @@
                     },
                     {
                       "supplies": 3
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3659,6 +4061,9 @@
                     },
                     {
                       "days": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3711,6 +4116,9 @@
                     },
                     {
                       "reputation": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3718,6 +4126,9 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3772,6 +4183,9 @@
                     },
                     {
                       "cure": "outlawed"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3782,6 +4196,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3813,6 +4230,9 @@
                     },
                     {
                       "reputation": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3820,6 +4240,9 @@
                   "effects": [
                     {
                       "gold": 8
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4090,6 +4513,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4103,6 +4529,9 @@
                     },
                     {
                       "cure": "swornEnemy"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4137,6 +4566,9 @@
                     },
                     {
                       "days": 3
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4154,6 +4586,9 @@
                     {
                       "fatigue": 2,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4217,6 +4652,9 @@
                     },
                     {
                       "gold": 15
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4225,6 +4663,9 @@
                     {
                       "fatigue": 1,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4260,6 +4701,9 @@
                     },
                     {
                       "gold": 10
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4270,6 +4714,9 @@
                     },
                     {
                       "supplies": -4
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4306,6 +4753,9 @@
                     },
                     {
                       "cure": "outlawed"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4316,6 +4766,9 @@
                     },
                     {
                       "cure": "hunted"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4367,6 +4820,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4378,6 +4834,9 @@
                     },
                     {
                       "ailment": "exhausted"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4433,6 +4892,9 @@
                     },
                     {
                       "item": "item-staff"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4441,6 +4903,9 @@
                     {
                       "cure": "cursed",
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4611,6 +5076,9 @@
                     },
                     {
                       "gold": 15
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4624,6 +5092,9 @@
                     },
                     {
                       "days": 7
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4658,6 +5129,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4665,6 +5139,9 @@
                   "effects": [
                     {
                       "cure": "hunted"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4716,6 +5193,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4723,6 +5203,9 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4754,6 +5237,9 @@
                     },
                     {
                       "reputation": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4761,6 +5247,9 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4837,7 +5326,8 @@
                   ],
                   "next": "top"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "climb",
@@ -4881,7 +5371,8 @@
                   ],
                   "next": "top"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             },
             {
               "id": "sewer",
@@ -4917,7 +5408,98 @@
                   ],
                   "next": "top"
                 }
-              }
+              },
+              "clues": ["weakness", "lieutenant"]
+            },
+            {
+              "id": "known-way",
+              "approach": "finesse",
+              "difficulty": 0,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    },
+                    {
+                      "gold": 20
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "next": "top"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "top"
+                }
+              },
+              "clues": ["wayIn"],
+              "needs": {
+                "clue": "wayIn"
+              },
+              "replaces": "climb"
+            },
+            {
+              "id": "known-weakness",
+              "approach": "stealth",
+              "difficulty": 10,
+              "skill": "stealth",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 40
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick"
+                    }
+                  ],
+                  "next": "top"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "top"
+                }
+              },
+              "clues": ["weakness"],
+              "needs": {
+                "clue": "weakness"
+              },
+              "replaces": "sewer"
             }
           ]
         },
@@ -4964,7 +5546,8 @@
                   ],
                   "ending": "defeat"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "talk",
@@ -5007,7 +5590,8 @@
                   ],
                   "ending": "defeat"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             }
           ]
         }
@@ -5058,7 +5642,8 @@
                   ],
                   "next": "middle"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "shoot",
@@ -5094,7 +5679,8 @@
                   ],
                   "next": "middle"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             },
             {
               "id": "talk",
@@ -5133,7 +5719,93 @@
                   ],
                   "next": "middle"
                 }
-              }
+              },
+              "clues": ["weakness", "lieutenant"]
+            },
+            {
+              "id": "known-way",
+              "approach": "finesse",
+              "difficulty": 5,
+              "skill": "ranged",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "next": "middle"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "middle"
+                }
+              },
+              "clues": ["wayIn"],
+              "needs": {
+                "clue": "wayIn"
+              },
+              "replaces": "shoot"
+            },
+            {
+              "id": "known-weakness",
+              "approach": "words",
+              "difficulty": 10,
+              "skill": "intimidation",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "next": "middle"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "middle"
+                }
+              },
+              "clues": ["weakness"],
+              "needs": {
+                "clue": "weakness"
+              },
+              "replaces": "talk"
             }
           ]
         },
@@ -5173,7 +5845,8 @@
                   ],
                   "ending": "defeat"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "ward",
@@ -5213,7 +5886,8 @@
                   ],
                   "ending": "defeat"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             }
           ]
         }
@@ -5264,7 +5938,8 @@
                   ],
                   "next": "heart"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "rush",
@@ -5300,7 +5975,8 @@
                   ],
                   "next": "heart"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             },
             {
               "id": "candles",
@@ -5336,7 +6012,90 @@
                   ],
                   "next": "heart"
                 }
-              }
+              },
+              "clues": ["weakness", "lieutenant"]
+            },
+            {
+              "id": "known-way",
+              "approach": "force",
+              "difficulty": 5,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "next": "heart"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "cursed"
+                    }
+                  ],
+                  "next": "heart"
+                }
+              },
+              "clues": ["wayIn"],
+              "needs": {
+                "clue": "wayIn"
+              },
+              "replaces": "rush"
+            },
+            {
+              "id": "known-weakness",
+              "approach": "stealth",
+              "difficulty": 10,
+              "skill": "stealth",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "next": "heart"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "cursed"
+                    }
+                  ],
+                  "next": "heart"
+                }
+              },
+              "clues": ["weakness"],
+              "needs": {
+                "clue": "weakness"
+              },
+              "replaces": "candles"
             }
           ]
         },
@@ -5384,7 +6143,8 @@
                   ],
                   "ending": "defeat"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "seal",
@@ -5424,7 +6184,8 @@
                   ],
                   "ending": "defeat"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             }
           ]
         }
@@ -5480,7 +6241,8 @@
                   ],
                   "next": "river"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "track",
@@ -5519,7 +6281,8 @@
                   ],
                   "next": "river"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             },
             {
               "id": "shoot",
@@ -5555,7 +6318,93 @@
                   ],
                   "next": "river"
                 }
-              }
+              },
+              "clues": ["weakness", "lieutenant"]
+            },
+            {
+              "id": "known-way",
+              "approach": "wits",
+              "difficulty": 10,
+              "skill": "survival",
+              "bonusFor": {
+                "pathfinder": 10
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": -3
+                    }
+                  ],
+                  "next": "river"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "river"
+                }
+              },
+              "clues": ["wayIn"],
+              "needs": {
+                "clue": "wayIn"
+              },
+              "replaces": "track"
+            },
+            {
+              "id": "known-weakness",
+              "approach": "finesse",
+              "difficulty": 0,
+              "skill": "ranged",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "next": "river"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "river"
+                }
+              },
+              "clues": ["weakness"],
+              "needs": {
+                "clue": "weakness"
+              },
+              "replaces": "shoot"
             }
           ]
         },
@@ -5599,7 +6448,8 @@
                   ],
                   "ending": "defeat"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "call",
@@ -5634,7 +6484,8 @@
                   ],
                   "ending": "defeat"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             }
           ]
         }
@@ -5685,7 +6536,8 @@
                   ],
                   "next": "verdict"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "sway",
@@ -5721,7 +6573,8 @@
                   ],
                   "next": "verdict"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             },
             {
               "id": "threaten",
@@ -5757,7 +6610,90 @@
                   ],
                   "next": "verdict"
                 }
-              }
+              },
+              "clues": ["weakness", "lieutenant"]
+            },
+            {
+              "id": "known-way",
+              "approach": "words",
+              "difficulty": 5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 3
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ],
+                  "next": "verdict"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "swornEnemy"
+                    }
+                  ],
+                  "next": "verdict"
+                }
+              },
+              "clues": ["wayIn"],
+              "needs": {
+                "clue": "wayIn"
+              },
+              "replaces": "sway"
+            },
+            {
+              "id": "known-weakness",
+              "approach": "force",
+              "difficulty": 5,
+              "skill": "intimidation",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 3
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ],
+                  "next": "verdict"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "verdict"
+                }
+              },
+              "clues": ["weakness"],
+              "needs": {
+                "clue": "weakness"
+              },
+              "replaces": "threaten"
             }
           ]
         },
@@ -5803,7 +6739,8 @@
                   ],
                   "ending": "defeat"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "witness",
@@ -5839,7 +6776,8 @@
                   ],
                   "ending": "defeat"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             }
           ]
         }
@@ -5895,7 +6833,8 @@
                   ],
                   "next": "crest"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "fuse",
@@ -5927,7 +6866,8 @@
                   ],
                   "next": "crest"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             },
             {
               "id": "warn",
@@ -5966,7 +6906,89 @@
                   ],
                   "next": "crest"
                 }
-              }
+              },
+              "clues": ["weakness", "lieutenant"]
+            },
+            {
+              "id": "known-way",
+              "approach": "wits",
+              "difficulty": 5,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 3
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "crest"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "crest"
+                }
+              },
+              "clues": ["wayIn"],
+              "needs": {
+                "clue": "wayIn"
+              },
+              "replaces": "fuse"
+            },
+            {
+              "id": "known-weakness",
+              "approach": "words",
+              "difficulty": 15,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 3
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "crest"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "outlawed"
+                    },
+                    {
+                      "reputation": -2
+                    }
+                  ],
+                  "next": "crest"
+                }
+              },
+              "clues": ["weakness"],
+              "needs": {
+                "clue": "weakness"
+              },
+              "replaces": "warn"
             }
           ]
         },
@@ -6006,7 +7028,8 @@
                   ],
                   "ending": "defeat"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "talk",
@@ -6038,7 +7061,8 @@
                   ],
                   "ending": "defeat"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             }
           ]
         }
@@ -6435,6 +7459,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -6442,6 +7469,9 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -6474,11 +7504,18 @@
                   "effects": [
                     {
                       "gold": 20
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -6515,11 +7552,18 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -6570,6 +7614,9 @@
                   "effects": [
                     {
                       "supplies": 14
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -6577,6 +7624,9 @@
                   "effects": [
                     {
                       "supplies": 8
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -6610,6 +7660,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -6617,6 +7670,9 @@
                   "effects": [
                     {
                       "supplies": 7
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -6687,6 +7743,9 @@
                     },
                     {
                       "rumour": "villain-plans"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -6697,6 +7756,9 @@
                     },
                     {
                       "supplies": 4
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -6730,6 +7792,9 @@
                   "effects": [
                     {
                       "gold": 18
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -6737,6 +7802,9 @@
                   "effects": [
                     {
                       "supplies": 6
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -6815,6 +7883,9 @@
                     },
                     {
                       "gold": 4
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -6822,6 +7893,9 @@
                   "effects": [
                     {
                       "supplies": 13
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -6857,6 +7931,9 @@
                     },
                     {
                       "gold": 5
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -6867,6 +7944,9 @@
                     },
                     {
                       "fatigue": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -6921,6 +8001,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -6928,6 +8011,9 @@
                   "effects": [
                     {
                       "supplies": 6
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -6963,6 +8049,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -6970,6 +8059,9 @@
                   "effects": [
                     {
                       "supplies": 6
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7148,6 +8240,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7155,6 +8250,9 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7222,6 +8320,9 @@
                   "effects": [
                     {
                       "supplies": 15
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7229,6 +8330,9 @@
                   "effects": [
                     {
                       "supplies": 9
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7265,6 +8369,9 @@
                   "effects": [
                     {
                       "supplies": 10
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7272,6 +8379,9 @@
                   "effects": [
                     {
                       "supplies": 6
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7340,6 +8450,9 @@
                   "effects": [
                     {
                       "supplies": 10
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7347,6 +8460,9 @@
                   "effects": [
                     {
                       "supplies": 6
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7377,6 +8493,9 @@
                   "effects": [
                     {
                       "supplies": 9
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7384,6 +8503,9 @@
                   "effects": [
                     {
                       "supplies": 5
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7446,6 +8568,9 @@
                     {
                       "cure": "ailments",
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7453,6 +8578,9 @@
                   "effects": [
                     {
                       "supplies": 7
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7483,6 +8611,9 @@
                   "effects": [
                     {
                       "supplies": 12
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7490,6 +8621,9 @@
                   "effects": [
                     {
                       "supplies": 7
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7557,6 +8691,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7565,6 +8702,9 @@
                     {
                       "fatigue": 1,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7621,6 +8761,9 @@
                   "effects": [
                     {
                       "days": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7628,6 +8771,9 @@
                   "effects": [
                     {
                       "days": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7808,6 +8954,9 @@
                   "effects": [
                     {
                       "supplies": 10
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7815,6 +8964,9 @@
                   "effects": [
                     {
                       "supplies": 6
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7881,6 +9033,9 @@
                   "effects": [
                     {
                       "gold": 25
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7888,6 +9043,9 @@
                   "effects": [
                     {
                       "days": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7918,13 +9076,20 @@
               "skill": "endurance",
               "outcomes": {
                 "critical-success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "success": {
                   "effects": [
                     {
                       "fatigue": 1,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7959,11 +9124,18 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -8007,6 +9179,9 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8015,6 +9190,9 @@
                     {
                       "fatigue": 1,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8050,6 +9228,9 @@
                     },
                     {
                       "gold": 5
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8057,6 +9238,9 @@
                   "effects": [
                     {
                       "days": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8132,6 +9316,9 @@
                     },
                     {
                       "rest": true
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8139,6 +9326,9 @@
                   "effects": [
                     {
                       "supplies": 6
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8191,6 +9381,9 @@
                     },
                     {
                       "rumour": "stranger-east"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8198,6 +9391,9 @@
                   "effects": [
                     {
                       "rest": true
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8247,6 +9443,9 @@
                   "effects": [
                     {
                       "gold": 30
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8257,6 +9456,9 @@
                     },
                     {
                       "item": "item-lantern"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8288,6 +9490,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8295,6 +9500,9 @@
                   "effects": [
                     {
                       "gold": 8
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8324,6 +9532,9 @@
                   "effects": [
                     {
                       "gold": 20
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8331,6 +9542,9 @@
                   "effects": [
                     {
                       "gold": 10
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8385,6 +9599,9 @@
                   "effects": [
                     {
                       "gold": 18
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8392,6 +9609,9 @@
                   "effects": [
                     {
                       "gold": 6
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8420,6 +9640,9 @@
                     },
                     {
                       "supplies": 5
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8427,6 +9650,9 @@
                   "effects": [
                     {
                       "gold": 8
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8495,13 +9721,20 @@
               "notable": true,
               "outcomes": {
                 "critical-success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "success": {
                   "effects": [
                     {
                       "fatigue": 1,
                       "who": "weakest"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8533,6 +9766,9 @@
                   "effects": [
                     {
                       "days": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8544,6 +9780,9 @@
                     {
                       "fatigue": 1,
                       "who": "weakest"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8613,13 +9852,20 @@
               "notable": true,
               "outcomes": {
                 "critical-success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "success": {
                   "effects": [
                     {
                       "fatigue": 1,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8660,6 +9906,9 @@
                   "effects": [
                     {
                       "reputation": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8668,6 +9917,9 @@
                     {
                       "fatigue": 1,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8734,11 +9986,18 @@
                   "effects": [
                     {
                       "supplies": 4
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -8763,13 +10022,20 @@
               "skill": "athletics",
               "outcomes": {
                 "critical-success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "success": {
                   "effects": [
                     {
                       "fatigue": 1,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8838,6 +10104,9 @@
                   "effects": [
                     {
                       "supplies": 8
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8845,6 +10114,9 @@
                   "effects": [
                     {
                       "supplies": 5
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8879,6 +10151,9 @@
                     {
                       "cure": "gravelyIll",
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8887,6 +10162,9 @@
                     {
                       "cure": "ailments",
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10210,6 +11488,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10218,6 +11499,9 @@
                     {
                       "cure": "cursed",
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10247,6 +11531,9 @@
                     },
                     {
                       "item": "item-antidote"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10255,6 +11542,9 @@
                     {
                       "cure": "ailments",
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10303,6 +11593,9 @@
                   "effects": [
                     {
                       "gold": 45
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10313,6 +11606,9 @@
                     },
                     {
                       "fatigue": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10349,6 +11645,9 @@
                   "effects": [
                     {
                       "gold": 40
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10359,6 +11658,9 @@
                     },
                     {
                       "days": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10411,6 +11713,9 @@
                     },
                     {
                       "item": "item-blessed-blade"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10418,6 +11723,9 @@
                   "effects": [
                     {
                       "gold": 20
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10449,6 +11757,9 @@
                     },
                     {
                       "supplies": 6
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10456,6 +11767,9 @@
                   "effects": [
                     {
                       "gold": 15
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10521,6 +11835,9 @@
                   "effects": [
                     {
                       "gold": 40
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10532,6 +11849,9 @@
                     {
                       "fatigue": 1,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10571,6 +11891,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10578,6 +11901,9 @@
                   "effects": [
                     {
                       "gold": 15
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10624,6 +11950,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10631,6 +11960,9 @@
                   "effects": [
                     {
                       "gold": 30
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10665,6 +11997,9 @@
                     },
                     {
                       "villain": -2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10672,6 +12007,9 @@
                   "effects": [
                     {
                       "gold": 15
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10718,6 +12056,9 @@
                   "effects": [
                     {
                       "villain": -4
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10725,6 +12066,9 @@
                   "effects": [
                     {
                       "villain": -2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10753,6 +12097,9 @@
                     },
                     {
                       "item": "item-antidote"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10760,6 +12107,9 @@
                   "effects": [
                     {
                       "villain": -2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10813,6 +12163,9 @@
                     },
                     {
                       "gold": 20
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10823,6 +12176,9 @@
                     },
                     {
                       "gold": 10
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10856,6 +12212,9 @@
                   "effects": [
                     {
                       "reputation": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10866,6 +12225,9 @@
                     },
                     {
                       "fatigue": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10918,6 +12280,9 @@
                     },
                     {
                       "gold": 10
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10925,6 +12290,9 @@
                   "effects": [
                     {
                       "villain": -2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10951,6 +12319,9 @@
                   "effects": [
                     {
                       "villain": -4
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -10958,6 +12329,9 @@
                   "effects": [
                     {
                       "villain": -2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -11004,6 +12378,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -11014,6 +12391,9 @@
                     },
                     {
                       "item": "item-map"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -11039,6 +12419,9 @@
                   "effects": [
                     {
                       "gold": 45
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -11046,6 +12429,9 @@
                   "effects": [
                     {
                       "gold": 25
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -11096,6 +12482,9 @@
                     },
                     {
                       "reputation": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -11106,6 +12495,9 @@
                     },
                     {
                       "fatigue": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -11141,6 +12533,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -11148,6 +12543,9 @@
                   "effects": [
                     {
                       "gold": 20
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -11216,7 +12614,8 @@
                   ],
                   "next": "step2"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "ward",
@@ -11255,7 +12654,8 @@
                   ],
                   "next": "step2"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             },
             {
               "id": "shadow",
@@ -11293,7 +12693,59 @@
                   ],
                   "next": "step2"
                 }
-              }
+              },
+              "clues": ["weakness", "lieutenant"]
+            },
+            {
+              "id": "known-weakness",
+              "approach": "stealth",
+              "difficulty": 5,
+              "skill": "stealth",
+              "bonusFor": {
+                "unseen": 10
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "pressure": 1
+                    }
+                  ],
+                  "next": "step2"
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "pressure": 1
+                    }
+                  ],
+                  "next": "step2"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "next": "step2"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "outOfFight": "actor"
+                    }
+                  ],
+                  "next": "step2"
+                }
+              },
+              "clues": ["weakness"],
+              "needs": {
+                "clue": "weakness"
+              },
+              "replaces": "shadow"
             }
           ]
         },
@@ -11332,7 +12784,8 @@
                   ],
                   "next": "step3"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "smother",
@@ -11371,7 +12824,8 @@
                   ],
                   "next": "step3"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             }
           ]
         },
@@ -11411,7 +12865,8 @@
                   ],
                   "next": "step4"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "shoot",
@@ -11447,7 +12902,8 @@
                   ],
                   "next": "step4"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             }
           ]
         },
@@ -11488,7 +12944,8 @@
                   ],
                   "ending": "defeat"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "free",
@@ -11525,7 +12982,8 @@
                   ],
                   "ending": "defeat"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             },
             {
               "id": "read",
@@ -11562,7 +13020,8 @@
                   ],
                   "ending": "defeat"
                 }
-              }
+              },
+              "clues": ["weakness", "lieutenant"]
             }
           ]
         },
@@ -11635,7 +13094,8 @@
                   ],
                   "next": "step2"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "water",
@@ -11671,7 +13131,8 @@
                   ],
                   "next": "step2"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             },
             {
               "id": "climb",
@@ -11709,7 +13170,59 @@
                   ],
                   "next": "step2"
                 }
-              }
+              },
+              "clues": ["weakness", "lieutenant"]
+            },
+            {
+              "id": "known-weakness",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "athletics",
+              "bonusFor": {
+                "climber": 15
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "pressure": 1
+                    }
+                  ],
+                  "next": "step2"
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "pressure": 1
+                    }
+                  ],
+                  "next": "step2"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "next": "step2"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    },
+                    {
+                      "outOfFight": "actor"
+                    }
+                  ],
+                  "next": "step2"
+                }
+              },
+              "clues": ["weakness"],
+              "needs": {
+                "clue": "weakness"
+              },
+              "replaces": "climb"
             }
           ]
         },
@@ -11748,7 +13261,8 @@
                   ],
                   "next": "step3"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "cover",
@@ -11783,7 +13297,8 @@
                   ],
                   "next": "step3"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             }
           ]
         },
@@ -11822,7 +13337,8 @@
                   ],
                   "next": "step4"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "spell",
@@ -11858,7 +13374,8 @@
                   ],
                   "next": "step4"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             }
           ]
         },
@@ -11899,7 +13416,8 @@
                   ],
                   "ending": "defeat"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "taunt",
@@ -11940,7 +13458,8 @@
                   ],
                   "ending": "defeat"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             }
           ]
         },
@@ -12013,7 +13532,8 @@
                   ],
                   "next": "step2"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "audit",
@@ -12048,7 +13568,8 @@
                   ],
                   "next": "step2"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             },
             {
               "id": "dark",
@@ -12086,7 +13607,59 @@
                   ],
                   "next": "step2"
                 }
-              }
+              },
+              "clues": ["weakness", "lieutenant"]
+            },
+            {
+              "id": "known-weakness",
+              "approach": "stealth",
+              "difficulty": 5,
+              "skill": "stealth",
+              "bonusFor": {
+                "darkvision": 15
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "pressure": 1
+                    }
+                  ],
+                  "next": "step2"
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "pressure": 1
+                    }
+                  ],
+                  "next": "step2"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "next": "step2"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    },
+                    {
+                      "outOfFight": "actor"
+                    }
+                  ],
+                  "next": "step2"
+                }
+              },
+              "clues": ["weakness"],
+              "needs": {
+                "clue": "weakness"
+              },
+              "replaces": "dark"
             }
           ]
         },
@@ -12129,7 +13702,8 @@
                   ],
                   "next": "step3"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "net",
@@ -12164,7 +13738,8 @@
                   ],
                   "next": "step3"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             }
           ]
         },
@@ -12203,7 +13778,8 @@
                   ],
                   "next": "step4"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "lie",
@@ -12241,7 +13817,8 @@
                   ],
                   "next": "step4"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             }
           ]
         },
@@ -12282,7 +13859,8 @@
                   ],
                   "ending": "defeat"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "burn",
@@ -12322,7 +13900,8 @@
                   ],
                   "ending": "defeat"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             }
           ]
         },
@@ -12395,7 +13974,8 @@
                   ],
                   "next": "step2"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "fire",
@@ -12433,7 +14013,8 @@
                   ],
                   "next": "step2"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             },
             {
               "id": "song",
@@ -12468,7 +14049,56 @@
                   ],
                   "next": "step2"
                 }
-              }
+              },
+              "clues": ["weakness", "lieutenant"]
+            },
+            {
+              "id": "known-weakness",
+              "approach": "magic",
+              "difficulty": 5,
+              "skill": "magic",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "pressure": 1
+                    }
+                  ],
+                  "next": "step2"
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "pressure": 1
+                    }
+                  ],
+                  "next": "step2"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "next": "step2"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "cursed"
+                    },
+                    {
+                      "outOfFight": "actor"
+                    }
+                  ],
+                  "next": "step2"
+                }
+              },
+              "clues": ["weakness"],
+              "needs": {
+                "clue": "weakness"
+              },
+              "replaces": "song"
             }
           ]
         },
@@ -12514,7 +14144,8 @@
                   ],
                   "next": "step3"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "charge",
@@ -12549,7 +14180,8 @@
                   ],
                   "next": "step3"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             }
           ]
         },
@@ -12592,7 +14224,8 @@
                   ],
                   "next": "step4"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "swim",
@@ -12627,7 +14260,8 @@
                   ],
                   "next": "step4"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             }
           ]
         },
@@ -12668,7 +14302,8 @@
                   ],
                   "ending": "defeat"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "strike",
@@ -12705,7 +14340,8 @@
                   ],
                   "ending": "defeat"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             }
           ]
         },
@@ -12778,7 +14414,8 @@
                   ],
                   "next": "step2"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "rush",
@@ -12813,7 +14450,56 @@
                   ],
                   "next": "step2"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
+            },
+            {
+              "id": "known-weakness",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "pressure": 1
+                    }
+                  ],
+                  "next": "step2"
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "pressure": 1
+                    }
+                  ],
+                  "next": "step2"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "next": "step2"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    },
+                    {
+                      "outOfFight": "actor"
+                    }
+                  ],
+                  "next": "step2"
+                }
+              },
+              "clues": ["weakness"],
+              "needs": {
+                "clue": "weakness"
+              },
+              "replaces": "rush"
             }
           ]
         },
@@ -12852,7 +14538,8 @@
                   ],
                   "next": "step3"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "smoke",
@@ -12890,7 +14577,8 @@
                   ],
                   "next": "step3"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             }
           ]
         },
@@ -12929,7 +14617,8 @@
                   ],
                   "next": "step4"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "shot",
@@ -12964,7 +14653,8 @@
                   ],
                   "next": "step4"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             }
           ]
         },
@@ -13005,7 +14695,8 @@
                   ],
                   "ending": "defeat"
                 }
-              }
+              },
+              "clues": ["insideAlly", "lieutenant"]
             },
             {
               "id": "trick",
@@ -13044,7 +14735,8 @@
                   ],
                   "ending": "defeat"
                 }
-              }
+              },
+              "clues": ["wayIn", "truePlan"]
             }
           ]
         },
@@ -13689,7 +15381,8 @@
                   ],
                   "next": "step2"
                 }
-              }
+              },
+              "clues": ["lieutenant"]
             },
             {
               "id": "woods",
@@ -13728,7 +15421,8 @@
                   ],
                   "next": "step2"
                 }
-              }
+              },
+              "clues": ["lieutenant"]
             }
           ]
         },
@@ -13767,7 +15461,8 @@
                   ],
                   "next": "step3"
                 }
-              }
+              },
+              "clues": ["lieutenant"]
             },
             {
               "id": "refuse",
@@ -13802,7 +15497,8 @@
                   ],
                   "next": "step3"
                 }
-              }
+              },
+              "clues": ["lieutenant"]
             }
           ]
         },
@@ -13851,7 +15547,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "clues": ["lieutenant"]
             },
             {
               "id": "bribe",
@@ -13896,7 +15593,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "clues": ["lieutenant"]
             }
           ]
         },
@@ -15557,6 +17255,9 @@
                     {
                       "away": "actor",
                       "turns": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -15565,6 +17266,9 @@
                     {
                       "away": "actor",
                       "turns": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -15637,6 +17341,9 @@
                     {
                       "away": "actor",
                       "turns": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -15648,6 +17355,9 @@
                     {
                       "away": "actor",
                       "turns": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -15719,6 +17429,9 @@
                     {
                       "away": "actor",
                       "turns": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -15730,6 +17443,9 @@
                     {
                       "away": "actor",
                       "turns": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -15770,11 +17486,18 @@
                   "effects": [
                     {
                       "supplies": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -15829,6 +17552,9 @@
                     {
                       "away": "actor",
                       "turns": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -15840,6 +17566,9 @@
                     {
                       "away": "actor",
                       "turns": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -15911,6 +17640,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -15918,6 +17650,9 @@
                   "effects": [
                     {
                       "rest": true
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -15950,6 +17685,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -15957,6 +17695,9 @@
                   "effects": [
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16021,6 +17762,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16031,6 +17775,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16069,6 +17816,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16076,6 +17826,9 @@
                   "effects": [
                     {
                       "supplies": 3
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16261,6 +18014,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16268,6 +18024,9 @@
                   "effects": [
                     {
                       "villain": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16326,6 +18085,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16333,6 +18095,9 @@
                   "effects": [
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16382,6 +18147,9 @@
                     },
                     {
                       "villain": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16389,6 +18157,9 @@
                   "effects": [
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16422,6 +18193,9 @@
                   "effects": [
                     {
                       "attitude": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16429,6 +18203,9 @@
                   "effects": [
                     {
                       "attitude": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16505,6 +18282,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16515,6 +18295,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16553,6 +18336,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16560,6 +18346,9 @@
                   "effects": [
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16632,6 +18421,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16642,6 +18434,9 @@
                     },
                     {
                       "item": "item-healing-potion"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16679,6 +18474,9 @@
                     },
                     {
                       "item": "item-healing-potion"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16692,6 +18490,9 @@
                     },
                     {
                       "attitude": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16757,6 +18558,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16764,6 +18568,9 @@
                   "effects": [
                     {
                       "gold": 5
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16799,6 +18606,9 @@
                     },
                     {
                       "gold": 4
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16806,6 +18616,9 @@
                   "effects": [
                     {
                       "gold": 3
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16872,6 +18685,9 @@
                     },
                     {
                       "attitude": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16879,6 +18695,9 @@
                   "effects": [
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16915,6 +18734,9 @@
                     },
                     {
                       "attitude": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16922,6 +18744,9 @@
                   "effects": [
                     {
                       "attitude": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16988,6 +18813,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16995,6 +18823,9 @@
                   "effects": [
                     {
                       "villain": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17030,6 +18861,9 @@
                     },
                     {
                       "attitude": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17040,6 +18874,9 @@
                     },
                     {
                       "attitude": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17118,6 +18955,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17128,6 +18968,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17166,6 +19009,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17173,6 +19019,9 @@
                   "effects": [
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17238,6 +19087,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17245,6 +19097,9 @@
                   "effects": [
                     {
                       "rumour": "rumour-spy"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17273,6 +19128,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17280,6 +19138,9 @@
                   "effects": [
                     {
                       "rumour": "rumour-hoard"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17336,6 +19197,9 @@
                   "effects": [
                     {
                       "gold": 8
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17343,6 +19207,9 @@
                   "effects": [
                     {
                       "days": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17378,6 +19245,9 @@
                   "effects": [
                     {
                       "attitude": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17385,6 +19255,9 @@
                   "effects": [
                     {
                       "attitude": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17455,6 +19328,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17465,6 +19341,9 @@
                     },
                     {
                       "attitude": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17501,6 +19380,9 @@
                     },
                     {
                       "attitude": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17511,6 +19393,9 @@
                     },
                     {
                       "attitude": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17578,6 +19463,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17588,6 +19476,9 @@
                     },
                     {
                       "attitude": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17623,11 +19514,18 @@
                   "effects": [
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -17695,6 +19593,9 @@
                     },
                     {
                       "attitude": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17702,6 +19603,9 @@
                   "effects": [
                     {
                       "supplies": 3
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17737,6 +19641,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17747,6 +19654,9 @@
                     },
                     {
                       "attitude": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17820,6 +19730,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17827,6 +19740,9 @@
                   "effects": [
                     {
                       "fatigue": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17866,6 +19782,9 @@
                   "effects": [
                     {
                       "attitude": 3
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17873,6 +19792,9 @@
                   "effects": [
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17942,6 +19864,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17949,6 +19874,9 @@
                   "effects": [
                     {
                       "villain": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17981,6 +19909,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17988,6 +19919,9 @@
                   "effects": [
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -18256,61 +20190,1347 @@
           ]
         }
       }
+    },
+    {
+      "id": "clue-hermit",
+      "kind": "investigation",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "family": "body",
+      "since": 2,
+      "when": {
+        "clue": "weakness"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "ask",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "search",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "clue-old-battlefield",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "family": "body",
+      "since": 2,
+      "when": {
+        "clue": "weakness"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "read",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "poisoned"
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "dig",
+              "approach": "care",
+              "difficulty": 0,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "clue-smugglers",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "family": "standing",
+      "since": 2,
+      "when": {
+        "clue": "wayIn"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "bargain",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "wayIn"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "wayIn"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "drink",
+              "approach": "finesse",
+              "difficulty": -5,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "wayIn"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "wayIn"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "clue-old-plans",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "family": "body",
+      "since": 2,
+      "when": {
+        "clue": "wayIn"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "read",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "wayIn"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "wayIn"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "climb",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "wayIn"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "wayIn"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "clue-deserter",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "family": "standing",
+      "since": 2,
+      "when": {
+        "clue": "insideAlly"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "reassure",
+              "approach": "care",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "insideAlly"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "insideAlly"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "threaten",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "intimidation",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "insideAlly"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "insideAlly"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "clue-letters",
+      "kind": "investigation",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "family": "body",
+      "since": 2,
+      "when": {
+        "clue": "insideAlly"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "open",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "insideAlly"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "insideAlly"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick"
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "track",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "insideAlly"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "insideAlly"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "clue-ledger-burnt",
+      "kind": "investigation",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "family": "body",
+      "since": 2,
+      "when": {
+        "clue": "truePlan"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "pick",
+              "approach": "finesse",
+              "difficulty": -5,
+              "skill": "stealth",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "ask",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "clue-prisoner",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "family": "body",
+      "since": 2,
+      "when": {
+        "clue": "truePlan"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "free",
+              "approach": "stealth",
+              "difficulty": -10,
+              "skill": "stealth",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "fight",
+              "approach": "force",
+              "difficulty": -10,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "clue-tavern-boast",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "family": "standing",
+      "since": 2,
+      "when": {
+        "clue": "lieutenant"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "drink",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "lieutenant"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "lieutenant"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "flatter",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "lieutenant"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "lieutenant"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "clue-wanted-poster",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "family": "standing",
+      "since": 2,
+      "when": {
+        "clue": "lieutenant"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "ask",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "lieutenant"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "lieutenant"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "follow",
+              "approach": "stealth",
+              "difficulty": -10,
+              "skill": "stealth",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "lieutenant"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "lieutenant"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "villains": [
     {
       "id": "villain-lantern-widow",
       "gender": "f",
-      "bossId": "boss-lantern-widow"
+      "bossId": "boss-lantern-widow",
+      "clues": [
+        {
+          "id": "clue-lantern-widow-weakness",
+          "kind": "weakness"
+        },
+        {
+          "id": "clue-lantern-widow-wayIn",
+          "kind": "wayIn"
+        },
+        {
+          "id": "clue-lantern-widow-insideAlly",
+          "kind": "insideAlly"
+        },
+        {
+          "id": "clue-lantern-widow-truePlan",
+          "kind": "truePlan"
+        },
+        {
+          "id": "clue-lantern-widow-lieutenant",
+          "kind": "lieutenant"
+        }
+      ]
     },
     {
       "id": "villain-saltless-king",
       "gender": "m",
-      "bossId": "boss-salt-colossus"
+      "bossId": "boss-salt-colossus",
+      "clues": [
+        {
+          "id": "clue-saltless-king-weakness",
+          "kind": "weakness"
+        },
+        {
+          "id": "clue-saltless-king-wayIn",
+          "kind": "wayIn"
+        },
+        {
+          "id": "clue-saltless-king-insideAlly",
+          "kind": "insideAlly"
+        },
+        {
+          "id": "clue-saltless-king-truePlan",
+          "kind": "truePlan"
+        },
+        {
+          "id": "clue-saltless-king-lieutenant",
+          "kind": "lieutenant"
+        }
+      ]
     },
     {
       "id": "villain-grey-ledger",
       "gender": "m",
-      "bossId": "boss-ledger-golem"
+      "bossId": "boss-ledger-golem",
+      "clues": [
+        {
+          "id": "clue-grey-ledger-weakness",
+          "kind": "weakness"
+        },
+        {
+          "id": "clue-grey-ledger-wayIn",
+          "kind": "wayIn"
+        },
+        {
+          "id": "clue-grey-ledger-insideAlly",
+          "kind": "insideAlly"
+        },
+        {
+          "id": "clue-grey-ledger-truePlan",
+          "kind": "truePlan"
+        },
+        {
+          "id": "clue-grey-ledger-lieutenant",
+          "kind": "lieutenant"
+        }
+      ]
     },
     {
       "id": "villain-bog-abbess",
       "gender": "f",
-      "bossId": "boss-bog-mother"
+      "bossId": "boss-bog-mother",
+      "clues": [
+        {
+          "id": "clue-bog-abbess-weakness",
+          "kind": "weakness"
+        },
+        {
+          "id": "clue-bog-abbess-wayIn",
+          "kind": "wayIn"
+        },
+        {
+          "id": "clue-bog-abbess-insideAlly",
+          "kind": "insideAlly"
+        },
+        {
+          "id": "clue-bog-abbess-truePlan",
+          "kind": "truePlan"
+        },
+        {
+          "id": "clue-bog-abbess-lieutenant",
+          "kind": "lieutenant"
+        }
+      ]
     },
     {
       "id": "villain-smiling-knife",
       "gender": "n",
-      "bossId": "boss-smiling-knife"
+      "bossId": "boss-smiling-knife",
+      "clues": [
+        {
+          "id": "clue-smiling-knife-weakness",
+          "kind": "weakness"
+        },
+        {
+          "id": "clue-smiling-knife-wayIn",
+          "kind": "wayIn"
+        },
+        {
+          "id": "clue-smiling-knife-insideAlly",
+          "kind": "insideAlly"
+        },
+        {
+          "id": "clue-smiling-knife-truePlan",
+          "kind": "truePlan"
+        },
+        {
+          "id": "clue-smiling-knife-lieutenant",
+          "kind": "lieutenant"
+        }
+      ]
     },
     {
       "id": "villain-hundred-voices",
-      "gender": "m"
+      "gender": "m",
+      "clues": [
+        {
+          "id": "clue-hundred-voices-weakness",
+          "kind": "weakness"
+        },
+        {
+          "id": "clue-hundred-voices-wayIn",
+          "kind": "wayIn"
+        },
+        {
+          "id": "clue-hundred-voices-insideAlly",
+          "kind": "insideAlly"
+        },
+        {
+          "id": "clue-hundred-voices-truePlan",
+          "kind": "truePlan"
+        },
+        {
+          "id": "clue-hundred-voices-lieutenant",
+          "kind": "lieutenant"
+        }
+      ]
     },
     {
       "id": "villain-ash-cartographer",
-      "gender": "f"
+      "gender": "f",
+      "clues": [
+        {
+          "id": "clue-ash-cartographer-weakness",
+          "kind": "weakness"
+        },
+        {
+          "id": "clue-ash-cartographer-wayIn",
+          "kind": "wayIn"
+        },
+        {
+          "id": "clue-ash-cartographer-insideAlly",
+          "kind": "insideAlly"
+        },
+        {
+          "id": "clue-ash-cartographer-truePlan",
+          "kind": "truePlan"
+        },
+        {
+          "id": "clue-ash-cartographer-lieutenant",
+          "kind": "lieutenant"
+        }
+      ]
     },
     {
       "id": "villain-tithe-taker",
-      "gender": "m"
+      "gender": "m",
+      "clues": [
+        {
+          "id": "clue-tithe-taker-weakness",
+          "kind": "weakness"
+        },
+        {
+          "id": "clue-tithe-taker-wayIn",
+          "kind": "wayIn"
+        },
+        {
+          "id": "clue-tithe-taker-insideAlly",
+          "kind": "insideAlly"
+        },
+        {
+          "id": "clue-tithe-taker-truePlan",
+          "kind": "truePlan"
+        },
+        {
+          "id": "clue-tithe-taker-lieutenant",
+          "kind": "lieutenant"
+        }
+      ]
     },
     {
       "id": "villain-glass-child",
-      "gender": "n"
+      "gender": "n",
+      "clues": [
+        {
+          "id": "clue-glass-child-weakness",
+          "kind": "weakness"
+        },
+        {
+          "id": "clue-glass-child-wayIn",
+          "kind": "wayIn"
+        },
+        {
+          "id": "clue-glass-child-insideAlly",
+          "kind": "insideAlly"
+        },
+        {
+          "id": "clue-glass-child-truePlan",
+          "kind": "truePlan"
+        },
+        {
+          "id": "clue-glass-child-lieutenant",
+          "kind": "lieutenant"
+        }
+      ]
     },
     {
       "id": "villain-thorn-margrave",
-      "gender": "m"
+      "gender": "m",
+      "clues": [
+        {
+          "id": "clue-thorn-margrave-weakness",
+          "kind": "weakness"
+        },
+        {
+          "id": "clue-thorn-margrave-wayIn",
+          "kind": "wayIn"
+        },
+        {
+          "id": "clue-thorn-margrave-insideAlly",
+          "kind": "insideAlly"
+        },
+        {
+          "id": "clue-thorn-margrave-truePlan",
+          "kind": "truePlan"
+        },
+        {
+          "id": "clue-thorn-margrave-lieutenant",
+          "kind": "lieutenant"
+        }
+      ]
     },
     {
       "id": "villain-drowned-choir",
-      "gender": "f"
+      "gender": "f",
+      "clues": [
+        {
+          "id": "clue-drowned-choir-weakness",
+          "kind": "weakness"
+        },
+        {
+          "id": "clue-drowned-choir-wayIn",
+          "kind": "wayIn"
+        },
+        {
+          "id": "clue-drowned-choir-insideAlly",
+          "kind": "insideAlly"
+        },
+        {
+          "id": "clue-drowned-choir-truePlan",
+          "kind": "truePlan"
+        },
+        {
+          "id": "clue-drowned-choir-lieutenant",
+          "kind": "lieutenant"
+        }
+      ]
     },
     {
       "id": "villain-rust-prophet",
-      "gender": "m"
+      "gender": "m",
+      "clues": [
+        {
+          "id": "clue-rust-prophet-weakness",
+          "kind": "weakness"
+        },
+        {
+          "id": "clue-rust-prophet-wayIn",
+          "kind": "wayIn"
+        },
+        {
+          "id": "clue-rust-prophet-insideAlly",
+          "kind": "insideAlly"
+        },
+        {
+          "id": "clue-rust-prophet-truePlan",
+          "kind": "truePlan"
+        },
+        {
+          "id": "clue-rust-prophet-lieutenant",
+          "kind": "lieutenant"
+        }
+      ]
     }
   ],
   "goals": [

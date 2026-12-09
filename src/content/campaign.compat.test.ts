@@ -1,19 +1,33 @@
 /**
  * Spec 020 (FR-030, SC-007): campaigns played before the plot replay exactly as they were told.
  *
- * The fixtures were recorded on the engine of spec 018/019, before any plot rule. To record them again (only if the
- * pre-feature engine itself is meant to change): `RECORD_FIXTURES=1 npx vitest run src/content/campaign.compat.test.ts`.
+ * `campaigns-pre-020.json` was recorded on the engine of spec 018/019, before any plot rule
+ * (`RECORD_FIXTURES=pre`); `campaigns-020-rules1.json` on the engine of stage 1, before stage 2
+ * (`RECORD_FIXTURES=rules1`). Record again only if that engine itself is meant to change:
+ * `RECORD_FIXTURES=<set> npx vitest run src/content/campaign.compat.test.ts`.
  */
 import { writeFileSync } from 'node:fs';
 import type { Campaign, CampaignState, Entry } from '../types/campaign';
 import { choose, replay, retire, startCampaign, startState } from './campaign';
 import { generateRandomCharacter } from './generate';
 import { createRandom, withSeededRandom } from './random';
-import fixtures from './__fixtures__/campaigns-pre-020.json';
+import pre020 from './__fixtures__/campaigns-pre-020.json';
+import rules1 from './__fixtures__/campaigns-020-rules1.json';
 
 type Fixture = { campaign: Campaign; arcs: string[] };
 
-const FIXTURE_FILE = 'src/content/__fixtures__/campaigns-pre-020.json';
+const FIXTURES = {
+  pre: {
+    file: 'src/content/__fixtures__/campaigns-pre-020.json',
+    prefix: 'compat',
+    data: pre020,
+  },
+  rules1: {
+    file: 'src/content/__fixtures__/campaigns-020-rules1.json',
+    prefix: 'rules1',
+    data: rules1,
+  },
+} as const;
 
 /** What an entry told: enough to see any change of draw, roll or effect. */
 const told = (e: Entry) => [
@@ -56,19 +70,19 @@ const digests = (state: CampaignState) => {
 };
 
 /** A campaign of 2–4 arcs with seeded choices, sometimes retired mid-arc. */
-const record = (i: number): Fixture => {
-  const seed = `compat-${i}`;
+const record = (i: number, prefix: string): Fixture => {
+  const seed = `${prefix}-${i}`;
   const random = createRandom(`${seed}:pick`);
   const company = withSeededRandom(`${seed}:company`, () =>
     Array.from({ length: 1 + (i % 6) }, () => generateRandomCharacter()),
   );
   let campaign: Campaign = {
     ...startCampaign(company, seed),
-    id: `compat-${i}`,
+    id: seed,
     createdAt: '2026-12-01T00:00:00.000Z',
   };
   let state = startState(campaign);
-  const arcs = 2 + (i % 3);
+  const arcs = (prefix === 'compat' ? 2 : 3) + (i % 3);
   const retireAt = i % 4 === 3 ? 20 + random.int(30) : -1;
   for (let guard = 0; guard < 600 && !state.ending; guard++) {
     if (guard === retireAt) {
@@ -92,20 +106,24 @@ const record = (i: number): Fixture => {
   };
 };
 
-describe('campaigns played before the plot (spec 020)', () => {
-  if (process.env.RECORD_FIXTURES) {
-    it('records the fixtures', () => {
-      const recorded = Array.from({ length: 20 }, (_, i) => record(i));
-      writeFileSync(FIXTURE_FILE, JSON.stringify(recorded));
+describe('campaigns played before each plot stage (spec 020)', () => {
+  const recording = process.env.RECORD_FIXTURES as keyof typeof FIXTURES;
+  if (recording) {
+    it(`records the ${recording} fixtures`, () => {
+      const { file, prefix } = FIXTURES[recording];
+      const recorded = Array.from({ length: 20 }, (_, i) => record(i, prefix));
+      writeFileSync(file, JSON.stringify(recorded));
       expect(recorded).toHaveLength(20);
     });
     return;
   }
 
-  it.each((fixtures as unknown as Fixture[]).map((f, i) => [i, f] as const))(
-    'replays fixture %i as it was told',
-    (_, fixture) => {
-      expect(digests(replay(fixture.campaign))).toEqual(fixture.arcs);
-    },
-  );
+  for (const [set, { data }] of Object.entries(FIXTURES)) {
+    it.each((data as unknown as Fixture[]).map((f, i) => [i, f] as const))(
+      `replays ${set} fixture %i as it was told`,
+      (_, fixture) => {
+        expect(digests(replay(fixture.campaign))).toEqual(fixture.arcs);
+      },
+    );
+  }
 });

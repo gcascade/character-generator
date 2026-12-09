@@ -93,7 +93,7 @@ describe('campaign simulations (spec 018)', () => {
   // 1,000 arcs: 500 campaigns of two arcs (or fewer, when the company falls).
   const runs = Array.from({ length: 500 }, (_, i) => play(i, 2));
 
-  it('reaches every climax or a game over within 12 situations', () => {
+  it('reaches every climax or a game over within 12 situations (and the preparations)', () => {
     for (const { state } of runs) {
       const arcs = new Map<number, Set<string>>();
       let arc = 0;
@@ -108,8 +108,9 @@ describe('campaign simulations (spec 018)', () => {
         if (!arcs.has(arc)) arcs.set(arc, new Set());
         arcs.get(arc)!.add(`${e.situationId}`);
       }
+      // Spec 020 stage 2: preparing at the point of no return adds a situation each time.
       for (const told of arcs.values())
-        expect(told.size).toBeLessThanOrEqual(12);
+        expect(told.size).toBeLessThanOrEqual(12 + CAMPAIGN.tuning.prepareMax);
       expect(
         state.pending?.kind === 'arcEnd' || state.ending === 'gameover',
       ).toBe(true);

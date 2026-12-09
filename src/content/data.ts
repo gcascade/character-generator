@@ -54,6 +54,7 @@ import type {
 } from '../types/character';
 import type { BalanceArea } from '../types/party';
 import type { NpcSection, Occupation } from '../types/npc';
+import type { CastRole } from '../types/campaign';
 import type { GenderedText } from './renderText';
 import type {
   AilmentId,
@@ -470,10 +471,41 @@ export type CampaignTexts = {
     watchPrompt: string[];
     campPrompt: string[];
     watch: Record<RolledOutcome, string[]>;
-    camp: { tend: { cured: string[]; rested: string[] }; mend: string[] };
-    /** Option labels: `tend`, `mend`, and `watch` (`{name}`). */
+    camp: {
+      tend: { cured: string[]; rested: string[] };
+      mend: string[];
+      /** Stage 2: the company studies a clue (`{clue}` = what it adds). */
+      study: string[];
+    };
+    /** Option labels: `tend`, `mend`, `study`, and `watch` (`{name}`). */
     options: Record<CampAction | 'watch', string>;
+    /** Stage 2: what a good watch saw, as knowledge for the journal (`{villain}`). */
+    seen: string[];
   };
+  /**
+   * Stage 2: clue texts by clue id: the fact once `found`, the shadow while `unknown`, the `option` it opens in the
+   * confrontation, and what a vigil's `study` adds (`{villain}`).
+   */
+  clues: Record<
+    string,
+    { found: string; unknown: string; option: string; study: string }
+  >;
+  /** Stage 2: the point of no return. */
+  noReturn: {
+    prompt: string[];
+    options: { strike: string; prepare: string };
+    /** The cost in words, and the risk when the company is starving or hunted. */
+    hints: {
+      strike: string;
+      prepare: string;
+      starving: string;
+      hunted: string;
+    };
+    /** What the company did, for the journal. */
+    told: { strike: string[]; prepare: string[] };
+  };
+  /** Stage 2: advice from friendly side characters, by role (`{npc}`, `{villain}`). */
+  advice: Partial<Record<CastRole, string[]>>;
   /** Stage 4: a newcomer's question, and the company's refusal (`{actor}` = the recruit). */
   recruits: { prompt: string[]; declined: string[] };
   /** Stage 5: titles a member may earn (`{villain}` = the villain's name). */
