@@ -218,8 +218,12 @@ export const travelledCampaign = (arcs = 2, seed = 'travels') => {
  * Spec 020: a campaign played on (onward choices, then seeded ones) until `until` holds. Arcs begun after spec 020
  * carry plot rules, so the stub's arc runs in acts.
  */
-const playUntil = (until: (state: CampaignState) => boolean, seed = 'plot') => {
-  let { campaign, state } = playedCampaign(0);
+const playUntil = (
+  until: (state: CampaignState) => boolean,
+  seed = 'plot',
+  from: { campaign: Campaign; state: CampaignState } = playedCampaign(0),
+) => {
+  let { campaign, state } = from;
   const random = createRandom(`${seed}:choices`);
   for (let n = 0; n < 2000 && !until(state); n++) {
     if (!state.pending || state.ending) break;
@@ -254,4 +258,52 @@ export const knowing = (campaign: Campaign, state: CampaignState) => {
     revealClue(campaign, state, clue.kind);
   }
   return state;
+};
+
+/** Spec 020 stage 2: the point of no return, after `prepared` preparations (strike chosen never, until then). */
+export const noReturnCampaign = (prepared = 0) => {
+  let played = playUntil((s) => s.pending?.kind === 'noReturn');
+  for (let i = 0; i < prepared; i++) {
+    const prepare = played.state.pending!.options.findIndex(
+      (o) => o.id === 'prepare',
+    );
+    played = choose(played.campaign, played.state, prepare);
+    played = playUntil(
+      (s) => s.pending?.kind === 'noReturn',
+      `plot:${i}`,
+      played,
+    );
+  }
+  return played;
+};
+
+/**
+ * Spec 020 stage 2: a rules-2 arc at the start of its confrontation, with every clue, none, or the first `found`
+ * clues of the arc known (revealed by the engine's own `revealClue`, as clue scenes do).
+ */
+export const clueCampaign = (found: 'all' | 'none' | number = 'all') => {
+  const { campaign, state } = playUntil(
+    (s) =>
+      s.act === 'confrontation' &&
+      s.pending?.kind === 'situation' &&
+      s.situation?.node === 'start',
+  );
+  const copy = structuredClone(state);
+  copy.clues = [];
+  copy.cluesFound[copy.arc] = [];
+  const clues = cluesFor(campaign, copy.arc);
+  const count = found === 'all' ? clues.length : found === 'none' ? 0 : found;
+  for (const clue of clues.slice(0, count)) {
+    revealClue(campaign, copy, clue.kind);
+  }
+  beginSituation(copy, campaign, copy.situation!.id);
+  return { campaign, state: copy };
+};
+
+/** Spec 020 stage 2: the camp before the confrontation, with every clue found and none studied yet. */
+export const studyCampaign = () => {
+  const { campaign, state } = noReturnCampaign();
+  let played = { campaign, state: knowing(campaign, structuredClone(state)) };
+  played = choose(played.campaign, played.state, 0);
+  return choose(played.campaign, played.state, 0);
 };

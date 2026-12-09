@@ -863,5 +863,6 @@
   "campaign.knew": "Ce que savait la compagnie a compté : {fact}",
   "campaign.quest.known": "Ce que sait la compagnie",
   "campaign.quest.shadow": "Encore dans l'ombre",
-  "campaign.quest.notebook": "Le carnet de quête"
+  "campaign.quest.notebook": "Le carnet de quête",
+  "campaign.reason.noReturn": "La compagnie a assez attendu"
 }

@@ -78,3 +78,23 @@ export const Tensions: Story = {
     },
   },
 };
+/** Spec 020 stage 2: a clue found, and what the company knew told after the roll. */
+export const Knew: Story = {
+  args: {
+    text: 'The way in was where the smugglers said, and the tower falls from the inside.',
+    entry: {
+      ...meta.args.entry,
+      roll: 22,
+      outcome: 'success',
+      knew: [
+        `clue-${meta.args.campaign.arcs[0].villainId.replace('villain-', '')}-weakness`,
+      ],
+      effects: [
+        {
+          kind: 'clue',
+          clue: `clue-${meta.args.campaign.arcs[0].villainId.replace('villain-', '')}-wayIn`,
+        },
+      ],
+    },
+  },
+};

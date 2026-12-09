@@ -60,6 +60,7 @@ import { rollSkills } from './skills';
 import { actAt, actPlan, actsOf, PLOT_RULES, rulesOf } from './campaignPlot';
 import {
   clueModifiers,
+  cluesFor,
   clueWanted,
   endingWithClues,
   foundClues,
@@ -1614,6 +1615,22 @@ const cure = (
   }
 };
 
+/** Stage 2: the clues that counted in a roll (`clue:<kind>` sources), as entry ids to tell after it. */
+const knewOf = (
+  campaign: Campaign,
+  state: CampaignState,
+  view: OptionView,
+): { knew?: string[] } => {
+  const kinds = view.modifiers
+    .filter((m) => m.source.startsWith('clue:'))
+    .map((m) => m.source.slice(5));
+  if (!kinds.length) return {};
+  const knew = cluesFor(campaign, state.arc)
+    .filter((c) => kinds.includes(c.kind))
+    .map((c) => c.id);
+  return knew.length ? { knew } : {};
+};
+
 const applyEffect = (ctx: Context, effect: Effect) => {
   const { state } = ctx;
   if ('clue' in effect) {
@@ -2243,6 +2260,7 @@ const resolveSituation = (
     ...(roll !== undefined && { roll, chance: view.chance }),
     ...(rolls && { rolls }),
     ...(current.inTown && { inTown: true }),
+    ...(roll !== undefined && knewOf(campaign, state, view)),
     outcome,
     effects: ctx.applied,
     index: state.index,

@@ -129,11 +129,7 @@ export const CAMP_ACTIONS: readonly CampAction[] = ['tend', 'mend', 'study'];
 
 /** Spec 020 stage 2: what a clue tells about the adversary (append only). */
 export type ClueKind =
-  | 'weakness'
-  | 'wayIn'
-  | 'insideAlly'
-  | 'truePlan'
-  | 'lieutenant';
+  'weakness' | 'wayIn' | 'insideAlly' | 'truePlan' | 'lieutenant';
 export const CLUE_KINDS: readonly ClueKind[] = [
   'weakness',
   'wayIn',
@@ -721,6 +717,10 @@ export type Entry = {
   inTown?: boolean;
   /** Announcement entries: what the narrator tells. */
   announce?: Announcement;
+  /**
+   * Spec 020 stage 2: the clues whose knowledge counted in this roll (told after the roll, never before the choice).
+   */
+  knew?: string[];
   /** Crossroads entries: where the company went (camping keeps the place). */
   place?: Place;
   /** Crossroads entries: the place was known before. */

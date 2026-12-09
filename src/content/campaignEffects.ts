@@ -199,7 +199,7 @@ export const effectText = (
 };
 
 /** The arc whose adversary a clue is about. */
-const clueArc = (campaign: Campaign, id: string) =>
+export const clueArc = (campaign: Campaign, id: string) =>
   Math.max(
     0,
     campaign.arcs.findIndex((a) =>

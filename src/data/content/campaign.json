@@ -85,7 +85,7 @@
     "prepareDays": 2,
     "prepareVillain": 2,
     "prepareMax": 2,
-    "watchClueChance": 0.5
+    "watchClueChance": 0.8
   },
   "situations": [
     {
@@ -115,11 +115,18 @@
                   "effects": [
                     {
                       "gold": 12
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": [],
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ],
                   "next": "again"
                 },
                 "failure": {
@@ -150,11 +157,18 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -202,11 +216,18 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -238,6 +259,9 @@
                     },
                     {
                       "supplies": 6
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -245,6 +269,9 @@
                   "effects": [
                     {
                       "supplies": 4
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -279,11 +306,18 @@
                     {
                       "cure": "deathsDoor",
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -312,11 +346,18 @@
                   "effects": [
                     {
                       "gold": 10
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -386,6 +427,9 @@
                   "effects": [
                     {
                       "gold": -4
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -433,6 +477,9 @@
                     {
                       "fatigue": 1,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -483,11 +530,18 @@
                   "effects": [
                     {
                       "item": "item-rope"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -515,11 +569,18 @@
                   "effects": [
                     {
                       "rest": true
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -591,6 +652,9 @@
                     },
                     {
                       "rest": true
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -599,6 +663,9 @@
                     {
                       "fatigue": 1,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -634,11 +701,18 @@
                   "effects": [
                     {
                       "gold": 8
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -672,11 +746,18 @@
                   "effects": [
                     {
                       "rest": true
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -747,7 +828,11 @@
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -783,7 +868,11 @@
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -841,6 +930,9 @@
                     },
                     {
                       "gold": 10
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -848,6 +940,9 @@
                   "effects": [
                     {
                       "gold": 6
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -883,6 +978,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -890,6 +988,9 @@
                   "effects": [
                     {
                       "gold": 4
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -920,6 +1021,9 @@
                   "effects": [
                     {
                       "gold": 18
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -927,6 +1031,9 @@
                   "effects": [
                     {
                       "supplies": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1091,6 +1198,9 @@
                     },
                     {
                       "gold": 5
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1099,6 +1209,9 @@
                     {
                       "fatigue": 1,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1134,11 +1247,18 @@
                   "effects": [
                     {
                       "item": "item-lantern"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -1212,7 +1332,11 @@
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -1255,7 +1379,11 @@
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -1299,7 +1427,11 @@
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -1358,6 +1490,9 @@
                   "effects": [
                     {
                       "gold": 8
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1409,6 +1544,9 @@
                   "effects": [
                     {
                       "gold": 10
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1607,6 +1745,9 @@
                     },
                     {
                       "gold": 10
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1615,6 +1756,9 @@
                     {
                       "fatigue": 1,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ],
                   "next": "inside"
@@ -1652,11 +1796,18 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": [],
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ],
                   "next": "inside"
                 },
                 "failure": {
@@ -1694,6 +1845,9 @@
                     },
                     {
                       "gold": 8
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1701,6 +1855,9 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1733,6 +1890,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1740,6 +1900,9 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1796,11 +1959,18 @@
                     },
                     {
                       "item": "item-sword"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -1828,11 +1998,18 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -1869,6 +2046,9 @@
                     },
                     {
                       "rumour": "bandit-friends"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -1876,6 +2056,9 @@
                   "effects": [
                     {
                       "gold": -5
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2143,6 +2326,9 @@
                     },
                     {
                       "reputation": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2153,6 +2339,9 @@
                     },
                     {
                       "fatigue": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2194,6 +2383,9 @@
                     },
                     {
                       "supplies": 3
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2201,6 +2393,9 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2395,6 +2590,9 @@
                     },
                     {
                       "gold": 10
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2402,6 +2600,9 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2437,11 +2638,18 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -2648,6 +2856,9 @@
                     },
                     {
                       "item": "item-flint"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2656,6 +2867,9 @@
                     {
                       "fatigue": 1,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2688,6 +2902,9 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2695,6 +2912,9 @@
                   "effects": [
                     {
                       "days": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2733,6 +2953,9 @@
                   "effects": [
                     {
                       "reputation": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2740,6 +2963,9 @@
                   "effects": [
                     {
                       "ailment": "exhausted"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -2792,11 +3018,18 @@
                     },
                     {
                       "supplies": 5
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -2827,11 +3060,18 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -3171,6 +3411,9 @@
                     },
                     {
                       "reputation": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3181,6 +3424,9 @@
                     },
                     {
                       "ailment": "exhausted"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3216,6 +3462,9 @@
                     },
                     {
                       "gold": 5
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3223,6 +3472,9 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3258,6 +3510,9 @@
                     },
                     {
                       "supplies": 4
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3268,6 +3523,9 @@
                     },
                     {
                       "ailment": "exhausted"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3338,6 +3596,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3379,6 +3640,9 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3455,6 +3719,9 @@
                     {
                       "cure": "ailments",
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3498,6 +3765,9 @@
                   "effects": [
                     {
                       "rest": true
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3540,6 +3810,9 @@
                     {
                       "cure": "ailments",
                       "who": "actor"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3653,11 +3926,18 @@
                     },
                     {
                       "rumour": "street-friend"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -3688,11 +3968,18 @@
                   "effects": [
                     {
                       "gold": 10
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -3761,6 +4048,9 @@
                     },
                     {
                       "supplies": 3
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3771,6 +4061,9 @@
                     },
                     {
                       "days": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3823,6 +4116,9 @@
                     },
                     {
                       "reputation": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -3830,6 +4126,9 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4230,6 +4529,9 @@
                     },
                     {
                       "cure": "swornEnemy"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4284,6 +4586,9 @@
                     {
                       "fatigue": 2,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4347,6 +4652,9 @@
                     },
                     {
                       "gold": 15
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4355,6 +4663,9 @@
                     {
                       "fatigue": 1,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4390,6 +4701,9 @@
                     },
                     {
                       "gold": 10
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4400,6 +4714,9 @@
                     },
                     {
                       "supplies": -4
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4436,6 +4753,9 @@
                     },
                     {
                       "cure": "outlawed"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -4446,6 +4766,9 @@
                     },
                     {
                       "cure": "hunted"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7136,6 +7459,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7143,6 +7469,9 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7175,11 +7504,18 @@
                   "effects": [
                     {
                       "gold": 20
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -7216,11 +7552,18 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -7550,6 +7893,9 @@
                   "effects": [
                     {
                       "supplies": 13
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7598,6 +7944,9 @@
                     },
                     {
                       "fatigue": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7662,6 +8011,9 @@
                   "effects": [
                     {
                       "supplies": 6
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7707,6 +8059,9 @@
                   "effects": [
                     {
                       "supplies": 6
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -7895,6 +8250,9 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8333,6 +8691,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8341,6 +8702,9 @@
                     {
                       "fatigue": 1,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8397,6 +8761,9 @@
                   "effects": [
                     {
                       "days": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8404,6 +8771,9 @@
                   "effects": [
                     {
                       "days": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8663,6 +9033,9 @@
                   "effects": [
                     {
                       "gold": 25
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8670,6 +9043,9 @@
                   "effects": [
                     {
                       "days": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8700,13 +9076,20 @@
               "skill": "endurance",
               "outcomes": {
                 "critical-success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "success": {
                   "effects": [
                     {
                       "fatigue": 1,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8741,11 +9124,18 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -8789,6 +9179,9 @@
                   "effects": [
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8797,6 +9190,9 @@
                     {
                       "fatigue": 1,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8832,6 +9228,9 @@
                     },
                     {
                       "gold": 5
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8839,6 +9238,9 @@
                   "effects": [
                     {
                       "days": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8924,6 +9326,9 @@
                   "effects": [
                     {
                       "supplies": 6
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -8986,6 +9391,9 @@
                   "effects": [
                     {
                       "rest": true
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -9191,6 +9599,9 @@
                   "effects": [
                     {
                       "gold": 18
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -9198,6 +9609,9 @@
                   "effects": [
                     {
                       "gold": 6
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -9226,6 +9640,9 @@
                     },
                     {
                       "supplies": 5
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -9233,6 +9650,9 @@
                   "effects": [
                     {
                       "gold": 8
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -9301,13 +9721,20 @@
               "notable": true,
               "outcomes": {
                 "critical-success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "success": {
                   "effects": [
                     {
                       "fatigue": 1,
                       "who": "weakest"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -9339,6 +9766,9 @@
                   "effects": [
                     {
                       "days": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -9350,6 +9780,9 @@
                     {
                       "fatigue": 1,
                       "who": "weakest"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -9419,13 +9852,20 @@
               "notable": true,
               "outcomes": {
                 "critical-success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "success": {
                   "effects": [
                     {
                       "fatigue": 1,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -9466,6 +9906,9 @@
                   "effects": [
                     {
                       "reputation": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -9474,6 +9917,9 @@
                     {
                       "fatigue": 1,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -9540,11 +9986,18 @@
                   "effects": [
                     {
                       "supplies": 4
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -9569,13 +10022,20 @@
               "skill": "athletics",
               "outcomes": {
                 "critical-success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "success": {
                   "effects": [
                     {
                       "fatigue": 1,
                       "who": "all"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -11253,6 +11713,9 @@
                     },
                     {
                       "item": "item-blessed-blade"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -11260,6 +11723,9 @@
                   "effects": [
                     {
                       "gold": 20
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -11291,6 +11757,9 @@
                     },
                     {
                       "supplies": 6
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -11298,6 +11767,9 @@
                   "effects": [
                     {
                       "gold": 15
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -11594,6 +12066,9 @@
                   "effects": [
                     {
                       "villain": -2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -11632,6 +12107,9 @@
                   "effects": [
                     {
                       "villain": -2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -11685,6 +12163,9 @@
                     },
                     {
                       "gold": 20
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -11695,6 +12176,9 @@
                     },
                     {
                       "gold": 10
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -11728,6 +12212,9 @@
                   "effects": [
                     {
                       "reputation": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -11738,6 +12225,9 @@
                     },
                     {
                       "fatigue": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -11992,6 +12482,9 @@
                     },
                     {
                       "reputation": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -12002,6 +12495,9 @@
                     },
                     {
                       "fatigue": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -12037,6 +12533,9 @@
                     },
                     {
                       "reputation": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -12044,6 +12543,9 @@
                   "effects": [
                     {
                       "gold": 20
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16753,6 +17255,9 @@
                     {
                       "away": "actor",
                       "turns": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16761,6 +17266,9 @@
                     {
                       "away": "actor",
                       "turns": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16847,6 +17355,9 @@
                     {
                       "away": "actor",
                       "turns": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16918,6 +17429,9 @@
                     {
                       "away": "actor",
                       "turns": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16929,6 +17443,9 @@
                     {
                       "away": "actor",
                       "turns": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -16969,11 +17486,18 @@
                   "effects": [
                     {
                       "supplies": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -17126,6 +17650,9 @@
                   "effects": [
                     {
                       "rest": true
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17168,6 +17695,9 @@
                   "effects": [
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17232,6 +17762,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17242,6 +17775,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17280,6 +17816,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17287,6 +17826,9 @@
                   "effects": [
                     {
                       "supplies": 3
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17482,6 +18024,9 @@
                   "effects": [
                     {
                       "villain": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17550,6 +18095,9 @@
                   "effects": [
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17609,6 +18157,9 @@
                   "effects": [
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17652,6 +18203,9 @@
                   "effects": [
                     {
                       "attitude": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17728,6 +18282,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17738,6 +18295,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17776,6 +18336,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17783,6 +18346,9 @@
                   "effects": [
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17868,6 +18434,9 @@
                     },
                     {
                       "item": "item-healing-potion"
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17921,6 +18490,9 @@
                     },
                     {
                       "attitude": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -17996,6 +18568,9 @@
                   "effects": [
                     {
                       "gold": 5
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -18041,6 +18616,9 @@
                   "effects": [
                     {
                       "gold": 3
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -18117,6 +18695,9 @@
                   "effects": [
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -18163,6 +18744,9 @@
                   "effects": [
                     {
                       "attitude": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -18613,6 +19197,9 @@
                   "effects": [
                     {
                       "gold": 8
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -18620,6 +19207,9 @@
                   "effects": [
                     {
                       "days": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -18655,6 +19245,9 @@
                   "effects": [
                     {
                       "attitude": 2
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -18662,6 +19255,9 @@
                   "effects": [
                     {
                       "attitude": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -18732,6 +19328,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -18742,6 +19341,9 @@
                     },
                     {
                       "attitude": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -18778,6 +19380,9 @@
                     },
                     {
                       "attitude": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -18788,6 +19393,9 @@
                     },
                     {
                       "attitude": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -18855,6 +19463,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -18865,6 +19476,9 @@
                     },
                     {
                       "attitude": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -18900,11 +19514,18 @@
                   "effects": [
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
                 "success": {
-                  "effects": []
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 },
                 "failure": {
                   "effects": [
@@ -19109,6 +19730,9 @@
                     },
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -19116,6 +19740,9 @@
                   "effects": [
                     {
                       "fatigue": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -19155,6 +19782,9 @@
                   "effects": [
                     {
                       "attitude": 3
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -19162,6 +19792,9 @@
                   "effects": [
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -19241,6 +19874,9 @@
                   "effects": [
                     {
                       "villain": -1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },
@@ -19283,6 +19919,9 @@
                   "effects": [
                     {
                       "attitude": 1
+                    },
+                    {
+                      "clue": "any"
                     }
                   ]
                 },

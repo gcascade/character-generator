@@ -4,11 +4,15 @@ import userEvent from '@testing-library/user-event';
 import React from 'react';
 import {
   bossCampaign,
+  clueCampaign,
+  noReturnCampaign,
   recruitCampaign,
   shopCampaign,
+  studyCampaign,
   townCampaign,
   vigilCampaign,
 } from '../../../../test/stubs/Campaign.stubs';
+import { CAMPAIGN_TEXTS } from '../../../content/data';
 import { townOf } from '../../../content/campaign';
 import {
   renderDecision,
@@ -349,5 +353,87 @@ describe('DecisionPanel (spec 018)', () => {
       screen.getByRole('button', { name: /Mend the gear/ }),
     );
     expect(onChoose).toHaveBeenCalledWith(1);
+  });
+
+  it('asks at the point of no return: strike or prepare, the cost in words (spec 020 stage 2)', async () => {
+    const onChoose = vi.fn();
+    const { campaign, state } = noReturnCampaign();
+    render(
+      <DecisionPanel
+        decision={renderDecision(state, campaign, 'en')!}
+        onChoose={onChoose}
+      />,
+    );
+    expect(
+      screen.getByRole('heading', { name: 'The point of no return' }),
+    ).toBeInTheDocument();
+    const buttons = screen.getAllByRole('button');
+    expect(buttons).toHaveLength(2);
+    for (const button of buttons)
+      expect(button.textContent).not.toMatch(/\d|%/);
+    await userEvent.click(screen.getByRole('button', { name: /Take time/ }));
+    expect(onChoose).toHaveBeenCalledWith(1);
+  });
+
+  it('closes the preparation once the company has waited enough', () => {
+    const { campaign, state } = noReturnCampaign(2);
+    render(
+      <DecisionPanel
+        decision={renderDecision(state, campaign, 'en')!}
+        onChoose={() => {}}
+      />,
+    );
+    expect(screen.getByRole('button', { name: /Take time/ })).toBeDisabled();
+    expect(
+      screen.getByText('The company has waited long enough'),
+    ).toBeInTheDocument();
+  });
+
+  it('shows a confrontation the same way, whatever the company knows (FR-012)', () => {
+    const shape = (found: 'all' | 'none') => {
+      const { campaign, state } = clueCampaign(found);
+      const { container, unmount } = render(
+        <DecisionPanel
+          decision={renderDecision(state, campaign, 'en')!}
+          onChoose={() => {}}
+        />,
+      );
+      const buttons = screen.getAllByRole('button');
+      const result = {
+        count: buttons.length,
+        classes: buttons.map((b) => b.className),
+        styles: buttons.map((b) => b.getAttribute('style')),
+        labels: buttons.map((b) => b.textContent),
+        html: container.innerHTML,
+        campaign,
+      };
+      unmount();
+      return result;
+    };
+    const blind = shape('none');
+    const wise = shape('all');
+    expect(wise.count).toBe(blind.count);
+    expect(wise.classes).toEqual(blind.classes);
+    expect(wise.styles).toEqual(blind.styles);
+    // No fact learned ever shows on a card.
+    for (const clue of Object.values(CAMPAIGN_TEXTS.en.clues)) {
+      const fact = clue.found.split(/[,:;.]/)[0];
+      expect(wise.html).not.toContain(fact);
+    }
+  });
+
+  it('offers to study a clue at the camp (spec 020 stage 2)', async () => {
+    const onChoose = vi.fn();
+    const { campaign, state } = studyCampaign();
+    render(
+      <DecisionPanel
+        decision={renderDecision(state, campaign, 'en')!}
+        onChoose={onChoose}
+      />,
+    );
+    await userEvent.click(
+      screen.getByRole('button', { name: /Go over what has been learned/ }),
+    );
+    expect(onChoose).toHaveBeenCalledWith(2);
   });
 });

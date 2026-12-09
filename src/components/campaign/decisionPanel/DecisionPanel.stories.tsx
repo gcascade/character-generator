@@ -1,7 +1,10 @@
 import {
   bossCampaign,
+  clueCampaign,
+  noReturnCampaign,
   recruitCampaign,
   shopCampaign,
+  studyCampaign,
   townCampaign,
   vigilCampaign,
 } from '@Test/stubs/Campaign.stubs';
@@ -131,4 +134,24 @@ export const Watch: Story = {
 };
 export const Camp: Story = {
   args: { decision: decisionOf(vigilCampaign('camp')) },
+};
+/** Spec 020 stage 2: strike now, or prepare a little more. */
+export const NoReturn: Story = {
+  args: { decision: decisionOf(noReturnCampaign()) },
+};
+/** Spec 020 stage 2: the company has prepared as long as it can. */
+export const NoReturnSpent: Story = {
+  args: { decision: decisionOf(noReturnCampaign(2)) },
+};
+/** Spec 020 stage 2: a confrontation with every clue known (opened options look like any other). */
+export const ConfrontationKnown: Story = {
+  args: { decision: decisionOf(clueCampaign('all')) },
+};
+/** Spec 020 stage 2: the same confrontation, with nothing known. */
+export const ConfrontationBlind: Story = {
+  args: { decision: decisionOf(clueCampaign('none')) },
+};
+/** Spec 020 stage 2: the camp with a clue to study. */
+export const CampStudy: Story = {
+  args: { decision: decisionOf(studyCampaign()) },
 };

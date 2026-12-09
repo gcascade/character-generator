@@ -8,7 +8,8 @@ import {
 import { Box, Chip, Typography } from '@mui/material';
 import React, { FC } from 'react';
 import { characterOf } from '../../../content/campaign';
-import { effectText, isBad } from '../../../content/campaignEffects';
+import { clueArc, effectText, isBad } from '../../../content/campaignEffects';
+import { clueText } from '../../../content/campaignText';
 import { useLocale, useT } from '../../../i18n';
 import { outcomeToken } from '../../../themes/palette';
 import type { Campaign, Entry, Outcome } from '../../../types/campaign';
@@ -94,6 +95,20 @@ const OutcomeView: FC<OutcomeViewProps> = ({ entry, text, campaign }) => {
         </Typography>
       </Box>
       <Typography variant="story">{text}</Typography>
+      {entry.knew?.map((id) => (
+        // Spec 020 stage 2: what the company knew is told after the roll, never on the cards.
+        <Typography key={id} variant="body2" sx={{ color: 'text.secondary' }}>
+          {t('campaign.knew', {
+            fact: clueText(
+              campaign,
+              clueArc(campaign, id),
+              id,
+              'found',
+              locale,
+            ),
+          })}
+        </Typography>
+      ))}
       {entry.effects.length > 0 && (
         <Box
           component="ul"

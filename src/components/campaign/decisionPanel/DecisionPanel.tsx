@@ -405,7 +405,9 @@ const DecisionPanel: FC<DecisionPanelProps> = ({
               ? t('campaign.town.what')
               : decision.kind === 'watch' || decision.kind === 'camp'
                 ? t(`campaign.vigil.${decision.kind}`)
-                : t('campaign.decision')}
+                : decision.kind === 'noReturn'
+                  ? t('campaign.noReturn.title')
+                  : t('campaign.decision')}
       </Typography>
       {decision.pressure !== undefined && (
         <Box sx={{ mb: 1.5 }}>
@@ -463,7 +465,9 @@ const DecisionPanel: FC<DecisionPanelProps> = ({
               detail={
                 decision.kind === 'camp'
                   ? t(`campaign.vigil.hint.${o.id}` as MessageKey)
-                  : undefined
+                  : decision.kind === 'noReturn'
+                    ? o.detail
+                    : undefined
               }
             />
           ),

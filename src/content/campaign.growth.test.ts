@@ -131,8 +131,9 @@ describe('campaign progress (spec 018 US2c)', () => {
     const view = copy.pending!.options[0];
     forceRoll(roll);
     const after = choose(campaign, copy, 0).state;
+    // Spec 020 stage 2: a clue found adds the narrator's line after the scene.
     const progress = after.log
-      .at(-1)!
+      .findLast((e) => e.kind === 'situation')!
       .effects.filter((e) => e.kind === 'progress');
     return { before: copy, after, view, progress };
   };
