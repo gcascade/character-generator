@@ -5,12 +5,8 @@ import SkyChip from './SkyChip';
 describe('SkyChip (spec 020 stage 3)', () => {
   it('names the time of day and the weather, with no number', () => {
     render(<SkyChip sky={{ time: 'night', weather: 'fog' }} />);
-    const chip = screen.getByText(/Night/);
-    expect(chip).toHaveTextContent('Night, fog');
-    expect(chip.closest('[aria-description]')).toHaveAttribute(
-      'aria-description',
-      expect.stringMatching(/hide.*see far/),
-    );
+    expect(screen.getByText('Sky: Night, fog')).toBeInTheDocument();
+    expect(screen.getByLabelText(/hide.*see far/)).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/\d/);
   });
 

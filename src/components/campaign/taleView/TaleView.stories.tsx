@@ -25,3 +25,20 @@ type Story = StoryObj<typeof meta>;
 
 export const Typing: Story = {};
 export const Fast: Story = { args: { step: 8 } };
+/** Spec 020 stage 3: the company leaves a scene, then the next one opens on its sky and its place. */
+export const ExitAndLeaving: Story = {
+  args: {
+    lines: [
+      {
+        text: 'The company shoulders its packs and leaves the mill to its ghosts.',
+        leaving: true,
+      },
+      {
+        text: 'Night has fallen over the Greywater marsh, and a thick fog hides the reeds.',
+      },
+      {
+        text: 'A light bobs between the pools, too steady for a will-o’-the-wisp.',
+      },
+    ],
+  },
+};

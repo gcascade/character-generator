@@ -447,12 +447,12 @@ FR-037, SC-003, SC-004, SC-010 (sky part). Stages 1–2 (T001–T065) are merged
 
 ## Phase 13: Setup (stage 3)
 
-- [ ] T066 Record fixtures of rules-2 campaigns before any stage 3 engine change. Extend
+- [X] T066 Record fixtures of rules-2 campaigns before any stage 3 engine change. Extend
       `src/content/campaign.compat.test.ts` so `RECORD_FIXTURES=1` also writes
       `src/content/__fixtures__/campaigns-020-rules2.json`: 20 campaigns (`rules2-0..19`, retire on `i%4===3`, at least
       3 arcs each) played on the current engine, same digest format as the rules-1 file. Without `RECORD_FIXTURES`,
       replay the three fixture files and compare digests. Commit the fixture alone.
-- [ ] T067 Review list of vague outcome lines: write `scratchpad/vague_review.py` that lists, for every situation,
+- [X] T067 Review list of vague outcome lines: write `scratchpad/vague_review.py` that lists, for every situation,
       node, option and outcome in `src/data/locales/en/campaign.json`, the outcome text, and flags failures and
       critical failures that name no loss (no item, food, gold, time, wound, clue, ally, reputation or way word) and
       successes that name no gain. Locate the maintainer's reference line ("the details drift away with the steam of
@@ -461,7 +461,7 @@ FR-037, SC-003, SC-004, SC-010 (sky part). Stages 1–2 (T001–T065) are merged
 
 ## Phase 14: Foundational (stage 3)
 
-- [ ] T068 Types in `src/types/campaign.ts`: `TimeOfDay = 'dawn' | 'day' | 'dusk' | 'night'` (`TIMES_OF_DAY`,
+- [X] T068 Types in `src/types/campaign.ts`: `TimeOfDay = 'dawn' | 'day' | 'dusk' | 'night'` (`TIMES_OF_DAY`,
       append-only), `Weather = 'clear' | 'rain' | 'fog' | 'storm' | 'snow'` (`WEATHERS`, append-only),
       `Sky = { time: TimeOfDay; weather: Weather }`; `Situation`-state field `situation.sky?: Sky` on the running
       situation (replayed, never stored); `ModifierSource` gains `'sky'`. In `src/content/data.ts`, types for the locale
@@ -469,14 +469,14 @@ FR-037, SC-003, SC-004, SC-010 (sky part). Stages 1–2 (T001–T065) are merged
       (outcome keys, or an option id holding outcome keys), `leave?: string[]`; top level `leavings: Record<SituationKind
       | 'person' | 'place', string[]>`, `settings: Record<TimeOfDay, Record<Weather, string[]>>`, `sky: { time:
       Record<TimeOfDay, string>; weather: Record<Weather, string> }`.
-- [ ] T069 `PLOT_RULES = 3` in `src/content/campaignPlot.ts` (stamped on new arcs by `startCampaign` / `choose`, as
+- [X] T069 `PLOT_RULES = 3` in `src/content/campaignPlot.ts` (stamped on new arcs by `startCampaign` / `choose`, as
       before). Update `campaignPlot.test.ts` and any test that asserts the value.
-- [ ] T070 Tuning in `src/data/content/campaign.json` (and the builder): `sky.weights[season]` =
+- [X] T070 Tuning in `src/data/content/campaign.json` (and the builder): `sky.weights[season]` =
       `{ time: Record<TimeOfDay, number>, weather: Record<Weather, number> }` for every season (snow > 0 only in
       winter, 0 in summer; fog more in autumn; storms more in summer), and `sky.modifiers` =
       `{ fog: { perception: -10 }, storm: { athletics: -10 }, snow: { survival: -10 }, night: { '*': -5, stealth: 5 } }`
       (`'*'` = every skill but the ones named). Add the types in `src/content/data.ts`.
-- [ ] T071 Create `src/content/campaignSky.ts` (+ `campaignSky.test.ts`) per `contracts/plot-engine.md`:
+- [X] T071 Create `src/content/campaignSky.ts` (+ `campaignSky.test.ts`) per `contracts/plot-engine.md`:
       - `skyOf(campaign, arc, turn, season)`: weighted draw of time then weather from `${seed}:sky:${arc}:${turn}`;
         `undefined` when `rulesOf(campaign, arc) < 3`;
       - `skyModifiers(sky, skill)`: `Modifier[]` with source `sky` (weather, then time), empty for no sky;
@@ -494,31 +494,31 @@ town follows a scene without one; the miller's failure says what was lost.
 
 ### Content (builder, outside the repo)
 
-- [ ] T072 [US4] Rewrite the vague outcome lines flagged by T067 in `src/data/locales/{en,fr}/campaign.json` so that
+- [X] T072 [US4] Rewrite the vague outcome lines flagged by T067 in `src/data/locales/{en,fr}/campaign.json` so that
       the loss or gain is explicit (the miller's reference: "Without the miller's directions, the company will have
       to find the ford alone"). Keep placeholders identical across locales; keep outcomes at 2–3 sentences (`auto` up
       to 4). Do not touch `src/data/content/campaign.json` (effects stay as they are: text only).
-- [ ] T073 [US4] Exit lines: in the builder, `scratchpad/exits_data.py` with, for every situation in
+- [X] T073 [US4] Exit lines: in the builder, `scratchpad/exits_data.py` with, for every situation in
       `src/data/locales/{en,fr}/campaign.json`, `exits.<outcome>` for each outcome reachable from its nodes
       (`critical-success`, `success`, `failure`, `critical-failure`, and `auto` scenes' single outcome as `done`) —
       one sentence, no digit, stating the consequence in words ("The company leaves with the ferryman's goodwill",
       "Without the map, the pass will cost days"). Add `exits.<optionId>.<outcome>` overrides only where an option
       changes the meaning (flee, bribe, give up, leave…). 149 situations × 4 outcomes × 2 locales; write them in
       batches by situation kind and check each batch with `scratchpad/check.py` (extended for exits).
-- [ ] T074 [US4] Leaving lines: per situation `leave` (1–3 variants naming the place or person left, e.g. "The
+- [X] T074 [US4] Leaving lines: per situation `leave` (1–3 variants naming the place or person left, e.g. "The
       company leaves the mill behind, the wheel still turning."), and fallbacks `leavings.<kind>` per situation kind
       (5+ variants each, with `{place}` where it fits; `{place}` carries its article: never after à/de/le) plus
       `leavings.person` (with `{npc}`, cast scenes) and `leavings.place`. Town buildings and errands use `leavings.town`.
-- [ ] T075 [US4] Setting lines: `settings.<time>.<weather>` (3 variants per pair that can occur, with `{place}`
+- [X] T075 [US4] Setting lines: `settings.<time>.<weather>` (3 variants per pair that can occur, with `{place}`
       allowed at the start as `{Place}`), and `sky.time.*` / `sky.weather.*` header words, in both locales. Fog,
       storm, snow and night lines must say what makes the scene harder in words ("The fog is so thick the company can
       barely see the next tree"), never as a number.
-- [ ] T076 [US4] Run the builder on a clean checkout of the three locale/content files, then
+- [X] T076 [US4] Run the builder on a clean checkout of the three locale/content files, then
       `npx prettier --write src/data`. The builder must stay idempotent (rerunning it changes nothing).
 
 ### Tests
 
-- [ ] T077 [P] [US4] Content tests in `src/data/campaign.test.ts` (SC-003):
+- [X] T077 [P] [US4] Content tests in `src/data/campaign.test.ts` (SC-003):
       - every situation has an exit for each outcome reachable from its nodes (option overrides fall back to the
         outcome exit), in both locales, with the same placeholders;
       - every situation has a `leave` or a `leavings.<kind>` fallback exists for its kind; every `settings` pair that a
@@ -526,7 +526,7 @@ town follows a scene without one; the miller's failure says what was lost.
       - no digits in exits, leavings, settings; French rules on all new lines (elision, U+202F, agreement only
         through `{{actor:…}}` / `{{other:…}}`);
       - a banned list of vague endings (the maintainer's soup line and 4–5 others found by T067) appears nowhere.
-- [ ] T078 [P] [US4] Text tests in `src/content/campaignText.test.ts` (create if missing):
+- [X] T078 [P] [US4] Text tests in `src/content/campaignText.test.ts` (create if missing):
       - `exitLine(situationId, optionId, outcome, locale)` returns the option override first, else the outcome exit,
         filled with the same names as the outcome;
       - `leavingLine(campaign, state, entry, locale)` prefers the scene's `leave`, else the fallback by kind, with
@@ -535,29 +535,29 @@ town follows a scene without one; the miller's failure says what was lost.
 
 ### Engine and text
 
-- [ ] T079 [US4] In `src/content/campaignText.ts`: implement `exitLine`, `leavingLine` and `settingLine` per
+- [X] T079 [US4] In `src/content/campaignText.ts`: implement `exitLine`, `leavingLine` and `settingLine` per
       `contracts/plot-engine.md`. Add `sceneLines(entries, index, state, campaign, locale)` (or extend the existing
       per-entry rendering) that tells a situation entry as up to five lines: setting (rules ≥ 3), node text (only on
       the first entry of a situation), outcome, exit, and — when the next entry is a crossroads, a town, an act
       announcement, a vigil or another situation's first entry — the leaving line. Never two leaving lines in a row;
       no leaving line when the scene continues (`next` follow-up of the same situation) or ends the arc (the ending
       tells it).
-- [ ] T080 [US4] Simulation in `src/content/campaign.plot.sim.test.ts` (SC-004): over 1,000 arcs, every situation
+- [X] T080 [US4] Simulation in `src/content/campaign.plot.sim.test.ts` (SC-004): over 1,000 arcs, every situation
       entry followed by a crossroads, town, announcement or another situation is told with a leaving line; each scene
       gives 3–5 lines before its next decision; rendering 1,000 arcs' tales stays under the existing time budget.
-- [ ] T081 [US4] Check `campaign.compat.test.ts` still passes unchanged (text only: no digest changes).
+- [X] T081 [US4] Check `campaign.compat.test.ts` still passes unchanged (text only: no digest changes).
 
 ### Interface
 
-- [ ] T082 [US4] `TaleView` (`src/components/campaign/taleView/`) shows the exit line after the outcome (same block,
+- [X] T082 [US4] `TaleView` (`src/components/campaign/taleView/`) shows the exit line after the outcome (same block,
       `text.secondary`, italic like narration) and the leaving line before the next entry (a thin dashed rule above
       it, `divider` colour, as in the chosen layout); both typed with `useTypewriter` like the other lines; reduced
       motion shows them at once. Update `TaleView.test.tsx` (exit after an outcome; leaving before a crossroads) and
       add stories `ExitAndLeaving` (light/dark via the toolbar).
-- [ ] T083 [US4] `OutcomeView` shows the exit line under the outcome (consequence sentence), `Journal` lists it with
+- [X] T083 [US4] `OutcomeView` shows the exit line under the outcome (consequence sentence), `Journal` lists it with
       the entry, the chronicles (`campaignChronicle.ts`, Markdown and HTML, escaped) add exit and leaving lines.
       Update their tests (chronicle: the miller-like stub's exit appears once per scene; HTML escapes).
-- [ ] T084 [US4] Page test in `src/pages/campaign/Campaign.test.tsx`: from a stub where a scene ends on a failure
+- [X] T084 [US4] Page test in `src/pages/campaign/Campaign.test.tsx`: from a stub where a scene ends on a failure
       followed by a crossroads, the tale shows the outcome, its exit line, the leaving line, then the crossroads text,
       in that order.
 
@@ -571,26 +571,26 @@ told in the setting line; fog, storm, snow and night make some rolls harder, sai
 **Independent test**: over many scenes every weather and time appears in the seasons it fits; harder rolls only where
 the scene's setting says so; the header shows the sky.
 
-- [ ] T085 [US11] Engine hook in `src/content/campaign.ts`: when a situation begins (`beginSituation`), set
+- [X] T085 [US11] Engine hook in `src/content/campaign.ts`: when a situation begins (`beginSituation`), set
       `state.situation.sky = skyOf(campaign, state.arc, state.turn, seasonOf(campaign, state.day))`; in the option
       modifier list, add `skyModifiers(sky, option.skill)` when the arc's rules ≥ 3 and the situation is not in a town
       building (`inTown`). Boss fights and the confrontation keep their scene's sky. Vigils, towns and crossroads have
       no sky. Situation entries carry `sky` (optional `Entry.sky?: Sky`, replayed) so the tale and the dice can name it.
-- [ ] T086 [US11] Dice breakdown: `ChanceBreakdown` / `DiceRoll` list the `sky` source after the roll with its words
+- [X] T086 [US11] Dice breakdown: `ChanceBreakdown` / `DiceRoll` list the `sky` source after the roll with its words
       (`campaign.source.sky` = "The fog" / "La brume", per weather or time: `campaign.source.sky.<id>`), never before.
       Add the ui keys in `src/data/locales/{en,fr}/ui.json`.
-- [ ] T087 [US11] Header: in `src/pages/campaign/Campaign.tsx` next to the season and danger chips, a sky chip
+- [X] T087 [US11] Header: in `src/pages/campaign/Campaign.tsx` next to the season and danger chips, a sky chip
       (pictogram from `@mui/icons-material` named imports — `WbTwilight`, `WbSunny`, `NightsStay`, `Cloud`, `Grain`,
       `Thunderstorm`, `AcUnit` — and the words from `skyWords`) while a scene with a sky is running; `HintChip` hint says
       in words what it makes harder ("Thick fog: hard to see far"), no number. Keys `campaign.sky.hint.<id>`.
-- [ ] T088 [P] [US11] Engine tests in `src/content/campaign.sky.test.ts`: a rules-3 arc's scenes all have a sky that
+- [X] T088 [P] [US11] Engine tests in `src/content/campaign.sky.test.ts`: a rules-3 arc's scenes all have a sky that
       fits the season; a rules-2 arc's have none and replay as before; fog adds the perception modifier with source
       `sky` and nothing to other skills; town buildings get no sky modifier; the setting line of a fog scene mentions
       the fog (text check on the locale line).
-- [ ] T089 [P] [US11] Simulation in `src/content/campaign.plot.sim.test.ts` (SC-010 sky part): over 1,000 arcs every
+- [X] T089 [P] [US11] Simulation in `src/content/campaign.plot.sim.test.ts` (SC-010 sky part): over 1,000 arcs every
       weather and time of day appears in every season it fits; snow never in summer; sky modifiers only on scenes
       whose setting line was told.
-- [ ] T090 [US11] Stub `skyCampaign(weather)` in `test/stubs/Campaign.stubs.ts` (plays until a running scene has that
+- [X] T090 [US11] Stub `skyCampaign(weather)` in `test/stubs/Campaign.stubs.ts` (plays until a running scene has that
       weather, searching seeds); stories `Fog` / `Night` for the page header chip (or the header component if split)
       and `TaleView` with a setting line; component tests for the chip and its hint.
 
@@ -598,13 +598,13 @@ the scene's setting says so; the header shows the sky.
 
 ## Phase 17: Polish (stage 3)
 
-- [ ] T091 [P] `SharedArc` and the chronicles tell setting lines for rules-3 arcs (shared links carry `rules`, so the
+- [X] T091 [P] `SharedArc` and the chronicles tell setting lines for rules-3 arcs (shared links carry `rules`, so the
       sky is redrawn exactly); add a SharedArc test.
-- [ ] T092 [P] Update CLAUDE.md with a "Campaign plot (spec 020), stage 3" section: `PLOT_RULES = 3`, rules-2
+- [X] T092 [P] Update CLAUDE.md with a "Campaign plot (spec 020), stage 3" section: `PLOT_RULES = 3`, rules-2
       fixtures, exits/leavings/settings as rendering only (`exitLine`, `leavingLine`, `settingLine`, `sceneLines`,
       `${seed}:leave:${index}`), `campaignSky.ts` (`${seed}:sky:${arc}:${turn}`, weights per season, modifiers, no sky in
       towns), the header chip, the content test for exits (SC-003).
-- [ ] T093 Run `npm run test:run`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run build-storybook`;
+- [X] T093 Run `npm run test:run`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run build-storybook`;
       fix anything red.
 - [ ] T094 Small screenshots (desktop 1280 px, phone 390 px; light and dark) of a scene ending with its exit and
       leaving lines before a crossroads, and of the header with a fog chip, sent to the maintainer.

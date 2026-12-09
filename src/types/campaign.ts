@@ -128,7 +128,12 @@ export type CampAction = 'tend' | 'mend' | 'study';
 
 /** Spec 020 stage 3: the time of day and the weather of a scene (append only). */
 export type TimeOfDay = 'dawn' | 'day' | 'dusk' | 'night';
-export const TIMES_OF_DAY: readonly TimeOfDay[] = ['dawn', 'day', 'dusk', 'night'];
+export const TIMES_OF_DAY: readonly TimeOfDay[] = [
+  'dawn',
+  'day',
+  'dusk',
+  'night',
+];
 export type Weather = 'clear' | 'rain' | 'fog' | 'storm' | 'snow';
 export const WEATHERS: readonly Weather[] = [
   'clear',
