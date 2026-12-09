@@ -191,3 +191,235 @@ one gets a solitary night.
 
 MVP = Phases 1–3 (fixtures, rules, acts with announcements): the storyline exists and older arcs are safe. Then the
 trail (US2) and the vigil (US8), polish, one PR for the stage.
+
+---
+
+# Stage 2: clues and the point of no return (rules 2)
+
+**Scope**: US3 (clues, point of no return, confrontation, endings), the clue parts of US2 (seals on the trail, the
+quest section in the Journal) and US8 (study a clue at the vigil). FR-009–FR-013, FR-039, SC-002, SC-011. Stage 1
+(T001–T031) is merged: arcs carry `rules: 1`. Everything below applies only when `rulesOf(campaign, arc) >= 2`.
+Arcs with rules 0 or 1 replay exactly as before.
+
+**Standing rules for this stage**:
+- Nothing before a choice tells which option is helped, opened or best: no mark, seal, colour, order, count, odds
+  or hint wording on the cards (FR-012, SC-011). The dice result after the roll may name the clue.
+- Clues and other knowledge are written as facts of the story in the journal, never attached to an option (FR-039).
+- Trail and journal strings contain no digit; only the notebook's days are numbers.
+- Content is built with a Python script in the scratchpad, then `npx prettier --write`. French rules apply: U+202F,
+  no `{villain}` / `{actor}` / `{npc}` after de/que/le/la/ne/se/du…, no point médian, neutral phrasing.
+
+## Phase 7: Setup (stage 2)
+
+- [ ] T032 Record fixtures of rules-1 campaigns before any stage 2 engine change. Extend
+      `src/content/campaign.compat.test.ts` so `RECORD_FIXTURES=1` also writes
+      `src/content/__fixtures__/campaigns-020-rules1.json`: 20 campaigns (`rules1-0..19`, retire on `i%4===3`, at
+      least 3 arcs each) played on the current engine, with per-arc digests of entry fields. Without
+      `RECORD_FIXTURES`, replay both fixture files and compare digests. Commit the fixture.
+
+## Phase 8: Foundational (stage 2)
+
+- [ ] T033 Types in `src/types/campaign.ts`:
+      - `ClueKind = 'weakness' | 'wayIn' | 'insideAlly' | 'truePlan' | 'lieutenant'` (`CLUE_KINDS`, append-only) and
+        `Clue = { id: string; kind: ClueKind }`;
+      - villain content `clues: { kind: ClueKind; id: string }[]` (`weakness` always present);
+      - `Situation.when.clue?: ClueKind | 'any'`;
+      - option fields `clues?: ClueKind[]`, `needs.clue?: ClueKind`, `replaces?: string` (the option id shown while
+        the clue is unknown);
+      - effect `{ clue: ClueKind | 'any' }`; `AppliedEffect` `{ kind: 'clue'; clue: string }`;
+      - CampaignState `clues: string[]` (found in this arc), `cluesFound: Record<number, string[]>`,
+        `prepared: number`, `studied: string[]`, `seen: string[]` (watch findings);
+      - decision `{ kind: 'noReturn'; options }` (`strike`, `prepare`); `CampAction` gains `'study'` at the end;
+      - entry kinds `noReturn` and `clue`; announcements `noReturn`, `prepare`, `clue`;
+      - `OptionView` gets no clue field (FR-012).
+- [ ] T034 `PLOT_RULES = 2` in `src/content/campaignPlot.ts`. `actPlan` takes `prepared` so that `confrontAt` becomes
+      `length - 1 + prepared`; `actAt` and the climax check in `campaign.ts` use it. Rules-1 arcs keep `prepared = 0`.
+      Update `campaignPlot.test.ts`.
+- [ ] T035 Tuning in `src/data/content/campaign.json`: `clueCount: [3, 4]`, `clueWeight: 3`, `clueBonus: 10`,
+      `missingClue: -10`, `prepareDays: 2`, `prepareVillain: 2`, `prepareMax: 2`, `watchClueChance` (critical
+      success of the watch reveals a clue, e.g. 0.5). Add the types in `src/content/data.ts`.
+- [ ] T036 Create `src/content/campaignClues.ts` per `contracts/plot-engine.md`:
+      - `cluesFor(campaign, arc)`: 3–4 clues from `${seed}:clues:${arc}` among the villain's list, at most one per
+        kind, `weakness` first; `[]` when rules < 2;
+      - `foundClues(state)`, `unknownClues(campaign, state)` (in the arc's order);
+      - `revealClue(state, campaign, kind | 'any')`: the first unknown of that kind, else the oldest unknown, else
+        nothing; returns the clue id or undefined;
+      - `clueModifiers(campaign, state, option)`: `+clueBonus` per found kind in `option.clues` (source
+        `clue:<kind>`), `missingClue` per unknown `weakness` / `wayIn` of the arc on every climax option (source
+        `clues`);
+      - `clueOpens(campaign, state, option)` and `shownOptions(campaign, state, options)`: an option with `needs.clue`
+        is shown only when its clue is found, in place of its `replaces` partner, at the partner's position;
+        otherwise the partner is shown. The count and order never change;
+      - `endingWithClues(ending, campaign, state)`: all clues found and success or better → `victory`; no clue found
+        → `victory` becomes `bittersweet`; else unchanged.
+- [ ] T037 [P] Unit tests in `src/content/campaignClues.test.ts`: count 3–4 with weakness first over 2,000 seeds; no
+      clues under rules < 2; reveal by kind and `'any'`; modifiers and sources; `shownOptions` keeps count and order
+      with and without clues; endings table.
+- [ ] T038 Gates in `src/content/campaign.ts`: clue effects, clue weights, the point of no return, clue modifiers and
+      the `study` camp action all check `rulesOf(campaign, state.arc) >= 2`. `startState` / `beginArc` reset
+      `clues`, `prepared`, `studied`, `seen` and keep `cluesFound` of earlier arcs. Fixtures (T002, T032) stay green.
+
+**Checkpoint**: types, tuning and clue functions exist; no behaviour change yet for any arc.
+
+## Phase 9: User Story 3 — Clues and the point of no return (P1)
+
+**Goal**: clue scenes reveal clues; the hunt ends at a point of no return; the confrontation is helped or opened by
+clues without any visible sign; endings depend on clues.
+
+**Independent test**: play the same rules-2 arc twice from one seed (forced rolls), once finding every clue and once
+none: the point of no return comes both times; the confrontation has the same number of cards in the same order;
+chances and endings differ.
+
+- [ ] T039 [US3] Clue effects in the engine (`src/content/campaign.ts`): an outcome `{ clue }` on success or critical
+      success calls `revealClue`, records `{ kind: 'clue', clue }` in the entry's effects, pushes a `clue` entry
+      after it, and adds the id to `state.cluesFound[arc]`. Failure: nothing found.
+- [ ] T040 [US3] Draw weights: situations with `when.clue` are drawable only while a clue of that kind (or any, for
+      `'any'`) is unknown, and weigh `clueWeight` in the lead and the hunt.
+- [ ] T041 [US3] Point of no return in `src/content/campaign.ts`: when the hunt's last situation ends,
+      `noReturnDecision(state)` comes before the vigil:
+      - `strike` goes on to the vigil, then `act-confrontation`;
+      - `prepare` runs `passDays(prepareDays)`, gives `{ villain: prepareVillain }` to the clock, pushes the
+        `announce-prepare` line, sets `prepared += 1`, then draws one more hunt situation; when it ends, the point
+        of no return comes back;
+      - after `prepareMax`, `prepare` has `available: false`, reason `noReturn`.
+      Neither option changes `turn`. Option index stored in `choices` like any other.
+- [ ] T042 [US3] Confrontation: climax and boss options use `shownOptions` and add `clueModifiers` to their
+      breakdown (sources `clue:<kind>` and `clues`). The arc end uses `endingWithClues`. Bosses ending an arc count
+      as the confrontation.
+- [ ] T043 [US3] Watch (stage 1) with rules ≥ 2: a critical success reveals an unknown clue with `watchClueChance`
+      (`${seed}:watch:clue:${index}`), else records a watch finding id in `state.seen` (knowledge only).
+- [ ] T044 [P] [US3] Content in `src/data/content/campaign.json` and both locales (builder script in the
+      scratchpad):
+      - each of the 12 villains gets a clue list (one or two clues per kind it allows; `weakness` always);
+      - `clues.<id>`: `found` (a fact: "Mother Sorrowmere cannot cross running water"), `unknown` (in shadow: "Her
+        weakness remains in shadow"), `option` (the label of an opened option, written to match the fact without
+        sharing a keyword: "Lure her across the mill-race"), `study` (one more fact for the vigil's study);
+      - `{ clue: <kind> | 'any' }` on success outcomes of existing investigation, discovery and social scenes where
+        the text fits (no-op under rules < 2);
+      - at least 10 new clue scenes (`since: 2`, `when.clue`, two per kind, lead and hunt), with nodes, options and
+        four outcomes, in both locales;
+      - every climax and boss: options gain `clues` (secretly helped), and at least one option with `needs.clue`
+        (`weakness` or `wayIn`) and a `replaces` partner. An opened option takes its label from the found clue's
+        `option` text (rendered by `campaignText.ts`), so one generic climax fits every villain;
+      - narrator lines `announce-noReturn`, `announce-prepare`, `announce-clue` for `classic`, `epic`, `sarcastic`
+        (three variants each, `{villain}`, `{goal}`), both locales;
+      - texts `noReturn.prompt` (3+ variants), `noReturn.options.strike`, `noReturn.options.prepare`, and the risk
+        lines in words for a starving or hunted company.
+- [ ] T045 [US3] Content tests in `src/data/campaign.test.ts` (`describe('plot (spec 020, stage 2)')`):
+      - every villain has a `weakness` clue and texts `found`, `unknown`, `option`, `study` in both locales with the
+        same placeholders;
+      - every `needs.clue` option has a `replaces` partner in the same node, and the partner has no `needs`;
+      - new situations carry `since: 2`; every voice has the new announcements;
+      - French rules for every new text; no digit in clue texts.
+- [ ] T046 [US3] Rendering in `src/content/campaignText.ts`:
+      - `renderDecision` for `noReturn` (prompt from `${seed}:noReturn:${index}`, labels, cost in words, the risk line
+        when starving or hunted);
+      - opened options labelled from `clues.<id>.option`;
+      - `renderEntry` for `noReturn` and `clue` entries ("The company learns that …" + the clue's `found` text);
+      - `RenderedOption` and `OptionView` stay free of clue fields.
+- [ ] T047 [US3] Source labels after the roll: wherever the dice result lists its sources (`DiceRoll` /
+      `OutcomeView` and their ui keys), add `clue:<kind>` ("What you knew: …" with the clue's fact) and `clues`
+      ("What you did not know") in both locales. Nothing before the roll changes.
+- [ ] T048 [US3] UI in `src/components/campaign/decisionPanel/DecisionPanel.tsx`: the `noReturn` decision (title
+      `campaign.noReturn.title`, two `OptionRow`s with the cost in words as details; a disabled `prepare` shows its
+      reason). Ui keys in en and fr. Tests and stories (`noReturnCampaign()` stub).
+- [ ] T049 [US3] Stubs in `test/stubs/Campaign.stubs.ts`: `clueCampaign(found: 'all' | 'none' | number)` (a rules-2
+      arc at its confrontation with that many clues found, forced through the engine, not by editing state) and
+      `noReturnCampaign(prepared = 0)`.
+- [ ] T050 [US3] Engine tests in `src/content/campaign.clues.test.ts` with mocked `campaignDice.stream`: a clue scene
+      success reveals its clue and logs it; a failure does not; `prepare` passes days, moves the clock, plays one
+      more hunt situation and comes back; a third `prepare` is unavailable; `strike` leads to the vigil, then
+      `act-confrontation`; the opened option replaces its partner; endings follow `endingWithClues`.
+- [ ] T051 [US3] FR-012 render test in `src/components/campaign/decisionPanel/DecisionPanel.test.tsx`: the same
+      confrontation rendered with all clues and with none has the same number of buttons in the same order, the
+      same classes and styles; only the label of an opened option may differ. No clue text appears on any card.
+- [ ] T052 [US3] Simulation in `src/content/campaign.plot.sim.test.ts` (rules 2, 1,000 arcs): the point of no return
+      precedes every confrontation; `prepare` ≤ 2 per arc; ≥ 1 clue found in 80% of arcs and all clues in ≥ 15%
+      (SC-002); mean confrontation chance with all clues ≥ 15 points above none (SC-002); SC-011 (same option count
+      and order with all and none). Keep the stage 1 invariants. Tune `clueWeight` / tuning values if needed.
+- [ ] T053 [US3] Page test in `src/pages/campaign/Campaign.test.tsx`: from `noReturnCampaign()`, choose "prepare",
+      see the narrator's line and a new scene, then "strike" and the vigil.
+
+**Checkpoint**: clues and the point of no return work in the engine and on the page.
+
+## Phase 10: User Story 2 — Seals on the trail and the quest section of the Journal (P1)
+
+**Goal**: the player sees clues found as seals on the trail and reads what is known and what remains in shadow.
+
+**Independent test**: open a rules-2 arc with some clues found: the trail shows that many seals and no digit; the
+Journal's quest section lists the found clues as facts, the unknown ones as shadows, other knowledge, and the
+notebook.
+
+- [ ] T054 [US2] `questOf` in `src/content/campaignQuest.ts` fills:
+      - `clues: { kind, found, text }[]` (`found` text or `unknown` text, in the arc's order);
+      - `knowledge: string[]`: what the vigil's study revealed (`studied`), rumours still open (`state.rumours`),
+        advice from friendly informants and allies (`advice.<role>` lines, seeded per cast member), watch findings
+        (`seen`);
+      - `progress`: lead 0–0.33 and hunt 0.33–0.8 growing with the share of clues found, confrontation 0.9;
+      - notebook lines for clues found (with their day).
+      Rules < 2: no clues, no knowledge. Add the `advice.<role>` and `watch.seen` texts in both locales.
+- [ ] T055 [P] [US2] Tests in `src/content/campaignQuest.test.ts`: every act × clue state (none, some, all) × locale has
+      no digit outside `notebook[].day`; found clues are facts, unknown ones shadows; knowledge lists rumours and
+      advice; rules-1 arcs have empty lists.
+- [ ] T056 [US2] `Trail` (`src/components/campaign/trail/`): a seal per found clue placed along the path behind the
+      banner (positions from the clue's order, never a count in text); a newly found seal gets a brief highlight
+      (CSS keyframes ≤ 600 ms, none with reduced motion). `aria-label` of the region lists the act only (no count).
+      Tests and stories (`Clues`, `NoClues`).
+- [ ] T057 [US2] Journal quest section in `src/components/campaign/journal/Journal.tsx`: headings "What is known"
+      (found clues as facts, then `knowledge`), "In shadow" (unknown clues), "Notebook" (dated lines), above the
+      tale entries; nothing for rules < 2 arcs except the notebook. Ui keys in en and fr. Tests and stories.
+- [ ] T058 [US2] `SharedArc` and the chronicle (`src/content/campaignChronicle.ts`): the trail with seals and the
+      known clues at the end of the shared or told arc; the chronicle lists, per arc, what was learned (Markdown and
+      HTML, escaped). Tests.
+
+**Checkpoint**: clues are visible on the trail and readable in the journal.
+
+## Phase 11: User Story 8 — Study a clue at the vigil (P2)
+
+**Goal**: at the camp, a company that holds a found clue can study it and learn one more fact.
+
+**Independent test**: reach a vigil with a found clue in a rules-2 arc: "Study a clue" is offered; choosing it adds
+the clue's `study` fact to the journal; without a found clue the camp offers only tend and mend.
+
+- [ ] T059 [US8] Engine: `campDecision` adds `study` (rules ≥ 2, only when a found clue has not been studied);
+      `resolveCamp('study')` adds the clue id to `state.studied`, writes a `camp` entry and gives `+clueBonus / 2`
+      more to options helped by that clue's kind (source `clue:<kind>`, still invisible before the roll).
+- [ ] T060 [US8] Texts: `vigil.camp.study` lines and `vigil.options.study`, `campaign.vigil.hint.study` ui key, both
+      locales; rendering in `campaignText.ts` (`vigilLine`) and `DecisionPanel` (camp detail). Tests in
+      `src/content/campaign.vigil.test.ts` and `DecisionPanel.test.tsx`; story `CampStudy`.
+
+**Checkpoint**: stage 2 complete.
+
+## Phase 12: Polish (stage 2)
+
+- [ ] T061 [P] Epilogue and records: `campaignEpilogue.ts` and records tests stay green with endings changed by clues;
+      the arc-end entry tells the ending after the confrontation.
+- [ ] T062 [P] Update CLAUDE.md with a "Campaign plot (spec 020), stage 2" section: `PLOT_RULES = 2`, fixtures for
+      rules 1, `campaignClues.ts` (clue draw, reveal, hidden modifiers, `replaces`, endings), point of no return
+      (`prepared`, `prepareMax`), watch clue, study, `questOf` clues and knowledge, seals, the Journal's quest section,
+      and the "nothing on the cards" rule.
+- [ ] T063 Run `npm run test:run`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run build-storybook`;
+      fix anything red.
+- [ ] T064 Small screenshots (desktop 1280 px, phone 390 px; light and dark) of the point of no return, a trail with
+      seals, and the Journal's quest section, sent to the maintainer.
+- [ ] T065 Commit, push, open the PR "Spec 020 stage 2: clues and the point of no return", wait for green CI,
+      squash-merge, then `git fetch origin master && git merge origin/master` and push.
+
+## Dependencies (stage 2)
+
+- T032 before any engine change (the rules-1 fixtures must be recorded on the stage 1 engine).
+- Phase 8 (T033–T038) blocks the stories.
+- US3 (T039–T053) before US2's seals and journal (T054–T058 read clues found) and US8 (T059–T060 studies a found clue).
+- US2 and US8 are independent of each other once US3 is in.
+- Polish after all stories.
+
+## Parallel opportunities (stage 2)
+
+- T037 with T038 (different files).
+- T044 (content) with T039–T043 (engine), then T045 once both are in.
+- T055 with T056–T057; T061 with T062.
+
+## Implementation strategy (stage 2)
+
+MVP = Phases 7–9: fixtures, clue functions, clue scenes, the point of no return and the hidden confrontation effects.
+Then seals and the journal (US2), the study (US8), polish, one PR for the stage.
