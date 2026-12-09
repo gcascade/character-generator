@@ -6323,56 +6323,847 @@
         "critical-failure": "Rien n'a été appris ici, et il en a coûté à la compagnie en plus.",
         "auto": "La compagnie repart sans rien demander, et ce qu'il y avait ici reste inconnu."
       }
+    },
+    "lt-shadow": {
+      "nodes": {
+        "start": {
+          "text": "Une haute silhouette précède la compagnie sur la route et s’arrête à chaque auberge pour poser des questions sur les étrangers. Les aubergistes baissent les yeux : voici {lieutenant}, et chacun sait qui {lieutenant} sert. Personne ne prononce le nom à voix haute. La compagnie regarde la silhouette entrer dans l’auberge suivante.",
+          "options": {
+            "follow": "Suivre à distance",
+            "ask": "Demander aux aubergistes ce qui s’est dit"
+          },
+          "outcomes": {
+            "follow": {
+              "critical-success": "{actor} longe les haies tout l’après-midi et voit {lieutenant} retrouver un cavalier porteur d’un message scellé. La compagnie sait désormais d’où viennent les ordres.",
+              "success": "{actor} suit sans être vu jusqu’au soir, et apprend quelle route {lieutenant} surveille. C’est un début.",
+              "failure": "Un chien aboie, {lieutenant} se retourne, et {actor} doit filer à travers champs. Quand on peut de nouveau regarder, la route est vide.",
+              "critical-failure": "{lieutenant} attendait derrière un tournant, souriant. L’ennemi sait désormais qui le suit."
+            },
+            "ask": {
+              "critical-success": "Un aubergiste offre une tournée et parle une heure durant : des noms, des routes et un lieu de rendez-vous. La compagnie repart avec plus qu’elle n’espérait.",
+              "success": "Un aubergiste, plus courageux que les autres, répète les questions posées par {lieutenant}. Elles en disent long.",
+              "failure": "À la seule mention, tout le monde se tait : {lieutenant} fait peur. Les portes se ferment l’une après l’autre.",
+              "critical-failure": "Un aubergiste court prévenir {lieutenant} que des étrangers posent des questions. À la nuit, l’ennemi connaît les visages de la compagnie."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie connaît désormais le messager de l’ennemi, et bien davantage.",
+        "success": "La compagnie connaît désormais le messager de l’ennemi.",
+        "failure": "Le messager poursuit sa route, et la compagnie n’en garde qu’un visage.",
+        "critical-failure": "Le messager poursuit sa route, prévenu, et l’ennemi se tient sur ses gardes."
+      },
+      "leave": [
+        "La compagnie laisse retomber la poussière de la route avant de repartir."
+      ]
+    },
+    "lt-duel": {
+      "nodes": {
+        "start": {
+          "text": "{lieutenant} se tient {{lieutenant:seul|seule|seul}} sur un pont, lame au clair, et appelle le meilleur de la compagnie. « Mon maître préfère que je règle cela sans bruit. L’un de vous, et moi. Personne d’autre n’a besoin de saigner. »",
+          "options": {
+            "duel": "Accepter le duel",
+            "rush": "Charger le pont tous ensemble",
+            "refuse": "Refuser et prendre une autre route"
+          },
+          "outcomes": {
+            "duel": {
+              "critical-success": "{actor} désarme {lieutenant} en trois passes et envoie la lame dans la rivière. {lieutenant} ne servira plus personne.",
+              "success": "C’est long et rude, mais c’est {actor} qui reste debout à la fin. {lieutenant} ne se relèvera pas.",
+              "failure": "{lieutenant} entaille {actor} au bras, salue, et disparaît avant qu’on puisse suivre. La blessure est nette, la honte beaucoup moins.",
+              "critical-failure": "{actor} glisse sur les planches mouillées. {lieutenant} éclate de rire et laisse la compagnie emporter le blessé."
+            },
+            "rush": {
+              "critical-success": "{{lieutenant:Débordé|Débordée|Débordé}}, {lieutenant} bascule par-dessus la rambarde dans le torrent. Une victoire, mais personne ne la chantera.",
+              "success": "{lieutenant} recule et saute dans la rivière plutôt que se laisser prendre. L’eau se referme, et le pont est libre.",
+              "failure": "{lieutenant} traverse le pont en courant et tranche les cordes derrière lui. La compagnie doit faire le grand tour.",
+              "critical-failure": "Le pont cède sous tant de pas. {actor} se blesse dans la chute, et {lieutenant} est déjà loin."
+            },
+            "refuse": {
+              "auto": "{lieutenant} salue, moqueur, et la compagnie fait demi-tour ; elle perd une journée à chercher un autre pont. Le rire poursuit la compagnie longtemps."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le pont est libre, et l’ennemi compte un serviteur de moins.",
+        "success": "Le pont est libre, au prix fort.",
+        "failure": "Le pont est franchi, mais le serviteur de l’ennemi reviendra.",
+        "critical-failure": "La compagnie repart en boitant, et le serviteur de l’ennemi court toujours.",
+        "auto": "La compagnie laisse le pont derrière elle et prend le long chemin."
+      },
+      "leave": ["La rivière gronde encore derrière la compagnie."]
+    },
+    "lt-parley": {
+      "nodes": {
+        "start": {
+          "text": "Un messager apporte un billet plié : {lieutenant} veut parler, seul, près de la vieille borne. Quand la compagnie arrive, {lieutenant} l’attend assis, sans arme, l’air las. « Je n’ai pas choisi ce maître. Peut-être pouvons-nous nous aider. »",
+          "options": {
+            "listen": "Écouter et offrir une porte de sortie",
+            "seize": "Saisir l’occasion et faire un prisonnier",
+            "decline": "Refuser la rencontre"
+          },
+          "outcomes": {
+            "listen": {
+              "critical-success": "{actor} propose un sauf-conduit vers le nord. {lieutenant} pleure, puis dit tout : le plan, les gardes, l’heure.",
+              "success": "{lieutenant} livre une vérité sur l’ennemi contre une promesse, puis s’en va. Ce n’est pas grand-chose, mais c’est vrai.",
+              "failure": "{lieutenant} hésite trop longtemps, puis secoue la tête. « Pas encore. Pas comme ça. »",
+              "critical-failure": "C’était un piège : des archers se lèvent dans l’herbe, et {lieutenant} s’éloigne en riant. La compagnie court vers les arbres sous une grêle de flèches."
+            },
+            "seize": {
+              "critical-success": "{actor} ceinture {lieutenant} avant le moindre mot. Le prisonnier parle, et sera livré aux magistrats.",
+              "success": "{lieutenant} est {{lieutenant:ligoté|ligotée|ligoté}} et {{lieutenant:confié|confiée|confié}} au guet d’un village. Personne n’oubliera comment la compagnie traite une parlementation.",
+              "failure": "{lieutenant} glisse hors des cordes et s’enfuit en criant que la compagnie n’a pas d’honneur. Le soir même, l’histoire se racontera dans chaque auberge.",
+              "critical-failure": "Un couteau caché, une entaille, un cheval : {lieutenant} a disparu, et l’histoire de la parlementation trahie précède la compagnie. Personne ne se fiera à la parole de la compagnie avant longtemps."
+            },
+            "decline": {
+              "auto": "La compagnie ne s’approche pas de la borne. Ce que voulait dire {lieutenant} reste tu."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "L’ennemi a perdu un serviteur, et la compagnie a gagné un secret.",
+        "success": "La borne est laissée derrière, une promesse tenue.",
+        "failure": "La rencontre près de la borne ne mène à rien.",
+        "critical-failure": "La compagnie quitte la borne avec un ennemi qui s’en souviendra.",
+        "auto": "La compagnie garde ses distances, et ses doutes."
+      },
+      "leave": ["La vieille borne disparaît derrière la compagnie."]
+    },
+    "lt-ambush": {
+      "nodes": {
+        "start": {
+          "text": "Des flèches sifflent dans le crépuscule. {lieutenant} a trouvé la compagnie le premier, et une poignée de lames louées dévalent la pente. Il n’y a pas le temps de réfléchir. La première flèche est déjà plantée dans un sac.",
+          "options": {
+            "stand": "Tenir et combattre",
+            "trap": "Se replier sous les arbres et retourner le piège",
+            "flee": "Lâcher les sacs et fuir"
+          },
+          "outcomes": {
+            "stand": {
+              "critical-success": "Les lames louées se débandent, et {lieutenant} tombe parmi elles. Leurs bourses paient le dérangement.",
+              "success": "Un quart d’heure sanglant, et {lieutenant} gît dans les fougères et ne se relèvera pas. Les autres ne restent pas pour en voir davantage.",
+              "failure": "Les lames sont repoussées, mais {lieutenant} s’échappe avec elles. La compagnie compte ses plaies près du feu.",
+              "critical-failure": "La compagnie est dispersée dans le noir. Quand elle se regroupe, les sacs sont éventrés et {actor} saigne."
+            },
+            "trap": {
+              "critical-success": "{actor} attire les assaillants dans un ravin où la compagnie attend. {lieutenant} n’en ressort pas.",
+              "success": "L’embuscade se retourne contre ses auteurs ; {lieutenant} s’enfuit {{lieutenant:seul|seule|seul}} dans la nuit. Ceux qui suivaient restent au fond du ravin.",
+              "failure": "Les arbres protègent sans offrir la victoire. À l’aube, les assaillants ont disparu.",
+              "critical-failure": "{lieutenant} avait prévu le ravin. {actor} se tord la jambe en s’en extirpant."
+            },
+            "flee": {
+              "auto": "La compagnie abandonne une partie de ses vivres et court jusqu’à ce que les flèches cessent. Derrière, quelqu’un rit devant les sacs abandonnés."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "L’embuscade a coûté cher à l’ennemi.",
+        "success": "L’embuscade est finie, et l’ennemi l’a payée.",
+        "failure": "L’embuscade est finie, et son chef recommencera.",
+        "critical-failure": "La compagnie a survécu à l’embuscade, de justesse.",
+        "auto": "La compagnie s’en est sortie, allégée de quelques sacs."
+      },
+      "leave": ["La compagnie laisse derrière elle la pente et ses morts."]
+    },
+    "lt-ledger": {
+      "nodes": {
+        "start": {
+          "text": "Une maison des taxes est éclairée tard dans la nuit. À travers les volets, {actor} voit {lieutenant} éplucher des papiers avec un commis, un coffre ouvert sur la table. La ville dort tout autour. Personne n’entendrait rien.",
+          "options": {
+            "steal": "Attendre leur sommeil et prendre les papiers",
+            "bluff": "Entrer en se faisant passer pour des contrôleurs de la capitale",
+            "watch": "Observer, et retenir le visage"
+          },
+          "outcomes": {
+            "steal": {
+              "critical-success": "{actor} revient avec les papiers et la moitié du coffre. {lieutenant} aura des comptes à rendre.",
+              "success": "Les papiers nomment les lieux que l’ennemi paie. Cela vaut bien une nuit blanche.",
+              "failure": "Le commis ne dort pas. {actor} renonce à l’aube.",
+              "critical-failure": "Une latte qui grince, un cri, et le guet est appelé. Au matin, la compagnie est recherchée."
+            },
+            "bluff": {
+              "critical-success": "{lieutenant} craint tant les « contrôleurs » que chaque registre est ouvert devant eux. La compagnie lit tout son soûl et repart sur une révérence polie.",
+              "success": "Le commis y croit : {lieutenant} sort un instant, et il se met à parler. Chaque mot vaut son pesant d’argent.",
+              "failure": "{lieutenant} demande un sceau que personne n’a. La porte se referme au nez de la compagnie.",
+              "critical-failure": "{lieutenant} reconnaît un visage vu sur une affiche, et la compagnie quitte la ville par les ruelles. À midi, le signalement a déjà devancé la compagnie."
+            },
+            "watch": {
+              "auto": "La compagnie retient le visage, et laisse la maison des taxes à ses affaires. Certains visages valent la peine d’être retenus."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie repart avec les comptes de l’ennemi et un peu de son or.",
+        "success": "La compagnie repart en sachant où va l’argent de l’ennemi.",
+        "failure": "La maison des taxes garde ses secrets.",
+        "critical-failure": "La compagnie part en hâte, le guet sur les talons.",
+        "auto": "La compagnie se fond dans la nuit."
+      },
+      "leave": [
+        "Les fenêtres éclairées de la maison des taxes rapetissent derrière la compagnie."
+      ]
+    },
+    "lt-prisoners": {
+      "nodes": {
+        "start": {
+          "text": "Une file de prisonniers enchaînés avance sur la route, menée par {lieutenant} et quatre gardes. Des paysans, un prêtre, un garçon : des gens qui ont dit non à l’ennemi. Personne sur la route n’ose les regarder. Le garçon, lui, fixe la compagnie.",
+          "options": {
+            "free": "Attaquer les gardes et les libérer",
+            "night": "Les libérer de nuit, un par un",
+            "let": "Les laisser passer"
+          },
+          "outcomes": {
+            "free": {
+              "critical-success": "Les gardes se dispersent, {lieutenant} tombe, et les prisonniers chantent le nom de la compagnie jusque chez eux. L’ennemi a un serviteur de moins, et la province une raison d’espérer de plus.",
+              "success": "Les chaînes sont brisées ; {lieutenant} file {{lieutenant:seul|seule|seul}} au galop faire son rapport. Les prisonniers se dispersent vers leurs villages en bénissant la compagnie.",
+              "failure": "Quelques prisonniers s’enfuient dans les bois ; les autres sont emmenés au pas de course. Ceux qui ont pu fuir se souviendront de qui a essayé.",
+              "critical-failure": "Les gardes valent mieux qu’il n’y paraît. {actor} est mis à terre et la file repart."
+            },
+            "night": {
+              "critical-success": "À l’aube, les chaînes sont vides, et le prêtre a dit à la compagnie où l’ennemi garde les autres. Personne n’a rien entendu avant qu’il soit trop tard.",
+              "success": "La moitié des prisonniers s’éclipse avant l’alerte. Les autres devront attendre.",
+              "failure": "Les gardes se relaient trop souvent. Personne ne sort.",
+              "critical-failure": "Une chaîne cliquette, le camp s’éveille, et la compagnie détale, des chiens aux trousses. Les prisonniers sont emmenés, plus vite désormais."
+            },
+            "let": {
+              "auto": "La compagnie s’écarte et regarde la file passer. Le garçon se retourne tout du long."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Les prisonniers sont libres, et le serviteur de l’ennemi n’est plus.",
+        "success": "Quelques prisonniers marchent libres ce soir.",
+        "failure": "Les chaînes poursuivent leur route.",
+        "critical-failure": "Les chaînes poursuivent leur route, et la compagnie saigne d’avoir essayé.",
+        "auto": "La route est de nouveau vide, et le silence pèse."
+      },
+      "leave": ["La compagnie reprend la route où sont passées les chaînes."]
+    },
+    "lt-feast": {
+      "nodes": {
+        "start": {
+          "text": "Un festin chez un seigneur, et la compagnie y est conviée au dernier moment. À la table d’honneur siège {lieutenant}, qui lève sa coupe à l’hôte, et à {villain}. Personne d’autre à table ne semble s’en offusquer. L’hôte fait signe à la compagnie de s’asseoir plus bas.",
+          "options": {
+            "expose": "Prendre la parole et nommer l’ennemi",
+            "listen": "Écouter la table d’honneur"
+          },
+          "outcomes": {
+            "expose": {
+              "critical-success": "La salle se retourne contre {lieutenant}, {{lieutenant:chassé|chassée|chassé}} dans la honte, et qui ne trouvera plus d’accueil nulle part. L’hôte offre à la place la place d’honneur à la compagnie.",
+              "success": "L’hôte croit la compagnie, et {lieutenant} s’en va avant l’arrivée des gardes. Le festin continue, un peu refroidi.",
+              "failure": "Personne ne croit la compagnie. {lieutenant} sourit au bord de sa coupe.",
+              "critical-failure": "{lieutenant} retourne la salle contre la compagnie : fauteurs de troubles, menteurs, voleurs. L’hôte fait chercher le magistrat."
+            },
+            "listen": {
+              "critical-success": "Le vin rend {lieutenant} {{lieutenant:bavard|bavarde|bavard}} ; {actor} en entend plus qu’assez. À la fin de la nuit, le plan de l’ennemi n’a plus de secrets.",
+              "success": "{actor} saisit un nom et une date entre deux toasts. C’est assez pour commencer à tirer le fil.",
+              "failure": "La musique est trop forte ; rien d’utile ne s’entend. La compagnie boit, et n’apprend que les chansons.",
+              "critical-failure": "{lieutenant} remarque l’oreille indiscrète et part tôt, pour prévenir son maître. La chaise vide à la table d’honneur en dit assez."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie quitte le festin avec des amis, et l’ennemi sans un seul.",
+        "success": "La compagnie quitte le festin en sachant davantage.",
+        "failure": "Le festin s’achève, et le serviteur de l’ennemi fut le meilleur convive.",
+        "critical-failure": "La compagnie quitte le festin dans la disgrâce."
+      },
+      "leave": [
+        "La musique du festin suit la compagnie jusqu’au bas de la colline."
+      ]
+    },
+    "lt-crossing": {
+      "nodes": {
+        "start": {
+          "text": "Le bac est tenu : {lieutenant} y a posté ses gens, et personne ne traverse sans jeton. Le passeur crache dans l’eau quand personne ne regarde. La rivière est large et rapide à cet endroit. Sur la berge, les gardes contrôlent chaque voyageur deux fois.",
+          "options": {
+            "swim": "Traverser plus haut, à la nage",
+            "ferryman": "Gagner le passeur à sa cause",
+            "detour": "Faire le détour par le vieux pont"
+          },
+          "outcomes": {
+            "swim": {
+              "critical-success": "La compagnie traverse à l’aube et prend {lieutenant} à revers avant que quiconque y pense. Les gardes du bac surveillent toujours la mauvaise rive.",
+              "success": "Glacée et trempée, mais de l’autre côté. Un feu sur l’autre rive, et personne n’en sait rien.",
+              "failure": "Le courant emporte une partie des sacs. Le pain mouillé et les couvertures perdues font une soirée amère.",
+              "critical-failure": "On tire {actor} de l’eau in extremis, et la fièvre monte à la nuit tombée. La rivière a pris plus qu’elle n’a donné."
+            },
+            "ferryman": {
+              "critical-success": "Le passeur engage les gardes dans le chenal profond, et {lieutenant} bascule avec eux. Personne ne revoit le serviteur de l’ennemi.",
+              "success": "Le passeur fait traverser la compagnie de nuit, et parle tout du long. Du bac, des gardes, et de qui les paie.",
+              "failure": "Le passeur veut bien aider, contre paiement. La compagnie paie, et traverse en silence.",
+              "critical-failure": "Le passeur prend les pièces et raconte tout à {lieutenant}. La compagnie a traversé, mais on l’attend."
+            },
+            "detour": {
+              "auto": "Deux jours par le vieux pont, sans croiser âme qui vive. Le bac de l’ennemi est loin derrière, et l’attention de l’ennemi aussi."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La rivière est derrière la compagnie, et la garde de l’ennemi aussi.",
+        "success": "La rivière est franchie.",
+        "failure": "La rivière est franchie, non sans dommages.",
+        "critical-failure": "La rivière est franchie, et l’ennemi le sait.",
+        "auto": "Le long détour est derrière la compagnie."
+      },
+      "leave": ["La corde du bac grince derrière la compagnie."]
+    },
+    "move-hostage-cellar": {
+      "nodes": {
+        "start": {
+          "text": "La nouvelle tombe enfin : {npc} est {{npc:retenu|retenue|gardé}} dans la cave d’une auberge incendiée, gardée par deux hommes qui boivent pour tuer le temps ; {villain} les paie mal. C’est un piètre endroit pour garder qui que ce soit. C’est aussi un piètre endroit à défendre. Ce soir, il n’y a pas de lune.",
+          "options": {
+            "storm": "Enfoncer la porte et entrer",
+            "sneak": "Attendre leur sommeil et se glisser à l’intérieur"
+          },
+          "outcomes": {
+            "storm": {
+              "critical-success": "Les gardes n’atteignent jamais leurs épées. {npc} remonte les marches de la cave en clignant des yeux, et serre {actor} dans ses bras.",
+              "success": "Un combat bref et laid, et {npc} est libre. La première chose demandée est de l’eau, la seconde une lame.",
+              "failure": "Les gardes tiennent l’escalier, et emmènent le prisonnier par une porte de derrière. La cave est vide quand la compagnie y descend.",
+              "critical-failure": "La cave était un piège. {actor} est mis à terre, et le prisonnier est déplacé, plus loin encore."
+            },
+            "sneak": {
+              "critical-success": "{actor} ouvre la cave sans un bruit. En sortant, {npc} chuchote ce que les gardes ont dit une fois ivres.",
+              "success": "Les gardes ronflent ; {npc} sort pieds nus, souliers à la main. Personne ne s’aperçoit de rien avant le matin.",
+              "failure": "Les gardes boivent toute la nuit et ne dorment jamais. À l’aube, la compagnie doit renoncer et s’éclipser.",
+              "critical-failure": "Une bouteille tombe, les gardes s’éveillent en criant, et l’alerte gagne toute la vallée. Le prisonnier est déplacé avant midi."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "{npc} est libre, et doit beaucoup à la compagnie.",
+        "success": "{npc} est libre.",
+        "failure": "{npc} est toujours {{npc:prisonnier|prisonnière|captif}}, ailleurs désormais.",
+        "critical-failure": "{npc} est toujours {{npc:prisonnier|prisonnière|captif}}, et l’ennemi sait que la compagnie est venue."
+      },
+      "leave": [
+        "Les murs noircis de l’auberge s’éloignent derrière la compagnie."
+      ]
+    },
+    "move-hostage-exchange": {
+      "nodes": {
+        "start": {
+          "text": "Un billet cloué à un arbre : {villain} rendra {npc} contre l’or de la compagnie, à midi, au gué. Personne ne croit que l’ennemi tiendra parole. Le gué est peu profond et à découvert. N’importe qui pourrait attendre sous les arbres.",
+          "options": {
+            "pay": "Apporter l’or, et marchander sur place",
+            "trick": "Apporter une bourse de cailloux, et un plan"
+          },
+          "outcomes": {
+            "pay": {
+              "critical-success": "{actor} fait baisser le prix presque à rien, et {npc} franchit le gué vivant. Les cavaliers pestent, mais un marché est un marché.",
+              "success": "L’or change de mains, et {npc} aussi. Une matinée coûteuse, mais personne n’est laissé derrière.",
+              "failure": "L’or est pris, et les cavaliers repartent avec {npc} toujours attaché à une selle. L’ennemi a l’or et l’otage à la fois.",
+              "critical-failure": "Des arbalètes répondent à l’or. La compagnie s’enfuit, plus pauvre et en sang."
+            },
+            "trick": {
+              "critical-success": "Quand les cavaliers ouvrent la bourse, {npc} a déjà franchi le gué et court. Leurs cris se perdent dans le bruit de l’eau.",
+              "success": "La ruse tient juste assez longtemps. Les cavaliers s’en aperçoivent trop tard, et trop loin.",
+              "failure": "Les cavaliers soupèsent la bourse avant de rien rendre. L’échange est annulé.",
+              "critical-failure": "Les cavaliers rient des cailloux, et {npc} paie pour la plaisanterie. Personne dans la compagnie n’oubliera ce bruit."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "{npc} est libre, et l’ennemi n’y gagne rien.",
+        "success": "{npc} est libre.",
+        "failure": "Le gué est de nouveau désert, et {npc} est toujours {{npc:retenu|retenue|retenu}}.",
+        "critical-failure": "Le gué est rouge, et {npc} est toujours {{npc:retenu|retenue|retenu}}."
+      },
+      "leave": ["L’eau du gué efface les traces des sabots."]
+    },
+    "move-ward-stones": {
+      "nodes": {
+        "start": {
+          "text": "Des pierres levées entourent une colline, et bourdonnent. Depuis qu’elles ont été dressées, chaque lame levée contre {villain} se détourne. Quelque chose dans ces pierres doit en être la clé. L’air sent l’orage.",
+          "options": {
+            "study": "Lire les marques sur les pierres",
+            "topple": "Renverser la plus petite pierre"
+          },
+          "outcomes": {
+            "study": {
+              "critical-success": "{actor} lit les marques comme une lettre : la protection se nourrit d’une seule crainte de son auteur, et la compagnie sait laquelle. Une protection ne vaut que la peur qu’elle cache.",
+              "success": "Parmi les marques, une revient sans cesse : ce que l’ennemi craint le plus. C’est un point de départ.",
+              "failure": "Les marques dansent devant les yeux et ne veulent rien dire. La compagnie repart avec une migraine, et rien d’autre.",
+              "critical-failure": "Le bourdonnement s’insinue dans le crâne, et {actor} ne parvient plus à s’en défaire. Les nuits seront longues pendant un temps."
+            },
+            "topple": {
+              "critical-success": "La pierre tombe, le bourdonnement cesse, et dessous gît l’objet auquel la protection était liée. La compagnie s’en empare, et la protection faiblit aussitôt.",
+              "success": "La pierre penche assez pour montrer ce qui est enterré dessous. De quoi comprendre ce qui tient la protection.",
+              "failure": "La pierre ne bouge pas. Le bourdonnement semble rire.",
+              "critical-failure": "La pierre se défend : {actor} est projeté dans l’herbe, le bras engourdi. Les pierres bourdonnent toujours, intactes."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La protection est fêlée, et la compagnie sait où.",
+        "success": "La compagnie sait ce que cache la protection.",
+        "failure": "Les pierres continuent de bourdonner.",
+        "critical-failure": "Les pierres bourdonnent de plus belle."
+      },
+      "leave": [
+        "Le bourdonnement des pierres s’éteint à mesure que la compagnie s’éloigne."
+      ]
+    },
+    "move-ward-hermit": {
+      "nodes": {
+        "start": {
+          "text": "Une vieille gardienne qui servit autrefois {villain} vit seule dans une hutte d’os et de plumes. C’est elle qui fit les premières protections, dit-elle, et elle sait comment elles se brisent. Elle veut quelque chose en échange. Ses yeux brillent d’avidité.",
+          "options": {
+            "pay": "Offrir de l’or et une promesse",
+            "help": "Soigner plutôt sa jambe malade"
+          },
+          "outcomes": {
+            "pay": {
+              "critical-success": "Elle mord la pièce, rit, et dit à la compagnie exactement ce que craint l’ennemi. Puis elle ferme la porte et se met à chanter.",
+              "success": "Cela coûte une bourse bien lourde, mais le secret le vaut. Elle compte les pièces deux fois avant de parler.",
+              "failure": "Elle prend l’or et raconte une devinette que personne ne comprend. La compagnie repart plus pauvre et pas plus savante.",
+              "critical-failure": "Elle prend l’or et envoie un corbeau à son ancien maître. L’oiseau n’est plus qu’un point dans le ciel avant qu’on puisse l’arrêter."
+            },
+            "help": {
+              "critical-success": "Personne n’a été bon avec elle depuis des années. Elle dit tout, et bénit la compagnie par-dessus le marché.",
+              "success": "La jambe va mieux, et la langue se délie. Ce qu’elle dit ensuite vaut plus que l’or.",
+              "failure": "La jambe est perdue, et son humeur aussi. Elle renvoie la compagnie sous les malédictions.",
+              "critical-failure": "Sa hutte est pleine de maladie, et {actor} en attrape une part. La route semble soudain plus longue."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie sait comment briser la protection de l’ennemi.",
+        "success": "La compagnie connaît le secret de la protection.",
+        "failure": "La vieille gardienne garde son secret.",
+        "critical-failure": "La vieille gardienne garde son secret, et bien plus."
+      },
+      "leave": [
+        "Les os de sa porte cliquettent dans le vent derrière la compagnie."
+      ]
+    },
+    "move-closed-gate": {
+      "nodes": {
+        "start": {
+          "text": "Les portes de la ville sont closes, et une proclamation y est clouée : sur ordre du conseil, la compagnie n’est pas la bienvenue. Sur les remparts, les gardes observent, hésitants. {villain} a payé avant elle. Derrière les remparts, une cloche sonne le jour de marché.",
+          "options": {
+            "plead": "Plaider la cause de la compagnie auprès des gardes",
+            "smugglers": "Trouver le passage des contrebandiers",
+            "leave": "Contourner la ville"
+          },
+          "outcomes": {
+            "plead": {
+              "critical-success": "Les gardes ont honte de l’ordre. Ils font descendre des vivres par-dessus le mur, et promettent de parler au conseil.",
+              "success": "Un sergent fait descendre un panier de pain, et demande à la compagnie de partir avant que le capitaine ne voie. Tous les gardes n’ont pas été achetés.",
+              "failure": "Les gardes tournent le dos. La proclamation claque au vent.",
+              "critical-failure": "Des pierres répondent depuis le mur. {actor} est touché avant que la compagnie ne soit hors de portée."
+            },
+            "smugglers": {
+              "critical-success": "À l’intérieur, la compagnie apprend qui a payé le conseil, et combien, et un marchand reconnaissant paie la nouvelle. Le conseil aura des questions auxquelles répondre.",
+              "success": "Une visite rapide par les égouts, et dehors avec le nécessaire. L’odeur est atroce, mais cela marche.",
+              "failure": "Le passage est inondé. La compagnie remonte trempée et les mains vides.",
+              "critical-failure": "Les contrebandiers vendent la compagnie au guet. Les sifflets retentissent sur les remparts avant que la compagnie ne sorte du tunnel."
+            },
+            "leave": {
+              "auto": "La compagnie longe les remparts et poursuit sa route, affamée de nouvelles et de pain. La route au-delà est longue et vide."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La ville est fermée, mais pas tous les cœurs.",
+        "success": "La ville est fermée, mais la compagnie ne repart pas les mains vides.",
+        "failure": "La ville reste fermée.",
+        "critical-failure": "La ville reste fermée, et hostile.",
+        "auto": "Les remparts sont laissés derrière."
+      },
+      "leave": ["Les portes closes regardent la compagnie s’éloigner."]
+    },
+    "move-closed-camp": {
+      "nodes": {
+        "start": {
+          "text": "Refoulée de la ville, la compagnie campe parmi les mendiants et les rétameurs au pied des remparts. Eux aussi ont été chassés, pour d’autres raisons, et ils regardent les nouveaux venus avec intérêt. Les feux sont petits et les marmites maigres. Quelqu’un entonne une chanson.",
+          "options": {
+            "share": "Partager le feu et le repas",
+            "guard": "Rester entre soi et monter la garde"
+          },
+          "outcomes": {
+            "share": {
+              "critical-success": "Rassasiés et réchauffés, les exclus parlent : ils savent quel garde a été payé, et par qui. La compagnie a désormais des amis au pied des remparts.",
+              "success": "Une nuit de chansons et de sommeil parmi des amis. Pour une nuit, personne ne se soucie de la porte close.",
+              "failure": "Les vivres filent vite, et personne ne dit merci. La compagnie s’endort un peu plus affamée.",
+              "critical-failure": "Au matin, une bourse a disparu. Personne n’a rien vu, évidemment."
+            },
+            "guard": {
+              "critical-success": "La garde est calme, et {actor} remarque un cavalier qui quitte la ville à minuit aux couleurs de l’ennemi. Quelqu’un, à l’intérieur, travaille encore pour l’ennemi.",
+              "success": "Une nuit tranquille au pied des remparts. La compagnie s’éveille reposée.",
+              "failure": "Personne ne dort bien avec des inconnus tout autour. Le matin arrive, gris et lent.",
+              "critical-failure": "Quelqu’un parvient tout de même jusqu’aux sacs. La compagnie repart avec des sacs plus légers."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie quitte les exclus en y laissant des amis.",
+        "success": "La compagnie quitte les remparts reposée.",
+        "failure": "La compagnie quitte les remparts sans rien y gagner.",
+        "critical-failure": "La compagnie quitte les remparts plus pauvre qu’elle n’y vint."
+      },
+      "leave": [
+        "Les feux au pied des remparts s’amenuisent derrière la compagnie."
+      ]
+    },
+    "move-bounty-hunters": {
+      "nodes": {
+        "start": {
+          "text": "Une affiche avec les visages de la compagnie, mal dessinés, et une prime de quoi acheter une ferme. Ce soir, trois chasseurs de primes attendent à l’auberge du carrefour, et eux aussi ont vu l’affiche. Leurs chevaux sont attachés dehors. La compagnie les voit avant d’être vue.",
+          "options": {
+            "fight": "Frapper les premiers",
+            "bribe": "Surenchérir sur l’ennemi",
+            "avoid": "Éviter le carrefour"
+          },
+          "outcomes": {
+            "fight": {
+              "critical-success": "Les chasseurs sont ligotés et laissés au magistrat, leurs propres bourses en guise de prime. L’affiche est arrachée en sortant.",
+              "success": "Les chasseurs s’enfuient, et y réfléchiront à deux fois. L’aubergiste offre une tournée à la compagnie.",
+              "failure": "Les chasseurs reculent, mais pas avant d’avoir blessé {actor}. Ils reviendront, avec des amis.",
+              "critical-failure": "L’un des chasseurs s’échappe avec le signalement de chaque membre de la compagnie. L’affiche sera mieux dessinée la prochaine fois."
+            },
+            "bribe": {
+              "critical-success": "Contre une somme modeste, les chasseurs oublient la compagnie et se rappellent qui les a engagés. Un nom, un lieu, et un rire aux dépens de l’ennemi.",
+              "success": "Les chasseurs prennent l’or et partent dans l’autre direction. L’or est une langue que tous les chasseurs parlent.",
+              "failure": "Ils prennent l’or, et suivent quand même. Chaque nuit, la compagnie voit leur feu derrière elle.",
+              "critical-failure": "Ils prennent l’or et vendent la compagnie deux fois. Désormais toute la route sait où chercher."
+            },
+            "avoid": {
+              "auto": "La compagnie dort dans un fossé et prend les sentiers de chèvres à l’aube. Les chasseurs attendent à l’auberge pour rien."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Les chasseurs sont devenus le gibier.",
+        "success": "Les chasseurs ont perdu la trace de la compagnie, pour l’instant.",
+        "failure": "Les chasseurs rôdent toujours.",
+        "critical-failure": "Les chasseurs rôdent toujours, et en savent davantage.",
+        "auto": "Le carrefour est derrière la compagnie, et les chasseurs aussi, pour l’instant."
+      },
+      "leave": ["L’affiche claque sur son clou derrière la compagnie."]
+    },
+    "sworn-ambush": {
+      "nodes": {
+        "start": {
+          "text": "Un arbre a été abattu en travers de la route, et la compagnie reconnaît le piège avant la première flèche. {Foe} n’a rien oublié, et a amené du monde. Quelque part sur la pente, une voix appelle la compagnie par son nom. Elle n’a rien d’amical.",
+          "options": {
+            "charge": "Charger les archers",
+            "around": "Contourner par les bois"
+          },
+          "outcomes": {
+            "charge": {
+              "critical-success": "L’embuscade se brise en un instant. {Foe} s’enfuit, et abandonne une bourse.",
+              "success": "Les assaillants se dispersent dans les arbres en jurant. La rancune n’est pas éteinte, mais elle a trouvé réponse.",
+              "failure": "Les archers reculent, mais {actor} prend une flèche avant. La flèche portait un message : ce n’est pas fini.",
+              "critical-failure": "La compagnie est repoussée, et les sacs laissés sur la route ont disparu à la nuit. La rancune a gagné cette manche."
+            },
+            "around": {
+              "critical-success": "{actor} mène la compagnie dans le dos de l’embuscade. {Foe} la découvre derrière soi, et lâche son arc.",
+              "success": "Les bois sont épais, mais personne n’est blessé. L’embuscade attend pour rien, et la compagnie est déjà loin.",
+              "failure": "La compagnie s’égare, et perd une journée. Au moins, les flèches ont manqué leur cible.",
+              "critical-failure": "Les bois aussi étaient piégés. {actor} met le pied dans un collet."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "L’embuscade a échoué, et la rancune pèse un peu moins.",
+        "success": "L’embuscade est derrière la compagnie.",
+        "failure": "La compagnie passe, mais la rancune demeure.",
+        "critical-failure": "La rancune a fait couler le sang."
+      },
+      "leave": ["L’arbre abattu barre la route derrière la compagnie."]
+    },
+    "sworn-slander": {
+      "nodes": {
+        "start": {
+          "text": "Sur la place du marché, les conversations cessent au passage de la compagnie. Quelqu’un est passé avant : {foe} a raconté à tous que la compagnie vole, triche et ment. Les prix ont doublé pour les étrangers. Un enfant pointe le doigt et s’enfuit.",
+          "options": {
+            "answer": "Répondre aux mensonges en public",
+            "proof": "Trouver qui l’a répandue, et comment"
+          },
+          "outcomes": {
+            "answer": {
+              "critical-success": "{actor} parle depuis la fontaine, et la foule rit de la calomnie. Le mensonge se retourne contre son auteur.",
+              "success": "Certains écoutent, et quelques prix redescendent. C’est un début.",
+              "failure": "Personne n’écoute, et tout coûte deux fois plus cher. La compagnie repart avec des bourses allégées.",
+              "critical-failure": "La foule siffle, et quelqu’un lance un chou. La calomnie a pris."
+            },
+            "proof": {
+              "critical-success": "{actor} retrouve le colporteur payé pour répandre l’histoire, et c’est lui qui paie la compagnie pour qu’elle se taise. Le soir, la calomnie fait rire l’auberge.",
+              "success": "L’histoire est remontée jusqu’à sa source, et la ville hausse les épaules. Les prix restent hauts, mais les regards s’adoucissent.",
+              "failure": "La piste s’éteint, et la compagnie paie le prix des étrangers. Chaque achat est une petite humiliation.",
+              "critical-failure": "Poser des questions aggrave tout : le magistrat apprend que la compagnie « harcèle d’honnêtes gens ». La compagnie part avant que le magistrat ne fasse plus qu’écouter."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La calomnie a trouvé réponse, et la ville sourit de nouveau.",
+        "success": "La calomnie a perdu un peu de son mordant.",
+        "failure": "La calomnie suit la compagnie hors de la ville.",
+        "critical-failure": "La calomnie est devenue la réputation de la compagnie."
+      },
+      "leave": ["Les murmures suivent la compagnie jusqu’à la porte."]
+    },
+    "sworn-sabotage": {
+      "nodes": {
+        "start": {
+          "text": "À l’aube, le camp s’éveille dans une odeur âcre : les outres ont été tailladées, le pain imbibé d’huile de lampe, et un signe gravé sur une pierre. {Foe} est {{foe:passé|passée|passé}} dans la nuit. Personne n’a rien entendu. Le signe sur la pierre est une promesse.",
+          "options": {
+            "track": "Suivre les traces",
+            "salvage": "Sauver ce qui peut l’être"
+          },
+          "outcomes": {
+            "track": {
+              "critical-success": "Les traces mènent à une cache de vivres volés. La compagnie reprend tout, et davantage.",
+              "success": "Les traces mènent à un camp froid et quelques miches oubliées. Mieux que rien.",
+              "failure": "Les traces disparaissent dans un ruisseau. La compagnie revient affamée et trempée.",
+              "critical-failure": "Les traces mènent à une fosse hérissée de pieux. Quelqu’un voulait que la compagnie suive."
+            },
+            "salvage": {
+              "critical-success": "{actor} sauve presque tout : l’huile se lave, les outres se recousent. Le saboteur a perdu sa nuit.",
+              "success": "La moitié des vivres est perdue, mais la compagnie peut repartir. Les repas seront maigres quelques jours.",
+              "failure": "Presque rien ne peut être sauvé. La compagnie repart, les sacs vides.",
+              "critical-failure": "{actor} mange ce qui semblait sain, et passe la journée malade. L’huile n’était pas la seule chose dans le pain."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le sabotage a fini par nourrir la compagnie.",
+        "success": "Le camp est remis d’aplomb.",
+        "failure": "La compagnie repart, plus affamée.",
+        "critical-failure": "La compagnie repart affamée et blessée."
+      },
+      "leave": ["La pierre gravée reste derrière, promesse d’autres visites."]
+    },
+    "sworn-blades": {
+      "nodes": {
+        "start": {
+          "text": "Trois inconnus partagent la table de la compagnie à l’auberge, trop aimables, avec trop de couteaux. L’un d’eux laisse échapper le nom avec un sourire : {foe} a bien payé. L’aubergiste regarde partout sauf vers la table. Personne d’autre ne mange.",
+          "options": {
+            "first": "Renverser la table et se battre",
+            "buy": "Les payer davantage pour qu’ils s’en aillent",
+            "slip": "Partir par les cuisines"
+          },
+          "outcomes": {
+            "first": {
+              "critical-success": "Les lames louées finissent dans l’abreuvoir, leur salaire dans la bourse de la compagnie. L’aubergiste n’a jamais rien vu de pareil.",
+              "success": "Chaises brisées, nez cassés, et les lames détalent. L’aubergiste balaie en grommelant.",
+              "failure": "La bagarre dévaste l’auberge, et l’aubergiste veut être payé. La compagnie paie, et dort à l’écurie.",
+              "critical-failure": "Le guet arrive et trouve la compagnie debout au milieu des corps. Aucune explication ne suffira."
+            },
+            "buy": {
+              "critical-success": "Pour quelques pièces, les lames s’en vont, et disent où dort ce soir leur commanditaire. La rancune a désormais une cachette, et la compagnie la connaît.",
+              "success": "Les lames haussent les épaules : l’or reste de l’or. Leur maître payait moins.",
+              "failure": "Ils prennent l’or et reviennent tout de même à minuit. La compagnie dort d’un œil.",
+              "critical-failure": "Ils prennent l’or, et les couteaux sortent. Payer deux fois n’a pas acheté la paix."
+            },
+            "slip": {
+              "auto": "La compagnie abandonne son souper et l’auberge par la porte de derrière. Les couteaux restent à table, à attendre."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Les lames louées ont fini par payer la compagnie.",
+        "success": "Les lames louées sont parties.",
+        "failure": "Les lames louées sont parties, non sans dommages.",
+        "critical-failure": "Les lames louées ont fait ce pour quoi on les payait.",
+        "auto": "L’auberge est laissée derrière dans le noir."
+      },
+      "leave": ["La lanterne de l’auberge se balance derrière la compagnie."]
+    },
+    "sworn-challenge": {
+      "nodes": {
+        "start": {
+          "text": "Devant une foule au carrefour, {foe} attend, et interpelle la compagnie par son nom : des menteurs et des lâches, dit le défi, à moins que l’un d’eux n’ose y répondre ici et maintenant. La foule se tait. Tous les visages se tournent vers la compagnie. Quelqu’un ricane. Le défi attend.",
+          "options": {
+            "accept": "Relever le défi",
+            "talk": "Répondre par des mots, pas des poings"
+          },
+          "outcomes": {
+            "accept": {
+              "critical-success": "{actor} l’emporte, puis tend la main. {Foe} la saisit, rouge de honte, et la foule les acclame tous deux. La rancune est éteinte.",
+              "success": "{actor} l’emporte, et la foule rentre satisfaite. {Foe}, beaucoup moins.",
+              "failure": "{actor} perd devant tout le monde. La rancune est nourrie pour une saison de plus.",
+              "critical-failure": "{actor} perd lourdement, et l’histoire sera racontée dans chaque auberge. La compagnie repart sous les huées."
+            },
+            "talk": {
+              "critical-success": "{actor} reconnaît les torts de la compagnie devant la foule. {Foe} n’a plus rien contre quoi se battre, et renonce.",
+              "success": "La foule juge la compagnie plus sage. Le défi reste sans adversaire.",
+              "failure": "La foule voulait un combat, et traite la compagnie de lâche. La compagnie repart sous les sifflets.",
+              "critical-failure": "Chaque mot aggrave tout ; la foule chasse la compagnie de la place sous les rires. La rancune a une nouvelle histoire à raconter."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La vieille rancune s’achève au carrefour.",
+        "success": "Le carrefour est derrière la compagnie, son nom intact.",
+        "failure": "Le carrefour est derrière la compagnie, son nom dans la poussière.",
+        "critical-failure": "Le carrefour a envenimé la rancune."
+      },
+      "leave": ["Les voix de la foule s’estompent derrière la compagnie."]
+    },
+    "sworn-door": {
+      "nodes": {
+        "start": {
+          "text": "Une vieille connaissance de la compagnie, croisée sur une route d’autrefois, n’entrouvre sa porte qu’à peine. « Je ne peux pas. {Foe} est {{foe:passé|passée|passé}}, et a dit ce qui arriverait à quiconque vous aiderait. » Derrière la porte, un enfant demande qui est là.",
+          "options": {
+            "reassure": "Promettre de protéger la maisonnée",
+            "stay": "Attendre le retour de l’ennemi, et être là"
+          },
+          "outcomes": {
+            "reassure": {
+              "critical-success": "La porte s’ouvre grand. Un repas, un lit, et une amitié qui tient bon.",
+              "success": "Des vivres passent par la fenêtre, avec des excuses. La vieille connaissance n’ose pas croiser le regard de la compagnie.",
+              "failure": "La porte se referme doucement. Derrière, quelqu’un pleure.",
+              "critical-failure": "La peur l’emporte : la vieille connaissance fait savoir à {foe} que la compagnie est là. La compagnie part avant l’aube, trahie par la peur."
+            },
+            "stay": {
+              "critical-success": "Quand {foe} revient, la compagnie attend, et ne demande que la paix. Face à tant de monde, la rancune tombe.",
+              "success": "{Foe} aperçoit la compagnie à la porte, et rebrousse chemin. Ce n’est pas fini, mais pas ce soir.",
+              "failure": "Personne ne vient. La compagnie repart à l’aube, fatiguée.",
+              "critical-failure": "{Foe} vient avec plus de monde que prévu. La maison souffre de la bagarre."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La porte reste ouverte à la compagnie.",
+        "success": "Une amitié est sauvée, de justesse.",
+        "failure": "Une porte amie s’est fermée.",
+        "critical-failure": "La rancune a coûté une amitié."
+      },
+      "leave": ["Un volet se ferme derrière la compagnie."]
     }
   },
   "villains": {
     "villain-lantern-widow": {
       "name": "Vessaline Crowe",
-      "epithet": "la Veuve aux lanternes"
+      "epithet": "la Veuve aux lanternes",
+      "scheme": [
+        "{villain} rassemble des lanternes le long de la côte, une âme noyée dans chacune.",
+        "Les lanternes brûlent désormais sur chaque quai, et les barques se guident sur elles jusqu’aux récifs.",
+        "Encore une nuit, et le grand phare brûlera de toutes les âmes de la côte."
+      ]
     },
     "villain-saltless-king": {
       "name": "Orrin Malhallow",
-      "epithet": "le Roi sans sel"
+      "epithet": "le Roi sans sel",
+      "scheme": [
+        "{villain} rachète les marais salants, une famille ruinée après l’autre.",
+        "Le sel n’arrive plus sur les marchés ; la viande se gâte et les réserves d’hiver pourrissent.",
+        "Si personne ne l’arrête, toute la province s’agenouillera pour une poignée de sel avant les gelées."
+      ]
     },
     "villain-grey-ledger": {
       "name": "Thaddeus Ilvarric",
-      "epithet": "Gardien du Registre gris"
+      "epithet": "Gardien du Registre gris",
+      "scheme": [
+        "{villain} rachète en silence les dettes de toute une vallée, nom après nom.",
+        "Les dettes sont réclamées : les fermes changent de mains et des familles entières partent les rembourser à la sueur.",
+        "Quand le dernier nom sera écrit dans le registre gris, la vallée lui appartiendra, corps et âme."
+      ]
     },
     "villain-bog-abbess": {
       "name": "Mère Sorrowmere",
-      "epithet": "l'Abbesse des tourbières"
+      "epithet": "l'Abbesse des tourbières",
+      "scheme": [
+        "{villain} appelle les filles des villages vers l’abbaye des roseaux, et elles y vont.",
+        "La tourbière monte : les chemins s’enfoncent, et la cloche sonne chaque nuit sous l’eau.",
+        "À la prochaine nouvelle lune, l’abbaye réveillera ce qui dort sous elle, et le marais avalera les villages."
+      ]
     },
     "villain-smiling-knife": {
       "name": "Kestrel Vane",
-      "epithet": "le Couteau qui sourit"
+      "epithet": "le Couteau qui sourit",
+      "scheme": [
+        "{villain} achète la garde de la ville, capitaine après capitaine, avec un sourire et une bourse.",
+        "Les honnêtes meurent désormais dans les ruelles, et les autres détournent les yeux.",
+        "Au jour de la fête, le conseil tombera en une nuit, et la ville se réveillera sous un maître souriant."
+      ]
     },
     "villain-hundred-voices": {
       "name": "Aubrel Sallow",
-      "epithet": "l'Homme aux cent voix"
+      "epithet": "l'Homme aux cent voix",
+      "scheme": [
+        "{villain} vole des voix : un maire ici, un prêtre là, et personne ne remarque le changement.",
+        "Des ordres que personne n’a donnés sont obéis ; des amis accusent leurs amis avec des voix de confiance.",
+        "Bientôt, il parlera avec la voix même du duc, et déclarera la guerre qu’il voudra."
+      ]
     },
     "villain-ash-cartographer": {
       "name": "Ilsabet Morrow",
-      "epithet": "la Cartographe des cendres"
+      "epithet": "la Cartographe des cendres",
+      "scheme": [
+        "{villain} dessine une nouvelle carte de la province, et ce qu’elle en efface brûle.",
+        "Des villages ont disparu des routes et des mémoires ; seule la cendre marque leur place.",
+        "Quand sa carte sera achevée, chaque lieu qui n’y figure pas brûlera en une seule nuit."
+      ]
     },
     "villain-tithe-taker": {
       "name": "Corvin Haddeley",
-      "epithet": "le Collecteur de dîmes"
+      "epithet": "le Collecteur de dîmes",
+      "scheme": [
+        "{villain} lève une dîme que personne ne doit, sur des fermes que personne ne protège.",
+        "Ceux qui ont refusé ont perdu leurs granges ; ceux qui ont payé n’ont plus rien à semer.",
+        "À la moisson, la dîme sera payée en enfants envoyés à ses moulins, ou les villages brûleront."
+      ]
     },
     "villain-glass-child": {
       "name": "Wren Ottery",
-      "epithet": "l'Enfant de verre"
+      "epithet": "l'Enfant de verre",
+      "scheme": [
+        "{villain} change en verre tout ce que l’enfant aime, pour le garder à jamais.",
+        "Les oiseaux, les chiens, puis les gens : le verre gagne depuis les ruines, froid et magnifique.",
+        "Quand le verre atteindra la vallée, plus rien n’y bougera jamais."
+      ]
     },
     "villain-thorn-margrave": {
       "name": "Aldous Venner",
-      "epithet": "le Margrave des ronces"
+      "epithet": "le Margrave des ronces",
+      "scheme": [
+        "{villain} plante des ronces en travers des routes, et ferme la province haie après haie.",
+        "Les haies poussent désormais en une nuit ; les voyageurs s’y perdent et les chiens hurlent jusqu’à l’aube.",
+        "Quand le mur de ronces se fermera, la province sera son terrain de chasse, et ses habitants le gibier."
+      ]
     },
     "villain-drowned-choir": {
       "name": "Odile Fennick",
-      "epithet": "la Maîtresse du Chœur noyé"
+      "epithet": "la Maîtresse du Chœur noyé",
+      "scheme": [
+        "{villain} rassemble des voix pour son chœur ; la rivière garde ceux qui répondent.",
+        "Chaque nuit le chant est plus fort, et des barques entières se jettent dans le courant pour l’entendre.",
+        "Quand le chœur sera complet, la rivière montera et emportera chaque village de ses rives dans le chant."
+      ]
     },
     "villain-rust-prophet": {
       "name": "Hollis Grane",
-      "epithet": "le Prophète de rouille"
+      "epithet": "le Prophète de rouille",
+      "scheme": [
+        "{villain} prêche que le fer est un péché, et son eau de rouille le prouve.",
+        "Les charrues s’effritent, les ponts fléchissent, et les fidèles bénissent la pourriture comme un miracle.",
+        "Au grand sermon, l’eau de rouille sera versée dans les puits, et plus aucune lame ni aucun clou ne tiendra."
+      ]
     }
   },
   "goals": {
@@ -6557,6 +7348,61 @@
         "La compagnie apprend quelque chose sur {villain}. Cela pourrait compter le moment venu.",
         "Une pièce de plus au puzzle. La compagnie la garde en mémoire.",
         "La compagnie en sait désormais un peu plus sur {villain}."
+      ],
+      "announce-move-lieutenant": [
+        "{villain} envoie {lieutenant} au-devant de la compagnie pour s’en occuper.",
+        "La rumeur court sur la route : {lieutenant} a reçu la compagnie pour gibier."
+      ],
+      "announce-move-closeTown": [
+        "De l’or a changé de mains dans une ville proche : ses portes seront closes à la compagnie.",
+        "{villain} a acheté un conseil de ville. La compagnie n’y est plus la bienvenue."
+      ],
+      "announce-move-hostage": [
+        "{npc} a été {{npc:pris|prise|enlevé}}. {villain} détient désormais un otage, et la compagnie sait pourquoi.",
+        "Un message : {villain} détient {npc}, et la compagnie devra venir en personne."
+      ],
+      "announce-move-bounty": [
+        "Des affiches fleurissent dans chaque auberge : une prime sur la tête de la compagnie, payée par {villain}.",
+        "{villain} a mis la tête de la compagnie à prix. Chaque inconnu est désormais une question."
+      ],
+      "announce-move-ward": [
+        "{villain} a dressé une protection. Lames et sorts glisseront dessus, à moins que la compagnie ne découvre ce qu’elle cache.",
+        "D’étranges lueurs au-dessus du repaire ennemi : {villain} protège les lieux d’une magie ancienne."
+      ],
+      "announce-move-ally": [
+        "{npc} a été {{npc:vu|vue|aperçu}} buvant avec les gens de l’ennemi. {villain} s’est acheté un ami de plus.",
+        "{villain} s’est trouvé un nouvel allié sur la route de la compagnie : {npc} a pris l’or de l’ennemi."
+      ],
+      "announce-scheme": [
+        "Pendant ce temps, le plan de l’ennemi avance.",
+        "Ailleurs, {villain} n’est pas resté les bras croisés."
+      ],
+      "announce-returning": [
+        "Un vieil ennemi revient : {villain} a déjà filé une fois entre les doigts de la compagnie, et n’a pas oublié la compagnie."
+      ],
+      "announce-sworn": [
+        "{Foe} jure de faire payer la compagnie, et le pense."
+      ],
+      "announce-amends": [
+        "La rancune est enterrée. {Foe} ne troublera plus la compagnie."
+      ],
+      "end-bittersweet-escaped": [
+        "Le plan est arrêté, mais pas {villain}. Quelque part, l’ennemi prépare déjà le suivant."
+      ],
+      "end-bittersweet-fallen": [
+        "{villain} n’est plus, mais le prix fut lourd."
+      ],
+      "end-bittersweet-banished": [
+        "{villain} doit quitter cette terre, et n’y reviendra pas de sitôt. Tout n’a pas pu être sauvé."
+      ],
+      "end-bittersweet-holds": [
+        "La compagnie repart avec ce qu’elle était venue chercher, mais {villain} tient toujours les lieux."
+      ],
+      "end-defeat-escaped": [
+        "{villain} a obtenu ce qu’il fallait, et a disparu. La compagnie entendra de nouveau ce nom."
+      ],
+      "end-defeat-holds": [
+        "{villain} tient désormais la contrée, et la compagnie ne peut que s’éloigner."
       ]
     },
     "epic": {
@@ -6664,6 +7510,52 @@
         "Un secret arraché aux ténèbres ! {villain} a une ombre de moins où se cacher !",
         "Le savoir, plus tranchant que l'épée ! Les héros arrachent à {villain} ce qui devait rester caché !",
         "Voyez, un fil de vérité ! La tapisserie que tisse {villain} commence à se défaire !"
+      ],
+      "announce-move-lieutenant": [
+        "{villain} lance un serviteur hors de l’ombre : {lieutenant} marche à la rencontre des héros !"
+      ],
+      "announce-move-closeTown": [
+        "Des murailles se dressent contre les héros ! {villain} a fermé d’or le cœur d’une cité !"
+      ],
+      "announce-move-hostage": [
+        "Infamie ! {npc} est {{npc:arraché|arrachée|arraché}} à son foyer et {{npc:retenu|retenue|retenu}} par {villain} ! Qui répondra à cet outrage ?"
+      ],
+      "announce-move-bounty": [
+        "Les têtes des héros sont mises à prix ! Que chaque lame à louer l’entende, et tremble devant la tâche !"
+      ],
+      "announce-move-ward": [
+        "Un bouclier de sorcellerie enveloppe {villain} ! Seul un secret de l’ennemi saura le briser !"
+      ],
+      "announce-move-ally": [
+        "La trahison s’étend comme l’encre dans l’eau : {npc} sert désormais {villain} !"
+      ],
+      "announce-scheme": ["Écoutez comme les ténèbres grandissent !"],
+      "announce-returning": [
+        "Des cendres de la défaite, {villain} revient, la vengeance au cœur !"
+      ],
+      "announce-sworn": [
+        "Un serment de vengeance est prononcé ! {Foe} pourchassera les héros jusqu’au bout du monde !"
+      ],
+      "announce-amends": [
+        "Les vieilles blessures se referment, et un ennemi redevient un inconnu !"
+      ],
+      "end-bittersweet-escaped": [
+        "Le dessein ténébreux est brisé, mais {villain} s’enfuit dans la nuit ! Cette histoire n’est pas finie !"
+      ],
+      "end-bittersweet-fallen": [
+        "L’ennemi est tombé ! Pleurez le prix, et souvenez-vous-en !"
+      ],
+      "end-bittersweet-banished": [
+        "Bannissement ! {villain} doit fuir au-delà des frontières, mais la terre en garde les cicatrices !"
+      ],
+      "end-bittersweet-holds": [
+        "Un trophée est gagné, mais {villain} tient toujours sa forteresse !"
+      ],
+      "end-defeat-escaped": [
+        "L’ennemi triomphe et s’évanouit en riant ! Mais les héros le jurent : ils se reverront !"
+      ],
+      "end-defeat-holds": [
+        "Les ténèbres règnent là où les héros ont reculé ! Leur jour reviendra !"
       ]
     },
     "sarcastic": {
@@ -6771,6 +7663,52 @@
         "Tiens, un vrai indice. Essayez de ne pas l'oublier.",
         "La compagnie a appris quelque chose sur {villain}. Une première, peut-être.",
         "Quelque chose d'utile, pour une fois. Notez-le."
+      ],
+      "announce-move-lieutenant": [
+        "{villain} ne se dérange pas en personne, alors {lieutenant} hérite du travail. Flatteur."
+      ],
+      "announce-move-closeTown": [
+        "Une ville de moins à visiter. {villain} a acheté les portiers. Moins cher qu’une armée, à vrai dire."
+      ],
+      "announce-move-hostage": [
+        "{villain} a enlevé {npc}. Se faire des amis sur la route finit toujours par coûter."
+      ],
+      "announce-move-bounty": [
+        "Bonne nouvelle : la compagnie vaut cher. Mauvaise nouvelle : pour tout le monde."
+      ],
+      "announce-move-ward": [
+        "{villain} s’est offert une armure magique. Frapper plus fort ne servira à rien. Réfléchir, peut-être."
+      ],
+      "announce-move-ally": [
+        "{npc} a changé de camp. Pour être honnête, {villain} paie mieux."
+      ],
+      "announce-scheme": ["Pendant que la compagnie traînait, {villain}, non."],
+      "announce-returning": [
+        "{villain}, vous vous souvenez ? L’ennemi que la compagnie a laissé filer ? Eh bien."
+      ],
+      "announce-sworn": [
+        "{Foe} déteste désormais la compagnie personnellement. Un de plus sur la liste."
+      ],
+      "announce-amends": [
+        "{Foe} a pardonné à la compagnie. Il fallait bien que quelqu’un le fasse."
+      ],
+      "end-bittersweet-escaped": [
+        "Le plan a échoué. {villain} n’a pas attendu pour en discuter. Attendez-vous à une suite."
+      ],
+      "end-bittersweet-fallen": [
+        "{villain}, c’est terminé. Comme une bonne part de la chance de la compagnie."
+      ],
+      "end-bittersweet-banished": [
+        "{villain} a dû plier bagage. Comme un mauvais invité. Qui a tout cassé avant de partir."
+      ],
+      "end-bittersweet-holds": [
+        "Une demi-victoire. {villain} garde l’autre moitié, et la maison."
+      ],
+      "end-defeat-escaped": [
+        "{villain} a gagné, et a filé avant même que la compagnie ait pu s’en plaindre."
+      ],
+      "end-defeat-holds": [
+        "{villain} possède les lieux. La compagnie possède quelques bleus."
       ]
     }
   },
@@ -7097,6 +8035,11 @@
       "Un colporteur jure avoir revu {villain}, et cette fois, personne ne rit.",
       "Les enfants jouent à un jeu où l'un d'eux fait {villain}. Les parents les font arrêter.",
       "L'avis cloué sur la porte de l'auberge est déchiré et délavé, mais le nom reste lisible : {villain}."
+    ],
+    "returning": [
+      "{villain} est de retour. La compagnie se souvient : {place}, et l’ennemi qui s’échappait. L’ennemi, semble-t-il, s’en souvient aussi.",
+      "Vieille nouvelle, peurs nouvelles : {Place} a vu fuir {villain} jadis, et l’ennemi est de retour, plus redoutable dit-on.",
+      "Dans une auberge, un visage sur une affiche : {villain}. {Place} fut le dernier lieu où l’on vit l’ennemi, le jour où la compagnie le laissa filer."
     ]
   },
   "recruits": {
@@ -7954,6 +8897,216 @@
       "fog": "Brume",
       "storm": "Orage",
       "snow": "Neige"
+    }
+  },
+  "lieutenants": {
+    "lt-lantern-widow-1": {
+      "name": "Pell Ashgrove",
+      "epithet": "gardien de la clé du phare",
+      "gender": "m"
+    },
+    "lt-lantern-widow-2": {
+      "name": "Nella Brine",
+      "epithet": "la moucheuse de lampes",
+      "gender": "f"
+    },
+    "lt-saltless-king-1": {
+      "name": "Saska Dunmere",
+      "epithet": "la capitaine invaincue",
+      "gender": "f"
+    },
+    "lt-saltless-king-2": {
+      "name": "Hobb Greyling",
+      "epithet": "le prévôt du sel",
+      "gender": "m"
+    },
+    "lt-grey-ledger-1": {
+      "name": "Hesper Quill",
+      "epithet": "qui n’oublie aucun visage",
+      "gender": "f"
+    },
+    "lt-grey-ledger-2": {
+      "name": "Ambrose Tallow",
+      "epithet": "le scribe engagé",
+      "gender": "m"
+    },
+    "lt-bog-abbess-1": {
+      "name": "Osric Fale",
+      "epithet": "le sonneur de cloches",
+      "gender": "m"
+    },
+    "lt-bog-abbess-2": {
+      "name": "Sœur Agnet",
+      "epithet": "la plus ancienne des novices",
+      "gender": "f"
+    },
+    "lt-smiling-knife-1": {
+      "name": "Abel Thorne",
+      "epithet": "le signaleur silencieux",
+      "gender": "m"
+    },
+    "lt-smiling-knife-2": {
+      "name": "Maud Ferrin",
+      "epithet": "l’empoisonneuse de la guilde",
+      "gender": "f"
+    },
+    "lt-hundred-voices-1": {
+      "name": "Gorran",
+      "epithet": "le garde du corps muet",
+      "gender": "m"
+    },
+    "lt-hundred-voices-2": {
+      "name": "Liss Harrow",
+      "epithet": "l’entremetteuse",
+      "gender": "f"
+    },
+    "lt-ash-cartographer-1": {
+      "name": "Bram Hale",
+      "epithet": "l’arpenteur à la lampe",
+      "gender": "m"
+    },
+    "lt-ash-cartographer-2": {
+      "name": "Cinder Wole",
+      "epithet": "la porteuse de chaîne",
+      "gender": "f"
+    },
+    "lt-tithe-taker-1": {
+      "name": "Hamm Corridge",
+      "epithet": "le bailli géant",
+      "gender": "m"
+    },
+    "lt-tithe-taker-2": {
+      "name": "Prudence Sallis",
+      "epithet": "la compteuse de sacs",
+      "gender": "f"
+    },
+    "lt-glass-child-1": {
+      "name": "Éclat",
+      "epithet": "le chien de verre",
+      "gender": "m"
+    },
+    "lt-glass-child-2": {
+      "name": "Ysolde Pane",
+      "epithet": "la gardienne des miroirs",
+      "gender": "f"
+    },
+    "lt-thorn-margrave-1": {
+      "name": "Garret Shale",
+      "epithet": "le veneur",
+      "gender": "m"
+    },
+    "lt-thorn-margrave-2": {
+      "name": "Briar Lusk",
+      "epithet": "la sorcière des haies",
+      "gender": "f"
+    },
+    "lt-drowned-choir-1": {
+      "name": "Père Merrow",
+      "epithet": "le chantre noyé",
+      "gender": "m"
+    },
+    "lt-drowned-choir-2": {
+      "name": "Ilka Weir",
+      "epithet": "la passeuse",
+      "gender": "f"
+    },
+    "lt-rust-prophet-1": {
+      "name": "Silas Marr",
+      "epithet": "le diacre à la fiole",
+      "gender": "m"
+    },
+    "lt-rust-prophet-2": {
+      "name": "Greta Scorch",
+      "epithet": "la mangeuse de fer",
+      "gender": "f"
+    }
+  },
+  "moves": {
+    "lieutenant": [
+      "{villain} envoie {lieutenant} au-devant de la compagnie pour s’en occuper.",
+      "La rumeur court sur la route : {lieutenant} a reçu la compagnie pour gibier."
+    ],
+    "closeTown": [
+      "De l’or a changé de mains dans une ville proche : ses portes seront closes à la compagnie.",
+      "{villain} a acheté un conseil de ville. La compagnie n’y est plus la bienvenue."
+    ],
+    "hostage": [
+      "{npc} a été {{npc:pris|prise|enlevé}}. {villain} détient désormais un otage, et la compagnie sait pourquoi.",
+      "Un message : {villain} détient {npc}, et la compagnie devra venir en personne."
+    ],
+    "bounty": [
+      "Des affiches fleurissent dans chaque auberge : une prime sur la tête de la compagnie, payée par {villain}.",
+      "{villain} a mis la tête de la compagnie à prix. Chaque inconnu est désormais une question."
+    ],
+    "ward": [
+      "{villain} a dressé une protection. Lames et sorts glisseront dessus, à moins que la compagnie ne découvre ce qu’elle cache.",
+      "D’étranges lueurs au-dessus du repaire ennemi : {villain} protège les lieux d’une magie ancienne."
+    ],
+    "ally": [
+      "{npc} a été {{npc:vu|vue|aperçu}} buvant avec les gens de l’ennemi. {villain} s’est acheté un ami de plus.",
+      "{villain} s’est trouvé un nouvel allié sur la route de la compagnie : {npc} a pris l’or de l’ennemi."
+    ]
+  },
+  "foes": {
+    "toll-captain": {
+      "name": "le capitaine du péage au nez cassé",
+      "gender": "m"
+    },
+    "drovers": {
+      "name": "le contremaître des bouviers",
+      "gender": "m"
+    },
+    "cardsharp": {
+      "name": "le tricheur au manteau de velours",
+      "gender": "m"
+    },
+    "miller-widow": {
+      "name": "la veuve du meunier",
+      "gender": "f"
+    },
+    "market-stranger": {
+      "name": "la personne croisée au marché",
+      "gender": "f"
+    },
+    "false-guide": {
+      "name": "le faux guide",
+      "gender": "m"
+    },
+    "courier": {
+      "name": "le courrier désarçonné",
+      "gender": "m"
+    },
+    "farmer": {
+      "name": "la fermière de la ferme brûlée",
+      "gender": "f"
+    },
+    "hunt-lord": {
+      "name": "le seigneur de la chasse",
+      "gender": "m"
+    },
+    "tower-captain": {
+      "name": "la capitaine de la tour de guet",
+      "gender": "f"
+    },
+    "slighted-noble": {
+      "name": "la noble offensée",
+      "gender": "f"
+    },
+    "tinker": {
+      "name": "le faux rétameur",
+      "gender": "m"
+    },
+    "envoy": {
+      "name": "l’émissaire en gris",
+      "gender": "m"
+    },
+    "fair-warden": {
+      "name": "le bailli de la foire",
+      "gender": "m"
+    },
+    "smuggler-chief": {
+      "name": "la cheffe des contrebandiers",
+      "gender": "f"
     }
   }
 }

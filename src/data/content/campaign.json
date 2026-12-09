@@ -983,7 +983,8 @@
             }
           ]
         }
-      }
+      },
+      "swornBy": "toll-captain"
     },
     {
       "id": "wagon",
@@ -1536,7 +1537,8 @@
             }
           ]
         }
-      }
+      },
+      "swornBy": "drovers"
     },
     {
       "id": "card-game",
@@ -1666,7 +1668,8 @@
             }
           ]
         }
-      }
+      },
+      "swornBy": "cardsharp"
     },
     {
       "id": "bitter-well",
@@ -2380,7 +2383,8 @@
             }
           ]
         }
-      }
+      },
+      "swornBy": "miller-widow"
     },
     {
       "id": "drowning-child",
@@ -2644,7 +2648,8 @@
             }
           ]
         }
-      }
+      },
+      "swornBy": "market-stranger"
     },
     {
       "id": "duel",
@@ -3340,7 +3345,8 @@
             }
           ]
         }
-      }
+      },
+      "swornBy": "false-guide"
     },
     {
       "id": "intercepted-letter",
@@ -3465,7 +3471,8 @@
             }
           ]
         }
-      }
+      },
+      "swornBy": "courier"
     },
     {
       "id": "burning-farm",
@@ -3635,7 +3642,8 @@
             }
           ]
         }
-      }
+      },
+      "swornBy": "farmer"
     },
     {
       "id": "lords-hunt",
@@ -3762,7 +3770,8 @@
             }
           ]
         }
-      }
+      },
+      "swornBy": "hunt-lord"
     },
     {
       "id": "hedge-witch",
@@ -5356,7 +5365,8 @@
             }
           ]
         }
-      }
+      },
+      "swornBy": "tower-captain"
     },
     {
       "id": "climax-tower",
@@ -5621,7 +5631,8 @@
                       "wound": "arm"
                     }
                   ],
-                  "ending": "bittersweet"
+                  "ending": "bittersweet",
+                  "fate": "fallen"
                 },
                 "critical-failure": {
                   "effects": [
@@ -5629,7 +5640,8 @@
                       "dire": "deathsDoor"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "escaped"
                 }
               },
               "clues": ["insideAlly", "lieutenant"]
@@ -5662,7 +5674,8 @@
                       "wound": "leg"
                     }
                   ],
-                  "ending": "bittersweet"
+                  "ending": "bittersweet",
+                  "fate": "escaped"
                 },
                 "critical-failure": {
                   "effects": [
@@ -5673,7 +5686,8 @@
                       "reputation": -2
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 }
               },
               "clues": ["wayIn", "truePlan"]
@@ -5920,7 +5934,8 @@
                       "wound": "arm"
                     }
                   ],
-                  "ending": "bittersweet"
+                  "ending": "bittersweet",
+                  "fate": "fallen"
                 },
                 "critical-failure": {
                   "effects": [
@@ -5928,7 +5943,8 @@
                       "dire": "deathsDoor"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "escaped"
                 }
               },
               "clues": ["insideAlly", "lieutenant"]
@@ -5961,7 +5977,8 @@
                       "wound": "head"
                     }
                   ],
-                  "ending": "bittersweet"
+                  "ending": "bittersweet",
+                  "fate": "escaped"
                 },
                 "critical-failure": {
                   "effects": [
@@ -5969,7 +5986,8 @@
                       "dire": "deathsDoor"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "escaped"
                 }
               },
               "clues": ["wayIn", "truePlan"]
@@ -6215,7 +6233,8 @@
                       "who": "all"
                     }
                   ],
-                  "ending": "bittersweet"
+                  "ending": "bittersweet",
+                  "fate": "escaped"
                 },
                 "critical-failure": {
                   "effects": [
@@ -6226,7 +6245,8 @@
                       "dire": "deathsDoor"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 }
               },
               "clues": ["insideAlly", "lieutenant"]
@@ -6259,7 +6279,8 @@
                       "wound": "head"
                     }
                   ],
-                  "ending": "bittersweet"
+                  "ending": "bittersweet",
+                  "fate": "escaped"
                 },
                 "critical-failure": {
                   "effects": [
@@ -6267,7 +6288,8 @@
                       "dire": "cursed"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 }
               },
               "clues": ["wayIn", "truePlan"]
@@ -6523,7 +6545,8 @@
                       "ailment": "sick"
                     }
                   ],
-                  "ending": "bittersweet"
+                  "ending": "bittersweet",
+                  "fate": "escaped"
                 },
                 "critical-failure": {
                   "effects": [
@@ -6531,7 +6554,8 @@
                       "dire": "deathsDoor"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "escaped"
                 }
               },
               "clues": ["insideAlly", "lieutenant"]
@@ -6559,7 +6583,8 @@
                 },
                 "failure": {
                   "effects": [],
-                  "ending": "bittersweet"
+                  "ending": "bittersweet",
+                  "fate": "escaped"
                 },
                 "critical-failure": {
                   "effects": [
@@ -6567,7 +6592,8 @@
                       "dire": "deathsDoor"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "escaped"
                 }
               },
               "clues": ["wayIn", "truePlan"]
@@ -6811,7 +6837,8 @@
                 },
                 "failure": {
                   "effects": [],
-                  "ending": "bittersweet"
+                  "ending": "bittersweet",
+                  "fate": "banished"
                 },
                 "critical-failure": {
                   "effects": [
@@ -6822,7 +6849,8 @@
                       "reputation": -2
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 }
               },
               "clues": ["insideAlly", "lieutenant"]
@@ -6848,7 +6876,8 @@
                 },
                 "failure": {
                   "effects": [],
-                  "ending": "bittersweet"
+                  "ending": "bittersweet",
+                  "fate": "banished"
                 },
                 "critical-failure": {
                   "effects": [
@@ -6859,14 +6888,16 @@
                       "wound": "arm"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 }
               },
               "clues": ["wayIn", "truePlan"]
             }
           ]
         }
-      }
+      },
+      "swornBy": "slighted-noble"
     },
     {
       "id": "climax-flood",
@@ -7103,7 +7134,8 @@
                       "wound": "arm"
                     }
                   ],
-                  "ending": "bittersweet"
+                  "ending": "bittersweet",
+                  "fate": "escaped"
                 },
                 "critical-failure": {
                   "effects": [
@@ -7111,7 +7143,8 @@
                       "dire": "deathsDoor"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "escaped"
                 }
               },
               "clues": ["insideAlly", "lieutenant"]
@@ -7136,7 +7169,8 @@
                 },
                 "failure": {
                   "effects": [],
-                  "ending": "bittersweet"
+                  "ending": "bittersweet",
+                  "fate": "fallen"
                 },
                 "critical-failure": {
                   "effects": [
@@ -7144,7 +7178,8 @@
                       "dire": "deathsDoor"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "escaped"
                 }
               },
               "clues": ["wayIn", "truePlan"]
@@ -7258,7 +7293,8 @@
             }
           ]
         }
-      }
+      },
+      "swornBy": "tinker"
     },
     {
       "id": "razed-village",
@@ -7515,7 +7551,8 @@
             }
           ]
         }
-      }
+      },
+      "swornBy": "envoy"
     },
     {
       "id": "wreckers",
@@ -8185,7 +8222,8 @@
             }
           ]
         }
-      }
+      },
+      "swornBy": "fair-warden"
     },
     {
       "id": "roadside-inn",
@@ -11893,7 +11931,8 @@
             }
           ]
         }
-      }
+      },
+      "swornBy": "smuggler-chief"
     },
     {
       "id": "gallows-hoard",
@@ -13010,7 +13049,8 @@
                 },
                 "success": {
                   "effects": [],
-                  "ending": "bittersweet"
+                  "ending": "bittersweet",
+                  "fate": "escaped"
                 },
                 "failure": {
                   "effects": [
@@ -13019,7 +13059,8 @@
                       "who": "all"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 },
                 "critical-failure": {
                   "effects": [
@@ -13027,7 +13068,8 @@
                       "dire": "deathsDoor"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 }
               },
               "clues": ["insideAlly", "lieutenant"]
@@ -13048,7 +13090,8 @@
                 },
                 "success": {
                   "effects": [],
-                  "ending": "bittersweet"
+                  "ending": "bittersweet",
+                  "fate": "escaped"
                 },
                 "failure": {
                   "effects": [
@@ -13057,7 +13100,8 @@
                       "who": "all"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 },
                 "critical-failure": {
                   "effects": [
@@ -13065,7 +13109,8 @@
                       "dire": "cursed"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 }
               },
               "clues": ["wayIn", "truePlan"]
@@ -13086,7 +13131,8 @@
                 },
                 "success": {
                   "effects": [],
-                  "ending": "bittersweet"
+                  "ending": "bittersweet",
+                  "fate": "escaped"
                 },
                 "failure": {
                   "effects": [
@@ -13095,7 +13141,8 @@
                       "who": "all"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 },
                 "critical-failure": {
                   "effects": [
@@ -13103,7 +13150,8 @@
                       "dire": "cursed"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 }
               },
               "clues": ["weakness", "lieutenant"]
@@ -13482,7 +13530,8 @@
                 },
                 "success": {
                   "effects": [],
-                  "ending": "bittersweet"
+                  "ending": "bittersweet",
+                  "fate": "escaped"
                 },
                 "failure": {
                   "effects": [
@@ -13491,7 +13540,8 @@
                       "who": "all"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 },
                 "critical-failure": {
                   "effects": [
@@ -13499,7 +13549,8 @@
                       "dire": "deathsDoor"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 }
               },
               "clues": ["insideAlly", "lieutenant"]
@@ -13524,7 +13575,8 @@
                       "gold": 20
                     }
                   ],
-                  "ending": "bittersweet"
+                  "ending": "bittersweet",
+                  "fate": "escaped"
                 },
                 "failure": {
                   "effects": [
@@ -13533,7 +13585,8 @@
                       "who": "all"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 },
                 "critical-failure": {
                   "effects": [
@@ -13541,7 +13594,8 @@
                       "dire": "deathsDoor"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 }
               },
               "clues": ["wayIn", "truePlan"]
@@ -13925,7 +13979,8 @@
                 },
                 "success": {
                   "effects": [],
-                  "ending": "bittersweet"
+                  "ending": "bittersweet",
+                  "fate": "escaped"
                 },
                 "failure": {
                   "effects": [
@@ -13934,7 +13989,8 @@
                       "who": "all"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 },
                 "critical-failure": {
                   "effects": [
@@ -13942,7 +13998,8 @@
                       "dire": "deathsDoor"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 }
               },
               "clues": ["insideAlly", "lieutenant"]
@@ -13966,7 +14023,8 @@
                 },
                 "success": {
                   "effects": [],
-                  "ending": "bittersweet"
+                  "ending": "bittersweet",
+                  "fate": "escaped"
                 },
                 "failure": {
                   "effects": [
@@ -13975,7 +14033,8 @@
                       "who": "all"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 },
                 "critical-failure": {
                   "effects": [
@@ -13983,7 +14042,8 @@
                       "dire": "deathsDoor"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 }
               },
               "clues": ["wayIn", "truePlan"]
@@ -14368,7 +14428,8 @@
                 },
                 "success": {
                   "effects": [],
-                  "ending": "bittersweet"
+                  "ending": "bittersweet",
+                  "fate": "escaped"
                 },
                 "failure": {
                   "effects": [
@@ -14377,7 +14438,8 @@
                       "who": "all"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 },
                 "critical-failure": {
                   "effects": [
@@ -14385,7 +14447,8 @@
                       "dire": "deathsDoor"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 }
               },
               "clues": ["insideAlly", "lieutenant"]
@@ -14406,7 +14469,8 @@
                 },
                 "success": {
                   "effects": [],
-                  "ending": "bittersweet"
+                  "ending": "bittersweet",
+                  "fate": "escaped"
                 },
                 "failure": {
                   "effects": [
@@ -14415,7 +14479,8 @@
                       "who": "all"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 },
                 "critical-failure": {
                   "effects": [
@@ -14423,7 +14488,8 @@
                       "dire": "deathsDoor"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 }
               },
               "clues": ["wayIn", "truePlan"]
@@ -14761,7 +14827,8 @@
                 },
                 "success": {
                   "effects": [],
-                  "ending": "bittersweet"
+                  "ending": "bittersweet",
+                  "fate": "escaped"
                 },
                 "failure": {
                   "effects": [
@@ -14770,7 +14837,8 @@
                       "who": "all"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 },
                 "critical-failure": {
                   "effects": [
@@ -14778,7 +14846,8 @@
                       "dire": "deathsDoor"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 }
               },
               "clues": ["insideAlly", "lieutenant"]
@@ -14801,7 +14870,8 @@
                 },
                 "success": {
                   "effects": [],
-                  "ending": "bittersweet"
+                  "ending": "bittersweet",
+                  "fate": "escaped"
                 },
                 "failure": {
                   "effects": [
@@ -14810,7 +14880,8 @@
                       "who": "all"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 },
                 "critical-failure": {
                   "effects": [
@@ -14818,7 +14889,8 @@
                       "dire": "deathsDoor"
                     }
                   ],
-                  "ending": "defeat"
+                  "ending": "defeat",
+                  "fate": "holds"
                 }
               },
               "clues": ["wayIn", "truePlan"]
@@ -21297,6 +21369,2541 @@
           ]
         }
       }
+    },
+    {
+      "id": "lt-shadow",
+      "kind": "investigation",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 4,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "lieutenant": true
+      },
+      "places": ["road", "town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "follow",
+              "approach": "stealth",
+              "difficulty": 0,
+              "skill": "stealth",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "ask",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "lt-duel",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "body",
+      "since": 4,
+      "acts": ["hunt"],
+      "when": {
+        "lieutenant": true
+      },
+      "places": ["river", "road", "forest"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "duel",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "lieutenant": "beaten"
+                    },
+                    {
+                      "villain": -2
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "lieutenant": "beaten"
+                    },
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "escaped"
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "escaped"
+                    },
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "rush",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "lieutenant": "beaten"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "lieutenant": "escaped"
+                    },
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "escaped"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "escaped"
+                    },
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "refuse",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "lt-parley",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 4,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "lieutenant": true
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "listen",
+              "approach": "care",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "lieutenant": "spared"
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "villain": -2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "lieutenant": "spared"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "escaped"
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "seize",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "intimidation",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "lieutenant": "beaten"
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "lieutenant": "beaten"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "escaped"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "escaped"
+                    },
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "reputation": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "decline",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "dialogue": true
+        }
+      }
+    },
+    {
+      "id": "lt-ambush",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "body",
+      "since": 4,
+      "acts": ["hunt"],
+      "when": {
+        "lieutenant": true
+      },
+      "places": ["forest", "mountain", "road"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "stand",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "lieutenant": "beaten"
+                    },
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "gold": 15
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "lieutenant": "beaten"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "escaped"
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "escaped"
+                    },
+                    {
+                      "wound": "head"
+                    },
+                    {
+                      "supplies": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "trap",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "lieutenant": "beaten"
+                    },
+                    {
+                      "villain": -2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "lieutenant": "escaped"
+                    },
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "escaped"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "escaped"
+                    },
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "flee",
+              "approach": "flee",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "supplies": -2
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "lt-ledger",
+      "kind": "investigation",
+      "scope": "personal",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 4,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "lieutenant": true
+      },
+      "places": ["town", "road"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "steal",
+              "approach": "stealth",
+              "difficulty": -5,
+              "skill": "stealth",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "gold": 20
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "dire": "hunted"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "bluff",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "escaped"
+                    },
+                    {
+                      "dire": "hunted"
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "watch",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "lt-prisoners",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 4,
+      "acts": ["hunt"],
+      "when": {
+        "lieutenant": true
+      },
+      "places": ["road", "forest"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "free",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "lieutenant": "beaten"
+                    },
+                    {
+                      "reputation": 2
+                    },
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "lieutenant": "escaped"
+                    },
+                    {
+                      "reputation": 2
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "escaped"
+                    },
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "escaped"
+                    },
+                    {
+                      "wound": "head"
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "night",
+              "approach": "stealth",
+              "difficulty": 0,
+              "skill": "stealth",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "reputation": 2
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "dire": "hunted"
+                    },
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "let",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "lt-feast",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 4,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "lieutenant": true
+      },
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "expose",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "lieutenant": "beaten"
+                    },
+                    {
+                      "reputation": 2
+                    },
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "lieutenant": "escaped"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "listen",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "dialogue": true
+        }
+      }
+    },
+    {
+      "id": "lt-crossing",
+      "kind": "journey",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "body",
+      "since": 4,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "lieutenant": true
+      },
+      "places": ["river", "coast"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "swim",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "supplies": -2
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "ailment": "sick"
+                    },
+                    {
+                      "supplies": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "ferryman",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "lieutenant": "beaten"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "detour",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "lieutenant": "met"
+                    },
+                    {
+                      "days": 2
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "move-hostage-cellar",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "body",
+      "since": 4,
+      "acts": ["hunt", "lead"],
+      "when": {
+        "move": "hostage"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "storm",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "attitude": 2
+                    },
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "attitude": 2
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -2
+                    },
+                    {
+                      "wound": "head"
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "sneak",
+              "approach": "stealth",
+              "difficulty": 0,
+              "skill": "stealth",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "attitude": 3
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "attitude": 2
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -2
+                    },
+                    {
+                      "dire": "hunted"
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "move-hostage-exchange",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 4,
+      "acts": ["hunt", "lead"],
+      "when": {
+        "move": "hostage"
+      },
+      "places": ["river", "road", "forest"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "pay",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "attitude": 2
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "attitude": 2
+                    },
+                    {
+                      "gold": -25
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "gold": -25
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -2
+                    },
+                    {
+                      "gold": -25
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "trick",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "attitude": 3
+                    },
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "attitude": 2
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -3
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "move-ward-stones",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "magic",
+      "since": 4,
+      "acts": ["hunt"],
+      "when": {
+        "move": "ward"
+      },
+      "places": ["ruins", "mountain", "forest"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "study",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "cursed"
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "topple",
+              "approach": "force",
+              "difficulty": -10,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 2
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "move-ward-hermit",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "magic",
+      "since": 4,
+      "acts": ["hunt"],
+      "when": {
+        "move": "ward"
+      },
+      "places": ["marsh", "forest", "mountain"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "pay",
+              "approach": "give",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "gold": -20
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -20
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -20
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "help",
+              "approach": "care",
+              "difficulty": -5,
+              "skill": "healing",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick"
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            }
+          ],
+          "dialogue": true
+        }
+      }
+    },
+    {
+      "id": "move-closed-gate",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 4,
+      "acts": ["hunt", "lead"],
+      "when": {
+        "move": "closeTown"
+      },
+      "places": ["town", "road"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "plead",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    },
+                    {
+                      "supplies": 3
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 2
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "smugglers",
+              "approach": "stealth",
+              "difficulty": 0,
+              "skill": "stealth",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 15
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 2
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "hunted"
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "move-closed-camp",
+      "kind": "rest",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "body",
+      "since": 4,
+      "acts": ["hunt", "lead"],
+      "when": {
+        "move": "closeTown"
+      },
+      "places": ["town", "road"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "share",
+              "approach": "care",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": -1
+                    },
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": -1
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": -2
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "supplies": -2
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "guard",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rest": true
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "supplies": -2
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "move-bounty-hunters",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 4,
+      "acts": ["hunt", "lead"],
+      "when": {
+        "move": "bounty"
+      },
+      "places": ["road", "town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "fight",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 20
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "dire": "hunted"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "bribe",
+              "approach": "give",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": -20
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -20
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -20
+                    },
+                    {
+                      "dire": "hunted"
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "avoid",
+              "approach": "flee",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sworn-ambush",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "body",
+      "since": 4,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "sworn": true
+      },
+      "places": ["road", "forest"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "charge",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 15
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "supplies": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "around",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sworn-slander",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 4,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "sworn": true
+      },
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "answer",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -2
+                    },
+                    {
+                      "gold": -15
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "proof",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    },
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sworn-sabotage",
+      "kind": "rest",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "body",
+      "since": 4,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "sworn": true
+      },
+      "places": ["forest", "mountain", "marsh", "river", "coast", "road"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "track",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 3
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": -2
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "supplies": -3
+                    },
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "salvage",
+              "approach": "care",
+              "difficulty": -5,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": -2
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": -3
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "supplies": -3
+                    },
+                    {
+                      "ailment": "sick"
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sworn-blades",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "body",
+      "since": 4,
+      "acts": ["hunt"],
+      "when": {
+        "sworn": true
+      },
+      "places": ["town", "road"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "first",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 15
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    },
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "buy",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": -5
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": -15
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -15
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -15
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "slip",
+              "approach": "flee",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sworn-challenge",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 4,
+      "acts": ["hunt"],
+      "when": {
+        "sworn": true
+      },
+      "places": ["road", "town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "accept",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    },
+                    {
+                      "amends": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -2
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "talk",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "amends": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -2
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sworn-door",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 4,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "sworn": true
+      },
+      "places": ["town", "road", "river"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "reassure",
+              "approach": "care",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 3
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 2
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "dire": "hunted"
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "stay",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "intimidation",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "amends": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "villains": [
@@ -21325,7 +23932,10 @@
           "id": "clue-lantern-widow-lieutenant",
           "kind": "lieutenant"
         }
-      ]
+      ],
+      "lieutenants": ["lt-lantern-widow-1", "lt-lantern-widow-2"],
+      "places": ["coast", "town"],
+      "moves": ["lieutenant", "closeTown", "hostage", "ward", "ally"]
     },
     {
       "id": "villain-saltless-king",
@@ -21352,7 +23962,10 @@
           "id": "clue-saltless-king-lieutenant",
           "kind": "lieutenant"
         }
-      ]
+      ],
+      "lieutenants": ["lt-saltless-king-1", "lt-saltless-king-2"],
+      "places": ["marsh", "coast"],
+      "moves": ["lieutenant", "bounty", "closeTown", "ward", "hostage"]
     },
     {
       "id": "villain-grey-ledger",
@@ -21379,7 +23992,10 @@
           "id": "clue-grey-ledger-lieutenant",
           "kind": "lieutenant"
         }
-      ]
+      ],
+      "lieutenants": ["lt-grey-ledger-1", "lt-grey-ledger-2"],
+      "places": ["town", "road"],
+      "moves": ["lieutenant", "bounty", "closeTown", "ally", "hostage"]
     },
     {
       "id": "villain-bog-abbess",
@@ -21406,7 +24022,10 @@
           "id": "clue-bog-abbess-lieutenant",
           "kind": "lieutenant"
         }
-      ]
+      ],
+      "lieutenants": ["lt-bog-abbess-1", "lt-bog-abbess-2"],
+      "places": ["marsh", "river"],
+      "moves": ["lieutenant", "hostage", "ward", "ally", "bounty"]
     },
     {
       "id": "villain-smiling-knife",
@@ -21433,7 +24052,10 @@
           "id": "clue-smiling-knife-lieutenant",
           "kind": "lieutenant"
         }
-      ]
+      ],
+      "lieutenants": ["lt-smiling-knife-1", "lt-smiling-knife-2"],
+      "places": ["town", "road"],
+      "moves": ["lieutenant", "bounty", "hostage", "ally", "closeTown"]
     },
     {
       "id": "villain-hundred-voices",
@@ -21459,7 +24081,10 @@
           "id": "clue-hundred-voices-lieutenant",
           "kind": "lieutenant"
         }
-      ]
+      ],
+      "lieutenants": ["lt-hundred-voices-1", "lt-hundred-voices-2"],
+      "places": ["town", "road"],
+      "moves": ["lieutenant", "ally", "closeTown", "hostage", "bounty"]
     },
     {
       "id": "villain-ash-cartographer",
@@ -21485,7 +24110,10 @@
           "id": "clue-ash-cartographer-lieutenant",
           "kind": "lieutenant"
         }
-      ]
+      ],
+      "lieutenants": ["lt-ash-cartographer-1", "lt-ash-cartographer-2"],
+      "places": ["forest", "mountain"],
+      "moves": ["lieutenant", "ward", "closeTown", "bounty", "ally"]
     },
     {
       "id": "villain-tithe-taker",
@@ -21511,7 +24139,10 @@
           "id": "clue-tithe-taker-lieutenant",
           "kind": "lieutenant"
         }
-      ]
+      ],
+      "lieutenants": ["lt-tithe-taker-1", "lt-tithe-taker-2"],
+      "places": ["road", "town"],
+      "moves": ["lieutenant", "bounty", "closeTown", "hostage", "ally"]
     },
     {
       "id": "villain-glass-child",
@@ -21537,7 +24168,10 @@
           "id": "clue-glass-child-lieutenant",
           "kind": "lieutenant"
         }
-      ]
+      ],
+      "lieutenants": ["lt-glass-child-1", "lt-glass-child-2"],
+      "places": ["ruins", "mountain"],
+      "moves": ["lieutenant", "ward", "hostage", "ally", "closeTown"]
     },
     {
       "id": "villain-thorn-margrave",
@@ -21563,7 +24197,10 @@
           "id": "clue-thorn-margrave-lieutenant",
           "kind": "lieutenant"
         }
-      ]
+      ],
+      "lieutenants": ["lt-thorn-margrave-1", "lt-thorn-margrave-2"],
+      "places": ["forest", "road"],
+      "moves": ["lieutenant", "closeTown", "bounty", "ward", "hostage"]
     },
     {
       "id": "villain-drowned-choir",
@@ -21589,7 +24226,10 @@
           "id": "clue-drowned-choir-lieutenant",
           "kind": "lieutenant"
         }
-      ]
+      ],
+      "lieutenants": ["lt-drowned-choir-1", "lt-drowned-choir-2"],
+      "places": ["river", "coast"],
+      "moves": ["lieutenant", "hostage", "ward", "ally", "bounty"]
     },
     {
       "id": "villain-rust-prophet",
@@ -21615,7 +24255,10 @@
           "id": "clue-rust-prophet-lieutenant",
           "kind": "lieutenant"
         }
-      ]
+      ],
+      "lieutenants": ["lt-rust-prophet-1", "lt-rust-prophet-2"],
+      "places": ["ruins", "town"],
+      "moves": ["lieutenant", "ward", "ally", "closeTown", "bounty"]
     }
   ],
   "goals": [

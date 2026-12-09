@@ -227,7 +227,13 @@ describe('campaign content (spec 018)', () => {
     const withCast = new Set([...allowed, 'npc', 'npcRole']);
     for (const s of situations) {
       const named = s.when?.members?.min && s.when.members.min >= 2;
-      const fill = s.when?.cast ? withCast : allowed;
+      // Spec 020 stage 4: lieutenant scenes name the lieutenant, revenge scenes the sworn enemy, hostage scenes the
+      // side character held.
+      const fill = new Set([
+        ...(s.when?.cast || s.when?.move === 'hostage' ? withCast : allowed),
+        ...(s.when?.lieutenant ? ['lieutenant'] : []),
+        ...(s.when?.sworn ? ['foe', 'Foe'] : []),
+      ]);
       for (const [path, text] of strings(en.situations[s.id])) {
         for (const p of params(text))
           expect(fill, `${s.id} ${path}`).toContain(p);
@@ -296,7 +302,9 @@ describe('campaign content (spec 018)', () => {
     for (const locale of [en, fr]) {
       for (const [path, text] of strings(locale)) {
         for (const m of text.matchAll(/\{\{(\w+):([^{}]*)\}\}/g)) {
-          expect(['actor', 'other'], path).toContain(m[1]);
+          expect(['actor', 'other', 'lieutenant', 'npc', 'foe'], path).toContain(
+            m[1],
+          );
           expect(m[2].split('|'), path).toHaveLength(3);
         }
       }
@@ -605,9 +613,11 @@ describe('campaign content (spec 018)', () => {
       for (const s of situations) {
         const texts = strings(en.situations[s.id]).map(([, t]) => t);
         const named = texts.some((t) => /\{npc(Role)?\}/.test(t));
-        expect(named, s.id).toBe(!!s.when?.cast);
+        // Spec 020 stage 4: the side character held as a hostage is named too.
+        const cast = !!s.when?.cast || s.when?.move === 'hostage';
+        expect(named, s.id).toBe(cast);
         const moves = effectsOf(s).some((e) => 'attitude' in e);
-        if (!s.when?.cast) expect(moves, s.id).toBe(false);
+        if (!cast) expect(moves, s.id).toBe(false);
       }
       for (const s of castScenes.filter(
         (x) => x.when!.cast![0] !== 'traitor',
