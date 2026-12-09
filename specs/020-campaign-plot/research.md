@@ -67,15 +67,28 @@ while a matching clue is unknown. In the confrontation, each confrontation optio
 clue adds `clueBonus` (source `clue:<kind>`) and `needs.clue` opens options otherwise unavailable; each unknown
 `weakness` or `wayIn` clue adds `missingClue` (negative, source `clues`). Endings: all clues found and a success or
 better → `victory` even if it was `bittersweet` by the outcome alone; no clue found → a `victory` becomes
-`bittersweet`. Before a choice the card shows the clue's seal in words ("you know their weakness") on options it helps
-or opens, never a number; the dice result after the roll lists the clue among its sources.
+`bittersweet`.
+
+Nothing on the cards betrays a clue (maintainer, 2026-12-09: "I don't want to know, as a player, whether I pick the
+best of the three choices"). `OptionView` gets no clue field; option order stays the content's order; an option opened
+by a clue (`needs.clue`) has a `replaces` partner that is shown when the clue is unknown, so the count of options never
+changes. Clue texts are written as facts the player can reason with (`clues.<id>.found`: "Mother Sorrowmere cannot
+cross running water"), and the confrontation's options are written so that a reader of the journal can match them
+("Lure her across the mill-race"), without a shared keyword that would make it mechanical. The dice result after the
+roll lists the clue among its sources (numbers are allowed after a choice).
+
+Knowledge (FR-039): the journal's "What is known" lists, in story words, the clues found, what the vigil's study
+added, rumours still open (`state.rumours`, existing), advice from friendly cast members (`advice.<role>` lines drawn
+when an informant or ally turns friendly), omens told (stage 5) and what a successful watch saw. All come from the
+replayed state; none is stored.
 
 **Rationale**: a fixed set per arc gives the trail something to fill and the journal its "remains in shadow" list, with
-no counts shown. The seal on a card tells the story (the company uses what it knows) without odds; FR-012's "the
-breakdown names the clue" is met by the dice result after the choice, since nothing about odds may show before it.
+no counts shown. Writing clues as facts keeps the reward (better odds, better endings) while leaving the inference to
+the player.
 
-**Alternatives considered**: open-ended clue counts (no "remains unknown" list); showing the modifier before the
-choice (breaks the maintainer's no-odds rule).
+**Alternatives considered**: open-ended clue counts (no "remains unknown" list); a seal or the modifier on the cards
+(tells the player which choice is best, rejected by the maintainer); adding opened options as extra cards (a fourth
+card would stand out).
 
 ## R5. The point of no return
 

@@ -29,17 +29,17 @@ field is part of the replayed `CampaignState` or of the content. The stage that 
 
 ### Situation additions
 
-| Field                                                | Stage | Meaning                                                     |
-| ---------------------------------------------------- | ----- | ----------------------------------------------------------- |
-| `since?: number`                                     | 1+    | Drawn only in arcs with `rules ≥ since`                     |
-| `acts?: Act[]`                                       | 1     | Narrows the acts it may be drawn in (default from `stages`) |
-| `when.clue?: ClueKind \| 'any'`                      | 2     | Only while such a clue is unknown                           |
-| `when.lieutenant?: true`                             | 4     | Needs a lieutenant not beaten                               |
-| `when.move?: MoveId`                                 | 4     | Only after this move in the arc                             |
-| `when.debt / favour / standing / rival / omen`       | 5     | Brings a mark back                                          |
-| node `dialogue?: true`                               | 4     | Locale text is a list of lines with speakers                |
-| option `clues?: ClueKind[]`, `needs.clue?: ClueKind` | 2     | Confrontation options helped or opened by clues             |
-| option `favour?: true`                               | 5     | Calls in a favour (shown only when one is owed)             |
+| Field                                                                     | Stage | Meaning                                                                                           |
+| ------------------------------------------------------------------------- | ----- | ------------------------------------------------------------------------------------------------- |
+| `since?: number`                                                          | 1+    | Drawn only in arcs with `rules ≥ since`                                                           |
+| `acts?: Act[]`                                                            | 1     | Narrows the acts it may be drawn in (default from `stages`)                                       |
+| `when.clue?: ClueKind \| 'any'`                                           | 2     | Only while such a clue is unknown                                                                 |
+| `when.lieutenant?: true`                                                  | 4     | Needs a lieutenant not beaten                                                                     |
+| `when.move?: MoveId`                                                      | 4     | Only after this move in the arc                                                                   |
+| `when.debt / favour / standing / rival / omen`                            | 5     | Brings a mark back                                                                                |
+| node `dialogue?: true`                                                    | 4     | Locale text is a list of lines with speakers                                                      |
+| option `clues?: ClueKind[]`, `needs.clue?: ClueKind`, `replaces?: string` | 2     | Confrontation options helped or opened by clues (secretly); an opened option replaces its partner |
+| option `favour?: true`                                                    | 5     | Calls in a favour (shown only when one is owed)                                                   |
 
 ### Effect additions
 
@@ -152,7 +152,8 @@ type Marks = {
 | `camp`     | 1     | `tend`, `mend`, `study` (stage 2, only with a found clue)               |
 | `noReturn` | 2     | `strike`, `prepare` (unavailable after `prepareMax`, reason `noReturn`) |
 
-`OptionView` gains `clue?: ClueKind` (the seal shown on a card the clue helps or opens; never a number).
+`OptionView` gains nothing about clues: helped or opened options look like any other (FR-012). An option with
+`needs.clue` names its `replaces` partner, shown instead while the clue is unknown.
 
 ### Entry and announcement additions
 

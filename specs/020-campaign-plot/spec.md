@@ -25,7 +25,7 @@ Today an arc is a run of situations drawn one after another, ending in a climax.
 far along the arc is (by design: no chapter numbers, no arc length), but nothing replaces that information with a
 story the player can follow.
 
-## User Scenarios & Testing *(mandatory)*
+## User Scenarios & Testing _(mandatory)_
 
 ### User Story 1 - An arc tells one story in three acts (Priority: P1)
 
@@ -92,6 +92,12 @@ return: the player chooses to strike now, or to prepare a little more (one more 
 to resupply) at a cost of time while the adversary's plan advances. Clues found make the confrontation easier and
 open better endings; missing them makes it harder and can lead to a costlier victory.
 
+Clues are knowledge, never labels. A clue is written as a fact of the story ("Mother Sorrowmere cannot cross running
+water", "the crypt floods at low tide and can be entered from the river"), kept in the quest journal with everything
+else learned on the way (rumours heard, advice from the people met, omens, what the watch saw). Facing the adversary,
+the player reads the options as written and decides which one their knowledge favours. No card is marked, coloured,
+ordered or counted so that the player could tell which of the choices is the best one.
+
 **Why this priority**: It turns the storyline into decisions that matter and makes the final confrontation feel
 earned rather than sudden.
 
@@ -111,8 +117,15 @@ confrontation is harder without clues, the endings differ, and both runs offered
 5. **Given** "prepare more" chosen twice, **When** the point of no return comes back, **Then** only "strike now"
    remains (the adversary will not wait forever).
 6. **Given** the confrontation, **When** its options are shown, **Then** each clue found makes at least one option
-   easier or opens an option that would otherwise be closed, and the breakdown names the clue.
-7. **Given** the arc's end, **When** it is told, **Then** the ending reflects the clues found (for example all key
+   easier or opens an option that would otherwise be closed, and no option carries a mark, seal, colour, order or
+   wording that tells the player it is helped or that it is the best one; once the dice have rolled, the result names
+   the clue among what counted.
+7. **Given** a clue found, **When** the quest journal is opened, **Then** the clue is written as a fact the player can
+   reason with (what the adversary fears, where the way in is, who will open the gate), next to the other knowledge
+   gathered on the way (rumours, advice, omens, what the watch saw).
+8. **Given** a clue that opens an option, **When** the confrontation is shown, **Then** the opened option takes the
+   place of an ordinary one, so the number of options does not change whether clues were found or not.
+9. **Given** the arc's end, **When** it is told, **Then** the ending reflects the clues found (for example all key
    clues: a clean victory is possible; none: a victory is costly at best).
 
 ---
@@ -243,8 +256,8 @@ conversation, a watch choice and one camp action.
    changes, or reveals a secret, never showing a hidden gauge.
 3. **Given** the watch choice, **When** a member keeps watch, **Then** the night's outcome depends on that member
    (a danger spotted, a quiet night, or a surprise).
-4. **Given** the camp action, **When** "study a clue" is chosen, **Then** a found clue reveals one more thing (a better
-   confrontation option or a lieutenant's name).
+4. **Given** the camp action, **When** "study a clue" is chosen, **Then** a found clue reveals one more thing, written in
+   the journal as knowledge (how the weakness can be used, a lieutenant's name), never as a mark on a future option.
 5. **Given** a company of one, **When** the vigil comes, **Then** it is a solitary night with no conversation.
 
 ---
@@ -340,7 +353,7 @@ panel with Escape. Keys are announced to screen readers and shown discreetly on 
 - Shared arcs (read-only) show the trail and the journal as they were at the end of the shared arc.
 - The narrator's voices (classic, epic, sarcastic, random) all have the new lines.
 
-## Requirements *(mandatory)*
+## Requirements _(mandatory)_
 
 ### Functional Requirements
 
@@ -373,8 +386,14 @@ panel with Escape. Keys are announced to screen readers and shown discreetly on 
 - **FR-011**: At the end of the hunt, the company MUST reach a point of no return offering "strike now" and "prepare
   more"; "prepare more" MUST pass time, advance the adversary's plan with a told move and play one more scene; it
   MUST be offered at most twice per arc.
-- **FR-012**: In the confrontation, each clue found MUST make at least one option easier or open an option, and the
-  chance breakdown MUST name the clue; missing clues MUST make the confrontation harder.
+- **FR-012**: In the confrontation, each clue found MUST make at least one option easier or open an option; missing
+  clues MUST make the confrontation harder. Before a choice, nothing MUST tell the player which option is helped, opened
+  or best (no mark, seal, colour, order, count or hint wording on the cards); an opened option replaces an ordinary
+  one so the number of options never betrays it. After the roll, the dice result MAY name the clue among its sources.
+- **FR-039**: Knowledge gathered during the adventure that bears on success (clues, rumours heard, advice from the
+  people met, omens, what the watch saw, what a study at the vigil revealed) MUST be written as facts of the story in
+  the quest journal ("What is known"), so the player can reason with it; it MUST never be attached to a specific
+  option on screen.
 - **FR-013**: The arc's ending MUST depend on the clues found as well as on the confrontation's outcome.
 
 **Transitions and narration**
@@ -446,8 +465,10 @@ panel with Escape. Keys are announced to screen readers and shown discreetly on 
 
 - **Act**: one of lead, hunt, confrontation; each arc is in exactly one at a time. Told as a sentence, never as a
   number.
-- **Clue**: something the company can learn about its adversary (kind, text); found or unknown; may make
-  confrontation options easier or open them.
+- **Clue**: something the company can learn about its adversary (kind, text written as a fact of the story);
+  found or unknown; secretly makes confrontation options easier or opens them, never shown on the options.
+- **Knowledge**: what the company has learned on the way (clues, rumours, advice, omens, the watch's findings), listed
+  in the journal as facts.
 - **Scheme**: what the adversary pursues, in three stages that follow the acts.
 - **Lieutenant**: a named servant of the adversary; met, beaten, spared or escaped.
 - **Adversary move**: what the adversary does between acts or while the company prepares; changes the next act.
@@ -460,18 +481,18 @@ panel with Escape. Keys are announced to screen readers and shown discreetly on 
 - **Weather and time of day**: the sky and hour of a scene, drawn to fit the season.
 - **Quest journal**: the book opened from the game bar: quests, what is known, what remains in shadow, the adversary's people, a dated notebook.
 
-## Chosen layout *(FR-027, frozen 2026-12-08)*
+## Chosen layout _(FR-027, frozen 2026-12-08)_
 
 The maintainer chose this first draft ("Franchement c'est top ! Figeons ce premier jet"). Mockups (French, texts
 invented, not final content):
 
-| Screen | Mockup |
-|--------|--------|
-| Play page, desktop | ![Play page](mockups/d-main.webp) |
-| Quest journal (J) | ![Quest journal](mockups/d-journal.webp) |
+| Screen              | Mockup                                   |
+| ------------------- | ---------------------------------------- |
+| Play page, desktop  | ![Play page](mockups/d-main.webp)        |
+| Quest journal (J)   | ![Quest journal](mockups/d-journal.webp) |
 | Character sheet (C) | ![Character sheet](mockups/d-sheet.webp) |
-| Full map (M) | ![Map](mockups/d-map.webp) |
-| Play page, phone | ![Phone](mockups/p-main.webp) |
+| Full map (M)        | ![Map](mockups/d-map.webp)               |
+| Play page, phone    | ![Phone](mockups/p-main.webp)            |
 
 Each element was rethought on its own rather than moved around:
 
@@ -500,7 +521,7 @@ Each element was rethought on its own rather than moved around:
 8. **Phone**: compact game bar, act and trail on top with the map medallion, the scene and choice cards, and a bottom
    tab bar (Tale, Journal, Company, Map) with a red dot when something new happened (a wound, a clue).
 
-## Success Criteria *(mandatory)*
+## Success Criteria _(mandatory)_
 
 ### Measurable Outcomes
 
@@ -522,8 +543,11 @@ Each element was rethought on its own rather than moved around:
   and is never surprised by the confrontation.
 - **SC-010**: In 1,000 simulated arcs, every arc that reaches the confrontation played two vigils, and every weather
   and time of day appears in every season it fits.
+- **SC-011**: For every confrontation in 1,000 simulated arcs, the cards shown with all clues and with none have the
+  same number of options and no difference in marks, colours or order; only their texts differ where a clue opened an
+  option.
 
-## Later *(not in this spec)*
+## Later _(not in this spec)_
 
 - Scene illustrations painted with AI (as the map icons were), with the place's painted icon as a fallback.
 - A trophy hall shared by all campaigns: adversaries defeated, titles, famous scars.

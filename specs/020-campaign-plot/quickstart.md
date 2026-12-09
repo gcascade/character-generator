@@ -53,8 +53,8 @@ All green before the PR. Then small screenshots (desktop 1280 px and phone 390 p
 - A clue scene succeeded: the outcome names the clue, the trail shows a seal, the journal's quest section lists it.
   Failed: the clue stays in shadow.
 - End of the hunt: "Strike now" / "Prepare more", costs in words; after two "prepare", only "Strike now".
-- Confrontation cards show the clue seals on helped or opened options (words, no number); after the roll the dice list
-  the clue.
+- Confrontation cards look the same with or without clues (same number, no mark, order or colour); the journal
+  states the clues as facts; after the roll the dice list the clue.
 - Simulation: SC-002 rates; 100 % of confrontations after the point of no return.
 
 ## Stage 3 — transitions, narration, sky

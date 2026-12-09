@@ -19,14 +19,14 @@ choice cards, party frames and sheet, quest journal, minimap, phone tab bar, key
 
 Delivery in six stages, each its own pull request (merged after green CI, as before):
 
-| Stage | Content                                                                                              | Rules       | Stories                       |
-| ----- | ---------------------------------------------------------------------------------------------------- | ----------- | ----------------------------- |
-| 1     | Acts, act announcements, vigil skeleton, simple trail, compatibility (`Arc.rules`, fixtures)         | 1           | US1, US2 (trail), US8         |
-| 2     | Clues, point of no return, endings by clues, clue seals on the trail, quest section in the journal   | 2           | US3, US2                      |
-| 3     | Exit and leaving lines (all scenes), richer narration (3–5 lines), weather and time of day           | 3           | US4, US11                     |
-| 4     | Schemes, lieutenants, adversary moves, returning adversaries, six new adversaries, dialogues         | 4           | US5, US10                     |
-| 5     | New consequences (lasting injuries, debts, favours, town standing, rivals, omens) and 60+ new scenes | 5           | US6                           |
-| 6     | The chosen game-like layout, visible consequences, keyboard                                          | (no change) | US7, US9, US12, US2 (journal) |
+| Stage | Content                                                                                                           | Rules       | Stories                       |
+| ----- | ----------------------------------------------------------------------------------------------------------------- | ----------- | ----------------------------- |
+| 1     | Acts, act announcements, vigil skeleton, simple trail, compatibility (`Arc.rules`, fixtures)                      | 1           | US1, US2 (trail), US8         |
+| 2     | Clues, point of no return, endings by clues, clue seals on the trail, knowledge in the journal (no mark on cards) | 2           | US3, US2                      |
+| 3     | Exit and leaving lines (all scenes), richer narration (3–5 lines), weather and time of day                        | 3           | US4, US11                     |
+| 4     | Schemes, lieutenants, adversary moves, returning adversaries, six new adversaries, dialogues                      | 4           | US5, US10                     |
+| 5     | New consequences (lasting injuries, debts, favours, town standing, rivals, omens) and 60+ new scenes              | 5           | US6                           |
+| 6     | The chosen game-like layout, visible consequences, keyboard                                                       | (no change) | US7, US9, US12, US2 (journal) |
 
 ## Technical Context
 

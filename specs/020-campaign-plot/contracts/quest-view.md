@@ -13,7 +13,8 @@ type QuestView = {
   adversary: { name: string; epithet: string; scheme?: string; fate?: string };
   lair?: string; // the confrontation's place, in words, once known
   progress: number; // 0..1, for the banner's CSS position only; never rendered as text
-  clues: { kind: ClueKind; found: boolean; text: string }[]; // unknown ones: "Their weakness remains in shadow"
+  clues: { kind: ClueKind; found: boolean; text: string }[]; // found: a fact of the story, never tied to an option
+  knowledge: string[]; // other things learned: rumours, advice, omens, the watch's findings (FR-039) // unknown ones: "Their weakness remains in shadow"
   people: { name: string; role: string; fate: string }[]; // lieutenants (stage 4) and cast met
   lastMove?: string; // stage 4
   sideQuests: {
