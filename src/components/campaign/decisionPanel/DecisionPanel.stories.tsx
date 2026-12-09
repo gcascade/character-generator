@@ -3,6 +3,7 @@ import {
   recruitCampaign,
   shopCampaign,
   townCampaign,
+  vigilCampaign,
 } from '@Test/stubs/Campaign.stubs';
 import { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
@@ -124,4 +125,10 @@ const decisionFor = ({ campaign, state }: ReturnType<typeof bossCampaign>) =>
 export const Boss: Story = { args: { decision: decisionFor(bossCampaign()) } };
 export const Recruit: Story = {
   args: { decision: decisionFor(recruitCampaign()) },
+};
+export const Watch: Story = {
+  args: { decision: decisionOf(vigilCampaign('watch')) },
+};
+export const Camp: Story = {
+  args: { decision: decisionOf(vigilCampaign('camp')) },
 };

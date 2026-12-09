@@ -848,5 +848,12 @@
   "campaign.item.level": "Renforcé à la forge (niveau {level}).",
   "campaign.hint.progress": "Permanent : les succès notables et les victoires font progresser une compétence pour de bon, jusqu'à une limite. Les compétences de chaque membre se voient dans la fiche de la compagnie.",
   "campaign.items": "Objets",
-  "campaign.hint.placeDanger": "La compagnie se trouve dans un lieu dangereux : tous les jets y sont plus difficiles et les rencontres plus probables, jusqu'à ce qu'elle en parte."
+  "campaign.hint.placeDanger": "La compagnie se trouve dans un lieu dangereux : tous les jets y sont plus difficiles et les rencontres plus probables, jusqu'à ce qu'elle en parte.",
+  "campaign.vigil.watch": "Le tour de garde",
+  "campaign.vigil.camp": "Avant l'aube",
+  "campaign.vigil.hint.tend": "Soigner les blessés",
+  "campaign.vigil.hint.mend": "Réparer l'équipement et chercher de quoi manger",
+  "campaign.trail.label": "La quête",
+  "campaign.trail.lair": "Le repaire de l'adversaire",
+  "campaign.trail.done": "Quêtes passées"
 }

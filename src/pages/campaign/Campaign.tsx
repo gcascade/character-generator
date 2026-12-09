@@ -44,6 +44,8 @@ import {
 import useShare from '../../hooks/useShare';
 import OutcomeView from '../../components/campaign/outcomeView/OutcomeView';
 import PartyComposer from '../../components/campaign/partyComposer/PartyComposer';
+import Trail from '../../components/campaign/trail/Trail';
+import { questOf } from '../../content/campaignQuest';
 import TaleView, {
   type TaleLine,
 } from '../../components/campaign/taleView/TaleView';
@@ -348,6 +350,7 @@ const Play: FC<{ id: string }> = ({ id }) => {
         </Box>
         <Typography sx={{ mt: 1 }}>{goal.text}</Typography>
       </Box>
+      <Trail quest={questOf(campaign, state, locale)} />
       <Box
         sx={{
           display: 'grid',

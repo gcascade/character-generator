@@ -1,0 +1,36 @@
+.trail-road {
+  position: relative;
+  height: 2rem;
+  margin-top: 0.25rem;
+}
+
+.trail-road svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.trail-banner,
+.trail-lair {
+  position: absolute;
+  top: 50%;
+  font-size: 1.25rem;
+  line-height: 1;
+  transform: translate(-50%, -60%);
+}
+
+.trail-banner {
+  left: calc(var(--progress) * 92% + 2%);
+  transition: left 600ms ease;
+}
+
+.trail-lair {
+  left: 96%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trail-banner {
+    transition: none;
+  }
+}

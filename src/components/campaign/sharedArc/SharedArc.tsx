@@ -1,5 +1,7 @@
 import { PlayArrow as StartIcon } from '@mui/icons-material';
 import { Box, Button, Paper, Typography } from '@mui/material';
+import { questOf } from '../../../content/campaignQuest';
+import Trail from '../trail/Trail';
 import React, { FC, useMemo } from 'react';
 import { characterOf, replay } from '../../../content/campaign';
 import { chronicleOf } from '../../../content/campaignChronicle';
@@ -29,7 +31,7 @@ const SharedArc: FC<SharedArcProps> = ({
 }) => {
   const t = useT();
   const { locale } = useLocale();
-  const { chronicle, company, map, itinerary } = useMemo(() => {
+  const { chronicle, company, map, itinerary, quest } = useMemo(() => {
     const state = replay(campaign);
     const members = state.order
       .map((id) => characterOf(campaign, id))
@@ -40,6 +42,7 @@ const SharedArc: FC<SharedArcProps> = ({
       // The map as it stood at the end of the shared arc (spec 019).
       map: mapOf(campaign, state),
       itinerary: itineraryOf(state),
+      quest: questOf(campaign, state, locale),
     };
   }, [campaign, locale, voice]);
   const told = chronicle.arcs[arc] ?? chronicle.arcs.at(-1);
@@ -77,6 +80,7 @@ const SharedArc: FC<SharedArcProps> = ({
         </Typography>
         <CampaignMap map={map} itinerary={itinerary} />
       </Box>
+      <Trail quest={quest} />
       {told && (
         <Paper
           variant="outlined"
@@ -87,7 +91,8 @@ const SharedArc: FC<SharedArcProps> = ({
               key={i}
               variant={line.kind === 'choice' ? 'body2' : 'body1'}
               sx={{
-                fontWeight: line.kind === 'choice' ? 600 : 400,
+                fontWeight:
+                  line.kind === 'choice' || line.kind === 'act' ? 600 : 400,
                 fontStyle: line.kind === 'narrator' ? 'italic' : 'normal',
                 color:
                   line.kind === 'narrator' ? 'text.secondary' : 'text.primary',

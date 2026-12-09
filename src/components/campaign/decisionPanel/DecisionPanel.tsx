@@ -128,17 +128,21 @@ const OptionRow: FC<{
   option: RenderedOption;
   onChoose: (index: number) => void;
   disabled?: boolean;
-}> = ({ option, onChoose, disabled }) => {
+  /** Replaces who acts and how (the camp's actions involve the whole company). */
+  detail?: string;
+}> = ({ option, onChoose, disabled, detail }) => {
   const t = useT();
   const { locale } = useLocale();
   const name = option.actorName ?? '';
   const rolled = option.chance !== undefined && !!option.skill;
-  const details = rolled
-    ? t('campaign.option.roll', {
-        name,
-        skill: skillName(option.skill!, locale),
-      })
-    : t('campaign.option.auto', { name });
+  const details = detail
+    ? detail
+    : rolled
+      ? t('campaign.option.roll', {
+          name,
+          skill: skillName(option.skill!, locale),
+        })
+      : t('campaign.option.auto', { name });
   // "Stealth — Liriel, Stealth" says it twice: the skill is enough.
   const approachLabel =
     option.approach && t(`campaign.approach.${option.approach}`);
@@ -399,7 +403,9 @@ const DecisionPanel: FC<DecisionPanelProps> = ({
             ? t('campaign.town.where')
             : decision.kind === 'service'
               ? t('campaign.town.what')
-              : t('campaign.decision')}
+              : decision.kind === 'watch' || decision.kind === 'camp'
+                ? t(`campaign.vigil.${decision.kind}`)
+                : t('campaign.decision')}
       </Typography>
       {decision.pressure !== undefined && (
         <Box sx={{ mb: 1.5 }}>
@@ -454,6 +460,11 @@ const DecisionPanel: FC<DecisionPanelProps> = ({
               option={o}
               onChoose={onChoose}
               disabled={disabled}
+              detail={
+                decision.kind === 'camp'
+                  ? t(`campaign.vigil.hint.${o.id}` as MessageKey)
+                  : undefined
+              }
             />
           ),
         )}

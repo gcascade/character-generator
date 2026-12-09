@@ -7,6 +7,7 @@ import {
   recruitCampaign,
   shopCampaign,
   townCampaign,
+  vigilCampaign,
 } from '../../../../test/stubs/Campaign.stubs';
 import { townOf } from '../../../content/campaign';
 import {
@@ -311,5 +312,42 @@ describe('DecisionPanel (spec 018)', () => {
       return html;
     };
     expect(shown(['lawful', 'good'])).toBe(shown());
+  });
+
+  it('offers the watch to each free member, with no odds (spec 020)', () => {
+    const { campaign, state } = vigilCampaign('watch');
+    render(
+      <DecisionPanel
+        decision={renderDecision(state, campaign, 'en')!}
+        onChoose={() => {}}
+      />,
+    );
+    expect(
+      screen.getByRole('heading', { name: 'The watch' }),
+    ).toBeInTheDocument();
+    const buttons = screen.getAllByRole('button');
+    expect(buttons).toHaveLength(state.pending!.options.length);
+    for (const button of buttons) {
+      expect(button).toHaveTextContent('Perception');
+      expect(button.textContent).not.toMatch(/\d|%/);
+    }
+  });
+
+  it('offers the camp actions before dawn (spec 020)', async () => {
+    const onChoose = vi.fn();
+    const { campaign, state } = vigilCampaign('camp');
+    render(
+      <DecisionPanel
+        decision={renderDecision(state, campaign, 'en')!}
+        onChoose={onChoose}
+      />,
+    );
+    expect(
+      screen.getByRole('heading', { name: 'Before dawn' }),
+    ).toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole('button', { name: /Mend the gear/ }),
+    );
+    expect(onChoose).toHaveBeenCalledWith(1);
   });
 });

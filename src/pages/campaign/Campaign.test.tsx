@@ -1,4 +1,4 @@
-import { onward } from '../../../test/stubs/Campaign.stubs';
+import { onward, vigilCampaign } from '../../../test/stubs/Campaign.stubs';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
@@ -545,6 +545,27 @@ describe('Campaign page (spec 018)', () => {
     expect(
       await screen.findByText('This campaign link cannot be read.'),
     ).toBeInTheDocument();
+  });
+
+  it('keeps watch, breaks camp and starts the next act on the trail (spec 020)', async () => {
+    const { campaign } = vigilCampaign('watch');
+    saveCampaigns({ campaigns: [campaign], npcUse: {} });
+    renderPage(`/campaign/${campaign.id}`);
+    const trail = screen.getByRole('region', { name: 'The quest' });
+    expect(trail).toHaveTextContent('The lead');
+    const showAll = () =>
+      screen.queryByRole('button', { name: 'Show the whole text' });
+    if (showAll()) await userEvent.click(showAll()!);
+    const watch = screen.getByRole('region', { name: 'The watch' });
+    forceRoll(50);
+    await userEvent.click(within(watch).getAllByRole('button')[0]);
+    await skipDice();
+    if (showAll()) await userEvent.click(showAll()!);
+    const camp = screen.getByRole('region', { name: 'Before dawn' });
+    await userEvent.click(within(camp).getAllByRole('button')[0]);
+    expect(screen.getByRole('region', { name: 'The quest' })).toHaveTextContent(
+      'The hunt',
+    );
   });
 
   it('says when a campaign no longer exists', () => {
