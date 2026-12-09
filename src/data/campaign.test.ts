@@ -654,7 +654,7 @@ describe('campaign content (spec 018)', () => {
     it('announces the hunt and the confrontation in every voice', () => {
       for (const texts of [en, fr]) {
         for (const voice of Object.values(texts.narrator)) {
-          for (const act of ['hunt', 'confrontation']) {
+          for (const act of ['hunt', 'confrontation'] as const) {
             const lines = voice[`announce-act-${act}` as const];
             expect(lines?.length, act).toBeGreaterThanOrEqual(3);
             for (const line of lines) {

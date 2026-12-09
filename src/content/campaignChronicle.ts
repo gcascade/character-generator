@@ -1,5 +1,7 @@
 import { translate, type Locale, type MessageKey } from '../i18n';
-import type { Campaign, CampaignState, Entry } from '../types/campaign';
+import type { Act, Campaign, CampaignState, Entry } from '../types/campaign';
+import { rulesOf } from './campaignPlot';
+import { CAMPAIGN_TEXTS } from './data';
 import type { Voice } from './storedPlayback';
 import { characterOf, startState } from './campaign';
 import { effectText } from './campaignEffects';
@@ -39,7 +41,11 @@ export type CampaignChronicle = {
   arcs: {
     title: string;
     meta: string;
-    lines: { text: string; kind: 'scene' | 'choice' | 'narrator' | 'plain' }[];
+    lines: {
+      text: string;
+      /** `act`: an act's name (spec 020), a heading of its own. */
+      kind: 'scene' | 'choice' | 'narrator' | 'plain' | 'act';
+    }[];
     ending?: string;
   }[];
   ending?: string;
@@ -85,10 +91,24 @@ export const chronicleOf = (
     } else {
       lines.push({ text: goal.text, kind: 'plain' });
     }
+    // Spec 020: arcs begun with the plot are told act by act.
+    const acts = CAMPAIGN_TEXTS[locale].acts;
+    if (rulesOf(campaign, arc) >= 1) {
+      lines.push({ text: acts.lead.name, kind: 'act' });
+    }
     let scene = '';
     for (const entry of entries) {
       if (entry.kind === 'arcEnd') continue;
       if (entry.kind === 'announcement') {
+        if (
+          entry.announce === 'act-hunt' ||
+          entry.announce === 'act-confrontation'
+        ) {
+          lines.push({
+            text: acts[entry.announce.slice(4) as Act].name,
+            kind: 'act',
+          });
+        }
         lines.push({
           text: renderEntry(entry, state, campaign, locale, arc, voice),
           kind: 'narrator',
@@ -243,9 +263,11 @@ export const chronicleText = (c: CampaignChronicle): string => {
       out.push(
         line.kind === 'narrator'
           ? `> ${line.text}`
-          : line.kind === 'choice'
-            ? `**${line.text}**`
-            : line.text,
+          : line.kind === 'act'
+            ? `### ${line.text}`
+            : line.kind === 'choice'
+              ? `**${line.text}**`
+              : line.text,
         '',
       );
     }
@@ -289,7 +311,11 @@ export const chronicleHtml = (
     .map(
       (arc) =>
         `<section><h2>${e(arc.title)}</h2><p class="meta">${e(arc.meta)}</p>${arc.lines
-          .map((line) => `<p class="${line.kind}">${e(line.text)}</p>`)
+          .map((line) =>
+            line.kind === 'act'
+              ? `<h3 class="act">${e(line.text)}</h3>`
+              : `<p class="${line.kind}">${e(line.text)}</p>`,
+          )
           .join(
             '',
           )}${arc.ending ? `<p class="ending">${e(arc.ending)}</p>` : ''}</section>`,
@@ -309,6 +335,7 @@ export const chronicleHtml = (
 <style>
 body { font-family: Georgia, 'Times New Roman', serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.55; color: #1f1a14; background: #fbf7ef; }
 h1 { text-align: center; margin-bottom: 0.25rem; }
+h3.act { font-variant: small-caps; letter-spacing: 0.05em; margin: 1.4rem 0 0.4rem; break-after: avoid; }
 .subtitle, .meta { text-align: center; font-style: italic; margin-top: 0; }
 h2 { border-bottom: 1px solid #b9a882; padding-bottom: 0.2rem; margin-top: 2rem; break-after: avoid; }
 .company { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }
