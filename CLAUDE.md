@@ -400,6 +400,28 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   banner only; `Trail` shows it above the tale and in `SharedArc` (nothing for rules-0 arcs). Chronicles get act
   headings.
 
+## Campaign plot (spec 020), stage 2: clues and the point of no return
+
+- `PLOT_RULES = 2`; rules-1 arcs are recorded in `src/content/__fixtures__/campaigns-020-rules1.json` and replayed
+  exactly by `campaign.compat.test.ts`, like the pre-020 ones.
+- Clues (`src/content/campaignClues.ts`): `cluesFor` draws 3–4 per arc (`weakness` first, `${seed}:clues:${arc}`,
+  `[]` before rules 2); kinds weakness, wayIn, insideAlly, lieutenant, truePlan; texts per villain in the locale
+  `clues` section (found, option, study). Found by clue scenes (`when.clue`, `clueWeight`), `{ clue }` effects
+  (`'any'` on successes of investigation, discovery, social, encounter, journey options), a watch's critical success
+  (`watchClueChance`) and friendly cast advice. Hidden modifiers: `clue:<kind>` (+`clueBonus`, more when studied) and
+  `clues` (`missingClue` per unknown weakness / way in at the climax).
+- Nothing on the cards: a clue opens an option (`needs.clue`, `replaces`) that takes the place of an ordinary one at
+  the same position, same shape, label from the clue's `option` text; the count, order and look of the cards never
+  tell which choice is best. After a roll, `Entry.knew` tells which facts counted (`campaign.knew`).
+- Endings: every clue found and a success → victory; no clue found → a victory is bittersweet (`endingWithClues`).
+- Point of no return: a `noReturn` decision before the confrontation, `strike` or `prepare` (`prepareDays`,
+  villain +`prepareVillain`, `announce-prepare`, one more scene; at most `prepareMax`, then reason `noReturn`).
+  Camp `study` deepens a found clue.
+- `questOf` gives `clues` (kind, found, text) and `knowledge` (studied clues, open rumours, friendly advice, `seen`
+  lines); `Trail` shows a seal (◈) per found clue, the Journal a quest section (known, still in shadow, notebook by
+  day) above the tale, `SharedArc` and the chronicles what was learned. Stubs `knowing`, `noReturnCampaign`,
+  `clueCampaign`, `studyCampaign`.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array
