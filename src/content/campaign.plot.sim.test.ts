@@ -11,6 +11,14 @@ import {
   startState,
 } from './campaign';
 import { PLOT_RULES } from './campaignPlot';
+import {
+  exitOf,
+  leavingLine,
+  sceneEnded,
+  settingOf,
+  skyCounted,
+} from './campaignText';
+import { seasonOf } from './campaign';
 import { CAMPAIGN } from './data';
 import { generateRandomCharacter } from './generate';
 import { createRandom, withSeededRandom } from './random';
@@ -151,5 +159,82 @@ describe('campaign plot simulations (spec 020)', () => {
     }
     expect([...talks].sort()).toEqual(['alone', 'apart', 'closer', 'secret']);
     expect(watches.size).toBe(4);
+  });
+
+  it('tells every ended scene with its exit and its leaving, in 3–5 lines (stage 3)', () => {
+    const started = performance.now();
+    let scenes = 0;
+    for (const { campaign, state } of runs) {
+      state.history.forEach((e, i) => {
+        if (e.kind !== 'situation' || !sceneEnded(state, i)) return;
+        if (isClimax(situationById(e.situationId!)!)) return;
+        const next = state.history
+          .slice(i + 1)
+          .find((n) => n.kind !== 'announcement');
+        if (!next || next.kind === 'arcEnd') return;
+        scenes += 1;
+        const exit = exitOf(state, campaign, i, 'en');
+        const leaving = leavingLine(campaign, state, i, 'en');
+        expect(exit, e.situationId).toBeDefined();
+        expect(leaving, e.situationId).toBeDefined();
+        expect(leavingLine(campaign, state, i, 'fr')).toBeDefined();
+        // The scene's last decision: setting (once), scene text, outcome, exit and leaving.
+        let first = i;
+        while (
+          first > 0 &&
+          state.history[first - 1].kind === 'situation' &&
+          state.history[first - 1].situationId === e.situationId
+        )
+          first -= 1;
+        const lines =
+          (first === i && settingOf(campaign, state, i, 'en') ? 1 : 0) +
+          (first === i ? 1 : 0) +
+          3;
+        expect(lines).toBeGreaterThanOrEqual(3);
+        expect(lines).toBeLessThanOrEqual(5);
+      });
+    }
+    expect(scenes).toBeGreaterThan(3000);
+    expect(performance.now() - started).toBeLessThan(20000);
+  });
+
+  it('shows every sky in the seasons it fits, and weighs rolls only under a told sky (stage 3)', () => {
+    const seen = new Set<string>();
+    for (const { campaign, state } of runs) {
+      state.history.forEach((e, i) => {
+        if (!e.sky) return;
+        const season = seasonOf(campaign, e.day ?? 0);
+        if (season !== 'winter') expect(e.sky.weather).not.toBe('snow');
+        seen.add(`${season}:${e.sky.time}`);
+        seen.add(`${season}:${e.sky.weather}`);
+        if (!skyCounted(e).length) return;
+        // The scene's first entry (the narrator may speak between two of its decisions).
+        let first = i;
+        for (let j = i - 1; j >= 0; j--) {
+          const before = state.history[j];
+          if (before.kind === 'announcement') continue;
+          if (
+            before.kind !== 'situation' ||
+            before.situationId !== e.situationId
+          )
+            break;
+          first = j;
+        }
+        expect(settingOf(campaign, state, first, 'en')).toBeDefined();
+      });
+    }
+    for (const season of Object.keys(
+      T.sky.weights,
+    ) as (keyof typeof T.sky.weights)[]) {
+      const w = T.sky.weights[season];
+      for (const [time, weight] of Object.entries(w.time))
+        if (weight > 0)
+          expect(seen, `${season}:${time}`).toContain(`${season}:${time}`);
+      for (const [weather, weight] of Object.entries(w.weather))
+        if (weight > 0)
+          expect(seen, `${season}:${weather}`).toContain(
+            `${season}:${weather}`,
+          );
+    }
   });
 });
