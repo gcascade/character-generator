@@ -44,6 +44,8 @@ export type Arc = {
   placeId?: string;
   cast?: CastMember[];
   recruits?: Member[];
+  /** Spec 020: plot rules the arc began with. Absent = 0 (before spec 020). */
+  rules?: number;
 };
 
 /** A campaign is only its inputs: the engine replays its choices (research R1). */
@@ -116,6 +118,14 @@ export type SituationKind =
   | 'climax';
 
 export type Stage = 'opening' | 'middle' | 'twist' | 'climax';
+
+/** Spec 020: the three acts of an arc (rules ≥ 1). */
+export type Act = 'lead' | 'hunt' | 'confrontation';
+export const ACTS: readonly Act[] = ['lead', 'hunt', 'confrontation'];
+
+/** Spec 020: the vigil's camp actions. */
+export type CampAction = 'tend' | 'mend';
+export const CAMP_ACTIONS: readonly CampAction[] = ['tend', 'mend'];
 
 export type AlignmentPart = 'lawful' | 'chaotic' | 'good' | 'evil';
 
@@ -372,6 +382,10 @@ export type Situation = {
   weight?: number;
   /** Boss fights (stage 4): the pressure that beats the enemy (node `beaten`). */
   threshold?: number;
+  /** Spec 020: drawn only in arcs whose plot rules are at least this. */
+  since?: number;
+  /** Spec 020: the acts it may be drawn in (default: from its stages). */
+  acts?: Act[];
   start: string;
   nodes: Record<string, SceneNode>;
 };
@@ -479,6 +493,11 @@ export type Tuning = {
   attitudeWeight: number;
   /** A friendly merchant's discount. */
   friendlyDiscount: number;
+  /** Spec 020: the fewest situations in the lead and in the hunt. */
+  leadMin: number;
+  huntMin: number;
+  /** Rations lost per member when the watch fails. */
+  watchLoss: number;
 };
 
 export type PlaceKindData = {
@@ -596,7 +615,10 @@ export type Decision =
       building: BuildingKind;
       options: OptionView[];
     }
-  | { kind: 'arcEnd'; ending: ArcEnding; options: OptionView[] };
+  | { kind: 'arcEnd'; ending: ArcEnding; options: OptionView[] }
+  /** Spec 020: the vigil before an act (who keeps watch, then a camp action). */
+  | { kind: 'watch'; act: Act; options: OptionView[] }
+  | { kind: 'camp'; act: Act; options: OptionView[] };
 
 /** Narrator announcements told by the engine itself (stage 2). */
 export type Announcement =
@@ -613,7 +635,10 @@ export type Announcement =
   | 'recruit'
   | 'betrayal'
   /** Stage 5 (the entry names the side character). */
-  | 'traitor';
+  | 'traitor'
+  /** Spec 020: a new act begins. */
+  | 'act-hunt'
+  | 'act-confrontation';
 
 export type Entry = {
   kind:
@@ -623,7 +648,13 @@ export type Entry = {
     | 'announcement'
     | 'town'
     | 'service'
-    | 'recruit';
+    | 'recruit'
+    /** Spec 020: the vigil's talk, watch and camp action. */
+    | 'vigil'
+    | 'watch'
+    | 'camp';
+  /** Vigil entries (spec 020): the act about to begin. */
+  act?: Act;
   /** Recruit entries (stage 4): whether the newcomer was welcomed. */
   accepted?: boolean;
   /** Town and service entries (stage 3). */
@@ -790,6 +821,11 @@ export type CampaignState = {
   /** The whole campaign's journal. */
   history: Entry[];
   ending?: 'gameover' | 'retired';
+  /** Spec 020: the current act (undefined for arcs begun before the plot), and the index it began at. */
+  act?: Act;
+  actStart: number;
+  /** A vigil in progress: the act it leads to. */
+  vigil?: { act: Act };
 };
 
 /** What became of a member (epilogues, stage 5). */

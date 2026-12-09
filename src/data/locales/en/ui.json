@@ -848,5 +848,12 @@
   "campaign.item.level": "Reinforced at the forge (level {level}).",
   "campaign.hint.progress": "Permanent: notable successes and victories make a skill grow for good, up to a limit. See each member's skills in the company sheet.",
   "campaign.items": "Items",
-  "campaign.hint.placeDanger": "The company is in a dangerous place: every roll here is harder, and encounters are more likely, until it leaves."
+  "campaign.hint.placeDanger": "The company is in a dangerous place: every roll here is harder, and encounters are more likely, until it leaves.",
+  "campaign.vigil.watch": "The watch",
+  "campaign.vigil.camp": "Before dawn",
+  "campaign.vigil.hint.tend": "The most hurt are cared for first",
+  "campaign.vigil.hint.mend": "Everyone rests, and some food is found",
+  "campaign.trail.label": "The quest",
+  "campaign.trail.lair": "The adversary's lair",
+  "campaign.trail.done": "Earlier quests"
 }

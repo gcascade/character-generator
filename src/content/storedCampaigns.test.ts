@@ -1,3 +1,4 @@
+import { PLOT_RULES } from './campaignPlot';
 import { onward } from '../../test/stubs/Campaign.stubs';
 import { generateRandomCharacter } from './generate';
 import { withSeededRandom } from './random';
@@ -71,12 +72,31 @@ describe('stored campaigns (spec 018)', () => {
       ],
     });
     const [repaired] = parseStoredCampaigns(raw).campaigns;
-    expect(repaired.arcs[0]).toEqual(
-      startCampaign(
-        campaign.company.map((m) => m.character),
-        campaign.seed,
-      ).arcs[0],
-    );
+    // An arc stored without plot rules was begun before spec 020: it keeps none.
+    const { rules, ...drawn } = startCampaign(
+      campaign.company.map((m) => m.character),
+      campaign.seed,
+    ).arcs[0];
+    expect(rules).toBe(PLOT_RULES);
+    expect(repaired.arcs[0]).toEqual(drawn);
+  });
+
+  it('keeps plot rules, clamps newer ones and drops invalid ones (spec 020)', () => {
+    const { campaign } = played();
+    const withRules = (rules: unknown) =>
+      parseStoredCampaigns(
+        JSON.stringify({
+          version: 1,
+          campaigns: [{ ...campaign, arcs: [{ ...campaign.arcs[0], rules }] }],
+        }),
+      ).campaigns[0].arcs[0].rules;
+    expect(withRules(1)).toBe(1);
+    expect(withRules(PLOT_RULES + 7)).toBe(PLOT_RULES);
+    expect(withRules(0)).toBeUndefined();
+    expect(withRules(-1)).toBeUndefined();
+    expect(withRules(1.5)).toBeUndefined();
+    expect(withRules('2')).toBeUndefined();
+    expect(withRules(undefined)).toBeUndefined();
   });
 
   it(`keeps at most ${MAX_CAMPAIGNS} campaigns`, () => {

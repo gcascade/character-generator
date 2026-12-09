@@ -891,6 +891,8 @@ const campaignPayload = z.tuple([
             ]),
           )
           .max(20),
+        // Spec 020: the arc's plot rules (omitted when 0: links from before spec 020).
+        z.number().int().min(0).optional(),
       ]),
     )
     .min(1)
@@ -931,6 +933,7 @@ export const encodeCampaignArc = async (campaign: Campaign, arc: number) => {
         CAST_ROLE_LIST.indexOf(c.role),
         c.sourceId ? 1 : 0,
       ]),
+      ...(a.rules ? [a.rules] : []),
     ]),
     // An earlier arc stops at its end: the choice that began the next arc stays behind.
     campaign.choices
@@ -972,10 +975,11 @@ export const decodeCampaignArc = async (
     const members = company.map(fromMember);
     if (members.some((m) => !m)) return undefined;
     const decodedArcs = arcs.map(
-      ([villain, goal, placeId, recruits, cast]) => ({
+      ([villain, goal, placeId, recruits, cast, rules]) => ({
         villainId: `villain-${villain}`,
         goalId: `goal-${goal}`,
         ...(placeId !== null && { placeId }),
+        ...(rules && { rules }),
         recruits: recruits.map(fromMember).filter((m) => !!m),
         cast: cast.flatMap(([id, npc, role, saved]) => {
           const decoded = npcFromPayload(npc);

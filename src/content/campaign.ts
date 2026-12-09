@@ -35,12 +35,14 @@ import {
   type Situation,
   type Stage,
   type Who,
+  type Act,
   type Announcement,
   type BuildingKind,
   type CompanyFlag,
   type CureTarget,
   type ServiceKind,
   type Passive,
+  CAMP_ACTIONS,
   type CastMember,
   type CastRole,
   type AttitudeWord,
@@ -55,6 +57,7 @@ import { generateRandomCharacter } from './generate';
 import { generateNpc } from './npc';
 import { createRandom, newSeed, withSeededRandom, type Random } from './random';
 import { rollSkills } from './skills';
+import { actAt, actPlan, actsOf, PLOT_RULES, rulesOf } from './campaignPlot';
 
 // --- Tuning ---------------------------------------------------------------------
 
@@ -150,7 +153,11 @@ export const startCampaign = (
     character,
     joinedArc: 0,
   }));
-  const first = { ...drawArc(seed, 0, []), ...(placeId && { placeId }) };
+  const first = {
+    ...drawArc(seed, 0, []),
+    ...(placeId && { placeId }),
+    rules: PLOT_RULES,
+  };
   return {
     id: crypto.randomUUID(),
     name: '',
@@ -432,6 +439,7 @@ export const startState = (campaign: Campaign): CampaignState => {
     informed: [],
     arcEnds: [],
     fallen: {},
+    actStart: 0,
   };
   beginArc(state, campaign, 0);
   return state;
@@ -911,7 +919,7 @@ const fits = (
   if (
     situation.kind === 'boss' &&
     !isClimax(situation) &&
-    !roamingFits(state)
+    (!roamingFits(state) || (state.act && state.act !== 'hunt'))
   ) {
     return false;
   }
@@ -1080,10 +1088,19 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
   const here = (s: Situation) =>
     !s.places || s.places.includes(state.place.kind);
   const free = freeMembers(state).length;
+  // Spec 020: newer scenes never reach older arcs; with acts, a scene keeps to its acts.
+  const rules = rulesOf(campaign, state.arc);
+  const known = (s: Situation) => (s.since ?? 0) <= rules;
+  const act = state.act;
+  const inAct = (s: Situation) => !act || actsOf(s).includes(act);
   const byStage = (wanted: Stage, placed: boolean) =>
     BY_STAGE[wanted][climax ? 'climax' : 'other'].filter(
       (s) =>
-        (!placed || here(s)) && untold(s) && fits(state, campaign, s, free),
+        (!placed || here(s)) &&
+        untold(s) &&
+        known(s) &&
+        inAct(s) &&
+        fits(state, campaign, s, free),
     );
   // The place first (R8), then any place: the arc never gets stuck.
   let pool = byStage(stage, true);
@@ -1094,6 +1111,7 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
     pool = CAMPAIGN.situations.filter(
       (s) =>
         drawable(s) &&
+        known(s) &&
         s.kind !== 'boss' &&
         (s.kind === 'climax') === climax &&
         fits(state, campaign, s),
@@ -1105,6 +1123,7 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
       (s) =>
         drawable(s) &&
         s.kind !== 'boss' &&
+        known(s) &&
         (s.kind === 'climax') === climax &&
         s.scope === 'party' &&
         !s.when,
@@ -1259,6 +1278,10 @@ const beginArc = (state: CampaignState, campaign: Campaign, arc: number) => {
   state.arcDay = state.day;
   state.villainBonus = 0;
   state.villainStage = 0;
+  // Spec 020: arcs begun with the plot open on the lead.
+  state.act = rulesOf(campaign, arc) >= 1 ? 'lead' : undefined;
+  state.actStart = state.index;
+  state.vigil = undefined;
   const random = createRandom(`${campaign.seed}:place:${arc}`);
   const hooked = arc === 0 ? arcOf(campaign, 0).placeId : undefined;
   const kind =
@@ -1949,6 +1972,17 @@ const finishSituation = (
     state.pending = arcEndDecision(ending);
     return;
   }
+  // Spec 020: the act is over: a night's vigil, then the next act.
+  if (state.act) {
+    const act = actAt(
+      state.turn,
+      actPlan(campaign.seed, state.arc, state.length),
+    );
+    if (act !== state.act) {
+      beginVigil(state, campaign, act);
+      return;
+    }
+  }
   if (crossroadsNow(state, campaign)) {
     state.pending = crossroadsFor(state, campaign);
     return;
@@ -2279,6 +2313,257 @@ const resolveRecruit = (
   const situation = situationOf(offer.situationId)!;
   finishSituation(state, campaign, situation, { effects: [] }, 'auto');
   return true;
+};
+
+// --- Vigils and acts (spec 020, research R3) ----------------------------------------
+
+/** How likely a talk by the fire brings two members closer: shared ideals help, opposed ones hurt. */
+const closerChance = (
+  state: CampaignState,
+  campaign: Campaign,
+  a: string,
+  b: string,
+) => {
+  const pa = partsOf(characterOf(campaign, a)?.alignment ?? '');
+  const pb = partsOf(characterOf(campaign, b)?.alignment ?? '');
+  const shared = pa.filter((p) => pb.includes(p)).length;
+  const opposed = pa.filter((p) => pb.includes(OPPOSED_PART[p])).length;
+  const bond = bondOf(state, a, b);
+  const leaning = bond >= T.bondAt ? 0.1 : bond <= -T.bondAt ? -0.1 : 0;
+  return Math.max(
+    0.15,
+    Math.min(0.85, 0.55 + 0.15 * shared - 0.2 * opposed + leaning),
+  );
+};
+
+const OPPOSED_PART: Record<AlignmentPart, AlignmentPart> = {
+  lawful: 'chaotic',
+  chaotic: 'lawful',
+  good: 'evil',
+  evil: 'good',
+};
+
+/** A secret kept until a vigil, now and then told by the fire. */
+const VIGIL_SECRET_CHANCE = 0.35;
+
+const pushEntry = (state: CampaignState, entry: Entry) => {
+  state.log.push(entry);
+  state.history.push(entry);
+};
+
+/** The act is over: the company makes camp. A talk by the fire, then who keeps watch. */
+const beginVigil = (state: CampaignState, campaign: Campaign, act: Act) => {
+  state.vigil = { act };
+  const ctx = contextFor(state, campaign, 'vigil');
+  // A night passes.
+  passDays(ctx, 1);
+  const random = createRandom(`${campaign.seed}:vigil:${state.arc}:${act}`);
+  const free = freeMembers(state);
+  let actor: string | undefined;
+  let other: string | undefined;
+  if (free.length >= 2) {
+    // The one least heard from speaks first.
+    actor = [...free].sort(
+      (a, b) => state.members[a].lastFeatured - state.members[b].lastFeatured,
+    )[0];
+    other = random.pick(free.filter((id) => id !== actor));
+    const hidden = [actor, other].filter((id) => {
+      const character = characterOf(campaign, id);
+      return (
+        !!character &&
+        !!depthOf(character)?.secretId &&
+        !state.revealed.includes(id)
+      );
+    });
+    if (hidden.length && random.next() < VIGIL_SECRET_CHANCE) {
+      const id = hidden[0];
+      state.revealed.push(id);
+      ctx.applied.push({ kind: 'reveal', member: id });
+      // The secret is told to the other: they speak in that order.
+      if (id !== actor) [actor, other] = [id, actor];
+    } else {
+      const closer =
+        random.next() < closerChance(state, campaign, actor, other);
+      const value = addBond(state, actor, other, closer ? 1 : -1);
+      ctx.applied.push({
+        kind: 'bond',
+        member: actor,
+        other,
+        value: value || (closer ? 1 : -1),
+      });
+    }
+  } else {
+    actor = free[0];
+  }
+  pushEntry(state, {
+    kind: 'vigil',
+    act,
+    ...(actor && { actor }),
+    ...(other && { other }),
+    chosen: -1,
+    outcome: 'auto',
+    effects: ctx.applied,
+    index: state.index,
+    day: state.day,
+  });
+  flush(ctx);
+  if (overIfNobody(state)) return;
+  state.pending = watchDecision(state, act);
+  // Alone, the watch is theirs: nobody to choose.
+  if (free.length === 1) resolveWatch(state, campaign, 0, true);
+};
+
+/** One option per free member: who keeps watch (a perception roll). */
+const watchDecision = (state: CampaignState, act: Act): Decision => ({
+  kind: 'watch',
+  act,
+  options: freeMembers(state).map((id, index) => {
+    const { base, modifiers } = skillBreakdown(state, id, 'perception');
+    return {
+      index,
+      id,
+      actor: id,
+      skill: 'perception' as const,
+      chance: shownChance(base + sum(modifiers)),
+      base,
+      modifiers,
+      ...(isCursed(state.members[id]) && { worseOfTwo: true }),
+      available: true,
+    };
+  }),
+});
+
+const WATCH_WOUNDS = ['arm', 'leg', 'head'] as const;
+
+const resolveWatch = (
+  state: CampaignState,
+  campaign: Campaign,
+  choice: number,
+  alone = false,
+) => {
+  const pending = state.pending;
+  const view = pending?.kind === 'watch' ? pending.options[choice] : undefined;
+  if (!pending || pending.kind !== 'watch' || !view?.available || !view.actor) {
+    return false;
+  }
+  const act = pending.act;
+  const actor = view.actor;
+  const random = campaignDice.stream(`${campaign.seed}:roll:${state.index}`);
+  const first = random.roll();
+  let roll = first;
+  let rolls: number[] | undefined;
+  if (view.worseOfTwo) {
+    const second = random.roll();
+    rolls = [first, second];
+    roll = Math.max(first, second);
+  }
+  const outcome = outcomeOf(roll, view.chance!);
+  const ctx: Context = {
+    state,
+    campaign,
+    actor,
+    random,
+    applied: [],
+    announced: [],
+  };
+  const free = freeMembers(state);
+  if (outcome === 'critical-success') {
+    // A quiet night, well kept: everyone wakes rested.
+    for (const id of free) tire(ctx, id, -state.members[id].fatigue);
+  } else if (outcome === 'failure') {
+    applyEffect(ctx, { supplies: -T.watchLoss * free.length });
+  } else if (outcome === 'critical-failure') {
+    ctx.other = random.pick(free);
+    applyEffect(ctx, { wound: random.pick(WATCH_WOUNDS), who: 'other' });
+  }
+  pushEntry(state, {
+    kind: 'watch',
+    act,
+    actor,
+    ...(ctx.other && { other: ctx.other }),
+    chosen: alone ? -1 : choice,
+    roll,
+    ...(rolls && { rolls }),
+    chance: view.chance,
+    outcome,
+    effects: ctx.applied,
+    index: state.index,
+    day: state.day,
+  });
+  state.index += 1;
+  state.clock += 1;
+  flush(ctx);
+  expire(state);
+  if (overIfNobody(state)) return true;
+  state.pending = campDecision(act);
+  return true;
+};
+
+const campDecision = (act: Act): Decision => ({
+  kind: 'camp',
+  act,
+  options: CAMP_ACTIONS.map((id, index) => ({
+    index,
+    id,
+    modifiers: [],
+    available: true,
+  })),
+});
+
+const resolveCamp = (
+  state: CampaignState,
+  campaign: Campaign,
+  choice: number,
+) => {
+  const pending = state.pending;
+  const view = pending?.kind === 'camp' ? pending.options[choice] : undefined;
+  if (!pending || pending.kind !== 'camp' || !view) return false;
+  const act = pending.act;
+  const ctx = contextFor(state, campaign, 'camp');
+  const free = freeMembers(state);
+  if (view.id === 'tend') {
+    // The most hurt is tended: one wound or ailment; with nobody hurt, everyone rests.
+    const hurt = (id: string) =>
+      state.members[id].wounds.length + state.members[id].ailments.length;
+    const patient = [...free].sort((a, b) => hurt(b) - hurt(a))[0];
+    const m = patient ? state.members[patient] : undefined;
+    if (m && m.wounds.length) {
+      const wound = m.wounds.shift()!;
+      ctx.applied.push({ kind: 'cure', wound, member: patient });
+    } else if (m && m.ailments.length) {
+      const ailment = m.ailments.shift()!;
+      ctx.applied.push({ kind: 'cure', ailment: ailment.id, member: patient });
+    } else {
+      for (const id of free) tire(ctx, id, -state.members[id].fatigue);
+    }
+  } else {
+    // Gear mended, boots dried, food gathered around the camp.
+    for (const id of free) tire(ctx, id, -state.members[id].fatigue);
+    applyEffect(ctx, { supplies: free.length });
+  }
+  pushEntry(state, {
+    kind: 'camp',
+    act,
+    option: view.id,
+    chosen: choice,
+    outcome: 'auto',
+    effects: ctx.applied,
+    index: state.index,
+    day: state.day,
+  });
+  state.index += 1;
+  flush(ctx);
+  state.vigil = undefined;
+  startAct(state, campaign, act);
+  return true;
+};
+
+/** A new act: the narrator says it, then its first situation. */
+const startAct = (state: CampaignState, campaign: Campaign, act: Act) => {
+  state.act = act;
+  state.actStart = state.index;
+  if (act !== 'lead') announce(state, `act-${act}`);
+  drawSituation(state, campaign);
 };
 
 // --- Towns (stage 3, research R9) -------------------------------------------------
@@ -2993,6 +3278,8 @@ const advance = (
   if (pending.kind === 'town') return resolveTown(state, campaign, choice);
   if (pending.kind === 'recruit')
     return resolveRecruit(state, campaign, choice);
+  if (pending.kind === 'watch') return resolveWatch(state, campaign, choice);
+  if (pending.kind === 'camp') return resolveCamp(state, campaign, choice);
   if (pending.kind === 'service') {
     return resolveService(state, campaign, choice);
   }
@@ -3069,6 +3356,7 @@ export const choose = (
       ...arcs,
       {
         ...drawArc(campaign.seed, n, arcs),
+        rules: PLOT_RULES,
         recruits: recruitsFor(campaign.seed, n, campaign.company, arcs, pool),
         cast: castFor(campaign.seed, n, npcs, npcUse),
       },

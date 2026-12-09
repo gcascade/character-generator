@@ -5,7 +5,8 @@ import {
   korvusBlackiron,
 } from '../../test/stubs/Character.stubs';
 import type { CampaignState } from '../types/campaign';
-import { choose, retire, startCampaign, startState } from './campaign';
+import { choose, replay, retire, startCampaign, startState } from './campaign';
+import { CAMPAIGN_TEXTS } from './data';
 import { chronicleHtml, chronicleOf, chronicleText } from './campaignChronicle';
 import { epilogueOf, fateOf } from './campaignEpilogue';
 import { createRandom } from './random';
@@ -145,4 +146,33 @@ describe('campaign epilogues (spec 018 FR-006o)', () => {
     const fates = epilogueOf(campaign, copy, 'fr').map((e) => e.fate);
     expect(fates.slice(0, 2)).toEqual(['gone', 'betrayed']);
   });
+
+  it.each(['en', 'fr'] as const)(
+    'tells arcs act by act, and older arcs as before, in %s (spec 020)',
+    (locale) => {
+      const { campaign, state } = finished();
+      const chronicle = chronicleOf(campaign, state, locale, 'classic');
+      const acts = CAMPAIGN_TEXTS[locale].acts;
+      const headings = chronicle.arcs[0].lines
+        .filter((l) => l.kind === 'act')
+        .map((l) => l.text);
+      expect(headings).toEqual([
+        acts.lead.name,
+        acts.hunt.name,
+        acts.confrontation.name,
+      ]);
+      expect(chronicleText(chronicle)).toContain(`### ${acts.hunt.name}`);
+      expect(chronicleHtml(chronicle)).toContain('<h3 class="act">');
+      const old = {
+        ...campaign,
+        arcs: campaign.arcs.map((arc) => {
+          const copy = { ...arc };
+          delete copy.rules;
+          return copy;
+        }),
+      };
+      const before = chronicleOf(old, replay(old), locale, 'classic');
+      expect(before.arcs[0].lines.some((l) => l.kind === 'act')).toBe(false);
+    },
+  );
 });

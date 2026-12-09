@@ -5,7 +5,10 @@
  */
 import { CAMPAIGN, CAMPAIGN_TEXTS, ARENA } from '../content/data';
 import { AILMENTS, WOUNDS } from '../types/arena';
+import { PLOT_RULES } from '../content/campaignPlot';
 import {
+  ACTS,
+  CAMP_ACTIONS,
   DIRE_FAMILY,
   PASSIVES,
   PLACE_KINDS,
@@ -643,6 +646,80 @@ describe('campaign content (spec 018)', () => {
           expect(lines?.length).toBeGreaterThanOrEqual(2);
           for (const line of lines) expect(line).toContain('{npc}');
         }
+      }
+    });
+  });
+
+  describe('plot (spec 020, stage 1)', () => {
+    it('announces the hunt and the confrontation in every voice', () => {
+      for (const texts of [en, fr]) {
+        for (const voice of Object.values(texts.narrator)) {
+          for (const act of ['hunt', 'confrontation'] as const) {
+            const lines = voice[`announce-act-${act}` as const];
+            expect(lines?.length, act).toBeGreaterThanOrEqual(3);
+            for (const line of lines) {
+              for (const p of params(line))
+                expect(['villain', 'goal'], line).toContain(p);
+            }
+          }
+        }
+      }
+    });
+
+    it('names every act and gives the trail its sentences in both languages', () => {
+      for (const texts of [en, fr]) {
+        for (const act of ACTS) {
+          expect(texts.acts[act].name, act).toBeTruthy();
+          expect(texts.acts[act].sentence.length, act).toBeGreaterThanOrEqual(
+            2,
+          );
+          for (const line of texts.acts[act].sentence) {
+            expect(params(line), line).toEqual(['villain']);
+            expect(line, line).not.toMatch(/\d/);
+          }
+        }
+        expect(texts.acts.lead.opening?.length).toBeGreaterThanOrEqual(2);
+      }
+    });
+
+    it('tells the vigil: talks by the fire, the watch, the camp actions', () => {
+      for (const texts of [en, fr]) {
+        const v = texts.vigil;
+        for (const lines of [v.closer, v.apart, v.secret]) {
+          expect(lines.length).toBeGreaterThanOrEqual(2);
+          for (const line of lines) {
+            expect(line).toContain('{actor}');
+            expect(line).toContain('{other}');
+          }
+        }
+        for (const line of v.alone) expect(params(line)).toEqual(['actor']);
+        for (const outcome of ROLLED_OUTCOMES) {
+          expect(v.watch[outcome].length, outcome).toBeGreaterThan(0);
+          for (const line of v.watch[outcome])
+            expect(line).toContain('{actor}');
+        }
+        for (const line of v.watch['critical-failure']) {
+          expect(line).toContain('{other}');
+        }
+        for (const line of v.camp.tend.cured) expect(line).toContain('{actor}');
+        expect(v.camp.tend.rested.length).toBeGreaterThan(0);
+        expect(v.camp.mend.length).toBeGreaterThan(0);
+        expect(v.options.watch).toContain('{name}');
+        for (const action of CAMP_ACTIONS)
+          expect(v.options[action]).toBeTruthy();
+        expect(v.watchPrompt.length).toBeGreaterThan(0);
+        expect(v.campPrompt.length).toBeGreaterThan(0);
+      }
+    });
+
+    it('only asks for plot rules and acts that exist', () => {
+      for (const s of situations) {
+        if (s.since !== undefined) {
+          expect(Number.isInteger(s.since), s.id).toBe(true);
+          expect(s.since, s.id).toBeGreaterThanOrEqual(1);
+          expect(s.since, s.id).toBeLessThanOrEqual(PLOT_RULES);
+        }
+        for (const act of s.acts ?? []) expect(ACTS, s.id).toContain(act);
       }
     });
   });

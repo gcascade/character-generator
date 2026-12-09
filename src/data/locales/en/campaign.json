@@ -4842,6 +4842,16 @@
       "announce-traitor": [
         "So {npc} was never a friend. Every kind word, every shared fire, was a step toward this.",
         "The mask falls: {npc} has been working against the company from the start."
+      ],
+      "announce-act-hunt": [
+        "The trail is found. Now the hunt begins: the company follows {villain}, step by step, and {villain} will not stay idle.",
+        "A first thread leads somewhere. The company takes up the hunt for {villain}, and every road from here leads closer.",
+        "The lead is over. What remains is to run {villain} to ground before the plan is done."
+      ],
+      "announce-act-confrontation": [
+        "No more roads and no more rumours. The company goes to face {villain}. Whatever happens next decides the quest.",
+        "The hunt has reached its end. Ahead waits {villain}, and the outcome of {goal}.",
+        "This is the hour. The company stands before the last door between it and {villain}."
       ]
     },
     "epic": {
@@ -4926,6 +4936,16 @@
       "announce-traitor": [
         "Treachery unveiled! {npc} casts off the mask and stands with the enemy!",
         "Lo, the false friend! {npc} has sold the company's trust to the darkness!"
+      ],
+      "announce-act-hunt": [
+        "Hark! The trail glows in the dark like a vein of silver! The hunt for {villain} begins, and the wind itself takes sides!",
+        "The first seal is broken! Now the heroes ride after {villain}, and the land holds its breath!",
+        "From whispers, a path! From a path, a chase! Let {villain} tremble: the hunt is on!"
+      ],
+      "announce-act-confrontation": [
+        "The hour of reckoning has come! Before the heroes rises {villain}, and the songs will tell what follows!",
+        "Here ends the hunt and here begins the legend! The company marches upon {villain}!",
+        "Steel and courage, nothing else now! The final battle for {goal} awaits!"
       ]
     },
     "sarcastic": {
@@ -5004,6 +5024,16 @@
       "announce-traitor": [
         "Surprise: {npc} was a traitor. Who could have seen that coming? Anyone with eyes.",
         "And {npc} turns out to be on the other side. Shocking. Truly. Write it down."
+      ],
+      "announce-act-hunt": [
+        "Look at that, an actual clue. The company is now officially hunting {villain}. Try not to get lost.",
+        "Congratulations, you found the trail. Now comes the part where {villain} notices you.",
+        "Act two. Same company, fewer rations, and {villain} still a step ahead."
+      ],
+      "announce-act-confrontation": [
+        "Well, this is it. {villain} is right there. Whatever you were saving for later, later is now.",
+        "No more wandering about. Time to face {villain}, and I do hope someone has a plan.",
+        "The big finish. {goal}, one way or another. Mostly another, in my experience."
       ]
     }
   },
@@ -5527,5 +5557,90 @@
     "The Company of the Bent Nail",
     "The Hollow Oak Fellowship",
     "The Dusk Harriers"
-  ]
+  ],
+  "acts": {
+    "lead": {
+      "name": "The lead",
+      "sentence": [
+        "The company looks for a trail that leads to {villain}.",
+        "The company gathers what it can before {villain} hears of it."
+      ],
+      "opening": [
+        "The lead begins: somewhere on these roads starts the trail that leads to {villain}.",
+        "First, a trail. Someone, somewhere, has seen where {villain} went."
+      ]
+    },
+    "hunt": {
+      "name": "The hunt",
+      "sentence": [
+        "The company follows the trail and closes in on {villain}.",
+        "The company is on {villain}'s heels, and {villain} knows it."
+      ]
+    },
+    "confrontation": {
+      "name": "The confrontation",
+      "sentence": [
+        "The company faces {villain} at last.",
+        "Everything comes down to this: the company against {villain}."
+      ]
+    }
+  },
+  "vigil": {
+    "closer": [
+      "By the fire, {actor} and {other} talk late into the night, and find they agree on more than they thought.",
+      "{actor} shares the last of the tea with {other}. Neither says much, but something eases between them.",
+      "On watch together for an hour, {actor} and {other} trade stories and laugh softly in the dark."
+    ],
+    "apart": [
+      "By the fire, {actor} and {other} argue over the road ahead, and the words linger after the embers die.",
+      "{actor} says something careless to {other}. The silence that follows lasts until morning.",
+      "{actor} and {other} share the fire but not much else: an old disagreement flares up again."
+    ],
+    "secret": [
+      "By the fire, {actor} speaks to {other} of something never told before. {other} listens, and keeps it.",
+      "The night is long and the fire low. {actor} finally tells {other} the truth carried until now."
+    ],
+    "alone": [
+      "{actor} makes camp alone. The fire crackles, the night is long, and nobody answers.",
+      "Alone by a small fire, {actor} listens to the dark and thinks of the road ahead."
+    ],
+    "watchPrompt": [
+      "The company makes camp for the night. Who keeps watch?",
+      "Night falls over the camp. Someone must stay awake. Who?"
+    ],
+    "campPrompt": [
+      "Before dawn, there is time for one more thing.",
+      "The night is quiet now. What does the company do before setting out?"
+    ],
+    "watch": {
+      "critical-success": [
+        "{actor} keeps a perfect watch: the night passes without a sound, and everyone wakes rested."
+      ],
+      "success": ["{actor} keeps watch. The night passes quietly."],
+      "failure": [
+        "{actor} nods off for an hour. A fox gets into the provisions meanwhile: some rations are gone."
+      ],
+      "critical-failure": [
+        "{actor} falls asleep at the post. Something comes out of the dark, and {other} is hurt before it is driven off."
+      ]
+    },
+    "camp": {
+      "tend": {
+        "cured": [
+          "The company spends the hours before dawn tending to {actor}, who sets out feeling better."
+        ],
+        "rested": [
+          "Nobody needs tending. The company sleeps a little longer and sets out rested."
+        ]
+      },
+      "mend": [
+        "The company mends boots and straps and gathers what the woods offer: everyone sets out rested, with a few more rations."
+      ]
+    },
+    "options": {
+      "tend": "Tend the wounds",
+      "mend": "Mend the gear and forage",
+      "watch": "{name} keeps watch"
+    }
+  }
 }

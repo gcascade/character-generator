@@ -74,7 +74,10 @@
     "traitorChance": 0.33,
     "castWeight": 2,
     "attitudeWeight": 3,
-    "friendlyDiscount": 0.1
+    "friendlyDiscount": 0.1,
+    "leadMin": 2,
+    "huntMin": 2,
+    "watchLoss": 1
   },
   "situations": [
     {
