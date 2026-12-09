@@ -4,6 +4,7 @@ import {
   eryndorThorne,
   korvusBlackiron,
 } from '../../test/stubs/Character.stubs';
+import { knowing } from '../../test/stubs/Campaign.stubs';
 import type { Campaign, CampaignState } from '../types/campaign';
 import type { CharacterAlignment } from '../types/character';
 import {
@@ -189,6 +190,7 @@ describe('campaign tensions (spec 018 US1f)', () => {
     forceRoll(1);
     const { campaign, state } = mixed();
     for (const id of state.order) state.members[id].discontent = 5;
+    knowing(campaign, state);
     beginSituation(state, campaign, 'boss-ledger-golem');
     let played = { campaign, state };
     for (let i = 0; i < 10 && played.state.pending?.kind === 'situation'; i++) {

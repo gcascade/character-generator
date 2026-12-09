@@ -1,5 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { bossCampaign, onward } from '../../test/stubs/Campaign.stubs';
+import {
+  bossCampaign,
+  knowing,
+  onward,
+} from '../../test/stubs/Campaign.stubs';
 import type { Campaign, CampaignState } from '../types/campaign';
 import {
   applyEffects,
@@ -57,6 +61,7 @@ describe('campaign bosses (spec 018 US2b)', () => {
     forceRoll(1);
     for (const boss of BOSSES) {
       const { campaign, state } = bossCampaign(boss.id);
+      knowing(campaign, state);
       expect(state.situation).toMatchObject({ pressure: 0, out: [] });
       const steps = Object.keys(boss.nodes).filter((n) => n !== 'beaten');
       const { state: after, nodes } = fight(campaign, state);

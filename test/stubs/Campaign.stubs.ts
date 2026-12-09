@@ -14,6 +14,7 @@ import type {
   CampaignState,
   OptionView,
 } from '../../src/types/campaign';
+import { cluesFor, revealClue } from '../../src/content/campaignClues';
 import { createRandom } from '../../src/content/random';
 import { eiraKragnir, eryndorThorne, korvusBlackiron } from './Character.stubs';
 
@@ -243,3 +244,14 @@ export const actCampaign = (act: Act = 'hunt') =>
 /** The vigil before the hunt (spec 020): waiting for the watch, or for the camp action. */
 export const vigilCampaign = (step: 'watch' | 'camp' = 'watch') =>
   playUntil((s) => s.pending?.kind === step);
+
+/**
+ * Spec 020 stage 2: the company knows every clue of its arc (a test shortcut, as if each clue scene had gone well),
+ * so that a confrontation won outright is a clean victory.
+ */
+export const knowing = (campaign: Campaign, state: CampaignState) => {
+  for (const clue of cluesFor(campaign, state.arc)) {
+    revealClue(campaign, state, clue.kind);
+  }
+  return state;
+};

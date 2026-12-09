@@ -75,7 +75,9 @@ describe('campaign content (spec 018)', () => {
         expect(node.options.length, `${s.id}.${id}`).toBeGreaterThanOrEqual(
           min,
         );
-        expect(node.options.length, `${s.id}.${id}`).toBeLessThanOrEqual(3);
+        // Spec 020 stage 2: an option opened by a clue stands in its partner's place, never beside it.
+        const shown = node.options.filter((o) => !o.needs?.clue);
+        expect(shown.length, `${s.id}.${id}`).toBeLessThanOrEqual(3);
         for (const o of node.options) {
           const keys = Object.keys(o.outcomes).sort();
           if (o.outcomes.auto) expect(keys, o.id).toEqual(['auto']);

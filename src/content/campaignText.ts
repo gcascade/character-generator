@@ -26,6 +26,7 @@ import {
 import { renderCharacter } from './character';
 import { label } from './labels';
 import { createRandom } from './random';
+import { foundOfKind, shownOptions } from './campaignClues';
 import type { Voice } from './storedPlayback';
 
 const GENDERS: Record<'m' | 'f' | 'n', Gender> = {
@@ -128,6 +129,8 @@ const namesFor = (
 
 export type RenderedOption = OptionView & {
   label: string;
+  /** Stage 2: what an option costs, in words (the point of no return). */
+  detail?: string;
   actorName?: string;
   /** Towns: the member a service is for. */
   memberName?: string;
@@ -166,7 +169,8 @@ export type RenderedDecision = {
     | 'arcEnd'
     | 'recruit'
     | 'watch'
-    | 'camp';
+    | 'camp'
+    | 'noReturn';
   /** The scene (or follow-up) text; empty for an arc end. */
   text: string;
   /** The member the scene names, if any. */
@@ -227,6 +231,36 @@ export const renderDecision = (
       }),
     };
   }
+  if (pending.kind === 'noReturn') {
+    // Spec 020 stage 2: strike now, or prepare more; the cost in words, and the risk when it is real.
+    const texts = CAMPAIGN_TEXTS[locale].noReturn;
+    const villain = villainOf(campaign, state.arc, locale);
+    const prompt = createRandom(`${campaign.seed}:noReturn:${state.index}`).pick(
+      texts.prompt,
+    );
+    const free = freeMembers(state);
+    const starving = state.supplies < free.length * CAMPAIGN.tuning.prepareDays;
+    const hunted = state.companyStates.some((d) => d.id === 'hunted');
+    return {
+      kind: 'noReturn',
+      text: fill(prompt, [], villain),
+      options: pending.options.map((o) => {
+        const id = o.id as 'strike' | 'prepare';
+        const risks =
+          id === 'prepare'
+            ? [
+                ...(starving ? [texts.hints.starving] : []),
+                ...(hunted ? [texts.hints.hunted] : []),
+              ]
+            : [];
+        return {
+          ...o,
+          label: fill(texts.options[id], [], villain),
+          detail: [fill(texts.hints[id], [], villain), ...risks].join(' '),
+        };
+      }),
+    };
+  }
   if (pending.kind === 'recruit') {
     const newcomer = campaign.arcs
       .flatMap((a) => a.recruits ?? [])
@@ -283,16 +317,43 @@ export const renderDecision = (
     ...(pending.actor && { actor: pending.actor }),
     ...(state.situation?.cast && { cast: state.situation.cast }),
     ...(pending.pressure !== undefined && { pressure: pending.pressure }),
-    options: pending.options.map((o) => ({
-      ...o,
-      label: texts?.options[o.id]
-        ? fill(texts.options[o.id], names, villain, extras)
-        : o.id,
-      actorName: o.actor
-        ? characterOf(campaign, o.actor)?.firstName
-        : undefined,
-    })),
+    // Spec 020 stage 2: options hidden by clues are left out; an opened one stands in its partner's place and
+    // takes its words from the clue found, with nothing to tell it apart.
+    options: shownOptions(pending.options).map((o) => {
+      const opened = optionClue(pending.situationId, pending.node, o.id);
+      const clue = opened && foundOfKind(campaign, state, opened);
+      const words = clue && CAMPAIGN_TEXTS[locale].clues[clue.id]?.option;
+      return {
+        ...o,
+        label: words
+          ? fill(words, names, villain, extras)
+          : texts?.options[o.id]
+            ? fill(texts.options[o.id], names, villain, extras)
+            : o.id,
+        actorName: o.actor
+          ? characterOf(campaign, o.actor)?.firstName
+          : undefined,
+      };
+    }),
   };
+};
+
+/** The clue kind an option needs to be shown (spec 020 stage 2), if any. */
+const optionClue = (situationId: string, node: string, optionId: string) =>
+  CAMPAIGN.situations
+    .find((s) => s.id === situationId)
+    ?.nodes[node]?.options.find((o) => o.id === optionId)?.needs?.clue;
+
+/** A clue in words (spec 020 stage 2): the fact found, the shadow, the option it opens, or what a study adds. */
+export const clueText = (
+  campaign: Campaign,
+  arc: number,
+  id: string,
+  part: 'found' | 'unknown' | 'option' | 'study',
+  locale: Locale,
+) => {
+  const text = CAMPAIGN_TEXTS[locale].clues[id]?.[part];
+  return text ? fill(text, [], villainOf(campaign, arc, locale)) : '';
 };
 
 /** What happened, in words: the outcome's own text, a road taken, a narrator line. */
@@ -333,6 +394,16 @@ export const renderEntry = (
     entry.kind === 'camp'
   ) {
     return vigilLine(entry, campaign, locale, arc);
+  }
+  if (entry.kind === 'noReturn') {
+    const texts = CAMPAIGN_TEXTS[locale].noReturn;
+    return fill(
+      createRandom(`${campaign.seed}:noReturn:told:${entry.index}`).pick(
+        texts.told[entry.option === 'prepare' ? 'prepare' : 'strike'],
+      ),
+      [],
+      villainOf(campaign, arc, locale),
+    );
   }
   if (entry.kind === 'recruit') {
     // A welcome is told by the narrator; a refusal by the company.
@@ -387,6 +458,17 @@ export const vigilLine = (
     lines = vigil.watch[entry.outcome as RolledOutcome] ?? vigil.watch.success;
   } else if (entry.option === 'mend') {
     lines = vigil.camp.mend;
+  } else if (entry.option === 'study') {
+    const studied = entry.effects.find((e) => e.kind === 'clue');
+    const fact =
+      studied?.kind === 'clue'
+        ? clueText(campaign, arc, studied.clue, 'study', locale)
+        : '';
+    return fill(
+      random.pick(vigil.camp.study).replace('{clue}', fact),
+      [actorFor(campaign, actor ?? other)],
+      villainOf(campaign, arc, locale),
+    );
   } else {
     const cured = entry.effects.find((e) => e.kind === 'cure');
     // Tended: the line names the one cared for.

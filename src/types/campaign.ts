@@ -124,8 +124,24 @@ export type Act = 'lead' | 'hunt' | 'confrontation';
 export const ACTS: readonly Act[] = ['lead', 'hunt', 'confrontation'];
 
 /** Spec 020: the vigil's camp actions. */
-export type CampAction = 'tend' | 'mend';
-export const CAMP_ACTIONS: readonly CampAction[] = ['tend', 'mend'];
+export type CampAction = 'tend' | 'mend' | 'study';
+export const CAMP_ACTIONS: readonly CampAction[] = ['tend', 'mend', 'study'];
+
+/** Spec 020 stage 2: what a clue tells about the adversary (append only). */
+export type ClueKind =
+  | 'weakness'
+  | 'wayIn'
+  | 'insideAlly'
+  | 'truePlan'
+  | 'lieutenant';
+export const CLUE_KINDS: readonly ClueKind[] = [
+  'weakness',
+  'wayIn',
+  'insideAlly',
+  'truePlan',
+  'lieutenant',
+];
+export type Clue = { id: string; kind: ClueKind };
 
 export type AlignmentPart = 'lawful' | 'chaotic' | 'good' | 'evil';
 
@@ -289,7 +305,9 @@ export type Effect =
   /** Stage 3: a company flag (a cart, a study, a blessing). */
   | { flag: CompanyFlag }
   /** Stage 5: the scene's side character warms up or cools down. */
-  | { attitude: number };
+  | { attitude: number }
+  /** Spec 020 stage 2: on success or better, the first unknown clue of that kind (or any) is found. */
+  | { clue: ClueKind | 'any' };
 
 export type EffectKey = Effect extends infer E
   ? E extends Record<infer K, unknown>
@@ -323,6 +341,8 @@ export type Needs = {
   item?: string;
   passive?: string;
   season?: Season;
+  /** Spec 020 stage 2: an option opened by a found clue (shown instead of its `replaces` partner). */
+  clue?: ClueKind;
 };
 
 export type SceneOption = {
@@ -339,6 +359,10 @@ export type SceneOption = {
   clashes?: AlignmentPart[];
   /** Members with this alignment part never act on it. */
   forbids?: AlignmentPart[];
+  /** Spec 020 stage 2: clue kinds that secretly help this option (never shown before the roll). */
+  clues?: ClueKind[];
+  /** Spec 020 stage 2: with `needs.clue`, the option shown in this one's place while the clue is unknown. */
+  replaces?: string;
   outcomes: Partial<Record<Outcome, Result>>;
 };
 
@@ -367,6 +391,8 @@ export type SituationWhen = {
   cast?: CastRole[];
   /** Only once that side character's attitude has gone this far. */
   attitude?: 'hostile' | 'friendly';
+  /** Spec 020 stage 2: only while a clue of that kind (or any) is unknown. */
+  clue?: ClueKind | 'any';
 };
 
 export type Situation = {
@@ -393,6 +419,8 @@ export type Situation = {
 export type Villain = {
   id: string;
   gender: 'm' | 'f' | 'n';
+  /** Spec 020 stage 2: the clues an arc may draw about this villain (`weakness` always). */
+  clues?: Clue[];
   /** Stage 4: the boss fight that may be this villain's climax. */
   bossId?: string;
 };
@@ -498,6 +526,15 @@ export type Tuning = {
   huntMin: number;
   /** Rations lost per member when the watch fails. */
   watchLoss: number;
+  /** Spec 020 stage 2: clues per arc, their weights and effects, the point of no return. */
+  clueCount: [number, number];
+  clueWeight: number;
+  clueBonus: number;
+  missingClue: number;
+  prepareDays: number;
+  prepareVillain: number;
+  prepareMax: number;
+  watchClueChance: number;
 };
 
 export type PlaceKindData = {
@@ -593,6 +630,12 @@ export type OptionView = {
   price?: number;
   available: boolean;
   reason?: string;
+  /**
+   * Spec 020 stage 2: an option not shown (opened by a clue not found, or replaced by one found). `slot` is the
+   * place it is shown at (its partner's). Neither is ever rendered.
+   */
+  hidden?: boolean;
+  slot?: number;
 };
 
 export type Decision =
@@ -618,7 +661,9 @@ export type Decision =
   | { kind: 'arcEnd'; ending: ArcEnding; options: OptionView[] }
   /** Spec 020: the vigil before an act (who keeps watch, then a camp action). */
   | { kind: 'watch'; act: Act; options: OptionView[] }
-  | { kind: 'camp'; act: Act; options: OptionView[] };
+  | { kind: 'camp'; act: Act; options: OptionView[] }
+  /** Spec 020 stage 2: strike now, or prepare a little more. */
+  | { kind: 'noReturn'; options: OptionView[] };
 
 /** Narrator announcements told by the engine itself (stage 2). */
 export type Announcement =
@@ -638,7 +683,11 @@ export type Announcement =
   | 'traitor'
   /** Spec 020: a new act begins. */
   | 'act-hunt'
-  | 'act-confrontation';
+  | 'act-confrontation'
+  /** Spec 020 stage 2: the point of no return, preparing more, a clue found. */
+  | 'noReturn'
+  | 'prepare'
+  | 'clue';
 
 export type Entry = {
   kind:
@@ -652,7 +701,9 @@ export type Entry = {
     /** Spec 020: the vigil's talk, watch and camp action. */
     | 'vigil'
     | 'watch'
-    | 'camp';
+    | 'camp'
+    /** Spec 020 stage 2: the point of no return. */
+    | 'noReturn';
   /** Vigil entries (spec 020): the act about to begin. */
   act?: Act;
   /** Recruit entries (stage 4): whether the newcomer was welcomed. */
@@ -727,7 +778,9 @@ export type AppliedEffect =
   | { kind: 'resisted'; member: string; ailment: AilmentId }
   | { kind: 'bond'; member: string; other: string; value: number }
   /** Stage 5: a side character's attitude changed (the new value). */
-  | { kind: 'attitude'; cast: string; value: number; by: number };
+  | { kind: 'attitude'; cast: string; value: number; by: number }
+  /** Spec 020 stage 2: a clue found. */
+  | { kind: 'clue'; clue: string; studied?: true };
 
 export type CampaignState = {
   arc: number;
@@ -826,6 +879,14 @@ export type CampaignState = {
   actStart: number;
   /** A vigil in progress: the act it leads to. */
   vigil?: { act: Act };
+  /** Spec 020 stage 2: clues found in this arc, and in every arc (journal). */
+  clues: string[];
+  cluesFound: Record<number, string[]>;
+  /** "Prepare more" taken in this arc. */
+  prepared: number;
+  /** Clues studied at a vigil, and what the watch saw (knowledge only). */
+  studied: string[];
+  seen: string[];
 };
 
 /** What became of a member (epilogues, stage 5). */

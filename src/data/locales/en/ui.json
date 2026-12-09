@@ -855,5 +855,13 @@
   "campaign.vigil.hint.mend": "Everyone rests, and some food is found",
   "campaign.trail.label": "The quest",
   "campaign.trail.lair": "The adversary's lair",
-  "campaign.trail.done": "Earlier quests"
+  "campaign.trail.done": "Earlier quests",
+  "effect.clue": "Something learned",
+  "effect.studied": "Looked into closely",
+  "campaign.noReturn.title": "The point of no return",
+  "campaign.vigil.hint.study": "Go over what has been learned",
+  "campaign.knew": "What the company knew counted: {fact}",
+  "campaign.quest.known": "What the company knows",
+  "campaign.quest.shadow": "Still in shadow",
+  "campaign.quest.notebook": "The quest notebook"
 }

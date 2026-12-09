@@ -1156,7 +1156,9 @@
           "options": {
             "gate": "Enfoncer la porte",
             "climb": "Escalader la falaise",
-            "sewer": "Entrer par les égouts"
+            "sewer": "Entrer par les égouts",
+            "known-way": "Prendre le chemin que la compagnie a appris",
+            "known-weakness": "Frapper là où l'ennemi est faible"
           },
           "outcomes": {
             "gate": {
@@ -1176,6 +1178,18 @@
               "success": "Dans la fange jusqu'aux genoux, la compagnie atteint les caves sans être vue et monte vers le sommet. Personne ne voudra s'en approcher pendant une semaine.",
               "failure": "Les égouts sont pleins de rats et de pire encore. {actor} en sort avec une fièvre qui monte déjà.",
               "critical-failure": "La grille était piégée. Elle s'abat sur {actor}, et les cloches d'alarme sonnent dans toute la tour."
+            },
+            "known-way": {
+              "critical-success": "{actor} mène la compagnie par le chemin que personne ne garde, et elle surgit derrière {villain} avant qu'une seule torche ne se tourne. Les gardes jettent leurs armes en voyant où se tient la compagnie.",
+              "success": "Grâce à ce qu'elle a appris, la compagnie trouve le chemin oublié, et {actor} ouvre la marche. La tour est prise de l'intérieur, et au sommet, {villain} n'a plus nulle part où fuir et pose sa lame.",
+              "failure": "Le chemin oublié est bien là, mais une barre neuve en bloque l'issue. {actor} la force, et le bruit attire les gardes : la compagnie doit monter à la dure.",
+              "critical-failure": "D'autres connaissaient ce chemin, et un piège attend à mi-hauteur. {actor} s'y fait prendre, et la compagnie aide {actor} à monter jusqu'au sommet."
+            },
+            "known-weakness": {
+              "critical-success": "{actor} frappe exactement là où la compagnie savait l'ennemi le plus faible, et le pouvoir de la tour se brise comme du verre. Tout se tait, et {villain} se rend.",
+              "success": "La compagnie savait ce que craint {villain}, et {actor} le porte jusqu'en haut de la tour. L'ennemi vacille, et le combat est fini presque avant d'avoir commencé.",
+              "failure": "{actor} tente de se servir de ce que la compagnie a appris, mais l'ennemi l'a deviné et reste hors d'atteinte. Il faut finalement se frayer un chemin jusqu'en haut.",
+              "critical-failure": "La faiblesse était réelle, mais {villain} s'y attendait. Un piège se referme sur {actor}, et la compagnie continue sans son avantage."
             }
           }
         },
@@ -1209,7 +1223,9 @@
           "options": {
             "charge": "Charger sur le pont",
             "shoot": "Tirer depuis la rive",
-            "talk": "Interpeller les lames à gages"
+            "talk": "Interpeller les lames à gages",
+            "known-way": "Prendre le chemin que la compagnie a appris",
+            "known-weakness": "Frapper là où l'ennemi est faible"
           },
           "outcomes": {
             "charge": {
@@ -1229,6 +1245,18 @@
               "success": "La moitié des mercenaires perd courage et s'en va. Le reste ne fait pas le poids face à la compagnie.",
               "failure": "Les mercenaires rient, et la compagnie doit les affronter sur le pont. {actor} y gagne une entaille.",
               "critical-failure": "Les cris enragent les mercenaires, qui chargent aussitôt. Un coup terrasse {actor} dès le premier assaut."
+            },
+            "known-way": {
+              "critical-success": "{actor} fait passer la compagnie sous l'arche, par la corniche dont elle avait entendu parler, et elle remonte derrière les épées à louer. Elles se dispersent, et {villain} n'a plus personne à ses côtés sur les pierres qui s'effondrent.",
+              "success": "Grâce à ce qu'elle a appris, la compagnie trouve la corniche cachée sous le pont, et {actor} ouvre la voie. Elle atteint le milieu sans être vue, et {villain}, sans issue, renonce.",
+              "failure": "La corniche est bien là, mais l'orage l'a rendue glissante. {actor} dérape et doit remonter à découvert, et le combat sur le pont commence.",
+              "critical-failure": "Un pan de la corniche cède, et {actor} se retient de justesse au-dessus du gouffre : les autres doivent hisser leur camarade à la force des bras. L'ennemi a tout vu."
+            },
+            "known-weakness": {
+              "critical-success": "{actor} retourne ce que savait la compagnie contre l'ennemi, au pire moment pour celui-ci. Les épées à louer voient {villain} vaciller et baissent leurs lames.",
+              "success": "La compagnie savait ce que craint {villain}, et {actor} s'assure que l'ennemi le voie arriver sur le pont. La résistance s'effondre avant le premier coup.",
+              "failure": "{actor} tente de se servir de ce que la compagnie a appris, mais l'orage et la distance gâchent tout. Les épées à louer approchent, et le combat commence.",
+              "critical-failure": "{villain} s'y attendait, et éclate de rire. Les épées à louer tombent sur {actor} avant que quiconque puisse aider."
             }
           }
         },
@@ -1262,7 +1290,9 @@
           "options": {
             "break": "Briser le cercle par un contre-sort",
             "rush": "Charger les psalmodieurs",
-            "candles": "Se glisser et souffler les bougies"
+            "candles": "Se glisser et souffler les bougies",
+            "known-way": "Prendre le chemin que la compagnie a appris",
+            "known-weakness": "Frapper là où l'ennemi est faible"
           },
           "outcomes": {
             "break": {
@@ -1282,6 +1312,18 @@
               "success": "La moitié des bougies s'éteignent avant que quiconque ne s'en aperçoive. Le rite trébuche.",
               "failure": "Un psalmodieur repère {actor} et donne l'alerte. La compagnie doit se battre pour atteindre le centre.",
               "critical-failure": "{actor} souffle une bougie qui ne devait pas l'être. Quelque chose dans le rite se tourne et regarde la main qui l'a soufflée."
+            },
+            "known-way": {
+              "critical-success": "{actor} mène la compagnie par le passage dont elle avait entendu parler, droit au cœur du cercle. Le chant se brise, et {villain} se retrouve sans personne parmi les bougies mourantes.",
+              "success": "Grâce à ce qu'elle a appris, la compagnie entre dans la chapelle là où personne ne regarde. {actor} brise le cercle de l'intérieur, et le rite s'éteint dans un long soupir.",
+              "failure": "Le passage est bien là, mais il débouche dans une salle pleine de chanteurs. {actor} s'en sort en se battant, et le rite continue.",
+              "critical-failure": "Le passage était protégé. Le sceau éclate et renverse {actor}, et les ombres des murs se tournent vers la compagnie."
+            },
+            "known-weakness": {
+              "critical-success": "{actor} frappe là où la compagnie savait l'ennemi faible, et le rite se retourne contre son maître. Quand les ombres se dissipent, {villain} gît au sol, sans pouvoir.",
+              "success": "La compagnie savait ce que craint {villain}, et {actor} l'apporte dans le cercle. Le chant hésite, les bougies meurent, et le rite est fini.",
+              "failure": "{actor} tente de se servir de ce que la compagnie a appris, mais le rite est trop avancé pour être arrêté ainsi. Il faudra le briser à la dure.",
+              "critical-failure": "{villain} s'y attendait. Le cercle s'embrase et projette {actor} contre le mur."
             }
           }
         },
@@ -1315,7 +1357,9 @@
           "options": {
             "run": "Rattraper l'ennemi à la course",
             "track": "Prendre le raccourci vers le gué",
-            "shoot": "Tirer sur la lanterne"
+            "shoot": "Tirer sur la lanterne",
+            "known-way": "Prendre le chemin que la compagnie a appris",
+            "known-weakness": "Frapper là où l'ennemi est faible"
           },
           "outcomes": {
             "run": {
@@ -1335,6 +1379,18 @@
               "success": "La lanterne s'éteint, et le cheval ralentit dans le noir. La compagnie rattrape l'ennemi à la rivière.",
               "failure": "La flèche manque, et l'ennemi sait désormais exactement où est la compagnie. Un carreau revient de l'obscurité et effleure {actor}.",
               "critical-failure": "La flèche touche la lanterne, qui met le feu à la forêt sèche. La compagnie court à travers les flammes, et les flammes marquent cruellement {actor}."
+            },
+            "known-way": {
+              "critical-success": "{actor} prend le sentier dont la compagnie avait entendu parler et la fait déboucher devant l'ennemi, juste au gué. Quand {villain} sort des arbres, la compagnie attend déjà.",
+              "success": "Grâce à ce qu'elle a appris, la compagnie sait où va l'ennemi, et {actor} lui fait couper par la forêt. La route est barrée, et {villain} n'a plus qu'à se rendre.",
+              "failure": "Le sentier est bien là, mais un arbre tombé le barre. {actor} cherche un détour, mais l'ennemi a déjà atteint la rivière.",
+              "critical-failure": "Le sentier traverse une fondrière qui n'existait pas la saison dernière. {actor} s'enfonce jusqu'à la taille, et la compagnie perd un temps précieux à sortir son camarade de là."
+            },
+            "known-weakness": {
+              "critical-success": "{actor} se sert de ce que savait la compagnie, et la fuite de l'ennemi s'arrête net. {villain} vide les étriers et ne se relève pas.",
+              "success": "La compagnie savait ce que craint {villain}, et {actor} le place en travers de la route. Le cheval se cabre, et la poursuite est finie.",
+              "failure": "{actor} tente de se servir de ce que la compagnie a appris, mais dans le noir, tout tourne mal. La lanterne file toujours vers la rivière.",
+              "critical-failure": "{villain} s'y attendait et se retourne en selle. Le trait destiné à la compagnie touche {actor}."
             }
           }
         },
@@ -1368,7 +1424,9 @@
           "options": {
             "expose": "Dévoiler les mensonges de l'ennemi",
             "sway": "Rallier les nobles",
-            "threaten": "Défier l'ennemi du regard"
+            "threaten": "Défier l'ennemi du regard",
+            "known-way": "Prendre le chemin que la compagnie a appris",
+            "known-weakness": "Frapper là où l'ennemi est faible"
           },
           "outcomes": {
             "expose": {
@@ -1388,6 +1446,18 @@
               "success": "Le sourire de l'ennemi vacille un instant, et les nobles le remarquent. La salle se tend.",
               "failure": "L'ennemi éclate de rire, et la salle rit avec lui. La compagnie passe pour une bande de brutes parmi les nobles.",
               "critical-failure": "Un garde prend ce regard pour une menace et tire l'épée. Dans la bousculade, un coup abat {actor}, et la compagnie passe pour l'agresseur."
+            },
+            "known-way": {
+              "critical-success": "{actor} fait entrer ceux dont la compagnie avait entendu parler, par la porte que personne ne surveillait. Devant toute la salle, la position de l'ennemi s'effondre, et {villain} repart les fers aux poignets.",
+              "success": "Grâce à ce qu'elle a appris, la compagnie atteint l'oreille du seigneur avant l'ennemi, et {actor} parle le premier. Quand {villain} prend la parole, le verdict est déjà rendu.",
+              "failure": "{actor} tente le chemin que la compagnie a appris, mais les gardes la refoulent. La négociation reprend comme avant.",
+              "critical-failure": "Les gardes surprennent {actor} là où personne ne devrait être. La salle se refroidit envers la compagnie."
+            },
+            "known-weakness": {
+              "critical-success": "{actor} parle de ce que savait la compagnie, et l'ennemi blêmit. Les nobles le voient aussi, et {villain} a perdu avant le verdict.",
+              "success": "La compagnie savait ce que craint {villain}, et {actor} le glisse dans la conversation au bon moment. L'ennemi bafouille, et la salle bascule.",
+              "failure": "{actor} tente de se servir de ce que la compagnie a appris, mais l'ennemi l'écarte d'un sourire. La négociation continue.",
+              "critical-failure": "{villain} s'y attendait, et retourne les mots contre {actor}. Les nobles rient, et pas aux dépens de l'ennemi."
             }
           }
         },
@@ -1421,7 +1491,9 @@
           "options": {
             "stairs": "Gravir l'escalier en courant",
             "fuse": "Trouver et couper la mèche",
-            "warn": "Réveiller d'abord la ville"
+            "warn": "Réveiller d'abord la ville",
+            "known-way": "Prendre le chemin que la compagnie a appris",
+            "known-weakness": "Frapper là où l'ennemi est faible"
           },
           "outcomes": {
             "stairs": {
@@ -1441,6 +1513,18 @@
               "success": "La ville se réveille et fuit vers les hauteurs. La compagnie peut maintenant affronter {villain} sans craindre pour les dormeurs.",
               "failure": "Réveiller la ville prend trop de temps, et la panique ralentit tout. La compagnie gravit le barrage en retard.",
               "critical-failure": "La panique tourne à la bousculade dans les rues étroites, et des gens sont piétinés. Quelqu'un en accuse la compagnie, et le cri est repris."
+            },
+            "known-way": {
+              "critical-success": "{actor} fait monter la compagnie par le chemin qu'elle avait appris, jusque sur la crête, derrière l'ennemi. La torche tombe à l'eau, et {villain} se rend sur-le-champ.",
+              "success": "Grâce à ce qu'elle a appris, la compagnie trouve l'escalier intérieur du barrage, et {actor} ouvre la marche. Elle surgit sur la crête sans être vue, et {villain}, sans issue, lâche la torche.",
+              "failure": "L'escalier intérieur est bien là, mais à moitié inondé. {actor} doit rebrousser chemin, et la compagnie grimpe par l'extérieur, dans la tempête.",
+              "critical-failure": "L'escalier se remplit d'eau avec {actor} à l'intérieur. Les autres tirent leur camarade de là, {{actor:à demi noyé|à demi noyée|au bord de la noyade}}, et reprennent l'ascension."
+            },
+            "known-weakness": {
+              "critical-success": "{actor} se sert de ce que savait la compagnie, et l'ennemi se fige sur la crête. La torche tombe, la mèche s'éteint, et la compagnie arrête {villain} sans combat.",
+              "success": "La compagnie savait ce que craint {villain}, et {actor} l'apporte sur le barrage. L'ennemi hésite un instant de trop, et la torche lui est arrachée.",
+              "failure": "{actor} tente de se servir de ce que la compagnie a appris, mais le vent et la pluie gâchent tout. L'ennemi est toujours sur la crête, la torche à la main.",
+              "critical-failure": "{villain} s'y attendait. Une pierre descellée envoie {actor} rouler le long du barrage."
             }
           }
         },
@@ -2802,7 +2886,8 @@
           "options": {
             "hold": "Tenir la ligne face aux visages",
             "ward": "Répondre à la lumière par une protection",
-            "shadow": "Se glisser dans les ombres que la lumière oublie"
+            "shadow": "Se glisser dans les ombres que la lumière oublie",
+            "known-weakness": "Frapper là où l'ennemi est faible"
           },
           "outcomes": {
             "hold": {
@@ -2822,6 +2907,12 @@
               "success": "{actor} glisse d'ombre en ombre pendant que les visages chassent les autres. La veuve doit tourner le dos à l'escalier pour chercher.",
               "failure": "La lumière trouve {actor} aussitôt et l'immobilise. Les visages fondent dessus avant que quiconque puisse aider.",
               "critical-failure": "{actor} pose le pied dans une ombre qui n'en est pas une et passe à travers le plancher pourri. Un bruit sourd monte de très bas."
+            },
+            "known-weakness": {
+              "critical-success": "{actor} frappe là où la compagnie savait l'ennemi faible, et tout le combat bascule d'un coup. L'ennemi chancelle, et {villain} pousse un cri.",
+              "success": "Ce que la compagnie a appris porte ses fruits : {actor} trouve le point faible et frappe fort. L'ennemi recule.",
+              "failure": "{actor} vise le point faible, mais l'ennemi le couvre à temps. Le combat continue.",
+              "critical-failure": "{villain} s'y attendait, et {actor} paie cher sa tentative. Le combat continue, plus rude qu'avant."
             }
           }
         },
@@ -2915,7 +3006,8 @@
           "options": {
             "scatter": "Se disperser et esquiver le pas",
             "water": "Chercher de l'eau : le sel fond",
-            "climb": "Escalader la jambe du colosse"
+            "climb": "Escalader la jambe du colosse",
+            "known-weakness": "Frapper là où l'ennemi est faible"
           },
           "outcomes": {
             "scatter": {
@@ -2935,6 +3027,12 @@
               "success": "À mi-hauteur, {actor} s'accroche et frappe là où le sel est le plus mince. Le géant se secoue, encore et encore.",
               "failure": "Le sel s'effrite sous les mains, et {actor} glisse jusqu'en bas. Les cristaux arrachent la peau.",
               "critical-failure": "{actor} atteint la hanche, puis le géant chasse l'intrus comme une mouche. La chute sur le sel dur est très longue."
+            },
+            "known-weakness": {
+              "critical-success": "{actor} frappe là où la compagnie savait l'ennemi faible, et tout le combat bascule d'un coup. L'ennemi chancelle, et {villain} pousse un cri.",
+              "success": "Ce que la compagnie a appris porte ses fruits : {actor} trouve le point faible et frappe fort. L'ennemi recule.",
+              "failure": "{actor} vise le point faible, mais l'ennemi le couvre à temps. Le combat continue.",
+              "critical-failure": "{villain} s'y attendait, et {actor} paie cher sa tentative. Le combat continue, plus rude qu'avant."
             }
           }
         },
@@ -3021,7 +3119,8 @@
           "options": {
             "meet": "Encaisser son premier coup",
             "audit": "Lire les dettes gravées sur ses plaques",
-            "dark": "Éteindre les lampes : il compte à vue"
+            "dark": "Éteindre les lampes : il compte à vue",
+            "known-weakness": "Frapper là où l'ennemi est faible"
           },
           "outcomes": {
             "meet": {
@@ -3041,6 +3140,12 @@
               "success": "Deux lampes éteintes, la troisième qui vacille. Le golem frappe des ombres.",
               "failure": "Le gardien rallume aussitôt une lampe. Rien de gagné.",
               "critical-failure": "Dans le noir, c'est {actor} qui percute le golem. Le bruit est effroyable."
+            },
+            "known-weakness": {
+              "critical-success": "{actor} frappe là où la compagnie savait l'ennemi faible, et tout le combat bascule d'un coup. L'ennemi chancelle, et {villain} pousse un cri.",
+              "success": "Ce que la compagnie a appris porte ses fruits : {actor} trouve le point faible et frappe fort. L'ennemi recule.",
+              "failure": "{actor} vise le point faible, mais l'ennemi le couvre à temps. Le combat continue.",
+              "critical-failure": "{villain} s'y attendait, et {actor} paie cher sa tentative. Le combat continue, plus rude qu'avant."
             }
           }
         },
@@ -3127,7 +3232,8 @@
           "options": {
             "stand": "Tenir la terre ferme et combattre",
             "fire": "Enflammer le gaz du marais",
-            "song": "Chanter contre son chant"
+            "song": "Chanter contre son chant",
+            "known-weakness": "Frapper là où l'ennemi est faible"
           },
           "outcomes": {
             "stand": {
@@ -3147,6 +3253,12 @@
               "success": "Deux chants s'emmêlent dans la brume. Un moment, la créature n'obéit à aucun.",
               "failure": "La voix de l'abbesse couvre le chant que tente {actor}. La créature avance.",
               "critical-failure": "L'abbesse attrape le chant et le tord. {actor} entre dans l'eau en souriant."
+            },
+            "known-weakness": {
+              "critical-success": "{actor} frappe là où la compagnie savait l'ennemi faible, et tout le combat bascule d'un coup. L'ennemi chancelle, et {villain} pousse un cri.",
+              "success": "Ce que la compagnie a appris porte ses fruits : {actor} trouve le point faible et frappe fort. L'ennemi recule.",
+              "failure": "{actor} vise le point faible, mais l'ennemi le couvre à temps. Le combat continue.",
+              "critical-failure": "{villain} s'y attendait, et {actor} paie cher sa tentative. Le combat continue, plus rude qu'avant."
             }
           }
         },
@@ -3232,7 +3344,8 @@
           "text": "Le toit du vieux grenier est glissant de pluie nocturne. {villain} attend à l'autre bout, un couteau dans chaque main et ce sourire célèbre aux lèvres. « Rien que nous », dit le Couteau Souriant. Les arbalètes qui brillent sur les toits alentour disent le contraire. Quelque part en bas, un chien cesse d'aboyer.",
           "options": {
             "spot": "Repérer d'abord les arbalètes",
-            "rush": "Foncer sur le Couteau avant les carreaux"
+            "rush": "Foncer sur le Couteau avant les carreaux",
+            "known-weakness": "Frapper là où l'ennemi est faible"
           },
           "outcomes": {
             "spot": {
@@ -3246,6 +3359,12 @@
               "success": "Une charge folle, un choc de lames, et le Couteau doit reculer. Les archers baissent leurs armes, hésitants.",
               "failure": "Le Couteau esquive en riant. Un carreau siffle à l'oreille, et {actor} doit se jeter à plat ventre.",
               "critical-failure": "Le Couteau s'écarte, et {actor} court droit dans une volée de carreaux. Les autres traînent le corps derrière une cheminée."
+            },
+            "known-weakness": {
+              "critical-success": "{actor} frappe là où la compagnie savait l'ennemi faible, et tout le combat bascule d'un coup. L'ennemi chancelle, et {villain} pousse un cri.",
+              "success": "Ce que la compagnie a appris porte ses fruits : {actor} trouve le point faible et frappe fort. L'ennemi recule.",
+              "failure": "{actor} vise le point faible, mais l'ennemi le couvre à temps. Le combat continue.",
+              "critical-failure": "{villain} s'y attendait, et {actor} paie cher sa tentative. Le combat continue, plus rude qu'avant."
             }
           }
         },
@@ -4637,6 +4756,296 @@
           }
         }
       }
+    },
+    "clue-hermit": {
+      "nodes": {
+        "start": {
+          "text": "Un mince filet de fumée monte d'une cabane à l'orée du bois. L'ermite qui y vit a servi {villain} autrefois, disent les villageois. Il a quitté ce service en pleine nuit, sans un mot, et n'y est jamais retourné. Il est assis sur le pas de sa porte et regarde venir la compagnie, sans paraître surpris.",
+          "options": {
+            "ask": "Lui demander ce qu'il sait",
+            "search": "Fouiller les abords de la cabane",
+            "leave": "Le laisser en paix"
+          },
+          "outcomes": {
+            "ask": {
+              "critical-success": "{actor} s'assoit près du vieil homme et l'écoute une heure avant de poser la moindre question. Alors il parle, longtemps, et la compagnie repart avec plus qu'elle n'espérait.",
+              "success": "{actor} gagne la confiance de l'ermite à force de patience. Il baisse la voix et raconte ce qui l'a fait partir.",
+              "failure": "L'ermite secoue la tête à chaque question, et {actor} finit par renoncer. Le vieil homme rentre chez lui et ferme sa porte.",
+              "critical-failure": "{actor} insiste trop, et le vieil homme prend peur. Le soir venu, toute la vallée sait que des étrangers posent des questions, et {villain} aussi."
+            },
+            "search": {
+              "critical-success": "Sous une planche descellée, {actor} trouve une liasse de lettres que l'ermite n'a jamais envoyées. Elles disent tout ce qu'il avait trop peur de dire à voix haute.",
+              "success": "{actor} remarque ce que l'ermite garde près de son lit, et comprend pourquoi. Le vieil homme s'en aperçoit, et hoche la tête.",
+              "failure": "{actor} ne trouve que des herbes séchées et un vieux chien. L'ermite observe la scène, amusé.",
+              "critical-failure": "Le vieux chien n'est pas si vieux qu'il en a l'air. Il mord {actor} jusqu'au sang avant que l'ermite ne le rappelle."
+            },
+            "leave": {
+              "auto": "La compagnie laisse l'ermite à sa fumée et à son silence. Ce qu'il sait restera avec lui."
+            }
+          }
+        }
+      }
+    },
+    "clue-old-battlefield": {
+      "nodes": {
+        "start": {
+          "text": "La route traverse un champ d'herbe grise où rien d'autre ne pousse. Des casques rouillés y gisent à demi enterrés. Il y a longtemps, raconte-t-on, {villain} a connu la défaite sur ce champ même. Les vainqueurs de ce jour-là ont laissé des bornes de pierre, et des tombes sans nom.",
+          "options": {
+            "read": "Déchiffrer les bornes",
+            "dig": "Fouiller les vieilles tombes",
+            "leave": "Passer son chemin"
+          },
+          "outcomes": {
+            "read": {
+              "critical-success": "{actor} déchiffre les lettres usées une à une, et toute la bataille revit : comment elle s'est livrée, et ce qui l'a fait basculer. La compagnie reste longtemps immobile dans l'herbe.",
+              "success": "La pierre est presque lisse, mais {actor} parvient à en lire assez. Elle raconte comment la bataille a été gagnée.",
+              "failure": "Les lettres sont trop usées pour être lues. {actor} abandonne après une heure à plisser les yeux.",
+              "critical-failure": "{actor} s'agenouille près d'une borne et dérange un nid de frelons dans l'herbe. La compagnie s'enfuit, piquée et jurant."
+            },
+            "dig": {
+              "critical-success": "Parmi les ossements, {actor} trouve la sacoche d'un capitaine, scellée à la cire, avec le plan de bataille encore à l'intérieur. La compagnie le lit le soir, près du feu.",
+              "success": "{actor} creuse avec soin et trouve ce que les soldats portaient au combat. Cela en dit plus que n'importe quelle chanson.",
+              "failure": "{actor} creuse jusqu'au crépuscule. Il n'y a que de la rouille et des os.",
+              "critical-failure": "La vieille terre cède. {actor} tombe dans une fosse pleine de lances brisées."
+            },
+            "leave": {
+              "auto": "La compagnie traverse le champ gris sans s'arrêter. Personne n'aime le silence qui y règne."
+            }
+          }
+        }
+      }
+    },
+    "clue-smugglers": {
+      "nodes": {
+        "start": {
+          "text": "Dans une crique cachée de la route, des contrebandiers déchargent des tonneaux à la lueur des lanternes. Ils portent la main à leurs couteaux en voyant la compagnie, puis attendent. On dit que leur chef connaît toutes les portes dérobées du pays. Certaines mènent jusqu'à {villain}.",
+          "options": {
+            "bargain": "Conclure un marché",
+            "drink": "Partager un verre et écouter",
+            "leave": "Les laisser à leurs tonneaux"
+          },
+          "outcomes": {
+            "bargain": {
+              "critical-success": "{actor} marchande comme un contrebandier né, et le chef éclate de rire et tope là. Le chemin est dessiné sur un bout de voile, gratuitement.",
+              "success": "Il en coûte quelques pièces, mais {actor} obtient ce que la compagnie était venue chercher. C'est un chemin que personne ne garde.",
+              "failure": "Le prix est trop élevé, et {actor} ne parvient pas à le faire baisser. Les contrebandiers retournent à leurs tonneaux.",
+              "critical-failure": "{actor} dit ce qu'il ne fallait pas, et les couteaux sortent. La compagnie quitte la crique en courant, la bourse plus légère."
+            },
+            "drink": {
+              "critical-success": "{actor} boit avec eux jusqu'à l'aube et les laisse parler. Au matin, la compagnie connaît le chemin et l'heure où il est sûr.",
+              "success": "Au troisième verre, un contrebandier se vante de la porte dérobée que personne ne connaît. {actor} retient chaque mot.",
+              "failure": "{actor} boit trop et apprend trop peu. La matinée est longue.",
+              "critical-failure": "Les contrebandiers percent {actor} à jour et s'en offusquent. La compagnie est chassée de la crique, couverte de bleus."
+            },
+            "leave": {
+              "auto": "La compagnie s'éloigne de la crique, et les contrebandiers la laissent partir. Personne ne veut d'ennuis ce soir."
+            }
+          }
+        }
+      }
+    },
+    "clue-old-plans": {
+      "nodes": {
+        "start": {
+          "text": "Dans les ruines d'une maison de la guilde des bâtisseurs, le toit s'est effondré. Les archives du dessous sont pourtant peut-être restées sèches. La guilde a construit la moitié des forteresses de la région en son temps. Si les vieux plans ont survécu, l'un d'eux montre peut-être un chemin jusqu'à {villain}.",
+          "options": {
+            "read": "Trier les plans",
+            "climb": "Descendre dans la crypte inondée",
+            "leave": "Quitter les ruines"
+          },
+          "outcomes": {
+            "read": {
+              "critical-success": "{actor} trouve le bon rouleau de vélin parmi des centaines, et sur lui, un passage dont les bâtisseurs n'ont jamais parlé à personne. La compagnie le recopie deux fois, par précaution.",
+              "success": "Après des heures de poussière, {actor} trouve le bon plan. Il montre un chemin que les murs ne laissent pas voir.",
+              "failure": "Les plans sont moisis. {actor} ne parvient pas à comprendre ce qu'il en reste.",
+              "critical-failure": "Une poutre cède, et {actor} disparaît sous la poussière et les pierres. Les autres creusent pour dégager leur camarade en toussant."
+            },
+            "climb": {
+              "critical-success": "{actor} plonge dans la crypte inondée et remonte avec un coffre scellé. À l'intérieur, sec comme au jour où on l'a fermé, se trouve le plan dont la compagnie avait besoin.",
+              "success": "{actor} descend et remonte un étui plein de plans. L'un d'eux vaut bien le froid.",
+              "failure": "L'eau est trop profonde et trop froide. {actor} remonte les mains vides, grelottant.",
+              "critical-failure": "{actor} reste coincé sous l'eau et remonte à grand-peine. La toux qui suit ne veut plus partir."
+            },
+            "leave": {
+              "auto": "La compagnie regarde le toit effondré et décide que le jeu n'en vaut pas la chandelle. Les plans restent aux rats."
+            }
+          }
+        }
+      }
+    },
+    "clue-deserter": {
+      "nodes": {
+        "start": {
+          "text": "Un jeune soldat se cache dans une grange, portant encore les couleurs de l'ennemi. Affamé et terrifié, le déserteur supplie la compagnie de ne rien dire à personne. Là-bas, dit-il, d'autres pensent la même chose. Personne n'est heureux au service de l'ennemi, et {villain} ne s'en doute pas.",
+          "options": {
+            "reassure": "Nourrir et rassurer le déserteur",
+            "threaten": "Faire parler le déserteur",
+            "leave": "Laisser partir le déserteur"
+          },
+          "outcomes": {
+            "reassure": {
+              "critical-success": "{actor} partage son pain et écoute, et le déserteur pleure de soulagement. Avant de partir, le soldat donne le nom d'un ami resté là-bas, et le signe à utiliser.",
+              "success": "{actor} calme peu à peu le déserteur. Pour finir, le soldat donne le nom de quelqu'un, là-bas, qui pourrait aider.",
+              "failure": "{actor} essaie, mais le déserteur a trop peur pour en dire plus. Dans la nuit, le soldat s'éclipse.",
+              "critical-failure": "Le déserteur panique et s'enfuit, droit dans une patrouille. Au matin, {villain} sait la compagnie toute proche."
+            },
+            "threaten": {
+              "critical-success": "{actor} n'a qu'à hausser un sourcil. Le déserteur dit tout : qui est mécontent, qui pourrait être acheté, et qui ouvrirait une porte.",
+              "success": "{actor} fixe le déserteur sans ciller. Le soldat donne un nom et un lieu.",
+              "failure": "{actor} hausse le ton en vain. Le déserteur craint davantage l'ennemi, et ne dit rien.",
+              "critical-failure": "Pris de terreur, le déserteur saisit une fourche. {actor} est touché avant que le jeune soldat ne s'enfuie."
+            },
+            "leave": {
+              "auto": "La compagnie détourne les yeux et laisse le soldat disparaître dans les champs. Un ennemi de moins, au moins."
+            }
+          }
+        }
+      }
+    },
+    "clue-letters": {
+      "nodes": {
+        "start": {
+          "text": "Un cheval de courrier broute au bord de la route, sellé et sans cavalier. Le messager reste introuvable. La sacoche, elle, est encore attachée à la selle. Elle est pleine de lettres scellées à la marque que porte {villain}.",
+          "options": {
+            "open": "Ouvrir et lire les lettres",
+            "track": "Retrouver le cavalier disparu",
+            "leave": "Laisser le cheval"
+          },
+          "outcomes": {
+            "open": {
+              "critical-success": "{actor} soulève les sceaux sans les briser et lit chaque lettre. L'une d'elles est un appel à l'aide de quelqu'un, derrière les murs de l'ennemi, et la compagnie sait exactement qui.",
+              "success": "La plupart des lettres sont des ordres, mais l'une est différente. {actor} la lit deux fois, et sourit.",
+              "failure": "Les lettres sont chiffrées. {actor} ne parvient pas à percer le code.",
+              "critical-failure": "Les sceaux étaient enduits de quelque chose. Le soir venu, {actor} se sent mal."
+            },
+            "track": {
+              "critical-success": "{actor} suit les traces jusqu'à un fossé, où le messager gît, la cheville tordue. Reconnaissant, et furieux contre un maître qui envoie les siens par un temps pareil, le messager dit tout.",
+              "success": "{actor} retrouve le cavalier assis sous un arbre. Le messager n'est guère pressé de retourner là-bas, et dit pourquoi.",
+              "failure": "Les traces disparaissent dans un ruisseau. {actor} perd la piste et un après-midi.",
+              "critical-failure": "Les traces mènent dans une tourbière. {actor} s'en sort, mais y laisse une botte et la journée."
+            },
+            "leave": {
+              "auto": "La compagnie laisse le cheval à son herbe. Quoi que disent les lettres, quelqu'un d'autre les lira."
+            }
+          }
+        }
+      }
+    },
+    "clue-ledger-burnt": {
+      "nodes": {
+        "start": {
+          "text": "Une maison a brûlé jusqu'aux fondations à l'orée d'un village, et les cendres sont encore tièdes. Les voisins disent qu'un commis y vivait et tenait des comptes tard dans la nuit. Ces comptes, murmurent-ils, étaient pour {villain}. Dans les ruines, un coffre gît sur le flanc, noirci mais fermé.",
+          "options": {
+            "pick": "Ouvrir le coffre",
+            "ask": "Interroger les voisins",
+            "leave": "Laisser les cendres"
+          },
+          "outcomes": {
+            "pick": {
+              "critical-success": "{actor} ouvre la serrure en un instant. À l'intérieur, enveloppé de toile cirée, le registre du commis est intact, et ses chiffres racontent une histoire à laquelle la compagnie ne s'attendait pas.",
+              "success": "La serrure cède, et {actor} trouve un demi-registre, roussi sur les bords. C'est assez pour comprendre ce que veut vraiment l'ennemi.",
+              "failure": "La serrure a fondu. {actor} ne parvient pas à l'ouvrir.",
+              "critical-failure": "Le coffre est plus chaud qu'il n'en a l'air. {actor} s'y brûle les deux mains."
+            },
+            "ask": {
+              "critical-success": "{actor} écoute toutes les commères du village, et l'histoire du commis se reconstitue. Il a brûlé sa maison exprès, et a dit pourquoi à une voisine.",
+              "success": "Une voisine se souvient de ce que le commis a dit, ivre, la veille de l'incendie. {actor} le note.",
+              "failure": "Les voisins n'ont rien vu ni rien entendu. Ils le répètent longuement à {actor}.",
+              "critical-failure": "Quelqu'un dans la foule interrogée par {actor} travaille pour l'ennemi. À la nuit tombée, la compagnie est suivie."
+            },
+            "leave": {
+              "auto": "La compagnie laisse les ruines aux voisins. Ce qui a brûlé reste en cendres."
+            }
+          }
+        }
+      }
+    },
+    "clue-prisoner": {
+      "nodes": {
+        "start": {
+          "text": "Une charrette portant une cage est arrêtée au bord de la route pendant que ses gardes mangent. Dans la cage, une érudite est enchaînée. La prisonnière croise le regard de la compagnie et articule un seul mot sans le dire : à l'aide. Elle sait quelque chose, et {villain} veut le garder secret.",
+          "options": {
+            "free": "Libérer la prisonnière en silence",
+            "fight": "Attaquer les gardes",
+            "leave": "Laisser passer la charrette"
+          },
+          "outcomes": {
+            "free": {
+              "critical-success": "{actor} crochète la serrure pendant que les gardes se disputent aux dés, et l'érudite s'éclipse avec la compagnie. Le soir, près du feu, elle raconte tout.",
+              "success": "{actor} ouvre la cage en silence. L'érudite a tout juste le temps de murmurer ce que prépare l'ennemi avant de filer vers les bois.",
+              "failure": "Un garde lève les yeux au mauvais moment, et {actor} doit reculer. La charrette repart.",
+              "critical-failure": "Les gardes surprennent {actor} à la serrure. La compagnie doit se battre pour s'en sortir."
+            },
+            "fight": {
+              "critical-success": "{actor} est au milieu des gardes avant qu'ils ne dégainent, et tout est fini en quelques instants. L'érudite, reconnaissante, dit tout à la compagnie.",
+              "success": "Un combat bref et rude, et les gardes fuient devant {actor}. L'érudite, libérée, révèle ce que cherche vraiment l'ennemi.",
+              "failure": "Les gardes se battent bien, et la charrette s'échappe avec sa prisonnière. {actor} en est quitte pour une entaille.",
+              "critical-failure": "Les gardes n'attendaient que cela. {actor} reçoit un mauvais coup, et la charrette disparaît."
+            },
+            "leave": {
+              "auto": "La compagnie détourne les yeux, et la charrette repart. Le regard de l'érudite la suit longtemps."
+            }
+          }
+        }
+      }
+    },
+    "clue-tavern-boast": {
+      "nodes": {
+        "start": {
+          "text": "Dans une taverne au bord de la route, un soldat aux couleurs de l'ennemi boit bien plus que de raison. Il se vante aussi plus fort qu'il n'est prudent. Toutes ses histoires parlent du même officier : celui qui commande vraiment pour {villain}. Tout le monde le craint, dit le soldat en riant.",
+          "options": {
+            "drink": "Boire verre pour verre avec le soldat",
+            "flatter": "Feindre d'admirer l'officier",
+            "leave": "Finir le repas et partir"
+          },
+          "outcomes": {
+            "drink": {
+              "critical-success": "{actor} boit le soldat sous la table et tient encore debout pour entendre les derniers secrets marmonnés dans une chope. Le nom de l'officier, ses habitudes et sa faiblesse, tout y passe.",
+              "success": "Trois chopes plus tard, le soldat raconte tout à {actor}. Il livre le nom de l'officier, et où le trouver.",
+              "failure": "{actor} cède avant le soldat. Il ne reste rien de la soirée en mémoire.",
+              "critical-failure": "{actor} se réveille dans un fossé. La tête est lourde et la bourse vide."
+            },
+            "flatter": {
+              "critical-success": "{actor} joue si bien la recrue enthousiaste que le soldat propose une lettre de recommandation pour l'officier en personne. La compagnie la garde précieusement.",
+              "success": "Flatté, le soldat raconte tout sur l'officier à {actor}. C'est bien plus qu'il ne le voudrait.",
+              "failure": "Le soldat devient méfiant et toise {actor}. Les vantardises cessent.",
+              "critical-failure": "Le soldat perce {actor} à jour et ameute toute la taverne. La compagnie sort par la fenêtre."
+            },
+            "leave": {
+              "auto": "La compagnie mange en silence et laisse le soldat à ses vantardises. Tout sera oublié au matin."
+            }
+          }
+        }
+      }
+    },
+    "clue-wanted-poster": {
+      "nodes": {
+        "start": {
+          "text": "Sur la porte d'un moulin, un avis tout frais promet une récompense pour des nouvelles de la compagnie. Il est écrit au nom que porte {villain}. Il est pourtant signé par quelqu'un d'autre : un officier. Le meunier dit avoir déjà vu ce sceau, sur les hommes venus lui prendre son grain.",
+          "options": {
+            "ask": "Interroger le meunier sur le sceau",
+            "follow": "Suivre les soldats qui l'ont affiché",
+            "leave": "Arracher l'avis et partir"
+          },
+          "outcomes": {
+            "ask": {
+              "critical-success": "{actor} aide le meunier à porter quelques sacs, et le vieil homme parle tout du long. À la fin, la compagnie connaît le nom de l'officier, son visage et sa route.",
+              "success": "Le meunier se prend d'amitié pour {actor}. Il raconte qui a signé l'avis, et quel genre de personne est cet officier.",
+              "failure": "Le meunier ne veut pas d'ennuis. Il assure à {actor} ne se souvenir de rien.",
+              "critical-failure": "Le meunier reconnaît {actor} d'après l'avis. Il court prévenir les soldats."
+            },
+            "follow": {
+              "critical-success": "{actor} suit les soldats jusqu'à leur camp et regarde leur officier donner ses ordres près du feu. La compagnie en apprend plus en une soirée qu'en une semaine.",
+              "success": "{actor} suit les soldats assez loin. Là, donnant ses ordres, se tient l'officier dont ils dépendent.",
+              "failure": "Les bois sont épais. {actor} perd les soldats parmi les arbres.",
+              "critical-failure": "Les soldats remarquent {actor} et font demi-tour. La compagnie passe la nuit cachée dans un fossé."
+            },
+            "leave": {
+              "auto": "La compagnie arrache l'avis et repart avant que quiconque ne la voie. Ce ne sera pas le dernier."
+            }
+          }
+        }
+      }
     }
   },
   "villains": {
@@ -4856,6 +5265,21 @@
         "Plus de routes ni de rumeurs. La compagnie va affronter {villain}. Ce qui suit décidera de la quête.",
         "La traque touche à sa fin. Devant la compagnie attend {villain}, et l'issue de la quête « {goal} ».",
         "Voici l'heure. Une dernière porte sépare la compagnie et {villain}."
+      ],
+      "announce-noReturn": [
+        "La traque est finie. Passé ce point, il n'y aura plus de retour possible face à {villain}.",
+        "La piste s'arrête ici. Un pas de plus, et la compagnie se dresse pour de bon devant {villain}.",
+        "Tout ce que la compagnie pouvait rassembler, elle l'a rassemblé. La suite mène tout droit à {villain}."
+      ],
+      "announce-prepare": [
+        "La compagnie prend son temps. Quelque part, {villain} aussi.",
+        "Quelques jours de plus pour se préparer. La compagnie n'est pas seule à en profiter.",
+        "La compagnie attend et rassemble ses forces, et {villain} étend son ombre un peu plus loin."
+      ],
+      "announce-clue": [
+        "La compagnie apprend quelque chose sur {villain}. Cela pourrait compter le moment venu.",
+        "Une pièce de plus au puzzle. La compagnie la garde en mémoire.",
+        "La compagnie en sait désormais un peu plus sur {villain}."
       ]
     },
     "epic": {
@@ -4948,6 +5372,21 @@
         "L'heure du jugement a sonné ! Devant les héros se dresse {villain}, et les chants diront la suite !",
         "Ici finit la traque, ici commence la légende ! La compagnie marche sur {villain} !",
         "L'acier et le courage, plus rien d'autre ! La bataille finale pour la quête « {goal} » attend !"
+      ],
+      "announce-noReturn": [
+        "Voici le seuil ! Au-delà attend {villain}, et aucune route ne ramène en arrière !",
+        "La traque s'achève, les cors se taisent ! Vient l'heure des comptes avec {villain} !",
+        "Ici finissent les chemins et commence le destin ! Les héros franchiront-ils le pas, ou attendront-ils une aube de plus ?"
+      ],
+      "announce-prepare": [
+        "Les héros aiguisent leurs lames au crépuscule ! Et dans l'ombre, {villain} rassemble les ténèbres !",
+        "La patience, vieille vertu ! Mais chaque heure de repos en est une aussi pour {villain} !",
+        "Qu'ils se préparent ! La nuit est longue, et {villain} ne dort pas !"
+      ],
+      "announce-clue": [
+        "Un secret arraché aux ténèbres ! {villain} a une ombre de moins où se cacher !",
+        "Le savoir, plus tranchant que l'épée ! Les héros arrachent à {villain} ce qui devait rester caché !",
+        "Voyez, un fil de vérité ! La tapisserie que tisse {villain} commence à se défaire !"
       ]
     },
     "sarcastic": {
@@ -5040,6 +5479,21 @@
         "Bon, nous y sommes. {villain} est juste là. Ce que vous gardiez pour plus tard, c'est maintenant.",
         "Fini de flâner. L'heure est venue d'affronter {villain}, et j'espère que quelqu'un a un plan.",
         "Le grand final. La quête « {goal} », d'une manière ou d'une autre. Plutôt l'autre, d'expérience."
+      ],
+      "announce-noReturn": [
+        "C'est le moment où l'on affronte {villain}, ou bien où l'on trouve une dernière excuse.",
+        "Dernière chance de prétendre qu'il faut encore se préparer. {villain}, en tout cas, n'attend pas.",
+        "Le point de non-retour. Très dramatique. Attention à la marche."
+      ],
+      "announce-prepare": [
+        "Encore des préparatifs. Splendide. {villain} vous remercie pour ce délai.",
+        "La compagnie tergiverse, et appelle ça de la stratégie.",
+        "Quelques jours d'attente de plus. {villain} en fait bien meilleur usage."
+      ],
+      "announce-clue": [
+        "Tiens, un vrai indice. Essayez de ne pas l'oublier.",
+        "La compagnie a appris quelque chose sur {villain}. Une première, peut-être.",
+        "Quelque chose d'utile, pour une fois. Notez-le."
       ]
     }
   },
@@ -5641,12 +6095,426 @@
       },
       "mend": [
         "La compagnie répare bottes et sangles et cueille ce que les bois offrent : tout le monde repart reposé, avec quelques rations de plus."
+      ],
+      "study": [
+        "Près du feu, {actor} revient sur ce que la compagnie a appris, et une chose de plus s'éclaire. {clue}",
+        "{actor} retourne ce que sait la compagnie jusqu'à l'aube, et y trouve quelque chose de neuf. {clue}"
       ]
     },
     "options": {
       "tend": "Soigner les blessures",
       "mend": "Réparer l'équipement et cueillir",
-      "watch": "{name} monte la garde"
+      "watch": "{name} monte la garde",
+      "study": "Revenir sur ce qu'on a appris"
+    },
+    "seen": [
+      "Pendant la garde, des cavaliers aperçus sur la colline d'en face, qui avançaient sans torches.",
+      "Pendant la garde, une fumée montant là où aucun village ne devrait se trouver.",
+      "Pendant la garde, un oiseau messager volant vers les terres de l'ennemi.",
+      "Pendant la garde, des voix sur la route, la nuit, qui parlaient de la compagnie.",
+      "Pendant la garde, des traces fraîches de nombreuses bottes, allant toutes dans la même direction.",
+      "Pendant la garde, un feu lointain qui s'est éteint dès qu'on l'a remarqué."
+    ]
+  },
+  "clues": {
+    "clue-lantern-widow-weakness": {
+      "found": "La lanterne de Vessaline Crowe tire sa force des âmes qu'elle enferme : si le verre se fêle, elles s'enfuient et la lumière meurt.",
+      "unknown": "Ce que craint {villain} reste dans l'ombre.",
+      "option": "Viser ce qu'elle tient à bout de bras",
+      "study": "Un vieil allumeur de réverbères jure que le verre se fend aussitôt plongé dans l'eau de mer."
+    },
+    "clue-lantern-widow-wayIn": {
+      "found": "Sous le phare noyé, un tunnel de contrebandiers s'ouvre à marée basse et remonte jusqu'à la cave du gardien.",
+      "unknown": "Le chemin jusqu'au repaire de l'ennemi reste inconnu.",
+      "option": "Attendre le reflux et entrer par en dessous",
+      "study": "Le tunnel reste sec moins d'une heure : qui s'y engage ne doit pas traîner."
+    },
+    "clue-lantern-widow-insideAlly": {
+      "found": "La servante de la veuve, Brannoch, a perdu un frère à cause de la lanterne et ouvrirait une porte à la compagnie.",
+      "unknown": "On ignore encore si un proche de l'ennemi pourrait changer de camp.",
+      "option": "Faire passer un mot à celle qui veut se venger",
+      "study": "Brannoch posera une lampe à la fenêtre des cuisines quand la voie sera libre."
+    },
+    "clue-lantern-widow-truePlan": {
+      "found": "Vessaline Crowe ne veut pas les âmes des marins pour elle-même : elle compte les échanger contre celle de son mari noyé.",
+      "unknown": "Ce que veut vraiment {villain} reste dans l'ombre.",
+      "option": "Lui promettre ce qu'elle désire vraiment, et refermer le piège",
+      "study": "L'anneau de son mari pend à la chaîne de la lanterne, et elle ne le quitte jamais des yeux."
+    },
+    "clue-lantern-widow-lieutenant": {
+      "found": "Le bras droit de la veuve est un maître de port nommé Pell Ashgrove, qui garde la clé du phare au bout d'un cordon, autour du cou.",
+      "unknown": "Le nom du bras droit de l'ennemi reste inconnu.",
+      "option": "Prendre la clé à l'homme qui la garde",
+      "study": "Pell Ashgrove boit seul chaque soir au bout de la jetée."
+    },
+    "clue-saltless-king-weakness": {
+      "found": "Le pouvoir d'Orrin Malhallow est lié au sel : l'eau douce versée sur lui le rend faible comme un vieillard.",
+      "unknown": "Ce que craint {villain} reste dans l'ombre.",
+      "option": "Apporter les tonneaux de pluie au combat",
+      "study": "L'eau de source agit mieux encore, et le puits du sanctuaire abandonné est le plus proche."
+    },
+    "clue-saltless-king-wayIn": {
+      "found": "Les vieux canaux de saumure, sous les salines, mènent tout droit à la salle du roi ; ils sont à sec depuis une génération.",
+      "unknown": "Le chemin jusqu'au repaire de l'ennemi reste inconnu.",
+      "option": "Suivre les chenaux asséchés sous les salines",
+      "study": "À chaque embranchement des canaux, une couronne est gravée dans la pierre."
+    },
+    "clue-saltless-king-insideAlly": {
+      "found": "Mirelle, la cuisinière du roi, sale son pain de moins en moins et le verrait tomber avec plaisir.",
+      "unknown": "On ignore encore si un proche de l'ennemi pourrait changer de camp.",
+      "option": "Laisser la cuisine ouvrir sa porte",
+      "study": "Mirelle peut laisser la porte des cuisines sans barre à l'heure du souper."
+    },
+    "clue-saltless-king-truePlan": {
+      "found": "Orrin Malhallow veut saler le delta du fleuve pour que toutes les villes en aval doivent lui acheter leur eau.",
+      "unknown": "Ce que veut vraiment {villain} reste dans l'ombre.",
+      "option": "Montrer aux gardes ce que leur maître fera à leurs propres familles",
+      "study": "Les vannes qui saleraient le delta s'ouvrent depuis la salle même du roi."
+    },
+    "clue-saltless-king-lieutenant": {
+      "found": "La capitaine du roi s'appelle Saska Dunmere ; elle n'a jamais perdu un duel, mais ne s'est jamais battue sur un sol détrempé.",
+      "unknown": "Le nom du bras droit de l'ennemi reste inconnu.",
+      "option": "Attirer la capitaine sur la boue",
+      "study": "Saska Dunmere déteste le roi et ne le sert que pour la solde."
+    },
+    "clue-grey-ledger-weakness": {
+      "found": "Le pouvoir de Thaddeus Ilvarric vient du Registre gris : une dette rayée avec son encre à lui ne lie plus personne.",
+      "unknown": "Ce que craint {villain} reste dans l'ombre.",
+      "option": "Retourner la plume du gardien contre lui",
+      "study": "L'encre du gardien est mêlée à la cendre du poêle de la maison de comptes : une pincée suffit."
+    },
+    "clue-grey-ledger-wayIn": {
+      "found": "La maison de comptes a une trappe à charbon derrière la tannerie, trop étroite pour les gardes, assez large pour les plus minces.",
+      "unknown": "Le chemin jusqu'au repaire de l'ennemi reste inconnu.",
+      "option": "Se glisser par l'arrière de la tannerie",
+      "study": "La trappe est graissée chaque matin, mais le soir elle est assez sèche pour grimper."
+    },
+    "clue-grey-ledger-insideAlly": {
+      "found": "Un jeune commis, Tobin Reeve, doit au registre sa famille entière et garde un double des clés du coffre.",
+      "unknown": "On ignore encore si un proche de l'ennemi pourrait changer de camp.",
+      "option": "Payer en nature la dette du jeune commis",
+      "study": "Tobin Reeve est de garde de nuit le dernier jour de chaque mois."
+    },
+    "clue-grey-ledger-truePlan": {
+      "found": "Thaddeus Ilvarric rachète les dettes de la ville pour les réclamer toutes le même jour et posséder chaque maison.",
+      "unknown": "Ce que veut vraiment {villain} reste dans l'ombre.",
+      "option": "Prévenir les débiteurs du jour choisi",
+      "study": "Le jour est inscrit à la dernière page du registre, à l'encre rouge."
+    },
+    "clue-grey-ledger-lieutenant": {
+      "found": "L'exécutrice du gardien est une femme nommée Hesper Quill, qui perçoit en personne et n'oublie jamais un visage.",
+      "unknown": "Le nom du bras droit de l'ennemi reste inconnu.",
+      "option": "Mettre la collectrice face à son propre passé",
+      "study": "Hesper Quill a eu elle-même une dette dans le registre, et elle n'a jamais été rayée."
+    },
+    "clue-bog-abbess-weakness": {
+      "found": "Mère Sorrowmere ne peut pas franchir l'eau vive : son pouvoir s'arrête au bord du moindre ruisseau.",
+      "unknown": "Ce que craint {villain} reste dans l'ombre.",
+      "option": "L'attirer de l'autre côté du bief du moulin",
+      "study": "Le bief du moulin, près de la vieille abbaye, ne gèle jamais et ne tarit jamais."
+    },
+    "clue-bog-abbess-wayIn": {
+      "found": "La crypte de la chapelle noyée est inondée à marée haute, mais on peut y entrer depuis la rivière à l'étiage.",
+      "unknown": "Le chemin jusqu'au repaire de l'ennemi reste inconnu.",
+      "option": "Attendre que la rivière baisse et entrer par en dessous",
+      "study": "Des roseaux noués en marquent l'entrée sur la berge."
+    },
+    "clue-bog-abbess-insideAlly": {
+      "found": "Sœur Ninian, la plus jeune des novices de l'abbesse, ne chante plus avec les autres et veut rentrer chez elle.",
+      "unknown": "On ignore encore si un proche de l'ennemi pourrait changer de camp.",
+      "option": "Demander de l'aide à la novice qui se tait",
+      "study": "Ninian fredonnera une berceuse à la porte s'il est sûr d'entrer."
+    },
+    "clue-bog-abbess-truePlan": {
+      "found": "Mère Sorrowmere ne noie pas les villages par méchanceté : elle fait monter le marais pour couvrir une tombe que personne ne doit trouver.",
+      "unknown": "Ce que veut vraiment {villain} reste dans l'ombre.",
+      "option": "Menacer d'ouvrir la tombe qu'elle cache",
+      "study": "La tombe repose sous l'étang noir, marquée d'un cercle de pierres blanches."
+    },
+    "clue-bog-abbess-lieutenant": {
+      "found": "Le bras droit de l'abbesse est le sonneur Osric Fale, dont la cloche appelle les anguilles des profondeurs.",
+      "unknown": "Le nom du bras droit de l'ennemi reste inconnu.",
+      "option": "Faire taire la cloche avant le combat",
+      "study": "Osric Fale sonne à l'aube et au crépuscule, jamais entre les deux."
+    },
+    "clue-smiling-knife-weakness": {
+      "found": "Kestrel Vane ne supporte pas qu'on se moque : la raillerie rend le Couteau qui sourit imprudent.",
+      "unknown": "Ce que craint {villain} reste dans l'ombre.",
+      "option": "Faire rire tout le monde aux dépens du Couteau",
+      "study": "La main gauche du Couteau est plus lente depuis une vieille blessure, et la colère la ralentit encore."
+    },
+    "clue-smiling-knife-wayIn": {
+      "found": "Le repaire de la guilde, sous le grenier, a une seconde porte par le puits de la cour des teinturiers.",
+      "unknown": "Le chemin jusqu'au repaire de l'ennemi reste inconnu.",
+      "option": "Descendre là où les teinturiers puisent leur eau",
+      "study": "La corde du puits a été coupée, mais les pierres à l'intérieur sont usées en marches."
+    },
+    "clue-smiling-knife-insideAlly": {
+      "found": "Une des arbalétrières, Dace Holloway, est payée par le guet et manquera sa cible exprès.",
+      "unknown": "On ignore encore si un proche de l'ennemi pourrait changer de camp.",
+      "option": "Compter sur la tireuse payée deux fois",
+      "study": "Dace Holloway porte une écharpe rouge, et pas les autres."
+    },
+    "clue-smiling-knife-truePlan": {
+      "found": "Kestrel Vane ne veut pas l'or des maîtres de guilde, mais leur sceau, pour forger une grâce à chaque tueur de la ville.",
+      "unknown": "Ce que veut vraiment {villain} reste dans l'ombre.",
+      "option": "Saisir le sceau avant qu'il ne serve",
+      "study": "Le sceau est cousu dans la doublure du manteau du Couteau."
+    },
+    "clue-smiling-knife-lieutenant": {
+      "found": "Le second du Couteau est un homme discret nommé Abel Thorne, qui fait signe aux arbalètes avec une lanterne.",
+      "unknown": "Le nom du bras droit de l'ennemi reste inconnu.",
+      "option": "Éteindre le signal avant l'embuscade",
+      "study": "Abel Thorne se tient toujours dos au vent pour garder la lanterne allumée."
+    },
+    "clue-hundred-voices-weakness": {
+      "found": "Aubrel Sallow peut emprunter toutes les voix sauf la sienne : réduit au silence, ce n'est qu'un vieil homme effrayé.",
+      "unknown": "Ce que craint {villain} reste dans l'ombre.",
+      "option": "Le faire taire avant qu'il ne parle",
+      "study": "Du miel mêlé de cendre vole une voix pour une heure, et tout apothicaire vend les deux."
+    },
+    "clue-hundred-voices-wayIn": {
+      "found": "Le théâtre où se cache Aubrel Sallow a une trappe sous la scène, qu'on atteint par la cave aux costumes.",
+      "unknown": "Le chemin jusqu'au repaire de l'ennemi reste inconnu.",
+      "option": "Surgir d'entre les planches",
+      "study": "La cave aux costumes donne sur la ruelle derrière la boulangerie."
+    },
+    "clue-hundred-voices-insideAlly": {
+      "found": "Pim, le garçon qui fait les courses d'Aubrel Sallow, a entendu la voix de sa propre mère dans la bouche de cet homme, et il a peur.",
+      "unknown": "On ignore encore si un proche de l'ennemi pourrait changer de camp.",
+      "option": "Laisser le garçon effrayé montrer le chemin",
+      "study": "Pim sait lesquelles des voix appartiennent à de vraies personnes, et lesquelles ne sont que des échos."
+    },
+    "clue-hundred-voices-truePlan": {
+      "found": "Aubrel Sallow se sert des voix des morts pour faire signer au conseil l'abandon des remparts de la ville.",
+      "unknown": "Ce que veut vraiment {villain} reste dans l'ombre.",
+      "option": "Amener les vrais conseillers à l'entendre",
+      "study": "Le conseil siège à la prochaine nouvelle lune, et les faux ordres sont déjà écrits."
+    },
+    "clue-hundred-voices-lieutenant": {
+      "found": "Son bras droit est un garde du corps muet nommé Gorran, le seul homme dont il ne peut voler la voix.",
+      "unknown": "Le nom du bras droit de l'ennemi reste inconnu.",
+      "option": "Retourner le garde muet contre son maître",
+      "study": "Gorran a été marin, et il répond encore au sifflet d'un maître d'équipage."
+    },
+    "clue-ash-cartographer-weakness": {
+      "found": "Les cartes d'Ilsabet Morrow ne retiennent que ce qu'elle a vu : un lieu qu'elle n'a jamais vu lui échappe.",
+      "unknown": "Ce que craint {villain} reste dans l'ombre.",
+      "option": "L'affronter là où elle n'est jamais allée",
+      "study": "Elle n'est jamais descendue sous terre, et ses cartes s'arrêtent au seuil des caves."
+    },
+    "clue-ash-cartographer-wayIn": {
+      "found": "On peut atteindre l'atelier de la cartographe par les toits de la rue des papetiers, qu'elle n'a jamais dessinés.",
+      "unknown": "Le chemin jusqu'au repaire de l'ennemi reste inconnu.",
+      "option": "Passer par les toits des papetiers",
+      "study": "Les toits sont solides, sauf autour de la troisième cheminée, qui est pourrie."
+    },
+    "clue-ash-cartographer-insideAlly": {
+      "found": "Son apprenti, Corin Ashby, trace de fausses lignes sur ses cartes depuis toute une saison.",
+      "unknown": "On ignore encore si un proche de l'ennemi pourrait changer de camp.",
+      "option": "Se fier aux lignes tordues de l'apprenti",
+      "study": "Corin Ashby marque les fausses lignes d'une minuscule étoile dans le coin."
+    },
+    "clue-ash-cartographer-truePlan": {
+      "found": "Ilsabet Morrow ne cartographie pas la vallée pour la brûler, mais pour la vendre, village après village, au plus offrant.",
+      "unknown": "Ce que veut vraiment {villain} reste dans l'ombre.",
+      "option": "Montrer aux acheteurs ce qu'ils paient vraiment",
+      "study": "Les acheteurs se retrouvent au péage du col à la prochaine pleine lune."
+    },
+    "clue-ash-cartographer-lieutenant": {
+      "found": "Son arpenteur, Bram Hale, marche devant elle avec une chaîne et une lampe, et brûle tout ce qu'elle désigne.",
+      "unknown": "Le nom du bras droit de l'ennemi reste inconnu.",
+      "option": "Arrêter l'arpenteur avant qu'il n'allume sa lampe",
+      "study": "Bram Hale ne sait pas nager et craint la rivière."
+    },
+    "clue-tithe-taker-weakness": {
+      "found": "Corvin Haddeley ne peut prendre que ce qui lui est dû : un don fait de bon cœur lui brûle les mains.",
+      "unknown": "Ce que craint {villain} reste dans l'ombre.",
+      "option": "Lui tendre un présent et le laisser le prendre",
+      "study": "Le pain rompu et partagé est le plus simple des dons, et le plus cruel pour lui."
+    },
+    "clue-tithe-taker-wayIn": {
+      "found": "Le grenier de la grange aux dîmes donne sur le vieux pigeonnier, et personne ne surveille les pigeons.",
+      "unknown": "Le chemin jusqu'au repaire de l'ennemi reste inconnu.",
+      "option": "Grimper là où nichent les oiseaux",
+      "study": "L'échelle du pigeonnier grince au quatrième barreau."
+    },
+    "clue-tithe-taker-insideAlly": {
+      "found": "La veuve du bailli, Agathe Moss, compte les sacs de la dîme et préférerait les voir brûler.",
+      "unknown": "On ignore encore si un proche de l'ennemi pourrait changer de camp.",
+      "option": "Laisser la veuve qui compte les sacs faire le reste",
+      "study": "Agathe Moss garde une lampe à huile près des sacs, prête pour la nuit où elle osera."
+    },
+    "clue-tithe-taker-truePlan": {
+      "found": "Corvin Haddeley amasse des années, pas du grain : chaque dîme payée raccourcit une vie et allonge la sienne.",
+      "unknown": "Ce que veut vraiment {villain} reste dans l'ombre.",
+      "option": "Révéler aux villageois ce qu'ils paient vraiment",
+      "study": "Ceux qui ont cessé de payer sont tombés malades les premiers, et le bailli a gardé leurs noms."
+    },
+    "clue-tithe-taker-lieutenant": {
+      "found": "L'huissier du collecteur est Hamm Corridge, un géant qui ne sait pas lire et signe du pouce.",
+      "unknown": "Le nom du bras droit de l'ennemi reste inconnu.",
+      "option": "Tromper l'huissier avec un papier qu'il ne sait pas lire",
+      "study": "Hamm Corridge obéit à tout papier portant un sceau rouge."
+    },
+    "clue-glass-child-weakness": {
+      "found": "Le corps de verre de Wren Ottery ne supporte pas le froid soudain : de l'eau froide jetée sur ce corps encore chaud le fait se fêler.",
+      "unknown": "Ce que craint {villain} reste dans l'ombre.",
+      "option": "Laisser la pièce se réchauffer, puis tout inonder",
+      "study": "L'Enfant de verre reste près du four, et plus la nuit est froide, plus le four est proche."
+    },
+    "clue-glass-child-wayIn": {
+      "found": "La verrerie a un tunnel de refroidissement par où sortent les vitres terminées ; il passe sous la cour jusqu'à la rivière.",
+      "unknown": "Le chemin jusqu'au repaire de l'ennemi reste inconnu.",
+      "option": "Entrer par où sortent les vitres terminées",
+      "study": "Le tunnel n'est brûlant que lorsque le four est allumé, et à l'aube on peut y marcher."
+    },
+    "clue-glass-child-insideAlly": {
+      "found": "La vieille souffleuse de verre, Tamsin Vey, a élevé Wren Ottery et espère encore ramener l'enfant.",
+      "unknown": "On ignore encore si un proche de l'ennemi pourrait changer de camp.",
+      "option": "Laisser parler d'abord la vieille souffleuse",
+      "study": "Tamsin Vey connaît une berceuse que l'enfant aimait autrefois."
+    },
+    "clue-glass-child-truePlan": {
+      "found": "Wren Ottery veut changer toute la ville en verre, pour que rien n'y change ni n'y vieillisse jamais.",
+      "unknown": "Ce que veut vraiment {villain} reste dans l'ombre.",
+      "option": "Montrer à l'enfant à quoi ressemble un monde figé",
+      "study": "L'enfant craint de grandir plus que tout, et a brisé chaque miroir de la verrerie."
+    },
+    "clue-glass-child-lieutenant": {
+      "found": "Le gardien de l'enfant est un chien de verre appelé Esquille, qui suit n'importe quelle lumière.",
+      "unknown": "Le nom du bras droit de l'ennemi reste inconnu.",
+      "option": "Éloigner le chien avec une lanterne",
+      "study": "Esquille a une patte fêlée et ne peut pas sauter."
+    },
+    "clue-thorn-margrave-weakness": {
+      "found": "Les épines d'Aldous Venner naissent de son sang : une blessure qui le fait saigner flétrit toute la haie.",
+      "unknown": "Ce que craint {villain} reste dans l'ombre.",
+      "option": "Faire couler le premier sang, quoi qu'il en coûte",
+      "study": "Il porte une cotte de mailles depuis qu'une flèche lui a frôlé la gorge, mais son cou reste nu."
+    },
+    "clue-thorn-margrave-wayIn": {
+      "found": "La haie du margrave a une seule trouée, laissée ouverte pour ses chiens, derrière la vieille chapelle.",
+      "unknown": "Le chemin jusqu'au repaire de l'ennemi reste inconnu.",
+      "option": "Entrer par où sortent les chiens",
+      "study": "Les chiens sont nourris à midi, et la trouée n'est alors pas gardée."
+    },
+    "clue-thorn-margrave-insideAlly": {
+      "found": "Le jardinier du margrave, Ellis Brook, taille les épines chaque printemps et sait où l'on peut les couper.",
+      "unknown": "On ignore encore si un proche de l'ennemi pourrait changer de camp.",
+      "option": "Laisser les cisailles du jardinier faire le travail",
+      "study": "Ellis Brook garde une paire de cisailles bénies au temple."
+    },
+    "clue-thorn-margrave-truePlan": {
+      "found": "Aldous Venner fait pousser sa haie à travers la vallée pour couper la route et prendre le péage pour lui.",
+      "unknown": "Ce que veut vraiment {villain} reste dans l'ombre.",
+      "option": "Montrer aux marchands à qui ils paieront le péage",
+      "study": "Trois maisons de marchands l'ont déjà payé en secret."
+    },
+    "clue-thorn-margrave-lieutenant": {
+      "found": "Son veneur s'appelle Garret Shale ; il lâche les chiens et ne manque jamais sa cible à la lance.",
+      "unknown": "Le nom du bras droit de l'ennemi reste inconnu.",
+      "option": "Prendre la lance du veneur avant la chasse",
+      "study": "Garret Shale boit à l'auberge du gué la veille de chaque chasse."
+    },
+    "clue-drowned-choir-weakness": {
+      "found": "Le chœur d'Odile Fennick ne chante que tant qu'elle le dirige : si on lui lie les mains, les noyés se taisent.",
+      "unknown": "Ce que craint {villain} reste dans l'ombre.",
+      "option": "Lier les mains qui mènent le chant",
+      "study": "Elle dirige avec une baguette en os de baleine, et ne sait pas le faire de la main gauche."
+    },
+    "clue-drowned-choir-wayIn": {
+      "found": "Le chœur chante dans une grotte marine qu'un sentier de pêcheurs rejoint depuis le haut de la falaise.",
+      "unknown": "Le chemin jusqu'au repaire de l'ennemi reste inconnu.",
+      "option": "Descendre là où sèchent les filets",
+      "study": "Le sentier n'est sûr que lorsque le vent souffle de la terre."
+    },
+    "clue-drowned-choir-insideAlly": {
+      "found": "Une des noyées, Lisette Gale, se souvient encore de son nom et chante faux exprès.",
+      "unknown": "On ignore encore si un proche de l'ennemi pourrait changer de camp.",
+      "option": "Guetter la voix qui chante faux",
+      "study": "Lisette Gale cesserait de chanter si quelqu'un prononçait son nom à voix haute."
+    },
+    "clue-drowned-choir-truePlan": {
+      "found": "Odile Fennick veut cent voix pour son chœur, et la fête du port les lui donnera en une seule nuit.",
+      "unknown": "Ce que veut vraiment {villain} reste dans l'ombre.",
+      "option": "Arrêter la fête avant que les bateaux ne sortent",
+      "study": "Les barges de la fête seront amarrées près de la grotte à minuit."
+    },
+    "clue-drowned-choir-lieutenant": {
+      "found": "Son chantre est un prêtre noyé, le père Merrow, qui mène le chant quand elle se repose.",
+      "unknown": "Le nom du bras droit de l'ennemi reste inconnu.",
+      "option": "Faire taire d'abord le prêtre noyé",
+      "study": "Le père Merrow ne peut pas quitter l'eau bien longtemps."
+    },
+    "clue-rust-prophet-weakness": {
+      "found": "La rouille d'Hollis Grane gagne le fer, mais ne peut rien contre le bronze, le bois ou la pierre.",
+      "unknown": "Ce que craint {villain} reste dans l'ombre.",
+      "option": "Laisser l'acier et se battre avec des armes plus anciennes",
+      "study": "Le vieux temple garde des lances de bronze d'une guerre oubliée."
+    },
+    "clue-rust-prophet-wayIn": {
+      "found": "La fonderie du prophète a un vieux couloir à minerai qui descend de la mine sur la colline.",
+      "unknown": "Le chemin jusqu'au repaire de l'ennemi reste inconnu.",
+      "option": "Se laisser glisser depuis l'ancienne mine",
+      "study": "Le couloir débouche au-dessus d'un tas de scories, assez meuble pour s'y réceptionner."
+    },
+    "clue-rust-prophet-insideAlly": {
+      "found": "La forgeronne de la fonderie, Brenna Coil, a vu son propre marteau pourrir entre ses mains et ne croit plus.",
+      "unknown": "On ignore encore si un proche de l'ennemi pourrait changer de camp.",
+      "option": "Demander à la forgeronne qui doute d'ouvrir les portes",
+      "study": "Brenna Coil travaille au four pendant le service de nuit."
+    },
+    "clue-rust-prophet-truePlan": {
+      "found": "Hollis Grane prêche la fin du fer pour que, lorsque toutes les épées auront rouillé, son armée de bronze reste seule debout.",
+      "unknown": "Ce que veut vraiment {villain} reste dans l'ombre.",
+      "option": "Montrer à ses fidèles le bronze qu'il cache",
+      "study": "L'armée de bronze est entreposée dans les caves, sous la chapelle de la fonderie."
+    },
+    "clue-rust-prophet-lieutenant": {
+      "found": "Son diacre, Silas Marr, porte la fiole d'eau de rouille que le prophète bénit avant chaque sermon.",
+      "unknown": "Le nom du bras droit de l'ennemi reste inconnu.",
+      "option": "Voler la fiole du diacre",
+      "study": "Silas Marr garde la fiole à sa ceinture, du côté droit."
     }
+  },
+  "noReturn": {
+    "prompt": [
+      "La piste s'arrête ici. Devant, il y a l'endroit où attend {villain}. Frapper maintenant, ou prendre quelques jours pour se préparer ?",
+      "Tout désigne désormais le même endroit. La compagnie peut aller droit sur {villain}, ou attendre un peu pour se tenir prête.",
+      "Il n'y a plus de piste à suivre : seulement {villain}, tout proche à présent. La compagnie est-elle prête ?"
+    ],
+    "options": {
+      "strike": "Frapper maintenant",
+      "prepare": "Prendre le temps de se préparer"
+    },
+    "hints": {
+      "strike": "Plus d'attente : l'affrontement commence après une dernière nuit.",
+      "prepare": "Quelques jours de plus, et une chance encore d'apprendre quelque chose ; {villain} ne les perdra pas non plus.",
+      "starving": "Les vivres ne tiendront pas aussi longtemps.",
+      "hunted": "Les chasseurs sont proches, et attendre les rapprochera encore."
+    },
+    "told": {
+      "strike": [
+        "La compagnie décide de ne plus attendre.",
+        "La compagnie se tourne vers {villain}, sans regarder en arrière."
+      ],
+      "prepare": [
+        "La compagnie prend encore quelques jours pour se préparer.",
+        "La compagnie se retient, pour en apprendre davantage avant d'affronter {villain}."
+      ]
+    }
+  },
+  "advice": {
+    "ally": [
+      "Selon {npc}, {villain} n'est jamais aussi redoutable qu'on le craint : tout est dans l'art de se cacher.",
+      "{npc} conseille à la compagnie de surveiller qui se tient aux côtés de l'ennemi.",
+      "{npc} recommande de prendre le temps d'en apprendre davantage avant d'affronter {villain}."
+    ],
+    "informant": [
+      "Selon les rumeurs qu'a entendues {npc}, {villain} baisse la garde la nuit.",
+      "{npc} murmure que l'entourage de l'ennemi n'est pas entièrement loyal.",
+      "D'après {npc}, {villain} prépare quelque chose de plus grand qu'on ne le croit."
+    ]
   }
 }

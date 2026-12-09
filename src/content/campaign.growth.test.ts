@@ -6,6 +6,7 @@ import {
 } from '../../test/stubs/Character.stubs';
 import {
   bossCampaign,
+  knowing,
   onward,
   playedCampaign,
   recruitCampaign,
@@ -184,6 +185,7 @@ describe('campaign progress (spec 018 US2c)', () => {
   it("raises everyone's most used skill after a victory", () => {
     forceRoll(1);
     let { campaign, state } = bossCampaign('boss-ledger-golem');
+    knowing(campaign, state);
     for (let i = 0; i < 10 && state.pending?.kind === 'situation'; i++) {
       ({ campaign, state } = choose(
         campaign,

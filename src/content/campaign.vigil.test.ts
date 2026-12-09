@@ -60,7 +60,7 @@ describe('the vigil (spec 020)', () => {
     const watch = lastOf(quiet, 'watch');
     expect(watch.actor).toBe(state.pending!.options[0].actor);
     expect(watch.roll).toBe(50);
-    if (watch.outcome === 'failure') {
+    if (watch.outcome === 'failure' && supplies > 0) {
       expect(quiet.supplies).toBeLessThan(supplies);
     }
     vi.restoreAllMocks();
