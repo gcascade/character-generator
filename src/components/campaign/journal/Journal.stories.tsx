@@ -1,4 +1,8 @@
-import { hungryCampaign, playedCampaign } from '@Test/stubs/Campaign.stubs';
+import {
+  clueCampaign,
+  hungryCampaign,
+  playedCampaign,
+} from '@Test/stubs/Campaign.stubs';
 import { Meta, StoryObj } from '@storybook/react-vite';
 import Journal from './Journal';
 
@@ -15,3 +19,5 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const Empty: Story = { args: playedCampaign(0) };
 export const Hungry: Story = { args: hungryCampaign() };
+/** Spec 020 stage 2: the quest section, with one clue found. */
+export const Quest: Story = { args: clueCampaign(1) };

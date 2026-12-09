@@ -1,4 +1,4 @@
-import { actCampaign } from '@Test/stubs/Campaign.stubs';
+import { actCampaign, clueCampaign } from '@Test/stubs/Campaign.stubs';
 import { Meta, StoryObj } from '@storybook/react-vite';
 import { questOf } from '../../../content/campaignQuest';
 import Trail from './Trail';
@@ -22,4 +22,22 @@ export const Lead: Story = {};
 export const Hunt: Story = { args: { quest: questAt('hunt') } };
 export const Confrontation: Story = {
   args: { quest: questAt('confrontation') },
+};
+/** Stage 2: seals for clues found. */
+export const Clues: Story = {
+  args: {
+    quest: (() => {
+      const { campaign, state } = clueCampaign(2);
+      return questOf(campaign, state, 'en');
+    })(),
+  },
+};
+/** Stage 2: nothing found yet. */
+export const NoClues: Story = {
+  args: {
+    quest: (() => {
+      const { campaign, state } = clueCampaign('none');
+      return questOf(campaign, state, 'en');
+    })(),
+  },
 };

@@ -12,7 +12,8 @@
 }
 
 .trail-banner,
-.trail-lair {
+.trail-lair,
+.trail-seal {
   position: absolute;
   top: 50%;
   font-size: 1.25rem;
@@ -29,8 +30,29 @@
   left: 96%;
 }
 
+/* Spec 020 stage 2: seals on the road behind the banner; a new one glows once. */
+.trail-seal {
+  left: calc((var(--progress) * 92% + 2%) * var(--seal));
+  font-size: 0.95rem;
+  animation: trail-seal-found 600ms ease-out;
+}
+
+@keyframes trail-seal-found {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -60%) scale(1.8);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -60%) scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .trail-banner {
     transition: none;
+  }
+  .trail-seal {
+    animation: none;
   }
 }

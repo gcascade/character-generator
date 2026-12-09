@@ -864,5 +864,7 @@
   "campaign.quest.known": "What the company knows",
   "campaign.quest.shadow": "Still in shadow",
   "campaign.quest.notebook": "The quest notebook",
-  "campaign.reason.noReturn": "The company has waited long enough"
+  "campaign.reason.noReturn": "The company has waited long enough",
+  "campaign.quest.day": "Day {day}",
+  "campaign.journal.tale": "What happened"
 }

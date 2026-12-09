@@ -175,4 +175,26 @@ describe('campaign epilogues (spec 018 FR-006o)', () => {
       expect(before.arcs[0].lines.some((l) => l.kind === 'act')).toBe(false);
     },
   );
+
+  it.each(['en', 'fr'] as const)(
+    'lists what was learned in each arc, as facts, in %s (spec 020 stage 2)',
+    (locale) => {
+      const { campaign, state } = finished();
+      const chronicle = chronicleOf(campaign, state, locale, 'classic');
+      chronicle.arcs.forEach((arc, n) => {
+        const found = state.cluesFound[n] ?? [];
+        expect(arc.learned ?? []).toHaveLength(found.length);
+        for (const fact of arc.learned ?? []) {
+          expect(fact).not.toMatch(/\{|\d/);
+          expect(chronicleText(chronicle)).toContain(`- ${fact}`);
+        }
+      });
+      const learned = chronicle.arcs.find((a) => a.learned);
+      if (learned) {
+        expect(chronicleText(chronicle)).toContain(
+          `### ${chronicle.labels.learned}`,
+        );
+      }
+    },
+  );
 });

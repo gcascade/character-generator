@@ -45,7 +45,28 @@ describe('SharedArc (spec 018 stage 5)', () => {
         new RegExp(`^${placeTitle(state.place, 'en')} .*here`),
       ),
     ).toHaveAttribute('aria-current', 'location');
-    expect(screen.getAllByRole('listitem')).toHaveLength(state.trail.length);
+    const known = screen.queryByRole('region', {
+      name: 'What the company knows',
+    });
+    const facts = known ? within(known).getAllByRole('listitem').length : 0;
+    expect(screen.getAllByRole('listitem')).toHaveLength(
+      state.trail.length + facts,
+    );
+  });
+
+  it('lists what the company had learned by the end of the arc (spec 020)', () => {
+    const { campaign } = endedArcCampaign();
+    const state = replay(campaign);
+    render(<SharedArc campaign={campaign} arc={0} onStart={() => {}} />);
+    const found = state.cluesFound[0] ?? [];
+    const known = screen.queryByRole('region', {
+      name: 'What the company knows',
+    });
+    if (found.length === 0) {
+      expect(known).toBeNull();
+      return;
+    }
+    expect(within(known!).getAllByRole('listitem')).toHaveLength(found.length);
   });
 
   it('says when the arc is not over yet', () => {

@@ -864,5 +864,7 @@
   "campaign.quest.known": "Ce que sait la compagnie",
   "campaign.quest.shadow": "Encore dans l'ombre",
   "campaign.quest.notebook": "Le carnet de quête",
-  "campaign.reason.noReturn": "La compagnie a assez attendu"
+  "campaign.reason.noReturn": "La compagnie a assez attendu",
+  "campaign.quest.day": "Jour {day}",
+  "campaign.journal.tale": "Ce qui s'est passé"
 }
