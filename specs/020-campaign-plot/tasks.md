@@ -211,7 +211,7 @@ Arcs with rules 0 or 1 replay exactly as before.
 
 ## Phase 7: Setup (stage 2)
 
-- [ ] T032 Record fixtures of rules-1 campaigns before any stage 2 engine change. Extend
+- [X] T032 Record fixtures of rules-1 campaigns before any stage 2 engine change. Extend
       `src/content/campaign.compat.test.ts` so `RECORD_FIXTURES=1` also writes
       `src/content/__fixtures__/campaigns-020-rules1.json`: 20 campaigns (`rules1-0..19`, retire on `i%4===3`, at
       least 3 arcs each) played on the current engine, with per-arc digests of entry fields. Without
