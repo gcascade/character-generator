@@ -598,7 +598,7 @@
             "ask": {
               "critical-success": "Autour d'une bière, {actor} apprend que le meunier a été poussé, et par qui. Mis face à ses actes, le meurtrier avoue, et la roue s'arrête cette nuit même.",
               "success": "Les villageois disent que le meunier a caché quelque chose dans le moulin avant de mourir. La compagnie y entre au crépuscule pour le trouver.",
-              "failure": "Personne ne veut parler du meunier à des étrangers. La compagnie doit tout de même passer la nuit au moulin.",
+              "failure": "Personne ne veut parler du meunier à des inconnus, et la compagnie ignore tout de sa mort. Elle devra passer la nuit au moulin quand même, à l'aveugle.",
               "critical-failure": "{actor} interroge la mauvaise famille, celle qui l'a noyé. Cette nuit-là, quelqu'un met le feu à la chambre de la compagnie à l'auberge."
             }
           }
@@ -6013,7 +6013,7 @@
             "read": {
               "critical-success": "{actor} déchiffre les lettres usées une à une, et toute la bataille revit : comment elle s'est livrée, et ce qui l'a fait basculer. La compagnie reste longtemps immobile dans l'herbe.",
               "success": "La pierre est presque lisse, mais {actor} parvient à en lire assez. Elle raconte comment la bataille a été gagnée.",
-              "failure": "Les lettres sont trop usées pour être lues. {actor} abandonne après une heure à plisser les yeux.",
+              "failure": "Les lettres sont trop usées pour être lues, et {actor} abandonne après une heure à plisser les yeux. Ce dont les morts devaient se souvenir est perdu.",
               "critical-failure": "{actor} s'agenouille près d'une borne et dérange un nid de frelons dans l'herbe. La compagnie s'enfuit, piquée et jurant."
             },
             "dig": {
@@ -6049,7 +6049,7 @@
             "bargain": {
               "critical-success": "{actor} marchande comme un contrebandier né, et le chef éclate de rire et tope là. Le chemin est dessiné sur un bout de voile, gratuitement.",
               "success": "Il en coûte quelques pièces, mais {actor} obtient ce que la compagnie était venue chercher. C'est un chemin que personne ne garde.",
-              "failure": "Le prix est trop élevé, et {actor} ne parvient pas à le faire baisser. Les contrebandiers retournent à leurs tonneaux.",
+              "failure": "Le prix est trop élevé, et {actor} ne parvient pas à le faire baisser. Les contrebandiers retournent à leurs tonneaux, avec ce qu'ils savent de l'ennemi.",
               "critical-failure": "{actor} dit ce qu'il ne fallait pas, et les couteaux sortent. La compagnie quitte la crique en courant, la bourse plus légère."
             },
             "drink": {
@@ -6085,7 +6085,7 @@
             "read": {
               "critical-success": "{actor} trouve le bon rouleau de vélin parmi des centaines, et sur lui, un passage dont les bâtisseurs n'ont jamais parlé à personne. La compagnie le recopie deux fois, par précaution.",
               "success": "Après des heures de poussière, {actor} trouve le bon plan. Il montre un chemin que les murs ne laissent pas voir.",
-              "failure": "Les plans sont moisis. {actor} ne parvient pas à comprendre ce qu'il en reste.",
+              "failure": "Les plans sont moisis, et {actor} ne parvient pas à comprendre ce qu'il en reste. Ce qu'ils montraient du chemin pour entrer est perdu avec eux.",
               "critical-failure": "Une poutre cède, et {actor} disparaît sous la poussière et les pierres. Les autres creusent pour dégager leur camarade en toussant."
             },
             "climb": {
@@ -6157,7 +6157,7 @@
             "open": {
               "critical-success": "{actor} soulève les sceaux sans les briser et lit chaque lettre. L'une d'elles est un appel à l'aide de quelqu'un, derrière les murs de l'ennemi, et la compagnie sait exactement qui.",
               "success": "La plupart des lettres sont des ordres, mais l'une est différente. {actor} la lit deux fois, et sourit.",
-              "failure": "Les lettres sont chiffrées. {actor} ne parvient pas à percer le code.",
+              "failure": "Les lettres sont chiffrées, et {actor} ne parvient pas à percer le code. Ce qu'elles disent de l'ennemi reste enfermé dedans.",
               "critical-failure": "Les sceaux étaient enduits de quelque chose. Le soir venu, {actor} se sent mal."
             },
             "track": {
@@ -6193,7 +6193,7 @@
             "pick": {
               "critical-success": "{actor} ouvre la serrure en un instant. À l'intérieur, enveloppé de toile cirée, le registre du commis est intact, et ses chiffres racontent une histoire à laquelle la compagnie ne s'attendait pas.",
               "success": "La serrure cède, et {actor} trouve un demi-registre, roussi sur les bords. C'est assez pour comprendre ce que veut vraiment l'ennemi.",
-              "failure": "La serrure a fondu. {actor} ne parvient pas à l'ouvrir.",
+              "failure": "La serrure a fondu, et {actor} ne parvient pas à l'ouvrir. Ce que le registre disait des gens de l'ennemi tombera en poussière avec la maison.",
               "critical-failure": "Le coffre est plus chaud qu'il n'en a l'air. {actor} s'y brûle les deux mains."
             },
             "ask": {
@@ -6265,7 +6265,7 @@
             "drink": {
               "critical-success": "{actor} boit le soldat sous la table et tient encore debout pour entendre les derniers secrets marmonnés dans une chope. Le nom de l'officier, ses habitudes et sa faiblesse, tout y passe.",
               "success": "Trois chopes plus tard, le soldat raconte tout à {actor}. Il livre le nom de l'officier, et où le trouver.",
-              "failure": "{actor} cède avant le soldat. Il ne reste rien de la soirée en mémoire.",
+              "failure": "{actor} cède avant le soldat, et il ne reste rien de la soirée en mémoire. Ce que le soldat a laissé échapper s'est noyé dans la bière.",
               "critical-failure": "{actor} se réveille dans un fossé. La tête est lourde et la bourse vide."
             },
             "flatter": {
@@ -6301,13 +6301,13 @@
             "ask": {
               "critical-success": "{actor} aide le meunier à porter quelques sacs, et le vieil homme parle tout du long. À la fin, la compagnie connaît le nom de l'officier, son visage et sa route.",
               "success": "Le meunier se prend d'amitié pour {actor}. Il raconte qui a signé l'avis, et quel genre de personne est cet officier.",
-              "failure": "Le meunier ne veut pas d'ennuis. Il assure à {actor} ne se souvenir de rien.",
+              "failure": "Le meunier ne veut pas d'ennuis et jure à {actor} ne se souvenir de rien. Sans son témoignage sur qui a cloué l'avis, la compagnie devra deviner qui la traque.",
               "critical-failure": "Le meunier reconnaît {actor} d'après l'avis. Il court prévenir les soldats."
             },
             "follow": {
               "critical-success": "{actor} suit les soldats jusqu'à leur camp et regarde leur officier donner ses ordres près du feu. La compagnie en apprend plus en une soirée qu'en une semaine.",
               "success": "{actor} suit les soldats assez loin. Là, donnant ses ordres, se tient l'officier dont ils dépendent.",
-              "failure": "Les bois sont épais. {actor} perd les soldats parmi les arbres.",
+              "failure": "Les bois sont épais, et {actor} perd les soldats parmi les arbres. D'où venaient leurs ordres, la compagnie ne l'apprendra pas par eux.",
               "critical-failure": "Les soldats remarquent {actor} et font demi-tour. La compagnie passe la nuit cachée dans un fossé."
             },
             "leave": {

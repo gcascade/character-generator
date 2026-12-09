@@ -6,8 +6,10 @@ import type {
   CampaignState,
   Entry,
   OptionView,
+  Outcome,
   Place,
   RolledOutcome,
+  Sky,
 } from '../types/campaign';
 import { fillActorText, type TextActor } from './arenaText';
 import {
@@ -15,7 +17,9 @@ import {
   castMember,
   characterOf,
   freeMembers,
+  isClimax,
   seasonOf,
+  situationById,
 } from './campaign';
 import {
   ARENA_TEXTS,
@@ -690,4 +694,140 @@ export const openingLines = (
     );
   }
   return lines;
+};
+
+// --- Spec 020 stage 3: exits, leavings, settings (rendering only, research R6) ---
+
+/** The entry at `index` ended its scene: the next thing told is not that scene going on. */
+export const sceneEnded = (state: CampaignState, index: number) => {
+  const entry = state.history[index];
+  if (entry?.kind !== 'situation' || !entry.situationId) return false;
+  for (let j = index + 1; j < state.history.length; j++) {
+    const next = state.history[j];
+    if (next.kind === 'announcement') continue;
+    return !(
+      next.kind === 'situation' && next.situationId === entry.situationId
+    );
+  }
+  return state.situation?.id !== entry.situationId;
+};
+
+/** What an outcome that ends a scene means (an option's own line first). */
+export const exitLine = (
+  situationId: string,
+  optionId: string | undefined,
+  outcome: Outcome,
+  locale: Locale,
+): string | undefined => {
+  const exits = CAMPAIGN_TEXTS[locale].situations[situationId]?.exits;
+  if (!exits) return undefined;
+  const own = optionId ? exits[optionId] : undefined;
+  const line =
+    (typeof own === 'object' ? own[outcome] : undefined) ?? exits[outcome];
+  return typeof line === 'string' ? line : undefined;
+};
+
+/** The entry's scene was the arc's last (a climax): its ending tells what it meant. */
+const endsArc = (entry: Entry) => {
+  const situation = entry.situationId && situationById(entry.situationId);
+  return !!situation && isClimax(situation);
+};
+
+/** The exit line of the entry at `index`, when it ended its scene (not a climax). */
+export const exitOf = (
+  state: CampaignState,
+  campaign: Campaign,
+  index: number,
+  locale: Locale,
+  arc = arcOfIndex(state, index),
+) => {
+  const entry = state.history[index];
+  if (!sceneEnded(state, index) || endsArc(entry)) return undefined;
+  const line = exitLine(
+    entry.situationId!,
+    entry.option,
+    entry.outcome,
+    locale,
+  );
+  if (!line) return undefined;
+  return fill(
+    line,
+    namesFor(state, campaign, { actor: entry.actor, other: entry.other }),
+    villainOf(campaign, arc, locale),
+    castExtras(campaign, entry.cast, locale),
+  );
+};
+
+/** Where the company was when the entry at `index` was told: the arc's start, then each road taken. */
+export const placeAt = (state: CampaignState, index: number): Place => {
+  let arc = 0;
+  let roads = 0;
+  for (let j = 0; j < index && j < state.history.length; j++) {
+    const entry = state.history[j];
+    if (entry.kind === 'arcEnd') {
+      arc += 1;
+      roads = 0;
+    } else if (entry.kind === 'crossroads' && entry.place) roads += 1;
+  }
+  const stops = state.trail.filter((s) => s.arc === arc);
+  return (stops[roads] ?? stops.at(-1) ?? { place: state.place }).place;
+};
+
+const withPlace = (text: string, place: Place, locale: Locale) => {
+  const name = placeName(place, locale);
+  return text
+    .replaceAll('{Place}', capitalized(name))
+    .replaceAll('{place}', name);
+};
+
+/**
+ * The company leaving the scene of the entry at `index`, told before what comes next (a road, a town, an act, another
+ * scene). Nothing while the scene goes on, after a climax, or when the story stops there.
+ */
+export const leavingLine = (
+  campaign: Campaign,
+  state: CampaignState,
+  index: number,
+  locale: Locale,
+) => {
+  const entry = state.history[index];
+  if (!sceneEnded(state, index) || endsArc(entry)) return undefined;
+  const next = state.history
+    .slice(index + 1)
+    .find((e) => e.kind !== 'announcement');
+  if (next?.kind === 'arcEnd') return undefined;
+  if (!next && (state.ending || state.pending?.kind === 'arcEnd')) {
+    return undefined;
+  }
+  const situation = situationById(entry.situationId!)!;
+  const texts = CAMPAIGN_TEXTS[locale];
+  const kind = entry.inTown ? 'town' : situation.kind;
+  const lines = entry.cast
+    ? texts.leavings.person
+    : (texts.situations[situation.id]?.leave ?? texts.leavings[kind] ?? []);
+  if (!lines.length) return undefined;
+  const random = createRandom(`${campaign.seed}:leave:${entry.index}`);
+  const line = random.pick(lines);
+  return fill(
+    withPlace(line, placeAt(state, index), locale),
+    namesFor(state, campaign, { actor: entry.actor, other: entry.other }),
+    villainOf(campaign, arcOfIndex(state, index), locale),
+    castExtras(campaign, entry.cast, locale),
+  );
+};
+
+const arcOfIndex = (state: CampaignState, index: number) =>
+  state.history.slice(0, index).filter((e) => e.kind === 'arcEnd').length;
+
+/** The scene's setting: its sky and its place (rules ≥ 3). */
+export const settingLine = (
+  sky: Sky | undefined,
+  place: Place,
+  locale: Locale,
+  key = '',
+) => {
+  if (!sky) return undefined;
+  const lines = CAMPAIGN_TEXTS[locale].settings[sky.time]?.[sky.weather];
+  if (!lines?.length) return undefined;
+  return withPlace(createRandom(`setting:${key}`).pick(lines), place, locale);
 };

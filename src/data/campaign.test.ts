@@ -839,3 +839,117 @@ describe('campaign content (spec 018)', () => {
     });
   });
 });
+
+describe('campaign content, stage 3 (spec 020): exits, leavings, settings', () => {
+  const locales = { en, fr } as const;
+  /** For each option of a situation, the outcomes that end the scene. */
+  const endings = (s: Situation) =>
+    Object.values(s.nodes).flatMap((n) =>
+      n.options.flatMap((o) =>
+        Object.entries(o.outcomes)
+          .filter(([, r]) => r && !r.next)
+          .map(([outcome]) => [o.id, outcome] as const),
+      ),
+    );
+
+  it.each(['en', 'fr'] as const)(
+    'gives every scene an exit for each outcome that ends it, in %s (SC-003)',
+    (locale) => {
+      const texts = locales[locale];
+      for (const s of situations.filter((s) => s.kind !== 'climax')) {
+        const exits = texts.situations[s.id].exits ?? {};
+        for (const [option, outcome] of endings(s)) {
+          const override = exits[option];
+          const line =
+            (typeof override === 'object' &&
+              override[outcome as keyof typeof override]) ||
+            exits[outcome as keyof typeof exits];
+          expect(line, `${s.id}.${option}.${outcome}`).toBeTruthy();
+          expect(typeof line).toBe('string');
+        }
+      }
+    },
+  );
+
+  it('gives every scene a leaving line or a fallback for its kind', () => {
+    for (const texts of [en, fr]) {
+      for (const s of situations) {
+        const own = texts.situations[s.id].leave ?? [];
+        expect(
+          own.length + (texts.leavings[s.kind]?.length ?? 0),
+          s.id,
+        ).toBeGreaterThan(0);
+      }
+      expect(texts.leavings.person.length).toBeGreaterThan(0);
+      for (const [kind, lines] of Object.entries(texts.leavings)) {
+        for (const line of lines) {
+          const allowed = kind === 'person' ? ['npc'] : ['place'];
+          for (const p of params(line)) expect(allowed, line).toContain(p);
+        }
+      }
+    }
+  });
+
+  it('has a setting for every sky a season can draw, and says what makes it hard', () => {
+    const { weights, modifiers } = CAMPAIGN.tuning.sky;
+    const words: Record<string, [RegExp, RegExp]> = {
+      fog: [/fog/i, /brume/i],
+      storm: [/storm|wind/i, /orage|vent/i],
+      snow: [/snow/i, /neige/i],
+      night: [/night|dark/i, /nuit|noir/i],
+    };
+    for (const season of SEASONS) {
+      const w = weights[season];
+      for (const [time, tw] of Object.entries(w.time)) {
+        for (const [weather, ww] of Object.entries(w.weather)) {
+          if (!tw || !ww) continue;
+          for (const [i, texts] of [en, fr].entries()) {
+            const lines =
+              texts.settings[time as keyof typeof texts.settings]?.[
+                weather as keyof typeof w.weather
+              ] ?? [];
+            expect(lines.length, `${time}.${weather}`).toBeGreaterThan(0);
+            for (const line of lines) {
+              for (const p of params(line)) expect(['place']).toContain(p);
+              for (const part of [time, weather]) {
+                if (modifiers[part as keyof typeof modifiers]) {
+                  expect(line, `${time}.${weather}`).toMatch(words[part][i]);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    expect(weights.summer.weather.snow).toBe(0);
+    expect(weights.winter.weather.snow).toBeGreaterThan(0);
+  });
+
+  it('never puts a number in exits, leavings or settings', () => {
+    for (const texts of [en, fr]) {
+      const lines = [
+        ...Object.values(texts.situations).flatMap((s) => [
+          ...strings(s.exits ?? {}),
+          ...strings(s.leave ?? []),
+        ]),
+        ...strings(texts.leavings),
+        ...strings(texts.settings),
+      ];
+      for (const [path, line] of lines) expect(line, path).not.toMatch(/\d/);
+    }
+  });
+
+  it('keeps vague endings out (the miller is the reference)', () => {
+    const banned = [
+      'drift away with the steam of the soup',
+      'He tells {actor} he remembers nothing.',
+      'The plans are mouldy. {actor} cannot make sense of what is left.',
+      'The letters are in cipher. {actor} cannot break it.',
+      'The lock has melted shut. {actor} cannot open it.',
+      'The company has to spend the night in the mill anyway.',
+    ];
+    for (const [path, text] of strings(en.situations)) {
+      for (const b of banned) expect(text, path).not.toContain(b);
+    }
+  });
+});

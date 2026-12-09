@@ -596,7 +596,7 @@
             "ask": {
               "critical-success": "Over ale, {actor} learns the miller was pushed, and who pushed him. Confronted, the murderer confesses, and the wheel stops that very night.",
               "success": "The villagers say the miller hid something in the mill before he died. The company goes in at dusk to find it.",
-              "failure": "Nobody will talk to strangers about the miller. The company has to spend the night in the mill anyway.",
+              "failure": "Nobody will talk to strangers about the miller, so the company knows nothing of how he died. It will have to spend the night in the mill anyway, blind.",
               "critical-failure": "{actor} asks the wrong family, the one that drowned him. That night, someone sets fire to the company's room at the inn."
             }
           }
@@ -6005,7 +6005,7 @@
             "read": {
               "critical-success": "{actor} reads the worn letters one by one, and the whole battle comes back to life: how it was fought, and what turned it. The company stands a long time in the grass.",
               "success": "Most of the stone is worn smooth, but {actor} makes out enough of it. It tells how the battle was won.",
-              "failure": "The letters are too worn to read. {actor} gives up after an hour of squinting.",
+              "failure": "The letters are too worn to read, and {actor} gives up after an hour of squinting. Whatever the dead were meant to be remembered for is lost.",
               "critical-failure": "{actor} kneels by a marker and disturbs a nest of hornets in the grass. The company runs, stung and swearing."
             },
             "dig": {
@@ -6041,7 +6041,7 @@
             "bargain": {
               "critical-success": "{actor} haggles like a born smuggler, and the leader laughs and shakes hands. The way in is drawn on a scrap of sailcloth, free of charge.",
               "success": "It costs some coin, but {actor} gets what the company came for. It is a way in that nobody guards.",
-              "failure": "The price is too high, and {actor} cannot bring it down. The smugglers go back to their barrels.",
+              "failure": "The price is too high, and {actor} cannot bring it down. The smugglers go back to their barrels, and what they know of the enemy goes with them.",
               "critical-failure": "{actor} says the wrong thing, and the knives come out. The company leaves the cove at a run, lighter in the purse."
             },
             "drink": {
@@ -6077,7 +6077,7 @@
             "read": {
               "critical-success": "{actor} finds the right roll of vellum among hundreds, and on it, a passage the builders never told anyone about. The company copies it twice, to be sure.",
               "success": "After hours of dust, {actor} finds the right plan. It shows a way in that the walls do not.",
-              "failure": "The plans are mouldy. {actor} cannot make sense of what is left.",
+              "failure": "The plans are mouldy, and {actor} cannot make sense of what is left. Whatever they showed of the way in is lost with them.",
               "critical-failure": "A beam gives way, and {actor} disappears under dust and falling stone. The company digs its friend out, coughing."
             },
             "climb": {
@@ -6149,7 +6149,7 @@
             "open": {
               "critical-success": "{actor} lifts the seals without breaking them and reads every letter. One of them is a plea for help from someone inside the enemy's walls, and the company knows exactly who.",
               "success": "Most of the letters are orders, but one is different. {actor} reads it twice, and smiles.",
-              "failure": "The letters are in cipher. {actor} cannot break it.",
+              "failure": "The letters are in a cipher {actor} cannot break. What they say about the enemy stays locked inside them.",
               "critical-failure": "The seals were treated with something. By evening, {actor} feels sick."
             },
             "track": {
@@ -6185,7 +6185,7 @@
             "pick": {
               "critical-success": "{actor} opens the lock in a moment. Inside, wrapped in oilcloth, the clerk's ledger lies untouched, and the figures in it tell a story the company did not expect.",
               "success": "The lock gives, and {actor} finds half a ledger, scorched at the edges. It is enough to understand what the enemy really wants.",
-              "failure": "The lock has melted shut. {actor} cannot open it.",
+              "failure": "The lock has melted shut, and {actor} cannot open it. Whatever the ledger held about the enemy's people will crumble with the house.",
               "critical-failure": "The strongbox is hotter than it looks. {actor} burns both hands on it."
             },
             "ask": {
@@ -6257,7 +6257,7 @@
             "drink": {
               "critical-success": "{actor} drinks the soldier under the table and is still standing to hear the last secrets mumbled into a tankard. The officer's name, habits and weakness all come out.",
               "success": "Three tankards later, the soldier is telling {actor} everything. Out come the officer's name, and where to find that officer.",
-              "failure": "{actor} gives up before the soldier does. Nothing of the night is remembered.",
+              "failure": "{actor} gives up before the soldier does, and nothing of the night is remembered. Whatever the soldier let slip is lost in the ale.",
               "critical-failure": "{actor} wakes up in a ditch. The head is sore and the purse is empty."
             },
             "flatter": {
@@ -6293,13 +6293,13 @@
             "ask": {
               "critical-success": "{actor} helps the miller carry a few sacks, and the old man talks all the while. By the end, the company knows the officer's name, face and road.",
               "success": "The miller warms to {actor}. He tells who signed the notice, and what sort of person that officer is.",
-              "failure": "The miller wants no trouble. He tells {actor} he remembers nothing.",
+              "failure": "The miller wants no trouble and swears to {actor} that he remembers nothing. Without his word on who nailed up the notice, the company will have to guess who is hunting it.",
               "critical-failure": "The miller recognises {actor} from the notice. He runs to tell the soldiers."
             },
             "follow": {
               "critical-success": "{actor} trails the soldiers all the way to their camp and watches their officer give orders by the fire. The company learns more in one evening than in a week.",
               "success": "{actor} follows the soldiers far enough. There, giving orders, stands the officer they answer to.",
-              "failure": "The woods are thick. {actor} loses the soldiers among the trees.",
+              "failure": "The woods are thick, and {actor} loses the soldiers among the trees. Wherever they were taking their orders from, the company will not learn it from them.",
               "critical-failure": "The soldiers notice {actor} and turn back. The company spends the night hiding in a ditch."
             },
             "leave": {

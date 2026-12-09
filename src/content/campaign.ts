@@ -58,6 +58,7 @@ import { generateNpc } from './npc';
 import { createRandom, newSeed, withSeededRandom, type Random } from './random';
 import { rollSkills } from './skills';
 import { actAt, actPlan, actsOf, PLOT_RULES, rulesOf } from './campaignPlot';
+import { skyModifiers, skyOf } from './campaignSky';
 import {
   clueModifiers,
   cluesFor,
@@ -619,6 +620,10 @@ const optionModifiers = (
   if (danger && !state.situation?.inTown) {
     modifiers.push({ source: 'danger', value: danger });
   }
+  // The scene's sky (spec 020 stage 3): only where its setting line said so, never in a town's buildings.
+  if (!state.situation?.inTown && option.skill) {
+    modifiers.push(...skyModifiers(state.situation?.sky, option.skill));
+  }
   const tags = tagsOf(state, campaign, id);
   for (const [tag, value] of Object.entries(option.bonusFor ?? {})) {
     if (!tags.includes(tag)) continue;
@@ -1170,6 +1175,17 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
   startSituation(state, campaign, situation, random);
 };
 
+/** The sky over a scene (spec 020 stage 3): none in towns, on errands, or in arcs begun before rules 3. */
+const skyFor = (
+  state: CampaignState,
+  campaign: Campaign,
+  situation: Situation,
+  inTown = false,
+) =>
+  inTown || situation.kind === 'town' || situation.kind === 'errand'
+    ? undefined
+    : skyOf(campaign, state.arc, state.turn, seasonOf(campaign, state.day));
+
 /** A situation begins: who it names, and its first decision. */
 const startSituation = (
   state: CampaignState,
@@ -1207,6 +1223,7 @@ const startSituation = (
   // The rumour has led here: it is spent.
   const rumour = situation.when?.rumour;
   if (rumour) state.rumours = state.rumours.filter((r) => r !== rumour);
+  const sky = skyFor(state, campaign, situation, inTown);
   state.situation = {
     id: situation.id,
     node: situation.start,
@@ -1215,6 +1232,7 @@ const startSituation = (
     ...(inTown && { inTown }),
     ...(cast && { cast }),
     ...(situation.kind === 'boss' && { pressure: 0, out: [] }),
+    ...(sky && { sky }),
   };
   state.pending = situationDecision(state, campaign);
 };
@@ -1240,6 +1258,7 @@ export const beginSituation = (
   const other = recruit ?? others[0];
   const cast = castFit(state, campaign, situation)?.id;
   if (cast) state.lastSeen[cast] = state.index;
+  const sky = skyFor(state, campaign, situation);
   state.situation = {
     id,
     node: situation.start,
@@ -1247,6 +1266,7 @@ export const beginSituation = (
     ...(other && { other }),
     ...(cast && { cast }),
     ...(situation.kind === 'boss' && { pressure: 0, out: [] }),
+    ...(sky && { sky }),
   };
   state.pending = situationDecision(state, campaign);
 };
@@ -2260,6 +2280,7 @@ const resolveSituation = (
     ...(roll !== undefined && { roll, chance: view.chance }),
     ...(rolls && { rolls }),
     ...(current.inTown && { inTown: true }),
+    ...(current.sky && { sky: current.sky }),
     ...(roll !== undefined && knewOf(campaign, state, view)),
     outcome,
     effects: ctx.applied,
