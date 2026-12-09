@@ -882,5 +882,14 @@
   "campaign.skyCounted.night": "L’obscurité a joué contre la compagnie.",
   "campaign.skyCounted.nightCover": "L’obscurité a caché la compagnie.",
   "effect.attitude.up": "{name} se rapproche de la compagnie : {word}",
-  "effect.attitude.down": "{name} prend ses distances : {word}"
+  "effect.attitude.down": "{name} prend ses distances : {word}",
+  "effect.lieutenant.met": "La compagnie croise {name}",
+  "effect.lieutenant.beaten": "{name} ne reviendra plus",
+  "effect.lieutenant.spared": "{name} a la vie sauve",
+  "effect.lieutenant.escaped": "{name} prend la fuite",
+  "effect.lieutenant.unmet": "{name}",
+  "campaign.hint.lieutenant": "L’un des gens de l’adversaire. Vaincus, ses gens ne reviennent jamais ; épargnés ou en fuite, ils peuvent recroiser la route de la compagnie.",
+  "effect.sworn": "{name} jure la perte de la compagnie",
+  "campaign.hint.sworn": "Quelqu’un veut se venger : attendez-vous à le revoir, sur la route ou en ville, tant que la compagnie n’aura pas fait amende honorable.",
+  "effect.amends": "{name} renonce à sa rancune"
 }

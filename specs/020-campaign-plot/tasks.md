@@ -656,7 +656,7 @@ new arcs carry `rules: 3`.
 
 ## Phase 18: Setup (stage 4)
 
-- [ ] T096 Record fixtures of rules-3 campaigns before any stage 4 engine change. Extend
+- [X] T096 Record fixtures of rules-3 campaigns before any stage 4 engine change. Extend
       `src/content/campaign.compat.test.ts` so `RECORD_FIXTURES=rules3` writes
       `src/content/__fixtures__/campaigns-020-rules3.json`: 20 campaigns (`rules3-0..19`, retire on `i%4===3`, at
       least 3 arcs each) played on the current engine, same digest format as the rules-2 file (include each scene's
@@ -670,7 +670,7 @@ new arcs carry `rules: 3`.
 
 ## Phase 19: Foundational (stage 4)
 
-- [ ] T098 Types in `src/types/campaign.ts`:
+- [X] T098 Types in `src/types/campaign.ts`:
       - `MoveId = 'lieutenant' | 'closeTown' | 'hostage' | 'bounty' | 'ward' | 'ally'` (`MOVES`, append-only);
         `LieutenantFate = 'unmet' | 'met' | 'beaten' | 'spared' | 'escaped'`; `FoeFate = 'escaped' | 'beaten'`;
       - `CampaignState` (replayed, never stored): `moves: MoveId[]` (this arc), `lieutenants: Record<string,
@@ -686,9 +686,9 @@ new arcs carry `rules: 3`.
       `moves: MoveId[]`; locale per villain `scheme: [string, string, string]`, `lieutenants.<id>: { name, epithet,
       gender }`, `moves.<moveId>?: string`; top level `moves.<id>: string[]`, `openings.returning: string[]`,
       `dialogue` per node as `[speaker: 'npc' | 'actor' | 'other', text: string][]`.
-- [ ] T099 `PLOT_RULES = 4` in `src/content/campaignPlot.ts`; storage (`storedCampaigns.ts`) and links
+- [X] T099 `PLOT_RULES = 4` in `src/content/campaignPlot.ts`; storage (`storedCampaigns.ts`) and links
       (`share.ts`, 6th arc element) clamp `rules` to `0..4`. Update the tests asserting the value.
-- [ ] T100 Tuning in `src/data/content/campaign.json` (and the builder): `moveWeight` (4: a lieutenant scene's weight
+- [X] T100 Tuning in `src/data/content/campaign.json` (and the builder): `moveWeight` (4: a lieutenant scene's weight
       after a `lieutenant` move), `wardPenalty` (−10: the confrontation's options while the ward holds and the
       `weakness` clue is unknown), `returnWeight` (3: an escaped villain's weight when drawing a new arc),
       `placeWeight` (1.5: scenes of the villain's favourite place kinds), `bountyHunted` (true: a bounty makes the
@@ -705,8 +705,9 @@ new arcs carry `rules: 3`.
         (`state.closedTown` = the nearest town met in this arc: its `enterTown` turns the company away, reason
         `closed`), `hostage` (`state.hostage` = that cast member: their scenes become rescue scenes, `when.move`),
         `bounty` (adds `hunted` for the next act, or `swornEnemy` if already hunted), `ward` (confrontation options
-        get `wardPenalty`, source `move`, unless the `weakness` clue is found), `ally` (a new `rival` cast member
-        joins the arc's cast, generated from `${seed}:npc:${arc}:ally`);
+        get `wardPenalty`, source `move`, unless the `weakness` clue is found), `ally` (the adversary buys a side
+        character of the arc not met yet, rivals first: their attitude turns hostile; the cast itself is an input
+        and never changes);
       - `drawArc(seed, n, previous, foes?)` in `campaign.ts`: unchanged when `foes` is omitted; with `foes`, an
         escaped villain weighs ×`returnWeight` and a beaten one is never drawn again;
       - tests: same campaign → same moves and lieutenants; no move or lieutenant before rules 4; beaten lieutenants

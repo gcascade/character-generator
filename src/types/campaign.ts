@@ -157,6 +157,23 @@ export const CLUE_KINDS: readonly ClueKind[] = [
 ];
 export type Clue = { id: string; kind: ClueKind };
 
+/** Spec 020 stage 4: what the adversary does between acts (append only). */
+export type MoveId =
+  'lieutenant' | 'closeTown' | 'hostage' | 'bounty' | 'ward' | 'ally';
+export const MOVES: readonly MoveId[] = [
+  'lieutenant',
+  'closeTown',
+  'hostage',
+  'bounty',
+  'ward',
+  'ally',
+];
+/** What became of a lieutenant. */
+export type LieutenantFate = 'unmet' | 'met' | 'beaten' | 'spared' | 'escaped';
+/** What became of an adversary at the end of an arc that was not a victory (or a victory: beaten). */
+export type VillainFate = 'escaped' | 'fallen' | 'banished' | 'holds';
+export type FoeFate = 'escaped' | 'beaten';
+
 export type AlignmentPart = 'lawful' | 'chaotic' | 'good' | 'evil';
 
 export type Approach =
@@ -321,7 +338,11 @@ export type Effect =
   /** Stage 5: the scene's side character warms up or cools down. */
   | { attitude: number }
   /** Spec 020 stage 2: on success or better, the first unknown clue of that kind (or any) is found. */
-  | { clue: ClueKind | 'any' };
+  | { clue: ClueKind | 'any' }
+  /** Spec 020 stage 4: the fate of the scene's lieutenant. */
+  | { lieutenant: Exclude<LieutenantFate, 'unmet'> }
+  /** Spec 020 stage 4: amends made, the sworn enemy lets go. */
+  | { amends: true };
 
 export type EffectKey = Effect extends infer E
   ? E extends Record<infer K, unknown>
@@ -347,6 +368,8 @@ export type Result = {
   next?: string;
   /** Climaxes: how the arc ends when this result closes it. */
   ending?: ArcEnding;
+  /** Spec 020 stage 4: what becomes of the adversary when an ending is not a victory. */
+  fate?: VillainFate;
 };
 
 export type Needs = {
@@ -380,7 +403,11 @@ export type SceneOption = {
   outcomes: Partial<Record<Outcome, Result>>;
 };
 
-export type SceneNode = { options: SceneOption[] };
+export type SceneNode = {
+  options: SceneOption[];
+  /** Spec 020 stage 4: told as a dialogue (the locale node has `dialogue` lines). */
+  dialogue?: true;
+};
 
 export type SituationWhen = {
   classes?: CharacterClass[];
@@ -407,6 +434,12 @@ export type SituationWhen = {
   attitude?: 'hostile' | 'friendly';
   /** Spec 020 stage 2: only while a clue of that kind (or any) is unknown. */
   clue?: ClueKind | 'any';
+  /** Spec 020 stage 4: needs a lieutenant not beaten (`{lieutenant}`). */
+  lieutenant?: true;
+  /** Only after this move of the adversary in the arc. */
+  move?: MoveId;
+  /** Only while someone has sworn the company's ruin (`{foe}`). */
+  sworn?: true;
 };
 
 export type Situation = {
@@ -426,6 +459,8 @@ export type Situation = {
   since?: number;
   /** Spec 020: the acts it may be drawn in (default: from its stages). */
   acts?: Act[];
+  /** Spec 020 stage 4: who swears the company's ruin when this scene gives `swornEnemy` (a `foes` id). */
+  swornBy?: string;
   start: string;
   nodes: Record<string, SceneNode>;
 };
@@ -437,8 +472,18 @@ export type Villain = {
   clues?: Clue[];
   /** Stage 4: the boss fight that may be this villain's climax. */
   bossId?: string;
+  /** Spec 020 stage 4: lieutenant ids (1–2), favourite place kinds, the moves it may make. */
+  lieutenants?: string[];
+  places?: PlaceKind[];
+  moves?: MoveId[];
+  /** Villains added later are drawn for new arcs only. */
+  since?: number;
 };
-export type Goal = { id: string };
+export type Goal = {
+  id: string;
+  /** Spec 020 stage 4: goals added later are drawn for new arcs only. */
+  since?: number;
+};
 
 export type Tuning = {
   startGold: number;
@@ -549,6 +594,13 @@ export type Tuning = {
   prepareVillain: number;
   prepareMax: number;
   watchClueChance: number;
+  /** Spec 020 stage 4: the adversary. */
+  moveWeight: number;
+  wardPenalty: number;
+  returnWeight: number;
+  placeWeight: number;
+  lieutenantGuard: number;
+  swornWeight: number;
   /** Spec 020 stage 3: the sky's weights per season, and what it does to rolls (`'*'` = every other skill). */
   sky: {
     weights: Record<
@@ -711,7 +763,13 @@ export type Announcement =
   /** Spec 020 stage 2: the point of no return, preparing more, a clue found. */
   | 'noReturn'
   | 'prepare'
-  | 'clue';
+  | 'clue'
+  /** Spec 020 stage 4: the adversary's move, the scheme's new stage, a returning adversary, a sworn enemy. */
+  | `move-${MoveId}`
+  | 'scheme'
+  | 'returning'
+  | 'sworn'
+  | 'amends';
 
 export type Entry = {
   kind:
@@ -751,6 +809,10 @@ export type Entry = {
   knew?: string[];
   /** Spec 020 stage 3: the sky of the scene this entry belongs to (rules ≥ 3). */
   sky?: Sky;
+  /** Spec 020 stage 4: the move an announcement tells, the lieutenant a scene names, who swore. */
+  move?: MoveId;
+  lieutenant?: string;
+  swornBy?: string;
   /** Crossroads entries: where the company went (camping keeps the place). */
   place?: Place;
   /** Crossroads entries: the place was known before. */
@@ -810,7 +872,11 @@ export type AppliedEffect =
   /** Stage 5: a side character's attitude changed (the new value). */
   | { kind: 'attitude'; cast: string; value: number; by: number }
   /** Spec 020 stage 2: a clue found. */
-  | { kind: 'clue'; clue: string; studied?: true };
+  | { kind: 'clue'; clue: string; studied?: true }
+  /** Spec 020 stage 4. */
+  | { kind: 'lieutenant'; lieutenant: string; fate: LieutenantFate }
+  | { kind: 'sworn'; by: string }
+  | { kind: 'amends'; by: string };
 
 export type CampaignState = {
   arc: number;
@@ -858,6 +924,8 @@ export type CampaignState = {
     cast?: string;
     /** Spec 020 stage 3: the scene's sky (rules ≥ 3), drawn when it begins. */
     sky?: Sky;
+    /** Spec 020 stage 4: the lieutenant the scene names. */
+    lieutenant?: string;
   };
   /** Stage 5: side characters' attitudes (−3..+3) and the index they were last seen at. */
   attitudes: Record<string, number>;
@@ -919,6 +987,15 @@ export type CampaignState = {
   /** Clues studied at a vigil, and what the watch saw (knowledge only). */
   studied: string[];
   seen: string[];
+  /** Spec 020 stage 4: the adversary's moves in this arc, lieutenants' and adversaries' fates (campaign-wide). */
+  moves: MoveId[];
+  lieutenants: Record<string, LieutenantFate>;
+  foes: Record<string, FoeFate>;
+  /** The side character held by the adversary, the town turned against the company (this arc). */
+  hostage?: string;
+  closedTown?: string;
+  /** Who swore the company's ruin (`cast:<id>` or a group id), and since which index. */
+  sworn?: { by: string; since: number };
 };
 
 /** What became of a member (epilogues, stage 5). */

@@ -18,6 +18,7 @@ import {
   type CampaignState,
   type Decision,
   type DireFamily,
+  type FoeFate,
   type DireId,
   type DireState,
   type Effect,
@@ -119,15 +120,51 @@ export const arcPlan = (seed: string, arc: number) => {
   return { length, twistAt };
 };
 
-/** Villain and goal of arc n: not the villains of the last two arcs, not the last goal. */
-export const drawArc = (seed: string, n: number, previous: Arc[]): Arc => {
+/**
+ * Villain and goal of arc n: not the villains of the last two arcs, not the last goal. Without `foes`, as before
+ * spec 020 stage 4 (only the villains and goals known then). With `foes` (new arcs, rules ≥ 4): every villain, a beaten
+ * one never again, an escaped one more often (`returnWeight`) and never with a goal it already had.
+ */
+export const drawArc = (
+  seed: string,
+  n: number,
+  previous: Arc[],
+  foes?: Record<string, FoeFate>,
+): Arc => {
   const random = createRandom(`${seed}:villain:${n}`);
-  const recent = previous.slice(-2).map((a) => a.villainId);
-  const villains = CAMPAIGN.villains.filter((v) => !recent.includes(v.id));
   const lastGoal = previous.at(-1)?.goalId;
-  const goals = CAMPAIGN.goals.filter((g) => g.id !== lastGoal);
+  if (!foes) {
+    const recent = previous.slice(-2).map((a) => a.villainId);
+    const known = CAMPAIGN.villains.filter((v) => !v.since);
+    const villains = known.filter((v) => !recent.includes(v.id));
+    const allGoals = CAMPAIGN.goals.filter((g) => !g.since);
+    const goals = allGoals.filter((g) => g.id !== lastGoal);
+    return {
+      villainId: random.pick(villains.length ? villains : known).id,
+      goalId: random.pick(goals.length ? goals : allGoals).id,
+    };
+  }
+  const last = previous.at(-1)?.villainId;
+  const recent = previous.slice(-2).map((a) => a.villainId);
+  const open = CAMPAIGN.villains.filter(
+    (v) =>
+      foes[v.id] !== 'beaten' &&
+      v.id !== last &&
+      (foes[v.id] === 'escaped' || !recent.includes(v.id)),
+  );
+  const villain = weightedPick(
+    random,
+    open.length ? open : CAMPAIGN.villains,
+    (v) => (foes[v.id] === 'escaped' ? T.returnWeight : 1),
+  );
+  const had = previous
+    .filter((a) => a.villainId === villain.id)
+    .map((a) => a.goalId);
+  const goals = CAMPAIGN.goals.filter(
+    (g) => g.id !== lastGoal && !had.includes(g.id),
+  );
   return {
-    villainId: random.pick(villains.length ? villains : CAMPAIGN.villains).id,
+    villainId: villain.id,
     goalId: random.pick(goals.length ? goals : CAMPAIGN.goals).id,
   };
 };
@@ -455,6 +492,9 @@ export const startState = (campaign: Campaign): CampaignState => {
     prepared: 0,
     studied: [],
     seen: [],
+    moves: [],
+    lieutenants: {},
+    foes: {},
   };
   beginArc(state, campaign, 0);
   return state;

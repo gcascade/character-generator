@@ -576,6 +576,28 @@ export const narratorLine = (
 };
 
 /** An item as told: "a sword", "une épée". */
+/** Spec 020 stage 4: a lieutenant's name, with its epithet on first mention. */
+export const lieutenantName = (
+  id: string,
+  locale: Locale,
+  full = false,
+): string => {
+  const texts = CAMPAIGN_TEXTS[locale].lieutenants?.[id];
+  if (!texts) return '';
+  return full ? `${texts.name}, ${texts.epithet}` : texts.name;
+};
+
+/** Spec 020 stage 4: who swore the company's ruin (a side character met, or a group). */
+export const foeName = (
+  campaign: Campaign,
+  by: string,
+  locale: Locale,
+): string => {
+  if (by.startsWith('cast:'))
+    return castMember(campaign, by.slice(5))?.npc.firstName ?? '';
+  return CAMPAIGN_TEXTS[locale].foes?.[by]?.name ?? '';
+};
+
 export const itemName = (id: string, locale: Locale) =>
   CAMPAIGN_TEXTS[locale].items[id] ?? ARENA_TEXTS[locale].items[id]?.a ?? id;
 

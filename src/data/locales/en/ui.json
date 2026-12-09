@@ -882,5 +882,14 @@
   "campaign.skyCounted.night": "The dark counted against them.",
   "campaign.skyCounted.nightCover": "The dark hid them.",
   "effect.attitude.up": "{name} warms to the company: {word}",
-  "effect.attitude.down": "{name} cools towards the company: {word}"
+  "effect.attitude.down": "{name} cools towards the company: {word}",
+  "effect.lieutenant.met": "The company meets {name}",
+  "effect.lieutenant.beaten": "{name} is beaten for good",
+  "effect.lieutenant.spared": "{name} is spared",
+  "effect.lieutenant.escaped": "{name} gets away",
+  "effect.lieutenant.unmet": "{name}",
+  "campaign.hint.lieutenant": "One of the adversary's people. Beaten, they never come back; spared or escaped, they may cross the company's road again.",
+  "effect.sworn": "{name} swears the company's ruin",
+  "campaign.hint.sworn": "Someone now wants revenge: expect them to come back, on the road or in town, until amends are made.",
+  "effect.amends": "{name} lets the grudge go"
 }

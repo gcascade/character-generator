@@ -164,7 +164,13 @@
           "stealth": 5
         }
       }
-    }
+    },
+    "moveWeight": 4,
+    "wardPenalty": -10,
+    "returnWeight": 3,
+    "placeWeight": 1.5,
+    "lieutenantGuard": 0.6,
+    "swornWeight": 3
   },
   "situations": [
     {
