@@ -8,7 +8,12 @@ import {
 import { Box, Chip, Typography } from '@mui/material';
 import React, { FC } from 'react';
 import { characterOf } from '../../../content/campaign';
-import { clueArc, effectText, isBad } from '../../../content/campaignEffects';
+import {
+  clueArc,
+  effectText,
+  isBad,
+  shownEffects,
+} from '../../../content/campaignEffects';
 import {
   clueText,
   skyCounted,
@@ -138,7 +143,7 @@ const OutcomeView: FC<OutcomeViewProps> = ({ entry, text, exit, campaign }) => {
             flexWrap: 'wrap',
           }}
         >
-          {entry.effects.map((effect, i) => {
+          {shownEffects(entry.effects).map((effect, i) => {
             const { label, hint } = effectText(effect, campaign, t, locale);
             return (
               <li key={`${effect.kind}-${i}`}>

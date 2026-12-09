@@ -765,7 +765,6 @@
   "campaign.passive.ward.hint": "Aide contre les malédictions et les morts sans repos.",
   "campaign.passive.firestarter.hint": "Aide quand il faut du feu ; certaines options l'exigent.",
   "campaign.passive.beastfriend.hint": "Aide avec les animaux.",
-  "effect.attitude": "{name} : {word}",
   "campaign.hint.attitude": "Ce que ce personnage secondaire pense de la compagnie. Les amicaux aident, les hostiles mettent des bâtons dans les roues.",
   "campaign.attitude.hostile": "Hostile",
   "campaign.attitude.wary": "Méfiance",
@@ -881,5 +880,7 @@
   "campaign.skyCounted.storm": "L’orage a joué contre la compagnie.",
   "campaign.skyCounted.snow": "La neige a joué contre la compagnie.",
   "campaign.skyCounted.night": "L’obscurité a joué contre la compagnie.",
-  "campaign.skyCounted.nightCover": "L’obscurité a caché la compagnie."
+  "campaign.skyCounted.nightCover": "L’obscurité a caché la compagnie.",
+  "effect.attitude.up": "{name} se rapproche de la compagnie : {word}",
+  "effect.attitude.down": "{name} prend ses distances : {word}"
 }
