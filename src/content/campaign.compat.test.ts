@@ -4,7 +4,8 @@
  * `campaigns-pre-020.json` was recorded on the engine of spec 018/019, before any plot rule
  * (`RECORD_FIXTURES=pre`); `campaigns-020-rules1.json` on the engine of stage 1, before stage 2
  * (`RECORD_FIXTURES=rules1`); `campaigns-020-rules2.json` on the engine of stage 2, before stage 3
- * (`RECORD_FIXTURES=rules2`). Record again only if that engine itself is meant to change:
+ * (`RECORD_FIXTURES=rules2`); `campaigns-020-rules3.json` on the engine of stage 3, before stage 4
+ * (`RECORD_FIXTURES=rules3`). Record again only if that engine itself is meant to change:
  * `RECORD_FIXTURES=<set> npx vitest run src/content/campaign.compat.test.ts`.
  */
 import { writeFileSync } from 'node:fs';
@@ -15,6 +16,7 @@ import { createRandom, withSeededRandom } from './random';
 import pre020 from './__fixtures__/campaigns-pre-020.json';
 import rules1 from './__fixtures__/campaigns-020-rules1.json';
 import rules2 from './__fixtures__/campaigns-020-rules2.json';
+import rules3 from './__fixtures__/campaigns-020-rules3.json';
 
 type Fixture = { campaign: Campaign; arcs: string[] };
 
@@ -33,6 +35,11 @@ const FIXTURES = {
     file: 'src/content/__fixtures__/campaigns-020-rules2.json',
     prefix: 'rules2',
     data: rules2,
+  },
+  rules3: {
+    file: 'src/content/__fixtures__/campaigns-020-rules3.json',
+    prefix: 'rules3',
+    data: rules3,
   },
 } as const;
 
@@ -54,6 +61,8 @@ const told = (e: Entry) => [
   e.service,
   e.item,
   e.effects,
+  // Stage 3 on: each scene's sky (absent before, so older digests are unchanged).
+  ...(e.sky ? [e.sky] : []),
 ];
 
 /** FNV-1a over the JSON of each arc's entries. */
