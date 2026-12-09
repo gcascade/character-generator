@@ -1,6 +1,8 @@
 import {
+  leavingCampaign,
   noReturnCampaign,
   onward,
+  skyCampaign,
   vigilCampaign,
 } from '../../../test/stubs/Campaign.stubs';
 import { render, screen, within } from '@testing-library/react';
@@ -15,7 +17,14 @@ import {
   startState,
   townOf,
 } from '../../content/campaign';
-import { placeName, placeTitle } from '../../content/campaignText';
+import {
+  exitOf,
+  leavingLine,
+  pendingSetting,
+  placeName,
+  placeTitle,
+  renderDecision,
+} from '../../content/campaignText';
 import { CAMPAIGN_TEXTS } from '../../content/data';
 import enUi from '../../data/locales/en/ui.json';
 import { generateRandomCharacter } from '../../content/generate';
@@ -608,6 +617,49 @@ describe('Campaign page (spec 018)', () => {
     expect(
       screen.getByRole('region', { name: 'The watch' }),
     ).toBeInTheDocument();
+  });
+
+  it('tells the outcome, its exit, the leaving, then the roads, in that order (spec 020 stage 3)', async () => {
+    const { campaign, state } = leavingCampaign('failure');
+    saveCampaigns({ campaigns: [campaign], npcUse: {} });
+    renderPage(`/campaign/${campaign.id}`);
+    const showAll = screen.queryByRole('button', {
+      name: 'Show the whole text',
+    });
+    if (showAll) await userEvent.click(showAll);
+    const at = state.history.findLastIndex((e) => e.kind !== 'announcement');
+    const exit = exitOf(state, campaign, at, 'en')!;
+    const leaving = leavingLine(campaign, state, at, 'en')!;
+    const road = renderDecision(state, campaign, 'en')!.options[0].label;
+    expect(
+      within(screen.getByRole('region', { name: 'Failure' })).getByText(exit),
+    ).toBeInTheDocument();
+    const text = document.body.textContent!;
+    const order = [
+      text.indexOf('Failure'),
+      text.indexOf(exit),
+      text.indexOf(leaving),
+      text.lastIndexOf(road),
+    ];
+    expect(order.every((n) => n >= 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+  });
+
+  it('opens a scene on its sky, named in the header with no number (spec 020 stage 3)', async () => {
+    const { campaign, state } = skyCampaign('fog');
+    saveCampaigns({ campaigns: [campaign], npcUse: {} });
+    renderPage(`/campaign/${campaign.id}`);
+    const showAll = screen.queryByRole('button', {
+      name: 'Show the whole text',
+    });
+    if (showAll) await userEvent.click(showAll);
+    expect(screen.getByText(/, fog$/)).toBeInTheDocument();
+    const setting = pendingSetting(campaign, state, 'en')!;
+    expect(
+      within(screen.getByRole('region', { name: 'The tale' })).getAllByText(
+        setting,
+      ).length,
+    ).toBeGreaterThan(0);
   });
 
   it('says when a campaign no longer exists', () => {

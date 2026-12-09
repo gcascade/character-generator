@@ -866,5 +866,20 @@
   "campaign.quest.notebook": "Le carnet de quête",
   "campaign.reason.noReturn": "La compagnie a assez attendu",
   "campaign.quest.day": "Jour {day}",
-  "campaign.journal.tale": "Ce qui s'est passé"
+  "campaign.journal.tale": "Ce qui s'est passé",
+  "campaign.sky.label": "Ciel : {time}, {weather}",
+  "campaign.sky.hint.dawn": "L’aube : la première lumière.",
+  "campaign.sky.hint.day": "Le plein jour.",
+  "campaign.sky.hint.dusk": "Le crépuscule : la lumière s’en va.",
+  "campaign.sky.hint.night": "La nuit : on voit moins bien, on se cache mieux.",
+  "campaign.sky.hint.clear": "Un ciel dégagé.",
+  "campaign.sky.hint.rain": "La pluie : on est trempé, rien de pire.",
+  "campaign.sky.hint.fog": "Le brouillard : on voit mal au loin.",
+  "campaign.sky.hint.storm": "L’orage : dur de grimper, de nager ou de courir.",
+  "campaign.sky.hint.snow": "La neige : dur de vivre de la nature.",
+  "campaign.skyCounted.fog": "Le brouillard a joué contre la compagnie.",
+  "campaign.skyCounted.storm": "L’orage a joué contre la compagnie.",
+  "campaign.skyCounted.snow": "La neige a joué contre la compagnie.",
+  "campaign.skyCounted.night": "L’obscurité a joué contre la compagnie.",
+  "campaign.skyCounted.nightCover": "L’obscurité a caché la compagnie."
 }

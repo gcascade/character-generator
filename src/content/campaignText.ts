@@ -1,6 +1,7 @@
 import type { Locale } from '../i18n';
 import type { Character, Gender } from '../types/character';
 import type {
+  Modifier,
   Campaign,
   CampAction,
   CampaignState,
@@ -31,6 +32,7 @@ import { renderCharacter } from './character';
 import { label } from './labels';
 import { createRandom } from './random';
 import { foundOfKind, shownOptions } from './campaignClues';
+import { skyModifiers } from './campaignSky';
 import type { Voice } from './storedPlayback';
 
 const GENDERS: Record<'m' | 'f' | 'n', Gender> = {
@@ -830,4 +832,65 @@ export const settingLine = (
   const lines = CAMPAIGN_TEXTS[locale].settings[sky.time]?.[sky.weather];
   if (!lines?.length) return undefined;
   return withPlace(createRandom(`setting:${key}`).pick(lines), place, locale);
+};
+
+/** Where the entry at `index` opens a scene with a sky (rules ≥ 3), the scene's setting. */
+export const settingOf = (
+  campaign: Campaign,
+  state: CampaignState,
+  index: number,
+  locale: Locale,
+) => {
+  const entry = state.history[index];
+  if (entry?.kind !== 'situation' || !entry.sky) return undefined;
+  for (let j = index - 1; j >= 0; j--) {
+    const before = state.history[j];
+    if (before.kind === 'announcement') continue;
+    if (before.kind === 'situation' && before.situationId === entry.situationId)
+      return undefined;
+    break;
+  }
+  return settingLine(
+    entry.sky,
+    placeAt(state, index),
+    locale,
+    `${campaign.seed}:${entry.index}`,
+  );
+};
+
+/** The setting of the scene now waiting, when it has just begun (the same line `settingOf` tells later). */
+export const pendingSetting = (
+  campaign: Campaign,
+  state: CampaignState,
+  locale: Locale,
+) => {
+  const sky = state.situation?.sky;
+  if (state.pending?.kind !== 'situation' || !sky) return undefined;
+  const last = state.history.findLast((e) => e.kind !== 'announcement');
+  if (last?.kind === 'situation' && last.situationId === state.situation!.id)
+    return undefined;
+  return settingLine(
+    sky,
+    state.place,
+    locale,
+    `${campaign.seed}:${state.index}`,
+  );
+};
+
+/** What the sky did to the entry's roll, told after it (never before the choice). */
+export const skyCounted = (entry: Entry): Modifier[] => {
+  if (entry.roll === undefined || entry.inTown || !entry.sky) return [];
+  const option = situationById(entry.situationId ?? '')?.nodes[
+    entry.node ?? ''
+  ]?.options.find((o) => o.id === entry.option);
+  return option?.skill ? skyModifiers(entry.sky, option.skill) : [];
+};
+
+/** The ui key telling one of `skyCounted`'s modifiers (`campaign.skyCounted.<key>`). */
+export const skyCountedKey = (
+  modifier: Modifier,
+): 'fog' | 'storm' | 'snow' | 'night' | 'nightCover' => {
+  const part = modifier.source.replace(/^sky\./, '');
+  if (part === 'night' && modifier.value > 0) return 'nightCover';
+  return part as 'fog' | 'storm' | 'snow' | 'night';
 };

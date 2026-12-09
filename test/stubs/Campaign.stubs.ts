@@ -13,6 +13,7 @@ import type {
   Campaign,
   CampaignState,
   OptionView,
+  Weather,
 } from '../../src/types/campaign';
 import { cluesFor, revealClue } from '../../src/content/campaignClues';
 import { createRandom } from '../../src/content/random';
@@ -306,4 +307,42 @@ export const studyCampaign = () => {
   let played = { campaign, state: knowing(campaign, structuredClone(state)) };
   played = choose(played.campaign, played.state, 0);
   return choose(played.campaign, played.state, 0);
+};
+
+/** Spec 020 stage 3: a scene waiting under the given weather (snow only falls in winter). */
+export const skyCampaign = (weather: Weather = 'fog') =>
+  playUntil((s) => {
+    const last = s.history.findLast((e) => e.kind !== 'announcement');
+    return (
+      s.pending?.kind === 'situation' &&
+      s.situation?.sky?.weather === weather &&
+      // The scene has just begun: its setting is told.
+      !(last?.kind === 'situation' && last.situationId === s.situation.id)
+    );
+  }, `sky-${weather}`);
+
+/**
+ * Spec 020 stage 3: a scene just ended with the given outcome, and the company is at a crossroads, so the outcome, its
+ * exit line, the leaving line and the roads are told in that order.
+ */
+export const leavingCampaign = (outcome = 'failure') => {
+  for (let n = 0; n < 40; n++) {
+    const played = playUntil((s) => {
+      const last = s.history.findLast((e) => e.kind !== 'announcement');
+      return (
+        s.pending?.kind === 'crossroads' &&
+        last?.kind === 'situation' &&
+        last.outcome === outcome
+      );
+    }, `leaving-${n}`);
+    const last = played.state.history.findLast(
+      (e) => e.kind !== 'announcement',
+    );
+    if (
+      played.state.pending?.kind === 'crossroads' &&
+      last?.outcome === outcome
+    )
+      return played;
+  }
+  throw new Error('no leaving found');
 };

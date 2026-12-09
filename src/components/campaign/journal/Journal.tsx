@@ -10,7 +10,13 @@ import React, { FC } from 'react';
 import { characterOf } from '../../../content/campaign';
 import { epilogueOf } from '../../../content/campaignEpilogue';
 import { questOf, type QuestView } from '../../../content/campaignQuest';
-import { entryOption, renderEntry } from '../../../content/campaignText';
+import {
+  entryOption,
+  exitOf,
+  leavingLine,
+  renderEntry,
+  settingOf,
+} from '../../../content/campaignText';
 import { useLocale, useT } from '../../../i18n';
 import { outcomeToken } from '../../../themes/palette';
 import type { Voice } from '../../../content/storedPlayback';
@@ -121,12 +127,24 @@ const Journal: FC<JournalProps> = ({ campaign, state, voice = 'classic' }) => {
                   </li>
                 );
               }
+              const index = state.history.indexOf(entry);
+              const setting = settingOf(campaign, state, index, locale);
+              const exit = exitOf(state, campaign, index, locale);
+              const leaving = leavingLine(campaign, state, index, locale);
               const name =
                 (entry.actor &&
                   characterOf(campaign, entry.actor)?.firstName) ||
                 '';
               return (
                 <li key={`${entry.index}-${i}`}>
+                  {setting && (
+                    <Typography
+                      variant="body2"
+                      sx={{ color: 'text.secondary', mb: 0.5 }}
+                    >
+                      {setting}
+                    </Typography>
+                  )}
                   <Typography variant="body2" sx={{ fontWeight: 600 }}>
                     {entryOption(entry, locale, campaign)}
                     {name && ` — ${name}`}{' '}
@@ -145,7 +163,20 @@ const Journal: FC<JournalProps> = ({ campaign, state, voice = 'classic' }) => {
                   </Typography>
                   <Typography variant="body2">
                     {renderEntry(entry, state, campaign, locale)}
+                    {exit && ` ${exit}`}
                   </Typography>
+                  {leaving && (
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        color: 'text.secondary',
+                        fontStyle: 'italic',
+                        mt: 0.5,
+                      }}
+                    >
+                      {leaving}
+                    </Typography>
+                  )}
                 </li>
               );
             })}

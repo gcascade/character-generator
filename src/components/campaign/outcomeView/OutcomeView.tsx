@@ -9,7 +9,11 @@ import { Box, Chip, Typography } from '@mui/material';
 import React, { FC } from 'react';
 import { characterOf } from '../../../content/campaign';
 import { clueArc, effectText, isBad } from '../../../content/campaignEffects';
-import { clueText } from '../../../content/campaignText';
+import {
+  clueText,
+  skyCounted,
+  skyCountedKey,
+} from '../../../content/campaignText';
 import { useLocale, useT } from '../../../i18n';
 import { outcomeToken } from '../../../themes/palette';
 import type { Campaign, Entry, Outcome } from '../../../types/campaign';
@@ -27,11 +31,13 @@ type OutcomeViewProps = {
   entry: Entry;
   /** The outcome as told. */
   text: string;
+  /** Spec 020 stage 3: what the outcome meant, when it ended the scene. */
+  exit?: string;
   campaign: Campaign;
 };
 
 /** What a choice gave: the roll, the outcome, its text and consequences (spec 018). */
-const OutcomeView: FC<OutcomeViewProps> = ({ entry, text, campaign }) => {
+const OutcomeView: FC<OutcomeViewProps> = ({ entry, text, exit, campaign }) => {
   const t = useT();
   const { locale } = useLocale();
   const Icon = ICONS[entry.outcome];
@@ -95,6 +101,7 @@ const OutcomeView: FC<OutcomeViewProps> = ({ entry, text, campaign }) => {
         </Typography>
       </Box>
       <Typography variant="story">{text}</Typography>
+      {exit && <Typography variant="story">{exit}</Typography>}
       {entry.knew?.map((id) => (
         // Spec 020 stage 2: what the company knew is told after the roll, never on the cards.
         <Typography key={id} variant="body2" sx={{ color: 'text.secondary' }}>
@@ -107,6 +114,16 @@ const OutcomeView: FC<OutcomeViewProps> = ({ entry, text, campaign }) => {
               locale,
             ),
           })}
+        </Typography>
+      ))}
+      {skyCounted(entry).map((modifier) => (
+        // Spec 020 stage 3: the sky is told after the roll, never before the choice.
+        <Typography
+          key={modifier.source}
+          variant="body2"
+          sx={{ color: 'text.secondary' }}
+        >
+          {t(`campaign.skyCounted.${skyCountedKey(modifier)}`)}
         </Typography>
       ))}
       {entry.effects.length > 0 && (

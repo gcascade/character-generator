@@ -8,6 +8,9 @@ import type { CampaignState } from '../types/campaign';
 import { choose, replay, retire, startCampaign, startState } from './campaign';
 import { CAMPAIGN_TEXTS } from './data';
 import { chronicleHtml, chronicleOf, chronicleText } from './campaignChronicle';
+import { escapeHtml } from './arenaChronicle';
+import { exitOf, leavingLine, settingOf } from './campaignText';
+import { travelledCampaign } from '../../test/stubs/Campaign.stubs';
 import { epilogueOf, fateOf } from './campaignEpilogue';
 import { createRandom } from './random';
 
@@ -197,4 +200,24 @@ describe('campaign epilogues (spec 018 FR-006o)', () => {
       }
     },
   );
+});
+
+describe('campaign chronicle, stage 3 (spec 020)', () => {
+  it('tells settings, exits and leavings, escaped in the page', () => {
+    const { campaign, state } = travelledCampaign(2, 'chronicle-sky');
+    const lines = state.history.flatMap((_, i) => [
+      settingOf(campaign, state, i, 'en'),
+      exitOf(state, campaign, i, 'en'),
+      leavingLine(campaign, state, i, 'en'),
+    ]);
+    const told = lines.filter((l): l is string => !!l);
+    expect(told.length).toBeGreaterThan(5);
+    const text = chronicleText(chronicleOf(campaign, state, 'en'));
+    for (const line of told) expect(text).toContain(line);
+    const html = chronicleHtml(chronicleOf(campaign, state, 'fr'));
+    const fr = state.history
+      .map((_, i) => leavingLine(campaign, state, i, 'fr'))
+      .filter((l): l is string => !!l);
+    for (const line of fr) expect(html).toContain(escapeHtml(line));
+  });
 });

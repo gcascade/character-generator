@@ -61,9 +61,13 @@ import {
   townOf,
 } from '../../content/campaign';
 import HintChip from '../../components/common/hintChip/HintChip';
+import SkyChip from '../../components/campaign/skyChip/SkyChip';
 import {
+  exitOf,
   goalOf,
+  leavingLine,
   narratorLine,
+  pendingSetting,
   openingLines,
   placeTitle,
   renderDecision,
@@ -89,11 +93,11 @@ const lastDecision = (state: CampaignState) => {
   for (let i = state.history.length - 1; i >= 0; i--) {
     const entry = state.history[i];
     if (entry.kind !== 'announcement') {
-      return { entry, announced: announced.reverse() };
+      return { entry, at: i, announced: announced.reverse() };
     }
     announced.push(entry);
   }
-  return { entry: undefined, announced: announced.reverse() };
+  return { entry: undefined, at: -1, announced: announced.reverse() };
 };
 
 /** The dice take longer when the tale is told slowly. */
@@ -123,7 +127,7 @@ const taleLines = (
     ),
   });
   const lines: TaleLine[] = [];
-  const { entry: last, announced } = lastDecision(state);
+  const { entry: last, at, announced } = lastDecision(state);
   if (last?.kind === 'situation' || last?.kind === 'crossroads') {
     const death = last.effects.find((e) => e.kind === 'death');
     if (death && 'member' in death) lines.push(say('death', death.member));
@@ -133,6 +137,9 @@ const taleLines = (
       lines.push(say('dire', last.actor));
     }
   }
+  // Spec 020 stage 3: the company leaves the scene that just ended, before what comes next.
+  const leaving = at >= 0 && leavingLine(campaign, state, at, locale);
+  if (leaving) lines.push({ text: leaving, leaving: true });
   // Time told by the narrator: the season, hunger, the adversary's advance (stage 2).
   for (const entry of announced) {
     lines.push({
@@ -163,7 +170,12 @@ const taleLines = (
   const told =
     (state.pending?.kind === 'town' && inTown) ||
     (state.pending?.kind === 'service' && last?.kind === 'service');
-  if (scene && !told) lines.push({ text: scene });
+  if (scene && !told) {
+    // Spec 020 stage 3: a new scene opens on its sky and its place.
+    const setting = pendingSetting(campaign, state, locale);
+    if (setting) lines.push({ text: setting });
+    lines.push({ text: scene });
+  }
   return lines;
 };
 
@@ -191,13 +203,14 @@ const Play: FC<{ id: string }> = ({ id }) => {
     const { campaign, state } = playing;
     const decision = renderDecision(state, campaign, locale);
     const last = state.log.at(-1);
-    const { entry: decided } = lastDecision(state);
+    const { entry: decided, at } = lastDecision(state);
     const shownOutcome = decided?.kind !== 'arcEnd' ? decided : undefined;
     return {
       decision,
       outcome: shownOutcome && {
         entry: shownOutcome,
         text: renderEntry(shownOutcome, state, campaign, locale),
+        exit: exitOf(state, campaign, at, locale),
       },
       lines: taleLines(campaign, state, voice, locale, decision?.text ?? ''),
       last,
@@ -336,6 +349,9 @@ const Play: FC<{ id: string }> = ({ id }) => {
               color={dangerOf(state.place) === 'high' ? 'error' : 'default'}
             />
           )}
+          {state.pending?.kind === 'situation' && state.situation?.sky && (
+            <SkyChip sky={state.situation.sky} />
+          )}
           {building && BuildingIcon && (
             <>
               <Typography variant="body2" aria-hidden>
@@ -387,6 +403,7 @@ const Play: FC<{ id: string }> = ({ id }) => {
                   <OutcomeView
                     entry={view.outcome.entry}
                     text={view.outcome.text}
+                    exit={view.outcome.exit}
                     campaign={campaign}
                   />
                 )}
