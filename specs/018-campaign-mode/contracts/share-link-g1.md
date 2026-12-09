@@ -19,3 +19,6 @@ and goals are drawn again from the seed). A link that cannot be read shows "This
 The shared arc is the last one in the payload. The view is read-only; "Start my own campaign with this company" starts
 a new campaign (new seed) with the company of that arc, without ids or portraits. Later versions get a new prefix
 (`g2.`), and `g1.` is still read.
+
+Spec 020 adds an optional 6th element `rules` to each arc entry: see
+[the addendum](../../020-campaign-plot/contracts/share-link-g1.md).

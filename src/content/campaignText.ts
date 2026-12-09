@@ -2,10 +2,12 @@ import type { Locale } from '../i18n';
 import type { Character, Gender } from '../types/character';
 import type {
   Campaign,
+  CampAction,
   CampaignState,
   Entry,
   OptionView,
   Place,
+  RolledOutcome,
 } from '../types/campaign';
 import { fillActorText, type TextActor } from './arenaText';
 import {
@@ -156,7 +158,15 @@ export const placeTitle = (place: Place, locale: Locale) =>
   capitalized(placeName(place, locale));
 
 export type RenderedDecision = {
-  kind: 'situation' | 'crossroads' | 'town' | 'service' | 'arcEnd' | 'recruit';
+  kind:
+    | 'situation'
+    | 'crossroads'
+    | 'town'
+    | 'service'
+    | 'arcEnd'
+    | 'recruit'
+    | 'watch'
+    | 'camp';
   /** The scene (or follow-up) text; empty for an arc end. */
   text: string;
   /** The member the scene names, if any. */
@@ -193,6 +203,28 @@ export const renderDecision = (
         ...o,
         label: o.destination ? placeTitle(o.destination.place, locale) : o.id,
       })),
+    };
+  }
+  if (pending.kind === 'watch' || pending.kind === 'camp') {
+    // Spec 020: the vigil before an act.
+    const vigil = CAMPAIGN_TEXTS[locale].vigil;
+    const prompt = createRandom(`${campaign.seed}:vigil:${state.index}`).pick(
+      pending.kind === 'watch' ? vigil.watchPrompt : vigil.campPrompt,
+    );
+    return {
+      kind: pending.kind,
+      text: prompt,
+      options: pending.options.map((o) => {
+        const name = o.actor ? characterOf(campaign, o.actor)?.firstName : '';
+        return {
+          ...o,
+          label:
+            pending.kind === 'watch'
+              ? vigil.options.watch.replace('{name}', name ?? '')
+              : (vigil.options[o.id as CampAction] ?? o.id),
+          ...(name && { actorName: name }),
+        };
+      }),
     };
   }
   if (pending.kind === 'recruit') {
@@ -295,6 +327,13 @@ export const renderEntry = (
       entry.cast,
     );
   }
+  if (
+    entry.kind === 'vigil' ||
+    entry.kind === 'watch' ||
+    entry.kind === 'camp'
+  ) {
+    return vigilLine(entry, campaign, locale, arc);
+  }
   if (entry.kind === 'recruit') {
     // A welcome is told by the narrator; a refusal by the company.
     if (entry.accepted) return '';
@@ -318,6 +357,51 @@ export const renderEntry = (
     namesFor(state, campaign, { actor: entry.actor, other: entry.other }),
     villainOf(campaign, arc, locale),
     castExtras(campaign, entry.cast, locale),
+  );
+};
+
+/** The vigil in words (spec 020): the talk by the fire, the watch, the camp action. */
+export const vigilLine = (
+  entry: Entry,
+  campaign: Campaign,
+  locale: Locale,
+  arc: number,
+): string => {
+  const vigil = CAMPAIGN_TEXTS[locale].vigil;
+  const random = createRandom(
+    `${campaign.seed}:vigil:line:${entry.index}:${entry.kind}`,
+  );
+  let lines: string[];
+  let actor = entry.actor;
+  let other = entry.other;
+  if (entry.kind === 'vigil') {
+    const bond = entry.effects.find((e) => e.kind === 'bond');
+    lines = !other
+      ? vigil.alone
+      : entry.effects.some((e) => e.kind === 'reveal')
+        ? vigil.secret
+        : bond && bond.kind === 'bond' && bond.value < 0
+          ? vigil.apart
+          : vigil.closer;
+  } else if (entry.kind === 'watch') {
+    lines = vigil.watch[entry.outcome as RolledOutcome] ?? vigil.watch.success;
+  } else if (entry.option === 'mend') {
+    lines = vigil.camp.mend;
+  } else {
+    const cured = entry.effects.find((e) => e.kind === 'cure');
+    // Tended: the line names the one cared for.
+    if (cured && cured.kind === 'cure' && cured.member) {
+      actor = cured.member;
+      other = undefined;
+      lines = vigil.camp.tend.cured;
+    } else {
+      lines = vigil.camp.tend.rested;
+    }
+  }
+  return fill(
+    random.pick(lines),
+    [actorFor(campaign, actor ?? other), actorFor(campaign, other ?? actor)],
+    villainOf(campaign, arc, locale),
   );
 };
 
@@ -458,11 +542,26 @@ export const openingLines = (
     fill(random.pick(texts.placeScenes[state.place.kind]), [], villain, extras),
   ].join(' ');
   const rumour = fill(random.pick(texts.rumours), [], villain, extras);
+  // Spec 020: the lead begins.
+  const lead = CAMPAIGN_TEXTS[locale].acts.lead.opening;
+  const act =
+    state.act === 'lead' && lead
+      ? [
+          fill(
+            createRandom(`${campaign.seed}:opening:act:${state.arc}`).pick(
+              lead,
+            ),
+            [],
+            villain,
+          ),
+        ]
+      : [];
   if (state.arc === 0) {
     const lines = [
       scene,
       `${rumour} ${random.pick(texts.prologue)}`,
       ...(goal ? [goal] : []),
+      ...act,
       fill(
         random.pick(free.length === 1 ? texts.members.one : texts.members.many),
         [],
@@ -490,6 +589,7 @@ export const openingLines = (
     `${random.pick(texts.arc)} ${scene}`,
     rumour,
     ...(goal ? [goal] : []),
+    ...act,
   ];
   if (free.length) {
     lines.push(

@@ -4846,6 +4846,16 @@
       "announce-traitor": [
         "Ainsi, {npc} n'a jamais été du côté de la compagnie. Chaque mot aimable, chaque feu partagé menait à cela.",
         "Le masque tombe : {npc} œuvre contre la compagnie depuis le début."
+      ],
+      "announce-act-hunt": [
+        "La piste est trouvée. Commence la traque : la compagnie suit {villain} pas à pas, et {villain} ne restera pas les bras croisés.",
+        "Un premier fil mène quelque part. La compagnie se lance sur les traces qui mènent à {villain}, et chaque route la rapproche.",
+        "L'enquête est finie. Reste à acculer {villain} avant que son plan ne soit achevé."
+      ],
+      "announce-act-confrontation": [
+        "Plus de routes ni de rumeurs. La compagnie va affronter {villain}. Ce qui suit décidera de la quête.",
+        "La traque touche à sa fin. Devant la compagnie attend {villain}, et l'issue de la quête « {goal} ».",
+        "Voici l'heure. Une dernière porte sépare la compagnie et {villain}."
       ]
     },
     "epic": {
@@ -4928,6 +4938,16 @@
       "announce-traitor": [
         "Trahison dévoilée ! {npc} jette le masque et rejoint l'ennemi !",
         "Voyez la fausse amitié ! {npc} a vendu aux ténèbres la confiance de la compagnie !"
+      ],
+      "announce-act-hunt": [
+        "Oyez ! La piste luit dans l'ombre comme une veine d'argent ! La traque commence, {villain} n'a qu'à bien se tenir, et le vent lui-même choisit son camp !",
+        "Le premier sceau est brisé ! Les héros s'élancent sur les traces qui mènent à {villain}, et la terre retient son souffle !",
+        "D'un murmure, un chemin ! D'un chemin, une chasse ! Que tremble {villain} : la traque est lancée !"
+      ],
+      "announce-act-confrontation": [
+        "L'heure du jugement a sonné ! Devant les héros se dresse {villain}, et les chants diront la suite !",
+        "Ici finit la traque, ici commence la légende ! La compagnie marche sur {villain} !",
+        "L'acier et le courage, plus rien d'autre ! La bataille finale pour la quête « {goal} » attend !"
       ]
     },
     "sarcastic": {
@@ -5010,6 +5030,16 @@
       "announce-traitor": [
         "Surprise : {npc} trahissait la compagnie. Qui aurait pu le deviner ? N'importe qui avec des yeux.",
         "Et {npc} travaille pour le camp d'en face. Quel choc. Vraiment. Notez-le quelque part."
+      ],
+      "announce-act-hunt": [
+        "Tiens, un vrai indice. La compagnie traque officiellement {villain}. Essayez de ne pas vous perdre.",
+        "Bravo, vous avez trouvé la piste. Vient maintenant le moment où {villain} vous remarque.",
+        "Deuxième acte. Même compagnie, moins de vivres, et {villain} toujours un pas devant."
+      ],
+      "announce-act-confrontation": [
+        "Bon, nous y sommes. {villain} est juste là. Ce que vous gardiez pour plus tard, c'est maintenant.",
+        "Fini de flâner. L'heure est venue d'affronter {villain}, et j'espère que quelqu'un a un plan.",
+        "Le grand final. La quête « {goal} », d'une manière ou d'une autre. Plutôt l'autre, d'expérience."
       ]
     }
   },
@@ -5533,5 +5563,90 @@
     "La Compagnie du Clou Tordu",
     "La Confrérie du Chêne Creux",
     "Les Busards du Crépuscule"
-  ]
+  ],
+  "acts": {
+    "lead": {
+      "name": "L'enquête",
+      "sentence": [
+        "La compagnie cherche une piste qui mène à {villain}.",
+        "La compagnie rassemble ce qu'elle peut avant que la nouvelle ne parvienne à {villain}."
+      ],
+      "opening": [
+        "L'enquête commence : quelque part sur ces routes débute la piste qui mène à {villain}.",
+        "D'abord, une piste. Quelqu'un, quelque part, a vu passer {villain}."
+      ]
+    },
+    "hunt": {
+      "name": "La traque",
+      "sentence": [
+        "La compagnie suit la piste et se rapproche du repaire où se terre {villain}.",
+        "La compagnie talonne {villain}, et {villain} le sait."
+      ]
+    },
+    "confrontation": {
+      "name": "La confrontation",
+      "sentence": [
+        "La compagnie fait enfin face à {villain}.",
+        "Tout se joue maintenant : la compagnie contre {villain}."
+      ]
+    }
+  },
+  "vigil": {
+    "closer": [
+      "Au coin du feu, {actor} et {other} parlent tard dans la nuit et se découvrent bien plus d'accord que prévu.",
+      "{actor} partage le reste du thé avec {other}. Peu de mots, mais quelque chose s'apaise entre les deux.",
+      "De garde ensemble une heure, {actor} et {other} échangent des histoires et rient doucement dans le noir."
+    ],
+    "apart": [
+      "Au coin du feu, {actor} et {other} se disputent sur la route à suivre, et les mots traînent après que les braises se sont éteintes.",
+      "{actor} lance une remarque blessante à {other}. Le silence qui suit dure jusqu'au matin.",
+      "{actor} et {other} partagent le feu, mais guère plus : un vieux désaccord se ravive."
+    ],
+    "secret": [
+      "Au coin du feu, {actor} confie à {other} ce qui n'avait jamais été dit. {other} écoute, et le garde pour soi.",
+      "La nuit est longue et le feu bas. {actor} avoue enfin à {other} la vérité portée jusque-là."
+    ],
+    "alone": [
+      "{actor} campe en solitaire. Le feu crépite, la nuit est longue, et personne ne répond.",
+      "En solitaire devant un petit feu, {actor} écoute l'obscurité et pense à la route à venir."
+    ],
+    "watchPrompt": [
+      "La compagnie établit son camp pour la nuit. Qui monte la garde ?",
+      "La nuit tombe sur le camp. Quelqu'un doit veiller. Qui ?"
+    ],
+    "campPrompt": [
+      "Avant l'aube, il reste le temps pour une chose encore.",
+      "La nuit est calme à présent. Que fait la compagnie avant de repartir ?"
+    ],
+    "watch": {
+      "critical-success": [
+        "{actor} monte une garde parfaite : la nuit passe sans un bruit, et tout le monde se réveille reposé."
+      ],
+      "success": ["{actor} monte la garde. La nuit passe tranquillement."],
+      "failure": [
+        "{actor} somnole une heure. Au réveil, un renard a visité les provisions : quelques rations ont disparu."
+      ],
+      "critical-failure": [
+        "{actor} s'endort à son poste. Quelque chose surgit de l'obscurité, et {other} reçoit une blessure avant que la bête ne soit chassée."
+      ]
+    },
+    "camp": {
+      "tend": {
+        "cured": [
+          "La compagnie passe les heures avant l'aube à soigner {actor}, qui repart en meilleur état."
+        ],
+        "rested": [
+          "Personne n'a besoin de soins. La compagnie dort un peu plus longtemps et repart reposée."
+        ]
+      },
+      "mend": [
+        "La compagnie répare bottes et sangles et cueille ce que les bois offrent : tout le monde repart reposé, avec quelques rations de plus."
+      ]
+    },
+    "options": {
+      "tend": "Soigner les blessures",
+      "mend": "Réparer l'équipement et cueillir",
+      "watch": "{name} monte la garde"
+    }
+  }
 }

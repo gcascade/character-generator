@@ -9,6 +9,7 @@ import {
 } from '../types/campaign';
 import { castFor, drawArc, recruitsFor } from './campaign';
 import { CAMPAIGN } from './data';
+import { clampRules } from './campaignPlot';
 import { storedCharacterSchema } from './storedCharacter';
 import { parseNpc } from './storedNpc';
 
@@ -52,6 +53,14 @@ const arcSchema = z.object({
     .optional()
     .catch(undefined),
   recruits: z.array(memberSchema).max(6).optional().catch(undefined),
+  /** Spec 020: plot rules (integer, clamped to `0..PLOT_RULES`; anything else is dropped). */
+  rules: z
+    .number()
+    .int()
+    .min(0)
+    .transform(clampRules)
+    .optional()
+    .catch(undefined),
 });
 
 const isoDate = z.string().max(40);
@@ -88,6 +97,7 @@ export const campaignSchema = z
         : drawn.goalId;
       const repaired: Arc = { ...arc, villainId, goalId };
       if (!repaired.placeId) delete repaired.placeId;
+      if (!repaired.rules) delete repaired.rules;
       // Arcs from before stage 5 meet a generated cast (the same for a seed and an arc).
       repaired.cast =
         (arc.cast as CastMember[] | undefined) ?? castFor(campaign.seed, n);

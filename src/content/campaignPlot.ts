@@ -1,0 +1,65 @@
+/**
+ * Campaign plot (spec 020): plot rules per arc, and the three acts laid over the arc's situations.
+ * Pure and seeded; nothing here is stored except the arc's `rules`.
+ */
+import type { Act, Campaign, Situation, Stage } from '../types/campaign';
+import { CAMPAIGN } from './data';
+import { createRandom } from './random';
+
+/**
+ * The plot rules new arcs begin with. Each delivery stage of spec 020 raises it; an arc keeps the rules it began with,
+ * so arcs begun earlier replay exactly as they were told (research R1).
+ */
+export const PLOT_RULES = 1;
+
+/** The plot rules of an arc (0: begun before spec 020). */
+export const rulesOf = (campaign: Campaign, arc: number) =>
+  campaign.arcs[arc]?.rules ?? 0;
+
+/** Clamps stored or shared rules to what this version knows. */
+export const clampRules = (rules: number) =>
+  Math.max(0, Math.min(PLOT_RULES, Math.floor(rules)));
+
+export type ActPlan = { huntAt: number; confrontAt: number };
+
+/**
+ * Where the hunt and the confrontation begin, in situations (research R2): the lead from `leadMin` to half the arc,
+ * the hunt at least `huntMin`, the confrontation is the climax. Its own stream, so `arcPlan` is unchanged.
+ */
+export const actPlan = (seed: string, arc: number, length: number): ActPlan => {
+  const T = CAMPAIGN.tuning;
+  const confrontAt = length - 1;
+  const most = Math.max(
+    T.leadMin,
+    Math.min(Math.floor((length - 1) / 2), confrontAt - T.huntMin),
+  );
+  const random = createRandom(`${seed}:acts:${arc}`);
+  return { huntAt: T.leadMin + random.int(most - T.leadMin + 1), confrontAt };
+};
+
+/** The act of a situation's turn. */
+export const actAt = (turn: number, plan: ActPlan): Act =>
+  turn >= plan.confrontAt
+    ? 'confrontation'
+    : turn >= plan.huntAt
+      ? 'hunt'
+      : 'lead';
+
+/** The acts a situation may be drawn in: its own list, else from its stages. */
+export const actsOf = (situation: Situation): readonly Act[] => {
+  if (situation.acts) return situation.acts;
+  const acts = new Set<Act>();
+  const from: Record<Stage, Act[]> = {
+    opening: ['lead'],
+    middle: ['lead', 'hunt'],
+    twist: ['hunt'],
+    climax: ['confrontation'],
+  };
+  for (const stage of situation.stages)
+    for (const act of from[stage]) acts.add(act);
+  return [...acts];
+};
+
+/** The act that follows another. */
+export const nextAct = (act: Act): Act | undefined =>
+  act === 'lead' ? 'hunt' : act === 'hunt' ? 'confrontation' : undefined;

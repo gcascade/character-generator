@@ -8,6 +8,8 @@ import { brennaThistledown } from '../../test/stubs/Npc.stubs';
 import type { Campaign, CampaignState } from '../types/campaign';
 import { choose, replay, startCampaign, startState } from './campaign';
 import { CAMPAIGN } from './data';
+import { PLOT_RULES } from './campaignPlot';
+import fixtures from './__fixtures__/campaigns-pre-020.json';
 import { createRandom } from './random';
 import {
   CAMPAIGN_PREFIX,
@@ -81,6 +83,28 @@ describe('campaign arc links (spec 018 US4)', () => {
       choices: [campaign.choices[0].slice(0, -1)],
     };
     sameStory(state, replay(original));
+  });
+
+  it('carries the plot rules of each arc (spec 020)', async () => {
+    const { campaign } = played(2);
+    expect(campaign.arcs.every((a) => a.rules === PLOT_RULES)).toBe(true);
+    const shared = await decodeCampaignArc(
+      await encodeCampaignArc(campaign, campaign.arcs.length - 1),
+    );
+    expect(shared!.campaign.arcs.map((a) => a.rules)).toEqual(
+      campaign.arcs.map((a) => a.rules),
+    );
+  });
+
+  it('replays arcs begun before the plot as they were told (spec 020)', async () => {
+    const old = (fixtures as unknown as { campaign: Campaign }[])[2].campaign;
+    expect(old.arcs.every((a) => a.rules === undefined)).toBe(true);
+    const last = old.arcs.length - 1;
+    const shared = await decodeCampaignArc(await encodeCampaignArc(old, last));
+    expect(shared!.campaign.arcs.every((a) => a.rules === undefined)).toBe(
+      true,
+    );
+    sameStory(replay(shared!.campaign), replay(old));
   });
 
   it('keeps the cast, recruits and saved side characters apart', async () => {

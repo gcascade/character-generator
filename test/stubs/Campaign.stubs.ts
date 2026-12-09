@@ -8,6 +8,7 @@ import {
   townDecision,
 } from '../../src/content/campaign';
 import type {
+  Act,
   BuildingKind,
   Campaign,
   CampaignState,
@@ -211,3 +212,34 @@ export const travelledCampaign = (arcs = 2, seed = 'travels') => {
   }
   return { campaign, state };
 };
+
+/**
+ * Spec 020: a campaign played on (onward choices, then seeded ones) until `until` holds. Arcs begun after spec 020
+ * carry plot rules, so the stub's arc runs in acts.
+ */
+const playUntil = (until: (state: CampaignState) => boolean, seed = 'plot') => {
+  let { campaign, state } = playedCampaign(0);
+  const random = createRandom(`${seed}:choices`);
+  for (let n = 0; n < 2000 && !until(state); n++) {
+    if (!state.pending || state.ending) break;
+    if (state.pending.kind === 'arcEnd') {
+      ({ campaign, state } = choose(campaign, state, 0));
+      continue;
+    }
+    const open = state.pending.options.filter((o) => o.available);
+    const leave = open.find(
+      (o) => o.service === 'leave' || o.service === 'back',
+    );
+    const picked = leave ?? random.pick(open);
+    ({ campaign, state } = choose(campaign, state, picked.index));
+  }
+  return { campaign, state };
+};
+
+/** An arc in the given act (spec 020), at a scene's decision. */
+export const actCampaign = (act: Act = 'hunt') =>
+  playUntil((s) => s.act === act && s.pending?.kind === 'situation');
+
+/** The vigil before the hunt (spec 020): waiting for the watch, or for the camp action. */
+export const vigilCampaign = (step: 'watch' | 'camp' = 'watch') =>
+  playUntil((s) => s.pending?.kind === step);

@@ -1,0 +1,140 @@
+/**
+ * Campaign plot simulations (spec 020): 1,000 arcs played with random choices, read act by act.
+ */
+import type { Campaign, CampaignState, Entry } from '../types/campaign';
+import {
+  arcPlan,
+  choose,
+  isClimax,
+  situationById,
+  startCampaign,
+  startState,
+} from './campaign';
+import { generateRandomCharacter } from './generate';
+import { createRandom, withSeededRandom } from './random';
+
+const ARCS = 3;
+const CAMPAIGNS = 334;
+
+const play = (i: number) => {
+  const random = createRandom(`plot:${i}`);
+  const company = withSeededRandom(`plot:company:${i}`, () =>
+    Array.from({ length: 1 + random.int(6) }, () => generateRandomCharacter()),
+  );
+  let campaign: Campaign = startCampaign(company, `plot:seed:${i}`);
+  let state: CampaignState = startState(campaign);
+  for (let guard = 0; guard < 600 && !state.ending && state.pending; guard++) {
+    if (state.pending.kind === 'arcEnd') {
+      if (state.arc + 1 >= ARCS) break;
+      ({ campaign, state } = choose(campaign, state, 0));
+      continue;
+    }
+    const open = state.pending.options.filter((o) => o.available);
+    const leave = open.find(
+      (o) => o.service === 'leave' || o.service === 'back',
+    );
+    const picked = leave && random.next() < 0.4 ? leave : random.pick(open);
+    ({ campaign, state } = choose(campaign, state, picked.index));
+  }
+  return { campaign, state };
+};
+
+/** Each arc's entries. */
+const arcsOf = (state: CampaignState) => {
+  const arcs: Entry[][] = [[]];
+  for (const e of state.history) {
+    arcs.at(-1)!.push(e);
+    if (e.kind === 'arcEnd') arcs.push([]);
+  }
+  return arcs.filter((a) => a.length);
+};
+
+/** A situation begun on the road (towns and errands are outside the arc's count). */
+const begun = (e: Entry) => {
+  if (e.kind !== 'situation' || e.node !== 'start' || e.inTown) return false;
+  const kind = situationById(e.situationId!)!.kind;
+  return kind !== 'errand';
+};
+
+describe('campaign plot simulations (spec 020)', () => {
+  const runs = Array.from({ length: CAMPAIGNS }, (_, i) => play(i));
+
+  it('plays every arc in three acts, announced, vigils first, lengths unchanged', () => {
+    let arcs = 0;
+    let finished = 0;
+    for (const { campaign, state } of runs) {
+      arcsOf(state).forEach((entries, arc) => {
+        arcs++;
+        expect(campaign.arcs[arc].rules).toBe(1);
+        const counts = { lead: 0, hunt: 0, confrontation: 0 };
+        let act: keyof typeof counts = 'lead';
+        let vigils = 0;
+        let vigilOpen = false;
+        for (const e of entries) {
+          if (e.kind === 'vigil') {
+            vigils++;
+            vigilOpen = true;
+            expect(e.act).toBe(act === 'lead' ? 'hunt' : 'confrontation');
+          }
+          if (e.kind === 'announcement' && e.announce?.startsWith('act-')) {
+            // The vigil came first, and acts go in order.
+            expect(vigilOpen).toBe(true);
+            vigilOpen = false;
+            const next = e.announce.slice(4) as keyof typeof counts;
+            expect(next).toBe(act === 'lead' ? 'hunt' : 'confrontation');
+            act = next;
+          }
+          if (begun(e)) {
+            const situation = situationById(e.situationId!)!;
+            counts[act]++;
+            // The confrontation is never a surprise; roaming bosses stay in the hunt.
+            expect(isClimax(situation), e.situationId).toBe(
+              act === 'confrontation',
+            );
+            if (situation.kind === 'boss' && !isClimax(situation)) {
+              expect(act).toBe('hunt');
+            }
+          }
+        }
+        const ended =
+          entries.some((e) => e.kind === 'arcEnd') ||
+          (arc === state.arc && state.pending?.kind === 'arcEnd');
+        if (ended) {
+          finished++;
+          expect(vigils).toBe(2);
+          expect(counts.lead).toBeGreaterThanOrEqual(2);
+          expect(counts.hunt).toBeGreaterThanOrEqual(2);
+          expect(counts.confrontation).toBe(1);
+          expect(counts.lead + counts.hunt + 1).toBe(
+            arcPlan(campaign.seed, arc).length,
+          );
+        }
+      });
+    }
+    expect(arcs).toBeGreaterThanOrEqual(1000);
+    expect(finished).toBeGreaterThan(800);
+  });
+
+  it('talks by the fire in every way, and keeps every kind of watch', () => {
+    const talks = new Set<string>();
+    const watches = new Set<string>();
+    for (const { state } of runs) {
+      for (const e of state.history) {
+        if (e.kind === 'vigil') {
+          talks.add(
+            !e.other
+              ? 'alone'
+              : e.effects.some((x) => x.kind === 'reveal')
+                ? 'secret'
+                : e.effects.some((x) => x.kind === 'bond' && x.value < 0)
+                  ? 'apart'
+                  : 'closer',
+          );
+        }
+        if (e.kind === 'watch') watches.add(e.outcome);
+      }
+    }
+    expect([...talks].sort()).toEqual(['alone', 'apart', 'closer', 'secret']);
+    expect(watches.size).toBe(4);
+  });
+});

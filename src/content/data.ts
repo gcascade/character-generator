@@ -66,8 +66,11 @@ import type {
 } from '../types/arena';
 import type { AgeBand } from './portraitPrompt';
 import type {
+  Act,
   AlignmentPart,
   ArcEnding,
+  CampAction,
+  RolledOutcome,
   BuildingKind,
   Announcement,
   CampaignContent,
@@ -455,6 +458,21 @@ export type CampaignTexts = {
     alone: string;
     missing: string;
     seasons: Record<Season, string>;
+  };
+  /** Spec 020: each act's name, trail sentences (`{villain}`) and, for the lead, the arc's opening line. */
+  acts: Record<Act, { name: string; sentence: string[]; opening?: string[] }>;
+  /** Spec 020: the vigil before an act. */
+  vigil: {
+    closer: string[];
+    apart: string[];
+    secret: string[];
+    alone: string[];
+    watchPrompt: string[];
+    campPrompt: string[];
+    watch: Record<RolledOutcome, string[]>;
+    camp: { tend: { cured: string[]; rested: string[] }; mend: string[] };
+    /** Option labels: `tend`, `mend`, and `watch` (`{name}`). */
+    options: Record<CampAction | 'watch', string>;
   };
   /** Stage 4: a newcomer's question, and the company's refusal (`{actor}` = the recruit). */
   recruits: { prompt: string[]; declined: string[] };
