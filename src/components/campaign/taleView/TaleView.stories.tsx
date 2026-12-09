@@ -30,6 +30,9 @@ export const ExitAndLeaving: Story = {
   args: {
     lines: [
       {
+        text: 'The mill wheel turns again, slow and empty; whatever haunted it has gone quiet.',
+      },
+      {
         text: 'The company shoulders its packs and leaves the mill to its ghosts.',
         leaving: true,
       },
