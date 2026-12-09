@@ -131,6 +131,12 @@ const OutcomeView: FC<OutcomeViewProps> = ({ entry, text, exit, campaign }) => {
           {t(`campaign.skyCounted.${skyCountedKey(modifier)}`)}
         </Typography>
       ))}
+      {entry.warded && (
+        // Spec 020 stage 4: the adversary's ward, told after the roll like the sky.
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          {t('campaign.moveCounted.ward')}
+        </Typography>
+      )}
       {entry.effects.length > 0 && (
         <Box
           component="ul"

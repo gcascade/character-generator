@@ -2,13 +2,22 @@
  * The quest in words (spec 020, contracts/quest-view.md): what the trail, the quest journal, the shared arc and the
  * chronicle show. Words only: no field holds a number except the notebook's days.
  */
-import { translate, type Locale } from '../i18n';
+import { translate, type Locale, type MessageKey } from '../i18n';
 import type { Act, Campaign, CampaignState, ClueKind } from '../types/campaign';
-import { castOf, isFriendly } from './campaign';
+import { arcOf, castOf, isFriendly } from './campaign';
 import { cluesFor } from './campaignClues';
 import { rulesOf } from './campaignPlot';
 import { CAMPAIGN_TEXTS } from './data';
-import { clueText, goalOf, villainOf } from './campaignText';
+import {
+  clueText,
+  endTitleKey,
+  goalOf,
+  lieutenantName,
+  placeTitle,
+  renderEntry,
+  villainOf,
+} from './campaignText';
+import { lieutenantsOf, schemeStage } from './campaignAdversary';
 import { createRandom } from './random';
 
 export type QuestView = {
@@ -17,7 +26,18 @@ export type QuestView = {
   actName?: string;
   title: string;
   sentence: string;
-  adversary: { name: string; epithet: string };
+  adversary: {
+    name: string;
+    epithet: string;
+    /** Stage 4: where the adversary's plan stands, in words. */
+    scheme?: string;
+    /** Stage 4: a returning adversary, and where the company saw it last. */
+    fate?: string;
+  };
+  /** Stage 4: the adversary's people met, with what became of them in words. */
+  people: { name: string; fate: string }[];
+  /** Stage 4: the adversary's last move, as the narrator told it. */
+  lastMove?: string;
   /** 0..1, for the banner's position only; never rendered as text. */
   progress: number;
   /** Earlier arcs: their title and how they ended, in words. */
@@ -91,7 +111,7 @@ export const questOf = (
   const act = state.act;
   const done = state.endings.slice(0, arc).map((ending, n) => ({
     title: goalOf(campaign, n, locale).title,
-    ending: translate(locale, `arcEnd.title.${ending}`),
+    ending: translate(locale, endTitleKey(state, n, ending)),
   }));
   // The acts begun in this arc, with the day each began.
   const notebook = state.log
@@ -127,9 +147,45 @@ export const questOf = (
           })),
       )
     : [];
+  // Stage 4: the adversary's plan, return, people and last move.
+  const stage = schemeStage(campaign, state);
+  const scheme =
+    stage === undefined
+      ? undefined
+      : texts.villains[arcOf(campaign, arc).villainId]?.scheme?.[
+          stage
+        ]?.replaceAll('{villain}', villain.name);
+  const back = state.log.find((e) => e.announce === 'returning');
+  const fate = back
+    ? translate(
+        locale,
+        back.place ? 'campaign.quest.returningAt' : 'campaign.quest.returning',
+        back.place ? { Place: placeTitle(back.place, locale) } : undefined,
+      )
+    : undefined;
+  const people =
+    stage === undefined
+      ? []
+      : lieutenantsOf(campaign, arc, state)
+          .filter((l) => l.fate !== 'unmet')
+          .map((l) => ({
+            name: lieutenantName(l.id, locale, true),
+            fate: translate(locale, `campaign.fate.${l.fate}` as MessageKey),
+          }));
+  const moved = state.log.findLast((e) => e.announce?.startsWith('move-'));
+  const lastMove = moved
+    ? renderEntry(moved, state, campaign, locale)
+    : undefined;
   const base = {
     title: goal.title,
-    adversary: { name: villain.name, epithet: villain.epithet },
+    adversary: {
+      name: villain.name,
+      epithet: villain.epithet,
+      ...(scheme && { scheme }),
+      ...(fate && { fate }),
+    },
+    people,
+    ...(lastMove && { lastMove }),
     done,
     clues,
     knowledge: plotted

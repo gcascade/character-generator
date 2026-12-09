@@ -63,6 +63,8 @@ import {
 import HintChip from '../../components/common/hintChip/HintChip';
 import SkyChip from '../../components/campaign/skyChip/SkyChip';
 import {
+  endLine,
+  endTitleKey,
   exitOf,
   goalOf,
   leavingLine,
@@ -140,6 +142,13 @@ const taleLines = (
   // Spec 020 stage 3: the company leaves the scene that just ended, before what comes next.
   const leaving = at >= 0 && leavingLine(campaign, state, at, locale);
   if (leaving) lines.push({ text: leaving, leaving: true });
+  // The campaign or the arc opens: the season, the place, the company (maintainer feedback); an adversary who comes
+  // back is announced right after (spec 020 stage 4).
+  if (state.log.every((e) => e.kind === 'announcement')) {
+    for (const text of openingLines(campaign, state, locale))
+      lines.push({ text });
+    lines.push(say('opening'));
+  }
   // Time told by the narrator: the season, hunger, the adversary's advance (stage 2).
   for (const entry of announced) {
     lines.push({
@@ -156,14 +165,8 @@ const taleLines = (
     return lines;
   }
   if (state.pending?.kind === 'arcEnd') {
-    lines.push(say(`end-${state.pending.ending}`));
+    lines.push(say(endLine(state, state.arc, state.pending.ending, locale)));
     return lines;
-  }
-  if (!state.log.length) {
-    // The campaign or the arc opens: the season, the place, the company (maintainer feedback).
-    for (const text of openingLines(campaign, state, locale))
-      lines.push({ text });
-    lines.push(say('opening'));
   }
   // In town, the streets and a building are described once, not after every purchase (stage 3).
   const inTown = last?.kind === 'town' || last?.kind === 'service';
@@ -416,7 +419,7 @@ const Play: FC<{ id: string }> = ({ id }) => {
                 />
                 {state.pending?.kind === 'arcEnd' && (
                   <Typography variant="h5" component="p">
-                    {t(`arcEnd.title.${state.pending.ending}`)}
+                    {t(endTitleKey(state, state.arc, state.pending.ending))}
                   </Typography>
                 )}
                 {view.decision && (

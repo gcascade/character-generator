@@ -55,8 +55,12 @@ export const actAt = (turn: number, plan: ActPlan): Act =>
       : 'lead';
 
 /** The acts a situation may be drawn in: its own list, else from its stages. */
+const ACTS = new WeakMap<Situation, readonly Act[]>();
+
 export const actsOf = (situation: Situation): readonly Act[] => {
   if (situation.acts) return situation.acts;
+  const known = ACTS.get(situation);
+  if (known) return known;
   const acts = new Set<Act>();
   const from: Record<Stage, Act[]> = {
     opening: ['lead'],
@@ -66,7 +70,10 @@ export const actsOf = (situation: Situation): readonly Act[] => {
   };
   for (const stage of situation.stages)
     for (const act of from[stage]) acts.add(act);
-  return [...acts];
+  const list = [...acts];
+  // Replays draw thousands of times: each situation's acts are worked out once.
+  ACTS.set(situation, list);
+  return list;
 };
 
 /** The act that follows another. */

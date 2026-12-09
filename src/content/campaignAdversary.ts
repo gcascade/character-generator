@@ -31,8 +31,10 @@ export const ADVERSARY_RULES = 4;
 export const hasAdversary = (campaign: Campaign, arc: number) =>
   rulesOf(campaign, arc) >= ADVERSARY_RULES;
 
+const VILLAINS = new Map(CAMPAIGN.villains.map((v) => [v.id, v]));
+
 export const villainById = (id: string): Villain | undefined =>
-  CAMPAIGN.villains.find((v) => v.id === id);
+  VILLAINS.get(id);
 
 /** The arc's adversary. */
 export const villainAt = (campaign: Campaign, arc: number) =>
@@ -79,8 +81,9 @@ export const freeLieutenant = (
   campaign: Campaign,
   state: CampaignState,
 ): string | undefined =>
-  lieutenantsOf(campaign, state.arc, state).find((l) => l.fate !== 'beaten')
-    ?.id;
+  lieutenantOrder(campaign, state.arc).find(
+    (id) => state.lieutenants[id] !== 'beaten',
+  );
 
 /** The lieutenant guarding the confrontation, if one does (`${seed}:lieutenant:${arc}:guard`). */
 export const guardOf = (
@@ -220,6 +223,7 @@ export const arcFate = (
 ): VillainFate | 'beaten' | undefined => {
   const end = state.arcEnds.find((e) => e.arc === arc);
   if (!end) return undefined;
+  if (end.fate) return end.fate;
   if (end.ending === 'victory') return 'beaten';
   return fateOfEntry(endingEntry(state, arc)) ?? 'escaped';
 };

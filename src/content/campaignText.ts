@@ -1,6 +1,7 @@
 import type { Locale } from '../i18n';
 import type { Character, Gender } from '../types/character';
 import type {
+  ArcEnding,
   Modifier,
   Campaign,
   CampAction,
@@ -33,6 +34,7 @@ import { label } from './labels';
 import { createRandom } from './random';
 import { foundOfKind, shownOptions } from './campaignClues';
 import { skyModifiers } from './campaignSky';
+import { schemeStage } from './campaignAdversary';
 import type { Voice } from './storedPlayback';
 
 const GENDERS: Record<'m' | 'f' | 'n', Gender> = {
@@ -93,14 +95,38 @@ const actorFor = (campaign: Campaign, id?: string): TextActor | undefined => {
   );
 };
 
+/** Someone a text names besides the actors (spec 020 stage 4): a lieutenant, a sworn enemy, a side character. */
+type Person = { name: string; gender: Gender };
+
+const FORM: Record<Gender, number> = { Male: 0, Female: 1, 'Non-binary': 2 };
+
+/** `{key}`, `{Key}` and `{{key:m|f|n}}` for each person, before the arena's filler sees the text. */
+const withPeople = (text: string, people: Record<string, Person>) => {
+  let prepared = text;
+  for (const [key, person] of Object.entries(people)) {
+    prepared = prepared
+      .replace(
+        new RegExp(`\\{\\{${key}:([^}]*)\\}\\}`, 'g'),
+        (_, forms: string) => {
+          const parts = forms.split('|');
+          return parts[FORM[person.gender]] ?? parts[0];
+        },
+      )
+      .replaceAll(`{${key}}`, person.name)
+      .replaceAll(`{${capitalized(key)}}`, capitalized(person.name));
+  }
+  return prepared;
+};
+
 /** Campaign placeholders become the arena's: actor → a, other → b, villain → c. */
 const fill = (
   text: string,
   actors: (TextActor | undefined)[],
   villain: { name: string; gender: Gender },
   extras: Record<string, string> = {},
+  people: Record<string, Person> = {},
 ) => {
-  let prepared = text
+  let prepared = withPeople(text, people)
     .replace(/\{\{actor:/g, '{{a:')
     .replace(/\{\{other:/g, '{{b:')
     .replace(/\{\{villain:/g, '{{c:')
@@ -119,6 +145,33 @@ const fill = (
     actors[1] ?? actors[0] ?? fallback,
     { firstName: villain.name, gender: villain.gender },
   ]);
+};
+
+/** Spec 020 stage 4: the people a scene or a line names: the lieutenant, the sworn enemy, the side character. */
+export const peopleFor = (
+  campaign: Campaign,
+  locale: Locale,
+  named: { lieutenant?: string; swornBy?: string; cast?: string },
+): Record<string, Person> => {
+  const people: Record<string, Person> = {};
+  if (named.lieutenant) {
+    const texts = CAMPAIGN_TEXTS[locale].lieutenants?.[named.lieutenant];
+    if (texts)
+      people.lieutenant = { name: texts.name, gender: GENDERS[texts.gender] };
+  }
+  const cast = named.cast ? castMember(campaign, named.cast) : undefined;
+  if (cast) people.npc = { name: cast.npc.firstName, gender: cast.npc.gender };
+  if (named.swornBy) {
+    if (named.swornBy.startsWith('cast:')) {
+      const foe = castMember(campaign, named.swornBy.slice(5));
+      if (foe) people.foe = { name: foe.npc.firstName, gender: foe.npc.gender };
+    } else {
+      const group = CAMPAIGN_TEXTS[locale].foes?.[named.swornBy];
+      if (group)
+        people.foe = { name: group.name, gender: GENDERS[group.gender] };
+    }
+  }
+  return people;
 };
 
 const namesFor = (
@@ -317,9 +370,14 @@ export const renderDecision = (
     other: state.situation?.other,
   });
   const extras = castExtras(campaign, state.situation?.cast, locale);
+  const people = peopleFor(campaign, locale, {
+    lieutenant: state.situation?.lieutenant,
+    swornBy: state.sworn?.by,
+    cast: state.situation?.cast,
+  });
   return {
     kind: 'situation',
-    text: texts ? fill(texts.text, names, villain, extras) : '',
+    text: texts ? fill(texts.text, names, villain, extras, people) : '',
     ...(pending.actor && { actor: pending.actor }),
     ...(state.situation?.cast && { cast: state.situation.cast }),
     ...(pending.pressure !== undefined && { pressure: pending.pressure }),
@@ -332,9 +390,9 @@ export const renderDecision = (
       return {
         ...o,
         label: words
-          ? fill(words, names, villain, extras)
+          ? fill(words, names, villain, extras, people)
           : texts?.options[o.id]
-            ? fill(texts.options[o.id], names, villain, extras)
+            ? fill(texts.options[o.id], names, villain, extras, people)
             : o.id,
         actorName: o.actor
           ? characterOf(campaign, o.actor)?.firstName
@@ -392,6 +450,7 @@ export const renderEntry = (
       `${arc}:${entry.index}:${entry.announce}`,
       entry.member,
       entry.cast,
+      entry,
     );
   }
   if (
@@ -434,6 +493,7 @@ export const renderEntry = (
     namesFor(state, campaign, { actor: entry.actor, other: entry.other }),
     villainOf(campaign, arc, locale),
     castExtras(campaign, entry.cast, locale),
+    peopleFor(campaign, locale, entry),
   );
 };
 
@@ -530,6 +590,7 @@ export const renderEntryScene = (
     namesFor(state, campaign, { actor: entry.actor, other: entry.other }),
     villainOf(campaign, arc, locale),
     castExtras(campaign, entry.cast, locale),
+    peopleFor(campaign, locale, entry),
   );
 };
 
@@ -546,10 +607,19 @@ export const entryOption = (
       CAMPAIGN_TEXTS[locale].situations[entry.situationId]?.nodes[entry.node]
         ?.options[entry.option]) ||
     '';
-  if (!campaign || !entry.cast) return label;
+  if (!campaign) return label;
+  const named = withPeople(label, peopleFor(campaign, locale, entry));
+  if (!entry.cast) return named;
   const extras = castExtras(campaign, entry.cast, locale);
-  return label.replace(/\{(npc|npcRole)\}/g, (_, key: string) => extras[key]);
+  return named.replace(/\{(npc|npcRole)\}/g, (_, key: string) => extras[key]);
 };
+
+/** What a narrator line tells besides its actor (spec 020 stage 4): the adversary's move, people, place, act. */
+export type Told = Partial<
+  Pick<Entry, 'lieutenant' | 'swornBy' | 'place' | 'act' | 'move'>
+>;
+
+const SCHEME_STAGE = { lead: 0, hunt: 1, confrontation: 2 } as const;
 
 /** A narrator line in a voice, one of its variants drawn from a key (FR-006g). */
 export const narratorLine = (
@@ -562,17 +632,75 @@ export const narratorLine = (
   actor?: string,
   /** Stage 5: the side character the line names. */
   cast?: string,
+  /** Spec 020 stage 4: what else the line tells. */
+  told: Told = {},
 ): string => {
+  const texts = CAMPAIGN_TEXTS[locale];
+  const villainTexts = texts.villains[arcOf(campaign, arc).villainId];
+  // The adversary's own way of making a move comes first.
+  const own = told.move && villainTexts?.moves?.[told.move];
   const variants =
-    CAMPAIGN_TEXTS[locale].narrator[voice]?.[line] ??
-    CAMPAIGN_TEXTS[locale].narrator.classic[line];
+    (own && own.length ? own : undefined) ??
+    texts.narrator[voice]?.[line] ??
+    texts.narrator.classic[line] ??
+    (told.move ? texts.moves?.[told.move] : undefined) ??
+    [];
+  if (!variants.length) return '';
   const text = createRandom(`${campaign.seed}:narrator:${key}`).pick(variants);
   const villain = villainOf(campaign, arc, locale);
   const goal = goalOf(campaign, arc, locale);
-  return fill(text, [actorFor(campaign, actor)], villain, {
-    goal: goal.title,
-    ...castExtras(campaign, cast, locale),
-  });
+  const people = peopleFor(campaign, locale, { ...told, cast });
+  // A lieutenant sent by a move is named in full, epithet and all.
+  if (told.move === 'lieutenant' && people.lieutenant && told.lieutenant) {
+    people.lieutenant.name = lieutenantName(told.lieutenant, locale, true);
+  }
+  const said = fill(
+    text,
+    [actorFor(campaign, actor)],
+    villain,
+    {
+      goal: goal.title,
+      ...castExtras(campaign, cast, locale),
+      ...(told.place && {
+        place: placeName(told.place, locale),
+        Place: placeTitle(told.place, locale),
+      }),
+    },
+    people,
+  );
+  // The scheme moves on: the narrator says where the adversary's plan stands.
+  const scheme =
+    line === 'announce-scheme' && told.act
+      ? villainTexts?.scheme?.[SCHEME_STAGE[told.act]]
+      : undefined;
+  return scheme ? `${said} ${fill(scheme, [], villain)}` : said;
+};
+
+/** Spec 020 stage 4: the narrator's last word on an arc, told by what became of the adversary when it has a line. */
+export const endLine = (
+  state: CampaignState,
+  arc: number,
+  ending: ArcEnding,
+  locale: Locale,
+): NarratorLine => {
+  const fate = state.arcEnds.find((e) => e.arc === arc)?.fate;
+  const own =
+    fate && fate !== 'beaten' ? (`end-${ending}-${fate}` as const) : undefined;
+  return own && CAMPAIGN_TEXTS[locale].narrator.classic[own]
+    ? own
+    : `end-${ending}`;
+};
+
+/** Spec 020 stage 4: the arc's end title, with the adversary's fate when it is told apart. */
+export const endTitleKey = (
+  state: CampaignState,
+  arc: number,
+  ending: ArcEnding,
+) => {
+  const fate = state.arcEnds.find((e) => e.arc === arc)?.fate;
+  return ending !== 'victory' && fate && fate !== 'beaten'
+    ? (`arcEnd.title.${ending}.${fate}` as const)
+    : (`arcEnd.title.${ending}` as const);
 };
 
 /** An item as told: "a sword", "une épée". */
@@ -651,7 +779,29 @@ export const openingLines = (
     random.pick(texts.seasonScenes[season]),
     fill(random.pick(texts.placeScenes[state.place.kind]), [], villain, extras),
   ].join(' ');
-  const rumour = fill(random.pick(texts.rumours), [], villain, extras);
+  // Spec 020 stage 4: an adversary who got away is back, and the company remembers where.
+  const back = state.log.find((e) => e.announce === 'returning');
+  const rumour =
+    back && texts.returning?.length
+      ? fill(
+          random.pick(texts.returning),
+          [],
+          villain,
+          back.place
+            ? {
+                place: placeName(back.place, locale),
+                Place: placeTitle(back.place, locale),
+              }
+            : extras,
+        )
+      : fill(random.pick(texts.rumours), [], villain, extras);
+  // The adversary's scheme, as it stands when the arc begins.
+  const scheme =
+    schemeStage(campaign, state) === 0
+      ? CAMPAIGN_TEXTS[locale].villains[arcOf(campaign, state.arc).villainId]
+          ?.scheme?.[0]
+      : undefined;
+  const plan = scheme ? [fill(scheme, [], villain)] : [];
   // Spec 020: the lead begins.
   const lead = CAMPAIGN_TEXTS[locale].acts.lead.opening;
   const act =
@@ -671,6 +821,7 @@ export const openingLines = (
       scene,
       `${rumour} ${random.pick(texts.prologue)}`,
       ...(goal ? [goal] : []),
+      ...plan,
       ...act,
       fill(
         random.pick(free.length === 1 ? texts.members.one : texts.members.many),
@@ -699,6 +850,7 @@ export const openingLines = (
     `${random.pick(texts.arc)} ${scene}`,
     rumour,
     ...(goal ? [goal] : []),
+    ...plan,
     ...act,
   ];
   if (free.length) {
@@ -779,6 +931,7 @@ export const exitOf = (
     namesFor(state, campaign, { actor: entry.actor, other: entry.other }),
     villainOf(campaign, arc, locale),
     castExtras(campaign, entry.cast, locale),
+    peopleFor(campaign, locale, entry),
   );
 };
 
@@ -837,6 +990,7 @@ export const leavingLine = (
     namesFor(state, campaign, { actor: entry.actor, other: entry.other }),
     villainOf(campaign, arcOfIndex(state, index), locale),
     castExtras(campaign, entry.cast, locale),
+    peopleFor(campaign, locale, entry),
   );
 };
 

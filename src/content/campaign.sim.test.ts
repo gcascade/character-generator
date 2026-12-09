@@ -163,8 +163,8 @@ describe('campaign simulations (spec 018)', () => {
       campaigns.push(run.campaign);
       decisions += run.state.index;
     }
-    // Best of three runs, so a busy machine does not fail the test.
-    const times = [0, 1, 2].map(() => {
+    // Best of five runs, so a busy machine (the whole suite in parallel) does not fail the test.
+    const times = [0, 1, 2, 3, 4].map(() => {
       const start = performance.now();
       for (const c of campaigns) replay(c);
       return performance.now() - start;
@@ -366,8 +366,9 @@ describe('campaign simulations (spec 018)', () => {
         else unbeaten++;
       }
     }
-    // A quarter of the scenes or so (spec 020's vigils shift the draws a little).
-    expect(fights / told).toBeLessThanOrEqual(0.26);
+    // A quarter of the scenes or so (spec 020's vigils shift the draws a little; stage 4 adds the adversary's
+    // lieutenants and sworn enemies, who mostly come to fight).
+    expect(fights / told).toBeLessThanOrEqual(0.28);
     expect(beaten).toBeGreaterThan(0);
     expect(unbeaten).toBeGreaterThan(0);
     expect(joined).toBeGreaterThan(0);

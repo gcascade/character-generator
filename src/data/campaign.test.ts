@@ -302,9 +302,10 @@ describe('campaign content (spec 018)', () => {
     for (const locale of [en, fr]) {
       for (const [path, text] of strings(locale)) {
         for (const m of text.matchAll(/\{\{(\w+):([^{}]*)\}\}/g)) {
-          expect(['actor', 'other', 'lieutenant', 'npc', 'foe'], path).toContain(
-            m[1],
-          );
+          expect(
+            ['actor', 'other', 'lieutenant', 'npc', 'foe'],
+            path,
+          ).toContain(m[1]);
           expect(m[2].split('|'), path).toHaveLength(3);
         }
       }

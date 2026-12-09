@@ -47,6 +47,19 @@ const QuestSection: FC<{ quest: QuestView }> = ({ quest }) => {
   const t = useT();
   return (
     <Box sx={{ display: 'grid', gap: 1.5, mb: 2 }}>
+      {/* Spec 020 stage 4: the adversary's return, plan and last move, then its people met. */}
+      <QuestList
+        title={t('campaign.quest.adversary')}
+        lines={[
+          quest.adversary.fate,
+          quest.adversary.scheme,
+          quest.lastMove,
+        ].filter((line): line is string => !!line)}
+      />
+      <QuestList
+        title={t('campaign.quest.people')}
+        lines={quest.people.map((p) => `${p.name} · ${p.fate}`)}
+      />
       <QuestList
         title={t('campaign.quest.known')}
         lines={[

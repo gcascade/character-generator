@@ -813,6 +813,8 @@ export type Entry = {
   move?: MoveId;
   lieutenant?: string;
   swornBy?: string;
+  /** Spec 020 stage 4: the adversary's ward weighed on this roll. */
+  warded?: true;
   /** Crossroads entries: where the company went (camping keeps the place). */
   place?: Place;
   /** Crossroads entries: the place was known before. */
@@ -936,6 +938,8 @@ export type CampaignState = {
   arcEnds: {
     arc: number;
     ending: ArcEnding;
+    /** Spec 020 stage 4: what became of the adversary (rules ≥ 4). */
+    fate?: VillainFate | 'beaten';
     free: string[];
     present: string[];
     wounds: Record<string, Wound[]>;

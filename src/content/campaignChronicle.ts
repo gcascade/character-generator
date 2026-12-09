@@ -9,6 +9,8 @@ import { epilogueOf } from './campaignEpilogue';
 import {
   companyNameOf,
   entryOption,
+  endLine,
+  endTitleKey,
   exitOf,
   leavingLine,
   settingOf,
@@ -187,7 +189,7 @@ export const chronicleOf = (
     const ending = state.endings[arc];
     if (ending) {
       lines.push({
-        text: say(`end-${ending}`, arc, `${arc}:end`),
+        text: say(endLine(state, arc, ending, locale), arc, `${arc}:end`),
         kind: 'narrator',
       });
     }
@@ -197,7 +199,7 @@ export const chronicleOf = (
         ? `${villain.name}, ${villain.epithet}`
         : villain.name,
       lines,
-      ...(ending && { ending: t(`arcEnd.title.${ending}`) }),
+      ...(ending && { ending: t(endTitleKey(state, arc, ending)) }),
       ...(state.cluesFound[arc]?.length && {
         learned: state.cluesFound[arc].map((id) =>
           clueText(campaign, arc, id, 'found', locale),
