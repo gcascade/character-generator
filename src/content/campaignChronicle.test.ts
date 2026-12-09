@@ -165,7 +165,11 @@ describe('campaign epilogues (spec 018 FR-006o)', () => {
       expect(chronicleHtml(chronicle)).toContain('<h3 class="act">');
       const old = {
         ...campaign,
-        arcs: campaign.arcs.map(({ rules: _, ...arc }) => arc),
+        arcs: campaign.arcs.map((arc) => {
+          const copy = { ...arc };
+          delete copy.rules;
+          return copy;
+        }),
       };
       const before = chronicleOf(old, replay(old), locale, 'classic');
       expect(before.arcs[0].lines.some((l) => l.kind === 'act')).toBe(false);

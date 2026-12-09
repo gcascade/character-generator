@@ -851,8 +851,8 @@
   "campaign.hint.placeDanger": "La compagnie se trouve dans un lieu dangereux : tous les jets y sont plus difficiles et les rencontres plus probables, jusqu'à ce qu'elle en parte.",
   "campaign.vigil.watch": "Le tour de garde",
   "campaign.vigil.camp": "Avant l'aube",
-  "campaign.vigil.hint.tend": "Soigner les blessés",
-  "campaign.vigil.hint.mend": "Réparer l'équipement et chercher de quoi manger",
+  "campaign.vigil.hint.tend": "Les plus mal en point d'abord",
+  "campaign.vigil.hint.mend": "Tout le monde se repose, et on trouve un peu de vivres",
   "campaign.trail.label": "La quête",
   "campaign.trail.lair": "Le repaire de l'adversaire",
   "campaign.trail.done": "Quêtes passées"

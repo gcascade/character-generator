@@ -382,6 +382,24 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   `dangerDifficulty` (source `danger`) to every roll there, outside town buildings; the page header shows it.
 - Openings: `openings.seasonScenes`, `placeScenes` (start with `{Place}`), `rumours` (`{villain}`) build the scene.
 
+## Campaign plot (spec 020), stage 1
+
+- Rules gate: `Arc.rules` (`PLOT_RULES = 1`, stamped by `startCampaign` / `choose` on new arcs; absent = 0 = pre-020,
+  replayed exactly). Arcs in progress keep their rules until the next arc. `Situation.since` hides newer content from
+  older arcs. `src/content/__fixtures__/campaigns-pre-020.json` (20 campaigns recorded on the old engine,
+  `RECORD_FIXTURES=1`) is replayed by `campaign.compat.test.ts`: any change to older arcs fails it. Links carry `rules`
+  as an optional 6th arc element; storage clamps it.
+- Acts (`src/content/campaignPlot.ts`): `actPlan(seed, arc, length)` (own stream `${seed}:acts:${arc}`) splits the arc
+  into lead (≥ `leadMin`), hunt (≥ `huntMin`, holds the twist and roaming bosses) and confrontation (the climax);
+  `Situation.acts` (default from `stages`) filters draws. `state.act` / `actStart`; acts never show numbers.
+- Vigils (in `campaign.ts`): between two acts, a `vigil` talk (bond ±1 or a secret), a `watch` decision (perception
+  roll; critical success rests everyone, failure loses `watchLoss` rations each, critical failure wounds someone) and
+  a `camp` decision (`tend` cures the most hurt, `mend` rests and gathers food); neither changes `turn`. Then
+  `announce-act-hunt` / `-confrontation` (every voice). Stubs `actCampaign(act)`, `vigilCampaign('watch'|'camp')`.
+- `questOf` (`campaignQuest.ts`) gives the act name, a sentence (`acts.<act>.sentence`) and a `progress` for the
+  banner only; `Trail` shows it above the tale and in `SharedArc` (nothing for rules-0 arcs). Chronicles get act
+  headings.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

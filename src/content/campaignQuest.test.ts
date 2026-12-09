@@ -41,7 +41,11 @@ describe('the quest in words (spec 020)', () => {
     const { campaign } = playedCampaign(3);
     const old = {
       ...campaign,
-      arcs: campaign.arcs.map(({ rules: _, ...arc }) => arc),
+      arcs: campaign.arcs.map((arc) => {
+        const copy = { ...arc };
+        delete copy.rules;
+        return copy;
+      }),
     };
     const quest = questOf(old, replay(old), 'en');
     expect(quest.act).toBeUndefined();

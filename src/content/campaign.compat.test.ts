@@ -83,8 +83,7 @@ const record = (i: number): Fixture => {
     }
     const options = pending.options.filter((o) => o.available);
     const leave = options.find((o) => o.id === 'leave' || o.id === 'back');
-    const picked =
-      leave && random.next() < 0.4 ? leave : random.pick(options);
+    const picked = leave && random.next() < 0.4 ? leave : random.pick(options);
     ({ campaign, state } = choose(campaign, state, picked.index));
   }
   return {

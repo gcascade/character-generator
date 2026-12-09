@@ -21,6 +21,7 @@ describe('Trail (spec 020)', () => {
       const { container } = render(
         <Trail quest={questOf(campaign, state, 'en')} />,
       );
+      // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
       const road = container.querySelector<HTMLElement>('.trail-road')!;
       return Number(road.style.getPropertyValue('--progress'));
     };
