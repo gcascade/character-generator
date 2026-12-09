@@ -9,6 +9,8 @@ export type TaleLine = {
   text: string;
   /** A narrator's line, set apart from the scene. */
   narrator?: boolean;
+  /** Spec 020 stage 3: the company leaving a scene, set off by a dashed rule. */
+  leaving?: boolean;
 };
 
 type TaleViewProps = {
@@ -46,6 +48,12 @@ const Line: FC<{
           borderLeft: 3,
           borderColor: 'secondary.main',
           pl: 1.5,
+        }),
+        ...(line.leaving && {
+          borderTop: 1,
+          borderTopStyle: 'dashed',
+          borderColor: 'divider',
+          pt: 1.5,
         }),
       }}
     >

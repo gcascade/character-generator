@@ -1,6 +1,7 @@
 import { playedCampaign } from '@Test/stubs/Campaign.stubs';
 import { render, screen } from '@testing-library/react';
 import React from 'react';
+import { CAMPAIGN } from '../../../content/data';
 import type { Entry } from '../../../types/campaign';
 import OutcomeView from './OutcomeView';
 
@@ -161,5 +162,53 @@ describe('OutcomeView (spec 018)', () => {
     expect(
       screen.getByText(/^What the company knew counted: .+\./),
     ).toBeVisible();
+  });
+
+  it('tells the exit line and what the sky did, after the roll (spec 020 stage 3)', () => {
+    const at = (skill: string) => {
+      for (const situation of CAMPAIGN.situations) {
+        for (const [node, { options }] of Object.entries(situation.nodes)) {
+          const option = options.find((o) => o.skill === skill);
+          if (option)
+            return { situationId: situation.id, node, option: option.id };
+        }
+      }
+      throw new Error(skill);
+    };
+    const { unmount } = render(
+      <OutcomeView
+        entry={{
+          ...entry,
+          ...at('perception'),
+          roll: 70,
+          outcome: 'failure',
+          effects: [],
+          sky: { time: 'night', weather: 'fog' },
+        }}
+        text="Nothing is seen."
+        exit="The company gives up the search."
+        campaign={campaign}
+      />,
+    );
+    expect(screen.getByText('The company gives up the search.')).toBeVisible();
+    expect(screen.getByText('The fog counted against them.')).toBeVisible();
+    expect(screen.getByText('The dark counted against them.')).toBeVisible();
+    unmount();
+    render(
+      <OutcomeView
+        entry={{
+          ...entry,
+          ...at('stealth'),
+          roll: 20,
+          outcome: 'success',
+          effects: [],
+          sky: { time: 'night', weather: 'clear' },
+        }}
+        text="Unseen."
+        campaign={campaign}
+      />,
+    );
+    expect(screen.getByText('The dark hid them.')).toBeVisible();
+    expect(screen.queryByText(/counted against/)).toBeNull();
   });
 });

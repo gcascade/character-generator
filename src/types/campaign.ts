@@ -125,6 +125,24 @@ export const ACTS: readonly Act[] = ['lead', 'hunt', 'confrontation'];
 
 /** Spec 020: the vigil's camp actions. */
 export type CampAction = 'tend' | 'mend' | 'study';
+
+/** Spec 020 stage 3: the time of day and the weather of a scene (append only). */
+export type TimeOfDay = 'dawn' | 'day' | 'dusk' | 'night';
+export const TIMES_OF_DAY: readonly TimeOfDay[] = [
+  'dawn',
+  'day',
+  'dusk',
+  'night',
+];
+export type Weather = 'clear' | 'rain' | 'fog' | 'storm' | 'snow';
+export const WEATHERS: readonly Weather[] = [
+  'clear',
+  'rain',
+  'fog',
+  'storm',
+  'snow',
+];
+export type Sky = { time: TimeOfDay; weather: Weather };
 export const CAMP_ACTIONS: readonly CampAction[] = ['tend', 'mend', 'study'];
 
 /** Spec 020 stage 2: what a clue tells about the adversary (append only). */
@@ -531,6 +549,16 @@ export type Tuning = {
   prepareVillain: number;
   prepareMax: number;
   watchClueChance: number;
+  /** Spec 020 stage 3: the sky's weights per season, and what it does to rolls (`'*'` = every other skill). */
+  sky: {
+    weights: Record<
+      Season,
+      { time: Record<TimeOfDay, number>; weather: Record<Weather, number> }
+    >;
+    modifiers: Partial<
+      Record<TimeOfDay | Weather, Partial<Record<string, number>>>
+    >;
+  };
 };
 
 export type PlaceKindData = {
@@ -721,6 +749,8 @@ export type Entry = {
    * Spec 020 stage 2: the clues whose knowledge counted in this roll (told after the roll, never before the choice).
    */
   knew?: string[];
+  /** Spec 020 stage 3: the sky of the scene this entry belongs to (rules ≥ 3). */
+  sky?: Sky;
   /** Crossroads entries: where the company went (camping keeps the place). */
   place?: Place;
   /** Crossroads entries: the place was known before. */
@@ -826,6 +856,8 @@ export type CampaignState = {
     out?: string[];
     /** Stage 5: the side character the scene names. */
     cast?: string;
+    /** Spec 020 stage 3: the scene's sky (rules ≥ 3), drawn when it begins. */
+    sky?: Sky;
   };
   /** Stage 5: side characters' attitudes (−3..+3) and the index they were last seen at. */
   attitudes: Record<string, number>;

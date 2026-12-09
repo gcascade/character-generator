@@ -78,6 +78,8 @@ import type {
   DireId,
   Fate,
   Outcome,
+  TimeOfDay,
+  Weather,
   PlaceKind,
   Season,
   ServiceKind,
@@ -420,7 +422,23 @@ export type NarratorLine =
 export type CampaignTexts = {
   /** Maintainer feedback: names for a company (same count in every locale, one drawn per campaign). */
   companyNames: string[];
-  situations: Record<string, { nodes: Record<string, CampaignNodeTexts> }>;
+  situations: Record<
+    string,
+    {
+      nodes: Record<string, CampaignNodeTexts>;
+      /** Spec 020 stage 3: what an outcome that ends the scene means; an option id holds overrides. */
+      exits?: Partial<Record<Outcome, string>> &
+        Record<string, string | Partial<Record<Outcome, string>> | undefined>;
+      /** Spec 020 stage 3: the company leaving the place or person of this scene. */
+      leave?: string[];
+    }
+  >;
+  /** Spec 020 stage 3: leaving lines by situation kind (`{place}`), `person` (`{npc}`). */
+  leavings: Record<string, string[]>;
+  /** Spec 020 stage 3: a scene's setting by time of day and weather (`{place}`). */
+  settings: Record<TimeOfDay, Record<Weather, string[]>>;
+  /** Spec 020 stage 3: the sky in words, for the page header. */
+  sky: { time: Record<TimeOfDay, string>; weather: Record<Weather, string> };
   villains: Record<string, { name: string; epithet: string }>;
   goals: Record<string, { title: string; text: string }>;
   dire: Record<DireId, { label: string; hint: string }>;

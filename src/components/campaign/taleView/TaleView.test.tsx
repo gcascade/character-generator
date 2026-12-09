@@ -62,4 +62,25 @@ describe('TaleView (spec 018)', () => {
     ).not.toBeInTheDocument();
     expect(onDone).toHaveBeenCalled();
   });
+
+  it('sets a leaving line apart with a dashed rule (spec 020 stage 3)', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    render(
+      <TaleView
+        lines={[
+          { text: 'The company leaves the mill behind.', leaving: true },
+          { text: 'A bridge sways over the gorge.' },
+        ]}
+      />,
+    );
+    const leaving = screen
+      .getAllByText('The company leaves the mill behind.')
+      .at(-1)!;
+    expect(getComputedStyle(leaving).borderTopStyle).toBe('dashed');
+    expect(
+      getComputedStyle(
+        screen.getAllByText('A bridge sways over the gorge.').at(-1)!,
+      ).borderTopStyle,
+    ).not.toBe('dashed');
+  });
 });

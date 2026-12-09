@@ -422,6 +422,25 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   day) above the tale, `SharedArc` and the chronicles what was learned. Stubs `knowing`, `noReturnCampaign`,
   `clueCampaign`, `studyCampaign`.
 
+## Campaign plot (spec 020), stage 3: exits, leavings, sky
+
+- `PLOT_RULES = 3`; rules-2 arcs are recorded in `src/content/__fixtures__/campaigns-020-rules2.json` and replayed
+  exactly by `campaign.compat.test.ts`.
+- Exits, leavings and settings are rendering only (no entry, no draw): `situations.<id>.exits` (one line per outcome,
+  an option id key overrides it; climaxes have none), `situations.<id>.leave` or `leavings.<kind | person | town>`
+  (`{place}`, `{Place}`, `{npc}`), `settings.<time>.<weather>`. `campaignText.ts`: `sceneEnded`, `exitLine` / `exitOf`,
+  `leavingLine` (variant from `${seed}:leave:${index}`; none while a scene goes on, after a climax or before an arc's
+  end), `placeAt` (place from the trail), `settingLine` / `settingOf` / `pendingSetting` (key `${seed}:${entry index}`).
+  The page tells the outcome and its exit (`OutcomeView`), then the leaving line (dashed rule in `TaleView`), then the
+  next scene's setting; the Journal, the chronicles and `SharedArc` tell them too. `src/data/campaign.test.ts`
+  checks exits for every outcome, fallbacks, settings for every season's pairs, no digits and a banned vague list.
+- Sky (`src/content/campaignSky.ts`): `skyOf` draws time and weather from `${seed}:sky:${arc}:${turn}` with
+  `tuning.sky.weights[season]` (snow only in winter), rules ≥ 3 only, never in towns or errands;
+  `state.situation.sky` and `Entry.sky`. `skyModifiers` (fog perception, storm athletics, snow survival, night −5 and
+  +5 stealth; sources `sky.<part>`) join the option's modifiers; after the roll `OutcomeView` says in words what the
+  sky did (`skyCounted`, `campaign.skyCounted.<key>`). `SkyChip` in the page header (words and a `HintChip`, no
+  number). Stubs `skyCampaign(weather)`, `leavingCampaign(outcome)`.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

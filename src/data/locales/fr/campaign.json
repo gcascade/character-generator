@@ -69,7 +69,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Le taureau reste à mugir contre son chêne, et la compagnie repart plus riche et sans une égratignure.",
+        "success": "Le pâturage est derrière la compagnie, et personne n'a été encorné.",
+        "failure": "La compagnie passe, mais quelqu'un boitera ou ménagera un bras pendant des jours.",
+        "critical-failure": "Le taureau a fait le pire : quelqu'un quitte le pâturage plus près de la mort que de la route.",
+        "fence": {
+          "auto": "La compagnie est à l'abri derrière la clôture, mais quelque chose perdu dans la course reste dans le pré du taureau."
+        }
+      },
+      "leave": ["Le pré du taureau s'éloigne, et les mugissements faiblissent."]
     },
     "ferryman": {
       "nodes": {
@@ -98,7 +108,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "La compagnie a traversé, avec quelques pièces ou un sac de vivres en plus.",
+        "success": "La rivière est franchie ; il en a coûté un peu d'argent ou un peu de force, rien de plus.",
+        "failure": "La compagnie a traversé, mais plus pauvre, ou grelottante d'un froid pris dans l'eau brune.",
+        "critical-failure": "La traversée a coûté cher : soit la loi recherche la compagnie, soit quelqu'un est gravement malade.",
+        "pay": {
+          "auto": "Le prix du passeur est payé, et la compagnie se tient au sec sur l'autre rive."
+        }
+      },
+      "leave": [
+        "Le passeur repart en chantonnant, et la compagnie se détourne de la rivière."
+      ]
     },
     "rope-bridge": {
       "nodes": {
@@ -127,7 +149,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "La gorge est derrière la compagnie, et la traversée s'est mieux passée que personne n'osait l'espérer.",
+        "success": "La gorge est franchie, et tout le monde se tient de l'autre côté.",
+        "failure": "La gorge est franchie, mais elle a emporté la force d'un bras ou une pièce d'équipement.",
+        "critical-failure": "Quelqu'un a frôlé le fond de la gorge et gît, brisé, de l'autre côté.",
+        "around": {
+          "auto": "Le grand détour est sûr, mais il a coûté deux jours, des vivres et les forces de tous."
+        }
+      },
+      "leave": [
+        "Le pont grince derrière la compagnie, et la gorge disparaît bientôt."
+      ]
     },
     "wolves": {
       "nodes": {
@@ -159,7 +193,16 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "La meute est partie pour de bon, et la compagnie dort mieux que depuis des jours.",
+        "success": "Les loups sont partis, et la nuit est de nouveau calme.",
+        "failure": "Les loups s'en vont, mais avec du sang ou des vivres qui manqueront à la compagnie.",
+        "critical-failure": "À l'aube, les loups sont partis, et quelqu'un gît, déchiré et à peine vivant, près du feu éteint."
+      },
+      "leave": [
+        "La compagnie éteint le feu et quitte le bois des loups au point du jour."
+      ]
     },
     "toll-knights": {
       "nodes": {
@@ -188,7 +231,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "La barrière est derrière la compagnie, et ce sont les chevaliers qui ont payé.",
+        "success": "La barrière se lève, et la compagnie passe sans payer une pièce.",
+        "failure": "La compagnie est passée, mais le péage des chevaliers était salé, en pièces ou en bosses.",
+        "critical-failure": "La compagnie est passée, mais les maîtres des chevaliers veulent désormais la voir prise.",
+        "pay": {
+          "auto": "Le péage est payé, et la barrière se lève devant la compagnie."
+        }
+      },
+      "leave": ["La barrière peinte retombe derrière la compagnie."]
     },
     "wagon": {
       "nodes": {
@@ -220,7 +273,16 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "La gratitude du marchand remplit la bourse de la compagnie, et la route paraît plus clémente.",
+        "success": "Le chariot est de retour sur la route, et le marchand a payé un peu l'aide reçue.",
+        "failure": "Le chariot reste dans le fossé, et quelqu'un s'est blessé pour rien.",
+        "critical-failure": "Le fossé a pris plus qu'il n'a donné : quelqu'un est grièvement atteint, et la bourse s'est allégée."
+      },
+      "leave": [
+        "Le chariot du marchand est laissé à son propriétaire, et la compagnie poursuit sa route."
+      ]
     },
     "whispering-idol": {
       "nodes": {
@@ -249,7 +311,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Le dieu oublié s'est montré généreux : la compagnie quitte le sanctuaire le corps et le cœur allégés.",
+        "success": "Le sanctuaire donne un peu et demande un peu ; la compagnie repart sans perte ni gain.",
+        "failure": "L'idole garde ses secrets, et quelqu'un quitte le sanctuaire épuisé ou blessé.",
+        "critical-failure": "Le dieu dont personne ne se souvient s'est souvenu de la compagnie, et une malédiction la suit désormais.",
+        "leave": {
+          "auto": "L'idole est laissée à son lierre, et la compagnie à sa route."
+        }
+      },
+      "leave": [
+        "Le lierre se referme sur le sanctuaire oublié tandis que la compagnie s'éloigne."
+      ]
     },
     "fog-marsh": {
       "nodes": {
@@ -278,7 +352,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Le marais est traversé, et la compagnie a trouvé plus que son chemin dans la brume.",
+        "success": "La chaussée tient, et la compagnie sort de la brume sur un sol ferme.",
+        "failure": "Le marais laisse partir la compagnie, mais avec des jours de retard, des vivres en moins ou une toux.",
+        "critical-failure": "La brume a rendu la compagnie avec quelque chose en plus : une maladie ou une malédiction tenace.",
+        "wait": {
+          "auto": "La brume se lève enfin, un jour et quelques vivres plus tard."
+        }
+      },
+      "leave": [
+        "La compagnie quitte la chaussée, et la brume se referme derrière elle."
+      ]
     },
     "tavern-brawl": {
       "nodes": {
@@ -310,7 +396,16 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "L'auberge gardera un bon souvenir de la compagnie, et la nuit finit dans un bon lit.",
+        "success": "La bagarre est finie, et la compagnie quitte l'auberge comme elle y est entrée.",
+        "failure": "La compagnie quitte l'auberge avec des bleus, et parfois une bourse plus légère.",
+        "critical-failure": "La bagarre a fait des ennemis, ou attiré la loi, et la porte de l'auberge est désormais fermée à la compagnie."
+      },
+      "leave": [
+        "La compagnie quitte l'auberge, et les cris s'éteignent derrière la porte."
+      ]
     },
     "card-game": {
       "nodes": {
@@ -339,7 +434,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "La bourse de l'inconnu appartient désormais à la compagnie, et nul ne peut dire qu'elle fut mal gagnée.",
+        "success": "La compagnie quitte la table avec quelques pièces de plus.",
+        "failure": "Les cartes étaient contre la compagnie, et la bourse s'en ressent.",
+        "critical-failure": "La partie a vidé la bourse et fait un ennemi, ou un délit dont la loi se souviendra.",
+        "decline": {
+          "auto": "Les cartes restent dans les mains de l'inconnu, et les pièces dans la bourse de la compagnie."
+        }
+      },
+      "leave": ["Le relais et son inconnu en velours restent derrière."]
     },
     "bitter-well": {
       "nodes": {
@@ -368,7 +473,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Le village est sauvé, et ses habitants parleront longtemps en bien de la compagnie.",
+        "success": "Le village respire de nouveau, et la compagnie a gagné sa reconnaissance.",
+        "failure": "Le village reste malade, et la compagnie a attrapé un peu de sa fièvre.",
+        "critical-failure": "Le puits a empoisonné aussi l'un des membres de la compagnie, gravement.",
+        "move-on": {
+          "auto": "Le village silencieux est laissé à son sort, et cela se saura."
+        }
+      },
+      "leave": [
+        "La compagnie laisse derrière elle le village silencieux et son puits."
+      ]
     },
     "collapsed-mine": {
       "nodes": {
@@ -414,7 +531,16 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Les mineurs sont libres, et toute la vallée est redevable à la compagnie.",
+        "success": "Les mineurs piégés revoient le jour, grâce à la compagnie.",
+        "failure": "Les mineurs sont sortis, mais le travail a laissé quelqu'un épuisé ou blessé.",
+        "critical-failure": "La mine a pris l'un de ses sauveteurs, qu'on ressort plus mort que vif."
+      },
+      "leave": [
+        "La compagnie quitte l'entrée de la mine et la colline poussiéreuse."
+      ]
     },
     "ambush": {
       "nodes": {
@@ -446,6 +572,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "L'embuscade a tourné au cadeau : les bandits ont fui en laissant quelque chose derrière eux.",
+        "success": "Les bandits sont partis, et la route est de nouveau libre.",
+        "failure": "La route est rouverte, mais il en a coûté du sang ou des pièces.",
+        "critical-failure": "L'embuscade laisse quelqu'un aux portes de la mort, ou la compagnie en délicatesse avec la loi."
       }
     },
     "haunted-mill": {
@@ -466,7 +598,7 @@
             "ask": {
               "critical-success": "Autour d'une bière, {actor} apprend que le meunier a été poussé, et par qui. Mis face à ses actes, le meurtrier avoue, et la roue s'arrête cette nuit même.",
               "success": "Les villageois disent que le meunier a caché quelque chose dans le moulin avant de mourir. La compagnie y entre au crépuscule pour le trouver.",
-              "failure": "Personne ne veut parler du meunier à des étrangers. La compagnie doit tout de même passer la nuit au moulin.",
+              "failure": "Personne ne veut parler du meunier à des inconnus, et la compagnie ignore tout de sa mort. Elle devra passer la nuit au moulin quand même, à l'aveugle.",
               "critical-failure": "{actor} interroge la mauvaise famille, celle qui l'a noyé. Cette nuit-là, quelqu'un met le feu à la chambre de la compagnie à l'auberge."
             }
           }
@@ -492,7 +624,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Le moulin est enfin silencieux, la veuve a payé, et la vallée sait qui remercier.",
+        "success": "Le fantôme repose en paix, et l'argent de la veuve est dans la bourse de la compagnie.",
+        "failure": "Le moulin reste hanté, et la compagnie repart les nerfs à vif, presque sans rien pour sa nuit.",
+        "critical-failure": "Le meunier noyé a laissé quelque chose de lui dans la compagnie, et cela ne partira pas à l'eau.",
+        "ask": {
+          "critical-failure": "La famille du meurtrier connaît désormais la compagnie : quelqu'un est blessé, quelque chose est perdu, et un ennemi est né."
+        }
+      },
+      "leave": [
+        "La compagnie quitte le moulin, dont la roue tourne encore dans le bief sombre."
+      ]
     },
     "drowning-child": {
       "nodes": {
@@ -517,7 +661,14 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "L'enfant est sauf, la famille est reconnaissante, et le village n'oubliera pas.",
+        "success": "L'enfant respire, et la compagnie a gagné la reconnaissance d'une famille.",
+        "failure": "L'enfant est sorti de l'eau, mais la rivière ne l'a pas lâché sans se payer.",
+        "critical-failure": "La rivière a failli prendre une seconde vie : un membre de la compagnie est gravement malade de l'eau froide."
+      },
+      "leave": ["La compagnie quitte la berge, trempée jusqu'aux os."]
     },
     "old-face": {
       "nodes": {
@@ -549,7 +700,16 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Le passé a rattrapé la compagnie puis l'a lâchée : elle quitte le marché plus légère.",
+        "success": "Le regard de l'inconnu reste derrière, et le secret est encore à peu près un secret.",
+        "failure": "Un secret est éventé, et la compagnie en entendra encore parler.",
+        "critical-failure": "Le secret est éventé, et avec lui arrivent la loi ou un ennemi juré."
+      },
+      "leave": [
+        "Le marché du carrefour et son inconnu au regard fixe restent derrière."
+      ]
     },
     "duel": {
       "nodes": {
@@ -578,7 +738,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Le jeune bretteur racontera cette histoire pendant des années, et la compagnie en sort grandie.",
+        "success": "Le pont est libre, et le duel finit avec l'honneur du côté de la compagnie.",
+        "failure": "Le pont est franchi, mais le duel a coûté la force d'un bras ou la bonne réputation de la compagnie.",
+        "critical-failure": "Le jeune bretteur était meilleur qu'il n'en avait l'air, et quelqu'un quitte le pont grièvement blessé.",
+        "refuse": {
+          "auto": "Le duel est refusé, et le jeune homme traite la compagnie de lâche devant qui veut l'entendre."
+        }
+      },
+      "leave": [
+        "La compagnie traverse le pont et laisse le jeune bretteur à sa fierté."
+      ]
     },
     "grimoire": {
       "nodes": {
@@ -607,7 +779,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Le livre a donné le meilleur de lui-même, et la compagnie emporte plus que des cendres.",
+        "success": "La compagnie quitte l'ermitage avec quelque chose d'utile tiré du livre.",
+        "failure": "Le livre garde ses secrets, et l'effort laisse quelqu'un vidé.",
+        "critical-failure": "Le livre a mordu en retour, et ce qu'il a laissé ne partira pas tout seul.",
+        "burn": {
+          "auto": "Le livre n'est plus que cendres, et ce qu'il contenait est perdu pour tous."
+        }
+      },
+      "leave": ["L'ermitage brûlé est laissé à ses cendres."]
     },
     "avalanche": {
       "nodes": {
@@ -639,7 +821,16 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "La neige est tombée derrière la compagnie, et le col est franchi avec de la marge.",
+        "success": "Le col est franchi, plus lentement ou plus fatigué, mais entier.",
+        "failure": "Le col est franchi, mais le froid et la neige ont laissé leurs marques.",
+        "critical-failure": "L'avalanche a enseveli plus que le chemin : quelqu'un est à peine vivant dessous."
+      },
+      "leave": [
+        "La compagnie laisse derrière elle le col enneigé et entame la descente."
+      ]
     },
     "sleeping-giant": {
       "nodes": {
@@ -668,7 +859,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Le géant a continué de dormir, ou s'est réveillé de bonne humeur, et la compagnie s'en trouve plus riche.",
+        "success": "La colline qui respire est derrière la compagnie, et personne n'a été écrasé.",
+        "failure": "Le géant a remué, et la compagnie l'a payé en bleus ou en vivres.",
+        "critical-failure": "Le géant s'est réveillé de mauvaise humeur, et quelqu'un en sort plus mort que vif.",
+        "around": {
+          "auto": "Le détour par les collines coûte une journée épuisante, mais le géant dort toujours."
+        }
+      },
+      "leave": [
+        "La colline qui respire s'éloigne, et personne ne parle avant qu'elle soit hors d'écoute."
+      ]
     },
     "false-guide": {
       "nodes": {
@@ -700,7 +903,16 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Le traître est démasqué, et la compagnie garde un temps d'avance sur ceux qui l'ont payé.",
+        "success": "Le faux guide est parti, et la compagnie retrouve seule son chemin.",
+        "failure": "Le faux guide est reparti avec quelque chose : des pièces, du matériel, ou un peu du sang de la compagnie.",
+        "critical-failure": "Le piège du guide s'est refermé : quelqu'un est grièvement atteint, et la compagnie est désormais traquée ou haïe."
+      },
+      "leave": [
+        "La compagnie poursuit sans guide, ne se fiant plus qu'à ses propres yeux."
+      ]
     },
     "intercepted-letter": {
       "nodes": {
@@ -732,6 +944,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La lettre en a dit à la compagnie plus que son auteur ne l'aurait jamais voulu.",
+        "success": "La lettre du courrier est réglée, et la compagnie en sait un peu plus.",
+        "failure": "Le secret de la lettre reste scellé, et la compagnie y a perdu du temps ou la face.",
+        "critical-failure": "La lettre était un piège, et celui qui l'a tendu connaît désormais le nom de la compagnie."
       }
     },
     "burning-farm": {
@@ -764,7 +982,14 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "La ferme est sauvée, et la famille vantera la compagnie à chaque voyageur.",
+        "success": "Le feu est éteint, et la famille est reconnaissante.",
+        "failure": "La ferme est perdue, ou à moitié, et la compagnie repart avec une odeur de fumée et d'échec.",
+        "critical-failure": "Le feu est éteint, mais on accuse désormais la compagnie, la famille ou la loi."
+      },
+      "leave": ["La compagnie laisse derrière elle la ferme qui fume encore."]
     },
     "lords-hunt": {
       "nodes": {
@@ -793,7 +1018,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Le seigneur s'est fait de nouveaux amis dans la compagnie, et les paie comme tels.",
+        "success": "La chasse repart, un peu mieux disposée envers la compagnie.",
+        "failure": "La chasse s'éloigne, et il ne reste à la compagnie que l'aboiement des chiens.",
+        "critical-failure": "Un seigneur compte désormais la compagnie parmi ses ennemis, et les seigneurs ont la mémoire longue.",
+        "decline": {
+          "auto": "La chasse continue sans la compagnie, et rien n'est perdu ni gagné."
+        }
+      },
+      "leave": [
+        "Les aboiements des chiens s'éteignent dans les arbres derrière la compagnie."
+      ]
     },
     "hedge-witch": {
       "nodes": {
@@ -825,7 +1062,16 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Les remèdes de la sorcière entrent dans les sacs de la compagnie, et les douleurs de la route en sortent.",
+        "success": "La compagnie quitte la chaumière en meilleure santé qu'à son arrivée.",
+        "failure": "La sorcière ne donne rien qui vaille, ou prend quelques pièces pour cela.",
+        "critical-failure": "La sorcière s'est offensée, et sa malédiction suit la compagnie."
+      },
+      "leave": [
+        "La chaumière tordue et ses herbes restent à l'orée des bouleaux."
+      ]
     },
     "storm-cave": {
       "nodes": {
@@ -847,7 +1093,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "L'orage passe, et la grotte a payé la compagnie pour sa nuit.",
+        "success": "L'orage passe, et la compagnie est reposée et au sec.",
+        "failure": "L'orage passe, mais les recoins de la grotte laissent quelqu'un boiteux.",
+        "critical-failure": "Quelque chose au fond de la grotte a failli tuer l'un des membres de la compagnie.",
+        "rest": {
+          "auto": "L'orage passe, et la compagnie se réveille reposée et au sec."
+        }
+      },
+      "leave": [
+        "La compagnie quitte la grotte tandis que l'orage achève de se dissiper."
+      ]
     },
     "pickpocket": {
       "nodes": {
@@ -876,7 +1134,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Le voleur est pris, la bourse est revenue, et la compagnie s'est fait un ami dans la rue.",
+        "success": "La bourse est revenue où elle doit être.",
+        "failure": "Le voleur a filé, et une partie de la bourse avec lui.",
+        "critical-failure": "La bourse est perdue, et le guet croit que le voleur, c'est la compagnie.",
+        "let": {
+          "auto": "La bourse est perdue, mais un enfant affamé mange ce soir, et le marché l'a vu."
+        }
+      },
+      "leave": ["La compagnie se fraie un chemin hors du marché bondé."]
     },
     "fever-camp": {
       "nodes": {
@@ -905,7 +1173,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Le camp est de nouveau debout, et les réfugiés se souviendront de la compagnie.",
+        "success": "Les réfugiés vont un peu mieux, et la compagnie a leur reconnaissance.",
+        "failure": "Le camp ne va pas mieux, et le travail a vidé la compagnie.",
+        "critical-failure": "La fièvre a franchi le pas : l'un des membres de la compagnie est gravement malade.",
+        "give": {
+          "auto": "L'argent et les vivres de la compagnie restent aux réfugiés, et sa bonne réputation aussi."
+        }
+      },
+      "leave": [
+        "Le camp des réfugiés s'éloigne derrière la compagnie, au bord de la route."
+      ]
     },
     "stranger-east": {
       "nodes": {
@@ -930,7 +1210,14 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "L'empoisonneur est pris, le village vengé, et le nom de la compagnie lavé.",
+        "success": "La ferme livre son secret, et la compagnie repart avec des preuves et un paiement.",
+        "failure": "La ferme garde son secret, et la piste du village empoisonné se refroidit.",
+        "critical-failure": "L'inconnu attendait : la compagnie repart plus pauvre, blessée ou recherchée."
+      },
+      "leave": ["La ferme isolée et ses volets clos restent derrière."]
     },
     "wandering-healer": {
       "nodes": {
@@ -956,7 +1243,22 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "La charrette du guérisseur repart, et les blessures de la compagnie restent avec elle.",
+        "success": "La compagnie quitte la charrette peinte soignée, quoiqu'un peu plus pauvre.",
+        "failure": "Les soins furent lents et chers, mais le pire est réparé.",
+        "critical-failure": "La potion du guérisseur était mauvaise, et quelqu'un repart empoisonné.",
+        "pay": {
+          "auto": "Le guérisseur est payé, et la compagnie repart soignée un jour plus tard."
+        },
+        "decline": {
+          "auto": "La charrette peinte s'éloigne, et la compagnie garde ses pièces et ses douleurs."
+        }
+      },
+      "leave": [
+        "La charrette peinte part d'un côté, et la compagnie de l'autre."
+      ]
     },
     "quiet-valley": {
       "nodes": {
@@ -978,7 +1280,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "La vallée a tout donné : du repos, la santé et des sacs pleins.",
+        "success": "La compagnie quitte la vallée reposée et en meilleure santé.",
+        "failure": "La compagnie quitte la vallée reposée, à défaut d'autre chose.",
+        "critical-failure": "Une cueillette de la vallée était toxique, et quelqu'un en paie le prix.",
+        "rest": {
+          "auto": "Quatre jours dans la vallée ont guéri ce que la route avait brisé, au prix de quelques vivres."
+        }
+      },
+      "leave": [
+        "La compagnie remonte de la vallée cachée, en se retournant plus d'une fois."
+      ]
     },
     "amends": {
       "nodes": {
@@ -1006,6 +1320,15 @@
               "critical-failure": "Le pont à moitié construit s'effondre sous la première charrette, et le charretier se noie. Le magistrat ajoute une nouvelle accusation aux anciennes."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "L'ardoise du magistrat est effacée, et le nom de la compagnie vaut mieux qu'avant.",
+        "success": "La compagnie n'est plus recherchée, même si elle l'a payé en pièces ou en travail.",
+        "failure": "Le magistrat n'est pas convaincu, et la compagnie est toujours recherchée.",
+        "critical-failure": "Les hommes du magistrat traquent désormais la compagnie.",
+        "fine": {
+          "auto": "L'amende est payée, et les crimes de la compagnie sont pardonnés sur le papier."
         }
       }
     },
@@ -1039,6 +1362,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Les chasseurs sont partis pour de bon, et la compagnie n'est plus la proie de personne.",
+        "success": "Les chasseurs ont perdu la trace de la compagnie, pour l'instant.",
+        "failure": "Les chasseurs sont semés, mais ils ont emporté quelque chose.",
+        "critical-failure": "Les filets des chasseurs ont fait leur œuvre : quelqu'un est proche de la mort."
       }
     },
     "hermit": {
@@ -1068,7 +1397,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "L'aide de l'ermite a levé ce qui pesait sur la compagnie, et laissé autre chose en prime.",
+        "success": "La malédiction est levée, et la compagnie redescend la colline plus légère.",
+        "failure": "L'épreuve ou le prix de l'ermite était de trop, et rien n'est levé.",
+        "critical-failure": "L'aide de l'ermite a aggravé les choses : la malédiction mord plus profond.",
+        "pay": {
+          "auto": "L'ermite prend l'argent et lève la malédiction, sans un mot."
+        }
+      },
+      "leave": ["La compagnie redescend de la colline de l'ermite."]
     },
     "wayside-shrine": {
       "nodes": {
@@ -1097,7 +1436,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Le saint a répondu, et tous les maux de la route sont partis.",
+        "success": "Le sanctuaire a soulagé le pire des maux de la compagnie.",
+        "failure": "Le saint s'est tu aujourd'hui, et la compagnie repart comme elle est venue.",
+        "critical-failure": "Le sanctuaire s'est retourné contre la compagnie, et quelqu'un le paie de son sang.",
+        "offer": {
+          "auto": "L'offrande est faite, et la maladie la plus grave s'apaise."
+        }
+      },
+      "leave": [
+        "Le petit sanctuaire reste blanc au carrefour tandis que la compagnie s'éloigne."
+      ]
     },
     "true-culprit": {
       "nodes": {
@@ -1122,6 +1473,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Les fausses accusations sont déchirées, et la compagnie repart libre et plus riche.",
+        "success": "La preuve est entre les mains de la compagnie, et les chasseurs vont se lasser.",
+        "failure": "Le clerc s'échappe, et les fausses accusations demeurent.",
+        "critical-failure": "Les amis du clerc cognent mieux que prévu, et rien n'est gagné."
       }
     },
     "villain-meeting": {
@@ -1147,7 +1504,16 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "La réunion est dispersée, et l'ennemi y a perdu de l'argent et des hommes.",
+        "success": "La réunion finit mal pour l'ennemi, et la compagnie s'éclipse.",
+        "failure": "Les gens de l'ennemi se dispersent, et la compagnie n'apprend rien de plus.",
+        "critical-failure": "La réunion était un piège : quelqu'un est proche de la mort, et l'ennemi connaît les visages de la compagnie."
+      },
+      "leave": [
+        "La compagnie s'éclipse du lieu de réunion avant que quiconque la suive."
+      ]
     },
     "climax-tower": {
       "nodes": {
@@ -1578,7 +1944,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Le faux rétameur a tout dit à la compagnie, et payé pour ce privilège.",
+        "success": "L'espion est démasqué, et la compagnie en sort plus avisée.",
+        "failure": "L'espion a filé, et quelque chose de la compagnie est parti avec lui.",
+        "critical-failure": "Les amis de l'espion étaient tout près : quelqu'un est proche de la mort, et l'ennemi hait désormais la compagnie.",
+        "pay": {
+          "auto": "Le silence de l'espion est racheté contre ses secrets, pour un prix."
+        }
+      },
+      "leave": ["La compagnie quitte le camp où s'asseyait le faux rétameur."]
     },
     "razed-village": {
       "nodes": {
@@ -1610,7 +1986,14 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Les survivants retrouvent leur village, ou leur vengeance, et savent qui la leur a rendue.",
+        "success": "Les cendres sont derrière la compagnie, qui en sait un peu plus sur ceux qui les ont allumées.",
+        "failure": "Le village reste cendres, et la compagnie y a perdu des jours ou du sang pour rien.",
+        "critical-failure": "Les cendres n'étaient pas froides : quelqu'un est grièvement blessé, et le nom de la compagnie est sali."
+      },
+      "leave": ["La compagnie laisse derrière elle les cendres du village."]
     },
     "envoy": {
       "nodes": {
@@ -1638,6 +2021,15 @@
               "critical-failure": "L'émissaire voit clair dans le mensonge et fait un signe. Des arbalètes répondent depuis les haies, et {actor} reçoit un carreau destiné à tous."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "L'émissaire repart bredouille, et la compagnie en sait davantage sur les pensées de l'ennemi.",
+        "success": "Le drapeau blanc est replié, et la compagnie ne doit rien à l'ennemi.",
+        "failure": "L'émissaire repart avec le dernier mot, et la compagnie en sort diminuée.",
+        "critical-failure": "Les pourparlers ont tourné au sang : quelqu'un est blessé, et l'ennemi a juré de s'en souvenir.",
+        "take": {
+          "auto": "L'or de l'ennemi est dans la bourse de la compagnie, et tous ceux qui l'apprendront l'estimeront moins."
         }
       }
     },
@@ -1671,7 +2063,16 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Le faux fanal est éteint, le butin des naufrageurs partagé, et la côte sera plus sûre.",
+        "success": "Le faux fanal est éteint, et aucun navire ne se brisera sur les rochers cette nuit.",
+        "failure": "Les naufrageurs sont chassés, mais quelqu'un a pris un coup sur la falaise.",
+        "critical-failure": "La falaise a le dernier mot : quelqu'un est blessé, ou l'on accuse la compagnie du naufrage."
+      },
+      "leave": [
+        "La compagnie quitte le haut de la falaise, où ne brûle plus aucun faux fanal."
+      ]
     },
     "shore-gleaning": {
       "nodes": {
@@ -1699,6 +2100,15 @@
               "auto": "Une veuve de pêcheur vend du poisson fumé et du pain d'algues, et y ajoute quelques conseils sur les flaques à éviter. Le poisson est salé, mais il se conservera."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "Les sacs sont pleins des présents de la mer, de quoi tenir bien des jours.",
+        "success": "La marée a donné à la compagnie quelques bons jours de vivres.",
+        "failure": "La marée est revenue trop tôt, et la compagnie n'a presque rien ramassé.",
+        "critical-failure": "Quelque chose des flaques était gâté, et quelqu'un est malade.",
+        "trade": {
+          "auto": "La pêche des glaneurs est échangée, et les sacs sont plus pleins."
         }
       }
     },
@@ -1729,7 +2139,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Les grottes ont livré le meilleur, et la compagnie repart avant le retour de la marée.",
+        "success": "La compagnie quitte les grottes avec de quoi justifier les pieds mouillés.",
+        "failure": "Les grottes sont vides, et la marée chasse la compagnie, fatiguée et les mains vides.",
+        "critical-failure": "La marée a surpris la compagnie : quelqu'un est blessé, ou la mer a pris quelque chose.",
+        "leave": {
+          "auto": "Les grottes sont laissées à la marée, et la compagnie au chemin sec."
+        }
+      },
+      "leave": ["La compagnie remonte des grottes avant le retour de la mer."]
     },
     "market-day": {
       "nodes": {
@@ -1758,7 +2178,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Les sacs sont pleins, et le marché a même payé la compagnie pour cela.",
+        "success": "La compagnie quitte le marché avec des vivres pour bien des jours.",
+        "failure": "Le marché a été rude, et la compagnie repart avec peu de vivres.",
+        "critical-failure": "Le marché laisse la compagnie presque les mains vides, et les marchands bavards.",
+        "buy": {
+          "auto": "Les achats sont faits, et les sacs sont de nouveau pleins."
+        }
+      },
+      "leave": [
+        "La compagnie laisse derrière elle la place du marché et ses odeurs."
+      ]
     },
     "harvest-fair": {
       "nodes": {
@@ -1787,7 +2219,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "La fête a nourri la compagnie et lui a fait des amis.",
+        "success": "La compagnie quitte la fête le ventre plein et quelques jours de vivres en plus.",
+        "failure": "La fête continue sans la compagnie, qui repart avec peu.",
+        "critical-failure": "La fête finit mal : quelqu'un est blessé, ou quelqu'un est désormais un ennemi.",
+        "help": {
+          "auto": "Une journée de travail à la fête est payée en vivres, et en bras fatigués."
+        }
+      },
+      "leave": [
+        "La musique de la fête suit la compagnie un moment, puis s'éteint."
+      ]
     },
     "roadside-inn": {
       "nodes": {
@@ -1813,7 +2257,20 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "L'auberge a offert à la compagnie une bonne nuit et un sac plein.",
+        "success": "La compagnie quitte l'auberge reposée.",
+        "failure": "La compagnie quitte l'auberge un peu moins fatiguée, sans plus.",
+        "critical-failure": "La nuit à l'auberge finit sur une bourse perdue et un mal de tête.",
+        "rooms": {
+          "auto": "Une bonne nuit dans de vrais lits, et un peu de vivres pour la route."
+        },
+        "barn": {
+          "auto": "Une nuit dans le foin ne coûte rien et fait du bien à la compagnie."
+        }
+      },
+      "leave": ["L'auberge basse et son odeur de ragoût s'éloignent."]
     },
     "pilgrims": {
       "nodes": {
@@ -1839,7 +2296,20 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Les pèlerins sont repartis, et ils ont partagé ce qu'ils avaient en remerciement.",
+        "success": "Les pèlerins parleront en bien de la compagnie au sanctuaire.",
+        "failure": "Les pèlerins ont perdu une journée avec la compagnie, et la compagnie avec eux.",
+        "critical-failure": "Les pèlerins repartent déçus, et ils le diront au sanctuaire.",
+        "share": {
+          "auto": "Les pèlerins mangent ce soir, et se souviendront de qui les a nourris."
+        },
+        "refuse": {
+          "auto": "Les pèlerins repartent affamés, et la réputation de la compagnie avec eux."
+        }
+      },
+      "leave": ["Les pèlerins s'en vont d'un côté, et la compagnie de l'autre."]
     },
     "hunt": {
       "nodes": {
@@ -1867,6 +2337,15 @@
               "auto": "Une journée à réparer l'équipement pendant que les collets travaillent. Le soir venu, il y a des lapins pour un moment."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "La chasse a été généreuse : les sacs sont lourds de viande.",
+        "success": "La chasse a donné à la compagnie plusieurs jours de vivres.",
+        "failure": "Le gibier était méfiant, et la compagnie a peu à montrer pour sa chasse.",
+        "critical-failure": "La chasse a mal tourné, et la compagnie le paie en sang ou en pièces.",
+        "snares": {
+          "auto": "Une journée de collets a un peu rempli les sacs."
         }
       }
     },
@@ -1897,6 +2376,15 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La terre a nourri la compagnie mieux qu'elle ne l'espérait.",
+        "success": "La faim est tenue à distance pour quelques jours.",
+        "failure": "La compagnie n'a presque rien trouvé, et la faim marche toujours avec elle.",
+        "critical-failure": "La cueillette a mal tourné : quelque chose de toxique a été mangé, ou la loi a pris une mendiante ou un mendiant.",
+        "berries": {
+          "auto": "Les baies sont aigres, mais elles tiendront un peu la faim à distance."
+        }
       }
     },
     "mushroom-glade": {
@@ -1925,6 +2413,15 @@
               "auto": "Mieux vaut le ventre creux que l'empoisonnement. La compagnie poursuit sa route."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "La clairière a rempli les sacs, et même apaisé quelques maux.",
+        "success": "La compagnie quitte la clairière avec de bons vivres pour plusieurs jours.",
+        "failure": "La clairière a donné peu de choses sûres à manger.",
+        "critical-failure": "Un champignon n'était pas le bon, et quelqu'un en paie le prix.",
+        "pass": {
+          "auto": "La clairière est laissée intacte, comme l'estomac de chacun."
         }
       }
     },
@@ -1955,7 +2452,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Le col est franchi, et l'obstination de la compagnie est devenue une histoire.",
+        "success": "Le col est derrière la compagnie, fatiguée mais passée.",
+        "failure": "La neige laisse passer la compagnie, mais lui prend des jours ou des forces.",
+        "critical-failure": "La neige a pris son dû : quelqu'un est gravement malade, ou des jours sont perdus.",
+        "wait": {
+          "auto": "Trois jours à attendre le dégel : la compagnie est reposée, et en retard."
+        }
+      },
+      "leave": ["La compagnie laisse derrière elle le col enneigé."]
     },
     "shepherd-hut": {
       "nodes": {
@@ -1984,7 +2491,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "La cabane du berger a donné à la compagnie du repos et des vivres pour la route.",
+        "success": "La compagnie quitte la cabane reposée.",
+        "failure": "Un court repos à la cabane, sans plus.",
+        "critical-failure": "La visite à la cabane finit mal, et la compagnie repart sans y avoir rien gagné.",
+        "pass": {
+          "auto": "La cabane est laissée à sa fumée, et la compagnie poursuit sa route."
+        }
+      },
+      "leave": ["La cabane de pierre et sa fumée restent sur la pente."]
     },
     "eel-traps": {
       "nodes": {
@@ -2009,6 +2526,18 @@
               "auto": "L'homme aux anguilles enveloppe un chapelet d'anguilles fumées dans des feuilles et y ajoute quelques conseils sur les chemins. Il met aussi la compagnie en garde contre les lumières du crépuscule."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "Les nasses ont beaucoup donné, et la compagnie quitte les roseaux bien nourrie.",
+        "success": "La compagnie quitte le marais avec assez d'anguilles pour quelques jours.",
+        "failure": "Les nasses étaient presque vides.",
+        "critical-failure": "L'eau noire a rendu quelqu'un malade.",
+        "traps": {
+          "auto": "Une journée près des nasses remplit les sacs."
+        },
+        "buy": {
+          "auto": "Les anguilles sont achetées, et les sacs sont plus pleins."
         }
       }
     },
@@ -2042,6 +2571,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Les lumières menaient quelque part, et la compagnie en sort plus riche.",
+        "success": "Les lumières s'éteignent, et la compagnie retrouve son propre chemin.",
+        "failure": "Les lumières ont égaré la compagnie, et des jours sont perdus.",
+        "critical-failure": "Les feux du marais ont laissé quelque chose de froid dans la compagnie, qui ne partira pas."
       }
     },
     "spring-flood": {
@@ -2071,6 +2606,18 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La rivière est franchie, et la compagnie en ressort mieux qu'elle n'y est entrée.",
+        "success": "La crue est franchie, plus lentement mais sans danger.",
+        "failure": "La crue est franchie, mais elle a emporté des vivres, du matériel ou des jours.",
+        "critical-failure": "La crue a failli emporter quelqu'un, qu'on ressort respirant à peine.",
+        "raft": {
+          "critical-failure": "Le radeau s'est disloqué : la compagnie a traversé, malade, en retard et à court de vivres."
+        },
+        "bridge": {
+          "auto": "La longue route jusqu'au pont coûte trois jours, mais personne n'est mouillé."
+        }
       }
     },
     "fishing-village": {
@@ -2099,6 +2646,18 @@
               "critical-failure": "Les nouvelles de la compagnie déplaisent au seigneur du village, et le village ne veut pas d'ennuis. On prie la compagnie de partir avant la nuit."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "Le village a nourri la compagnie et lui a appris bien des choses.",
+        "success": "La compagnie quitte le village avec des vivres et de bons souvenirs.",
+        "failure": "Le village donne peu, et la compagnie repart avec peu.",
+        "critical-failure": "Le village est content de voir partir la compagnie.",
+        "trade": {
+          "auto": "L'échange est fait, et les sacs sentent le poisson et sont pleins."
+        },
+        "haul": {
+          "critical-failure": "Les filets ont blessé et glacé quelqu'un, et rien n'a été pris."
         }
       }
     },
@@ -2132,7 +2691,16 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "La crypte est ouverte et vide, et son or est dans la bourse de la compagnie.",
+        "success": "La crypte a livré une partie de son trésor.",
+        "failure": "La porte de fer reste close, et la compagnie remonte sans rien.",
+        "critical-failure": "La crypte était gardée : quelqu'un est blessé, empoisonné ou maudit pour avoir essayé."
+      },
+      "leave": [
+        "La compagnie remonte l'escalier et laisse la porte de fer dans le noir."
+      ]
     },
     "scavengers": {
       "nodes": {
@@ -2160,6 +2728,15 @@
               "auto": "Une journée à creuser côte à côte. Les pilleurs ne sont pas de mauvaise compagnie, et ils partagent honnêtement."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "Les pilleurs sont partis, et leurs trouvailles sont désormais à la compagnie.",
+        "success": "Les ruines sont à la compagnie, avec quelques pièces.",
+        "failure": "Les pilleurs gardent les ruines, et quelqu'un en garde des bleus.",
+        "critical-failure": "Les pilleurs ont gagné : quelqu'un est blessé, la bourse s'est allégée, ou la loi est prévenue.",
+        "share": {
+          "auto": "Une journée de fouilles partagée équitablement, et de nouveaux amis."
         }
       }
     },
@@ -2190,6 +2767,15 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "L'eau est trouvée, et la terre sèche est traversée sans mal.",
+        "success": "La zone sèche est derrière la compagnie, assoiffée et fatiguée.",
+        "failure": "La chaleur a usé la compagnie.",
+        "critical-failure": "La sécheresse a laissé quelqu'un malade ou boiteux.",
+        "push": {
+          "auto": "La compagnie force le passage, et la chaleur prend les forces de tous."
+        }
       }
     },
     "wildfire": {
@@ -2218,6 +2804,15 @@
               "auto": "Des heures dans l'eau pendant que la forêt brûle au-dessus. Tout le monde survit, mais tout ne reste pas au sec."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "L'incendie est derrière la compagnie, et la vallée lui doit beaucoup.",
+        "success": "La compagnie est loin du feu, noire de fumée mais vivante.",
+        "failure": "Le feu est évité, mais il a pris des vivres ou des forces.",
+        "critical-failure": "Le feu a failli prendre la compagnie, et quelqu'un en porte les marques.",
+        "river": {
+          "auto": "La rivière a sauvé la compagnie, mais a englouti des vivres et du matériel."
         }
       }
     },
@@ -2248,7 +2843,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "La glace a tenu, et le lac a même nourri la compagnie en chemin.",
+        "success": "L'autre rive est atteinte, et deux jours sont gagnés.",
+        "failure": "La glace a craqué, et la traversée a coûté des vivres ou des jours.",
+        "critical-failure": "Quelqu'un est passé à travers la glace, et en est ressorti gravement malade.",
+        "around": {
+          "auto": "Deux jours pour contourner le lac, mais un sol ferme tout du long."
+        }
+      },
+      "leave": ["Le lac gelé reste derrière, blanc et silencieux."]
     },
     "nesting-season": {
       "nodes": {
@@ -2276,6 +2881,15 @@
               "auto": "La compagnie poursuit sa route sous un concert de chants furieux. Même les mouettes semblent approuver."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "Les haies ont nourri et soigné la compagnie.",
+        "success": "La compagnie repart avec des œufs ou des herbes pour la route.",
+        "failure": "Les nids et les herbes ont peu donné.",
+        "critical-failure": "Une chute ou une mauvaise herbe a fait du mal à quelqu'un.",
+        "pass": {
+          "auto": "Les nids sont laissés en paix."
         }
       }
     },
@@ -2306,6 +2920,15 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Le forgeron paie en riant, et la forge se souviendra de la compagnie.",
+        "success": "Le pari est gagné, et le forgeron paie.",
+        "failure": "Le pari est perdu, et les pièces aussi.",
+        "critical-failure": "Le pari a coûté à la compagnie des pièces, un bras douloureux ou sa réputation.",
+        "decline": {
+          "auto": "Le forgeron hausse les épaules et retourne à l'enclume."
+        }
       }
     },
     "smith-apprentice": {
@@ -2335,6 +2958,15 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "L'apprenti est sauf, le forgeron reconnaissant, et la compagnie bien vue à la forge.",
+        "success": "Les ennuis de l'apprenti sont finis, et la forge remercie la compagnie.",
+        "failure": "Les ennuis de la forge demeurent, et la compagnie repart fatiguée.",
+        "critical-failure": "La compagnie a aggravé les choses à la forge, et le forgeron le fait savoir.",
+        "leave": {
+          "auto": "L'apprenti est laissé à son maître."
+        }
       }
     },
     "healer-quack": {
@@ -2360,6 +2992,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Le charlatan est chassé de la ville, et ses victimes sont soignées pour de bon.",
+        "success": "Le charlatan replie sa charrette, et la ville remercie la compagnie.",
+        "failure": "Le charlatan continue de vendre, et personne n'écoute la compagnie.",
+        "critical-failure": "Les amis du charlatan, ou sa mixture, ont fait du mal à un membre de la compagnie."
       }
     },
     "healer-fever-ward": {
@@ -2389,6 +3027,15 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Le dortoir des fiévreux est plus calme, et le guérisseur a soigné la compagnie en retour.",
+        "success": "Les marins vont un peu mieux, et le guérisseur paie pour l'aide reçue.",
+        "failure": "Le dortoir ne va pas mieux, et la compagnie est fatiguée.",
+        "critical-failure": "La fièvre a pris l'un des membres de la compagnie, gravement.",
+        "decline": {
+          "auto": "Le guérisseur est laissé à ses marins fiévreux."
+        }
       }
     },
     "temple-relic": {
@@ -2414,6 +3061,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La relique est revenue, et le temple priera pour la compagnie.",
+        "success": "Le temple est plus calme, et les prêtres sont reconnaissants.",
+        "failure": "La relique manque toujours, et la compagnie n'a rien à montrer.",
+        "critical-failure": "Les prêtres soupçonnent désormais la compagnie, et sa réputation en pâtit."
       }
     },
     "temple-confession": {
@@ -2435,6 +3088,15 @@
               "auto": "Le prêtre acquiesce, comme s'il s'y attendait. L'offre, dit-il, n'a pas de date limite."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "La confession a ôté un poids, et plus d'un.",
+        "success": "La confession a apaisé ce qui pesait sur l'âme.",
+        "failure": "Les mots ont été dits, et rien n'a changé.",
+        "critical-failure": "Quelque chose dans la confession a réveillé une malédiction.",
+        "refuse": {
+          "auto": "Le vieux prêtre hoche la tête et laisse partir la compagnie."
         }
       }
     },
@@ -2461,6 +3123,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Les livres interdits ont dit à la compagnie où va l'ennemi, et bien plus tôt que prévu.",
+        "success": "L'étagère fermée a livré une page ou deux des plans de l'ennemi.",
+        "failure": "La grille reste close, et les livres gardent leurs secrets.",
+        "critical-failure": "La bibliothèque a surpris la compagnie à son étagère, et cela coûtera des pièces et la réputation."
       }
     },
     "tower-experiment": {
@@ -2485,6 +3153,15 @@
               "critical-failure": "La correction est fausse, le cristal éclate, et la tour sent les cheveux brûlés pendant une semaine. La facture revient à la compagnie."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "Le mage paie bien, et l'expérience a eu un effet heureux.",
+        "success": "Le mage paie, et personne n'a de queue qui pousse.",
+        "failure": "L'expérience est finie, et la paie est maigre.",
+        "critical-failure": "Le mage paie, mais quelque chose de l'expérience reste en quelqu'un.",
+        "study": {
+          "critical-failure": "Les notes du mage ont mordu, et la compagnie paie les dégâts."
         }
       }
     },
@@ -2515,6 +3192,15 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Le coffre est livré, et la guilde paie tout et s'en souviendra.",
+        "success": "Le coffre est livré, et la guilde paie.",
+        "failure": "Le coffre arrive en retard, et la paie est réduite.",
+        "critical-failure": "Le coffre a été attaqué en chemin : quelqu'un est blessé, et la guilde veut son argent.",
+        "refuse": {
+          "auto": "Le contrat ira à quelqu'un d'autre."
+        }
       }
     },
     "stables-wild-horse": {
@@ -2540,6 +3226,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La jument est calme, et le maître d'écurie doit une faveur à la compagnie pour la route.",
+        "success": "La jument est plus calme, et le maître d'écurie paie pour l'aide.",
+        "failure": "La jument ne se calme pas, et la compagnie recule.",
+        "critical-failure": "La jument a jeté à terre ou frappé un membre de la compagnie."
       }
     },
     "arena-prize-fight": {
@@ -2565,6 +3257,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Le prix est gagné, et la ville parlera du combat toute la semaine.",
+        "success": "Le prix est gagné, non sans mal.",
+        "failure": "Le combat est perdu, et seule la fatigue est gagnée.",
+        "critical-failure": "Le combattant de la fosse a laissé une marque durable sur le champion de la compagnie."
       }
     },
     "shrine-pilgrim": {
@@ -2590,6 +3288,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La bénédiction du pèlerin accompagne la compagnie, et plus encore.",
+        "success": "Le pèlerin est reconnaissant, et le sanctuaire semble plus bienveillant.",
+        "failure": "Le ruban est noué, sans plus.",
+        "critical-failure": "Le sanctuaire n'a pas aimé ce qui s'est passé à son arbre."
       }
     },
     "town-guards": {
@@ -2618,6 +3322,19 @@
               "critical-failure": "La porte devient un champ de bataille. Qui tombe ici ne se relèvera pas de sitôt."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie a passé la porte, et l'affiche ne ressemble plus à personne.",
+        "success": "La compagnie a passé la porte, pour l'instant.",
+        "failure": "La compagnie est passée, mais il en a coûté des forces, du matériel ou la santé.",
+        "critical-failure": "La porte a tourné à la bagarre, et la compagnie le paiera.",
+        "bribe": {
+          "auto": "La mémoire des gardes est achetée, et la compagnie entre."
+        },
+        "fight": {
+          "critical-success": "Les gardes sont battus, et toute la ville en entendra parler.",
+          "success": "La compagnie est passée, mais la ville sait qu'elle a frappé ses gardes."
         }
       }
     },
@@ -2648,6 +3365,15 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "L'aide de l'ermite accompagne la compagnie, et la forêt semble plus bienveillante.",
+        "success": "L'ermite a soulagé ce qui pesait sur la compagnie.",
+        "failure": "L'ermite n'avait rien pour la compagnie aujourd'hui.",
+        "critical-failure": "Le remède de l'ermite a mal tourné, et quelqu'un en paie le prix.",
+        "gift": {
+          "auto": "Le présent est accepté, et l'ermite lève ce qu'il peut."
+        }
       }
     },
     "sunken-tax-chest": {
@@ -2673,7 +3399,14 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Le coffre est remonté, et son argent est dans les sacs de la compagnie.",
+        "success": "Le coffre a livré une partie de son argent.",
+        "failure": "Le coffre reste au fond, et l'eau froide a laissé sa marque.",
+        "critical-failure": "La rivière a failli garder un membre de la compagnie avec son coffre."
+      },
+      "leave": ["La compagnie quitte le méandre lent et sombre de la rivière."]
     },
     "smugglers-cave": {
       "nodes": {
@@ -2702,6 +3435,15 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Les marchandises des contrebandiers sont plus légères, et la bourse de la compagnie plus lourde.",
+        "success": "La compagnie quitte la grotte avec une part du trafic des contrebandiers.",
+        "failure": "Les contrebandiers n'ont rien donné, et la compagnie repart sans rien.",
+        "critical-failure": "Les contrebandiers ont riposté : quelqu'un est blessé, et ils n'oublieront pas.",
+        "report": {
+          "auto": "Les contrebandiers sont dénoncés, et la ville paie une petite récompense."
+        }
       }
     },
     "gallows-hoard": {
@@ -2727,7 +3469,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Le magot du pendu appartient désormais à la compagnie.",
+        "success": "Une partie du magot est trouvée, et le gibet peut garder le reste.",
+        "failure": "Le sol sous le gibet ne donne que des bras fatigués.",
+        "critical-failure": "Le magot est trouvé, mais le gibet a son prix, et quelqu'un le paie.",
+        "hangman": {
+          "critical-failure": "Le bourreau raconte à tous ce que cherchait la compagnie."
+        }
+      },
+      "leave": ["Le gibet reste seul à son carrefour."]
     },
     "dragon-bones": {
       "nodes": {
@@ -2752,7 +3504,14 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Les os ont enrichi la compagnie, et sa réputation avec elle.",
+        "success": "La compagnie quitte la vallée avec un morceau du dragon qui vaut cher.",
+        "failure": "Les os gardent leurs secrets, et la montée fut pour rien.",
+        "critical-failure": "Les vieux os ont coûté à quelqu'un une jambe ou la santé."
+      },
+      "leave": ["Les grands os sont laissés aux éboulis et au vent."]
     },
     "bog-witch": {
       "nodes": {
@@ -2777,7 +3536,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "Les paroles de la sorcière des tourbières ont mis la compagnie bien en avance sur l'ennemi.",
+        "success": "L'aide de la sorcière a fait gagner un peu de temps à la compagnie sur l'ennemi.",
+        "failure": "La sorcière ne donne rien, et la compagnie quitte le marais comme elle est venue.",
+        "critical-failure": "Le prix de la sorcière était trop élevé, et la compagnie le paie maintenant.",
+        "honest": {
+          "critical-failure": "La sorcière fait prévenir l'ennemi, et l'ennemi avance plus vite."
+        }
+      },
+      "leave": [
+        "La hutte de la sorcière sur ses échasses reste dans le marais."
+      ]
     },
     "lost-patrol": {
       "nodes": {
@@ -2802,6 +3573,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La patrouille est retrouvée et ramenée, et son capitaine doit beaucoup à la compagnie.",
+        "success": "La patrouille perdue est retrouvée, et la compagnie y gagne des remerciements et des pièces.",
+        "failure": "La piste de la patrouille se refroidit, et la recherche a coûté une journée.",
+        "critical-failure": "Ce qui a pris la patrouille a failli prendre aussi un membre de la compagnie."
       }
     },
     "spy-on-the-trail": {
@@ -2827,6 +3604,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "L'espion est pris, et l'ennemi est désormais aveugle et en retard.",
+        "success": "L'espion est semé, et l'ennemi a perdu la trace de la compagnie.",
+        "failure": "L'espion est toujours là, à observer.",
+        "critical-failure": "L'espion a tout dit à l'ennemi, et l'ennemi avance plus vite."
       }
     },
     "buried-library": {
@@ -2851,6 +3634,16 @@
               "critical-failure": "Le plafond choisit ce moment pour céder. La compagnie se dégage, couverte de bleus."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "Les livres enfouis ont donné à la compagnie une belle avance sur l'ennemi.",
+        "success": "La compagnie remonte avec quelque chose d'utile de la bibliothèque.",
+        "failure": "Les livres sont trop humides et trop vieux pour dire quoi que ce soit.",
+        "critical-failure": "Quelque chose dans la bibliothèque ne voulait pas être lu, ni vendu.",
+        "sell": {
+          "critical-success": "Les vieux livres se vendent un bon prix à la ville suivante.",
+          "success": "Les livres se vendent une belle somme."
         }
       }
     },
@@ -2877,6 +3670,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Le champion s'incline, paie, et racontera à tous qui l'a battu.",
+        "success": "Le champion paie son gage et repart.",
+        "failure": "Le champion prend son prix à la compagnie : une pièce d'équipement.",
+        "critical-failure": "Le champion prend son prix et laisse en plus une blessure."
       }
     },
     "boss-lantern-widow": {
@@ -2997,6 +3796,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Le combat est fini, et la créature s'en va pour l'instant, blessée et furieuse.",
+        "success": "Le combat est fini, et la créature a fui panser ses plaies.",
+        "failure": "La créature est partie, et la compagnie compte ses blessures sans rien à montrer.",
+        "critical-failure": "La créature a eu le dessus, et quelqu'un pourrait ne pas se relever.",
+        "auto": "La créature est vaincue, et ce qu'elle gardait appartient désormais à la compagnie."
       }
     },
     "boss-salt-colossus": {
@@ -3110,6 +3916,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Le combat est fini, et la créature s'en va pour l'instant, blessée et furieuse.",
+        "success": "Le combat est fini, et la créature a fui panser ses plaies.",
+        "failure": "La créature est partie, et la compagnie compte ses blessures sans rien à montrer.",
+        "critical-failure": "La créature a eu le dessus, et quelqu'un pourrait ne pas se relever.",
+        "auto": "La créature est vaincue, et ce qu'elle gardait appartient désormais à la compagnie."
       }
     },
     "boss-ledger-golem": {
@@ -3223,6 +4036,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Le combat est fini, et la créature s'en va pour l'instant, blessée et furieuse.",
+        "success": "Le combat est fini, et la créature a fui panser ses plaies.",
+        "failure": "La créature est partie, et la compagnie compte ses blessures sans rien à montrer.",
+        "critical-failure": "La créature a eu le dessus, et quelqu'un pourrait ne pas se relever.",
+        "auto": "La créature est vaincue, et ce qu'elle gardait appartient désormais à la compagnie."
       }
     },
     "boss-bog-mother": {
@@ -3336,6 +4156,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Le combat est fini, et la créature s'en va pour l'instant, blessée et furieuse.",
+        "success": "Le combat est fini, et la créature a fui panser ses plaies.",
+        "failure": "La créature est partie, et la compagnie compte ses blessures sans rien à montrer.",
+        "critical-failure": "La créature a eu le dessus, et quelqu'un pourrait ne pas se relever.",
+        "auto": "La créature est vaincue, et ce qu'elle gardait appartient désormais à la compagnie."
       }
     },
     "boss-smiling-knife": {
@@ -3442,6 +4269,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Le combat est fini, et la créature s'en va pour l'instant, blessée et furieuse.",
+        "success": "Le combat est fini, et le tueur s'est fondu dans la pluie, en saignant.",
+        "failure": "La créature est partie, et la compagnie compte ses blessures sans rien à montrer.",
+        "critical-failure": "La créature a eu le dessus, et quelqu'un pourrait ne pas se relever.",
+        "auto": "Le sourire du tueur s'est éteint pour de bon, et la prime est pour la compagnie."
       }
     },
     "boss-troll": {
@@ -3527,6 +4361,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Le combat est fini, et la créature s'en va pour l'instant, blessée et furieuse.",
+        "success": "Le combat est fini, et la créature a fui panser ses plaies.",
+        "failure": "La créature est partie, et la compagnie compte ses blessures sans rien à montrer.",
+        "critical-failure": "La créature a eu le dessus, et quelqu'un pourrait ne pas se relever.",
+        "auto": "Le troll est vaincu, le pont est libre, et son magot part avec la compagnie."
       }
     },
     "boss-wyrm": {
@@ -3605,6 +4446,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Le combat est fini, et la créature s'en va pour l'instant, blessée et furieuse.",
+        "success": "Le combat est fini, et la créature a fui panser ses plaies.",
+        "failure": "La créature est partie, et la compagnie compte ses blessures sans rien à montrer.",
+        "critical-failure": "La créature a eu le dessus, et quelqu'un pourrait ne pas se relever.",
+        "auto": "La créature est vaincue, et ce qu'elle gardait appartient désormais à la compagnie."
       }
     },
     "boss-lieutenant": {
@@ -3683,6 +4531,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Le bras droit de l'ennemi repart, battu et humilié.",
+        "success": "Le bras droit de l'ennemi se retire, et la route est libre.",
+        "failure": "Le bras droit de l'ennemi s'éloigne invaincu, et la compagnie saigne.",
+        "critical-failure": "Le bras droit de l'ennemi a remporté la partie, et quelqu'un pourrait ne pas se relever.",
+        "auto": "L'ennemi a perdu son bras droit, et son plan en sera ralenti."
       }
     },
     "recruit-cage": {
@@ -3712,6 +4567,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Quelqu'un de nouveau se tient aux côtés de la compagnie, si elle le veut bien.",
+        "success": "Une nouvelle personne pourrait marcher avec la compagnie, si elle l'accepte.",
+        "failure": "Quelqu'un pourrait rejoindre la compagnie, même s'il en a coûté pour en arriver là.",
+        "critical-failure": "La personne qui aurait pu rejoindre la compagnie est partie, et la compagnie paie sa tentative.",
+        "auto": "L'inconnu est laissé derrière, et la compagnie continue telle qu'elle était."
       }
     },
     "recruit-mine": {
@@ -3737,6 +4599,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Quelqu'un de nouveau se tient aux côtés de la compagnie, si elle le veut bien.",
+        "success": "Une nouvelle personne pourrait marcher avec la compagnie, si elle l'accepte.",
+        "failure": "Quelqu'un pourrait rejoindre la compagnie, même s'il en a coûté pour en arriver là.",
+        "critical-failure": "La personne qui aurait pu rejoindre la compagnie est partie, et la compagnie paie sa tentative."
       }
     },
     "recruit-tavern-dice": {
@@ -3762,6 +4630,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Quelqu'un de nouveau se tient aux côtés de la compagnie, si elle le veut bien.",
+        "success": "Une nouvelle personne pourrait marcher avec la compagnie, si elle l'accepte.",
+        "failure": "Quelqu'un pourrait rejoindre la compagnie, même s'il en a coûté pour en arriver là.",
+        "critical-failure": "La personne qui aurait pu rejoindre la compagnie est partie, et la compagnie paie sa tentative."
       }
     },
     "recruit-tavern-song": {
@@ -3783,6 +4657,16 @@
               "auto": "Un repas chaud, un vrai lit, et aucune question. Au matin, {other} est debout la première personne, sac prêt, à attendre {actor}."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "Quelqu'un de nouveau se tient aux côtés de la compagnie, si elle le veut bien.",
+        "success": "Une nouvelle personne pourrait marcher avec la compagnie, si elle l'accepte.",
+        "failure": "Le chanteur veut bien suivre, même si la chanson n'a ému personne.",
+        "critical-failure": "Le chanteur repart seul, et l'âtre se tait.",
+        "auto": "L'inconnu est laissé derrière, et la compagnie continue telle qu'elle était.",
+        "buy": {
+          "auto": "Un verre offert, une histoire partagée, et quelqu'un pourrait suivre la compagnie."
         }
       }
     },
@@ -3809,6 +4693,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Quelqu'un de nouveau se tient aux côtés de la compagnie, si elle le veut bien.",
+        "success": "Une nouvelle personne pourrait marcher avec la compagnie, si elle l'accepte.",
+        "failure": "Quelqu'un pourrait rejoindre la compagnie, même s'il en a coûté pour en arriver là.",
+        "critical-failure": "La personne qui aurait pu rejoindre la compagnie est partie, et la compagnie paie sa tentative."
       }
     },
     "recruit-ally-oath": {
@@ -3834,6 +4724,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Quelqu'un de nouveau se tient aux côtés de la compagnie, si elle le veut bien.",
+        "success": "Une nouvelle personne pourrait marcher avec la compagnie, si elle l'accepte.",
+        "failure": "Quelqu'un pourrait rejoindre la compagnie, même s'il en a coûté pour en arriver là.",
+        "critical-failure": "La personne qui aurait pu rejoindre la compagnie est partie, et la compagnie paie sa tentative."
       }
     },
     "recruit-known-face": {
@@ -3859,6 +4755,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Quelqu'un de nouveau se tient aux côtés de la compagnie, si elle le veut bien.",
+        "success": "Une nouvelle personne pourrait marcher avec la compagnie, si elle l'accepte.",
+        "failure": "Quelqu'un pourrait rejoindre la compagnie, même s'il en a coûté pour en arriver là.",
+        "critical-failure": "Le visage d'autrefois repart sans un mot, et le carrefour est de nouveau vide."
       }
     },
     "recruit-fate": {
@@ -3884,6 +4786,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Quelqu'un de nouveau se tient aux côtés de la compagnie, si elle le veut bien.",
+        "success": "Une nouvelle personne pourrait marcher avec la compagnie, si elle l'accepte.",
+        "failure": "Quelqu'un pourrait rejoindre la compagnie, même s'il en a coûté pour en arriver là.",
+        "critical-failure": "L'inconnu s'éclipse avant l'aube, avec un peu des vivres de la compagnie."
       }
     },
     "betrayal-purse": {
@@ -3908,6 +4816,16 @@
               "critical-failure": "{actor} trébuche sur un dormeur et disparaît dans une volée de jurons. La compagnie n'oubliera pas ce visage."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie se réveille avec une personne en moins, et une bonne part de sa bourse est partie avec elle.",
+        "success": "La compagnie compte une personne de moins, et s'en trouve plus pauvre.",
+        "failure": "Quelqu'un est parti dans la nuit, sans emporter grand-chose.",
+        "critical-failure": "Quelqu'un est parti dans la nuit, et l'histoire ne servira pas la réputation de la compagnie.",
+        "gear": {
+          "critical-success": "Quelqu'un est parti dans la nuit avec le meilleur équipement de la compagnie.",
+          "success": "Quelqu'un est parti dans la nuit, et une pièce d'équipement aussi."
         }
       }
     },
@@ -3934,6 +4852,15 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Quelqu'un a vendu la compagnie à l'ennemi, et l'ennemi avance plus vite désormais.",
+        "success": "La personne qui a trahi est partie chez l'ennemi, avec ce qu'elle savait.",
+        "failure": "La personne qui a trahi est partie, mais avait peu à vendre.",
+        "critical-failure": "La personne qui a trahi est partie, l'ennemi en sait plus, et la réputation de la compagnie en souffre.",
+        "lie": {
+          "critical-success": "Quelqu'un est parti chez l'ennemi avec de fausses nouvelles, et l'ennemi est trompé."
+        }
       }
     },
     "errand-herbs": {
@@ -3959,6 +4886,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La course s'est mieux passée que personne ne l'espérait.",
+        "success": "Les herbes sont achetées, et les maux de la compagnie vont s'apaiser.",
+        "failure": "La course n'a pas rapporté grand-chose.",
+        "critical-failure": "La course a mal tourné, et la compagnie le sentira."
       }
     },
     "errand-rumours": {
@@ -3984,6 +4917,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Ce qui s'est dit dans les arrière-salles donne de l'avance à la compagnie sur l'ennemi.",
+        "success": "La course est faite, et la compagnie s'en trouve mieux.",
+        "failure": "La course n'a pas rapporté grand-chose.",
+        "critical-failure": "Les questions ont été posées trop fort, et l'ennemi en a eu vent."
       }
     },
     "errand-sell": {
@@ -4009,6 +4948,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La course s'est mieux passée que personne ne l'espérait.",
+        "success": "Le butin est vendu, et la bourse est plus lourde.",
+        "failure": "La course n'a pas rapporté grand-chose.",
+        "critical-failure": "La course a mal tourné, et la compagnie le sentira."
       }
     },
     "errand-old-friend": {
@@ -4034,6 +4979,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La course s'est mieux passée que personne ne l'espérait.",
+        "success": "La course est faite, et la compagnie s'en trouve mieux.",
+        "failure": "La course n'a pas rapporté grand-chose.",
+        "critical-failure": "La course a mal tourné, et la compagnie le sentira."
       }
     },
     "errand-forge-gate": {
@@ -4059,6 +5010,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La course s'est mieux passée que personne ne l'espérait.",
+        "success": "Un charretier à la porte raccourcira la prochaine route.",
+        "failure": "La course n'a pas rapporté grand-chose.",
+        "critical-failure": "La course a mal tourné, et la compagnie le sentira."
       }
     },
     "errand-temple-vigil": {
@@ -4084,6 +5041,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La course s'est mieux passée que personne ne l'espérait.",
+        "success": "La nuit de prière portera chance à la prochaine épreuve.",
+        "failure": "La course n'a pas rapporté grand-chose.",
+        "critical-failure": "La course a mal tourné, et la compagnie le sentira."
       }
     },
     "away-scout": {
@@ -4106,6 +5069,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Un membre de la compagnie part de son côté, et cela commence bien.",
+        "success": "Un membre de la compagnie est parti seul, et sera bientôt de retour.",
+        "failure": "Un membre de la compagnie est parti seul, et cela pourrait prendre plus longtemps que prévu.",
+        "critical-failure": "Un membre de la compagnie est parti seul, blessé, et en aura pour un moment.",
+        "auto": "Tout le monde reste ensemble, et la compagnie ne perd qu'un peu de temps."
       }
     },
     "away-meeting": {
@@ -4127,6 +5097,16 @@
               "auto": "La note se tord dans le feu, et {actor} reste avec la compagnie. Certaines portes doivent rester fermées."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "Un membre de la compagnie part de son côté, et cela commence bien.",
+        "success": "Un membre de la compagnie est parti seul, et sera bientôt de retour.",
+        "failure": "Un membre de la compagnie est parti seul, et cela pourrait prendre plus longtemps que prévu.",
+        "critical-failure": "Un membre de la compagnie est parti seul, blessé, et en aura pour un moment.",
+        "auto": "Tout le monde reste ensemble, et la compagnie ne perd qu'un peu de temps.",
+        "burn": {
+          "auto": "Le billet n'est plus que cendres, et personne ne s'en va."
         }
       }
     },
@@ -4153,6 +5133,18 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Un membre de la compagnie part de son côté, et cela commence bien.",
+        "success": "Un membre de la compagnie est parti seul, et sera bientôt de retour.",
+        "failure": "Un membre de la compagnie est parti seul, et cela pourrait prendre plus longtemps que prévu.",
+        "critical-failure": "Un membre de la compagnie est parti seul, blessé, et en aura pour un moment.",
+        "ration": {
+          "critical-success": "Tout le monde reste, et les rations durent plus longtemps que prévu.",
+          "success": "Tout le monde reste, et les rations tiennent, de justesse.",
+          "failure": "Tout le monde reste, et les rations s'amenuisent.",
+          "critical-failure": "Tout le monde reste, mais les rations ont été mal comptées, et les vivres manquent."
+        }
       }
     },
     "away-track": {
@@ -4174,6 +5166,16 @@
               "auto": "{actor} se relève, essuie la boue, et repart avec les autres. La pluie efface bientôt les empreintes."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "Un membre de la compagnie part de son côté, et cela commence bien.",
+        "success": "Un membre de la compagnie est parti seul, et sera bientôt de retour.",
+        "failure": "Un membre de la compagnie est parti seul, et cela pourrait prendre plus longtemps que prévu.",
+        "critical-failure": "Un membre de la compagnie est parti seul, blessé, et en aura pour un moment.",
+        "auto": "Tout le monde reste ensemble, et la compagnie ne perd qu'un peu de temps.",
+        "ignore": {
+          "auto": "Les empreintes sont laissées à la boue."
         }
       }
     },
@@ -4204,6 +5206,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La rencontre s'est passée au mieux, et l'amitié a grandi.",
+        "success": "La rencontre finit plutôt bien, et la compagnie s'est un peu rapprochée de quelqu'un.",
+        "failure": "La rencontre finit sans grand gain.",
+        "critical-failure": "La rencontre a mal tourné, et quelqu'un est désormais plus froid envers la compagnie.",
+        "auto": "La compagnie suit son propre chemin."
       }
     },
     "cast-ally-wolves": {
@@ -4232,6 +5241,16 @@
               "auto": "{actor} secoue la tête. {npc} se détourne sans un mot, et les hurlements suivent longtemps la compagnie."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "La rencontre s'est passée au mieux, et l'amitié a grandi.",
+        "success": "La rencontre finit plutôt bien, et la compagnie s'est un peu rapprochée de quelqu'un.",
+        "failure": "La rencontre finit sans grand gain.",
+        "critical-failure": "La rencontre a mal tourné, et quelqu'un est désormais plus froid envers la compagnie.",
+        "auto": "La compagnie suit son propre chemin.",
+        "refuse": {
+          "auto": "La demande est refusée, et la compagnie a perdu la bienveillance d'une amie ou d'un ami."
         }
       }
     },
@@ -4262,6 +5281,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Quelqu'un de nouveau se tient aux côtés de la compagnie, si elle le veut bien.",
+        "success": "Une nouvelle personne pourrait marcher avec la compagnie, si elle l'accepte.",
+        "failure": "Quelqu'un pourrait rejoindre la compagnie, même s'il en a coûté pour en arriver là.",
+        "critical-failure": "La personne qui aurait pu rejoindre la compagnie est partie, et la compagnie paie sa tentative.",
+        "auto": "L'inconnu est laissé derrière, et la compagnie continue telle qu'elle était."
       }
     },
     "cast-ally-gift": {
@@ -4290,6 +5316,16 @@
               "critical-failure": "L'avertissement sonne comme un ordre, et {npc} s'en offusque. Les adieux sont plus raides qu'ils ne devraient."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "La rencontre s'est passée au mieux, et l'amitié a grandi.",
+        "success": "La rencontre finit plutôt bien, et la compagnie s'est un peu rapprochée de quelqu'un.",
+        "failure": "La rencontre finit sans grand gain.",
+        "critical-failure": "La rencontre a mal tourné, et quelqu'un est désormais plus froid envers la compagnie.",
+        "auto": "La compagnie suit son propre chemin.",
+        "accept": {
+          "auto": "Le présent est dans les sacs de la compagnie, et l'amitié est plus chaleureuse."
         }
       }
     },
@@ -4320,6 +5356,20 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La rencontre s'est passée au mieux, et l'amitié a grandi.",
+        "success": "La rencontre finit plutôt bien, et la compagnie s'est un peu rapprochée de quelqu'un.",
+        "failure": "La rencontre finit sans grand gain.",
+        "critical-failure": "La rencontre a mal tourné, et quelqu'un est désormais plus froid envers la compagnie.",
+        "auto": "La compagnie suit son propre chemin.",
+        "pay": {
+          "auto": "La dette est payée, et la froideur s'atténue."
+        },
+        "threaten": {
+          "critical-success": "La peur a remplacé l'amitié, et la peur ne dure pas.",
+          "success": "La peur a remplacé l'amitié."
+        }
       }
     },
     "cast-merchant-wagon": {
@@ -4348,6 +5398,16 @@
               "auto": "La compagnie contourne la charrette. Les jurons la suivent longtemps."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "Le chariot est sorti, le marchand paie, et l'amitié est scellée.",
+        "success": "La rencontre finit plutôt bien, et la compagnie s'est un peu rapprochée de quelqu'un.",
+        "failure": "La rencontre finit sans grand gain.",
+        "critical-failure": "La rencontre a mal tourné, et quelqu'un est désormais plus froid envers la compagnie.",
+        "auto": "La compagnie suit son propre chemin.",
+        "pass": {
+          "auto": "Le marchand est laissé dans la boue, et s'en souviendra."
         }
       }
     },
@@ -4378,6 +5438,16 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La rencontre s'est passée au mieux, et l'amitié a grandi.",
+        "success": "La potion est achetée à un prix honnête.",
+        "failure": "La potion est achetée, mais cher.",
+        "critical-failure": "La rencontre a mal tourné, et quelqu'un est désormais plus froid envers la compagnie.",
+        "auto": "La compagnie suit son propre chemin.",
+        "browse": {
+          "auto": "L'étal est admiré et laissé tel quel."
+        }
       }
     },
     "cast-merchant-credit": {
@@ -4406,6 +5476,16 @@
               "auto": "Le sac est lourd de pain et de fruits secs. {npc} refuse tout paiement d'un geste."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "La rencontre s'est passée au mieux, et l'amitié a grandi.",
+        "success": "La rencontre finit plutôt bien, et la compagnie s'est un peu rapprochée de quelqu'un.",
+        "failure": "La rencontre finit sans grand gain.",
+        "critical-failure": "La rencontre a mal tourné, et quelqu'un est désormais plus froid envers la compagnie.",
+        "auto": "La compagnie suit son propre chemin.",
+        "thank": {
+          "auto": "Un don de vivres accompagne la compagnie, et le marchand sourit."
         }
       }
     },
@@ -4436,6 +5516,16 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La calomnie est démentie, et les portes se rouvrent.",
+        "success": "La rencontre finit plutôt bien, et la compagnie s'est un peu rapprochée de quelqu'un.",
+        "failure": "La rencontre finit sans grand gain.",
+        "critical-failure": "La calomnie colle, et la réputation de la compagnie est pire qu'avant.",
+        "auto": "La compagnie suit son propre chemin.",
+        "ignore": {
+          "auto": "La calomnie court sans réponse, et la réputation de la compagnie en souffre."
+        }
       }
     },
     "cast-informant-whisper": {
@@ -4464,6 +5554,20 @@
               "auto": "{npc} compte les pièces deux fois, puis parle. C'est une bonne information, vendue honnêtement."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "Le murmure a donné de l'avance à la compagnie sur l'ennemi, et lui a fait un ami.",
+        "success": "Le murmure a donné un pas d'avance à la compagnie sur l'ennemi.",
+        "failure": "La rencontre finit sans grand gain.",
+        "critical-failure": "La rencontre a mal tourné, et quelqu'un est désormais plus froid envers la compagnie.",
+        "auto": "La compagnie suit son propre chemin.",
+        "pay": {
+          "auto": "Le murmure est acheté, et l'ennemi a un pas de retard."
+        },
+        "press": {
+          "critical-success": "Les nouvelles sont sorties, mais l'informateur n'oubliera pas qu'on l'a pressé.",
+          "success": "Les nouvelles sont sorties, mais l'informateur est plus froid désormais."
         }
       }
     },
@@ -4494,6 +5598,16 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La rencontre s'est passée au mieux, et l'amitié a grandi.",
+        "success": "La rencontre finit plutôt bien, et la compagnie s'est un peu rapprochée de quelqu'un.",
+        "failure": "Le service a échoué, et l'ennemi a un pas d'avance sur la compagnie.",
+        "critical-failure": "La rencontre a mal tourné, et quelqu'un est désormais plus froid envers la compagnie.",
+        "auto": "La compagnie suit son propre chemin.",
+        "refuse": {
+          "auto": "Le service est refusé, et l'informateur s'en souviendra."
+        }
       }
     },
     "cast-informant-secret": {
@@ -4522,6 +5636,16 @@
               "auto": "{actor} range les pages pour plus tard. {npc} s'en va avant que le soleil soit tout à fait levé."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "La rencontre s'est passée au mieux, et l'amitié a grandi.",
+        "success": "Les nouvelles sont entre les mains de la compagnie, et pourraient mener quelque part.",
+        "failure": "La rencontre finit sans grand gain.",
+        "critical-failure": "La rencontre a mal tourné, et quelqu'un est désormais plus froid envers la compagnie.",
+        "auto": "La compagnie suit son propre chemin.",
+        "thank": {
+          "auto": "Les nouvelles sont reçues avec gratitude, et pourraient mener quelque part."
         }
       }
     },
@@ -4552,6 +5676,16 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "L'embuscade est retournée, et la compagnie en sort plus riche.",
+        "success": "La rencontre finit plutôt bien, et la compagnie s'est un peu rapprochée de quelqu'un.",
+        "failure": "La compagnie échappe à l'embuscade, en sang.",
+        "critical-failure": "L'embuscade a coûté du sang et des vivres.",
+        "auto": "La compagnie suit son propre chemin.",
+        "back": {
+          "auto": "La compagnie fait demi-tour et perd une journée, mais personne ne saigne."
+        }
       }
     },
     "cast-rival-race": {
@@ -4580,6 +5714,16 @@
               "auto": "{npc} s'arrête net, puis hausse les épaules. Les deux groupes lisent l'indice ensemble, méfiants."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "La course est gagnée, et même le rival est impressionné.",
+        "success": "La course est gagnée, et le rival en est aigri.",
+        "failure": "Le rival est arrivé le premier, et l'ennemi gagne du temps.",
+        "critical-failure": "La rencontre a mal tourné, et quelqu'un est désormais plus froid envers la compagnie.",
+        "auto": "La compagnie suit son propre chemin.",
+        "share": {
+          "auto": "La route est partagée, et la rivalité s'apaise."
         }
       }
     },
@@ -4610,6 +5754,16 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La rencontre s'est passée au mieux, et l'amitié a grandi.",
+        "success": "La rencontre finit plutôt bien, et la compagnie s'est un peu rapprochée de quelqu'un.",
+        "failure": "La rencontre finit sans grand gain.",
+        "critical-failure": "La rencontre a mal tourné, et quelqu'un est désormais plus froid envers la compagnie.",
+        "auto": "La compagnie suit son propre chemin.",
+        "around": {
+          "auto": "La compagnie contourne le pont, et les villageois rient."
+        }
       }
     },
     "cast-rival-sabotage": {
@@ -4638,6 +5792,16 @@
               "auto": "{actor} referme les sacs éventrés et ne dit rien. La compagnie repart, le ventre plus creux."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "Les vivres sont revenus, et plus encore, et le rival sait que la compagnie n'est pas une proie facile.",
+        "success": "Une partie des vivres est revenue.",
+        "failure": "Les vivres sont perdus pour de bon.",
+        "critical-failure": "Les vivres sont perdus, et quelqu'un s'est blessé à les chercher.",
+        "auto": "La compagnie suit son propre chemin.",
+        "let": {
+          "auto": "Les vivres volés sont passés par pertes et profits."
         }
       }
     },
@@ -4668,6 +5832,19 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "L'attaque de nuit est repoussée, et le rival a appris le respect.",
+        "success": "La nuit est longue, mais le camp tient.",
+        "failure": "Le camp tient, mais quelqu'un est blessé.",
+        "critical-failure": "Le raid du rival a coûté du sang, des pièces et des vivres.",
+        "auto": "La compagnie suit son propre chemin.",
+        "flee": {
+          "auto": "La compagnie fuit dans le noir, en laissant des vivres derrière elle."
+        },
+        "parley": {
+          "critical-success": "La haine est finie, et quelque chose comme une amitié commence."
+        }
       }
     },
     "cast-rival-truce": {
@@ -4696,6 +5873,16 @@
               "auto": "{actor} décline poliment. {npc} hausse les épaules et souhaite bonne chance à la compagnie, apparemment avec sincérité."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "La rencontre s'est passée au mieux, et l'amitié a grandi.",
+        "success": "La rencontre finit plutôt bien, et la compagnie s'est un peu rapprochée de quelqu'un.",
+        "failure": "La rencontre finit sans grand gain.",
+        "critical-failure": "La rencontre a mal tourné, et quelqu'un est désormais plus froid envers la compagnie.",
+        "auto": "La compagnie suit son propre chemin.",
+        "decline": {
+          "auto": "La trêve est refusée, et le rival repart dans l'obscurité."
         }
       }
     },
@@ -4726,6 +5913,16 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La lettre du traître s'est retournée contre ses maîtres.",
+        "success": "Le plan du traître est gâché, et l'ennemi perd du temps.",
+        "failure": "La lettre part chez l'ennemi, et l'ennemi gagne du temps.",
+        "critical-failure": "Le traître a le dessus, et l'ennemi avance plus vite.",
+        "auto": "La compagnie suit son propre chemin.",
+        "leave": {
+          "auto": "La sacoche est laissée où elle était."
+        }
       }
     },
     "cast-traitor-ambush": {
@@ -4754,6 +5951,16 @@
               "auto": "La compagnie redescend la gorge en courant avant que le piège soit tout à fait prêt. Le chemin est perdu, et {npc} avec."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "L'embuscade est vaincue, et l'ennemi y perd du temps et des hommes.",
+        "success": "La gorge est derrière la compagnie, fatiguée mais vivante.",
+        "failure": "La compagnie s'est frayé un chemin, en sang.",
+        "critical-failure": "La gorge a failli devenir la tombe de quelqu'un.",
+        "auto": "La compagnie suit son propre chemin.",
+        "back": {
+          "auto": "La compagnie fait demi-tour, et l'ennemi gagne une journée."
         }
       }
     },
@@ -4784,6 +5991,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La compagnie repart avec une vérité sur l'ennemi, et sa réputation s'en trouve meilleure.",
+        "success": "La compagnie repart avec une vérité sur l'ennemi.",
+        "failure": "Ce que cet endroit savait de l'ennemi, la compagnie ne l'a pas appris.",
+        "critical-failure": "Rien n'a été appris ici, et il en a coûté à la compagnie en plus.",
+        "auto": "La compagnie repart sans rien demander, et ce qu'il y avait ici reste inconnu."
       }
     },
     "clue-old-battlefield": {
@@ -4799,7 +6013,7 @@
             "read": {
               "critical-success": "{actor} déchiffre les lettres usées une à une, et toute la bataille revit : comment elle s'est livrée, et ce qui l'a fait basculer. La compagnie reste longtemps immobile dans l'herbe.",
               "success": "La pierre est presque lisse, mais {actor} parvient à en lire assez. Elle raconte comment la bataille a été gagnée.",
-              "failure": "Les lettres sont trop usées pour être lues. {actor} abandonne après une heure à plisser les yeux.",
+              "failure": "Les lettres sont trop usées pour être lues, et {actor} abandonne après une heure à plisser les yeux. Ce dont les morts devaient se souvenir est perdu.",
               "critical-failure": "{actor} s'agenouille près d'une borne et dérange un nid de frelons dans l'herbe. La compagnie s'enfuit, piquée et jurant."
             },
             "dig": {
@@ -4813,6 +6027,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La compagnie repart avec une vérité sur l'ennemi, et sa réputation s'en trouve meilleure.",
+        "success": "La compagnie repart avec une vérité sur l'ennemi.",
+        "failure": "Ce que cet endroit savait de l'ennemi, la compagnie ne l'a pas appris.",
+        "critical-failure": "Rien n'a été appris ici, et il en a coûté à la compagnie en plus.",
+        "auto": "La compagnie repart sans rien demander, et ce qu'il y avait ici reste inconnu."
       }
     },
     "clue-smugglers": {
@@ -4828,7 +6049,7 @@
             "bargain": {
               "critical-success": "{actor} marchande comme un contrebandier né, et le chef éclate de rire et tope là. Le chemin est dessiné sur un bout de voile, gratuitement.",
               "success": "Il en coûte quelques pièces, mais {actor} obtient ce que la compagnie était venue chercher. C'est un chemin que personne ne garde.",
-              "failure": "Le prix est trop élevé, et {actor} ne parvient pas à le faire baisser. Les contrebandiers retournent à leurs tonneaux.",
+              "failure": "Le prix est trop élevé, et {actor} ne parvient pas à le faire baisser. Les contrebandiers retournent à leurs tonneaux, avec ce qu'ils savent de l'ennemi.",
               "critical-failure": "{actor} dit ce qu'il ne fallait pas, et les couteaux sortent. La compagnie quitte la crique en courant, la bourse plus légère."
             },
             "drink": {
@@ -4842,6 +6063,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La compagnie repart avec une vérité sur l'ennemi, et sa réputation s'en trouve meilleure.",
+        "success": "La compagnie repart avec une vérité sur l'ennemi.",
+        "failure": "Ce que cet endroit savait de l'ennemi, la compagnie ne l'a pas appris.",
+        "critical-failure": "Rien n'a été appris ici, et il en a coûté à la compagnie en plus.",
+        "auto": "La compagnie repart sans rien demander, et ce qu'il y avait ici reste inconnu."
       }
     },
     "clue-old-plans": {
@@ -4857,7 +6085,7 @@
             "read": {
               "critical-success": "{actor} trouve le bon rouleau de vélin parmi des centaines, et sur lui, un passage dont les bâtisseurs n'ont jamais parlé à personne. La compagnie le recopie deux fois, par précaution.",
               "success": "Après des heures de poussière, {actor} trouve le bon plan. Il montre un chemin que les murs ne laissent pas voir.",
-              "failure": "Les plans sont moisis. {actor} ne parvient pas à comprendre ce qu'il en reste.",
+              "failure": "Les plans sont moisis, et {actor} ne parvient pas à comprendre ce qu'il en reste. Ce qu'ils montraient du chemin pour entrer est perdu avec eux.",
               "critical-failure": "Une poutre cède, et {actor} disparaît sous la poussière et les pierres. Les autres creusent pour dégager leur camarade en toussant."
             },
             "climb": {
@@ -4871,6 +6099,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La compagnie repart avec une vérité sur l'ennemi, et sa réputation s'en trouve meilleure.",
+        "success": "La compagnie repart avec une vérité sur l'ennemi.",
+        "failure": "Ce que cet endroit savait de l'ennemi, la compagnie ne l'a pas appris.",
+        "critical-failure": "Rien n'a été appris ici, et il en a coûté à la compagnie en plus.",
+        "auto": "La compagnie repart sans rien demander, et ce qu'il y avait ici reste inconnu."
       }
     },
     "clue-deserter": {
@@ -4900,6 +6135,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La compagnie repart avec une vérité sur l'ennemi, et sa réputation s'en trouve meilleure.",
+        "success": "La compagnie repart avec une vérité sur l'ennemi.",
+        "failure": "Ce que cet endroit savait de l'ennemi, la compagnie ne l'a pas appris.",
+        "critical-failure": "Rien n'a été appris ici, et il en a coûté à la compagnie en plus.",
+        "auto": "La compagnie repart sans rien demander, et ce qu'il y avait ici reste inconnu."
       }
     },
     "clue-letters": {
@@ -4915,7 +6157,7 @@
             "open": {
               "critical-success": "{actor} soulève les sceaux sans les briser et lit chaque lettre. L'une d'elles est un appel à l'aide de quelqu'un, derrière les murs de l'ennemi, et la compagnie sait exactement qui.",
               "success": "La plupart des lettres sont des ordres, mais l'une est différente. {actor} la lit deux fois, et sourit.",
-              "failure": "Les lettres sont chiffrées. {actor} ne parvient pas à percer le code.",
+              "failure": "Les lettres sont chiffrées, et {actor} ne parvient pas à percer le code. Ce qu'elles disent de l'ennemi reste enfermé dedans.",
               "critical-failure": "Les sceaux étaient enduits de quelque chose. Le soir venu, {actor} se sent mal."
             },
             "track": {
@@ -4929,6 +6171,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La compagnie repart avec une vérité sur l'ennemi, et sa réputation s'en trouve meilleure.",
+        "success": "La compagnie repart avec une vérité sur l'ennemi.",
+        "failure": "Ce que cet endroit savait de l'ennemi, la compagnie ne l'a pas appris.",
+        "critical-failure": "Rien n'a été appris ici, et il en a coûté à la compagnie en plus.",
+        "auto": "La compagnie repart sans rien demander, et ce qu'il y avait ici reste inconnu."
       }
     },
     "clue-ledger-burnt": {
@@ -4944,7 +6193,7 @@
             "pick": {
               "critical-success": "{actor} ouvre la serrure en un instant. À l'intérieur, enveloppé de toile cirée, le registre du commis est intact, et ses chiffres racontent une histoire à laquelle la compagnie ne s'attendait pas.",
               "success": "La serrure cède, et {actor} trouve un demi-registre, roussi sur les bords. C'est assez pour comprendre ce que veut vraiment l'ennemi.",
-              "failure": "La serrure a fondu. {actor} ne parvient pas à l'ouvrir.",
+              "failure": "La serrure a fondu, et {actor} ne parvient pas à l'ouvrir. Ce que le registre disait des gens de l'ennemi tombera en poussière avec la maison.",
               "critical-failure": "Le coffre est plus chaud qu'il n'en a l'air. {actor} s'y brûle les deux mains."
             },
             "ask": {
@@ -4958,6 +6207,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La compagnie repart avec une vérité sur l'ennemi, et sa réputation s'en trouve meilleure.",
+        "success": "La compagnie repart avec une vérité sur l'ennemi.",
+        "failure": "Ce que cet endroit savait de l'ennemi, la compagnie ne l'a pas appris.",
+        "critical-failure": "Rien n'a été appris ici, et il en a coûté à la compagnie en plus.",
+        "auto": "La compagnie repart sans rien demander, et ce qu'il y avait ici reste inconnu."
       }
     },
     "clue-prisoner": {
@@ -4987,6 +6243,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La compagnie repart avec une vérité sur l'ennemi, et sa réputation s'en trouve meilleure.",
+        "success": "La compagnie repart avec une vérité sur l'ennemi.",
+        "failure": "Ce que cet endroit savait de l'ennemi, la compagnie ne l'a pas appris.",
+        "critical-failure": "Rien n'a été appris ici, et il en a coûté à la compagnie en plus.",
+        "auto": "La compagnie repart sans rien demander, et ce qu'il y avait ici reste inconnu."
       }
     },
     "clue-tavern-boast": {
@@ -5002,7 +6265,7 @@
             "drink": {
               "critical-success": "{actor} boit le soldat sous la table et tient encore debout pour entendre les derniers secrets marmonnés dans une chope. Le nom de l'officier, ses habitudes et sa faiblesse, tout y passe.",
               "success": "Trois chopes plus tard, le soldat raconte tout à {actor}. Il livre le nom de l'officier, et où le trouver.",
-              "failure": "{actor} cède avant le soldat. Il ne reste rien de la soirée en mémoire.",
+              "failure": "{actor} cède avant le soldat, et il ne reste rien de la soirée en mémoire. Ce que le soldat a laissé échapper s'est noyé dans la bière.",
               "critical-failure": "{actor} se réveille dans un fossé. La tête est lourde et la bourse vide."
             },
             "flatter": {
@@ -5016,6 +6279,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La compagnie repart avec une vérité sur l'ennemi, et sa réputation s'en trouve meilleure.",
+        "success": "La compagnie repart avec une vérité sur l'ennemi.",
+        "failure": "Ce que cet endroit savait de l'ennemi, la compagnie ne l'a pas appris.",
+        "critical-failure": "Rien n'a été appris ici, et il en a coûté à la compagnie en plus.",
+        "auto": "La compagnie repart sans rien demander, et ce qu'il y avait ici reste inconnu."
       }
     },
     "clue-wanted-poster": {
@@ -5031,13 +6301,13 @@
             "ask": {
               "critical-success": "{actor} aide le meunier à porter quelques sacs, et le vieil homme parle tout du long. À la fin, la compagnie connaît le nom de l'officier, son visage et sa route.",
               "success": "Le meunier se prend d'amitié pour {actor}. Il raconte qui a signé l'avis, et quel genre de personne est cet officier.",
-              "failure": "Le meunier ne veut pas d'ennuis. Il assure à {actor} ne se souvenir de rien.",
+              "failure": "Le meunier ne veut pas d'ennuis et jure à {actor} ne se souvenir de rien. Sans son témoignage sur qui a cloué l'avis, la compagnie devra deviner qui la traque.",
               "critical-failure": "Le meunier reconnaît {actor} d'après l'avis. Il court prévenir les soldats."
             },
             "follow": {
               "critical-success": "{actor} suit les soldats jusqu'à leur camp et regarde leur officier donner ses ordres près du feu. La compagnie en apprend plus en une soirée qu'en une semaine.",
               "success": "{actor} suit les soldats assez loin. Là, donnant ses ordres, se tient l'officier dont ils dépendent.",
-              "failure": "Les bois sont épais. {actor} perd les soldats parmi les arbres.",
+              "failure": "Les bois sont épais, et {actor} perd les soldats parmi les arbres. D'où venaient leurs ordres, la compagnie ne l'apprendra pas par eux.",
               "critical-failure": "Les soldats remarquent {actor} et font demi-tour. La compagnie passe la nuit cachée dans un fossé."
             },
             "leave": {
@@ -5045,6 +6315,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "La compagnie repart avec une vérité sur l'ennemi, et sa réputation s'en trouve meilleure.",
+        "success": "La compagnie repart avec une vérité sur l'ennemi.",
+        "failure": "Ce que cet endroit savait de l'ennemi, la compagnie ne l'a pas appris.",
+        "critical-failure": "Rien n'a été appris ici, et il en a coûté à la compagnie en plus.",
+        "auto": "La compagnie repart sans rien demander, et ce qu'il y avait ici reste inconnu."
       }
     }
   },
@@ -6516,5 +7793,167 @@
       "{npc} murmure que l'entourage de l'ennemi n'est pas entièrement loyal.",
       "D'après {npc}, {villain} prépare quelque chose de plus grand qu'on ne le croit."
     ]
+  },
+  "leavings": {
+    "encounter": [
+      "La compagnie se rassemble et laisse {place} derrière elle.",
+      "Les sacs retrouvent les épaules, et la compagnie quitte {place}.",
+      "Personne ne dit grand-chose tandis que la compagnie quitte {place}.",
+      "La compagnie ne s'attarde pas : {place} disparaît bientôt derrière elle.",
+      "Avec un dernier regard en arrière, la compagnie quitte {place}."
+    ],
+    "social": [
+      "On se dit au revoir, et la compagnie reprend la route.",
+      "La compagnie prend congé et quitte {place}.",
+      "Les voix s'éteignent derrière la compagnie tandis qu'elle quitte {place}.",
+      "On se serre la main, ou pas, et la compagnie poursuit sa route.",
+      "La compagnie laisse ces gens à leur vie, et {place} à la sienne."
+    ],
+    "discovery": [
+      "La compagnie laisse l'endroit comme elle l'a trouvé, ou presque, et repart.",
+      "Avec ce qu'elle a trouvé, ou sans, la compagnie quitte {place}.",
+      "La compagnie jette un dernier regard, puis laisse {place} derrière elle.",
+      "La route appelle de nouveau, et la compagnie quitte {place}.",
+      "La compagnie reprend ses sacs et continue à travers {place}."
+    ],
+    "investigation": [
+      "Il n'y a plus rien à apprendre ici ; la compagnie quitte {place}.",
+      "La compagnie clôt l'affaire, autant qu'elle le peut, et repart.",
+      "En repensant à ce qu'elle a vu, la compagnie quitte {place}.",
+      "La compagnie quitte {place} avec plus de questions qu'à son arrivée, ou moins.",
+      "La compagnie tourne le dos à l'endroit et reprend la route."
+    ],
+    "journey": [
+      "Le pire du chemin est derrière la compagnie, et {place} avec lui.",
+      "La compagnie retrouve son pas et laisse {place} derrière elle.",
+      "Le chemin devant est plus facile, et la compagnie est contente de quitter {place}.",
+      "Pas à pas, {place} s'éloigne derrière la compagnie.",
+      "La compagnie ne compte plus ses pas : {place} est derrière elle."
+    ],
+    "twist": [
+      "La compagnie quitte {place}, avec le sentiment que l'ennemi est proche.",
+      "Secouée, la compagnie reprend la route.",
+      "Personne ne veut rester un instant de plus : la compagnie quitte {place}.",
+      "La compagnie repart, en regardant derrière elle plus qu'avant."
+    ],
+    "rest": [
+      "Reposée ou non, la compagnie reprend la route.",
+      "La compagnie quitte son abri et s'avance dans {place}.",
+      "Le feu est éteint, les sacs sont noués, et la compagnie s'en va.",
+      "Après un dernier étirement, la compagnie laisse l'abri derrière elle."
+    ],
+    "boss": [
+      "La compagnie s'éloigne du combat en boitant et laisse {place} derrière elle.",
+      "Le silence retombe sur {place} tandis que la compagnie s'en va.",
+      "La compagnie panse ses plaies et laisse {place} derrière elle."
+    ],
+    "recruit": [
+      "La compagnie reprend la route, peut-être plus tout à fait la même.",
+      "La compagnie quitte {place}, en repensant au visage croisé là-bas.",
+      "La route appelle, et la compagnie répond."
+    ],
+    "errand": [
+      "La course est finie, et celle ou celui qui l'a faite rejoint les autres.",
+      "La course du jour s'achève, et la compagnie est de nouveau réunie.",
+      "De retour des rues de la ville, l'envoyé rejoint la compagnie."
+    ],
+    "town": [
+      "La compagnie ressort dans la rue.",
+      "La porte se referme derrière la compagnie, et le bruit de la ville revient.",
+      "La compagnie quitte le bâtiment, et la foule l'avale de nouveau."
+    ],
+    "climax": ["La compagnie quitte {place}, et l'histoire continue."],
+    "person": [
+      "{npc} regarde partir la compagnie jusqu'au tournant de la route.",
+      "{npc} lève la main en signe d'adieu, et la compagnie se remet en route.",
+      "La compagnie laisse {npc} derrière elle et poursuit son chemin.",
+      "{npc} reste au bord de la route, et la compagnie continue seule."
+    ]
+  },
+  "settings": {
+    "dawn": {
+      "clear": [
+        "L'aube se lève, claire et froide, sur {place}.",
+        "La première lumière monte, pâle et nette."
+      ],
+      "rain": [
+        "Une aube grise, et une pluie fine qui ne cesse pas depuis le petit matin."
+      ],
+      "fog": [
+        "À l'aube, la brume est si épaisse que la compagnie voit à peine l'arbre suivant."
+      ],
+      "storm": [
+        "L'aube arrive avec le tonnerre, et le vent est assez fort pour déséquilibrer qui grimpe."
+      ],
+      "snow": [
+        "De la neige à l'aube, profonde et fraîche : chaque pas est pénible, et trouver à manger le sera plus encore."
+      ]
+    },
+    "day": {
+      "clear": [
+        "La journée est lumineuse sur {place}.",
+        "Le soleil est haut, et l'air est immobile."
+      ],
+      "rain": ["Il pleut sans relâche, et tout est mouillé."],
+      "fog": [
+        "Même à midi, la brume est épaisse : difficile de voir à plus de quelques pas."
+      ],
+      "storm": [
+        "Un orage balaie {place}, et le vent fait de chaque escalade et chaque saut un pari."
+      ],
+      "snow": [
+        "La neige tombe tout le jour, et le froid mord ; la nourriture sera difficile à trouver ici."
+      ]
+    },
+    "dusk": {
+      "clear": [
+        "Le crépuscule tombe, rouge et or, sur {place}.",
+        "La lumière décline, et les ombres s'allongent."
+      ],
+      "rain": [
+        "Le crépuscule, et une pluie froide qui traverse tous les manteaux."
+      ],
+      "fog": [
+        "Au crépuscule, la brume monte du sol, et les formes se brouillent à quelques pas."
+      ],
+      "storm": [
+        "Un orage éclate au crépuscule ; le vent arrache tout à qui tente de courir ou de grimper."
+      ],
+      "snow": [
+        "La neige tombe avec le crépuscule, et le froid rend plus dure chaque tâche au dehors."
+      ]
+    },
+    "night": {
+      "clear": [
+        "C'est la nuit, claire et étoilée ; bonne pour passer inaperçu, mauvaise pour tout le reste."
+      ],
+      "rain": [
+        "C'est la nuit, et la pluie couvre chaque bruit ; difficile de bien faire quoi que ce soit dans le noir."
+      ],
+      "fog": [
+        "La nuit et la brume ensemble : la compagnie voit à peine ses propres mains."
+      ],
+      "storm": [
+        "Un orage dans la nuit, éclairs et vent : rien n'est facile dans le noir, surtout pas grimper."
+      ],
+      "snow": [
+        "La nuit et la neige qui tombe : le noir, le froid, et rien à manger."
+      ]
+    }
+  },
+  "sky": {
+    "time": {
+      "dawn": "Aube",
+      "day": "Jour",
+      "dusk": "Crépuscule",
+      "night": "Nuit"
+    },
+    "weather": {
+      "clear": "Dégagé",
+      "rain": "Pluie",
+      "fog": "Brume",
+      "storm": "Orage",
+      "snow": "Neige"
+    }
   }
 }

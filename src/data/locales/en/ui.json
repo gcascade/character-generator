@@ -866,5 +866,20 @@
   "campaign.quest.notebook": "The quest notebook",
   "campaign.reason.noReturn": "The company has waited long enough",
   "campaign.quest.day": "Day {day}",
-  "campaign.journal.tale": "What happened"
+  "campaign.journal.tale": "What happened",
+  "campaign.sky.label": "Sky: {time}, {weather}",
+  "campaign.sky.hint.dawn": "Dawn: the first light.",
+  "campaign.sky.hint.day": "Broad day.",
+  "campaign.sky.hint.dusk": "Dusk: the light is going.",
+  "campaign.sky.hint.night": "Night: harder to see, easier to hide.",
+  "campaign.sky.hint.clear": "A clear sky.",
+  "campaign.sky.hint.rain": "Rain: wet, but nothing worse.",
+  "campaign.sky.hint.fog": "Fog: hard to see far.",
+  "campaign.sky.hint.storm": "Storm: hard to climb, swim or run.",
+  "campaign.sky.hint.snow": "Snow: hard to live off the land.",
+  "campaign.skyCounted.fog": "The fog counted against them.",
+  "campaign.skyCounted.storm": "The storm counted against them.",
+  "campaign.skyCounted.snow": "The snow counted against them.",
+  "campaign.skyCounted.night": "The dark counted against them.",
+  "campaign.skyCounted.nightCover": "The dark hid them."
 }

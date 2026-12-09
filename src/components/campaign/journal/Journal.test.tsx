@@ -1,4 +1,5 @@
 import {
+  leavingCampaign,
   clueCampaign,
   hungryCampaign,
   playedCampaign,
@@ -9,7 +10,12 @@ import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { retire, step } from '../../../content/campaign';
 import { epilogueOf } from '../../../content/campaignEpilogue';
-import { renderEntry } from '../../../content/campaignText';
+import {
+  exitOf,
+  leavingLine,
+  renderEntry,
+  settingOf,
+} from '../../../content/campaignText';
 import Journal from './Journal';
 
 describe('Journal (spec 018)', () => {
@@ -105,5 +111,19 @@ describe('Journal (spec 018)', () => {
     // Only the notebook carries numbers.
     expect(known.textContent).not.toMatch(/\d/);
     expect(shadow.textContent).not.toMatch(/\d/);
+  });
+
+  it('tells each scene’s setting, exit and leaving (spec 020 stage 3)', async () => {
+    const { campaign, state } = leavingCampaign('failure');
+    render(<Journal campaign={campaign} state={state} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Journal' }));
+    const list = screen.getByRole('list', { name: 'What happened' });
+    const at = state.history.findLastIndex((e) => e.kind !== 'announcement');
+    expect(list).toHaveTextContent(exitOf(state, campaign, at, 'en')!);
+    expect(list).toHaveTextContent(leavingLine(campaign, state, at, 'en')!);
+    const settings = state.history
+      .map((_, i) => settingOf(campaign, state, i, 'en'))
+      .filter((line, i) => line && state.log.includes(state.history[i]));
+    for (const line of settings) expect(list).toHaveTextContent(line!);
   });
 });

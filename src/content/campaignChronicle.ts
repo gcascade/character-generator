@@ -9,6 +9,11 @@ import { epilogueOf } from './campaignEpilogue';
 import {
   companyNameOf,
   entryOption,
+  exitOf,
+  leavingLine,
+  settingOf,
+  skyCounted,
+  skyCountedKey,
   clueText,
   goalOf,
   narratorLine,
@@ -85,6 +90,7 @@ export const chronicleOf = (
     arc: number,
     key: string,
   ) => narratorLine(line, voice, locale, campaign, arc, key);
+  const at = new Map(state.history.map((entry, i) => [entry, i]));
   const arcs = byArc(state).map((entries, arc) => {
     const goal = goalOf(campaign, arc, locale);
     const villain = villainOf(campaign, arc, locale);
@@ -120,7 +126,11 @@ export const chronicleOf = (
         });
         continue;
       }
+      const index = at.get(entry) ?? -1;
       if (entry.kind === 'situation') {
+        // Spec 020 stage 3: a scene opens on its sky and its place.
+        const setting = settingOf(campaign, state, index, locale);
+        if (setting) lines.push({ text: setting, kind: 'plain' });
         const text = renderEntryScene(entry, state, campaign, locale, arc);
         const key = `${entry.situationId}:${entry.node}`;
         if (text && key !== scene) lines.push({ text, kind: 'scene' });
@@ -154,6 +164,14 @@ export const chronicleOf = (
       }
       const told = renderEntry(entry, state, campaign, locale, arc, voice);
       if (told) lines.push({ text: told, kind: 'plain' });
+      for (const modifier of skyCounted(entry)) {
+        lines.push({
+          text: t(`campaign.skyCounted.${skyCountedKey(modifier)}`),
+          kind: 'plain',
+        });
+      }
+      const exit = exitOf(state, campaign, index, locale, arc);
+      if (exit) lines.push({ text: exit, kind: 'plain' });
       const effects = entry.effects
         .map((e) => effectText(e, campaign, t, locale).label)
         .filter(Boolean);
@@ -163,6 +181,8 @@ export const chronicleOf = (
           kind: 'plain',
         });
       }
+      const leaving = leavingLine(campaign, state, index, locale);
+      if (leaving) lines.push({ text: leaving, kind: 'plain' });
     }
     const ending = state.endings[arc];
     if (ending) {

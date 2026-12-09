@@ -1,5 +1,6 @@
 import { playedCampaign } from '@Test/stubs/Campaign.stubs';
 import { Meta, StoryObj } from '@storybook/react-vite';
+import { CAMPAIGN } from '../../../content/data';
 import OutcomeView from './OutcomeView';
 
 const { campaign } = playedCampaign(0);
@@ -95,6 +96,30 @@ export const Knew: Story = {
           clue: `clue-${meta.args.campaign.arcs[0].villainId.replace('villain-', '')}-wayIn`,
         },
       ],
+    },
+  },
+};
+/** Spec 020 stage 3: the outcome's exit line, and what the sky did, told after the roll. */
+export const ExitAndSky: Story = {
+  args: {
+    text: 'Eryndor peers into the fog and sees nothing but grey.',
+    exit: 'The trail is lost; the company turns back before the light goes.',
+    entry: {
+      ...meta.args.entry,
+      roll: 71,
+      outcome: 'failure',
+      effects: [],
+      ...(() => {
+        for (const situation of CAMPAIGN.situations) {
+          for (const [node, { options }] of Object.entries(situation.nodes)) {
+            const option = options.find((o) => o.skill === 'perception');
+            if (option)
+              return { situationId: situation.id, node, option: option.id };
+          }
+        }
+        return {};
+      })(),
+      sky: { time: 'night', weather: 'fog' },
     },
   },
 };

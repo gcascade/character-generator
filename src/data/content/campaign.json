@@ -85,7 +85,86 @@
     "prepareDays": 2,
     "prepareVillain": 2,
     "prepareMax": 2,
-    "watchClueChance": 0.8
+    "watchClueChance": 0.8,
+    "sky": {
+      "weights": {
+        "spring": {
+          "time": {
+            "dawn": 2,
+            "day": 4,
+            "dusk": 2,
+            "night": 2
+          },
+          "weather": {
+            "clear": 4,
+            "rain": 4,
+            "fog": 2,
+            "storm": 1,
+            "snow": 0
+          }
+        },
+        "summer": {
+          "time": {
+            "dawn": 2,
+            "day": 5,
+            "dusk": 2,
+            "night": 2
+          },
+          "weather": {
+            "clear": 6,
+            "rain": 2,
+            "fog": 1,
+            "storm": 3,
+            "snow": 0
+          }
+        },
+        "autumn": {
+          "time": {
+            "dawn": 2,
+            "day": 4,
+            "dusk": 2,
+            "night": 3
+          },
+          "weather": {
+            "clear": 3,
+            "rain": 4,
+            "fog": 4,
+            "storm": 2,
+            "snow": 0
+          }
+        },
+        "winter": {
+          "time": {
+            "dawn": 2,
+            "day": 3,
+            "dusk": 2,
+            "night": 4
+          },
+          "weather": {
+            "clear": 3,
+            "rain": 2,
+            "fog": 2,
+            "storm": 1,
+            "snow": 4
+          }
+        }
+      },
+      "modifiers": {
+        "fog": {
+          "perception": -10
+        },
+        "storm": {
+          "athletics": -10
+        },
+        "snow": {
+          "survival": -10
+        },
+        "night": {
+          "*": -5,
+          "stealth": 5
+        }
+      }
+    }
   },
   "situations": [
     {

@@ -4,7 +4,8 @@ import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { characterOf, replay } from '../../../content/campaign';
 import { chronicleOf } from '../../../content/campaignChronicle';
-import { placeTitle } from '../../../content/campaignText';
+import { placeTitle, settingOf } from '../../../content/campaignText';
+import { decodeCampaignArc, encodeCampaignArc } from '../../../content/share';
 import SharedArc from './SharedArc';
 
 describe('SharedArc (spec 018 stage 5)', () => {
@@ -75,5 +76,22 @@ describe('SharedArc (spec 018 stage 5)', () => {
     expect(
       screen.getByText('The tale stops here for now.'),
     ).toBeInTheDocument();
+  });
+
+  it('tells the settings of a rules-3 arc received through a link (spec 020 stage 3)', async () => {
+    const { campaign: played } = endedArcCampaign('shared-sky');
+    expect(played.arcs[0].rules).toBe(3);
+    const { campaign } = (await decodeCampaignArc(
+      await encodeCampaignArc(played, 0),
+    ))!;
+    const state = replay(campaign);
+    const settings = state.history
+      .map((_, i) => settingOf(campaign, state, i, 'en'))
+      .filter((line): line is string => !!line);
+    expect(settings.length).toBeGreaterThan(0);
+    render(<SharedArc campaign={campaign} arc={0} onStart={() => {}} />);
+    for (const line of settings) {
+      expect(screen.getAllByText(line).length).toBeGreaterThan(0);
+    }
   });
 });
