@@ -133,7 +133,8 @@ export const clueModifiers = (
     const missing = clues.filter(
       (c) => KEY_KINDS.includes(c.kind) && !state.clues.includes(c.id),
     ).length;
-    if (missing) modifiers.push({ source: 'clues', value: T.missingClue * missing });
+    if (missing)
+      modifiers.push({ source: 'clues', value: T.missingClue * missing });
   }
   return modifiers;
 };

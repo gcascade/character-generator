@@ -110,9 +110,7 @@ describe('campaign simulations (spec 018)', () => {
       }
       // Spec 020 stage 2: preparing at the point of no return adds a situation each time.
       for (const told of arcs.values())
-        expect(told.size).toBeLessThanOrEqual(
-          12 + CAMPAIGN.tuning.prepareMax,
-        );
+        expect(told.size).toBeLessThanOrEqual(12 + CAMPAIGN.tuning.prepareMax);
       expect(
         state.pending?.kind === 'arcEnd' || state.ending === 'gameover',
       ).toBe(true);

@@ -495,7 +495,12 @@ export type CampaignTexts = {
     prompt: string[];
     options: { strike: string; prepare: string };
     /** The cost in words, and the risk when the company is starving or hunted. */
-    hints: { strike: string; prepare: string; starving: string; hunted: string };
+    hints: {
+      strike: string;
+      prepare: string;
+      starving: string;
+      hunted: string;
+    };
     /** What the company did, for the journal. */
     told: { strike: string[]; prepare: string[] };
   };

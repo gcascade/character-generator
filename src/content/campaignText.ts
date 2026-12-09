@@ -235,9 +235,9 @@ export const renderDecision = (
     // Spec 020 stage 2: strike now, or prepare more; the cost in words, and the risk when it is real.
     const texts = CAMPAIGN_TEXTS[locale].noReturn;
     const villain = villainOf(campaign, state.arc, locale);
-    const prompt = createRandom(`${campaign.seed}:noReturn:${state.index}`).pick(
-      texts.prompt,
-    );
+    const prompt = createRandom(
+      `${campaign.seed}:noReturn:${state.index}`,
+    ).pick(texts.prompt);
     const free = freeMembers(state);
     const starving = state.supplies < free.length * CAMPAIGN.tuning.prepareDays;
     const hunted = state.companyStates.some((d) => d.id === 'hunted');

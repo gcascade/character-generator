@@ -1,9 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import {
-  bossCampaign,
-  knowing,
-  onward,
-} from '../../test/stubs/Campaign.stubs';
+import { bossCampaign, knowing, onward } from '../../test/stubs/Campaign.stubs';
 import type { Campaign, CampaignState } from '../types/campaign';
 import {
   applyEffects,
