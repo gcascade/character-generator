@@ -5196,7 +5196,15 @@
             "decline": {
               "auto": "{actor} thanks {npc} and the company walks on into the dark. Behind them, the lit window closes."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "“Eat first. Then listen: riders in grey have been asking about you, and they pay in silver.”"
+            ],
+            ["actor", "“Asking where we sleep?”"],
+            ["npc", "“Asking everything. I said nothing. Not yet.”"]
+          ]
         }
       },
       "exits": {
@@ -5232,7 +5240,18 @@
             "refuse": {
               "auto": "{actor} shakes their head. {npc} turns away without a word, and the howling follows the company for a long time."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "“Two goats this week. Tonight they will take the rest, and then what do we eat?”"
+            ],
+            ["actor", "“How many are there?”"],
+            [
+              "npc",
+              "“Enough. Everything in the larder is yours if the flock lives.”"
+            ]
+          ]
         }
       },
       "exits": {
@@ -5271,7 +5290,16 @@
             "decline": {
               "auto": "{actor} declines politely. {npc} shrugs, and the two of them take another road."
             }
-          }
+          },
+          "dialogue": [
+            ["npc", "“This one can be trusted. I would not say it of many.”"],
+            [
+              "other",
+              "“I have a score to settle with your enemy. Let me walk with you a while.”"
+            ],
+            ["actor", "“And if we say no?”"],
+            ["other", "“Then I walk the same road alone, a little behind you.”"]
+          ]
         }
       },
       "exits": {
@@ -5307,7 +5335,18 @@
               "failure": "{npc} laughs it off: nobody bothers people like them. {actor} is not so sure.",
               "critical-failure": "The warning sounds like an order, and {npc} takes offence. The parting is stiffer than it should be."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "“Half a day I walked. The grey riders are on the old road.”"
+            ],
+            ["actor", "“Is there another way?”"],
+            [
+              "npc",
+              "“My cousin keeps a ferry nobody uses. Take this, and go there.”"
+            ]
+          ]
         }
       },
       "exits": {
@@ -5346,7 +5385,15 @@
             "pay": {
               "auto": "{actor} counts out the coins without a word. {npc} takes them, and the anger goes out of the moment."
             }
-          }
+          },
+          "dialogue": [
+            ["npc", "“They came asking after you left. Someone paid for it.”"],
+            ["actor", "“What do you want?”"],
+            [
+              "npc",
+              "“Something back. Or the riders hear where you sleep tonight.”"
+            ]
+          ]
         }
       },
       "exits": {
@@ -5389,7 +5436,15 @@
             "pass": {
               "auto": "The company walks around the wagon. The swearing follows it a long way."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "“Don’t just stand there. These mules have given up, and so have I, nearly.”"
+            ],
+            ["actor", "“What is in the crate that rattles?”"],
+            ["npc", "“Nothing you need to know. Push, and you will be paid.”"]
+          ]
         }
       },
       "exits": {
@@ -5428,7 +5483,15 @@
             "browse": {
               "auto": "{actor} admires the goods and buys nothing. {npc} sighs, but not unkindly."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "“Eight silver, and not a copper less. It is the best draught on this road.”"
+            ],
+            ["actor", "“Five, and we never saw your stall.”"],
+            ["npc", "“Five! Oh, you wound me. Make it worth my while.”"]
+          ]
         }
       },
       "exits": {
@@ -5506,7 +5569,12 @@
             "ignore": {
               "auto": "{actor} turns around and leaves the inn. The rumours follow the company to the next town."
             }
-          }
+          },
+          "dialogue": [
+            ["npc", "“And there they are, the thieves I told you about!”"],
+            ["actor", "“Say it again, and say it to my face.”"],
+            ["npc", "“Every inn on this road knows it already.”"]
+          ]
         }
       },
       "exits": {
@@ -5545,7 +5613,18 @@
             "pay": {
               "auto": "{npc} counts the coins twice, then talks. It is good information, honestly sold."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "“Closer. They say you are after someone dangerous. I hear things.”"
+            ],
+            ["actor", "“What things?”"],
+            [
+              "npc",
+              "“Who comes, who goes, where the money runs. Nothing is free, friend.”"
+            ]
+          ]
         }
       },
       "exits": {
@@ -5627,7 +5706,18 @@
             "thank": {
               "auto": "{actor} folds the pages away for later. {npc} leaves before the sun is fully up."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "“It could not wait. I copied what I could from the old records.”"
+            ],
+            ["actor", "“What does it say?”"],
+            [
+              "npc",
+              "“Read it yourself, by the fire. I would rather not say it aloud.”"
+            ]
+          ]
         }
       },
       "exits": {
@@ -5744,7 +5834,15 @@
             "around": {
               "auto": "The company wades through cold water a mile downstream. {npc}'s laughter carries a long way."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "“There is room for only one party on this hunt. First blood, and the loser goes home.”"
+            ],
+            ["actor", "“And if I refuse?”"],
+            ["npc", "“Then everyone here will know why.”"]
+          ]
         }
       },
       "exits": {
@@ -5864,7 +5962,15 @@
             "decline": {
               "auto": "{actor} declines, politely. {npc} shrugs and wishes the company luck, and seems to mean it."
             }
-          }
+          },
+          "dialogue": [
+            ["npc", "“Put that away. I came without a blade.”"],
+            ["actor", "“Why are you here?”"],
+            [
+              "npc",
+              "“Because neither of us can win this alone. A truce, until it is over.”"
+            ]
+          ]
         }
       },
       "exits": {
@@ -5942,7 +6048,12 @@
             "back": {
               "auto": "The company runs back down the gorge before the trap is fully set. The way forward is lost, and {npc} with it."
             }
-          }
+          },
+          "dialogue": [
+            ["npc", "“This is as far as I go. I am sorry. No, I am not.”"],
+            ["actor", "“You led us here.”"],
+            ["npc", "“Every step of the way.”"]
+          ]
         }
       },
       "exits": {
@@ -6373,7 +6484,11 @@
             "refuse": {
               "auto": "The company turns away under {lieutenant}’s mocking bow and loses a day finding another bridge. The laughter follows the company a long way."
             }
-          }
+          },
+          "dialogue": [
+            ["lieutenant", "“My master would rather I end this quietly.”"],
+            ["lieutenant", "“One of you, and me. Nobody else need bleed.”"]
+          ]
         }
       },
       "exits": {
@@ -6410,7 +6525,14 @@
             "decline": {
               "auto": "The company stays away from the milestone. Whatever {lieutenant} wanted to say stays unsaid."
             }
-          }
+          },
+          "dialogue": [
+            ["lieutenant", "“Sit. I am unarmed, and I am tired.”"],
+            [
+              "lieutenant",
+              "“I did not choose this master. Maybe we can help each other, before it is too late for both of us.”"
+            ]
+          ]
         }
       },
       "exits": {
@@ -6484,7 +6606,17 @@
             "watch": {
               "auto": "The company remembers the face, and leaves the tax-house to its business. Some faces are worth remembering."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "lieutenant",
+              "“Count it again. Our master does not forgive a missing coin.”"
+            ],
+            [
+              "lieutenant",
+              "“And bolt the shutters. I feel eyes on this house tonight.”"
+            ]
+          ]
         }
       },
       "exits": {
@@ -6554,7 +6686,11 @@
               "failure": "The music is too loud; nothing useful is heard. The company drinks, and learns nothing but the songs.",
               "critical-failure": "{lieutenant} notices the listener and leaves early, to warn the master. The empty chair at the high table says enough."
             }
-          }
+          },
+          "dialogue": [
+            ["lieutenant", "“To our host! And to the one we all serve.”"],
+            ["lieutenant", "“You, down there. Drink. It would be rude not to.”"]
+          ]
         }
       },
       "exits": {

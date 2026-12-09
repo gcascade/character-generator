@@ -55,6 +55,7 @@ import {
   PLACE_ICONS,
 } from '../../components/campaign/decisionPanel/DecisionPanel';
 import {
+  castMember,
   characterOf,
   dangerOf,
   seasonOf,
@@ -75,6 +76,7 @@ import {
   renderDecision,
   renderEntry,
   villainOf,
+  type DialogueLine,
 } from '../../content/campaignText';
 import { SPEED_STEPS, voiceFor } from '../../content/storedPlayback';
 import useArena from '../../hooks/useArena';
@@ -112,6 +114,8 @@ const taleLines = (
   voice: ReturnType<typeof voiceFor>,
   locale: ReturnType<typeof useLocale>['locale'],
   scene: string,
+  /** Spec 020 stage 4: the scene told as speech, when it is a dialogue. */
+  dialogue?: DialogueLine[],
 ): TaleLine[] => {
   const say = (
     line: Parameters<typeof narratorLine>[0],
@@ -177,7 +181,19 @@ const taleLines = (
     // Spec 020 stage 3: a new scene opens on its sky and its place.
     const setting = pendingSetting(campaign, state, locale);
     if (setting) lines.push({ text: setting });
-    lines.push({ text: scene });
+    if (dialogue) {
+      // The scene's first sentence sets the stage; then the people speak. Screen readers keep the whole text.
+      const stage = scene.split(/(?<=[.!?])\s+/)[0];
+      lines.push({ text: stage });
+      lines.push({
+        text: scene,
+        dialogue: dialogue.map((line) => ({
+          ...line,
+          ...(line.member && { character: characterOf(campaign, line.member) }),
+          ...(line.cast && { npc: castMember(campaign, line.cast)?.npc }),
+        })),
+      });
+    } else lines.push({ text: scene });
   }
   return lines;
 };
@@ -215,7 +231,14 @@ const Play: FC<{ id: string }> = ({ id }) => {
         text: renderEntry(shownOutcome, state, campaign, locale),
         exit: exitOf(state, campaign, at, locale),
       },
-      lines: taleLines(campaign, state, voice, locale, decision?.text ?? ''),
+      lines: taleLines(
+        campaign,
+        state,
+        voice,
+        locale,
+        decision?.text ?? '',
+        decision?.dialogue,
+      ),
       last,
     };
   }, [playing, locale, voice]);

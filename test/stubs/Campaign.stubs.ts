@@ -20,6 +20,7 @@ import type {
 } from '../../src/types/campaign';
 import { cluesFor, revealClue } from '../../src/content/campaignClues';
 import { createRandom } from '../../src/content/random';
+import { CAMPAIGN_TEXTS } from '../../src/content/data';
 import { eiraKragnir, eryndorThorne, korvusBlackiron } from './Character.stubs';
 
 /** The option that moves the story on: leaving a town, else the first one available. */
@@ -405,4 +406,16 @@ export const fateCampaign = (fate: VillainFate = 'escaped') =>
       s.arcEnds.at(-1)?.fate === fate,
     `fate-${fate}`,
     120,
+  );
+
+/** Spec 020 stage 4: a scene told as a dialogue between a side character and a member. */
+export const dialogueCampaign = () =>
+  searchPlay(
+    (s) =>
+      s.pending?.kind === 'situation' &&
+      !!s.situation?.cast &&
+      !!CAMPAIGN_TEXTS.en.situations[s.situation.id]?.nodes[s.situation.node]
+        ?.dialogue,
+    'dialogue',
+    200,
   );

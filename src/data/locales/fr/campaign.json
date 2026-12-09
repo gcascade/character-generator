@@ -5204,7 +5204,15 @@
             "decline": {
               "auto": "{actor} remercie {npc}, et la compagnie repart dans le noir. Derrière elle, la fenêtre éclairée se ferme."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "« Mangez d’abord. Ensuite, écoutez : des cavaliers en gris posent des questions sur vous, et ils paient en argent. »"
+            ],
+            ["actor", "« Ils demandent où nous dormons ? »"],
+            ["npc", "« Ils demandent tout. Je n’ai rien dit. Pas encore. »"]
+          ]
         }
       },
       "exits": {
@@ -5240,7 +5248,18 @@
             "refuse": {
               "auto": "{actor} secoue la tête. {npc} se détourne sans un mot, et les hurlements suivent longtemps la compagnie."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "« Deux chèvres cette semaine. Cette nuit, ils prendront le reste, et après, on mange quoi ? »"
+            ],
+            ["actor", "« Combien sont-ils ? »"],
+            [
+              "npc",
+              "« Assez. Tout ce qu’il y a dans le cellier est à vous si le troupeau survit. »"
+            ]
+          ]
         }
       },
       "exits": {
@@ -5279,7 +5298,22 @@
             "decline": {
               "auto": "{actor} décline poliment. {npc} hausse les épaules, et les deux prennent une autre route."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "« On peut se fier à cette personne. Je ne le dirais pas de beaucoup. »"
+            ],
+            [
+              "other",
+              "« J’ai un compte à régler avec votre ennemi. Laissez-moi marcher avec vous un moment. »"
+            ],
+            ["actor", "« Et si nous refusons ? »"],
+            [
+              "other",
+              "« Alors je suivrai la même route en solitaire, un peu derrière vous. »"
+            ]
+          ]
         }
       },
       "exits": {
@@ -5315,7 +5349,18 @@
               "failure": "{npc} en rit : personne ne s'en prend aux gens comme ça. {actor} a des doutes.",
               "critical-failure": "L'avertissement sonne comme un ordre, et {npc} s'en offusque. Les adieux sont plus raides qu'ils ne devraient."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "« Une demi-journée de marche. Les cavaliers gris sont sur la vieille route. »"
+            ],
+            ["actor", "« Il y a un autre chemin ? »"],
+            [
+              "npc",
+              "« Ma cousine tient un bac que personne n’emprunte. Prenez ceci, et allez-y. »"
+            ]
+          ]
         }
       },
       "exits": {
@@ -5354,7 +5399,18 @@
             "pay": {
               "auto": "{actor} compte les pièces sans un mot. {npc} les prend, et la colère retombe."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "« Ils sont venus après votre départ. Quelqu’un a payé pour vous. »"
+            ],
+            ["actor", "« Que veux-tu ? »"],
+            [
+              "npc",
+              "« Quelque chose en retour. Sinon, les cavaliers sauront où vous dormez ce soir. »"
+            ]
+          ]
         }
       },
       "exits": {
@@ -5397,7 +5453,15 @@
             "pass": {
               "auto": "La compagnie contourne la charrette. Les jurons la suivent longtemps."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "« Ne restez pas plantés là. Ces mules ont abandonné, et moi presque. »"
+            ],
+            ["actor", "« Qu’y a-t-il dans la caisse qui cliquette ? »"],
+            ["npc", "« Rien qui vous regarde. Poussez, et vous serez payés. »"]
+          ]
         }
       },
       "exits": {
@@ -5436,7 +5500,15 @@
             "browse": {
               "auto": "{actor} admire les marchandises et n'achète rien. {npc} soupire, mais sans méchanceté."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "« Huit pièces d’argent, pas un sou de moins. C’est le meilleur remède de la route. »"
+            ],
+            ["actor", "« Cinq, et nous n’avons jamais vu ton étal. »"],
+            ["npc", "« Cinq ! Ah, tu me blesses. Convaincs-moi. »"]
+          ]
         }
       },
       "exits": {
@@ -5514,7 +5586,12 @@
             "ignore": {
               "auto": "{actor} fait demi-tour et quitte l'auberge. Les rumeurs suivent la compagnie jusqu'à la ville suivante."
             }
-          }
+          },
+          "dialogue": [
+            ["npc", "« Et les voilà, les voleurs dont je vous parlais ! »"],
+            ["actor", "« Répète-le, et en face. »"],
+            ["npc", "« Toutes les auberges de la route le savent déjà. »"]
+          ]
         }
       },
       "exits": {
@@ -5553,7 +5630,18 @@
             "pay": {
               "auto": "{npc} compte les pièces deux fois, puis parle. C'est une bonne information, vendue honnêtement."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "« Approche. On dit que vous en voulez à quelqu’un de dangereux. J’entends des choses. »"
+            ],
+            ["actor", "« Quelles choses ? »"],
+            [
+              "npc",
+              "« Qui vient, qui part, où file l’argent. Rien n’est gratuit, l’ami. »"
+            ]
+          ]
         }
       },
       "exits": {
@@ -5635,7 +5723,18 @@
             "thank": {
               "auto": "{actor} range les pages pour plus tard. {npc} s'en va avant que le soleil soit tout à fait levé."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "« Ça ne pouvait pas attendre. J’ai copié ce que j’ai pu des vieux registres. »"
+            ],
+            ["actor", "« Qu’est-ce que ça dit ? »"],
+            [
+              "npc",
+              "« Lis toi-même, près du feu. Je préfère ne pas le dire tout haut. »"
+            ]
+          ]
         }
       },
       "exits": {
@@ -5752,7 +5851,15 @@
             "around": {
               "auto": "La compagnie traverse l'eau froide un mille plus bas. Derrière, {npc} rit, et ce rire porte loin."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "« Il n’y a de place que pour une troupe sur cette chasse. Premier sang, et le perdant rentre chez lui. »"
+            ],
+            ["actor", "« Et si je refuse ? »"],
+            ["npc", "« Alors tout le monde ici saura pourquoi. »"]
+          ]
         }
       },
       "exits": {
@@ -5872,7 +5979,15 @@
             "decline": {
               "auto": "{actor} décline poliment. {npc} hausse les épaules et souhaite bonne chance à la compagnie, apparemment avec sincérité."
             }
-          }
+          },
+          "dialogue": [
+            ["npc", "« Range ça. Je viens sans lame. »"],
+            ["actor", "« Pourquoi es-tu là ? »"],
+            [
+              "npc",
+              "« Parce qu’aucun de nous ne gagnera seul. Une trêve, jusqu’à la fin. »"
+            ]
+          ]
         }
       },
       "exits": {
@@ -5950,7 +6065,15 @@
             "back": {
               "auto": "La compagnie redescend la gorge en courant avant que le piège soit tout à fait prêt. Le chemin est perdu, et {npc} avec."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "« Je m’arrête ici. Pardon. Non, en fait, je ne regrette rien. »"
+            ],
+            ["actor", "« Tu nous as menés ici. »"],
+            ["npc", "« À chaque pas. »"]
+          ]
         }
       },
       "exits": {
@@ -6383,7 +6506,17 @@
             "refuse": {
               "auto": "{lieutenant} salue, moqueur, et la compagnie fait demi-tour ; elle perd une journée à chercher un autre pont. Le rire poursuit la compagnie longtemps."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "lieutenant",
+              "« Mon maître préférerait que j’en finisse sans bruit. »"
+            ],
+            [
+              "lieutenant",
+              "« Une personne parmi vous, et moi. Personne d’autre n’a besoin de saigner. »"
+            ]
+          ]
         }
       },
       "exits": {
@@ -6420,7 +6553,17 @@
             "decline": {
               "auto": "La compagnie ne s’approche pas de la borne. Ce que voulait dire {lieutenant} reste tu."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "lieutenant",
+              "« Asseyez-vous. Je viens sans arme, et à bout de forces. »"
+            ],
+            [
+              "lieutenant",
+              "« Je n’ai pas choisi ce maître. Peut-être pouvons-nous nous aider, avant qu’il soit trop tard pour nous tous. »"
+            ]
+          ]
         }
       },
       "exits": {
@@ -6494,7 +6637,17 @@
             "watch": {
               "auto": "La compagnie retient le visage, et laisse la maison des taxes à ses affaires. Certains visages valent la peine d’être retenus."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "lieutenant",
+              "« Recompte. Notre maître ne pardonne pas une pièce manquante. »"
+            ],
+            [
+              "lieutenant",
+              "« Et ferme les volets. Je sens des regards sur cette maison ce soir. »"
+            ]
+          ]
         }
       },
       "exits": {
@@ -6566,7 +6719,17 @@
               "failure": "La musique est trop forte ; rien d’utile ne s’entend. La compagnie boit, et n’apprend que les chansons.",
               "critical-failure": "{lieutenant} remarque l’oreille indiscrète et part tôt, pour prévenir son maître. La chaise vide à la table d’honneur en dit assez."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "lieutenant",
+              "« À notre hôte ! Et à la cause que nous servons tous. »"
+            ],
+            [
+              "lieutenant",
+              "« Vous, là-bas. Buvez. Il serait grossier de refuser. »"
+            ]
+          ]
         }
       },
       "exits": {

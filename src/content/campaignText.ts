@@ -240,7 +240,20 @@ export type RenderedDecision = {
   pressure?: number;
   /** A recruit decision (stage 4): the newcomer, and whether they come from My collection. */
   newcomer?: { character: Character; collection: boolean };
+  /** Spec 020 stage 4: the scene told as a dialogue (the text stays for screen readers and the journal). */
+  dialogue?: DialogueLine[];
   options: RenderedOption[];
+};
+
+/** One line of a dialogue (spec 020 stage 4): who speaks, by name, and what is said. */
+export type DialogueLine = {
+  speaker: 'npc' | 'lieutenant' | 'actor' | 'other';
+  name: string;
+  text: string;
+  /** The company member speaking (actor, other). */
+  member?: string;
+  /** The side character speaking (npc). */
+  cast?: string;
 };
 
 /** The decision waiting for the player, in words (FR-006, no chapter number). */
@@ -375,9 +388,35 @@ export const renderDecision = (
     swornBy: state.sworn?.by,
     cast: state.situation?.cast,
   });
+  const speakers = {
+    actor: pending.actor ?? freeMembers(state)[0],
+    other: state.situation?.other,
+  };
+  const dialogue = texts?.dialogue?.map(([speaker, line]): DialogueLine => {
+    const member =
+      speaker === 'actor' || speaker === 'other'
+        ? speakers[speaker]
+        : undefined;
+    const name =
+      speaker === 'npc'
+        ? (people.npc?.name ?? '')
+        : speaker === 'lieutenant'
+          ? (people.lieutenant?.name ?? '')
+          : ((member && characterOf(campaign, member)?.firstName) ?? '');
+    return {
+      speaker,
+      name,
+      text: fill(line, names, villain, extras, people),
+      ...(member && { member }),
+      ...(speaker === 'npc' &&
+        state.situation?.cast && { cast: state.situation.cast }),
+    };
+  });
   return {
     kind: 'situation',
     text: texts ? fill(texts.text, names, villain, extras, people) : '',
+    // A dialogue whose every speaker has a name; otherwise the text alone.
+    ...(dialogue?.length && dialogue.every((l) => l.name) && { dialogue }),
     ...(pending.actor && { actor: pending.actor }),
     ...(state.situation?.cast && { cast: state.situation.cast }),
     ...(pending.pressure !== undefined && { pressure: pending.pressure }),

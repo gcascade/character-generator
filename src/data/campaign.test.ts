@@ -1067,6 +1067,38 @@ describe('campaign content, stage 4 (spec 020): the adversary', () => {
     }
   });
 
+  it('tells dialogues in both languages, same speakers in the same order', () => {
+    const spoken = situations.filter((s) =>
+      Object.values(s.nodes).some((n) => n.dialogue),
+    );
+    expect(spoken.length).toBeGreaterThanOrEqual(16);
+    for (const s of spoken) {
+      for (const [id, node] of Object.entries(s.nodes)) {
+        if (!node.dialogue) continue;
+        const a = en.situations[s.id].nodes[id].dialogue!;
+        const b = fr.situations[s.id].nodes[id].dialogue!;
+        expect(a.length, s.id).toBeGreaterThanOrEqual(2);
+        expect(a.length, s.id).toBeLessThanOrEqual(4);
+        expect(
+          b.map(([who]) => who),
+          s.id,
+        ).toEqual(a.map(([who]) => who));
+        for (const [who] of a) {
+          if (who === 'npc') expect(s.when?.cast, s.id).toBeTruthy();
+          if (who === 'lieutenant')
+            expect(s.when?.lieutenant, s.id).toBeTruthy();
+          if (who === 'actor') expect(s.scope, s.id).toBe('personal');
+        }
+        for (const [, line] of [...a, ...b])
+          expect(line, s.id).not.toMatch(/\d/);
+        for (const [, line] of b) {
+          expect(line, s.id).toMatch(/^«\u202f.*\u202f»$/u);
+          expect(line, s.id).not.toMatch(/« | »/);
+        }
+      }
+    }
+  });
+
   it('keeps the French rules for the adversary’s people and sworn enemies', () => {
     for (const [path, text] of [
       ...strings(fr.situations),
