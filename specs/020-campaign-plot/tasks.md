@@ -168,7 +168,7 @@ one gets a solitary night.
       fix anything red
 - [X] T030 Small screenshots (desktop 1280 px, phone 390 px; light and dark) of the trail in each act and of a vigil
       decision, via `vite preview` and seeded `localStorage["campaigns"]`, sent to the maintainer
-- [ ] T031 Commit, push, open the PR "Spec 020 stage 1: acts, vigils and the trail", wait for green CI, squash-merge,
+- [X] T031 Commit, push, open the PR "Spec 020 stage 1: acts, vigils and the trail", wait for green CI, squash-merge,
       then `git fetch origin master && git merge origin/master` and push
 
 ## Dependencies
