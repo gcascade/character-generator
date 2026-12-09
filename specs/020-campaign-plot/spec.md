@@ -223,6 +223,106 @@ mockup.
    marks, and Escape closes it.
 4. **Given** dark mode, **When** the page is shown, **Then** every colour meets the project's contrast rules.
 
+### User Story 8 - The vigil between acts (Priority: P2)
+
+Between two acts the company makes camp for a night. Members talk to each other (a bond grows or sours, a secret
+may come out), the player picks who keeps watch (the watch may spot a danger, or doze off), and the company takes
+one camp action: tend a wound, mend gear, or study a clue to learn more about the adversary. The vigil is a
+breathing space in the story, told in a few lines, before the narrator opens the next act.
+
+**Why this priority**: Maintainer's pick among the proposed improvements. It gives the acts a rhythm and uses bonds,
+secrets and clues that already exist.
+
+**Independent Test**: Play an arc to the end: a vigil comes before the hunt and before the confrontation, with one
+conversation, a watch choice and one camp action.
+
+**Acceptance Scenarios**:
+
+1. **Given** the end of an act, **When** the next one is about to start, **Then** a vigil scene is played first.
+2. **Given** a vigil, **When** members talk, **Then** the tale names two present members and tells how their bond
+   changes, or reveals a secret, never showing a hidden gauge.
+3. **Given** the watch choice, **When** a member keeps watch, **Then** the night's outcome depends on that member
+   (a danger spotted, a quiet night, or a surprise).
+4. **Given** the camp action, **When** "study a clue" is chosen, **Then** a found clue reveals one more thing (a better
+   confrontation option or a lieutenant's name).
+5. **Given** a company of one, **When** the vigil comes, **Then** it is a solitary night with no conversation.
+
+---
+
+### User Story 9 - Consequences you can see (Priority: P2)
+
+Consequences are shown, not only told, and never as numbers: when a clue is found, a seal flies to the trail; when a
+member is hurt, their portrait shakes and takes the pictogram; when gold, rations or reputation change, the game bar
+shows it briefly; a red dot on the phone's tab bar says something new happened.
+
+**Why this priority**: Maintainer's pick. It links the story to the interface.
+
+**Independent Test**: Trigger a clue, a wound, a purchase and a reputation change: each shows its animation, and
+with reduced motion each shows at once without movement.
+
+**Acceptance Scenarios**:
+
+1. **Given** a clue found, **When** the outcome is shown, **Then** a seal moves to the trail and stays there.
+2. **Given** a wound, **When** the outcome is shown, **Then** the member's frame shakes once and shows the wound.
+3. **Given** reduced motion, **When** any of these happens, **Then** the change appears without movement.
+4. **Given** any of these animations, **When** it plays, **Then** it shows no digit.
+
+---
+
+### User Story 10 - Dialogues with the people met (Priority: P3)
+
+Some scenes with the arc's cast are told as short dialogues: two or three lines in speech bubbles with the side
+character's portrait (or emblem) and the member who speaks, instead of a paragraph.
+
+**Why this priority**: Maintainer's pick; it gives faces to the cast of spec 018 stage 5.
+
+**Independent Test**: Over many arcs, cast scenes show bubbles with the right portraits, in both languages.
+
+**Acceptance Scenarios**:
+
+1. **Given** a cast scene marked as a dialogue, **When** it is told, **Then** each line shows the speaker's portrait
+   and name, alternating sides.
+2. **Given** a side character without a portrait, **When** they speak, **Then** an emblem stands in.
+3. **Given** French, **When** dialogue lines are shown, **Then** they follow the French rules (« » with narrow
+   no-break spaces, or dashes).
+
+---
+
+### User Story 11 - Weather and time of day (Priority: P3)
+
+Each scene has a time of day (dawn, day, dusk, night) and a weather (clear, rain, fog, storm, snow in winter), shown
+in the scene's painted header and woven into the text. Some make certain rolls harder (fog for perception, storm for
+athletics, night for anything but stealth), told in words in the scene, never as numbers.
+
+**Why this priority**: Maintainer's pick; atmosphere at little cost, and it builds on seasons.
+
+**Independent Test**: Over many scenes, every weather and time appears, matches the season, and the harder rolls only
+come where the scene says so.
+
+**Acceptance Scenarios**:
+
+1. **Given** a scene, **When** it opens, **Then** its header shows the time of day and the weather, and the opening
+   lines mention them.
+2. **Given** winter, **When** weather is drawn, **Then** snow may appear; never in summer.
+3. **Given** fog, **When** a perception roll is made, **Then** it is harder, and the scene said the fog was thick.
+
+---
+
+### User Story 12 - Choosing with the keyboard (Priority: P3)
+
+The player can pick a choice card with keys 1 to 9, open the journal, map and company with J, M and C, and close any
+panel with Escape. Keys are announced to screen readers and shown discreetly on the cards.
+
+**Why this priority**: Maintainer's pick; small, and it suits a game-like page.
+
+**Independent Test**: Play a whole scene with the keyboard only.
+
+**Acceptance Scenarios**:
+
+1. **Given** choice cards, **When** the player presses 2, **Then** the second card is chosen (unless the scene is still
+   being told or a panel is open).
+2. **Given** a text field has focus (renaming the company), **When** a digit is typed, **Then** no card is chosen.
+
 ### Edge Cases
 
 - An arc where the company splits up, loses members or has a single member left: acts, clues and the point of no
@@ -321,6 +421,18 @@ mockup.
 - **FR-033**: Places heard of through rumours MAY appear greyed on the map; untaken destinations MUST still never
   appear (spec 019).
 
+**Improvements chosen by the maintainer**
+
+- **FR-034**: A vigil MUST be played before the hunt and before the confrontation, with one conversation between two
+  present members (bond change or secret), a watch choice and one camp action (tend, mend, study a clue).
+- **FR-035**: Clues found, wounds, conditions and changes of gold, rations and reputation MUST be shown by a short
+  animation on the trail, the party frames or the game bar, without digits, and without movement under reduced motion.
+- **FR-036**: Cast scenes MAY be told as dialogues: speech bubbles with the speaker's portrait (or emblem) and name.
+- **FR-037**: Each scene MUST have a time of day and a weather fitting the season, shown in its header and told in its
+  text; some weathers and times make given skills harder, said in words.
+- **FR-038**: Choice cards MUST be selectable with keys 1–9; J, M, C open the journal, map and company; Escape closes
+  panels; no shortcut fires while a text field has focus or while the scene is being told.
+
 **Compatibility and quality**
 
 - **FR-029**: Everything MUST work without AI, in English and French, with the same placeholders in every language
@@ -344,6 +456,8 @@ mockup.
 - **Consequence** (new kinds): lasting injury, debt, favour, town standing, rival company, omen; each with what
   brings it back later.
 - **Trail**: the always-visible path of the arc (act, title, clues as seals, the adversary's lair), never in steps.
+- **Vigil**: the night's camp between two acts: a conversation, a watch, one camp action.
+- **Weather and time of day**: the sky and hour of a scene, drawn to fit the season.
 - **Quest journal**: the book opened from the game bar: quests, what is known, what remains in shadow, the adversary's people, a dated notebook.
 
 ## Chosen layout *(FR-027, frozen 2026-12-08)*
@@ -406,6 +520,15 @@ Each element was rethought on its own rather than moved around:
 - **SC-008**: Replaying a campaign of 1,000 decisions stays under the current limit (well under 100 ms).
 - **SC-009**: The maintainer, playing an arc, can tell at any time which act they are in and what is left to find,
   and is never surprised by the confrontation.
+- **SC-010**: In 1,000 simulated arcs, every arc that reaches the confrontation played two vigils, and every weather
+  and time of day appears in every season it fits.
+
+## Later *(not in this spec)*
+
+- Scene illustrations painted with AI (as the map icons were), with the place's painted icon as a fallback.
+- A trophy hall shared by all campaigns: adversaries defeated, titles, famous scars.
+- Not kept: choosing who leads an action, using an item from the bag as a choice, a "previously…" recap when a
+  campaign is reopened, an "immersion" setting that hides the dice.
 
 ## Assumptions
 
@@ -418,5 +541,7 @@ Each element was rethought on its own rather than moved around:
 - The new content is written in English and French with the existing builder kept outside the repository, and
   follows the existing French rules (no placeholder names after elidable words, narrow no-break spaces).
 - Mockups are rendered as images for review; the chosen one is noted in the plan before page work starts.
+- The vigil, dialogues, weather and keyboard choices join the stages that need them (vigil with the acts, weather
+  with richer narration, dialogues with the adversary's ties, animations and keys with the layout).
 - The work can be delivered in stages (acts and trail, then clues and point of no return, then transitions and
   narration, then adversary ties, then new consequences, then layout), each with its own pull request.
