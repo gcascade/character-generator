@@ -69,7 +69,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The bull is left bellowing in the oak, and the company walks on richer and unhurt.",
+        "success": "The pasture is behind the company, and nobody was gored.",
+        "failure": "The company gets past the bull, but someone will be limping or nursing an arm for days.",
+        "critical-failure": "The bull has done its worst: someone leaves the pasture closer to death than to the road.",
+        "fence": {
+          "auto": "The company is safe behind the fence, but something dropped in the run stays in the bull's field."
+        }
+      },
+      "leave": ["The bull's field falls behind, and the bellowing fades."]
     },
     "ferryman": {
       "nodes": {
@@ -98,7 +108,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The company is across, with a few coins or a full sack more than it set out with.",
+        "success": "The river is crossed; it cost a little coin or a little strength, nothing more.",
+        "failure": "The company is across, but poorer or shivering with a chill caught in the brown water.",
+        "critical-failure": "The crossing has cost dearly: either the law now wants the company, or someone is gravely ill.",
+        "pay": {
+          "auto": "The ferryman's price is paid, and the company stands dry on the far bank."
+        }
+      },
+      "leave": [
+        "The ferryman poles back across, humming, and the company turns from the river."
+      ]
     },
     "rope-bridge": {
       "nodes": {
@@ -127,7 +149,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The gorge is behind the company, and the crossing went better than anyone dared hope.",
+        "success": "The gorge is crossed, and everyone stands on the far side.",
+        "failure": "The gorge is crossed, but it took an arm's strength or a piece of gear down with it.",
+        "critical-failure": "Someone came within a breath of the bottom of the gorge and lies broken on the far side.",
+        "around": {
+          "auto": "The long way round is safe, but it has cost two days, food and everyone's strength."
+        }
+      },
+      "leave": [
+        "The bridge creaks behind the company, and the gorge is soon out of sight."
+      ]
     },
     "wolves": {
       "nodes": {
@@ -159,7 +193,16 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The pack has gone for good, and the company sleeps better than it has in days.",
+        "success": "The wolves have gone, and the night is quiet again.",
+        "failure": "The wolves leave, but with blood or food that the company will miss.",
+        "critical-failure": "By dawn the wolves have gone, and someone lies torn and barely alive by the cold fire."
+      },
+      "leave": [
+        "The company kicks out the fire and leaves the wolves' wood at first light."
+      ]
     },
     "toll-knights": {
       "nodes": {
@@ -188,7 +231,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The barrier is behind the company, and the knights were the ones who paid.",
+        "success": "The barrier lifts, and the company passes without paying a coin.",
+        "failure": "The company is through, but the knights' toll was steep, in coin or in bruises.",
+        "critical-failure": "The company is through, but now the knights' masters want it caught.",
+        "pay": {
+          "auto": "The toll is paid, and the barrier lifts for the company."
+        }
+      },
+      "leave": ["The painted barrier drops again behind the company."]
     },
     "wagon": {
       "nodes": {
@@ -220,7 +273,16 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The merchant's gratitude fills the company's purse, and the road ahead looks kinder.",
+        "success": "The wagon is back on the road, and the merchant has paid something for the help.",
+        "failure": "The wagon stays in the ditch, and someone is hurt for nothing.",
+        "critical-failure": "The ditch has taken more than it gave: someone is badly hurt, and the purse is lighter."
+      },
+      "leave": [
+        "The merchant's wagon is left to its owner, and the company walks on."
+      ]
     },
     "whispering-idol": {
       "nodes": {
@@ -249,7 +311,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The forgotten god has been generous: the company leaves the shrine lighter in body and heart.",
+        "success": "The shrine gives a little, and asks a little; the company leaves even.",
+        "failure": "The idol keeps its secrets, and someone leaves the shrine tired or hurt.",
+        "critical-failure": "The god nobody remembers has remembered the company, and a curse now follows it.",
+        "leave": {
+          "auto": "The idol is left to its ivy, and the company to its road."
+        }
+      },
+      "leave": [
+        "The ivy closes over the forgotten shrine as the company walks away."
+      ]
     },
     "fog-marsh": {
       "nodes": {
@@ -278,7 +352,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The marsh is crossed, and the company found more than its way in the fog.",
+        "success": "The causeway holds, and the company comes out of the fog on firm ground.",
+        "failure": "The marsh lets the company go, but days late, short of food or coughing.",
+        "critical-failure": "The fog gave something back with the company: a sickness or a curse that will not lift easily.",
+        "wait": {
+          "auto": "The fog lifts at last, a day and some food later."
+        }
+      },
+      "leave": [
+        "The company steps off the causeway, and the fog closes behind it."
+      ]
     },
     "tavern-brawl": {
       "nodes": {
@@ -310,7 +396,16 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The inn remembers the company kindly, and the night ends with a good bed.",
+        "success": "The brawl is over, and the company leaves the inn as it came in.",
+        "failure": "The company leaves the inn with bruises, and sometimes a lighter purse.",
+        "critical-failure": "The brawl has made enemies, or brought the law, and the inn's door is now closed to the company."
+      },
+      "leave": [
+        "The company leaves the inn, and the shouting dies behind its door."
+      ]
     },
     "card-game": {
       "nodes": {
@@ -339,7 +434,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The stranger's purse is now the company's, and nobody can say it was not fairly won.",
+        "success": "The company leaves the table a few coins richer.",
+        "failure": "The cards were against the company, and the purse is lighter for it.",
+        "critical-failure": "The game has cost the purse and made an enemy, or a crime the law will remember.",
+        "decline": {
+          "auto": "The cards stay in the stranger's hands, and the company's coins stay in its purse."
+        }
+      },
+      "leave": ["The waystation and its stranger in velvet are left behind."]
     },
     "bitter-well": {
       "nodes": {
@@ -368,7 +473,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The village is saved, and its people will speak well of the company for a long time.",
+        "success": "The village breathes again, and the company has earned its thanks.",
+        "failure": "The village stays sick, and the company caught some of its fever.",
+        "critical-failure": "The well has poisoned one of the company as well, gravely.",
+        "move-on": {
+          "auto": "The quiet village is left to its fate, and word of that will travel."
+        }
+      },
+      "leave": ["The company leaves the quiet village and its well behind."]
     },
     "collapsed-mine": {
       "nodes": {
@@ -414,7 +529,16 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The miners are free, and the whole valley owes the company.",
+        "success": "The trapped miners see daylight again, thanks to the company.",
+        "failure": "The miners are out, but the work has left someone spent or hurt.",
+        "critical-failure": "The mine has claimed one of its rescuers, who is carried out more dead than alive."
+      },
+      "leave": [
+        "The company leaves the mine's mouth and the dusty hillside behind."
+      ]
     },
     "ambush": {
       "nodes": {
@@ -446,6 +570,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The ambush has turned into a gift: the bandits ran, and they left something behind.",
+        "success": "The bandits are gone, and the road is open again.",
+        "failure": "The road is open again, but it cost blood or coin.",
+        "critical-failure": "The ambush has left someone at death's door, or the company in trouble with the law."
       }
     },
     "haunted-mill": {
@@ -492,7 +622,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The mill is quiet at last, the widow has paid, and the valley knows who to thank.",
+        "success": "The ghost is at rest, and the widow's coin is in the company's purse.",
+        "failure": "The mill stays haunted, and the company leaves with frayed nerves and almost nothing for the night.",
+        "critical-failure": "The drowned miller has left something of himself in the company, and it will not wash off.",
+        "ask": {
+          "critical-failure": "The murderer's family knows the company now: someone is hurt, something is lost, and an enemy is made."
+        }
+      },
+      "leave": [
+        "The company leaves the mill, its wheel still turning in the dark race."
+      ]
     },
     "drowning-child": {
       "nodes": {
@@ -517,7 +659,14 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The child is safe, the family is grateful, and the village will not forget.",
+        "success": "The child breathes, and the company has earned a family's thanks.",
+        "failure": "The child is out of the water, but the river did not let go without a price.",
+        "critical-failure": "The river nearly took a second life: someone of the company is gravely ill from the cold water."
+      },
+      "leave": ["The company leaves the riverbank, wet to the bone."]
     },
     "old-face": {
       "nodes": {
@@ -549,7 +698,16 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The past has caught up and let go: the company leaves the market lighter.",
+        "success": "The stranger's stare is left behind, and the secret is still more or less a secret.",
+        "failure": "A secret is out now, and the company will hear about it again.",
+        "critical-failure": "The secret is out, and with it the law or a sworn enemy."
+      },
+      "leave": [
+        "The crossroads market and its staring stranger are left behind."
+      ]
     },
     "duel": {
       "nodes": {
@@ -578,7 +736,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The young swordsman will tell this story for years, and the company comes out of it the better.",
+        "success": "The bridge is clear, and the duel ends with honour on the company's side.",
+        "failure": "The bridge is crossed, but the duel has cost an arm's strength or the company's good name.",
+        "critical-failure": "The young swordsman was better than he looked, and someone leaves the bridge badly hurt.",
+        "refuse": {
+          "auto": "The duel is refused, and the young man calls the company cowards to anyone who will listen."
+        }
+      },
+      "leave": [
+        "The company crosses the bridge and leaves the young swordsman to his pride."
+      ]
     },
     "grimoire": {
       "nodes": {
@@ -607,7 +777,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The book has given its best, and the company carries away more than ashes.",
+        "success": "The company leaves the hermitage with something useful from the book.",
+        "failure": "The book keeps its secrets, and the effort leaves someone drained.",
+        "critical-failure": "The book has bitten back, and what it left behind will not go away by itself.",
+        "burn": {
+          "auto": "The book is ash now, and whatever it held is lost to everyone."
+        }
+      },
+      "leave": ["The burned hermitage is left to its ashes."]
     },
     "avalanche": {
       "nodes": {
@@ -639,7 +819,14 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The snow came down behind the company, and the pass is crossed with room to spare.",
+        "success": "The pass is crossed, slower or more tired, but whole.",
+        "failure": "The pass is crossed, but the cold and the snow have left their marks.",
+        "critical-failure": "The avalanche has buried more than the path: someone is barely alive under it."
+      },
+      "leave": ["The company leaves the snowbound pass behind and starts down."]
     },
     "sleeping-giant": {
       "nodes": {
@@ -668,7 +855,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The giant slept on, or woke up friendly, and the company is richer for it.",
+        "success": "The breathing hill is behind the company, and nobody was crushed.",
+        "failure": "The giant stirred, and the company paid for it in bruises or in food.",
+        "critical-failure": "The giant woke up angry, and someone is left more dead than alive.",
+        "around": {
+          "auto": "The long way round the hills costs a tiring day, but the giant sleeps on."
+        }
+      },
+      "leave": [
+        "The breathing hill falls behind, and nobody speaks until it is out of earshot."
+      ]
     },
     "false-guide": {
       "nodes": {
@@ -700,7 +899,16 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The traitor is unmasked, and the company comes out ahead of whoever paid him.",
+        "success": "The false guide is gone, and the company finds its own way again.",
+        "failure": "The false guide got away with something: coin, gear, or some of the company's blood.",
+        "critical-failure": "The guide's trap has closed: someone is badly hurt, and the company is now hunted or hated."
+      },
+      "leave": [
+        "The company goes on without a guide, trusting its own eyes now."
+      ]
     },
     "intercepted-letter": {
       "nodes": {
@@ -732,6 +940,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The letter has told the company more than its writer ever meant it to.",
+        "success": "The courier's letter is dealt with, and the company knows a little more.",
+        "failure": "The letter's secret stays sealed, and the company has lost time or face over it.",
+        "critical-failure": "The letter was a trap, and whoever set it now knows the company's name."
       }
     },
     "burning-farm": {
@@ -764,7 +978,14 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The farm is saved, and the family will feed the company's name to every traveller.",
+        "success": "The fire is out, and the family is grateful.",
+        "failure": "The farm is lost or half lost, and the company leaves smelling of smoke and failure.",
+        "critical-failure": "The fire is out, but the company is blamed for it now, by the family or by the law."
+      },
+      "leave": ["The company leaves the smoking farm behind."]
     },
     "lords-hunt": {
       "nodes": {
@@ -793,7 +1014,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The lord has found new friends in the company, and pays them like friends.",
+        "success": "The hunting party rides on, a little better disposed toward the company.",
+        "failure": "The hunt rides away, and the company is left with nothing but the noise of the hounds.",
+        "critical-failure": "A lord now counts the company among his enemies, and lords have long memories.",
+        "decline": {
+          "auto": "The hunt rides on without the company, and nothing is lost or won."
+        }
+      },
+      "leave": [
+        "The baying of the hounds fades into the trees behind the company."
+      ]
     },
     "hedge-witch": {
       "nodes": {
@@ -825,7 +1058,16 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The witch's remedies go into the company's packs, and the aches of the road go out.",
+        "success": "The company leaves the cottage healthier than it came.",
+        "failure": "The witch gives nothing worth having, or takes a few coins for it.",
+        "critical-failure": "The witch has taken offence, and her curse goes with the company."
+      },
+      "leave": [
+        "The crooked cottage and its herbs are left at the edge of the birches."
+      ]
     },
     "storm-cave": {
       "nodes": {
@@ -847,7 +1089,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The storm passes, and the cave has paid the company for its night.",
+        "success": "The storm passes, and the company is rested and dry.",
+        "failure": "The storm passes, but the cave's dark corners have left someone limping.",
+        "critical-failure": "Something in the depths of the cave nearly killed one of the company.",
+        "rest": {
+          "auto": "The storm passes, and the company wakes rested and dry."
+        }
+      },
+      "leave": ["The company leaves the cave as the last of the storm clears."]
     },
     "pickpocket": {
       "nodes": {
@@ -876,7 +1128,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The thief is caught, the purse is back, and a friend in the streets has been made.",
+        "success": "The purse is back where it belongs.",
+        "failure": "The thief is gone, and so is part of the company's purse.",
+        "critical-failure": "The purse is gone, and the watch thinks the company was the thief.",
+        "let": {
+          "auto": "The purse is lost, but a hungry child eats tonight, and the market saw it."
+        }
+      },
+      "leave": ["The company pushes out of the crowded market."]
     },
     "fever-camp": {
       "nodes": {
@@ -905,7 +1167,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The camp is on its feet again, and the refugees will remember the company.",
+        "success": "The refugees are a little better off, and the company has their thanks.",
+        "failure": "The camp is no better, and the work has drained the company.",
+        "critical-failure": "The fever has crossed over: one of the company is gravely ill.",
+        "give": {
+          "auto": "The company's coin and food stay with the refugees, and so does its good name."
+        }
+      },
+      "leave": [
+        "The refugees' camp falls behind the company along the roadside."
+      ]
     },
     "stranger-east": {
       "nodes": {
@@ -930,7 +1204,14 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The poisoner is caught, the village avenged, and the company's name washed clean.",
+        "success": "The farm gives up its secret, and the company leaves with proof and payment.",
+        "failure": "The farm keeps its secret, and the trail from the poisoned village goes cold.",
+        "critical-failure": "The stranger was waiting: the company leaves poorer, hurt or wanted."
+      },
+      "leave": ["The lonely farm and its closed shutters are left behind."]
     },
     "wandering-healer": {
       "nodes": {
@@ -956,7 +1237,22 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The healer's cart rolls on, and the company's wounds stay behind with it.",
+        "success": "The company leaves the painted cart mended, if a little poorer.",
+        "failure": "The healing was slow and dear, but the worst is mended.",
+        "critical-failure": "The healer's brew was wrong, and someone leaves poisoned.",
+        "pay": {
+          "auto": "The healer is paid, and the company leaves mended a day later."
+        },
+        "decline": {
+          "auto": "The painted cart rolls on, and the company keeps its coins and its aches."
+        }
+      },
+      "leave": [
+        "The painted cart rolls off one way, and the company the other."
+      ]
     },
     "quiet-valley": {
       "nodes": {
@@ -978,7 +1274,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The valley has given everything: rest, health and full packs.",
+        "success": "The company leaves the valley rested and in better health.",
+        "failure": "The company leaves the valley rested, if not much else.",
+        "critical-failure": "Something picked in the valley was poisonous, and someone pays for it.",
+        "rest": {
+          "auto": "Four days in the valley have healed what the road had broken, at the cost of some food."
+        }
+      },
+      "leave": [
+        "The company climbs out of the hidden valley, looking back more than once."
+      ]
     },
     "amends": {
       "nodes": {
@@ -1006,6 +1314,15 @@
               "critical-failure": "The half-built bridge collapses under the first cart, and the carter drowns. The magistrate adds a new charge to the old ones."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "The magistrate's slate is clean, and the company's name is better than before.",
+        "success": "The company is no longer wanted, though it paid in coin or in labour.",
+        "failure": "The magistrate is not convinced, and the company is still wanted.",
+        "critical-failure": "The magistrate's men are now hunting the company.",
+        "fine": {
+          "auto": "The fine is paid, and the company's crimes are forgiven on paper."
         }
       }
     },
@@ -1039,6 +1356,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The hunters are gone for good, and the company is no longer anyone's prey.",
+        "success": "The hunters have lost the company's trail, for now.",
+        "failure": "The hunters are shaken off, but they took something with them.",
+        "critical-failure": "The hunters' nets have done their work: someone is close to death."
       }
     },
     "hermit": {
@@ -1068,7 +1391,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The hermit's help has lifted what weighed on the company, and left something besides.",
+        "success": "The curse is lifted, and the company climbs down the hill lighter.",
+        "failure": "The hermit's ordeal or price was too much, and nothing is lifted.",
+        "critical-failure": "The hermit's help has made things worse: what was cursed is cursing deeper.",
+        "pay": {
+          "auto": "The hermit takes the coin and lifts the curse, without a word."
+        }
+      },
+      "leave": ["The company climbs down from the hermit's hill."]
     },
     "wayside-shrine": {
       "nodes": {
@@ -1097,7 +1430,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The saint has answered, and every ill of the road is gone.",
+        "success": "The shrine has eased the worst of the company's ills.",
+        "failure": "The saint was silent today, and the company leaves as it came.",
+        "critical-failure": "The shrine has turned against the company, and someone pays in blood.",
+        "offer": {
+          "auto": "The offering is made, and the gravest sickness eases."
+        }
+      },
+      "leave": [
+        "The little shrine stays white at the crossroads as the company walks on."
+      ]
     },
     "true-culprit": {
       "nodes": {
@@ -1122,6 +1467,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The false charges are torn up, and the company walks free and richer.",
+        "success": "The proof is in the company's hands, and the hunters will lose interest.",
+        "failure": "The clerk slips away, and the false charges stand.",
+        "critical-failure": "The clerk's friends are better with their fists than the company hoped, and nothing is gained."
       }
     },
     "villain-meeting": {
@@ -1147,7 +1498,16 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The meeting is broken up, and the enemy has lost both coin and men.",
+        "success": "The meeting ends badly for the enemy, and the company slips away.",
+        "failure": "The enemy's people scatter, and the company learns nothing more.",
+        "critical-failure": "The meeting was a trap: someone is near death, and the enemy knows the company's faces."
+      },
+      "leave": [
+        "The company slips away from the meeting place before anyone follows."
+      ]
     },
     "climax-tower": {
       "nodes": {
@@ -1578,7 +1938,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The false tinker has told the company everything, and paid for the privilege.",
+        "success": "The spy is unmasked, and the company is wiser for it.",
+        "failure": "The spy slipped away, and something of the company's went with him.",
+        "critical-failure": "The spy's friends were close: someone is near death, and the enemy now hates the company.",
+        "pay": {
+          "auto": "The spy's silence is bought back with his secrets, for a price."
+        }
+      },
+      "leave": ["The company leaves the camp where the false tinker sat."]
     },
     "razed-village": {
       "nodes": {
@@ -1610,7 +1980,14 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The survivors have their village back, or their revenge, and they know who brought it.",
+        "success": "The ashes are behind the company, and it knows a little more of who lit them.",
+        "failure": "The village stays ash, and the company has lost days or blood for nothing.",
+        "critical-failure": "The ashes were not cold yet: someone is badly hurt, and the company's name is muddied."
+      },
+      "leave": ["The company leaves the ashes of the village behind."]
     },
     "envoy": {
       "nodes": {
@@ -1638,6 +2015,15 @@
               "critical-failure": "The envoy sees through the lie and gives a signal. Crossbows answer from the hedges, and {actor} takes a bolt meant for everyone."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "The envoy rides back with nothing, and the company knows more of the enemy's mind.",
+        "success": "The flag of truce is folded, and the company owes the enemy nothing.",
+        "failure": "The envoy leaves with the last word, and the company looks the worse for it.",
+        "critical-failure": "The parley turned to blood: someone is hurt, and the enemy has sworn to remember.",
+        "take": {
+          "auto": "The enemy's gold is in the company's purse, and everyone who hears of it will think less of the company."
         }
       }
     },
@@ -1671,7 +2057,16 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The false light is out, the wreckers' loot is shared, and the coast will be safer.",
+        "success": "The false light is out, and no ship will break on the rocks tonight.",
+        "failure": "The wreckers are driven off, but someone took a blow on the cliff.",
+        "critical-failure": "The cliff has the last word: someone is hurt, or the company is blamed for the wreck."
+      },
+      "leave": [
+        "The company leaves the cliff top, where no false light burns now."
+      ]
     },
     "shore-gleaning": {
       "nodes": {
@@ -1699,6 +2094,15 @@
               "auto": "A fisher's widow sells smoked fish and seaweed bread, and adds some advice about which pools to avoid. The fish is salty, but it will keep."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "The packs are full of the sea's gifts, enough for many days.",
+        "success": "The tide has given the company a good few days of food.",
+        "failure": "The tide came back too soon, and the company has gathered little.",
+        "critical-failure": "Something from the rock pools was bad, and someone is sick.",
+        "trade": {
+          "auto": "The gleaners' catch is traded, and the packs are fuller."
         }
       }
     },
@@ -1729,7 +2133,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The caves gave up their best, and the company leaves before the tide comes back.",
+        "success": "The company leaves the caves with something worth the wet feet.",
+        "failure": "The caves are empty, and the tide chases the company out tired and empty-handed.",
+        "critical-failure": "The tide caught the company: someone is hurt, or something was lost to the sea.",
+        "leave": {
+          "auto": "The caves are left to the tide, and the company to the dry path."
+        }
+      },
+      "leave": [
+        "The company climbs back from the caves before the sea returns."
+      ]
     },
     "market-day": {
       "nodes": {
@@ -1758,7 +2174,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The packs are full, and the market even paid the company for it.",
+        "success": "The company leaves the market with food for many days.",
+        "failure": "The market was hard, and the company leaves with little food.",
+        "critical-failure": "The market leaves the company nearly empty-handed, and the stallholders talking.",
+        "buy": {
+          "auto": "The purchases are made, and the packs are full again."
+        }
+      },
+      "leave": ["The company leaves the market square and its smells behind."]
     },
     "harvest-fair": {
       "nodes": {
@@ -1787,7 +2213,19 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The fair has fed the company and made it friends.",
+        "success": "The company leaves the fair with full bellies and a few days of food.",
+        "failure": "The fair goes on without the company, which leaves with little.",
+        "critical-failure": "The fair ends badly: someone is hurt, or someone is now an enemy.",
+        "help": {
+          "auto": "A day's work at the fair is paid in food, and tired arms."
+        }
+      },
+      "leave": [
+        "The music of the fair follows the company for a while, then fades."
+      ]
     },
     "roadside-inn": {
       "nodes": {
@@ -1813,7 +2251,20 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The inn has given the company a good night and a full pack.",
+        "success": "The company leaves the inn rested.",
+        "failure": "The company leaves the inn a little less tired, and no more.",
+        "critical-failure": "The night at the inn ends in a lost purse and a sore head.",
+        "rooms": {
+          "auto": "A good night in real beds, and a little food for the road."
+        },
+        "barn": {
+          "auto": "A night in the hay is free and does the company good."
+        }
+      },
+      "leave": ["The low inn and its smell of stew fall behind."]
     },
     "pilgrims": {
       "nodes": {
@@ -1839,7 +2290,20 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The pilgrims are on their way, and they shared what they had in thanks.",
+        "success": "The pilgrims will speak well of the company at the shrine.",
+        "failure": "The pilgrims lost a day with the company, and the company with them.",
+        "critical-failure": "The pilgrims leave disappointed, and they will say so at the shrine.",
+        "share": {
+          "auto": "The pilgrims eat tonight, and they will remember who fed them."
+        },
+        "refuse": {
+          "auto": "The pilgrims trudge on hungry, and the company's name trudges with them."
+        }
+      },
+      "leave": ["The pilgrims trudge one way, and the company the other."]
     },
     "hunt": {
       "nodes": {
@@ -1867,6 +2331,15 @@
               "auto": "A day spent mending gear while the snares do the work. By evening, there are rabbits enough for a while."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "The hunt has been generous: the packs are heavy with meat.",
+        "success": "The hunt has given the company several days of food.",
+        "failure": "The game was wary, and the company has little to show for the hunt.",
+        "critical-failure": "The hunt went wrong, and the company pays for it in blood or coin.",
+        "snares": {
+          "auto": "A day of snares has filled the packs a little."
         }
       }
     },
@@ -1897,6 +2370,15 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The land has fed the company better than it hoped.",
+        "success": "Hunger is held back for a few days.",
+        "failure": "The company found almost nothing, and hunger still walks with it.",
+        "critical-failure": "Foraging has gone wrong: something poisonous was eaten, or the law caught a beggar.",
+        "berries": {
+          "auto": "The berries are sour, but they will keep hunger away a little."
+        }
       }
     },
     "mushroom-glade": {
@@ -1925,6 +2407,15 @@
               "auto": "Better hungry than poisoned. The company walks on."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "The glade has filled the packs, and even eased a few aches.",
+        "success": "The company leaves the glade with good food for several days.",
+        "failure": "The glade gave little that was safe to eat.",
+        "critical-failure": "One mushroom was the wrong one, and someone pays for it.",
+        "pass": {
+          "auto": "The glade is left untouched, and so is everyone's stomach."
         }
       }
     },
@@ -1955,7 +2446,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The pass is crossed, and the company's stubbornness has become a story.",
+        "success": "The pass is behind the company, which is tired but through.",
+        "failure": "The snow lets the company through, but takes days or strength for it.",
+        "critical-failure": "The snow has taken its toll: someone is gravely ill, or days are lost to it.",
+        "wait": {
+          "auto": "Three days waiting for the thaw: the company is rested, and late."
+        }
+      },
+      "leave": ["The company leaves the snowbound pass behind."]
     },
     "shepherd-hut": {
       "nodes": {
@@ -1984,7 +2485,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The shepherd's hut gave the company rest and food for the road.",
+        "success": "The company leaves the hut rested.",
+        "failure": "A short rest at the hut, and no more.",
+        "critical-failure": "The visit to the hut ends badly, and the company leaves no better off.",
+        "pass": {
+          "auto": "The hut is left to its smoke, and the company walks on."
+        }
+      },
+      "leave": ["The stone hut and its smoke are left on the slope."]
     },
     "eel-traps": {
       "nodes": {
@@ -2009,6 +2520,18 @@
               "auto": "The eel-man wraps a string of smoked eels in leaves and throws in some advice about the paths. He also warns the company about the lights at dusk."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "The traps have given plenty, and the company leaves the reeds well fed.",
+        "success": "The company leaves the marsh with eels enough for a few days.",
+        "failure": "The traps were nearly empty.",
+        "critical-failure": "The black water has made someone sick.",
+        "traps": {
+          "auto": "A day by the traps fills the packs."
+        },
+        "buy": {
+          "auto": "The eels are bought, and the packs are fuller."
         }
       }
     },
@@ -2042,6 +2565,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The lights led somewhere worth going, and the company is richer for it.",
+        "success": "The lights fade, and the company has its own path again.",
+        "failure": "The lights led the company astray, and days were lost.",
+        "critical-failure": "The marsh lights have left something cold in the company, and it will not leave."
       }
     },
     "spring-flood": {
@@ -2071,6 +2600,18 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The river is crossed, and the company comes out of it better than it went in.",
+        "success": "The flood is crossed, slower but safely.",
+        "failure": "The flood is crossed, but it carried off food, gear or days.",
+        "critical-failure": "The flood nearly took someone, who is pulled out barely breathing.",
+        "raft": {
+          "critical-failure": "The raft broke up: the company is across, sick, late and short of food."
+        },
+        "bridge": {
+          "auto": "The long road to the bridge costs three days, but nobody gets wet."
+        }
       }
     },
     "fishing-village": {
@@ -2099,6 +2640,18 @@
               "critical-failure": "The news the company brings is bad for the village's lord, and the village does not want trouble. The company is asked to leave before dark."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "The village has fed the company and told it a good deal besides.",
+        "success": "The company leaves the village with food and good memories.",
+        "failure": "The village gives little, and the company leaves with little.",
+        "critical-failure": "The village is glad to see the company go.",
+        "trade": {
+          "auto": "The trade is made, and the packs smell of fish and are full."
+        },
+        "haul": {
+          "critical-failure": "The nets have hurt and chilled someone, and nothing was caught."
         }
       }
     },
@@ -2132,7 +2685,16 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The vault is open and empty now, and its gold is in the company's purse.",
+        "success": "The vault has given up part of its treasure.",
+        "failure": "The iron door stays shut, and the company climbs back with nothing.",
+        "critical-failure": "The vault was guarded: someone is hurt, poisoned or cursed for the try."
+      },
+      "leave": [
+        "The company climbs back up the stair and leaves the iron door in the dark."
+      ]
     },
     "scavengers": {
       "nodes": {
@@ -2160,6 +2722,15 @@
               "auto": "A day of digging side by side. The scavengers are not bad company, and they share fairly."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "The scavengers have gone, and their finds are now the company's.",
+        "success": "The ruins are the company's, and a few coins with them.",
+        "failure": "The scavengers keep the ruins, and someone is bruised.",
+        "critical-failure": "The scavengers won: someone is hurt, the purse is lighter, or the law is called.",
+        "share": {
+          "auto": "A day's digging, shared fairly, and some new friends."
         }
       }
     },
@@ -2190,6 +2761,15 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Water is found, and the dry land is crossed without harm.",
+        "success": "The dry stretch is behind the company, which is thirsty and tired.",
+        "failure": "The heat has worn the company down.",
+        "critical-failure": "The drought has left someone sick or limping.",
+        "push": {
+          "auto": "The company pushes through, and the heat takes everyone's strength."
+        }
       }
     },
     "wildfire": {
@@ -2218,6 +2798,15 @@
               "auto": "Hours in the water while the forest burns above. Everyone lives, but not everything stays dry."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "The fire is behind the company, and the valley owes it a debt.",
+        "success": "The company is clear of the fire, smoke-black but alive.",
+        "failure": "The fire is escaped, but it took food or strength.",
+        "critical-failure": "The fire nearly caught the company, and someone carries its marks.",
+        "river": {
+          "auto": "The river saved the company, but swallowed some food and gear."
         }
       }
     },
@@ -2248,7 +2837,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The ice held, and the lake even fed the company on the way.",
+        "success": "The far shore is reached, and two days saved.",
+        "failure": "The ice cracked, and the crossing cost food or days.",
+        "critical-failure": "Someone went through the ice, and came out gravely ill.",
+        "around": {
+          "auto": "Two days around the lake, but solid ground all the way."
+        }
+      },
+      "leave": ["The frozen lake is left behind, white and silent."]
     },
     "nesting-season": {
       "nodes": {
@@ -2276,6 +2875,15 @@
               "auto": "The company walks on to a chorus of furious birdsong. Even the gulls seem to approve."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "The hedges have fed and healed the company.",
+        "success": "The company leaves with eggs or herbs for the road.",
+        "failure": "The nests and the herbs gave little.",
+        "critical-failure": "A fall or a bad herb has hurt someone.",
+        "pass": {
+          "auto": "The nests are left in peace."
         }
       }
     },
@@ -2306,6 +2914,15 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The smith pays up with a laugh, and the forge will remember the company.",
+        "success": "The wager is won, and the smith pays.",
+        "failure": "The wager is lost, and so are the coins.",
+        "critical-failure": "The wager has cost the company coin, a sore arm or its good name.",
+        "decline": {
+          "auto": "The smith shrugs and goes back to the anvil."
+        }
       }
     },
     "smith-apprentice": {
@@ -2335,6 +2952,15 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The apprentice is safe, the smith grateful, and the company's name good in the forge.",
+        "success": "The apprentice's trouble is over, and the forge thanks the company.",
+        "failure": "The forge's trouble stays, and the company leaves tired.",
+        "critical-failure": "The company has made things worse at the forge, and the smith says so.",
+        "leave": {
+          "auto": "The apprentice is left to his master."
+        }
       }
     },
     "healer-quack": {
@@ -2360,6 +2986,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The quack is run out of town, and his victims are healed properly.",
+        "success": "The quack packs up his cart, and the town thanks the company.",
+        "failure": "The quack keeps selling, and nobody listens to the company.",
+        "critical-failure": "The quack's friends or his brew have hurt someone of the company."
       }
     },
     "healer-fever-ward": {
@@ -2389,6 +3021,15 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The fever ward is calmer, and the healer has cured the company in return.",
+        "success": "The sailors are a little better, and the healer pays for the help.",
+        "failure": "The ward is no better, and the company is tired.",
+        "critical-failure": "The fever has taken one of the company, gravely.",
+        "decline": {
+          "auto": "The healer is left to the fevered sailors."
+        }
       }
     },
     "temple-relic": {
@@ -2414,6 +3055,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The relic is back, and the temple will pray for the company.",
+        "success": "The temple is calmer, and the priests are grateful.",
+        "failure": "The relic is still missing, and the company has nothing to show.",
+        "critical-failure": "The priests now suspect the company, and its name suffers."
       }
     },
     "temple-confession": {
@@ -2435,6 +3082,15 @@
               "auto": "The priest nods, as if expecting it. The offer, the priest says, does not expire."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "The confession has lifted a weight, and more than one.",
+        "success": "The confession has eased what ailed the soul.",
+        "failure": "The words were said, and nothing changed.",
+        "critical-failure": "Something in the confession woke a curse.",
+        "refuse": {
+          "auto": "The old priest nods and lets the company go."
         }
       }
     },
@@ -2461,6 +3117,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The forbidden books have told the company where the enemy is heading, and a good deal sooner.",
+        "success": "The locked shelf has given a page or two of the enemy's plans.",
+        "failure": "The grille stays shut, and the books keep their secrets.",
+        "critical-failure": "The library has caught the company at its shelf, and it will cost coin and name."
       }
     },
     "tower-experiment": {
@@ -2485,6 +3147,15 @@
               "critical-failure": "The correction is wrong, the crystal bursts, and the tower smells of burnt hair for a week. The bill goes to the company."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "The mage pays well, and the experiment had a happy side effect.",
+        "success": "The mage pays, and nobody grew a tail.",
+        "failure": "The experiment is over, and the pay is thin.",
+        "critical-failure": "The mage pays, but something from the experiment stays in someone.",
+        "study": {
+          "critical-failure": "The mage's notes bit back, and the company pays for the damage."
         }
       }
     },
@@ -2515,6 +3186,15 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The strongbox is delivered, and the guild pays in full and remembers.",
+        "success": "The strongbox is delivered, and the guild pays.",
+        "failure": "The strongbox arrives late, and the pay is cut.",
+        "critical-failure": "The strongbox was attacked on the way: someone is hurt, and the guild wants its money back.",
+        "refuse": {
+          "auto": "The contract goes to someone else."
+        }
       }
     },
     "stables-wild-horse": {
@@ -2540,6 +3220,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The mare is calm, and the stablemaster owes the company a favour on the road.",
+        "success": "The mare is calmer, and the stablemaster pays for the help.",
+        "failure": "The mare will not be calmed, and the company steps back.",
+        "critical-failure": "The mare has thrown or kicked someone of the company."
       }
     },
     "arena-prize-fight": {
@@ -2565,6 +3251,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The prize is won, and the town will be talking about the fight for a week.",
+        "success": "The prize is won, if not easily.",
+        "failure": "The fight is lost, and only tiredness is won.",
+        "critical-failure": "The pit fighter has left a lasting mark on the company's champion."
       }
     },
     "shrine-pilgrim": {
@@ -2590,6 +3282,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The pilgrim's blessing goes with the company, and more besides.",
+        "success": "The pilgrim is grateful, and the shrine feels kinder.",
+        "failure": "The ribbon is tied, and nothing more.",
+        "critical-failure": "The shrine has not liked what happened at its tree."
       }
     },
     "town-guards": {
@@ -2618,6 +3316,19 @@
               "critical-failure": "The gate becomes a battle. Whoever falls here is not getting up soon."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "The company is through the gate, and the poster no longer looks like anyone.",
+        "success": "The company is through the gate, for now.",
+        "failure": "The company is through, but it cost strength, gear or health.",
+        "critical-failure": "The gate has turned into a fight the company will pay for.",
+        "bribe": {
+          "auto": "The guards' memory is bought, and the company walks in."
+        },
+        "fight": {
+          "critical-success": "The guards are beaten, and the whole town will hear of it.",
+          "success": "The company is through, but the town now knows it fought its guards."
         }
       }
     },
@@ -2648,6 +3359,15 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The hermit's help goes with the company, and the wood feels kinder.",
+        "success": "The hermit has eased what weighed on the company.",
+        "failure": "The hermit had nothing for the company today.",
+        "critical-failure": "The hermit's remedy went wrong, and someone pays for it.",
+        "gift": {
+          "auto": "The gift is accepted, and the hermit lifts what he can."
+        }
       }
     },
     "sunken-tax-chest": {
@@ -2673,7 +3393,14 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The chest is up, and its silver is in the company's packs.",
+        "success": "The chest gave up part of its silver.",
+        "failure": "The chest stays at the bottom, and the cold water has made its mark.",
+        "critical-failure": "The river nearly kept one of the company with its chest."
+      },
+      "leave": ["The company leaves the slow, dark bend of the river."]
     },
     "smugglers-cave": {
       "nodes": {
@@ -2702,6 +3429,15 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The smugglers' goods are lighter, and the company's purse heavier.",
+        "success": "The company leaves the cave with a share of the smugglers' trade.",
+        "failure": "The smugglers gave nothing, and the company leaves with nothing.",
+        "critical-failure": "The smugglers fought back: someone is hurt, and they will not forget.",
+        "report": {
+          "auto": "The smugglers are reported, and the town pays a small reward."
+        }
       }
     },
     "gallows-hoard": {
@@ -2727,7 +3463,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The hanged man's hoard is the company's now.",
+        "success": "Part of the hoard is found, and the gallows can keep the rest.",
+        "failure": "The ground under the gallows gives nothing but tired arms.",
+        "critical-failure": "The hoard is found, but the gallows have their price, and someone pays it.",
+        "hangman": {
+          "critical-failure": "The hangman tells everyone what the company was looking for."
+        }
+      },
+      "leave": ["The gallows are left alone at their crossroads."]
     },
     "dragon-bones": {
       "nodes": {
@@ -2752,7 +3498,14 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The bones have made the company rich, and its name with it.",
+        "success": "The company leaves the valley with something of the dragon worth selling.",
+        "failure": "The bones keep their secrets, and the climb was for nothing.",
+        "critical-failure": "The old bones have cost someone a leg or their health."
+      },
+      "leave": ["The great bones are left to the scree and the wind."]
     },
     "bog-witch": {
       "nodes": {
@@ -2777,7 +3530,17 @@
             }
           }
         }
-      }
+      },
+      "exits": {
+        "critical-success": "The bog witch's words have put the company well ahead of the enemy.",
+        "success": "The witch's help has bought the company a little time on the enemy.",
+        "failure": "The witch gives nothing, and the company leaves the fen as it came.",
+        "critical-failure": "The witch's price was too high, and the company pays it now.",
+        "honest": {
+          "critical-failure": "The witch sends word to the enemy, and the enemy moves sooner."
+        }
+      },
+      "leave": ["The witch's hut on its stilts is left in the fen."]
     },
     "lost-patrol": {
       "nodes": {
@@ -2802,6 +3565,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The patrol is found and brought home, and its captain owes the company.",
+        "success": "The lost patrol is found, and the company has earned thanks and coin.",
+        "failure": "The patrol's trail goes cold, and the search has cost a day.",
+        "critical-failure": "Whatever took the patrol nearly took one of the company too."
       }
     },
     "spy-on-the-trail": {
@@ -2827,6 +3596,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The spy is caught, and the enemy is now blind and behind.",
+        "success": "The spy is shaken off, and the enemy has lost the company's trail.",
+        "failure": "The spy is still out there, watching.",
+        "critical-failure": "The spy has told the enemy everything, and the enemy moves sooner."
       }
     },
     "buried-library": {
@@ -2851,6 +3626,16 @@
               "critical-failure": "The ceiling chooses that moment to give way. The company digs itself out, bruised."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "The buried books have given the company a long lead on the enemy.",
+        "success": "The company climbs back up with something useful from the library.",
+        "failure": "The books are too damp and too old to tell anything.",
+        "critical-failure": "Something in the library did not want to be read, or sold.",
+        "sell": {
+          "critical-success": "The old books fetch a fine price at the next town.",
+          "success": "The books sell for a good sum."
         }
       }
     },
@@ -2877,6 +3662,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The champion yields, pays, and will tell everyone who beat him.",
+        "success": "The champion pays his forfeit and rides on.",
+        "failure": "The champion takes his prize from the company: a piece of gear.",
+        "critical-failure": "The champion takes his prize and leaves a wound besides."
       }
     },
     "boss-lantern-widow": {
@@ -2997,6 +3788,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The fight is over, and the creature is gone for now, wounded and furious.",
+        "success": "The fight is over, and the creature has fled to lick its wounds.",
+        "failure": "The creature is gone, and the company counts its wounds without a prize to show.",
+        "critical-failure": "The creature has had the better of the fight, and someone may not get up again.",
+        "auto": "The creature lies beaten, and what it guarded is the company's now."
       }
     },
     "boss-salt-colossus": {
@@ -3110,6 +3908,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The fight is over, and the creature is gone for now, wounded and furious.",
+        "success": "The fight is over, and the creature has fled to lick its wounds.",
+        "failure": "The creature is gone, and the company counts its wounds without a prize to show.",
+        "critical-failure": "The creature has had the better of the fight, and someone may not get up again.",
+        "auto": "The creature lies beaten, and what it guarded is the company's now."
       }
     },
     "boss-ledger-golem": {
@@ -3223,6 +4028,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The fight is over, and the creature is gone for now, wounded and furious.",
+        "success": "The fight is over, and the creature has fled to lick its wounds.",
+        "failure": "The creature is gone, and the company counts its wounds without a prize to show.",
+        "critical-failure": "The creature has had the better of the fight, and someone may not get up again.",
+        "auto": "The creature lies beaten, and what it guarded is the company's now."
       }
     },
     "boss-bog-mother": {
@@ -3336,6 +4148,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The fight is over, and the creature is gone for now, wounded and furious.",
+        "success": "The fight is over, and the creature has fled to lick its wounds.",
+        "failure": "The creature is gone, and the company counts its wounds without a prize to show.",
+        "critical-failure": "The creature has had the better of the fight, and someone may not get up again.",
+        "auto": "The creature lies beaten, and what it guarded is the company's now."
       }
     },
     "boss-smiling-knife": {
@@ -3442,6 +4261,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The fight is over, and the creature is gone for now, wounded and furious.",
+        "success": "The fight is over, and the killer has slipped away into the rain, bleeding.",
+        "failure": "The creature is gone, and the company counts its wounds without a prize to show.",
+        "critical-failure": "The creature has had the better of the fight, and someone may not get up again.",
+        "auto": "The killer's smile is gone for good, and the reward on that head is the company's."
       }
     },
     "boss-troll": {
@@ -3527,6 +4353,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The fight is over, and the creature is gone for now, wounded and furious.",
+        "success": "The fight is over, and the creature has fled to lick its wounds.",
+        "failure": "The creature is gone, and the company counts its wounds without a prize to show.",
+        "critical-failure": "The creature has had the better of the fight, and someone may not get up again.",
+        "auto": "The troll is beaten, the bridge is free, and its hoard goes with the company."
       }
     },
     "boss-wyrm": {
@@ -3605,6 +4438,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The fight is over, and the creature is gone for now, wounded and furious.",
+        "success": "The fight is over, and the creature has fled to lick its wounds.",
+        "failure": "The creature is gone, and the company counts its wounds without a prize to show.",
+        "critical-failure": "The creature has had the better of the fight, and someone may not get up again.",
+        "auto": "The creature lies beaten, and what it guarded is the company's now."
       }
     },
     "boss-lieutenant": {
@@ -3683,6 +4523,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The enemy's right hand rides off, beaten and shamed.",
+        "success": "The enemy's right hand withdraws, and the road is clear.",
+        "failure": "The enemy's right hand rides away unbeaten, and the company is bloodied.",
+        "critical-failure": "The enemy's right hand has won this one, and someone may not get up again.",
+        "auto": "The enemy has lost a right hand, and the plan will be slower for it."
       }
     },
     "recruit-cage": {
@@ -3712,6 +4559,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Someone new stands with the company now, if the company wants them.",
+        "success": "A stranger may walk with the company from here, if the company agrees.",
+        "failure": "A stranger may join the company, though it cost something to get here.",
+        "critical-failure": "Whoever might have joined the company is gone, and the company pays for the try.",
+        "auto": "The stranger is left behind, and the company goes on as it was."
       }
     },
     "recruit-mine": {
@@ -3737,6 +4591,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Someone new stands with the company now, if the company wants them.",
+        "success": "A stranger may walk with the company from here, if the company agrees.",
+        "failure": "A stranger may join the company, though it cost something to get here.",
+        "critical-failure": "Whoever might have joined the company is gone, and the company pays for the try."
       }
     },
     "recruit-tavern-dice": {
@@ -3762,6 +4622,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Someone new stands with the company now, if the company wants them.",
+        "success": "A stranger may walk with the company from here, if the company agrees.",
+        "failure": "A stranger may join the company, though it cost something to get here.",
+        "critical-failure": "Whoever might have joined the company is gone, and the company pays for the try."
       }
     },
     "recruit-tavern-song": {
@@ -3783,6 +4649,16 @@
               "auto": "A hot meal, a real bed, and no questions asked. In the morning {other} is up first, pack ready, waiting for {actor}."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "Someone new stands with the company now, if the company wants them.",
+        "success": "A stranger may walk with the company from here, if the company agrees.",
+        "failure": "The singer is willing to follow, even if the song did not quite move anyone.",
+        "critical-failure": "The singer leaves alone, and the hearth goes quiet.",
+        "auto": "The stranger is left behind, and the company goes on as it was.",
+        "buy": {
+          "auto": "A drink bought, a story shared, and someone may follow the company now."
         }
       }
     },
@@ -3809,6 +4685,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Someone new stands with the company now, if the company wants them.",
+        "success": "A stranger may walk with the company from here, if the company agrees.",
+        "failure": "A stranger may join the company, though it cost something to get here.",
+        "critical-failure": "Whoever might have joined the company is gone, and the company pays for the try."
       }
     },
     "recruit-ally-oath": {
@@ -3834,6 +4716,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Someone new stands with the company now, if the company wants them.",
+        "success": "A stranger may walk with the company from here, if the company agrees.",
+        "failure": "A stranger may join the company, though it cost something to get here.",
+        "critical-failure": "Whoever might have joined the company is gone, and the company pays for the try."
       }
     },
     "recruit-known-face": {
@@ -3859,6 +4747,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Someone new stands with the company now, if the company wants them.",
+        "success": "A stranger may walk with the company from here, if the company agrees.",
+        "failure": "A stranger may join the company, though it cost something to get here.",
+        "critical-failure": "The old face leaves without a word, and the crossroads is empty again."
       }
     },
     "recruit-fate": {
@@ -3884,6 +4778,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Someone new stands with the company now, if the company wants them.",
+        "success": "A stranger may walk with the company from here, if the company agrees.",
+        "failure": "A stranger may join the company, though it cost something to get here.",
+        "critical-failure": "The stranger slips away before dawn, with a little of the company's food."
       }
     },
     "betrayal-purse": {
@@ -3908,6 +4808,16 @@
               "critical-failure": "{actor} trips over a sleeper and is gone in a flurry of curses. The company will not forget that face."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "The company wakes one fewer, and a good part of its purse has gone with the deserter.",
+        "success": "The company is one fewer, and poorer for it.",
+        "failure": "Someone has left in the night, though they took little.",
+        "critical-failure": "Someone has left in the night, and the tale of it will not help the company's name.",
+        "gear": {
+          "critical-success": "Someone has left in the night with the company's best gear.",
+          "success": "Someone has left in the night, and a piece of gear is gone too."
         }
       }
     },
@@ -3934,6 +4844,15 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Someone has sold the company to the enemy, and the enemy moves faster now.",
+        "success": "The traitor is gone to the enemy, with what they knew.",
+        "failure": "The traitor is gone, but had little to sell.",
+        "critical-failure": "The traitor is gone, the enemy knows more, and the company's name suffers.",
+        "lie": {
+          "critical-success": "Someone has left for the enemy with false news, and the enemy is misled."
+        }
       }
     },
     "errand-herbs": {
@@ -3959,6 +4878,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The errand went better than anyone hoped.",
+        "success": "The herbs are bought, and the company's aches will ease.",
+        "failure": "The errand brought back little.",
+        "critical-failure": "The errand went wrong, and the company will feel it."
       }
     },
     "errand-rumours": {
@@ -3984,6 +4909,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "What was heard in the back rooms puts the company ahead of the enemy.",
+        "success": "The errand is done, and the company is better off for it.",
+        "failure": "The errand brought back little.",
+        "critical-failure": "Questions were asked too loudly, and the enemy has heard of them."
       }
     },
     "errand-sell": {
@@ -4009,6 +4940,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The errand went better than anyone hoped.",
+        "success": "The spoils are sold, and the purse is heavier.",
+        "failure": "The errand brought back little.",
+        "critical-failure": "The errand went wrong, and the company will feel it."
       }
     },
     "errand-old-friend": {
@@ -4034,6 +4971,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The errand went better than anyone hoped.",
+        "success": "The errand is done, and the company is better off for it.",
+        "failure": "The errand brought back little.",
+        "critical-failure": "The errand went wrong, and the company will feel it."
       }
     },
     "errand-forge-gate": {
@@ -4059,6 +5002,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The errand went better than anyone hoped.",
+        "success": "A carter at the gate will make the next road shorter.",
+        "failure": "The errand brought back little.",
+        "critical-failure": "The errand went wrong, and the company will feel it."
       }
     },
     "errand-temple-vigil": {
@@ -4084,6 +5033,12 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The errand went better than anyone hoped.",
+        "success": "The night of prayer will bring luck on the next test.",
+        "failure": "The errand brought back little.",
+        "critical-failure": "The errand went wrong, and the company will feel it."
       }
     },
     "away-scout": {
@@ -4106,6 +5061,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "One of the company is off on their own errand, and it starts well.",
+        "success": "One of the company has gone ahead alone, and will be back soon.",
+        "failure": "One of the company has gone off alone, and it may take longer than hoped.",
+        "critical-failure": "One of the company has gone off alone, hurt, and will be a while.",
+        "auto": "Everyone stays together, and the company loses only a little time."
       }
     },
     "away-meeting": {
@@ -4127,6 +5089,16 @@
               "auto": "The note curls in the fire, and {actor} stays with the company. Some doors are better left closed."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "One of the company is off on their own errand, and it starts well.",
+        "success": "One of the company has gone ahead alone, and will be back soon.",
+        "failure": "One of the company has gone off alone, and it may take longer than hoped.",
+        "critical-failure": "One of the company has gone off alone, hurt, and will be a while.",
+        "auto": "Everyone stays together, and the company loses only a little time.",
+        "burn": {
+          "auto": "The note is ash, and nobody goes anywhere."
         }
       }
     },
@@ -4153,6 +5125,18 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "One of the company is off on their own errand, and it starts well.",
+        "success": "One of the company has gone ahead alone, and will be back soon.",
+        "failure": "One of the company has gone off alone, and it may take longer than hoped.",
+        "critical-failure": "One of the company has gone off alone, hurt, and will be a while.",
+        "ration": {
+          "critical-success": "Everyone stays, and the rations stretch further than feared.",
+          "success": "Everyone stays, and the rations hold, barely.",
+          "failure": "Everyone stays, and the rations shrink.",
+          "critical-failure": "Everyone stays, but the rations were badly counted, and food runs short."
+        }
       }
     },
     "away-track": {
@@ -4174,6 +5158,16 @@
               "auto": "{actor} stands, wipes the mud off, and walks on with the others. The prints are soon washed away by rain."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "One of the company is off on their own errand, and it starts well.",
+        "success": "One of the company has gone ahead alone, and will be back soon.",
+        "failure": "One of the company has gone off alone, and it may take longer than hoped.",
+        "critical-failure": "One of the company has gone off alone, hurt, and will be a while.",
+        "auto": "Everyone stays together, and the company loses only a little time.",
+        "ignore": {
+          "auto": "The footprints are left to the mud."
         }
       }
     },
@@ -4204,6 +5198,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The meeting has gone as well as it could, and the friendship has grown.",
+        "success": "The meeting ends well enough, and the company has a friend a little closer.",
+        "failure": "The meeting ends without much gained.",
+        "critical-failure": "The meeting has gone badly, and someone is cooler toward the company now.",
+        "auto": "The company goes its own way."
       }
     },
     "cast-ally-wolves": {
@@ -4232,6 +5233,16 @@
               "auto": "{actor} shakes their head. {npc} turns away without a word, and the howling follows the company for a long time."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "The meeting has gone as well as it could, and the friendship has grown.",
+        "success": "The meeting ends well enough, and the company has a friend a little closer.",
+        "failure": "The meeting ends without much gained.",
+        "critical-failure": "The meeting has gone badly, and someone is cooler toward the company now.",
+        "auto": "The company goes its own way.",
+        "refuse": {
+          "auto": "The plea is refused, and the company has lost a friend's goodwill."
         }
       }
     },
@@ -4262,6 +5273,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "Someone new stands with the company now, if the company wants them.",
+        "success": "A stranger may walk with the company from here, if the company agrees.",
+        "failure": "A stranger may join the company, though it cost something to get here.",
+        "critical-failure": "Whoever might have joined the company is gone, and the company pays for the try.",
+        "auto": "The stranger is left behind, and the company goes on as it was."
       }
     },
     "cast-ally-gift": {
@@ -4290,6 +5308,16 @@
               "critical-failure": "The warning sounds like an order, and {npc} takes offence. The parting is stiffer than it should be."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "The meeting has gone as well as it could, and the friendship has grown.",
+        "success": "The meeting ends well enough, and the company has a friend a little closer.",
+        "failure": "The meeting ends without much gained.",
+        "critical-failure": "The meeting has gone badly, and someone is cooler toward the company now.",
+        "auto": "The company goes its own way.",
+        "accept": {
+          "auto": "The gift is in the company's packs, and the friendship is warmer."
         }
       }
     },
@@ -4320,6 +5348,20 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The meeting has gone as well as it could, and the friendship has grown.",
+        "success": "The meeting ends well enough, and the company has a friend a little closer.",
+        "failure": "The meeting ends without much gained.",
+        "critical-failure": "The meeting has gone badly, and someone is cooler toward the company now.",
+        "auto": "The company goes its own way.",
+        "pay": {
+          "auto": "The debt is paid, and the coldness eases."
+        },
+        "threaten": {
+          "critical-success": "Fear has replaced friendship, and fear does not last.",
+          "success": "Fear has replaced friendship."
+        }
       }
     },
     "cast-merchant-wagon": {
@@ -4348,6 +5390,16 @@
               "auto": "The company walks around the wagon. The swearing follows it a long way."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "The wagon is out, the merchant pays, and the friendship is sealed.",
+        "success": "The meeting ends well enough, and the company has a friend a little closer.",
+        "failure": "The meeting ends without much gained.",
+        "critical-failure": "The meeting has gone badly, and someone is cooler toward the company now.",
+        "auto": "The company goes its own way.",
+        "pass": {
+          "auto": "The merchant is left in the mud and will remember it."
         }
       }
     },
@@ -4378,6 +5430,16 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The meeting has gone as well as it could, and the friendship has grown.",
+        "success": "The potion is bought at a fair price.",
+        "failure": "The potion is bought, but dearly.",
+        "critical-failure": "The meeting has gone badly, and someone is cooler toward the company now.",
+        "auto": "The company goes its own way.",
+        "browse": {
+          "auto": "The stall is admired and left as it was."
+        }
       }
     },
     "cast-merchant-credit": {
@@ -4406,6 +5468,16 @@
               "auto": "The sack is heavy with bread and dried fruit. {npc} waves away any payment."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "The meeting has gone as well as it could, and the friendship has grown.",
+        "success": "The meeting ends well enough, and the company has a friend a little closer.",
+        "failure": "The meeting ends without much gained.",
+        "critical-failure": "The meeting has gone badly, and someone is cooler toward the company now.",
+        "auto": "The company goes its own way.",
+        "thank": {
+          "auto": "A gift of food goes with the company, and the merchant smiles."
         }
       }
     },
@@ -4436,6 +5508,16 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The slander is answered, and doors open again.",
+        "success": "The meeting ends well enough, and the company has a friend a little closer.",
+        "failure": "The meeting ends without much gained.",
+        "critical-failure": "The slander sticks, and the company's name is worse than before.",
+        "auto": "The company goes its own way.",
+        "ignore": {
+          "auto": "The slander runs on unanswered, and the company's name suffers."
+        }
       }
     },
     "cast-informant-whisper": {
@@ -4464,6 +5546,20 @@
               "auto": "{npc} counts the coins twice, then talks. It is good information, honestly sold."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "The whisper has put the company ahead of the enemy, and made a friend.",
+        "success": "The whisper has given the company a step on the enemy.",
+        "failure": "The meeting ends without much gained.",
+        "critical-failure": "The meeting has gone badly, and someone is cooler toward the company now.",
+        "auto": "The company goes its own way.",
+        "pay": {
+          "auto": "The whisper is bought, and the enemy is a step behind."
+        },
+        "press": {
+          "critical-success": "The news is out, but the informant will not forget being pressed.",
+          "success": "The news is out, but the informant is cooler now."
         }
       }
     },
@@ -4494,6 +5590,16 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The meeting has gone as well as it could, and the friendship has grown.",
+        "success": "The meeting ends well enough, and the company has a friend a little closer.",
+        "failure": "The favour failed, and the enemy has a step on the company.",
+        "critical-failure": "The meeting has gone badly, and someone is cooler toward the company now.",
+        "auto": "The company goes its own way.",
+        "refuse": {
+          "auto": "The favour is refused, and the informant will remember."
+        }
       }
     },
     "cast-informant-secret": {
@@ -4522,6 +5628,16 @@
               "auto": "{actor} folds the pages away for later. {npc} leaves before the sun is fully up."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "The meeting has gone as well as it could, and the friendship has grown.",
+        "success": "The news is in the company's hands, and it may lead somewhere.",
+        "failure": "The meeting ends without much gained.",
+        "critical-failure": "The meeting has gone badly, and someone is cooler toward the company now.",
+        "auto": "The company goes its own way.",
+        "thank": {
+          "auto": "The news is taken with thanks, and may lead somewhere."
         }
       }
     },
@@ -4552,6 +5668,16 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The ambush is turned, and the company comes out of it richer.",
+        "success": "The meeting ends well enough, and the company has a friend a little closer.",
+        "failure": "The company escapes the ambush, bloodied.",
+        "critical-failure": "The ambush has cost blood and food.",
+        "auto": "The company goes its own way.",
+        "back": {
+          "auto": "The company turns back and loses a day, but nobody bleeds."
+        }
       }
     },
     "cast-rival-race": {
@@ -4580,6 +5706,16 @@
               "auto": "{npc} stops, surprised, then shrugs. The two parties read the clue together, warily."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "The race is won, and even the rival is impressed.",
+        "success": "The race is won, and the rival is sour about it.",
+        "failure": "The rival got there first, and the enemy gains time.",
+        "critical-failure": "The meeting has gone badly, and someone is cooler toward the company now.",
+        "auto": "The company goes its own way.",
+        "share": {
+          "auto": "The road is shared, and the rivalry cools."
         }
       }
     },
@@ -4610,6 +5746,16 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The meeting has gone as well as it could, and the friendship has grown.",
+        "success": "The meeting ends well enough, and the company has a friend a little closer.",
+        "failure": "The meeting ends without much gained.",
+        "critical-failure": "The meeting has gone badly, and someone is cooler toward the company now.",
+        "auto": "The company goes its own way.",
+        "around": {
+          "auto": "The company goes around the bridge, and the villagers laugh."
+        }
       }
     },
     "cast-rival-sabotage": {
@@ -4638,6 +5784,16 @@
               "auto": "{actor} ties up the slit packs and says nothing. The company walks on, hungrier."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "The food is back, and more, and the rival knows the company is not easy prey.",
+        "success": "Part of the food is back.",
+        "failure": "The food is gone for good.",
+        "critical-failure": "The food is gone, and someone was hurt looking for it.",
+        "auto": "The company goes its own way.",
+        "let": {
+          "auto": "The stolen food is written off."
         }
       }
     },
@@ -4668,6 +5824,19 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The night attack is beaten off, and the rival has learnt respect.",
+        "success": "The night is long, but the camp holds.",
+        "failure": "The camp holds, but someone is hurt.",
+        "critical-failure": "The rival's raid has cost blood, coin and food.",
+        "auto": "The company goes its own way.",
+        "flee": {
+          "auto": "The company flees in the dark, leaving some food behind."
+        },
+        "parley": {
+          "critical-success": "The hatred is over, and something like friendship begins."
+        }
       }
     },
     "cast-rival-truce": {
@@ -4696,6 +5865,16 @@
               "auto": "{actor} declines, politely. {npc} shrugs and wishes the company luck, and seems to mean it."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "The meeting has gone as well as it could, and the friendship has grown.",
+        "success": "The meeting ends well enough, and the company has a friend a little closer.",
+        "failure": "The meeting ends without much gained.",
+        "critical-failure": "The meeting has gone badly, and someone is cooler toward the company now.",
+        "auto": "The company goes its own way.",
+        "decline": {
+          "auto": "The truce is refused, and the rival walks back into the dark."
         }
       }
     },
@@ -4726,6 +5905,16 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The traitor's letter has turned against its masters.",
+        "success": "The traitor's plan is spoiled, and the enemy loses time.",
+        "failure": "The letter goes on to the enemy, and the enemy gains time.",
+        "critical-failure": "The traitor has the upper hand, and the enemy moves sooner.",
+        "auto": "The company goes its own way.",
+        "leave": {
+          "auto": "The satchel is left where it lay."
+        }
       }
     },
     "cast-traitor-ambush": {
@@ -4754,6 +5943,16 @@
               "auto": "The company runs back down the gorge before the trap is fully set. The way forward is lost, and {npc} with it."
             }
           }
+        }
+      },
+      "exits": {
+        "critical-success": "The ambush is beaten, and the enemy loses time and men.",
+        "success": "The gorge is behind the company, which is tired but alive.",
+        "failure": "The company fought its way out, bloodied.",
+        "critical-failure": "The gorge nearly became someone's grave.",
+        "auto": "The company goes its own way.",
+        "back": {
+          "auto": "The company turns back, and the enemy gains a day."
         }
       }
     },
@@ -4784,6 +5983,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The company leaves knowing something true about the enemy, and its name is better for it.",
+        "success": "The company leaves knowing something true about the enemy.",
+        "failure": "Whatever this place knew about the enemy, the company did not learn it.",
+        "critical-failure": "Nothing was learnt here, and it cost the company besides.",
+        "auto": "The company moves on without asking, and whatever was here stays unknown."
       }
     },
     "clue-old-battlefield": {
@@ -4813,6 +6019,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The company leaves knowing something true about the enemy, and its name is better for it.",
+        "success": "The company leaves knowing something true about the enemy.",
+        "failure": "Whatever this place knew about the enemy, the company did not learn it.",
+        "critical-failure": "Nothing was learnt here, and it cost the company besides.",
+        "auto": "The company moves on without asking, and whatever was here stays unknown."
       }
     },
     "clue-smugglers": {
@@ -4842,6 +6055,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The company leaves knowing something true about the enemy, and its name is better for it.",
+        "success": "The company leaves knowing something true about the enemy.",
+        "failure": "Whatever this place knew about the enemy, the company did not learn it.",
+        "critical-failure": "Nothing was learnt here, and it cost the company besides.",
+        "auto": "The company moves on without asking, and whatever was here stays unknown."
       }
     },
     "clue-old-plans": {
@@ -4871,6 +6091,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The company leaves knowing something true about the enemy, and its name is better for it.",
+        "success": "The company leaves knowing something true about the enemy.",
+        "failure": "Whatever this place knew about the enemy, the company did not learn it.",
+        "critical-failure": "Nothing was learnt here, and it cost the company besides.",
+        "auto": "The company moves on without asking, and whatever was here stays unknown."
       }
     },
     "clue-deserter": {
@@ -4900,6 +6127,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The company leaves knowing something true about the enemy, and its name is better for it.",
+        "success": "The company leaves knowing something true about the enemy.",
+        "failure": "Whatever this place knew about the enemy, the company did not learn it.",
+        "critical-failure": "Nothing was learnt here, and it cost the company besides.",
+        "auto": "The company moves on without asking, and whatever was here stays unknown."
       }
     },
     "clue-letters": {
@@ -4929,6 +6163,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The company leaves knowing something true about the enemy, and its name is better for it.",
+        "success": "The company leaves knowing something true about the enemy.",
+        "failure": "Whatever this place knew about the enemy, the company did not learn it.",
+        "critical-failure": "Nothing was learnt here, and it cost the company besides.",
+        "auto": "The company moves on without asking, and whatever was here stays unknown."
       }
     },
     "clue-ledger-burnt": {
@@ -4958,6 +6199,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The company leaves knowing something true about the enemy, and its name is better for it.",
+        "success": "The company leaves knowing something true about the enemy.",
+        "failure": "Whatever this place knew about the enemy, the company did not learn it.",
+        "critical-failure": "Nothing was learnt here, and it cost the company besides.",
+        "auto": "The company moves on without asking, and whatever was here stays unknown."
       }
     },
     "clue-prisoner": {
@@ -4987,6 +6235,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The company leaves knowing something true about the enemy, and its name is better for it.",
+        "success": "The company leaves knowing something true about the enemy.",
+        "failure": "Whatever this place knew about the enemy, the company did not learn it.",
+        "critical-failure": "Nothing was learnt here, and it cost the company besides.",
+        "auto": "The company moves on without asking, and whatever was here stays unknown."
       }
     },
     "clue-tavern-boast": {
@@ -5016,6 +6271,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The company leaves knowing something true about the enemy, and its name is better for it.",
+        "success": "The company leaves knowing something true about the enemy.",
+        "failure": "Whatever this place knew about the enemy, the company did not learn it.",
+        "critical-failure": "Nothing was learnt here, and it cost the company besides.",
+        "auto": "The company moves on without asking, and whatever was here stays unknown."
       }
     },
     "clue-wanted-poster": {
@@ -5045,6 +6307,13 @@
             }
           }
         }
+      },
+      "exits": {
+        "critical-success": "The company leaves knowing something true about the enemy, and its name is better for it.",
+        "success": "The company leaves knowing something true about the enemy.",
+        "failure": "Whatever this place knew about the enemy, the company did not learn it.",
+        "critical-failure": "Nothing was learnt here, and it cost the company besides.",
+        "auto": "The company moves on without asking, and whatever was here stays unknown."
       }
     }
   },
@@ -6510,5 +7779,163 @@
       "{npc} whispers that not everyone around the enemy is loyal.",
       "{npc} swears that {villain} is planning something bigger than anyone thinks."
     ]
+  },
+  "leavings": {
+    "encounter": [
+      "The company gathers itself and leaves {place} behind.",
+      "Packs are shouldered again, and the company walks out of {place}.",
+      "Nobody says much as the company leaves {place}.",
+      "The company does not linger: {place} is soon out of sight.",
+      "With a last look over their shoulders, the company leaves {place}."
+    ],
+    "social": [
+      "Farewells are said, and the company takes to the road again.",
+      "The company takes its leave and walks out of {place}.",
+      "The voices fade behind the company as it leaves {place}.",
+      "Hands are shaken, or not, and the company moves on.",
+      "The company leaves those people to their lives and {place} to its own."
+    ],
+    "discovery": [
+      "The company leaves the place as it found it, or nearly, and moves on.",
+      "With what it found, or without, the company leaves {place}.",
+      "The company takes one last look, then leaves {place} behind.",
+      "The trail calls again, and the company leaves {place}.",
+      "The company shoulders its packs and goes on through {place}."
+    ],
+    "investigation": [
+      "There is nothing more to learn here; the company leaves {place}.",
+      "The company closes the matter, as far as it can, and moves on.",
+      "Thinking over what it saw, the company leaves {place}.",
+      "The company leaves {place} with more questions than when it came, or fewer.",
+      "The company turns its back on the place and takes to the road."
+    ],
+    "journey": [
+      "The worst of the way is behind the company, and {place} with it.",
+      "The company finds its stride again and leaves {place} behind.",
+      "The path ahead is easier, and the company is glad to leave {place}.",
+      "Step by step, {place} falls away behind the company.",
+      "The company counts its steps no more: {place} is behind it."
+    ],
+    "twist": [
+      "The company leaves {place}, with the feeling that the enemy is close.",
+      "Shaken, the company takes to the road again.",
+      "Nobody wants to stay a moment longer: the company leaves {place}.",
+      "The company moves on, looking over its shoulder more than before."
+    ],
+    "rest": [
+      "Rested or not, the company takes to the road again.",
+      "The company leaves its shelter and walks out into {place}.",
+      "The fire is put out, the packs are tied, and the company leaves.",
+      "With a last stretch, the company leaves the shelter behind."
+    ],
+    "boss": [
+      "The company limps away from the fight and leaves {place} behind.",
+      "Silence falls on {place} as the company leaves it.",
+      "The company binds its wounds and walks away from {place}."
+    ],
+    "recruit": [
+      "The company takes to the road again, perhaps not quite as it was.",
+      "The company leaves {place}, wondering about the face it met there.",
+      "The road calls, and the company answers."
+    ],
+    "errand": [
+      "The errand is over, and the one who ran it comes back to the others.",
+      "The day's errand ends, and the company is together again.",
+      "Back from the town's streets, the errand-runner rejoins the company."
+    ],
+    "town": [
+      "The company steps back out into the street.",
+      "The door closes behind the company, and the town's noise returns.",
+      "The company leaves the building and the crowd swallows it again."
+    ],
+    "climax": ["The company leaves {place}, and the story goes on."],
+    "person": [
+      "{npc} watches the company go until the road bends.",
+      "{npc} raises a hand in farewell, and the company is on its way.",
+      "The company leaves {npc} behind and walks on.",
+      "{npc} stays by the road, and the company goes on alone."
+    ]
+  },
+  "settings": {
+    "dawn": {
+      "clear": [
+        "Dawn breaks clear and cold over {place}.",
+        "The first light comes up pale and clean."
+      ],
+      "rain": [
+        "A grey dawn, and a thin rain that has not stopped since the small hours."
+      ],
+      "fog": [
+        "At dawn the fog lies so thick that the company can barely see the next tree."
+      ],
+      "storm": [
+        "Dawn comes with thunder, and the wind is strong enough to stagger a climber."
+      ],
+      "snow": [
+        "Snow at dawn, deep and fresh: every step is hard, and finding food will be harder."
+      ]
+    },
+    "day": {
+      "clear": [
+        "The day is bright over {place}.",
+        "The sun is high, and the air is still."
+      ],
+      "rain": ["It rains steadily, and everything is wet."],
+      "fog": [
+        "Even at midday the fog is thick: hard to see anything more than a few paces off."
+      ],
+      "storm": [
+        "A storm sweeps over {place}, and the wind makes every climb and leap a gamble."
+      ],
+      "snow": [
+        "Snow falls all day, and the cold bites; food will be hard to find out here."
+      ]
+    },
+    "dusk": {
+      "clear": [
+        "Dusk falls, red and gold, over {place}.",
+        "The light is going, and the shadows grow long."
+      ],
+      "rain": ["Dusk, and a cold rain that soaks through every cloak."],
+      "fog": [
+        "At dusk the fog rises from the ground, and shapes blur a few paces away."
+      ],
+      "storm": [
+        "A storm breaks at dusk; the wind tears at everyone who tries to run or climb."
+      ],
+      "snow": [
+        "Snow falls with the dusk, and the cold makes every task in the open harder."
+      ]
+    },
+    "night": {
+      "clear": [
+        "It is night, clear and starry; good for staying unseen, bad for everything else."
+      ],
+      "rain": [
+        "It is night, and the rain hides every sound; it is hard to do anything well in the dark."
+      ],
+      "fog": [
+        "Night and fog together: the company can hardly see its own hands."
+      ],
+      "storm": [
+        "A storm in the night, lightning and wind: nothing is easy in the dark, least of all climbing."
+      ],
+      "snow": ["Night and falling snow: dark, cold, and no food to be found."]
+    }
+  },
+  "sky": {
+    "time": {
+      "dawn": "Dawn",
+      "day": "Day",
+      "dusk": "Dusk",
+      "night": "Night"
+    },
+    "weather": {
+      "clear": "Clear",
+      "rain": "Rain",
+      "fog": "Fog",
+      "storm": "Storm",
+      "snow": "Snow"
+    }
   }
 }
