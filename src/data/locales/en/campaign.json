@@ -7142,6 +7142,60 @@
         "Ploughs crumble, bridges sag, and the faithful bless the rot as a miracle.",
         "At the great sermon, the rust-water will be poured into the wells, and no blade or nail will hold again."
       ]
+    },
+    "villain-ember-saint": {
+      "name": "Odile Varrow",
+      "epithet": "the Ember Saint",
+      "scheme": [
+        "{villain} is burning the orchards of the hill country, one hedge at a time, and calls it a cleansing.",
+        "Her pilgrims carry the fire from farm to farm now, singing, and the smoke hides the sun.",
+        "At the feast of first frost, the old forest itself will burn, with every village in it."
+      ]
+    },
+    "villain-hollow-reeve": {
+      "name": "Corwen Slate",
+      "epithet": "the Hollow Reeve",
+      "scheme": [
+        "{villain} rides from hamlet to hamlet with a court of his own, and every verdict empties a house.",
+        "Whole hamlets stand empty now; the condemned walk north in chains to dig for him.",
+        "At the great assize, he will judge the whole valley at once, and nobody will be left to plough it."
+      ]
+    },
+    "villain-moth-sovereign": {
+      "name": "Teague Vell",
+      "epithet": "the Moth Sovereign",
+      "scheme": [
+        "{villain} has loosed grey moths over the villages, and each one that lands takes a memory away.",
+        "People forget the roads home, then their trades, then the names of their children.",
+        "On the night of the great swarm, the whole country will forget itself, and follow the light into the ruins."
+      ]
+    },
+    "villain-tide-broker": {
+      "name": "Brisa Callow",
+      "epithet": "the Tide Broker",
+      "scheme": [
+        "{villain} sells the tides: she opens the old sea gates for whoever pays, and the others drown.",
+        "The fields along the shore are white with salt now, and the river towns pay her a tithe in fear.",
+        "At the spring flood, she will open every gate at once, and buy the drowned land for nothing."
+      ]
+    },
+    "villain-barrow-fiddler": {
+      "name": "Tobiah Crane",
+      "epithet": "the Barrow Fiddler",
+      "scheme": [
+        "{villain} plays at night on the old barrows, and the dead under them begin to tap their feet.",
+        "The dead walk out to dance now, and whoever hears the tune too long joins the round.",
+        "On the longest night, he will lead the whole round down to the living, and it will never stop."
+      ]
+    },
+    "villain-winter-clerk": {
+      "name": "Ilse Morrow",
+      "epithet": "the Winter Clerk",
+      "scheme": [
+        "{villain} keeps the register of the seasons, and has stopped writing the word thaw.",
+        "The passes stay shut, the granaries run low, and the mountain towns sell her their stores to eat.",
+        "If the register is closed at year’s end, the winter will never end, and every town will be hers."
+      ]
     }
   },
   "goals": {
@@ -7192,6 +7246,30 @@
     "goal-rust-plague": {
       "title": "The Rust Plague",
       "text": "In the hill villages, tools, locks and blades rust overnight, and a wandering preacher calls it judgment. The preacher is {villain}, and the rust follows every sermon."
+    },
+    "goal-ashen-orchards": {
+      "title": "The Ashen Orchards",
+      "text": "Fires are eating the orchards of the hill country, and the survivors whisper a name: {villain}. Without fruit, the villages will not see the winter through."
+    },
+    "goal-empty-hamlets": {
+      "title": "The Empty Hamlets",
+      "text": "Whole hamlets stand empty along the road, doors open and soup cold on the table. The last traveller to come back spoke of {villain}."
+    },
+    "goal-stolen-names": {
+      "title": "The Stolen Names",
+      "text": "People wake without remembering their own children, and the healers can do nothing. Every rumour leads to {villain}."
+    },
+    "goal-drowned-fields": {
+      "title": "The Drowned Fields",
+      "text": "The sea comes further every month, and the fields along the shore are drowning in salt. Upstream, they say, {villain} keeps the reckoning."
+    },
+    "goal-endless-winter": {
+      "title": "The Endless Winter",
+      "text": "The thaw has not come; the passes stay shut and the granaries run low. The mountain folk blame {villain}, and they are seldom wrong."
+    },
+    "goal-missing-envoys": {
+      "title": "The Missing Envoys",
+      "text": "Three envoys set out to sign a peace and never arrived. Their last letter mentions {villain}. If the peace fails, the border will burn."
     }
   },
   "dire": {
@@ -8664,6 +8742,150 @@
       "unknown": "The name of the enemy's right hand is still unknown.",
       "option": "Steal the deacon's flask",
       "study": "Silas Marr keeps the flask on his belt, on the right side."
+    },
+    "clue-ember-saint-weakness": {
+      "found": "Odile Varrow's fire answers to her prayer: water from a spring she has not blessed puts it out at once.",
+      "unknown": "What {villain} fears remains in shadow.",
+      "option": "Carry water from an unblessed spring into the fire",
+      "study": "The spring under the old mill was never blessed by anyone."
+    },
+    "clue-ember-saint-wayIn": {
+      "found": "Her chapel in the burnt wood has a charcoal-burners' tunnel that the flames never reached.",
+      "unknown": "The way into the enemy's refuge is still unknown.",
+      "option": "Crawl in through the charcoal tunnel",
+      "study": "The tunnel comes up behind the altar, under a loose slab."
+    },
+    "clue-ember-saint-truePlan": {
+      "found": "Odile Varrow is not cleansing anything: the burnt land is promised to the lowland lords who pay her.",
+      "unknown": "What {villain} truly intends remains in shadow.",
+      "option": "Show the pilgrims the deeds of sale she keeps",
+      "study": "The deeds are sealed in wax with a lowland crest."
+    },
+    "clue-ember-saint-lieutenant": {
+      "found": "Her torch-bearer, Brother Cail, lights every fire from the one lamp he never lets go out.",
+      "unknown": "The name of the enemy's right hand is still unknown.",
+      "option": "Snuff out the torch-bearer's lamp",
+      "study": "Brother Cail sleeps with the lamp beside him, and wakes at the slightest draught."
+    },
+    "clue-hollow-reeve-weakness": {
+      "found": "Corwen Slate's authority rests on a seal he forged: shown to a true judge, it unmakes every verdict.",
+      "unknown": "What {villain} fears remains in shadow.",
+      "option": "Hold up the forged seal before his court",
+      "study": "An old magistrate in the free city can swear to the forgery."
+    },
+    "clue-hollow-reeve-wayIn": {
+      "found": "His court sits in a requisitioned granary whose loading door is never barred.",
+      "unknown": "The way into the enemy's refuge is still unknown.",
+      "option": "Climb in through the loading door",
+      "study": "The loading door opens onto the room where the prisoners wait."
+    },
+    "clue-hollow-reeve-insideAlly": {
+      "found": "His usher, Pim Arlow, keeps a list of the innocents he helped condemn and cannot sleep.",
+      "unknown": "Whether anyone close to the enemy would turn is still unknown.",
+      "option": "Ask the usher to read his list aloud",
+      "study": "Pim Arlow drinks alone at the tavern by the ford every evening."
+    },
+    "clue-hollow-reeve-lieutenant": {
+      "found": "His bailiff, Tamsin Bray, holds the key to every chain the condemned wear.",
+      "unknown": "The name of the enemy's right hand is still unknown.",
+      "option": "Take the bailiff's key",
+      "study": "Tamsin Bray hangs the key on a nail by the door when she eats."
+    },
+    "clue-moth-sovereign-weakness": {
+      "found": "Teague Vell's moths cannot bear smoke from green wood: they drop and the memories fly home.",
+      "unknown": "What {villain} fears remains in shadow.",
+      "option": "Light green wood and fill the hall with smoke",
+      "study": "Green alder smokes the thickest, the woodcutters say."
+    },
+    "clue-moth-sovereign-wayIn": {
+      "found": "The ruined observatory where the swarm sleeps has a stair inside its broken chimney.",
+      "unknown": "The way into the enemy's refuge is still unknown.",
+      "option": "Climb the stair in the broken chimney",
+      "study": "The stair is safe only at noon, when the moths are asleep."
+    },
+    "clue-moth-sovereign-truePlan": {
+      "found": "Teague Vell is not stealing memories for spite: every one feeds a lamp meant to bring back a lost sibling.",
+      "unknown": "What {villain} truly intends remains in shadow.",
+      "option": "Speak to the Sovereign of the sibling who is gone",
+      "study": "The sibling's name is carved on the lamp's base, half worn away."
+    },
+    "clue-moth-sovereign-lieutenant": {
+      "found": "The keeper of the cocoons, Grizel Hart, tends the swarm and alone knows how to wake it.",
+      "unknown": "The name of the enemy's right hand is still unknown.",
+      "option": "Steal the keeper's waking bell",
+      "study": "Grizel Hart rings a small brass bell at dusk; without it, the cocoons stay shut."
+    },
+    "clue-tide-broker-weakness": {
+      "found": "Brisa Callow's gates obey a single brass wheel: jammed, it locks the sea out for good.",
+      "unknown": "What {villain} fears remains in shadow.",
+      "option": "Jam the brass wheel of the sea gates",
+      "study": "A crowbar of good iron, wedged in the spokes, is enough."
+    },
+    "clue-tide-broker-wayIn": {
+      "found": "Her counting-house on the dyke has a drain that floods only at high tide.",
+      "unknown": "The way into the enemy's refuge is still unknown.",
+      "option": "Wade in through the drain at low tide",
+      "study": "The drain stays dry for the length of a short prayer after the ebb."
+    },
+    "clue-tide-broker-insideAlly": {
+      "found": "Her bookkeeper, Wenna Duff, lost her own farm to the salt and keeps a copy of every contract.",
+      "unknown": "Whether anyone close to the enemy would turn is still unknown.",
+      "option": "Ask the bookkeeper for the contracts",
+      "study": "Wenna Duff walks the dyke alone each morning before the office opens."
+    },
+    "clue-tide-broker-lieutenant": {
+      "found": "Her sluice-master, Jory Fenwake, turns the gates himself and trusts nobody with the wheel.",
+      "unknown": "The name of the enemy's right hand is still unknown.",
+      "option": "Draw the sluice-master away from the wheel",
+      "study": "Jory Fenwake cannot resist a wager on the tide."
+    },
+    "clue-barrow-fiddler-weakness": {
+      "found": "Tobiah Crane's tune holds only while the bow keeps moving: a broken string ends the dance.",
+      "unknown": "What {villain} fears remains in shadow.",
+      "option": "Cut a string of his fiddle",
+      "study": "The fiddle has a cracked peg that slips if the fiddle is knocked."
+    },
+    "clue-barrow-fiddler-wayIn": {
+      "found": "The great barrow where he plays has a shepherd’s shelter dug into its back.",
+      "unknown": "The way into the enemy's refuge is still unknown.",
+      "option": "Go in through the shepherd's shelter",
+      "study": "The shelter is hidden by a hawthorn that the dancers never touch."
+    },
+    "clue-barrow-fiddler-truePlan": {
+      "found": "Tobiah Crane does not want the dead: he wants the living to take their place, so that the barrows may hold his own wife again.",
+      "unknown": "What {villain} truly intends remains in shadow.",
+      "option": "Play him the song his wife sang",
+      "study": "An old woman of the hills still remembers the song, a lullaby."
+    },
+    "clue-barrow-fiddler-lieutenant": {
+      "found": "His gravedigger, Hild Mossop, opens the barrows one by one so the dead can hear.",
+      "unknown": "The name of the enemy's right hand is still unknown.",
+      "option": "Fill in the gravedigger's fresh trench",
+      "study": "Hild Mossop always opens the next barrow at dawn, alone."
+    },
+    "clue-winter-clerk-weakness": {
+      "found": "Ilse Morrow's winter is written in ink that thaws by a hearth: a wet page lets spring through.",
+      "unknown": "What {villain} fears remains in shadow.",
+      "option": "Throw the register into the hearth",
+      "study": "The register never leaves her desk, beside the only fire in the tower."
+    },
+    "clue-winter-clerk-wayIn": {
+      "found": "Her tower of records has a coal hoist that runs up to the archive floor.",
+      "unknown": "The way into the enemy's refuge is still unknown.",
+      "option": "Ride up in the coal hoist",
+      "study": "The hoist creaks only on its way down."
+    },
+    "clue-winter-clerk-insideAlly": {
+      "found": "Her copyist, Benet Ware, has a sister snowed in beyond the pass and wants spring back.",
+      "unknown": "Whether anyone close to the enemy would turn is still unknown.",
+      "option": "Ask the copyist to leave a page blank",
+      "study": "Benet Ware copies the register every night by candlelight."
+    },
+    "clue-winter-clerk-lieutenant": {
+      "found": "Her frost-warden, Garrick Sleet, carries the seal without which no season can be written.",
+      "unknown": "The name of the enemy's right hand is still unknown.",
+      "option": "Steal the frost-warden's seal",
+      "study": "Garrick Sleet wears the seal on a cord under his furs."
     }
   },
   "noReturn": {
@@ -8982,6 +9204,66 @@
     "lt-rust-prophet-2": {
       "name": "Greta Scorch",
       "epithet": "the iron-eater",
+      "gender": "f"
+    },
+    "lt-ember-saint-1": {
+      "name": "Brother Cail",
+      "epithet": "the torch-bearer",
+      "gender": "m"
+    },
+    "lt-ember-saint-2": {
+      "name": "Maud Tenter",
+      "epithet": "the ash-gatherer",
+      "gender": "f"
+    },
+    "lt-hollow-reeve-1": {
+      "name": "Tamsin Bray",
+      "epithet": "the bailiff with the chain",
+      "gender": "f"
+    },
+    "lt-hollow-reeve-2": {
+      "name": "Odo Frisk",
+      "epithet": "the hanging clerk",
+      "gender": "m"
+    },
+    "lt-moth-sovereign-1": {
+      "name": "Grizel Hart",
+      "epithet": "the keeper of the cocoons",
+      "gender": "f"
+    },
+    "lt-moth-sovereign-2": {
+      "name": "Ash",
+      "epithet": "the child with grey wings",
+      "gender": "n"
+    },
+    "lt-tide-broker-1": {
+      "name": "Jory Fenwake",
+      "epithet": "the sluice-master",
+      "gender": "m"
+    },
+    "lt-tide-broker-2": {
+      "name": "Ottilie Rook",
+      "epithet": "the toll-singer",
+      "gender": "f"
+    },
+    "lt-barrow-fiddler-1": {
+      "name": "Hild Mossop",
+      "epithet": "the gravedigger",
+      "gender": "f"
+    },
+    "lt-barrow-fiddler-2": {
+      "name": "Lorn",
+      "epithet": "the dancer who does not tire",
+      "gender": "m"
+    },
+    "lt-winter-clerk-1": {
+      "name": "Garrick Sleet",
+      "epithet": "the frost-warden",
+      "gender": "m"
+    },
+    "lt-winter-clerk-2": {
+      "name": "Edda Pale",
+      "epithet": "the stamp-bearer",
       "gender": "f"
     }
   },

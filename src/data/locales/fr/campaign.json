@@ -7164,6 +7164,60 @@
         "Les charrues s’effritent, les ponts fléchissent, et les fidèles bénissent la pourriture comme un miracle.",
         "Au grand sermon, l’eau de rouille sera versée dans les puits, et plus aucune lame ni aucun clou ne tiendra."
       ]
+    },
+    "villain-ember-saint": {
+      "name": "Odile Varrow",
+      "epithet": "la Sainte des braises",
+      "scheme": [
+        "{villain} brûle les vergers des collines, une haie après l’autre, et appelle cela une purification.",
+        "Ses pèlerins portent désormais le feu de ferme en ferme, en chantant, et la fumée cache le soleil.",
+        "À la fête des premières gelées, la vieille forêt elle-même brûlera, avec tous ses villages."
+      ]
+    },
+    "villain-hollow-reeve": {
+      "name": "Corwen Slate",
+      "epithet": "le Prévôt creux",
+      "scheme": [
+        "{villain} va de hameau en hameau avec une cour à sa solde, et chaque verdict vide une maison.",
+        "Des hameaux entiers sont vides désormais ; les condamnés partent vers le nord, enchaînés, creuser pour lui.",
+        "Aux grandes assises, il jugera toute la vallée d’un coup, et plus personne ne restera pour la labourer."
+      ]
+    },
+    "villain-moth-sovereign": {
+      "name": "Teague Vell",
+      "epithet": "la Lueur des phalènes",
+      "scheme": [
+        "{villain} a lâché des phalènes grises sur les villages, et chacune qui se pose emporte un souvenir.",
+        "Les gens oublient le chemin de chez eux, puis leur métier, puis le nom de leurs enfants.",
+        "La nuit du grand essaim, tout le pays s’oubliera lui-même, et suivra la lueur jusque dans les ruines."
+      ]
+    },
+    "villain-tide-broker": {
+      "name": "Brisa Callow",
+      "epithet": "la Courtière des marées",
+      "scheme": [
+        "{villain} vend les marées : elle ouvre les vieilles portes de la mer à qui paie, et les autres se noient.",
+        "Les champs du rivage sont blancs de sel désormais, et les villes du fleuve lui versent un tribut par peur.",
+        "À la crue de printemps, elle ouvrira toutes les portes d’un coup, et rachètera pour rien la terre noyée."
+      ]
+    },
+    "villain-barrow-fiddler": {
+      "name": "Tobiah Crane",
+      "epithet": "le Violoneux des tertres",
+      "scheme": [
+        "{villain} joue la nuit sur les vieux tertres, et les morts qui y reposent se mettent à battre la mesure.",
+        "Les morts sortent danser désormais, et qui entend l’air trop longtemps rejoint la ronde.",
+        "La nuit la plus longue, il mènera toute la ronde jusque chez les vivants, et elle ne s’arrêtera plus."
+      ]
+    },
+    "villain-winter-clerk": {
+      "name": "Ilse Morrow",
+      "epithet": "la Greffière d’hiver",
+      "scheme": [
+        "{villain} tient le registre des saisons, et n’y écrit plus le mot dégel.",
+        "Les cols restent fermés, les greniers se vident, et les villes de montagne lui vendent leurs réserves pour manger.",
+        "Si le registre est clos à la fin de l’année, l’hiver ne finira jamais, et chaque ville sera à elle."
+      ]
     }
   },
   "goals": {
@@ -7214,6 +7268,30 @@
     "goal-rust-plague": {
       "title": "La Peste de rouille",
       "text": "Dans les villages des collines, outils, serrures et lames rouillent en une nuit, et un prêcheur errant parle de jugement. Ce prêcheur, c'est {villain}, et la rouille suit chaque sermon."
+    },
+    "goal-ashen-orchards": {
+      "title": "Les Vergers de cendre",
+      "text": "Des incendies dévorent les vergers des collines, et les survivants murmurent un nom : {villain}. Sans fruits, les villages ne passeront pas l’hiver."
+    },
+    "goal-empty-hamlets": {
+      "title": "Les Hameaux vides",
+      "text": "Des hameaux entiers sont vides le long de la route, portes ouvertes et soupe froide sur la table. Le dernier voyageur revenu a parlé ; un nom revient : {villain}."
+    },
+    "goal-stolen-names": {
+      "title": "Les Noms volés",
+      "text": "Des gens s’éveillent sans se souvenir de leurs propres enfants, et les guérisseurs n’y peuvent rien. Chaque rumeur mène à {villain}."
+    },
+    "goal-drowned-fields": {
+      "title": "Les Champs noyés",
+      "text": "La mer avance un peu plus chaque mois, et les champs du rivage se noient dans le sel. En amont, dit-on, {villain} tient les comptes."
+    },
+    "goal-endless-winter": {
+      "title": "L’Hiver sans fin",
+      "text": "Le dégel n’est pas venu ; les cols restent fermés et les greniers se vident. Les gens des montagnes accusent {villain}, et ils se trompent rarement."
+    },
+    "goal-missing-envoys": {
+      "title": "Les Émissaires disparus",
+      "text": "Trois émissaires sont partis signer une paix et ne sont jamais arrivés. Leur dernière lettre nomme {villain}. Si la paix échoue, la frontière s’embrasera."
     }
   },
   "dire": {
@@ -8696,6 +8774,150 @@
       "unknown": "Le nom du bras droit de l'ennemi reste inconnu.",
       "option": "Voler la fiole du diacre",
       "study": "Silas Marr garde la fiole à sa ceinture, du côté droit."
+    },
+    "clue-ember-saint-weakness": {
+      "found": "Le feu d'Odile Varrow obéit à sa prière : l'eau d'une source qu'elle n'a pas bénie l'éteint aussitôt.",
+      "unknown": "Ce que craint {villain} reste dans l'ombre.",
+      "option": "Porter dans le feu l’eau d’une source non bénie",
+      "study": "La source sous le vieux moulin n'a jamais été bénie par personne."
+    },
+    "clue-ember-saint-wayIn": {
+      "found": "Sa chapelle du bois brûlé a un tunnel de charbonniers que les flammes n'ont jamais atteint.",
+      "unknown": "Le chemin jusqu'au repaire de l'ennemi reste inconnu.",
+      "option": "Entrer en rampant par le tunnel des charbonniers",
+      "study": "Le tunnel débouche derrière l'autel, sous une dalle descellée."
+    },
+    "clue-ember-saint-truePlan": {
+      "found": "Odile Varrow ne purifie rien : la terre brûlée est promise aux seigneurs de la plaine qui la paient.",
+      "unknown": "Ce que veut vraiment {villain} reste dans l'ombre.",
+      "option": "Montrer aux pèlerins les actes de vente qu’elle garde",
+      "study": "Les actes sont scellés à la cire, aux armes d'une maison de la plaine."
+    },
+    "clue-ember-saint-lieutenant": {
+      "found": "Son porte-torche, Frère Cail, allume chaque incendie à la seule lampe qu’il ne laisse jamais s’éteindre.",
+      "unknown": "Le nom du bras droit de l'ennemi reste inconnu.",
+      "option": "Éteindre la lampe du porte-torche",
+      "study": "Frère Cail dort la lampe à son côté, et le moindre courant d’air le réveille."
+    },
+    "clue-hollow-reeve-weakness": {
+      "found": "Le pouvoir de Corwen Slate repose sur un sceau qu'il a contrefait : montré à un vrai juge, il défait chaque verdict.",
+      "unknown": "Ce que craint {villain} reste dans l'ombre.",
+      "option": "Brandir le sceau contrefait devant sa cour",
+      "study": "Une vieille magistrate de la cité libre peut jurer que le sceau est faux."
+    },
+    "clue-hollow-reeve-wayIn": {
+      "found": "Sa cour siège dans un grenier réquisitionné dont la porte de chargement n'est jamais barrée.",
+      "unknown": "Le chemin jusqu'au repaire de l'ennemi reste inconnu.",
+      "option": "Entrer par la porte de chargement",
+      "study": "La porte de chargement donne sur la salle où attendent les prisonniers."
+    },
+    "clue-hollow-reeve-insideAlly": {
+      "found": "Son huissier, Pim Arlow, tient la liste des innocents qu'il a aidé à condamner et ne dort plus.",
+      "unknown": "On ignore encore si un proche de l'ennemi pourrait changer de camp.",
+      "option": "Demander à l’huissier de lire sa liste à voix haute",
+      "study": "Pim Arlow boit seul chaque soir à la taverne du gué."
+    },
+    "clue-hollow-reeve-lieutenant": {
+      "found": "Sa bailli, Tamsin Bray, garde la clé de toutes les chaînes que portent les condamnés.",
+      "unknown": "Le nom du bras droit de l'ennemi reste inconnu.",
+      "option": "Prendre la clé de la bailli",
+      "study": "Tamsin Bray accroche la clé à un clou près de la porte quand elle mange."
+    },
+    "clue-moth-sovereign-weakness": {
+      "found": "Les phalènes de Teague Vell ne supportent pas la fumée du bois vert : elles tombent et les souvenirs rentrent chez eux.",
+      "unknown": "Ce que craint {villain} reste dans l'ombre.",
+      "option": "Allumer du bois vert et enfumer la salle",
+      "study": "L'aulne vert est celui qui fume le plus, disent les bûcherons."
+    },
+    "clue-moth-sovereign-wayIn": {
+      "found": "L'observatoire en ruine où dort l'essaim cache un escalier dans sa cheminée brisée.",
+      "unknown": "Le chemin jusqu'au repaire de l'ennemi reste inconnu.",
+      "option": "Monter par l’escalier de la cheminée brisée",
+      "study": "L'escalier n'est sûr qu'à midi, quand les phalènes dorment."
+    },
+    "clue-moth-sovereign-truePlan": {
+      "found": "Teague Vell ne vole pas les souvenirs par méchanceté : chacun nourrit une lampe censée ramener un frère disparu.",
+      "unknown": "Ce que veut vraiment {villain} reste dans l'ombre.",
+      "option": "Parler à la Lueur du frère disparu",
+      "study": "Le nom du frère est gravé sur le pied de la lampe, à moitié effacé."
+    },
+    "clue-moth-sovereign-lieutenant": {
+      "found": "La gardienne des cocons, Grizel Hart, soigne l'essaim et sait seule le réveiller.",
+      "unknown": "Le nom du bras droit de l'ennemi reste inconnu.",
+      "option": "Voler la clochette de réveil de la gardienne",
+      "study": "Grizel Hart agite une petite clochette de laiton au crépuscule ; sans elle, les cocons restent clos."
+    },
+    "clue-tide-broker-weakness": {
+      "found": "Les portes de Brisa Callow obéissent à une seule roue de laiton : bloquée, elle ferme la mer pour de bon.",
+      "unknown": "Ce que craint {villain} reste dans l'ombre.",
+      "option": "Bloquer la roue de laiton des portes de la mer",
+      "study": "Un pied-de-biche de bon fer, coincé dans les rayons, suffit."
+    },
+    "clue-tide-broker-wayIn": {
+      "found": "Son comptoir sur la digue a une buse qui n'est noyée qu'à marée haute.",
+      "unknown": "Le chemin jusqu'au repaire de l'ennemi reste inconnu.",
+      "option": "Entrer par la buse à marée basse",
+      "study": "La buse reste sèche le temps d'une courte prière après le reflux."
+    },
+    "clue-tide-broker-insideAlly": {
+      "found": "Sa comptable, Wenna Duff, a perdu sa propre ferme sous le sel et garde copie de chaque contrat.",
+      "unknown": "On ignore encore si un proche de l'ennemi pourrait changer de camp.",
+      "option": "Demander les contrats à la comptable",
+      "study": "Wenna Duff marche seule sur la digue chaque matin avant l’ouverture du comptoir."
+    },
+    "clue-tide-broker-lieutenant": {
+      "found": "Son maître des écluses, Jory Fenwake, manœuvre lui-même les portes et ne confie la roue à personne.",
+      "unknown": "Le nom du bras droit de l'ennemi reste inconnu.",
+      "option": "Éloigner le maître des écluses de la roue",
+      "study": "Jory Fenwake ne résiste jamais à un pari sur la marée."
+    },
+    "clue-barrow-fiddler-weakness": {
+      "found": "L'air de Tobiah Crane ne tient que tant que l'archet bouge : une corde cassée met fin à la danse.",
+      "unknown": "Ce que craint {villain} reste dans l'ombre.",
+      "option": "Trancher une corde de son violon",
+      "study": "Le violon a une cheville fêlée qui glisse au moindre choc."
+    },
+    "clue-barrow-fiddler-wayIn": {
+      "found": "Le grand tertre où il joue a un abri de berger creusé dans son flanc arrière.",
+      "unknown": "Le chemin jusqu'au repaire de l'ennemi reste inconnu.",
+      "option": "Passer par l’abri du berger",
+      "study": "L'abri est caché par une aubépine que les danseurs ne touchent jamais."
+    },
+    "clue-barrow-fiddler-truePlan": {
+      "found": "Tobiah Crane ne veut pas les morts : il veut que les vivants prennent leur place, pour que les tertres lui rendent sa femme.",
+      "unknown": "Ce que veut vraiment {villain} reste dans l'ombre.",
+      "option": "Lui jouer la chanson que chantait sa femme",
+      "study": "Une vieille femme des collines se souvient encore de la chanson, une berceuse."
+    },
+    "clue-barrow-fiddler-lieutenant": {
+      "found": "Sa fossoyeuse, Hild Mossop, ouvre les tertres un à un pour que les morts entendent.",
+      "unknown": "Le nom du bras droit de l'ennemi reste inconnu.",
+      "option": "Combler la tranchée fraîche de la fossoyeuse",
+      "study": "Hild Mossop ouvre toujours le tertre suivant à l’aube, seule."
+    },
+    "clue-winter-clerk-weakness": {
+      "found": "L'hiver d'Ilse Morrow est écrit d'une encre qui fond près d'un âtre : une page mouillée laisse passer le printemps.",
+      "unknown": "Ce que craint {villain} reste dans l'ombre.",
+      "option": "Jeter le registre dans l’âtre",
+      "study": "Le registre ne quitte jamais son bureau, près du seul feu de la tour."
+    },
+    "clue-winter-clerk-wayIn": {
+      "found": "Sa tour des archives a un monte-charge à charbon qui monte jusqu'à l'étage des registres.",
+      "unknown": "Le chemin jusqu'au repaire de l'ennemi reste inconnu.",
+      "option": "Monter par le monte-charge à charbon",
+      "study": "Le monte-charge ne grince qu’à la descente."
+    },
+    "clue-winter-clerk-insideAlly": {
+      "found": "Son copiste, Benet Ware, a une sœur bloquée par la neige au-delà du col et veut le retour du printemps.",
+      "unknown": "On ignore encore si un proche de l'ennemi pourrait changer de camp.",
+      "option": "Demander au copiste de laisser une page blanche",
+      "study": "Benet Ware recopie le registre chaque nuit à la chandelle."
+    },
+    "clue-winter-clerk-lieutenant": {
+      "found": "Son gardien du gel, Garrick Sleet, porte le sceau sans lequel aucune saison ne peut être écrite.",
+      "unknown": "Le nom du bras droit de l'ennemi reste inconnu.",
+      "option": "Voler le sceau du gardien du gel",
+      "study": "Garrick Sleet porte le sceau à un cordon, sous ses fourrures."
     }
   },
   "noReturn": {
@@ -9018,6 +9240,66 @@
     "lt-rust-prophet-2": {
       "name": "Greta Scorch",
       "epithet": "la mangeuse de fer",
+      "gender": "f"
+    },
+    "lt-ember-saint-1": {
+      "name": "Frère Cail",
+      "epithet": "le porte-torche",
+      "gender": "m"
+    },
+    "lt-ember-saint-2": {
+      "name": "Maud Tenter",
+      "epithet": "la glaneuse de cendres",
+      "gender": "f"
+    },
+    "lt-hollow-reeve-1": {
+      "name": "Tamsin Bray",
+      "epithet": "la bailli à la chaîne",
+      "gender": "f"
+    },
+    "lt-hollow-reeve-2": {
+      "name": "Odo Frisk",
+      "epithet": "le greffier des pendaisons",
+      "gender": "m"
+    },
+    "lt-moth-sovereign-1": {
+      "name": "Grizel Hart",
+      "epithet": "la gardienne des cocons",
+      "gender": "f"
+    },
+    "lt-moth-sovereign-2": {
+      "name": "Ash",
+      "epithet": "l’enfant aux ailes grises",
+      "gender": "n"
+    },
+    "lt-tide-broker-1": {
+      "name": "Jory Fenwake",
+      "epithet": "le maître des écluses",
+      "gender": "m"
+    },
+    "lt-tide-broker-2": {
+      "name": "Ottilie Rook",
+      "epithet": "la chanteuse de péage",
+      "gender": "f"
+    },
+    "lt-barrow-fiddler-1": {
+      "name": "Hild Mossop",
+      "epithet": "la fossoyeuse",
+      "gender": "f"
+    },
+    "lt-barrow-fiddler-2": {
+      "name": "Lorn",
+      "epithet": "le danseur qui ne se lasse pas",
+      "gender": "m"
+    },
+    "lt-winter-clerk-1": {
+      "name": "Garrick Sleet",
+      "epithet": "le gardien du gel",
+      "gender": "m"
+    },
+    "lt-winter-clerk-2": {
+      "name": "Edda Pale",
+      "epithet": "la porteuse de tampons",
       "gender": "f"
     }
   },

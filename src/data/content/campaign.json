@@ -24259,6 +24259,162 @@
       "lieutenants": ["lt-rust-prophet-1", "lt-rust-prophet-2"],
       "places": ["ruins", "town"],
       "moves": ["lieutenant", "ward", "ally", "closeTown", "bounty"]
+    },
+    {
+      "id": "villain-ember-saint",
+      "gender": "f",
+      "since": 4,
+      "clues": [
+        {
+          "id": "clue-ember-saint-weakness",
+          "kind": "weakness"
+        },
+        {
+          "id": "clue-ember-saint-wayIn",
+          "kind": "wayIn"
+        },
+        {
+          "id": "clue-ember-saint-truePlan",
+          "kind": "truePlan"
+        },
+        {
+          "id": "clue-ember-saint-lieutenant",
+          "kind": "lieutenant"
+        }
+      ],
+      "lieutenants": ["lt-ember-saint-1", "lt-ember-saint-2"],
+      "places": ["forest", "road"],
+      "moves": ["lieutenant", "bounty", "hostage", "ward", "closeTown"]
+    },
+    {
+      "id": "villain-hollow-reeve",
+      "gender": "m",
+      "since": 4,
+      "clues": [
+        {
+          "id": "clue-hollow-reeve-weakness",
+          "kind": "weakness"
+        },
+        {
+          "id": "clue-hollow-reeve-wayIn",
+          "kind": "wayIn"
+        },
+        {
+          "id": "clue-hollow-reeve-insideAlly",
+          "kind": "insideAlly"
+        },
+        {
+          "id": "clue-hollow-reeve-lieutenant",
+          "kind": "lieutenant"
+        }
+      ],
+      "lieutenants": ["lt-hollow-reeve-1", "lt-hollow-reeve-2"],
+      "places": ["town", "road"],
+      "moves": ["lieutenant", "closeTown", "bounty", "ally", "hostage"]
+    },
+    {
+      "id": "villain-moth-sovereign",
+      "gender": "n",
+      "since": 4,
+      "clues": [
+        {
+          "id": "clue-moth-sovereign-weakness",
+          "kind": "weakness"
+        },
+        {
+          "id": "clue-moth-sovereign-wayIn",
+          "kind": "wayIn"
+        },
+        {
+          "id": "clue-moth-sovereign-truePlan",
+          "kind": "truePlan"
+        },
+        {
+          "id": "clue-moth-sovereign-lieutenant",
+          "kind": "lieutenant"
+        }
+      ],
+      "lieutenants": ["lt-moth-sovereign-1", "lt-moth-sovereign-2"],
+      "places": ["forest", "ruins"],
+      "moves": ["lieutenant", "ward", "hostage", "ally", "bounty"]
+    },
+    {
+      "id": "villain-tide-broker",
+      "gender": "f",
+      "since": 4,
+      "clues": [
+        {
+          "id": "clue-tide-broker-weakness",
+          "kind": "weakness"
+        },
+        {
+          "id": "clue-tide-broker-wayIn",
+          "kind": "wayIn"
+        },
+        {
+          "id": "clue-tide-broker-insideAlly",
+          "kind": "insideAlly"
+        },
+        {
+          "id": "clue-tide-broker-lieutenant",
+          "kind": "lieutenant"
+        }
+      ],
+      "lieutenants": ["lt-tide-broker-1", "lt-tide-broker-2"],
+      "places": ["coast", "river"],
+      "moves": ["lieutenant", "closeTown", "ward", "bounty", "ally"]
+    },
+    {
+      "id": "villain-barrow-fiddler",
+      "gender": "m",
+      "since": 4,
+      "clues": [
+        {
+          "id": "clue-barrow-fiddler-weakness",
+          "kind": "weakness"
+        },
+        {
+          "id": "clue-barrow-fiddler-wayIn",
+          "kind": "wayIn"
+        },
+        {
+          "id": "clue-barrow-fiddler-truePlan",
+          "kind": "truePlan"
+        },
+        {
+          "id": "clue-barrow-fiddler-lieutenant",
+          "kind": "lieutenant"
+        }
+      ],
+      "lieutenants": ["lt-barrow-fiddler-1", "lt-barrow-fiddler-2"],
+      "places": ["ruins", "mountain"],
+      "moves": ["lieutenant", "ward", "hostage", "closeTown", "bounty"]
+    },
+    {
+      "id": "villain-winter-clerk",
+      "gender": "f",
+      "since": 4,
+      "clues": [
+        {
+          "id": "clue-winter-clerk-weakness",
+          "kind": "weakness"
+        },
+        {
+          "id": "clue-winter-clerk-wayIn",
+          "kind": "wayIn"
+        },
+        {
+          "id": "clue-winter-clerk-insideAlly",
+          "kind": "insideAlly"
+        },
+        {
+          "id": "clue-winter-clerk-lieutenant",
+          "kind": "lieutenant"
+        }
+      ],
+      "lieutenants": ["lt-winter-clerk-1", "lt-winter-clerk-2"],
+      "places": ["mountain", "town"],
+      "moves": ["lieutenant", "closeTown", "ally", "ward", "hostage"]
     }
   ],
   "goals": [
@@ -24297,6 +24453,30 @@
     },
     {
       "id": "goal-rust-plague"
+    },
+    {
+      "id": "goal-ashen-orchards",
+      "since": 4
+    },
+    {
+      "id": "goal-empty-hamlets",
+      "since": 4
+    },
+    {
+      "id": "goal-stolen-names",
+      "since": 4
+    },
+    {
+      "id": "goal-drowned-fields",
+      "since": 4
+    },
+    {
+      "id": "goal-endless-winter",
+      "since": 4
+    },
+    {
+      "id": "goal-missing-envoys",
+      "since": 4
     }
   ],
   "kits": {

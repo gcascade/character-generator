@@ -21,6 +21,7 @@ import {
   type AlignmentPart,
   type CastRole,
   type Fate,
+  MOVES,
 } from '../types/campaign';
 
 const { situations } = CAMPAIGN;
@@ -578,9 +579,9 @@ describe('campaign content (spec 018)', () => {
     const byRole = (role: CastRole) =>
       castScenes.filter((s) => s.when!.cast!.includes(role));
 
-    it('has twelve villains and twelve goals, named in both languages', () => {
-      expect(CAMPAIGN.villains).toHaveLength(12);
-      expect(CAMPAIGN.goals).toHaveLength(12);
+    it('has eighteen villains and eighteen goals, named in both languages', () => {
+      expect(CAMPAIGN.villains).toHaveLength(18);
+      expect(CAMPAIGN.goals).toHaveLength(18);
       for (const locale of [en, fr]) {
         for (const v of CAMPAIGN.villains) {
           expect(locale.villains[v.id]?.epithet, v.id).toBeTruthy();
@@ -961,6 +962,127 @@ describe('campaign content, stage 3 (spec 020): exits, leavings, settings', () =
     ];
     for (const [path, text] of strings(en.situations)) {
       for (const b of banned) expect(text, path).not.toContain(b);
+    }
+  });
+});
+
+describe('campaign content, stage 4 (spec 020): the adversary', () => {
+  const ELIDED =
+    /\b(de|que|le|la|ne|se|du|jusque|lorsque|puisque) \{(lieutenant|foe|Foe|npc)\}/i;
+  const since4 = situations.filter((s) => s.since === 4);
+  const voices = Object.keys(fr.narrator);
+
+  it('gives every adversary people, a scheme, haunts and moves, in both languages', () => {
+    expect(CAMPAIGN.villains).toHaveLength(18);
+    const names = new Set<string>();
+    for (const v of CAMPAIGN.villains) {
+      expect(v.lieutenants?.length, v.id).toBeGreaterThanOrEqual(1);
+      expect(v.lieutenants!.length, v.id).toBeLessThanOrEqual(2);
+      expect(v.places?.length, v.id).toBeGreaterThanOrEqual(1);
+      expect(v.places!.length, v.id).toBeLessThanOrEqual(2);
+      expect(v.moves?.length, v.id).toBeGreaterThanOrEqual(4);
+      for (const m of v.moves!) expect(MOVES, v.id).toContain(m);
+      for (const texts of [en, fr]) {
+        expect(texts.villains[v.id].scheme, v.id).toHaveLength(3);
+        for (const id of v.lieutenants!) {
+          expect(texts.lieutenants[id]?.name, id).toBeTruthy();
+          expect(texts.lieutenants[id]?.epithet, id).toBeTruthy();
+        }
+      }
+      for (const name of [
+        en.villains[v.id].name,
+        ...v.lieutenants!.map((id) => en.lieutenants[id].name),
+      ]) {
+        expect(names.has(name), name).toBe(false);
+        names.add(name);
+      }
+    }
+  });
+
+  it('adds six adversaries and six goals for new arcs only, each with a weakness to find', () => {
+    const added = CAMPAIGN.villains.filter((v) => v.since === 4);
+    expect(added).toHaveLength(6);
+    expect(CAMPAIGN.goals.filter((g) => g.since === 4)).toHaveLength(6);
+    for (const v of added) {
+      expect(v.clues?.[0]?.kind, v.id).toBe('weakness');
+      expect(v.clues!.length, v.id).toBeGreaterThanOrEqual(3);
+      for (const texts of [en, fr]) {
+        for (const c of v.clues!) {
+          for (const part of ['found', 'unknown', 'option', 'study'] as const)
+            expect(texts.clues[c.id]?.[part], `${c.id}.${part}`).toBeTruthy();
+        }
+      }
+    }
+  });
+
+  it('tells every move in every voice', () => {
+    for (const texts of [en, fr]) {
+      for (const move of MOVES) {
+        for (const voice of voices) {
+          const lines =
+            texts.narrator[voice]?.[`announce-move-${move}`] ??
+            texts.narrator.classic[`announce-move-${move}`];
+          expect(lines?.length, `${voice}.${move}`).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
+  it('has lieutenant, move and revenge scenes, each with exits and leavings', () => {
+    expect(since4.length).toBeGreaterThanOrEqual(16);
+    expect(since4.filter((s) => s.when?.lieutenant).length).toBeGreaterThan(0);
+    expect(since4.filter((s) => s.when?.move).length).toBeGreaterThan(0);
+    expect(since4.filter((s) => s.when?.sworn).length).toBeGreaterThanOrEqual(
+      6,
+    );
+    for (const s of since4) {
+      for (const texts of [en, fr]) {
+        expect(texts.situations[s.id]?.exits, s.id).toBeTruthy();
+      }
+    }
+  });
+
+  it('names who swore the company’s ruin wherever a sworn enemy can be made', () => {
+    for (const s of situations) {
+      const gives = effectsOf(s).some(
+        (e) => 'dire' in e && e.dire === 'swornEnemy',
+      );
+      if (!gives || s.when?.cast) continue;
+      expect(s.swornBy, s.id).toBeTruthy();
+      for (const texts of [en, fr])
+        expect(texts.foes[s.swornBy!]?.name).toBeTruthy();
+    }
+  });
+
+  it('says what became of the adversary at every ending that is not a victory', () => {
+    for (const s of situations.filter(isClimaxOrBoss)) {
+      for (const node of Object.values(s.nodes)) {
+        for (const option of node.options) {
+          for (const [outcome, result] of Object.entries(option.outcomes)) {
+            if (!result?.ending || result.ending === 'victory') continue;
+            expect(result.fate, `${s.id}.${option.id}.${outcome}`).toBeTruthy();
+          }
+        }
+      }
+    }
+  });
+
+  it('keeps the French rules for the adversary’s people and sworn enemies', () => {
+    for (const [path, text] of [
+      ...strings(fr.situations),
+      ...strings(fr.narrator),
+      ...strings(fr.moves),
+      ...strings(fr.openings),
+    ]) {
+      expect(text, path).not.toMatch(ELIDED);
+    }
+    for (const [path, text] of [
+      ...strings(fr.lieutenants),
+      ...strings(fr.foes),
+      ...strings(Object.values(fr.villains).map((v) => v.scheme)),
+    ]) {
+      expect(text, path).not.toMatch(/ [:;!?]/);
+      expect(text, path).not.toMatch(/\d/);
     }
   });
 });
