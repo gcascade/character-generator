@@ -1,4 +1,4 @@
-import { castCampaign } from '@Test/stubs/Campaign.stubs';
+import { castCampaign, marksCampaign } from '@Test/stubs/Campaign.stubs';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
@@ -52,5 +52,27 @@ describe('CastList (spec 018 stage 5)', () => {
     expect(
       screen.getByText('Nobody met yet on this road.'),
     ).toBeInTheDocument();
+  });
+
+  it('lists creditors and rivals met, their state in words (spec 020 stage 5)', () => {
+    const { campaign, state } = marksCampaign('all');
+    render(<CastList campaign={campaign} state={state} />);
+    const section = screen.getByRole('region', {
+      name: 'Debts, favours and rivals',
+    });
+    expect(within(section).getByText('Hesper Quill')).toBeInTheDocument();
+    expect(within(section).getByText('Unpaid debt')).toBeInTheDocument();
+    expect(within(section).getByText('Owes a favour')).toBeInTheDocument();
+    expect(within(section).getByText('The Lantern Wolves')).toBeInTheDocument();
+    expect(within(section).getByText('Ahead')).toBeInTheDocument();
+    expect(within(section).queryByText(/\d/)).toBeNull();
+  });
+
+  it('shows no marks section without debts, favours or rivals', () => {
+    const { campaign, state } = marksCampaign('injury');
+    render(<CastList campaign={campaign} state={state} />);
+    expect(
+      screen.queryByRole('region', { name: 'Debts, favours and rivals' }),
+    ).toBeNull();
   });
 });

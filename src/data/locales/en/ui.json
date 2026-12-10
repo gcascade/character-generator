@@ -935,5 +935,17 @@
   "effect.omen": "An omen",
   "effect.omen.fulfilled": "An omen comes true",
   "campaign.hint.omen": "A sign foretells a scene still to come.",
-  "campaign.reason.barred": "This town has barred the company"
+  "campaign.reason.barred": "This town has barred the company",
+  "campaign.cast.marks": "Debts, favours and rivals",
+  "campaign.mark.debt.open": "Unpaid debt",
+  "campaign.mark.debt.paid": "Debt paid",
+  "campaign.mark.debt.broken": "Debt broken",
+  "campaign.mark.favour.owed": "Owes a favour",
+  "campaign.mark.favour.owing": "Is owed a favour",
+  "campaign.mark.favour.used": "Favour settled",
+  "campaign.mark.rival.met": "Rivals",
+  "campaign.mark.rival.ahead": "Ahead",
+  "campaign.mark.rival.behind": "Behind",
+  "campaign.mark.rival.beaten": "Beaten",
+  "campaign.quest.side": "Side leads"
 }

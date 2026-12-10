@@ -935,5 +935,17 @@
   "effect.omen": "Un présage",
   "effect.omen.fulfilled": "Un présage s’accomplit",
   "campaign.hint.omen": "Un signe annonce une scène à venir.",
-  "campaign.reason.barred": "Cette ville a fermé ses portes à la compagnie"
+  "campaign.reason.barred": "Cette ville a fermé ses portes à la compagnie",
+  "campaign.cast.marks": "Dettes, faveurs et rivaux",
+  "campaign.mark.debt.open": "Dette impayée",
+  "campaign.mark.debt.paid": "Dette payée",
+  "campaign.mark.debt.broken": "Dette reniée",
+  "campaign.mark.favour.owed": "Doit une faveur",
+  "campaign.mark.favour.owing": "Attend une faveur",
+  "campaign.mark.favour.used": "Faveur réglée",
+  "campaign.mark.rival.met": "Rivaux",
+  "campaign.mark.rival.ahead": "En tête",
+  "campaign.mark.rival.behind": "Distancés",
+  "campaign.mark.rival.beaten": "Vaincus",
+  "campaign.quest.side": "Pistes secondaires"
 }

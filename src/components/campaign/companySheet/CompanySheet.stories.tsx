@@ -1,5 +1,6 @@
 import {
   hungryCampaign,
+  marksCampaign,
   playedCampaign,
   splitCampaign,
   townCampaign,
@@ -35,3 +36,4 @@ export const Bonds: Story = { args: splitCampaign() };
 export const Renamable: Story = {
   args: { ...playedCampaign(), onRename: () => {} },
 };
+export const WithInjury: Story = { args: marksCampaign('injury') };

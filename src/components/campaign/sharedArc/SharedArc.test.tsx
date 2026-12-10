@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { characterOf, replay } from '../../../content/campaign';
 import { chronicleOf } from '../../../content/campaignChronicle';
+import { questOf } from '../../../content/campaignQuest';
 import { placeTitle, settingOf } from '../../../content/campaignText';
 import { decodeCampaignArc, encodeCampaignArc } from '../../../content/share';
 import SharedArc from './SharedArc';
@@ -55,8 +56,11 @@ describe('SharedArc (spec 018 stage 5)', () => {
       name: 'The adversary’s people',
     });
     const met = people ? within(people).getAllByRole('listitem').length : 0;
+    // Spec 020 stage 5: and the side leads still open.
+    const side = screen.queryByRole('region', { name: 'Side leads' });
+    const leads = side ? within(side).getAllByRole('listitem').length : 0;
     expect(screen.getAllByRole('listitem')).toHaveLength(
-      state.trail.length + facts + met,
+      state.trail.length + facts + met + leads,
     );
   });
 
@@ -98,5 +102,17 @@ describe('SharedArc (spec 018 stage 5)', () => {
     for (const line of settings) {
       expect(screen.getAllByText(line).length).toBeGreaterThan(0);
     }
+  });
+
+  it('lists the side leads of a rules-5 arc (spec 020 stage 5)', () => {
+    // These seeded choices leave a favour and a town's standing open at the end of the arc.
+    const { campaign } = endedArcCampaign('side:2');
+    const quest = questOf(campaign, replay(campaign), 'en');
+    render(<SharedArc campaign={campaign} arc={0} onStart={() => {}} />);
+    const side = screen.getByRole('region', { name: 'Side leads' });
+    expect(within(side).getAllByRole('listitem')).toHaveLength(
+      quest.sideQuests.length,
+    );
+    expect(side.textContent).not.toMatch(/\d/);
   });
 });

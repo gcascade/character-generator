@@ -28,7 +28,7 @@ import {
   freeMembers,
   passivesOf,
 } from '../../../content/campaign';
-import { CAMPAIGN } from '../../../content/data';
+import { CAMPAIGN, CAMPAIGN_TEXTS } from '../../../content/data';
 import {
   companyNameOf,
   direText,
@@ -332,6 +332,18 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state, onRename }) => {
                         />
                       );
                     })}
+                    {(state.marks?.injuries[id] ?? []).map((injury) => (
+                      <HintChip
+                        key={injury.id}
+                        label={
+                          CAMPAIGN_TEXTS[locale].injuries[injury.id]?.name ?? ''
+                        }
+                        hint={
+                          CAMPAIGN_TEXTS[locale].injuries[injury.id]?.hint ?? ''
+                        }
+                        color="error"
+                      />
+                    ))}
                     {m.wounds.map((w) => (
                       <HintChip
                         key={w}

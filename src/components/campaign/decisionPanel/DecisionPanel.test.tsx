@@ -5,6 +5,7 @@ import React from 'react';
 import {
   bossCampaign,
   clueCampaign,
+  favourCampaign,
   noReturnCampaign,
   recruitCampaign,
   shopCampaign,
@@ -420,6 +421,34 @@ describe('DecisionPanel (spec 018)', () => {
       const fact = clue.found.split(/[,:;.]/)[0];
       expect(wise.html).not.toContain(fact);
     }
+  });
+
+  it('shows a hard scene the same way, whether a favour can be called in or not (spec 020 stage 5)', () => {
+    const shape = (owed: boolean) => {
+      const { campaign, state } = favourCampaign(owed);
+      const decision = renderDecision(state, campaign, 'en')!;
+      const { unmount } = render(
+        <DecisionPanel decision={decision} onChoose={() => {}} />,
+      );
+      const buttons = screen.getAllByRole('button');
+      const result = {
+        count: buttons.length,
+        classes: buttons.map((b) => b.className),
+        styles: buttons.map((b) => b.getAttribute('style')),
+        labels: decision.options.map((o) => o.label),
+      };
+      unmount();
+      return result;
+    };
+    const alone = shape(false);
+    const helped = shape(true);
+    expect(helped.count).toBe(alone.count);
+    expect(helped.classes).toEqual(alone.classes);
+    expect(helped.styles).toEqual(alone.styles);
+    // The favour takes an ordinary option's place: one label differs, nothing else.
+    expect(
+      helped.labels.filter((label, i) => label !== alone.labels[i]),
+    ).toHaveLength(1);
   });
 
   it('offers to study a clue at the camp (spec 020 stage 2)', async () => {

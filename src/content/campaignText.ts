@@ -36,6 +36,7 @@ import { createRandom } from './random';
 import { foundOfKind, shownOptions } from './campaignClues';
 import { skyModifiers } from './campaignSky';
 import { schemeStage } from './campaignAdversary';
+import { standingOf } from './campaignMarks';
 import type { Voice } from './storedPlayback';
 
 const GENDERS: Record<'m' | 'f' | 'n', Gender> = {
@@ -1046,6 +1047,26 @@ const withPlace = (text: string, place: Place, locale: Locale) => {
   return text
     .replaceAll('{Place}', capitalized(name))
     .replaceAll('{place}', name);
+};
+
+/**
+ * Spec 020 stage 5: a town that barred the company says so on arrival, before the list of its buildings (all shut).
+ * The line is drawn from the day and the town, so it stays the same when the page is opened again.
+ */
+export const refusedLine = (
+  campaign: Campaign,
+  state: CampaignState,
+  locale: Locale,
+): string | undefined => {
+  const place = state.town?.place;
+  if (state.pending?.kind !== 'town' || !place || !state.marks)
+    return undefined;
+  if (standingOf(state, place) !== 'barred') return undefined;
+  const lines = CAMPAIGN_TEXTS[locale].standing.refused;
+  const random = createRandom(
+    `${campaign.seed}:refused:${state.day}:${place.name}`,
+  );
+  return withPlace(random.pick(lines), place, locale);
 };
 
 /**

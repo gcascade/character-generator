@@ -496,3 +496,27 @@ export const omenCampaign = (fulfilled = false) => {
   }
   return { campaign, state: copy };
 };
+
+/** Spec 020 stage 5, played for real (page tests replay it): a debt still open, at a scene's decision. */
+export const debtPlayed = () =>
+  searchPlay(
+    (s) =>
+      s.pending?.kind === 'situation' &&
+      s.marks.debts.some((d) => d.state === 'open'),
+    'debt',
+    200,
+  );
+
+/** Spec 020 stage 5, played for real: arriving in a town (its standing is mocked by the page test). */
+export const townPlayed = () =>
+  searchPlay((s) => s.pending?.kind === 'town', 'town', 20);
+
+/** Spec 020 stage 5, played for real: an omen's scene has come and the narrator recalled it. */
+export const omenPlayed = () =>
+  searchPlay(
+    (s) =>
+      s.pending?.kind === 'situation' &&
+      s.history.at(-1)?.announce === 'omen-fulfilled',
+    'omen',
+    200,
+  );

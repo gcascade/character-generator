@@ -205,7 +205,8 @@ const BuildingRow: FC<{
         fullWidth
         variant={building || errand ? 'outlined' : 'text'}
         onClick={() => onChoose(option.index)}
-        disabled={disabled}
+        // A shut building (closed by the adversary, or a town that barred the company) says why.
+        disabled={disabled || !option.available}
         startIcon={<Icon />}
         sx={{
           justifyContent: 'flex-start',
@@ -225,9 +226,13 @@ const BuildingRow: FC<{
           </Typography>
           {(building || errand) && (
             <Typography component="span" variant="body2" color="text.secondary">
-              {building
-                ? t(`campaign.building.${building}.detail`)
-                : t('campaign.errand.detail')}
+              {!option.available
+                ? t(
+                    `campaign.reason.${option.reason ?? 'forbidden'}` as MessageKey,
+                  )
+                : building
+                  ? t(`campaign.building.${building}.detail`)
+                  : t('campaign.errand.detail')}
             </Typography>
           )}
         </Box>

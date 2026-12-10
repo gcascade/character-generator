@@ -60,6 +60,11 @@ const QuestSection: FC<{ quest: QuestView }> = ({ quest }) => {
         title={t('campaign.quest.people')}
         lines={quest.people.map((p) => `${p.name} · ${p.fate}`)}
       />
+      {/* Spec 020 stage 5: debts, favours, the rival, omens and town standing still open. */}
+      <QuestList
+        title={t('campaign.quest.side')}
+        lines={quest.sideQuests.map((q) => q.text)}
+      />
       <QuestList
         title={t('campaign.quest.known')}
         lines={[

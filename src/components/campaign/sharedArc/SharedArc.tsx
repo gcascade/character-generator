@@ -115,6 +115,21 @@ const SharedArc: FC<SharedArcProps> = ({
           </Box>
         </Box>
       )}
+      {quest.sideQuests.length > 0 && (
+        // Spec 020 stage 5: what the company still owes, is owed, or was foretold at that arc.
+        <Box component="section" aria-label={t('campaign.quest.side')}>
+          <Typography variant="h6" component="h3" sx={{ mb: 1 }}>
+            {t('campaign.quest.side')}
+          </Typography>
+          <Box component="ul" sx={{ m: 0, pl: 3, display: 'grid', gap: 0.5 }}>
+            {quest.sideQuests.map((q, i) => (
+              <li key={i}>
+                <Typography variant="body2">{q.text}</Typography>
+              </li>
+            ))}
+          </Box>
+        </Box>
+      )}
       {told && (
         <Paper
           variant="outlined"

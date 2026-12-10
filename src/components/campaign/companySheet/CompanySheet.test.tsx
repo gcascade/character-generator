@@ -1,6 +1,7 @@
 import {
   bossCampaign,
   hungryCampaign,
+  marksCampaign,
   splitCampaign,
   townCampaign,
   troubledCampaign,
@@ -155,5 +156,11 @@ describe('CompanySheet (spec 018)', () => {
       return out;
     };
     expect(html(other)).toBe(html(state));
+  });
+
+  it('shows a lasting injury with its hint (spec 020 stage 5)', () => {
+    const { campaign, state } = marksCampaign('injury');
+    render(<CompanySheet campaign={campaign} state={state} />);
+    expect(screen.getByText('Limp')).toBeInTheDocument();
   });
 });
