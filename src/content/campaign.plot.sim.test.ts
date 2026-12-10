@@ -25,7 +25,8 @@ import { createRandom, withSeededRandom } from './random';
 
 const T = CAMPAIGN.tuning;
 const ARCS = 3;
-const CAMPAIGNS = 334;
+// A few campaigns end early (the whole company falls), so a few more than 1,000 / 3 are played.
+const CAMPAIGNS = 340;
 
 const play = (i: number) => {
   const random = createRandom(`plot:${i}`);

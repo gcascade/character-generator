@@ -662,7 +662,7 @@ new arcs carry `rules: 3`.
       least 3 arcs each) played on the current engine, same digest format as the rules-2 file (include each scene's
       `sky` in the digest so stage 4 cannot shift it). Without `RECORD_FIXTURES`, replay the four fixture files and
       compare digests. Commit the fixture alone.
-- [ ] T097 Builder skeleton `scratchpad/build_stage4.py` (idempotent, data modules under `scratchpad/s4/`, same style
+- [X] T097 Builder skeleton `scratchpad/build_stage4.py` (idempotent, data modules under `scratchpad/s4/`, same style
       as `build_stage3.py`): reads and rewrites `src/data/content/campaign.json` and both locale files, then runs
       prettier. Data modules: `villains4.py` (schemes, lieutenants, places, moves for the 12 existing villains),
       `newvillains.py` (six new villains), `moves.py` (generic move lines, narrator lines per voice, returns),
@@ -694,7 +694,7 @@ new arcs carry `rules: 3`.
       `placeWeight` (1.5: scenes of the villain's favourite place kinds), `bountyHunted` (true: a bounty makes the
       company `hunted` for the next act), `lieutenantGuard` (0.6: chance a not-beaten lieutenant guards the
       confrontation, from `${seed}:lieutenant:${arc}`).
-- [ ] T101 Create `src/content/campaignAdversary.ts` (+ `campaignAdversary.test.ts`) per `contracts/plot-engine.md`:
+- [X] T101 Create `src/content/campaignAdversary.ts` (+ `campaignAdversary.test.ts`) per `contracts/plot-engine.md`:
       - `schemeStage(state)` → 0 (lead), 1 (hunt), 2 (confrontation); `undefined` for rules < 4;
       - `lieutenantsOf(campaign, arc, state)` → `{ id, fate }[]` in villain order, the first met drawn from
         `${seed}:lieutenant:${arc}`; `freeLieutenant(campaign, state)` → the first not beaten (or `undefined`);
@@ -723,21 +723,21 @@ one move; beaten lieutenants never return; escaped villains return in some later
 
 ### Content
 
-- [ ] T102 [P] [US5] Villain data for the 12 existing villains (builder `s4/villains4.py`): in
+- [X] T102 [P] [US5] Villain data for the 12 existing villains (builder `s4/villains4.py`): in
       `src/data/content/campaign.json` each villain gains `lieutenants` (1–2 ids `lt-<villain>-<n>`), `places` (1–2
       place kinds fitting it), `moves` (4–6 of `MOVES`); in both locale files `scheme` (three stage sentences with
       `{villain}`, the third naming what happens if it is not stopped), `lieutenants.<id>` (`name`, `epithet`,
       `gender` in `m|f|n`) and optional `moves.<moveId>` overrides naming that villain's way of doing it.
-- [ ] T103 [P] [US5] Six new villains (builder `s4/newvillains.py`): ids, genders, at most two with a `bossId` of an
+- [X] T103 [P] [US5] Six new villains (builder `s4/newvillains.py`): ids, genders, at most two with a `bossId` of an
       existing boss, `clues` (stage 2 kinds: weakness always, 2–3 others, texts found / option / study per locale),
       goals for each in `goals` (as the existing ones), schemes, 1–2 lieutenants, places, moves; names and epithets
       original (no existing setting), in English and French.
-- [ ] T104 [P] [US5] Move texts (builder `s4/moves.py`): `moves.<id>` (2–3 generic lines each, `{villain}`,
+- [X] T104 [P] [US5] Move texts (builder `s4/moves.py`): `moves.<id>` (2–3 generic lines each, `{villain}`,
       `{lieutenant}`, `{npc}`, `{place}` where relevant), narrator lines `announce-move-<id>` in every voice
       (`classic`, `epic`, `sarcastic`), `announce-scheme` (tells the stage line at each act change),
       `openings.returning` (3–4 lines recalling the earlier meeting: `{villain}`, `{place}` of the earlier
       confrontation) and `announce-returning` in every voice.
-- [ ] T105 [P] [US5] At least 16 new situations with `since: 4` (builder `s4/scenes4.py`), in both locales with
+- [X] T105 [P] [US5] At least 16 new situations with `since: 4` (builder `s4/scenes4.py`), in both locales with
       nodes, options, four outcomes, exits (stage 3 rules) and `leave` lines:
       - 8 lieutenant scenes (`when.lieutenant: true`, acts lead/hunt, kinds encounter, social, investigation,
         journey): meet, shadow, duel, parley; outcomes carry `{ lieutenant: 'met' | 'beaten' | 'spared' | 'escaped' }`
@@ -749,7 +749,7 @@ one move; beaten lieutenants never return; escaped villains return in some later
         1 bounty-hunters scene (`when.move: 'bounty'`);
       - `{lieutenant}` renders "name, epithet" (first mention) or the name alone; agreement through
         `{{lieutenant:m|f|n}}`.
-- [ ] T106 [US5] Content tests in `src/data/campaign.test.ts` (stage 4 block): every villain (18) has 1–2
+- [X] T106 [US5] Content tests in `src/data/campaign.test.ts` (stage 4 block): every villain (18) has 1–2
       lieutenants with texts in both locales, a three-stage scheme, 1–2 places, ≥ 4 moves with a text (own or
       generic); every move has narrator lines in every voice; every `since: 4` situation has exits and leaves;
       `{lieutenant}` only in `when.lieutenant` scenes and climax guard nodes; no digits; French rules
@@ -758,53 +758,53 @@ one move; beaten lieutenants never return; escaped villains return in some later
 
 ### Engine
 
-- [ ] T107 [US5] Scheme and moves in the act change (`src/content/campaign.ts`, rules ≥ 4): after each vigil and
+- [X] T107 [US5] Scheme and moves in the act change (`src/content/campaign.ts`, rules ≥ 4): after each vigil and
       before `announce-act-hunt` / `-confrontation`, append `announce-move-<id>` (entry `move`) and apply it, then
       `announce-scheme` with the new stage; on each `prepare` at the point of no return, one more move (drawn with
       `n` = moves made so far). The lead's opening adds the scheme's first stage (`openingLines`). Moves count in
       `state.moves`; reset at arc start.
-- [ ] T108 [US5] Lieutenant fates (`campaign.ts`): situations with `when.lieutenant` need `freeLieutenant`; the scene
+- [X] T108 [US5] Lieutenant fates (`campaign.ts`): situations with `when.lieutenant` need `freeLieutenant`; the scene
       binds `entry.lieutenant`; `{ lieutenant }` effects write `state.lieutenants[id]` and an `AppliedEffect`;
       `met` is set on first sight; beaten lieutenants are filtered from later draws and the guard; spared and escaped
       ones may return (their scenes weigh ×`moveWeight` after a `lieutenant` move). Climaxes play the `guard` node
       first when a free lieutenant guards (draw from `${seed}:lieutenant:${arc}:guard`).
-- [ ] T109 [US5] Favourite places: in the situation draw, scenes whose `places` include one of the villain's
+- [X] T109 [US5] Favourite places: in the situation draw, scenes whose `places` include one of the villain's
       `places` weigh ×`placeWeight` (rules ≥ 4 only). Crossroads unchanged.
-- [ ] T110 [US5] Returning adversaries: when an arc ends (rules ≥ 4), its villain becomes `escaped` in `state.foes`
+- [X] T110 [US5] Returning adversaries: when an arc ends (rules ≥ 4), its villain becomes `escaped` in `state.foes`
       on `defeat` or `bittersweet`, `beaten` on `victory`; `choose` draws the next arc with
       `drawArc(seed, n, arcs, foes)` only when the next arc's rules are ≥ 4 (state's `foes` are passed to `choose` as
       today's `pool`); a returning villain's arc opens with `openings.returning` and `announce-returning`, and gets a
       new goal (never the previous one). Storage never passes `foes`.
-- [ ] T111 [US5] Move effects in play: `enterTown` refuses `state.closedTown` (a `town-closed` decision: leave only,
+- [X] T111 [US5] Move effects in play: `enterTown` refuses `state.closedTown` (a `town-closed` decision: leave only,
       reason `closed`; ui key `campaign.reason.closed`); the hostage's cast scenes become `when.move: 'hostage'`
       scenes; the ward's modifier joins `optionModifiers` (source `move`, value `wardPenalty`) for climax options
       unless the weakness is found; after the roll, `OutcomeView` says in words that the ward counted
       (`campaign.moveCounted.ward`), like the sky.
-- [ ] T112 [P] [US5] Engine tests in `src/content/campaign.adversary.test.ts`: a rules-4 arc tells two moves (three
+- [X] T112 [P] [US5] Engine tests in `src/content/campaign.adversary.test.ts`: a rules-4 arc tells two moves (three
       after a prepare), each changing what follows (lieutenant weight, closed town refuses, hostage scene, hunted,
       ward modifier only without the weakness clue, rival in the cast); a beaten lieutenant never appears again in
       the arc nor guards; a spared one can; a villain escaped at an arc's end can return (searching seeds) with the
       returning opening; rules-3 arcs have no moves, lieutenants or returns and replay to the T096 fixtures.
-- [ ] T113 [P] [US5] Simulation in `src/content/campaign.plot.sim.test.ts` (rules-4 invariants, 1,000 arcs): every
+- [X] T113 [P] [US5] Simulation in `src/content/campaign.plot.sim.test.ts` (rules-4 invariants, 1,000 arcs): every
       arc reaching the confrontation named a lieutenant before it (a lieutenant scene, the guard, or a `lieutenant`
       move) and told ≥ 1 move; beaten lieutenants never return; every `MoveId` and every lieutenant fate appear;
       returning villains appear in later arcs; replay of 1,000 decisions stays under 100 ms.
-- [ ] T114 [US5] Stubs in `test/stubs/Campaign.stubs.ts`: `moveCampaign(move)` (an arc just after that move),
+- [X] T114 [US5] Stubs in `test/stubs/Campaign.stubs.ts`: `moveCampaign(move)` (an arc just after that move),
       `lieutenantCampaign(fate?)` (at a lieutenant scene, or after a given fate), `returningCampaign()` (the opening of
       an arc whose villain returns), searching seeds like `skyCampaign`.
 
 ### Interface
 
-- [ ] T115 [US5] Narration: `renderEntry` / `narratorLine` render `announce-move-<id>` (villain override first),
+- [X] T115 [US5] Narration: `renderEntry` / `narratorLine` render `announce-move-<id>` (villain override first),
       `announce-scheme` (stage line) and `announce-returning`; `fill` handles `{lieutenant}` and
       `{{lieutenant:m|f|n}}` (`campaignText.ts`). The page's tale tells them in order: leaving line → vigil → move →
       scheme → act line (`Campaign.tsx` `taleLines`). Page test: a hunt begins after a move told in that order.
-- [ ] T116 [US5] Quest view (`campaignQuest.ts`, `contracts/quest-view.md`): `adversary.scheme` (the current stage
+- [X] T116 [US5] Quest view (`campaignQuest.ts`, `contracts/quest-view.md`): `adversary.scheme` (the current stage
       line), `adversary.fate` for a returning villain ("met before, at …"), `people` (lieutenants met, with fate in
       words: `campaign.fate.<fate>` ui keys, no digits) and `lastMove` (the move's line). `Journal` shows them in the
       quest section ("The adversary's people"), `SharedArc` and the chronicles (Markdown, escaped HTML) too. Tests in
       `campaignQuest.test.ts`, `Journal.test.tsx`, `campaignChronicle.test.ts`.
-- [ ] T117 [US5] Company sheet: `CastList` lists lieutenants met under a separate heading ("Their people" /
+- [X] T117 [US5] Company sheet: `CastList` lists lieutenants met under a separate heading ("Their people" /
       « Ses gens »), with fate words and an emblem; a hostage shows a "held" chip with a hint in words. Tests and a
       story `Lieutenants`.
 
@@ -814,18 +814,18 @@ The maintainer played an arc: two failed rolls in the confrontation ended it as 
 said the enemy simply vanished; and "sworn enemy" only warned that another blow would make things worse, where they
 want the person who swore it to come back with harmful scenes.
 
-- [ ] T122 [US5] Villain fate per ending: tag every non-victory arc-ending outcome in `src/data/content/campaign.json`
+- [X] T122 [US5] Villain fate per ending: tag every non-victory arc-ending outcome in `src/data/content/campaign.json`
       (climaxes and boss steps, 57 today, plus new ones) with `fate: 'escaped' | 'fallen' | 'banished' | 'holds'`
       read from its text (fled or vanished → escaped; fell or drowned → fallen; banished; the enemy keeps the place →
       holds); `arcFate(state, arc)` in `campaignAdversary.ts` reads the arc's last entry. Content test: every
       non-victory ending has a fate, and texts tagged `escaped` say so in both locales.
-- [ ] T123 [US5] Clear arc endings (rendering only, every arc): the arc-end title and the narrator's end line depend on
+- [X] T123 [US5] Clear arc endings (rendering only, every arc): the arc-end title and the narrator's end line depend on
       the ending and the fate (`arcEnd.title.<ending>.<fate>` in `ui.json`, narrator `end-<ending>-<fate>` in every
       voice, falling back to today's keys): a bittersweet ending with an escaped enemy reads "The plan is stopped, the
       enemy is not" (never "a bitter victory") and says the enemy may come back; a defeat with an escaped enemy says
       what the enemy got away with. `Campaign.tsx`, `Journal`, chronicles and `SharedArc` use it. T110 marks a villain
       `escaped` in `foes` only when `arcFate` is `escaped`. Page test from a stub ending on an escape.
-- [ ] T124 [US5] Sworn enemies with a face (rules ≥ 4): when a `swornEnemy` dire state is gained, the entry records who
+- [X] T124 [US5] Sworn enemies with a face (rules ≥ 4): when a `swornEnemy` dire state is gained, the entry records who
       swore it (`swornBy`: the scene's cast member, else a group named in the scene's locale `swornBy` text, e.g. "the
       drovers"; every situation that can give `swornEnemy` gets one, in both locales); `state.sworn = { by, since }`
       (replayed). At least 6 revenge situations (`when.sworn: true`, `since: 4`, weight ×3 while sworn): an ambush on
@@ -833,7 +833,7 @@ want the person who swore it to come back with harmful scenes.
       friend turned away; they name `{foe}` (never after an elidable word). Making amends (the existing remedy scenes)
       ends it and tells it. The dire state's hint says in words who swore the company's ruin and that they will come
       back (no number; generic wording for older arcs), and the company sheet shows the name.
-- [ ] T125 [P] [US5] Tests: `campaign.adversary.test.ts` (a sworn enemy's revenge scene comes, names the foe; amends
+- [X] T125 [P] [US5] Tests: `campaign.adversary.test.ts` (a sworn enemy's revenge scene comes, names the foe; amends
       end it; rules-3 arcs unchanged), content test (`swornBy` texts for every situation giving `swornEnemy`, revenge
       scenes with exits and leaves, French rules for `{foe}`), and the 1,000-arc simulation (every arc with a sworn
       enemy that goes on for two more scenes meets at least one revenge scene in 80% of cases).
@@ -848,22 +848,22 @@ sides.
 **Independent test**: over many arcs, dialogue scenes show bubbles with the right speakers and portraits in both
 languages; the plain text remains for chronicles and screen readers.
 
-- [ ] T118 [P] [US10] Dialogue content (builder `s4/dialogues.py`): mark the `start` node of at least 12 existing
+- [X] T118 [P] [US10] Dialogue content (builder `s4/dialogues.py`): mark the `start` node of at least 12 existing
       cast scenes (`when.cast`) and 4 new lieutenant scenes `dialogue: true`; their locale nodes gain
       `dialogue: [speaker, text][]` (2–4 lines, speakers `npc` / `lieutenant`, `actor`, `other` only when the scene
       has one), keeping `text` as the plain fallback; French lines in « » with U+202F inside, or opened with a dash;
       no digits; agreement only through `{{actor:…}}` / `{{other:…}}` / `{{npc:…}}`. Content test: dialogues in both
       locales with the same speakers in the same order.
-- [ ] T119 [US10] `dialogueOf(campaign, state, entry | pending, locale)` in `campaignText.ts` →
+- [X] T119 [US10] `dialogueOf(campaign, state, entry | pending, locale)` in `campaignText.ts` →
       `{ speaker: 'npc' | 'lieutenant' | memberId, name, text }[]` or `undefined` (filled like `renderDecision`'s
       text); `renderDecision` exposes `dialogue` when the pending node has one. Tests in `campaignText.test.ts`.
-- [ ] T120 [US10] `DialogueView` component (`src/components/campaign/dialogueView/`): bubbles alternating sides, each
+- [X] T120 [US10] `DialogueView` component (`src/components/campaign/dialogueView/`): bubbles alternating sides, each
       with the speaker's portrait (`PortraitStack` for members and saved NPCs with a portrait, `RaceEmblem` /
       occupation emblem otherwise) and name; theme tokens only; typed line by line with `useTypewriter` (reduced
       motion: at once); the plain text in a visually hidden block for screen readers. `TaleView` renders a
       `TaleLine` with `dialogue` through it. Test (`DialogueView.test.tsx`: names, sides, emblem fallback, French
       quotes) and stories (`Dialogue`, `WithoutPortrait`, light/dark via the toolbar).
-- [ ] T121 [US10] Page wiring (`Campaign.tsx`): a pending dialogue node shows `DialogueView` in place of the scene
+- [X] T121 [US10] Page wiring (`Campaign.tsx`): a pending dialogue node shows `DialogueView` in place of the scene
       paragraph; the Journal and chronicles keep the plain text, with the dialogue lines in the chronicle HTML as
       quoted lines. Page test: a cast dialogue scene shows two bubbles with the npc's and the actor's names.
 
@@ -871,12 +871,17 @@ languages; the plain text remains for chronicles and screen readers.
 
 ## Phase 22: Polish (stage 4)
 
-- [ ] T126 [P] `SharedArc` shows the scheme, the people and the moves of a rules-4 arc (links carry `rules`, so they
+- [X] T126 [P] `SharedArc` shows the scheme, the people and the moves of a rules-4 arc (links carry `rules`, so they
       are replayed exactly); share links of rules-4 arcs round-trip (`share.test.ts`); storage keeps `rules: 4`.
-- [ ] T127 [P] Update CLAUDE.md with a "Campaign plot (spec 020), stage 4" section: `PLOT_RULES = 4`, rules-3
+- [X] T127 [P] Update CLAUDE.md with a "Campaign plot (spec 020), stage 4" section: `PLOT_RULES = 4`, rules-3
       fixtures, `campaignAdversary.ts` (streams, `schemeStage`, `lieutenantsOf`, `moveFor`/`applyMove`, `foes`,
       `drawArc` with `foes` only for new rules-4 arcs), move effects, lieutenant fates, guard node, returning
       openings, `{lieutenant}`, dialogues (`dialogueOf`, `DialogueView`), new stubs.
+- Notes on stage 4 as built: the confrontation has no separate guard node (a `lieutenant` move is forced before the
+  confrontation when no lieutenant was named, which keeps the invariant); a closed town keeps its `town` decision
+  with every building refused (reason `closed`) and "leave"; the bounty move does not escalate to a sworn enemy;
+  dialogues show after the scene's first sentence, and the chronicles keep the plain text (no quoted lines yet);
+  the four lieutenant dialogues are `lt-parley`, `lt-feast`, `lt-duel` and `lt-ledger`.
 - [ ] T128 Run `npm run test:run`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run build-storybook`;
       fix anything red.
 - [ ] T129 Small screenshots (desktop 1280 px light, phone 390 px dark) of a move told before the hunt, the journal's

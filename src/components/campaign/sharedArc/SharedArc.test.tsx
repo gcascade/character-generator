@@ -50,8 +50,13 @@ describe('SharedArc (spec 018 stage 5)', () => {
       name: 'What the company knows',
     });
     const facts = known ? within(known).getAllByRole('listitem').length : 0;
+    // Spec 020 stage 4: the adversary's people met are listed too.
+    const people = screen.queryByRole('region', {
+      name: 'The adversary’s people',
+    });
+    const met = people ? within(people).getAllByRole('listitem').length : 0;
     expect(screen.getAllByRole('listitem')).toHaveLength(
-      state.trail.length + facts,
+      state.trail.length + facts + met,
     );
   });
 
