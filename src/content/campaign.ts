@@ -1175,11 +1175,13 @@ const weightedPick = <T>(
   items: readonly T[],
   weight: (item: T) => number,
 ) => {
-  const total = items.reduce((s, item) => s + weight(item), 0);
+  // Each weight once (the same sums, in the same order, as weighing twice).
+  const weights = items.map(weight);
+  const total = weights.reduce((s, w) => s + w, 0);
   let roll = random.next() * total;
-  for (const item of items) {
-    roll -= weight(item);
-    if (roll < 0) return item;
+  for (let i = 0; i < items.length; i++) {
+    roll -= weights[i];
+    if (roll < 0) return items[i];
   }
   return items[items.length - 1];
 };
@@ -1207,6 +1209,32 @@ const BY_STAGE = Object.fromEntries(
   }),
 ) as Record<Stage, { climax: Situation[]; other: Situation[] }>;
 
+/**
+ * The stage's situations that fit a place, a rules level and an act, in content order (cached: these never change).
+ * `place` undefined keeps every place.
+ */
+const POOLS = new Map<string, Situation[]>();
+const poolFor = (
+  stage: Stage,
+  climax: boolean,
+  place: string | undefined,
+  rules: number,
+  act: string | undefined,
+) => {
+  const key = `${stage}|${climax}|${place}|${rules}|${act}`;
+  let pool = POOLS.get(key);
+  if (!pool) {
+    pool = BY_STAGE[stage][climax ? 'climax' : 'other'].filter(
+      (s) =>
+        (!place || !s.places || s.places.includes(place as PlaceKind)) &&
+        (s.since ?? 0) <= rules &&
+        (!act || actsOf(s).includes(act as Act)),
+    );
+    POOLS.set(key, pool);
+  }
+  return pool;
+};
+
 /** Bosses that roam the roads (stage 4). */
 const ROAMING = CAMPAIGN.situations.filter(
   (s) => s.kind === 'boss' && !isClimax(s),
@@ -1232,25 +1260,19 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
   const stage = stageAt(state, campaign.seed);
   const untold = (s: Situation) => state.told[s.id] !== state.arc;
   const climax = stage === 'climax';
-  // Cheap checks first: conditions are only read for the stage wanted.
-  const here = (s: Situation) =>
-    !s.places || s.places.includes(state.place.kind);
   const free = freeMembers(state).length;
   // Spec 020: newer scenes never reach older arcs; with acts, a scene keeps to its acts.
   const rules = rulesOf(campaign, state.arc);
   const known = (s: Situation) => (s.since ?? 0) <= rules;
-  const act = state.act;
-  const inAct = (s: Situation) => !act || actsOf(s).includes(act);
-  // The cheap tests first (the order of the pool never changes).
+  // Place, rules and act come from a cached pool; only what changes with the state is checked here.
   const byStage = (wanted: Stage, placed: boolean) =>
-    BY_STAGE[wanted][climax ? 'climax' : 'other'].filter(
-      (s) =>
-        (!placed || here(s)) &&
-        known(s) &&
-        inAct(s) &&
-        untold(s) &&
-        fits(state, campaign, s, free),
-    );
+    poolFor(
+      wanted,
+      climax,
+      placed ? state.place.kind : undefined,
+      rules,
+      state.act,
+    ).filter((s) => untold(s) && fits(state, campaign, s, free));
   // The place first (R8), then any place: the arc never gets stuck.
   let pool = byStage(stage, true);
   if (!pool.length && !climax) pool = byStage('middle', true);

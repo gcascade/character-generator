@@ -10,7 +10,11 @@ import { CAMPAIGN_TEXTS } from './data';
 import { chronicleHtml, chronicleOf, chronicleText } from './campaignChronicle';
 import { escapeHtml } from './arenaChronicle';
 import { exitOf, leavingLine, settingOf } from './campaignText';
-import { travelledCampaign } from '../../test/stubs/Campaign.stubs';
+import {
+  endedArcCampaign,
+  travelledCampaign,
+} from '../../test/stubs/Campaign.stubs';
+import { questOf } from './campaignQuest';
 import { epilogueOf, fateOf } from './campaignEpilogue';
 import { createRandom } from './random';
 
@@ -219,5 +223,19 @@ describe('campaign chronicle, stage 3 (spec 020)', () => {
       .map((_, i) => leavingLine(campaign, state, i, 'fr'))
       .filter((l): l is string => !!l);
     for (const line of fr) expect(html).toContain(escapeHtml(line));
+  });
+
+  it('lists the side leads still open under their arc, escaped in the page (spec 020 stage 5)', () => {
+    // These seeded choices leave a favour and a town's standing open at the end of the arc.
+    const { campaign, state } = endedArcCampaign('side:2');
+    const side = questOf(campaign, state, 'en').sideQuests;
+    expect(side.length).toBeGreaterThan(0);
+    const chronicle = chronicleOf(campaign, state, 'en');
+    expect(chronicle.arcs[0].side).toEqual(side.map((q) => q.text));
+    const text = chronicleText(chronicle);
+    expect(text).toContain('### Side leads');
+    for (const q of side) expect(text).toContain(`- ${q.text}`);
+    const html = chronicleHtml(chronicle);
+    for (const q of side) expect(html).toContain(escapeHtml(q.text));
   });
 });

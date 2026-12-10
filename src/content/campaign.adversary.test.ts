@@ -9,7 +9,7 @@ import {
 } from '../../test/stubs/Campaign.stubs';
 import { MOVES, type Entry, type LieutenantFate } from '../types/campaign';
 import { choose, replay, situationById } from './campaign';
-import { lieutenantsOf } from './campaignAdversary';
+import { lieutenantOrder, lieutenantsOf } from './campaignAdversary';
 import { questOf } from './campaignQuest';
 import {
   endLine,
@@ -125,14 +125,25 @@ describe('the adversary over many arcs (spec 020 stage 4)', () => {
   );
 
   it('names a lieutenant and makes a move before every confrontation', () => {
-    for (const { state } of runs) {
-      for (const entries of arcsOf(state.history)) {
+    for (const { campaign, state } of runs) {
+      // Lieutenants beaten in earlier arcs never come back (fates are campaign-wide).
+      const beaten = new Set<string>();
+      arcsOf(state.history).forEach((entries, arc) => {
         const at = entries.findIndex((e) => e.announce === 'act-confrontation');
-        if (at < 0) continue;
-        const before = entries.slice(0, at);
-        expect(before.some((e) => e.move)).toBe(true);
-        expect(before.some((e) => e.lieutenant)).toBe(true);
-      }
+        if (at >= 0) {
+          const before = entries.slice(0, at);
+          expect(before.some((e) => e.move)).toBe(true);
+          // A returning adversary may have no lieutenant left to name.
+          const free = lieutenantOrder(campaign, arc).some(
+            (id) => !beaten.has(id),
+          );
+          if (free) expect(before.some((e) => e.lieutenant)).toBe(true);
+        }
+        for (const e of entries)
+          for (const x of e.effects)
+            if (x.kind === 'lieutenant' && x.fate === 'beaten')
+              beaten.add(x.lieutenant);
+      });
     }
   });
 

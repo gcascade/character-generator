@@ -469,6 +469,32 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
 - Stubs: `moveCampaign`, `lieutenantCampaign`, `returningCampaign`, `swornCampaign`, `fateCampaign`,
   `dialogueCampaign`. Engine tests and a many-arc simulation in `campaign.adversary.test.ts`.
 
+## Campaign plot (spec 020), stage 5: marks
+
+- `PLOT_RULES = 5`; rules-4 arcs replay exactly through the earlier fixtures (`campaign.compat.test.ts`). New scenes
+  carry `since: 5`.
+- Marks (`src/content/campaignMarks.ts`, `hasMarks` = rules ≥ 5): `state.marks` = `injuries` (per member, at most
+  `MAX_INJURIES`: limp, scar, blindEye, stiffHand; `injuryMalus` on skills, limp adds `limpDays` to wild roads),
+  `debts` (creditor, small/heavy, open/paid/broken; due `debtDue` arcs later, `debt-collector` waits in town),
+  `favours` (owed/owing, used), `standing` (per town key `town:<name>`, −2..+2: barred, cold, neutral, welcome;
+  prices ×`standingFactor`, a barred town's buildings refuse with reason `barred`), `rivals` (met, ahead, behind,
+  beaten) and `omens` (told, fulfilled when their scene comes: `announce-omen-fulfilled` recalls them). Replayed,
+  never stored; draws from `${seed}:marks:${index}:${key}`.
+- Effects `{ injury }`, `{ debt }`, `{ favour }`, `{ standing }`, `{ rival }`, `{ omen }`; conditions `when.debt`,
+  `favour`, `standing`, `rival`, `omen`, `injury` (scenes weigh ×`markWeight`). A critical failure in melee or
+  athletics on a wounded member may leave an injury (`injuryChance`). People are `cast:<id>` or `creditor:<id>`
+  (`personOf`); texts use `{creditor}`/`{Creditor}`, `{rival}`/`{Rival}` (never after de/que/le… nor à/de/le…; rival
+  names are plural with "les"), dialogue speakers `creditor` and `rival`.
+- A favour's option (`favour: true` + `replaces`) takes an ordinary option's slot only while one is owed
+  (`withFavourSlots`): same count, order and look.
+- Shown in words, never numbers: injury chips on `CompanySheet`, creditors and rivals in `CastList`, side leads
+  (`questOf(...).sideQuests`, an omen never says which scene it foretells) in the Journal, `SharedArc` and under each
+  arc in the chronicles, a standing chip and the refusal line (`refusedLine`) in a town's header and tale, and
+  `marksEpilogue` after the epilogues. Shut buildings are disabled and say why.
+- Stubs `marksCampaign(kind)`, `barredCampaign`, `favourCampaign`, `omenCampaign` (state only), `debtPlayed`,
+  `omenPlayed`, `townPlayed` (played, for page tests); `Campaign.barred.test.tsx` mocks `standingOf` (being barred
+  takes two bad turns in one town, rare in seeded play). Simulations in `campaign.marks.test.ts`.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

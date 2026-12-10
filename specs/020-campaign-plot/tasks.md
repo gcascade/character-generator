@@ -1085,33 +1085,33 @@ injuries, unpaid debts and rivals (SC-005).
 
 ### Interface
 
-- [ ] T148 [P] [US6] `CompanySheet`: each lasting injury as a `HintChip` on the member (name, hint in words: what it
+- [X] T148 [P] [US6] `CompanySheet`: each lasting injury as a `HintChip` on the member (name, hint in words: what it
       changes, no number); `CastList` shows creditors and rivals met with their state in words (owed, paid, broken;
       ahead, behind, beaten). Tests and stories (`WithInjury`, `WithRivals`).
-- [ ] T149 [P] [US6] `Journal`: a "Side leads" quest section from `questOf(...).sideQuests` (debts, favours, town
+- [X] T149 [P] [US6] `Journal`: a "Side leads" quest section from `questOf(...).sideQuests` (debts, favours, town
       standing, rivals, omens), above the tale; `SharedArc` shows it for rules-5 arcs. Tests (no digits) and story.
-- [ ] T150 [US6] Page (`Campaign.tsx`) and `OutcomeView`: after the roll, the applied marks are told in words
+- [X] T150 [US6] Page (`Campaign.tsx`) and `OutcomeView`: after the roll, the applied marks are told in words
       (`campaign.mark.<kind>`), injury and standing modifiers in the breakdown sources (`injury`, `standing`) only
       after the roll; the page header shows a barred town's refusal; `DecisionPanel` reason `barred`. Page tests:
       a debt taken shows on the journal, a barred town refuses, a favour option appears only while owed and looks
       like the others (same role, same structure), an omen is recalled when its scene comes.
-- [ ] T151 [US6] Chronicles (`campaignChronicle.ts`): side leads per arc and the epilogue's mark lines in Markdown and
+- [X] T151 [US6] Chronicles (`campaignChronicle.ts`): side leads per arc and the epilogue's mark lines in Markdown and
       HTML; tests (escaped, no digits outside dates).
 
 **Checkpoint**: every mark lives, shows, returns and is remembered; older arcs replay exactly.
 
 ## Phase 26: Polish (stage 5)
 
-- [ ] T152 [P] Share links of rules-5 arcs round-trip (`share.test.ts`) and replay their marks; storage keeps
+- [X] T152 [P] Share links of rules-5 arcs round-trip (`share.test.ts`) and replay their marks; storage keeps
       `rules: 5`; `SharedArc` test with a rules-5 arc.
-- [ ] T153 [P] Update CLAUDE.md with a "Campaign plot (spec 020), stage 5: marks" section: `PLOT_RULES = 5`, rules-4
+- [X] T153 [P] Update CLAUDE.md with a "Campaign plot (spec 020), stage 5: marks" section: `PLOT_RULES = 5`, rules-4
       fixtures, `campaignMarks.ts` (stream, `applyMark`, `markFits`, `markWeight`, `limpDays`, `standingOf`), effects
       and `when` keys, favour options, omens, `{creditor}` / `{rival}`, side leads, epilogue lines, new stubs.
-- [ ] T154 Run `npm run test:run` (alone, no parallel runs), `npm run typecheck`, `npm run lint`, `npm run build`,
+- [X] T154 Run `npm run test:run` (alone, no parallel runs), `npm run typecheck`, `npm run lint`, `npm run build`,
       `npm run build-storybook`; fix anything red.
-- [ ] T155 Small screenshots (desktop 1280 px light, phone 390 px dark) of an injury on the sheet, the journal's side
+- [X] T155 Small screenshots (desktop 1280 px light, phone 390 px dark) of an injury on the sheet, the journal's side
       leads and an omen fulfilled, sent to the maintainer.
-- [ ] T156 Commit, push, open the PR "Spec 020 stage 5: lasting consequences", wait for green CI, squash-merge, then
+- [X] T156 Commit, push, open the PR "Spec 020 stage 5: lasting consequences", wait for green CI, squash-merge, then
       `git fetch origin master && git merge origin/master` and push.
 
 ## Dependencies (stage 5)

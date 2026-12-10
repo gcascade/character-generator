@@ -28,6 +28,7 @@ import {
 import { escapeHtml } from './arenaChronicle';
 import { label } from './labels';
 import { itineraryOf, mapOf, mapSvg } from './campaignMap';
+import { questOf } from './campaignQuest';
 
 /** A campaign told from its start to now (spec 018 FR-017, research R16): text or a page to print. */
 export type CampaignChronicle = {
@@ -42,6 +43,8 @@ export type CampaignChronicle = {
     itinerary: string;
     /** Spec 020 stage 2: what the company learned in an arc. */
     learned: string;
+    /** Spec 020 stage 5: the side leads still open. */
+    side: string;
   };
   /** The map of the travels (spec 019) as a standalone SVG, line glyphs only (prints in black and white). */
   map: string;
@@ -59,6 +62,8 @@ export type CampaignChronicle = {
     ending?: string;
     /** Spec 020 stage 2: the clues found in the arc, as facts. */
     learned?: string[];
+    /** Spec 020 stage 5: the marks made in this arc and still open (a town's standing goes with the last arc). */
+    side?: string[];
   }[];
   ending?: string;
   epilogue: { name: string; text: string }[];
@@ -93,6 +98,10 @@ export const chronicleOf = (
     key: string,
   ) => narratorLine(line, voice, locale, campaign, arc, key);
   const at = new Map(state.history.map((entry, i) => [entry, i]));
+  // Spec 020 stage 5: the marks still open, under the arc that made them.
+  const side = questOf(campaign, state, locale).sideQuests;
+  const sideLeads = (arc: number) =>
+    side.filter((q) => (q.arc ?? state.arc) === arc).map((q) => q.text);
   const arcs = byArc(state).map((entries, arc) => {
     const goal = goalOf(campaign, arc, locale);
     const villain = villainOf(campaign, arc, locale);
@@ -205,6 +214,7 @@ export const chronicleOf = (
           clueText(campaign, arc, id, 'found', locale),
         ),
       }),
+      ...(sideLeads(arc).length && { side: sideLeads(arc) }),
     };
   });
   const count = (ending: string) =>
@@ -272,6 +282,7 @@ export const chronicleOf = (
       map: t('campaign.map'),
       itinerary: t('campaign.map.itinerary'),
       learned: t('campaign.quest.known'),
+      side: t('campaign.quest.side'),
     },
     map,
     itinerary,
@@ -316,6 +327,14 @@ export const chronicleText = (c: CampaignChronicle): string => {
         `### ${c.labels.learned}`,
         '',
         ...arc.learned.map((l) => `- ${l}`),
+        '',
+      );
+    }
+    if (arc.side) {
+      out.push(
+        `### ${c.labels.side}`,
+        '',
+        ...arc.side.map((l) => `- ${l}`),
         '',
       );
     }
@@ -367,6 +386,10 @@ export const chronicleHtml = (
           .join('')}${
           arc.learned
             ? `<h3 class="act">${e(c.labels.learned)}</h3><ul>${arc.learned.map((l) => `<li>${e(l)}</li>`).join('')}</ul>`
+            : ''
+        }${
+          arc.side
+            ? `<h3 class="act">${e(c.labels.side)}</h3><ul>${arc.side.map((l) => `<li>${e(l)}</li>`).join('')}</ul>`
             : ''
         }${arc.ending ? `<p class="ending">${e(arc.ending)}</p>` : ''}</section>`,
     )

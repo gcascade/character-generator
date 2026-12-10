@@ -405,7 +405,10 @@ describe('Campaign page (spec 018)', () => {
     await userEvent.click(buttons[index]);
     const sheet = screen.getByRole('region', { name: 'The company' });
     for (const label of labels) {
-      expect(within(sheet).getAllByText(label).length).toBeGreaterThan(0);
+      // A sworn enemy has a face (spec 020 stage 4): "Sworn enemy: <name>".
+      expect(
+        within(sheet).getAllByText((text) => text.startsWith(label)).length,
+      ).toBeGreaterThan(0);
     }
   });
 

@@ -3,6 +3,7 @@ import {
   hungryCampaign,
   playedCampaign,
   marksCampaign,
+  omenCampaign,
 } from '@Test/stubs/Campaign.stubs';
 import { Meta, StoryObj } from '@storybook/react-vite';
 import Journal from './Journal';
@@ -23,3 +24,4 @@ export const Hungry: Story = { args: hungryCampaign() };
 /** Spec 020 stage 2: the quest section, with one clue found. */
 export const Quest: Story = { args: clueCampaign(1) };
 export const SideLeads: Story = { args: marksCampaign('all') };
+export const OmenFulfilled: Story = { args: omenCampaign(true) };

@@ -51,7 +51,8 @@ export type QuestView = {
   /** Stage 2: what else the company knows: studies, open rumours, friendly advice, what the watch saw. */
   knowledge: string[];
   /** Spec 020 stage 5: what outlives a scene and is still open (debts, favours, rivals, omens, towns), in words. */
-  sideQuests: { kind: SideQuestKind; text: string }[];
+  /** `arc`: where the mark was made (none for a town's standing, which belongs to the whole road). */
+  sideQuests: { kind: SideQuestKind; text: string; arc?: number }[];
 };
 
 export type SideQuestKind = 'debt' | 'favour' | 'rival' | 'omen' | 'standing';
@@ -72,22 +73,25 @@ const sideQuestsOf = (
     ...openDebts(state).map((d) => ({
       kind: 'debt' as const,
       text: named(texts.debt[d.size], { creditor: d.creditor }),
+      arc: d.arc,
     })),
     ...openFavours(state).map((f) => ({
       kind: 'favour' as const,
       text: named(texts.favour[f.way], { creditor: f.who }),
+      arc: f.arc,
     })),
     ...(rival && rival.fortune !== 'beaten'
       ? [
           {
             kind: 'rival' as const,
             text: named(texts.rival[rival.fortune], { rival: rival.id }),
+            arc: rival.arc,
           },
         ]
       : []),
     ...marks.omens
       .filter((o) => !o.fulfilled)
-      .map(() => ({ kind: 'omen' as const, text: texts.omen })),
+      .map((o) => ({ kind: 'omen' as const, text: texts.omen, arc: o.arc })),
     ...Object.entries(marks.standing)
       .filter(([, value]) => value !== 0)
       .map(([key, value]) => {
