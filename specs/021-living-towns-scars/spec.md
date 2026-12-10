@@ -1,0 +1,397 @@
+# Feature Specification: Living towns and lasting scars
+
+**Feature Branch**: `claude/cool-keller-vpldvo` (spec directory `specs/021-living-towns-scars`)
+
+**Created**: 2026-12-10
+
+**Status**: Draft
+
+**Input**: User description: "Living towns and lasting scars (spec 021), campaign mode, from the maintainer's playtest. (1) No
+fixed counts anywhere the player can feel them: arcs no longer have a length drawn in advance; an arc ends when the
+story brings it there. Confrontations have no fixed number of steps either: they end when one side breaks, and the
+villain acts between turns. A victory never ends with the villain simply fleeing. (2) Harsher, more varied failures.
+(3) Lasting afflictions that are not stats: phobias, handicaps, vows, blood curses, nightmares. (4) Living towns: a
+dominant people, districts, factions, standing per people and faction, town scenes that advance the arc. Without AI,
+English and French, seeded and replayed, older campaigns unchanged, nothing about the odds before a choice, no digits in
+story lines, phone and desktop, light and dark."
+
+## Context
+
+The maintainer played a full arc on the stage 6 page (spec 020) and reported:
+
+- **The end is predictable.** After about a dozen scenes the player knows the confrontation is coming. The arc length is
+  drawn in advance (6–12 scenes), so the plot does not respond to how well or badly the company plays.
+- **The final confrontation is flat.** A single successful roll in a chase scene ended the arc ("the villain flees… it is
+  done"), while a fight against a lieutenant over several rolls felt right. The maintainer explicitly rejected a fixed
+  number of steps ("forcing a number forces an ending").
+- **Failures cost too little.** Nine failed rolls out of twelve mostly gave "the encounter ends without much gain" or a
+  point of reputation.
+- **Towns do not move the story.** A town visit never advances the arc or reveals anything about the adversary; towns
+  are a list of shops.
+- **Wanted:** lasting afflictions that are not numbers (a phobia, a handicap…) with scenes tied to them, and towns that
+  react to who the company is (a people that rejects the company, shops that refuse it).
+
+This spec builds on spec 018 (campaign engine, towns, cast), 019 (map) and 020 (acts, clues, adversary, marks, play
+page). Spec 020's injuries, debts, favours, town standing, rivals and omens stay; this spec extends them rather than
+replacing them.
+
+## User Scenarios & Testing _(mandatory)_
+
+### User Story 1 - The story decides when the arc ends (Priority: P1)
+
+A player can no longer count scenes to know when the confrontation comes. The arc moves toward its end when the story
+does: the company has learned enough and chooses to strike, the adversary's scheme is complete and forces the
+confrontation, or the trail goes cold and the adversary slips away. Playing well (finding clues, gaining allies) brings
+the end sooner; failing often makes the arc longer, harder and more dangerous.
+
+**Why this priority**: the predictability of the end was the maintainer's main complaint, and every other story here
+relies on an arc whose pace responds to play.
+
+**Independent Test**: simulate many arcs with the same company and different choices; arcs vary in length according to
+how play went, and the end is reached by one of the three story causes, each told in words.
+
+**Acceptance Scenarios**:
+
+1. **Given** a company that finds every clue quickly, **When** it chooses to strike, **Then** the confrontation begins
+   without waiting for a set number of scenes.
+2. **Given** a company that fails most rolls and finds nothing, **When** the adversary's scheme reaches its last stage,
+   **Then** the adversary forces the confrontation, and the narrator says why it comes now.
+3. **Given** a company that keeps failing and never closes in, **When** the trail goes cold, **Then** the arc ends with
+   the adversary out of reach, told as such (not as a victory), and the adversary may return later.
+4. **Given** two arcs of the same campaign, **When** the player compares them, **Then** nothing on the page (no count,
+   bar or number) told in advance how many scenes were left.
+
+---
+
+### User Story 2 - A confrontation that lasts as long as the fight does (Priority: P1)
+
+The final confrontation is a fight of wills with no fixed number of exchanges. The adversary has a resolve and the
+company has its own; each exchange wears one side down. Between exchanges the adversary acts: it calls reinforcements,
+tries to flee, bargains, surrenders, sacrifices a lieutenant or turns on its own allies. The fight ends when one side
+breaks, which may take two exchanges or seven. The ending tells exactly what happened to the adversary.
+
+**Why this priority**: the maintainer found the single-roll ending flat and the lieutenant fight right; this is the
+moment the whole arc leads to.
+
+**Independent Test**: play confrontations in simulation; their length varies with the rolls, the adversary takes actions
+between exchanges, and every ending names the adversary's fate.
+
+**Acceptance Scenarios**:
+
+1. **Given** a confrontation where the company wins every exchange decisively, **When** the adversary's resolve breaks
+   early, **Then** the fight ends after only a few exchanges with a clear victory.
+2. **Given** a confrontation that goes back and forth, **When** neither side breaks, **Then** the fight goes on, and the
+   adversary's actions change the situation (new foes arrive, an escape is attempted, a deal is offered).
+3. **Given** the adversary tries to flee during the fight, **When** the company fails to stop it, **Then** the arc does
+   not end as a plain victory: the ending says the adversary escaped, and what the company gained anyway.
+4. **Given** the company wins, **When** the ending is told, **Then** it says what became of the adversary (taken, slain,
+   banished, surrendered, broken), never "the adversary flees" followed by "it is done".
+5. **Given** the adversary offers a bargain, **When** the player accepts or refuses, **Then** each answer changes the
+   ending, and accepting may leave a lasting mark (a debt, a vow, a grudge).
+
+---
+
+### User Story 3 - Failures that cost something (Priority: P1)
+
+A failed roll leaves a mark more often, and the marks are varied: an item or a relic is lost (stolen, broken, left
+behind in a flight, confiscated), an ally turns away, a debt is taken on, the company's name spreads for the wrong
+reasons. A run of failures makes things worse: the next failure costs more, and danger rises.
+
+**Why this priority**: without real costs, choices do not matter; the maintainer failed nine rolls out of twelve and
+felt no pressure.
+
+**Independent Test**: simulate arcs; compare how often failures leave a lasting consequence and how much worse a run of
+failures is, against today's figures.
+
+**Acceptance Scenarios**:
+
+1. **Given** a member carrying a relic, **When** a scene fails badly in a way the scene names (a theft, a fall, a
+   flight), **Then** the relic can be lost, the tale says how, and it disappears from the bag.
+2. **Given** a company that has just failed two rolls in a row, **When** it fails again, **Then** the consequence is
+   heavier than a first failure would have been.
+3. **Given** a failure in a scene with an ally present, **When** it goes badly, **Then** the ally may turn cold or leave,
+   and later scenes reflect it.
+4. **Given** any consequence of a failure, **When** it is shown, **Then** it is told in words, with no digits in the
+   story lines.
+
+---
+
+### User Story 4 - Lasting afflictions that are not numbers (Priority: P2)
+
+A member can carry a lasting affliction: a phobia (fire, deep water, the undead, heights, crowds, closed spaces), a
+handicap (a lost hand, a bad eye, muteness, a limp from spec 020), a vow (never to lie, never to draw first blood), a
+blood curse, recurring nightmares. Each one changes the game in a way the player can feel without reading a number:
+some choices are closed to that member or play differently, some scenes appear because of it, and the member's sheet
+says what they carry. Afflictions come mostly from critical failures, lost fights and dark bargains. Some can be
+overcome through scenes built for that (facing the fear, keeping the vow at a cost, lifting the curse).
+
+**Why this priority**: the maintainer asked for permanent consequences that are not stats; they give each member a
+story.
+
+**Independent Test**: give a member a phobia of fire; scenes with fire show the effect on that member's choices; a scene
+to face the fear exists and can end the phobia.
+
+**Acceptance Scenarios**:
+
+1. **Given** a member afraid of deep water, **When** a scene asks someone to swim or dive, **Then** that member cannot
+   lead that option (the card says why in words), or leads it with the fear told in the outcome.
+2. **Given** a mute member, **When** the company must talk its way through, **Then** that member cannot lead spoken
+   options, and the sheet explains it.
+3. **Given** a member bound by a vow never to lie, **When** a deception option comes up, **Then** taking it with that
+   member breaks the vow, with a lasting consequence the tale tells.
+4. **Given** a member with an affliction, **When** a scene built around it is drawn (a nightmare at camp, a fire in a
+   town), **Then** the scene names the member and its outcome can deepen or ease the affliction.
+5. **Given** a member who overcomes a phobia through its scene, **When** the sheet is opened, **Then** the phobia is gone
+   and the member keeps a title or a line in the epilogue that remembers it.
+
+---
+
+### User Story 5 - Towns with a people, districts and factions (Priority: P2)
+
+Each town has a dominant people (one of the playable races, or mixed), districts (a market, a harbour, a temple quarter,
+a noble hill, a slum…) and factions (a guild, a temple, a watch, a criminal ring, a noble house). The company has a
+standing with each people and each faction, built by its deeds across the campaign. In a town whose people or faction
+shuns the company, some buildings refuse it, prices change, a guard follows it, and members of that people inside the
+company may be welcomed or shunned on their own.
+
+**Why this priority**: the maintainer asked to develop towns; this is the frame for every town story.
+
+**Independent Test**: lower the company's standing with dwarves; in a dwarven town, some shops refuse the company and say
+why, and a scene with a watchman following the company can occur.
+
+**Acceptance Scenarios**:
+
+1. **Given** the company is rejected by the dwarves, **When** it enters a dwarven town, **Then** the town header says how
+   the town sees the company in words, some buildings are shut with a reason, and a guard may follow it.
+2. **Given** a company with an elf among its members, **When** it enters an elven town where the company itself is
+   unknown, **Then** the elf may be welcomed (a better price, a rumour, a door opened) in a way the tale tells.
+3. **Given** the company helped a faction, **When** it returns to a town where that faction holds a district, **Then**
+   the faction's people treat it better there, and the change is told.
+4. **Given** standing changes, **When** the player opens the journal, **Then** the company's standing with peoples and
+   factions it has met is listed in words, never in numbers.
+
+---
+
+### User Story 6 - Towns that move the story (Priority: P2)
+
+A town visit can now advance the arc. Town scenes can reveal clues about the adversary, bring the adversary's people into
+the town (a lieutenant in disguise, a spy, a purchased guard), let the company recruit help for the confrontation, or
+pay debts and settle grudges. Time spent in town counts toward the adversary's scheme, so lingering has a cost.
+
+**Why this priority**: the maintainer felt the plot could not progress in towns.
+
+**Independent Test**: simulate arcs; a share of clues is found in towns, and town scenes appear in the arc's progress
+like other scenes.
+
+**Acceptance Scenarios**:
+
+1. **Given** the company is in a town during the hunt for the adversary, **When** it visits a building, **Then** a scene
+   tied to the adversary can occur there and give a clue.
+2. **Given** the company spends many days in town, **When** it leaves, **Then** the adversary's scheme has advanced, as
+   the narrator says.
+3. **Given** the adversary's people are in town, **When** the company is careless (a failure in a town scene), **Then**
+   the adversary learns of the company, and later scenes show it.
+
+---
+
+### User Story 7 - Town life tied to who the company is (Priority: P3)
+
+New town events draw on everything the company carries: its standing with peoples and factions, members' afflictions,
+members' race and class, debts and rivals. A member afraid of crowds struggles at the market; a member of the town's
+people is recognised; a creditor's men wait at the gate; the temple offers to lift a curse at a price.
+
+**Why this priority**: it makes towns feel alive and ties the new systems together, but the earlier stories stand
+without it.
+
+**Independent Test**: play a town with a member who has an affliction and a company with a debt; at least one event
+tied to each can occur and names the right member.
+
+**Acceptance Scenarios**:
+
+1. **Given** a member afraid of crowds, **When** the company goes to a market district, **Then** an event about that
+   member's fear can occur.
+2. **Given** a cursed member, **When** the company enters a temple district, **Then** an offer to lift the curse can be
+   made, with a price or a task.
+
+---
+
+### Edge Cases
+
+- A campaign started before this spec: its arcs keep their drawn length, their confrontations and their failures exactly
+  as they were; only arcs begun after the update use the new rules (as with spec 020's rules gate).
+- An arc that would never end (the company keeps failing and never strikes): the adversary's scheme still advances with
+  time, so every arc reaches an end; there is a firm ceiling far above normal play, never shown.
+- A confrontation that would never end: each exchange wears both sides down, so it always ends; a ceiling exists, never
+  shown.
+- A company of one: the confrontation still works; the adversary's actions adapt (no "turns on its allies" against a
+  lone hero if it makes no sense).
+- Every member has an affliction that closes an option: at least one option of every decision stays open to someone, or
+  the scene offers a way out.
+- A relic that is needed for a clue or a weakness is lost: the clue or weakness can still be reached another way.
+- The company's standing with a people is low and every town on the map is of that people: some service (supplies, a
+  bed) stays available somewhere, at a higher price or a worse place.
+- A member of the town's dominant people is also hated by that people for a past deed: the personal grudge wins, and the
+  tale says so.
+- A non-binary or unknown-gender name in French texts: no agreement with names of unknown gender.
+
+## Requirements _(mandatory)_
+
+### Functional Requirements
+
+**Rules gate and compatibility**
+
+- **FR-001**: Arcs begun after this update MUST use the new rules; arcs begun before MUST replay exactly as they were
+  told, including their length, confrontations and failures.
+- **FR-002**: Campaigns MUST remain fully reconstructible from their stored inputs (seed and choices); no new state is
+  stored beyond inputs.
+- **FR-003**: Shared arc links MUST keep working for arcs of every rules version.
+
+**Arc pace (US1)**
+
+- **FR-010**: New arcs MUST NOT have a length decided in advance; the move to the confrontation MUST come from the story:
+  the company chooses to strike once it knows enough, the adversary's scheme completes, or the trail goes cold.
+- **FR-011**: Finding clues, gaining allies and succeeding MUST bring the confrontation sooner; failing and losing time
+  MUST delay it and raise the danger of the scenes in between.
+- **FR-012**: The adversary's scheme MUST advance with time and with the company's failures, so that every arc reaches an
+  end; a hidden ceiling MUST prevent endless arcs.
+- **FR-013**: The page MUST NOT show any count, gauge or number that lets the player predict how many scenes remain; the
+  trail (spec 020) shows the hunt's progress only in words and drawn position.
+- **FR-014**: When the trail goes cold, the arc MUST end with an ending that says so, and the adversary MUST be able to
+  return in a later arc.
+
+**Confrontations (US2)**
+
+- **FR-020**: A new arc's confrontation MUST have no fixed number of exchanges; it MUST end when the adversary's resolve
+  or the company's breaks.
+- **FR-021**: Each exchange MUST wear down one side or both, depending on the outcome; criticals wear more.
+- **FR-022**: Between exchanges, the adversary MUST be able to act: call reinforcements, try to flee, bargain, surrender,
+  sacrifice or turn on its own people; the choice MUST depend on the fight so far (losing adversaries flee or bargain
+  more, winning ones press).
+- **FR-023**: The player MUST see the state of the fight in words (the adversary falters, the company holds), never as
+  numbers.
+- **FR-024**: Every confrontation ending MUST name the adversary's fate; a victory MUST NOT be told as the adversary
+  fleeing; an escape during the fight MUST end the arc as an escape, with what the company gained.
+- **FR-025**: A bargain accepted during a confrontation MUST change the ending and MAY leave a lasting mark (debt, vow,
+  grudge).
+- **FR-026**: Clues found during the arc MUST keep weighing on the confrontation (spec 020 stage 2): known weaknesses wear
+  the adversary faster, a known way in avoids reinforcements, and so on.
+
+**Failures (US3)**
+
+- **FR-030**: Failures and critical failures in new arcs MUST leave a lasting consequence more often than today, measured
+  by simulation (see SC-004).
+- **FR-031**: A failure MUST be able to cost an item or a relic (stolen, broken, left behind, confiscated) when the scene
+  makes it plausible; the tale MUST say how, and the item MUST leave the bag.
+- **FR-032**: A failure MUST be able to cost an ally (attitude falls, the ally leaves), bring a debt, or worsen the
+  company's standing with a people or faction.
+- **FR-033**: Consecutive failures MUST make the next consequence heavier and the scenes more dangerous, until a success
+  breaks the run.
+- **FR-034**: Every consequence MUST be told in words after the roll; no digits appear in story lines (gold, rations and
+  the day in the game bar stay as today).
+
+**Afflictions (US4)**
+
+- **FR-040**: A member MUST be able to carry lasting afflictions of these kinds: phobias (fire, deep water, the undead,
+  heights, crowds, closed spaces), handicaps (lost hand, bad eye, muteness, and spec 020's limp, scar, blind eye and stiff
+  hand), vows, blood curses and nightmares.
+- **FR-041**: Each affliction MUST change play without numbers: it closes options to that member (the card says why in
+  words), changes how an option is told, or brings scenes of its own; it MUST NOT be a plain skill malus only.
+- **FR-042**: Afflictions MUST come mostly from critical failures, lost fights and bargains; each scene that can give one
+  MUST say which.
+- **FR-043**: Some afflictions MUST be overcome through scenes (facing a fear, lifting a curse, keeping a vow at a cost);
+  an overcome affliction MUST be remembered (a title or an epilogue line).
+- **FR-044**: A member MUST carry a limited number of afflictions, so that a member is never unplayable.
+- **FR-045**: At least one option of every decision MUST stay available to someone in the company.
+- **FR-046**: The member's sheet MUST list afflictions in words with an explanation, and the chronicle and epilogue MUST
+  mention them.
+
+**Towns (US5, US6, US7)**
+
+- **FR-050**: Each town MUST have a dominant people (one of the playable races, or mixed), districts drawn from a fixed
+  set, and factions; towns MUST keep their names and sizes from spec 018.
+- **FR-051**: The company MUST have a standing with each people and each faction it has dealt with, in words (from hated
+  to honoured), built by its deeds; spec 020's per-town standing MUST keep working beside it.
+- **FR-052**: In a town, the company's standing with the town's people and factions MUST change which buildings serve it,
+  at what price, and which events occur (a guard following the company, a faction's envoy, a refusal).
+- **FR-053**: Each member's people MUST matter in towns: a member of the dominant people may be welcomed or recognised,
+  a member of a people the town distrusts may be refused or watched.
+- **FR-054**: Town scenes MUST be able to advance the arc: give clues, bring the adversary's people into the town, help
+  prepare the confrontation; days spent in town MUST count toward the adversary's scheme.
+- **FR-055**: New town events MUST draw on standing, afflictions, members' race and class, debts and rivals, and MUST
+  name the members concerned.
+- **FR-056**: The town header MUST show the town's people, the current district and how the town sees the company, in
+  words; the journal MUST list standing with peoples and factions met.
+
+**Cross-cutting**
+
+- **FR-060**: Everything MUST work without AI, from shipped content in English and French with the same scenes in both.
+- **FR-061**: French texts MUST follow the project's rules: narrow no-break space before `: ; ! ?` and inside « »,
+  no name after an elidable word, and no participle or adjective agreeing with a name whose gender varies.
+- **FR-062**: Nothing about the odds MUST be shown before a choice; cards keep the same shape whatever lies behind them
+  (spec 020).
+- **FR-063**: The new elements MUST work on phone and desktop, in light and dark mode, with the stage 6 page; animations
+  MUST respect reduced motion.
+- **FR-064**: Hidden values (resolve, scheme progress, ceilings, standing scores, discontent) MUST NOT be rendered; a test
+  MUST compare renders to check it.
+- **FR-065**: New names (peoples' towns, factions, districts) MUST NOT come from existing settings.
+
+### Key Entities
+
+- **Arc pace**: how close the arc is to its end, driven by what the company has learned, the adversary's scheme and the
+  run of failures; replayed, never shown as a number.
+- **Confrontation**: the final fight of a new arc: both sides' resolve, the exchanges so far, the adversary's actions,
+  and the fate it ends with.
+- **Failure run**: how many rolls the company has failed in a row; it raises the cost of the next failure and the danger.
+- **Lost item**: an item or relic that left the bag, with how (stolen, broken, left behind, confiscated) and by whom;
+  some can be recovered.
+- **Affliction**: a lasting condition on a member (kind, origin, scenes it brings, options it closes, whether it can be
+  overcome, whether it was).
+- **People standing / faction standing**: how a people or a faction sees the company, from hated to honoured, with the
+  deeds that shaped it.
+- **Town profile**: a town's dominant people, districts and factions, added to spec 018's town (name, size, buildings).
+- **District**: a part of a town (market, harbour, temple quarter, noble hill, slums, guild row…) with its buildings,
+  faction and events.
+- **Faction**: a guild, temple, watch, criminal ring or noble house, present in some towns, with its own standing.
+
+## Success Criteria _(mandatory)_
+
+### Measurable Outcomes
+
+- **SC-001**: Over 1,000 simulated new arcs, arc lengths are spread widely and depend on play: arcs where the company
+  found every clue are on average clearly shorter than arcs where it found none, and no single length holds more than a
+  fifth of arcs.
+- **SC-002**: Over 1,000 simulated confrontations, the number of exchanges ranges from two to at least seven, the
+  adversary acts between exchanges in most of them, and every one ends with a named fate.
+- **SC-003**: No confrontation victory in simulation is told with the adversary fleeing; every escape ends as an escape.
+- **SC-004**: In simulation, at least half of the failures and nearly all critical failures in new arcs leave a lasting
+  consequence (item, ally, debt, standing, affliction, injury), against today's figure measured before the change.
+- **SC-005**: Over many simulated arcs, at least one clue in five is found in a town.
+- **SC-006**: Every affliction kind can be given, shows its effect on at least one kind of scene, and every affliction
+  that can be overcome has at least two scenes to do it, in both languages.
+- **SC-007**: In every simulated decision, at least one option is available to someone, whatever the company's
+  afflictions.
+- **SC-008**: Campaigns recorded before this update replay to identical arcs (100%), and their shared links still open.
+- **SC-009**: No rendered page, journal, chronicle or link of a new arc contains a hidden value (resolve, scheme progress,
+  failure run, standing score) or a digit in story lines.
+- **SC-010**: The maintainer, playing one arc, does not know in advance when the confrontation will come, and finds the
+  confrontation and the failures more tense than before.
+
+## Later _(not in this spec)_
+
+- Painted town district illustrations.
+- Afflictions shared across campaigns for a character saved in My collection.
+- Trading relics between members, or a relic's own story across arcs.
+
+## Assumptions
+
+- Spec 020 stays: acts, vigils, clues, the point of no return, the adversary's schemes and lieutenants, marks (injuries,
+  debts, favours, per-town standing, rivals, omens) and the stage 6 page. Acts remain as the arc's shape (lead, hunt,
+  confrontation) but no longer have lengths drawn in advance.
+- The point of no return (strike or prepare) stays the player's way to choose to strike; it is offered once the company
+  knows enough, instead of after a set number of scenes.
+- The adversary's scheme (three stages, spec 020 stage 4) becomes the clock that forces the confrontation.
+- Spec 020's injuries (limp, scar, blind eye, stiff hand) become handicaps of the affliction system, keeping their
+  effects for older arcs.
+- The twelve towns of spec 018 keep their names and sizes; their people, districts and factions are new data.
+- Content (scenes, afflictions, districts, factions) is generated by the Python builder kept outside the repo, as before.
+- Delivered in stages, each its own PR, as with spec 020; the plan decides the cut.
