@@ -34,6 +34,7 @@ import {
   type Season,
   type SceneOption,
   type Situation,
+  type SituationWhen,
   type Stage,
   type Who,
   type Act,
@@ -977,7 +978,7 @@ const memberFits = (
   situation: Situation,
   id: string,
 ) => {
-  const when = situation.when ?? {};
+  const when = whenOf(situation);
   const character = characterOf(campaign, id);
   if (!character) return false;
   if (when.betrayer && id !== state.betrayer) return false;
@@ -1017,6 +1018,51 @@ const fittingMembers = (
 ) =>
   freeMembers(state).filter((id) => memberFits(state, campaign, situation, id));
 
+/** Every condition a situation may set, in one order (spec 020 stage 5: replays read them thousands of times). */
+const WHEN_KEYS = [
+  'classes',
+  'alignments',
+  'weakness',
+  'trait',
+  'secret',
+  'rumour',
+  'dire',
+  'members',
+  'minGold',
+  'noSupplies',
+  'recruit',
+  'desperate',
+  'betrayer',
+  'cast',
+  'attitude',
+  'clue',
+  'lieutenant',
+  'move',
+  'sworn',
+  'debt',
+  'favour',
+  'standing',
+  'rival',
+  'omen',
+  'injury',
+] as const satisfies readonly (keyof SituationWhen)[];
+const WHENS = new WeakMap<Situation, SituationWhen>();
+/**
+ * A situation's conditions with every key present in the same order: one object shape for all situations keeps the
+ * many reads in `fits`, `memberFits` and `weightOf` fast. Same values as `situation.when ?? {}`.
+ */
+const whenOf = (situation: Situation): SituationWhen => {
+  let when = WHENS.get(situation);
+  if (!when) {
+    const source = (situation.when ?? {}) as Record<string, unknown>;
+    when = Object.fromEntries(
+      WHEN_KEYS.map((key) => [key, source[key]]),
+    ) as SituationWhen;
+    WHENS.set(situation, when);
+  }
+  return when;
+};
+
 const fits = (
   state: CampaignState,
   campaign: Campaign,
@@ -1024,7 +1070,7 @@ const fits = (
   // Counted once per draw by the caller (replays draw thousands of times).
   free = freeMembers(state).length,
 ) => {
-  const when = situation.when ?? {};
+  const when = whenOf(situation);
   if (when.members?.min && free < when.members.min) return false;
   if (when.members?.max && free > when.members.max) return false;
   if (when.minGold && state.gold < when.minGold) return false;
@@ -1130,25 +1176,26 @@ const weightOf = (
   campaign: Campaign,
   situation: Situation,
 ) => {
+  const when = whenOf(situation);
   let weight = situation.weight ?? 1;
   // Side characters come back (stage 5): first those not met yet, then the ones whose feelings have turned.
-  if (situation.when?.cast) {
+  if (when.cast) {
     const cast = castFit(state, campaign, situation);
     if (cast && state.lastSeen[cast.id] === undefined) weight *= T.castWeight;
-    if (situation.when.attitude) weight *= T.attitudeWeight;
+    if (when.attitude) weight *= T.attitudeWeight;
   }
   // Small companies meet more newcomers (R12); the betrayer's hour comes fast.
-  if (situation.when?.recruit) weight *= T.recruitWeights[companySize(state)];
-  if (situation.when?.betrayer) weight *= T.betrayalWeight;
+  if (when.recruit) weight *= T.recruitWeights[companySize(state)];
+  if (when.betrayer) weight *= T.betrayalWeight;
   const last = state.told[situation.id];
   if (last !== undefined && last >= state.arc - 2) weight *= 0.3;
   // A dire state calls its remedies and its hunters (R5), hunger its food.
-  if (situation.when?.dire) weight *= 3;
-  if (situation.when?.noSupplies) weight *= 3;
+  if (when.dire) weight *= 3;
+  if (when.noSupplies) weight *= 3;
   // A rumour heard in town leads somewhere (stage 3).
-  if (situation.when?.rumour) weight *= 3;
+  if (when.rumour) weight *= 3;
   // Stage 2: the trail leads to what is still unknown.
-  if (situation.when?.clue) weight *= T.clueWeight;
+  if (when.clue) weight *= T.clueWeight;
   // The place shows (R8): its own situations come first, and dangerous roads bring encounters.
   if (situation.places) weight *= 1.5;
   if (situation.kind === 'encounter') {
@@ -1156,10 +1203,10 @@ const weightOf = (
   }
   // Spec 020 stage 4: the adversary's people come after a move, sworn enemies come back, favourite haunts.
   if (hasAdversary(campaign, state.arc)) {
-    if (situation.when?.lieutenant && state.moves.includes('lieutenant'))
+    if (when.lieutenant && state.moves.includes('lieutenant'))
       weight *= T.moveWeight;
-    if (situation.when?.move) weight *= T.moveWeight;
-    if (situation.when?.sworn) weight *= T.swornWeight;
+    if (when.move) weight *= T.moveWeight;
+    if (when.sworn) weight *= T.swornWeight;
     const haunts = situation.places && villainAt(campaign, state.arc)?.places;
     if (haunts && situation.places!.some((p) => haunts.includes(p)))
       weight *= T.placeWeight;
