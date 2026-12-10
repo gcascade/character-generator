@@ -3,6 +3,7 @@ import DialogueView, { type SpokenLine } from '../dialogueView/DialogueView';
 import React, { FC, useEffect, useRef, useState } from 'react';
 import { reducedMotion, useTypewriter } from '../../../hooks/useTypewriter';
 import { useT } from '../../../i18n';
+import { DISPLAY_FONT } from '../../../themes/themes';
 import type { Character } from '../../../types/character';
 import PortraitStack from '../../arena/portraitStack/PortraitStack';
 
@@ -31,7 +32,9 @@ const Line: FC<{
   step?: number;
   instant: boolean;
   onDone: VoidFunction;
-}> = ({ line, step, instant, onDone }) => {
+  /** Stage 6: the scene's first paragraph opens on a drop cap. */
+  initial?: boolean;
+}> = ({ line, step, instant, onDone, initial }) => {
   const length = line.dialogue
     ? line.dialogue.reduce((n, l) => n + l.text.length, 0)
     : line.text.length;
@@ -45,12 +48,28 @@ const Line: FC<{
       onClick={skip}
       sx={{
         m: 0,
+        // Stage 6: the narrator speaks from a dark bubble.
         ...(line.narrator && {
           fontStyle: 'italic',
-          color: 'text.secondary',
-          borderLeft: 3,
-          borderColor: 'secondary.main',
-          pl: 1.5,
+          bgcolor: 'campaign.bar',
+          color: 'campaign.onBar',
+          borderRadius: 2,
+          px: 2,
+          py: 1,
+          boxShadow: 1,
+          justifySelf: 'start',
+          maxWidth: '52rem',
+        }),
+        ...(initial && {
+          '&::first-letter': {
+            float: 'left',
+            fontFamily: DISPLAY_FONT,
+            fontSize: '3.4em',
+            lineHeight: 0.85,
+            pr: 1,
+            pt: 0.5,
+            color: 'primary.main',
+          },
         }),
         ...(line.leaving && {
           borderTop: 1,
@@ -88,6 +107,10 @@ const TaleView: FC<TaleViewProps> = ({
   }, [finished]);
 
   const visible = instant ? lines : lines.slice(0, told + 1);
+  // The first plain paragraph of a scene (not a narrator's line, a leaving or speech).
+  const initial = lines.findIndex(
+    (l) => !l.narrator && !l.leaving && !l.dialogue && l.text.length > 80,
+  );
   return (
     <Box
       component="section"
@@ -118,6 +141,7 @@ const TaleView: FC<TaleViewProps> = ({
           {visible.map((line, i) => (
             <Line
               key={`${i}-${instant}`}
+              initial={i === initial}
               line={line}
               step={step}
               instant={instant}

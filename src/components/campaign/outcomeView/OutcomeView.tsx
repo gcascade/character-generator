@@ -21,6 +21,7 @@ import {
 } from '../../../content/campaignText';
 import { useLocale, useT } from '../../../i18n';
 import { outcomeToken } from '../../../themes/palette';
+import { DISPLAY_FONT } from '../../../themes/themes';
 import type { Campaign, Entry, Outcome } from '../../../types/campaign';
 import HintChip from '../../common/hintChip/HintChip';
 
@@ -91,16 +92,42 @@ const OutcomeView: FC<OutcomeViewProps> = ({ entry, text, exit, campaign }) => {
           flexWrap: 'wrap',
         }}
       >
-        <Chip
-          icon={<Icon />}
-          label={t(`campaign.outcome.${entry.outcome}`)}
+        {/* Stage 6: the outcome as a wax seal. */}
+        <Box
+          role="img"
+          aria-label={t(`campaign.outcome.${entry.outcome}`)}
+          data-seal={entry.outcome}
           sx={{
+            width: 64,
+            height: 64,
+            flexShrink: 0,
+            borderRadius: '50%',
+            display: 'grid',
+            placeItems: 'center',
+            textAlign: 'center',
             bgcolor: outcomeToken(entry.outcome),
             color: 'badgeText.main',
-            fontWeight: 700,
-            '& .MuiChip-icon': { color: 'inherit' },
+            boxShadow:
+              'inset 0 -4px 8px color-mix(in srgb, currentColor 25%, transparent), 0 2px 4px color-mix(in srgb, var(--mui-palette-text-primary) 35%, transparent)',
+            transform: 'rotate(-8deg)',
+            p: 0.5,
           }}
-        />
+        >
+          <Icon sx={{ fontSize: 18 }} aria-hidden />
+          <Typography
+            component="span"
+            aria-hidden
+            sx={{
+              fontFamily: DISPLAY_FONT,
+              fontWeight: 700,
+              fontSize: '0.55rem',
+              lineHeight: 1.05,
+              textTransform: 'uppercase',
+            }}
+          >
+            {t(`campaign.outcome.${entry.outcome}`)}
+          </Typography>
+        </Box>
         <Typography variant="body2" color="text.secondary">
           {roll}
         </Typography>
