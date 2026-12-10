@@ -1001,9 +1001,6 @@
   "campaign.sheet.skills": "Skills",
   "campaign.sheet.close": "Close",
   "campaign.sheet.age": "{age} years old",
-  "campaign.journal.quests": "Quests",
-  "campaign.journal.encounters": "Encounters",
-  "campaign.journal.company": "Company",
   "campaign.journal.close": "Close the journal",
   "campaign.journal.tabs": "Journal sections",
   "campaign.quest.inProgress": "In progress",
@@ -1021,5 +1018,9 @@
   "campaign.tab.company": "Company",
   "campaign.tab.map": "Map",
   "campaign.tab.news": "Something new",
-  "campaign.keys.hint": "Keys: 1 to 9 choose, J opens the journal, M the map, C the company, Escape closes."
+  "campaign.keys.hint": "Keys: 1 to 9 choose, J opens the journal, M the map, C the company, Escape closes.",
+  "campaign.journal.tab.quests": "Quests",
+  "campaign.journal.tab.tale": "Tale",
+  "campaign.journal.tab.encounters": "Encounters",
+  "campaign.journal.tab.company": "Company"
 }

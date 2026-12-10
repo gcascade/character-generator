@@ -1001,9 +1001,6 @@
   "campaign.sheet.skills": "Compétences",
   "campaign.sheet.close": "Fermer",
   "campaign.sheet.age": "{age} ans",
-  "campaign.journal.quests": "Quêtes",
-  "campaign.journal.encounters": "Rencontres",
-  "campaign.journal.company": "Compagnie",
   "campaign.journal.close": "Fermer le journal",
   "campaign.journal.tabs": "Parties du journal",
   "campaign.quest.inProgress": "En cours",
@@ -1021,5 +1018,9 @@
   "campaign.tab.company": "Compagnie",
   "campaign.tab.map": "Carte",
   "campaign.tab.news": "Du nouveau",
-  "campaign.keys.hint": "Touches : 1 à 9 pour choisir, J ouvre le journal, M la carte, C la compagnie, Échap ferme."
+  "campaign.keys.hint": "Touches : 1 à 9 pour choisir, J ouvre le journal, M la carte, C la compagnie, Échap ferme.",
+  "campaign.journal.tab.quests": "Quêtes",
+  "campaign.journal.tab.tale": "Récit",
+  "campaign.journal.tab.encounters": "Rencontres",
+  "campaign.journal.tab.company": "Compagnie"
 }
