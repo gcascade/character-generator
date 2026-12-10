@@ -280,9 +280,9 @@ const QuestJournal: FC<QuestJournalProps> = ({
       fullScreen={phone}
       maxWidth="lg"
       fullWidth
-      aria-label={t('campaign.journal')}
       slotProps={{
         paper: {
+          'aria-label': t('campaign.journal'),
           sx: {
             bgcolor: 'campaign.page',
             color: 'campaign.onPage',
