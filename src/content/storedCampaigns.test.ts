@@ -2,7 +2,7 @@ import { PLOT_RULES } from './campaignPlot';
 import { onward } from '../../test/stubs/Campaign.stubs';
 import { generateRandomCharacter } from './generate';
 import { withSeededRandom } from './random';
-import { choose, replay, startCampaign, startState } from './campaign';
+import { choose, drawArc, replay, startCampaign, startState } from './campaign';
 import {
   CAMPAIGNS_KEY,
   MAX_CAMPAIGNS,
@@ -72,13 +72,15 @@ describe('stored campaigns (spec 018)', () => {
       ],
     });
     const [repaired] = parseStoredCampaigns(raw).campaigns;
-    // An arc stored without plot rules was begun before spec 020: it keeps none.
-    const { rules, ...drawn } = startCampaign(
-      campaign.company.map((m) => m.character),
-      campaign.seed,
-    ).arcs[0];
-    expect(rules).toBe(PLOT_RULES);
-    expect(repaired.arcs[0]).toEqual(drawn);
+    // An arc stored without plot rules was begun before spec 020: it keeps none and gets the old draw.
+    expect(repaired.arcs[0].rules).toBeUndefined();
+    expect(repaired.arcs[0]).toMatchObject(drawArc(campaign.seed, 0, []));
+    expect(
+      startCampaign(
+        campaign.company.map((m) => m.character),
+        campaign.seed,
+      ).arcs[0].rules,
+    ).toBe(PLOT_RULES);
   });
 
   it('keeps plot rules, clamps newer ones and drops invalid ones (spec 020)', () => {

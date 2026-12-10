@@ -882,9 +882,9 @@ languages; the plain text remains for chronicles and screen readers.
   with every building refused (reason `closed`) and "leave"; the bounty move does not escalate to a sworn enemy;
   dialogues show after the scene's first sentence, and the chronicles keep the plain text (no quoted lines yet);
   the four lieutenant dialogues are `lt-parley`, `lt-feast`, `lt-duel` and `lt-ledger`.
-- [ ] T128 Run `npm run test:run`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run build-storybook`;
+- [X] T128 Run `npm run test:run`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run build-storybook`;
       fix anything red.
-- [ ] T129 Small screenshots (desktop 1280 px light, phone 390 px dark) of a move told before the hunt, the journal's
+- [X] T129 Small screenshots (desktop 1280 px light, phone 390 px dark) of a move told before the hunt, the journal's
       "adversary's people", and a dialogue scene, sent to the maintainer.
 - [ ] T130 Commit, push, open the PR "Spec 020 stage 4: the adversary and dialogues", wait for green CI,
       squash-merge, then `git fetch origin master && git merge origin/master` and push.
