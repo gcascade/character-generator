@@ -8,6 +8,8 @@ import {
   conditionsOf,
   daysWord,
   isQuiet,
+  keyOf,
+  keyedOptions,
   newsOf,
   previousScene,
   reputationWord,
@@ -100,5 +102,18 @@ describe('campaign view helpers (spec 020 stage 6)', () => {
     const after = structuredClone(before);
     after.clues = [...after.clues, 'weakness'];
     expect(newsOf(before, after).clues).toEqual(['weakness']);
+  });
+});
+
+describe('keys of the options (spec 020 stage 6)', () => {
+  it('numbers the available options in display order', () => {
+    const options = [
+      { index: 0, available: true },
+      { index: 1, available: false },
+      { index: 2, available: true },
+    ];
+    expect(keyedOptions(options).map((o) => o.index)).toEqual([0, 2]);
+    expect(keyOf(options, options[2])).toBe('2');
+    expect(keyOf(options, options[1])).toBeUndefined();
   });
 });

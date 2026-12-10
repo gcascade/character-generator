@@ -1,69 +1,26 @@
 import {
-  AccountBalance as GuildHallIcon,
   ArrowBack as BackIcon,
   DirectionsWalk as ErrandIcon,
-  AutoFixHigh as MageTowerIcon,
-  Church as TempleIcon,
   ExitToApp as LeaveIcon,
-  Hardware as BlacksmithIcon,
-  LocalHospital as HealerIcon,
-  LocalLibrary as LibraryIcon,
-  Pets as StablesIcon,
-  Spa as ShrineIcon,
-  SportsBar as TavernIcon,
-  SportsMma as ArenaIcon,
-  Storefront as MerchantIcon,
-  Fireplace as CampIcon,
-  Fort as RuinsIcon,
-  Forest as ForestIcon,
-  Grass as MarshIcon,
-  LocationCity as TownIcon,
-  Sailing as CoastIcon,
-  Signpost as RoadIcon,
-  Terrain as MountainIcon,
-  Water as RiverIcon,
 } from '@mui/icons-material';
-import { Box, Button, Chip, Typography } from '@mui/material';
+import { Box, Button, Typography } from '@mui/material';
 import React, { FC } from 'react';
 import { CAMPAIGN } from '../../../content/data';
 import {
   direText,
   itemName,
-  skillName,
   type RenderedDecision,
   type RenderedOption,
 } from '../../../content/campaignText';
 import { useLocale, useT, type Locale, type MessageKey } from '../../../i18n';
-import type { BuildingKind, PlaceKind } from '../../../types/campaign';
 import HintChip from '../../common/hintChip/HintChip';
 import RecruitCard from '../recruitCard/RecruitCard';
+import ChoiceCards, { type CardKind } from '../choiceCards/ChoiceCards';
+import { keyOf } from '../../../content/campaignView';
+import type { Character } from '../../../types/character';
+import { BUILDING_ICONS, PLACE_ICONS } from './icons';
 
-/** One icon per kind of place (crossroads, header). */
-export const PLACE_ICONS: Record<PlaceKind, typeof RoadIcon> = {
-  road: RoadIcon,
-  forest: ForestIcon,
-  mountain: MountainIcon,
-  marsh: MarshIcon,
-  river: RiverIcon,
-  coast: CoastIcon,
-  town: TownIcon,
-  ruins: RuinsIcon,
-};
-
-/** One icon per building (town decisions, header). */
-export const BUILDING_ICONS: Record<BuildingKind, typeof RoadIcon> = {
-  merchant: MerchantIcon,
-  blacksmith: BlacksmithIcon,
-  healer: HealerIcon,
-  temple: TempleIcon,
-  tavern: TavernIcon,
-  library: LibraryIcon,
-  mageTower: MageTowerIcon,
-  guildHall: GuildHallIcon,
-  stables: StablesIcon,
-  arena: ArenaIcon,
-  shrine: ShrineIcon,
-};
+export { BUILDING_ICONS, PLACE_ICONS };
 
 type T = ReturnType<typeof useT>;
 
@@ -122,67 +79,8 @@ type DecisionPanelProps = {
   onChoose: (index: number) => void;
   /** While the scene is still being told. */
   disabled?: boolean;
-};
-
-const OptionRow: FC<{
-  option: RenderedOption;
-  onChoose: (index: number) => void;
-  disabled?: boolean;
-  /** Replaces who acts and how (the camp's actions involve the whole company). */
-  detail?: string;
-}> = ({ option, onChoose, disabled, detail }) => {
-  const t = useT();
-  const { locale } = useLocale();
-  const name = option.actorName ?? '';
-  const rolled = option.chance !== undefined && !!option.skill;
-  const details = detail
-    ? detail
-    : rolled
-      ? t('campaign.option.roll', {
-          name,
-          skill: skillName(option.skill!, locale),
-        })
-      : t('campaign.option.auto', { name });
-  // "Stealth — Liriel, Stealth" says it twice: the skill is enough.
-  const approachLabel =
-    option.approach && t(`campaign.approach.${option.approach}`);
-  const approach =
-    approachLabel !== (option.skill && skillName(option.skill, locale)) &&
-    approachLabel;
-  return (
-    <Box
-      component="li"
-      sx={{
-        display: 'grid',
-      }}
-    >
-      <Button
-        variant="outlined"
-        onClick={() => onChoose(option.index)}
-        disabled={disabled || !option.available}
-        sx={{
-          justifyContent: 'flex-start',
-          textAlign: 'left',
-          textTransform: 'none',
-          display: 'grid',
-          gap: 0.25,
-          py: 1,
-        }}
-      >
-        <Typography component="span" sx={{ fontWeight: 600 }}>
-          {option.label}
-        </Typography>
-        <Typography component="span" variant="body2" color="text.secondary">
-          {approach && `${approach} — `}
-          {option.available
-            ? details
-            : t(
-                `campaign.reason.${option.reason ?? 'forbidden'}` as MessageKey,
-              )}
-        </Typography>
-      </Button>
-    </Box>
-  );
+  /** Stage 6: the member leading an option, for the card's portrait. */
+  characterOf?: (member: string) => Character | undefined;
 };
 
 /** A building of the town: its icon, name and what it offers; or the way out. */
@@ -190,7 +88,9 @@ const BuildingRow: FC<{
   option: RenderedOption;
   onChoose: (index: number) => void;
   disabled?: boolean;
-}> = ({ option, onChoose, disabled }) => {
+  /** Stage 6: the key that chooses it. */
+  shortcut?: string;
+}> = ({ option, onChoose, disabled, shortcut }) => {
   const t = useT();
   const building = option.building;
   const errand = option.service === 'errand';
@@ -205,6 +105,7 @@ const BuildingRow: FC<{
         fullWidth
         variant={building || errand ? 'outlined' : 'text'}
         onClick={() => onChoose(option.index)}
+        aria-keyshortcuts={shortcut}
         // A shut building (closed by the adversary, or a town that barred the company) says why.
         disabled={disabled || !option.available}
         startIcon={<Icon />}
@@ -246,7 +147,9 @@ const ServiceRow: FC<{
   option: RenderedOption;
   onChoose: (index: number) => void;
   disabled?: boolean;
-}> = ({ option, onChoose, disabled }) => {
+  /** Stage 6: the key that chooses it. */
+  shortcut?: string;
+}> = ({ option, onChoose, disabled, shortcut }) => {
   const t = useT();
   const { locale } = useLocale();
   const back = option.service === 'back';
@@ -266,6 +169,7 @@ const ServiceRow: FC<{
       <Button
         variant={back ? 'text' : 'outlined'}
         onClick={() => onChoose(option.index)}
+        aria-keyshortcuts={shortcut}
         disabled={disabled || !option.available}
         startIcon={back ? <BackIcon /> : undefined}
         sx={{
@@ -304,68 +208,23 @@ const ServiceRow: FC<{
   );
 };
 
-/** A destination at a crossroads: where, how far, how dangerous; or a day's camp (R8). */
-const WayRow: FC<{
-  option: RenderedOption;
-  onChoose: (index: number) => void;
-  disabled?: boolean;
-}> = ({ option, onChoose, disabled }) => {
-  const t = useT();
-  const days = option.cost?.days ?? 0;
-  const kind = option.destination?.place.kind;
-  const Icon = kind ? PLACE_ICONS[kind] : CampIcon;
-  return (
-    <Box component="li" sx={{ display: 'grid', gap: 0.5 }}>
-      <Button
-        variant="outlined"
-        onClick={() => onChoose(option.index)}
-        disabled={disabled}
-        startIcon={<Icon />}
-        sx={{
-          justifyContent: 'flex-start',
-          textAlign: 'left',
-          textTransform: 'none',
-          py: 1,
-        }}
-      >
-        <Box component="span" sx={{ display: 'grid', gap: 0.25 }}>
-          <Typography component="span" sx={{ fontWeight: 600 }}>
-            {kind ? option.label : t('campaign.camp')}
-          </Typography>
-          <Typography component="span" variant="body2" color="text.secondary">
-            {kind
-              ? `${t(`place.${kind}`)} — ${
-                  days === 1
-                    ? t('campaign.travel.one')
-                    : t('campaign.travel', { days })
-                }`
-              : t('campaign.camp.detail')}
-          </Typography>
-        </Box>
-      </Button>
-      {(option.danger || option.destination?.known) && (
-        <Box sx={{ display: 'flex', gap: 0.75, flexWrap: 'wrap' }}>
-          {option.danger && (
-            <HintChip
-              label={t(`campaign.danger.${option.danger}`)}
-              hint={t('campaign.hint.danger')}
-              color={option.danger === 'high' ? 'error' : 'default'}
-            />
-          )}
-          {option.destination?.known && (
-            <Chip size="small" variant="outlined" label={t('campaign.known')} />
-          )}
-        </Box>
-      )}
-    </Box>
-  );
-};
+const CARD_KINDS: readonly string[] = [
+  'situation',
+  'crossroads',
+  'watch',
+  'camp',
+  'noReturn',
+] satisfies CardKind[];
+
+const isCards = (kind: RenderedDecision['kind']): kind is CardKind =>
+  CARD_KINDS.includes(kind);
 
 /** The 2–3 options of a decision, with who acts and the chance (spec 018). */
 const DecisionPanel: FC<DecisionPanelProps> = ({
   decision,
   onChoose,
   disabled,
+  characterOf,
 }) => {
   const t = useT();
   if (decision.kind === 'recruit' && decision.newcomer) {
@@ -425,59 +284,50 @@ const DecisionPanel: FC<DecisionPanelProps> = ({
           />
         </Box>
       )}
-      <Box
-        component="ul"
-        sx={{
-          listStyle: 'none',
-          p: 0,
-          m: 0,
-          display: 'grid',
-          gap: decision.kind === 'town' ? 1 : 1.5,
-          gridTemplateColumns:
-            decision.kind === 'town'
-              ? { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' }
-              : '1fr',
-        }}
-      >
-        {decision.options.map((o) =>
-          decision.kind === 'town' ? (
-            <BuildingRow
-              key={o.id}
-              option={o}
-              onChoose={onChoose}
-              disabled={disabled}
-            />
-          ) : decision.kind === 'service' ? (
-            <ServiceRow
-              key={o.id}
-              option={o}
-              onChoose={onChoose}
-              disabled={disabled}
-            />
-          ) : decision.kind === 'crossroads' ? (
-            <WayRow
-              key={o.index}
-              option={o}
-              onChoose={onChoose}
-              disabled={disabled}
-            />
-          ) : (
-            <OptionRow
-              key={o.id}
-              option={o}
-              onChoose={onChoose}
-              disabled={disabled}
-              detail={
-                decision.kind === 'camp'
-                  ? t(`campaign.vigil.hint.${o.id}` as MessageKey)
-                  : decision.kind === 'noReturn'
-                    ? o.detail
-                    : undefined
-              }
-            />
-          ),
-        )}
-      </Box>
+      {isCards(decision.kind) ? (
+        <ChoiceCards
+          kind={decision.kind}
+          options={decision.options}
+          onChoose={onChoose}
+          disabled={disabled}
+          characterOf={characterOf}
+        />
+      ) : (
+        <Box
+          component="ul"
+          sx={{
+            listStyle: 'none',
+            p: 0,
+            m: 0,
+            display: 'grid',
+            gap: decision.kind === 'town' ? 1 : 1.5,
+            gridTemplateColumns:
+              decision.kind === 'town'
+                ? { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' }
+                : '1fr',
+          }}
+        >
+          {decision.options.map((o) =>
+            decision.kind === 'town' ? (
+              <BuildingRow
+                key={o.id}
+                option={o}
+                shortcut={keyOf(decision.options, o)}
+                onChoose={onChoose}
+                disabled={disabled}
+              />
+            ) : (
+              <ServiceRow
+                key={o.id}
+                option={o}
+                shortcut={keyOf(decision.options, o)}
+                onChoose={onChoose}
+                disabled={disabled}
+              />
+            ),
+          )}
+        </Box>
+      )}
     </Box>
   );
 };

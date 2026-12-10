@@ -1,0 +1,4 @@
+/* Spec 020 stage 6: the key of a card, drawn by CSS so it is never part of the card's text. */
+.choice-card-key::after {
+  content: attr(data-key);
+}

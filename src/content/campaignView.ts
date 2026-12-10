@@ -156,3 +156,20 @@ export const isQuiet = (news: News) =>
 
 /** The entry an outcome is about, when it is a scene. */
 export const isScene = (entry?: Entry) => entry?.kind === 'situation';
+
+/**
+ * The options keys 1–9 choose, in display order: the available ones (every option at an arc's end or for a
+ * recruit, which are never shut).
+ */
+export const keyedOptions = <O extends { available: boolean; index: number }>(
+  options: O[],
+): O[] => options.filter((o) => o.available).slice(0, 9);
+
+/** The key (1–9) of an option, or undefined. */
+export const keyOf = <O extends { available: boolean; index: number }>(
+  options: O[],
+  option: O,
+) => {
+  const n = keyedOptions(options).indexOf(option);
+  return n < 0 ? undefined : String(n + 1);
+};
