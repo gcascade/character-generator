@@ -309,6 +309,16 @@ describe('campaign content (spec 018)', () => {
     }
   });
 
+  it('never makes a participle or adjective agree with a name whose gender it cannot know', () => {
+    // "{actor} est allé", "{villain} n'est pas resté": the name's gender varies, so such texts say it otherwise
+    // (or use a {{actor:m|f|n}} selection).
+    const agreeing =
+      /\{(actor|other|villain)\} (?:n[’']|ne )?(?:est|était|sera|a été|reste|restera|semble|devient)(?: pas| plus| déjà| bien| trop| tout)* (?:\p{L}+(?:é|ée|és|ées)|assis|pris|mis|seul|seule|prêt|prête|fort|forte|sûr|sûre)(?!\p{L})/u;
+    for (const [path, text] of strings(fr)) {
+      expect(text, path).not.toMatch(agreeing);
+    }
+  });
+
   it('writes three forms in every per-actor selection', () => {
     for (const locale of [en, fr]) {
       for (const [path, text] of strings(locale)) {
@@ -905,7 +915,13 @@ describe('campaign content, stage 3 (spec 020): exits, leavings, settings', () =
       expect(texts.leavings.person.length).toBeGreaterThan(0);
       for (const [kind, lines] of Object.entries(texts.leavings)) {
         for (const line of lines) {
-          const allowed = kind === 'person' ? ['npc'] : ['place'];
+          // Errands are run by one member: their leavings name who comes back.
+          const allowed =
+            kind === 'person'
+              ? ['npc']
+              : kind === 'errand'
+                ? ['place', 'actor']
+                : ['place'];
           for (const p of params(line)) expect(allowed, line).toContain(p);
         }
       }

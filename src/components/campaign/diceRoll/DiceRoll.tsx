@@ -54,45 +54,148 @@ type DieProps = {
   tens?: boolean;
 };
 
-const Die: FC<DieProps> = ({ face, label, rolling, elapsed, salt, tens }) => (
+/** A d10 seen face on: a kite with its facets; the number sits on the front face. */
+const KITE = '50,3 97,41 50,97 3,41';
+const FACETS =
+  'M50 3 L28 56 L50 72 L72 56 Z M3 41 L28 56 M97 41 L72 56 M50 72 L50 97';
+
+const Die: FC<DieProps> = ({ face, label, rolling, elapsed, salt, tens }) => {
+  // While rolling, the die tumbles in from the side of the tray and bounces.
+  const travel = rolling ? Math.max(0, 1 - elapsed / 900) : 0;
+  const bounce = rolling ? Math.abs(Math.sin(elapsed / 150 + salt)) * 12 : 0;
+  const spin = rolling ? (elapsed * 0.8 + salt * 70) % 360 : 0;
+  return (
+    <Box
+      role="img"
+      aria-label={rolling ? label : `${label}: ${face}`}
+      sx={{
+        position: 'relative',
+        width: { xs: 66, sm: 80 },
+        height: { xs: 66, sm: 80 },
+        color: tens ? 'primary.main' : 'campaign.onBar',
+        transform: rolling
+          ? `translate(${-travel * 120}px, ${-bounce}px) rotate(${spin}deg)`
+          : 'none',
+        transition: rolling ? 'none' : 'transform 160ms ease-out',
+        filter:
+          'drop-shadow(0 4px 3px color-mix(in srgb, black 45%, transparent))',
+      }}
+    >
+      <Box
+        component="svg"
+        viewBox="0 0 100 100"
+        aria-hidden
+        sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
+      >
+        <polygon points={KITE} fill="currentColor" />
+        <path
+          d={FACETS}
+          fill="none"
+          stroke="color-mix(in srgb, black 30%, transparent)"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        <polygon
+          points={KITE}
+          fill="none"
+          stroke="color-mix(in srgb, white 35%, transparent)"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+      </Box>
+      <Box
+        aria-hidden
+        sx={{
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          top: '34%',
+          textAlign: 'center',
+          fontFamily: DISPLAY_FONT,
+          fontWeight: 700,
+          fontSize: { xs: 18, sm: 22 },
+          lineHeight: 1,
+          color: tens ? 'primary.contrastText' : 'campaign.bar',
+        }}
+      >
+        {face}
+      </Box>
+    </Box>
+  );
+};
+
+/**
+ * The scale under the dice: 1 to 100, the span that succeeds, the critical ends; once the dice have stopped, a mark
+ * where the roll fell. Drawn only, the words above say the same.
+ */
+const Scale: FC<{ chance: number; roll?: number; outcome: Outcome }> = ({
+  chance,
+  roll,
+  outcome,
+}) => (
   <Box
-    role="img"
-    aria-label={rolling ? label : `${label}: ${face}`}
+    aria-hidden
     sx={{
       position: 'relative',
-      width: { xs: 64, sm: 76 },
-      height: { xs: 64, sm: 76 },
-      transform: rolling
-        ? `rotate(${(elapsed * 0.9 + salt * 90) % 360}deg) translateY(${-Math.abs(Math.sin(elapsed / 180 + salt)) * 14}px)`
-        : 'none',
-      transition: rolling ? 'none' : 'transform 120ms ease-out',
+      width: '100%',
+      maxWidth: 360,
+      height: 10,
+      borderRadius: 5,
+      bgcolor: 'color-mix(in srgb, currentColor 18%, transparent)',
     }}
   >
     <Box
       sx={{
         position: 'absolute',
-        inset: 0,
-        clipPath: 'polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%)',
-        bgcolor: tens ? 'primary.main' : 'text.primary',
+        left: 0,
+        top: 0,
+        bottom: 0,
+        width: `${chance}%`,
+        borderRadius: 5,
+        bgcolor: outcomeToken('success'),
+        opacity: 0.85,
       }}
     />
     <Box
-      aria-hidden
       sx={{
         position: 'absolute',
-        inset: 0,
-        pt: 1.5,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        fontFamily: DISPLAY_FONT,
-        fontWeight: 700,
-        fontSize: { xs: 22, sm: 26 },
-        color: tens ? 'primary.contrastText' : 'background.paper',
+        left: 0,
+        top: 0,
+        bottom: 0,
+        width: '10%',
+        borderRadius: '5px 0 0 5px',
+        bgcolor: outcomeToken('critical-success'),
       }}
-    >
-      {face}
-    </Box>
+    />
+    <Box
+      sx={{
+        position: 'absolute',
+        right: 0,
+        top: 0,
+        bottom: 0,
+        width: '10%',
+        borderRadius: '0 5px 5px 0',
+        bgcolor: outcomeToken('critical-failure'),
+      }}
+    />
+    {roll !== undefined && (
+      <Box
+        sx={{
+          position: 'absolute',
+          left: `${roll}%`,
+          top: -6,
+          width: 4,
+          height: 22,
+          ml: '-2px',
+          borderRadius: 2,
+          bgcolor: 'currentColor',
+          boxShadow: '0 0 0 2px var(--mui-palette-campaign-bar)',
+          ...(critical(outcome) && {
+            animation: `${shake} 500ms ease-in-out`,
+          }),
+        }}
+      />
+    )}
   </Box>
 );
 
@@ -202,69 +305,75 @@ const DiceRoll: FC<DiceRollProps> = ({
           skip();
         }
       }}
-      sx={{ display: 'grid', justifyItems: 'center', gap: 1.5, py: 1 }}
+      sx={{ display: 'grid', gap: 1.5, cursor: 'pointer' }}
     >
-      <Typography
-        variant="body2"
-        sx={{ fontStyle: 'italic', color: 'text.secondary' }}
-      >
-        {t('campaign.dice.rolling', { name })}
-      </Typography>
-      {rolls && (
-        <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-          {t('campaign.dice.cursed')}
-        </Typography>
-      )}
+      {/* The tray: dark leather, a rim of light, the dice and the scale. */}
       <Box
         sx={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'center',
-          gap: { xs: 3, sm: 5 },
-          minHeight: 96,
-          alignItems: 'center',
+          display: 'grid',
+          justifyItems: 'center',
+          gap: 1.5,
+          px: { xs: 2, sm: 3 },
+          py: 2,
+          borderRadius: 2,
+          bgcolor: 'campaign.bar',
+          color: 'campaign.onBar',
+          boxShadow:
+            'inset 0 2px 10px color-mix(in srgb, black 55%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--mui-palette-campaign-onBar) 18%, transparent)',
+          overflow: 'hidden',
         }}
       >
-        {(rolls ?? [roll]).map((value, i) => (
-          <Pair
-            key={i}
-            roll={value}
-            elapsed={elapsed}
-            stops={stops}
-            salt={i * 3 + 1}
-            struck={rolls && i !== kept}
-          />
-        ))}
+        <Typography variant="body2" sx={{ fontStyle: 'italic' }}>
+          {t('campaign.dice.rolling', { name })}
+        </Typography>
+        {rolls && (
+          <Typography variant="caption">{t('campaign.dice.cursed')}</Typography>
+        )}
+        <Box
+          sx={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'center',
+            gap: { xs: 3, sm: 5 },
+            minHeight: 96,
+            alignItems: 'center',
+          }}
+        >
+          {(rolls ?? [roll]).map((value, i) => (
+            <Pair
+              key={i}
+              roll={value}
+              elapsed={elapsed}
+              stops={stops}
+              salt={i * 3 + 1}
+              struck={rolls && i !== kept}
+            />
+          ))}
+        </Box>
+        <Scale
+          chance={chance}
+          roll={settled ? roll : undefined}
+          outcome={outcome}
+        />
+        <Typography variant="body2" sx={{ minHeight: '1.5em' }}>
+          {elapsed >= stops.tens && !settled && !rolls
+            ? `${t('campaign.dice.tens', { tens: tensFace(tens) })} ${t('campaign.dice.needs', { chance })}`
+            : t('campaign.dice.needs', { chance })}
+        </Typography>
       </Box>
       <Box
         sx={{
           minHeight: 64,
-          display: 'grid',
-          justifyItems: 'center',
-          gap: 0.75,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 2,
         }}
       >
-        {!settled && (
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            {elapsed >= stops.tens && !rolls
-              ? `${t('campaign.dice.tens', { tens: tensFace(tens) })} ${t('campaign.dice.needs', { chance })}`
-              : t('campaign.dice.needs', { chance })}
-          </Typography>
-        )}
         {settled && (
-          <Box
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 1.5,
-              color: outcomeToken(outcome),
-              ...(critical(outcome) && {
-                animation: `${shake} 500ms ease-in-out`,
-                filter: 'drop-shadow(0 0 10px currentColor)',
-              }),
-            }}
-          >
-            <Typography
+          <>
+            {/* A Box: the theme's responsive Typography sizes would shrink the number. */}
+            <Box
               component="span"
               aria-label={t('campaign.dice.result', {
                 name,
@@ -274,31 +383,49 @@ const DiceRoll: FC<DiceRollProps> = ({
               sx={{
                 fontFamily: DISPLAY_FONT,
                 fontWeight: 700,
-                fontSize: 40,
+                fontSize: 44,
                 lineHeight: 1,
+                color: outcomeToken(outcome),
               }}
             >
               {roll}
-            </Typography>
+            </Box>
+            {/* The same wax seal as the outcome that follows. */}
             <Box
               component="span"
               aria-hidden
               sx={{
-                px: 1,
-                py: 0.25,
-                borderRadius: 1,
+                width: 60,
+                height: 60,
+                borderRadius: '50%',
+                display: 'grid',
+                placeItems: 'center',
+                textAlign: 'center',
+                p: 0.5,
                 bgcolor: outcomeToken(outcome),
                 color: 'badgeText.main',
+                fontFamily: DISPLAY_FONT,
                 fontWeight: 700,
+                fontSize: '0.55rem',
+                lineHeight: 1.05,
+                textTransform: 'uppercase',
+                transform: 'rotate(-8deg)',
+                boxShadow:
+                  'inset 0 -4px 8px color-mix(in srgb, currentColor 25%, transparent), 0 2px 4px color-mix(in srgb, var(--mui-palette-text-primary) 35%, transparent)',
+                ...(critical(outcome) && {
+                  animation: `${shake} 500ms ease-in-out`,
+                  filter: 'drop-shadow(0 0 10px currentColor)',
+                }),
               }}
             >
               {t(`campaign.outcome.${outcome}`)}
             </Box>
-          </Box>
+          </>
         )}
       </Box>
       <Button
         size="small"
+        sx={{ justifySelf: 'center' }}
         onClick={(event) => {
           event.stopPropagation();
           skip();

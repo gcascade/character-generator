@@ -1381,7 +1381,7 @@
           },
           "outcomes": {
             "ordeal": {
-              "critical-success": "{actor} reste assis dans la fumée de l'ermite une nuit et un jour sans broncher. À l'aube, l'ombre s'arrache avec un bruit d'étoffe déchirée, et l'ermite hoche la tête, impressionné.",
+              "critical-success": "{actor} tient une nuit et un jour dans la fumée de l'ermite, sans broncher. À l'aube, l'ombre s'arrache avec un bruit d'étoffe déchirée, et l'ermite hoche la tête, impressionné.",
               "success": "L'épreuve est longue et pénible, mais elle fonctionne. La malédiction est partie, et une bonne nuit de sommeil avec.",
               "failure": "{actor} craque avant la fin. L'ermite hausse les épaules : la malédiction est affaiblie, mais elle est toujours là.",
               "critical-failure": "La fumée monte à la tête, et dans un accès de folie la hutte prend feu. L'ermite maudit aussi la compagnie, pour faire bonne mesure."
@@ -1636,7 +1636,7 @@
             "rush": {
               "critical-success": "{actor} franchit le dernier tronçon en trois bonds et fait tomber l'objet luisant dans la rivière. L'ennemi est pris, et le pont s'effondre un instant après que tout le monde l'a quitté.",
               "success": "{actor} atteint {villain} au moment où le sort s'étouffe. L'ennemi est traîné hors du pont avant qu'il ne tombe.",
-              "failure": "Le sort éclate, et le pont avec lui. {villain} tombe dans la gorge, emportant les réponses que cherchait la compagnie, et {actor} reste suspendu à une pierre brisée jusqu'à ce qu'on vienne à l'aide.",
+              "failure": "Le sort éclate, et le pont avec lui. {villain} tombe dans la gorge, emportant les réponses que cherchait la compagnie, et {actor} s'agrippe à une pierre brisée jusqu'à ce qu'on vienne à l'aide.",
               "critical-failure": "Le sort frappe {actor} en pleine poitrine. {villain} saute du bord sur une corde qui l'attendait et disparaît dans la tempête en riant."
             },
             "ward": {
@@ -1741,7 +1741,7 @@
               "critical-failure": "Le raccourci mène à une fosse de chasseur garnie de pieux. {actor} y tombe, et il faut tirer {actor} de là sans une seconde à perdre."
             },
             "shoot": {
-              "critical-success": "{actor} tire, et la flèche fracasse la lanterne ; le cheval, aveuglé et brûlé, désarçonne son cavalier. On trouve {villain} pris dans les ronces, à jurer.",
+              "critical-success": "{actor} tire, et la flèche fracasse la lanterne ; le cheval, aveuglé et brûlé, désarçonne son cavalier. On trouve {villain} au milieu des ronces, à jurer.",
               "success": "La lanterne s'éteint, et le cheval ralentit dans le noir. La compagnie rattrape l'ennemi à la rivière.",
               "failure": "La flèche manque, et l'ennemi sait désormais exactement où est la compagnie. Un carreau revient de l'obscurité et effleure {actor}.",
               "critical-failure": "La flèche touche la lanterne, qui met le feu à la forêt sèche. La compagnie court à travers les flammes, et les flammes marquent cruellement {actor}."
@@ -1828,7 +1828,7 @@
           }
         },
         "verdict": {
-          "text": "Le seigneur neutre lève la main pour demander le silence. Chacun a parlé, et la salle attend un dernier mot avant le verdict. {villain} se renverse dans son siège, sûr de soi. La compagnie a une dernière chance de faire pencher la balance.",
+          "text": "Le seigneur neutre lève la main pour demander le silence. Chacun a parlé, et la salle attend un dernier mot avant le verdict. {villain} se renverse dans son siège, avec l'assurance de qui croit avoir déjà gagné. La compagnie a une dernière chance de faire pencher la balance.",
           "options": {
             "final-word": "Prononcer le dernier mot",
             "witness": "Faire entrer un témoin surprise"
@@ -1853,7 +1853,7 @@
     "climax-flood": {
       "nodes": {
         "start": {
-          "text": "Le barrage au-dessus de la vallée a été miné, et {villain} attend sur la crête, une torche à la main, prêt à allumer la mèche. En contrebas, toute une ville dort. La compagnie atteint le pied du barrage alors que la pluie tourne à l'orage. L'eau derrière le mur déborde déjà par le haut.",
+          "text": "Le barrage au-dessus de la vallée a été miné, et {villain} attend sur la crête, une torche à la main, la mèche à portée. En contrebas, toute une ville dort. La compagnie atteint le pied du barrage alors que la pluie tourne à l'orage. L'eau derrière le mur déborde déjà par le haut.",
           "options": {
             "stairs": "Gravir l'escalier en courant",
             "fuse": "Trouver et couper la mèche",
@@ -2047,7 +2047,7 @@
               "critical-success": "{actor} atteint la lanterne sans se faire remarquer et la brise. Le navire reprend le large, et à l'aube son capitaine envoie à terre une chaloupe avec une bourse bien garnie.",
               "success": "La lanterne s'éteint. Le navire s'écarte des rochers, et en contrebas les naufrageurs jurent dans le noir.",
               "failure": "Un guetteur aperçoit {actor} au dernier moment. Une bagarre éclate au bord de la falaise avant que la lanterne ne tombe à la mer.",
-              "critical-failure": "Les guetteurs attendaient. {actor} est roué de coups et jeté au bas de la pente, et le navire se brise malgré tout sur les rochers."
+              "critical-failure": "Les guetteurs attendaient. Les pilleurs rouent {actor} de coups et l'envoient au bas de la pente, et le navire se brise malgré tout sur les rochers."
             },
             "fight": {
               "critical-success": "Les naufrageurs se dispersent devant la charge de la compagnie, abandonnant leurs crochets et un coffre de butins passés sur les galets. Une partie du butin porte encore les marques de marchands honnêtes.",
@@ -3724,7 +3724,7 @@
           "outcomes": {
             "leap": {
               "critical-success": "{actor} franchit le feu d'un seul bond et retombe assez près pour frapper. Le sourire de la veuve se fige.",
-              "success": "Une cape roussie et une réception rude, mais {actor} est passé de l'autre côté. Les autres suivent le même chemin.",
+              "success": "Une cape roussie et une réception rude, mais {actor} atteint l'autre côté. Les autres suivent le même chemin.",
               "failure": "Le feu vert prend dans les bottes, et {actor} perd de précieux instants à l'étouffer. La veuve en profite pour reculer.",
               "critical-failure": "{actor} glisse dans l'huile enflammée et tombe dans le feu. Les autres tirent le corps à l'écart, fumant."
             },
@@ -4060,7 +4060,7 @@
               "critical-success": "{actor} trouve l'unique butte ferme et taille chaque tentacule qui approche. La mère des tourbières recule en sifflant.",
               "success": "Les racines tombent, les anguilles se tordent, et la compagnie garde pied. La créature tourne, méfiante.",
               "failure": "Une racine s'enroule autour d'une cheville et tire. Il faut deux personnes pour retenir {actor} hors de l'eau.",
-              "critical-failure": "{actor} est entraîné sous l'eau noire. Les autres ramènent un corps qui suffoque, à moitié noyé."
+              "critical-failure": "L'eau noire engloutit {actor}. Les autres ramènent un corps qui suffoque, à moitié noyé."
             },
             "fire": {
               "critical-success": "{actor} fait jaillir une étincelle au-dessus de l'eau qui bouillonne, et une nappe de feu bleu court sur la tourbière. La créature hurle avec la voix de l'abbesse.",
@@ -4291,7 +4291,7 @@
             "strike": {
               "critical-success": "{actor} taille dans le genou du troll, et le géant bascule en rugissant. Il se relève, mais boite.",
               "success": "Une entaille profonde à la jambe. Le troll piétine et beugle.",
-              "failure": "Le tronc balaie l'air, et {actor} est jeté à terre. Le troll rit comme un éboulement.",
+              "failure": "Le tronc balaie l'air, et envoie {actor} au sol. Le troll rit comme un éboulement.",
               "critical-failure": "Le troll attrape {actor} et l'envoie en l'air. L'atterrissage est très dur."
             },
             "riddle": {
@@ -4383,7 +4383,7 @@
               "critical-success": "{actor} entraîne tout le monde derrière une dalle de roche un battement de cœur avant le feu. Le wyrm, perplexe, se pose pour regarder.",
               "success": "Des capes roussies, mais pas de brûlures. Le wyrm tournoie au-dessus.",
               "failure": "Le feu lèche le dos, et {actor} se jette à terre. L'odeur de tissu brûlé emplit l'air.",
-              "critical-failure": "{actor} est pris de plein fouet dans la flamme. Les autres étouffent le feu sous leurs capes, trop tard."
+              "critical-failure": "La flamme frappe {actor} de plein fouet. Les autres étouffent le feu sous leurs capes, trop tard."
             },
             "ward": {
               "critical-success": "D'un sort, {actor} fend le feu comme une rivière autour d'une pierre. Le wyrm fixe la compagnie, puis siffle.",
@@ -4494,7 +4494,7 @@
             "refuse": {
               "critical-success": "{actor} repère l'arbalète sous la cape d'un cavalier et le dénonce. Les cavaliers du lieutenant se retournent contre le tricheur.",
               "success": "Pas de duel, et pas de surprise non plus. La compagnie voit le piège et l'évite.",
-              "failure": "Le lieutenant hausse les épaules, et les cavaliers chargent. {actor} est renversé dans la mêlée.",
+              "failure": "Le lieutenant hausse les épaules, et les cavaliers chargent. La mêlée renverse {actor}.",
               "critical-failure": "Un carreau d'arbalète répond au refus. {actor} tombe sans un mot."
             }
           }
@@ -4689,7 +4689,7 @@
               "critical-success": "{other} attrape la perche du premier coup. À l'abri sur la rive, la personne sauvée demande où va la compagnie, et s'il lui faut un membre de plus.",
               "success": "Lentement, prudemment, {actor} hisse {other} hors de l'eau. Une poignée de main trempée scelle une nouvelle amitié.",
               "failure": "La perche casse, et {actor} doit plonger quand même. Tous deux ressortent trempés et couverts de bleus.",
-              "critical-failure": "La perche glisse, et {other} est emporté par le courant. {actor} regarde la rivière se refermer."
+              "critical-failure": "La perche glisse, et le courant emporte {other}. {actor} regarde la rivière se refermer."
             }
           }
         }
@@ -4714,7 +4714,7 @@
               "critical-success": "Dos à dos, {actor} et {other} chassent les sbires en un instant. Quand la poussière retombe, le garde jure de suivre la compagnie jusqu'au bout.",
               "success": "Les sbires s'enfuient en maudissant le nom de leur maître : {villain}. {other} essuie une lame et demande à venir.",
               "failure": "Un combat dur, et {actor} reçoit une entaille, mais les sbires abandonnent. {other} panse la plaie et propose de rester.",
-              "critical-failure": "Les sbires les submergent tous les deux. {other} est emmené de force, et {actor} reste dans la poussière."
+              "critical-failure": "Les sbires les submergent tous les deux. On emmène {other} de force, et {actor} mord la poussière."
             },
             "scare": {
               "critical-success": "{actor} hurle des ordres à une armée qui n'existe pas, et les sbires détalent. {other} rit à s'en faire mal à la blessure, et décide de rester.",
@@ -4766,7 +4766,7 @@
     "recruit-fate": {
       "nodes": {
         "start": {
-          "text": "La nuit est froide, et le feu est petit, fait pour une seule personne. {actor} est assis seul et pense aux autres. Des pas craquent sur le givre, et une silhouette entre dans la lumière. C'est {other}, avec une brassée de bois sec. « J'ai vu ton feu, dit l'inconnu. Je peux m'asseoir ? »",
+          "text": "La nuit est froide, et le feu est petit, fait pour une seule personne. {actor}, à l'écart, pense aux autres. Des pas craquent sur le givre, et une silhouette entre dans la lumière. C'est {other}, avec une brassée de bois sec. « J'ai vu ton feu, dit l'inconnu. Je peux m'asseoir ? »",
           "options": {
             "share": "Partager le feu et le pain",
             "wary": "Observer l'inconnu de près"
@@ -4797,7 +4797,7 @@
     "betrayal-purse": {
       "nodes": {
         "start": {
-          "text": "La compagnie dort autour d'un feu mourant. Seul {actor} est éveillé, parfaitement immobile. La bourse commune est à portée de main, et la route aussi. Trop de choix sont allés dans le mauvais sens, trop de mots ont été ravalés. Cette nuit, {actor} a cessé de lutter contre cette pensée.",
+          "text": "La compagnie dort autour d'un feu mourant. Tout le monde dort, sauf {actor}, parfaitement immobile. La bourse commune est à portée de main, et la route aussi. Trop de choix sont allés dans le mauvais sens, trop de mots ont été ravalés. Cette nuit, {actor} a cessé de lutter contre cette pensée.",
           "options": {
             "take": "Prendre la bourse et s'éclipser",
             "gear": "Prendre plutôt le meilleur équipement"
@@ -4866,7 +4866,7 @@
     "errand-herbs": {
       "nodes": {
         "start": {
-          "text": "{actor} est allé seul au marché aux herbes, une liste à la main. Les étals étaient bondés et les prix élevés. Une vieille femme vendait les bonnes racines, mais voulait une histoire avant de vendre. Une autre en vendait de bon marché, à l'odeur douteuse. Il fallait choisir.",
+          "text": "{actor} a pris sans personne le chemin du marché aux herbes, une liste à la main. Les étals étaient bondés et les prix élevés. Une vieille femme vendait les bonnes racines, mais voulait une histoire avant de vendre. Une autre en vendait de bon marché, à l'odeur douteuse. Il fallait choisir.",
           "options": {
             "story": "Raconter une histoire à la vieille femme",
             "cheap": "Trier le bon du mauvais à l'étal bon marché"
@@ -4888,10 +4888,10 @@
         }
       },
       "exits": {
-        "critical-success": "La course s'est mieux passée que personne ne l'espérait.",
+        "critical-success": "{actor} revient d'une course qui s'est mieux passée que personne ne l'espérait.",
         "success": "Les herbes sont achetées, et les maux de la compagnie vont s'apaiser.",
-        "failure": "La course n'a pas rapporté grand-chose.",
-        "critical-failure": "La course a mal tourné, et la compagnie le sentira."
+        "failure": "{actor} ne rapporte pas grand-chose de sa course.",
+        "critical-failure": "{actor} revient d'une course qui a mal tourné, et la compagnie le sentira."
       }
     },
     "errand-rumours": {
@@ -4920,8 +4920,8 @@
       },
       "exits": {
         "critical-success": "Ce qui s'est dit dans les arrière-salles donne de l'avance à la compagnie sur l'ennemi.",
-        "success": "La course est faite, et la compagnie s'en trouve mieux.",
-        "failure": "La course n'a pas rapporté grand-chose.",
+        "success": "{actor} a fait sa course, et la compagnie s'en trouve mieux.",
+        "failure": "{actor} ne rapporte pas grand-chose de sa course.",
         "critical-failure": "Les questions ont été posées trop fort, et l'ennemi en a eu vent."
       }
     },
@@ -4950,16 +4950,16 @@
         }
       },
       "exits": {
-        "critical-success": "La course s'est mieux passée que personne ne l'espérait.",
+        "critical-success": "{actor} revient d'une course qui s'est mieux passée que personne ne l'espérait.",
         "success": "Le butin est vendu, et la bourse est plus lourde.",
-        "failure": "La course n'a pas rapporté grand-chose.",
-        "critical-failure": "La course a mal tourné, et la compagnie le sentira."
+        "failure": "{actor} ne rapporte pas grand-chose de sa course.",
+        "critical-failure": "{actor} revient d'une course qui a mal tourné, et la compagnie le sentira."
       }
     },
     "errand-old-friend": {
       "nodes": {
         "start": {
-          "text": "{actor} s'est éclipsé pour retrouver un vieil ami qui vivait autrefois dans cette ville. La maison était toujours là, mais plus vieille, et l'ami plus gris. Ils ont partagé un repas et un long silence. L'ami avait entendu parler de la route de la compagnie, et de l'adversaire : {villain}. « Je peux aider, a dit l'ami, si tu me laisses faire. »",
+          "text": "{actor} a profité de l'escale pour retrouver un vieil ami qui vivait autrefois dans cette ville. La maison était toujours là, mais plus vieille, et l'ami plus gris. Ils ont partagé un repas et un long silence. L'ami avait entendu parler de la route de la compagnie, et de l'adversaire : {villain}. « Je peux aider, a dit l'ami, si tu me laisses faire. »",
           "options": {
             "accept": "Accepter l'aide",
             "warn": "Conseiller à l'ami de quitter la ville"
@@ -4981,16 +4981,16 @@
         }
       },
       "exits": {
-        "critical-success": "La course s'est mieux passée que personne ne l'espérait.",
-        "success": "La course est faite, et la compagnie s'en trouve mieux.",
-        "failure": "La course n'a pas rapporté grand-chose.",
-        "critical-failure": "La course a mal tourné, et la compagnie le sentira."
+        "critical-success": "{actor} revient d'une course qui s'est mieux passée que personne ne l'espérait.",
+        "success": "{actor} a fait sa course, et la compagnie s'en trouve mieux.",
+        "failure": "{actor} ne rapporte pas grand-chose de sa course.",
+        "critical-failure": "{actor} revient d'une course qui a mal tourné, et la compagnie le sentira."
       }
     },
     "errand-forge-gate": {
       "nodes": {
         "start": {
-          "text": "{actor} a été envoyé repérer les portes de la ville avant la route. Les gardes s'ennuyaient, le péage était élevé, et une caravane s'apprêtait à partir par le même chemin. Son maître cherchait une paire d'yeux supplémentaire. En échange, la compagnie voyagerait à moindre coût. Le caravanier toisa {actor} de la tête aux pieds.",
+          "text": "On a confié à {actor} le soin de repérer les portes de la ville avant la route. Les gardes s'ennuyaient, le péage était élevé, et une caravane s'apprêtait à partir par le même chemin. Son maître cherchait une paire d'yeux supplémentaire. En échange, la compagnie voyagerait à moindre coût. Le caravanier toisa {actor} de la tête aux pieds.",
           "options": {
             "guard": "Proposer de veiller pour la caravane",
             "sneak": "Trouver un moyen d'éviter le péage"
@@ -5012,16 +5012,16 @@
         }
       },
       "exits": {
-        "critical-success": "La course s'est mieux passée que personne ne l'espérait.",
+        "critical-success": "{actor} revient d'une course qui s'est mieux passée que personne ne l'espérait.",
         "success": "Un charretier à la porte raccourcira la prochaine route.",
-        "failure": "La course n'a pas rapporté grand-chose.",
-        "critical-failure": "La course a mal tourné, et la compagnie le sentira."
+        "failure": "{actor} ne rapporte pas grand-chose de sa course.",
+        "critical-failure": "{actor} revient d'une course qui a mal tourné, et la compagnie le sentira."
       }
     },
     "errand-temple-vigil": {
       "nodes": {
         "start": {
-          "text": "{actor} a passé la nuit dans le petit temple de la ville, seul avec les cierges. Le prêtre avait demandé quelqu'un pour veiller les morts de l'année de la peste. Peu de gens venaient encore. Dans le silence, de vieux souvenirs sont revenus. Vers l'aube, un courant d'air froid a traversé la nef, alors que toutes les portes étaient closes.",
+          "text": "{actor} a passé la nuit dans le petit temple de la ville, sans autre compagnie que les cierges. Le prêtre avait demandé quelqu'un pour veiller les morts de l'année de la peste. Peu de gens venaient encore. Dans le silence, de vieux souvenirs sont revenus. Vers l'aube, un courant d'air froid a traversé la nef, alors que toutes les portes étaient closes.",
           "options": {
             "pray": "Veiller jusqu'au bout",
             "search": "Suivre le courant d'air"
@@ -5034,7 +5034,7 @@
               "critical-failure": "Le courant d'air froid trouve {actor} dans le noir et laisse quelque chose derrière lui. Le prêtre évite ce regard."
             },
             "search": {
-              "critical-success": "Derrière une pierre descellée, un reliquaire oublié et quelques vieilles pièces. Le prêtre insiste pour que la compagnie garde les pièces.",
+              "critical-success": "Derrière une pierre descellée, un reliquaire oublié et quelques vieilles pièces. Le prêtre insiste : les pièces reviennent à {actor}.",
               "success": "Une fissure dans le vieux mur, rien de plus. {actor} la bouche avec de la cire, et les cierges cessent de vaciller.",
               "failure": "Le courant d'air ne mène nulle part. La veillée est interrompue, et le prêtre soupire.",
               "critical-failure": "{actor} force la mauvaise pierre, et une statue tombe. Le temple n'accueillera pas la compagnie de sitôt."
@@ -5043,10 +5043,10 @@
         }
       },
       "exits": {
-        "critical-success": "La course s'est mieux passée que personne ne l'espérait.",
+        "critical-success": "{actor} revient d'une course qui s'est mieux passée que personne ne l'espérait.",
         "success": "La nuit de prière portera chance à la prochaine épreuve.",
-        "failure": "La course n'a pas rapporté grand-chose.",
-        "critical-failure": "La course a mal tourné, et la compagnie le sentira."
+        "failure": "{actor} ne rapporte pas grand-chose de sa course.",
+        "critical-failure": "{actor} revient d'une course qui a mal tourné, et la compagnie le sentira."
       }
     },
     "away-scout": {
@@ -5957,7 +5957,7 @@
     "cast-rival-truce": {
       "nodes": {
         "start": {
-          "text": "{npc}, {npcRole}, entre dans le camp sans armes et s'assoit près du feu sans invitation. La rivalité s'est adoucie en une sorte de respect. {villain} est trop fort pour l'un ou l'autre groupe seul, dit {npc}. Une trêve, jusqu'à la fin. {actor} pèse l'offre.",
+          "text": "{npc}, {npcRole}, entre dans le camp sans armes et s'assoit près du feu sans invitation. La rivalité s'est adoucie en une sorte de respect. {villain} est un adversaire trop redoutable pour un groupe seul, dit {npc}. Une trêve, jusqu'à la fin. {actor} pèse l'offre.",
           "options": {
             "accept": "Accepter, et fixer les conditions",
             "spar": "Sceller la trêve par un assaut amical",
@@ -6215,7 +6215,7 @@
               "critical-success": "{actor} plonge dans la crypte inondée et remonte avec un coffre scellé. À l'intérieur, sec comme au jour où on l'a fermé, se trouve le plan dont la compagnie avait besoin.",
               "success": "{actor} descend et remonte un étui plein de plans. L'un d'eux vaut bien le froid.",
               "failure": "L'eau est trop profonde et trop froide. {actor} remonte les mains vides, grelottant.",
-              "critical-failure": "{actor} reste coincé sous l'eau et remonte à grand-peine. La toux qui suit ne veut plus partir."
+              "critical-failure": "L'eau retient {actor}, qui remonte à grand-peine. La toux qui suit ne veut plus partir."
             },
             "leave": {
               "auto": "La compagnie regarde le toit effondré et décide que le jeu n'en vaut pas la chandelle. Les plans restent aux rats."
@@ -6251,7 +6251,7 @@
               "critical-success": "{actor} n'a qu'à hausser un sourcil. Le déserteur dit tout : qui est mécontent, qui pourrait être acheté, et qui ouvrirait une porte.",
               "success": "{actor} fixe le déserteur sans ciller. Le soldat donne un nom et un lieu.",
               "failure": "{actor} hausse le ton en vain. Le déserteur craint davantage l'ennemi, et ne dit rien.",
-              "critical-failure": "Pris de terreur, le déserteur saisit une fourche. {actor} est touché avant que le jeune soldat ne s'enfuie."
+              "critical-failure": "Pris de terreur, le déserteur saisit une fourche. Un coup atteint {actor} avant que le jeune soldat ne s'enfuie."
             },
             "leave": {
               "auto": "La compagnie détourne les yeux et laisse le soldat disparaître dans les champs. Un ennemi de moins, au moins."
@@ -6675,7 +6675,7 @@
               "critical-success": "Les gardes se dispersent, {lieutenant} tombe, et les prisonniers chantent le nom de la compagnie jusque chez eux. L’ennemi a un serviteur de moins, et la province une raison d’espérer de plus.",
               "success": "Les chaînes sont brisées ; {lieutenant} file {{lieutenant:seul|seule|seul}} au galop faire son rapport. Les prisonniers se dispersent vers leurs villages en bénissant la compagnie.",
               "failure": "Quelques prisonniers s’enfuient dans les bois ; les autres sont emmenés au pas de course. Ceux qui ont pu fuir se souviendront de qui a essayé.",
-              "critical-failure": "Les gardes valent mieux qu’il n’y paraît. {actor} est mis à terre et la file repart."
+              "critical-failure": "Les gardes valent mieux qu’il n’y paraît. Les gardes jettent {actor} au sol, et la file repart."
             },
             "night": {
               "critical-success": "À l’aube, les chaînes sont vides, et le prêtre a dit à la compagnie où l’ennemi garde les autres. Personne n’a rien entendu avant qu’il soit trop tard.",
@@ -6792,7 +6792,7 @@
               "critical-success": "Les gardes n’atteignent jamais leurs épées. {npc} remonte les marches de la cave en clignant des yeux, et serre {actor} dans ses bras.",
               "success": "Un combat bref et laid, et {npc} est libre. La première chose demandée est de l’eau, la seconde une lame.",
               "failure": "Les gardes tiennent l’escalier, et emmènent le prisonnier par une porte de derrière. La cave est vide quand la compagnie y descend.",
-              "critical-failure": "La cave était un piège. {actor} est mis à terre, et le prisonnier est déplacé, plus loin encore."
+              "critical-failure": "La cave était un piège. Les gardes jettent {actor} au sol, et le prisonnier est déplacé, plus loin encore."
             },
             "sneak": {
               "critical-success": "{actor} ouvre la cave sans un bruit. En sortant, {npc} chuchote ce que les gardes ont dit une fois ivres.",
@@ -6864,7 +6864,7 @@
               "critical-success": "La pierre tombe, le bourdonnement cesse, et dessous gît l’objet auquel la protection était liée. La compagnie s’en empare, et la protection faiblit aussitôt.",
               "success": "La pierre penche assez pour montrer ce qui est enterré dessous. De quoi comprendre ce qui tient la protection.",
               "failure": "La pierre ne bouge pas. Le bourdonnement semble rire.",
-              "critical-failure": "La pierre se défend : {actor} est projeté dans l’herbe, le bras engourdi. Les pierres bourdonnent toujours, intactes."
+              "critical-failure": "La pierre se défend : elle projette {actor} dans l’herbe, le bras engourdi. Les pierres bourdonnent toujours, intactes."
             }
           }
         }
@@ -6927,7 +6927,7 @@
               "critical-success": "Les gardes ont honte de l’ordre. Ils font descendre des vivres par-dessus le mur, et promettent de parler au conseil.",
               "success": "Un sergent fait descendre un panier de pain, et demande à la compagnie de partir avant que le capitaine ne voie. Tous les gardes n’ont pas été achetés.",
               "failure": "Les gardes tournent le dos. La proclamation claque au vent.",
-              "critical-failure": "Des pierres répondent depuis le mur. {actor} est touché avant que la compagnie ne soit hors de portée."
+              "critical-failure": "Des pierres répondent depuis le mur. Un trait atteint {actor} avant que la compagnie ne soit hors de portée."
             },
             "smugglers": {
               "critical-success": "À l’intérieur, la compagnie apprend qui a payé le conseil, et combien, et un marchand reconnaissant paie la nouvelle. Le conseil aura des questions auxquelles répondre.",
@@ -8825,7 +8825,7 @@
       ],
       "announce-scheme": [
         "Pendant ce temps, le plan de l’ennemi avance.",
-        "Ailleurs, {villain} n’est pas resté les bras croisés."
+        "Ailleurs, {villain} n’a pas perdu son temps."
       ],
       "announce-returning": [
         "Un vieil ennemi revient : {villain} a déjà filé une fois entre les doigts de la compagnie, et n’a pas oublié la compagnie."
@@ -10416,9 +10416,9 @@
       "La route appelle, et la compagnie répond."
     ],
     "errand": [
-      "La course est finie, et celle ou celui qui l'a faite rejoint les autres.",
-      "La course du jour s'achève, et la compagnie est de nouveau réunie.",
-      "De retour des rues de la ville, l'envoyé rejoint la compagnie."
+      "La course est finie, et {actor} retrouve les autres.",
+      "La course du jour s'achève, et {actor} rejoint la compagnie.",
+      "De retour des rues de la ville, {actor} retrouve la compagnie."
     ],
     "town": [
       "La compagnie ressort dans la rue.",

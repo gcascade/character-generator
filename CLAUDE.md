@@ -354,6 +354,8 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   first, then the units die, then the result (criticals shake and glow); a cursed member rolls two pairs, the better
   one dimmed. Duration follows the playback speed (`DICE_PACE`); skipped by click, key or "Skip", and with reduced
   motion; not replayed when a campaign is opened again.
+  Stage 6 look: a dark tray (`campaign.bar`) with SVG d10s (tens in `primary`, units ivory), a 1–100 scale (success
+  span, critical ends, a mark where the roll fell) and the outcome's wax seal under it.
 - Stored choices allow up to `MAX_OPTIONS` (99) per decision (shops can list more than 9 options).
 
 ## Campaign map (spec 019)
@@ -548,6 +550,9 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   Character links are written `c2.` (nine refs, optional AI `depthText` element) and `c1.` is still read; party and
   arena payloads accept six or nine refs. AI may write `depth` (validated per part). A weakness's `flaw` is the arena
   flaw on entering the roster and in random loadouts (`weaknessFlaw`).
+- French campaign texts never make a participle or adjective agree with `{actor}`, `{other}` or `{villain}` ("est
+  allé", "n'est pas resté"): say it otherwise or use `{{actor:m|f|n}}` (test in `src/data/campaign.test.ts`). Errands
+  are run by one member: their texts, exits and leavings name `{actor}`, not the company.
 - Interface strings go through `useT()` with keys from `src/data/locales/en/ui.json`; never hard-code UI text.
 
 ## Theme (spec 005)

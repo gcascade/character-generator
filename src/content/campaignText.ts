@@ -534,7 +534,7 @@ export const renderEntry = (
     entry.kind === 'watch' ||
     entry.kind === 'camp'
   ) {
-    return vigilLine(entry, campaign, locale, arc);
+    return vigilLine(entry, campaign, locale, arc, studentOf(entry, state));
   }
   if (entry.kind === 'noReturn') {
     const texts = CAMPAIGN_TEXTS[locale].noReturn;
@@ -573,12 +573,29 @@ export const renderEntry = (
   );
 };
 
+/**
+ * Who goes over the clues at camp: the camp entry names nobody (its digest is frozen for older arcs), so the line
+ * takes someone from the same vigil: the one who talked by the fire, else the one who kept watch.
+ */
+const studentOf = (entry: Entry, state: CampaignState) => {
+  if (entry.kind !== 'camp' || entry.option !== 'study') return undefined;
+  for (let i = state.history.indexOf(entry) - 1; i >= 0; i--) {
+    const before = state.history[i];
+    if (!before || before.kind === 'arcEnd') break;
+    if (before.kind === 'vigil') return before.other ?? before.actor;
+    if (before.kind === 'watch' && before.actor) return before.actor;
+  }
+  return state.order[0];
+};
+
 /** The vigil in words (spec 020): the talk by the fire, the watch, the camp action. */
 export const vigilLine = (
   entry: Entry,
   campaign: Campaign,
   locale: Locale,
   arc: number,
+  /** Camp study entries: who goes over the clues. */
+  student?: string,
 ): string => {
   const vigil = CAMPAIGN_TEXTS[locale].vigil;
   const random = createRandom(
@@ -608,7 +625,7 @@ export const vigilLine = (
         : '';
     return fill(
       random.pick(vigil.camp.study).replace('{clue}', fact),
-      [actorFor(campaign, actor ?? other)],
+      [actorFor(campaign, actor ?? other ?? student)],
       villainOf(campaign, arc, locale),
     );
   } else {
