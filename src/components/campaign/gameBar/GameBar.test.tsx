@@ -1,3 +1,4 @@
+import { reduceMotion } from '@Test/media/reducedMotion';
 import { playedCampaign } from '@Test/stubs/Campaign.stubs';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -110,5 +111,24 @@ describe('GameBar (spec 020 stage 6)', () => {
     const changed = bar.querySelectorAll('[data-changed]');
     expect(changed).toHaveLength(1);
     expect(changed[0]).toHaveClass('game-bar-glow');
+  });
+
+  it('with reduced motion, marks the change without the glow', () => {
+    reduceMotion();
+    setup({
+      news: {
+        gold: 'down',
+        clues: [],
+        hurt: [],
+        members: false,
+        leads: false,
+      },
+    });
+    const bar = screen.getByRole('banner', { name: "The company's state" });
+    // eslint-disable-next-line testing-library/no-node-access
+    const changed = bar.querySelectorAll('[data-changed]');
+    expect(changed).toHaveLength(1);
+    expect(changed[0]).not.toHaveClass('game-bar-glow');
+    vi.unstubAllGlobals();
   });
 });

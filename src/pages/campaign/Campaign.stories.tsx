@@ -1,0 +1,93 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+
+import { AlertManagerProvider } from '@Contexts/AlertManagerContext';
+import { ArenaProvider } from '@Contexts/ArenaContext';
+import { CampaignProvider } from '@Contexts/CampaignContext';
+import { DataProvider } from '@Contexts/DataContext';
+import { PartyProvider } from '@Contexts/PartyContext';
+import {
+  fateCampaign,
+  playedCampaign,
+  townCampaign,
+  vigilCampaign,
+} from '@Test/stubs/Campaign.stubs';
+import type { Campaign as CampaignData } from '@Types/campaign';
+import React, { FC } from 'react';
+import { MemoryRouter, Route, Routes } from 'react-router';
+import Campaign from './Campaign';
+
+type PageProps = {
+  /** Which moment of a campaign the page opens on. */
+  state: 'scene' | 'town' | 'vigil' | 'arcEnd';
+};
+
+const CAMPAIGNS: Record<PageProps['state'], () => { campaign: CampaignData }> =
+  {
+    scene: () => playedCampaign(2),
+    town: () => townCampaign(),
+    vigil: () => vigilCampaign('watch'),
+    arcEnd: () => fateCampaign('escaped'),
+  };
+
+/**
+ * Spec 020 stage 6: the play page at one moment of a campaign. Storybook's localStorage is a no-op, so the story
+ * hands the campaign to the provider through `getItem` before it mounts.
+ */
+const Page: FC<PageProps> = ({ state }) => {
+  const { campaign } = CAMPAIGNS[state]();
+  const stored = JSON.stringify({
+    version: 1,
+    campaigns: [campaign],
+    npcUse: {},
+  });
+  // Storybook's own localStorage mock, not the browser's: a story may hand it data.
+  Object.assign(window.localStorage, {
+    getItem: (key: string) => (key === 'campaigns' ? stored : null),
+  });
+  return (
+    <MemoryRouter initialEntries={[`/campaign/${campaign.id}`]}>
+      <AlertManagerProvider>
+        <DataProvider>
+          <PartyProvider>
+            <ArenaProvider>
+              <CampaignProvider key={state}>
+                <Routes>
+                  <Route path="/campaign/:id" element={<Campaign />} />
+                </Routes>
+              </CampaignProvider>
+            </ArenaProvider>
+          </PartyProvider>
+        </DataProvider>
+      </AlertManagerProvider>
+    </MemoryRouter>
+  );
+};
+
+const meta: Meta<PageProps> = {
+  title: 'Pages/Campaign',
+  component: Page,
+  parameters: { layout: 'fullscreen' },
+} satisfies Meta;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Scene: Story = { args: { state: 'scene' } };
+
+export const Town: Story = { args: { state: 'town' } };
+
+export const Vigil: Story = { args: { state: 'vigil' } };
+
+export const ArcEnd: Story = { args: { state: 'arcEnd' } };
+
+/** The same scene on a phone: the tab bar holds the sections. */
+export const Phone: Story = {
+  args: { state: 'scene' },
+  globals: { viewport: { value: 'mobile1' } },
+};
+
+/** Dark mode, as the toolbar's colour mode sets it. */
+export const Dark: Story = {
+  args: { state: 'scene' },
+  globals: { mode: 'dark' },
+};
