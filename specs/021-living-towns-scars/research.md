@@ -159,7 +159,7 @@ when the outcome is a failure without a lasting effect, or is a critical failure
 - Skill maluses: rejected by the maintainer.
 - Hiding blocked options: it would change the count of cards and tell the player something.
 
-## R6. Living towns and lords
+## R6. Living towns and rulers
 
 **Decision**: each entry of `CAMPAIGN.towns` (index = town id, names in the locale) gains:
 
@@ -167,15 +167,29 @@ when the outcome is a failure without a lasting effect, or is a critical failure
 - `districts`: `{ id, buildings }[]`. Each building of the town sits in one district, so buildings stay as in spec 018
   for older arcs;
 - `factions`: ids from `CAMPAIGN.factions`, each with a kind (guild, temple, watch, ring, house) and a district;
-- `lord`: `{ people, temper, rule }`, with names in `towns[i].lord` in the locale.
+- `rulers`: weights of ruler kinds for this town, overriding the defaults for its size (optional).
 
-All twelve towns are hand-set in the data so that every temper and rule appears (SC-005a).
+**Rulers are drawn, not set.** `rulerOf(campaign, state, place)` draws once per campaign and town from
+`${seed}:ruler:${town}`:
+
+- **Kind**: from `tuning.towns.rulers[size]`, with `none` among them. Defaults: a village gets elder, headman, mayor or
+  none; a town gets reeve, mayor, council or none; a city gets lord, prince, merchant council or (rarely) none.
+- **Person or body**: elders, headmen, mayors, reeves, lords and princes are people with a name, a gender and a people.
+  Councils are bodies with a name but no gender.
+- **People**: the town's people most of the time, otherwise any race.
+- **Temper and rule**: drawn from weights (`tempers`, `rules`), shifted a little by kind. Elders are more often loved,
+  princes more often feared. Nothing guarantees any combination: one campaign may have only kind rulers, another two
+  tyrants.
+
+Titles agree with the ruler's gender in French (« l’ancienne », « la maire », « le doyen »): locale titles use
+`{{ruler:m|f|n}}` selections, and texts never make other words agree with `{ruler}`, as for `{actor}`.
 
 **Standing**:
 
 - **Peoples**: from `{ standing: { people: race | 'town' } }`, where `'town'` means the town's own people.
 - **Factions**: from `{ standing: { faction } }`.
-- **Lords**: from `{ standing: { lord } }`, where `lord` is the current town's lord.
+- **Rulers**: from `{ standing: { ruler: true } }`, meaning the current town's ruler. It is a no-op where there is
+  none.
 - **Range**: each standing goes from −2 to +2, with the words hated, shunned, neutral, liked, honoured.
 - **Spec 020's per-town standing**: kept, and combined.
 
@@ -185,13 +199,15 @@ All twelve towns are hand-set in the data so that every temper and rule appears 
 - **Refusals**:
   - a building refuses with reason `shunned` when the company is hated by the town's people;
   - a faction's building refuses (reason `faction`) when that faction hates the company;
-  - a hostile lord's town charges a toll on entry and sets a watcher (scenes `when.lord: 'hostile'`).
-- **Persecuting lords**: their towns draw `when.rule: 'persecuting'` scenes on most visits (`ruleWeight`): help the
-  townsfolk or serve the lord, with opposite standing effects.
-- **Fallen lords**: a lord falls through an effect `{ lord: 'fall' }`, and `state.lords[town]` counts the falls. The
-  next lord is drawn from `${seed}:lord:${town}:${n}`.
-- **Lords tied to the adversary**: a villain's data may name a tie (`ally`, `puppet`, `victim`) for the arc's first town
-  of its kind (seeded `${seed}:tie:${arc}`).
+  - a hostile ruler's town charges a toll on entry and sets a watcher (scenes `when.ruler: 'hostile'`).
+- **Persecuting rulers**: their towns draw `when.rule: 'persecuting'` scenes on most visits (`ruleWeight`): help the
+  townsfolk or serve the ruler, with opposite standing effects.
+- **Fallen rulers**: a ruler falls through an effect `{ ruler: 'fall' }`, and `state.rulers[town]` counts the falls.
+  The next ruler is drawn from `${seed}:ruler:${town}:${n}`, and the town may be left with no one in charge.
+- **Rulers tied to the adversary**: a villain's data may name a tie (`ally`, `puppet`, `victim`). It applies at
+  `tieChance` to a town of the arc that has a ruler (seeded `${seed}:tie:${arc}`), never forced.
+- **Towns with no ruler**: no toll, no ruler scenes, no ruler line in the header. The mood comes from the people and
+  the factions.
 - **Members' race**: entering a town whose people is a member's own race gives a welcome line and a better price, unless
   that member is personally shunned (`standing.people` hated through their own deeds). A member of a people the town
   distrusts (data `distrusts`) is watched.
@@ -216,7 +232,7 @@ through `passDays`.
 
 - the fight's state (adversary: falters / wavers / holds / presses; company: holds / strained / breaking);
 - standing (hated…honoured);
-- lord temper and rule;
+- ruler kind, temper and rule (or no one in charge);
 - the town's mood.
 
 The failure run, resolves, the scheme clock, knowledge and `stale` are never rendered; a test compares renders with

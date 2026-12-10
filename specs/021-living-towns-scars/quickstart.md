@@ -44,14 +44,15 @@ npm run typecheck && npm run lint && npm run build && npm run build-storybook
 
 ## Stage 5 — towns
 
-- `campaign.towns.test.ts`: every temper and rule exists among the twelve towns; a persecuting lord's town draws its
+- `campaign.towns.test.ts`: over many campaigns every ruler kind, temper and rule appears, and towns with no ruler too (no campaign is forced
+  to show any); a persecuting ruler's town draws its
   scenes on most visits; a shunned company is refused with reason `shunned`; a share of clues is found in towns
   (SC-005, SC-005a).
-- In the browser: a town's header shows people, lord, district and mood in words, on phone (390 px) and desktop, light
+- In the browser: a town's header shows people, ruler (if any), district and mood in words, on phone (390 px) and desktop, light
   and dark.
 
 ## Stage 6 — town life
 
 - A member afraid of crowds triggers a market event; a cursed member gets the temple's offer; the journal lists
-  standing with peoples, factions and lords in words.
+  standing with peoples, factions and rulers in words.
 - Balance pass over 2,000 arcs: arc and duel lengths, cost rates; numbers written into `research.md`.

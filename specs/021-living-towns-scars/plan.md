@@ -19,7 +19,7 @@ Four changes to the campaign engine, all **derived during replay** from the seed
 - **Costs and afflictions.** Failures leave more and harder marks: lost items and relics, lost allies, debts, a failure
   run. Members carry lasting afflictions (phobias, handicaps, vows, blood curses, nightmares). These close or change
   options for that member and bring scenes of their own.
-- **Living towns.** Towns gain a people, districts, factions and a lord, plus standing per people, faction and lord.
+- **Living towns.** Towns gain a people, districts and factions; a ruler (elder, mayor, council, lord… or no one) is drawn per campaign. Standing per people, faction and ruler.
   Town scenes count as arc scenes: they move the pace and can give clues.
 
 As in spec 020, an arc's stored `rules` number gates every engine change. `PLOT_RULES` rises with each engine stage
@@ -34,7 +34,7 @@ Delivery in six stages, each its own pull request (merged after green CI):
 | 2     | Confrontation of wills: resolves, exchanges, adversary actions, fates, bargains                        | 7     | US2      |
 | 3     | Harsher failures: costs by failure run, lost items and relics, lost allies, debts, a name that spreads | 8     | US3      |
 | 4     | Afflictions: phobias, handicaps, vows, blood curses, nightmares; option tags; overcoming scenes        | 9     | US4      |
-| 5     | Living towns: people, districts, factions, lords, standing, town scenes that advance the arc           | 10    | US5, US6 |
+| 5     | Living towns: people, districts, factions, rulers, standing, town scenes that advance the arc          | 10    | US5, US6 |
 | 6     | Town life tied to the company, journal and sheet polish, chronicle and epilogue, balance pass          | 10    | US7      |
 
 ## Technical Context
@@ -44,7 +44,7 @@ Delivery in six stages, each its own pull request (merged after green CI):
 **Primary Dependencies**: MUI 9; no new dependency
 
 **Storage**: `localStorage["campaigns"]` unchanged in shape and version. `Arc.rules` is clamped to `0..PLOT_RULES` as
-today. Pace, resolves, failure run, losses, afflictions, standing and lords are replayed, never stored.
+today. Pace, resolves, failure run, losses, afflictions, standing and rulers are replayed, never stored.
 
 **Testing**:
 
@@ -83,7 +83,7 @@ today. Pace, resolves, failure run, losses, afflictions, standing and lords are 
   - adversary actions (every voice);
   - loss and cost lines;
   - 5 affliction families with about 20 kinds, and their scenes;
-  - 12 town profiles with lords, districts and factions;
+  - 12 town profiles (people, districts, factions), ruler kinds, titles and names;
   - town scenes.
 
 ## Constitution Check
@@ -119,7 +119,7 @@ specs/021-living-towns-scars/
 ### Source Code (repository root)
 
 ```text
-src/types/campaign.ts                      Pace, Duel, DuelAction, Loss, Affliction, TownProfile, Lord, Standing types; state additions
+src/types/campaign.ts                      Pace, Duel, DuelAction, Loss, Affliction, TownProfile, Ruler, Standing types; state additions
 src/content/campaignPlot.ts                PLOT_RULES 6…10; actAt for rules ≥ 6 comes from the pace
 src/content/campaignPace.ts (+ test)       schemeClock, knowledgeOf, failureRun, paceOf: act changes, strike offer, forced
                                            confrontation, cold trail, hidden ceiling
@@ -128,14 +128,14 @@ src/content/campaignDuel.ts (+ test)       startDuel, exchange wear, adversaryAc
 src/content/campaignCosts.ts (+ test)      costOf(outcome, run): lost item/relic, ally, debt, name; heavier with the run
 src/content/campaignAfflictions.ts (+ test) afflictions per member, option tags, blocked leaders, overcoming, spec 020
                                            injuries read as handicaps
-src/content/campaignTowns.ts (+ test)      townProfile, lordOf (with falls), standingWith (people, faction, lord), refusals,
+src/content/campaignTowns.ts (+ test)      townProfile, rulerOf (drawn per campaign, with falls), standingWith (people, faction, ruler), refusals,
                                            town mood, town scenes in the pace
 src/content/campaign.ts                    hooks: stageAt/finishSituation (pace), climax → duel, outcomes → costs,
                                            option leaders → afflictions, enterTown → profiles
 src/content/campaignText.ts                duel lines, action lines, loss lines, affliction lines, town mood and refusal lines
 src/content/campaignView.ts                words for the fight's state, standing words, affliction words
-src/content/campaignQuest.ts               standing with peoples, factions and lords; afflictions; lost items
-src/content/campaignChronicle.ts / campaignEpilogue.ts   duel, losses, afflictions overcome or carried, lords
+src/content/campaignQuest.ts               standing with peoples, factions and rulers; afflictions; lost items
+src/content/campaignChronicle.ts / campaignEpilogue.ts   duel, losses, afflictions overcome or carried, rulers
 src/content/campaign.pace.sim.test.ts      SC-001, SC-005
 src/content/campaign.duel.sim.test.ts      SC-002, SC-003
 src/content/campaign.costs.sim.test.ts     SC-004 (baseline measured on rules 5 first)
@@ -143,16 +143,16 @@ src/content/campaign.afflictions.test.ts   SC-006, SC-007
 src/content/campaign.towns.test.ts         SC-005a
 src/content/__fixtures__/campaigns-020-rules5.json (and one per later level)
 src/data/content/campaign.json             tuning.pace, tuning.duel, tuning.costs, tuning.afflictions, tuning.towns;
-                                           option `tags`; situations `since: 6…10`; towns gain people, districts, factions, lord
-src/data/locales/{en,fr}/campaign.json     duel, actions, losses, afflictions, towns (lords, districts, factions, moods)
+                                           option `tags`; situations `since: 6…10`; towns gain people, districts, factions, ruler weights
+src/data/locales/{en,fr}/campaign.json     duel, actions, losses, afflictions, towns (ruler titles and names, districts, factions, moods)
 src/data/locales/{en,fr}/ui.json           campaign.duel.*, campaign.affliction.*, campaign.town.*, campaign.standing.*
 src/components/campaign/duelPanel/         the fight's state in words, the adversary's action, exchange cards (stage 2)
 src/components/campaign/choiceCards/       a closed leader shown in words (stage 4)
 src/components/campaign/characterSheet/    afflictions (stage 4)
-src/components/campaign/townHeader/        people, lord, district, mood, how the town sees the company (stage 5)
+src/components/campaign/townHeader/        people, ruler, district, mood, how the town sees the company (stage 5)
 src/components/campaign/questJournal/      standing tab section, lost items, afflictions (stages 3–6)
 test/stubs/Campaign.stubs.ts               paceCampaign, duelCampaign(action), lossCampaign, afflictedCampaign(kind),
-                                           lordCampaign(temper, rule)
+                                           rulerCampaign(kind, temper, rule)
 ```
 
 **Structure Decision**: same as spec 020. Pure engine modules in `src/content/`; `campaign.ts` (4,000 lines) only gets
@@ -225,22 +225,23 @@ Each stage ends with:
    - Nightmares play at vigils.
 5. **Living towns** (rules 10).
    - `CAMPAIGN.towns[i]` gains `people` (a race or `mixed`), `districts` (buildings grouped by district), `factions`
-     and `lord` (people, title by size, temper `welcoming|wary|hostile`, rule `loved|feared|persecuting`). Names come
-     from the locale.
-   - Standing per people, faction and lord comes from `{ standing: { people | faction | lord } }` effects. Spec 020's
-     per-town standing stays.
-   - A building refuses with reason `shunned`, `faction` or `lord`. A hostile lord adds a toll and a watcher; a
-     persecuting lord's town has its own scenes (help the townsfolk or serve the lord).
-   - Lords can fall (`state.lords[town]`), and a new lord is drawn from `${seed}:lord:${town}:${n}`. A lord may be tied
-     to the adversary.
+     and optional ruler weights. The ruler is drawn per campaign (`${seed}:ruler:${town}`, research R6): an elder,
+     headman or mayor in a village; a reeve, mayor or council in a town; a lord or lady, prince or merchant council in a
+     city; or no one. Temper and rule are drawn too, with no combination guaranteed.
+   - Standing per people, faction and ruler comes from `{ standing: { people | faction | ruler } }` effects. Spec
+     020's per-town standing stays.
+   - A building refuses with reason `shunned`, `faction` or `ruler`. A hostile ruler adds a toll and a watcher; a
+     persecuting ruler's town has its own scenes (help the townsfolk or serve the ruler).
+   - Rulers can fall (`state.rulers[town]`), and the next is drawn from `${seed}:ruler:${town}:${n}` (possibly no
+     one). A ruler may be tied to the adversary, by chance.
    - Town scenes with `since: 10` count as arc scenes: they advance the pace, can give clues (`clue` effects) and can
      bring the adversary's people.
    - Members' race: a welcome or shunned line on entering, prices, a door opened.
-   - `TownHeader` shows the people, lord, district, mood and how the town sees the company, all in words.
+   - `TownHeader` shows the people, ruler (if any), district, mood and how the town sees the company, all in words.
 6. **Town life and polish.**
    - Town events tied to afflictions (crowds at the market), debts, rivals, members' race and class, and curses at the
      temple.
-   - The journal lists standing with peoples, factions and lords, lost items, and afflictions carried and overcome.
+   - The journal lists standing with peoples, factions and rulers, lost items, and afflictions carried and overcome.
    - Chronicle and epilogue lines.
    - A balance pass over 2,000 arcs (failure costs, arc lengths, duel lengths).
 

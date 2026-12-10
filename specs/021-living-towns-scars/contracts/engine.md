@@ -5,17 +5,18 @@ Pure functions over `(campaign, state)`, replayed. Rules gates: each behaviour r
 
 ## Seed keys (new)
 
-| Key                               | Use                                      | Rules |
-| --------------------------------- | ---------------------------------------- | ----- |
-| `${seed}:lead:${arc}:${turn}`     | does the lead end now                    | 6     |
-| `${seed}:cold:${arc}:${turn}`     | does the trail go cold now               | 6     |
-| `${seed}:duel:${arc}:${n}`        | adversary action after exchange n        | 7     |
-| `${seed}:fate:${arc}`             | victory fate among the villain's `fates` | 7     |
-| `${seed}:cost:${index}`           | cost kind and item for entry `index`     | 8     |
-| `${seed}:affliction:${index}`     | affliction kind gained at entry `index`  | 9     |
-| `${seed}:lord:${town}:${n}`       | the n-th replacement lord of a town      | 10    |
-| `${seed}:tie:${arc}`              | which lord the adversary is tied to      | 10    |
-| `${seed}:townscene:${index}:${b}` | town scene drawn in building `b`         | 10    |
+| Key                               | Use                                                | Rules |
+| --------------------------------- | -------------------------------------------------- | ----- |
+| `${seed}:lead:${arc}:${turn}`     | does the lead end now                              | 6     |
+| `${seed}:cold:${arc}:${turn}`     | does the trail go cold now                         | 6     |
+| `${seed}:duel:${arc}:${n}`        | adversary action after exchange n                  | 7     |
+| `${seed}:fate:${arc}`             | victory fate among the villain's `fates`           | 7     |
+| `${seed}:cost:${index}`           | cost kind and item for entry `index`               | 8     |
+| `${seed}:affliction:${index}`     | affliction kind gained at entry `index`            | 9     |
+| `${seed}:ruler:${town}`           | the town's ruler (or none), per campaign           | 10    |
+| `${seed}:ruler:${town}:${n}`      | the ruler after the n-th fall                      | 10    |
+| `${seed}:tie:${arc}`              | whether, and which ruler, the adversary is tied to | 10    |
+| `${seed}:townscene:${index}:${b}` | town scene drawn in building `b`                   | 10    |
 
 ## Pace — `src/content/campaignPace.ts` (rules 6)
 
@@ -69,21 +70,21 @@ twice and keeps the worse (the cursed path), told by `Entry.afflicted`.
 
 ## Towns — `src/content/campaignTowns.ts` (rules 10)
 
-| Function                                        | Returns                                                                            |
-| ----------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `townProfile(place)`                            | the town's `TownProfile` (people, districts, factions, starting lord)              |
-| `lordOf(campaign, state, place)`                | the current lord (`falls` replacements drawn from `${seed}:lord:…`), standing, tie |
-| `standingWith(state, who)`                      | `Standing` for a people, a faction or a lord                                       |
-| `townRefusal(campaign, state, place, building)` | `undefined` or a reason (`shunned`, `faction`, `lord`, plus spec 020's)            |
-| `townMood(campaign, state, place)`              | a mood key (`moods.<temper>.<rule>`) and the company's welcome word                |
-| `memberWelcome(campaign, state, place)`         | members welcomed or watched on entry                                               |
+| Function                                        | Returns                                                                                   |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `townProfile(place)`                            | the town's `TownProfile` (people, districts, factions, ruler weights)                     |
+| `rulerOf(campaign, state, place)`               | the current ruler or `undefined` (drawn per campaign, redrawn after falls), standing, tie |
+| `standingWith(state, who)`                      | `Standing` for a people, a faction or a ruler                                             |
+| `townRefusal(campaign, state, place, building)` | `undefined` or a reason (`shunned`, `faction`, `ruler`, plus spec 020's)                  |
+| `townMood(campaign, state, place)`              | a mood key (`moods.<temper>.<rule>`) and the company's welcome word                       |
+| `memberWelcome(campaign, state, place)`         | members welcomed or watched on entry                                                      |
 
-`enterTown` uses them for rules ≥ 10: toll and watcher for hostile lords, persecuting-lord scenes, members' welcome
+`enterTown` uses them for rules ≥ 10: toll and watcher for hostile rulers, persecuting-ruler scenes (none where no one rules), members' welcome
 line, building situations counted by the pace (`notePace`). Spec 020's per-town standing (`standingOf`) still applies.
 
 ## Rendering (all rules)
 
 - `campaignText.ts`: `duelLine(action, voice)`, `fightLine(words)`, `costLine(cost)`, `afflictionLine(kind, what)`,
   `moodLine(mood)`, `refusedLine` gains the new reasons. Placeholders as today (`{actor}`, `{villain}`,
-  `{lieutenant}`, `{npc}`, `{place}`, plus `{lord}` / `{Lord}`, `{faction}`, `{item}`). Never after de/que/le….
+  `{lieutenant}`, `{npc}`, `{place}`, plus `{ruler}` / `{Ruler}` (title and name, `{{ruler:m|f|n}}`), `{faction}`, `{item}`). Never after de/que/le….
 - `campaignView.ts`: words for every new hidden value; no digit.

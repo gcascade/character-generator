@@ -148,7 +148,28 @@ type TownProfile = {
   distrusts?: Race[];
   districts: { id: DistrictId; buildings: Building[] }[]; // every building in one district
   factions: string[]; // CAMPAIGN.factions ids
-  lord: { people: Race; temper: Temper; rule: Rule };
+  rulers?: Partial<Record<RulerKind, number>>; // overrides tuning.towns.rulers[size]
+};
+
+type RulerKind =
+  | 'none'
+  | 'elder'
+  | 'headman'
+  | 'mayor'
+  | 'reeve'
+  | 'council'
+  | 'lord'
+  | 'prince'
+  | 'merchants';
+
+type Ruler = {
+  // drawn per campaign: `${seed}:ruler:${town}` (then `:${n}` after a fall)
+  kind: Exclude<RulerKind, 'none'>;
+  name?: string; // people only (councils have none)
+  gender?: Gender; // people only; French titles agree through {{ruler:m|f|n}}
+  people: Race;
+  temper: Temper;
+  rule: Rule;
 };
 
 type Faction = { id: string; kind: FactionKind };
@@ -158,14 +179,16 @@ type DistrictId =
 type Standing = -2 | -1 | 0 | 1 | 2; // hated, shunned, neutral, liked, honoured
 ```
 
-- Locale: `towns[i].lord` (`{ name, title }` and replacement names), `districts.<id>`, `factions.<id>`
+- Locale: `rulers.<kind>` (title with gender selections), ruler names per race (from the existing name lists), `districts.<id>`, `factions.<id>`
   (`{ name, short }`), `tempers.<t>`, `rules.<r>`, `moods.<temper>.<rule>`.
 - `state.marks.peoples: Record<Race, Standing>`, `factions: Record<string, Standing>`,
-  `lords: Record<townKey, { standing: Standing; falls: number; tie?: 'ally' | 'puppet' | 'victim' }>`.
-- Effects `{ standing: { people?: Race | 'town'; faction?: string; lord?: true; by: number } }`, `{ lord: 'fall' }`;
-  conditions `when.people`, `when.faction`, `when.lord: Temper`, `when.rule: Rule`, `when.member: { race }`.
-- Refusal reasons added: `shunned`, `faction`, `lord`.
-- Tuning `towns`: `peopleFactor`, `toll`, `ruleWeight`, `memberWelcome`, `tieChance`.
+  `rulers: Record<townKey, { ruler?: Ruler; standing: Standing; falls: number; tie?: 'ally' | 'puppet' | 'victim' }>`
+  (`ruler` undefined = no one in charge).
+- Effects `{ standing: { people?: Race | 'town'; faction?: string; ruler?: true; by: number } }`, `{ ruler: 'fall' }`;
+  conditions `when.people`, `when.faction`, `when.ruler: Temper | RulerKind | 'none'`, `when.rule: Rule`, `when.member: { race }`.
+- Refusal reasons added: `shunned`, `faction`, `ruler`.
+- Tuning `towns`: `rulers` (kind weights per size, `none` included), `tempers`, `rules` (weights, shifted by kind),
+  `peopleFactor`, `toll`, `ruleWeight`, `memberWelcome`, `tieChance`.
 
 ## Validation rules
 

@@ -149,10 +149,12 @@ to face the fear exists and can end the phobia.
 ### User Story 5 - Towns with a people, districts and factions (Priority: P2)
 
 Each town has a dominant people (one of the playable races, or mixed), districts (a market, a harbour, a temple quarter,
-a noble hill, a slum…), factions (a guild, a temple, a watch, a criminal ring, a noble house) and a lord who rules it.
-The lord has a temper toward strangers (welcoming, wary or hostile) and a way of ruling (loved by the townsfolk, feared,
-or persecuting them); a hostile lord taxes and watches the company, a persecuting lord's town is full of fear, informers
-and people asking for help. The company has a standing with each people and each faction, built by its deeds across the campaign. In a town whose people or faction
+a noble hill, a slum…), factions (a guild, a temple, a watch, a criminal ring, a noble house) and often someone who rules it. Who rules
+depends on the place: a village may have an elder or a mayor, a town a reeve, a mayor or a council, a city a lord, a
+prince or a merchant council; some places have no one in charge at all. A ruler has a temper toward strangers
+(welcoming, wary or hostile) and a way of ruling (loved by the townsfolk, feared, or persecuting them); a hostile ruler
+taxes and watches the company, a persecuting ruler's town is full of fear, informers and people asking for help. Who
+rules, and how, is drawn per campaign: nothing guarantees a kind ruler or a tyrant in a given campaign; luck decides. The company has a standing with each people and each faction, built by its deeds across the campaign. In a town whose people or faction
 shuns the company, some buildings refuse it, prices change, a guard follows it, and members of that people inside the
 company may be welcomed or shunned on their own.
 
@@ -169,12 +171,14 @@ why, and a scene with a watchman following the company can occur.
    unknown, **Then** the elf may be welcomed (a better price, a rumour, a door opened) in a way the tale tells.
 3. **Given** the company helped a faction, **When** it returns to a town where that faction holds a district, **Then**
    the faction's people treat it better there, and the change is told.
-4. **Given** a town whose lord persecutes the townsfolk, **When** the company visits, **Then** the town's mood shows it
-   (shut doors, frightened people, informers), and scenes can ask the company to help the townsfolk or to serve the lord,
+4. **Given** a town whose ruler persecutes the townsfolk, **When** the company visits, **Then** the town's mood shows it
+   (shut doors, frightened people, informers), and scenes can ask the company to help the townsfolk or to serve the ruler,
    with lasting consequences on its standing with both.
-5. **Given** a town whose lord is friendly and loved, **When** the company has a good name there, **Then** the lord can
+5. **Given** a town whose ruler is friendly and loved, **When** the company has a good name there, **Then** the ruler can
    receive the company, offer help against the adversary or a favour, and the townsfolk are open with it.
-6. **Given** standing changes, **When** the player opens the journal, **Then** the company's standing with peoples and
+6. **Given** a village with no one in charge, **When** the company visits, **Then** nothing refers to a ruler, and the
+   town's mood comes from its people and factions alone.
+7. **Given** standing changes, **When** the player opens the journal, **Then** the company's standing with peoples and
    factions it has met is listed in words, never in numbers.
 
 ---
@@ -316,12 +320,16 @@ tied to each can occur and names the right member.
 
 - **FR-050**: Each town MUST have a dominant people (one of the playable races, or mixed), districts drawn from a fixed
   set, and factions; towns MUST keep their names and sizes from spec 018.
-- **FR-050a**: Each town MUST have a lord (a ruler with a name, a people and a title fitting the town's size) with a
-  temper toward strangers (welcoming, wary, hostile) and a way of ruling (loved, feared, persecuting); both MUST shape the
-  town's mood, prices, guards, refusals and scenes, and MUST be told in words in the town header and the journal.
-- **FR-050b**: The company MUST be able to win or lose the lord's favour; siding with persecuted townsfolk against a
-  persecuting lord, or serving such a lord, MUST change standing with the lord, the townsfolk and the factions involved,
-  and can lead to the lord's fall or a lasting enmity. A lord MAY be tied to the adversary (an ally, a puppet, a victim).
+- **FR-050a**: A town MAY have a ruler, whose kind fits its size (village: elder, headman, mayor; town: reeve, mayor,
+  council; city: lord or lady, prince, merchant council), with a name (for a person), a people, a temper toward
+  strangers (welcoming, wary, hostile) and a way of ruling (loved, feared, persecuting). Whether there is a ruler, which
+  kind, and its temper and way of ruling MUST be drawn per campaign from the seed, with no guarantee that any kind,
+  temper or way of ruling appears in a given campaign. The ruler MUST shape the town's mood, prices, guards, refusals and
+  scenes, and MUST be told in words in the town header and the journal; a town with no ruler MUST work without one.
+- **FR-050b**: The company MUST be able to win or lose a ruler's favour; siding with persecuted townsfolk against a
+  persecuting ruler, or serving such a ruler, MUST change standing with the ruler, the townsfolk and the factions
+  involved, and can lead to the ruler's fall or a lasting enmity. A ruler MAY be tied to the adversary (an ally, a
+  puppet, a victim).
 - **FR-051**: The company MUST have a standing with each people and each faction it has dealt with, in words (from hated
   to honoured), built by its deeds; spec 020's per-town standing MUST keep working beside it.
 - **FR-052**: In a town, the company's standing with the town's people and factions MUST change which buildings serve it,
@@ -362,8 +370,9 @@ tied to each can occur and names the right member.
 - **People standing / faction standing**: how a people or a faction sees the company, from hated to honoured, with the
   deeds that shaped it.
 - **Town profile**: a town's dominant people, districts and factions, added to spec 018's town (name, size, buildings).
-- **Lord**: who rules a town: name, people, title, temper toward strangers, way of ruling, standing with the company, and
-  possibly a tie to the adversary; can change within a campaign (a lord who falls is replaced).
+- **Ruler**: who rules a town, if anyone: kind (elder, mayor, reeve, council, lord, prince…), name for a person, people,
+  temper toward strangers, way of ruling, standing with the company, and possibly a tie to the adversary; drawn per
+  campaign; can change within a campaign (a ruler who falls is replaced, or leaves the town with no one in charge).
 - **District**: a part of a town (market, harbour, temple quarter, noble hill, slums, guild row…) with its buildings,
   faction and events.
 - **Faction**: a guild, temple, watch, criminal ring or noble house, present in some towns, with its own standing.
@@ -381,8 +390,9 @@ tied to each can occur and names the right member.
 - **SC-004**: In simulation, at least half of the failures and nearly all critical failures in new arcs leave a lasting
   consequence (item, ally, debt, standing, affliction, injury), against today's figure measured before the change.
 - **SC-005**: Over many simulated arcs, at least one clue in five is found in a town.
-- **SC-005a**: Across the twelve towns, every lord temper and every way of ruling occurs, and in simulation a persecuting
-  lord's town shows at least one scene of its own on most visits.
+- **SC-005a**: Over many simulated campaigns, every kind of ruler, every temper and every way of ruling occurs, as does a
+  town with no ruler, while a single campaign may have none of a given kind; a persecuting ruler's town shows at least
+  one scene of its own on most visits.
 - **SC-006**: Every affliction kind can be given, shows its effect on at least one kind of scene, and every affliction
   that can be overcome has at least two scenes to do it, in both languages.
 - **SC-007**: In every simulated decision, at least one option is available to someone, whatever the company's
@@ -409,7 +419,9 @@ tied to each can occur and names the right member.
 - The adversary's scheme (three stages, spec 020 stage 4) becomes the clock that forces the confrontation.
 - Spec 020's injuries (limp, scar, blind eye, stiff hand) become handicaps of the affliction system, keeping their
   effects for older arcs.
-- The twelve towns of spec 018 keep their names and sizes; their people, districts, factions and lords are new data.
-  A lord's temper and way of ruling are fixed per town as a starting point and may change through the campaign's events.
+- The twelve towns of spec 018 keep their names and sizes; their people, districts and factions are new data.
+  Rulers are not fixed per town: they are drawn per campaign (weights by town size in the data), and may change through
+  the campaign's events.
+- Nothing in this spec is forced to appear in a campaign for variety's sake: draws are weighted, and luck decides.
 - Content (scenes, afflictions, districts, factions) is generated by the Python builder kept outside the repo, as before.
 - Delivered in stages, each its own PR, as with spec 020; the plan decides the cut.
