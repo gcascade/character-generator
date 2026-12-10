@@ -886,7 +886,7 @@ languages; the plain text remains for chronicles and screen readers.
       fix anything red.
 - [X] T129 Small screenshots (desktop 1280 px light, phone 390 px dark) of a move told before the hunt, the journal's
       "adversary's people", and a dialogue scene, sent to the maintainer.
-- [ ] T130 Commit, push, open the PR "Spec 020 stage 4: the adversary and dialogues", wait for green CI,
+- [X] T130 Commit, push, open the PR "Spec 020 stage 4: the adversary and dialogues", wait for green CI,
       squash-merge, then `git fetch origin master && git merge origin/master` and push.
 
 ## Dependencies (stage 4)
@@ -911,3 +911,224 @@ languages; the plain text remains for chronicles and screen readers.
 
 MVP = Phases 18–20: fixtures, the adversary's scheme, lieutenants, moves and returns in every new arc. Then dialogues
 (US10), polish, one PR for the stage.
+
+---
+
+# Stage 5: lasting consequences ("marks")
+
+**Scope**: User Story 6 (new scenes and lasting consequences): lasting injuries, debts, favours, town standing, rival
+companies and omens, each with a way in (an effect), a way back (a later scene), a place on the sheet or in the
+journal, and a line in the epilogue. Research R9, `contracts/plot-engine.md` ("Marks"), `contracts/quest-view.md`
+(`sideQuests`), data model "Marks". The visible animations of User Story 9 and the new layout wait for stage 6.
+
+**Standing rules for this stage**:
+- Everything new is gated by `rulesOf(campaign, arc) >= 5` and drawn from its own stream (`${seed}:marks:${index}`),
+  so arcs at rules 0–4 replay exactly (checked by fixtures). New situations carry `since: 5`. Marks made in a rules-5
+  arc stay campaign-wide (state, replayed); a later rules-5 arc may bring them back.
+- Nothing about the odds before a choice: a favour option looks like any other card (same shape, no mark); a lasting
+  injury's malus and a town's standing are told in words, their modifiers (sources `injury`, `standing`) only after
+  the roll.
+- No digits in mark lines, the sheet, the journal's side leads or the epilogue; sizes and standings are words
+  (small/heavy debt; welcome, neutral, cold, barred).
+- French rules as before, plus `{creditor}` and `{rival}` never after de/que/le/la/ne/se/du/jusque/lorsque/puisque;
+  rival companies and creditors never use names from existing settings.
+- Content is built with the Python builder in the scratchpad (not in the repo), then `npx prettier --write`.
+- At least 30 new scenes in this stage, so that stages 2, 4 and 5 add ≥ 60 (FR-023; 31 exist after stage 4).
+
+## Phase 23: Setup (stage 5)
+
+- [X] T131 Record fixtures of rules-4 campaigns before any stage 5 engine change. Extend
+      `src/content/campaign.compat.test.ts` so `RECORD_FIXTURES=rules4` writes
+      `src/content/__fixtures__/campaigns-020-rules4.json`: 20 campaigns (`rules4-0..19`, retire on `i%4===3`, at
+      least 3 arcs each) played on the current engine, same digest format as the rules-3 file plus each entry's
+      `move`, `lieutenant` and `swornBy`, and each arc end's `fate`. Also record `drawArc-stage4.json` (`drawArc`
+      with `foes` for 200 seeds). Without `RECORD_FIXTURES`, replay the five fixture files and compare. Commit the
+      fixtures alone.
+- [X] T132 Builder skeleton `scratchpad/build_stage5.py` (idempotent, data modules under `scratchpad/s5/`, same style
+      as `build_stage4.py`): reads and rewrites `src/data/content/campaign.json` and both locale files, then runs
+      prettier. Data modules: `injuries.py` (four injuries: words, sheet hint, epilogue lines), `creditors.py`
+      (six content creditors: name, epithet, gender), `rivals.py` (four rival companies: name, motto), `omens.py`
+      (eight omens, each with the scene it foretells and its recall line), `standing.py` (words and lines per
+      standing), `scenes5.py` (the new scenes), `narrator5.py` (announcements per voice).
+
+## Phase 24: Foundational (stage 5)
+
+- [X] T133 Types in `src/types/campaign.ts`:
+      - `InjuryId = 'limp' | 'scar' | 'blindEye' | 'stiffHand'` (`INJURIES`, append-only); `DebtSize = 'small' |
+        'heavy'`; `DebtState = 'open' | 'paid' | 'broken'`; `FavourWay = 'owed' | 'owing'` (owed: to the company);
+        `RivalFortune = 'met' | 'ahead' | 'behind' | 'beaten'`; `StandingWord = 'welcome' | 'neutral' | 'cold' |
+        'barred'`;
+      - `Marks` exactly as in data-model.md: `injuries: Record<string, { id: InjuryId; arc: number; situationId:
+        string }[]>` (by member), `debts: { creditor: string; size: DebtSize; arc: number; state: DebtState }[]`,
+        `favours: { who: string; way: FavourWay; arc: number; used?: boolean }[]`, `standing: Record<string, number>`
+        (`${kind}:${name}` of a town → −2..+2), `rivals: { id: string; fortune: RivalFortune; arc: number }[]`,
+        `omens: { id: string; situationId: string; arc: number; fulfilled?: boolean }[]`;
+      - `CampaignState.marks: Marks` (replayed, never stored; empty in `startState`);
+      - `Situation.when`: `debt?: 'open'`, `favour?: FavourWay`, `standing?: 'cold' | 'barred' | 'welcome'`,
+        `rival?: true`, `omen?: true` (only the omen's foretold scene), `injury?: true` (a free member has a lasting
+        injury); option `favour?: true` (shown only while a favour is owed to the company);
+      - effects `{ injury: InjuryId; who?: 'actor' | 'other' }`, `{ debt: DebtSize | 'paid' | 'broken' }`,
+        `{ favour: 'owed' | 'owing' | 'called' }`, `{ standing: number }`, `{ rival: RivalFortune }`,
+        `{ omen: string }`; `AppliedEffect` `{ kind: 'injury'; member; injury }`, `{ kind: 'debt' | 'favour' |
+        'standing' | 'rival' | 'omen'; … }` with the words the outcome needs;
+      - `Announcement` gains `'omen' | 'omen-fulfilled' | 'rival-ahead' | 'debt-due'`; `Entry.omen?: string`,
+        `Entry.rival?: string`, `Entry.creditor?: string`; `ModifierSource` gains `'injury' | 'standing'`;
+        `refusal` reason `barred`.
+      Content type in `src/content/data.ts`: `CAMPAIGN.creditors`, `CAMPAIGN.rivals`, `CAMPAIGN.omens` (id →
+      foretold situation id). Locale: `injuries.<id>: { name, hint, epilogue }`, `creditors.<id>: { name, epithet,
+      gender }`, `rivals.<id>: { name, motto }`, `omens.<id>: { told, recall }`, `standing.<word>`,
+      `epilogues.marks.{injury, debt, rival, favour}`, `campaign.quest.side.*` UI keys.
+- [X] T134 `PLOT_RULES = 5` in `src/content/campaignPlot.ts`; storage (`storedCampaigns.ts`) and links (`share.ts`)
+      clamp `rules` to `0..5`. Update the tests asserting the value.
+- [X] T135 Tuning in `src/data/content/campaign.json` (and the builder): `markWeight` (3: a scene that brings a mark
+      back), `standingPrice` (0.1: −10% per welcome step, +10% per cold step in that town), `limpDays` (1: one more
+      day on wild roads while a member limps), `injuryChance` (0.35: a critical failure in a melee or athletics
+      scene leaves a lasting injury instead of a wound, rules ≥ 5, from `${seed}:marks:${index}`), `injuryMalus`
+      (`blindEye` −5 perception, `stiffHand` −5 sleight of hand and ranged), `debtDue` (2: arcs before an open debt's
+      creditor comes to collect in a town), `omenAfter` (2: scenes at least between an omen and its scene).
+- [X] T136 Create `src/content/campaignMarks.ts` (+ `campaignMarks.test.ts`) per `contracts/plot-engine.md`:
+      - `marksOf(state)` (never undefined), `emptyMarks()`;
+      - `applyMark(ctx, effect)`: injury to the actor (or `other`; at most two per member, never the same twice),
+        debt to the scene's creditor (cast member of the scene, else a content creditor from `${seed}:marks:${index}`;
+        `paid` / `broken` close the oldest open one; paying costs gold by size, breaking makes the creditor's town
+        `cold` and a cast creditor hostile), favour (`owed` / `owing` with the scene's person; `called` uses the
+        oldest owed one), standing (current town only, clamped −2..+2), rival (the arc's rival company: the first
+        `met` draws one from `CAMPAIGN.rivals` not yet met, from `${seed}:marks:${index}`), omen (records the omen
+        and its foretold scene, never twice the same in a campaign);
+      - `markFits(state, when)` for `when.debt` / `favour` / `standing` / `rival` / `omen`; `markWeight(state,
+        situation)` (×`markWeight` when a `when` mark fits; the omen's scene only after `omenAfter` scenes);
+      - `limpDays(state, destination)` (+`limpDays` on wild roads while a free member limps; towns and known
+        places excepted), `injuryModifiers(state, member, skill)` (source `injury`),
+        `standingOf(state, place)` → `StandingWord` (−2 barred, −1 cold, 0 neutral, ≥ 1 welcome),
+        `standingModifiers` / price factor for `priceOf`;
+      - tests: same campaign → same marks; no mark before rules 5; an omen's scene is drawn only after it is told and
+        is then `fulfilled`; a paid debt never comes back; an injury is never applied twice.
+
+**Checkpoint**: marks exist and are replayed; nothing draws or shows them yet.
+
+## Phase 25: User Story 6 — New scenes and lasting consequences (P2) 🎯 MVP
+
+**Goal**: in every rules-5 campaign, lasting injuries, debts, favours, town standing, rival companies and omens
+arise in scenes, show while they last, come back in later scenes and are told in the epilogue.
+
+**Independent test**: over a thousand simulated arcs, every mark kind appears, is told when it arises, is shown on the
+sheet or in the journal while it lasts, comes back at least once in a later scene, and the epilogue mentions
+injuries, unpaid debts and rivals (SC-005).
+
+### Content
+
+- [X] T137 [P] [US6] Injuries (`s5/injuries.py`): four lasting injuries with a name, a sheet hint in words (what it
+      changes, no number) and two epilogue lines each. Existing scenes are not edited (older arcs must replay):
+      injuries from ordinary scenes come from the engine's `injuryChance` (T142); four new scenes (`since: 5`) give
+      one by story (a fall, a burn, a blade to the eye, a crushed hand), and one new scene brings an injury back
+      (`when.injury: true`: the limp slows a chase, the scar is recognised).
+- [X] T138 [P] [US6] Debts and favours (`s5/creditors.py`, `scenes5.py`): six creditors (moneylender, guild factor,
+      temple almoner, smuggler, widow with a claim, dwarven pawnbroker — invented names); scenes: borrow in town
+      (`{ debt: 'small' | 'heavy' }`, kind `town`, building merchant/guild), a creditor comes to collect (town,
+      `when.debt: 'open'`, options pay / plead / refuse → `paid` / delay / `broken`), a debt called at the worst time
+      (wild, `when.debt`); favours: help a stranger (`{ favour: 'owed' }`), accept help (`{ favour: 'owing' }`), a
+      favour asked back (`when.favour: 'owing'`). Six new rules-5 hard scenes (`since: 5`, hunt or confrontation)
+      carry a `favour: true` option (`{ favour: 'called' }`, replacing an ordinary option at the same position, like
+      clue options); older climaxes and boss fights stay untouched. At least 8 scenes besides the hard ones.
+- [X] T139 [P] [US6] Town standing (`standing.py`, `scenes5.py`): words per standing, a refusal line per word; scenes
+      that raise or lower the current town's standing (a fire put out, a brawl, a thief caught, a statue broken,
+      `{ standing: ±1 }`), a cold town scene (`when.standing: 'cold'`: watched, overcharged) and a welcome town scene
+      (`'welcome'`: a feast, a free bed). At least 6 scenes.
+- [X] T140 [P] [US6] Rivals and omens (`rivals.py`, `omens.py`, `scenes5.py`, `narrator5.py`): four rival companies
+      (invented names and mottos); scenes: meet the rivals (`{ rival: 'met' }`), they race the company to a clue
+      (`when.rival`, `when.clue: 'any'`; failure gives `{ rival: 'ahead' }` and no clue), they reach the lair first
+      (`when.rival`, act confrontation, `ahead` only), a truce or a duel (`beaten` / `behind`); eight omens (six shipped: one per foretold scene), each
+      told by the narrator (`announce-omen`, every voice) in a vigil or a crossroads scene, and recalled when its
+      scene comes (`omens.<id>.recall`, then `announce-omen-fulfilled`). `announce-rival-ahead`, `announce-debt-due`
+      in every voice. At least 12 scenes. Exits for every outcome, leavings where the scene has its own; dialogues
+      (`dialogue: true`) on at least four of these scenes (creditor, rival leader).
+- [X] T141 [US6] Content tests in `src/data/campaign.test.ts` (describe "campaign content, stage 5 (spec 020): marks"):
+      at least 30 situations with `since: 5` and ≥ 60 with `since` ≥ 2; every mark kind has a way in (an effect) and
+      a way back (a `when`); every omen's foretold situation exists and has `when.omen`; creditors and rivals have
+      texts in both locales with the same placeholders; no digits; French rules for `{creditor}` and `{rival}`
+      (never after de/que/le…); U+202F; exits for every reachable outcome; `favour: true` options only in scenes
+      with `since: 5`.
+
+### Engine
+
+- [X] T142 [US6] Wire marks into `src/content/campaign.ts` (rules ≥ 5 only): `state.marks` in `startState` and
+      `advance`; effects through `applyMark`; draw weights through `markWeight` and filters through `markFits`
+      (after `known`/`untold`/`here`/`inAct`, before `fits`, keeping the stage 4 filter order); `injuryChance` on a
+      critical failure in melee/athletics options (`${seed}:marks:${index}`), the injury replacing the wound;
+      `injuryModifiers` join the option's modifiers (source `injury`) and `standingModifiers` town prices;
+      `limpDays` added to wild roads in `crossroadsFor`; `enterTown` refuses a `barred` town (reason `barred`, the
+      `town` decision keeps "leave" only) and `debtDue` makes a creditor scene likely on entering a town; a
+      `favour: true` option is offered only while a favour is owed to the company (hidden otherwise, never marked),
+      and choosing it uses the favour; omens: when the foretold scene is drawn, an `announce-omen-fulfilled` entry
+      precedes it and the omen is `fulfilled`.
+- [X] T143 [US6] Narration in `src/content/campaignText.ts`: `{creditor}` and `{rival}` in `peopleFor` (creditor:
+      cast member or content creditor; rival: company name, neutral agreement), the omen's `told` / `recall` lines in
+      `narratorLine` (`told.omen`), outcome lines for applied marks (`campaign.mark.<kind>` in words); the setting
+      line unchanged. Tests in `campaignText.test.ts`.
+- [X] T144 [US6] Epilogue in `src/content/campaignEpilogue.ts`: a member's paragraph mentions each lasting injury
+      (`injuries.<id>.epilogue`, variant from `${seed}:epilogue:${id}`); the company's closing paragraph mentions
+      unpaid debts (by creditor), favours still owed and the rivals' last fortune, after the adversary's fate. Tests
+      in `campaignEpilogue.test.ts` (no digits, both locales).
+- [X] T145 [US6] `questOf` in `src/content/campaignQuest.ts` fills `sideQuests` (`debt`, `favour`, `rival`, `omen`,
+      `standing`: one line in words each, open ones only; an omen is "a sign not yet come true" until fulfilled,
+      without saying which scene) and adds told omens to `knowledge`. Tests: no digits for every mark state and
+      locale.
+- [X] T146 [US6] Many-arc simulation `src/content/campaign.marks.test.ts` (rules 5, 300+ campaigns, seeded): every
+      mark kind appears and comes back at least once; omens are fulfilled only after being told and at least
+      `omenAfter` scenes later; no paid debt or used favour comes back; injuries ≤ 2 per member and never twice the
+      same; barred towns always refuse; favour options only while one is owed; replay of each campaign equals its
+      play; the 1,000-decision replay benchmark still passes; `campaign.plot.sim.test.ts` and
+      `campaign.adversary.test.ts` invariants still hold (adjust their campaign counts only if needed, explained).
+- [X] T147 [US6] Stubs in `test/stubs/Campaign.stubs.ts`: `marksCampaign(kind)` (`injury`, `debt`, `favour`,
+      `standing`, `rival`, `omen`: a campaign whose state holds that mark), `barredCampaign()`,
+      `favourCampaign()` (a pending hard scene with a favour option), `omenCampaign(fulfilled)`.
+
+### Interface
+
+- [X] T148 [P] [US6] `CompanySheet`: each lasting injury as a `HintChip` on the member (name, hint in words: what it
+      changes, no number); `CastList` shows creditors and rivals met with their state in words (owed, paid, broken;
+      ahead, behind, beaten). Tests and stories (`WithInjury`, `WithRivals`).
+- [X] T149 [P] [US6] `Journal`: a "Side leads" quest section from `questOf(...).sideQuests` (debts, favours, town
+      standing, rivals, omens), above the tale; `SharedArc` shows it for rules-5 arcs. Tests (no digits) and story.
+- [X] T150 [US6] Page (`Campaign.tsx`) and `OutcomeView`: after the roll, the applied marks are told in words
+      (`campaign.mark.<kind>`), injury and standing modifiers in the breakdown sources (`injury`, `standing`) only
+      after the roll; the page header shows a barred town's refusal; `DecisionPanel` reason `barred`. Page tests:
+      a debt taken shows on the journal, a barred town refuses, a favour option appears only while owed and looks
+      like the others (same role, same structure), an omen is recalled when its scene comes.
+- [X] T151 [US6] Chronicles (`campaignChronicle.ts`): side leads per arc and the epilogue's mark lines in Markdown and
+      HTML; tests (escaped, no digits outside dates).
+
+**Checkpoint**: every mark lives, shows, returns and is remembered; older arcs replay exactly.
+
+## Phase 26: Polish (stage 5)
+
+- [X] T152 [P] Share links of rules-5 arcs round-trip (`share.test.ts`) and replay their marks; storage keeps
+      `rules: 5`; `SharedArc` test with a rules-5 arc.
+- [X] T153 [P] Update CLAUDE.md with a "Campaign plot (spec 020), stage 5: marks" section: `PLOT_RULES = 5`, rules-4
+      fixtures, `campaignMarks.ts` (stream, `applyMark`, `markFits`, `markWeight`, `limpDays`, `standingOf`), effects
+      and `when` keys, favour options, omens, `{creditor}` / `{rival}`, side leads, epilogue lines, new stubs.
+- [X] T154 Run `npm run test:run` (alone, no parallel runs), `npm run typecheck`, `npm run lint`, `npm run build`,
+      `npm run build-storybook`; fix anything red.
+- [X] T155 Small screenshots (desktop 1280 px light, phone 390 px dark) of an injury on the sheet, the journal's side
+      leads and an omen fulfilled, sent to the maintainer.
+- [X] T156 Commit, push, open the PR "Spec 020 stage 5: lasting consequences", wait for green CI, squash-merge, then
+      `git fetch origin master && git merge origin/master` and push.
+
+## Dependencies (stage 5)
+
+- T131 before any engine change (rules-4 fixtures recorded on the stage 4 engine); T132 before content (T137–T140).
+- Phase 24 (T133–T136) blocks the story.
+- Content T137–T140 → content tests T141; engine T142 (needs T136 and the content) → T143, T144, T145 → simulation
+  T146; stubs T147 before UI tests; UI T148–T151 after T145 and T147.
+- Polish after the story; T154 before T155 and T156.
+
+## Parallel opportunities (stage 5)
+
+- T137, T138, T139 and T140 are separate builder data modules.
+- T143, T144 and T145 touch different files once T142 is done.
+- T148 with T149; T152 with T153.
+
+## Implementation strategy (stage 5)
+
+MVP = Phases 23–25 with injuries and debts first (they touch the sheet and the towns), then favours, standing, rivals
+and omens, then the epilogue and chronicles. One PR for the stage.

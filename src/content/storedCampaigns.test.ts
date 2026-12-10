@@ -93,6 +93,8 @@ describe('stored campaigns (spec 018)', () => {
         }),
       ).campaigns[0].arcs[0].rules;
     expect(withRules(1)).toBe(1);
+    // Spec 020 stage 5: arcs with marks keep their rules.
+    expect(withRules(5)).toBe(5);
     expect(withRules(PLOT_RULES + 7)).toBe(PLOT_RULES);
     expect(withRules(0)).toBeUndefined();
     expect(withRules(-1)).toBeUndefined();

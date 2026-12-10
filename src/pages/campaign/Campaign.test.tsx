@@ -1,5 +1,7 @@
 import {
+  debtPlayed,
   leavingCampaign,
+  omenPlayed,
   noReturnCampaign,
   onward,
   dialogueCampaign,
@@ -403,7 +405,10 @@ describe('Campaign page (spec 018)', () => {
     await userEvent.click(buttons[index]);
     const sheet = screen.getByRole('region', { name: 'The company' });
     for (const label of labels) {
-      expect(within(sheet).getAllByText(label).length).toBeGreaterThan(0);
+      // A sworn enemy has a face (spec 020 stage 4): "Sworn enemy: <name>".
+      expect(
+        within(sheet).getAllByText((text) => text.startsWith(label)).length,
+      ).toBeGreaterThan(0);
     }
   });
 
@@ -678,6 +683,30 @@ describe('Campaign page (spec 018)', () => {
     // The bubbles are shown; screen readers get the plain text.
     expect(tale.getAllByRole('listitem', { hidden: true }).length).toBe(
       view.dialogue!.length,
+    );
+  });
+
+  it('keeps an open debt among the side leads of the journal (spec 020 stage 5)', async () => {
+    const { campaign } = debtPlayed();
+    saveCampaigns({ campaigns: [campaign], npcUse: {} });
+    renderPage(`/campaign/${campaign.id}`);
+    await userEvent.click(screen.getByRole('button', { name: 'Journal' }));
+    const side = screen.getByRole('region', { name: 'Side leads' });
+    expect(side).toHaveTextContent(/debt to /);
+    expect(side.textContent).not.toMatch(/\d/);
+  });
+
+  it('recalls an omen when its scene comes (spec 020 stage 5)', async () => {
+    const { campaign, state } = omenPlayed();
+    saveCampaigns({ campaigns: [campaign], npcUse: {} });
+    renderPage(`/campaign/${campaign.id}`);
+    const showAll = screen.queryByRole('button', {
+      name: 'Show the whole text',
+    });
+    if (showAll) await userEvent.click(showAll);
+    const omen = state.history.at(-1)!.omen!;
+    expect(screen.getByRole('region', { name: 'The tale' })).toHaveTextContent(
+      CAMPAIGN_TEXTS.en.omens[omen].recall,
     );
   });
 

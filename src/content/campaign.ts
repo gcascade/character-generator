@@ -34,6 +34,7 @@ import {
   type Season,
   type SceneOption,
   type Situation,
+  type SituationWhen,
   type Stage,
   type Who,
   type Act,
@@ -83,6 +84,25 @@ import {
   townToClose,
   villainAt,
 } from './campaignAdversary';
+import {
+  applyMark,
+  emptyMarks,
+  fulfilOmen,
+  injuryModifiers,
+  hasMarks,
+  injure,
+  isMarkEffect,
+  limpDays,
+  markFits,
+  markMemberFits,
+  markWeight,
+  openDebts,
+  sceneMarks,
+  standingFactor,
+  standingOf,
+  withFavourSlots,
+  type MarkEffect,
+} from './campaignMarks';
 
 // --- Tuning ---------------------------------------------------------------------
 
@@ -511,6 +531,7 @@ export const startState = (campaign: Campaign): CampaignState => {
     moves: [],
     lieutenants: {},
     foes: {},
+    marks: emptyMarks(),
   };
   beginArc(state, campaign, 0);
   return state;
@@ -689,6 +710,8 @@ const optionModifiers = (
   ) {
     modifiers.push({ source: 'move', value: T.wardPenalty });
   }
+  // Spec 020 stage 5: lasting injuries (told only after the roll).
+  if (option.skill) modifiers.push(...injuryModifiers(state, id, option.skill));
   const tags = tagsOf(state, campaign, id);
   for (const [tag, value] of Object.entries(option.bonusFor ?? {})) {
     if (!tags.includes(tag)) continue;
@@ -906,11 +929,17 @@ const situationDecision = (
     ...(situation.kind === 'boss' && {
       pressure: pressureLevel(current.pressure ?? 0, situation.threshold ?? 1),
     }),
-    options: withClueSlots(
-      campaign,
+    options: withFavourSlots(
       state,
       node.options,
-      node.options.map((o, i) => optionView(state, campaign, situation, o, i)),
+      withClueSlots(
+        campaign,
+        state,
+        node.options,
+        node.options.map((o, i) =>
+          optionView(state, campaign, situation, o, i),
+        ),
+      ),
     ),
   };
 };
@@ -949,7 +978,7 @@ const memberFits = (
   situation: Situation,
   id: string,
 ) => {
-  const when = situation.when ?? {};
+  const when = whenOf(situation);
   const character = characterOf(campaign, id);
   if (!character) return false;
   if (when.betrayer && id !== state.betrayer) return false;
@@ -977,6 +1006,8 @@ const memberFits = (
   ) {
     return false;
   }
+  // Spec 020 stage 5: an injury scene names the injured.
+  if (!markMemberFits(state, when, id)) return false;
   return true;
 };
 
@@ -987,6 +1018,51 @@ const fittingMembers = (
 ) =>
   freeMembers(state).filter((id) => memberFits(state, campaign, situation, id));
 
+/** Every condition a situation may set, in one order (spec 020 stage 5: replays read them thousands of times). */
+const WHEN_KEYS = [
+  'classes',
+  'alignments',
+  'weakness',
+  'trait',
+  'secret',
+  'rumour',
+  'dire',
+  'members',
+  'minGold',
+  'noSupplies',
+  'recruit',
+  'desperate',
+  'betrayer',
+  'cast',
+  'attitude',
+  'clue',
+  'lieutenant',
+  'move',
+  'sworn',
+  'debt',
+  'favour',
+  'standing',
+  'rival',
+  'omen',
+  'injury',
+] as const satisfies readonly (keyof SituationWhen)[];
+const WHENS = new WeakMap<Situation, SituationWhen>();
+/**
+ * A situation's conditions with every key present in the same order: one object shape for all situations keeps the
+ * many reads in `fits`, `memberFits` and `weightOf` fast. Same values as `situation.when ?? {}`.
+ */
+const whenOf = (situation: Situation): SituationWhen => {
+  let when = WHENS.get(situation);
+  if (!when) {
+    const source = (situation.when ?? {}) as Record<string, unknown>;
+    when = Object.fromEntries(
+      WHEN_KEYS.map((key) => [key, source[key]]),
+    ) as SituationWhen;
+    WHENS.set(situation, when);
+  }
+  return when;
+};
+
 const fits = (
   state: CampaignState,
   campaign: Campaign,
@@ -994,7 +1070,7 @@ const fits = (
   // Counted once per draw by the caller (replays draw thousands of times).
   free = freeMembers(state).length,
 ) => {
-  const when = situation.when ?? {};
+  const when = whenOf(situation);
   if (when.members?.min && free < when.members.min) return false;
   if (when.members?.max && free > when.members.max) return false;
   if (when.minGold && state.gold < when.minGold) return false;
@@ -1017,6 +1093,8 @@ const fits = (
   if (when.move && !state.moves.includes(when.move)) return false;
   if (when.move === 'hostage' && !state.hostage) return false;
   if (when.sworn && !state.sworn) return false;
+  // Spec 020 stage 5: debts, favours, standing, rivals, omens and injuries come back.
+  if (!markFits(state, situation, when)) return false;
   if (
     situation.kind === 'boss' &&
     !isClimax(situation) &&
@@ -1098,25 +1176,26 @@ const weightOf = (
   campaign: Campaign,
   situation: Situation,
 ) => {
+  const when = whenOf(situation);
   let weight = situation.weight ?? 1;
   // Side characters come back (stage 5): first those not met yet, then the ones whose feelings have turned.
-  if (situation.when?.cast) {
+  if (when.cast) {
     const cast = castFit(state, campaign, situation);
     if (cast && state.lastSeen[cast.id] === undefined) weight *= T.castWeight;
-    if (situation.when.attitude) weight *= T.attitudeWeight;
+    if (when.attitude) weight *= T.attitudeWeight;
   }
   // Small companies meet more newcomers (R12); the betrayer's hour comes fast.
-  if (situation.when?.recruit) weight *= T.recruitWeights[companySize(state)];
-  if (situation.when?.betrayer) weight *= T.betrayalWeight;
+  if (when.recruit) weight *= T.recruitWeights[companySize(state)];
+  if (when.betrayer) weight *= T.betrayalWeight;
   const last = state.told[situation.id];
   if (last !== undefined && last >= state.arc - 2) weight *= 0.3;
   // A dire state calls its remedies and its hunters (R5), hunger its food.
-  if (situation.when?.dire) weight *= 3;
-  if (situation.when?.noSupplies) weight *= 3;
+  if (when.dire) weight *= 3;
+  if (when.noSupplies) weight *= 3;
   // A rumour heard in town leads somewhere (stage 3).
-  if (situation.when?.rumour) weight *= 3;
+  if (when.rumour) weight *= 3;
   // Stage 2: the trail leads to what is still unknown.
-  if (situation.when?.clue) weight *= T.clueWeight;
+  if (when.clue) weight *= T.clueWeight;
   // The place shows (R8): its own situations come first, and dangerous roads bring encounters.
   if (situation.places) weight *= 1.5;
   if (situation.kind === 'encounter') {
@@ -1124,15 +1203,18 @@ const weightOf = (
   }
   // Spec 020 stage 4: the adversary's people come after a move, sworn enemies come back, favourite haunts.
   if (hasAdversary(campaign, state.arc)) {
-    if (situation.when?.lieutenant && state.moves.includes('lieutenant'))
+    if (when.lieutenant && state.moves.includes('lieutenant'))
       weight *= T.moveWeight;
-    if (situation.when?.move) weight *= T.moveWeight;
-    if (situation.when?.sworn) weight *= T.swornWeight;
+    if (when.move) weight *= T.moveWeight;
+    if (when.sworn) weight *= T.swornWeight;
     const haunts = situation.places && villainAt(campaign, state.arc)?.places;
     if (haunts && situation.places!.some((p) => haunts.includes(p)))
       weight *= T.placeWeight;
   }
-  return weight;
+  // Spec 020 stage 5: what the company left behind comes back first.
+  return hasMarks(campaign, state.arc)
+    ? weight * markWeight(situation)
+    : weight;
 };
 
 const weightedPick = <T>(
@@ -1140,11 +1222,13 @@ const weightedPick = <T>(
   items: readonly T[],
   weight: (item: T) => number,
 ) => {
-  const total = items.reduce((s, item) => s + weight(item), 0);
+  // Each weight once (the same sums, in the same order, as weighing twice).
+  const weights = items.map(weight);
+  const total = weights.reduce((s, w) => s + w, 0);
   let roll = random.next() * total;
-  for (const item of items) {
-    roll -= weight(item);
-    if (roll < 0) return item;
+  for (let i = 0; i < items.length; i++) {
+    roll -= weights[i];
+    if (roll < 0) return items[i];
   }
   return items[items.length - 1];
 };
@@ -1172,6 +1256,32 @@ const BY_STAGE = Object.fromEntries(
   }),
 ) as Record<Stage, { climax: Situation[]; other: Situation[] }>;
 
+/**
+ * The stage's situations that fit a place, a rules level and an act, in content order (cached: these never change).
+ * `place` undefined keeps every place.
+ */
+const POOLS = new Map<string, Situation[]>();
+const poolFor = (
+  stage: Stage,
+  climax: boolean,
+  place: string | undefined,
+  rules: number,
+  act: string | undefined,
+) => {
+  const key = `${stage}|${climax}|${place}|${rules}|${act}`;
+  let pool = POOLS.get(key);
+  if (!pool) {
+    pool = BY_STAGE[stage][climax ? 'climax' : 'other'].filter(
+      (s) =>
+        (!place || !s.places || s.places.includes(place as PlaceKind)) &&
+        (s.since ?? 0) <= rules &&
+        (!act || actsOf(s).includes(act as Act)),
+    );
+    POOLS.set(key, pool);
+  }
+  return pool;
+};
+
 /** Bosses that roam the roads (stage 4). */
 const ROAMING = CAMPAIGN.situations.filter(
   (s) => s.kind === 'boss' && !isClimax(s),
@@ -1197,24 +1307,19 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
   const stage = stageAt(state, campaign.seed);
   const untold = (s: Situation) => state.told[s.id] !== state.arc;
   const climax = stage === 'climax';
-  // Cheap checks first: conditions are only read for the stage wanted.
-  const here = (s: Situation) =>
-    !s.places || s.places.includes(state.place.kind);
   const free = freeMembers(state).length;
   // Spec 020: newer scenes never reach older arcs; with acts, a scene keeps to its acts.
   const rules = rulesOf(campaign, state.arc);
   const known = (s: Situation) => (s.since ?? 0) <= rules;
-  const act = state.act;
-  const inAct = (s: Situation) => !act || actsOf(s).includes(act);
+  // Place, rules and act come from a cached pool; only what changes with the state is checked here.
   const byStage = (wanted: Stage, placed: boolean) =>
-    BY_STAGE[wanted][climax ? 'climax' : 'other'].filter(
-      (s) =>
-        known(s) &&
-        untold(s) &&
-        (!placed || here(s)) &&
-        inAct(s) &&
-        fits(state, campaign, s, free),
-    );
+    poolFor(
+      wanted,
+      climax,
+      placed ? state.place.kind : undefined,
+      rules,
+      state.act,
+    ).filter((s) => untold(s) && fits(state, campaign, s, free));
   // The place first (R8), then any place: the arc never gets stuck.
   let pool = byStage(stage, true);
   if (!pool.length && !climax) pool = byStage('middle', true);
@@ -1304,6 +1409,9 @@ const startSituation = (
   const lieutenant = situation.when?.lieutenant
     ? freeLieutenant(campaign, state)
     : undefined;
+  // Spec 020 stage 5: the person, rival company and omen the scene names.
+  const marked = sceneMarks(state, campaign, situation, cast);
+  if (marked.omen) foretold(state, marked.omen);
   if (situation.kind === 'boss') announce(state, 'boss');
   if (actor) state.members[actor].lastFeatured = state.index;
   state.told[situation.id] = state.arc;
@@ -1321,8 +1429,16 @@ const startSituation = (
     ...(lieutenant && { lieutenant }),
     ...(situation.kind === 'boss' && { pressure: 0, out: [] }),
     ...(sky && { sky }),
+    ...marked,
   };
   state.pending = situationDecision(state, campaign);
+};
+
+/** The omen of a scene comes true (spec 020 stage 5): the narrator recalls it. */
+const foretold = (state: CampaignState, omen: string) => {
+  const done = fulfilOmen(state, omen);
+  if (done)
+    announce(state, 'omen-fulfilled', [done], undefined, undefined, { omen });
 };
 
 /** Starts a given situation now (tests and later stages: towns, rumours). */
@@ -1346,6 +1462,8 @@ export const beginSituation = (
   const other = recruit ?? others[0];
   const cast = castFit(state, campaign, situation)?.id;
   if (cast) state.lastSeen[cast] = state.index;
+  const marked = sceneMarks(state, campaign, situation, cast);
+  if (marked.omen) foretold(state, marked.omen);
   const sky = skyFor(state, campaign, situation);
   state.situation = {
     id,
@@ -1355,6 +1473,7 @@ export const beginSituation = (
     ...(cast && { cast }),
     ...(situation.kind === 'boss' && { pressure: 0, out: [] }),
     ...(sky && { sky }),
+    ...marked,
   };
   state.pending = situationDecision(state, campaign);
 };
@@ -1492,7 +1611,11 @@ type Context = {
   random: Random;
   applied: AppliedEffect[];
   /** Narrator announcements raised while applying (told after the entry), with the member they name. */
-  announced: (Announcement | [Announcement, string])[];
+  announced: (
+    | Announcement
+    | [Announcement, string]
+    | [Announcement, string | undefined, Partial<Entry>]
+  )[];
 };
 
 const contextFor = (
@@ -1536,7 +1659,7 @@ const announce = (
 const flush = (ctx: Context) => {
   for (const line of ctx.announced) {
     if (typeof line === 'string') announce(ctx.state, line);
-    else announce(ctx.state, line[0], [], line[1]);
+    else announce(ctx.state, line[0], [], line[1], undefined, line[2]);
   }
   ctx.announced = [];
 };
@@ -1808,7 +1931,9 @@ const knewOf = (
 
 const applyEffect = (ctx: Context, effect: Effect) => {
   const { state } = ctx;
-  if ('lieutenant' in effect) {
+  if (isMarkEffect(effect)) {
+    applyMarkEffect(ctx, effect);
+  } else if ('lieutenant' in effect) {
     // Spec 020 stage 4: what became of the scene's lieutenant (first sight only for `met`).
     const id = ctx.lieutenant;
     if (!id) return;
@@ -1976,6 +2101,26 @@ const applyEffect = (ctx: Context, effect: Effect) => {
       if (value)
         ctx.applied.push({ kind: 'bond', member: actor, other: id, value });
     }
+  }
+};
+
+/** Spec 020 stage 5: a mark made or settled; loans and repayments move gold, the narrator tells omens and rivals. */
+const applyMarkEffect = (ctx: Context, effect: MarkEffect) => {
+  const { state } = ctx;
+  const { applied, gold } = applyMark(state, ctx.campaign, effect, {
+    actor: ctx.actor,
+    other: ctx.other,
+    creditor: state.situation?.creditor,
+    rival: state.situation?.rival,
+    situationId: state.situation?.id,
+  });
+  ctx.applied.push(...applied);
+  if (gold) applyEffect(ctx, { gold });
+  for (const done of applied) {
+    if (done.kind === 'omen' && !done.fulfilled)
+      ctx.announced.push(['omen', undefined, { omen: done.omen }]);
+    if (done.kind === 'rival' && done.fortune === 'ahead')
+      ctx.announced.push(['rival-ahead', undefined, { rival: done.rival }]);
   }
 };
 
@@ -2160,7 +2305,11 @@ export const crossroadsFor = (
       index,
       id: destination.place.kind,
       destination,
-      cost: { days: Math.max(1, days - saved) },
+      // Spec 020 stage 5: a limp slows the company on wild roads.
+      cost: {
+        days:
+          Math.max(1, days - saved) + limpDays(state, destination.place.kind),
+      },
       danger: data.danger,
       modifiers: [],
       available: true,
@@ -2406,6 +2555,28 @@ const resolveSituation = (
   }
   if (option.cost?.days) applyEffect(ctx, { days: option.cost.days });
   for (const effect of result.effects) applyEffect(ctx, effect);
+  // Spec 020 stage 5: a wound taken in a critically failed fight or climb may last for good.
+  if (
+    outcome === 'critical-failure' &&
+    actor &&
+    (option.skill === 'melee' || option.skill === 'athletics') &&
+    hasMarks(campaign, state.arc)
+  ) {
+    const wound = ctx.applied.find(
+      (e) => e.kind === 'wound' && e.member === actor,
+    );
+    const marks = createRandom(`${campaign.seed}:marks:${state.index}:injury`);
+    if (wound?.kind === 'wound' && marks.next() < T.injuryChance) {
+      const injury =
+        wound.wound === 'leg'
+          ? 'limp'
+          : wound.wound === 'arm'
+            ? 'stiffHand'
+            : marks.pick(['scar', 'blindEye'] as const);
+      const done = injure(state, actor, injury, situation.id);
+      if (done) ctx.applied.push(done);
+    }
+  }
   // A side character remembers a blunder (stage 5).
   if (cast && outcome === 'critical-failure') changeAttitude(ctx, -1);
   // Stage 4: someone may disapprove (never told before the choice), skills grow with use.
@@ -2471,6 +2642,8 @@ const resolveSituation = (
     ...(roll !== undefined && knewOf(campaign, state, view)),
     ...(current.lieutenant && { lieutenant: current.lieutenant }),
     ...(foe && { swornBy: foe }),
+    ...(current.creditor && { creditor: current.creditor }),
+    ...(current.rival && { rival: current.rival }),
     ...(roll !== undefined &&
       view.modifiers.some((m) => m.source === 'move') && { warded: true }),
     ...adversary,
@@ -3021,7 +3194,12 @@ const wanted = (state: CampaignState) =>
 /** What a service or an item costs now: reputation lowers it, a price on the company's head raises it. */
 export const priceOf = (state: CampaignState, base: number) => {
   const price = Math.round(base * (1 - T.priceStep * state.reputation));
-  return Math.max(1, Math.round(price * (wanted(state) ? T.wantedFactor : 1)));
+  // Spec 020 stage 5: a town that welcomes the company sells cheaper, a cold one dearer.
+  const standing = state.town ? standingFactor(state, state.town.place) : 1;
+  return Math.max(
+    1,
+    Math.round(price * (wanted(state) ? T.wantedFactor : 1) * standing),
+  );
 };
 
 const basePrice = (id: string) => CAMPAIGN.prices[id] ?? 10;
@@ -3088,6 +3266,8 @@ export const townDecision = (state: CampaignState): Decision => {
   const own = townOf(place).buildings;
   // Spec 020 stage 4: a town the adversary bought keeps its doors shut.
   const closed = isClosed(state, place);
+  // Spec 020 stage 5: a town that barred the company keeps its buildings shut too.
+  const barred = !closed && standingOf(state, place) === 'barred';
   const buildings = BUILDINGS.filter((b) => own.includes(b));
   // Stage 4: one member may go about their own business while the others visit.
   const free = freeMembers(state);
@@ -3108,8 +3288,9 @@ export const townDecision = (state: CampaignState): Decision => {
         id: building,
         building,
         modifiers: [],
-        available: !closed,
+        available: !closed && !barred,
         ...(closed && { reason: 'closed' }),
+        ...(barred && { reason: 'barred' }),
       })),
       ...errands.map((errand, i) => ({
         ...errand,
@@ -3415,8 +3596,28 @@ const enterTown = (state: CampaignState, campaign: Campaign) => {
     startSituation(state, campaign, guards, random, true);
     return;
   }
+  // Spec 020 stage 5: a debt from an earlier arc may wait at the gate.
+  const collector = situationOf(DEBT_COLLECTOR);
+  const due = openDebts(state).find((d) => d.arc + T.debtDue <= state.arc);
+  if (
+    collector &&
+    due &&
+    hasMarks(campaign, state.arc) &&
+    state.told[collector.id] !== state.arc &&
+    createRandom(`${campaign.seed}:marks:${state.index}:due`).next() <
+      T.debtCallChance &&
+    fits(state, campaign, collector)
+  ) {
+    announce(state, 'debt-due', [], undefined, undefined, {
+      creditor: due.creditor,
+    });
+    startSituation(state, campaign, collector, random, true);
+    return;
+  }
   state.pending = townDecision(state);
 };
+
+const DEBT_COLLECTOR = 'debt-collector';
 
 const logTown = (state: CampaignState, entry: Omit<Entry, 'index' | 'day'>) => {
   const full: Entry = { ...entry, index: state.index, day: state.day };
@@ -3451,7 +3652,10 @@ const resolveTown = (
       const m = state.members[errand];
       if (m.status === 'away') m.status = 'free';
       const random = createRandom(`${campaign.seed}:errand:${state.index}`);
-      const pool = ERRANDS.filter((s) => state.told[s.id] !== state.arc);
+      const rules = rulesOf(campaign, state.arc);
+      const pool = ERRANDS.filter(
+        (s) => state.told[s.id] !== state.arc && (s.since ?? 0) <= rules,
+      );
       if (m.status === 'free' && pool.length) {
         startSituation(
           state,
@@ -3508,7 +3712,10 @@ const resolveTown = (
     .map(situationOf)
     .filter(
       (s): s is Situation =>
-        !!s && state.told[s.id] !== state.arc && fits(state, campaign, s),
+        !!s &&
+        (s.since ?? 0) <= rulesOf(campaign, state.arc) &&
+        state.told[s.id] !== state.arc &&
+        fits(state, campaign, s),
     );
   if (first && own.length && random.next() < T.buildingSituationChance) {
     startSituation(state, campaign, random.pick(own), random, true);

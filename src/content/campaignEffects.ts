@@ -7,9 +7,11 @@ import {
   foeName,
   itemName,
   lieutenantName,
+  personOf,
+  placeTitle,
   skillName,
 } from './campaignText';
-import { CAMPAIGN } from './data';
+import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
 
 /* What a choice did, in words (chips, journal and chronicle; spec 018). */
 
@@ -230,8 +232,63 @@ export const effectText = (
         }),
         hint: '',
       };
+    // Spec 020 stage 5: marks, in words only.
+    case 'injury':
+      return {
+        label: t('effect.injury', {
+          name,
+          injury: CAMPAIGN_TEXTS[locale].injuries[effect.injury]?.name ?? '',
+        }),
+        hint: t('campaign.hint.injury'),
+      };
+    case 'debt':
+      return {
+        label: t(`effect.debt.${effect.state}`, {
+          name: personName(campaign, locale, effect.creditor),
+        }),
+        hint: t('campaign.hint.debt'),
+      };
+    case 'favour':
+      return {
+        label: t(
+          effect.used ? 'effect.favour.used' : `effect.favour.${effect.way}`,
+          {
+            name: personName(campaign, locale, effect.who),
+          },
+        ),
+        hint: t('campaign.hint.favour'),
+      };
+    case 'standing':
+      return {
+        label: t(
+          effect.by > 0 ? 'effect.standing.up' : 'effect.standing.down',
+          {
+            place: townTitle(effect.town, locale),
+          },
+        ),
+        hint: t('campaign.hint.standing'),
+      };
+    case 'rival':
+      return {
+        label: t(`effect.rival.${effect.fortune}`, {
+          name: CAMPAIGN_TEXTS[locale].rivals[effect.rival]?.name ?? '',
+        }),
+        hint: t('campaign.hint.rival'),
+      };
+    case 'omen':
+      return {
+        label: t(effect.fulfilled ? 'effect.omen.fulfilled' : 'effect.omen'),
+        hint: t('campaign.hint.omen'),
+      };
   }
 };
+
+const personName = (campaign: Campaign, locale: Locale, who: string) =>
+  personOf(campaign, locale, who)?.name ?? '';
+
+/** A town's key (`town:<n>`) as a title. */
+const townTitle = (key: string, locale: Locale) =>
+  placeTitle({ kind: 'town', name: Number(key.split(':')[1]) }, locale);
 
 /** The arc whose adversary a clue is about. */
 export const clueArc = (campaign: Campaign, id: string) =>
@@ -271,6 +328,16 @@ export const isBad = (effect: AppliedEffect) => {
       return effect.value < 0;
     case 'attitude':
       return effect.by < 0;
+    case 'injury':
+      return true;
+    case 'debt':
+      return effect.state !== 'paid';
+    case 'favour':
+      return effect.way === 'owing' && !effect.used;
+    case 'standing':
+      return effect.by < 0;
+    case 'rival':
+      return effect.fortune === 'ahead';
     default:
       return false;
   }

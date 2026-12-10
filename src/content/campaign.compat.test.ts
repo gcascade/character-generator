@@ -5,18 +5,34 @@
  * (`RECORD_FIXTURES=pre`); `campaigns-020-rules1.json` on the engine of stage 1, before stage 2
  * (`RECORD_FIXTURES=rules1`); `campaigns-020-rules2.json` on the engine of stage 2, before stage 3
  * (`RECORD_FIXTURES=rules2`); `campaigns-020-rules3.json` on the engine of stage 3, before stage 4
- * (`RECORD_FIXTURES=rules3`). Record again only if that engine itself is meant to change:
+ * (`RECORD_FIXTURES=rules3`); `campaigns-020-rules4.json` on the engine of stage 4, before stage 5
+ * (`RECORD_FIXTURES=rules4`, which also writes `drawArc-stage4.json`: arcs drawn with foes). Record again only if that engine itself is meant to change:
  * `RECORD_FIXTURES=<set> npx vitest run src/content/campaign.compat.test.ts`.
  */
 import { writeFileSync } from 'node:fs';
-import type { Campaign, CampaignState, Entry } from '../types/campaign';
-import { choose, replay, retire, startCampaign, startState } from './campaign';
+import type {
+  Arc,
+  Campaign,
+  CampaignState,
+  Entry,
+  FoeFate,
+} from '../types/campaign';
+import {
+  choose,
+  drawArc,
+  replay,
+  retire,
+  startCampaign,
+  startState,
+} from './campaign';
 import { generateRandomCharacter } from './generate';
 import { createRandom, withSeededRandom } from './random';
 import pre020 from './__fixtures__/campaigns-pre-020.json';
 import rules1 from './__fixtures__/campaigns-020-rules1.json';
 import rules2 from './__fixtures__/campaigns-020-rules2.json';
 import rules3 from './__fixtures__/campaigns-020-rules3.json';
+import rules4 from './__fixtures__/campaigns-020-rules4.json';
+import drawnStage4 from './__fixtures__/drawArc-stage4.json';
 
 type Fixture = { campaign: Campaign; arcs: string[] };
 
@@ -41,6 +57,11 @@ const FIXTURES = {
     prefix: 'rules3',
     data: rules3,
   },
+  rules4: {
+    file: 'src/content/__fixtures__/campaigns-020-rules4.json',
+    prefix: 'rules4',
+    data: rules4,
+  },
 } as const;
 
 /** What an entry told: enough to see any change of draw, roll or effect. */
@@ -63,6 +84,10 @@ const told = (e: Entry) => [
   e.effects,
   // Stage 3 on: each scene's sky (absent before, so older digests are unchanged).
   ...(e.sky ? [e.sky] : []),
+  // Stage 4 on: the adversary's move, lieutenant and sworn enemy (absent before).
+  ...(e.move || e.lieutenant || e.swornBy
+    ? [e.move ?? null, e.lieutenant ?? null, e.swornBy ?? null]
+    : []),
 ];
 
 /** FNV-1a over the JSON of each arc's entries. */
@@ -82,8 +107,28 @@ const digests = (state: CampaignState) => {
     (arcs[arc] ??= []).push(entry);
     if (entry.kind === 'arcEnd') arc += 1;
   }
-  return arcs.map((entries) => hash(JSON.stringify(entries.map(told))));
+  return arcs.map((entries, n) => {
+    // Stage 4 on: what became of the adversary at the arc's end (absent before).
+    const fate = state.arcEnds.find((end) => end.arc === n)?.fate;
+    const text = entries.map(told);
+    return hash(JSON.stringify(fate ? [...text, fate] : text));
+  });
 };
+
+const DRAW_FILE = 'src/content/__fixtures__/drawArc-stage4.json';
+
+/** Arcs drawn with the adversaries' fates, as stage 4 draws a new arc. */
+const drawnWithFoes = () =>
+  Array.from({ length: 200 }, (_, i) => {
+    const arcs: Arc[] = [];
+    const foes: Record<string, FoeFate> = {};
+    for (let n = 0; n < 4; n++) {
+      const arc = drawArc(`foes-${i}`, n, arcs, foes);
+      arcs.push(arc);
+      foes[arc.villainId] = n % 2 ? 'beaten' : 'escaped';
+    }
+    return arcs.map((a) => `${a.villainId}|${a.goalId}`).join(',');
+  });
 
 /** A campaign of 2–4 arcs with seeded choices, sometimes retired mid-arc. */
 const record = (i: number, prefix: string): Fixture => {
@@ -129,10 +174,16 @@ describe('campaigns played before each plot stage (spec 020)', () => {
       const { file, prefix } = FIXTURES[recording];
       const recorded = Array.from({ length: 20 }, (_, i) => record(i, prefix));
       writeFileSync(file, JSON.stringify(recorded));
+      if (recording === 'rules4')
+        writeFileSync(DRAW_FILE, JSON.stringify(drawnWithFoes()));
       expect(recorded).toHaveLength(20);
     });
     return;
   }
+
+  it('draws arcs with foes as stage 4 did', () => {
+    expect(drawnWithFoes()).toEqual(drawnStage4);
+  });
 
   for (const [set, { data }] of Object.entries(FIXTURES)) {
     it.each((data as unknown as Fixture[]).map((f, i) => [i, f] as const))(

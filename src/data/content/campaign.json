@@ -170,7 +170,31 @@
     "returnWeight": 3,
     "placeWeight": 1.5,
     "lieutenantGuard": 0.6,
-    "swornWeight": 3
+    "swornWeight": 3,
+    "markWeight": 3,
+    "standingPrice": 0.1,
+    "limpDays": 1,
+    "injuryChance": 0.35,
+    "injuryMalus": {
+      "limp": {
+        "athletics": -5
+      },
+      "blindEye": {
+        "perception": -5,
+        "ranged": -5
+      },
+      "stiffHand": {
+        "melee": -5,
+        "ranged": -5
+      }
+    },
+    "debtGold": {
+      "small": [30, 40],
+      "heavy": [80, 100]
+    },
+    "debtDue": 1,
+    "debtCallChance": 0.5,
+    "omenAfter": 2
   },
   "situations": [
     {
@@ -23918,6 +23942,3799 @@
           ]
         }
       }
+    },
+    {
+      "id": "inj-rockfall",
+      "kind": "journey",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "body",
+      "since": 5,
+      "acts": ["lead", "hunt"],
+      "places": ["mountain", "road"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "run",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "injury": "limp"
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "shelter",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "injury": "limp"
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "inj-burning-barn",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "body",
+      "since": 5,
+      "acts": ["lead", "hunt"],
+      "places": ["road", "forest", "river"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "dive",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "ailment": "exhausted"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "injury": "scar"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "wall",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "supplies": 2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "injury": "scar"
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "inj-crossbow",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "body",
+      "since": 5,
+      "acts": ["hunt"],
+      "places": ["forest", "road"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "rush",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 20
+                    },
+                    {
+                      "item": "item-crossbow"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "injury": "blindEye"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "cover",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "injury": "blindEye"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "inj-mill-wheel",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "body",
+      "since": 5,
+      "acts": ["lead", "hunt"],
+      "places": ["river", "road"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "reach",
+              "approach": "finesse",
+              "difficulty": -5,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 30
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 15
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "injury": "stiffHand"
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "lever",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 30
+                    },
+                    {
+                      "supplies": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 15
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "injury": "stiffHand"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "inj-old-wound",
+      "kind": "journey",
+      "scope": "personal",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "body",
+      "since": 5,
+      "acts": ["hunt"],
+      "when": {
+        "injury": true
+      },
+      "places": ["mountain", "road", "forest"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "push",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "bond": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "exhausted"
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "rest",
+              "approach": "care",
+              "difficulty": 0,
+              "skill": "healing",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "cure": "body"
+                    },
+                    {
+                      "bond": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    },
+                    {
+                      "supplies": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "days": 2
+                    },
+                    {
+                      "supplies": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "debt-borrow",
+      "kind": "town",
+      "scope": "personal",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 5,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "small",
+              "approach": "words",
+              "difficulty": 5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "debt": "small"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "debt": "small"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "debt": "small"
+                    },
+                    {
+                      "gold": -5
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "debt": "heavy"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "heavy",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "debt": "heavy"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "debt": "heavy"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "debt": "small"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "debt": "heavy"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "decline",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ],
+          "dialogue": true
+        }
+      }
+    },
+    {
+      "id": "debt-collector",
+      "kind": "town",
+      "scope": "personal",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 5,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "debt": true
+      },
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "pay",
+              "approach": "give",
+              "difficulty": 10,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "debt": "paid"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "debt": "paid"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "debt": "paid"
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "debt": "paid"
+                    },
+                    {
+                      "gold": -15
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "plead",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "favour": "owing"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "refuse",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "intimidation",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "debt": "broken"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "debt": "broken"
+                    },
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "standing": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "debt": "broken"
+                    },
+                    {
+                      "standing": -2
+                    },
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "dialogue": true
+        }
+      }
+    },
+    {
+      "id": "debt-road",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 5,
+      "acts": ["hunt"],
+      "when": {
+        "debt": true
+      },
+      "places": ["road", "forest", "river"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "pay",
+              "approach": "give",
+              "difficulty": 5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "debt": "paid"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "debt": "paid"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "debt": "paid"
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -15
+                    },
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "fight",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "debt": "broken"
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "debt": "broken"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "favour-stranger",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 5,
+      "acts": ["lead", "hunt"],
+      "places": ["road", "river", "forest"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "lift",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "favour": "owed"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "favour": "owed"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "favour": "owed"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "mend",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "favour": "owed"
+                    },
+                    {
+                      "supplies": 2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "favour": "owed"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pass",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "favour-help",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 5,
+      "acts": ["lead", "hunt"],
+      "places": ["mountain", "forest", "marsh"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "accept",
+              "approach": "words",
+              "difficulty": 5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "favour": "owing"
+                    },
+                    {
+                      "supplies": 2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "favour": "owing"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "favour": "owing"
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "favour": "owing"
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "alone",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 2
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    },
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "favour-asked",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 5,
+      "acts": ["hunt"],
+      "when": {
+        "favour": "owing"
+      },
+      "places": ["road", "town", "river"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "carry",
+              "approach": "care",
+              "difficulty": 0,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "favour": "repaid"
+                    },
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "gold": 15
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "favour": "repaid"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "favour": "repaid"
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "favour": "repaid"
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "open",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "favour": "repaid"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "favour": "repaid"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "refuse",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "dialogue": true
+        }
+      }
+    },
+    {
+      "id": "hard-siege-gate",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 5,
+      "acts": ["hunt"],
+      "places": ["town", "road"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "climb",
+              "approach": "finesse",
+              "difficulty": -10,
+              "skill": "stealth",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "bluff",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "friend",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "favour": "called"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                }
+              },
+              "favour": true,
+              "replaces": "bluff"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "hard-flood",
+      "kind": "journey",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "body",
+      "since": 5,
+      "acts": ["hunt"],
+      "places": ["river", "marsh"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "swim",
+              "approach": "force",
+              "difficulty": -10,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 2
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "loseItem": "random"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "loseItem": "random"
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "wait",
+              "approach": "wait",
+              "difficulty": 0,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "days": 1
+                    },
+                    {
+                      "supplies": 2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "days": 2
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 2
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "days": 3
+                    },
+                    {
+                      "ailment": "sick"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "ferry",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "favour": "called"
+                    }
+                  ]
+                }
+              },
+              "favour": true,
+              "replaces": "wait"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "hard-ambush-pass",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 5,
+      "acts": ["hunt"],
+      "places": ["mountain", "forest"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "charge",
+              "approach": "force",
+              "difficulty": -10,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -2
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 2
+                    },
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "parley",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 20
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 2
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -20
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -20
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "allies",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "favour": "called"
+                    },
+                    {
+                      "villain": -1
+                    }
+                  ]
+                }
+              },
+              "favour": true,
+              "replaces": "parley"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "hard-fever-village",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "body",
+      "since": 5,
+      "acts": ["hunt"],
+      "places": ["road", "marsh", "river"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "tend",
+              "approach": "care",
+              "difficulty": -10,
+              "skill": "healing",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    },
+                    {
+                      "ailment": "sick",
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick",
+                      "who": "all"
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "bribe",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 2
+                    },
+                    {
+                      "gold": -15
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -20
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "healer",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "favour": "called"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                }
+              },
+              "favour": true,
+              "replaces": "bribe"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "hard-collapsed-mine",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "body",
+      "since": 5,
+      "acts": ["hunt"],
+      "places": ["mountain", "ruins"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "dig",
+              "approach": "force",
+              "difficulty": -10,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "days": 2
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "days": 2
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "around",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 2
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "days": 2
+                    },
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "miner",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "favour": "called"
+                    }
+                  ]
+                }
+              },
+              "favour": true,
+              "replaces": "around"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "st-fire",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 5,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "climb",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "standing": 2
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "standing": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "standing": -1
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "buckets",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "standing": 1
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "standing": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "standing": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "st-brawl",
+      "kind": "town",
+      "scope": "personal",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 5,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "calm",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "standing": 1
+                    },
+                    {
+                      "gold": -2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": -2
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -5
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "standing": -1
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "fight",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "standing": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "standing": -1
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "standing": -2
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "st-statue",
+      "kind": "town",
+      "scope": "personal",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 5,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "horse",
+              "approach": "finesse",
+              "difficulty": -5,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "standing": 2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "standing": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "standing": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "standing": -2
+                    },
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "crowd",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "intimidation",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "standing": 1
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "standing": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "standing": -1
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "st-cold",
+      "kind": "town",
+      "scope": "personal",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 5,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "standing": "cold"
+      },
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "amends",
+              "approach": "give",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "standing": 2
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "standing": 1
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "standing": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "shadow",
+              "approach": "finesse",
+              "difficulty": 0,
+              "skill": "stealth",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "standing": -1
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "st-welcome",
+      "kind": "town",
+      "scope": "personal",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 5,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "standing": "welcome"
+      },
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "feast",
+              "approach": "care",
+              "difficulty": 10,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rest": true
+                    },
+                    {
+                      "supplies": 4
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rest": true
+                    },
+                    {
+                      "supplies": 2
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "exhausted",
+                      "who": "actor"
+                    },
+                    {
+                      "standing": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "ask",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "supplies": 2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 2
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -5
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rv-meet",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 5,
+      "acts": ["lead", "hunt"],
+      "places": ["road", "town", "river"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "share",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rival": "met"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rival": "met"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "rival": "ahead"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "rival": "ahead"
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "warn",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "intimidation",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rival": "behind"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rival": "met"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "rival": "ahead"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "rival": "ahead"
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "dialogue": true
+        }
+      }
+    },
+    {
+      "id": "rv-race",
+      "kind": "investigation",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 5,
+      "acts": ["hunt"],
+      "when": {
+        "rival": true,
+        "clue": "any"
+      },
+      "places": ["road", "mountain", "forest"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "shortcut",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "rival": "behind"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "rival": "ahead"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "rival": "ahead"
+                    },
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "trail",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "rival": "behind"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "rival": "ahead"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "rival": "ahead"
+                    },
+                    {
+                      "ailment": "exhausted",
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rv-spoiled",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 5,
+      "acts": ["hunt"],
+      "when": {
+        "rival": "ahead"
+      },
+      "places": ["ruins", "forest", "mountain"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "search",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "rival": "behind"
+                    },
+                    {
+                      "gold": 15
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 15
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "chase",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rival": "behind"
+                    },
+                    {
+                      "gold": 20
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rival": "behind"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rv-duel",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "body",
+      "since": 5,
+      "acts": ["hunt"],
+      "when": {
+        "rival": true
+      },
+      "places": ["river", "road"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "duel",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rival": "beaten"
+                    },
+                    {
+                      "reputation": 2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rival": "beaten"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "rival": "ahead"
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "rival": "ahead"
+                    },
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "truce",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rival": "beaten"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rival": "behind"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "rival": "met"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "rival": "ahead"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "dialogue": true
+        }
+      }
+    },
+    {
+      "id": "rv-sabotage",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 5,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "rival": true
+      },
+      "places": ["road", "forest", "river", "marsh"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "track",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rival": "behind"
+                    },
+                    {
+                      "supplies": 3
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 2
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": -1
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "supplies": -2
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "gather",
+              "approach": "care",
+              "difficulty": 0,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "supplies": -2
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "om-seer",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "magic",
+      "since": 5,
+      "acts": ["lead", "hunt"],
+      "places": ["road", "river", "marsh"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "listen",
+              "approach": "give",
+              "difficulty": 0,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "omen": "any"
+                    },
+                    {
+                      "gold": -2
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "omen": "any"
+                    },
+                    {
+                      "gold": -2
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "omen": "any"
+                    },
+                    {
+                      "gold": -5
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -5
+                    },
+                    {
+                      "ailment": "cursed",
+                      "who": "actor"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "read",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "omen": "any"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "omen": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -5
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "om-night-sky",
+      "kind": "rest",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "magic",
+      "since": 5,
+      "acts": ["lead", "hunt"],
+      "places": ["mountain", "road", "ruins", "forest"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "study",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "omen": "any"
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "omen": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "omen": "any"
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pray",
+              "approach": "care",
+              "difficulty": 0,
+              "skill": "healing",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "omen": "any"
+                    },
+                    {
+                      "rest": true
+                    },
+                    {
+                      "bond": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "omen": "any"
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "omen": "any"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "frightened",
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "om-white-stag",
+      "kind": "journey",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "body",
+      "since": 5,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "omen": true
+      },
+      "places": ["forest", "mountain"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "follow",
+              "approach": "wits",
+              "difficulty": 5,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 2
+                    },
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    },
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "stay",
+              "approach": "wait",
+              "difficulty": 0,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    },
+                    {
+                      "supplies": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "days": 2
+                    },
+                    {
+                      "ailment": "sick",
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "om-drowned-bell",
+      "kind": "journey",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "body",
+      "since": 5,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "omen": true
+      },
+      "places": ["river", "marsh"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "cross",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 2
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "loseItem": "random"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "loseItem": "random"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "around",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 20
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 2
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "days": 2
+                    },
+                    {
+                      "ailment": "sick",
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "om-red-moon",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "body",
+      "since": 5,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "omen": true
+      },
+      "places": ["road", "river", "forest"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "fight",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -2
+                    },
+                    {
+                      "reputation": 2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 2
+                    },
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              },
+              "notable": true
+            },
+            {
+              "id": "save",
+              "approach": "care",
+              "difficulty": 0,
+              "skill": "healing",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "om-crow-council",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 5,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "omen": true
+      },
+      "places": ["road", "town", "river"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "test",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "villain": 2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "turn",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 2
+                    },
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "om-still-wind",
+      "kind": "journey",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "body",
+      "since": 5,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "omen": true
+      },
+      "places": ["mountain", "ruins"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "run",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 20
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 2
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "loseItem": "random"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "shelter",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm",
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "om-black-candle",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "body",
+      "since": 5,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "omen": true
+      },
+      "places": ["road", "marsh", "river"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "heal",
+              "approach": "care",
+              "difficulty": -5,
+              "skill": "healing",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    },
+                    {
+                      "supplies": 2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    },
+                    {
+                      "ailment": "sick",
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick",
+                      "who": "all"
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "around",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "days": 2
+                    },
+                    {
+                      "ailment": "sick",
+                      "who": "actor"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "debt-lender",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 5,
+      "acts": ["lead", "hunt"],
+      "places": ["road", "river", "town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "small",
+              "approach": "words",
+              "difficulty": 5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "debt": "small"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "debt": "small"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "debt": "small"
+                    },
+                    {
+                      "gold": -5
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "debt": "heavy"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "heavy",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "debt": "heavy"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "debt": "heavy"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "debt": "small"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "debt": "heavy"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "decline",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ],
+          "dialogue": true
+        }
+      }
     }
   ],
   "villains": [
@@ -24705,7 +28522,7 @@
   ],
   "buildings": {
     "merchant": {
-      "situations": ["pickpocket", "market-day"]
+      "situations": ["pickpocket", "market-day", "debt-borrow", "st-fire"]
     },
     "blacksmith": {
       "situations": ["smith-wager", "smith-apprentice"]
@@ -24714,14 +28531,18 @@
       "situations": ["healer-quack", "healer-fever-ward"]
     },
     "temple": {
-      "situations": ["temple-relic", "temple-confession"]
+      "situations": ["temple-relic", "temple-confession", "st-statue"]
     },
     "tavern": {
       "situations": [
         "tavern-brawl",
         "card-game",
         "recruit-tavern-dice",
-        "recruit-tavern-song"
+        "recruit-tavern-song",
+        "debt-collector",
+        "st-brawl",
+        "st-cold",
+        "st-welcome"
       ]
     },
     "library": {
@@ -24739,7 +28560,7 @@
       "stock": 2
     },
     "guildHall": {
-      "situations": ["guild-contract"],
+      "situations": ["guild-contract", "st-statue"],
       "sells": ["item-map", "item-rope", "item-lantern", "item-grappling-hook"]
     },
     "stables": {
@@ -24749,7 +28570,7 @@
       "situations": ["arena-prize-fight"]
     },
     "shrine": {
-      "situations": ["shrine-pilgrim"]
+      "situations": ["shrine-pilgrim", "st-statue"]
     }
   },
   "rumours": [
@@ -24778,5 +28599,15 @@
     "item-blessed-blade": ["ward"],
     "item-flint": ["firestarter"],
     "item-bird-call": ["beastfriend"]
+  },
+  "creditors": ["hesper", "sallow", "amabel", "corwen", "ferrant", "dagny"],
+  "rivals": ["lantern-wolves", "briar-sisters", "grey-lances", "coin-counters"],
+  "omens": {
+    "white-stag": "om-white-stag",
+    "drowned-bell": "om-drowned-bell",
+    "red-moon": "om-red-moon",
+    "crow-council": "om-crow-council",
+    "still-wind": "om-still-wind",
+    "black-candle": "om-black-candle"
   }
 }

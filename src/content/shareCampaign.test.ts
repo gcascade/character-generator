@@ -53,6 +53,8 @@ const sameStory = (a: CampaignState, b: CampaignState) => {
   expect(a.attitudes).toEqual(b.attitudes);
   expect(a.pending).toEqual(b.pending);
   expect(a.ending).toEqual(b.ending);
+  // Spec 020 stage 5: injuries, debts, favours, standing, rivals and omens come back the same.
+  expect(a.marks).toEqual(b.marks);
 };
 
 describe('campaign arc links (spec 018 US4)', () => {
@@ -94,6 +96,26 @@ describe('campaign arc links (spec 018 US4)', () => {
     expect(shared!.campaign.arcs.map((a) => a.rules)).toEqual(
       campaign.arcs.map((a) => a.rules),
     );
+  });
+
+  it('replays the marks of a rules-5 arc exactly (spec 020 stage 5)', async () => {
+    expect(PLOT_RULES).toBe(5);
+    const { campaign } = played(3, 'marks');
+    const state = replay(campaign);
+    const { injuries, debts, favours, standing, rivals, omens } = state.marks;
+    expect(
+      Object.keys(injuries).length +
+        debts.length +
+        favours.length +
+        Object.keys(standing).length +
+        rivals.length +
+        omens.length,
+    ).toBeGreaterThan(0);
+    const shared = await decodeCampaignArc(
+      await encodeCampaignArc(campaign, campaign.arcs.length - 1),
+    );
+    expect(shared!.campaign.arcs.at(-1)!.rules).toBe(5);
+    sameStory(replay(shared!.campaign), state);
   });
 
   it('replays arcs begun before the plot as they were told (spec 020)', async () => {

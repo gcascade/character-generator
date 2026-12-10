@@ -174,6 +174,45 @@ export type LieutenantFate = 'unmet' | 'met' | 'beaten' | 'spared' | 'escaped';
 export type VillainFate = 'escaped' | 'fallen' | 'banished' | 'holds';
 export type FoeFate = 'escaped' | 'beaten';
 
+/** Spec 020 stage 5: lasting injuries (append only). */
+export type InjuryId = 'limp' | 'scar' | 'blindEye' | 'stiffHand';
+export const INJURIES: readonly InjuryId[] = [
+  'limp',
+  'scar',
+  'blindEye',
+  'stiffHand',
+];
+export type DebtSize = 'small' | 'heavy';
+export type DebtState = 'open' | 'paid' | 'broken';
+/** `owed`: someone owes the company a favour; `owing`: the company owes one. */
+export type FavourWay = 'owed' | 'owing';
+export type RivalFortune = 'met' | 'ahead' | 'behind' | 'beaten';
+/** A town's feeling for the company, in words (−2 barred … ≥ 1 welcome). */
+export type StandingWord = 'welcome' | 'neutral' | 'cold' | 'barred';
+
+/**
+ * Spec 020 stage 5: what outlives a scene (replayed, never stored). People are `cast:<id>` (a side character of an
+ * arc) or `creditor:<id>` (a content person); towns are place keys `town:<name>`.
+ */
+export type Marks = {
+  injuries: Record<
+    string,
+    { id: InjuryId; arc: number; situationId: string }[]
+  >;
+  debts: { creditor: string; size: DebtSize; arc: number; state: DebtState }[];
+  favours: { who: string; way: FavourWay; arc: number; used?: boolean }[];
+  standing: Record<string, number>;
+  rivals: { id: string; fortune: RivalFortune; arc: number }[];
+  /** `at`: the decision index it was told at (its scene comes later). */
+  omens: {
+    id: string;
+    situationId: string;
+    arc: number;
+    at: number;
+    fulfilled?: boolean;
+  }[];
+};
+
 export type AlignmentPart = 'lawful' | 'chaotic' | 'good' | 'evil';
 
 export type Approach =
@@ -342,7 +381,14 @@ export type Effect =
   /** Spec 020 stage 4: the fate of the scene's lieutenant. */
   | { lieutenant: Exclude<LieutenantFate, 'unmet'> }
   /** Spec 020 stage 4: amends made, the sworn enemy lets go. */
-  | { amends: true };
+  | { amends: true }
+  /** Spec 020 stage 5: marks (lasting injury, debt, favour, town standing, rival company, omen). */
+  | { injury: InjuryId; who?: 'actor' | 'other' }
+  | { debt: DebtSize | 'paid' | 'broken' }
+  | { favour: FavourWay | 'called' | 'repaid' }
+  | { standing: number }
+  | { rival: RivalFortune }
+  | { omen: string };
 
 export type EffectKey = Effect extends infer E
   ? E extends Record<infer K, unknown>
@@ -400,6 +446,11 @@ export type SceneOption = {
   clues?: ClueKind[];
   /** Spec 020 stage 2: with `needs.clue`, the option shown in this one's place while the clue is unknown. */
   replaces?: string;
+  /**
+   * Spec 020 stage 5: calls in a favour owed to the company; shown in its `replaces` partner's place only while one
+   * is owed, like a clue's option (never marked).
+   */
+  favour?: true;
   outcomes: Partial<Record<Outcome, Result>>;
 };
 
@@ -440,6 +491,17 @@ export type SituationWhen = {
   move?: MoveId;
   /** Only while someone has sworn the company's ruin (`{foe}`). */
   sworn?: true;
+  /** Spec 020 stage 5: marks coming back (`{creditor}`, `{rival}`). An open debt; a favour owed or owing. */
+  debt?: true;
+  favour?: FavourWay;
+  /** The current town's standing (town scenes). */
+  standing?: 'cold' | 'welcome';
+  /** A rival company met and not beaten (`ahead`: only once it got ahead). */
+  rival?: true | 'ahead';
+  /** The scene an omen foretold (drawn only after it). */
+  omen?: true;
+  /** A free member with a lasting injury (personal scenes name them). */
+  injury?: true;
 };
 
 export type Situation = {
@@ -601,6 +663,16 @@ export type Tuning = {
   placeWeight: number;
   lieutenantGuard: number;
   swornWeight: number;
+  /** Spec 020 stage 5: marks. */
+  markWeight: number;
+  standingPrice: number;
+  limpDays: number;
+  injuryChance: number;
+  injuryMalus: Partial<Record<InjuryId, Partial<Record<string, number>>>>;
+  debtGold: Record<DebtSize, [number, number]>;
+  debtDue: number;
+  debtCallChance: number;
+  omenAfter: number;
   /** Spec 020 stage 3: the sky's weights per season, and what it does to rolls (`'*'` = every other skill). */
   sky: {
     weights: Record<
@@ -644,6 +716,11 @@ export type CampaignContent = {
   guards: string;
   /** Stage 4: item id → passives while carried (research R12). */
   passives: Record<string, Passive[]>;
+  /** Spec 020 stage 5: people the company may owe or be owed (`{creditor}`), rival companies, omens. */
+  creditors: string[];
+  rivals: string[];
+  /** Omen id → the situation it foretells. */
+  omens: Record<string, string>;
 };
 
 // --- Engine state (recomputed, never stored) -----------------------------------
@@ -769,7 +846,12 @@ export type Announcement =
   | 'scheme'
   | 'returning'
   | 'sworn'
-  | 'amends';
+  | 'amends'
+  /** Spec 020 stage 5: an omen told and fulfilled, rivals ahead, a creditor at the gate. */
+  | 'omen'
+  | 'omen-fulfilled'
+  | 'rival-ahead'
+  | 'debt-due';
 
 export type Entry = {
   kind:
@@ -815,6 +897,10 @@ export type Entry = {
   swornBy?: string;
   /** Spec 020 stage 4: the adversary's ward weighed on this roll. */
   warded?: true;
+  /** Spec 020 stage 5: the omen an announcement tells, the person (`{creditor}`) and rival company a scene names. */
+  omen?: string;
+  creditor?: string;
+  rival?: string;
   /** Crossroads entries: where the company went (camping keeps the place). */
   place?: Place;
   /** Crossroads entries: the place was known before. */
@@ -878,7 +964,14 @@ export type AppliedEffect =
   /** Spec 020 stage 4. */
   | { kind: 'lieutenant'; lieutenant: string; fate: LieutenantFate }
   | { kind: 'sworn'; by: string }
-  | { kind: 'amends'; by: string };
+  | { kind: 'amends'; by: string }
+  /** Spec 020 stage 5: marks. */
+  | { kind: 'injury'; member: string; injury: InjuryId }
+  | { kind: 'debt'; creditor: string; size: DebtSize; state: DebtState }
+  | { kind: 'favour'; who: string; way: FavourWay; used?: true }
+  | { kind: 'standing'; town: string; value: number; by: number }
+  | { kind: 'rival'; rival: string; fortune: RivalFortune }
+  | { kind: 'omen'; omen: string; fulfilled?: true };
 
 export type CampaignState = {
   arc: number;
@@ -928,6 +1021,10 @@ export type CampaignState = {
     sky?: Sky;
     /** Spec 020 stage 4: the lieutenant the scene names. */
     lieutenant?: string;
+    /** Spec 020 stage 5: the person (`{creditor}`) and the rival company the scene names, the omen it fulfils. */
+    creditor?: string;
+    rival?: string;
+    omen?: string;
   };
   /** Stage 5: side characters' attitudes (−3..+3) and the index they were last seen at. */
   attitudes: Record<string, number>;
@@ -1000,6 +1097,8 @@ export type CampaignState = {
   closedTown?: string;
   /** Who swore the company's ruin (`cast:<id>` or a group id), and since which index. */
   sworn?: { by: string; since: number };
+  /** Spec 020 stage 5: what outlives a scene (campaign-wide). */
+  marks: Marks;
 };
 
 /** What became of a member (epilogues, stage 5). */

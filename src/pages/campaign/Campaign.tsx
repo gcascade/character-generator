@@ -46,6 +46,8 @@ import OutcomeView from '../../components/campaign/outcomeView/OutcomeView';
 import PartyComposer from '../../components/campaign/partyComposer/PartyComposer';
 import Trail from '../../components/campaign/trail/Trail';
 import { questOf } from '../../content/campaignQuest';
+import { standingOf } from '../../content/campaignMarks';
+import { CAMPAIGN_TEXTS } from '../../content/data';
 import TaleView, {
   type TaleLine,
 } from '../../components/campaign/taleView/TaleView';
@@ -73,6 +75,7 @@ import {
   pendingSetting,
   openingLines,
   placeTitle,
+  refusedLine,
   renderDecision,
   renderEntry,
   villainOf,
@@ -177,6 +180,9 @@ const taleLines = (
   const told =
     (state.pending?.kind === 'town' && inTown) ||
     (state.pending?.kind === 'service' && last?.kind === 'service');
+  // Spec 020 stage 5: a barred town says so on arrival.
+  const refused = !told && refusedLine(campaign, state, locale);
+  if (refused) lines.push({ text: refused });
   if (scene && !told) {
     // Spec 020 stage 3: a new scene opens on its sky and its place.
     const setting = pendingSetting(campaign, state, locale);
@@ -274,6 +280,7 @@ const Play: FC<{ id: string }> = ({ id }) => {
     state.endings.filter((e) => e === ending).length;
   const PlaceIcon = PLACE_ICONS[state.place.kind];
   const town = state.town && townOf(state.town.place);
+  const standing = state.town ? standingOf(state, state.town.place) : 'neutral';
   const building = state.pending?.kind === 'service' && state.pending.building;
   const BuildingIcon = building && BUILDING_ICONS[building];
 
@@ -368,6 +375,14 @@ const Play: FC<{ id: string }> = ({ id }) => {
               place: placeTitle(state.place, locale),
             })}
           </Typography>
+          {town && standing !== 'neutral' && (
+            // Spec 020 stage 5: how the town feels about the company, in words.
+            <HintChip
+              label={CAMPAIGN_TEXTS[locale].standing[standing]}
+              hint={t('campaign.hint.standing')}
+              color={standing === 'welcome' ? 'success' : 'error'}
+            />
+          )}
           {!building && dangerOf(state.place) !== 'low' && (
             <HintChip
               label={t(`campaign.danger.${dangerOf(state.place)}`)}

@@ -419,3 +419,104 @@ export const dialogueCampaign = () =>
     'dialogue',
     200,
   );
+
+/** Spec 020 stage 5: a campaign whose state holds a mark of that kind (sheet, journal, cast list). */
+export const marksCampaign = (
+  kind:
+    | 'injury'
+    | 'debt'
+    | 'favour'
+    | 'standing'
+    | 'rival'
+    | 'omen'
+    | 'all' = 'all',
+) => {
+  const { campaign, state } = playedCampaign();
+  const copy = structuredClone(state);
+  const marks = copy.marks;
+  const [first] = copy.order;
+  const all = kind === 'all';
+  if (all || kind === 'injury')
+    marks.injuries[first] = [
+      { id: 'limp', arc: 0, situationId: 'inj-rockfall' },
+    ];
+  if (all || kind === 'debt')
+    marks.debts.push({
+      creditor: 'creditor:hesper',
+      size: 'heavy',
+      arc: 0,
+      state: 'open',
+    });
+  if (all || kind === 'favour')
+    marks.favours.push({ who: 'creditor:corwen', way: 'owed', arc: 0 });
+  if (all || kind === 'standing') marks.standing['town:9'] = -1;
+  if (all || kind === 'rival')
+    marks.rivals.push({ id: 'lantern-wolves', fortune: 'ahead', arc: 0 });
+  if (all || kind === 'omen')
+    marks.omens.push({
+      id: 'white-stag',
+      situationId: 'om-white-stag',
+      arc: 0,
+      at: 0,
+    });
+  return { campaign, state: copy };
+};
+
+/** Spec 020 stage 5: a town that barred the company (its buildings refuse). */
+export const barredCampaign = () => {
+  const { campaign, state } = townCampaign();
+  state.marks.standing[`town:${state.place.name}`] = -2;
+  state.pending = townDecision(state);
+  return { campaign, state };
+};
+
+/** Spec 020 stage 5: a hard scene's decision; with `owed`, a favour can be called in. */
+export const favourCampaign = (owed = true, id = 'hard-flood') => {
+  const { campaign, state } = playedCampaign();
+  const copy = structuredClone(state);
+  if (owed)
+    copy.marks.favours.push({ who: 'creditor:amabel', way: 'owed', arc: 0 });
+  beginSituation(copy, campaign, id, copy.order[0]);
+  return { campaign, state: copy };
+};
+
+/** Spec 020 stage 5: an omen told; `fulfilled`: its scene has come and the narrator recalled it. */
+export const omenCampaign = (fulfilled = false) => {
+  const { campaign, state } = playedCampaign();
+  const copy = structuredClone(state);
+  copy.marks.omens.push({
+    id: 'white-stag',
+    situationId: 'om-white-stag',
+    arc: copy.arc,
+    at: 0,
+  });
+  if (fulfilled) {
+    copy.situations += 3;
+    beginSituation(copy, campaign, 'om-white-stag', copy.order[0]);
+  }
+  return { campaign, state: copy };
+};
+
+/** Spec 020 stage 5, played for real (page tests replay it): a debt still open, at a scene's decision. */
+export const debtPlayed = () =>
+  searchPlay(
+    (s) =>
+      s.pending?.kind === 'situation' &&
+      s.marks.debts.some((d) => d.state === 'open'),
+    'debt',
+    200,
+  );
+
+/** Spec 020 stage 5, played for real: arriving in a town (its standing is mocked by the page test). */
+export const townPlayed = () =>
+  searchPlay((s) => s.pending?.kind === 'town', 'town', 20);
+
+/** Spec 020 stage 5, played for real: an omen's scene has come and the narrator recalled it. */
+export const omenPlayed = () =>
+  searchPlay(
+    (s) =>
+      s.pending?.kind === 'situation' &&
+      s.history.at(-1)?.announce === 'omen-fulfilled',
+    'omen',
+    200,
+  );

@@ -3,10 +3,11 @@ import { Box, Button, Chip, Typography } from '@mui/material';
 import React, { FC, useContext, useState } from 'react';
 import { attitudeWord, castOf, isRevealed } from '../../../content/campaign';
 import { lieutenantsOf } from '../../../content/campaignAdversary';
-import { lieutenantName } from '../../../content/campaignText';
+import { lieutenantName, personOf } from '../../../content/campaignText';
+import { CAMPAIGN_TEXTS } from '../../../content/data';
 import { label } from '../../../content/labels';
 import { NpcContext } from '../../../contexts/NpcContext';
-import { useLocale, useT } from '../../../i18n';
+import { useLocale, useT, type MessageKey } from '../../../i18n';
 import type {
   AttitudeWord,
   LieutenantFate,
@@ -34,6 +35,17 @@ const ATTITUDE_COLORS: Record<AttitudeWord, 'error' | 'success' | 'default'> = {
   loyal: 'success',
 };
 
+const ROW = {
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  gap: 1,
+  py: 0.5,
+} as const;
+
+const capitalized = (text: string) =>
+  text.charAt(0).toLocaleUpperCase() + text.slice(1);
+
 /** A traitor looks like an ally until revealed. */
 const shownRole = (state: CampaignState, member: CastMember) =>
   member.role === 'traitor' && !isRevealed(state, member.id)
@@ -56,6 +68,38 @@ const CastList: FC<CastListProps> = ({ campaign, state }) => {
   const people = lieutenantsOf(campaign, state.arc, state).filter(
     (l) => l.fate !== 'unmet',
   );
+
+  const marks = state.marks;
+  const personName = (who: string) => {
+    const person = personOf(campaign, locale, who);
+    const epithet = who.startsWith('creditor:')
+      ? CAMPAIGN_TEXTS[locale].creditors[who.slice(9)]?.epithet
+      : undefined;
+    return { name: capitalized(person?.name ?? ''), epithet };
+  };
+  const dealings: {
+    key: string;
+    name: string;
+    epithet?: string;
+    word: MessageKey;
+    bad: boolean;
+  }[] = [
+    ...(marks?.debts ?? []).map((d, i) => ({
+      key: `debt-${i}`,
+      ...personName(d.creditor),
+      word: `campaign.mark.debt.${d.state}` as MessageKey,
+      bad: d.state !== 'paid',
+    })),
+    ...(marks?.favours ?? []).map((f, i) => ({
+      key: `favour-${i}`,
+      ...personName(f.who),
+      word: (f.used
+        ? 'campaign.mark.favour.used'
+        : `campaign.mark.favour.${f.way}`) as MessageKey,
+      bad: f.way === 'owing' && !f.used,
+    })),
+  ];
+  const rivals = marks?.rivals ?? [];
 
   return (
     <Box component="section" aria-label={t('campaign.cast.title')}>
@@ -141,6 +185,60 @@ const CastList: FC<CastListProps> = ({ campaign, state }) => {
           );
         })}
       </Box>
+      {(dealings.length > 0 || rivals.length > 0) && (
+        // Spec 020 stage 5: the people the company owes or who owe it, and the rival companies met.
+        <Box component="section" aria-label={t('campaign.cast.marks')}>
+          <Typography
+            variant="subtitle2"
+            component="h3"
+            sx={{ mt: 1.5, mb: 1 }}
+          >
+            {t('campaign.cast.marks')}
+          </Typography>
+          <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0 }}>
+            {dealings.map((d) => (
+              <Box component="li" key={d.key} sx={ROW}>
+                <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                  {d.name}
+                </Typography>
+                {d.epithet && (
+                  <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                    {d.epithet}
+                  </Typography>
+                )}
+                <Chip
+                  size="small"
+                  variant="outlined"
+                  color={d.bad ? 'error' : 'default'}
+                  label={t(d.word)}
+                />
+              </Box>
+            ))}
+            {rivals.map((r) => (
+              <Box component="li" key={r.id} sx={ROW}>
+                <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                  {capitalized(CAMPAIGN_TEXTS[locale].rivals[r.id]?.name ?? '')}
+                </Typography>
+                <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                  {CAMPAIGN_TEXTS[locale].rivals[r.id]?.motto}
+                </Typography>
+                <Chip
+                  size="small"
+                  variant="outlined"
+                  color={
+                    r.fortune === 'ahead'
+                      ? 'error'
+                      : r.fortune === 'beaten'
+                        ? 'success'
+                        : 'default'
+                  }
+                  label={t(`campaign.mark.rival.${r.fortune}`)}
+                />
+              </Box>
+            ))}
+          </Box>
+        </Box>
+      )}
       {people.length > 0 && (
         <Box component="section" aria-label={t('campaign.quest.people')}>
           <Typography

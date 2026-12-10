@@ -2,6 +2,7 @@ import {
   leavingCampaign,
   clueCampaign,
   hungryCampaign,
+  marksCampaign,
   playedCampaign,
   shopCampaign,
 } from '@Test/stubs/Campaign.stubs';
@@ -125,5 +126,21 @@ describe('Journal (spec 018)', () => {
       .map((_, i) => settingOf(campaign, state, i, 'en'))
       .filter((line, i) => line && state.log.includes(state.history[i]));
     for (const line of settings) expect(list).toHaveTextContent(line!);
+  });
+
+  it('lists the side leads still open, without numbers (spec 020 stage 5)', async () => {
+    const { campaign, state } = marksCampaign('all');
+    render(<Journal campaign={campaign} state={state} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Journal' }));
+    const side = screen.getByRole('region', { name: 'Side leads' });
+    expect(side).toHaveTextContent('A heavy debt to Hesper Quill');
+    expect(side).toHaveTextContent('owes the company a favour');
+    expect(side).toHaveTextContent(
+      'The Lantern Wolves are ahead on the trail.',
+    );
+    expect(side).toHaveTextContent('A sign not yet come true.');
+    // An omen never says which scene it foretells.
+    expect(side.textContent).not.toMatch(/stag/i);
+    expect(side.textContent).not.toMatch(/\d/);
   });
 });

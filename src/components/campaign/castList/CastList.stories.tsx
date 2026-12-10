@@ -1,4 +1,4 @@
-import { castCampaign } from '@Test/stubs/Campaign.stubs';
+import { castCampaign, marksCampaign } from '@Test/stubs/Campaign.stubs';
 import { Meta, StoryObj } from '@storybook/react-vite';
 import CastList from './CastList';
 
@@ -16,3 +16,4 @@ export const PeopleMet: Story = {};
 export const NobodyYet: Story = {
   args: { state: { ...castCampaign().state, lastSeen: {} } },
 };
+export const WithRivals: Story = { args: marksCampaign('all') };
