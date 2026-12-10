@@ -283,6 +283,9 @@ pays and is remembered; leaving it unfinished at the arc's end has a consequence
 4. **Given** the company takes too many side quests, **When** days pass, **Then** the main adversary moves on regardless.
 5. **Given** a side quest is still open when the arc ends, **When** the next arc begins, **Then** it can carry on, or end
    as failed if its goal could only be met in that arc.
+6. **Given** a side quest with a deadline (a caravan leaves before the new moon, a prisoner hangs at the end of the
+   week), **When** the deadline passes before the goal is met, **Then** the quest fails, the tale says what happened
+   without the company, and the giver remembers it. The deadline is told in words, never as a count of days.
 
 ---
 
@@ -449,9 +452,13 @@ and draws on their secret when one fits; a quest to bring down a ruler ends in t
 - **FR-073**: The adversary's lair MAY be in a town district; the confrontation then takes place there and the town
   reacts to its outcome.
 - **FR-074**: Side quests MUST be offered in towns (notice board, townsfolk, factions, the adventurers' guild in the
-  capital and some cities); the company MUST be able to take or decline each; a limited number may be open at once.
+  capital and some cities); the company MUST be able to take or decline each, with no limit on how many are open.
 - **FR-075**: A side quest MUST have a giver, a goal kind and its own scenes drawn among the arc's scenes; it MUST end
   when its goal is met or lost, never after a set count of scenes; it MUST be able to cross arcs.
+- **FR-075a**: A side quest MAY have a deadline (by chance and by goal: an escort leaves on a set day, a prisoner is to
+  hang); when it passes before the goal is met, the quest MUST fail and the tale MUST say what happened. Deadlines MUST
+  be told in words tied to the calendar (before the new moon, by the end of the week, before the first snow), never as
+  a count of days. Too many quests at once is its own punishment: deadlines are missed and the adversary moves on.
 - **FR-076**: Side quests MUST pay (gold, items, standing, favours, sometimes a clue or an ally) and MUST cost standing
   with the giver when failed or abandoned; the time they take MUST count toward the adversary's scheme.
 - **FR-077**: A new arc's main quest MUST be able to be of several kinds: an adversary's scheme (as today), a town's

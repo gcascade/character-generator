@@ -258,7 +258,9 @@ Each stage ends with:
    - A side quest = giver, goal kind (find, deliver, escort, hunt, clear, investigate, protect), target place, its
      scenes (situations `when.side: <goal>`) drawn among the arc's scenes with a weight, until a success in its final
      scene (`{ side: 'done' }`) or a loss (`{ side: 'failed' }`); open ones carry to the next arc unless bound to it.
-   - At most `sideOpen` open at once (a cap on taking, not a quota). Rewards and standing on return to the giver;
+   - No cap on open quests. Some quests have a deadline (`due`, a day drawn with the offer, told in words from the
+     calendar: before the new moon, by the end of the week, before the first snow); when `passDays` crosses it, the
+     quest fails (`announce-side-missed`) and the giver remembers. Rewards and standing on return to the giver;
      abandoning costs standing. Days spent count toward the scheme as any.
    - `QuestJournal` lists them (giver, goal, what is known, state) in words.
 8. **Main quest kinds** (rules 13).

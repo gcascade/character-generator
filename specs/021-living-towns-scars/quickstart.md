@@ -59,7 +59,8 @@ npm run typecheck && npm run lint && npm run build && npm run build-storybook
 ## Stage 7 — side quests
 
 - `campaign.side.sim.test.ts`: side quests are offered, taken, done, failed and abandoned; every one ends or carries on;
-  none is ever forced on the company; the journal lists them in words.
+  none is ever forced on the company; there is no cap on open quests; quests with a deadline fail when it passes and say
+  so in words (no digit); the journal lists them in words.
 
 ## Stage 8 — quest kinds
 

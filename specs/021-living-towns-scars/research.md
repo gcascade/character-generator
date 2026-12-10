@@ -263,7 +263,11 @@ taking. Offers come from:
 - townsfolk and faction scenes with a `{ offer: goal }` effect;
 - the adventurers' guild: contracts (hunt, clear, escort) with better rewards and a guild name in words.
 
-Accepting adds it (at most `sideOpen`, 3). Its scenes (`when.side: goal`, `since: 12`) are drawn among ordinary scenes
+Accepting adds it; there is no cap on open quests. An offer may carry a deadline `due` (a day, drawn with the offer
+from `${seed}:board:${index}` at `deadlineChance` by goal: escorts and protections almost always, finds rarely),
+rendered as words from the calendar (`dueWords`: the season's end, the next new moon, the week's end, the first
+snow…); `passDays` fails a quest whose `due` has passed (`announce-side-missed`, a line telling what happened without
+the company). Taking many quests is its own risk: deadlines are missed and the scheme advances. Its scenes (`when.side: goal`, `since: 12`) are drawn among ordinary scenes
 with weight `sideWeight` while it is open and the company is at or near its target. It ends on its scene's success
 (`{ side: 'done' }`) or failure (`{ side: 'failed' }`), or when abandoned at a town (`abandon` service). Bound side
 quests (`bound: true`) fail at the arc's end; others carry on. Rewards go to the giver's standing and the bag.

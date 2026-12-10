@@ -212,6 +212,7 @@ type SideQuest = {
   target: { kind: PlaceKind; name: number } | { town: number };
   arc: number; // arc it was taken in
   bound: boolean; // fails at that arc's end
+  due?: number; // day by which the goal must be met; told in words, never as a number
   status: 'open' | 'done' | 'failed' | 'abandoned';
   known: string[]; // lines learned, for the journal
 };
@@ -220,7 +221,7 @@ type SideQuest = {
 - `state.side: SideQuest[]`; effects `{ offer: SideGoal }`, `{ side: 'done' | 'failed' | 'step' }`; conditions
   `when.side: SideGoal`.
 - Buildings gain `adventurersGuild`; services gain `board`, `abandon`.
-- Tuning `side`: `sideOpen`, `sideWeight`, `boardOffers`, rewards by goal.
+- Tuning `side`: `deadlineChance` (by goal), `sideWeight`, `boardOffers`, rewards by goal.
 
 ## Quest kinds (rules ≥ 13)
 
