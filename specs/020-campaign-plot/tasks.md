@@ -1132,3 +1132,210 @@ injuries, unpaid debts and rivals (SC-005).
 
 MVP = Phases 23–25 with injuries and debts first (they touch the sheet and the towns), then favours, standing, rivals
 and omens, then the epilogue and chronicles. One PR for the stage.
+
+---
+
+# Stage 6: the chosen game-like layout
+
+**Scope**: User Story 7 (a game-like play page), User Story 9 (consequences you can see), User Story 12 (choosing
+with the keyboard) and the quest journal of User Story 2. `contracts/play-page.md`, the frozen mockups
+(`mockups/d-main.webp`, `d-journal.webp`, `d-sheet.webp`, `d-map.webp`, `p-main.webp`) and FR-027, FR-028,
+FR-032, FR-033, FR-035, FR-038. No engine change: replays, links, storage and fixtures stay as they are.
+
+**Standing rules for this stage**:
+- Presentation only: no change to `src/content/campaign*.ts` rules, draws or stored data (the compatibility fixtures
+  and simulations must pass untouched). New pure helpers for the view (words for numbers, reputation words, previous
+  scene line, news) go in `src/content/campaignView.ts`.
+- Nothing about the odds before a choice; a card helped by a clue or a favour looks exactly like any other card;
+  discontent, tolerance and clashes are never shown.
+- No digit anywhere except gold, rations and the day in the game bar, exact skills in the character sheet and the
+  notebook's days; card roads say days in words ("two days" / « deux jours »).
+- Every component: `FC<Props>`, a test with the decorators in `test/decorators/`, a story; texts through `useT()`
+  with keys in both `ui.json` files; colours from theme tokens only (`palette.test.ts` stays green, new tokens
+  checked for AA contrast in both modes).
+- Animations are CSS keyframes ≤ 600 ms, replaced by an instant change under `prefers-reduced-motion: reduce`, and
+  never show a digit.
+- Older behaviour that tests rely on keeps its accessible names (the decision region "What does the company do?",
+  "The tale", "The company", "Journal", "Skip", "Show the whole text"), or the tests are updated in the same task.
+
+## Phase 27: Setup (stage 6)
+
+- [ ] T157 Add the stage 6 interface strings to `src/data/locales/en/ui.json` and `src/data/locales/fr/ui.json`
+      (French rules, U+202F before `: ; ! ?`): game bar (`campaign.bar.journal|map|company|more`, key hints,
+      `campaign.bar.rations` "{days} days of food", reputation words `campaign.reputation.word.<-3..3>` e.g. "Hated",
+      "Distrusted", "Unknown", "Well regarded", "Renowned"), trail (`campaign.trail.lair`), scene page
+      (`campaign.scene.previous`, `campaign.scene.danger`), cards (`campaign.card.leads` "{name} leads",
+      `campaign.card.days.<1..12>` in words, `campaign.card.danger.<low|medium|high>`), party frames and sheet
+      (`campaign.frames`, `campaign.sheet.bag`, `campaign.sheet.empty`, `campaign.sheet.marks`), journal tabs
+      (`campaign.journal.quests|tale|encounters|company`, `campaign.quest.inProgress`, `campaign.quest.done`), map
+      (`campaign.map.expand`, `campaign.map.legend`, `campaign.map.current`), tab bar (`campaign.tab.tale|journal|
+      company|map`, `campaign.tab.news`), keys (`campaign.keys.hint`). `src/data/content.test.ts` parity stays green.
+- [ ] T158 [P] View helpers in `src/content/campaignView.ts` (+ `campaignView.test.ts`), all pure:
+      `reputationWord(value)` (−3..3 → key), `daysWord(days, t)` (1–12 in words, "many days" above),
+      `previousScene(campaign, state, locale)` (place title and the last outcome's exit line, one line, or undefined
+      at an arc's start), `conditionsOf(state, id)` (pictogram ids: wound, fatigue, ailment, curse, dire, injury,
+      hunger, in a fixed order), `newsOf(before, after)` (what changed between two states: `gold`, `supplies`,
+      `reputation`, `clue`, `wound`, `member` → used for glows, shakes, seals and the tab dot). Tests: no digit in
+      any word, both locales, `newsOf` finds each change and nothing on identical states.
+
+## Phase 28: Foundational (stage 6)
+
+- [ ] T159 Theme tokens for the layout in `src/themes/palette.ts`: `campaign.bar` (dark bar and its text),
+      `campaign.page` (book page), `campaign.seal.<outcome>` (reuse `outcome.<id>` where possible), `campaign.fog`,
+      `campaign.trail`; light and dark values; extend `src/themes/palette.test.ts` so each text/background pair meets
+      WCAG AA in both modes.
+- [ ] T160 [P] `useCampaignKeys({ onChoose, onJournal, onMap, onCompany, onClose, enabled })` in
+      `src/hooks/useCampaignKeys.ts` (+ test): 1–9 choose the n-th available card, J/M/C open panels, Escape closes;
+      ignored while focus is in `input`, `textarea`, `select` or `contenteditable`, while `enabled` is false (tale
+      typing, dice rolling) and, except Escape, while a panel or dialog is open; case-insensitive; no modifier keys.
+- [ ] T161 [P] `usePanels()` in `src/hooks/usePanels.ts` (+ test): which panel is open (`journal`, `map`,
+      `company` with a member, none), on phone which tab is active, and the "seen" marker per tab for the news dot
+      (kept in component state, not stored).
+
+**Checkpoint**: strings, helpers, tokens and hooks ready; the old page still works.
+
+## Phase 29: User Story 7 — A game-like play page (P2) 🎯 MVP
+
+**Goal**: the play page follows the frozen mockups on desktop and phone, in light and dark mode.
+
+**Independent test**: render the play page at 1280 × 900 and 390 × 844, light and dark, and compare with
+`mockups/d-main.webp` and `p-main.webp`; the choices are visible without scrolling at 900 px once the scene is told.
+
+- [ ] T162 [P] [US7] `GameBar` in `src/components/campaign/gameBar/` (+ test, story): company name (renaming moved
+      here from `CompanySheet`, ≤ 60 characters, empty draws again), gold, rations as days of food, reputation in
+      words, season and day; buttons Journal (J), Map (M), Company (C) with `aria-keyshortcuts`, and a "More" menu
+      holding the narrator voice (`NarratorPicker`), share this arc, export (`ExportMenu`) and retire. Compact on
+      phone (name, gold, rations only). Test: no digit except gold, rations and day; menu actions call their props.
+- [ ] T163 [P] [US7] Restyle `Trail` (`src/components/campaign/trail/`) as the mockup: act name, title and sentence
+      on the left; an SVG winding path from the company's banner to the adversary's lair (lair label = villain
+      name), darker near the lair, the banner at `quest.progress` along the path (CSS offset), a seal per found clue
+      laid where it was found; no step, tick or count (FR-032). Rules-0 arcs still show nothing. Update its test
+      (no digit, seals = found clues) and stories.
+- [ ] T164 [US7] `ScenePage` in `src/components/campaign/scenePage/` (+ test, story): painted header (the place's map
+      icon from `public/images/map/` via the same variant as `CampaignMap`, the place's name, season and time of day
+      with `SkyChip`, a "Dangerous place" seal when `dangerOf(place) !== 'low'`), the previous scene folded to one
+      line that unfolds (`previousScene`), the tale with a drop cap on the first paragraph, the outcome as a wax seal
+      (`OutcomeView` restyled), the consequence line in colour, the dashed rule then the leaving line, narrator lines
+      in a dark bubble, dialogues as today (`DialogueView`). Wraps `TaleView` and `DiceRoll` without changing their
+      behaviour (typing, skip, dice pace). In towns, the header shows the town size and building instead.
+- [ ] T165 [US7] `ChoiceCards` in `src/components/campaign/choiceCards/` (+ test, story), used by `DecisionPanel` for
+      situation and crossroads decisions: one card per option with the leading member's portrait and "{name} leads",
+      the label, the approach as a small chip; roads with the kind, days in words and the danger in words; camp
+      option as a card too; unavailable cards disabled with their reason in words; key hint 1–9 on each available
+      card (`aria-keyshortcuts`). Test (like FR-012's): the same scene with and without a clue or an owed favour
+      renders the same number of cards with the same classes and styles; no digit; no chance, risk word or modifier.
+      Town, service, recruit, vigil, watch, camp and point-of-no-return decisions keep their rows, restyled to the
+      page's look.
+- [ ] T166 [P] [US7] `PartyFrames` in `src/components/campaign/partyFrames/` (+ test, story): one framed portrait per
+      member in company order (fallen greyed, away marked), name, class and race, condition pictograms from
+      `conditionsOf` with `HintChip` hints in words; a click (or Enter) calls `onOpen(member)`.
+- [ ] T167 [US7] `CharacterSheet` drawer in `src/components/campaign/characterSheet/` (+ test, story): large portrait,
+      name, class, race, alignment, age, a quote from the character's trait, condition chips; exact skills in the
+      arena's `SkillGrid`; the bag as `maxItems` slots (items with forge level as "+n", empty slots dashed); bonds and
+      marks in words (close / at odds, injuries, sworn enemy); thumbnails switch members; Escape and the close button
+      close it; full-screen on phone. Test: never renders discontent or tolerance (compare with a state where they
+      differ), Escape closes, thumbnails switch.
+- [ ] T168 [US7] `QuestJournal` in `src/components/campaign/questJournal/` (+ test, story): an open book in a dialog
+      (full-screen on phone). Tabs Quests, Tale, Encounters, Company. Quests: left page "In progress" (current arc
+      goal, act, villain), "Accomplished" (each ended arc's goal with its ending chip and fate line), "Side leads"
+      (`quest.sideQuests`); right page the quest title and sentence, what is known, still in shadow, the adversary's
+      people, the notebook by day (the only digits). Tale: the former `Journal` content (entries, epilogue, marks
+      epilogue). Encounters: `CastList`. Company: `CompanySheet` content without the renaming. Escape closes. The
+      old `Journal` accordion is removed from the page; its tests move to `QuestJournal` (same regions: "Side
+      leads", "What the company knows", "Still in shadow", "The quest notebook").
+- [ ] T169 [US7] `MiniMap` in `src/components/campaign/miniMap/` (+ test, story): the `CampaignMap` drawing with a
+      viewBox centred on the current place (`mapOf`), fog at the edges (SVG mask), a compass, the current place's
+      name and "Expand (M)"; the full map opens in a dialog with the itinerary per arc and a legend (`d-map.webp`).
+      On phone a round medallion in the trail's corner that opens the full map. Untaken destinations never appear;
+      rumoured places may show greyed (FR-033) only if `mapOf` already knows them (no engine change).
+- [ ] T170 [US7] `TabBar` in `src/components/campaign/tabBar/` (+ test, story): phone only (`useMediaQuery` below
+      600 px), fixed at the bottom with Tale, Journal, Company, Map; the active tab highlighted; the page gets bottom
+      padding so the cards are never covered.
+- [ ] T171 [US7] Assemble the play page in `src/pages/campaign/Campaign.tsx`: game bar; trail; desktop grid
+      `1fr 300px` (scene page + cards | minimap + party frames); phone: compact bar, trail with medallion, scene,
+      cards, tab bar. The former toolbar, the "Map" and "Journal" accordions and the company accordion disappear
+      into the game bar, the journal and the sheet. Shared arc view (`SharedArc`) and the campaign list keep their
+      layout. Update `Campaign.test.tsx` and `Campaign.barred.test.tsx` to the new structure (same scenarios: play,
+      dire states, arc end, retire, French, recruit, epilogue, shared arc, vigil, point of no return, outcome
+      order, sky, dialogue, debt, barred town, omen).
+- [ ] T172 [US7] Layout test in `src/pages/campaign/Campaign.layout.test.tsx`: at desktop width the decision region
+      follows the scene in the main column and the party frames and minimap are in the side column; at phone width
+      the tab bar is present and the main content has bottom padding ≥ the tab bar's height; opening the journal,
+      sheet or map from the tab bar never removes the decision region from the page.
+
+**Checkpoint**: the page matches the mockups; every former feature is still reachable.
+
+## Phase 30: User Story 9 — Consequences you can see (P2)
+
+**Goal**: clues, wounds and changes of gold, rations and reputation are shown by short animations, never digits.
+
+**Independent test**: trigger a clue, a wound, a purchase and a reputation change in the page; each animates, and
+with reduced motion each appears at once.
+
+- [ ] T173 [US9] Keep the previous state in the page (`usePrevious`-style ref) and compute `newsOf(before, after)`
+      after each choice (not on the first render after opening a campaign, so nothing replays on reload).
+- [ ] T174 [P] [US9] Game-bar glow: the value that changed glows once (CSS keyframe ≤ 600 ms, `data-changed`
+      attribute for tests); reputation changes its word.
+- [ ] T175 [P] [US9] Frame shake: a member who took a wound, an ailment, a dire state or an injury shakes once and
+      shows the new pictogram.
+- [ ] T176 [P] [US9] Seal flight: a newly found clue's seal flies from the scene to its place on the trail (FLIP with
+      `getBoundingClientRect`, falls back to a fade-in) and stays there.
+- [ ] T177 [P] [US9] Tab dot: on phone, a red dot on Journal (clue, side lead) or Company (wound, member change)
+      until that tab is opened (`campaign.tab.news` for screen readers).
+- [ ] T178 [US9] Reduced motion and digits: tests with `matchMedia('(prefers-reduced-motion: reduce)')` mocked
+      true: no animation class is applied, the change shows at once; tests that each animated element contains no
+      digit except the game bar's own values.
+
+**Checkpoint**: every consequence is seen without reading a number.
+
+## Phase 31: User Story 12 — Choosing with the keyboard (P3)
+
+**Goal**: play a scene with the keyboard only.
+
+**Independent test**: in the page, wait for the scene, press 2: the second card is chosen; J, M and C open the
+journal, map and company; Escape closes them; typing a digit in the company name field chooses nothing.
+
+- [ ] T179 [US12] Wire `useCampaignKeys` into the page: enabled once the tale is told and no dice roll is shown;
+      choose maps 1–9 to the available cards in display order (town rows and service rows included); J/M/C/Escape
+      drive `usePanels`. A visually hidden hint (`campaign.keys.hint`) and `aria-keyshortcuts` on buttons and cards.
+- [ ] T180 [US12] Page tests in `src/pages/campaign/Campaign.keys.test.tsx`: 2 chooses the second card; nothing is
+      chosen while the scene is typing or during the dice; J/M/C open and Escape closes; a digit typed in the rename
+      field chooses nothing; with the journal open, 1 chooses nothing.
+
+**Checkpoint**: a whole arc can be played without a mouse.
+
+## Phase 32: Polish (stage 6)
+
+- [ ] T181 [P] Stories for the page states (desktop and phone, light and dark): a scene, a crossroads, a town, a
+      vigil, the journal, the sheet, the full map, an arc's end.
+- [ ] T182 [P] Update CLAUDE.md with a "Campaign plot (spec 020), stage 6: the play page" section: components and
+      their roles, `campaignView.ts`, `useCampaignKeys`, `usePanels`, animations and reduced motion, what moved where
+      (rename in the game bar, journal tabs, map dialog), the no-digit rule and its exceptions.
+- [ ] T183 Run `npm run test:run` (alone, no parallel runs), `npm run typecheck`, `npm run lint`, `npm run build`,
+      `npm run build-storybook`; fix anything red.
+- [ ] T184 Small screenshots of the play page next to the mockups (desktop 1280 px light and dark, phone 390 px dark),
+      the journal, the sheet and the full map, sent to the maintainer.
+- [ ] T185 Commit, push, open the PR "Spec 020 stage 6: the play page", wait for green CI, squash-merge, then
+      `git fetch origin master && git merge origin/master` and push.
+
+## Dependencies (stage 6)
+
+- T157 and T158 first; T159–T161 block the story phases.
+- US7: T162, T163, T166 in parallel; T164 then T165 (cards inside the scene column); T167 after T166; T168 and T169
+  independent; T170 then T171 (assembly needs every component), then T172.
+- US9 (T173–T178) after T171; T174–T177 in parallel once T173 is done.
+- US12 (T179–T180) after T171 and T161.
+- Polish after the stories; T183 before T184 and T185.
+
+## Parallel opportunities (stage 6)
+
+- T158 with T157; T160 with T161 (separate hooks).
+- T162, T163, T166, T168, T169 are separate component folders.
+- T174, T175, T176, T177 touch different components.
+- T181 with T182.
+
+## Implementation strategy (stage 6)
+
+MVP = Phases 27–29 (the page in its new layout, every feature reachable), then the visible consequences, then the
+keys. One PR for the stage; if it grows too large, the page assembly (through T172) and the animations plus keys
+(T173–T180) may go in two PRs.
