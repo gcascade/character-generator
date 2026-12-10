@@ -1,7 +1,6 @@
 .trail-road {
   position: relative;
-  height: 2rem;
-  margin-top: 0.25rem;
+  height: 4.5rem;
 }
 
 .trail-road svg {
@@ -15,36 +14,40 @@
 .trail-lair,
 .trail-seal {
   position: absolute;
-  top: 50%;
-  font-size: 1.25rem;
+  top: 46%;
   line-height: 1;
-  transform: translate(-50%, -60%);
+  transform: translate(-50%, -50%);
 }
 
 .trail-banner {
-  left: calc(var(--progress) * 92% + 2%);
+  left: calc(var(--progress) * 82% + 3%);
   transition: left 600ms ease;
+  z-index: 1;
 }
 
 .trail-lair {
-  left: 96%;
+  left: 92%;
+  top: 40%;
 }
 
-/* Spec 020 stage 2: seals on the road behind the banner; a new one glows once. */
+/* Spec 020 stage 2: seals on the road behind the banner. */
 .trail-seal {
-  left: calc((var(--progress) * 92% + 2%) * var(--seal));
-  font-size: 0.95rem;
-  animation: trail-seal-found 600ms ease-out;
+  left: calc((var(--progress) * 82% + 3%) * var(--seal));
+}
+
+/* Spec 020 stage 6: a clue found just now drops onto the trail. */
+.trail-seal-new {
+  animation: trail-seal-found 600ms cubic-bezier(0.2, 0.8, 0.3, 1.2);
 }
 
 @keyframes trail-seal-found {
   from {
     opacity: 0;
-    transform: translate(-50%, -60%) scale(1.8);
+    transform: translate(-50%, 120%) scale(2);
   }
   to {
     opacity: 1;
-    transform: translate(-50%, -60%) scale(1);
+    transform: translate(-50%, -50%) scale(1);
   }
 }
 
@@ -52,7 +55,7 @@
   .trail-banner {
     transition: none;
   }
-  .trail-seal {
+  .trail-seal-new {
     animation: none;
   }
 }

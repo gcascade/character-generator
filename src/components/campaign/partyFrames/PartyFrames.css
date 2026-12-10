@@ -1,0 +1,29 @@
+/* Spec 020 stage 6: a member who was just hurt shakes once. */
+.party-frame-shake {
+  animation: party-frame-shake 500ms ease-in-out;
+}
+
+@keyframes party-frame-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-4px) rotate(-1deg);
+  }
+  40% {
+    transform: translateX(4px) rotate(1deg);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .party-frame-shake {
+    animation: none;
+  }
+}

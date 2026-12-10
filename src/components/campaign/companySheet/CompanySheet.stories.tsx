@@ -33,7 +33,6 @@ export const InTrouble: Story = { args: troubledCampaign() };
 export const Hungry: Story = { args: hungryCampaign() };
 export const InTown: Story = { args: townCampaign() };
 export const Bonds: Story = { args: splitCampaign() };
-export const Renamable: Story = {
-  args: { ...playedCampaign(), onRename: () => {} },
-};
+/** Spec 020 stage 6: inside the journal's Company tab. */
+export const Plain: Story = { args: { ...playedCampaign(), plain: true } };
 export const WithInjury: Story = { args: marksCampaign('injury') };
