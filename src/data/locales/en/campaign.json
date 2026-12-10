@@ -4880,10 +4880,10 @@
         }
       },
       "exits": {
-        "critical-success": "The errand went better than anyone hoped.",
+        "critical-success": "{actor}'s errand went better than anyone hoped.",
         "success": "The herbs are bought, and the company's aches will ease.",
-        "failure": "The errand brought back little.",
-        "critical-failure": "The errand went wrong, and the company will feel it."
+        "failure": "{actor} brings back little from the errand.",
+        "critical-failure": "{actor} comes back from an errand gone wrong, and the company will feel it."
       }
     },
     "errand-rumours": {
@@ -4912,8 +4912,8 @@
       },
       "exits": {
         "critical-success": "What was heard in the back rooms puts the company ahead of the enemy.",
-        "success": "The errand is done, and the company is better off for it.",
-        "failure": "The errand brought back little.",
+        "success": "{actor} is done with the errand, and the company is better off for it.",
+        "failure": "{actor} brings back little from the errand.",
         "critical-failure": "Questions were asked too loudly, and the enemy has heard of them."
       }
     },
@@ -4942,10 +4942,10 @@
         }
       },
       "exits": {
-        "critical-success": "The errand went better than anyone hoped.",
+        "critical-success": "{actor}'s errand went better than anyone hoped.",
         "success": "The spoils are sold, and the purse is heavier.",
-        "failure": "The errand brought back little.",
-        "critical-failure": "The errand went wrong, and the company will feel it."
+        "failure": "{actor} brings back little from the errand.",
+        "critical-failure": "{actor} comes back from an errand gone wrong, and the company will feel it."
       }
     },
     "errand-old-friend": {
@@ -4973,10 +4973,10 @@
         }
       },
       "exits": {
-        "critical-success": "The errand went better than anyone hoped.",
-        "success": "The errand is done, and the company is better off for it.",
-        "failure": "The errand brought back little.",
-        "critical-failure": "The errand went wrong, and the company will feel it."
+        "critical-success": "{actor}'s errand went better than anyone hoped.",
+        "success": "{actor} is done with the errand, and the company is better off for it.",
+        "failure": "{actor} brings back little from the errand.",
+        "critical-failure": "{actor} comes back from an errand gone wrong, and the company will feel it."
       }
     },
     "errand-forge-gate": {
@@ -5004,10 +5004,10 @@
         }
       },
       "exits": {
-        "critical-success": "The errand went better than anyone hoped.",
+        "critical-success": "{actor}'s errand went better than anyone hoped.",
         "success": "A carter at the gate will make the next road shorter.",
-        "failure": "The errand brought back little.",
-        "critical-failure": "The errand went wrong, and the company will feel it."
+        "failure": "{actor} brings back little from the errand.",
+        "critical-failure": "{actor} comes back from an errand gone wrong, and the company will feel it."
       }
     },
     "errand-temple-vigil": {
@@ -5026,7 +5026,7 @@
               "critical-failure": "The cold draught finds {actor} in the dark and leaves something behind. The priest will not meet those eyes."
             },
             "search": {
-              "critical-success": "Behind a loose stone, a forgotten reliquary and a few old coins. The priest insists that the company keeps the coins.",
+              "critical-success": "Behind a loose stone, a forgotten reliquary and a few old coins. The priest insists: the coins are for {actor}.",
               "success": "A crack in the old wall, nothing more. {actor} plugs it with wax, and the candles stop guttering.",
               "failure": "The draught leads nowhere. The vigil is broken, and the priest sighs.",
               "critical-failure": "{actor} pries at the wrong stone, and a statue falls. The temple will not welcome the company again soon."
@@ -5035,10 +5035,10 @@
         }
       },
       "exits": {
-        "critical-success": "The errand went better than anyone hoped.",
+        "critical-success": "{actor}'s errand went better than anyone hoped.",
         "success": "The night of prayer will bring luck on the next test.",
-        "failure": "The errand brought back little.",
-        "critical-failure": "The errand went wrong, and the company will feel it."
+        "failure": "{actor} brings back little from the errand.",
+        "critical-failure": "{actor} comes back from an errand gone wrong, and the company will feel it."
       }
     },
     "away-scout": {
@@ -10338,9 +10338,9 @@
       "The road calls, and the company answers."
     ],
     "errand": [
-      "The errand is over, and the one who ran it comes back to the others.",
-      "The day's errand ends, and the company is together again.",
-      "Back from the town's streets, the errand-runner rejoins the company."
+      "The errand is over, and {actor} comes back to the others.",
+      "The day's errand ends, and {actor} is with the company again.",
+      "Back from the town's streets, {actor} rejoins the company."
     ],
     "town": [
       "The company steps back out into the street.",
