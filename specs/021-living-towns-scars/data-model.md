@@ -128,7 +128,7 @@ type Affliction = {
 
 - `CAMPAIGN.afflictions: AfflictionKind[]` (append-only ids); locale `afflictions.<id>`: `label`, `hint`, `blocked`
   (`{actor}` line for cards), `burden`, `gained`, `overcome`, `epilogue`.
-- `state.marks.afflictions: Record<memberId, Affliction[]>` (≤ `MAX_AFFLICTIONS` = 2 open per member);
+- `state.marks.afflictions: Record<memberId, Affliction[]>` (no limit per member, a kind at most once, `deep` when gained again);
   spec 020 `injuries` read as handicaps (`handicap-limp`, …) for rules ≥ 9.
 - Options carry `tags: Tag[]`; effects `{ affliction: id | family }`, `{ overcome: true }`; conditions
   `when.affliction: id | family`.

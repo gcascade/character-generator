@@ -210,7 +210,7 @@ Each stage ends with:
    - Relics are rare or legendary items; a clue never depends on a relic.
    - The failure-run counter resets on any success. It is never shown.
 4. **Afflictions** (rules 9).
-   - `state.marks.afflictions[member]`, at most two per member:
+   - `state.marks.afflictions[member]`, no limit per member (the same kind never twice):
      - phobia: fire, water, undead, heights, crowds, closed;
      - handicap: hand, eye, mute, plus spec 020's limp, scar, blindEye and stiffHand read as handicaps;
      - vow: truth, mercy, poverty;

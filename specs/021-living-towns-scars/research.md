@@ -147,7 +147,9 @@ when the outcome is a failure without a lasting effect, or is a critical failure
   - A success with `{ overcome: true }` ends the affliction, and `state.marks.overcome` keeps it for the title and the
     epilogue.
   - Handicaps never go away.
-- **Limit**: `MAX_AFFLICTIONS` = 2 per member; a third becomes a heavier wound instead.
+- **No limit**: a member may carry any number of afflictions; gaining one they already have deepens it instead
+  (harder to overcome, told in the tale). Playability comes from the leader rule above: options never close for the
+  whole company.
 
 **Rationale**:
 

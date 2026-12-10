@@ -408,7 +408,8 @@ and draws on their secret when one fits; a quest to bring down a ruler ends in t
   MUST say which.
 - **FR-043**: Some afflictions MUST be overcome through scenes (facing a fear, lifting a curse, keeping a vow at a cost);
   an overcome affliction MUST be remembered (a title or an epilogue line).
-- **FR-044**: A member MUST carry a limited number of afflictions, so that a member is never unplayable.
+- **FR-044**: A member MAY carry any number of afflictions (never the same one twice); a member is never made
+  unplayable by them, because options stay available (FR-045) and a burdened member can still lead.
 - **FR-045**: At least one option of every decision MUST stay available to someone in the company.
 - **FR-046**: The member's sheet MUST list afflictions in words with an explanation, and the chronicle and epilogue MUST
   mention them.

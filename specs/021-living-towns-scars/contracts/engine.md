@@ -58,12 +58,12 @@ left no lasting effect and the draw passes `failureChance`, always when `run ≥
 
 ## Afflictions — `src/content/campaignAfflictions.ts` (rules 9)
 
-| Function                                             | Returns                                                        |
-| ---------------------------------------------------- | -------------------------------------------------------------- |
-| `afflictionsOf(state, member)`                       | open afflictions (spec 020 injuries mapped to handicaps)       |
-| `leaderFor(campaign, state, option)`                 | `{ member, burdened?, blocked?: { member, kind }, breaks? }`   |
-| `gainAffliction(state, member, kindOrFamily, index)` | adds one (respects `MAX_AFFLICTIONS`; a third becomes a wound) |
-| `overcome(state, member, kind)`                      | closes it, remembered for titles and the epilogue              |
+| Function                                             | Returns                                                      |
+| ---------------------------------------------------- | ------------------------------------------------------------ |
+| `afflictionsOf(state, member)`                       | open afflictions (spec 020 injuries mapped to handicaps)     |
+| `leaderFor(campaign, state, option)`                 | `{ member, burdened?, blocked?: { member, kind }, breaks? }` |
+| `gainAffliction(state, member, kindOrFamily, index)` | adds one, or deepens it if already carried                   |
+| `overcome(state, member, kind)`                      | closes it, remembered for titles and the epilogue            |
 
 `leaderFor` replaces the leader choice in `renderDecision` and `resolveOption` for rules ≥ 9. A burdened leader rolls
 twice and keeps the worse (the cursed path), told by `Entry.afflicted`.
