@@ -8,7 +8,7 @@ import {
 } from '@mui/material';
 import React, { FC } from 'react';
 import { characterOf } from '../../../content/campaign';
-import { epilogueOf } from '../../../content/campaignEpilogue';
+import { epilogueOf, marksEpilogue } from '../../../content/campaignEpilogue';
 import { questOf, type QuestView } from '../../../content/campaignQuest';
 import {
   entryOption,
@@ -209,6 +209,11 @@ const Journal: FC<JournalProps> = ({ campaign, state, voice = 'classic' }) => {
                 {epilogue.parts.join(' ')}
               </Typography>
             ))}
+            {marksEpilogue(campaign, state, locale).length > 0 && (
+              <Typography variant="body2" sx={{ mb: 1 }}>
+                {marksEpilogue(campaign, state, locale).join(' ')}
+              </Typography>
+            )}
           </Box>
         )}
       </AccordionDetails>

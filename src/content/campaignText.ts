@@ -148,6 +148,14 @@ const fill = (
   ]);
 };
 
+/** Spec 020 stage 5: a line naming the marks' people (`{creditor}`, `{rival}` and their capitalised forms). */
+export const withMarkPeople = (
+  text: string,
+  campaign: Campaign,
+  locale: Locale,
+  named: { creditor?: string; rival?: string },
+) => withPeople(text, peopleFor(campaign, locale, named));
+
 /** Spec 020 stage 5: a person of the marks (`cast:<id>` or `creditor:<id>`), by name. */
 export const personOf = (
   campaign: Campaign,

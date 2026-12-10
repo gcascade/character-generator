@@ -10,6 +10,13 @@ import type {
 import { arcOf, bondOf, characterOf, partsOf } from './campaign';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
 import { createRandom } from './random';
+import {
+  activeRival,
+  injuriesOf,
+  openDebts,
+  openFavours,
+} from './campaignMarks';
+import { withMarkPeople } from './campaignText';
 
 /** Arcs a member must live through to be called a veteran. */
 export const VETERAN_ARCS = 5;
@@ -94,6 +101,12 @@ export const epilogueOf = (
     const parts = own.length ? own : PARTS;
     const lines = parts.flatMap((p) => texts.fates[fate][p]);
     const result: string[] = [random.pick(lines).replaceAll('{name}', name)];
+    // Spec 020 stage 5: what the road left on them for good.
+    for (const injury of injuriesOf(state, id)) {
+      const said = CAMPAIGN_TEXTS[locale].injuries?.[injury.id]?.epilogue;
+      if (said?.length)
+        result.push(random.pick(said).replaceAll('{name}', name));
+    }
     const titles = titlesIn(campaign, state, id);
     if (titles.length) {
       const title = titles[random.int(titles.length)];
@@ -117,3 +130,46 @@ export const epilogueOf = (
 /** Every villain has a bane title (data checks). */
 export const baneTitles = () =>
   CAMPAIGN.villains.map((v) => `bane:${v.id}` as CampaignTitle);
+
+/**
+ * Spec 020 stage 5: what the company left behind (debts unpaid, favours never called in, the rivals' last fortune),
+ * told after everyone's fate. Drawn from `${seed}:epilogue:marks`.
+ */
+export const marksEpilogue = (
+  campaign: Campaign,
+  state: CampaignState,
+  locale: Locale,
+): string[] => {
+  const texts = CAMPAIGN_TEXTS[locale].marks?.epilogue;
+  if (!texts) return [];
+  const random = createRandom(`${campaign.seed}:epilogue:marks`);
+  const lines: string[] = [];
+  for (const debt of openDebts(state)) {
+    lines.push(
+      withMarkPeople(random.pick(texts.debt), campaign, locale, {
+        creditor: debt.creditor,
+      }),
+    );
+  }
+  for (const favour of openFavours(state, 'owed')) {
+    lines.push(
+      withMarkPeople(random.pick(texts.favour), campaign, locale, {
+        creditor: favour.who,
+      }),
+    );
+  }
+  const rival = activeRival(state) ?? state.marks.rivals.at(-1);
+  if (rival) {
+    lines.push(
+      withMarkPeople(
+        random.pick(texts.rival[rival.fortune]),
+        campaign,
+        locale,
+        {
+          rival: rival.id,
+        },
+      ),
+    );
+  }
+  return lines;
+};

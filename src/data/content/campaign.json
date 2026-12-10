@@ -27623,6 +27623,118 @@
           ]
         }
       }
+    },
+    {
+      "id": "debt-lender",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 5,
+      "acts": ["lead", "hunt"],
+      "places": ["road", "river", "town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "small",
+              "approach": "words",
+              "difficulty": 5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "debt": "small"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "debt": "small"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "debt": "small"
+                    },
+                    {
+                      "gold": -5
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "debt": "heavy"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "heavy",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "debt": "heavy"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "debt": "heavy"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "debt": "small"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "debt": "heavy"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "decline",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ],
+          "dialogue": true
+        }
+      }
     }
   ],
   "villains": [

@@ -8376,6 +8376,56 @@
         "failure": "La compagnie laisse le hameau à sa fièvre.",
         "critical-failure": "La fièvre a suivi la compagnie."
       }
+    },
+    "debt-lender": {
+      "nodes": {
+        "start": {
+          "text": "Une voiture peinte attend au bord de la route, un registre doré dessiné sur sa portière. {Creditor} se penche à la fenêtre et sourit. Les nouvelles voyagent vite sur les routes : chacun sait que la compagnie manque d’or. Un prêt est proposé avant que quiconque le demande.",
+          "options": {
+            "small": "Emprunter un peu, à un taux honnête",
+            "heavy": "Emprunter beaucoup, et promettre davantage",
+            "decline": "Remercier et partir"
+          },
+          "outcomes": {
+            "small": {
+              "critical-success": "{actor} fait baisser l’intérêt presque à rien. {Creditor} rit et compte les pièces.",
+              "success": "Les conditions sont correctes. {Creditor} inscrit le nom de la compagnie dans un gros registre.",
+              "failure": "Le prêt arrive avec des frais imprévus, et {actor} ne les avait pas vus venir. Le registre est signé quand même.",
+              "critical-failure": "{actor} signe trop vite. Le petit prêt se révèle lourd, avec un taux qui l’est tout autant."
+            },
+            "heavy": {
+              "critical-success": "{actor} parle de trésors et de gloire. Au bout du compte, {creditor} ouvre le coffre en grand. Une lourde dette, à un taux léger.",
+              "success": "Bourse lourde, dette lourde. {Creditor} sèche l’encre et souhaite bonne chance à la compagnie.",
+              "failure": "{Creditor} n’en croit pas un mot. Le prêt reste modeste.",
+              "critical-failure": "Devant un mensonge aussi maladroit, {creditor} double le taux. La ville en entend parler."
+            },
+            "decline": {
+              "auto": "La compagnie décline poliment. {Creditor} hausse les épaules : il y aura d’autres jours."
+            }
+          },
+          "dialogue": [
+            [
+              "creditor",
+              "« Vous avez l’air de gens qui ont une longue route devant eux. Les longues routes coûtent cher. »"
+            ],
+            [
+              "actor",
+              "« Et vous, vous avez l’air de prêter à un certain prix. »"
+            ],
+            [
+              "creditor",
+              "« Toute bonté a un prix, l’ami. Le mien est écrit noir sur blanc. »"
+            ]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie repart plus riche, avec un nom dans un registre.",
+        "success": "La compagnie repart plus riche, et endettée.",
+        "failure": "La compagnie repart avec de l’or, et une dette qui coûtera plus cher qu’il n’y paraît.",
+        "critical-failure": "La compagnie repart avec une dette plus lourde que sa bourse.",
+        "auto": "La compagnie repart aussi pauvre qu’elle est venue, sans rien devoir à personne."
+      }
     }
   },
   "villains": {

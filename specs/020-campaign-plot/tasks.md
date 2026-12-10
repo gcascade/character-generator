@@ -986,7 +986,7 @@ journal, and a line in the epilogue. Research R9, `contracts/plot-engine.md` ("M
       scene leaves a lasting injury instead of a wound, rules ≥ 5, from `${seed}:marks:${index}`), `injuryMalus`
       (`blindEye` −5 perception, `stiffHand` −5 sleight of hand and ranged), `debtDue` (2: arcs before an open debt's
       creditor comes to collect in a town), `omenAfter` (2: scenes at least between an omen and its scene).
-- [ ] T136 Create `src/content/campaignMarks.ts` (+ `campaignMarks.test.ts`) per `contracts/plot-engine.md`:
+- [X] T136 Create `src/content/campaignMarks.ts` (+ `campaignMarks.test.ts`) per `contracts/plot-engine.md`:
       - `marksOf(state)` (never undefined), `emptyMarks()`;
       - `applyMark(ctx, effect)`: injury to the actor (or `other`; at most two per member, never the same twice),
         debt to the scene's creditor (cast member of the scene, else a content creditor from `${seed}:marks:${index}`;
@@ -1061,25 +1061,25 @@ injuries, unpaid debts and rivals (SC-005).
       `favour: true` option is offered only while a favour is owed to the company (hidden otherwise, never marked),
       and choosing it uses the favour; omens: when the foretold scene is drawn, an `announce-omen-fulfilled` entry
       precedes it and the omen is `fulfilled`.
-- [ ] T143 [US6] Narration in `src/content/campaignText.ts`: `{creditor}` and `{rival}` in `peopleFor` (creditor:
+- [X] T143 [US6] Narration in `src/content/campaignText.ts`: `{creditor}` and `{rival}` in `peopleFor` (creditor:
       cast member or content creditor; rival: company name, neutral agreement), the omen's `told` / `recall` lines in
       `narratorLine` (`told.omen`), outcome lines for applied marks (`campaign.mark.<kind>` in words); the setting
       line unchanged. Tests in `campaignText.test.ts`.
-- [ ] T144 [US6] Epilogue in `src/content/campaignEpilogue.ts`: a member's paragraph mentions each lasting injury
+- [X] T144 [US6] Epilogue in `src/content/campaignEpilogue.ts`: a member's paragraph mentions each lasting injury
       (`injuries.<id>.epilogue`, variant from `${seed}:epilogue:${id}`); the company's closing paragraph mentions
       unpaid debts (by creditor), favours still owed and the rivals' last fortune, after the adversary's fate. Tests
       in `campaignEpilogue.test.ts` (no digits, both locales).
-- [ ] T145 [US6] `questOf` in `src/content/campaignQuest.ts` fills `sideQuests` (`debt`, `favour`, `rival`, `omen`,
+- [X] T145 [US6] `questOf` in `src/content/campaignQuest.ts` fills `sideQuests` (`debt`, `favour`, `rival`, `omen`,
       `standing`: one line in words each, open ones only; an omen is "a sign not yet come true" until fulfilled,
       without saying which scene) and adds told omens to `knowledge`. Tests: no digits for every mark state and
       locale.
-- [ ] T146 [US6] Many-arc simulation `src/content/campaign.marks.test.ts` (rules 5, 300+ campaigns, seeded): every
+- [X] T146 [US6] Many-arc simulation `src/content/campaign.marks.test.ts` (rules 5, 300+ campaigns, seeded): every
       mark kind appears and comes back at least once; omens are fulfilled only after being told and at least
       `omenAfter` scenes later; no paid debt or used favour comes back; injuries ≤ 2 per member and never twice the
       same; barred towns always refuse; favour options only while one is owed; replay of each campaign equals its
       play; the 1,000-decision replay benchmark still passes; `campaign.plot.sim.test.ts` and
       `campaign.adversary.test.ts` invariants still hold (adjust their campaign counts only if needed, explained).
-- [ ] T147 [US6] Stubs in `test/stubs/Campaign.stubs.ts`: `marksCampaign(kind)` (`injury`, `debt`, `favour`,
+- [X] T147 [US6] Stubs in `test/stubs/Campaign.stubs.ts`: `marksCampaign(kind)` (`injury`, `debt`, `favour`,
       `standing`, `rival`, `omen`: a campaign whose state holds that mark), `barredCampaign()`,
       `favourCampaign()` (a pending hard scene with a favour option), `omenCampaign(fulfilled)`.
 

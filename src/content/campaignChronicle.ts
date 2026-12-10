@@ -5,7 +5,7 @@ import { CAMPAIGN_TEXTS } from './data';
 import type { Voice } from './storedPlayback';
 import { characterOf, startState } from './campaign';
 import { effectText, shownEffects } from './campaignEffects';
-import { epilogueOf } from './campaignEpilogue';
+import { epilogueOf, marksEpilogue } from './campaignEpilogue';
 import {
   companyNameOf,
   entryOption,
@@ -231,11 +231,18 @@ export const chronicleOf = (
     t('campaign.chronicle.recruits', { count: recruits.length }),
     t('campaign.chronicle.bosses', { count: bosses.size }),
   ];
+  const marks = marksEpilogue(campaign, state, locale);
   const epilogue = state.ending
-    ? epilogueOf(campaign, state, locale).map((e) => ({
-        name: nameOf(e.member),
-        text: e.parts.join(' '),
-      }))
+    ? [
+        ...epilogueOf(campaign, state, locale).map((e) => ({
+          name: nameOf(e.member),
+          text: e.parts.join(' '),
+        })),
+        // Spec 020 stage 5: what the company left behind.
+        ...(marks.length
+          ? [{ name: companyNameOf(campaign, locale), text: marks.join(' ') }]
+          : []),
+      ]
     : [];
   const kindOf = (kind: string, size?: string) =>
     size

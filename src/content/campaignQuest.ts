@@ -16,9 +16,11 @@ import {
   placeTitle,
   renderEntry,
   villainOf,
+  withMarkPeople,
 } from './campaignText';
 import { lieutenantsOf, schemeStage } from './campaignAdversary';
 import { createRandom } from './random';
+import { activeRival, openDebts, openFavours } from './campaignMarks';
 
 export type QuestView = {
   /** Undefined for arcs begun before the plot: the trail shows the goal only. */
@@ -48,6 +50,61 @@ export type QuestView = {
   clues: { kind: ClueKind; found: boolean; text: string }[];
   /** Stage 2: what else the company knows: studies, open rumours, friendly advice, what the watch saw. */
   knowledge: string[];
+  /** Spec 020 stage 5: what outlives a scene and is still open (debts, favours, rivals, omens, towns), in words. */
+  sideQuests: { kind: SideQuestKind; text: string }[];
+};
+
+export type SideQuestKind = 'debt' | 'favour' | 'rival' | 'omen' | 'standing';
+
+/** Spec 020 stage 5: the open marks, one line each (an omen never says which scene it foretells). */
+const sideQuestsOf = (
+  campaign: Campaign,
+  state: CampaignState,
+  locale: Locale,
+): QuestView['sideQuests'] => {
+  const marks = state.marks;
+  const texts = CAMPAIGN_TEXTS[locale].marks;
+  if (!marks || !texts) return [];
+  const named = (text: string, who: { creditor?: string; rival?: string }) =>
+    withMarkPeople(text, campaign, locale, who);
+  const rival = activeRival(state);
+  return [
+    ...openDebts(state).map((d) => ({
+      kind: 'debt' as const,
+      text: named(texts.debt[d.size], { creditor: d.creditor }),
+    })),
+    ...openFavours(state).map((f) => ({
+      kind: 'favour' as const,
+      text: named(texts.favour[f.way], { creditor: f.who }),
+    })),
+    ...(rival && rival.fortune !== 'beaten'
+      ? [
+          {
+            kind: 'rival' as const,
+            text: named(texts.rival[rival.fortune], { rival: rival.id }),
+          },
+        ]
+      : []),
+    ...marks.omens
+      .filter((o) => !o.fulfilled)
+      .map(() => ({ kind: 'omen' as const, text: texts.omen })),
+    ...Object.entries(marks.standing)
+      .filter(([, value]) => value !== 0)
+      .map(([key, value]) => {
+        const place = {
+          kind: 'town' as const,
+          name: Number(key.split(':')[1]),
+        };
+        const word = value <= -2 ? 'barred' : value < 0 ? 'cold' : 'welcome';
+        return {
+          kind: 'standing' as const,
+          text: texts.standing[word].replaceAll(
+            '{Place}',
+            placeTitle(place, locale),
+          ),
+        };
+      }),
+  ];
 };
 
 /** Where the company's banner stands on the trail (never shown as a number). */
@@ -95,7 +152,12 @@ const knowledgeOf = (
     .filter((s) => s.startsWith(`${arc}:`))
     .map((s) => texts.vigil.seen[Number(s.split(':')[1])])
     .filter(Boolean);
-  return [...studied, ...rumours, ...advice, ...seen];
+  // Spec 020 stage 5: signs told and not yet come true.
+  const omens = (state.marks?.omens ?? [])
+    .filter((o) => !o.fulfilled)
+    .map((o) => texts.omens?.[o.id]?.told)
+    .filter((line): line is string => !!line);
+  return [...studied, ...rumours, ...advice, ...seen, ...omens];
 };
 
 /** The quest of the current arc as it stands. */
@@ -191,6 +253,7 @@ export const questOf = (
     knowledge: plotted
       ? knowledgeOf(campaign, state, locale, villain.name)
       : [],
+    sideQuests: sideQuestsOf(campaign, state, locale),
   };
   if (!act) {
     return { ...base, sentence: goal.text, progress: 0, notebook };

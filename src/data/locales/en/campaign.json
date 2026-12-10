@@ -8315,6 +8315,53 @@
         "failure": "The company leaves the hamlet to its fever.",
         "critical-failure": "The fever has followed the company."
       }
+    },
+    "debt-lender": {
+      "nodes": {
+        "start": {
+          "text": "A painted carriage waits at the roadside, a ledger drawn on its door in gold. {Creditor} leans out of the window and smiles. Word travels fast on the road: everyone knows the company is short of gold. A loan is offered before anyone asks.",
+          "options": {
+            "small": "Borrow a little, at fair terms",
+            "heavy": "Borrow a lot, and promise much",
+            "decline": "Thank them and leave"
+          },
+          "outcomes": {
+            "small": {
+              "critical-success": "{actor} haggles the interest down to almost nothing. {Creditor} laughs and pays out.",
+              "success": "The terms are fair enough. {Creditor} writes the company’s name in a fat ledger.",
+              "failure": "The loan comes with a fee {actor} did not see coming. The ledger is signed all the same.",
+              "critical-failure": "{actor} signs too fast. The small loan turns out to be a heavy one, with a heavy rate."
+            },
+            "heavy": {
+              "critical-success": "{actor} talks of treasure and glory. At last {creditor} opens the strongbox wide. A heavy debt, at a light rate.",
+              "success": "A heavy purse, a heavy debt. {Creditor} blots the ink and wishes the company luck.",
+              "failure": "{Creditor} does not believe a word. The loan is a small one after all.",
+              "critical-failure": "The lie is so clumsy that {creditor} doubles the rate. The town hears about it."
+            },
+            "decline": {
+              "auto": "The company declines politely. {Creditor} shrugs: there will be other days."
+            }
+          },
+          "dialogue": [
+            [
+              "creditor",
+              "\"You look like people with a long road ahead. Long roads are expensive.\""
+            ],
+            ["actor", "\"And you look like someone who lends at a price.\""],
+            [
+              "creditor",
+              "\"Every kindness has a price, friend. Mine is written down.\""
+            ]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "The company leaves richer, with a name in a ledger.",
+        "success": "The company leaves richer, and in debt.",
+        "failure": "The company leaves with gold, and a debt that will cost more than it seems.",
+        "critical-failure": "The company leaves with a debt heavier than its purse.",
+        "auto": "The company leaves as poor as it came, and owes nothing to anyone."
+      }
     }
   },
   "villains": {
