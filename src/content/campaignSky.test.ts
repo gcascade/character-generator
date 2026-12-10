@@ -21,7 +21,7 @@ describe('the sky (spec 020 stage 3)', () => {
   });
 
   it('does not exist in arcs begun before stage 3', () => {
-    expect(campaign.arcs[0].rules).toBe(3);
+    expect(campaign.arcs[0].rules).toBeGreaterThanOrEqual(3);
     expect(skyOf(old, 0, 3, 'winter')).toBeUndefined();
   });
 

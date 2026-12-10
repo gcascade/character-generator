@@ -18,6 +18,7 @@ import {
   type CampaignState,
   type Decision,
   type DireFamily,
+  type FoeFate,
   type DireId,
   type DireState,
   type Effect,
@@ -65,9 +66,23 @@ import {
   clueWanted,
   endingWithClues,
   foundClues,
+  foundOfKind,
   revealClue,
   withClueSlots,
 } from './campaignClues';
+import {
+  allyCandidates,
+  fateOfEntry,
+  foeFateOf,
+  freeLieutenant,
+  hasAdversary,
+  hostageCandidates,
+  isClosed,
+  moveFor,
+  placeKey,
+  townToClose,
+  villainAt,
+} from './campaignAdversary';
 
 // --- Tuning ---------------------------------------------------------------------
 
@@ -119,15 +134,51 @@ export const arcPlan = (seed: string, arc: number) => {
   return { length, twistAt };
 };
 
-/** Villain and goal of arc n: not the villains of the last two arcs, not the last goal. */
-export const drawArc = (seed: string, n: number, previous: Arc[]): Arc => {
+/**
+ * Villain and goal of arc n: not the villains of the last two arcs, not the last goal. Without `foes`, as before
+ * spec 020 stage 4 (only the villains and goals known then). With `foes` (new arcs, rules ≥ 4): every villain, a beaten
+ * one never again, an escaped one more often (`returnWeight`) and never with a goal it already had.
+ */
+export const drawArc = (
+  seed: string,
+  n: number,
+  previous: Arc[],
+  foes?: Record<string, FoeFate>,
+): Arc => {
   const random = createRandom(`${seed}:villain:${n}`);
-  const recent = previous.slice(-2).map((a) => a.villainId);
-  const villains = CAMPAIGN.villains.filter((v) => !recent.includes(v.id));
   const lastGoal = previous.at(-1)?.goalId;
-  const goals = CAMPAIGN.goals.filter((g) => g.id !== lastGoal);
+  if (!foes) {
+    const recent = previous.slice(-2).map((a) => a.villainId);
+    const known = CAMPAIGN.villains.filter((v) => !v.since);
+    const villains = known.filter((v) => !recent.includes(v.id));
+    const allGoals = CAMPAIGN.goals.filter((g) => !g.since);
+    const goals = allGoals.filter((g) => g.id !== lastGoal);
+    return {
+      villainId: random.pick(villains.length ? villains : known).id,
+      goalId: random.pick(goals.length ? goals : allGoals).id,
+    };
+  }
+  const last = previous.at(-1)?.villainId;
+  const recent = previous.slice(-2).map((a) => a.villainId);
+  const open = CAMPAIGN.villains.filter(
+    (v) =>
+      foes[v.id] !== 'beaten' &&
+      v.id !== last &&
+      (foes[v.id] === 'escaped' || !recent.includes(v.id)),
+  );
+  const villain = weightedPick(
+    random,
+    open.length ? open : CAMPAIGN.villains,
+    (v) => (foes[v.id] === 'escaped' ? T.returnWeight : 1),
+  );
+  const had = previous
+    .filter((a) => a.villainId === villain.id)
+    .map((a) => a.goalId);
+  const goals = CAMPAIGN.goals.filter(
+    (g) => g.id !== lastGoal && !had.includes(g.id),
+  );
   return {
-    villainId: random.pick(villains.length ? villains : CAMPAIGN.villains).id,
+    villainId: villain.id,
     goalId: random.pick(goals.length ? goals : CAMPAIGN.goals).id,
   };
 };
@@ -164,7 +215,7 @@ export const startCampaign = (
     joinedArc: 0,
   }));
   const first = {
-    ...drawArc(seed, 0, []),
+    ...drawArc(seed, 0, [], {}),
     ...(placeId && { placeId }),
     rules: PLOT_RULES,
   };
@@ -369,6 +420,8 @@ const castFit = (
     if (!when.cast!.includes(c.role)) return false;
     // A traitor plays the ally until the twist unmasks them, once.
     if (c.role === 'traitor' && isRevealed(state, c.id)) return false;
+    // Spec 020 stage 4: a hostage is not met on the road.
+    if (c.id === state.hostage) return false;
     const attitude = state.attitudes[c.id] ?? 0;
     if (when.attitude === 'hostile' && !isHostile(attitude)) return false;
     if (when.attitude === 'friendly' && !isFriendly(attitude)) return false;
@@ -455,6 +508,9 @@ export const startState = (campaign: Campaign): CampaignState => {
     prepared: 0,
     studied: [],
     seen: [],
+    moves: [],
+    lieutenants: {},
+    foes: {},
   };
   beginArc(state, campaign, 0);
   return state;
@@ -623,6 +679,15 @@ const optionModifiers = (
   // The scene's sky (spec 020 stage 3): only where its setting line said so, never in a town's buildings.
   if (!state.situation?.inTown && option.skill) {
     modifiers.push(...skyModifiers(state.situation?.sky, option.skill));
+  }
+  // Spec 020 stage 4: the adversary's ward hardens the confrontation until its weakness is known.
+  if (
+    state.moves.includes('ward') &&
+    state.situation &&
+    isClimax(situationOf(state.situation.id)!) &&
+    !foundOfKind(campaign, state, 'weakness')
+  ) {
+    modifiers.push({ source: 'move', value: T.wardPenalty });
   }
   const tags = tagsOf(state, campaign, id);
   for (const [tag, value] of Object.entries(option.bonusFor ?? {})) {
@@ -947,6 +1012,11 @@ const fits = (
   if (when.cast && !castFit(state, campaign, situation)) return false;
   // Stage 2: a clue scene only while such a clue is still to be found.
   if (when.clue && !clueWanted(campaign, state, when.clue)) return false;
+  // Spec 020 stage 4: the adversary's people, moves and sworn enemies.
+  if (when.lieutenant && !freeLieutenant(campaign, state)) return false;
+  if (when.move && !state.moves.includes(when.move)) return false;
+  if (when.move === 'hostage' && !state.hostage) return false;
+  if (when.sworn && !state.sworn) return false;
   if (
     situation.kind === 'boss' &&
     !isClimax(situation) &&
@@ -1052,6 +1122,16 @@ const weightOf = (
   if (situation.kind === 'encounter') {
     weight *= T.dangerWeight[dangerOf(state.place)];
   }
+  // Spec 020 stage 4: the adversary's people come after a move, sworn enemies come back, favourite haunts.
+  if (hasAdversary(campaign, state.arc)) {
+    if (situation.when?.lieutenant && state.moves.includes('lieutenant'))
+      weight *= T.moveWeight;
+    if (situation.when?.move) weight *= T.moveWeight;
+    if (situation.when?.sworn) weight *= T.swornWeight;
+    const haunts = situation.places && villainAt(campaign, state.arc)?.places;
+    if (haunts && situation.places!.some((p) => haunts.includes(p)))
+      weight *= T.placeWeight;
+  }
   return weight;
 };
 
@@ -1129,9 +1209,9 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
   const byStage = (wanted: Stage, placed: boolean) =>
     BY_STAGE[wanted][climax ? 'climax' : 'other'].filter(
       (s) =>
-        (!placed || here(s)) &&
-        untold(s) &&
         known(s) &&
+        untold(s) &&
+        (!placed || here(s)) &&
         inAct(s) &&
         fits(state, campaign, s, free),
     );
@@ -1215,8 +1295,15 @@ const startSituation = (
     : undefined;
   if (recruit) state.offered.push(recruit);
   const other = recruit ?? (others.length ? random.pick(others) : undefined);
-  const cast = castFit(state, campaign, situation)?.id;
+  // Spec 020 stage 4: a rescue names the hostage; a lieutenant scene the first lieutenant still free.
+  const cast =
+    situation.when?.move === 'hostage'
+      ? state.hostage
+      : castFit(state, campaign, situation)?.id;
   if (cast) state.lastSeen[cast] = state.index;
+  const lieutenant = situation.when?.lieutenant
+    ? freeLieutenant(campaign, state)
+    : undefined;
   if (situation.kind === 'boss') announce(state, 'boss');
   if (actor) state.members[actor].lastFeatured = state.index;
   state.told[situation.id] = state.arc;
@@ -1231,6 +1318,7 @@ const startSituation = (
     ...(other && { other }),
     ...(inTown && { inTown }),
     ...(cast && { cast }),
+    ...(lieutenant && { lieutenant }),
     ...(situation.kind === 'boss' && { pressure: 0, out: [] }),
     ...(sky && { sky }),
   };
@@ -1335,11 +1423,26 @@ const beginArc = (state: CampaignState, campaign: Campaign, arc: number) => {
   state.prepared = 0;
   state.studied = [];
   state.seen = [];
+  // Stage 4: the adversary's moves are this arc's.
+  state.moves = [];
+  delete state.hostage;
+  delete state.closedTown;
   const random = createRandom(`${campaign.seed}:place:${arc}`);
   const hooked = arc === 0 ? arcOf(campaign, 0).placeId : undefined;
   const kind =
     (hooked && CAMPAIGN.hookPlaces[hooked]) || random.pick(PLACE_KINDS);
   visit(state, newPlace(state, random, kind));
+  // Spec 020 stage 4: an adversary who got away comes back, and the company remembers where.
+  const villainId = arcOf(campaign, arc).villainId;
+  if (hasAdversary(campaign, arc) && state.foes[villainId] === 'escaped') {
+    const before = campaign.arcs.findLastIndex(
+      (a, i) => i < arc && a.villainId === villainId,
+    );
+    const where = state.trail.findLast((stop) => stop.arc === before)?.place;
+    announce(state, 'returning', [], undefined, undefined, {
+      ...(where && { place: where }),
+    });
+  }
   drawSituation(state, campaign);
 };
 
@@ -1384,6 +1487,8 @@ type Context = {
   other?: string;
   /** Stage 5: the scene's side character. */
   cast?: string;
+  /** Spec 020 stage 4: the lieutenant a scene names. */
+  lieutenant?: string;
   random: Random;
   applied: AppliedEffect[];
   /** Narrator announcements raised while applying (told after the entry), with the member they name. */
@@ -1409,12 +1514,15 @@ const announce = (
   effects: AppliedEffect[] = [],
   member?: string,
   cast?: string,
+  /** Spec 020 stage 4: the move, lieutenant, sworn enemy or act an announcement tells. */
+  extra: Partial<Entry> = {},
 ) => {
   const entry: Entry = {
     kind: 'announcement',
     announce: line,
     ...(member && { member }),
     ...(cast && { cast }),
+    ...extra,
     chosen: -1,
     outcome: 'auto',
     effects,
@@ -1635,6 +1743,53 @@ const cure = (
   }
 };
 
+/** Spec 020 stage 4: the sworn enemy lets the grudge go (and the company is no longer anyone's sworn enemy). */
+const makeAmends = (ctx: Context) => {
+  const sworn = ctx.state.sworn;
+  if (!sworn) return;
+  delete ctx.state.sworn;
+  cure(ctx, 'swornEnemy', []);
+  ctx.applied.push({ kind: 'amends', by: sworn.by });
+};
+
+/**
+ * Spec 020 stage 4, after a scene's effects (rules ≥ 4): a `swornEnemy` gained gets a face (the scene's side
+ * character, else whoever the scene names), a cure of it is amends; a hostage freed on a success.
+ */
+const adversaryAfter = (
+  ctx: Context,
+  situation: Situation,
+  outcome: Outcome,
+): Partial<Entry> => {
+  const { state, campaign } = ctx;
+  if (!hasAdversary(campaign, state.arc)) return {};
+  const extra: Partial<Entry> = {};
+  const gained = ctx.applied.some(
+    (e) => e.kind === 'dire' && e.dire === 'swornEnemy',
+  );
+  const by = ctx.cast ? `cast:${ctx.cast}` : situation.swornBy;
+  if (gained && by) {
+    state.sworn = { by, since: state.index };
+    ctx.applied.push({ kind: 'sworn', by });
+    extra.swornBy = by;
+  }
+  const cured = ctx.applied.some(
+    (e) => e.kind === 'cure' && e.dire === 'swornEnemy',
+  );
+  if (cured && state.sworn) {
+    const was = state.sworn.by;
+    delete state.sworn;
+    ctx.applied.push({ kind: 'amends', by: was });
+  }
+  if (
+    situation.when?.move === 'hostage' &&
+    (outcome === 'success' || outcome === 'critical-success')
+  ) {
+    delete state.hostage;
+  }
+  return extra;
+};
+
 /** Stage 2: the clues that counted in a roll (`clue:<kind>` sources), as entry ids to tell after it. */
 const knewOf = (
   campaign: Campaign,
@@ -1653,7 +1808,22 @@ const knewOf = (
 
 const applyEffect = (ctx: Context, effect: Effect) => {
   const { state } = ctx;
-  if ('clue' in effect) {
+  if ('lieutenant' in effect) {
+    // Spec 020 stage 4: what became of the scene's lieutenant (first sight only for `met`).
+    const id = ctx.lieutenant;
+    if (!id) return;
+    const was = state.lieutenants[id] ?? 'unmet';
+    if (effect.lieutenant === 'met' && was !== 'unmet') return;
+    if (was === 'beaten') return;
+    state.lieutenants[id] = effect.lieutenant;
+    ctx.applied.push({
+      kind: 'lieutenant',
+      lieutenant: id,
+      fate: effect.lieutenant,
+    });
+  } else if ('amends' in effect) {
+    makeAmends(ctx);
+  } else if ('clue' in effect) {
     // Stage 2: something learned about the adversary (nothing in arcs without clues).
     const clue = revealClue(ctx.campaign, state, effect.clue);
     if (clue) {
@@ -2092,9 +2262,17 @@ const closeArc = (
   const present = state.order.filter((id) =>
     ['free', 'away', 'captured'].includes(state.members[id].status),
   );
+  const fate = !hasAdversary(campaign, state.arc)
+    ? undefined
+    : ending === 'victory'
+      ? ('beaten' as const)
+      : (fateOfEntry(
+          state.log.findLast((e) => e.kind === 'situation' && !e.inTown),
+        ) ?? 'escaped');
   state.arcEnds.push({
     arc: state.arc,
     ending,
+    ...(fate && { fate }),
     free: freeMembers(state),
     present,
     wounds: Object.fromEntries(
@@ -2119,6 +2297,11 @@ const closeArc = (
     m.discontent = Math.max(0, m.discontent - soothe);
   }
   if (last) last.effects.push(...ctx.applied);
+  // Spec 020 stage 4: what became of the adversary decides whether it may come back.
+  if (fate) {
+    const foe = foeFateOf(fate);
+    if (foe) state.foes[arcOf(campaign, state.arc).villainId] = foe;
+  }
 };
 
 /** The road chosen at a crossroads, or a day's camp (R8). */
@@ -2189,6 +2372,8 @@ const resolveSituation = (
         ? random.pick(others)
         : undefined;
   const day = state.day;
+  // Spec 020 stage 4: a sworn enemy's scene keeps who swore, even if amends are made in it.
+  const foe = situation.when?.sworn ? state.sworn?.by : undefined;
   let outcome: Outcome = 'auto';
   let roll: number | undefined;
   let rolls: number[] | undefined;
@@ -2210,6 +2395,7 @@ const resolveSituation = (
     actor,
     other,
     ...(cast && { cast }),
+    ...(current.lieutenant && { lieutenant: current.lieutenant }),
     random,
     applied: [],
     announced: [],
@@ -2268,6 +2454,7 @@ const resolveSituation = (
     }
   }
   if (actor) state.members[actor].lastFeatured = state.index;
+  const adversary = adversaryAfter(ctx, situation, outcome);
   const entry: Entry = {
     kind: 'situation',
     situationId: situation.id,
@@ -2282,6 +2469,11 @@ const resolveSituation = (
     ...(current.inTown && { inTown: true }),
     ...(current.sky && { sky: current.sky }),
     ...(roll !== undefined && knewOf(campaign, state, view)),
+    ...(current.lieutenant && { lieutenant: current.lieutenant }),
+    ...(foe && { swornBy: foe }),
+    ...(roll !== undefined &&
+      view.modifiers.some((m) => m.source === 'move') && { warded: true }),
+    ...adversary,
     outcome,
     effects: ctx.applied,
     index: state.index,
@@ -2291,6 +2483,15 @@ const resolveSituation = (
   state.history.push(entry);
   state.index += 1;
   state.clock += 1;
+  // Spec 020 stage 4: the narrator tells a new sworn enemy, and amends made.
+  const swearing = ctx.applied.find((e) => e.kind === 'sworn');
+  if (swearing)
+    announce(state, 'sworn', [], undefined, undefined, {
+      swornBy: swearing.by,
+    });
+  const amends = ctx.applied.find((e) => e.kind === 'amends');
+  if (amends)
+    announce(state, 'amends', [], undefined, undefined, { swornBy: amends.by });
   // Bought in town: spent on this test (stage 3).
   if (roll !== undefined) {
     state.flags = state.flags.filter(
@@ -2710,6 +2911,7 @@ const resolveNoReturn = (
     applyEffect(ctx, { villain: T.prepareVillain });
     ctx.announced.push('prepare');
   }
+  const preparing = view.id === 'prepare' && hasAdversary(campaign, state.arc);
   pushEntry(state, {
     kind: 'noReturn',
     option: view.id,
@@ -2729,6 +2931,7 @@ const resolveNoReturn = (
     return true;
   }
   state.prepared += 1;
+  if (preparing) makeMove(state, campaign);
   drawSituation(state, campaign);
   return true;
 };
@@ -2737,8 +2940,63 @@ const resolveNoReturn = (
 const startAct = (state: CampaignState, campaign: Campaign, act: Act) => {
   state.act = act;
   state.actStart = state.index;
+  // Spec 020 stage 4: while the company camped, the adversary moved; the scheme goes on.
+  if (act !== 'lead' && hasAdversary(campaign, state.arc)) {
+    makeMove(state, campaign);
+    announce(state, 'scheme', [], undefined, undefined, { act });
+  }
   if (act !== 'lead') announce(state, `act-${act}`);
   drawSituation(state, campaign);
+};
+
+/** Whether the arc has named one of the adversary's people yet (a scene or a move). */
+const lieutenantNamed = (state: CampaignState) =>
+  state.log.some((e) => e.lieutenant);
+
+/** Spec 020 stage 4: the adversary's next move, told and applied (between acts, and on each "prepare more"). */
+const makeMove = (state: CampaignState, campaign: Campaign) => {
+  let move = moveFor(campaign, state, state.moves.length);
+  // Before the confrontation, the company has at least heard of one of the adversary's people.
+  if (
+    state.act === 'confrontation' &&
+    !lieutenantNamed(state) &&
+    freeLieutenant(campaign, state)
+  ) {
+    move = 'lieutenant';
+  }
+  if (!move) return;
+  if (!state.moves.includes(move)) state.moves.push(move);
+  const ctx = contextFor(state, campaign, `move:${state.moves.length}`);
+  const extra: Partial<Entry> = { move };
+  let cast: string | undefined;
+  switch (move) {
+    case 'lieutenant':
+      extra.lieutenant = freeLieutenant(campaign, state);
+      break;
+    case 'closeTown':
+      state.closedTown = townToClose(state);
+      break;
+    case 'hostage':
+      cast = ctx.random.pick(hostageCandidates(campaign, state)).id;
+      state.hostage = cast;
+      break;
+    case 'bounty':
+      if (!state.companyStates.some((d) => d.id === 'hunted'))
+        setDire(ctx, 'hunted');
+      else applyEffect(ctx, { villain: 1 });
+      break;
+    case 'ally': {
+      cast = allyCandidates(campaign, state)[0].id;
+      const was = state.attitudes[cast] ?? 0;
+      state.attitudes[cast] = -2;
+      ctx.applied.push({ kind: 'attitude', cast, value: -2, by: -2 - was });
+      break;
+    }
+    case 'ward':
+      break;
+  }
+  announce(state, `move-${move}`, ctx.applied, undefined, cast, extra);
+  flush(ctx);
 };
 
 // --- Towns (stage 3, research R9) -------------------------------------------------
@@ -2828,11 +3086,13 @@ export const stockOf = (
 export const townDecision = (state: CampaignState): Decision => {
   const place = state.town?.place ?? state.place;
   const own = townOf(place).buildings;
+  // Spec 020 stage 4: a town the adversary bought keeps its doors shut.
+  const closed = isClosed(state, place);
   const buildings = BUILDINGS.filter((b) => own.includes(b));
   // Stage 4: one member may go about their own business while the others visit.
   const free = freeMembers(state);
   const errands =
-    free.length >= 2 && !state.errand
+    free.length >= 2 && !state.errand && !closed
       ? free.map((member) => ({
           id: `errand:${member}`,
           service: 'errand' as const,
@@ -2848,7 +3108,8 @@ export const townDecision = (state: CampaignState): Decision => {
         id: building,
         building,
         modifiers: [],
-        available: true,
+        available: !closed,
+        ...(closed && { reason: 'closed' }),
       })),
       ...errands.map((errand, i) => ({
         ...errand,
@@ -3141,6 +3402,8 @@ export const serviceDecision = (
 /** The company reaches a town: guards at the gate if it is hunted, else its streets. */
 const enterTown = (state: CampaignState, campaign: Campaign) => {
   state.town = { place: state.place, entered: [] };
+  // Spec 020 stage 4: a town the adversary bought turns the company away (the next one reached, if none yet).
+  if (state.closedTown === '*') state.closedTown = placeKey(state.place);
   const random = createRandom(`${campaign.seed}:guards:${state.index}`);
   const guards = situationOf(CAMPAIGN.guards);
   if (
@@ -3533,7 +3796,8 @@ export const choose = (
     arcs = [
       ...arcs,
       {
-        ...drawArc(campaign.seed, n, arcs),
+        // Spec 020 stage 4: escaped adversaries may come back, beaten ones never.
+        ...drawArc(campaign.seed, n, arcs, state.foes),
         rules: PLOT_RULES,
         recruits: recruitsFor(campaign.seed, n, campaign.company, arcs, pool),
         cast: castFor(campaign.seed, n, npcs, npcUse),

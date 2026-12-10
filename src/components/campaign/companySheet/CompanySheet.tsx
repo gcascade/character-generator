@@ -32,6 +32,7 @@ import { CAMPAIGN } from '../../../content/data';
 import {
   companyNameOf,
   direText,
+  foeName,
   itemDescription,
   itemName,
   skillName,
@@ -212,11 +213,22 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state, onRename }) => {
           ))}
           {state.companyStates.map((d) => {
             const dire = direText(d.id, locale);
+            // Spec 020 stage 4: a sworn enemy has a face.
+            const foe =
+              d.id === 'swornEnemy' && state.sworn
+                ? foeName(campaign, state.sworn.by, locale)
+                : '';
             return (
               <HintChip
                 key={d.id}
-                label={dire.label}
-                hint={dire.hint}
+                label={
+                  foe ? t('campaign.sworn.label', { name: foe }) : dire.label
+                }
+                hint={
+                  foe
+                    ? t('campaign.sworn.hint', { name: capitalized(foe) })
+                    : dire.hint
+                }
                 color="error"
               />
             );

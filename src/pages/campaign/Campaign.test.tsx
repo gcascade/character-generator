@@ -2,6 +2,7 @@ import {
   leavingCampaign,
   noReturnCampaign,
   onward,
+  dialogueCampaign,
   skyCampaign,
   vigilCampaign,
 } from '../../../test/stubs/Campaign.stubs';
@@ -660,6 +661,24 @@ describe('Campaign page (spec 018)', () => {
         setting,
       ).length,
     ).toBeGreaterThan(0);
+  });
+
+  it('tells a side character’s scene as speech bubbles (spec 020 stage 4)', async () => {
+    const { campaign, state } = dialogueCampaign();
+    saveCampaigns({ campaigns: [campaign], npcUse: {} });
+    renderPage(`/campaign/${campaign.id}`);
+    const showAll = screen.queryByRole('button', {
+      name: 'Show the whole text',
+    });
+    if (showAll) await userEvent.click(showAll);
+    const view = renderDecision(state, campaign, 'en')!;
+    const tale = within(screen.getByRole('region', { name: 'The tale' }));
+    for (const line of view.dialogue!)
+      expect(tale.getAllByText(line.name).length).toBeGreaterThan(0);
+    // The bubbles are shown; screen readers get the plain text.
+    expect(tale.getAllByRole('listitem', { hidden: true }).length).toBe(
+      view.dialogue!.length,
+    );
   });
 
   it('says when a campaign no longer exists', () => {

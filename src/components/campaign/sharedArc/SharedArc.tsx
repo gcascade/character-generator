@@ -98,6 +98,23 @@ const SharedArc: FC<SharedArcProps> = ({
           </Box>
         </Box>
       )}
+      {quest.people.length > 0 && (
+        // Spec 020 stage 4: the adversary's people met in the shared arc, and what became of them.
+        <Box component="section" aria-label={t('campaign.quest.people')}>
+          <Typography variant="h6" component="h3" sx={{ mb: 1 }}>
+            {t('campaign.quest.people')}
+          </Typography>
+          <Box component="ul" sx={{ m: 0, pl: 3, display: 'grid', gap: 0.5 }}>
+            {quest.people.map((p) => (
+              <li key={p.name}>
+                <Typography variant="body2">
+                  {p.name} · {p.fate}
+                </Typography>
+              </li>
+            ))}
+          </Box>
+        </Box>
+      )}
       {told && (
         <Paper
           variant="outlined"

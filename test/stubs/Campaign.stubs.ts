@@ -12,11 +12,15 @@ import type {
   BuildingKind,
   Campaign,
   CampaignState,
+  LieutenantFate,
+  MoveId,
   OptionView,
+  VillainFate,
   Weather,
 } from '../../src/types/campaign';
 import { cluesFor, revealClue } from '../../src/content/campaignClues';
 import { createRandom } from '../../src/content/random';
+import { CAMPAIGN_TEXTS } from '../../src/content/data';
 import { eiraKragnir, eryndorThorne, korvusBlackiron } from './Character.stubs';
 
 /** The option that moves the story on: leaving a town, else the first one available. */
@@ -346,3 +350,72 @@ export const leavingCampaign = (outcome = 'failure') => {
   }
   throw new Error('no leaving found');
 };
+
+/** Spec 020 stage 4: plays seeds until `until` holds, so that rare plot states can be reached in tests. */
+const searchPlay = (
+  until: (state: CampaignState) => boolean,
+  name: string,
+  tries = 60,
+) => {
+  for (let n = 0; n < tries; n++) {
+    const played = playUntil(until, `${name}-${n}`);
+    if (until(played.state)) return played;
+  }
+  throw new Error(`no ${name} found`);
+};
+
+/** Spec 020 stage 4: a scene's decision, in an arc where the adversary made that move. */
+export const moveCampaign = (move: MoveId = 'lieutenant') =>
+  searchPlay(
+    (s) => s.moves.includes(move) && s.pending?.kind === 'situation',
+    `move-${move}`,
+  );
+
+/** Spec 020 stage 4: at a lieutenant scene's decision, or once a lieutenant met that fate. */
+export const lieutenantCampaign = (fate?: LieutenantFate) =>
+  searchPlay(
+    (s) =>
+      s.pending?.kind === 'situation' &&
+      (fate
+        ? Object.values(s.lieutenants).includes(fate)
+        : !!s.situation?.lieutenant),
+    `lieutenant-${fate ?? 'scene'}`,
+  );
+
+/** Spec 020 stage 4: the opening of an arc whose adversary got away before and comes back. */
+export const returningCampaign = () =>
+  searchPlay(
+    (s) =>
+      s.pending?.kind === 'situation' &&
+      s.log.some((e) => e.announce === 'returning') &&
+      s.log.every((e) => e.kind === 'announcement'),
+    'returning',
+    120,
+  );
+
+/** Spec 020 stage 4: a scene's decision while someone has sworn the company's ruin. */
+export const swornCampaign = () =>
+  searchPlay((s) => !!s.sworn && s.pending?.kind === 'situation', 'sworn', 120);
+
+/** Spec 020 stage 4: an arc just ended without a victory, its adversary in the given fate. */
+export const fateCampaign = (fate: VillainFate = 'escaped') =>
+  searchPlay(
+    (s) =>
+      s.pending?.kind === 'arcEnd' &&
+      s.pending.ending !== 'victory' &&
+      s.arcEnds.at(-1)?.fate === fate,
+    `fate-${fate}`,
+    120,
+  );
+
+/** Spec 020 stage 4: a scene told as a dialogue between a side character and a member. */
+export const dialogueCampaign = () =>
+  searchPlay(
+    (s) =>
+      s.pending?.kind === 'situation' &&
+      !!s.situation?.cast &&
+      !!CAMPAIGN_TEXTS.en.situations[s.situation.id]?.nodes[s.situation.node]
+        ?.dialogue,
+    'dialogue',
+    200,
+  );

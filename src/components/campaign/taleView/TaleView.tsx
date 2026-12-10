@@ -1,4 +1,5 @@
 import { Box, Button, Typography } from '@mui/material';
+import DialogueView, { type SpokenLine } from '../dialogueView/DialogueView';
 import React, { FC, useEffect, useRef, useState } from 'react';
 import { reducedMotion, useTypewriter } from '../../../hooks/useTypewriter';
 import { useT } from '../../../i18n';
@@ -11,6 +12,8 @@ export type TaleLine = {
   narrator?: boolean;
   /** Spec 020 stage 3: the company leaving a scene, set off by a dashed rule. */
   leaving?: boolean;
+  /** Spec 020 stage 4: the scene told as speech bubbles; `text` stays for screen readers. */
+  dialogue?: SpokenLine[];
 };
 
 type TaleViewProps = {
@@ -29,12 +32,12 @@ const Line: FC<{
   instant: boolean;
   onDone: VoidFunction;
 }> = ({ line, step, instant, onDone }) => {
-  const { shown, skip } = useTypewriter(
-    line.text.length,
-    !instant,
-    onDone,
-    step,
-  );
+  const length = line.dialogue
+    ? line.dialogue.reduce((n, l) => n + l.text.length, 0)
+    : line.text.length;
+  const { shown, skip } = useTypewriter(length, !instant, onDone, step);
+  if (line.dialogue)
+    return <DialogueView lines={line.dialogue} shown={shown} onClick={skip} />;
   return (
     <Typography
       variant={line.narrator ? 'body1' : 'story'}

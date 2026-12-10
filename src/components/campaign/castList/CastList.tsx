@@ -2,11 +2,14 @@ import { BookmarkAdd as SaveIcon } from '@mui/icons-material';
 import { Box, Button, Chip, Typography } from '@mui/material';
 import React, { FC, useContext, useState } from 'react';
 import { attitudeWord, castOf, isRevealed } from '../../../content/campaign';
+import { lieutenantsOf } from '../../../content/campaignAdversary';
+import { lieutenantName } from '../../../content/campaignText';
 import { label } from '../../../content/labels';
 import { NpcContext } from '../../../contexts/NpcContext';
 import { useLocale, useT } from '../../../i18n';
 import type {
   AttitudeWord,
+  LieutenantFate,
   Campaign,
   CampaignState,
   CastMember,
@@ -14,6 +17,14 @@ import type {
 import HintChip from '../../common/hintChip/HintChip';
 
 type CastListProps = { campaign: Campaign; state: CampaignState };
+
+const FATE_COLORS: Record<LieutenantFate, 'error' | 'success' | 'default'> = {
+  unmet: 'default',
+  met: 'error',
+  beaten: 'success',
+  spared: 'default',
+  escaped: 'error',
+};
 
 const ATTITUDE_COLORS: Record<AttitudeWord, 'error' | 'success' | 'default'> = {
   hostile: 'error',
@@ -40,6 +51,10 @@ const CastList: FC<CastListProps> = ({ campaign, state }) => {
   const [saved, setSaved] = useState<string[]>([]);
   const met = castOf(campaign, state.arc).filter(
     (c) => state.lastSeen[c.id] !== undefined,
+  );
+  // Spec 020 stage 4: the adversary's people the company has met or heard of.
+  const people = lieutenantsOf(campaign, state.arc, state).filter(
+    (l) => l.fate !== 'unmet',
   );
 
   return (
@@ -87,6 +102,14 @@ const CastList: FC<CastListProps> = ({ campaign, state }) => {
                 hint={t(`campaign.attitude.hint.${word}`)}
                 color={ATTITUDE_COLORS[word]}
               />
+              {state.hostage === member.id && (
+                // Spec 020 stage 4: held by the adversary.
+                <HintChip
+                  label={t('campaign.cast.held')}
+                  hint={t('campaign.cast.hint.held')}
+                  color="error"
+                />
+              )}
               {member.sourceId ? (
                 <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                   {t('campaign.cast.fromCollection')}
@@ -118,6 +141,42 @@ const CastList: FC<CastListProps> = ({ campaign, state }) => {
           );
         })}
       </Box>
+      {people.length > 0 && (
+        <Box component="section" aria-label={t('campaign.quest.people')}>
+          <Typography
+            variant="subtitle2"
+            component="h3"
+            sx={{ mt: 1.5, mb: 1 }}
+          >
+            {t('campaign.quest.people')}
+          </Typography>
+          <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0 }}>
+            {people.map((person) => (
+              <Box
+                component="li"
+                key={person.id}
+                sx={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  gap: 1,
+                  py: 0.5,
+                }}
+              >
+                <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                  {lieutenantName(person.id, locale, true)}
+                </Typography>
+                <Chip
+                  size="small"
+                  variant="outlined"
+                  color={FATE_COLORS[person.fate]}
+                  label={t(`campaign.fate.${person.fate as 'met'}`)}
+                />
+              </Box>
+            ))}
+          </Box>
+        </Box>
+      )}
     </Box>
   );
 };

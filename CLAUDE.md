@@ -441,6 +441,34 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   sky did (`skyCounted`, `campaign.skyCounted.<key>`). `SkyChip` in the page header (words and a `HintChip`, no
   number). Stubs `skyCampaign(weather)`, `leavingCampaign(outcome)`.
 
+## Campaign plot (spec 020), stage 4: the adversary and dialogues
+
+- `PLOT_RULES = 4`; rules-3 arcs are recorded in `src/content/__fixtures__/campaigns-020-rules3.json` and replayed
+  exactly by `campaign.compat.test.ts`. `drawArc(seed, n, previous)` without `foes` is the old draw (fixture
+  `drawArc-stage3.json`); with `state.foes` it never draws a beaten villain, favours escaped ones (`returnWeight`) and
+  gives a returning villain a new goal. Villains and goals with `since: 4` (six each) only reach new arcs.
+- `src/content/campaignAdversary.ts` (`hasAdversary` = rules ≥ 4): lieutenants (`lt-<villain>-<n>`, fates
+  campaign-wide in `state.lieutenants`: met, beaten, spared, escaped; a beaten one never comes back), schemes (three
+  stages, told by `announce-scheme` at each act), moves at act changes and on each "prepare" (`MOVES`: lieutenant,
+  closeTown — the town's buildings refuse with reason `closed` —, hostage — a cast member held, rescue scenes
+  `when.move: 'hostage'` —, bounty, ward — climax options −`wardPenalty` until the weakness is found, told after the
+  roll by `Entry.warded` —, ally — a cast member turns hostile); a lieutenant is named before every confrontation.
+- Fates: every non-victory arc ending carries `fate` (escaped, fallen, banished, holds), stored in `state.arcEnds`;
+  `endLine` / `endTitleKey` (`campaignText.ts`) pick `end-<ending>-<fate>` and `arcEnd.title.<ending>.<fate>`.
+  An escaped villain can return (`announce-returning`, `openings.returning`, with the place it was last seen).
+- Sworn enemies: gaining `swornEnemy` sets `state.sworn = { by, since }` (`cast:<id>` or a `foes` group from the
+  scene's `swornBy`); revenge scenes `when.sworn` weigh ×`swornWeight` and name `{foe}` / `{Foe}`; amends end it. The
+  sheet names the foe (`campaign.sworn.label`).
+- Rendering: `fill` takes people (`peopleFor`: `{lieutenant}`, `{npc}`, `{foe}`, `{Key}` capitalised,
+  `{{key:m|f|n}}`); `narratorLine(..., told)` takes the entry's move, lieutenant, sworn enemy, place and act. Never
+  put `{lieutenant}`, `{foe}` or `{npc}` after de/que/le… (test). `questOf` gives `adversary.scheme`/`fate`, `people`
+  and `lastMove` (Journal, `SharedArc`); `CastList` lists the adversary's people and a "Held" chip.
+- Dialogues: nodes with `dialogue: true` have locale `dialogue: [speaker, text][]` (npc, lieutenant, actor, other);
+  `renderDecision(...).dialogue` names each speaker; `DialogueView` shows bubbles (people met left, company right)
+  after the scene's first sentence; the plain text stays for screen readers, the Journal and the chronicles.
+- Stubs: `moveCampaign`, `lieutenantCampaign`, `returningCampaign`, `swornCampaign`, `fateCampaign`,
+  `dialogueCampaign`. Engine tests and a many-arc simulation in `campaign.adversary.test.ts`.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

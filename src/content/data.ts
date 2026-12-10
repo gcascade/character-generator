@@ -70,6 +70,8 @@ import type {
   Act,
   AlignmentPart,
   ArcEnding,
+  MoveId,
+  VillainFate,
   CampAction,
   RolledOutcome,
   BuildingKind,
@@ -404,14 +406,20 @@ export const CAMPAIGN = campaign as unknown as CampaignContent;
 
 export type CampaignNodeTexts = {
   text: string;
+  /** Spec 020 stage 4: the scene told as a dialogue (`npc`, `lieutenant`, `actor`, `other` speak); `text` stays. */
+  dialogue?: [DialogueSpeaker, string][];
   options: Record<string, string>;
   outcomes: Record<string, Partial<Record<Outcome, string>>>;
 };
+
+export type DialogueSpeaker = 'npc' | 'lieutenant' | 'actor' | 'other';
 
 /** The narrator's lines: arc opening, arc ends, dire states, deaths, game over, retiring. */
 export type NarratorLine =
   | 'opening'
   | `end-${ArcEnding}`
+  /** Spec 020 stage 4: an ending told with what became of the adversary. */
+  | `end-${ArcEnding}-${VillainFate}`
   | 'dire'
   | 'escalation'
   | 'death'
@@ -439,7 +447,25 @@ export type CampaignTexts = {
   settings: Record<TimeOfDay, Record<Weather, string[]>>;
   /** Spec 020 stage 3: the sky in words, for the page header. */
   sky: { time: Record<TimeOfDay, string>; weather: Record<Weather, string> };
-  villains: Record<string, { name: string; epithet: string }>;
+  villains: Record<
+    string,
+    {
+      name: string;
+      epithet: string;
+      /** Spec 020 stage 4: the scheme in three stages (`{villain}`), and the villain's own move lines. */
+      scheme?: [string, string, string];
+      moves?: Partial<Record<MoveId, string[]>>;
+    }
+  >;
+  /** Spec 020 stage 4: the adversaries' lieutenants. */
+  lieutenants: Record<
+    string,
+    { name: string; epithet: string; gender: 'm' | 'f' | 'n' }
+  >;
+  /** Spec 020 stage 4: the adversary's moves (`{villain}`, `{lieutenant}`, `{npc}`, `{place}`). */
+  moves: Record<MoveId, string[]>;
+  /** Spec 020 stage 4: those who swear the company's ruin, by group id (`{foe}`). */
+  foes: Record<string, { name: string; gender: 'm' | 'f' | 'n' }>;
   goals: Record<string, { title: string; text: string }>;
   dire: Record<DireId, { label: string; hint: string }>;
   narrator: Record<string, Record<NarratorLine, string[]>>;
@@ -473,6 +499,8 @@ export type CampaignTexts = {
     seasonScenes: Record<Season, string[]>;
     placeScenes: Record<PlaceKind, string[]>;
     rumours: string[];
+    /** Spec 020 stage 4: an adversary met before comes back (`{villain}`, `{place}` of the earlier meeting). */
+    returning: string[];
     still: string;
     alone: string;
     missing: string;

@@ -1,7 +1,14 @@
 import type { Locale, MessageKey, MessageParams } from '../i18n';
 import type { AppliedEffect, Campaign } from '../types/campaign';
 import { attitudeWord, castMember, characterOf } from './campaign';
-import { clueText, direText, itemName, skillName } from './campaignText';
+import {
+  clueText,
+  direText,
+  foeName,
+  itemName,
+  lieutenantName,
+  skillName,
+} from './campaignText';
 import { CAMPAIGN } from './data';
 
 /* What a choice did, in words (chips, journal and chronicle; spec 018). */
@@ -201,6 +208,28 @@ export const effectText = (
           locale,
         ),
       };
+    case 'lieutenant':
+      // Spec 020 stage 4: what became of one of the adversary's people.
+      return {
+        label: t(`effect.lieutenant.${effect.fate}`, {
+          name: lieutenantName(effect.lieutenant, locale),
+        }),
+        hint: t('campaign.hint.lieutenant'),
+      };
+    case 'sworn':
+      return {
+        label: t('effect.sworn', {
+          name: foeName(campaign, effect.by, locale),
+        }),
+        hint: t('campaign.hint.sworn'),
+      };
+    case 'amends':
+      return {
+        label: t('effect.amends', {
+          name: foeName(campaign, effect.by, locale),
+        }),
+        hint: '',
+      };
   }
 };
 
@@ -234,7 +263,10 @@ export const isBad = (effect: AppliedEffect) => {
     case 'left':
     case 'betrayed':
     case 'outOfFight':
+    case 'sworn':
       return true;
+    case 'lieutenant':
+      return effect.fate === 'escaped';
     case 'bond':
       return effect.value < 0;
     case 'attitude':

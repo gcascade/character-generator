@@ -10,7 +10,7 @@ import { createRandom } from './random';
  * The plot rules new arcs begin with. Each delivery stage of spec 020 raises it; an arc keeps the rules it began with,
  * so arcs begun earlier replay exactly as they were told (research R1).
  */
-export const PLOT_RULES = 3;
+export const PLOT_RULES = 4;
 
 /** The plot rules of an arc (0: begun before spec 020). */
 export const rulesOf = (campaign: Campaign, arc: number) =>
@@ -55,8 +55,12 @@ export const actAt = (turn: number, plan: ActPlan): Act =>
       : 'lead';
 
 /** The acts a situation may be drawn in: its own list, else from its stages. */
+const ACTS = new WeakMap<Situation, readonly Act[]>();
+
 export const actsOf = (situation: Situation): readonly Act[] => {
   if (situation.acts) return situation.acts;
+  const known = ACTS.get(situation);
+  if (known) return known;
   const acts = new Set<Act>();
   const from: Record<Stage, Act[]> = {
     opening: ['lead'],
@@ -66,7 +70,10 @@ export const actsOf = (situation: Situation): readonly Act[] => {
   };
   for (const stage of situation.stages)
     for (const act of from[stage]) acts.add(act);
-  return [...acts];
+  const list = [...acts];
+  // Replays draw thousands of times: each situation's acts are worked out once.
+  ACTS.set(situation, list);
+  return list;
 };
 
 /** The act that follows another. */

@@ -5196,7 +5196,15 @@
             "decline": {
               "auto": "{actor} thanks {npc} and the company walks on into the dark. Behind them, the lit window closes."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "“Eat first. Then listen: riders in grey have been asking about you, and they pay in silver.”"
+            ],
+            ["actor", "“Asking where we sleep?”"],
+            ["npc", "“Asking everything. I said nothing. Not yet.”"]
+          ]
         }
       },
       "exits": {
@@ -5232,7 +5240,18 @@
             "refuse": {
               "auto": "{actor} shakes their head. {npc} turns away without a word, and the howling follows the company for a long time."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "“Two goats this week. Tonight they will take the rest, and then what do we eat?”"
+            ],
+            ["actor", "“How many are there?”"],
+            [
+              "npc",
+              "“Enough. Everything in the larder is yours if the flock lives.”"
+            ]
+          ]
         }
       },
       "exits": {
@@ -5271,7 +5290,16 @@
             "decline": {
               "auto": "{actor} declines politely. {npc} shrugs, and the two of them take another road."
             }
-          }
+          },
+          "dialogue": [
+            ["npc", "“This one can be trusted. I would not say it of many.”"],
+            [
+              "other",
+              "“I have a score to settle with your enemy. Let me walk with you a while.”"
+            ],
+            ["actor", "“And if we say no?”"],
+            ["other", "“Then I walk the same road alone, a little behind you.”"]
+          ]
         }
       },
       "exits": {
@@ -5307,7 +5335,18 @@
               "failure": "{npc} laughs it off: nobody bothers people like them. {actor} is not so sure.",
               "critical-failure": "The warning sounds like an order, and {npc} takes offence. The parting is stiffer than it should be."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "“Half a day I walked. The grey riders are on the old road.”"
+            ],
+            ["actor", "“Is there another way?”"],
+            [
+              "npc",
+              "“My cousin keeps a ferry nobody uses. Take this, and go there.”"
+            ]
+          ]
         }
       },
       "exits": {
@@ -5346,7 +5385,15 @@
             "pay": {
               "auto": "{actor} counts out the coins without a word. {npc} takes them, and the anger goes out of the moment."
             }
-          }
+          },
+          "dialogue": [
+            ["npc", "“They came asking after you left. Someone paid for it.”"],
+            ["actor", "“What do you want?”"],
+            [
+              "npc",
+              "“Something back. Or the riders hear where you sleep tonight.”"
+            ]
+          ]
         }
       },
       "exits": {
@@ -5389,7 +5436,15 @@
             "pass": {
               "auto": "The company walks around the wagon. The swearing follows it a long way."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "“Don’t just stand there. These mules have given up, and so have I, nearly.”"
+            ],
+            ["actor", "“What is in the crate that rattles?”"],
+            ["npc", "“Nothing you need to know. Push, and you will be paid.”"]
+          ]
         }
       },
       "exits": {
@@ -5428,7 +5483,15 @@
             "browse": {
               "auto": "{actor} admires the goods and buys nothing. {npc} sighs, but not unkindly."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "“Eight silver, and not a copper less. It is the best draught on this road.”"
+            ],
+            ["actor", "“Five, and we never saw your stall.”"],
+            ["npc", "“Five! Oh, you wound me. Make it worth my while.”"]
+          ]
         }
       },
       "exits": {
@@ -5506,7 +5569,12 @@
             "ignore": {
               "auto": "{actor} turns around and leaves the inn. The rumours follow the company to the next town."
             }
-          }
+          },
+          "dialogue": [
+            ["npc", "“And there they are, the thieves I told you about!”"],
+            ["actor", "“Say it again, and say it to my face.”"],
+            ["npc", "“Every inn on this road knows it already.”"]
+          ]
         }
       },
       "exits": {
@@ -5545,7 +5613,18 @@
             "pay": {
               "auto": "{npc} counts the coins twice, then talks. It is good information, honestly sold."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "“Closer. They say you are after someone dangerous. I hear things.”"
+            ],
+            ["actor", "“What things?”"],
+            [
+              "npc",
+              "“Who comes, who goes, where the money runs. Nothing is free, friend.”"
+            ]
+          ]
         }
       },
       "exits": {
@@ -5627,7 +5706,18 @@
             "thank": {
               "auto": "{actor} folds the pages away for later. {npc} leaves before the sun is fully up."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "“It could not wait. I copied what I could from the old records.”"
+            ],
+            ["actor", "“What does it say?”"],
+            [
+              "npc",
+              "“Read it yourself, by the fire. I would rather not say it aloud.”"
+            ]
+          ]
         }
       },
       "exits": {
@@ -5744,7 +5834,15 @@
             "around": {
               "auto": "The company wades through cold water a mile downstream. {npc}'s laughter carries a long way."
             }
-          }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "“There is room for only one party on this hunt. First blood, and the loser goes home.”"
+            ],
+            ["actor", "“And if I refuse?”"],
+            ["npc", "“Then everyone here will know why.”"]
+          ]
         }
       },
       "exits": {
@@ -5864,7 +5962,15 @@
             "decline": {
               "auto": "{actor} declines, politely. {npc} shrugs and wishes the company luck, and seems to mean it."
             }
-          }
+          },
+          "dialogue": [
+            ["npc", "“Put that away. I came without a blade.”"],
+            ["actor", "“Why are you here?”"],
+            [
+              "npc",
+              "“Because neither of us can win this alone. A truce, until it is over.”"
+            ]
+          ]
         }
       },
       "exits": {
@@ -5942,7 +6048,12 @@
             "back": {
               "auto": "The company runs back down the gorge before the trap is fully set. The way forward is lost, and {npc} with it."
             }
-          }
+          },
+          "dialogue": [
+            ["npc", "“This is as far as I go. I am sorry. No, I am not.”"],
+            ["actor", "“You led us here.”"],
+            ["npc", "“Every step of the way.”"]
+          ]
         }
       },
       "exits": {
@@ -6315,56 +6426,912 @@
         "critical-failure": "Nothing was learnt here, and it cost the company besides.",
         "auto": "The company moves on without asking, and whatever was here stays unknown."
       }
+    },
+    "lt-shadow": {
+      "nodes": {
+        "start": {
+          "text": "A tall figure walks ahead of the company on the road, stopping at every inn to ask questions about strangers. The innkeepers lower their eyes: this is {lieutenant}, and everyone knows whom {lieutenant} serves. Nobody says the name aloud. The company watches the figure go into the next inn.",
+          "options": {
+            "follow": "Follow at a distance",
+            "ask": "Ask the innkeepers what was said"
+          },
+          "outcomes": {
+            "follow": {
+              "critical-success": "{actor} keeps to the hedges all afternoon and sees {lieutenant} meet a rider with a sealed message. Now the company knows where the orders come from.",
+              "success": "{actor} follows unseen until dusk, and learns which road {lieutenant} watches. It is a start.",
+              "failure": "A dog barks, {lieutenant} turns, and {actor} has to slip away into a field. By the time it is safe to look again, the road is empty.",
+              "critical-failure": "{lieutenant} was waiting behind a bend, smiling. Now the enemy knows exactly who follows."
+            },
+            "ask": {
+              "critical-success": "An innkeeper pours a free cup and talks for an hour: names, roads and a meeting place. The company leaves with more than it hoped for.",
+              "success": "One innkeeper, braver than the rest, repeats the questions {lieutenant} asked. They say a great deal.",
+              "failure": "Nobody will talk about {lieutenant}. Doors close, one after the other.",
+              "critical-failure": "One innkeeper runs to tell {lieutenant} that strangers are asking questions. By nightfall, the enemy knows the company’s faces."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company knows the enemy’s messenger by sight now, and much more besides.",
+        "success": "The company knows the enemy’s messenger by sight now.",
+        "failure": "The messenger goes on, and the company has only a face to remember.",
+        "critical-failure": "The messenger goes on, warned, and the enemy is on its guard."
+      },
+      "leave": ["The company lets the dust of the road settle before going on."]
+    },
+    "lt-duel": {
+      "nodes": {
+        "start": {
+          "text": "{lieutenant} stands alone on a bridge, a blade drawn, and calls for the company’s best to step forward. \"My master would rather I end this quietly. One of you, and me. Nobody else need bleed.\"",
+          "options": {
+            "duel": "Accept the duel",
+            "rush": "Rush the bridge together",
+            "refuse": "Refuse and take another road"
+          },
+          "outcomes": {
+            "duel": {
+              "critical-success": "{actor} disarms {lieutenant} in three passes and sends the blade into the river. {lieutenant} will serve nobody again.",
+              "success": "It is long and hard, but {actor} is the one still standing at the end. {lieutenant} is done.",
+              "failure": "{lieutenant} cuts {actor} across the arm, bows, and is gone before anyone can follow. The wound is clean, but the shame is not.",
+              "critical-failure": "{actor} falls on the wet boards. {lieutenant} laughs, and leaves the company to carry {{actor:him|her|them}} away."
+            },
+            "rush": {
+              "critical-success": "Overwhelmed, {lieutenant} goes over the rail into the torrent. A victory, but nobody will sing about it.",
+              "success": "{lieutenant} gives ground and jumps into the river rather than be taken. The water closes, and the bridge is clear.",
+              "failure": "{lieutenant} runs across the bridge and cuts the ropes behind. The company must go the long way round.",
+              "critical-failure": "The bridge gives way under so many feet. {actor} is hurt in the fall, and {lieutenant} is long gone."
+            },
+            "refuse": {
+              "auto": "The company turns away under {lieutenant}’s mocking bow and loses a day finding another bridge. The laughter follows the company a long way."
+            }
+          },
+          "dialogue": [
+            ["lieutenant", "“My master would rather I end this quietly.”"],
+            ["lieutenant", "“One of you, and me. Nobody else need bleed.”"]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "The bridge is clear, and the enemy has one servant fewer.",
+        "success": "The bridge is clear, at a price.",
+        "failure": "The bridge is crossed, but the enemy’s servant will be back.",
+        "critical-failure": "The company limps on, and the enemy’s servant is still free.",
+        "auto": "The company leaves the bridge behind and takes the long road."
+      },
+      "leave": ["The river roars on behind the company."]
+    },
+    "lt-parley": {
+      "nodes": {
+        "start": {
+          "text": "A messenger brings a folded note: {lieutenant} wants to talk, alone, at the old milestone. When the company arrives, {lieutenant} is sitting there, unarmed, looking tired. \"I did not choose this master. Maybe we can help each other.\"",
+          "options": {
+            "listen": "Listen and offer a way out",
+            "seize": "Seize the chance and take a prisoner",
+            "decline": "Refuse to meet"
+          },
+          "outcomes": {
+            "listen": {
+              "critical-success": "{actor} offers safe passage north. {lieutenant} weeps, then tells everything: the plan, the guards, the hour.",
+              "success": "{lieutenant} gives one true thing about the enemy in exchange for a promise, and goes away. It is not much, but it is true.",
+              "failure": "{lieutenant} hesitates too long, then shakes the head. \"Not yet. Not like this.\"",
+              "critical-failure": "It was a trap after all: archers rise in the grass, and {lieutenant} walks away laughing. The company runs for the trees under a hail of arrows."
+            },
+            "seize": {
+              "critical-success": "{actor} takes {lieutenant} before a word is spoken. The prisoner talks, and will be handed to the magistrates.",
+              "success": "{lieutenant} is bound and left with a village watch. Nobody will forget how the company treats a parley.",
+              "failure": "{lieutenant} slips the rope and runs, shouting that the company has no honour. The story will be told in every inn by evening.",
+              "critical-failure": "A hidden knife, a cut, a horse: {lieutenant} is gone, and the tale of the broken parley goes ahead of the company. Nobody will trust the company’s word for a while."
+            },
+            "decline": {
+              "auto": "The company stays away from the milestone. Whatever {lieutenant} wanted to say stays unsaid."
+            }
+          },
+          "dialogue": [
+            ["lieutenant", "“Sit. I am unarmed, and I am tired.”"],
+            [
+              "lieutenant",
+              "“I did not choose this master. Maybe we can help each other, before it is too late for both of us.”"
+            ]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "The enemy has lost a servant, and the company has gained a secret.",
+        "success": "The milestone is left behind with a promise kept.",
+        "failure": "The talk at the milestone comes to nothing.",
+        "critical-failure": "The company leaves the milestone with an enemy who will remember.",
+        "auto": "The company keeps its distance, and its doubts."
+      },
+      "leave": ["The old milestone falls out of sight behind the company."]
+    },
+    "lt-ambush": {
+      "nodes": {
+        "start": {
+          "text": "Arrows hiss out of the dusk. {lieutenant} has found the company first, and a handful of hired blades come down the slope behind. There is no time to think. The first arrow is already in a pack.",
+          "options": {
+            "stand": "Stand and fight",
+            "trap": "Fall back to the trees and turn the trap",
+            "flee": "Drop the packs and run"
+          },
+          "outcomes": {
+            "stand": {
+              "critical-success": "The hired blades break, and {lieutenant} falls among them. Their purses pay for the trouble.",
+              "success": "A bloody quarter of an hour, and {lieutenant} lies still in the bracken. The others do not stay to see more.",
+              "failure": "The blades are driven off, but {lieutenant} gets away with them. The company counts its cuts by the fire.",
+              "critical-failure": "The company is scattered in the dark. When it gathers again, packs are slashed and {actor} is bleeding."
+            },
+            "trap": {
+              "critical-success": "{actor} leads the attackers into a gully, where the company waits. {lieutenant} never climbs out.",
+              "success": "The ambush turns against the ambushers; {lieutenant} flees alone into the night. Those who followed are left in the gully.",
+              "failure": "The trees give cover, not victory. By dawn, the attackers are gone.",
+              "critical-failure": "The gully was {lieutenant}’s idea first. {actor} twists a leg getting out."
+            },
+            "flee": {
+              "auto": "The company leaves part of its food behind and runs until the arrows stop. Behind, someone laughs at the abandoned packs."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The ambush has cost the enemy dear.",
+        "success": "The ambush is over, and the enemy has paid for it.",
+        "failure": "The ambush is over, and its leader will try again.",
+        "critical-failure": "The company has survived the ambush, barely.",
+        "auto": "The company has escaped, lighter by a few packs."
+      },
+      "leave": ["The company leaves the slope and its dead behind."]
+    },
+    "lt-ledger": {
+      "nodes": {
+        "start": {
+          "text": "A tax-house in a small town is lit late at night. Through the shutters, {actor} sees {lieutenant} going through papers with a clerk, and a strongbox open on the table. The town sleeps around it. Nobody would hear a thing.",
+          "options": {
+            "steal": "Wait for them to sleep and take the papers",
+            "bluff": "Walk in as auditors from the capital",
+            "watch": "Watch, and remember the face"
+          },
+          "outcomes": {
+            "steal": {
+              "critical-success": "{actor} comes back with the papers and half the strongbox. {lieutenant} will have some explaining to do.",
+              "success": "The papers name the places the enemy pays. That is worth a sleepless night.",
+              "failure": "The clerk does not sleep. {actor} gives up at dawn.",
+              "critical-failure": "A creaking board, a shout, and the watch is called. The company is wanted by morning."
+            },
+            "bluff": {
+              "critical-success": "{lieutenant} is so frightened of the \"auditors\" that every ledger is laid open. The company reads its fill and leaves with a polite bow.",
+              "success": "The clerk believes it, and talks while {lieutenant} is out of the room. Every word is worth its weight in silver.",
+              "failure": "{lieutenant} asks for a seal nobody in the company has. The door is shut in their faces.",
+              "critical-failure": "{lieutenant} recognises a face from a poster, and the company leaves town by the back alleys. By noon, the description has gone ahead of the company."
+            },
+            "watch": {
+              "auto": "The company remembers the face, and leaves the tax-house to its business. Some faces are worth remembering."
+            }
+          },
+          "dialogue": [
+            [
+              "lieutenant",
+              "“Count it again. Our master does not forgive a missing coin.”"
+            ],
+            [
+              "lieutenant",
+              "“And bolt the shutters. I feel eyes on this house tonight.”"
+            ]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "The company leaves with the enemy’s accounts and some of its gold.",
+        "success": "The company leaves knowing where the enemy’s money goes.",
+        "failure": "The tax-house keeps its secrets.",
+        "critical-failure": "The company leaves in a hurry, with the watch on its heels.",
+        "auto": "The company slips away into the night."
+      },
+      "leave": ["The lit windows of the tax-house shrink behind the company."]
+    },
+    "lt-prisoners": {
+      "nodes": {
+        "start": {
+          "text": "A line of prisoners shuffles along the road in chains, driven by {lieutenant} and four guards. Farmers, a priest, a boy: people who said no to the enemy. Nobody on the road dares to look at them. The boy looks straight at the company.",
+          "options": {
+            "free": "Attack the guards and free them",
+            "night": "Free them at night, one by one",
+            "let": "Let them pass"
+          },
+          "outcomes": {
+            "free": {
+              "critical-success": "The guards scatter, {lieutenant} falls, and the prisoners sing the company’s name all the way home. The enemy has one servant fewer, and the province one more reason to hope.",
+              "success": "The chains are broken; {lieutenant} rides off alone to report. The prisoners scatter to their villages, blessing the company.",
+              "failure": "Some prisoners flee into the woods; the others are driven on at a run. Those who got away will remember who tried.",
+              "critical-failure": "The guards are better than they looked. {actor} is struck down and the line moves on."
+            },
+            "night": {
+              "critical-success": "By dawn the chains are empty, and the priest has told the company where the enemy keeps the rest. Nobody heard a thing until it was too late.",
+              "success": "Half the prisoners slip away before the alarm. The others will have to wait.",
+              "failure": "The guards change too often. Nobody gets out.",
+              "critical-failure": "A chain rattles, the camp wakes, and the company runs with dogs behind it. The prisoners are driven on, faster now."
+            },
+            "let": {
+              "auto": "The company stands aside and watches the line go by. The boy looks back the whole way."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The prisoners are free, and the enemy’s servant is no more.",
+        "success": "Some prisoners walk free tonight.",
+        "failure": "The chains go on down the road.",
+        "critical-failure": "The chains go on, and the company bleeds for trying.",
+        "auto": "The road is empty again, and the silence is heavy."
+      },
+      "leave": ["The company walks on where the chains went by."]
+    },
+    "lt-feast": {
+      "nodes": {
+        "start": {
+          "text": "A lord’s feast, and the company is invited at the last minute. At the high table sits {lieutenant}, raising a cup to the host, and to {villain}. Nobody else at the table seems to mind. The host waves the company to a bench below.",
+          "options": {
+            "expose": "Speak up and name the enemy",
+            "listen": "Listen to the high table"
+          },
+          "outcomes": {
+            "expose": {
+              "critical-success": "The hall turns against {lieutenant}, who is thrown out in disgrace and will find no welcome anywhere. The host offers the company the seat of honour instead.",
+              "success": "The host believes the company, and {lieutenant} leaves before the guards arrive. The feast goes on, a little colder.",
+              "failure": "Nobody believes the company. {lieutenant} smiles over the rim of the cup.",
+              "critical-failure": "{lieutenant} turns the hall against the company: troublemakers, liars, thieves. The host sends for the magistrate."
+            },
+            "listen": {
+              "critical-success": "Wine loosens {lieutenant}’s tongue; {actor} hears more than enough. By the end of the night, the enemy’s plan has no secrets left.",
+              "success": "{actor} catches a name and a date between two toasts. It is enough to start pulling the thread.",
+              "failure": "The music is too loud; nothing useful is heard. The company drinks, and learns nothing but the songs.",
+              "critical-failure": "{lieutenant} notices the listener and leaves early, to warn the master. The empty chair at the high table says enough."
+            }
+          },
+          "dialogue": [
+            ["lieutenant", "“To our host! And to the one we all serve.”"],
+            ["lieutenant", "“You, down there. Drink. It would be rude not to.”"]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "The company leaves the feast with friends, and the enemy without one.",
+        "success": "The company leaves the feast knowing more.",
+        "failure": "The feast ends, and the enemy’s servant was the better guest.",
+        "critical-failure": "The company leaves the feast in disgrace."
+      },
+      "leave": ["The music of the feast follows the company down the hill."]
+    },
+    "lt-crossing": {
+      "nodes": {
+        "start": {
+          "text": "The ferry is held by {lieutenant}’s people: nobody crosses without a token. The ferryman spits in the water when nobody is looking. The river is wide and fast here. On the bank, the guards check every traveller twice.",
+          "options": {
+            "swim": "Cross further up, by swimming",
+            "ferryman": "Win the ferryman over",
+            "detour": "Go round by the old bridge"
+          },
+          "outcomes": {
+            "swim": {
+              "critical-success": "The company crosses at dawn and is behind {lieutenant} before anyone thinks to look. The ferry guards are still watching the wrong bank.",
+              "success": "Cold and soaked, but across. A fire on the far bank, and nobody the wiser.",
+              "failure": "The current takes some of the packs. Wet bread and lost blankets make for a sour evening.",
+              "critical-failure": "{actor} is pulled out half drowned, and is shivering by night. The river has taken more than it gave."
+            },
+            "ferryman": {
+              "critical-success": "The ferryman steers the guards into the deep channel, and {lieutenant} goes into the water with them. Nobody sees the enemy’s servant again.",
+              "success": "The ferryman takes the company over at night, and talks the whole way. About the ferry, the guards, and who pays them.",
+              "failure": "The ferryman will help, for a price. The company pays, and crosses in silence.",
+              "critical-failure": "The ferryman takes the coins and tells {lieutenant} everything. The company is across, but expected."
+            },
+            "detour": {
+              "auto": "Two days by the old bridge, without meeting a soul. The enemy’s ferry is left far behind, and so is the enemy’s attention."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The river is behind the company, and so is the enemy’s watch.",
+        "success": "The river is crossed.",
+        "failure": "The river is crossed, at some cost.",
+        "critical-failure": "The river is crossed, and the enemy knows it.",
+        "auto": "The long way round is behind the company."
+      },
+      "leave": ["The ferry’s rope creaks behind the company."]
+    },
+    "move-hostage-cellar": {
+      "nodes": {
+        "start": {
+          "text": "Word comes at last: {npc} is held in the cellar of a burnt-out inn, guarded by two of {villain}’s men who drink to pass the time. It is a poor place to keep anyone. It is also a poor place to defend. Tonight there is no moon.",
+          "options": {
+            "storm": "Break the door and go in",
+            "sneak": "Wait until they sleep and slip in"
+          },
+          "outcomes": {
+            "storm": {
+              "critical-success": "The guards never reach their swords. {npc} comes up the cellar steps blinking, and embraces {actor}.",
+              "success": "A short, ugly fight, and {npc} is free. The first thing asked for is water, the second a blade.",
+              "failure": "The guards hold the stairs, and drag the prisoner away through a back door. The cellar is empty when the company gets down.",
+              "critical-failure": "The cellar was a trap. {actor} is struck down, and the prisoner is moved again, further away."
+            },
+            "sneak": {
+              "critical-success": "{actor} unlocks the cellar without a sound. On the way out, {npc} whispers what the guards said when they were drunk.",
+              "success": "The guards snore; {npc} walks out barefoot, shoes in hand. Nobody notices before morning.",
+              "failure": "The guards drink all night and never sleep. At dawn, the company has to give up and slip away.",
+              "critical-failure": "A bottle falls, the guards wake shouting, and the alarm spreads to the whole valley. The prisoner is moved before noon."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "{npc} is free, and owes the company a great deal.",
+        "success": "{npc} is free.",
+        "failure": "{npc} is still a prisoner, somewhere else now.",
+        "critical-failure": "{npc} is still a prisoner, and the enemy knows the company came."
+      },
+      "leave": ["The black walls of the inn fall behind the company."]
+    },
+    "move-hostage-exchange": {
+      "nodes": {
+        "start": {
+          "text": "A note pinned to a tree: {villain} will give {npc} back in exchange for the company’s gold, at noon, at the ford. Nobody believes the enemy will keep the bargain. The ford is shallow and open. Anyone could be waiting in the trees.",
+          "options": {
+            "pay": "Bring the gold, and bargain on the spot",
+            "trick": "Bring a purse of stones, and a plan"
+          },
+          "outcomes": {
+            "pay": {
+              "critical-success": "{actor} talks the price down to almost nothing, and {npc} crosses the ford alive. The riders curse, but a bargain is a bargain.",
+              "success": "The gold changes hands, and so does {npc}. A costly morning, but nobody is left behind.",
+              "failure": "The gold is taken, and the riders ride off with {npc} still tied to a saddle. The enemy has the gold and the hostage both.",
+              "critical-failure": "Crossbows answer the gold. The company runs, poorer and bleeding."
+            },
+            "trick": {
+              "critical-success": "By the time the riders open the purse, {npc} is already across the ford and running. Their shouts are lost in the noise of the water.",
+              "success": "The trick holds just long enough. The riders find out too late, and too far away.",
+              "failure": "The riders weigh the purse before handing anything over. The exchange is off.",
+              "critical-failure": "The riders laugh at the stones, and {npc} pays for the joke. Nobody in the company will forget that sound."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "{npc} is free, and the enemy has nothing to show for it.",
+        "success": "{npc} is free.",
+        "failure": "The ford is empty again, and {npc} is still held.",
+        "critical-failure": "The ford is red, and {npc} is still held."
+      },
+      "leave": ["The water of the ford closes over the hoofprints."]
+    },
+    "move-ward-stones": {
+      "nodes": {
+        "start": {
+          "text": "Standing stones ring a hill, humming. Since {villain} set them up, every blade raised against the enemy turns aside. Something in the stones must be the key. The air smells of storms.",
+          "options": {
+            "study": "Read the marks on the stones",
+            "topple": "Topple the smallest stone"
+          },
+          "outcomes": {
+            "study": {
+              "critical-success": "{actor} reads the marks like a letter: the ward feeds on a single fear of its maker, and now the company knows which. A ward is only as strong as the fear it hides.",
+              "success": "Among the marks, one keeps coming back: what the enemy fears most. It is a place to start.",
+              "failure": "The marks swim before the eyes and mean nothing. The company leaves with a headache and nothing else.",
+              "critical-failure": "The humming gets into {actor}’s head and stays there. Nights will be long for a while."
+            },
+            "topple": {
+              "critical-success": "The stone falls, the humming stops, and under it lies the token the ward was bound to. The company takes it, and the ward weakens at once.",
+              "success": "The stone tilts enough to show what is buried under it. Enough to understand what holds the ward together.",
+              "failure": "The stone will not move. The humming seems to laugh.",
+              "critical-failure": "The stone bites back: {actor} is thrown to the grass with a numb arm. The stones hum on, untouched."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The ward has a crack in it now, and the company knows where.",
+        "success": "The company knows what the ward hides.",
+        "failure": "The stones go on humming.",
+        "critical-failure": "The stones go on humming, louder than before."
+      },
+      "leave": ["The humming of the stones fades as the company walks away."]
+    },
+    "move-ward-hermit": {
+      "nodes": {
+        "start": {
+          "text": "An old warder who once served {villain} lives alone in a hut of bones and feathers. She made the first wards, she says, and she knows how they break. She wants something for it. Her eyes are bright and greedy.",
+          "options": {
+            "pay": "Offer gold and a promise",
+            "help": "Tend her bad leg instead"
+          },
+          "outcomes": {
+            "pay": {
+              "critical-success": "She bites the coin, laughs, and tells the company exactly what the enemy fears. Then she shuts the door and starts to sing.",
+              "success": "It costs a heavy purse, but the secret is worth it. She counts the coins twice before she talks.",
+              "failure": "She takes the gold and tells a riddle nobody can read. The company leaves poorer and none the wiser.",
+              "critical-failure": "She takes the gold and sends a crow to her old master. The bird is a speck on the sky before anyone can stop it."
+            },
+            "help": {
+              "critical-success": "Nobody has been kind to her in years. She tells everything, and blesses the company besides.",
+              "success": "The leg feels better, and her tongue looser. What she says next is worth more than gold.",
+              "failure": "The leg is beyond help, and so is her temper. She sends the company away with curses.",
+              "critical-failure": "Her hut is full of sickness, and {actor} catches some of it. The road ahead looks longer."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company knows how to break the enemy’s ward.",
+        "success": "The company knows the ward’s secret.",
+        "failure": "The old warder keeps her secret.",
+        "critical-failure": "The old warder keeps her secret, and something more."
+      },
+      "leave": ["The bones on her door rattle in the wind behind the company."]
+    },
+    "move-closed-gate": {
+      "nodes": {
+        "start": {
+          "text": "The gates of the town are shut, and a proclamation is nailed to them: by order of the council, the company is not welcome. On the walls, guards watch, unsure. {villain}’s gold has been here first. Behind the walls, a bell rings for market day.",
+          "options": {
+            "plead": "Plead the company’s case to the guards",
+            "smugglers": "Find the smugglers’ way in",
+            "leave": "Go round the town"
+          },
+          "outcomes": {
+            "plead": {
+              "critical-success": "The guards are ashamed of the order. They lower food over the wall, and promise to speak to the council.",
+              "success": "A sergeant lowers a basket of bread over the wall, and asks the company to go before the captain sees. Not every guard has been bought.",
+              "failure": "The guards turn their backs. The proclamation flaps in the wind.",
+              "critical-failure": "Stones answer from the wall. {actor} is hit before the company gets out of range."
+            },
+            "smugglers": {
+              "critical-success": "Inside, the company hears who paid the council, and how much, and a grateful merchant pays for the news. The council will have questions to answer.",
+              "success": "A quick visit through the sewers, and back out with what was needed. It smells awful, but it works.",
+              "failure": "The way in is flooded. The company comes back up soaked and empty-handed.",
+              "critical-failure": "The smugglers sell the company to the watch. Whistles sound on the walls before the company is out of the tunnel."
+            },
+            "leave": {
+              "auto": "The company walks round the walls and goes on, hungry for news and for bread. The road beyond is long and empty."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The town is shut, but not every heart in it.",
+        "success": "The town is shut, but the company did not leave empty-handed.",
+        "failure": "The town stays shut.",
+        "critical-failure": "The town stays shut, and hostile.",
+        "auto": "The walls are left behind."
+      },
+      "leave": ["The shut gates watch the company go."]
+    },
+    "move-closed-camp": {
+      "nodes": {
+        "start": {
+          "text": "Turned away from the town, the company camps among the beggars and tinkers outside the walls. They have been shut out too, for other reasons, and they look at the newcomers with interest. The fires are small and the pots are thin. Somebody starts a song.",
+          "options": {
+            "share": "Share the fire and the food",
+            "guard": "Keep to yourselves and keep watch"
+          },
+          "outcomes": {
+            "share": {
+              "critical-success": "Fed and warm, the outcasts talk: they know which guard was paid, and by whom. The company has friends outside the walls now.",
+              "success": "A night of songs and sleep among friends. For one night, nobody minds the closed gate.",
+              "failure": "The food goes fast, and nobody says thank you. The company goes to sleep a little hungrier.",
+              "critical-failure": "In the morning, a purse is missing. Nobody saw anything, of course."
+            },
+            "guard": {
+              "critical-success": "The watch is quiet, and {actor} notices a rider leaving the town at midnight with the enemy’s colours. Somebody inside is still working for the enemy.",
+              "success": "A quiet night under the walls. The company wakes rested.",
+              "failure": "Nobody sleeps well with strangers all around. Morning comes grey and slow.",
+              "critical-failure": "Somebody gets to the packs anyway. The company leaves with lighter packs."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company leaves the outcasts with friends among them.",
+        "success": "The company leaves the walls rested.",
+        "failure": "The company leaves the walls no better off.",
+        "critical-failure": "The company leaves the walls poorer than it came."
+      },
+      "leave": ["The fires outside the walls dwindle behind the company."]
+    },
+    "move-bounty-hunters": {
+      "nodes": {
+        "start": {
+          "text": "A poster with the company’s faces, badly drawn, and a price that would buy a farm. Tonight, three bounty hunters are waiting at the crossroads inn, and they have seen the poster too. Their horses are tied outside. The company sees them before they see the company.",
+          "options": {
+            "fight": "Strike first",
+            "bribe": "Outbid the enemy",
+            "avoid": "Avoid the crossroads"
+          },
+          "outcomes": {
+            "fight": {
+              "critical-success": "The hunters are bound and left for the magistrate, with their own purses as the reward. The poster is torn down on the way out.",
+              "success": "The hunters run, and will think twice next time. The innkeeper pours the company a drink on the house.",
+              "failure": "The hunters fall back, but not before {actor} is cut. They will be back, with friends.",
+              "critical-failure": "One hunter escapes with a description of every one of the company. The poster will be better drawn next time."
+            },
+            "bribe": {
+              "critical-success": "For a modest sum, the hunters forget the company and remember who hired them. A name, a place, and a laugh at the enemy’s expense.",
+              "success": "The hunters take the gold and ride the other way. Gold is a language every hunter speaks.",
+              "failure": "They take the gold, and follow anyway. The company sees their fire behind it every night.",
+              "critical-failure": "They take the gold and sell the company twice. Now the whole road knows where to look."
+            },
+            "avoid": {
+              "auto": "The company sleeps in a ditch and takes the goat tracks at dawn. The hunters wait at the inn for nothing."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The hunters have become the hunted.",
+        "success": "The hunters are off the company’s trail, for now.",
+        "failure": "The hunters are still out there.",
+        "critical-failure": "The hunters are still out there, and they know more.",
+        "auto": "The crossroads is behind the company, and so, for now, are the hunters."
+      },
+      "leave": ["The poster flaps on its nail behind the company."]
+    },
+    "sworn-ambush": {
+      "nodes": {
+        "start": {
+          "text": "A tree has been felled across the road, and the company knows the trick before the first arrow flies. {Foe} has not forgotten, and has brought friends. Somewhere up the slope, a voice calls the company by name. It is not friendly.",
+          "options": {
+            "charge": "Charge the archers",
+            "around": "Go round through the woods"
+          },
+          "outcomes": {
+            "charge": {
+              "critical-success": "The ambush breaks in a moment. {Foe} runs, and leaves a purse behind.",
+              "success": "The attackers scatter into the trees, cursing. The grudge is not over, but it has been answered.",
+              "failure": "The archers fall back, but {actor} takes an arrow first. The arrow came with a message: this is not finished.",
+              "critical-failure": "The company is driven back, and the packs left on the road are gone by nightfall. The grudge has won this round."
+            },
+            "around": {
+              "critical-success": "{actor} leads the company behind the ambush. {Foe} finds the company standing behind, and drops the bow.",
+              "success": "The woods are thick, but nobody is hurt. The ambush waits for nothing, and the company is already far.",
+              "failure": "The company gets lost, and loses a day. At least the arrows missed.",
+              "critical-failure": "The woods were trapped too. {actor} steps into a snare."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The ambush has failed, and the grudge is a little lighter.",
+        "success": "The ambush is behind the company.",
+        "failure": "The company gets through, but the grudge goes on.",
+        "critical-failure": "The grudge has drawn blood."
+      },
+      "leave": ["The felled tree lies across the road behind the company."]
+    },
+    "sworn-slander": {
+      "nodes": {
+        "start": {
+          "text": "In the market square, people stop talking when the company passes. Someone has been here first: {foe} has told everyone that the company robs, cheats and lies. Prices have doubled for strangers. A child points and runs.",
+          "options": {
+            "answer": "Answer the lies in public",
+            "proof": "Find who spread it, and how"
+          },
+          "outcomes": {
+            "answer": {
+              "critical-success": "{actor} speaks from the fountain, and the crowd laughs at the slander. The lie turns against its teller.",
+              "success": "Some listen, and a few prices come back down. It is a start.",
+              "failure": "Nobody listens, and everything costs twice as much. The company leaves with lighter purses.",
+              "critical-failure": "The crowd jeers, and somebody throws a cabbage. The slander has stuck."
+            },
+            "proof": {
+              "critical-success": "{actor} finds the pedlar paid to spread the tale, and the pedlar pays the company to keep quiet. By evening, the slander is a joke at the inn.",
+              "success": "The tale is traced back to its source, and the town shrugs. The prices stay high, but the looks soften.",
+              "failure": "The trail goes cold, and the company pays the strangers’ price. Every purchase is a small humiliation.",
+              "critical-failure": "Asking questions makes it worse: the magistrate hears the company is \"harassing honest folk\". The company leaves before the magistrate does more than listen."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The slander is answered, and the town smiles again.",
+        "success": "The slander has lost some of its bite.",
+        "failure": "The slander follows the company out of town.",
+        "critical-failure": "The slander has become the company’s name."
+      },
+      "leave": ["Whispers follow the company to the gate."]
+    },
+    "sworn-sabotage": {
+      "nodes": {
+        "start": {
+          "text": "At dawn the camp wakes to a bad smell: the water skins have been cut, the bread soaked in lamp oil, and a sign scratched on a stone. {Foe} has been here in the night. Nobody heard a thing. The sign on the stone is a promise.",
+          "options": {
+            "track": "Follow the tracks",
+            "salvage": "Save what can be saved"
+          },
+          "outcomes": {
+            "track": {
+              "critical-success": "The tracks lead to a cache where the saboteur kept stolen food. The company takes it all back, and more.",
+              "success": "The tracks lead to a cold camp and a few forgotten loaves. Better than nothing.",
+              "failure": "The tracks vanish in a stream. The company comes back hungry and wet.",
+              "critical-failure": "The tracks lead into a pit full of stakes. Someone wanted the company to follow."
+            },
+            "salvage": {
+              "critical-success": "{actor} saves almost everything: oil washes off, skins can be sewn. The saboteur wasted a night.",
+              "success": "Half the food is lost, but the company can go on. Meals will be thin for a few days.",
+              "failure": "Almost nothing can be saved. The company sets out with empty packs.",
+              "critical-failure": "{actor} eats what looked safe, and spends the day sick. The oil was not the only thing in the bread."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The sabotage has fed the company instead.",
+        "success": "The camp is put back together.",
+        "failure": "The company moves on, hungrier.",
+        "critical-failure": "The company moves on hungry and hurting."
+      },
+      "leave": ["The scratched stone stays behind, a promise of more."]
+    },
+    "sworn-blades": {
+      "nodes": {
+        "start": {
+          "text": "Three strangers share the company’s table at the inn, too friendly, with too many knives. One of them lets the name slip with a smile: {foe} has paid well. The innkeeper looks everywhere but at the table. Nobody else is eating.",
+          "options": {
+            "first": "Turn the table over and fight",
+            "buy": "Pay them more to go away",
+            "slip": "Leave by the kitchen"
+          },
+          "outcomes": {
+            "first": {
+              "critical-success": "The hired blades end up in the stable trough, their fee in the company’s purse. The innkeeper has never seen anything like it.",
+              "success": "Broken chairs, broken noses, and the blades run. The innkeeper sweeps up, grumbling.",
+              "failure": "The fight wrecks the inn, and the innkeeper wants paying. The company pays, and sleeps in the stable.",
+              "critical-failure": "The watch arrives to find the company standing over bodies. No explanation will be enough."
+            },
+            "buy": {
+              "critical-success": "For a few coins, the blades leave, and say where the one who hired them sleeps tonight. The grudge has a hiding place now, and the company knows it.",
+              "success": "The blades shrug: gold is gold. Their master paid less.",
+              "failure": "They take the gold and come back at midnight anyway. The company sleeps with one eye open.",
+              "critical-failure": "They take the gold, and the knives come out. Paying twice did not buy peace."
+            },
+            "slip": {
+              "auto": "The company leaves its supper and the inn by the back door. The knives stay at the table, waiting."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The hired blades have earned the company’s pay instead.",
+        "success": "The hired blades are gone.",
+        "failure": "The hired blades are gone, at a cost.",
+        "critical-failure": "The hired blades have done what they were paid for.",
+        "auto": "The inn is left behind in the dark."
+      },
+      "leave": ["The inn’s lantern swings behind the company."]
+    },
+    "sworn-challenge": {
+      "nodes": {
+        "start": {
+          "text": "In front of a crowd at the crossroads, {foe} waits, and calls out the company by name: liars and cowards, says the challenge, unless one of them dares to answer it here and now. The crowd goes quiet. Every face turns towards the company. Somebody laughs. The challenge waits.",
+          "options": {
+            "accept": "Accept the challenge",
+            "talk": "Answer with words, not fists"
+          },
+          "outcomes": {
+            "accept": {
+              "critical-success": "{actor} wins, then offers a hand up. {Foe} takes it, red-faced, and the crowd cheers them both. The grudge is over.",
+              "success": "{actor} wins, and the crowd goes home satisfied. {Foe} does not.",
+              "failure": "{actor} loses in front of everyone. The grudge is fed for another season.",
+              "critical-failure": "{actor} loses badly, and the story will be told in every inn. The company leaves under jeers."
+            },
+            "talk": {
+              "critical-success": "{actor} owns the company’s wrongs before the crowd. {Foe} has nothing left to fight, and lets it go.",
+              "success": "The crowd thinks the company the wiser. The challenger is left standing alone.",
+              "failure": "The crowd wanted a fight, and calls the company cowards. The company leaves to whistles.",
+              "critical-failure": "Every word makes it worse; the crowd laughs the company out of the square. The grudge has a new story to tell."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The old grudge ends at the crossroads.",
+        "success": "The crossroads is behind the company, its name intact.",
+        "failure": "The crossroads is behind the company, its name in the dust.",
+        "critical-failure": "The crossroads has made the grudge worse."
+      },
+      "leave": ["The crowd’s voices fade behind the company."]
+    },
+    "sworn-door": {
+      "nodes": {
+        "start": {
+          "text": "An old friend of the company, met on an earlier road, opens the door just a crack. \"I can’t. {Foe} came by, and said what would happen to anyone who helps you.\" Behind the door, a child asks who is there.",
+          "options": {
+            "reassure": "Promise to protect the household",
+            "stay": "Wait for the foe to come back, and be there"
+          },
+          "outcomes": {
+            "reassure": {
+              "critical-success": "The door opens wide. A meal, a bed, and a friend who stands firm.",
+              "success": "Food is passed out through the window, with apologies. The friend will not meet the company’s eyes.",
+              "failure": "The door closes softly. Behind it, someone is crying.",
+              "critical-failure": "Fear wins: the friend sends word to {foe} that the company is here. The company leaves before dawn, betrayed by fear."
+            },
+            "stay": {
+              "critical-success": "When {foe} returns, the company is waiting, and asks only for peace. Faced with so many, the grudge is dropped.",
+              "success": "{Foe} sees the company at the door, and turns back. Not over, but not tonight.",
+              "failure": "Nobody comes. The company leaves at dawn, tired.",
+              "critical-failure": "{Foe} comes with more people than expected. The house is damaged in the fight."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The door stays open to the company.",
+        "success": "A friend is kept, if only just.",
+        "failure": "A friend’s door is closed now.",
+        "critical-failure": "A friend has been lost to the grudge."
+      },
+      "leave": ["A shutter closes behind the company."]
     }
   },
   "villains": {
     "villain-lantern-widow": {
       "name": "Vessaline Crowe",
-      "epithet": "the Lantern Widow"
+      "epithet": "the Lantern Widow",
+      "scheme": [
+        "{villain} is gathering lanterns along the coast, one drowned soul in each.",
+        "The lanterns burn on every quay now, and the boats steer by them onto the rocks.",
+        "One more night, and the great lighthouse will burn with every soul of the coast inside it."
+      ]
     },
     "villain-saltless-king": {
       "name": "Orrin Malhallow",
-      "epithet": "the Saltless King"
+      "epithet": "the Saltless King",
+      "scheme": [
+        "{villain} is buying up the salt pans, one bankrupt family at a time.",
+        "The salt has stopped reaching the markets; meat spoils and the winter stores rot.",
+        "If nobody stops him, the whole province will kneel for a handful of salt before the frost."
+      ]
     },
     "villain-grey-ledger": {
       "name": "Thaddeus Ilvarric",
-      "epithet": "Keeper of the Grey Ledger"
+      "epithet": "Keeper of the Grey Ledger",
+      "scheme": [
+        "{villain} is buying the debts of a whole valley, quietly, name by name.",
+        "The debts are being called in: farms change hands and whole families are sent to work them off.",
+        "When the last name is written in the grey ledger, the valley will belong to it, body and soul."
+      ]
     },
     "villain-bog-abbess": {
       "name": "Mother Sorrowmere",
-      "epithet": "the Bog Abbess"
+      "epithet": "the Bog Abbess",
+      "scheme": [
+        "{villain} is calling girls from the villages to the abbey in the reeds, and they go.",
+        "The bog is rising: paths sink, and the bell rings every night from under the water.",
+        "At the next new moon, the abbey will wake what sleeps beneath it, and the marsh will swallow the villages."
+      ]
     },
     "villain-smiling-knife": {
       "name": "Kestrel Vane",
-      "epithet": "the Smiling Knife"
+      "epithet": "the Smiling Knife",
+      "scheme": [
+        "{villain} is buying the city watch, captain by captain, with a smile and a purse.",
+        "The honest ones are dying in alleys now, and the others look away.",
+        "At the festival, the council will fall in one night, and the city will wake under a smiling master."
+      ]
     },
     "villain-hundred-voices": {
       "name": "Aubrel Sallow",
-      "epithet": "the Man of a Hundred Voices"
+      "epithet": "the Man of a Hundred Voices",
+      "scheme": [
+        "{villain} is stealing voices: a mayor here, a priest there, and nobody notices the change.",
+        "Orders nobody gave are obeyed; friends accuse friends in voices they trust.",
+        "Soon he will speak with the duke’s own voice, and declare whatever war he likes."
+      ]
     },
     "villain-ash-cartographer": {
       "name": "Ilsabet Morrow",
-      "epithet": "the Ash Cartographer"
+      "epithet": "the Ash Cartographer",
+      "scheme": [
+        "{villain} is drawing a new map of the province, and what she leaves off it burns.",
+        "Villages have vanished from the roads and from memory; only ash marks where they stood.",
+        "When her map is finished, every place left off it will burn in a single night."
+      ]
     },
     "villain-tithe-taker": {
       "name": "Corvin Haddeley",
-      "epithet": "the Tithe-Taker"
+      "epithet": "the Tithe-Taker",
+      "scheme": [
+        "{villain} is collecting a tithe nobody owes, from farms nobody protects.",
+        "Those who refused have lost their barns; those who paid have nothing left to sow.",
+        "By the harvest, the tithe will be paid in children sent to his mills, or the villages will burn."
+      ]
     },
     "villain-glass-child": {
       "name": "Wren Ottery",
-      "epithet": "the Glass Child"
+      "epithet": "the Glass Child",
+      "scheme": [
+        "{villain} is turning whatever the child loves into glass, to keep it forever.",
+        "Birds, dogs, then people: the glass spreads from the ruins, cold and beautiful.",
+        "When the glass reaches the valley, nothing there will ever move again."
+      ]
     },
     "villain-thorn-margrave": {
       "name": "Aldous Venner",
-      "epithet": "the Thorn Margrave"
+      "epithet": "the Thorn Margrave",
+      "scheme": [
+        "{villain} is planting thorns across the roads, closing the province hedge by hedge.",
+        "The hedges grow overnight now; travellers vanish in them and the hounds bay till dawn.",
+        "When the thorn wall closes, the province will be his hunting ground, and its people the game."
+      ]
     },
     "villain-drowned-choir": {
       "name": "Odile Fennick",
-      "epithet": "Mistress of the Drowned Choir"
+      "epithet": "Mistress of the Drowned Choir",
+      "scheme": [
+        "{villain} is gathering singers for her choir; the river keeps those who answer.",
+        "Every night the song is louder, and whole boats steer into the current to hear it.",
+        "When the choir is complete, the river will rise and carry every village on its banks into the song."
+      ]
     },
     "villain-rust-prophet": {
       "name": "Hollis Grane",
-      "epithet": "the Rust Prophet"
+      "epithet": "the Rust Prophet",
+      "scheme": [
+        "{villain} is preaching that iron is a sin, and his rust-water proves it.",
+        "Ploughs crumble, bridges sag, and the faithful bless the rot as a miracle.",
+        "At the great sermon, the rust-water will be poured into the wells, and no blade or nail will hold again."
+      ]
+    },
+    "villain-ember-saint": {
+      "name": "Odile Varrow",
+      "epithet": "the Ember Saint",
+      "scheme": [
+        "{villain} is burning the orchards of the hill country, one hedge at a time, and calls it a cleansing.",
+        "Her pilgrims carry the fire from farm to farm now, singing, and the smoke hides the sun.",
+        "At the feast of first frost, the old forest itself will burn, with every village in it."
+      ]
+    },
+    "villain-hollow-reeve": {
+      "name": "Corwen Slate",
+      "epithet": "the Hollow Reeve",
+      "scheme": [
+        "{villain} rides from hamlet to hamlet with a court of his own, and every verdict empties a house.",
+        "Whole hamlets stand empty now; the condemned walk north in chains to dig for him.",
+        "At the great assize, he will judge the whole valley at once, and nobody will be left to plough it."
+      ]
+    },
+    "villain-moth-sovereign": {
+      "name": "Teague Vell",
+      "epithet": "the Moth Sovereign",
+      "scheme": [
+        "{villain} has loosed grey moths over the villages, and each one that lands takes a memory away.",
+        "People forget the roads home, then their trades, then the names of their children.",
+        "On the night of the great swarm, the whole country will forget itself, and follow the light into the ruins."
+      ]
+    },
+    "villain-tide-broker": {
+      "name": "Brisa Callow",
+      "epithet": "the Tide Broker",
+      "scheme": [
+        "{villain} sells the tides: she opens the old sea gates for whoever pays, and the others drown.",
+        "The fields along the shore are white with salt now, and the river towns pay her a tithe in fear.",
+        "At the spring flood, she will open every gate at once, and buy the drowned land for nothing."
+      ]
+    },
+    "villain-barrow-fiddler": {
+      "name": "Tobiah Crane",
+      "epithet": "the Barrow Fiddler",
+      "scheme": [
+        "{villain} plays at night on the old barrows, and the dead under them begin to tap their feet.",
+        "The dead walk out to dance now, and whoever hears the tune too long joins the round.",
+        "On the longest night, he will lead the whole round down to the living, and it will never stop."
+      ]
+    },
+    "villain-winter-clerk": {
+      "name": "Ilse Morrow",
+      "epithet": "the Winter Clerk",
+      "scheme": [
+        "{villain} keeps the register of the seasons, and has stopped writing the word thaw.",
+        "The passes stay shut, the granaries run low, and the mountain towns sell her their stores to eat.",
+        "If the register is closed at year’s end, the winter will never end, and every town will be hers."
+      ]
     }
   },
   "goals": {
@@ -6415,6 +7382,30 @@
     "goal-rust-plague": {
       "title": "The Rust Plague",
       "text": "In the hill villages, tools, locks and blades rust overnight, and a wandering preacher calls it judgment. The preacher is {villain}, and the rust follows every sermon."
+    },
+    "goal-ashen-orchards": {
+      "title": "The Ashen Orchards",
+      "text": "Fires are eating the orchards of the hill country, and the survivors whisper a name: {villain}. Without fruit, the villages will not see the winter through."
+    },
+    "goal-empty-hamlets": {
+      "title": "The Empty Hamlets",
+      "text": "Whole hamlets stand empty along the road, doors open and soup cold on the table. The last traveller to come back spoke of {villain}."
+    },
+    "goal-stolen-names": {
+      "title": "The Stolen Names",
+      "text": "People wake without remembering their own children, and the healers can do nothing. Every rumour leads to {villain}."
+    },
+    "goal-drowned-fields": {
+      "title": "The Drowned Fields",
+      "text": "The sea comes further every month, and the fields along the shore are drowning in salt. Upstream, they say, {villain} keeps the reckoning."
+    },
+    "goal-endless-winter": {
+      "title": "The Endless Winter",
+      "text": "The thaw has not come; the passes stay shut and the granaries run low. The mountain folk blame {villain}, and they are seldom wrong."
+    },
+    "goal-missing-envoys": {
+      "title": "The Missing Envoys",
+      "text": "Three envoys set out to sign a peace and never arrived. Their last letter mentions {villain}. If the peace fails, the border will burn."
     }
   },
   "dire": {
@@ -6545,6 +7536,59 @@
         "Something is learned about {villain}. It may count when the time comes.",
         "One more piece of the puzzle. The company files it away.",
         "Now the company knows a little more about {villain}."
+      ],
+      "announce-move-lieutenant": [
+        "{villain} sends {lieutenant} ahead to deal with the company.",
+        "Word on the road: {lieutenant} has been given the company to hunt."
+      ],
+      "announce-move-closeTown": [
+        "Gold has changed hands in a town ahead: its gates will be closed to the company.",
+        "{villain} has bought a town council. The company is no longer welcome there."
+      ],
+      "announce-move-hostage": [
+        "{npc} has been taken. {villain} keeps a hostage now, and the company knows why.",
+        "A message: {npc} is in the hands of {villain}, and will stay there unless the company comes."
+      ],
+      "announce-move-bounty": [
+        "Posters go up in every inn: a price on the company’s heads, paid by {villain}.",
+        "{villain} has put a bounty on the company. Every stranger is a question now."
+      ],
+      "announce-move-ward": [
+        "{villain} has raised a ward. Blades and spells will slide off it, unless the company learns what it hides.",
+        "Strange lights over the enemy’s hold: {villain} is protecting the place with old magic."
+      ],
+      "announce-move-ally": [
+        "{npc} has been seen drinking with the enemy’s people. {villain} has bought another friend.",
+        "{villain} has found a new ally on the company’s road: {npc} has taken the enemy’s coin."
+      ],
+      "announce-scheme": [
+        "Meanwhile, the enemy’s plan moves on.",
+        "Elsewhere, {villain} has not been idle."
+      ],
+      "announce-returning": [
+        "An old enemy is back: {villain} escaped once, and has not forgotten the company."
+      ],
+      "announce-sworn": ["{Foe} swears to make the company pay, and means it."],
+      "announce-amends": [
+        "The grudge is laid to rest. {Foe} will trouble the company no more."
+      ],
+      "end-bittersweet-escaped": [
+        "The plan is stopped, but {villain} is not. Somewhere, the enemy is already planning the next one."
+      ],
+      "end-bittersweet-fallen": [
+        "{villain} is gone for good, but the cost was high."
+      ],
+      "end-bittersweet-banished": [
+        "{villain} is driven out of this land, and will not come back easily. Not everything could be saved."
+      ],
+      "end-bittersweet-holds": [
+        "The company leaves with what it came for, but {villain} still holds the place."
+      ],
+      "end-defeat-escaped": [
+        "{villain} got what was wanted, and is gone. The company will hear that name again."
+      ],
+      "end-defeat-holds": [
+        "{villain} holds the land now, and the company can only walk away."
       ]
     },
     "epic": {
@@ -6654,6 +7698,52 @@
         "A secret torn from the dark! {villain} has one less shadow to hide in!",
         "Knowledge, sharper than any sword! The heroes learn what {villain} would keep hidden!",
         "Lo, a thread of truth! The tapestry of {villain} begins to unravel!"
+      ],
+      "announce-move-lieutenant": [
+        "From the shadow of {villain}, a servant rises: {lieutenant} walks the road to meet the heroes!"
+      ],
+      "announce-move-closeTown": [
+        "Walls rise against the heroes! The gold of {villain} has shut a city’s heart!"
+      ],
+      "announce-move-hostage": [
+        "Infamy! {npc} is torn from home and held by {villain}! Who will answer this outrage?"
+      ],
+      "announce-move-bounty": [
+        "A price is set upon the heroes’ heads! Let every blade-for-hire hear it, and tremble at the task!"
+      ],
+      "announce-move-ward": [
+        "A shield of sorcery wraps {villain}! Only a secret of the enemy can shatter it!"
+      ],
+      "announce-move-ally": [
+        "Treachery spreads like ink in water: {npc} now serves {villain}!"
+      ],
+      "announce-scheme": ["Hear how the darkness grows!"],
+      "announce-returning": [
+        "From the ashes of defeat, {villain} returns, vengeance burning bright!"
+      ],
+      "announce-sworn": [
+        "A vow of vengeance is spoken! {Foe} will hound the heroes to the ends of the earth!"
+      ],
+      "announce-amends": [
+        "Old wounds close, and an enemy becomes a stranger once more!"
+      ],
+      "end-bittersweet-escaped": [
+        "The dark design is broken, yet {villain} slips into the night! This tale is not over!"
+      ],
+      "end-bittersweet-fallen": [
+        "The foe has fallen! Mourn the price, and remember it!"
+      ],
+      "end-bittersweet-banished": [
+        "Banished! {villain} is cast beyond the borders, though the land still bears the scars!"
+      ],
+      "end-bittersweet-holds": [
+        "A prize is won, but the fortress of {villain} still stands!"
+      ],
+      "end-defeat-escaped": [
+        "The enemy triumphs and vanishes, laughing! But the heroes swear: they will meet again!"
+      ],
+      "end-defeat-holds": [
+        "Darkness reigns where the heroes fell back! Their day will come again!"
       ]
     },
     "sarcastic": {
@@ -6757,6 +7847,50 @@
         "Look at that, an actual clue. Try not to forget it.",
         "The company learned something about {villain}. A first, perhaps.",
         "Something useful, for once. Write it down."
+      ],
+      "announce-move-lieutenant": [
+        "{villain} cannot be bothered personally, so {lieutenant} gets the job. Flattering."
+      ],
+      "announce-move-closeTown": [
+        "One town fewer to visit. {villain} bought the gatekeepers. Cheaper than an army, really."
+      ],
+      "announce-move-hostage": [
+        "{villain} took {npc}. Making friends on the road was always going to cost something."
+      ],
+      "announce-move-bounty": [
+        "Good news: the company is worth a lot of money. Bad news: to everyone."
+      ],
+      "announce-move-ward": [
+        "{villain} has bought magical armour. Hitting harder will not work. Thinking might."
+      ],
+      "announce-move-ally": [
+        "{npc} switched sides. To be fair, {villain} pays better."
+      ],
+      "announce-scheme": ["While the company dawdled, {villain} did not."],
+      "announce-returning": [
+        "Remember {villain}? The one the company let go? Well."
+      ],
+      "announce-sworn": [
+        "{Foe} now hates the company personally. Another one for the list."
+      ],
+      "announce-amends": ["{Foe} has forgiven the company. Somebody had to."],
+      "end-bittersweet-escaped": [
+        "The plan failed. {villain} did not stay to discuss it. Expect a sequel."
+      ],
+      "end-bittersweet-fallen": [
+        "{villain} is finished. So is a good part of the company’s luck."
+      ],
+      "end-bittersweet-banished": [
+        "{villain} has been sent away. Like a bad guest. Who broke everything first."
+      ],
+      "end-bittersweet-holds": [
+        "Half a victory. {villain} keeps the other half, and the house."
+      ],
+      "end-defeat-escaped": [
+        "{villain} won, and left before the company could even complain about it."
+      ],
+      "end-defeat-holds": [
+        "{villain} owns the place now. The company owns some bruises."
       ]
     }
   },
@@ -7083,6 +8217,11 @@
       "A pedlar swears that {villain} has been seen again, and this time nobody laughs.",
       "Children play a game where one of them is {villain}. Their parents make them stop.",
       "The notice on the inn door is torn and faded, but the name on it is clear: {villain}."
+    ],
+    "returning": [
+      "{villain} is back. The company remembers {place} and how the enemy slipped away; it seems the enemy remembers too.",
+      "Old news, new fears: {Place} saw {villain} run once, and now the enemy is back, stronger, they say.",
+      "In an inn, a face on a poster: {villain}. {Place} was the last place the enemy was seen, the day the company let the enemy go."
     ]
   },
   "recruits": {
@@ -7739,6 +8878,150 @@
       "unknown": "The name of the enemy's right hand is still unknown.",
       "option": "Steal the deacon's flask",
       "study": "Silas Marr keeps the flask on his belt, on the right side."
+    },
+    "clue-ember-saint-weakness": {
+      "found": "Odile Varrow's fire answers to her prayer: water from a spring she has not blessed puts it out at once.",
+      "unknown": "What {villain} fears remains in shadow.",
+      "option": "Carry water from an unblessed spring into the fire",
+      "study": "The spring under the old mill was never blessed by anyone."
+    },
+    "clue-ember-saint-wayIn": {
+      "found": "Her chapel in the burnt wood has a charcoal-burners' tunnel that the flames never reached.",
+      "unknown": "The way into the enemy's refuge is still unknown.",
+      "option": "Crawl in through the charcoal tunnel",
+      "study": "The tunnel comes up behind the altar, under a loose slab."
+    },
+    "clue-ember-saint-truePlan": {
+      "found": "Odile Varrow is not cleansing anything: the burnt land is promised to the lowland lords who pay her.",
+      "unknown": "What {villain} truly intends remains in shadow.",
+      "option": "Show the pilgrims the deeds of sale she keeps",
+      "study": "The deeds are sealed in wax with a lowland crest."
+    },
+    "clue-ember-saint-lieutenant": {
+      "found": "Her torch-bearer, Brother Cail, lights every fire from the one lamp he never lets go out.",
+      "unknown": "The name of the enemy's right hand is still unknown.",
+      "option": "Snuff out the torch-bearer's lamp",
+      "study": "Brother Cail sleeps with the lamp beside him, and wakes at the slightest draught."
+    },
+    "clue-hollow-reeve-weakness": {
+      "found": "Corwen Slate's authority rests on a seal he forged: shown to a true judge, it unmakes every verdict.",
+      "unknown": "What {villain} fears remains in shadow.",
+      "option": "Hold up the forged seal before his court",
+      "study": "An old magistrate in the free city can swear to the forgery."
+    },
+    "clue-hollow-reeve-wayIn": {
+      "found": "His court sits in a requisitioned granary whose loading door is never barred.",
+      "unknown": "The way into the enemy's refuge is still unknown.",
+      "option": "Climb in through the loading door",
+      "study": "The loading door opens onto the room where the prisoners wait."
+    },
+    "clue-hollow-reeve-insideAlly": {
+      "found": "His usher, Pim Arlow, keeps a list of the innocents he helped condemn and cannot sleep.",
+      "unknown": "Whether anyone close to the enemy would turn is still unknown.",
+      "option": "Ask the usher to read his list aloud",
+      "study": "Pim Arlow drinks alone at the tavern by the ford every evening."
+    },
+    "clue-hollow-reeve-lieutenant": {
+      "found": "His bailiff, Tamsin Bray, holds the key to every chain the condemned wear.",
+      "unknown": "The name of the enemy's right hand is still unknown.",
+      "option": "Take the bailiff's key",
+      "study": "Tamsin Bray hangs the key on a nail by the door when she eats."
+    },
+    "clue-moth-sovereign-weakness": {
+      "found": "Teague Vell's moths cannot bear smoke from green wood: they drop and the memories fly home.",
+      "unknown": "What {villain} fears remains in shadow.",
+      "option": "Light green wood and fill the hall with smoke",
+      "study": "Green alder smokes the thickest, the woodcutters say."
+    },
+    "clue-moth-sovereign-wayIn": {
+      "found": "The ruined observatory where the swarm sleeps has a stair inside its broken chimney.",
+      "unknown": "The way into the enemy's refuge is still unknown.",
+      "option": "Climb the stair in the broken chimney",
+      "study": "The stair is safe only at noon, when the moths are asleep."
+    },
+    "clue-moth-sovereign-truePlan": {
+      "found": "Teague Vell is not stealing memories for spite: every one feeds a lamp meant to bring back a lost sibling.",
+      "unknown": "What {villain} truly intends remains in shadow.",
+      "option": "Speak to the Sovereign of the sibling who is gone",
+      "study": "The sibling's name is carved on the lamp's base, half worn away."
+    },
+    "clue-moth-sovereign-lieutenant": {
+      "found": "The keeper of the cocoons, Grizel Hart, tends the swarm and alone knows how to wake it.",
+      "unknown": "The name of the enemy's right hand is still unknown.",
+      "option": "Steal the keeper's waking bell",
+      "study": "Grizel Hart rings a small brass bell at dusk; without it, the cocoons stay shut."
+    },
+    "clue-tide-broker-weakness": {
+      "found": "Brisa Callow's gates obey a single brass wheel: jammed, it locks the sea out for good.",
+      "unknown": "What {villain} fears remains in shadow.",
+      "option": "Jam the brass wheel of the sea gates",
+      "study": "A crowbar of good iron, wedged in the spokes, is enough."
+    },
+    "clue-tide-broker-wayIn": {
+      "found": "Her counting-house on the dyke has a drain that floods only at high tide.",
+      "unknown": "The way into the enemy's refuge is still unknown.",
+      "option": "Wade in through the drain at low tide",
+      "study": "The drain stays dry for the length of a short prayer after the ebb."
+    },
+    "clue-tide-broker-insideAlly": {
+      "found": "Her bookkeeper, Wenna Duff, lost her own farm to the salt and keeps a copy of every contract.",
+      "unknown": "Whether anyone close to the enemy would turn is still unknown.",
+      "option": "Ask the bookkeeper for the contracts",
+      "study": "Wenna Duff walks the dyke alone each morning before the office opens."
+    },
+    "clue-tide-broker-lieutenant": {
+      "found": "Her sluice-master, Jory Fenwake, turns the gates himself and trusts nobody with the wheel.",
+      "unknown": "The name of the enemy's right hand is still unknown.",
+      "option": "Draw the sluice-master away from the wheel",
+      "study": "Jory Fenwake cannot resist a wager on the tide."
+    },
+    "clue-barrow-fiddler-weakness": {
+      "found": "Tobiah Crane's tune holds only while the bow keeps moving: a broken string ends the dance.",
+      "unknown": "What {villain} fears remains in shadow.",
+      "option": "Cut a string of his fiddle",
+      "study": "The fiddle has a cracked peg that slips if the fiddle is knocked."
+    },
+    "clue-barrow-fiddler-wayIn": {
+      "found": "The great barrow where he plays has a shepherd’s shelter dug into its back.",
+      "unknown": "The way into the enemy's refuge is still unknown.",
+      "option": "Go in through the shepherd's shelter",
+      "study": "The shelter is hidden by a hawthorn that the dancers never touch."
+    },
+    "clue-barrow-fiddler-truePlan": {
+      "found": "Tobiah Crane does not want the dead: he wants the living to take their place, so that the barrows may hold his own wife again.",
+      "unknown": "What {villain} truly intends remains in shadow.",
+      "option": "Play him the song his wife sang",
+      "study": "An old woman of the hills still remembers the song, a lullaby."
+    },
+    "clue-barrow-fiddler-lieutenant": {
+      "found": "His gravedigger, Hild Mossop, opens the barrows one by one so the dead can hear.",
+      "unknown": "The name of the enemy's right hand is still unknown.",
+      "option": "Fill in the gravedigger's fresh trench",
+      "study": "Hild Mossop always opens the next barrow at dawn, alone."
+    },
+    "clue-winter-clerk-weakness": {
+      "found": "Ilse Morrow's winter is written in ink that thaws by a hearth: a wet page lets spring through.",
+      "unknown": "What {villain} fears remains in shadow.",
+      "option": "Throw the register into the hearth",
+      "study": "The register never leaves her desk, beside the only fire in the tower."
+    },
+    "clue-winter-clerk-wayIn": {
+      "found": "Her tower of records has a coal hoist that runs up to the archive floor.",
+      "unknown": "The way into the enemy's refuge is still unknown.",
+      "option": "Ride up in the coal hoist",
+      "study": "The hoist creaks only on its way down."
+    },
+    "clue-winter-clerk-insideAlly": {
+      "found": "Her copyist, Benet Ware, has a sister snowed in beyond the pass and wants spring back.",
+      "unknown": "Whether anyone close to the enemy would turn is still unknown.",
+      "option": "Ask the copyist to leave a page blank",
+      "study": "Benet Ware copies the register every night by candlelight."
+    },
+    "clue-winter-clerk-lieutenant": {
+      "found": "Her frost-warden, Garrick Sleet, carries the seal without which no season can be written.",
+      "unknown": "The name of the enemy's right hand is still unknown.",
+      "option": "Steal the frost-warden's seal",
+      "study": "Garrick Sleet wears the seal on a cord under his furs."
     }
   },
   "noReturn": {
@@ -7936,6 +9219,276 @@
       "fog": "Fog",
       "storm": "Storm",
       "snow": "Snow"
+    }
+  },
+  "lieutenants": {
+    "lt-lantern-widow-1": {
+      "name": "Pell Ashgrove",
+      "epithet": "keeper of the lighthouse key",
+      "gender": "m"
+    },
+    "lt-lantern-widow-2": {
+      "name": "Nella Brine",
+      "epithet": "the lamp-trimmer",
+      "gender": "f"
+    },
+    "lt-saltless-king-1": {
+      "name": "Saska Dunmere",
+      "epithet": "the undefeated captain",
+      "gender": "f"
+    },
+    "lt-saltless-king-2": {
+      "name": "Hobb Greyling",
+      "epithet": "the salt-reeve",
+      "gender": "m"
+    },
+    "lt-grey-ledger-1": {
+      "name": "Hesper Quill",
+      "epithet": "who never forgets a face",
+      "gender": "f"
+    },
+    "lt-grey-ledger-2": {
+      "name": "Ambrose Tallow",
+      "epithet": "the bonded scribe",
+      "gender": "m"
+    },
+    "lt-bog-abbess-1": {
+      "name": "Osric Fale",
+      "epithet": "the bell-ringer",
+      "gender": "m"
+    },
+    "lt-bog-abbess-2": {
+      "name": "Sister Agnet",
+      "epithet": "the eldest novice",
+      "gender": "f"
+    },
+    "lt-smiling-knife-1": {
+      "name": "Abel Thorne",
+      "epithet": "the quiet signaller",
+      "gender": "m"
+    },
+    "lt-smiling-knife-2": {
+      "name": "Maud Ferrin",
+      "epithet": "the poisoner of the guild",
+      "gender": "f"
+    },
+    "lt-hundred-voices-1": {
+      "name": "Gorran",
+      "epithet": "the mute bodyguard",
+      "gender": "m"
+    },
+    "lt-hundred-voices-2": {
+      "name": "Liss Harrow",
+      "epithet": "the go-between",
+      "gender": "f"
+    },
+    "lt-ash-cartographer-1": {
+      "name": "Bram Hale",
+      "epithet": "the surveyor with the lamp",
+      "gender": "m"
+    },
+    "lt-ash-cartographer-2": {
+      "name": "Cinder Wole",
+      "epithet": "the chain-bearer",
+      "gender": "f"
+    },
+    "lt-tithe-taker-1": {
+      "name": "Hamm Corridge",
+      "epithet": "the giant bailiff",
+      "gender": "m"
+    },
+    "lt-tithe-taker-2": {
+      "name": "Prudence Sallis",
+      "epithet": "the counter of sacks",
+      "gender": "f"
+    },
+    "lt-glass-child-1": {
+      "name": "Splinter",
+      "epithet": "the glass hound",
+      "gender": "m"
+    },
+    "lt-glass-child-2": {
+      "name": "Ysolde Pane",
+      "epithet": "the mirror-keeper",
+      "gender": "f"
+    },
+    "lt-thorn-margrave-1": {
+      "name": "Garret Shale",
+      "epithet": "the huntsman",
+      "gender": "m"
+    },
+    "lt-thorn-margrave-2": {
+      "name": "Briar Lusk",
+      "epithet": "the hedge-witch",
+      "gender": "f"
+    },
+    "lt-drowned-choir-1": {
+      "name": "Father Merrow",
+      "epithet": "the drowned cantor",
+      "gender": "m"
+    },
+    "lt-drowned-choir-2": {
+      "name": "Ilka Weir",
+      "epithet": "the ferrywoman",
+      "gender": "f"
+    },
+    "lt-rust-prophet-1": {
+      "name": "Silas Marr",
+      "epithet": "the deacon of the flask",
+      "gender": "m"
+    },
+    "lt-rust-prophet-2": {
+      "name": "Greta Scorch",
+      "epithet": "the iron-eater",
+      "gender": "f"
+    },
+    "lt-ember-saint-1": {
+      "name": "Brother Cail",
+      "epithet": "the torch-bearer",
+      "gender": "m"
+    },
+    "lt-ember-saint-2": {
+      "name": "Maud Tenter",
+      "epithet": "the ash-gatherer",
+      "gender": "f"
+    },
+    "lt-hollow-reeve-1": {
+      "name": "Tamsin Bray",
+      "epithet": "the bailiff with the chain",
+      "gender": "f"
+    },
+    "lt-hollow-reeve-2": {
+      "name": "Odo Frisk",
+      "epithet": "the hanging clerk",
+      "gender": "m"
+    },
+    "lt-moth-sovereign-1": {
+      "name": "Grizel Hart",
+      "epithet": "the keeper of the cocoons",
+      "gender": "f"
+    },
+    "lt-moth-sovereign-2": {
+      "name": "Ash",
+      "epithet": "the child with grey wings",
+      "gender": "n"
+    },
+    "lt-tide-broker-1": {
+      "name": "Jory Fenwake",
+      "epithet": "the sluice-master",
+      "gender": "m"
+    },
+    "lt-tide-broker-2": {
+      "name": "Ottilie Rook",
+      "epithet": "the toll-singer",
+      "gender": "f"
+    },
+    "lt-barrow-fiddler-1": {
+      "name": "Hild Mossop",
+      "epithet": "the gravedigger",
+      "gender": "f"
+    },
+    "lt-barrow-fiddler-2": {
+      "name": "Lorn",
+      "epithet": "the dancer who does not tire",
+      "gender": "m"
+    },
+    "lt-winter-clerk-1": {
+      "name": "Garrick Sleet",
+      "epithet": "the frost-warden",
+      "gender": "m"
+    },
+    "lt-winter-clerk-2": {
+      "name": "Edda Pale",
+      "epithet": "the stamp-bearer",
+      "gender": "f"
+    }
+  },
+  "moves": {
+    "lieutenant": [
+      "{villain} sends {lieutenant} ahead to deal with the company.",
+      "Word on the road: {lieutenant} has been given the company to hunt."
+    ],
+    "closeTown": [
+      "Gold has changed hands in a town ahead: its gates will be closed to the company.",
+      "{villain} has bought a town council. The company is no longer welcome there."
+    ],
+    "hostage": [
+      "{npc} has been taken. {villain} keeps a hostage now, and the company knows why.",
+      "A message: {npc} is in the hands of {villain}, and will stay there unless the company comes."
+    ],
+    "bounty": [
+      "Posters go up in every inn: a price on the company’s heads, paid by {villain}.",
+      "{villain} has put a bounty on the company. Every stranger is a question now."
+    ],
+    "ward": [
+      "{villain} has raised a ward. Blades and spells will slide off it, unless the company learns what it hides.",
+      "Strange lights over the enemy’s hold: {villain} is protecting the place with old magic."
+    ],
+    "ally": [
+      "{npc} has been seen drinking with the enemy’s people. {villain} has bought another friend.",
+      "{villain} has found a new ally on the company’s road: {npc} has taken the enemy’s coin."
+    ]
+  },
+  "foes": {
+    "toll-captain": {
+      "name": "the toll captain with the broken nose",
+      "gender": "m"
+    },
+    "drovers": {
+      "name": "the drovers’ foreman",
+      "gender": "m"
+    },
+    "cardsharp": {
+      "name": "the cardsharp in the velvet coat",
+      "gender": "m"
+    },
+    "miller-widow": {
+      "name": "the miller’s widow",
+      "gender": "f"
+    },
+    "market-stranger": {
+      "name": "the stranger from the market",
+      "gender": "n"
+    },
+    "false-guide": {
+      "name": "the false guide",
+      "gender": "m"
+    },
+    "courier": {
+      "name": "the unhorsed courier",
+      "gender": "m"
+    },
+    "farmer": {
+      "name": "the farmer of the burnt farm",
+      "gender": "f"
+    },
+    "hunt-lord": {
+      "name": "the lord of the hunt",
+      "gender": "m"
+    },
+    "tower-captain": {
+      "name": "the captain of the watchtower",
+      "gender": "f"
+    },
+    "slighted-noble": {
+      "name": "the slighted noble",
+      "gender": "f"
+    },
+    "tinker": {
+      "name": "the false tinker",
+      "gender": "m"
+    },
+    "envoy": {
+      "name": "the envoy in grey",
+      "gender": "m"
+    },
+    "fair-warden": {
+      "name": "the warden of the fair",
+      "gender": "m"
+    },
+    "smuggler-chief": {
+      "name": "the smugglers’ chief",
+      "gender": "f"
     }
   }
 }

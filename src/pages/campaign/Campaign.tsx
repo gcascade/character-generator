@@ -55,6 +55,7 @@ import {
   PLACE_ICONS,
 } from '../../components/campaign/decisionPanel/DecisionPanel';
 import {
+  castMember,
   characterOf,
   dangerOf,
   seasonOf,
@@ -63,6 +64,8 @@ import {
 import HintChip from '../../components/common/hintChip/HintChip';
 import SkyChip from '../../components/campaign/skyChip/SkyChip';
 import {
+  endLine,
+  endTitleKey,
   exitOf,
   goalOf,
   leavingLine,
@@ -73,6 +76,7 @@ import {
   renderDecision,
   renderEntry,
   villainOf,
+  type DialogueLine,
 } from '../../content/campaignText';
 import { SPEED_STEPS, voiceFor } from '../../content/storedPlayback';
 import useArena from '../../hooks/useArena';
@@ -110,6 +114,8 @@ const taleLines = (
   voice: ReturnType<typeof voiceFor>,
   locale: ReturnType<typeof useLocale>['locale'],
   scene: string,
+  /** Spec 020 stage 4: the scene told as speech, when it is a dialogue. */
+  dialogue?: DialogueLine[],
 ): TaleLine[] => {
   const say = (
     line: Parameters<typeof narratorLine>[0],
@@ -140,6 +146,13 @@ const taleLines = (
   // Spec 020 stage 3: the company leaves the scene that just ended, before what comes next.
   const leaving = at >= 0 && leavingLine(campaign, state, at, locale);
   if (leaving) lines.push({ text: leaving, leaving: true });
+  // The campaign or the arc opens: the season, the place, the company (maintainer feedback); an adversary who comes
+  // back is announced right after (spec 020 stage 4).
+  if (state.log.every((e) => e.kind === 'announcement')) {
+    for (const text of openingLines(campaign, state, locale))
+      lines.push({ text });
+    lines.push(say('opening'));
+  }
   // Time told by the narrator: the season, hunger, the adversary's advance (stage 2).
   for (const entry of announced) {
     lines.push({
@@ -156,14 +169,8 @@ const taleLines = (
     return lines;
   }
   if (state.pending?.kind === 'arcEnd') {
-    lines.push(say(`end-${state.pending.ending}`));
+    lines.push(say(endLine(state, state.arc, state.pending.ending, locale)));
     return lines;
-  }
-  if (!state.log.length) {
-    // The campaign or the arc opens: the season, the place, the company (maintainer feedback).
-    for (const text of openingLines(campaign, state, locale))
-      lines.push({ text });
-    lines.push(say('opening'));
   }
   // In town, the streets and a building are described once, not after every purchase (stage 3).
   const inTown = last?.kind === 'town' || last?.kind === 'service';
@@ -174,7 +181,19 @@ const taleLines = (
     // Spec 020 stage 3: a new scene opens on its sky and its place.
     const setting = pendingSetting(campaign, state, locale);
     if (setting) lines.push({ text: setting });
-    lines.push({ text: scene });
+    if (dialogue) {
+      // The scene's first sentence sets the stage; then the people speak. Screen readers keep the whole text.
+      const stage = scene.split(/(?<=[.!?])\s+/)[0];
+      lines.push({ text: stage });
+      lines.push({
+        text: scene,
+        dialogue: dialogue.map((line) => ({
+          ...line,
+          ...(line.member && { character: characterOf(campaign, line.member) }),
+          ...(line.cast && { npc: castMember(campaign, line.cast)?.npc }),
+        })),
+      });
+    } else lines.push({ text: scene });
   }
   return lines;
 };
@@ -212,7 +231,14 @@ const Play: FC<{ id: string }> = ({ id }) => {
         text: renderEntry(shownOutcome, state, campaign, locale),
         exit: exitOf(state, campaign, at, locale),
       },
-      lines: taleLines(campaign, state, voice, locale, decision?.text ?? ''),
+      lines: taleLines(
+        campaign,
+        state,
+        voice,
+        locale,
+        decision?.text ?? '',
+        decision?.dialogue,
+      ),
       last,
     };
   }, [playing, locale, voice]);
@@ -416,7 +442,7 @@ const Play: FC<{ id: string }> = ({ id }) => {
                 />
                 {state.pending?.kind === 'arcEnd' && (
                   <Typography variant="h5" component="p">
-                    {t(`arcEnd.title.${state.pending.ending}`)}
+                    {t(endTitleKey(state, state.arc, state.pending.ending))}
                   </Typography>
                 )}
                 {view.decision && (
