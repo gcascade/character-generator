@@ -80,7 +80,7 @@ const SharedArc: FC<SharedArcProps> = ({
         </Typography>
         <CampaignMap map={map} itinerary={itinerary} />
       </Box>
-      <Trail quest={quest} />
+      <Trail quest={quest} untitled />
       {quest.clues.some((c) => c.found) && (
         // Spec 020 stage 2: what the company had learned by the end of the shared arc.
         <Box component="section" aria-label={t('campaign.quest.known')}>

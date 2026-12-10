@@ -17,6 +17,8 @@ type TrailProps = {
   fresh?: string[];
   /** Stage 6, phone: the map's medallion in the trail's corner. */
   corner?: ReactNode;
+  /** The page already shows the quest's title (shared arcs). */
+  untitled?: boolean;
 };
 
 /** The road drawn by the trail: from the company's start to the lair, winding. */
@@ -27,7 +29,7 @@ const ROAD = 'M 1 18 C 12 30, 22 6, 34 16 S 56 26, 66 14 S 84 6, 92 12';
  * that ends at the adversary's lair (named), with a seal for each clue found on the way. No number, no step, no
  * tick: the banner's place and the seals are all there is (FR-032).
  */
-const Trail: FC<TrailProps> = ({ quest, fresh = [], corner }) => {
+const Trail: FC<TrailProps> = ({ quest, fresh = [], corner, untitled }) => {
   const t = useT();
   const gradient = `trail-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   // Arcs begun before the plot have no acts: the page's goal is all they show.
@@ -61,7 +63,7 @@ const Trail: FC<TrailProps> = ({ quest, fresh = [], corner }) => {
           {quest.actName}
         </Typography>
         <Typography
-          component="h2"
+          component={untitled ? 'p' : 'h2'}
           sx={{
             fontFamily: DISPLAY_FONT,
             fontWeight: 700,

@@ -93,8 +93,10 @@ const CampaignMap: FC<CampaignMapProps> = ({ map, itinerary, focus, tall }) => {
       >
         <Box
           component="svg"
-          role="img"
-          aria-label={t('campaign.map.label')}
+          // The minimap is a picture of the full map, which tells everything (stage 6).
+          role={focus ? undefined : 'img'}
+          aria-label={focus ? undefined : t('campaign.map.label')}
+          aria-hidden={focus ? true : undefined}
           viewBox={`${x} ${y} ${width} ${height}`}
           width={focus ? '100%' : width}
           height={focus ? undefined : height}
@@ -161,7 +163,7 @@ const CampaignMap: FC<CampaignMapProps> = ({ map, itinerary, focus, tall }) => {
             <Tooltip key={p.key} title={hintOf(p)} enterTouchDelay={0} arrow>
               <Box
                 component="g"
-                tabIndex={0}
+                tabIndex={focus ? undefined : 0}
                 aria-label={hintOf(p)}
                 aria-current={p.current ? 'location' : undefined}
                 transform={`translate(${p.x} ${p.y})`}

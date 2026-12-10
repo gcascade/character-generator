@@ -81,7 +81,7 @@ describe('Trail (spec 020)', () => {
     unmount();
     reduceMotion();
     const view = render(<Trail quest={quest} fresh={[kind]} />);
-    // eslint-disable-next-line testing-library/no-node-access
+    // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
     expect(view.container.querySelector('.trail-seal-new')).toBeNull();
     vi.unstubAllGlobals();
   });

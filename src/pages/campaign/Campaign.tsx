@@ -1,70 +1,46 @@
+import { Add as NewIcon, ArrowBack as BackIcon } from '@mui/icons-material';
 import {
-  Add as NewIcon,
-  ArrowBack as BackIcon,
-  ExpandMore as ExpandIcon,
-  Flag as RetireIcon,
-  Share as ShareIcon,
-} from '@mui/icons-material';
-import {
-  Accordion,
-  AccordionDetails,
-  AccordionSummary,
   Alert,
   Box,
   Button,
   CircularProgress,
-  Paper,
   Typography,
+  useMediaQuery,
+  useTheme,
 } from '@mui/material';
 import React, { FC, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router';
 import NarratorPicker from '../../components/arena/narratorPicker/NarratorPicker';
 import CampaignList from '../../components/campaign/campaignList/CampaignList';
-import CompanySheet from '../../components/campaign/companySheet/CompanySheet';
+import CharacterSheet from '../../components/campaign/characterSheet/CharacterSheet';
 import DecisionPanel from '../../components/campaign/decisionPanel/DecisionPanel';
-import { epilogueOf } from '../../content/campaignEpilogue';
 import DiceRoll from '../../components/campaign/diceRoll/DiceRoll';
-import { reducedMotion } from '../../hooks/useTypewriter';
-import Journal from '../../components/campaign/journal/Journal';
-import CampaignMap from '../../components/campaign/campaignMap/CampaignMap';
-import { itineraryOf, mapOf } from '../../content/campaignMap';
+import GameBar from '../../components/campaign/gameBar/GameBar';
+import MiniMap, { MapDialog } from '../../components/campaign/miniMap/MiniMap';
+import OutcomeView from '../../components/campaign/outcomeView/OutcomeView';
+import PartyComposer from '../../components/campaign/partyComposer/PartyComposer';
+import PartyFrames from '../../components/campaign/partyFrames/PartyFrames';
+import QuestJournal from '../../components/campaign/questJournal/QuestJournal';
+import ScenePage from '../../components/campaign/scenePage/ScenePage';
 import SharedArc from '../../components/campaign/sharedArc/SharedArc';
+import TabBar, {
+  TAB_BAR_HEIGHT,
+} from '../../components/campaign/tabBar/TabBar';
+import TaleView, {
+  type TaleLine,
+} from '../../components/campaign/taleView/TaleView';
+import Trail from '../../components/campaign/trail/Trail';
 import ExportMenu from '../../components/common/exportMenu/ExportMenu';
+import PageTitle from '../../components/common/pageTitle/PageTitle';
 import ShareDialog from '../../components/common/share/ShareDialog';
+import { castMember, characterOf } from '../../content/campaign';
 import {
   chronicleHtml,
   chronicleOf,
   chronicleText,
 } from '../../content/campaignChronicle';
-import {
-  CAMPAIGN_PREFIX,
-  campaignArcUrl,
-  decodeCampaignArc,
-} from '../../content/share';
-import useShare from '../../hooks/useShare';
-import OutcomeView from '../../components/campaign/outcomeView/OutcomeView';
-import PartyComposer from '../../components/campaign/partyComposer/PartyComposer';
-import Trail from '../../components/campaign/trail/Trail';
+import { epilogueOf } from '../../content/campaignEpilogue';
 import { questOf } from '../../content/campaignQuest';
-import { standingOf } from '../../content/campaignMarks';
-import { CAMPAIGN_TEXTS } from '../../content/data';
-import TaleView, {
-  type TaleLine,
-} from '../../components/campaign/taleView/TaleView';
-import PageTitle from '../../components/common/pageTitle/PageTitle';
-import {
-  BUILDING_ICONS,
-  PLACE_ICONS,
-} from '../../components/campaign/decisionPanel/DecisionPanel';
-import {
-  castMember,
-  characterOf,
-  dangerOf,
-  seasonOf,
-  townOf,
-} from '../../content/campaign';
-import HintChip from '../../components/common/hintChip/HintChip';
-import SkyChip from '../../components/campaign/skyChip/SkyChip';
 import {
   endLine,
   endTitleKey,
@@ -72,20 +48,29 @@ import {
   goalOf,
   leavingLine,
   narratorLine,
-  pendingSetting,
   openingLines,
-  placeTitle,
+  pendingSetting,
   refusedLine,
   renderDecision,
   renderEntry,
   villainOf,
   type DialogueLine,
 } from '../../content/campaignText';
+import { keyedOptions, newsOf, type News } from '../../content/campaignView';
+import { renderParty } from '../../content/party';
+import {
+  CAMPAIGN_PREFIX,
+  campaignArcUrl,
+  decodeCampaignArc,
+} from '../../content/share';
 import { SPEED_STEPS, voiceFor } from '../../content/storedPlayback';
 import useArena from '../../hooks/useArena';
 import useCampaign from '../../hooks/useCampaign';
+import useCampaignKeys from '../../hooks/useCampaignKeys';
 import useParty from '../../hooks/useParty';
-import { renderParty } from '../../content/party';
+import usePanels from '../../hooks/usePanels';
+import useShare from '../../hooks/useShare';
+import { reducedMotion } from '../../hooks/useTypewriter';
 import { useLocale, useT } from '../../i18n';
 import type {
   Campaign as CampaignData,
@@ -204,10 +189,47 @@ const taleLines = (
   return lines;
 };
 
+const hidden = {
+  position: 'absolute',
+  width: 1,
+  height: 1,
+  overflow: 'hidden',
+  clip: 'rect(0 0 0 0)',
+  whiteSpace: 'nowrap',
+} as const;
+
+const NO_NEWS: News = {
+  clues: [],
+  hurt: [],
+  members: false,
+  leads: false,
+};
+
+/**
+ * What changed with the last choice made here (spec 020 stage 6, US9): never on opening a campaign, so nothing
+ * replays on reload.
+ */
+const useNews = (state: CampaignState | undefined, chose: boolean) => {
+  const [seen, setSeen] = useState<{ state?: CampaignState; news: News }>({
+    news: NO_NEWS,
+  });
+  if (state !== seen.state) {
+    const news =
+      chose && seen.state && state && seen.state.index !== state.index
+        ? newsOf(seen.state, state)
+        : NO_NEWS;
+    setSeen({ state, news });
+    return news;
+  }
+  return seen.news;
+};
+
 const Play: FC<{ id: string }> = ({ id }) => {
   const t = useT();
   const { locale } = useLocale();
   const navigate = useNavigate();
+  const theme = useTheme();
+  const phone = useMediaQuery(theme.breakpoints.down('sm'));
   const { current, open, choose, retire, rename, campaigns } = useCampaign();
   const { playback, setPlayback } = useArena();
   const { share, fallbackUrl, closeFallback } = useShare();
@@ -215,7 +237,7 @@ const Play: FC<{ id: string }> = ({ id }) => {
   // The dice are rolled with suspense after a choice made here, not when a campaign is opened again.
   const [choseAt, setChoseAt] = useState<number>();
   const [rolledAt, setRolledAt] = useState(-1);
-  const [confirmRetire, setConfirmRetire] = useState(false);
+  const panels = usePanels();
 
   useEffect(() => {
     if (current?.campaign.id !== id) open(id);
@@ -223,6 +245,15 @@ const Play: FC<{ id: string }> = ({ id }) => {
 
   const playing = current?.campaign.id === id ? current : undefined;
   const voice = voiceFor(playback.voice, playing?.campaign.seed ?? '');
+  const news = useNews(playing?.state, choseAt !== undefined);
+  const { tell } = panels;
+  useEffect(() => {
+    // Stage 6, phone: a red dot on the tabs that hold something new.
+    tell([
+      ...(news.clues.length || news.leads ? (['journal'] as const) : []),
+      ...(news.hurt.length || news.members ? (['company'] as const) : []),
+    ]);
+  }, [news, tell]);
   const view = useMemo(() => {
     if (!playing) return undefined;
     const { campaign, state } = playing;
@@ -249,7 +280,39 @@ const Play: FC<{ id: string }> = ({ id }) => {
     };
   }, [playing, locale, voice]);
 
-  if (!playing || !view) {
+  const state = playing?.state;
+  const ready = !!state && readyAt === state.index;
+  const rolling =
+    !!state &&
+    choseAt !== undefined &&
+    choseAt !== state.index &&
+    rolledAt !== state.index &&
+    view?.outcome?.entry.roll !== undefined &&
+    !reducedMotion();
+  const decide = (index: number) => {
+    if (!state) return;
+    setChoseAt(state.index);
+    choose(index);
+  };
+  const firstMember = state?.order.find(
+    (m) => state.members[m]?.status === 'free',
+  );
+  // Stage 6 (US12): play with the keyboard once the scene is told.
+  useCampaignKeys({
+    onChoose: (n) => {
+      const option = view?.decision && keyedOptions(view.decision.options)[n];
+      if (option) decide(option.index);
+    },
+    onJournal: () => panels.open({ kind: 'journal' }),
+    onMap: () => panels.open({ kind: 'map' }),
+    onCompany: () =>
+      panels.open({ kind: 'company', member: firstMember ?? state?.order[0] }),
+    onClose: panels.close,
+    enabled: ready && !rolling && !!view?.decision,
+    panelOpen: !!panels.panel,
+  });
+
+  if (!playing || !view || !state) {
     const known = campaigns.some((c) => c.id === id);
     return known ? null : (
       <Box sx={{ display: 'grid', gap: 2, justifyItems: 'start' }}>
@@ -261,16 +324,10 @@ const Play: FC<{ id: string }> = ({ id }) => {
     );
   }
 
-  const { campaign, state } = playing;
+  const { campaign } = playing;
   const goal = goalOf(campaign, state.arc, locale);
   const villain = villainOf(campaign, state.arc, locale);
-  const ready = readyAt === state.index;
-  const rolling =
-    choseAt !== undefined &&
-    choseAt !== state.index &&
-    rolledAt !== state.index &&
-    view.outcome?.entry.roll !== undefined &&
-    !reducedMotion();
+  const quest = questOf(campaign, state, locale);
   const pendingActor =
     state.pending?.kind === 'situation' ? state.pending.actor : undefined;
   const sceneCharacters = [pendingActor]
@@ -278,136 +335,102 @@ const Play: FC<{ id: string }> = ({ id }) => {
     .filter((c): c is Character => !!c);
   const counts = (ending: string) =>
     state.endings.filter((e) => e === ending).length;
-  const PlaceIcon = PLACE_ICONS[state.place.kind];
-  const town = state.town && townOf(state.town.place);
-  const standing = state.town ? standingOf(state, state.town.place) : 'neutral';
-  const building = state.pending?.kind === 'service' && state.pending.building;
-  const BuildingIcon = building && BUILDING_ICONS[building];
+  const panel = panels.panel;
+  const openCompany = (member?: string) =>
+    panels.open({
+      kind: 'company',
+      member: member ?? firstMember ?? state.order[0],
+    });
 
   return (
-    <Box sx={{ display: 'grid', gap: 2 }}>
-      <Box
-        sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', alignItems: 'center' }}
-      >
-        <Button startIcon={<BackIcon />} onClick={() => navigate('/campaign')}>
-          {t('campaign.back')}
-        </Button>
-        <Box sx={{ flexGrow: 1 }} />
-        <NarratorPicker
-          voice={playback.voice}
-          onChange={(choice) => setPlayback({ ...playback, voice: choice })}
-        />
-        <Button
-          startIcon={<ShareIcon />}
-          onClick={async () =>
-            share({
-              title: goal.title,
-              url: await campaignArcUrl(campaign, state.arc),
-              copied: 'campaign.share.copied',
-            })
-          }
-        >
-          {t('campaign.share.arc')}
-        </Button>
-        <ExportMenu
-          labels={{
-            button: t('campaign.export'),
-            page: t('campaign.exportPage'),
-            text: t('campaign.exportText'),
-          }}
-          file={`campaign-${campaign.seed.replace(/[^\w-]/g, '').slice(0, 24)}`}
-          text={() =>
-            chronicleText(chronicleOf(campaign, state, locale, voice))
-          }
-          page={(portrait) =>
-            chronicleHtml(chronicleOf(campaign, state, locale, voice), (m) => {
-              const c = characterOf(campaign, m);
-              return c && portrait(c);
-            })
-          }
-        />
-        {!state.ending && (
-          <Button
-            color={confirmRetire ? 'error' : 'inherit'}
-            startIcon={<RetireIcon />}
-            onClick={() => {
-              if (confirmRetire) retire();
-              setConfirmRetire(!confirmRetire);
+    <Box
+      sx={{
+        display: 'grid',
+        gap: 2,
+        // Stage 6: the tab bar never covers the cards.
+        pb: { xs: `${TAB_BAR_HEIGHT + 16}px`, sm: 0 },
+      }}
+    >
+      <Box sx={hidden}>{t('campaign.keys.hint')}</Box>
+      <GameBar
+        campaign={campaign}
+        state={state}
+        active={panel?.kind}
+        news={news}
+        onJournal={() => panels.open({ kind: 'journal' })}
+        onMap={() => panels.open({ kind: 'map' })}
+        onCompany={() => openCompany()}
+        onBack={() => navigate('/campaign')}
+        onRename={rename}
+        onShare={async () =>
+          share({
+            title: goal.title,
+            url: await campaignArcUrl(campaign, state.arc),
+            copied: 'campaign.share.copied',
+          })
+        }
+        onRetire={state.ending ? undefined : retire}
+        narrator={
+          <NarratorPicker
+            voice={playback.voice}
+            onChange={(choice) => setPlayback({ ...playback, voice: choice })}
+          />
+        }
+        exportMenu={
+          <ExportMenu
+            labels={{
+              button: t('campaign.export'),
+              page: t('campaign.exportPage'),
+              text: t('campaign.exportText'),
             }}
-            onBlur={() => setConfirmRetire(false)}
+            file={`campaign-${campaign.seed.replace(/[^\w-]/g, '').slice(0, 24)}`}
+            text={() =>
+              chronicleText(chronicleOf(campaign, state, locale, voice))
+            }
+            page={(portrait) =>
+              chronicleHtml(
+                chronicleOf(campaign, state, locale, voice),
+                (m) => {
+                  const c = characterOf(campaign, m);
+                  return c && portrait(c);
+                },
+              )
+            }
+          />
+        }
+      />
+      {quest.act ? (
+        <Trail
+          quest={quest}
+          fresh={news.clues}
+          corner={
+            phone && (
+              <MiniMap
+                campaign={campaign}
+                state={state}
+                medallion
+                onExpand={() => panels.open({ kind: 'map' })}
+              />
+            )
+          }
+        />
+      ) : (
+        // Arcs begun before the plot: the goal and the adversary, as before.
+        <Box component="section" aria-label={t('campaign.trail.label')}>
+          <Typography
+            variant="h5"
+            component="h2"
+            sx={{ color: 'primary.main' }}
           >
-            {confirmRetire ? t('campaign.retireConfirm') : t('campaign.retire')}
-          </Button>
-        )}
-      </Box>
-      <Box component="header">
-        <Typography variant="h4" component="h2" sx={{ color: 'primary.main' }}>
-          {goal.title}
-        </Typography>
-        <Typography variant="body2" color="text.secondary">
-          {t('campaign.villain')} — {villain.name}
-          {villain.epithet && `, ${villain.epithet}`}
-        </Typography>
-        <Box
-          sx={{
-            display: 'flex',
-            gap: 0.75,
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            color: 'text.secondary',
-          }}
-        >
-          <Typography variant="body2" sx={{ fontWeight: 600 }}>
-            {t('campaign.date', {
-              day: state.day,
-              season: t(`season.${seasonOf(campaign, state.day)}`),
-            })}
+            {goal.title}
           </Typography>
-          <Typography variant="body2" aria-hidden>
-            ·
+          <Typography variant="body2" color="text.secondary">
+            {t('campaign.villain')} — {villain.name}
+            {villain.epithet && `, ${villain.epithet}`}
           </Typography>
-          <PlaceIcon fontSize="small" aria-hidden />
-          <Typography variant="body2">
-            {t('campaign.place', {
-              kind: town
-                ? t(`campaign.size.${town.size}`)
-                : t(`place.${state.place.kind}`),
-              place: placeTitle(state.place, locale),
-            })}
-          </Typography>
-          {town && standing !== 'neutral' && (
-            // Spec 020 stage 5: how the town feels about the company, in words.
-            <HintChip
-              label={CAMPAIGN_TEXTS[locale].standing[standing]}
-              hint={t('campaign.hint.standing')}
-              color={standing === 'welcome' ? 'success' : 'error'}
-            />
-          )}
-          {!building && dangerOf(state.place) !== 'low' && (
-            <HintChip
-              label={t(`campaign.danger.${dangerOf(state.place)}`)}
-              hint={t('campaign.hint.placeDanger')}
-              color={dangerOf(state.place) === 'high' ? 'error' : 'default'}
-            />
-          )}
-          {state.pending?.kind === 'situation' && state.situation?.sky && (
-            <SkyChip sky={state.situation.sky} />
-          )}
-          {building && BuildingIcon && (
-            <>
-              <Typography variant="body2" aria-hidden>
-                ·
-              </Typography>
-              <BuildingIcon fontSize="small" aria-hidden />
-              <Typography variant="body2">
-                {t(`campaign.building.${building}`)}
-              </Typography>
-            </>
-          )}
+          <Typography sx={{ mt: 0.5 }}>{goal.text}</Typography>
         </Box>
-        <Typography sx={{ mt: 1 }}>{goal.text}</Typography>
-      </Box>
-      <Trail quest={questOf(campaign, state, locale)} />
+      )}
       <Box
         sx={{
           display: 'grid',
@@ -415,15 +438,12 @@ const Play: FC<{ id: string }> = ({ id }) => {
           alignItems: 'start',
           gridTemplateColumns: {
             xs: 'minmax(0, 1fr)',
-            md: 'minmax(0, 2fr) minmax(0, 1fr)',
+            md: 'minmax(0, 1fr) 300px',
           },
         }}
       >
-        <Box sx={{ display: 'grid', gap: 2, minWidth: 0 }}>
-          <Paper
-            variant="outlined"
-            sx={{ p: { xs: 1.5, sm: 2.5 }, display: 'grid', gap: 2.5 }}
-          >
+        <Box data-region="main" sx={{ minWidth: 0 }}>
+          <ScenePage campaign={campaign} state={state}>
             {rolling && view.outcome ? (
               <DiceRoll
                 key={state.index}
@@ -463,11 +483,9 @@ const Play: FC<{ id: string }> = ({ id }) => {
                 {view.decision && (
                   <DecisionPanel
                     decision={view.decision}
-                    onChoose={(index) => {
-                      setChoseAt(state.index);
-                      choose(index);
-                    }}
+                    onChoose={decide}
                     disabled={!ready}
+                    characterOf={(m) => characterOf(campaign, m)}
                   />
                 )}
               </>
@@ -486,30 +504,57 @@ const Play: FC<{ id: string }> = ({ id }) => {
                 </Typography>
               </Box>
             )}
-          </Paper>
-          <Journal campaign={campaign} state={state} voice={voice} />
-          <Accordion
-            disableGutters
-            slotProps={{
-              heading: { component: 'h2' },
-              transition: { unmountOnExit: true },
-            }}
-          >
-            <AccordionSummary expandIcon={<ExpandIcon />}>
-              <Typography component="span" variant="h6">
-                {t('campaign.map')}
-              </Typography>
-            </AccordionSummary>
-            <AccordionDetails>
-              <CampaignMap
-                map={mapOf(campaign, state)}
-                itinerary={itineraryOf(state)}
-              />
-            </AccordionDetails>
-          </Accordion>
+          </ScenePage>
         </Box>
-        <CompanySheet campaign={campaign} state={state} onRename={rename} />
+        {!phone && (
+          <Box
+            component="aside"
+            data-region="side"
+            sx={{ display: 'grid', gap: 1.5, minWidth: 0 }}
+          >
+            <MiniMap
+              campaign={campaign}
+              state={state}
+              onExpand={() => panels.open({ kind: 'map' })}
+            />
+            <PartyFrames
+              campaign={campaign}
+              state={state}
+              onOpen={openCompany}
+              shaking={news.hurt}
+            />
+          </Box>
+        )}
       </Box>
+      {phone && (
+        <TabBar
+          tab={panels.tab}
+          news={panels.news}
+          onTab={(tab) =>
+            tab === 'company' ? openCompany() : panels.select(tab)
+          }
+        />
+      )}
+      <QuestJournal
+        campaign={campaign}
+        state={state}
+        voice={voice}
+        open={panel?.kind === 'journal'}
+        onClose={panels.close}
+      />
+      <MapDialog
+        campaign={campaign}
+        state={state}
+        open={panel?.kind === 'map'}
+        onClose={panels.close}
+      />
+      <CharacterSheet
+        campaign={campaign}
+        state={state}
+        member={panel?.kind === 'company' ? panel.member : undefined}
+        onClose={panels.close}
+        onSwitch={(member) => panels.open({ kind: 'company', member })}
+      />
       <ShareDialog url={fallbackUrl} onClose={closeFallback} />
     </Box>
   );

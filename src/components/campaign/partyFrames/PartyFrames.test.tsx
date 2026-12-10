@@ -54,7 +54,7 @@ describe('PartyFrames (spec 020 stage 6)', () => {
         shaking={[first]}
       />,
     );
-    // eslint-disable-next-line testing-library/no-node-access
+    // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
     expect(view.container.querySelector('.party-frame-shake')).toBeNull();
     vi.unstubAllGlobals();
   });
