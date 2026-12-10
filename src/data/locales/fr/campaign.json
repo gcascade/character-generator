@@ -7217,6 +7217,1165 @@
         "critical-failure": "La rancune a coûté une amitié."
       },
       "leave": ["Un volet se ferme derrière la compagnie."]
+    },
+    "inj-rockfall": {
+      "nodes": {
+        "start": {
+          "text": "Le sentier de montagne se réduit à une corniche au-dessus du vide. Des pierres roulent sur la pente à chaque pas. Plus haut, quelque chose de lourd bouge et gémit. La compagnie a un instant pour choisir avant que toute la pente ne s’effondre.",
+          "options": {
+            "run": "Courir vers l’autre côté",
+            "shelter": "Se plaquer contre la falaise et attendre"
+          },
+          "outcomes": {
+            "run": {
+              "critical-success": "{actor} s’élance et hisse tout le monde de l’autre côté pendant que les rochers dévalent. Pas une égratignure.",
+              "success": "La compagnie passe, à bout de souffle et grise de poussière. Derrière elle, la corniche a disparu.",
+              "failure": "Une pierre frappe {actor} au tibia. Ça saigne et ça bleuit, mais ça guérira.",
+              "critical-failure": "{actor} tombe mal entre deux rochers et la jambe se tord dans le mauvais sens. Elle se ressoudera de travers : désormais, {actor} boitera."
+            },
+            "shelter": {
+              "critical-success": "Les rochers passent au-dessus de la corniche et épargnent la compagnie. Dans les éboulis, {actor} trouve une chèvre qui nourrira tout le monde.",
+              "success": "L’éboulement passe au-dessus des têtes dans un fracas. Quand la poussière retombe, le sentier est toujours là.",
+              "failure": "Le sentier est enseveli sous l’éboulis. La compagnie passe une journée à se frayer un passage.",
+              "critical-failure": "Un rocher coince {actor} par la jambe contre la falaise. Il faut des heures pour la dégager, et le genou ne sera plus jamais le même."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie franchit la montagne sans une égratignure.",
+        "success": "La compagnie franchit la montagne, secouée mais entière.",
+        "failure": "La compagnie franchit la montagne, plus lentement et endolorie.",
+        "critical-failure": "La compagnie franchit la montagne en portant quelqu’un qui boitera jusqu’à la fin de ses jours."
+      },
+      "leave": [
+        "La compagnie laisse la pente effondrée derrière elle et ne lève plus les yeux."
+      ]
+    },
+    "inj-burning-barn": {
+      "nodes": {
+        "start": {
+          "text": "Une grange brûle à l’orée d’un hameau, et quelqu’un hurle à l’intérieur. Les fermiers restent en arrière avec leurs seaux, trop effrayés pour approcher. Les poutres du toit sont déjà noires. Celui qui entrera devra faire vite.",
+          "options": {
+            "dive": "Entrer à travers la fumée",
+            "wall": "Défoncer le mur du fond"
+          },
+          "outcomes": {
+            "dive": {
+              "critical-success": "{actor} ressort un enfant dans chaque bras juste avant que le toit s’effondre. Le hameau racontera cette histoire pendant des années.",
+              "success": "{actor} tire le valet de ferme dehors, toussant et noirci. Tout le monde est sauf.",
+              "failure": "La fumée repousse {actor} deux fois. Les fermiers finissent par sortir l’homme par une fenêtre.",
+              "critical-failure": "Une poutre en feu frappe {actor} au visage. Le valet est sauvé, mais la brûlure laissera une cicatrice pour la vie."
+            },
+            "wall": {
+              "critical-success": "{actor} défonce les planches et l’homme roule dans la boue. Les fermiers reconnaissants remplissent les sacs de la compagnie.",
+              "success": "Le mur cède au troisième coup, et le valet sort à quatre pattes. Le hameau remercie la compagnie.",
+              "failure": "Le mur tient trop longtemps. Le valet s’en sort seul, brûlé et furieux contre tout le monde.",
+              "critical-failure": "Le mur s’embrase en tombant. Les flammes lèchent {actor} au cou et au bras ; la cicatrice restera."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le hameau est sauvé, et il sait qui remercier.",
+        "success": "La grange est perdue, mais personne n’y est mort.",
+        "failure": "La grange est perdue, et la compagnie n’a guère aidé.",
+        "critical-failure": "La grange est perdue, et quelqu’un de la compagnie en porte la marque pour toujours."
+      }
+    },
+    "inj-crossbow": {
+      "nodes": {
+        "start": {
+          "text": "Un carreau d’arbalète éclate contre un arbre, à une main d’une tête. Un second suit, tiré du fourré. Le tireur est bien caché, et recharge vite. La compagnie doit répondre avant que le troisième carreau ne trouve un visage.",
+          "options": {
+            "rush": "Charger le fourré",
+            "cover": "Se mettre à couvert et repérer le tireur"
+          },
+          "outcomes": {
+            "rush": {
+              "critical-success": "{actor} tombe sur le tireur avant que l’arbalète soit armée. Un déserteur, avec une bourse pleine et une bonne arme.",
+              "success": "Le tireur lâche son arbalète et s’enfuit. La bourse abandonnée est légère, mais c’est toujours ça.",
+              "failure": "Un carreau effleure {actor} au bras. Le tireur disparaît entre les arbres avant qu’on puisse le suivre.",
+              "critical-failure": "Un éclat du troisième carreau atteint {actor} à l’œil. Le tireur s’échappe, et l’œil ne verra plus."
+            },
+            "cover": {
+              "critical-success": "{actor} repère l’éclat de l’arbalète et le montre du doigt. La compagnie encercle le déserteur, qui se rend aussitôt.",
+              "success": "La compagnie attend derrière les arbres jusqu’à ce que le tireur abandonne et file. Personne n’est blessé.",
+              "failure": "Les carreaux clouent la compagnie sur place jusqu’à la nuit. Une journée entière perdue dans la boue.",
+              "critical-failure": "{actor} lève la tête au mauvais moment. Le carreau manque sa cible, pas ses éclats : un œil est perdu."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le tireur est pris, et la route redevient sûre.",
+        "success": "Le tireur est parti, et la route est libre.",
+        "failure": "Le tireur est parti, et la chance de la compagnie avec lui.",
+        "critical-failure": "Le tireur est parti, et quelqu’un de la compagnie ne verra plus le monde que d’un œil."
+      }
+    },
+    "inj-mill-wheel": {
+      "nodes": {
+        "start": {
+          "text": "Un moulin abandonné domine un ruisseau rapide, sa grande roue bloquée par un tronc tombé. Derrière la roue, à moitié sous l’eau, un coffre est coincé dans la vase. Le bois craque et force contre le courant. Celui qui tendra le bras devra être très rapide, ou très fort.",
+          "options": {
+            "reach": "Attraper le coffre",
+            "lever": "Caler la roue d’abord"
+          },
+          "outcomes": {
+            "reach": {
+              "critical-success": "{actor} dégage le coffre au moment où la roue frémit. Dedans, des pièces d’argent enveloppées de toile cirée.",
+              "success": "Le coffre sort à moitié pourri. Une partie des pièces est encore là, vertes mais bonnes.",
+              "failure": "La roue tourne d’un pouce et meurtrit {actor} au bras. Le coffre reste où il est.",
+              "critical-failure": "Le tronc glisse et la roue écrase la main droite contre le bâti : {actor} hurle. Quelques pièces sortent avec elle, mais deux doigts ne se refermeront plus."
+            },
+            "lever": {
+              "critical-success": "{actor} cale la roue avec une poutre et le coffre sort sans peine. Il y a même de la farine sèche au grenier.",
+              "success": "La cale tient assez longtemps. Le coffre est plus léger qu’il n’en avait l’air.",
+              "failure": "La cale se brise aussitôt et le coffre s’enfonce plus profond dans la vase. Il est perdu.",
+              "critical-failure": "La cale saute et {actor} a les doigts coincés dans le bâti. La main restera raide pour de bon."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le moulin livre son trésor.",
+        "success": "Le moulin livre un peu de son trésor.",
+        "failure": "Le moulin garde son trésor.",
+        "critical-failure": "Le moulin garde son trésor, et prend une main en échange."
+      }
+    },
+    "inj-old-wound": {
+      "nodes": {
+        "start": {
+          "text": "Un vent froid descend des collines, de ceux qui réveillent les vieilles blessures. {actor} se tait depuis le matin et ménage le côté blessé. Puis la route monte, et monte encore. À midi, tout le monde voit ce que coûte la vieille blessure.",
+          "options": {
+            "push": "Continuer coûte que coûte",
+            "rest": "S’arrêter et soigner la vieille blessure"
+          },
+          "outcomes": {
+            "push": {
+              "critical-success": "{actor} serre les dents et garde l’allure, en plaisantant tout du long. Les autres ne l’oublieront pas.",
+              "success": "{actor} atteint le col avec les autres. Suit une longue halte, en silence, sur une pierre froide.",
+              "failure": "La compagnie doit attendre {actor} à chaque lacet. Une journée se perd dans la montée.",
+              "critical-failure": "{actor} s’effondre avant le col. Il faut le reste de la journée pour faire passer tout le monde."
+            },
+            "rest": {
+              "critical-success": "{other} fait chauffer un onguent sur le feu et masse la vieille blessure. {actor} marche plus facilement que depuis des mois.",
+              "success": "Une journée près du feu, une pierre chaude dans un linge. La douleur s’apaise, la route attend.",
+              "failure": "Le repos aide peu et coûte une journée de vivres. La blessure continue de faire mal.",
+              "critical-failure": "L’onguent n’était pas le bon. {actor} brûle de fièvre deux jours durant avant que ça passe."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La vieille blessure se tait, et la compagnie repart.",
+        "success": "La compagnie repart, un peu moins vite qu’avant.",
+        "failure": "La compagnie repart, et la vieille blessure rappelle à tous qu’elle est là.",
+        "critical-failure": "La compagnie repart enfin, privée de jours qu’elle n’avait pas."
+      }
+    },
+    "debt-borrow": {
+      "nodes": {
+        "start": {
+          "text": "Derrière les étals, une porte étroite s’ouvre sur une pièce pleine de registres. {Creditor} lève les yeux d’une pile de pièces et sourit. Les nouvelles vont vite : chacun sait que la compagnie voyage et manque d’or. Un prêt est proposé avant que quiconque le demande.",
+          "options": {
+            "small": "Emprunter un peu, à un taux honnête",
+            "heavy": "Emprunter beaucoup, et promettre davantage",
+            "decline": "Remercier et partir"
+          },
+          "outcomes": {
+            "small": {
+              "critical-success": "{actor} fait baisser l’intérêt presque à rien. {Creditor} rit et compte les pièces.",
+              "success": "Les conditions sont correctes. {Creditor} inscrit le nom de la compagnie dans un gros registre.",
+              "failure": "Le prêt arrive avec des frais imprévus, et {actor} ne les avait pas vus venir. Le registre est signé quand même.",
+              "critical-failure": "{actor} signe trop vite. Le petit prêt se révèle lourd, avec un taux qui l’est tout autant."
+            },
+            "heavy": {
+              "critical-success": "{actor} parle de trésors et de gloire. Au bout du compte, {creditor} ouvre le coffre en grand. Une lourde dette, à un taux léger.",
+              "success": "Bourse lourde, dette lourde. {Creditor} sèche l’encre et souhaite bonne chance à la compagnie.",
+              "failure": "{Creditor} n’en croit pas un mot. Le prêt reste modeste.",
+              "critical-failure": "Devant un mensonge aussi maladroit, {creditor} double le taux. La ville en entend parler."
+            },
+            "decline": {
+              "auto": "La compagnie décline poliment. {Creditor} hausse les épaules : il y aura d’autres jours."
+            }
+          },
+          "dialogue": [
+            [
+              "creditor",
+              "« Vous avez l’air de gens qui ont une longue route devant eux. Les longues routes coûtent cher. »"
+            ],
+            [
+              "actor",
+              "« Et vous, vous avez l’air de prêter à un certain prix. »"
+            ],
+            [
+              "creditor",
+              "« Toute bonté a un prix, l’ami. Le mien est écrit noir sur blanc. »"
+            ]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie repart plus riche, avec un nom dans un registre.",
+        "success": "La compagnie repart plus riche, et endettée.",
+        "failure": "La compagnie repart avec de l’or, et une dette qui coûtera plus cher qu’il n’y paraît.",
+        "critical-failure": "La compagnie repart avec une dette plus lourde que sa bourse.",
+        "auto": "La compagnie repart aussi pauvre qu’elle est venue, sans rien devoir à personne."
+      }
+    },
+    "debt-collector": {
+      "nodes": {
+        "start": {
+          "text": "À la porte de la taverne, deux costauds attendent, et {creditor} se tient entre eux. Le registre est ouvert à la page de la compagnie. « J’ai prêté de bonne foi », lance la voix, « et la bonne foi est épuisée. » Toute la salle se tait pour écouter.",
+          "options": {
+            "pay": "Payer ce qui est dû",
+            "plead": "Demander un délai",
+            "refuse": "Refuser de payer"
+          },
+          "outcomes": {
+            "pay": {
+              "critical-success": "{actor} compte les pièces tout en faisant baisser les intérêts. La dette est réglée, d’une poignée de main.",
+              "success": "Les pièces changent de mains. {Creditor} raye le nom de la compagnie, et la salle respire.",
+              "failure": "La dette est payée, avec les intérêts des intérêts. {Creditor} sourit un peu trop.",
+              "critical-failure": "{actor} vide toutes les bourses, et les costauds prennent encore un manteau en guise de frais. La ville rit."
+            },
+            "plead": {
+              "critical-success": "{Creditor} accorde un délai, contre une faveur à nommer plus tard. La dette tient toujours, et une faveur s’y ajoute.",
+              "success": "{actor} achète quelques semaines de plus avec de belles paroles. La dette reste ouverte.",
+              "failure": "Le délai coûte des « frais ». La dette est toujours là, plus grosse qu’avant.",
+              "critical-failure": "Les costauds perdent patience au milieu de la phrase : {actor} n’a pas le temps de finir. Un bras tordu, et pas de délai."
+            },
+            "refuse": {
+              "critical-success": "{actor} soutient le regard des costauds jusqu’à ce qu’ils s’écartent. La dette est rompue, et la parole de la compagnie dans cette ville aussi.",
+              "success": "Les costauds reculent, mais toute la taverne a vu. Cette ville n’oubliera pas une parole rompue.",
+              "failure": "Les costauds prennent de force ce qu’ils peuvent. La dette n’est même pas réglée.",
+              "critical-failure": "Les poings volent, une table se brise, le guet accourt. La compagnie est jetée dehors, et la ville ne lui rouvrira plus ses portes."
+            }
+          },
+          "dialogue": [
+            [
+              "creditor",
+              "« Votre nom est sur cette page. Votre nom n’est pas encore rayé. »"
+            ],
+            ["actor", "« La route a été rude. »"],
+            [
+              "creditor",
+              "« Toutes les routes sont rudes. Toutes les dettes sont dues. »"
+            ]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "Le registre est fermé, et la compagnie sort la tête haute.",
+        "success": "Le registre est fermé, d’une manière ou d’une autre.",
+        "failure": "Le registre reste ouvert, et la ville a vu la compagnie se tortiller.",
+        "critical-failure": "La compagnie quitte la taverne dans la honte."
+      }
+    },
+    "debt-road": {
+      "nodes": {
+        "start": {
+          "text": "Trois cavaliers barrent la route, et celui du milieu brandit une lettre scellée. Elle porte la marque de son maître : {creditor}. La dette a suivi la compagnie hors de la ville, et les cavaliers sont payés pour rapporter de l’or ou du sang. Ils n’ont pas l’air de se soucier de savoir lequel.",
+          "options": {
+            "pay": "Les payer",
+            "fight": "Les renvoyer les mains vides"
+          },
+          "outcomes": {
+            "pay": {
+              "critical-success": "{actor} paie et exige un reçu signé. Les cavaliers en deviennent presque polis.",
+              "success": "Des pièces contre la lettre. Les cavaliers font demi-tour sans un mot.",
+              "failure": "Les cavaliers ajoutent leurs propres « frais de voyage ». La dette est réglée, la bourse plus légère encore.",
+              "critical-failure": "Les cavaliers prennent l’or et distribuent une raclée pour faire bonne mesure. La lettre dit que la dette reste ouverte."
+            },
+            "fight": {
+              "critical-success": "{actor} désarçonne le chef et lui prend la bourse qu’on lui avait payée. La dette est rompue, et la compagnie s’en trouve plus riche.",
+              "success": "Les cavaliers s’enfuient. La dette est rompue, et {creditor} finira par l’apprendre.",
+              "failure": "Les cavaliers blessent {actor} et repartent en riant. La dette attend toujours.",
+              "critical-failure": "Les cavaliers l’emportent. Ils prennent ce qu’ils étaient venus chercher, et un peu plus."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La route est libre, et la dette réglée d’une manière ou d’une autre.",
+        "success": "La route est de nouveau libre.",
+        "failure": "La route est libre, mais la dette suit toujours la compagnie.",
+        "critical-failure": "La route est libre, et la compagnie la suit en boitant, dépouillée."
+      }
+    },
+    "favour-stranger": {
+      "nodes": {
+        "start": {
+          "text": "Une charrette a perdu une roue dans un fossé, et quelqu’un tente de la soulever sans aide. C’est {creditor}, qui a visiblement connu des jours meilleurs. Le chargement est fait de livres, emballés contre la pluie. « Aidez-moi, et je m’en souviendrai », lance une voix suppliante.",
+          "options": {
+            "lift": "Soulever la charrette",
+            "mend": "Réparer la roue comme il faut",
+            "pass": "Passer son chemin"
+          },
+          "outcomes": {
+            "lift": {
+              "critical-success": "{actor} sort la charrette d’un seul effort et aide à remonter la roue. {Creditor} jure une dette d’honneur.",
+              "success": "Il faut toutes les mains et une heure, mais la charrette roule de nouveau. {Creditor} promet de rendre la pareille.",
+              "failure": "La charrette est sortie, et tout le monde est trempé et courbaturé. Une faveur est promise malgré tout.",
+              "critical-failure": "L’essieu casse au moment où {actor} soulève. La charrette reste au fossé, et personne ne doit rien à personne."
+            },
+            "mend": {
+              "critical-success": "{actor} pose une nouvelle cheville et la roue tourne mieux qu’avant. {Creditor} partage un repas et jure de rendre ce service.",
+              "success": "La roue tient. {Creditor} inscrit le nom de la compagnie dans un petit carnet, comme une dette d’honneur.",
+              "failure": "La réparation prend toute la journée et tient une heure. Personne n’est reconnaissant.",
+              "critical-failure": "La roue se détache de nouveau et les livres tombent dans la boue. {Creditor} maudit copieusement la compagnie."
+            },
+            "pass": {
+              "auto": "La compagnie poursuit sa route. Derrière elle, {creditor} pousse toujours la charrette, sans aide."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La charrette repart, et quelqu’un doit une faveur à la compagnie.",
+        "success": "La charrette repart, et quelqu’un doit une faveur à la compagnie.",
+        "failure": "La charrette repart enfin, et la compagnie suit sa propre route.",
+        "critical-failure": "La charrette reste au fossé, et la compagnie l’y laisse.",
+        "auto": "La compagnie laisse la charrette au fossé."
+      }
+    },
+    "favour-help": {
+      "nodes": {
+        "start": {
+          "text": "La compagnie s’est perdue dans un dédale de ravines, et la nuit tombe vite. Une lanterne surgit de l’obscurité : {creditor}, qui connaît chaque sentier du coin. Le guide est offert, gratuitement pour l’instant. « Vous me le devrez », prévient la voix, « et un jour je demanderai. »",
+          "options": {
+            "accept": "Accepter l’aide",
+            "alone": "Remercier et trouver le chemin seuls"
+          },
+          "outcomes": {
+            "accept": {
+              "critical-success": "{actor} accepte de bonne grâce, et le guide partage même le souper. Une faveur est due désormais, et elle en valait la peine.",
+              "success": "La lanterne guide la compagnie dehors avant minuit. Une faveur est due.",
+              "failure": "Le guide prend le chemin le plus long, peut-être exprès. Une faveur est due malgré tout.",
+              "critical-failure": "Une fois la compagnie sortie, le guide réclame aussi de l’argent. Une faveur, et des frais."
+            },
+            "alone": {
+              "critical-success": "{actor} lit les étoiles et sort la compagnie avant que la lanterne puisse suivre. Personne ne doit rien à personne.",
+              "success": "Il faut la moitié de la nuit. Enfin, {actor} trouve la sortie.",
+              "failure": "Les ravines retiennent la compagnie jusqu’au matin. Une journée est perdue.",
+              "critical-failure": "{actor} tombe dans une ravine en pleine nuit. La compagnie en sort à l’aube, meurtrie et honteuse."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie est sortie des ravines, et sait envers qui elle est redevable.",
+        "success": "La compagnie est sortie des ravines.",
+        "failure": "La compagnie est enfin sortie des ravines, en retard et fatiguée.",
+        "critical-failure": "La compagnie est sortie des ravines, meurtrie par la nuit."
+      }
+    },
+    "favour-asked": {
+      "nodes": {
+        "start": {
+          "text": "Une lettre trouve la compagnie dans une auberge, apportée par un gamin qui n’attend pas de réponse. Elle est signée par {creditor}, et elle est brève. La faveur est réclamée : un paquet à porter de l’autre côté de la vallée, sans poser de questions. Il est lourd, et il fait un léger tic-tac.",
+          "options": {
+            "carry": "Le porter, comme promis",
+            "open": "L’ouvrir d’abord",
+            "refuse": "Refuser"
+          },
+          "outcomes": {
+            "carry": {
+              "critical-success": "{actor} livre le paquet sans une égratignure et reçoit même un paiement. La faveur est rendue, honorablement.",
+              "success": "Le paquet arrive, et la compagnie ne demande pas ce qu’il contenait. La faveur est rendue.",
+              "failure": "Le détour coûte une journée. La faveur est rendue, à contrecœur.",
+              "critical-failure": "Le paquet éclate, et {actor} reçoit de l’huile brûlante. Il a été livré quand même, plus ou moins."
+            },
+            "open": {
+              "critical-success": "{actor} ouvre le paquet avec soin et le referme. Dedans : des cartes des routes de l’adversaire. La faveur est rendue, et quelque chose appris.",
+              "success": "Des rouages et des lettres, rien qui concerne la compagnie. Le paquet est livré, rescellé.",
+              "failure": "Le sceau ne se referme plus. {Creditor} le saura, et la faveur reste due.",
+              "critical-failure": "Le paquet était piégé. {actor} en garde une brûlure, et la faveur reste due."
+            },
+            "refuse": {
+              "auto": "La compagnie renvoie le gamin avec le paquet. Une promesse rompue se sait vite."
+            }
+          },
+          "dialogue": [
+            [
+              "creditor",
+              "« Vous vous souvenez de la nuit dans les ravines ? Moi, oui. »"
+            ],
+            ["actor", "« On s’en souvient. Que voulez-vous ? »"],
+            [
+              "creditor",
+              "« Seulement qu’on porte un paquet. Ne l’ouvrez pas. Ne le laissez pas tomber. »"
+            ]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "La faveur est rendue, et la compagnie s’en porte mieux.",
+        "success": "La faveur est rendue, et plus personne ne doit rien à personne.",
+        "failure": "La faveur est réglée, et sans plaisir.",
+        "critical-failure": "La compagnie laisse l’affaire en plus mauvais état qu’elle ne l’a trouvée.",
+        "auto": "La compagnie repart, et la faveur reste due."
+      }
+    },
+    "hard-siege-gate": {
+      "nodes": {
+        "start": {
+          "text": "La porte d’un village fortifié est close, et les hommes de main de l’adversaire tiennent les tours. À l’intérieur, quelqu’un dont la compagnie a besoin attend. Les murs sont hauts, les archers vigilants. Pour entrer, il faudra de la force, de la ruse, ou des amis.",
+          "options": {
+            "climb": "Escalader le mur de nuit",
+            "bluff": "Bluffer pour passer la porte",
+            "friend": "Faire prévenir une vieille connaissance à l’intérieur"
+          },
+          "outcomes": {
+            "climb": {
+              "critical-success": "{actor} passe le mur et revient avec ce que la compagnie était venue chercher. Un secret revient aussi.",
+              "success": "{actor} entre et ressort sans être vu. La compagnie a ce qu’elle était venue chercher.",
+              "failure": "Un garde crie. {actor} saute du mur et s’enfuit en saignant.",
+              "critical-failure": "Une sentinelle repère {actor}, tire, et manque de peu. L’adversaire sait que la compagnie est passée."
+            },
+            "bluff": {
+              "critical-success": "{actor} joue si bien le collecteur d’impôts que les hommes de main paient eux-mêmes une taxe. La porte s’ouvre avec une révérence.",
+              "success": "La porte s’ouvre pour un mensonge plausible. À l’intérieur, la compagnie apprend ce qu’il lui fallait.",
+              "failure": "Les hommes de main font chercher leur capitaine. Le capitaine met une journée à venir, et dit non.",
+              "critical-failure": "Le mensonge s’effondre à la première question. La compagnie est chassée à coups de flèches."
+            },
+            "friend": {
+              "auto": "Un mot passe le mur, enroulé autour d’une pierre. Au crépuscule, une poterne s’ouvre : la faveur est réclamée, et la compagnie entre en invitée. À l’intérieur, elle apprend ce qu’il lui fallait."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le village livre son secret, et la compagnie est partie avant l’alarme.",
+        "success": "La compagnie quitte le village avec ce qu’elle était venue chercher.",
+        "failure": "La compagnie quitte le village les mains vides.",
+        "critical-failure": "La compagnie fuit le village, et l’adversaire le sait.",
+        "auto": "La compagnie quitte le village par la poterne, avec ce qu’elle était venue chercher."
+      }
+    },
+    "hard-flood": {
+      "nodes": {
+        "start": {
+          "text": "Le fleuve est sorti de son lit pendant la nuit, et le gué dont la compagnie a besoin n’est plus qu’un torrent brun. Des arbres passent, racines comprises. Sur l’autre rive, la piste continue vers l’adversaire. Attendre, c’est perdre des jours ; traverser, c’est prendre des risques.",
+          "options": {
+            "swim": "Traverser à la nage avec une corde",
+            "wait": "Camper et attendre la décrue",
+            "ferry": "Faire appel au passeur qui doit un service"
+          },
+          "outcomes": {
+            "swim": {
+              "critical-success": "{actor} porte la corde à la nage et la compagnie suit, main après main. Pas une journée perdue.",
+              "success": "La traversée est glacée et effrayante. Tout le monde atteint pourtant l’autre rive.",
+              "failure": "Le courant arrache un sac. La compagnie traverse, plus pauvre.",
+              "critical-failure": "Le courant jette {actor} contre un arbre ; il faut tirer de l’eau un corps à moitié noyé. Un sac part avec le courant."
+            },
+            "wait": {
+              "critical-success": "{actor} trouve un tertre sec et une bonne pêche. L’eau baisse en une journée.",
+              "success": "Deux jours d’attente. Puis l’eau baisse et le gué réapparaît.",
+              "failure": "L’eau prend son temps. L’adversaire, non.",
+              "critical-failure": "Le camp est inondé deux fois. La fièvre suit l’humidité."
+            },
+            "ferry": {
+              "auto": "Une barque descend de l’étang du moulin avec un visage connu aux avirons. La faveur est réclamée, et la compagnie traverse à pied sec avant midi."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie a traversé, et la piste est encore chaude.",
+        "success": "La compagnie a traversé.",
+        "failure": "La compagnie a enfin traversé, plus pauvre ou plus tard.",
+        "critical-failure": "La compagnie a traversé, malmenée par la crue.",
+        "auto": "La compagnie a traversé sans mouiller une botte."
+      }
+    },
+    "hard-ambush-pass": {
+      "nodes": {
+        "start": {
+          "text": "Le col se resserre entre deux falaises, et la compagnie voit l’embuscade un instant trop tard. Les hommes de main de l’adversaire tiennent les deux pentes, arcs bandés. Leur chef crie : posez les armes, ou mourez sur place. Il n’y a pas de retour possible.",
+          "options": {
+            "charge": "Charger la pente",
+            "parley": "Parlementer avec le chef",
+            "allies": "Faire signe aux amis qui ont promis leur aide"
+          },
+          "outcomes": {
+            "charge": {
+              "critical-success": "{actor} mène la charge et brise l’embuscade. Les hommes de main fuient vers leur maître avec la nouvelle.",
+              "success": "La pente est prise. Elle coûte tout le souffle de la compagnie.",
+              "failure": "La charge s’enlise à mi-pente. La compagnie se fraie un passage, blessée.",
+              "critical-failure": "Les flèches pleuvent ; {actor} tombe. La compagnie emporte le blessé à travers le col au pas de course."
+            },
+            "parley": {
+              "critical-success": "{actor} achète le chef avec une histoire et une bourse. En échange vient le nom de l’endroit où les hommes de main sont payés.",
+              "success": "Un péage est payé. Le col s’ouvre.",
+              "failure": "Le péage est salé. Le chef rit pendant que la compagnie paie.",
+              "critical-failure": "Le chef prend l’or. Puis vient l’ordre de tirer quand même."
+            },
+            "allies": {
+              "auto": "Un cor répond depuis la crête : ceux qui devaient un service à la compagnie veillaient. La faveur est réclamée, et les hommes de main se dispersent, pris entre deux feux."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le col est libre, et l’adversaire compte moins de bras.",
+        "success": "Le col est libre.",
+        "failure": "La compagnie a passé le col, en saignant.",
+        "critical-failure": "La compagnie a passé le col, et l’adversaire le sait.",
+        "auto": "Le col est libre, grâce à de vieux amis."
+      }
+    },
+    "hard-fever-village": {
+      "nodes": {
+        "start": {
+          "text": "Un village sur la piste s’est barricadé : la fièvre, et les hommes de l’adversaire ont emmené les guérisseurs. Le chef du village refuse de laisser passer des étrangers qui ne l’aident pas. Les malades sont alignés dans la chapelle. Il faut agir, ou la piste se refroidira ici.",
+          "options": {
+            "tend": "Soigner les malades",
+            "bribe": "Négocier avec le chef",
+            "healer": "Faire venir le guérisseur qui doit un service"
+          },
+          "outcomes": {
+            "tend": {
+              "critical-success": "{actor} travaille toute la nuit et en sauve la plupart. Par gratitude, le chef rapporte ce qu’ont dit les hommes de l’adversaire.",
+              "success": "Les cas les plus graves s’en sortent. Le village laisse partir la compagnie.",
+              "failure": "Deux jours de soins. Puis {actor} attrape la fièvre à son tour.",
+              "critical-failure": "La fièvre gagne la compagnie. Personne ne repart avant un moment."
+            },
+            "bribe": {
+              "critical-success": "{actor} achète le passage pour quelques pièces. Une histoire vient avec, gratuitement.",
+              "success": "Le chef du village prend l’argent. La barricade s’ouvre.",
+              "failure": "Le marchandage dure une journée. Il coûte une fortune.",
+              "critical-failure": "Le chef se sent insulté. La compagnie fait le grand détour."
+            },
+            "healer": {
+              "auto": "Un cavalier part à l’aube et revient avec un guérisseur qui devait une dette d’honneur à la compagnie. La faveur est réclamée ; la chapelle se vide de ses mourants, et le village ouvre ses portes."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le village vit, et la piste se réchauffe.",
+        "success": "Le village laisse passer la compagnie.",
+        "failure": "La compagnie dépasse le village, plus pauvre ou plus lente.",
+        "critical-failure": "La compagnie quitte le village en emportant sa fièvre.",
+        "auto": "Le village vit, et se souvient de la compagnie avec bienveillance."
+      }
+    },
+    "hard-collapsed-mine": {
+      "nodes": {
+        "start": {
+          "text": "Les hommes de l’adversaire ont fait s’effondrer la vieille mine derrière eux, et le seul passage la traverse. La poussière flotte encore dans l’air. Quelque part dans le noir, des étais craquent. Creuser demandera de la force et de la chance, ou quelqu’un qui connaît ces galeries.",
+          "options": {
+            "dig": "Creuser",
+            "around": "Trouver un autre chemin par la crête",
+            "miner": "Faire appel au vieux mineur qui doit un service"
+          },
+          "outcomes": {
+            "dig": {
+              "critical-success": "{actor} trouve le point faible et les gravats cèdent. La compagnie passe avant le soir.",
+              "success": "Une journée à creuser. Le tunnel est ouvert.",
+              "failure": "Les gravats retombent deux fois. Deux journées perdues sous terre.",
+              "critical-failure": "Un étai cède sur {actor}. La compagnie dégage d’abord le blessé, puis le tunnel."
+            },
+            "around": {
+              "critical-success": "{actor} trouve un sentier de chèvres sur la crête. Une source coule en chemin.",
+              "success": "Le sentier de crête ajoute une journée. Mais il est sûr.",
+              "failure": "La crête est plus raide qu’elle n’en avait l’air. Deux jours, et des jambes endolories.",
+              "critical-failure": "{actor} glisse sur les éboulis. La compagnie franchit la crête en boitant, avec deux jours de retard."
+            },
+            "miner": {
+              "auto": "Le vieux mineur que la compagnie a aidé autrefois connaît un puits d’aération dont personne ne se souvient. La faveur est réclamée, et à la tombée de la nuit, la compagnie est passée."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie est passée, et la piste est encore fraîche.",
+        "success": "La compagnie est passée.",
+        "failure": "La compagnie est passée, avec des jours de retard.",
+        "critical-failure": "La compagnie est passée, blessée et en retard.",
+        "auto": "La compagnie est passée, grâce à un vieil ami."
+      }
+    },
+    "st-fire": {
+      "nodes": {
+        "start": {
+          "text": "De la fumée s’échappe d’une boutique au bout de la rue du marché. Une chaîne de seaux se forme, trop courte et trop lente. Le boutiquier hurle qu’un enfant est resté à l’étage. Toute la ville regarde qui va aider.",
+          "options": {
+            "climb": "Grimper jusqu’à la fenêtre de l’étage",
+            "buckets": "Organiser les seaux"
+          },
+          "outcomes": {
+            "climb": {
+              "critical-success": "{actor} redescend l’enfant par la gouttière sous les hourras de la foule. Cette ville n’oubliera pas la compagnie.",
+              "success": "{actor} passe l’enfant à la chaîne de seaux. La ville en prend note.",
+              "failure": "La fumée repousse {actor}. C’est un boulanger qui sort l’enfant.",
+              "critical-failure": "{actor} brise la mauvaise fenêtre et le feu redouble. L’enfant est sauvé par d’autres, et la ville accuse les étrangers."
+            },
+            "buckets": {
+              "critical-success": "{actor} prend la chaîne en main et le feu est éteint en moins d’une heure. Personne n’est blessé.",
+              "success": "La chaîne fonctionne mieux avec la compagnie. La boutique est sauvée.",
+              "failure": "Trop d’ordres, trop peu de seaux. La boutique brûle, mais le feu ne va pas plus loin.",
+              "critical-failure": "La chaîne se disloque dans les cris. Le feu prend aussi la boutique voisine."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La ville doit beaucoup à la compagnie, et le dit.",
+        "success": "La ville est reconnaissante.",
+        "failure": "Le feu est éteint, et la compagnie n’y a guère contribué.",
+        "critical-failure": "Le feu est éteint, et la ville regarde la compagnie de travers."
+      }
+    },
+    "st-brawl": {
+      "nodes": {
+        "start": {
+          "text": "Un mercenaire ivre cherche querelle à la compagnie au comptoir. Ses amis repoussent déjà leurs chaises. L’aubergiste attrape un gourdin, et le guet est juste dehors. Demain matin, toute la ville racontera comment ça s’est terminé.",
+          "options": {
+            "calm": "Lui offrir un verre et calmer le jeu",
+            "fight": "L’assommer"
+          },
+          "outcomes": {
+            "calm": {
+              "critical-success": "{actor} paie une tournée générale. À minuit, les mercenaires chantent les louanges de la compagnie.",
+              "success": "Un verre, une plaisanterie, et le mercenaire se rassoit. La soirée continue.",
+              "failure": "Le verre est accepté, et l’insulte aussi. La soirée tourne à l’aigre.",
+              "critical-failure": "Le mercenaire renvoie le verre, et la salle explose. Le guet accuse les étrangers."
+            },
+            "fight": {
+              "critical-success": "{actor} étend le mercenaire d’un seul coup, et ses amis se rassoient. Même le guet rit.",
+              "success": "Le mercenaire s’effondre, et une table avec lui. L’aubergiste envoie la note à la compagnie.",
+              "failure": "Une vraie bagarre, des chaises cassées, le guet. La ville se souvient de qui a commencé.",
+              "critical-failure": "La bagarre déborde dans la rue et un étal prend feu. La compagnie est chassée de la ville avec ordre de ne pas revenir."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La taverne se calme, et la compagnie a des amis en ville.",
+        "success": "La taverne se calme.",
+        "failure": "La taverne se calme, mais la ville grogne.",
+        "critical-failure": "La taverne est en ruine, et la ville ne l’oubliera pas."
+      }
+    },
+    "st-statue": {
+      "nodes": {
+        "start": {
+          "text": "Sur la place se dresse la statue du fondateur de la ville, couronnée de fleurs pour un jour de fête. Un cheval de trait échappé fonce vers elle, traînant son chargement. La foule s’éparpille. Si la statue tombe, la ville voudra un coupable, et des étrangers font l’affaire.",
+          "options": {
+            "horse": "Attraper le cheval",
+            "crowd": "Écarter la foule de son chemin"
+          },
+          "outcomes": {
+            "horse": {
+              "critical-success": "{actor} saute sur le cheval et le détourne à un pouce de la statue. Le maire serre la main de tout le monde.",
+              "success": "Le cheval est rattrapé et la statue tient debout. La foule acclame la compagnie.",
+              "failure": "Le cheval accroche la statue ; elle y perd le nez. Allez savoir comment, c’est la faute de la compagnie.",
+              "critical-failure": "{actor} attrape les rênes et le cheval entraîne tout contre la statue. Elle vole en éclats, et la ville veut voir partir la compagnie."
+            },
+            "crowd": {
+              "critical-success": "{actor} crie si fort que toute la place l’entend et chacun s’écarte. Le cheval passe, la statue tient.",
+              "success": "La foule se déplace à temps. Le cheval file dans une ruelle.",
+              "failure": "Les cris effraient le cheval davantage. Il heurte la statue de biais.",
+              "critical-failure": "Dans la panique, quelqu’un est piétiné. La ville se souvient des étrangers qui criaient."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le fondateur est toujours debout, et la ville en aime la compagnie.",
+        "success": "Le fondateur est toujours debout.",
+        "failure": "Le fondateur tient debout, un peu moins entier, et la ville en veut à la compagnie.",
+        "critical-failure": "Le fondateur gît en morceaux, et la ville reproche chacun d’eux à la compagnie."
+      }
+    },
+    "st-cold": {
+      "nodes": {
+        "start": {
+          "text": "L’aubergiste sert la compagnie en dernier et lui fait payer le double. Un homme en manteau gris la suit depuis la porte de la ville. Ici, personne n’a oublié ce que la compagnie a fait. Même les chiens semblent aboyer plus fort.",
+          "options": {
+            "amends": "Faire amende honorable en public",
+            "shadow": "Semer l’homme en gris"
+          },
+          "outcomes": {
+            "amends": {
+              "critical-success": "{actor} paie les vieux dégâts et offre un festin à la rue. Le manteau gris disparaît ; la ville s’adoucit.",
+              "success": "Des pièces et des excuses. La ville reste méfiante, mais moins froide.",
+              "failure": "Les excuses sont acceptées, l’argent aussi. Rien ne change.",
+              "critical-failure": "Les excuses sortent de travers. La ville est plus froide qu’avant."
+            },
+            "shadow": {
+              "critical-success": "{actor} fait demi-tour et suit le suiveur. Il fait son rapport à quelqu’un qui sert l’adversaire.",
+              "success": "L’homme en gris perd la compagnie dans le marché. La nuit est calme.",
+              "failure": "L’homme en gris colle aux talons. Les prix suivent la compagnie de boutique en boutique.",
+              "critical-failure": "L’homme en gris appelle le guet. La compagnie passe la nuit à s’expliquer."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La ville commence à pardonner.",
+        "success": "La ville est un peu moins froide.",
+        "failure": "La ville est toujours aussi froide.",
+        "critical-failure": "La ville est plus froide encore."
+      }
+    },
+    "st-welcome": {
+      "nodes": {
+        "start": {
+          "text": "L’aubergiste reconnaît la compagnie à la porte et appelle toute la salle. On rapproche les tables ; quelqu’un va chercher un violon. Dans cette ville, le nom de la compagnie est encore prononcé avec chaleur. Ce soir, personne ne la laissera payer quoi que ce soit.",
+          "options": {
+            "feast": "Se joindre au festin",
+            "ask": "Demander des nouvelles aux habitants"
+          },
+          "outcomes": {
+            "feast": {
+              "critical-success": "Une nuit de musique et un matin aux sacs pleins. Entre deux chansons, {actor} entend une rumeur qui vaut la peine.",
+              "success": "La compagnie mange, dort et repart reposée. La ville lui fait des signes d’adieu.",
+              "failure": "Un bon repas, une nuit courte. C’est suffisant.",
+              "critical-failure": "{actor} boit trop et insulte le cousin du maire. L’accueil se refroidit un peu."
+            },
+            "ask": {
+              "critical-success": "Tout le monde veut aider la compagnie. Un vieux charretier a vu quelque chose d’important.",
+              "success": "Des ragots, du pain chaud et un lit sec. Rien de plus, rien de moins.",
+              "failure": "Trop de nouvelles, aucune utile. La compagnie dort bien malgré tout.",
+              "critical-failure": "Un pickpocket travaille la foule des admirateurs. Un peu d’or disparaît."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie quitte la ville reposée, nourrie et bien informée.",
+        "success": "La compagnie quitte la ville reposée et nourrie.",
+        "failure": "La compagnie quitte la ville le ventre plein.",
+        "critical-failure": "La compagnie quitte la ville un peu moins bienvenue qu’elle n’y est entrée."
+      }
+    },
+    "rv-meet": {
+      "nodes": {
+        "start": {
+          "text": "Une autre compagnie campe au carrefour, autour d’un feu bien plus grand que nécessaire. Leur bannière claque au vent au-dessus des tentes. Leur capitaine accueille la compagnie avec un sourire qui n’atteint pas les yeux. Ils visent le même trophée, et veulent que tout le monde le sache.",
+          "options": {
+            "share": "Partager le feu et écouter",
+            "warn": "Les avertir de passer leur chemin"
+          },
+          "outcomes": {
+            "share": {
+              "critical-success": "{actor} laisse {rival} se vanter toute la soirée, et entend plus qu’ils ne voulaient en dire. Des rivaux désormais, mais utiles.",
+              "success": "On échange des histoires, et des mensonges aussi. {Rival} partent à l’aube, avec une heure d’avance.",
+              "failure": "{Rival} écoutent plus qu’ils ne parlent. Au matin, ils sont partis, avec la meilleure piste de la compagnie.",
+              "critical-failure": "Une amicale partie de dés vide la bourse de la compagnie. {Rival} s’en vont en riant, loin devant."
+            },
+            "warn": {
+              "critical-success": "{actor} parle doucement et le capitaine cesse de sourire. {Rival} prennent le chemin le plus long.",
+              "success": "L’avertissement est entendu, moqué, et retenu. {Rival} reviendront.",
+              "failure": "{Rival} prennent l’avertissement pour un défi. Ils partent les premiers.",
+              "critical-failure": "Les lames sortent. {actor} prend une entaille, et {rival} partent avec de l’avance et une rancune."
+            }
+          },
+          "dialogue": [
+            [
+              "rival",
+              "« Même route, même trophée, même feu. Asseyez-vous donc. Nous ne mordons pas avant le petit-déjeuner. »"
+            ],
+            ["actor", "« Et après le petit-déjeuner ? »"],
+            ["rival", "« Après le petit-déjeuner, que le plus rapide gagne. »"]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie connaît ses rivaux, et un peu de leurs plans.",
+        "success": "La compagnie sait qu’elle a des rivaux sur la route.",
+        "failure": "Les rivaux ont de l’avance sur la route.",
+        "critical-failure": "Les rivaux ont de l’avance, et ils ont emporté quelque chose."
+      }
+    },
+    "rv-race": {
+      "nodes": {
+        "start": {
+          "text": "Des traces fraîches sur la piste : une douzaine de chevaux, ferrés pour la vitesse. La compagnie rivale est devant, en route vers le même témoin que la compagnie cherche. Celui qui atteindra le vieux berger le premier entendra ce qu’il a vu. Il n’y a pas de temps à perdre.",
+          "options": {
+            "shortcut": "Prendre le raccourci par les collines",
+            "trail": "Forcer l’allure sur la piste"
+          },
+          "outcomes": {
+            "shortcut": {
+              "critical-success": "{actor} trouve une piste de chèvres et la compagnie atteint le berger la première. {Rival} arrivent devant une porte vide.",
+              "success": "Le raccourci fonctionne, de justesse. Le berger parle d’abord à la compagnie.",
+              "failure": "Le raccourci est une impasse. {Rival} atteignent le berger les premiers, et le paient pour se taire.",
+              "critical-failure": "{actor} fait une chute dans les collines. Quand la compagnie arrive, {rival} sont partis depuis longtemps avec le secret."
+            },
+            "trail": {
+              "critical-success": "La compagnie chevauche toute la nuit et double {rival} à l’aube. Le berger parle d’abord à la compagnie.",
+              "success": "Les deux compagnies arrivent ensemble, épuisées. Le berger parle à tout le monde.",
+              "failure": "La compagnie arrive avec une heure de retard. {Rival} ont ce qu’ils étaient venus chercher.",
+              "critical-failure": "Les chevaux lâchent avant les collines. {Rival} gagnent la course sans peine."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le témoin a parlé à la compagnie, et les rivaux sont distancés.",
+        "success": "Le témoin a parlé à la compagnie.",
+        "failure": "Les rivaux sont arrivés les premiers.",
+        "critical-failure": "Les rivaux sont arrivés les premiers, et la compagnie a payé ses efforts."
+      }
+    },
+    "rv-spoiled": {
+      "nodes": {
+        "start": {
+          "text": "La cache secrète que cherchait la compagnie a déjà été ouverte. Des traces de bottes, un cadenas brisé, et un jeton à la lanterne et au loup laissé exprès. La compagnie rivale est passée en premier. Mais ils sont partis en hâte, et la hâte rend négligent.",
+          "options": {
+            "search": "Fouiller ce qu’ils ont manqué",
+            "chase": "Suivre les traces fraîches"
+          },
+          "outcomes": {
+            "search": {
+              "critical-success": "{actor} trouve un double fond. {Rival} ne l’ont jamais remarqué. Le meilleur de la cache était encore là.",
+              "success": "Il reste quelques pièces et un fragment de carte. Ils ont été oubliés dans la précipitation.",
+              "failure": "Il ne reste rien, à part le jeton insultant. Quelqu’un le jette au feu d’un coup de pied.",
+              "critical-failure": "La cache était piégée, et {rival} ont laissé le piège armé. {actor} en fait les frais."
+            },
+            "chase": {
+              "critical-success": "{actor} rattrape l’arrière-garde des rivaux à un gué. La moitié de la cache revient.",
+              "success": "La compagnie les rattrape et les dépasse dans la nuit. La course est de nouveau égale.",
+              "failure": "{Rival} ont trop d’avance. La compagnie abandonne au crépuscule.",
+              "critical-failure": "Les rivaux ont semé des chausse-trapes sur la piste. {actor} marche sur l’une d’elles."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie reprend ce que les rivaux ont volé, et davantage.",
+        "success": "La compagnie est de nouveau dans la course.",
+        "failure": "Les rivaux gardent leur avance.",
+        "critical-failure": "Les rivaux gardent leur avance, et ont laissé une piqûre derrière eux."
+      }
+    },
+    "rv-duel": {
+      "nodes": {
+        "start": {
+          "text": "La compagnie rivale bloque le pont, armes au clair mais pas levées. Leur capitaine s’avance seul. « L’un des vôtres contre moi. Le perdant rentre chez lui. » Derrière le capitaine, les rivaux ont l’air fatigués, et la compagnie aussi.",
+          "options": {
+            "duel": "Accepter le duel",
+            "truce": "Proposer plutôt une trêve"
+          },
+          "outcomes": {
+            "duel": {
+              "critical-success": "{actor} désarme le capitaine en trois passes. {Rival} tiennent parole et rentrent chez eux, vaincus.",
+              "success": "Un duel long et rude, mais {actor} l’emporte. {Rival} laissent la route à la compagnie.",
+              "failure": "Le capitaine l’emporte, et épargne {actor} d’un salut. {Rival} traversent le pont les premiers.",
+              "critical-failure": "Le capitaine l’emporte et laisse {actor} en sang. {Rival} repartent en riant."
+            },
+            "truce": {
+              "critical-success": "{actor} convainc le capitaine que le trophée ne vaut pas le sang versé. {Rival} partagent ce qu’ils savent et quittent la course.",
+              "success": "Une trêve, pour l’instant. {Rival} laissent la compagnie traverser la première.",
+              "failure": "Le capitaine rit de l’offre mais ne se bat pas. Les deux compagnies traversent en se toisant.",
+              "critical-failure": "L’offre est prise pour de la lâcheté. {Rival} traversent les premiers, en se moquant de la compagnie."
+            }
+          },
+          "dialogue": [
+            [
+              "rival",
+              "« On pourrait s’entretuer jusqu’à l’antre. Ou régler ça ici. »"
+            ],
+            ["actor", "« Et si votre champion perd ? »"],
+            [
+              "rival",
+              "« Alors on rentre, et on boit à votre santé. Je tiens parole. »"
+            ]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "Les rivaux sont hors de la course pour de bon.",
+        "success": "Le pont est à la compagnie.",
+        "failure": "Les rivaux traversent les premiers.",
+        "critical-failure": "Les rivaux traversent les premiers, et laissent du sang sur le pont."
+      }
+    },
+    "rv-sabotage": {
+      "nodes": {
+        "start": {
+          "text": "À l’aube, la compagnie se réveille pour trouver ses sacs éventrés et les chevaux détachés. Un jeton à la lanterne et au loup est épinglé à un arbre. La compagnie rivale a frappé dans la nuit. Ils ne doivent pas être loin, et pensent que personne ne les suivra.",
+          "options": {
+            "track": "Les traquer",
+            "gather": "Rassembler ce qui reste et repartir"
+          },
+          "outcomes": {
+            "track": {
+              "critical-success": "{actor} trouve leur camp et reprend tout. Leur petit-déjeuner suit.",
+              "success": "{Rival} ont jeté les vivres dans un fossé. La compagnie en récupère une partie.",
+              "failure": "Les traces se séparent et disparaissent. Une journée perdue, et les vivres avec.",
+              "critical-failure": "{Rival} attendaient. {actor} prend un mauvais coup, et les vivres ont disparu."
+            },
+            "gather": {
+              "critical-success": "{actor} sauve l’essentiel des vivres. Les chevaux broutent non loin.",
+              "success": "Un peu est perdu, l’essentiel est sauvé. La compagnie repart.",
+              "failure": "La moitié des vivres est gâchée. La compagnie repart le ventre creux.",
+              "critical-failure": "Les chevaux sont partis pour de bon. Les vivres aussi."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie a retrouvé ses vivres, et les rivaux leur avance.",
+        "success": "La compagnie repart avec ce qu’elle a sauvé.",
+        "failure": "La compagnie repart, plus pauvre et plus affamée.",
+        "critical-failure": "La compagnie repart sans rien, et avec une rancune."
+      }
+    },
+    "om-seer": {
+      "nodes": {
+        "start": {
+          "text": "Une vieille femme est assise au bord de la route avec un bol d’eau et une poignée d’osselets. Elle appelle la compagnie par son nom, que personne ne lui a donné. « La route me montre des choses », dit-elle. « Croisez ma paume, et je vous en dirai une. »",
+          "options": {
+            "listen": "Payer et écouter",
+            "read": "Observer ses mains, pas le bol"
+          },
+          "outcomes": {
+            "listen": {
+              "critical-success": "Elle fixe le bol et parle d’un signe à venir, et de l’adversaire en prime. {actor} note chaque mot.",
+              "success": "Elle parle d’un signe à venir. Le croire est une autre affaire.",
+              "failure": "Elle parle par énigmes et réclame davantage. Une énigme reste en tête.",
+              "critical-failure": "{actor} se moque des osselets. Elle crache dans le bol et l’eau devient noire."
+            },
+            "read": {
+              "critical-success": "{actor} ne voit aucune ruse. C’est bien ce qui fait peur. Le signe qu’elle donne reste en mémoire.",
+              "success": "La ruse est là, mais le signe aussi. Elle hausse les épaules et le dit quand même.",
+              "failure": "Un tour de passe-passe et rien de plus. La compagnie repart.",
+              "critical-failure": "{actor} surveille ses mains. Pendant ce temps, son petit-fils surveille les bourses."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie repart avec un signe à guetter.",
+        "success": "La compagnie repart avec un signe à guetter.",
+        "failure": "La compagnie repart, un peu plus pauvre, un peu inquiète.",
+        "critical-failure": "La compagnie repart sous un nuage."
+      }
+    },
+    "om-night-sky": {
+      "nodes": {
+        "start": {
+          "text": "La compagnie campe sur une colline nue sous un ciel plein d’étoiles. Vers minuit, quelque chose change là-haut. Les étoiles semblent bouger, les oiseaux se taisent, ou la lune prend une couleur qu’elle ne devrait pas avoir. Tout le monde est réveillé pour le voir.",
+          "options": {
+            "study": "Étudier le signe",
+            "pray": "Veiller et calmer les autres"
+          },
+          "outcomes": {
+            "study": {
+              "critical-success": "{actor} connaît la vieille science et nomme le signe. La compagnie dort mieux de savoir.",
+              "success": "Le signe est assez clair. Ce qu’il veut dire, la route le dira.",
+              "failure": "Personne ne dort après ça. Le signe reste dans toutes les têtes.",
+              "critical-failure": "Le signe s’efface avant que quiconque y comprenne quelque chose. Une mauvaise nuit."
+            },
+            "pray": {
+              "critical-success": "{actor} rendort tout le monde et veille seul. On se souvient du signe, sans le craindre.",
+              "success": "La nuit passe calmement après le signe. Personne n’en parle au matin.",
+              "failure": "Le signe est vu. La nuit est longue.",
+              "critical-failure": "La peur se répand autour du feu. Personne ne veut parler de ce qu’il a vu."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie a vu un signe, et sait ce qu’il est.",
+        "success": "La compagnie a vu un signe.",
+        "failure": "La compagnie a vu un signe, et a mal dormi.",
+        "critical-failure": "La compagnie a vu quelque chose qu’elle préférerait oublier."
+      }
+    },
+    "om-white-stag": {
+      "nodes": {
+        "start": {
+          "text": "La brume tombe si épaisse que la piste disparaît. La compagnie tourne en rond pendant une heure. Puis, entre les arbres, quelque chose de pâle attend. Il se retourne et s’éloigne lentement, comme pour se faire suivre.",
+          "options": {
+            "follow": "Suivre le cerf",
+            "stay": "Ne plus bouger jusqu’à ce que la brume se lève"
+          },
+          "outcomes": {
+            "follow": {
+              "critical-success": "{actor} garde le cerf en vue et il fait sortir la compagnie, en longeant un camp des hommes de l’adversaire. Un secret, et un raccourci.",
+              "success": "Le cerf fait sortir la compagnie de la brume. Une meilleure route attend au-delà.",
+              "failure": "Le cerf disparaît. La compagnie retrouve seule son chemin, un jour plus tard.",
+              "critical-failure": "À suivre la forme pâle, {actor} tombe dans une ravine. Le cerf ne revient pas."
+            },
+            "stay": {
+              "critical-success": "{actor} allume un feu et la compagnie se repose jusqu’à ce que la brume se lève. Le cerf observe de loin.",
+              "success": "Une journée se perd dans la brume. Mais personne n’est touché.",
+              "failure": "La brume dure deux jours. Les vivres s’épuisent.",
+              "critical-failure": "L’humidité entre dans toutes les poitrines. La brume se lève sur une compagnie qui tousse."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le présage a tenu sa promesse : la compagnie a trouvé son chemin, et davantage.",
+        "success": "La compagnie est sortie de la brume.",
+        "failure": "La compagnie est enfin sortie de la brume.",
+        "critical-failure": "La compagnie est sortie de la brume, en piteux état."
+      }
+    },
+    "om-drowned-bell": {
+      "nodes": {
+        "start": {
+          "text": "Le pont qui se dresse devant gémit sous la crue, et l’eau monte encore. Quelque part en amont, une cloche sonne, alors qu’il n’y a aucune chapelle à des lieues. Des planches cèdent déjà à l’autre bout. La compagnie doit traverser maintenant ou jamais.",
+          "options": {
+            "cross": "Traverser avant qu’il tombe",
+            "around": "Remonter vers la cloche"
+          },
+          "outcomes": {
+            "cross": {
+              "critical-success": "{actor} fait traverser la compagnie au moment où la dernière planche tombe derrière elle. La cloche se tait.",
+              "success": "Tout le monde passe. Trempé et tremblant, mais de l’autre côté.",
+              "failure": "Un sac part dans le fleuve avec les planches. Personne ne plonge après lui.",
+              "critical-failure": "Le pont s’effondre sous {actor}. Le fleuve rend sa prise en aval, avec une blessure et sans sac."
+            },
+            "around": {
+              "critical-success": "En amont, {actor} trouve une chapelle noyée, sa cloche dans les hauts-fonds, et des offrandes laissées par des pèlerins. Un gué s’ouvre à côté.",
+              "success": "La cloche mène à un gué. Ça coûte une journée, mais c’est sûr.",
+              "failure": "La cloche se tait et le gué est difficile à trouver. Deux journées perdues.",
+              "critical-failure": "Le marais en amont est plein de fièvre. La traversée arrive tard, et dans la toux."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La cloche a sonné, et la compagnie a traversé.",
+        "success": "La compagnie a franchi la crue.",
+        "failure": "La compagnie a traversé, plus pauvre ou plus tard.",
+        "critical-failure": "La compagnie a traversé, et le fleuve a prélevé son dû."
+      }
+    },
+    "om-red-moon": {
+      "nodes": {
+        "start": {
+          "text": "De la fumée s’élève derrière la colline, et le ciel rougeoie. Un village brûle, et la bannière de l’adversaire flotte sur sa porte. Des villageois passent en courant sans s’arrêter. Certains portent des enfants.",
+          "options": {
+            "fight": "Chasser les pillards",
+            "save": "Mettre les villageois à l’abri"
+          },
+          "outcomes": {
+            "fight": {
+              "critical-success": "{actor} mène la charge et les pillards se débandent. Le village est sauvé, et l’adversaire a perdu une troupe entière.",
+              "success": "Les pillards sont chassés. Il en coûte de la sueur et du sang.",
+              "failure": "Les pillards se retirent en bon ordre, avec leur butin. {actor} prend un coup en couvrant les villageois.",
+              "critical-failure": "Trop de pillards. La compagnie est repoussée, et le village brûle."
+            },
+            "save": {
+              "critical-success": "{actor} conduit tout le monde dans les bois. Un vieil homme parmi eux a vu d’où venaient les pillards.",
+              "success": "Les villageois atteignent les bois. Le village brûle, mais ses habitants vivent.",
+              "failure": "La plupart des villageois s’échappent. La compagnie ne peut rien faire de plus.",
+              "critical-failure": "Des pillards surprennent la colonne à découvert. {actor} prend un coup et les villageois s’éparpillent."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La promesse de la lune rouge est brisée : le village vit.",
+        "success": "Le village est sauvé, ou du moins ses habitants.",
+        "failure": "Le village brûle, et la compagnie n’a pas pu l’empêcher.",
+        "critical-failure": "La lune rouge avait raison : le village brûle."
+      }
+    },
+    "om-crow-council": {
+      "nodes": {
+        "start": {
+          "text": "Un voyageur rejoint la compagnie près d’un puits, tout sourire et porteur de bonnes nouvelles. Il connaît la route et propose de guider la compagnie gratuitement. Ses bottes sont trop propres pour un voyageur. Sept corbeaux observent depuis un chêne mort.",
+          "options": {
+            "test": "Mettre son histoire à l’épreuve",
+            "turn": "Lui donner de fausses nouvelles"
+          },
+          "outcomes": {
+            "test": {
+              "critical-success": "{actor} repère le mensonge à la troisième question et l’homme craque. Il sert l’adversaire, et dit tout ce qu’il sait.",
+              "success": "L’histoire ne tient pas. L’homme s’enfuit, et la compagnie prend une autre route.",
+              "failure": "L’homme est trop habile. Il égare la compagnie d’une journée avant de filer.",
+              "critical-failure": "La compagnie lui fait confiance. Il la mène tout droit devant les guetteurs de l’adversaire."
+            },
+            "turn": {
+              "critical-success": "{actor} laisse l’espion surprendre un faux plan. Les hommes de l’adversaire attendront dans la mauvaise vallée.",
+              "success": "L’espion avale l’histoire. Elle part avec lui, vers les mauvaises oreilles.",
+              "failure": "L’espion n’en croit pas un mot. Une ombre s’éclipse entre les arbres.",
+              "critical-failure": "L’espion voit clair dans le jeu et rit. L’adversaire apprend la vraie route de la compagnie."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Les corbeaux avaient raison, et la compagnie était prête.",
+        "success": "L’espion est démasqué.",
+        "failure": "L’espion est parti, et la compagnie n’en sait pas plus.",
+        "critical-failure": "Les corbeaux avaient raison, et la compagnie n’a pas écouté."
+      }
+    },
+    "om-still-wind": {
+      "nodes": {
+        "start": {
+          "text": "Le vent tombe, les oiseaux se taisent, puis le sol se met à trembler. Le sentier de la falaise se fend et glisse. Des rochers rebondissent et les vieilles pierres des ruines gémissent. Il reste un instant pour agir avant que toute la pente ne parte.",
+          "options": {
+            "run": "Courir vers un sol ferme",
+            "shelter": "S’abriter sous la vieille arche"
+          },
+          "outcomes": {
+            "run": {
+              "critical-success": "{actor} mène la course jusqu’à une corniche. Quand la poussière retombe, la secousse a ouvert un vieux caveau plein de pièces.",
+              "success": "Tout le monde atteint un sol ferme à temps. Derrière, la pente s’effondre.",
+              "failure": "Une pierre qui tombe frappe {actor} à la jambe. Le reste du chemin est lent.",
+              "critical-failure": "Le sentier cède sous {actor}. Les autres remontent leur compagnon de route, avec une blessure et sans sac."
+            },
+            "shelter": {
+              "critical-success": "{actor} sait comment bâtissaient les anciens. L’arche tient, et la secousse révèle des gravures qui parlent de l’adversaire.",
+              "success": "L’arche tient. La secousse passe.",
+              "failure": "L’arche tient, mais le sentier a disparu. Une journée pour en trouver un autre.",
+              "critical-failure": "L’arche se fend. Les pierres pleuvent sur tout le monde."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La terre a tremblé, et a donné quelque chose à la compagnie pour sa frayeur.",
+        "success": "La terre a tremblé, et la compagnie est entière.",
+        "failure": "La terre a tremblé, et laissé sa marque.",
+        "critical-failure": "Ce silence était un avertissement, et la compagnie l’a payé."
+      }
+    },
+    "om-black-candle": {
+      "nodes": {
+        "start": {
+          "text": "Le hameau sur la route est silencieux, et un drap noir pend à chaque porte. La fièvre est arrivée. Une vieille femme à une fenêtre supplie la compagnie de l’aider, ou au moins de lui donner des nouvelles d’un guérisseur. Le chemin de la compagnie traverse tout droit le hameau.",
+          "options": {
+            "heal": "Soigner les malades",
+            "around": "Contourner le hameau"
+          },
+          "outcomes": {
+            "heal": {
+              "critical-success": "{actor} connaît cette fièvre et son remède. Le lendemain, les draps noirs sont décrochés.",
+              "success": "Une journée de soins sauve les cas les plus graves. Le hameau s’en souviendra.",
+              "failure": "La fièvre se répand plus vite qu’on ne peut la soigner. Elle finit par frapper {actor} aussi.",
+              "critical-failure": "Toute la compagnie attrape la fièvre. Les nuits sont longues."
+            },
+            "around": {
+              "critical-success": "{actor} trouve un sentier de bergers qui contourne le hameau. Des remèdes sont laissés à son orée.",
+              "success": "Le détour coûte une journée. Personne n’attrape rien.",
+              "failure": "Le détour coûte une journée. Le hameau regarde la compagnie se détourner.",
+              "critical-failure": "Le détour passe par un marais fiévreux. {actor} tombe malade quand même."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La bougie noire est soufflée : le hameau vivra.",
+        "success": "La compagnie a fait ce qu’elle pouvait.",
+        "failure": "La compagnie laisse le hameau à sa fièvre.",
+        "critical-failure": "La fièvre a suivi la compagnie."
+      }
     }
   },
   "villains": {
@@ -7644,7 +8803,15 @@
       ],
       "end-defeat-holds": [
         "{villain} tient désormais la contrée, et la compagnie ne peut que s’éloigner."
-      ]
+      ],
+      "announce-omen": [
+        "Un signe fut donné, et la compagnie s’en souviendrait."
+      ],
+      "announce-omen-fulfilled": ["Ce qui avait été annoncé arriva."],
+      "announce-rival-ahead": [
+        "{Rival} avaient désormais de l’avance sur la piste."
+      ],
+      "announce-debt-due": ["{Creditor} n’avait pas oublié la dette."]
     },
     "epic": {
       "opening": [
@@ -7797,6 +8964,18 @@
       ],
       "end-defeat-holds": [
         "Les ténèbres règnent là où les héros ont reculé ! Leur jour reviendra !"
+      ],
+      "announce-omen": [
+        "Le monde lui-même parla, dans la vieille langue des présages."
+      ],
+      "announce-omen-fulfilled": [
+        "Et le présage, longtemps oublié, se dressa en vérité."
+      ],
+      "announce-rival-ahead": [
+        "Loin devant, {rival} couraient vers le même destin."
+      ],
+      "announce-debt-due": [
+        "Les vieilles dettes ont la mémoire longue, et {creditor} plus encore."
       ]
     },
     "sarcastic": {
@@ -7950,7 +9129,13 @@
       ],
       "end-defeat-holds": [
         "{villain} possède les lieux. La compagnie possède quelques bleus."
-      ]
+      ],
+      "announce-omen": ["Et puis, bien sûr, un présage. Personne ne l’a noté."],
+      "announce-omen-fulfilled": [
+        "Vous vous rappelez ce truc de mauvais augure ? Eh bien."
+      ],
+      "announce-rival-ahead": ["{Rival} menaient la course. Évidemment."],
+      "announce-debt-due": ["Devinez qui s’est souvenu du prêt."]
     }
   },
   "items": {
@@ -9552,6 +10737,170 @@
     "smuggler-chief": {
       "name": "la cheffe des contrebandiers",
       "gender": "f"
+    }
+  },
+  "injuries": {
+    "limp": {
+      "name": "Boiterie",
+      "hint": "Une vieille fracture mal ressoudée : plus lent sur les routes sauvages, moins sûr pour courir ou grimper.",
+      "epilogue": [
+        "Les matins froids, {name} boite encore, et raconte cette chute à qui veut l’entendre.",
+        "Une canne gravée des routes de la compagnie accompagne désormais {name} partout."
+      ]
+    },
+    "scar": {
+      "name": "Cicatrice",
+      "hint": "Une brûlure en travers du visage et du cou : rien ne change au combat, mais on s’en souvient.",
+      "epilogue": [
+        "Dans les villages, les enfants posent des questions sur la cicatrice, et {name} ne raconte jamais l’histoire deux fois de la même façon.",
+        "La cicatrice a pâli jusqu’à l’argent. Pour rien au monde {name} ne l’échangerait contre un visage sans marque."
+      ]
+    },
+    "blindEye": {
+      "name": "Œil perdu",
+      "hint": "Un œil voilé pour de bon : plus de mal à repérer ce qui se cache, plus de mal à viser.",
+      "epilogue": [
+        "{name} porte désormais un bandeau de cuir sombre sur un œil, et prétend que l’autre voit deux fois plus loin.",
+        "L’œil perdu a appris à {name} à écouter. Peu de choses bougent sans bruit autour de ce feu-là."
+      ]
+    },
+    "stiffHand": {
+      "name": "Main raide",
+      "hint": "Deux doigts qui ne se ferment plus : une prise plus faible sur une lame ou une corde d’arc.",
+      "epilogue": [
+        "Tout ce que faisait cette main, {name} a appris à le faire de l’autre, et s’en plaint chaque jour.",
+        "Les doigts raides font mal avant la pluie. Dans la vallée, {name} prédit le temps mieux que personne."
+      ]
+    }
+  },
+  "creditors": {
+    "hesper": {
+      "name": "Hesper Quill",
+      "epithet": "la prêteuse de la porte du fleuve",
+      "gender": "f"
+    },
+    "sallow": {
+      "name": "Bartholomew Sallow",
+      "epithet": "un facteur de la guilde des charretiers",
+      "gender": "m"
+    },
+    "amabel": {
+      "name": "Sœur Amabel",
+      "epithet": "l’aumônière d’un temple pauvre",
+      "gender": "f"
+    },
+    "corwen": {
+      "name": "Corwen Tallis",
+      "epithet": "un contrebandier à la voix douce",
+      "gender": "m"
+    },
+    "ferrant": {
+      "name": "la veuve Ferrant",
+      "epithet": "une veuve qui réclame la moitié de la vallée",
+      "gender": "f"
+    },
+    "dagny": {
+      "name": "Dagny Veine-de-Cuivre",
+      "epithet": "une prêteuse sur gages naine qui n’oublie rien",
+      "gender": "f"
+    }
+  },
+  "rivals": {
+    "lantern-wolves": {
+      "name": "les Loups-Lanternes",
+      "motto": "Premiers à l’or, derniers à la tombe."
+    },
+    "briar-sisters": {
+      "name": "les Chardons Noirs",
+      "motto": "Nous fleurissons où d’autres saignent."
+    },
+    "grey-lances": {
+      "name": "les Lanciers Gris",
+      "motto": "Payés en entier, ou pas du tout."
+    },
+    "coin-counters": {
+      "name": "les Compteurs de Sous",
+      "motto": "Chaque route a son péage."
+    }
+  },
+  "omens": {
+    "white-stag": {
+      "told": "Un cerf blanc a traversé le chemin au crépuscule sans s’enfuir. Les anciens disent qu’il montre la route à ceux qui vont la perdre.",
+      "recall": "Le cerf blanc n’était pas une fable : la compagnie s’est perdue, et quelque chose de pâle attend entre les arbres."
+    },
+    "drowned-bell": {
+      "told": "À minuit, une cloche a sonné sous l’eau d’un étang immobile. Quelqu’un a dit qu’elle sonne pour un pont qui va tomber.",
+      "recall": "La cloche noyée disait vrai : le pont qui se dresse devant gémit sous la crue."
+    },
+    "red-moon": {
+      "told": "La lune s’est levée rouge sur les collines, et les chiens n’ont cessé de hurler. Le sang coulera là où elle brillait le plus.",
+      "recall": "La lune rouge a tenu parole : le village qu’elle éclairait est en flammes."
+    },
+    "crow-council": {
+      "told": "Sept corbeaux se tenaient en cercle sur un chêne mort et regardaient passer la compagnie. Un traître parlera bientôt, dit-on.",
+      "recall": "Les sept corbeaux avaient raison : un étranger arrive avec un sourire et un mensonge."
+    },
+    "still-wind": {
+      "told": "Pendant une heure entière, pas un souffle de vent, pas un chant d’oiseau. Dans les collines, ce silence précède les secousses de la terre.",
+      "recall": "Ce silence était un avertissement : le sol tremble, et le sentier de la falaise se brise."
+    },
+    "black-candle": {
+      "told": "À l’auberge, une bougie a brûlé noire sans vouloir s’éteindre. La maladie marche derrière une telle flamme.",
+      "recall": "La bougie noire disait vrai : la fièvre a pris le hameau sur la route."
+    }
+  },
+  "standing": {
+    "welcome": "Bienvenue",
+    "neutral": "Indifférente",
+    "cold": "Froide",
+    "barred": "Fermée",
+    "refused": [
+      "{Place} garde ses portes closes devant la compagnie : le guet s’en souvient trop bien.",
+      "Aux portes, un sergent secoue la tête avant que quiconque ait parlé : {place} ne veut plus de la compagnie."
+    ]
+  },
+  "marks": {
+    "debt": {
+      "small": "Une petite dette envers {creditor}, toujours impayée.",
+      "heavy": "Une lourde dette envers {creditor}, et les intérêts qui courent."
+    },
+    "favour": {
+      "owed": "{Creditor} doit une faveur à la compagnie.",
+      "owing": "La compagnie doit une faveur, et {creditor} ne l’oubliera pas."
+    },
+    "rival": {
+      "met": "{Rival} convoitent le même trophée.",
+      "ahead": "{Rival} ont pris de l’avance sur la piste.",
+      "behind": "{Rival} sont distancés, pour l’instant."
+    },
+    "omen": "Un présage qui ne s’est pas encore accompli.",
+    "standing": {
+      "welcome": "{Place} accueille la compagnie à bras ouverts.",
+      "cold": "{Place} regarde la compagnie d’un œil froid.",
+      "barred": "{Place} a fermé ses portes à la compagnie."
+    },
+    "epilogue": {
+      "debt": [
+        "{Creditor} n’a jamais reçu son dû, et le nom de la compagnie figure encore dans un registre quelque part.",
+        "Des années plus tard, des lettres signées {creditor} réclament encore cette dette. Personne n’y répond."
+      ],
+      "favour": [
+        "Une faveur promise par {creditor} n’a jamais été réclamée. Elle attend, comme une pièce gardée pour un jour difficile."
+      ],
+      "rival": {
+        "met": [
+          "{Rival} ont suivi leur propre route, et les deux compagnies ne se sont jamais recroisées."
+        ],
+        "ahead": [
+          "{Rival} ont récolté la gloire qui revenait à la compagnie. Les chansons sont injustes."
+        ],
+        "behind": [
+          "{Rival} n’ont jamais rattrapé la compagnie, et leurs chansons parlent d’elle avec un peu plus de bienveillance chaque année."
+        ],
+        "beaten": [
+          "{Rival} se sont dispersés après leur dernière défaite. L’un d’eux offre encore à boire à la compagnie quand leurs routes se croisent."
+        ]
+      }
     }
   }
 }

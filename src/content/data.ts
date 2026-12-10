@@ -72,6 +72,11 @@ import type {
   ArcEnding,
   MoveId,
   VillainFate,
+  DebtSize,
+  FavourWay,
+  InjuryId,
+  RivalFortune,
+  StandingWord,
   CampAction,
   RolledOutcome,
   BuildingKind,
@@ -412,7 +417,8 @@ export type CampaignNodeTexts = {
   outcomes: Record<string, Partial<Record<Outcome, string>>>;
 };
 
-export type DialogueSpeaker = 'npc' | 'lieutenant' | 'actor' | 'other';
+export type DialogueSpeaker =
+  'npc' | 'lieutenant' | 'actor' | 'other' | 'creditor' | 'rival';
 
 /** The narrator's lines: arc opening, arc ends, dire states, deaths, game over, retiring. */
 export type NarratorLine =
@@ -466,6 +472,37 @@ export type CampaignTexts = {
   moves: Record<MoveId, string[]>;
   /** Spec 020 stage 4: those who swear the company's ruin, by group id (`{foe}`). */
   foes: Record<string, { name: string; gender: 'm' | 'f' | 'n' }>;
+  /** Spec 020 stage 5: lasting injuries (`hint`: what it changes, in words; `epilogue` lines use `{name}`). */
+  injuries: Record<
+    InjuryId,
+    { name: string; hint: string; epilogue: string[] }
+  >;
+  /** People the company owes or is owed (`{creditor}`), rival companies (`{rival}`). */
+  creditors: Record<
+    string,
+    { name: string; epithet: string; gender: 'm' | 'f' | 'n' }
+  >;
+  rivals: Record<string, { name: string; motto: string }>;
+  /** Omens: the narrator `told` them, and `recall`s them when their scene comes. */
+  omens: Record<string, { told: string; recall: string }>;
+  /** A town's standing in words, and why its doors stay shut (`{place}`). */
+  standing: Record<StandingWord, string> & {
+    barred: string;
+    refused: string[];
+  };
+  /** Side leads in the journal, and the company's closing epilogue lines (`{creditor}`, `{rival}`). */
+  marks: {
+    debt: Record<DebtSize, string>;
+    favour: Record<FavourWay, string>;
+    rival: Record<Exclude<RivalFortune, 'beaten'>, string>;
+    omen: string;
+    standing: Record<'welcome' | 'cold' | 'barred', string>;
+    epilogue: {
+      debt: string[];
+      favour: string[];
+      rival: Record<RivalFortune, string[]>;
+    };
+  };
   goals: Record<string, { title: string; text: string }>;
   dire: Record<DireId, { label: string; hint: string }>;
   narrator: Record<string, Record<NarratorLine, string[]>>;

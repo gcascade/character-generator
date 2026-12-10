@@ -22,6 +22,7 @@ import {
   type CastRole,
   type Fate,
   MOVES,
+  INJURIES,
 } from '../types/campaign';
 
 const { situations } = CAMPAIGN;
@@ -51,6 +52,10 @@ const sentences = (text: string) =>
     .trim()
     .split(/(?<=[.!?])\s+/)
     .filter(Boolean).length;
+
+/** Whether a scene deals with a stage 5 mark (by its effects or its condition). */
+const usesMark = (s: Situation, key: 'debt' | 'favour' | 'rival') =>
+  Boolean(s.when?.[key]) || effectsOf(s).some((e) => key in e);
 
 const isClimaxOrBoss = (s: Situation) =>
   s.kind === 'climax' || s.kind === 'boss';
@@ -234,6 +239,11 @@ describe('campaign content (spec 018)', () => {
         ...(s.when?.cast || s.when?.move === 'hostage' ? withCast : allowed),
         ...(s.when?.lieutenant ? ['lieutenant'] : []),
         ...(s.when?.sworn ? ['foe', 'Foe'] : []),
+        // Stage 5: scenes about a debt or a favour name the creditor, rival scenes the rival company.
+        ...(usesMark(s, 'debt') || usesMark(s, 'favour')
+          ? ['creditor', 'Creditor']
+          : []),
+        ...(usesMark(s, 'rival') ? ['rival', 'Rival'] : []),
       ]);
       for (const [path, text] of strings(en.situations[s.id])) {
         for (const p of params(text))
@@ -286,7 +296,7 @@ describe('campaign content (spec 018)', () => {
     for (const [path, text] of strings(fr)) {
       expect(text, path).not.toMatch(/ [:;!?»]|« /);
       expect(text, path).not.toMatch(
-        /(?<!\p{L})(de|que|le|la|ne|se|du|jusque|lorsque|puisque) \{(actor|other|villain|npc|name|friend)\}/iu,
+        /(?<!\p{L})(de|que|le|la|ne|se|du|jusque|lorsque|puisque) \{(actor|other|villain|npc|name|friend|creditor|Creditor|rival|Rival)\}/iu,
       );
       expect(text, path).not.toMatch(
         /(?<!\p{L})(qu|d|l|jusqu|lorsqu|puisqu)'\{/iu,
@@ -294,7 +304,7 @@ describe('campaign content (spec 018)', () => {
       expect(text, path).not.toMatch(/\biels?\b|·|\w\.e\b|\(e\)/i);
       // Place names carry their own article ("la forêt de Brumeval"): never after à, de, le…
       expect(text, path).not.toMatch(
-        /(?<!\p{L})(à|de|du|des|le|la|les|au|aux)\s\{place\}/iu,
+        /(?<!\p{L})(à|de|du|des|le|la|les|au|aux)\s\{(place|rival|Rival)\}/iu,
       );
     }
   });
@@ -1115,6 +1125,125 @@ describe('campaign content, stage 4 (spec 020): the adversary', () => {
     ]) {
       expect(text, path).not.toMatch(/ [:;!?]/);
       expect(text, path).not.toMatch(/\d/);
+    }
+  });
+});
+
+describe('campaign content, stage 5 (spec 020): lasting consequences', () => {
+  const since5 = situations.filter((s) => s.since === 5);
+  const fill = (text: string) => params(text);
+
+  it('raises the rules and adds the new scenes', () => {
+    expect(PLOT_RULES).toBe(5);
+    expect(since5.length).toBeGreaterThanOrEqual(30);
+    expect(
+      situations.filter((s) => (s.since ?? 0) >= 2).length,
+    ).toBeGreaterThanOrEqual(60);
+    for (const key of ['debt', 'favour', 'rival'] as const)
+      expect(
+        since5.some((s) => usesMark(s, key)),
+        key,
+      ).toBe(true);
+    for (const key of ['injury', 'standing'] as const)
+      expect(
+        since5.some((s) => effectsOf(s).some((e) => key in e)),
+        key,
+      ).toBe(true);
+  });
+
+  it('maps every omen to its foretold scene, and every foretold scene to an omen', () => {
+    const foretold = situations.filter((s) => s.when?.omen);
+    expect(Object.keys(CAMPAIGN.omens).length).toBeGreaterThanOrEqual(6);
+    for (const [omen, id] of Object.entries(CAMPAIGN.omens)) {
+      expect(
+        foretold.map((s) => s.id),
+        omen,
+      ).toContain(id);
+      for (const texts of [en, fr]) {
+        expect(texts.omens[omen]?.told, omen).toBeTruthy();
+        expect(texts.omens[omen]?.recall, omen).toBeTruthy();
+      }
+    }
+    for (const s of foretold)
+      expect(Object.values(CAMPAIGN.omens), s.id).toContain(s.id);
+    expect(since5.some((s) => effectsOf(s).some((e) => 'omen' in e))).toBe(
+      true,
+    );
+  });
+
+  it('names creditors, rivals, injuries and standings in both languages', () => {
+    for (const texts of [en, fr]) {
+      for (const id of CAMPAIGN.creditors) {
+        expect(texts.creditors[id]?.name, id).toBeTruthy();
+        expect(texts.creditors[id]?.epithet, id).toBeTruthy();
+      }
+      for (const id of CAMPAIGN.rivals) {
+        expect(texts.rivals[id]?.name, id).toBeTruthy();
+        expect(texts.rivals[id]?.motto, id).toBeTruthy();
+      }
+      for (const id of INJURIES) {
+        expect(texts.injuries[id]?.name, id).toBeTruthy();
+        expect(texts.injuries[id]?.hint, id).toBeTruthy();
+        expect(texts.injuries[id]?.epilogue.length, id).toBeGreaterThanOrEqual(
+          2,
+        );
+      }
+      for (const word of ['welcome', 'neutral', 'cold', 'barred'] as const)
+        expect(texts.standing[word], word).toBeTruthy();
+      expect(texts.standing.refused.length).toBeGreaterThanOrEqual(2);
+    }
+    // Rival companies are plural and carry their article: "les …", "the …".
+    for (const id of CAMPAIGN.rivals) {
+      expect(fr.rivals[id].name, id).toMatch(/^les /);
+      expect(en.rivals[id].name, id).toMatch(/^the /);
+    }
+  });
+
+  it('gives each favour option a partner of the same node, shown in its place', () => {
+    let count = 0;
+    for (const s of situations) {
+      for (const node of Object.values(s.nodes)) {
+        for (const option of node.options) {
+          if (!option.favour) continue;
+          count++;
+          expect(s.since, s.id).toBe(5);
+          const partner = node.options.find((o) => o.id === option.replaces);
+          expect(partner, `${s.id}.${option.id}`).toBeTruthy();
+          expect(partner!.favour, s.id).toBeFalsy();
+          expect(option.needs?.clue, s.id).toBeUndefined();
+        }
+      }
+    }
+    expect(count).toBeGreaterThanOrEqual(5);
+  });
+
+  it('lets only debt, favour and rival scenes give the creditor or the rival a voice', () => {
+    for (const s of since5) {
+      for (const [id, node] of Object.entries(en.situations[s.id].nodes)) {
+        for (const [who] of node.dialogue ?? []) {
+          if (who === 'creditor')
+            expect(usesMark(s, 'debt') || usesMark(s, 'favour'), s.id).toBe(
+              true,
+            );
+          if (who === 'rival')
+            expect(usesMark(s, 'rival'), `${s.id}.${id}`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it('keeps marks texts free of digits, in both languages with the same placeholders', () => {
+    const sections = ['marks', 'injuries', 'standing', 'omens'] as const;
+    for (const section of sections) {
+      const a = strings(en[section]);
+      const b = new Map(strings(fr[section]));
+      for (const [path, text] of a) {
+        expect(b.has(path), `${section}.${path}`).toBe(true);
+        expect(fill(b.get(path)!), `${section}.${path}`).toEqual(fill(text));
+        expect(text, path).not.toMatch(/\d/);
+        expect(b.get(path)!, path).not.toMatch(/\d/);
+        expect(b.get(path)!, path).not.toMatch(/ [:;!?]/);
+      }
     }
   });
 });

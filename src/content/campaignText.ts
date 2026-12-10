@@ -27,6 +27,7 @@ import {
   ARENA_TEXTS,
   CAMPAIGN,
   CAMPAIGN_TEXTS,
+  type DialogueSpeaker,
   type NarratorLine,
 } from './data';
 import { renderCharacter } from './character';
@@ -147,13 +148,40 @@ const fill = (
   ]);
 };
 
+/** Spec 020 stage 5: a person of the marks (`cast:<id>` or `creditor:<id>`), by name. */
+export const personOf = (
+  campaign: Campaign,
+  locale: Locale,
+  who: string,
+): Person | undefined => {
+  if (who.startsWith('cast:')) {
+    const cast = castMember(campaign, who.slice(5));
+    return cast && { name: cast.npc.firstName, gender: cast.npc.gender };
+  }
+  const texts =
+    CAMPAIGN_TEXTS[locale].creditors?.[who.replace(/^creditor:/, '')];
+  return texts && { name: texts.name, gender: GENDERS[texts.gender] };
+};
+
 /** Spec 020 stage 4: the people a scene or a line names: the lieutenant, the sworn enemy, the side character. */
 export const peopleFor = (
   campaign: Campaign,
   locale: Locale,
-  named: { lieutenant?: string; swornBy?: string; cast?: string },
+  named: {
+    lieutenant?: string;
+    swornBy?: string;
+    cast?: string;
+    creditor?: string;
+    rival?: string;
+  },
 ): Record<string, Person> => {
   const people: Record<string, Person> = {};
+  // Spec 020 stage 5: the person the company owes or is owed, and the rival company.
+  const creditor = named.creditor && personOf(campaign, locale, named.creditor);
+  if (creditor) people.creditor = creditor;
+  const rival =
+    named.rival && CAMPAIGN_TEXTS[locale].rivals?.[named.rival]?.name;
+  if (rival) people.rival = { name: rival, gender: 'Male' };
   if (named.lieutenant) {
     const texts = CAMPAIGN_TEXTS[locale].lieutenants?.[named.lieutenant];
     if (texts)
@@ -247,7 +275,7 @@ export type RenderedDecision = {
 
 /** One line of a dialogue (spec 020 stage 4): who speaks, by name, and what is said. */
 export type DialogueLine = {
-  speaker: 'npc' | 'lieutenant' | 'actor' | 'other';
+  speaker: DialogueSpeaker;
   name: string;
   text: string;
   /** The company member speaking (actor, other). */
@@ -387,6 +415,8 @@ export const renderDecision = (
     lieutenant: state.situation?.lieutenant,
     swornBy: state.sworn?.by,
     cast: state.situation?.cast,
+    creditor: state.situation?.creditor,
+    rival: state.situation?.rival,
   });
   const speakers = {
     actor: pending.actor ?? freeMembers(state)[0],
@@ -398,11 +428,9 @@ export const renderDecision = (
         ? speakers[speaker]
         : undefined;
     const name =
-      speaker === 'npc'
-        ? (people.npc?.name ?? '')
-        : speaker === 'lieutenant'
-          ? (people.lieutenant?.name ?? '')
-          : ((member && characterOf(campaign, member)?.firstName) ?? '');
+      speaker === 'actor' || speaker === 'other'
+        ? ((member && characterOf(campaign, member)?.firstName) ?? '')
+        : capitalized(people[speaker]?.name ?? '');
     return {
       speaker,
       name,
@@ -655,7 +683,17 @@ export const entryOption = (
 
 /** What a narrator line tells besides its actor (spec 020 stage 4): the adversary's move, people, place, act. */
 export type Told = Partial<
-  Pick<Entry, 'lieutenant' | 'swornBy' | 'place' | 'act' | 'move'>
+  Pick<
+    Entry,
+    | 'lieutenant'
+    | 'swornBy'
+    | 'place'
+    | 'act'
+    | 'move'
+    | 'creditor'
+    | 'rival'
+    | 'omen'
+  >
 >;
 
 const SCHEME_STAGE = { lead: 0, hunt: 1, confrontation: 2 } as const;
@@ -712,7 +750,13 @@ export const narratorLine = (
     line === 'announce-scheme' && told.act
       ? villainTexts?.scheme?.[SCHEME_STAGE[told.act]]
       : undefined;
-  return scheme ? `${said} ${fill(scheme, [], villain)}` : said;
+  if (scheme) return `${said} ${fill(scheme, [], villain)}`;
+  // Spec 020 stage 5: an omen is told in full when it is given, and recalled when it comes true.
+  const omen = told.omen && texts.omens?.[told.omen];
+  if (omen && line === 'announce-omen') return `${said} ${omen.told}`;
+  if (omen && line === 'announce-omen-fulfilled')
+    return `${said} ${omen.recall}`;
+  return said;
 };
 
 /** Spec 020 stage 4: the narrator's last word on an arc, told by what became of the adversary when it has a line. */

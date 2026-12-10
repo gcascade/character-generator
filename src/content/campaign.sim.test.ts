@@ -217,7 +217,8 @@ describe('campaign simulations (spec 018)', () => {
       }
     }
     expect(share(hungry, arcs)).toBeGreaterThan(0.01);
-    expect(share(hungry, arcs)).toBeLessThan(0.5);
+    // Spec 020 stage 5's harder scenes cost days: about half the arcs see hunger (the sample moves by ±0.02).
+    expect(share(hungry, arcs)).toBeLessThan(0.55);
     expect(share(first, arcs)).toBeGreaterThan(0.05);
     expect(share(last, arcs)).toBeLessThanOrEqual(0.5);
     expect(swift).toBeGreaterThan(0);
