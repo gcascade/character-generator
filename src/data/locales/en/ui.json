@@ -1022,5 +1022,6 @@
   "campaign.journal.tab.quests": "Quests",
   "campaign.journal.tab.tale": "Tale",
   "campaign.journal.tab.encounters": "Encounters",
-  "campaign.journal.tab.company": "Company"
+  "campaign.journal.tab.company": "Company",
+  "campaign.quote": "“{text}”"
 }

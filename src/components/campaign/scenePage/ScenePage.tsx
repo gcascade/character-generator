@@ -199,6 +199,7 @@ const ScenePage: FC<ScenePageProps> = ({ campaign, state, children }) => {
           px: { xs: 2, sm: 4 },
           py: { xs: 2, sm: 3 },
           display: 'grid',
+          gridTemplateColumns: 'minmax(0, 1fr)',
           gap: 2.5,
         }}
       >

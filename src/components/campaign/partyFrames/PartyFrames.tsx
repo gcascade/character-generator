@@ -196,7 +196,7 @@ const PartyFrames: FC<PartyFramesProps> = ({
                 flexWrap: 'wrap',
                 px: 1,
                 pb: 1,
-                pl: 9,
+                pl: 9.5,
                 mt: -1,
               }}
             >

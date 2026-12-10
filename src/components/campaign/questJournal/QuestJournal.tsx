@@ -233,7 +233,7 @@ const QuestJournal: FC<QuestJournalProps> = ({
           {quest.title}
         </Typography>
         <Typography variant="story" sx={{ fontStyle: 'italic' }}>
-          « {quest.sentence} »
+          {t('campaign.quote', { text: quest.sentence })}
         </Typography>
       </Box>
       <QuestList

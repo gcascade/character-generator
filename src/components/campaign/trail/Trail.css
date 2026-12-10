@@ -3,7 +3,7 @@
   height: 4.5rem;
 }
 
-.trail-road svg {
+.trail-road > svg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -26,8 +26,10 @@
 }
 
 .trail-lair {
-  left: 92%;
+  left: auto;
+  right: 0;
   top: 40%;
+  transform: translateY(-50%);
 }
 
 /* Spec 020 stage 2: seals on the road behind the banner. */

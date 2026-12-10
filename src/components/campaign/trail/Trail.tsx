@@ -168,18 +168,19 @@ const Trail: FC<TrailProps> = ({ quest, fresh = [], corner, untitled }) => {
           }}
         >
           <LairIcon sx={{ fontSize: { xs: 28, sm: 34 } }} aria-hidden />
-          <Typography
-            variant="caption"
+          <Box
+            component="span"
             sx={{
               fontFamily: DISPLAY_FONT,
               fontVariant: 'small-caps',
+              fontSize: '0.75rem',
               textAlign: 'center',
               lineHeight: 1.1,
-              maxWidth: '7rem',
+              maxWidth: '6rem',
             }}
           >
             {quest.adversary.name}
-          </Typography>
+          </Box>
         </Box>
       </Box>
     </Box>

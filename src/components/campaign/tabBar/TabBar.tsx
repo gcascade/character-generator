@@ -43,7 +43,7 @@ const TabBar: FC<TabBarProps> = ({ tab, onTab, news = {} }) => {
         bgcolor: 'campaign.bar',
         color: 'campaign.onBar',
         display: 'grid',
-        gridTemplateColumns: 'repeat(4, 1fr)',
+        gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
         boxShadow: 4,
         pb: 'env(safe-area-inset-bottom)',
       }}

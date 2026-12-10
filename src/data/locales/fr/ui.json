@@ -1007,7 +1007,7 @@
   "campaign.quest.done": "Accomplies",
   "campaign.map.expand": "Agrandir",
   "campaign.map.legend": "Légende",
-  "campaign.map.legendText": "Pointillés : routes prises · Cercle : la compagnie · Pâli : arcs passés",
+  "campaign.map.legendText": "Pointillés : routes prises. Cercle : la compagnie. Pâli : arcs passés.",
   "campaign.map.current": "Arc en cours",
   "campaign.map.fog": "Les lieux non visités restent dans le brouillard",
   "campaign.map.close": "Fermer la carte",
@@ -1022,5 +1022,6 @@
   "campaign.journal.tab.quests": "Quêtes",
   "campaign.journal.tab.tale": "Récit",
   "campaign.journal.tab.encounters": "Rencontres",
-  "campaign.journal.tab.company": "Compagnie"
+  "campaign.journal.tab.company": "Compagnie",
+  "campaign.quote": "« {text} »"
 }

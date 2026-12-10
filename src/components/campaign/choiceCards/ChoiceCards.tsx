@@ -132,6 +132,8 @@ const ChoiceCards: FC<ChoiceCardsProps> = ({
               aria-keyshortcuts={key}
               sx={{
                 display: 'grid',
+                gridTemplateColumns: 'minmax(0, 1fr)',
+                justifyContent: 'stretch',
                 alignContent: 'start',
                 justifyItems: 'start',
                 gap: 0.75,

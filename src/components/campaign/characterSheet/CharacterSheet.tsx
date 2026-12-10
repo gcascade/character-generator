@@ -116,7 +116,7 @@ const CharacterSheet: FC<CharacterSheetProps> = ({
             </Typography>
             {trait && (
               <Typography variant="story" sx={{ fontStyle: 'italic' }}>
-                « {trait} »
+                {t('campaign.quote', { text: trait })}
               </Typography>
             )}
             <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>

@@ -114,7 +114,8 @@ const OutcomeView: FC<OutcomeViewProps> = ({ entry, text, exit, campaign }) => {
           }}
         >
           <Icon sx={{ fontSize: 18 }} aria-hidden />
-          <Typography
+          {/* A Box, not a Typography: the theme's responsive body sizes would override the seal's small size. */}
+          <Box
             component="span"
             aria-hidden
             sx={{
@@ -126,7 +127,7 @@ const OutcomeView: FC<OutcomeViewProps> = ({ entry, text, exit, campaign }) => {
             }}
           >
             {t(`campaign.outcome.${entry.outcome}`)}
-          </Typography>
+          </Box>
         </Box>
         <Typography variant="body2" color="text.secondary">
           {roll}
