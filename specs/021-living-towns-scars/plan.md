@@ -26,7 +26,7 @@ As in spec 020, an arc's stored `rules` number gates every engine change. `PLOT_
 (6 → 10). Arcs begun earlier replay exactly; the rules-5 arcs are recorded as fixtures before stage 1. Nothing new is
 stored.
 
-Delivery in six stages, each its own pull request (merged after green CI):
+Delivery in nine stages, each its own pull request (merged after green CI):
 
 | Stage | Content                                                                                                | Rules | Stories  |
 | ----- | ------------------------------------------------------------------------------------------------------ | ----- | -------- |
@@ -35,7 +35,10 @@ Delivery in six stages, each its own pull request (merged after green CI):
 | 3     | Harsher failures: costs by failure run, lost items and relics, lost allies, debts, a name that spreads | 8     | US3      |
 | 4     | Afflictions: phobias, handicaps, vows, blood curses, nightmares; option tags; overcoming scenes        | 9     | US4      |
 | 5     | Living towns: people, districts, factions, rulers, standing, town scenes that advance the arc          | 10    | US5, US6 |
-| 6     | Town life tied to the company, journal and sheet polish, chronicle and epilogue, balance pass          | 10    | US7      |
+| 6     | Hubs: place sizes (hamlet → capital), districts to move between, incidents, the lair in a town         | 11    | US8      |
+| 7     | Side quests: notice boards, townsfolk, factions, the adventurers' guild; quests across arcs            | 12    | US9      |
+| 8     | Main quest kinds: a town's trouble (bring down a ruler…) and members' personal quests                  | 13    | US10     |
+| 9     | Town life tied to the company, journal and sheet polish, chronicle and epilogue, balance pass          | 13    | US7      |
 
 ## Technical Context
 
@@ -238,7 +241,36 @@ Each stage ends with:
      bring the adversary's people.
    - Members' race: a welcome or shunned line on entering, prices, a door opened.
    - `TownHeader` shows the people, ruler (if any), district, mood and how the town sees the company, all in words.
-6. **Town life and polish.**
+6. **Hubs** (rules 11).
+   - New places with `since: 11` (hamlets, more villages, one capital), filtered out of older arcs' draws so their
+     crossroads stay the same (research R9). The capital and hamlets use city and village icons until painted.
+   - Districts become a step of the town visit: a `district` decision lists the districts (with a word for each mood),
+     then that district's buildings; moving costs part of a day (`districtHours`), counted by the scheme clock.
+     Hamlets have no districts.
+   - Incidents (`CAMPAIGN.incidents`: fire, riot, murder, festival, plague, raid, execution…) drawn on entering a town
+     or a district (`${seed}:incident:${index}`, weights by ruler, people, season, pace); each is a scene with options
+     (act, help, profit, stay out). Some carry `when.arc` hooks: clues, lieutenants, the adversary's agents.
+   - The lair in a town: a villain's data may allow `lair: 'town'`; then, at the confrontation, the company goes to that
+     town's district and the duel takes place there; the town's standing and ruler react to the fate.
+7. **Side quests** (rules 12).
+   - `campaignSideQuests.ts`: offers from the notice board (`board` service of taverns and guild halls), townsfolk
+     scenes, factions and the `adventurersGuild` building (capital and some cities).
+   - A side quest = giver, goal kind (find, deliver, escort, hunt, clear, investigate, protect), target place, its
+     scenes (situations `when.side: <goal>`) drawn among the arc's scenes with a weight, until a success in its final
+     scene (`{ side: 'done' }`) or a loss (`{ side: 'failed' }`); open ones carry to the next arc unless bound to it.
+   - At most `sideOpen` open at once (a cap on taking, not a quota). Rewards and standing on return to the giver;
+     abandoning costs standing. Days spent count toward the scheme as any.
+   - `QuestJournal` lists them (giver, goal, what is known, state) in words.
+8. **Main quest kinds** (rules 13).
+   - `Arc.kind` is replayed, not stored: `questKindOf(seed, arc, state)` draws `scheme` (today's arcs), `town`
+     (bring down a ruler, free a town from a faction, defend a town) or `personal` (bound to an enemy, cursed, lost heir,
+     reincarnation of a god, a vanished kin…) from `${seed}:quest:${arc}`, weighted by places visited, rulers met and
+     members' secrets (spec 017 `secretId`); no kind is guaranteed.
+   - Town and personal quests reuse the arc machinery: an adversary (a villain, the ruler, or a figure tied to the member),
+     clues, pace, duel. Their goals and texts are new data (`goals` with `kind`).
+   - Personal quests open with a revelation scene naming the member, and end with a lasting mark (title, affliction or
+     gift, an epilogue line). A personal quest whose member leaves or falls carries on in their name or ends.
+9. **Town life and polish.**
    - Town events tied to afflictions (crowds at the market), debts, rivals, members' race and class, and curses at the
      temple.
    - The journal lists standing with peoples, factions and rulers, lost items, and afflictions carried and overcome.
@@ -247,7 +279,7 @@ Each stage ends with:
 
 ## Complexity Tracking
 
-| Addition                 | Why needed                                                                      | Simpler alternative rejected because                                                                       |
-| ------------------------ | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Five rules levels (6–10) | Each stage changes how new arcs play; arcs begun between two stages must replay | One level at the end would hold every change back until stage 5, or break arcs begun in between            |
-| A duel decision kind     | The confrontation needs exchanges and adversary actions between rolls           | Chaining climax situations (spec 020's boss nodes) fixes the length in the content, which the spec rejects |
+| Addition                  | Why needed                                                                      | Simpler alternative rejected because                                                                       |
+| ------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Eight rules levels (6–13) | Each stage changes how new arcs play; arcs begun between two stages must replay | One level at the end would hold every change back until stage 5, or break arcs begun in between            |
+| A duel decision kind      | The confrontation needs exchanges and adversary actions between rolls           | Chaining climax situations (spec 020's boss nodes) fixes the length in the content, which the spec rejects |

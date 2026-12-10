@@ -82,6 +82,35 @@ twice and keeps the worse (the cursed path), told by `Entry.afflicted`.
 `enterTown` uses them for rules ≥ 10: toll and watcher for hostile rulers, persecuting-ruler scenes (none where no one rules), members' welcome
 line, building situations counted by the pace (`notePace`). Spec 020's per-town standing (`standingOf`) still applies.
 
+## Hubs — `src/content/campaignHubs.ts` (rules 11)
+
+| Function                             | Returns                                                          |
+| ------------------------------------ | ---------------------------------------------------------------- |
+| `placesFor(campaign, arc, kind)`     | the place list for draws, filtered by `since` (all draws use it) |
+| `districtDecision(campaign, state)`  | the `district` decision (none for single-district places)        |
+| `incidentAt(campaign, state, index)` | an incident situation or `undefined`                             |
+| `lairTownOf(campaign, state)`        | the town of a town-lair arc                                      |
+
+## Side quests — `src/content/campaignSideQuests.ts` (rules 12)
+
+| Function                                 | Returns                                           |
+| ---------------------------------------- | ------------------------------------------------- |
+| `boardOffers(campaign, state, index)`    | 1–3 offers                                        |
+| `takeSide(state, offer)` / `abandonSide` | the side quest list after the choice              |
+| `sideScenes(campaign, state)`            | weights for side-quest scenes in the current draw |
+| `endSide(state, id, status)`             | status change, reward or standing cost            |
+
+## Quest kinds — `src/content/campaignQuests.ts` (rules 13)
+
+| Function                            | Returns                                                         |
+| ----------------------------------- | --------------------------------------------------------------- |
+| `questKindOf(campaign, arc, state)` | `Quest`, drawn from `${seed}:quest:${arc}`                      |
+| `questAdversary(campaign, quest)`   | the villain, the ruler, the faction's head or a personal figure |
+| `personalMarkOf(quest)`             | the lasting mark at the arc's end                               |
+
+New seed keys: `${seed}:incident:${index}`, `${seed}:lair:${arc}`, `${seed}:board:${index}`, `${seed}:quest:${arc}`,
+`${seed}:personal:${arc}`.
+
 ## Rendering (all rules)
 
 - `campaignText.ts`: `duelLine(action, voice)`, `fightLine(words)`, `costLine(cost)`, `afflictionLine(kind, what)`,

@@ -190,6 +190,66 @@ type Standing = -2 | -1 | 0 | 1 | 2; // hated, shunned, neutral, liked, honoured
 - Tuning `towns`: `rulers` (kind weights per size, `none` included), `tempers`, `rules` (weights, shifted by kind),
   `peopleFactor`, `toll`, `ruleWeight`, `memberWelcome`, `tieChance`.
 
+## Hubs (rules ≥ 11)
+
+- Size union gains `hamlet` and `capital`. Places in `places.<kind>` may carry `since: 11`.
+- `TownProfile.districts` as above; hamlets have one implicit district.
+- `CampaignState.district?: DistrictId` during a visit; `Decision` kind `district`.
+- `CAMPAIGN.incidents`: situations of kind `incident` (`since: 11`, `when.size`, `when.rule`, `when.arc`).
+- Villain data `lair?: 'town'`; `state.lairTown?: number` (a town index) for such arcs.
+- Tuning `hubs`: `districtHours`, `incidentChance` (by size).
+
+## Side quests (rules ≥ 12)
+
+```ts
+type SideGoal =
+  'find' | 'deliver' | 'escort' | 'hunt' | 'clear' | 'investigate' | 'protect';
+
+type SideQuest = {
+  id: string; // s1, s2… in order of taking
+  giver: string; // `cast:<id>`, `faction:<id>`, `ruler:<town>`, `guild:<town>`, `townsfolk:<town>`
+  goal: SideGoal;
+  target: { kind: PlaceKind; name: number } | { town: number };
+  arc: number; // arc it was taken in
+  bound: boolean; // fails at that arc's end
+  status: 'open' | 'done' | 'failed' | 'abandoned';
+  known: string[]; // lines learned, for the journal
+};
+```
+
+- `state.side: SideQuest[]`; effects `{ offer: SideGoal }`, `{ side: 'done' | 'failed' | 'step' }`; conditions
+  `when.side: SideGoal`.
+- Buildings gain `adventurersGuild`; services gain `board`, `abandon`.
+- Tuning `side`: `sideOpen`, `sideWeight`, `boardOffers`, rewards by goal.
+
+## Quest kinds (rules ≥ 13)
+
+```ts
+type QuestKind = 'scheme' | 'town' | 'personal';
+type PersonalKind =
+  | 'boundToEnemy'
+  | 'cursed'
+  | 'lostHeir'
+  | 'reincarnation'
+  | 'vanishedKin'
+  | 'brokenOath';
+type Quest =
+  | { kind: 'scheme' }
+  | { kind: 'town'; town: number; goal: 'topple' | 'free' | 'defend' }
+  | {
+      kind: 'personal';
+      member: string;
+      personal: PersonalKind;
+      revealed: boolean;
+    };
+```
+
+- `state.quest: Quest`, replayed at the arc's start from `${seed}:quest:${arc}` (never stored).
+- `goals` gain `kind`; data `secretFits: Record<PersonalKind, string[]>` (spec 017 secret ids);
+  `personalMarks: Record<PersonalKind, { title; affliction?; gift? }>`.
+- Conditions `when.quest: QuestKind`, `when.personal: PersonalKind`, `when.reveal: true`.
+- Tuning `quests`: `questWeights`, `townQuestNeeds`, `personalAfter`.
+
 ## Validation rules
 
 - No state above is rendered as a number; `campaignView.ts` gives words for `FightWord`, `Standing`, `Temper`, `Rule`,

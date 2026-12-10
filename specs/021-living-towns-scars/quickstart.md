@@ -51,7 +51,22 @@ npm run typecheck && npm run lint && npm run build && npm run build-storybook
 - In the browser: a town's header shows people, ruler (if any), district and mood in words, on phone (390 px) and desktop, light
   and dark.
 
-## Stage 6 — town life
+## Stage 6 — hubs
+
+- Older arcs still draw the same places (compat fixtures). A capital lists its districts; a hamlet has none; moving
+  costs time; incidents occur on some visits and a share of them give clues; a town-lair arc's duel plays in a district.
+
+## Stage 7 — side quests
+
+- `campaign.side.sim.test.ts`: side quests are offered, taken, done, failed and abandoned; every one ends or carries on;
+  none is ever forced on the company; the journal lists them in words.
+
+## Stage 8 — quest kinds
+
+- `campaign.quests.sim.test.ts`: over many campaigns every quest kind occurs, some campaigns have none of a kind;
+  personal quests name their member, draw on fitting secrets, and leave a mark; a topple quest ends in its town.
+
+## Stage 9 — town life
 
 - A member afraid of crowds triggers a market event; a cursed member gets the temple's offer; the journal lists
   standing with peoples, factions and rulers in words.

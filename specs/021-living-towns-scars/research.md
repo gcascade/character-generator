@@ -212,6 +212,8 @@ Titles agree with the ruler's gender in French (« l’ancienne », « la maire 
   that member is personally shunned (`standing.people` hated through their own deeds). A member of a people the town
   distrusts (data `distrusts`) is watched.
 
+**Hubs, side quests and quest kinds**: see R9 to R12.
+
 **Town scenes in the arc**: a building's situation drawn under rules ≥ 10 counts as an arc scene for the pace (it may
 end the lead, find clues, raise the scheme). Days spent in town (inn, errands) already advance the scheme clock
 through `passDays`.
@@ -225,6 +227,71 @@ through `passDays`.
 
 - Generated towns: unwanted, since the map and the 12 towns are fixed (spec 019).
 - Factions as cast members: they need standing across arcs, while the cast is per arc.
+
+## R9. New places without changing older arcs
+
+**Decision**: new places (hamlets, villages, a capital) are appended to `places.<kind>` with `since: 11`. Every draw of
+a place index (crossroads, arc places, hook places) filters the list by the arc's rules before drawing, so an older arc
+draws from the same list as before. `CAMPAIGN.towns` gains entries for the new places; sizes `hamlet` and `capital` are
+new values of the size union. The map places them like any place (spec 019) and uses the village and city icons until
+hamlet and capital icons are painted.
+
+**Rationale**: appending to a list changes `random.int(list.length)` for older arcs; filtering by `since` keeps them.
+
+**Alternatives considered**: a separate list for new places (two code paths everywhere places are read).
+
+## R10. Districts and incidents
+
+**Decision**: a town's visit gains a `district` step when the town has more than one district. Moving costs
+`districtHours` (half a day for two moves), which `passDays` counts. Incidents are drawn on entering a town and on
+entering a district (`${seed}:incident:${index}`) with chance `incidentChance` by size, weighted by the ruler's rule
+(riots and executions under persecuting rulers), the people, the season and the pace (the adversary's agents more often
+in the hunt). An incident is a situation of kind `incident` with `since: 11`; options act, help, profit, stay out
+(staying out is always there). `when.arc` hooks give clues or meet lieutenants. A villain may have `lair: 'town'`:
+the confrontation then moves to `lairTown` (drawn among visited towns of its people, or any town) and plays in its
+district.
+
+**Rationale**: incidents make towns places where the story happens (FR-072) using the scene pipeline.
+
+## R11. Side quests
+
+**Decision**: a side quest is replayed state: `{ id, giver, goal, target, arc, status, known }`, id `s<n>` in order of
+taking. Offers come from:
+
+- the notice board (`board` service of taverns, guild halls and the adventurers' guild): 1–3 offers drawn from
+  `${seed}:board:${index}`;
+- townsfolk and faction scenes with a `{ offer: goal }` effect;
+- the adventurers' guild: contracts (hunt, clear, escort) with better rewards and a guild name in words.
+
+Accepting adds it (at most `sideOpen`, 3). Its scenes (`when.side: goal`, `since: 12`) are drawn among ordinary scenes
+with weight `sideWeight` while it is open and the company is at or near its target. It ends on its scene's success
+(`{ side: 'done' }`) or failure (`{ side: 'failed' }`), or when abandoned at a town (`abandon` service). Bound side
+quests (`bound: true`) fail at the arc's end; others carry on. Rewards go to the giver's standing and the bag.
+
+**Rationale**: side quests are scenes with a goal, like arcs on a small scale, and reuse draws, outcomes and the
+journal. No count of scenes: the quest ends on its scene's outcome.
+
+## R12. Main quest kinds
+
+**Decision**: under rules ≥ 13, `questKindOf(seed, arc, state)` draws the arc's kind from `${seed}:quest:${arc}`:
+
+- `scheme`: today's arcs (villain and goal);
+- `town`: a town's trouble. Goals: bring down a ruler (needs a persecuting or feared ruler met), free a town from a
+  faction, defend a town; the adversary is the ruler, the faction's head or a villain;
+- `personal`: a member's quest. Kinds: bound to an enemy, cursed, lost heir, reincarnation of a god, vanished kin,
+  broken oath. The member is drawn among free members; a member whose spec 017 secret fits the kind weighs more
+  (`secretFits` in data). The adversary is a villain tied to the member, or a figure with its own resolve.
+
+Weights (`questWeights`) favour `scheme`, rise for `town` when a persecuting or feared ruler was met, and for `personal`
+with members who have fitting secrets and after the first arc. Nothing is guaranteed. The kind is not stored: it is
+replayed from the seed and the state at the arc's start, like the villain. Revelation scenes (`when.reveal`) open
+personal arcs; the end leaves a mark (`personalMark`: title, affliction or gift).
+
+**Rationale**: it ties arcs to towns and to the company (US10) while keeping the arc engine: an arc still has an
+adversary, clues, a pace and a confrontation.
+
+**Alternatives considered**: personal quests as side quests (they would not shape the arc, and the maintainer asked
+for main quests).
 
 ## R7. Words, never numbers
 
