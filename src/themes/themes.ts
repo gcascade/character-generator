@@ -5,6 +5,7 @@ import {
 } from '@mui/material/styles';
 import {
   BADGE_TEXT,
+  CAMPAIGN_UI,
   classTokens,
   type Mode,
   outcomeTokens,
@@ -19,6 +20,7 @@ declare module '@mui/material/styles' {
     characterClass: Record<string, string>;
     outcome: Record<string, string>;
     badgeText: { main: string };
+    campaign: Record<string, string>;
   }
   interface PaletteOptions {
     menu?: { main: string; contrastText: string };
@@ -26,6 +28,7 @@ declare module '@mui/material/styles' {
     characterClass?: Record<string, string>;
     outcome?: Record<string, string>;
     badgeText?: { main: string };
+    campaign?: Record<string, string>;
   }
   interface TypographyVariants {
     story: React.CSSProperties;
@@ -59,6 +62,7 @@ const palette = (mode: Mode) => {
     characterClass: classTokens(mode),
     outcome: outcomeTokens(mode),
     badgeText: { main: BADGE_TEXT[mode] },
+    campaign: CAMPAIGN_UI[mode],
   };
 };
 

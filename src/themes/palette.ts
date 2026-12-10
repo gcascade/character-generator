@@ -106,6 +106,29 @@ export const OUTCOME: Record<
   },
 };
 
+/** Spec 020 stage 6: the play page (game bar, book page, trail, map fog). */
+export const CAMPAIGN_UI: Record<
+  Mode,
+  Record<'bar' | 'onBar' | 'page' | 'onPage' | 'trail' | 'fog', string>
+> = {
+  light: {
+    bar: '#3A2717',
+    onBar: '#F3E6C8',
+    page: '#FCF8EE',
+    onPage: '#2B2118',
+    trail: '#6B4A2B',
+    fog: '#E9DDC3',
+  },
+  dark: {
+    bar: '#120E0A',
+    onBar: '#E8D9BB',
+    page: '#2A2119',
+    onPage: '#EEE3CE',
+    trail: '#C9A46A',
+    fog: '#17120D',
+  },
+};
+
 export const BADGE_TEXT: Record<Mode, string> = {
   light: '#FFFFFF',
   dark: '#17120D',
