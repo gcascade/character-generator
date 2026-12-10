@@ -110,27 +110,14 @@ describe('CompanySheet (spec 018)', () => {
     expect(sword).not.toHaveAccessibleName(/damage/);
   });
 
-  it('renames the company, and an empty name draws one again', async () => {
+  it('leaves the people met to the journal when plain', () => {
     const { campaign, state } = troubledCampaign();
-    const onRename = vi.fn();
-    render(
-      <CompanySheet campaign={campaign} state={state} onRename={onRename} />,
-    );
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Rename the company' }),
-    );
-    const field = screen.getByRole('textbox', { name: 'Name' });
-    await userEvent.clear(field);
-    await userEvent.type(field, 'The Ashen Lanterns');
-    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
-    expect(onRename).toHaveBeenCalledWith('The Ashen Lanterns');
-  });
-
-  it('cannot be renamed without onRename (shared arcs)', () => {
-    const { campaign, state } = troubledCampaign();
-    render(<CompanySheet campaign={campaign} state={state} />);
+    render(<CompanySheet campaign={campaign} state={state} plain />);
     expect(
-      screen.queryByRole('button', { name: 'Rename the company' }),
+      screen.getByRole('region', { name: 'The company' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('region', { name: 'People met' }),
     ).not.toBeInTheDocument();
   });
 

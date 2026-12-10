@@ -92,14 +92,16 @@ describe('DecisionPanel (spec 018)', () => {
     expect(
       screen.getByRole('heading', { name: 'Which way?' }),
     ).toBeInTheDocument();
+    // Stage 6: days and danger in words, no digit on a card.
     const marsh = screen.getByRole('button', { name: /The Sorrowfen/ });
-    expect(marsh).toHaveTextContent('Marsh — 2 days on the road');
-    expect(
-      screen.getByRole('button', { name: /Millbridge/ }),
-    ).toHaveTextContent('Town — 1 day on the road');
-    expect(screen.getByText('Dangerous')).toBeInTheDocument();
-    expect(screen.getByText('Quiet')).toBeInTheDocument();
-    expect(screen.getByText('Known place')).toBeInTheDocument();
+    expect(marsh).toHaveTextContent('Marsh');
+    expect(marsh).toHaveTextContent('two days · a dangerous place');
+    expect(marsh).toHaveTextContent('Known place');
+    const town = screen.getByRole('button', { name: /Millbridge/ });
+    expect(town).toHaveTextContent('one day · calm');
+    expect(town).not.toHaveTextContent('Known place');
+    expect(screen.getByRole('list')).not.toHaveTextContent(/\d/);
+    expect(marsh).toHaveAttribute('aria-keyshortcuts', '1');
     expect(screen.queryByLabelText(/why/)).not.toBeInTheDocument();
     await userEvent.click(
       screen.getByRole('button', { name: /Make camp for a day/ }),
@@ -111,7 +113,9 @@ describe('DecisionPanel (spec 018)', () => {
     const onChoose = vi.fn();
     render(<DecisionPanel decision={decision} onChoose={onChoose} />);
     const cross = screen.getByRole('button', { name: /Cross one by one/ });
-    expect(cross).toHaveTextContent('Finesse — Mira, Athletics');
+    expect(cross).toHaveTextContent('Mira leads');
+    expect(cross).toHaveTextContent('Finesse');
+    expect(cross).toHaveTextContent('Athletics');
     const list = screen.getByRole('list');
     expect(list).not.toHaveTextContent(/%|\d|Uncertain|Risky/);
     expect(screen.queryByLabelText(/why/)).not.toBeInTheDocument();
@@ -132,7 +136,7 @@ describe('DecisionPanel (spec 018)', () => {
     );
     expect(
       screen.getByRole('button', { name: /Cross one by one/ }),
-    ).toHaveTextContent(/one by oneMira, Stealth$/);
+    ).toHaveTextContent(/^Mira leadsCross one by oneStealth$/);
   });
 
   it('disables what the company cannot do, with the reason', () => {
@@ -140,6 +144,11 @@ describe('DecisionPanel (spec 018)', () => {
     const pay = screen.getByRole('button', { name: /Pay the ferryman/ });
     expect(pay).toBeDisabled();
     expect(pay).toHaveTextContent('Not enough gold');
+    // A shut card has no key; the open ones are numbered in order.
+    expect(pay).not.toHaveAttribute('aria-keyshortcuts');
+    expect(
+      screen.getByRole('button', { name: /Cross one by one/ }),
+    ).toHaveAttribute('aria-keyshortcuts', '1');
   });
 
   it('waits while the scene is told', () => {

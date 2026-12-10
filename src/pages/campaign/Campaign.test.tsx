@@ -180,9 +180,11 @@ describe('Campaign page (spec 018)', () => {
     renderPage(`/campaign/${campaign.id}`);
     const town = townOf(state.place);
     const size = (enUi as Record<string, string>)[`campaign.size.${town.size}`];
+    // Stage 6: the scene page is headed by the place, then its size.
     expect(
-      screen.getByText(`${size}: ${placeTitle(state.place, 'en')}`),
+      screen.getByRole('heading', { name: placeTitle(state.place, 'en') }),
     ).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`^${size} · `))).toBeInTheDocument();
     const reveal = async () => {
       const showAll = screen.queryByRole('button', {
         name: 'Show the whole text',
@@ -241,11 +243,15 @@ describe('Campaign page (spec 018)', () => {
     expect(state.pending?.kind).toBe('crossroads');
     saveCampaigns({ campaigns: [campaign], npcUse: {} });
     renderPage(`/campaign/${campaign.id}`);
-    expect(screen.getByText(`Day ${state.day} · Winter`)).toBeInTheDocument();
+    // Stage 6: the season and day in the game bar, the place heading the scene.
     expect(
-      screen.getByText(
-        `${t(state.place.kind)}: ${placeTitle(state.place, 'en')}`,
-      ),
+      screen.getByRole('banner', { name: "The company's state" }),
+    ).toHaveTextContent(`Winter, day ${state.day}`);
+    expect(
+      screen.getByRole('heading', { name: placeTitle(state.place, 'en') }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(new RegExp(`^${t(state.place.kind)} · `)),
     ).toBeInTheDocument();
     const showAll = screen.queryByRole('button', {
       name: 'Show the whole text',
@@ -257,9 +263,7 @@ describe('Campaign page (spec 018)', () => {
     await userEvent.click(
       within(panel).getByRole('button', { name: new RegExp(title) }),
     );
-    expect(
-      screen.getByText(`${t(way.destination!.place.kind)}: ${title}`),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
     expect(
       screen.getByRole('region', { name: 'On the road' }),
     ).toHaveTextContent(placeName(way.destination!.place, 'en'));
@@ -314,11 +318,11 @@ describe('Campaign page (spec 018)', () => {
     ).toBeInTheDocument();
     await userEvent.click(start);
     expect(await options()).not.toHaveLength(0);
+    // The company's name heads the game bar (stage 6).
     expect(
-      within(screen.getByRole('region', { name: 'The company' })).getByRole(
-        'heading',
-        { level: 2 },
-      ),
+      within(
+        screen.getByRole('banner', { name: "The company's state" }),
+      ).getByRole('heading', { level: 2 }),
     ).not.toHaveTextContent('The company');
     expect(document.body.textContent).not.toMatch(/chapter/i);
   });
@@ -403,6 +407,10 @@ describe('Campaign page (spec 018)', () => {
     const buttons = await options();
     forceRoll(100);
     await userEvent.click(buttons[index]);
+    await skipDice();
+    // Stage 6: the company's page of the journal.
+    await userEvent.click(screen.getByRole('button', { name: 'Journal' }));
+    await userEvent.click(screen.getByRole('tab', { name: 'Company' }));
     const sheet = screen.getByRole('region', { name: 'The company' });
     for (const label of labels) {
       // A sworn enemy has a face (spec 020 stage 4): "Sworn enemy: <name>".
@@ -424,7 +432,10 @@ describe('Campaign page (spec 018)', () => {
     renderPage(`/campaign/${campaign.id}`);
     expect(screen.getByText('Victory')).toBeInTheDocument();
     const title = () =>
-      screen.getAllByRole('heading', { level: 2 })[0].textContent;
+      within(screen.getByRole('region', { name: 'The quest' })).getByRole(
+        'heading',
+        { level: 2 },
+      ).textContent;
     const firstTitle = title();
     const showAll = screen.queryByRole('button', {
       name: 'Show the whole text',
@@ -436,6 +447,7 @@ describe('Campaign page (spec 018)', () => {
     expect(await options()).not.toHaveLength(0);
     expect(title()).not.toBe(firstTitle);
 
+    await userEvent.click(screen.getByRole('button', { name: 'More' }));
     await userEvent.click(
       screen.getByRole('button', { name: 'Retire the company' }),
     );
@@ -508,9 +520,9 @@ describe('Campaign page (spec 018)', () => {
     await userEvent.click(
       screen.getByRole('button', { name: `Welcome ${name}` }),
     );
-    const sheet = screen.getByRole('region', { name: 'The company' });
+    // Stage 6: a frame of their own beside the scene.
     expect(
-      within(sheet).getByRole('listitem', { name: name }),
+      screen.getByRole('button', { name: `Open ${name}'s sheet` }),
     ).toBeInTheDocument();
   });
 
@@ -528,6 +540,7 @@ describe('Campaign page (spec 018)', () => {
         screen.getAllByText(epilogue.parts.join(' ')).length,
       ).toBeGreaterThan(0);
     }
+    await userEvent.click(screen.getByRole('button', { name: 'More' }));
     expect(
       screen.getByRole('button', { name: 'Share this arc' }),
     ).toBeInTheDocument();

@@ -495,6 +495,32 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   `omenPlayed`, `townPlayed` (played, for page tests); `Campaign.barred.test.tsx` mocks `standingOf` (being barred
   takes two bad turns in one town, rare in seeded play). Simulations in `campaign.marks.test.ts`.
 
+## Campaign plot (spec 020), stage 6: the play page
+
+- Layout (`Campaign.tsx`, mockups frozen in the spec): `GameBar` (name → `RenameDialog`, gold, rations as days,
+  reputation word, season and day; Journal/Map/Company with keys; "More" holds narrator, share, export, retire),
+  `Trail` (act, title, sentence, road with banner, seals and the lair), then a grid: main column (`data-region="main"`:
+  `ScenePage` = painted header and the scene before folded, wrapping dice/outcome, `TaleView` and `DecisionPanel`) and
+  on desktop a side column (`data-region="side"`: `MiniMap`, `PartyFrames`). On a phone (`down('sm')`) a fixed
+  `TabBar` (`TAB_BAR_HEIGHT`) replaces the side column and the trail gets the map medallion.
+- Panels (`usePanels`): `QuestJournal` (dialog, tabs Quests/Tale/Encounters/Company; `Journal` is now only the tale),
+  `MapDialog` (full map, itinerary per arc, legend), `CharacterSheet` (drawer: skills, bag slots, bonds and marks;
+  never discontent). `CompanySheet` has a `plain` mode for the journal and no longer renames.
+- Choices: `ChoiceCards` (scene, crossroads, watch, camp, noReturn) show who leads, the label, approach and skill tags,
+  roads as kind, days and danger in words; every card has the same shape whatever clues or favours lie behind it; keys
+  come from CSS (`data-key`), never from the text. Town and service rows keep their lists with `aria-keyshortcuts`.
+- `src/content/campaignView.ts`: words for reputation, days and food, `previousScene`, `conditionsOf`, `newsOf` (what
+  a choice changed), `keyedOptions` / `keyOf` (1–9 over available options in display order).
+- Consequences seen without numbers: the bar's changed value glows (`data-changed`, `game-bar-glow`), hurt frames
+  shake, a new clue's seal drops onto the trail, the outcome is a wax seal (`data-seal`), tab dots on phone. News is
+  computed only after a choice made here (nothing replays on reload); `reducedMotion()` drops every animation class.
+- Keyboard (`useCampaignKeys`): 1–9 choose, J/M/C open, Escape closes; ignored while typing, with a modifier, while a
+  dialog or menu is open, during the tale or the dice. Hidden hint `campaign.keys.hint`.
+- Theme: `campaign` palette group (`bar`, `onBar`, `page`, `onPage`, `trail`, `fog`), AA-checked. In `sx`, sizes ≤ 1
+  are fractions: visually hidden text uses `'1px'`. A responsive Typography variant overrides an `sx` font size: use
+  a `Box` for small labels. Tests: `Campaign.layout.test.tsx`, `Campaign.keys.test.tsx`, `test/media/reducedMotion.ts`;
+  the page stories hand the campaign to Storybook's localStorage mock.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

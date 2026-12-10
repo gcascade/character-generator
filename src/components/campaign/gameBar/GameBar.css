@@ -1,0 +1,25 @@
+/* Spec 020 stage 6: a value that changed glows once. */
+.game-bar-glow {
+  animation: game-bar-glow 600ms ease-out;
+}
+
+@keyframes game-bar-glow {
+  0% {
+    text-shadow: 0 0 0 transparent;
+    transform: scale(1);
+  }
+  40% {
+    text-shadow: 0 0 10px currentColor;
+    transform: scale(1.12);
+  }
+  100% {
+    text-shadow: 0 0 0 transparent;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-bar-glow {
+    animation: none;
+  }
+}

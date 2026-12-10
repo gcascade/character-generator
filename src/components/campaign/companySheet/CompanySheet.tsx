@@ -1,5 +1,4 @@
 import {
-  Edit as EditIcon,
   ExpandMore as ExpandIcon,
   Insights as SkillsIcon,
 } from '@mui/icons-material';
@@ -15,7 +14,6 @@ import {
   DialogContent,
   DialogTitle,
   IconButton,
-  TextField,
   Tooltip,
   Typography,
   useMediaQuery,
@@ -51,15 +49,15 @@ import type { MemberState } from '../../../types/campaign';
 type CompanySheetProps = {
   campaign: Campaign;
   state: CampaignState;
-  /** Renames the company; without it (shared arcs) the name cannot be edited. */
-  onRename?: (name: string) => void;
+  /** Spec 020 stage 6: inside the journal, without the fold and the people met (the journal has its own tab). */
+  plain?: boolean;
 };
 
 const capitalized = (text: string) =>
   text.charAt(0).toUpperCase() + text.slice(1);
 
 /** An item as a chip whose hint says what it is and what it helps with (maintainer feedback). */
-const ItemChip: FC<{ item: string; member: MemberState }> = ({
+export const ItemChip: FC<{ item: string; member: MemberState }> = ({
   item,
   member,
 }) => {
@@ -91,66 +89,294 @@ const ItemChip: FC<{ item: string; member: MemberState }> = ({
   );
 };
 
-/** The rename dialog: an empty name draws one from the seed again. */
-const RenameDialog: FC<{
-  name: string;
-  open: boolean;
-  onClose: VoidFunction;
-  onSave: (name: string) => void;
-}> = ({ name, open, onClose, onSave }) => {
-  const t = useT();
-  const [value, setValue] = useState(name);
-  return (
-    <Dialog
-      open={open}
-      onClose={onClose}
-      fullWidth
-      maxWidth="xs"
-      slotProps={{
-        paper: {
-          component: 'form',
-          onSubmit: (event: React.FormEvent) => {
-            event.preventDefault();
-            onSave(value);
-            onClose();
-          },
-        },
-      }}
-    >
-      <DialogTitle>{t('campaign.rename.title')}</DialogTitle>
-      <DialogContent>
-        <TextField
-          autoFocus
-          fullWidth
-          margin="dense"
-          label={t('campaign.rename.label')}
-          helperText={t('campaign.rename.help')}
-          value={value}
-          onChange={(event) => setValue(event.target.value)}
-          slotProps={{ htmlInput: { maxLength: 60 } }}
-        />
-      </DialogContent>
-      <DialogActions>
-        <Button onClick={onClose}>{t('campaign.rename.cancel')}</Button>
-        <Button type="submit" variant="contained">
-          {t('campaign.rename.save')}
-        </Button>
-      </DialogActions>
-    </Dialog>
-  );
-};
-
 /** The company: each member's state, gold, food and standing (spec 018). */
-const CompanySheet: FC<CompanySheetProps> = ({ campaign, state, onRename }) => {
+const CompanySheet: FC<CompanySheetProps> = ({ campaign, state, plain }) => {
   const t = useT();
   const { locale } = useLocale();
   const theme = useTheme();
   const phone = useMediaQuery(theme.breakpoints.down('sm'));
-  const [renaming, setRenaming] = useState(false);
   const [skillsOf, setSkillsOf] = useState<string>();
   const name = companyNameOf(campaign, locale);
   const shown = skillsOf ? state.members[skillsOf] : undefined;
 
+  const body = (
+    <>
+      <Box
+        sx={{
+          display: 'flex',
+          gap: 1,
+          flexWrap: 'wrap',
+          alignItems: 'center',
+        }}
+      >
+        <Chip size="small" label={t('campaign.gold', { gold: state.gold })} />
+        <HintChip
+          label={t('campaign.supplies', {
+            supplies: state.supplies,
+            days: Math.floor(
+              state.supplies / Math.max(1, freeMembers(state).length),
+            ),
+          })}
+          hint={t('campaign.hint.supplies')}
+          color={state.supplies ? 'default' : 'error'}
+        />
+        <HintChip
+          label={t('campaign.reputation', {
+            value:
+              state.reputation > 0 ? `+${state.reputation}` : state.reputation,
+          })}
+          hint={t('campaign.hint.reputation')}
+        />
+        {(state.flags ?? []).map((flag) => (
+          <HintChip
+            key={flag}
+            label={t(`campaign.flag.${flag}`)}
+            hint={t(`campaign.hint.flag.${flag}`)}
+          />
+        ))}
+        {state.companyStates.map((d) => {
+          const dire = direText(d.id, locale);
+          // Spec 020 stage 4: a sworn enemy has a face.
+          const foe =
+            d.id === 'swornEnemy' && state.sworn
+              ? foeName(campaign, state.sworn.by, locale)
+              : '';
+          return (
+            <HintChip
+              key={d.id}
+              label={
+                foe ? t('campaign.sworn.label', { name: foe }) : dire.label
+              }
+              hint={
+                foe
+                  ? t('campaign.sworn.hint', { name: capitalized(foe) })
+                  : dire.hint
+              }
+              color="error"
+            />
+          );
+        })}
+      </Box>
+      <Box
+        component="ul"
+        sx={{ listStyle: 'none', p: 0, m: 0, display: 'grid', gap: 2 }}
+      >
+        {state.order.map((id) => {
+          const character = characterOf(campaign, id);
+          const m = state.members[id];
+          if (!character || !m) return null;
+          const secret =
+            state.revealed.includes(id) &&
+            renderCharacter(character, locale).depth.secret;
+          // Bonds are shown once they matter (stage 4); discontent never is.
+          const present = (other: string) =>
+            other !== id &&
+            ['free', 'away', 'captured'].includes(state.members[other]?.status);
+          const bonded = (sign: 1 | -1) =>
+            state.order
+              .filter(
+                (other) =>
+                  present(other) &&
+                  sign * bondOf(state, id, other) >= CAMPAIGN.tuning.bondAt,
+              )
+              .map((other) => characterOf(campaign, other)?.firstName)
+              .join(', ');
+          const close = bonded(1);
+          const odds = bonded(-1);
+          const lost = m.status === 'dead' || m.status === 'gone';
+          return (
+            <Box
+              component="li"
+              key={id}
+              aria-label={character.firstName}
+              sx={{
+                display: 'grid',
+                gridTemplateColumns: 'auto 1fr',
+                gap: 1.5,
+                opacity: lost ? 0.6 : 1,
+              }}
+            >
+              <PortraitStack
+                characters={[character]}
+                size={48}
+                faded={[lost]}
+              />
+              <Box sx={{ display: 'grid', gap: 0.5, minWidth: 0 }}>
+                <Typography
+                  sx={{
+                    fontWeight: 600,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 0.5,
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  {character.firstName}
+                  <Typography
+                    component="span"
+                    variant="body2"
+                    color="text.secondary"
+                  >
+                    {label(
+                      'class',
+                      character.characterClass,
+                      character.gender,
+                      locale,
+                    )}{' '}
+                    — {t(`campaign.member.${m.status}`)}
+                  </Typography>
+                  <Tooltip
+                    title={t('campaign.skills.open', {
+                      name: character.firstName,
+                    })}
+                  >
+                    <IconButton
+                      size="small"
+                      aria-label={t('campaign.skills.open', {
+                        name: character.firstName,
+                      })}
+                      onClick={() => setSkillsOf(id)}
+                    >
+                      <SkillsIcon fontSize="small" />
+                    </IconButton>
+                  </Tooltip>
+                </Typography>
+                <Box sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap' }}>
+                  {m.dire.map((d) => {
+                    const dire = direText(d.id, locale);
+                    return (
+                      <HintChip
+                        key={d.id}
+                        label={dire.label}
+                        hint={dire.hint}
+                        color="error"
+                      />
+                    );
+                  })}
+                  {(state.marks?.injuries[id] ?? []).map((injury) => (
+                    <HintChip
+                      key={injury.id}
+                      label={
+                        CAMPAIGN_TEXTS[locale].injuries[injury.id]?.name ?? ''
+                      }
+                      hint={
+                        CAMPAIGN_TEXTS[locale].injuries[injury.id]?.hint ?? ''
+                      }
+                      color="error"
+                    />
+                  ))}
+                  {m.wounds.map((w) => (
+                    <HintChip
+                      key={w}
+                      label={t(`arena.wound.${w}`)}
+                      hint={t('campaign.hint.wound')}
+                    />
+                  ))}
+                  {m.ailments.map((a) => (
+                    <HintChip
+                      key={a.id}
+                      label={t(`arena.ailment.${a.id}` as MessageKey)}
+                      hint={t('campaign.hint.ailment')}
+                    />
+                  ))}
+                  {m.fatigue > 0 && (
+                    <HintChip
+                      label={t('campaign.fatigue', { value: m.fatigue })}
+                      hint={t('campaign.hint.fatigue')}
+                    />
+                  )}
+                  {m.hunger > 0 && (
+                    <HintChip
+                      label={t('campaign.hunger', { value: m.hunger })}
+                      hint={t('campaign.hint.hunger')}
+                      color="error"
+                    />
+                  )}
+                  {passivesOf(m).map((p) => (
+                    <HintChip
+                      key={p}
+                      label={t(`campaign.passive.${p}`)}
+                      hint={t(`campaign.passive.${p}.hint`)}
+                    />
+                  ))}
+                  {close && (
+                    <HintChip
+                      label={t('campaign.bond.close', { names: close })}
+                      hint={t('campaign.hint.bond')}
+                    />
+                  )}
+                  {odds && (
+                    <HintChip
+                      label={t('campaign.bond.odds', { names: odds })}
+                      hint={t('campaign.hint.bond')}
+                      color="error"
+                    />
+                  )}
+                </Box>
+                {m.items.length ? (
+                  <Box
+                    sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap' }}
+                    aria-label={t('campaign.items')}
+                  >
+                    {m.items.map((item, i) => (
+                      <ItemChip key={`${item}-${i}`} item={item} member={m} />
+                    ))}
+                  </Box>
+                ) : (
+                  <Typography variant="body2" color="text.secondary">
+                    {t('campaign.noItems')}
+                  </Typography>
+                )}
+                {secret && (
+                  <Typography variant="body2">
+                    <strong>{t('campaign.secret')}</strong> — {secret}
+                  </Typography>
+                )}
+              </Box>
+            </Box>
+          );
+        })}
+      </Box>
+      {!plain && <CastList campaign={campaign} state={state} />}
+      {shown && skillsOf && (
+        <Dialog
+          open
+          onClose={() => setSkillsOf(undefined)}
+          fullWidth
+          maxWidth="sm"
+        >
+          <DialogTitle>
+            {t('campaign.skills', {
+              name: characterOf(campaign, skillsOf)?.firstName ?? '',
+            })}
+          </DialogTitle>
+          <DialogContent>
+            <SkillGrid
+              skills={shown.skills}
+              name={characterOf(campaign, skillsOf)?.firstName ?? ''}
+              hideHp
+            />
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={() => setSkillsOf(undefined)}>
+              {t('campaign.skills.close')}
+            </Button>
+          </DialogActions>
+        </Dialog>
+      )}
+    </>
+  );
+  if (plain) {
+    return (
+      <Box
+        component="section"
+        aria-label={t('campaign.company')}
+        sx={{ display: 'grid', gap: 2 }}
+      >
+        {body}
+      </Box>
+    );
+  }
   return (
     <Accordion
       component="section"
@@ -165,292 +391,7 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state, onRename }) => {
         </Typography>
       </AccordionSummary>
       <AccordionDetails sx={{ display: 'grid', gap: 2 }}>
-        <Box
-          sx={{
-            display: 'flex',
-            gap: 1,
-            flexWrap: 'wrap',
-            alignItems: 'center',
-          }}
-        >
-          {onRename && (
-            <Tooltip title={t('campaign.rename')}>
-              <IconButton
-                size="small"
-                aria-label={t('campaign.rename')}
-                onClick={() => setRenaming(true)}
-              >
-                <EditIcon fontSize="small" />
-              </IconButton>
-            </Tooltip>
-          )}
-          <Chip size="small" label={t('campaign.gold', { gold: state.gold })} />
-          <HintChip
-            label={t('campaign.supplies', {
-              supplies: state.supplies,
-              days: Math.floor(
-                state.supplies / Math.max(1, freeMembers(state).length),
-              ),
-            })}
-            hint={t('campaign.hint.supplies')}
-            color={state.supplies ? 'default' : 'error'}
-          />
-          <HintChip
-            label={t('campaign.reputation', {
-              value:
-                state.reputation > 0
-                  ? `+${state.reputation}`
-                  : state.reputation,
-            })}
-            hint={t('campaign.hint.reputation')}
-          />
-          {(state.flags ?? []).map((flag) => (
-            <HintChip
-              key={flag}
-              label={t(`campaign.flag.${flag}`)}
-              hint={t(`campaign.hint.flag.${flag}`)}
-            />
-          ))}
-          {state.companyStates.map((d) => {
-            const dire = direText(d.id, locale);
-            // Spec 020 stage 4: a sworn enemy has a face.
-            const foe =
-              d.id === 'swornEnemy' && state.sworn
-                ? foeName(campaign, state.sworn.by, locale)
-                : '';
-            return (
-              <HintChip
-                key={d.id}
-                label={
-                  foe ? t('campaign.sworn.label', { name: foe }) : dire.label
-                }
-                hint={
-                  foe
-                    ? t('campaign.sworn.hint', { name: capitalized(foe) })
-                    : dire.hint
-                }
-                color="error"
-              />
-            );
-          })}
-        </Box>
-        <Box
-          component="ul"
-          sx={{ listStyle: 'none', p: 0, m: 0, display: 'grid', gap: 2 }}
-        >
-          {state.order.map((id) => {
-            const character = characterOf(campaign, id);
-            const m = state.members[id];
-            if (!character || !m) return null;
-            const secret =
-              state.revealed.includes(id) &&
-              renderCharacter(character, locale).depth.secret;
-            // Bonds are shown once they matter (stage 4); discontent never is.
-            const present = (other: string) =>
-              other !== id &&
-              ['free', 'away', 'captured'].includes(
-                state.members[other]?.status,
-              );
-            const bonded = (sign: 1 | -1) =>
-              state.order
-                .filter(
-                  (other) =>
-                    present(other) &&
-                    sign * bondOf(state, id, other) >= CAMPAIGN.tuning.bondAt,
-                )
-                .map((other) => characterOf(campaign, other)?.firstName)
-                .join(', ');
-            const close = bonded(1);
-            const odds = bonded(-1);
-            const lost = m.status === 'dead' || m.status === 'gone';
-            return (
-              <Box
-                component="li"
-                key={id}
-                aria-label={character.firstName}
-                sx={{
-                  display: 'grid',
-                  gridTemplateColumns: 'auto 1fr',
-                  gap: 1.5,
-                  opacity: lost ? 0.6 : 1,
-                }}
-              >
-                <PortraitStack
-                  characters={[character]}
-                  size={48}
-                  faded={[lost]}
-                />
-                <Box sx={{ display: 'grid', gap: 0.5, minWidth: 0 }}>
-                  <Typography
-                    sx={{
-                      fontWeight: 600,
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 0.5,
-                      flexWrap: 'wrap',
-                    }}
-                  >
-                    {character.firstName}
-                    <Typography
-                      component="span"
-                      variant="body2"
-                      color="text.secondary"
-                    >
-                      {label(
-                        'class',
-                        character.characterClass,
-                        character.gender,
-                        locale,
-                      )}{' '}
-                      — {t(`campaign.member.${m.status}`)}
-                    </Typography>
-                    <Tooltip
-                      title={t('campaign.skills.open', {
-                        name: character.firstName,
-                      })}
-                    >
-                      <IconButton
-                        size="small"
-                        aria-label={t('campaign.skills.open', {
-                          name: character.firstName,
-                        })}
-                        onClick={() => setSkillsOf(id)}
-                      >
-                        <SkillsIcon fontSize="small" />
-                      </IconButton>
-                    </Tooltip>
-                  </Typography>
-                  <Box sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap' }}>
-                    {m.dire.map((d) => {
-                      const dire = direText(d.id, locale);
-                      return (
-                        <HintChip
-                          key={d.id}
-                          label={dire.label}
-                          hint={dire.hint}
-                          color="error"
-                        />
-                      );
-                    })}
-                    {(state.marks?.injuries[id] ?? []).map((injury) => (
-                      <HintChip
-                        key={injury.id}
-                        label={
-                          CAMPAIGN_TEXTS[locale].injuries[injury.id]?.name ?? ''
-                        }
-                        hint={
-                          CAMPAIGN_TEXTS[locale].injuries[injury.id]?.hint ?? ''
-                        }
-                        color="error"
-                      />
-                    ))}
-                    {m.wounds.map((w) => (
-                      <HintChip
-                        key={w}
-                        label={t(`arena.wound.${w}`)}
-                        hint={t('campaign.hint.wound')}
-                      />
-                    ))}
-                    {m.ailments.map((a) => (
-                      <HintChip
-                        key={a.id}
-                        label={t(`arena.ailment.${a.id}` as MessageKey)}
-                        hint={t('campaign.hint.ailment')}
-                      />
-                    ))}
-                    {m.fatigue > 0 && (
-                      <HintChip
-                        label={t('campaign.fatigue', { value: m.fatigue })}
-                        hint={t('campaign.hint.fatigue')}
-                      />
-                    )}
-                    {m.hunger > 0 && (
-                      <HintChip
-                        label={t('campaign.hunger', { value: m.hunger })}
-                        hint={t('campaign.hint.hunger')}
-                        color="error"
-                      />
-                    )}
-                    {passivesOf(m).map((p) => (
-                      <HintChip
-                        key={p}
-                        label={t(`campaign.passive.${p}`)}
-                        hint={t(`campaign.passive.${p}.hint`)}
-                      />
-                    ))}
-                    {close && (
-                      <HintChip
-                        label={t('campaign.bond.close', { names: close })}
-                        hint={t('campaign.hint.bond')}
-                      />
-                    )}
-                    {odds && (
-                      <HintChip
-                        label={t('campaign.bond.odds', { names: odds })}
-                        hint={t('campaign.hint.bond')}
-                        color="error"
-                      />
-                    )}
-                  </Box>
-                  {m.items.length ? (
-                    <Box
-                      sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap' }}
-                      aria-label={t('campaign.items')}
-                    >
-                      {m.items.map((item, i) => (
-                        <ItemChip key={`${item}-${i}`} item={item} member={m} />
-                      ))}
-                    </Box>
-                  ) : (
-                    <Typography variant="body2" color="text.secondary">
-                      {t('campaign.noItems')}
-                    </Typography>
-                  )}
-                  {secret && (
-                    <Typography variant="body2">
-                      <strong>{t('campaign.secret')}</strong> — {secret}
-                    </Typography>
-                  )}
-                </Box>
-              </Box>
-            );
-          })}
-        </Box>
-        <CastList campaign={campaign} state={state} />
-        {onRename && renaming && (
-          <RenameDialog
-            name={campaign.name}
-            open
-            onClose={() => setRenaming(false)}
-            onSave={onRename}
-          />
-        )}
-        {shown && skillsOf && (
-          <Dialog
-            open
-            onClose={() => setSkillsOf(undefined)}
-            fullWidth
-            maxWidth="sm"
-          >
-            <DialogTitle>
-              {t('campaign.skills', {
-                name: characterOf(campaign, skillsOf)?.firstName ?? '',
-              })}
-            </DialogTitle>
-            <DialogContent>
-              <SkillGrid
-                skills={shown.skills}
-                name={characterOf(campaign, skillsOf)?.firstName ?? ''}
-                hideHp
-              />
-            </DialogContent>
-            <DialogActions>
-              <Button onClick={() => setSkillsOf(undefined)}>
-                {t('campaign.skills.close')}
-              </Button>
-            </DialogActions>
-          </Dialog>
-        )}
+        {body}
       </AccordionDetails>
     </Accordion>
   );

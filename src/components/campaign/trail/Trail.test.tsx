@@ -3,6 +3,7 @@ import {
   clueCampaign,
   playedCampaign,
 } from '@Test/stubs/Campaign.stubs';
+import { reduceMotion } from '@Test/media/reducedMotion';
 import { render, screen } from '@testing-library/react';
 import React from 'react';
 import { questOf } from '../../../content/campaignQuest';
@@ -57,5 +58,31 @@ describe('Trail (spec 020)', () => {
     expect(seals(1).count).toBe(1);
     const all = seals('all');
     expect(all.count).toBe(all.clues);
+  });
+
+  it('names the lair after the adversary (stage 6)', () => {
+    const { campaign, state } = actCampaign('hunt');
+    const quest = questOf(campaign, state, 'en');
+    render(<Trail quest={quest} />);
+    expect(screen.getByTitle("The adversary's lair")).toHaveTextContent(
+      quest.adversary.name,
+    );
+  });
+
+  it('drops a seal just found, unless motion is reduced (stage 6)', () => {
+    const { campaign, state } = clueCampaign(1);
+    const quest = questOf(campaign, state, 'en');
+    const kind = quest.clues.find((c) => c.found)!.kind;
+    const { container, unmount } = render(
+      <Trail quest={quest} fresh={[kind]} />,
+    );
+    // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
+    expect(container.querySelector('.trail-seal-new')).toBeInTheDocument();
+    unmount();
+    reduceMotion();
+    const view = render(<Trail quest={quest} fresh={[kind]} />);
+    // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
+    expect(view.container.querySelector('.trail-seal-new')).toBeNull();
+    vi.unstubAllGlobals();
   });
 });

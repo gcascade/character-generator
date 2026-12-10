@@ -16,34 +16,48 @@ import { useLocale, useT } from '../../../i18n';
 type CampaignMapProps = {
   map: Map;
   itinerary: Itinerary;
+  /** Spec 020 stage 6: a window of this size around the current place (the minimap), with no itinerary. */
+  focus?: { width: number; height: number };
+  /** Spec 020 stage 6: fill the dialog instead of a framed box. */
+  tall?: boolean;
 };
 
 const hidden = {
   position: 'absolute',
-  width: 1,
-  height: 1,
+  width: '1px',
+  height: '1px',
   overflow: 'hidden',
   clip: 'rect(0 0 0 0)',
   whiteSpace: 'nowrap',
 } as const;
 
 /** The places the company has travelled through (spec 019): drawn from the replayed state, never stored. */
-const CampaignMap: FC<CampaignMapProps> = ({ map, itinerary }) => {
+const CampaignMap: FC<CampaignMapProps> = ({ map, itinerary, focus, tall }) => {
   const t = useT();
   const { locale } = useLocale();
   const frame = useRef<HTMLDivElement>(null);
   const halo = `map-halo-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const byKey = new globalThis.Map(map.places.map((p) => [p.key, p]));
   const current = map.places.find((p) => p.current);
-  const { x, y, width, height } = map.box;
+  const box = map.box;
+  // The minimap: a window centred on the company, kept inside the drawn map when it can.
+  const { x, y, width, height } =
+    focus && current
+      ? {
+          x: current.x - focus.width / 2,
+          y: current.y - focus.height / 2,
+          width: focus.width,
+          height: focus.height,
+        }
+      : box;
 
   // Bring the current place into view inside the frame (never scrolls the page).
   useEffect(() => {
     const el = frame.current;
-    if (!el || !current) return;
+    if (!el || !current || focus) return;
     el.scrollLeft = current.x - x - el.clientWidth / 2;
     el.scrollTop = current.y - y - el.clientHeight / 2;
-  }, [current, x, y]);
+  }, [current, x, y, focus]);
 
   const kindOf = (p: { place: MapPlace['place']; size?: MapPlace['size'] }) =>
     p.size ? t(`campaign.size.${p.size}`) : t(`place.${p.place.kind}`);
@@ -63,9 +77,9 @@ const CampaignMap: FC<CampaignMapProps> = ({ map, itinerary }) => {
         ref={frame}
         data-testid="campaign-map"
         sx={(theme) => ({
-          overflow: 'auto',
-          maxHeight: 440,
-          border: 1,
+          overflow: focus ? 'hidden' : 'auto',
+          maxHeight: focus ? undefined : tall ? '70vh' : 440,
+          border: focus ? 0 : 1,
           borderColor: 'divider',
           borderRadius: 1,
           bgcolor: 'background.paper',
@@ -79,11 +93,13 @@ const CampaignMap: FC<CampaignMapProps> = ({ map, itinerary }) => {
       >
         <Box
           component="svg"
-          role="img"
-          aria-label={t('campaign.map.label')}
+          // The minimap is a picture of the full map, which tells everything (stage 6).
+          role={focus ? undefined : 'img'}
+          aria-label={focus ? undefined : t('campaign.map.label')}
+          aria-hidden={focus ? true : undefined}
           viewBox={`${x} ${y} ${width} ${height}`}
-          width={width}
-          height={height}
+          width={focus ? '100%' : width}
+          height={focus ? undefined : height}
           sx={{ display: 'block', mx: 'auto' }}
         >
           {/* Roads fade out under icons and labels (a soft mask, no colour needed). */}
@@ -147,7 +163,7 @@ const CampaignMap: FC<CampaignMapProps> = ({ map, itinerary }) => {
             <Tooltip key={p.key} title={hintOf(p)} enterTouchDelay={0} arrow>
               <Box
                 component="g"
-                tabIndex={0}
+                tabIndex={focus ? undefined : 0}
                 aria-label={hintOf(p)}
                 aria-current={p.current ? 'location' : undefined}
                 transform={`translate(${p.x} ${p.y})`}
@@ -200,29 +216,31 @@ const CampaignMap: FC<CampaignMapProps> = ({ map, itinerary }) => {
           ))}
         </Box>
       </Box>
-      <Box sx={hidden}>
-        <p>{t('campaign.map.itinerary')}</p>
-        {itinerary.map((group) => (
-          <section key={group.arc}>
-            <p>{t('campaign.map.arc', { arc: group.arc + 1 })}</p>
-            <ol>
-              {group.places.map((stop, i) => (
-                <li key={i}>
-                  {placeTitle(stop.place, locale)} ({kindOf(stop)})
-                  {stop.known && ` (${t('campaign.map.again')})`}
-                </li>
-              ))}
-            </ol>
-          </section>
-        ))}
-        {current && (
-          <p>
-            {t(map.ended ? 'campaign.map.endedAt' : 'campaign.map.hereAt', {
-              place: placeTitle(current.place, locale),
-            })}
-          </p>
-        )}
-      </Box>
+      {!focus && (
+        <Box sx={hidden}>
+          <p>{t('campaign.map.itinerary')}</p>
+          {itinerary.map((group) => (
+            <section key={group.arc}>
+              <p>{t('campaign.map.arc', { arc: group.arc + 1 })}</p>
+              <ol>
+                {group.places.map((stop, i) => (
+                  <li key={i}>
+                    {placeTitle(stop.place, locale)} ({kindOf(stop)})
+                    {stop.known && ` (${t('campaign.map.again')})`}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))}
+          {current && (
+            <p>
+              {t(map.ended ? 'campaign.map.endedAt' : 'campaign.map.hereAt', {
+                place: placeTitle(current.place, locale),
+              })}
+            </p>
+          )}
+        </Box>
+      )}
     </Box>
   );
 };
