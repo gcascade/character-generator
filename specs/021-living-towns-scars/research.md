@@ -47,6 +47,17 @@ depends on it. `paceOf(campaign, state)` derives the pace from replayed values:
 - A random length per arc, just hidden better: still a number, and the maintainer rejected it.
 - Pure clue counting: an arc with no clue found would never end.
 
+**Measured (stage 1)**, with `campaign.pace.sim.test.ts` (340 campaigns × 3 arcs, seeded random choices):
+
+- Tuning: `schemeAt` 12 / 22 / 32, `strikeKnowledge` 4, `strikeEvery` 2, `coldAfter` 6 (chance 0.15, +0.1 per stale
+  scene), `leadMin` 2, `leadEndChance` 0.35, hidden ceiling 20 scenes, danger rises from a run of 2 failures.
+- Scenes before the end: min 4, first quartile 8, median 11, third quartile 12, max 18; no length holds more than a
+  fifth of the arcs.
+- How arcs end: the company strikes in 35%, the scheme forces the confrontation in 53%, the trail goes cold in 11%.
+- Arcs where every clue was found take 9.7 scenes on average, against 11.8 when none was.
+- A first tuning (`schemeAt` 6 / 11 / 16) forced 74% of the arcs at a median of 7 scenes; `strikeKnowledge` 3 let too
+  few arcs find every clue (older simulations of clues and sworn enemies failed), so 4 was kept.
+
 ## R3. The confrontation as a duel of wills
 
 **Decision**:

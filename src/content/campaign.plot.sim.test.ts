@@ -3,7 +3,6 @@
  */
 import type { Campaign, CampaignState, Entry } from '../types/campaign';
 import {
-  arcPlan,
   choose,
   isClimax,
   situationById,
@@ -82,18 +81,18 @@ describe('campaign plot simulations (spec 020)', () => {
         let act: keyof typeof counts = 'lead';
         let vigils = 0;
         let vigilOpen = false;
-        let prepared = 0;
         let noReturn = false;
         for (const e of entries) {
           // Stage 2: the point of no return comes before the confrontation's vigil.
           if (e.kind === 'noReturn') {
             expect(act).toBe('hunt');
             noReturn = e.option === 'strike';
-            if (e.option === 'prepare') prepared++;
           }
           // Spec 021 stage 1: the company strikes, or the scheme forces the confrontation.
           if (e.kind === 'vigil' && act === 'hunt') {
-            const forced = entries.some((x) => x.announce === 'scheme-complete');
+            const forced = entries.some(
+              (x) => x.announce === 'scheme-complete',
+            );
             expect(noReturn || forced, 'struck or forced').toBe(true);
           }
           if (e.kind === 'vigil') {

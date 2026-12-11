@@ -55,7 +55,8 @@ const arcsOf = (campaign: Campaign, state: CampaignState): Arc[] => {
   if (state.pending?.kind === 'arcEnd') chunks.push([]);
   return chunks.slice(0, -1).map((entries, arc) => {
     const scenes = entries.filter((e) => {
-      if (e.kind !== 'situation' || e.node !== 'start' || e.inTown) return false;
+      if (e.kind !== 'situation' || e.node !== 'start' || e.inTown)
+        return false;
       return situationById(e.situationId!)!.kind !== 'errand';
     }).length;
     const how = entries.some((e) => e.announce === 'trail-cold')
@@ -79,19 +80,19 @@ describe('pace simulations (spec 021 stage 1)', () => {
   const arcs = runs.flatMap(({ campaign, state }) => arcsOf(campaign, state));
 
   it('plays rules-6 arcs to an end the story brings (SC-001)', () => {
-    expect(runs.every((r) => r.campaign.arcs.every((a) => a.rules === PLOT_RULES))).toBe(true);
+    expect(
+      runs.every((r) => r.campaign.arcs.every((a) => a.rules === PLOT_RULES)),
+    ).toBe(true);
     expect(arcs.length).toBeGreaterThanOrEqual(900);
     const counts = new Map<number, number>();
     for (const a of arcs) counts.set(a.scenes, (counts.get(a.scenes) ?? 0) + 1);
     const sorted = arcs.map((a) => a.scenes).sort((x, y) => x - y);
-    const q = (p: number) => sorted[Math.floor(p * (sorted.length - 1))];
     const hows = Object.fromEntries(
       ['strike', 'forced', 'cold', 'none'].map((h) => [
         h,
         arcs.filter((a) => a.how === h).length / arcs.length,
       ]),
     );
-    console.log('scenes', q(0), q(0.25), q(0.5), q(0.75), q(1), hows);
     // No single length holds more than a fifth of the arcs.
     expect(Math.max(...counts.values()) / arcs.length).toBeLessThanOrEqual(0.2);
     // Every arc ends within the ceiling (the confrontation itself is one more scene).
@@ -108,7 +109,6 @@ describe('pace simulations (spec 021 stage 1)', () => {
       list.reduce((s, a) => s + a.scenes, 0) / Math.max(1, list.length);
     const all = arcs.filter((a) => a.of > 0 && a.clues === a.of);
     const none = arcs.filter((a) => a.clues === 0 && a.how !== 'cold');
-    console.log('mean all', mean(all), all.length, 'none', mean(none), none.length);
     expect(all.length).toBeGreaterThan(30);
     expect(none.length).toBeGreaterThan(30);
     expect(mean(all)).toBeLessThan(mean(none));

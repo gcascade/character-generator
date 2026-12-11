@@ -65,7 +65,8 @@ const progressed = (entry: Entry) =>
   entry.outcome === 'critical-success' ||
   Boolean(entry.lieutenant) ||
   entry.effects.some(
-    (e) => e.kind === 'clue' || e.kind === 'progress' || e.kind === 'lieutenant',
+    (e) =>
+      e.kind === 'clue' || e.kind === 'progress' || e.kind === 'lieutenant',
   );
 
 /** The scheme's clock: what the pace counted, plus the days spent in the arc. */
@@ -124,7 +125,10 @@ export type PaceStep = 'go' | 'hunt' | 'strikeOffer' | 'forced' | 'cold';
  * What happens after a finished scene of a paced arc: the scheme (or the hidden ceiling) forces the confrontation,
  * the lead gives way to the hunt, the company may strike, the trail goes cold, or the story goes on.
  */
-export const paceStep = (campaign: Campaign, state: CampaignState): PaceStep => {
+export const paceStep = (
+  campaign: Campaign,
+  state: CampaignState,
+): PaceStep => {
   const pace = state.pace;
   if (!pace || !state.act || state.act === 'confrontation') return 'go';
   const T = P();

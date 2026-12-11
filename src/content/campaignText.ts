@@ -807,10 +807,7 @@ export const endTitleKey = (
   ending: ArcEnding,
 ) => {
   const fate = state.arcEnds.find((e) => e.arc === arc)?.fate;
-  return ending !== 'victory' &&
-    ending !== 'cold' &&
-    fate &&
-    fate !== 'beaten'
+  return ending !== 'victory' && ending !== 'cold' && fate && fate !== 'beaten'
     ? (`arcEnd.title.${ending}.${fate}` as const)
     : (`arcEnd.title.${ending}` as const);
 };

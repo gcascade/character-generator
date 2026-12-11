@@ -386,7 +386,8 @@ describe('DecisionPanel (spec 018)', () => {
   });
 
   it('closes the preparation once the company has waited enough', () => {
-    const { campaign, state } = noReturnCampaign(2);
+    // A drawn arc (rules before spec 021) caps the preparation; paced arcs leave it to the scheme.
+    const { campaign, state } = noReturnCampaign(2, 5);
     render(
       <DecisionPanel
         decision={renderDecision(state, campaign, 'en')!}

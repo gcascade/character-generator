@@ -3,11 +3,18 @@
  * chronicle show. Words only: no field holds a number except the notebook's days.
  */
 import { translate, type Locale, type MessageKey } from '../i18n';
-import type { Act, Campaign, CampaignState, ClueKind } from '../types/campaign';
+import type {
+  Act,
+  Campaign,
+  CampaignState,
+  ClueKind,
+  Pace,
+} from '../types/campaign';
 import { arcOf, castOf, isFriendly } from './campaign';
 import { cluesFor } from './campaignClues';
 import { rulesOf } from './campaignPlot';
-import { CAMPAIGN_TEXTS } from './data';
+import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
+import { knowledgeOf as paceKnowledge } from './campaignPace';
 import {
   clueText,
   endTitleKey,
@@ -124,6 +131,19 @@ const STRETCH: Record<Act, [number, number]> = {
   hunt: [0.38, 0.78],
   confrontation: [0.9, 0.9],
 };
+
+/**
+ * Spec 021 stage 1: in a paced arc, the banner moves with what the company knows (towards striking) and with the
+ * adversary's scheme, never with the number of scenes played.
+ */
+const pacedShare = (campaign: Campaign, state: CampaignState, pace: Pace) =>
+  Math.min(
+    1,
+    Math.max(
+      paceKnowledge(campaign, state) / CAMPAIGN.tuning.pace.strikeKnowledge,
+      pace.scheme / 3,
+    ),
+  );
 
 /** Stage 2: what the company knows besides the clues, in words. */
 const knowledgeOf = (
@@ -262,9 +282,11 @@ export const questOf = (
   if (!act) {
     return { ...base, sentence: goal.text, progress: 0, notebook };
   }
-  const share = clues.length
-    ? clues.filter((c) => c.found).length / clues.length
-    : 0;
+  const share = state.pace
+    ? pacedShare(campaign, state, state.pace)
+    : clues.length
+      ? clues.filter((c) => c.found).length / clues.length
+      : 0;
   const [from, to] = STRETCH[act];
   const progress = plotted ? from + (to - from) * share : PROGRESS[act];
   const sentence = createRandom(`${campaign.seed}:trail:${arc}:${act}`)

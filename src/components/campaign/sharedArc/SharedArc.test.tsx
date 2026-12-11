@@ -104,9 +104,9 @@ describe('SharedArc (spec 018 stage 5)', () => {
     }
   });
 
-  it('lists the side leads of a rules-5 arc (spec 020 stage 5)', () => {
-    // These seeded choices leave a favour and a town's standing open at the end of the arc.
-    const { campaign } = endedArcCampaign('side:2');
+  it('lists the side leads of an arc (spec 020 stage 5)', () => {
+    // These seeded choices leave side leads open at the end of the arc.
+    const { campaign } = endedArcCampaign('side:4');
     const quest = questOf(campaign, replay(campaign), 'en');
     render(<SharedArc campaign={campaign} arc={0} onStart={() => {}} />);
     const side = screen.getByRole('region', { name: 'Side leads' });

@@ -114,3 +114,33 @@ describe('the quest in words (spec 020)', () => {
     expect(quest.knowledge.length).toBeGreaterThanOrEqual(3);
   });
 });
+
+describe('the banner of a paced arc (spec 021 stage 1)', () => {
+  it('moves with knowledge and the scheme, never with the scenes played', () => {
+    const { campaign, state } = actCampaign('hunt');
+    expect(state.pace).toBeDefined();
+    const at = (change: (s: typeof state) => void) => {
+      const copy = structuredClone(state);
+      change(copy);
+      return questOf(campaign, copy, 'en').progress;
+    };
+    const base = at((s) => {
+      s.clues = [];
+      s.pace!.scheme = 0;
+    });
+    expect(
+      at((s) => {
+        s.clues = [];
+        s.pace!.scheme = 0;
+        s.pace!.scenes += 5;
+        s.pace!.stale += 5;
+      }),
+    ).toBe(base);
+    expect(
+      at((s) => {
+        s.clues = [];
+        s.pace!.scheme = 2;
+      }),
+    ).toBeGreaterThan(base);
+  });
+});

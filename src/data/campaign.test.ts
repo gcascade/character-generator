@@ -1263,3 +1263,25 @@ describe('campaign content, stage 5 (spec 020): lasting consequences', () => {
     }
   });
 });
+
+describe('campaign content, spec 021 stage 1: pace', () => {
+  it('tells a complete scheme, a cold trail and its ending in every voice', () => {
+    for (const texts of [en, fr]) {
+      for (const voice of Object.values(texts.narrator)) {
+        for (const id of [
+          'announce-scheme-complete',
+          'announce-trail-cold',
+          'end-cold',
+          'end-cold-escaped',
+        ] as const) {
+          const lines = voice[id];
+          expect(lines?.length, id).toBeGreaterThanOrEqual(3);
+          for (const text of lines!) {
+            expect(text, id).not.toMatch(/\d/);
+            for (const p of params(text)) expect(['villain']).toContain(p);
+          }
+        }
+      }
+    }
+  });
+});

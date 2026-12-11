@@ -2513,8 +2513,8 @@ const closeArc = (
       : ending === 'cold'
         ? ('escaped' as const)
         : (fateOfEntry(
-          state.log.findLast((e) => e.kind === 'situation' && !e.inTown),
-        ) ?? 'escaped');
+            state.log.findLast((e) => e.kind === 'situation' && !e.inTown),
+          ) ?? 'escaped');
   state.arcEnds.push({
     arc: state.arc,
     ending,
@@ -3161,7 +3161,9 @@ const noReturnDecision = (state: CampaignState): Decision => ({
       id: 'prepare',
       modifiers: [],
       // Spec 021 stage 1: in a paced arc, the scheme bounds the waiting, not a count.
-      available: state.pace ? state.pace.scheme < 3 : state.prepared < T.prepareMax,
+      available: state.pace
+        ? state.pace.scheme < 3
+        : state.prepared < T.prepareMax,
       ...(!state.pace &&
         state.prepared >= T.prepareMax && { reason: 'noReturn' }),
     },

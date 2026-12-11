@@ -8861,7 +8861,27 @@
       "announce-rival-ahead": [
         "{Rival} avaient désormais de l’avance sur la piste."
       ],
-      "announce-debt-due": ["{Creditor} n’avait pas oublié la dette."]
+      "announce-debt-due": ["{Creditor} n’avait pas oublié la dette."],
+      "announce-scheme-complete": [
+        "Fini le temps de la patience : {villain} a achevé ce qui était commencé, et attend la compagnie.",
+        "Le plan de l’ennemi est accompli. Plus rien à apprendre, seulement {villain} à affronter.",
+        "La nouvelle tombe d’un coup : tout est prêt pour {villain}. La compagnie doit partir, quoi qu’elle sache."
+      ],
+      "announce-trail-cold": [
+        "Les traces s’effacent, les témoins se taisent, et {villain} disparaît dans le vaste monde.",
+        "Plus rien à suivre : la piste s’est refroidie, et l’ennemi avec elle.",
+        "Des jours de recherche, et chaque piste mène au néant. {villain} a disparu."
+      ],
+      "end-cold": [
+        "La traque s’achève sans combat. La compagnie devra vivre sans savoir.",
+        "Ni victoire ni défaite : seulement une piste qui ne menait nulle part.",
+        "La compagnie rebrousse chemin, les mains vides, avec un nom qu’elle n’oubliera pas."
+      ],
+      "end-cold-escaped": [
+        "{villain} s’en sort sans combattre. Quelque part, l’ennemi recommence déjà.",
+        "La piste s’est refroidie, et {villain} a filé avec elle. La compagnie entendra encore ce nom.",
+        "Pas de bataille, pas de fin : {villain} file entre les doigts de la compagnie, pour l’instant."
+      ]
     },
     "epic": {
       "opening": [
@@ -9026,6 +9046,26 @@
       ],
       "announce-debt-due": [
         "Les vieilles dettes ont la mémoire longue, et {creditor} plus encore."
+      ],
+      "announce-scheme-complete": [
+        "L’heure est venue ! {villain} attend de pied ferme, et les héros doivent courir à leur destin !",
+        "Entendez les tambours du destin : le sombre dessein est accompli, la dernière bataille appelle !",
+        "Assez cherché, assez attendu : l’œuvre de l’ennemi est achevée, et l’orage éclate !"
+      ],
+      "announce-trail-cold": [
+        "Hélas ! Les ombres engloutissent chaque trace, et {villain} s’évanouit comme fumée au vent !",
+        "La piste devient froide comme la pierre d’hiver, et l’ennemi échappe à la colère des héros !",
+        "Perdu ! Chaque route mène au silence, et {villain} se fond dans les ténèbres !"
+      ],
+      "end-cold": [
+        "Nul chant de triomphe ce soir, seulement la longue route du retour et le serment de revenir !",
+        "La quête se perd dans la brume, mais les héros n’oublient pas !",
+        "Les mains vides, mais le cœur intact ! L’histoire n’est pas finie !"
+      ],
+      "end-cold-escaped": [
+        "{villain} s’enfuit dans la légende, mais les héros le jurent : la traque reprendra !",
+        "L’ennemi fuit au-delà des cartes ! Un jour, l’heure des comptes viendra !",
+        "Dans la nuit s’enfuit {villain} ! Mais nulle ombre ne se cache à jamais !"
       ]
     },
     "sarcastic": {
@@ -9185,7 +9225,27 @@
         "Vous vous rappelez ce truc de mauvais augure ? Eh bien."
       ],
       "announce-rival-ahead": ["{Rival} menaient la course. Évidemment."],
-      "announce-debt-due": ["Devinez qui s’est souvenu du prêt."]
+      "announce-debt-due": ["Devinez qui s’est souvenu du prêt."],
+      "announce-scheme-complete": [
+        "Pendant que la compagnie prenait son temps, {villain} a terminé le travail. Prête ou non, ça arrive.",
+        "Bonne nouvelle : plus d’indices à chercher. Mauvaise nouvelle : {villain} a fini de comploter.",
+        "Le plan est accompli, et personne ne l’a arrêté. En route pour le combat final, avec ou sans plan."
+      ],
+      "announce-trail-cold": [
+        "Et la piste se refroidit. Quelque part, {villain} rit sans doute.",
+        "Rien. Pas une empreinte, pas une rumeur. L’ennemi s’est simplement éclipsé.",
+        "La compagnie a fouillé chaque recoin, sauf le bon. {villain} a disparu."
+      ],
+      "end-cold": [
+        "Bon, voilà une longue promenade pour rien.",
+        "Ni combat, ni gloire, ni remboursement.",
+        "La compagnie a perdu la piste, et une bonne part de sa dignité."
+      ],
+      "end-cold-escaped": [
+        "{villain} s’en tire. Sans même avoir à se battre. Impressionnant, vraiment.",
+        "L’ennemi s’est échappé par la ruse subtile de ne pas se faire trouver. Quelqu’un peut noter ça.",
+        "Quelque part, {villain} savoure l’échec de la compagnie. Au moins, quelqu’un est content."
+      ]
     }
   },
   "items": {
