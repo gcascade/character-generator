@@ -8809,6 +8809,101 @@
         "{villain} got away without a fight. Somewhere, the enemy is already starting again.",
         "The trail went cold, and {villain} with it. The company will hear that name again.",
         "No battle, no ending: {villain} slipped through the company’s fingers, for now."
+      ],
+      "announce-duel-press": [
+        "{villain} presses the attack, and the company has to give ground.",
+        "The enemy does not let up for a moment.",
+        "{villain} strikes again before anyone can catch a breath."
+      ],
+      "announce-duel-reinforce": [
+        "{villain} shouts an order, and more guards come running.",
+        "Fresh enemies pour in from the side doors.",
+        "A horn sounds: {villain} has called for help, and help is coming."
+      ],
+      "announce-duel-flee": [
+        "{villain} breaks off and runs for it.",
+        "The enemy has had enough and looks for a way out.",
+        "{villain} vanishes through a gap nobody saw. After it, quick!"
+      ],
+      "announce-duel-bargain": [
+        "{villain} calls a halt and offers terms.",
+        "The enemy lowers the blade, and speaks of a bargain.",
+        "\"Wait,\" says {villain}. \"Let us talk.\""
+      ],
+      "announce-duel-surrender": [
+        "{villain} has nothing left to fight with.",
+        "The enemy’s blade falls to the floor.",
+        "{villain} looks at the company, and yields."
+      ],
+      "announce-duel-sacrifice": [
+        "{villain} throws {lieutenant} into the company’s path, and steps back behind the fallen.",
+        "{lieutenant} falls, sent to die by {villain} to buy a moment.",
+        "{villain} sacrifices {lieutenant} without a second glance."
+      ],
+      "announce-duel-turn": [
+        "{villain} calls out to {npc}, and old fears do the rest: {npc} turns away from the company.",
+        "A word from {villain}, and {npc} no longer trusts the company.",
+        "{villain} reveals something about the company, and {npc} believes it."
+      ],
+      "end-victory-taken": [
+        "{villain} is in chains, and will answer for every crime.",
+        "The company brings {villain} back alive, to face judgement.",
+        "It is over. {villain} will see the inside of a cell for a long time."
+      ],
+      "end-victory-slain": [
+        "{villain} lies still at last. The land can breathe.",
+        "The enemy is dead, and the tale with it.",
+        "{villain} will trouble nobody ever again."
+      ],
+      "end-victory-broken": [
+        "{villain} lives, but there is nothing left of the power or the pride.",
+        "Broken, emptied, {villain} wanders away, harmless now.",
+        "The enemy’s will is gone. What remains of {villain} frightens nobody."
+      ],
+      "end-victory-banished": [
+        "{villain} is cast out of this world, and the way back is sealed.",
+        "Bound and banished, {villain} will not return in this age.",
+        "The enemy fades into nothing, banished for good."
+      ],
+      "end-victory-surrendered": [
+        "{villain} laid down the blade, and the company showed mercy.",
+        "The enemy yielded, and lives to answer for it.",
+        "No last blow: {villain} surrendered, and the company accepted."
+      ],
+      "end-bittersweet-taken": [
+        "{villain} is in chains, but the price was far too high.",
+        "The enemy is taken, and the company counts what it cost.",
+        "Victory, of a kind: {villain} is captured, and the company is not what it was."
+      ],
+      "end-bittersweet-slain": [
+        "{villain} is dead, and still the company does not feel like celebrating.",
+        "The enemy falls, but too much fell with it.",
+        "It ends in blood, the enemy’s and the company’s."
+      ],
+      "end-bittersweet-broken": [
+        "{villain} is broken, and so, a little, is the company.",
+        "The enemy’s power is gone, but so are things that cannot be won back.",
+        "A hollow victory: {villain} is nothing now, and neither is the joy of it."
+      ],
+      "end-bittersweet-surrendered": [
+        "{villain} yields at last, but the cost of getting there weighs on everyone.",
+        "The enemy surrenders, and the company has little strength left to care.",
+        "Mercy, at the end of a long and costly fight."
+      ],
+      "end-bittersweet-bargained": [
+        "{villain} walks away, paid for with a bargain. The company will not forget the price.",
+        "A deal ends the fight, and leaves a mark that will not fade soon.",
+        "The enemy is gone, but not beaten. The bargain will come back to haunt someone."
+      ],
+      "end-escape": [
+        "{villain} gets away, and the fight ends with nobody standing over anybody.",
+        "The enemy escapes, and the company is left with its wounds.",
+        "Gone. {villain} slipped through the company’s fingers."
+      ],
+      "end-escape-escaped": [
+        "{villain} gets away in the confusion, and will be heard of again.",
+        "The enemy flees beyond reach. This is not over.",
+        "{villain} runs, and runs far. The company can only watch."
       ]
     },
     "epic": {
@@ -8994,6 +9089,101 @@
         "{villain} escapes into legend, but the heroes swear: the hunt will begin anew!",
         "The enemy flees beyond the edge of the map! One day, the reckoning will come!",
         "Gone, {villain}, gone into the night! But no shadow hides forever!"
+      ],
+      "announce-duel-press": [
+        "Like a storm, {villain} falls upon the heroes!",
+        "The enemy’s fury knows no rest!",
+        "{villain} strikes again, and again, and the heroes reel!"
+      ],
+      "announce-duel-reinforce": [
+        "A horn cries out! {villain} summons the last of the host!",
+        "From every shadow, new foes rise to defend their master!",
+        "{villain} calls, and the dark answers with steel!"
+      ],
+      "announce-duel-flee": [
+        "Craven at last, {villain} turns to flight!",
+        "The enemy flees! Will the heroes let the prey escape?",
+        "{villain} runs into the night, and the heroes give chase!"
+      ],
+      "announce-duel-bargain": [
+        "Hear the serpent’s voice! {villain} offers a bargain!",
+        "The enemy, fearing the end, would trade for life!",
+        "{villain} lowers the blade and speaks of terms!"
+      ],
+      "announce-duel-surrender": [
+        "Behold! {villain} kneels before the heroes!",
+        "The enemy’s pride is shattered, and the blade is laid down!",
+        "{villain} yields! The heroes hold a life in their hands!"
+      ],
+      "announce-duel-sacrifice": [
+        "Treachery! {villain} hurls {lieutenant} at the heroes to save its own skin!",
+        "{lieutenant} falls, a pawn spent by a cruel master!",
+        "Without pity, {villain} sacrifices {lieutenant}!"
+      ],
+      "announce-duel-turn": [
+        "Poisoned words! {villain} turns {npc} against the heroes!",
+        "Alas, {npc} listens to the enemy’s lies!",
+        "{villain} speaks, and {npc} turns away from the heroes!"
+      ],
+      "end-victory-taken": [
+        "In chains, {villain} is dragged before justice! Glory to the heroes!",
+        "The tyrant is taken alive! Let the bells ring!",
+        "{villain} bows in chains, and the land rejoices!"
+      ],
+      "end-victory-slain": [
+        "{villain} falls, never to rise! Sing, for the heroes have won!",
+        "The darkness dies with its master!",
+        "Slain! The enemy is no more, and the heroes stand triumphant!"
+      ],
+      "end-victory-broken": [
+        "{villain} is broken, a shadow of past might! The heroes have prevailed!",
+        "The enemy’s will shatters like glass!",
+        "Nothing remains of the terror that was {villain}!"
+      ],
+      "end-victory-banished": [
+        "Cast beyond the world, {villain} is banished forever!",
+        "The seals close! The enemy is gone from this realm!",
+        "{villain} fades into the void, banished by the heroes!"
+      ],
+      "end-victory-surrendered": [
+        "{villain} yields, and the heroes show mercy! Noble is their victory!",
+        "The enemy kneels, and the heroes spare a life!",
+        "Mercy in triumph! {villain} has surrendered!"
+      ],
+      "end-bittersweet-taken": [
+        "{villain} is taken, yet the heroes weep for their losses!",
+        "Victory, but at what terrible price!",
+        "The tyrant is chained, and the heroes bear their wounds in silence!"
+      ],
+      "end-bittersweet-slain": [
+        "{villain} is slain, but the heroes have paid in blood!",
+        "The enemy falls, and so do hopes that will not return!",
+        "A dark triumph! The enemy dies, and the heroes mourn!"
+      ],
+      "end-bittersweet-broken": [
+        "{villain} is broken, yet the heroes are bowed by grief!",
+        "The enemy is undone, but the cost is beyond counting!",
+        "Shattered is {villain}, and shattered too are the heroes’ hearts!"
+      ],
+      "end-bittersweet-surrendered": [
+        "{villain} yields at last, after a fight that cost too dear!",
+        "Mercy, yes, but mercy bought with blood!",
+        "The enemy kneels, and the weary heroes can barely stand!"
+      ],
+      "end-bittersweet-bargained": [
+        "A bargain struck in shadow! {villain} goes free, and a price is owed!",
+        "The heroes trade victory for a dark promise!",
+        "{villain} departs, and the bargain will be remembered!"
+      ],
+      "end-escape": [
+        "{villain} escapes the heroes’ grasp!",
+        "The enemy flees into darkness, unpunished!",
+        "Gone! {villain} slips away like smoke!"
+      ],
+      "end-escape-escaped": [
+        "{villain} escapes! The tale is not yet ended!",
+        "Into the night flees the enemy, swearing to return!",
+        "The prey escapes, and the heroes vow to hunt it still!"
       ]
     },
     "sarcastic": {
@@ -9167,6 +9357,101 @@
         "{villain} got away. Without even having to fight. Impressive, really.",
         "The enemy escaped by the simple trick of not being found. Someone write that down.",
         "Somewhere, {villain} is enjoying the company’s failure. At least someone is happy."
+      ],
+      "announce-duel-press": [
+        "{villain} keeps hitting things. Mostly the company.",
+        "The enemy is enjoying this far too much.",
+        "{villain} presses on. Rude, but effective."
+      ],
+      "announce-duel-reinforce": [
+        "{villain} whistles, and more guards show up. Of course they do.",
+        "Reinforcements. Because one enemy was not enough.",
+        "{villain} had friends in the back room. Lovely."
+      ],
+      "announce-duel-flee": [
+        "{villain} remembers an urgent appointment elsewhere.",
+        "The enemy runs. Brave to the very end.",
+        "{villain} legs it. Go on, then, chase it."
+      ],
+      "announce-duel-bargain": [
+        "{villain} would like to discuss terms. How civilised.",
+        "Suddenly the enemy is a merchant. Hear the offer, at least.",
+        "{villain} wants to make a deal. Watch your purse."
+      ],
+      "announce-duel-surrender": [
+        "{villain} gives up. Just like that.",
+        "The enemy surrenders, which spoils the climax a bit.",
+        "{villain} kneels. Awkward."
+      ],
+      "announce-duel-sacrifice": [
+        "{villain} throws {lieutenant} at the company. Loyalty pays, apparently.",
+        "{lieutenant} falls for the cause. The cause does not notice.",
+        "{villain} spends {lieutenant} like small change."
+      ],
+      "announce-duel-turn": [
+        "{villain} whispers to {npc}, and {npc} goes off the company. Charming.",
+        "Turns out {npc} believes whatever {villain} says.",
+        "{npc} has had second thoughts about the company, thanks to {villain}."
+      ],
+      "end-victory-taken": [
+        "{villain} gets a cell with a view. Of a wall.",
+        "Taken alive. The lawyers will be thrilled.",
+        "{villain} is in chains, and very cross about it."
+      ],
+      "end-victory-slain": [
+        "{villain} is dead. Nobody will miss the speeches.",
+        "The enemy has stopped being a problem, permanently.",
+        "And that is the end of {villain}. Tidy."
+      ],
+      "end-victory-broken": [
+        "{villain} is broken. Now just a sad person with a cape.",
+        "The enemy lives, but the menace is gone. Like a dragon with a cold.",
+        "{villain} wanders off, harmless. It happens to the best villains."
+      ],
+      "end-victory-banished": [
+        "{villain} is banished to somewhere else. Lucky somewhere else.",
+        "Poof. The enemy is gone from this world.",
+        "Banished. {villain} will have to haunt another realm."
+      ],
+      "end-victory-surrendered": [
+        "{villain} gave up, and the company was polite about it.",
+        "A surrender. Very anticlimactic, very sensible.",
+        "Mercy, for {villain}. Someone must be in a good mood."
+      ],
+      "end-bittersweet-taken": [
+        "{villain} is in chains. Was it worth it? Ask the company tomorrow.",
+        "Taken alive, at a price nobody wants to add up.",
+        "A capture, and a very long bill."
+      ],
+      "end-bittersweet-slain": [
+        "{villain} is dead. Hooray, sort of.",
+        "The enemy dies, and so does the mood.",
+        "Victory, technically. Nobody is cheering."
+      ],
+      "end-bittersweet-broken": [
+        "{villain} is broken. So is nearly everything else.",
+        "The enemy is harmless now. The company is exhausted. Fair trade?",
+        "A broken villain, and a battered company. Classic."
+      ],
+      "end-bittersweet-surrendered": [
+        "{villain} surrenders, eventually. After all that.",
+        "The enemy gives up, just a little late for some.",
+        "Mercy, after the damage is done. Very gracious."
+      ],
+      "end-bittersweet-bargained": [
+        "A deal with {villain}. What could possibly go wrong?",
+        "The enemy walks free, and the company owes something. Splendid.",
+        "Bargained. The bill will arrive later, with interest."
+      ],
+      "end-escape": [
+        "{villain} ran away. Again.",
+        "The enemy escapes. At least the exercise was good.",
+        "Gone. The company is left holding nothing."
+      ],
+      "end-escape-escaped": [
+        "{villain} got away. Expect a sequel.",
+        "The enemy escapes, promising to be back. They always are.",
+        "{villain} runs off into the distance. Very dramatic."
       ]
     }
   },
@@ -10927,6 +11212,117 @@
         ],
         "beaten": [
           "{Rival} disbanded after their last defeat. One of them still buys the company a drink when their roads cross."
+        ]
+      }
+    }
+  },
+  "duel": {
+    "chase": [
+      "{villain} breaks away and runs. The company gives chase, through smoke and shouting, before the trail is lost.",
+      "{villain} turns and flees, faster than anyone thought. One more effort, now, or never.",
+      "The enemy slips out of reach and runs for the last way out. The company races after."
+    ],
+    "prompt": {
+      "falters": [
+        "{villain} gives ground, breathing hard. One more blow could end it.",
+        "The enemy’s guard is slipping, and everyone can see it.",
+        "{villain} looks for a way out and finds none. The company closes in."
+      ],
+      "wavers": [
+        "{villain} still stands, but no longer smiles.",
+        "The fight sways back and forth. Neither side yields.",
+        "The enemy holds on, warier now, measuring every move."
+      ],
+      "holds": [
+        "{villain} waits, calm, as if the fight had only begun.",
+        "The enemy stands firm. Nothing the company has done has shaken that stance yet.",
+        "Steel and will against steel and will: {villain} gives nothing away."
+      ],
+      "presses": [
+        "{villain} presses on, and the company is driven back step by step.",
+        "The enemy smells weakness and strikes harder.",
+        "{villain} laughs and comes on again, relentless."
+      ]
+    },
+    "approach": {
+      "critical-success": [
+        "{actor} breaks through before anyone can stop it, and the company reaches {villain} with the upper hand. The real fight starts now.",
+        "Nothing stands between the company and {villain} any longer. {actor} led the way so well that the enemy is caught off guard."
+      ],
+      "success": [
+        "{actor} finds the way through, and the company comes face to face with {villain}, ahead of every guard.",
+        "The way gives, and the company stands before {villain} sooner than the enemy expected."
+      ]
+    },
+    "exchange": {
+      "critical-success": [
+        "{actor} lands a blow that rocks {villain} to the core. The enemy staggers back.",
+        "{actor} sees the opening and takes it. {villain} cries out, shaken.",
+        "A perfect stroke from {actor}: for a moment, {villain} cannot even stand."
+      ],
+      "success": [
+        "{actor} pushes {villain} back, step by step.",
+        "{actor} holds firm and strikes true. The enemy gives ground.",
+        "{villain} parries, but too late: {actor} gets through."
+      ],
+      "failure": [
+        "{villain} turns the attack aside, and {actor} pays for it.",
+        "{actor} overreaches, and the enemy makes the company bleed for it.",
+        "The blow goes wide. {villain} answers at once, and the company reels."
+      ],
+      "critical-failure": [
+        "{actor} stumbles at the worst moment, and {villain} strikes hard. The company falters.",
+        "Everything goes wrong at once: {actor} is thrown down, and the enemy laughs.",
+        "{villain} reads every move of {actor} and punishes all of them."
+      ]
+    },
+    "bargain": {
+      "offer": {
+        "debt": [
+          "{villain} lowers the blade. \"Enough. Let me walk away, and you will have gold, more than you can carry. You will owe me for it, one day.\"",
+          "\"We can both live,\" says {villain}. \"Take my purse, let me go, and remember who paid for your lives.\""
+        ],
+        "vow": [
+          "{villain} steps back. \"Swear to leave me be, and I will leave this land. A promise for a promise.\"",
+          "\"Give me your word,\" says {villain}, \"that you will never hunt me again. Then I go, and nobody else dies today.\""
+        ],
+        "curse": [
+          "{villain} raises a hand. \"Let me go, and I will spare you. Strike, and I will leave a mark on you that never fades.\"",
+          "\"A bargain,\" whispers {villain}. \"My freedom, for something of yours. You will not miss it at first.\""
+        ]
+      },
+      "options": {
+        "accept": "Accept the bargain",
+        "refuse": "Refuse and fight on"
+      },
+      "told": {
+        "accept": [
+          "The company lowers its weapons. {villain} keeps the bargain, and walks away into the dark.",
+          "The deal is struck. {villain} goes, and the price will come due."
+        ],
+        "refuse": [
+          "The company answers with steel. {villain} curses, and the fight goes on.",
+          "No bargains. {villain} has heard the answer, and raises the blade again."
+        ]
+      }
+    },
+    "surrender": {
+      "offer": [
+        "{villain} drops the blade and kneels. \"It is over. Do what you must.\"",
+        "\"Enough,\" says {villain}, hands open. \"I yield.\""
+      ],
+      "options": {
+        "spare": "Take the surrender",
+        "strike": "Strike anyway"
+      },
+      "told": {
+        "spare": [
+          "The company binds the enemy’s hands. {villain} will answer for it all, alive.",
+          "Nobody else dies today. {villain} is led away in chains."
+        ],
+        "strike": [
+          "The blow falls. {villain} will never rise again, and some in the company look away.",
+          "There is no mercy left. {villain} dies on the spot, and the silence afterwards is heavy."
         ]
       }
     }

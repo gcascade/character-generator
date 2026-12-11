@@ -8881,6 +8881,101 @@
         "{villain} s’en sort sans combattre. Quelque part, l’ennemi recommence déjà.",
         "La piste s’est refroidie, et {villain} a filé avec elle. La compagnie entendra encore ce nom.",
         "Pas de bataille, pas de fin : {villain} file entre les doigts de la compagnie, pour l’instant."
+      ],
+      "announce-duel-press": [
+        "{villain} redouble ses attaques, et la compagnie doit céder du terrain.",
+        "L’ennemi ne laisse pas un instant de répit.",
+        "{villain} frappe encore avant que quiconque reprenne son souffle."
+      ],
+      "announce-duel-reinforce": [
+        "{villain} lance un ordre, et d’autres gardes accourent.",
+        "De nouveaux ennemis surgissent des portes de côté.",
+        "Un cor retentit : {villain} appelle à l’aide, et l’aide arrive."
+      ],
+      "announce-duel-flee": [
+        "{villain} rompt le combat et prend la fuite.",
+        "L’ennemi en a assez et cherche une issue.",
+        "{villain} disparaît par une brèche que personne n’avait vue. Vite, derrière !"
+      ],
+      "announce-duel-bargain": [
+        "{villain} demande une trêve et propose un marché.",
+        "L’ennemi baisse la lame et parle d’un accord.",
+        "« Attendez, dit {villain}. Parlons. »"
+      ],
+      "announce-duel-surrender": [
+        "{villain} n’a plus rien pour se battre.",
+        "La lame de l’ennemi tombe sur le sol.",
+        "{villain} regarde la compagnie, et renonce."
+      ],
+      "announce-duel-sacrifice": [
+        "{villain} jette {lieutenant} en travers du chemin de la compagnie et recule derrière ce rempart.",
+        "{lieutenant} tombe, envoyé à la mort par {villain} pour gagner un instant.",
+        "{villain} sacrifie {lieutenant} sans un regard."
+      ],
+      "announce-duel-turn": [
+        "{villain} interpelle {npc}, et les vieilles peurs font le reste : {npc} se détourne de la compagnie.",
+        "Un mot de plus, et {npc} ne fait plus confiance à la compagnie : {villain} a bien choisi son poison.",
+        "{villain} révèle un secret sur la compagnie, et {npc} y croit."
+      ],
+      "end-victory-taken": [
+        "{villain} est aux fers et répondra de chaque crime.",
+        "La compagnie ramène {villain} en vie, face à ses juges.",
+        "C’est fini. {villain} verra longtemps les murs d’une cellule."
+      ],
+      "end-victory-slain": [
+        "{villain} ne bouge plus. Le pays peut respirer.",
+        "L’ennemi est mort, et l’histoire avec lui.",
+        "{villain} ne tourmentera plus jamais personne."
+      ],
+      "end-victory-broken": [
+        "{villain} vit encore, mais il ne reste rien du pouvoir ni de l’orgueil.",
+        "Sans plus aucune force, {villain} erre au loin, sans danger désormais.",
+        "La volonté de l’ennemi s’est éteinte. Ce qui reste, {villain} ou son ombre, n’effraie plus personne."
+      ],
+      "end-victory-banished": [
+        "La compagnie chasse {villain} hors de ce monde, et le chemin du retour est scellé.",
+        "Les sceaux tiennent : {villain} ne reviendra pas de cet âge.",
+        "L’ennemi se dissout dans le néant, banni pour de bon."
+      ],
+      "end-victory-surrendered": [
+        "{villain} a déposé les armes, et la compagnie a fait grâce.",
+        "L’ennemi a cédé, et vivra pour répondre de ses actes.",
+        "Pas de dernier coup : {villain} a déposé les armes, et la compagnie a accepté."
+      ],
+      "end-bittersweet-taken": [
+        "{villain} est aux fers, mais le prix fut bien trop lourd.",
+        "L’ennemi est entre ses mains, et la compagnie compte ce qu’il en a coûté.",
+        "Une victoire, en quelque sorte : {villain} est aux fers, et la compagnie n’est plus ce qu’elle était."
+      ],
+      "end-bittersweet-slain": [
+        "{villain} a rendu son dernier souffle, et pourtant la compagnie n’a pas le cœur à la fête.",
+        "L’ennemi tombe, mais trop de choses sont tombées avec lui.",
+        "Tout finit dans le sang, celui de l’ennemi et celui de la compagnie."
+      ],
+      "end-bittersweet-broken": [
+        "{villain} n’est plus rien, et la compagnie non plus, un peu.",
+        "Le pouvoir de l’ennemi a disparu, mais d’autres choses aussi, qu’on ne regagnera pas.",
+        "Une victoire creuse : {villain} n’est plus rien, la joie non plus."
+      ],
+      "end-bittersweet-surrendered": [
+        "{villain} cède enfin, mais le prix du chemin pèse sur tout le monde.",
+        "L’ennemi se rend, et la compagnie n’a plus guère la force de s’en soucier.",
+        "La grâce, au bout d’un combat long et coûteux."
+      ],
+      "end-bittersweet-bargained": [
+        "{villain} s’en va, libre au prix d’un marché. La compagnie n’oubliera pas ce prix.",
+        "Un accord met fin au combat, et laisse une marque qui ne s’effacera pas de sitôt.",
+        "L’ennemi est parti, mais pas vaincu. Le marché reviendra hanter quelqu’un."
+      ],
+      "end-escape": [
+        "{villain} s’échappe, et le combat s’achève sans vainqueur.",
+        "L’ennemi s’enfuit, et la compagnie reste avec ses blessures.",
+        "Plus personne. {villain} a filé entre les doigts de la compagnie."
+      ],
+      "end-escape-escaped": [
+        "{villain} s’échappe dans la confusion, et l’on entendra encore parler de cette ombre.",
+        "L’ennemi fuit hors d’atteinte. Ce n’est pas fini.",
+        "{villain} court, et court loin. La compagnie ne peut que regarder."
       ]
     },
     "epic": {
@@ -9066,6 +9161,101 @@
         "{villain} s’enfuit dans la légende, mais les héros le jurent : la traque reprendra !",
         "L’ennemi fuit au-delà des cartes ! Un jour, l’heure des comptes viendra !",
         "Dans la nuit s’enfuit {villain} ! Mais nulle ombre ne se cache à jamais !"
+      ],
+      "announce-duel-press": [
+        "Telle une tempête, {villain} s’abat sur les héros !",
+        "La fureur de l’ennemi ne connaît aucun repos !",
+        "{villain} frappe encore et encore, et les héros vacillent !"
+      ],
+      "announce-duel-reinforce": [
+        "Un cor hurle ! {villain} appelle les derniers de ses troupes !",
+        "De chaque ombre surgissent de nouveaux ennemis pour défendre leur maître !",
+        "{villain} appelle, et les ténèbres répondent par le fer !"
+      ],
+      "announce-duel-flee": [
+        "Lâcheté enfin ! {villain} tourne les talons !",
+        "L’ennemi fuit ! Les héros laisseront-ils échapper leur proie ?",
+        "{villain} court dans la nuit, et les héros s’élancent !"
+      ],
+      "announce-duel-bargain": [
+        "Écoutez la voix du serpent ! {villain} propose un marché !",
+        "L’ennemi, craignant la fin, voudrait marchander sa vie !",
+        "{villain} baisse la lame et parle de conditions !"
+      ],
+      "announce-duel-surrender": [
+        "Voyez ! {villain} s’agenouille devant les héros !",
+        "L’orgueil de l’ennemi vole en éclats, et la lame est déposée !",
+        "{villain} renonce ! Les héros tiennent une vie entre leurs mains !"
+      ],
+      "announce-duel-sacrifice": [
+        "Trahison ! {villain} jette {lieutenant} contre les héros pour sauver sa peau !",
+        "{lieutenant} tombe, pion sacrifié par un maître cruel !",
+        "Sans pitié, {villain} sacrifie {lieutenant} !"
+      ],
+      "announce-duel-turn": [
+        "Paroles empoisonnées ! {villain} retourne {npc} contre les héros !",
+        "Hélas, {npc} écoute les mensonges de l’ennemi !",
+        "{villain} parle, et {npc} se détourne des héros !"
+      ],
+      "end-victory-taken": [
+        "Les fers aux poignets, {villain} marche vers la justice ! Gloire aux héros !",
+        "Le tyran est pris vivant ! Que sonnent les cloches !",
+        "{villain} courbe la tête sous les chaînes, et le pays exulte !"
+      ],
+      "end-victory-slain": [
+        "{villain} tombe pour ne plus se relever ! Chantez, car les héros ont vaincu !",
+        "Les ténèbres meurent avec leur maître !",
+        "Abattu ! L’ennemi n’est plus, et les héros triomphent !"
+      ],
+      "end-victory-broken": [
+        "{villain} n’est plus que l’ombre de sa puissance ! Les héros l’emportent !",
+        "La volonté de l’ennemi se brise comme verre !",
+        "Il ne reste rien de la terreur qu’inspirait jadis {villain} !"
+      ],
+      "end-victory-banished": [
+        "Hors du monde, à jamais ! {villain} ne reviendra plus !",
+        "Les sceaux se referment ! L’ennemi a quitté ce royaume !",
+        "{villain} s’efface dans le vide, chassé par les héros !"
+      ],
+      "end-victory-surrendered": [
+        "{villain} cède, et les héros font grâce ! Noble est leur victoire !",
+        "L’ennemi s’agenouille, et les héros épargnent une vie !",
+        "La clémence dans le triomphe ! {villain} a rendu les armes !"
+      ],
+      "end-bittersweet-taken": [
+        "{villain} est aux fers, et pourtant les héros pleurent leurs pertes !",
+        "Victoire, mais à quel terrible prix !",
+        "Le tyran est enchaîné, et les héros portent leurs blessures en silence !"
+      ],
+      "end-bittersweet-slain": [
+        "{villain} tombe, mais les héros ont payé de leur sang !",
+        "L’ennemi tombe, et avec lui des espoirs qui ne reviendront pas !",
+        "Sombre triomphe ! L’ennemi meurt, et les héros portent le deuil !"
+      ],
+      "end-bittersweet-broken": [
+        "{villain} n’est plus rien, mais les héros ploient sous le chagrin !",
+        "L’ennemi est défait, mais le prix est sans mesure !",
+        "{villain} n’a plus aucune puissance ! Mais brisés aussi, les cœurs des héros !"
+      ],
+      "end-bittersweet-surrendered": [
+        "{villain} cède enfin, après un combat trop cher payé !",
+        "La clémence, oui, mais payée de sang !",
+        "L’ennemi s’agenouille, et les héros épuisés tiennent à peine debout !"
+      ],
+      "end-bittersweet-bargained": [
+        "Un marché scellé dans l’ombre ! {villain} s’en va libre, et un prix est dû !",
+        "Les héros échangent la victoire contre une sombre promesse !",
+        "{villain} s’éloigne, et l’on se souviendra du marché !"
+      ],
+      "end-escape": [
+        "{villain} échappe aux mains des héros !",
+        "L’ennemi s’enfuit dans les ténèbres, impuni !",
+        "Plus rien ! {villain} s’évapore comme la fumée !"
+      ],
+      "end-escape-escaped": [
+        "{villain} s’échappe ! L’histoire n’est pas finie !",
+        "L’ennemi fuit dans la nuit en jurant de revenir !",
+        "La proie s’échappe, et les héros jurent de la traquer encore !"
       ]
     },
     "sarcastic": {
@@ -9245,6 +9435,101 @@
         "{villain} s’en tire. Sans même avoir à se battre. Impressionnant, vraiment.",
         "L’ennemi s’est échappé par la ruse subtile de ne pas se faire trouver. Quelqu’un peut noter ça.",
         "Quelque part, {villain} savoure l’échec de la compagnie. Au moins, quelqu’un est content."
+      ],
+      "announce-duel-press": [
+        "{villain} continue de taper sur des choses. Surtout sur la compagnie.",
+        "L’ennemi s’amuse beaucoup trop.",
+        "{villain} insiste. Malpoli, mais efficace."
+      ],
+      "announce-duel-reinforce": [
+        "{villain} siffle, et d’autres gardes arrivent. Évidemment.",
+        "Des renforts. Parce qu’un seul ennemi, ce n’était pas assez.",
+        "{villain} avait des amis dans l’arrière-salle. Charmant."
+      ],
+      "announce-duel-flee": [
+        "{villain} se souvient d’un rendez-vous urgent ailleurs.",
+        "L’ennemi détale. Courageux jusqu’au bout.",
+        "{villain} prend ses jambes à son cou. Allez, courez donc."
+      ],
+      "announce-duel-bargain": [
+        "{villain} voudrait discuter des conditions. Comme c’est civilisé.",
+        "Soudain, l’ennemi se fait marchand. Écoutez au moins l’offre.",
+        "{villain} veut conclure un marché. Surveillez votre bourse."
+      ],
+      "announce-duel-surrender": [
+        "{villain} abandonne. Comme ça.",
+        "L’ennemi se rend, ce qui gâche un peu le grand final.",
+        "{villain} s’agenouille. Gênant."
+      ],
+      "announce-duel-sacrifice": [
+        "{villain} jette {lieutenant} sur la compagnie. La loyauté, ça paie, paraît-il.",
+        "{lieutenant} tombe pour la cause. La cause ne remarque rien.",
+        "{villain} dépense {lieutenant} comme de la petite monnaie."
+      ],
+      "announce-duel-turn": [
+        "{villain} glisse quelques mots à {npc}, et voilà la compagnie en froid avec {npc}. Charmant.",
+        "Surprise : {npc} croit tout ce que raconte {villain}.",
+        "{npc} a changé d’avis sur la compagnie, grâce à {villain}."
+      ],
+      "end-victory-taken": [
+        "{villain} a une cellule avec vue. Sur un mur.",
+        "Capture en bonne et due forme. Les juges vont adorer.",
+        "{villain} est aux fers, et de très mauvaise humeur."
+      ],
+      "end-victory-slain": [
+        "{villain} n’est plus. Personne ne regrettera les grands discours.",
+        "L’ennemi a cessé d’être un problème, définitivement.",
+        "Et voilà, fin de l’histoire pour {villain}. Propre."
+      ],
+      "end-victory-broken": [
+        "{villain} n’est plus rien. Juste une personne triste avec une cape.",
+        "L’ennemi vit, mais la menace a disparu. Comme un dragon enrhumé.",
+        "{villain} s’en va, sans danger pour personne. Ça arrive aux meilleurs."
+      ],
+      "end-victory-banished": [
+        "{villain} part hanter un ailleurs. Pauvre ailleurs.",
+        "Pouf. L’ennemi a quitté ce monde.",
+        "Bannissement. {villain} devra hanter un autre royaume."
+      ],
+      "end-victory-surrendered": [
+        "{villain} a abandonné, et la compagnie est restée polie.",
+        "Une reddition. Très décevant, très raisonnable.",
+        "La clémence pour {villain}. Quelqu’un doit être de bonne humeur."
+      ],
+      "end-bittersweet-taken": [
+        "{villain} est aux fers. Ça valait le coup ? Demandez à la compagnie demain.",
+        "Une capture, à un prix que personne ne veut additionner.",
+        "Une capture, et une très longue facture."
+      ],
+      "end-bittersweet-slain": [
+        "{villain} n’est plus. Hourra, en quelque sorte.",
+        "L’ennemi meurt, et l’ambiance avec.",
+        "Victoire, techniquement. Personne n’applaudit."
+      ],
+      "end-bittersweet-broken": [
+        "{villain} n’est plus rien. Le reste non plus, ou presque.",
+        "L’ennemi est inoffensif. La compagnie est épuisée. Échange équitable ?",
+        "Un ennemi en miettes, une compagnie en lambeaux. Un classique."
+      ],
+      "end-bittersweet-surrendered": [
+        "{villain} se rend, finalement. Après tout ça.",
+        "L’ennemi abandonne, juste un peu tard pour certains.",
+        "La clémence, une fois les dégâts faits. Très élégant."
+      ],
+      "end-bittersweet-bargained": [
+        "Un marché avec {villain}. Qu’est-ce qui pourrait mal tourner ?",
+        "L’ennemi repart libre, et la compagnie doit quelque chose. Splendide.",
+        "Marché conclu. La facture arrivera plus tard, avec les intérêts."
+      ],
+      "end-escape": [
+        "{villain} a pris la fuite. Encore.",
+        "L’ennemi s’échappe. Au moins, ça fait de l’exercice.",
+        "Disparu. La compagnie se retrouve les mains vides."
+      ],
+      "end-escape-escaped": [
+        "{villain} a filé. Attendez-vous à une suite.",
+        "L’ennemi s’échappe en promettant de revenir. Comme toujours.",
+        "{villain} s’éloigne au loin. Très théâtral."
       ]
     }
   },
@@ -11009,6 +11294,117 @@
         ],
         "beaten": [
           "{Rival} se sont dispersés après leur dernière défaite. L’un d’eux offre encore à boire à la compagnie quand leurs routes se croisent."
+        ]
+      }
+    }
+  },
+  "duel": {
+    "chase": [
+      "{villain} se dégage et s’enfuit. La compagnie se lance à sa poursuite, dans la fumée et les cris, avant que la piste se perde.",
+      "{villain} tourne les talons, plus vite qu’on ne l’aurait cru. Un dernier effort, maintenant, ou jamais.",
+      "L’ennemi échappe aux coups et court vers la dernière issue. La compagnie s’élance derrière."
+    ],
+    "prompt": {
+      "falters": [
+        "{villain} recule, à bout de souffle. Un coup de plus pourrait tout finir.",
+        "La garde de l’ennemi faiblit, et tout le monde le voit.",
+        "{villain} cherche une issue et n’en trouve aucune. La compagnie se rapproche."
+      ],
+      "wavers": [
+        "{villain} tient encore debout, mais ne sourit plus.",
+        "Le combat va et vient. Aucun camp ne cède.",
+        "L’ennemi tient bon, plus méfiant désormais, et pèse chaque geste."
+      ],
+      "holds": [
+        "{villain} attend, calme, comme si le combat commençait à peine.",
+        "L’ennemi ne bouge pas. Rien de ce qu’a fait la compagnie n’a encore entamé cette assurance.",
+        "Le fer et la volonté contre le fer et la volonté : {villain} ne laisse rien paraître."
+      ],
+      "presses": [
+        "{villain} redouble d’efforts, et la compagnie recule pas à pas.",
+        "L’ennemi sent la faiblesse et frappe plus fort.",
+        "{villain} éclate de rire et revient à la charge, sans relâche."
+      ]
+    },
+    "approach": {
+      "critical-success": [
+        "{actor} force le passage avant que quiconque puisse l’en empêcher, et la compagnie arrive face à {villain} avec l’avantage. Le vrai combat commence.",
+        "Plus rien ne sépare la compagnie et {villain}. {actor} a si bien ouvert la voie que l’ennemi n’a rien vu venir."
+      ],
+      "success": [
+        "{actor} trouve le passage, et la compagnie se retrouve face à {villain}, en avance sur toutes les gardes.",
+        "Le chemin cède, et la compagnie se dresse devant {villain} plus tôt que l’ennemi ne l’attendait."
+      ]
+    },
+    "exchange": {
+      "critical-success": [
+        "{actor} porte un coup qui ébranle {villain} jusqu’au fond de l’âme. L’ennemi chancelle.",
+        "{actor} voit l’ouverture et s’y jette. {villain} pousse un cri, à bout de forces.",
+        "Un coup parfait signé {actor} : un instant, {villain} ne tient même plus debout."
+      ],
+      "success": [
+        "{actor} fait reculer {villain}, pas à pas.",
+        "{actor} tient bon et frappe juste. L’ennemi cède du terrain.",
+        "{villain} pare, mais trop tard : {actor} passe la garde."
+      ],
+      "failure": [
+        "{villain} détourne l’attaque, et {actor} le paie cher.",
+        "{actor} se découvre, et l’ennemi fait saigner la compagnie.",
+        "Le coup passe à côté. {villain} riposte aussitôt, et la compagnie vacille."
+      ],
+      "critical-failure": [
+        "{actor} trébuche au pire moment, et {villain} frappe fort. La compagnie flanche.",
+        "Tout va de travers : {actor} roule à terre, et l’ennemi éclate de rire.",
+        "{villain} devine chaque geste de la compagnie et les punit tous : {actor} encaisse le pire."
+      ]
+    },
+    "bargain": {
+      "offer": {
+        "debt": [
+          "{villain} baisse la lame. « Assez. Laissez-moi partir, et vous aurez de l’or, plus que vous ne pourrez en porter. Vous me le devrez, un jour. »",
+          "« Nous pouvons vivre tous les deux, dit {villain}. Prenez ma bourse, laissez-moi partir, et souvenez-vous qui a payé vos vies. »"
+        ],
+        "vow": [
+          "{villain} recule d’un pas. « Jurez de me laisser en paix, et je quitterai ce pays. Une promesse contre une promesse. »",
+          "« Donnez-moi votre parole, dit {villain}, que vous ne me traquerez plus jamais. Alors je pars, et personne d’autre ne meurt aujourd’hui. »"
+        ],
+        "curse": [
+          "{villain} lève la main. « Laissez-moi partir, et je vous épargne. Frappez, et je vous laisse une marque qui ne s’effacera jamais. »",
+          "« Un marché, murmure {villain}. Ma liberté, contre un peu de vous. Au début, vous ne sentirez rien. »"
+        ]
+      },
+      "options": {
+        "accept": "Accepter le marché",
+        "refuse": "Refuser et se battre"
+      },
+      "told": {
+        "accept": [
+          "La compagnie baisse les armes. {villain} tient parole et s’éloigne dans l’ombre.",
+          "Le marché est conclu. {villain} s’en va, et il faudra payer le prix."
+        ],
+        "refuse": [
+          "La compagnie répond par le fer. {villain} jure entre ses dents, et le combat reprend.",
+          "Pas de marché. {villain} a entendu la réponse et relève la lame."
+        ]
+      }
+    },
+    "surrender": {
+      "offer": [
+        "{villain} lâche son arme et pose un genou à terre. « C’est fini. Faites ce que vous devez. »",
+        "« Assez, dit {villain}, les mains ouvertes. Je me rends. »"
+      ],
+      "options": {
+        "spare": "Accepter la reddition",
+        "strike": "Frapper quand même"
+      },
+      "told": {
+        "spare": [
+          "La compagnie lie les mains de l’ennemi. {villain} répondra de tout, en vie.",
+          "Personne d’autre ne mourra aujourd’hui. {villain} s’en va les fers aux poignets, entre deux gardes."
+        ],
+        "strike": [
+          "Le coup tombe. {villain} ne se relèvera jamais, et certains dans la compagnie détournent les yeux.",
+          "Il n’y a plus de pitié. {villain} meurt sur place, et le silence qui suit pèse lourd."
         ]
       }
     }

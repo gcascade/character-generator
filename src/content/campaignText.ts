@@ -6,6 +6,7 @@ import type {
   Campaign,
   CampAction,
   CampaignState,
+  Decision,
   Entry,
   OptionView,
   Outcome,
@@ -482,11 +483,19 @@ export const renderDecision = (
         state.situation?.cast && { cast: state.situation.cast }),
     };
   });
+  // Spec 021 stage 2: once the fight is joined at the adversary's feet, each exchange opens on how it goes.
+  const fight = duelPrompt(state, campaign, locale, pending);
   return {
     kind: 'situation',
-    text: texts ? fill(texts.text, names, villain, extras, people) : '',
+    text: fight
+      ? fill(fight, names, villain, extras, people)
+      : texts
+        ? fill(texts.text, names, villain, extras, people)
+        : '',
     // A dialogue whose every speaker has a name; otherwise the text alone.
-    ...(dialogue?.length && dialogue.every((l) => l.name) && { dialogue }),
+    ...(!fight &&
+      dialogue?.length &&
+      dialogue.every((l) => l.name) && { dialogue }),
     ...(pending.actor && { actor: pending.actor }),
     ...(state.situation?.cast && { cast: state.situation.cast }),
     ...(pending.pressure !== undefined && { pressure: pending.pressure }),
@@ -509,6 +518,30 @@ export const renderDecision = (
       };
     }),
   };
+};
+
+/**
+ * Spec 021 stage 2: a duel's lead-in: the chase when the adversary runs, else how the fight goes once the company
+ * stands on the adversary's ground again (the node's own text is told only the first time).
+ */
+const duelPrompt = (
+  state: CampaignState,
+  campaign: Campaign,
+  locale: Locale,
+  pending: Extract<Decision, { kind: 'situation' }>,
+): string | undefined => {
+  if (!pending.duel) return undefined;
+  const duel = CAMPAIGN_TEXTS[locale].duel;
+  const random = createRandom(`${campaign.seed}:duel:prompt:${state.index}`);
+  if (pending.duel.chase) return random.pick(duel.chase);
+  const again = state.log.some(
+    (e) =>
+      e.kind === 'situation' &&
+      e.duel &&
+      e.situationId === pending.situationId &&
+      e.node === pending.node,
+  );
+  return again ? random.pick(duel.prompt[pending.duel.words.foe]) : undefined;
 };
 
 /** The clue kind an option needs to be shown (spec 020 stage 2), if any. */
@@ -607,7 +640,15 @@ export const renderEntry = (
     return '';
   const texts =
     CAMPAIGN_TEXTS[locale].situations[entry.situationId]?.nodes[entry.node];
-  const text = texts?.outcomes[entry.option ?? '']?.[entry.outcome];
+  // Spec 021 stage 2: an approach that broke through early, or an exchange at the adversary's feet, is told as a duel.
+  const told = entry.duel?.text;
+  const fought =
+    told && entry.outcome !== 'auto'
+      ? createRandom(`${campaign.seed}:duel:text:${entry.index}`).pick(
+          CAMPAIGN_TEXTS[locale].duel[told][entry.outcome] ?? [''],
+        )
+      : undefined;
+  const text = fought || texts?.outcomes[entry.option ?? '']?.[entry.outcome];
   if (!text) return '';
   return fill(
     text,

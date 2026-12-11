@@ -593,6 +593,12 @@ export type CampaignTexts = {
    */
   duel: {
     chase: string[];
+    /** How the fight goes, by the adversary's word (`falters`, `wavers`, `holds`, `presses`). */
+    prompt: Record<'falters' | 'wavers' | 'holds' | 'presses', string[]>;
+    /** An approach that broke through early: the company reaches the adversary with the upper hand. */
+    approach: Partial<Record<RolledOutcome, string[]>>;
+    /** An exchange at the adversary's feet (`{actor}`, `{villain}`). */
+    exchange: Record<RolledOutcome, string[]>;
     bargain: {
       offer: Record<'debt' | 'vow' | 'curse', string[]>;
       options: { accept: string; refuse: string };
