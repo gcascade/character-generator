@@ -100,8 +100,11 @@ describe('Campaign page, the duel (spec 021 stage 2)', () => {
     expect(other).toBe(one);
     const panel = document.createElement('div');
     panel.innerHTML = one;
+    // Accessible names are computed inside the document.
+    document.body.append(panel);
     const fight = within(panel).getByRole('region', { name: 'The fight' });
     expect(fight.textContent).not.toMatch(/\d/);
+    panel.remove();
   });
 
   it('offers a bargain as two cards', async () => {
