@@ -13,6 +13,8 @@ const words = (quest: QuestView) =>
     ...quest,
     progress: undefined,
     notebook: quest.notebook.map((n) => n.text),
+    // The arc a side lead began in is an index, never shown.
+    sideQuests: quest.sideQuests.map((q) => ({ ...q, arc: undefined })),
   });
 
 describe('the quest in words (spec 020)', () => {

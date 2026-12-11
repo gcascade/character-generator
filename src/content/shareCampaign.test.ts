@@ -98,23 +98,29 @@ describe('campaign arc links (spec 018 US4)', () => {
     );
   });
 
-  it('replays the marks of a rules-5 arc exactly (spec 020 stage 5)', async () => {
-    expect(PLOT_RULES).toBe(5);
-    const { campaign } = played(3, 'marks');
-    const state = replay(campaign);
-    const { injuries, debts, favours, standing, rivals, omens } = state.marks;
-    expect(
-      Object.keys(injuries).length +
+  it('replays the marks of a rules ≥ 5 arc exactly (spec 020 stage 5)', async () => {
+    expect(PLOT_RULES).toBeGreaterThanOrEqual(5);
+    const marked = (state: CampaignState) => {
+      const { injuries, debts, favours, standing, rivals, omens } = state.marks;
+      return (
+        Object.keys(injuries).length +
         debts.length +
         favours.length +
         Object.keys(standing).length +
         rivals.length +
-        omens.length,
-    ).toBeGreaterThan(0);
+        omens.length
+      );
+    };
+    // The first seeded campaign that left marks.
+    const { campaign } = ['marks', 'marks-1', 'marks-2', 'marks-3', 'marks-4']
+      .map((seed) => played(3, seed))
+      .find((p) => marked(replay(p.campaign)) > 0)!;
+    const state = replay(campaign);
+    expect(marked(state)).toBeGreaterThan(0);
     const shared = await decodeCampaignArc(
       await encodeCampaignArc(campaign, campaign.arcs.length - 1),
     );
-    expect(shared!.campaign.arcs.at(-1)!.rules).toBe(5);
+    expect(shared!.campaign.arcs.at(-1)!.rules).toBe(PLOT_RULES);
     sameStory(replay(shared!.campaign), state);
   });
 

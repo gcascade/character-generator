@@ -1150,7 +1150,7 @@ describe('campaign content, stage 5 (spec 020): lasting consequences', () => {
   const fill = (text: string) => params(text);
 
   it('raises the rules and adds the new scenes', () => {
-    expect(PLOT_RULES).toBe(5);
+    expect(PLOT_RULES).toBeGreaterThanOrEqual(5);
     expect(since5.length).toBeGreaterThanOrEqual(30);
     expect(
       situations.filter((s) => (s.since ?? 0) >= 2).length,

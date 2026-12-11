@@ -59,7 +59,22 @@ import { generateRandomCharacter } from './generate';
 import { generateNpc } from './npc';
 import { createRandom, newSeed, withSeededRandom, type Random } from './random';
 import { rollSkills } from './skills';
-import { actAt, actPlan, actsOf, PLOT_RULES, rulesOf } from './campaignPlot';
+import {
+  actAt,
+  actPlan,
+  actsOf,
+  hasPace,
+  PLOT_RULES,
+  rulesOf,
+} from './campaignPlot';
+import {
+  notePace,
+  noteMove,
+  paceStep,
+  raiseScheme,
+  runRaisesDanger,
+  startPace,
+} from './campaignPace';
 import { skyModifiers, skyOf } from './campaignSky';
 import {
   clueModifiers,
@@ -693,7 +708,7 @@ const optionModifiers = (
     modifiers.push({ source: 'difficulty', value: option.difficulty });
   }
   // Where the company is (maintainer feedback): every roll in a dangerous place is harder, not in town.
-  const danger = T.dangerDifficulty[dangerOf(state.place)];
+  const danger = T.dangerDifficulty[dangerHere(state)];
   if (danger && !state.situation?.inTown) {
     modifiers.push({ source: 'danger', value: danger });
   }
@@ -751,6 +766,18 @@ const optionModifiers = (
 /** How dangerous a place is (its kind's danger): weighs encounters and hardens every roll there. */
 export const dangerOf = (place: Place): Danger =>
   CAMPAIGN.places[place.kind]?.danger ?? 'low';
+
+const DANGER_STEPS: Danger[] = ['low', 'medium', 'high'];
+
+/**
+ * How dangerous the company's place is now: spec 021 stage 1 raises it a step after a run of failures in a paced
+ * arc (rules ≥ 6), outside towns.
+ */
+export const dangerHere = (state: CampaignState): Danger => {
+  const base = dangerOf(state.place);
+  if (state.town || !runRaisesDanger(state.pace)) return base;
+  return DANGER_STEPS[Math.min(2, DANGER_STEPS.indexOf(base) + 1)];
+};
 
 /** Situations whose texts name the scene's other member. */
 const NAMES_OTHER = new Set(
@@ -958,6 +985,12 @@ export const isClimax = (s: Situation) =>
 // --- Drawing situations -------------------------------------------------------------
 
 const stageAt = (state: CampaignState, seed: string): Stage => {
+  // Spec 021 stage 1: a paced arc reaches its climax when the confrontation begins, its twist when the scheme turns.
+  if (state.pace) {
+    if (state.act === 'confrontation') return 'climax';
+    if (state.turn === 0) return 'opening';
+    return state.twistDue && state.act === 'hunt' ? 'twist' : 'middle';
+  }
   // Each "prepare more" (stage 2) puts the climax one situation later.
   if (state.turn >= state.length - 1 + state.prepared) return 'climax';
   if (state.turn === 0) return 'opening';
@@ -1199,7 +1232,7 @@ const weightOf = (
   // The place shows (R8): its own situations come first, and dangerous roads bring encounters.
   if (situation.places) weight *= 1.5;
   if (situation.kind === 'encounter') {
-    weight *= T.dangerWeight[dangerOf(state.place)];
+    weight *= T.dangerWeight[dangerHere(state)];
   }
   // Spec 020 stage 4: the adversary's people come after a move, sworn enemies come back, favourite haunts.
   if (hasAdversary(campaign, state.arc)) {
@@ -1305,6 +1338,8 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
     `${campaign.seed}:draw:${state.arc}:${state.turn}`,
   );
   const stage = stageAt(state, campaign.seed);
+  // The twist is drawn once.
+  if (stage === 'twist' && state.pace) state.twistDue = false;
   const untold = (s: Situation) => state.told[s.id] !== state.arc;
   const climax = stage === 'climax';
   const free = freeMembers(state).length;
@@ -1540,6 +1575,10 @@ const beginArc = (state: CampaignState, campaign: Campaign, arc: number) => {
   // Stage 2: a new arc, new clues to find.
   state.clues = [];
   state.prepared = 0;
+  // Spec 021 stage 1: no drawn length: the arc's pace decides when it ends.
+  if (hasPace(campaign, arc)) state.pace = startPace();
+  else delete state.pace;
+  delete state.twistDue;
   state.studied = [];
   state.seen = [];
   // Stage 4: the adversary's moves are this arc's.
@@ -2360,6 +2399,13 @@ const finishSituation = (
   }
   flush(ctx);
   if (overIfNobody(state)) return;
+  // Spec 021 stage 1: the scene counts for the arc's pace (errands are told outside it).
+  const pace = state.pace;
+  if (pace && situation.kind !== 'errand' && !isClimax(situation)) {
+    const entry = state.log.findLast((e) => e.kind === 'situation');
+    if (entry) notePace(pace, campaign, state, entry);
+    tellScheme(state, campaign);
+  }
   if (isClimax(situation)) {
     const ending = endingWithClues(
       endingOf(state, result, outcome),
@@ -2372,8 +2418,10 @@ const finishSituation = (
     state.pending = arcEndDecision(ending);
     return;
   }
-  // Spec 020: the act is over: a night's vigil, then the next act.
-  if (state.act) {
+  if (pace) {
+    if (pacedTurn(state, campaign)) return;
+  } else if (state.act) {
+    // Spec 020: the act is over: a night's vigil, then the next act.
     const act = actAt(
       state.turn,
       actPlan(campaign.seed, state.arc, state.length, state.prepared),
@@ -2396,6 +2444,53 @@ const finishSituation = (
   drawSituation(state, campaign);
 };
 
+/** Spec 021 stage 1: the scheme's new stages are told; at its second stage, the twist is due. */
+const tellScheme = (state: CampaignState, campaign: Campaign) => {
+  const pace = state.pace;
+  if (!pace || !hasAdversary(campaign, state.arc)) return;
+  const before = pace.scheme;
+  if (!raiseScheme(pace, state)) return;
+  for (let stage = before + 1; stage <= Math.min(2, pace.scheme); stage++) {
+    if (stage === 2) state.twistDue = true;
+    announce(state, 'scheme', [], undefined, undefined, {
+      act: stage === 1 ? 'hunt' : 'confrontation',
+    });
+  }
+};
+
+/**
+ * Spec 021 stage 1: after a scene of a paced arc, the lead may give way to the hunt, the company may strike, the scheme
+ * may force the confrontation, or the trail may go cold. Returns whether the turn was taken.
+ */
+const pacedTurn = (state: CampaignState, campaign: Campaign) => {
+  const pace = state.pace!;
+  const step = paceStep(campaign, state);
+  if (step === 'hunt') {
+    beginVigil(state, campaign, 'hunt');
+    return true;
+  }
+  if (step === 'strikeOffer') {
+    pace.offered = pace.scenes;
+    state.pending = noReturnDecision(state);
+    announce(state, 'noReturn');
+    return true;
+  }
+  if (step === 'forced') {
+    pace.scheme = 3;
+    announce(state, 'scheme-complete');
+    beginVigil(state, campaign, 'confrontation');
+    return true;
+  }
+  if (step === 'cold') {
+    state.endings[state.arc] = 'cold';
+    closeArc(state, campaign, 'cold');
+    announce(state, 'trail-cold');
+    state.pending = arcEndDecision('cold');
+    return true;
+  }
+  return false;
+};
+
 /**
  * An arc's end (stage 4): a victory raises everyone's most used skill and soothes the hidden gauges a little more;
  * any end soothes them by one. The growth shows on the arc's last entry.
@@ -2415,7 +2510,9 @@ const closeArc = (
     ? undefined
     : ending === 'victory'
       ? ('beaten' as const)
-      : (fateOfEntry(
+      : ending === 'cold'
+        ? ('escaped' as const)
+        : (fateOfEntry(
           state.log.findLast((e) => e.kind === 'situation' && !e.inTown),
         ) ?? 'escaped');
   state.arcEnds.push({
@@ -3063,8 +3160,10 @@ const noReturnDecision = (state: CampaignState): Decision => ({
       index: 1,
       id: 'prepare',
       modifiers: [],
-      available: state.prepared < T.prepareMax,
-      ...(state.prepared >= T.prepareMax && { reason: 'noReturn' }),
+      // Spec 021 stage 1: in a paced arc, the scheme bounds the waiting, not a count.
+      available: state.pace ? state.pace.scheme < 3 : state.prepared < T.prepareMax,
+      ...(!state.pace &&
+        state.prepared >= T.prepareMax && { reason: 'noReturn' }),
     },
   ],
 });
@@ -3116,7 +3215,10 @@ const startAct = (state: CampaignState, campaign: Campaign, act: Act) => {
   // Spec 020 stage 4: while the company camped, the adversary moved; the scheme goes on.
   if (act !== 'lead' && hasAdversary(campaign, state.arc)) {
     makeMove(state, campaign);
-    announce(state, 'scheme', [], undefined, undefined, { act });
+    // Spec 021 stage 1: in a paced arc, the scheme is told when its clock says so, not at each act.
+    if (!state.pace) {
+      announce(state, 'scheme', [], undefined, undefined, { act });
+    }
   }
   if (act !== 'lead') announce(state, `act-${act}`);
   drawSituation(state, campaign);
@@ -3139,6 +3241,7 @@ const makeMove = (state: CampaignState, campaign: Campaign) => {
   }
   if (!move) return;
   if (!state.moves.includes(move)) state.moves.push(move);
+  if (state.pace) noteMove(state.pace);
   const ctx = contextFor(state, campaign, `move:${state.moves.length}`);
   const extra: Partial<Entry> = { move };
   let cast: string | undefined;

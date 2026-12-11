@@ -226,8 +226,8 @@ describe('campaign chronicle, stage 3 (spec 020)', () => {
   });
 
   it('lists the side leads still open under their arc, escaped in the page (spec 020 stage 5)', () => {
-    // These seeded choices leave a favour and a town's standing open at the end of the arc.
-    const { campaign, state } = endedArcCampaign('side:2');
+    // These seeded choices leave side leads open at the end of the arc.
+    const { campaign, state } = endedArcCampaign('side:4');
     const side = questOf(campaign, state, 'en').sideQuests;
     expect(side.length).toBeGreaterThan(0);
     const chronicle = chronicleOf(campaign, state, 'en');

@@ -84,13 +84,20 @@ describe('clues in the engine (spec 020 stage 2)', () => {
     expect(prepared.act).toBe('hunt');
   });
 
-  it('lets the company prepare twice at most', () => {
-    const { state } = noReturnCampaign(T.prepareMax);
+  it('lets the company of a rules-5 arc prepare twice at most', () => {
+    const { state } = noReturnCampaign(T.prepareMax, 5);
     expect(state.pending?.kind).toBe('noReturn');
     expect(state.prepared).toBe(T.prepareMax);
     const prepare = state.pending!.options[1];
     expect(prepare.available).toBe(false);
     expect(prepare.reason).toBe('noReturn');
+  });
+
+  it('lets a paced arc prepare while the scheme is not complete (spec 021)', () => {
+    const { state } = noReturnCampaign(T.prepareMax);
+    expect(state.pending?.kind).toBe('noReturn');
+    expect(state.pace!.scheme).toBeLessThan(3);
+    expect(state.pending!.options[1].available).toBe(true);
   });
 
   it('strikes: the vigil, then the confrontation', () => {

@@ -11,6 +11,7 @@ import {
   campaignDice,
   choose,
   crossroadsFor,
+  dangerHere,
   dangerOf,
   freeMembers,
   isClimax,
@@ -178,7 +179,15 @@ describe('campaign time (spec 018 US1d)', () => {
   });
 
   it('rewards a company that reaches the climax before the villain is ready', () => {
-    const { campaign, state } = setup(3, 'swift');
+    // A drawn arc length (rules before spec 021) brings the climax on time; paced arcs get there by the story.
+    const base = setup(3, 'swift');
+    const campaign = {
+      ...base.campaign,
+      arcs: base.campaign.arcs.map((a, i) =>
+        i === 0 ? { ...a, rules: 5 } : a,
+      ),
+    };
+    const state = startState(campaign);
     state.length = 2;
     const gold = state.gold;
     const done = playUntil(
@@ -327,7 +336,7 @@ describe('campaign roads (spec 018 US1g)', () => {
       if (!pending) break;
       if (
         pending.kind === 'situation' &&
-        (dangerOf(state.place) === 'low' || state.situation?.inTown)
+        (dangerHere(state) === 'low' || state.situation?.inTown)
       ) {
         seen++;
         for (const o of pending.options) {
