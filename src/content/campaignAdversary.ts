@@ -232,8 +232,14 @@ export const arcFate = (
 export const foeFateOf = (
   fate: VillainFate | 'beaten' | undefined,
 ): FoeFate | undefined =>
-  fate === 'beaten' || fate === 'fallen' || fate === 'banished'
+  fate === 'beaten' ||
+  fate === 'fallen' ||
+  fate === 'banished' ||
+  fate === 'taken' ||
+  fate === 'slain' ||
+  fate === 'broken' ||
+  fate === 'surrendered'
     ? 'beaten'
-    : fate === 'escaped'
+    : fate === 'escaped' || fate === 'bargained'
       ? 'escaped'
       : undefined;

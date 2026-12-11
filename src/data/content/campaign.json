@@ -209,6 +209,68 @@
       "leadEndChance": 0.35,
       "paceCeiling": 20,
       "runDanger": 2
+    },
+    "duel": {
+      "foe": 6,
+      "company": 7,
+      "bossResolve": 2,
+      "lieutenantResolve": 1,
+      "memberResolve": 1,
+      "memberResolveMax": 3,
+      "deathsDoorResolve": 1,
+      "wear": {
+        "critical-success": {
+          "foe": 3,
+          "company": 0
+        },
+        "success": {
+          "foe": 2,
+          "company": 0
+        },
+        "failure": {
+          "foe": 0,
+          "company": 1
+        },
+        "critical-failure": {
+          "foe": 0,
+          "company": 2
+        }
+      },
+      "failureFoeWear": 1,
+      "weaknessWear": 1,
+      "wardWear": 1,
+      "reinforceWear": 1,
+      "actionChance": 0.6,
+      "actionWeights": {
+        "losing": {
+          "press": 1,
+          "reinforce": 2,
+          "flee": 2,
+          "bargain": 3,
+          "surrender": 2,
+          "sacrifice": 2,
+          "turn": 1
+        },
+        "even": {
+          "press": 3,
+          "reinforce": 3,
+          "flee": 1,
+          "bargain": 1,
+          "surrender": 0,
+          "sacrifice": 1,
+          "turn": 2
+        },
+        "winning": {
+          "press": 4,
+          "reinforce": 3,
+          "flee": 0,
+          "bargain": 1,
+          "surrender": 0,
+          "sacrifice": 0,
+          "turn": 2
+        }
+      },
+      "duelCeiling": 12
     }
   },
   "situations": [
@@ -27781,7 +27843,11 @@
       ],
       "lieutenants": ["lt-lantern-widow-1", "lt-lantern-widow-2"],
       "places": ["coast", "town"],
-      "moves": ["lieutenant", "closeTown", "hostage", "ward", "ally"]
+      "moves": ["lieutenant", "closeTown", "hostage", "ward", "ally"],
+      "fates": ["banished", "taken", "broken"],
+      "bargain": {
+        "mark": "curse"
+      }
     },
     {
       "id": "villain-saltless-king",
@@ -27811,7 +27877,11 @@
       ],
       "lieutenants": ["lt-saltless-king-1", "lt-saltless-king-2"],
       "places": ["marsh", "coast"],
-      "moves": ["lieutenant", "bounty", "closeTown", "ward", "hostage"]
+      "moves": ["lieutenant", "bounty", "closeTown", "ward", "hostage"],
+      "fates": ["slain", "broken", "taken"],
+      "bargain": {
+        "mark": "vow"
+      }
     },
     {
       "id": "villain-grey-ledger",
@@ -27841,7 +27911,11 @@
       ],
       "lieutenants": ["lt-grey-ledger-1", "lt-grey-ledger-2"],
       "places": ["town", "road"],
-      "moves": ["lieutenant", "bounty", "closeTown", "ally", "hostage"]
+      "moves": ["lieutenant", "bounty", "closeTown", "ally", "hostage"],
+      "fates": ["taken", "broken", "slain"],
+      "bargain": {
+        "mark": "debt"
+      }
     },
     {
       "id": "villain-bog-abbess",
@@ -27871,7 +27945,11 @@
       ],
       "lieutenants": ["lt-bog-abbess-1", "lt-bog-abbess-2"],
       "places": ["marsh", "river"],
-      "moves": ["lieutenant", "hostage", "ward", "ally", "bounty"]
+      "moves": ["lieutenant", "hostage", "ward", "ally", "bounty"],
+      "fates": ["banished", "slain", "broken"],
+      "bargain": {
+        "mark": "curse"
+      }
     },
     {
       "id": "villain-smiling-knife",
@@ -27901,7 +27979,11 @@
       ],
       "lieutenants": ["lt-smiling-knife-1", "lt-smiling-knife-2"],
       "places": ["town", "road"],
-      "moves": ["lieutenant", "bounty", "hostage", "ally", "closeTown"]
+      "moves": ["lieutenant", "bounty", "hostage", "ally", "closeTown"],
+      "fates": ["taken", "slain"],
+      "bargain": {
+        "mark": "debt"
+      }
     },
     {
       "id": "villain-hundred-voices",
@@ -27930,7 +28012,11 @@
       ],
       "lieutenants": ["lt-hundred-voices-1", "lt-hundred-voices-2"],
       "places": ["town", "road"],
-      "moves": ["lieutenant", "ally", "closeTown", "hostage", "bounty"]
+      "moves": ["lieutenant", "ally", "closeTown", "hostage", "bounty"],
+      "fates": ["taken", "broken", "slain"],
+      "bargain": {
+        "mark": "vow"
+      }
     },
     {
       "id": "villain-ash-cartographer",
@@ -27959,7 +28045,11 @@
       ],
       "lieutenants": ["lt-ash-cartographer-1", "lt-ash-cartographer-2"],
       "places": ["forest", "mountain"],
-      "moves": ["lieutenant", "ward", "closeTown", "bounty", "ally"]
+      "moves": ["lieutenant", "ward", "closeTown", "bounty", "ally"],
+      "fates": ["taken", "broken"],
+      "bargain": {
+        "mark": "debt"
+      }
     },
     {
       "id": "villain-tithe-taker",
@@ -27988,7 +28078,11 @@
       ],
       "lieutenants": ["lt-tithe-taker-1", "lt-tithe-taker-2"],
       "places": ["road", "town"],
-      "moves": ["lieutenant", "bounty", "closeTown", "hostage", "ally"]
+      "moves": ["lieutenant", "bounty", "closeTown", "hostage", "ally"],
+      "fates": ["taken", "slain", "broken"],
+      "bargain": {
+        "mark": "debt"
+      }
     },
     {
       "id": "villain-glass-child",
@@ -28017,7 +28111,11 @@
       ],
       "lieutenants": ["lt-glass-child-1", "lt-glass-child-2"],
       "places": ["ruins", "mountain"],
-      "moves": ["lieutenant", "ward", "hostage", "ally", "closeTown"]
+      "moves": ["lieutenant", "ward", "hostage", "ally", "closeTown"],
+      "fates": ["broken", "banished", "taken"],
+      "bargain": {
+        "mark": "vow"
+      }
     },
     {
       "id": "villain-thorn-margrave",
@@ -28046,7 +28144,11 @@
       ],
       "lieutenants": ["lt-thorn-margrave-1", "lt-thorn-margrave-2"],
       "places": ["forest", "road"],
-      "moves": ["lieutenant", "closeTown", "bounty", "ward", "hostage"]
+      "moves": ["lieutenant", "closeTown", "bounty", "ward", "hostage"],
+      "fates": ["slain", "taken", "broken"],
+      "bargain": {
+        "mark": "vow"
+      }
     },
     {
       "id": "villain-drowned-choir",
@@ -28075,7 +28177,11 @@
       ],
       "lieutenants": ["lt-drowned-choir-1", "lt-drowned-choir-2"],
       "places": ["river", "coast"],
-      "moves": ["lieutenant", "hostage", "ward", "ally", "bounty"]
+      "moves": ["lieutenant", "hostage", "ward", "ally", "bounty"],
+      "fates": ["banished", "broken", "slain"],
+      "bargain": {
+        "mark": "curse"
+      }
     },
     {
       "id": "villain-rust-prophet",
@@ -28104,7 +28210,11 @@
       ],
       "lieutenants": ["lt-rust-prophet-1", "lt-rust-prophet-2"],
       "places": ["ruins", "town"],
-      "moves": ["lieutenant", "ward", "ally", "closeTown", "bounty"]
+      "moves": ["lieutenant", "ward", "ally", "closeTown", "bounty"],
+      "fates": ["broken", "taken", "slain"],
+      "bargain": {
+        "mark": "vow"
+      }
     },
     {
       "id": "villain-ember-saint",
@@ -28130,7 +28240,11 @@
       ],
       "lieutenants": ["lt-ember-saint-1", "lt-ember-saint-2"],
       "places": ["forest", "road"],
-      "moves": ["lieutenant", "bounty", "hostage", "ward", "closeTown"]
+      "moves": ["lieutenant", "bounty", "hostage", "ward", "closeTown"],
+      "fates": ["broken", "banished", "slain"],
+      "bargain": {
+        "mark": "curse"
+      }
     },
     {
       "id": "villain-hollow-reeve",
@@ -28156,7 +28270,11 @@
       ],
       "lieutenants": ["lt-hollow-reeve-1", "lt-hollow-reeve-2"],
       "places": ["town", "road"],
-      "moves": ["lieutenant", "closeTown", "bounty", "ally", "hostage"]
+      "moves": ["lieutenant", "closeTown", "bounty", "ally", "hostage"],
+      "fates": ["taken", "slain"],
+      "bargain": {
+        "mark": "debt"
+      }
     },
     {
       "id": "villain-moth-sovereign",
@@ -28182,7 +28300,11 @@
       ],
       "lieutenants": ["lt-moth-sovereign-1", "lt-moth-sovereign-2"],
       "places": ["forest", "ruins"],
-      "moves": ["lieutenant", "ward", "hostage", "ally", "bounty"]
+      "moves": ["lieutenant", "ward", "hostage", "ally", "bounty"],
+      "fates": ["banished", "broken", "slain"],
+      "bargain": {
+        "mark": "curse"
+      }
     },
     {
       "id": "villain-tide-broker",
@@ -28208,7 +28330,11 @@
       ],
       "lieutenants": ["lt-tide-broker-1", "lt-tide-broker-2"],
       "places": ["coast", "river"],
-      "moves": ["lieutenant", "closeTown", "ward", "bounty", "ally"]
+      "moves": ["lieutenant", "closeTown", "ward", "bounty", "ally"],
+      "fates": ["taken", "broken"],
+      "bargain": {
+        "mark": "debt"
+      }
     },
     {
       "id": "villain-barrow-fiddler",
@@ -28234,7 +28360,11 @@
       ],
       "lieutenants": ["lt-barrow-fiddler-1", "lt-barrow-fiddler-2"],
       "places": ["ruins", "mountain"],
-      "moves": ["lieutenant", "ward", "hostage", "closeTown", "bounty"]
+      "moves": ["lieutenant", "ward", "hostage", "closeTown", "bounty"],
+      "fates": ["banished", "slain", "broken"],
+      "bargain": {
+        "mark": "curse"
+      }
     },
     {
       "id": "villain-winter-clerk",
@@ -28260,7 +28390,11 @@
       ],
       "lieutenants": ["lt-winter-clerk-1", "lt-winter-clerk-2"],
       "places": ["mountain", "town"],
-      "moves": ["lieutenant", "closeTown", "ally", "ward", "hostage"]
+      "moves": ["lieutenant", "closeTown", "ally", "ward", "hostage"],
+      "fates": ["taken", "broken", "banished"],
+      "bargain": {
+        "mark": "vow"
+      }
     }
   ],
   "goals": [

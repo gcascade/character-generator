@@ -207,6 +207,8 @@ export type Duel = {
   reinforced: number;
   /** The next exchange is a chase. */
   fleeing: boolean;
+  /** What the adversary did after the last exchange, if anything. */
+  last?: DuelAction;
 };
 
 /** Spec 021 stage 2: the fight in words. */
@@ -1008,7 +1010,12 @@ export type Entry = {
     | 'bargain'
     | 'surrender';
   /** Spec 021 stage 2: an exchange of the confrontation (the fight in words after it, a chase). */
-  duel?: { words: FightWord; chase?: true };
+  duel?: {
+    words: FightWord;
+    chase?: true;
+    /** How the exchange is told: the approach broke through early, or an exchange at the adversary's feet. */
+    text?: 'approach' | 'exchange';
+  };
   /** Vigil entries (spec 020): the act about to begin. */
   act?: Act;
   /** Recruit entries (stage 4): whether the newcomer was welcomed. */

@@ -167,6 +167,15 @@ export const personOf = (
     const cast = castMember(campaign, who.slice(5));
     return cast && { name: cast.npc.firstName, gender: cast.npc.gender };
   }
+  // Spec 021 stage 2: a bargain with the adversary leaves a debt or a vow to the adversary itself.
+  if (who.startsWith('villain:')) {
+    const id = who.slice(8);
+    const villain = CAMPAIGN_TEXTS[locale].villains[id];
+    const data = CAMPAIGN.villains.find((v) => v.id === id);
+    return (
+      villain && { name: villain.name, gender: GENDERS[data?.gender ?? 'n'] }
+    );
+  }
   const texts =
     CAMPAIGN_TEXTS[locale].creditors?.[who.replace(/^creditor:/, '')];
   return texts && { name: texts.name, gender: GENDERS[texts.gender] };

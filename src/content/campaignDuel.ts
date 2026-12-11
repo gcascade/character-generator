@@ -1,0 +1,273 @@
+/**
+ * The confrontation as a duel of wills (spec 021 stage 2, research R3). Under rules ≥ 7, the climax's rolls are
+ * exchanges: each wears down the adversary's resolve or the company's, the adversary acts between exchanges, and the
+ * fight ends when one side breaks, however many exchanges that takes. Pure and seeded; replayed, never stored, and
+ * the resolves are never shown as numbers (`fightWords`).
+ */
+import type {
+  Approach,
+  ArcEnding,
+  Campaign,
+  CampaignState,
+  Duel,
+  DuelAction,
+  FightWord,
+  Outcome,
+  VillainFate,
+} from '../types/campaign';
+import { lieutenantOrder, villainAt } from './campaignAdversary';
+import { foundOfKind } from './campaignClues';
+import { CAMPAIGN } from './data';
+import { createRandom } from './random';
+
+const D = () => CAMPAIGN.tuning.duel;
+
+export const DUEL_ACTIONS: readonly DuelAction[] = [
+  'press',
+  'reinforce',
+  'flee',
+  'bargain',
+  'surrender',
+  'sacrifice',
+  'turn',
+];
+
+/** Fates a victory may give when the villain's data names none. */
+export const DEFAULT_FATES: readonly VillainFate[] = [
+  'taken',
+  'slain',
+  'broken',
+];
+
+/** The fate each approach leans toward when the adversary breaks. */
+const LEANING: Partial<Record<Approach, VillainFate>> = {
+  force: 'slain',
+  finesse: 'taken',
+  stealth: 'taken',
+  wits: 'taken',
+  care: 'taken',
+  words: 'broken',
+  magic: 'banished',
+};
+
+const free = (state: CampaignState) =>
+  state.order.filter((id) => state.members[id].status === 'free');
+
+/** The first lieutenant of the arc still unbeaten. */
+export const unbeatenLieutenants = (campaign: Campaign, state: CampaignState) =>
+  lieutenantOrder(campaign, state.arc).filter(
+    (id) => state.lieutenants[id] !== 'beaten',
+  );
+
+/** Both resolves at the start: the adversary's grows with a boss and its lieutenants, the company's with its number. */
+export const startDuel = (campaign: Campaign, state: CampaignState): Duel => {
+  const t = D();
+  const villain = villainAt(campaign, state.arc);
+  const foe =
+    t.foe +
+    (villain?.bossId ? t.bossResolve : 0) +
+    unbeatenLieutenants(campaign, state).length * t.lieutenantResolve;
+  const members = free(state);
+  const company = Math.max(
+    1,
+    t.company +
+      Math.min(
+        t.memberResolveMax,
+        Math.max(0, members.length - 1) * t.memberResolve,
+      ) -
+      (members.some((id) =>
+        state.members[id].dire.some((d) => d.id === 'deathsDoor'),
+      )
+        ? t.deathsDoorResolve
+        : 0),
+  );
+  return {
+    foe,
+    foeStart: foe,
+    company,
+    companyStart: company,
+    exchanges: 0,
+    actions: [],
+    reinforced: 0,
+    fleeing: false,
+  };
+};
+
+const wardActive = (campaign: Campaign, state: CampaignState) =>
+  state.moves.includes('ward') && !foundOfKind(campaign, state, 'weakness');
+
+/**
+ * One exchange's wear (a new duel): a success wears the adversary down (more with its weakness known, less behind its
+ * ward), a failure the company (more after reinforcements, which then go), and a failure may still cost the adversary
+ * a little (drawn from the exchange's seed).
+ */
+export const wear = (
+  campaign: Campaign,
+  state: CampaignState,
+  duel: Duel,
+  outcome: Outcome,
+): Duel => {
+  const t = D();
+  const next = { ...duel, actions: [...duel.actions] };
+  next.exchanges += 1;
+  if (outcome === 'auto') return next;
+  const base = t.wear[outcome];
+  if (outcome === 'success' || outcome === 'critical-success') {
+    let by = base.foe;
+    if (foundOfKind(campaign, state, 'weakness')) by += t.weaknessWear;
+    if (wardActive(campaign, state)) by -= t.wardWear;
+    next.foe = Math.max(0, next.foe - Math.max(1, by));
+    next.company = Math.max(0, next.company - base.company);
+    return next;
+  }
+  next.company = Math.max(0, next.company - base.company - next.reinforced);
+  next.reinforced = 0;
+  const chip =
+    outcome === 'failure'
+      ? createRandom(
+          `${campaign.seed}:duel:${state.arc}:${next.exchanges}:wear`,
+        ).int(t.failureFoeWear + 1)
+      : 0;
+  next.foe = Math.max(0, next.foe - base.foe - chip);
+  return next;
+};
+
+/** How the fight goes for the adversary, from both resolves' share of their starts. */
+export const fightBalance = (duel: Duel): 'losing' | 'even' | 'winning' => {
+  const foe = duel.foe / Math.max(1, duel.foeStart);
+  const company = duel.company / Math.max(1, duel.companyStart);
+  if (foe < company - 0.2) return 'losing';
+  if (foe > company + 0.2) return 'winning';
+  return 'even';
+};
+
+/** Whether the adversary may take this action now. */
+export const actionPossible = (
+  campaign: Campaign,
+  state: CampaignState,
+  duel: Duel,
+  action: DuelAction,
+) => {
+  switch (action) {
+    case 'flee':
+      return !duel.fleeing;
+    case 'bargain':
+    case 'surrender':
+      return !duel.actions.includes(action);
+    case 'sacrifice':
+      return unbeatenLieutenants(campaign, state).length > 0;
+    case 'turn':
+      return free(state).length > 1 && !!turnable(campaign, state);
+    case 'reinforce':
+      // The way in the company found is the way reinforcements would have come (FR-026).
+      return !foundOfKind(campaign, state, 'wayIn');
+    default:
+      return true;
+  }
+};
+
+/** The side character the adversary may turn against the company: one met in the arc who is not hostile yet. */
+export const turnable = (campaign: Campaign, state: CampaignState) =>
+  (campaign.arcs[state.arc]?.cast ?? []).find(
+    (c) =>
+      (state.attitudes[c.id] ?? 0) > -2 &&
+      state.lastSeen[c.id] !== undefined &&
+      c.id !== state.hostage,
+  )?.id;
+
+/**
+ * What the adversary does after an exchange (`${seed}:duel:${arc}:${n}`), if anything: a losing adversary tends to
+ * flee, bargain or surrender, a winning one to press and call reinforcements.
+ */
+export const adversaryAction = (
+  campaign: Campaign,
+  state: CampaignState,
+  duel: Duel,
+): DuelAction | undefined => {
+  const t = D();
+  const random = createRandom(
+    `${campaign.seed}:duel:${state.arc}:${duel.exchanges}`,
+  );
+  if (random.next() >= t.actionChance) return undefined;
+  const weights = t.actionWeights[fightBalance(duel)];
+  const open = DUEL_ACTIONS.filter(
+    (a) => weights[a] > 0 && actionPossible(campaign, state, duel, a),
+  );
+  const total = open.reduce((sum, a) => sum + weights[a], 0);
+  if (!total) return undefined;
+  let at = random.next() * total;
+  for (const action of open) {
+    at -= weights[action];
+    if (at < 0) return action;
+  }
+  return open.at(-1);
+};
+
+export type DuelEnd = { ending: ArcEnding; fate: VillainFate };
+
+/** The fate of a broken adversary: one of the villain's own, leaning toward what the last approach suggests. */
+export const victoryFate = (
+  campaign: Campaign,
+  arc: number,
+  approach: Approach | undefined,
+): VillainFate => {
+  const fates = villainAt(campaign, arc)?.fates ?? DEFAULT_FATES;
+  const leaning = approach && LEANING[approach];
+  const random = createRandom(`${campaign.seed}:duel:${arc}:fate`);
+  const weights = fates.map((f) => (f === leaning ? 3 : 1));
+  let at = random.next() * weights.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < fates.length; i++) {
+    at -= weights[i];
+    if (at < 0) return fates[i];
+  }
+  return fates[0];
+};
+
+/**
+ * Whether the fight is over: the adversary broken (victory, a fate of its own), the company broken (defeat, the
+ * adversary holds or slips away), a lost chase or too long a fight (the adversary escapes, never a victory).
+ */
+export const duelEnd = (
+  campaign: Campaign,
+  state: CampaignState,
+  duel: Duel,
+  approach?: Approach,
+  chaseLost = false,
+): DuelEnd | undefined => {
+  if (chaseLost) return { ending: 'escape', fate: 'escaped' };
+  if (duel.foe <= 0) {
+    return {
+      ending: 'victory',
+      fate: victoryFate(campaign, state.arc, approach),
+    };
+  }
+  if (duel.company <= 0) {
+    const random = createRandom(`${campaign.seed}:duel:${state.arc}:defeat`);
+    return {
+      ending: 'defeat',
+      fate: random.next() < 0.5 ? 'holds' : 'escaped',
+    };
+  }
+  if (duel.exchanges >= D().duelCeiling) {
+    return { ending: 'escape', fate: 'escaped' };
+  }
+  return undefined;
+};
+
+/** The fight in words only (never a number), from both resolves' share of their starts. */
+export const fightWords = (duel: Duel): FightWord => {
+  const foe = duel.foe / Math.max(1, duel.foeStart);
+  const company = duel.company / Math.max(1, duel.companyStart);
+  return {
+    foe:
+      foe <= 0.34
+        ? 'falters'
+        : foe <= 0.67
+          ? 'wavers'
+          : fightBalance(duel) === 'winning'
+            ? 'presses'
+            : 'holds',
+    company:
+      company <= 0.34 ? 'breaking' : company <= 0.67 ? 'strained' : 'holds',
+  };
+};
