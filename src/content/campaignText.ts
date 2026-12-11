@@ -7,6 +7,8 @@ import type {
   CampAction,
   CampaignState,
   Decision,
+  DuelAction,
+  FightWord,
   Entry,
   OptionView,
   Outcome,
@@ -287,6 +289,8 @@ export type RenderedDecision = {
   cast?: string;
   /** Boss fights (stage 4): how shaken the enemy is, 0–3. */
   pressure?: number;
+  /** Spec 021 stage 2: the fight in words, the adversary's last move, a chase. */
+  duel?: { words: FightWord; action?: DuelAction; chase?: true };
   /** A recruit decision (stage 4): the newcomer, and whether they come from My collection. */
   newcomer?: { character: Character; collection: boolean };
   /** Spec 020 stage 4: the scene told as a dialogue (the text stays for screen readers and the journal). */
@@ -499,6 +503,7 @@ export const renderDecision = (
     ...(pending.actor && { actor: pending.actor }),
     ...(state.situation?.cast && { cast: state.situation.cast }),
     ...(pending.pressure !== undefined && { pressure: pending.pressure }),
+    ...(pending.duel && { duel: pending.duel }),
     // Spec 020 stage 2: options hidden by clues are left out; an opened one stands in its partner's place and
     // takes its words from the clue found, with nothing to tell it apart.
     options: shownOptions(pending.options).map((o) => {

@@ -11,7 +11,14 @@ import { FramedPortrait } from '../partyFrames/PartyFrames';
 import './ChoiceCards.css';
 
 export type CardKind =
-  'situation' | 'crossroads' | 'watch' | 'camp' | 'noReturn';
+  | 'situation'
+  | 'crossroads'
+  | 'watch'
+  | 'camp'
+  | 'noReturn'
+  /** Spec 021 stage 2: the answer to the adversary's bargain or surrender. */
+  | 'bargain'
+  | 'surrender';
 
 type ChoiceCardsProps = {
   kind: CardKind;
@@ -70,6 +77,8 @@ const useDetail = () => {
     if (kind === 'camp')
       return { tags: [], text: t(`campaign.vigil.hint.${o.id}` as MessageKey) };
     if (kind === 'noReturn') return { tags: [], text: o.detail ?? '' };
+    if (kind === 'bargain' || kind === 'surrender')
+      return { tags: [], text: '' };
     // A scene, the watch: the approach and the skill, never the odds.
     const approach = o.approach ? t(`campaign.approach.${o.approach}`) : '';
     const skill = o.skill ? skillName(o.skill, locale) : '';

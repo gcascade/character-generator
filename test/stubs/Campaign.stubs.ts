@@ -128,8 +128,8 @@ export const shopCampaign = (building: BuildingKind = 'merchant', name = 9) => {
 };
 
 /** A boss fight just begun (stage 4): the troll of the high road by default. */
-export const bossCampaign = (id = 'boss-troll') => {
-  const { campaign, state } = playedCampaign(0);
+export const bossCampaign = (id = 'boss-troll', rules?: number) => {
+  const { campaign, state } = playedCampaign(0, rules);
   const copy = structuredClone(state);
   beginSituation(copy, campaign, id);
   return { campaign, state: copy };

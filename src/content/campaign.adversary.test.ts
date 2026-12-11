@@ -104,7 +104,8 @@ describe('the adversary (spec 020 stage 4)', () => {
       expect(view).toBeTruthy();
       expect(view).not.toMatch(LEFTOVER);
     }
-  });
+    // Since spec 021 stage 2, a sworn enemy takes many arcs of seeded play to come.
+  }, 30_000);
 
   it('ends an arc by saying what became of the adversary', () => {
     const { campaign, state } = fateCampaign('escaped');

@@ -56,7 +56,8 @@ describe('campaign bosses (spec 018 US2b)', () => {
   it('beats every boss with critical successes before its last step', () => {
     forceRoll(1);
     for (const boss of BOSSES) {
-      const { campaign, state } = bossCampaign(boss.id);
+      // Spec 021 stage 2: from rules 7, a climax boss is fought as a duel (no pressure).
+      const { campaign, state } = bossCampaign(boss.id, 6);
       knowing(campaign, state);
       expect(state.situation).toMatchObject({ pressure: 0, out: [] });
       const steps = Object.keys(boss.nodes).filter((n) => n !== 'beaten');
@@ -87,7 +88,7 @@ describe('campaign bosses (spec 018 US2b)', () => {
 
   it('tells how shaken the enemy is in words, never as a number', () => {
     forceRoll(8);
-    const { campaign, state } = bossCampaign('boss-salt-colossus');
+    const { campaign, state } = bossCampaign('boss-salt-colossus', 6);
     expect(renderDecision(state, campaign, 'en')!.pressure).toBe(0);
     const next = choose(campaign, state, onward(state.pending!.options).index);
     const pressure = next.state.situation!.pressure!;

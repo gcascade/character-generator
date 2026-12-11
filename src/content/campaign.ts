@@ -967,7 +967,7 @@ const situationDecision = (
     node: current.node,
     ...(current.actor && { actor: current.actor }),
     ...(situation.kind === 'boss' &&
-      !hasDuel(campaign, state.arc) && {
+      !(hasDuel(campaign, state.arc) && isClimax(situation)) && {
         pressure: pressureLevel(
           current.pressure ?? 0,
           situation.threshold ?? 1,
@@ -3006,7 +3006,7 @@ const takeAction = (
   }
   announce(state, `duel-${action}`, effects, undefined, cast, extra);
   if (action === 'bargain') {
-    state.pending = duelChoice('bargain', ['accept', 'refuse']);
+    state.pending = duelChoice('bargain', ['refuse', 'accept']);
     return 'decision';
   }
   if (action === 'surrender') {

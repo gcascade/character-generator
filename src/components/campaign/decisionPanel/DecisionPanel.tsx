@@ -14,6 +14,7 @@ import {
 } from '../../../content/campaignText';
 import { useLocale, useT, type Locale, type MessageKey } from '../../../i18n';
 import HintChip from '../../common/hintChip/HintChip';
+import DuelPanel from '../duelPanel/DuelPanel';
 import RecruitCard from '../recruitCard/RecruitCard';
 import ChoiceCards, { type CardKind } from '../choiceCards/ChoiceCards';
 import { keyOf } from '../../../content/campaignView';
@@ -214,6 +215,8 @@ const CARD_KINDS: readonly string[] = [
   'watch',
   'camp',
   'noReturn',
+  'bargain',
+  'surrender',
 ] satisfies CardKind[];
 
 const isCards = (kind: RenderedDecision['kind']): kind is CardKind =>
@@ -271,7 +274,9 @@ const DecisionPanel: FC<DecisionPanelProps> = ({
                 ? t(`campaign.vigil.${decision.kind}`)
                 : decision.kind === 'noReturn'
                   ? t('campaign.noReturn.title')
-                  : t('campaign.decision')}
+                  : decision.kind === 'bargain' || decision.kind === 'surrender'
+                    ? t(`campaign.duel.${decision.kind}`)
+                    : t('campaign.decision')}
       </Typography>
       {decision.pressure !== undefined && (
         <Box sx={{ mb: 1.5 }}>
@@ -283,6 +288,13 @@ const DecisionPanel: FC<DecisionPanelProps> = ({
             color={decision.pressure >= 2 ? 'success' : 'default'}
           />
         </Box>
+      )}
+      {decision.duel && (
+        <DuelPanel
+          words={decision.duel.words}
+          action={decision.duel.action}
+          chase={!!decision.duel.chase}
+        />
       )}
       {isCards(decision.kind) ? (
         <ChoiceCards
