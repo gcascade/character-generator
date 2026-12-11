@@ -194,7 +194,22 @@
     },
     "debtDue": 1,
     "debtCallChance": 0.5,
-    "omenAfter": 2
+    "omenAfter": 2,
+    "pace": {
+      "schemeAt": [12, 22, 32],
+      "schemeScene": 1,
+      "schemeFailure": 1,
+      "schemeMove": 1,
+      "strikeKnowledge": 4,
+      "strikeEvery": 2,
+      "coldAfter": 6,
+      "coldChance": 0.15,
+      "coldStep": 0.1,
+      "leadMin": 2,
+      "leadEndChance": 0.35,
+      "paceCeiling": 20,
+      "runDanger": 2
+    }
   },
   "situations": [
     {

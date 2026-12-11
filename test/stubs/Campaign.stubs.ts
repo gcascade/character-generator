@@ -31,6 +31,8 @@ export const onward = (options: OptionView[]) =>
 /** A campaign of three, a few decisions in, with a wound and a dire state. */
 export const playedCampaign = (
   decisions = 3,
+  /** Plot rules for the first arc (older rules replay as they were told); the current ones by default. */
+  rules?: number,
 ): { campaign: Campaign; state: CampaignState } => {
   let campaign = startCampaign(
     [
@@ -45,6 +47,9 @@ export const playedCampaign = (
     id: 'campaign-stub',
     createdAt: '2026-11-02T10:00:00.000Z',
     playedAt: '2026-11-03T18:30:00.000Z',
+    ...(rules !== undefined && {
+      arcs: campaign.arcs.map((a, i) => (i === 0 ? { ...a, rules } : a)),
+    }),
   };
   let state = startState(campaign);
   for (let i = 0; i < decisions && state.pending?.kind === 'situation'; i++) {
@@ -266,8 +271,12 @@ export const knowing = (campaign: Campaign, state: CampaignState) => {
 };
 
 /** Spec 020 stage 2: the point of no return, after `prepared` preparations (strike chosen never, until then). */
-export const noReturnCampaign = (prepared = 0) => {
-  let played = playUntil((s) => s.pending?.kind === 'noReturn');
+export const noReturnCampaign = (prepared = 0, rules?: number) => {
+  let played = playUntil(
+    (s) => s.pending?.kind === 'noReturn',
+    'plot',
+    playedCampaign(0, rules),
+  );
   for (let i = 0; i < prepared; i++) {
     const prepare = played.state.pending!.options.findIndex(
       (o) => o.id === 'prepare',
@@ -371,16 +380,28 @@ export const moveCampaign = (move: MoveId = 'lieutenant') =>
     `move-${move}`,
   );
 
-/** Spec 020 stage 4: at a lieutenant scene's decision, or once a lieutenant met that fate. */
-export const lieutenantCampaign = (fate?: LieutenantFate) =>
-  searchPlay(
-    (s) =>
-      s.pending?.kind === 'situation' &&
-      (fate
-        ? Object.values(s.lieutenants).includes(fate)
-        : !!s.situation?.lieutenant),
-    `lieutenant-${fate ?? 'scene'}`,
+/**
+ * Spec 020 stage 4: at a lieutenant scene's decision. With a fate, the scene's lieutenant has met it (set on the state:
+ * since spec 021 arcs are shorter, and playing until a fate comes could take dozens of arcs).
+ */
+export const lieutenantCampaign = (fate?: LieutenantFate) => {
+  const played = searchPlay(
+    (s) => s.pending?.kind === 'situation' && !!s.situation?.lieutenant,
+    'lieutenant-scene',
   );
+  if (!fate) return played;
+  const { state } = played;
+  return {
+    ...played,
+    state: {
+      ...state,
+      lieutenants: {
+        ...state.lieutenants,
+        [state.situation!.lieutenant!]: fate,
+      },
+    },
+  };
+};
 
 /** Spec 020 stage 4: the opening of an arc whose adversary got away before and comes back. */
 export const returningCampaign = () =>
@@ -403,9 +424,18 @@ export const fateCampaign = (fate: VillainFate = 'escaped') =>
     (s) =>
       s.pending?.kind === 'arcEnd' &&
       s.pending.ending !== 'victory' &&
+      s.pending.ending !== 'cold' &&
       s.arcEnds.at(-1)?.fate === fate,
     `fate-${fate}`,
     120,
+  );
+
+/** Spec 021 stage 1: an arc whose trail went cold: the adversary slipped away. */
+export const coldCampaign = () =>
+  searchPlay(
+    (s) => s.pending?.kind === 'arcEnd' && s.pending.ending === 'cold',
+    'cold',
+    300,
   );
 
 /** Spec 020 stage 4: a scene told as a dialogue between a side character and a member. */

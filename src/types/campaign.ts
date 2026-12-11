@@ -346,7 +346,8 @@ export type Stop = { place: Place; arc: number };
 
 export type Who = 'actor' | 'other' | 'all' | 'weakest';
 
-export type ArcEnding = 'victory' | 'bittersweet' | 'defeat';
+/** Spec 021 stage 1: `cold`, the trail went cold and the adversary slipped away. */
+export type ArcEnding = 'victory' | 'bittersweet' | 'defeat' | 'cold';
 
 export type Effect =
   | { gold: number }
@@ -673,6 +674,8 @@ export type Tuning = {
   debtDue: number;
   debtCallChance: number;
   omenAfter: number;
+  /** Spec 021 stage 1: the arc's pace (research R2). Never shown. */
+  pace: PaceTuning;
   /** Spec 020 stage 3: the sky's weights per season, and what it does to rolls (`'*'` = every other skill). */
   sky: {
     weights: Record<
@@ -683,6 +686,47 @@ export type Tuning = {
       Record<TimeOfDay | Weather, Partial<Record<string, number>>>
     >;
   };
+};
+
+export type PaceTuning = {
+  /** Clock values at which the scheme reaches stages 1, 2 and 3 (3 forces the confrontation). */
+  schemeAt: [number, number, number];
+  schemeScene: number;
+  schemeFailure: number;
+  schemeMove: number;
+  /** Knowledge at which the company may strike, and scenes between two offers. */
+  strikeKnowledge: number;
+  strikeEvery: number;
+  /** Scenes without progress before the trail may go cold, its chance, and the chance added per scene after. */
+  coldAfter: number;
+  coldChance: number;
+  coldStep: number;
+  /** Scenes before the lead may end without a clue, and its chance per scene. */
+  leadMin: number;
+  leadEndChance: number;
+  /** Scenes after which the confrontation comes whatever happens. */
+  paceCeiling: number;
+  /** Failures in a row from which danger rises a step. */
+  runDanger: number;
+};
+
+/**
+ * Spec 021 stage 1: how close the arc is to its end (rules ≥ 6), replayed, never stored, never shown.
+ */
+export type Pace = {
+  scheme: 0 | 1 | 2 | 3;
+  /** Days, scenes, failures and moves since the arc began, weighed by the tuning. */
+  clock: number;
+  /** Weighted clues found and studied, and friendly advice. */
+  knowledge: number;
+  /** Failures in a row. */
+  run: number;
+  /** Scenes since the last progress. */
+  stale: number;
+  /** Scenes played in the arc. */
+  scenes: number;
+  /** `scenes` at the last offer to strike (-1: never offered). */
+  offered: number;
 };
 
 export type PlaceKindData = {
@@ -851,7 +895,10 @@ export type Announcement =
   | 'omen'
   | 'omen-fulfilled'
   | 'rival-ahead'
-  | 'debt-due';
+  | 'debt-due'
+  /** Spec 021 stage 1: the scheme forces the confrontation, the trail goes cold. */
+  | 'scheme-complete'
+  | 'trail-cold';
 
 export type Entry = {
   kind:
@@ -1085,6 +1132,9 @@ export type CampaignState = {
   cluesFound: Record<number, string[]>;
   /** "Prepare more" taken in this arc. */
   prepared: number;
+  /** Spec 021 stage 1: the arc's pace (rules ≥ 6), and a twist due once the scheme reaches its second stage. */
+  pace?: Pace;
+  twistDue?: boolean;
   /** Clues studied at a vigil, and what the watch saw (knowledge only). */
   studied: string[];
   seen: string[];

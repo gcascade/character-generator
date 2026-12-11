@@ -523,6 +523,25 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   a `Box` for small labels. Tests: `Campaign.layout.test.tsx`, `Campaign.keys.test.tsx`, `test/media/reducedMotion.ts`;
   the page stories hand the campaign to Storybook's localStorage mock.
 
+## Campaign spec 021, stage 1: pace
+
+- `PLOT_RULES = 6`; rules-5 arcs are recorded in `src/content/__fixtures__/campaigns-020-rules5.json` and replayed
+  exactly by `campaign.compat.test.ts`. Arcs with rules < 6 still use `arcPlan`'s drawn length; `hasPace` = rules ≥ 6.
+- `src/content/campaignPace.ts`: `state.pace` (`Pace`: scheme 0–3, clock, knowledge, run, stale, scenes, offered),
+  replayed, never stored, never shown. `notePace` counts each finished scene (errands and climaxes aside), `noteMove`
+  each adversary move; the scheme's clock adds the days spent in the arc (`schemeAt` stages, told by `announce-scheme`;
+  stage 2 brings the twist through `state.twistDue`). Knowledge: clues (weakness and way in count double), studied
+  clues, friendly allies and informants.
+- `paceStep` after each scene: `hunt` (lead over after `leadMin` scenes, on a clue or a draw), `strikeOffer` (the
+  `noReturn` decision once knowledge reaches `strikeKnowledge`, every `strikeEvery` scenes; "prepare" stays open while
+  the scheme is below 3), `forced` (scheme complete or the hidden `paceCeiling`: `announce-scheme-complete`, then the
+  vigil and the confrontation, no `noReturn`), `cold` (after `coldAfter` stale scenes, on a growing draw: arc ending
+  `cold`, fate `escaped`, `announce-trail-cold`, the adversary can return). Draws `${seed}:lead|cold:${arc}:${turn}`.
+- `stageAt` reads the act for paced arcs; a run of `runDanger` failures raises the danger one step outside towns
+  (`dangerHere`, also in the page header). The trail's banner moves with knowledge and the scheme (`questOf`), never
+  with scene counts. Stubs `coldCampaign()`, `playedCampaign(decisions, rules?)`; simulation in
+  `campaign.pace.sim.test.ts` (measured distribution in the spec's research R2).
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

@@ -6,6 +6,7 @@ import { CampaignProvider } from '@Contexts/CampaignContext';
 import { DataProvider } from '@Contexts/DataContext';
 import { PartyProvider } from '@Contexts/PartyContext';
 import {
+  coldCampaign,
   fateCampaign,
   playedCampaign,
   townCampaign,
@@ -18,7 +19,7 @@ import Campaign from './Campaign';
 
 type PageProps = {
   /** Which moment of a campaign the page opens on. */
-  state: 'scene' | 'town' | 'vigil' | 'arcEnd';
+  state: 'scene' | 'town' | 'vigil' | 'arcEnd' | 'cold';
 };
 
 const CAMPAIGNS: Record<PageProps['state'], () => { campaign: CampaignData }> =
@@ -27,6 +28,7 @@ const CAMPAIGNS: Record<PageProps['state'], () => { campaign: CampaignData }> =
     town: () => townCampaign(),
     vigil: () => vigilCampaign('watch'),
     arcEnd: () => fateCampaign('escaped'),
+    cold: () => coldCampaign(),
   };
 
 /**
@@ -79,6 +81,9 @@ export const Town: Story = { args: { state: 'town' } };
 export const Vigil: Story = { args: { state: 'vigil' } };
 
 export const ArcEnd: Story = { args: { state: 'arcEnd' } };
+
+/** Spec 021 stage 1: an arc whose trail went cold, the adversary gone. */
+export const ColdTrail: Story = { args: { state: 'cold' } };
 
 /** The same scene on a phone: the tab bar holds the sections. */
 export const Phone: Story = {

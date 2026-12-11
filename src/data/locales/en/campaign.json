@@ -8789,7 +8789,27 @@
       ],
       "announce-omen-fulfilled": ["What had been foretold came to pass."],
       "announce-rival-ahead": ["{Rival} were ahead on the trail now."],
-      "announce-debt-due": ["{Creditor} had not forgotten the debt."]
+      "announce-debt-due": ["{Creditor} had not forgotten the debt."],
+      "announce-scheme-complete": [
+        "Too late for patience: {villain} has finished what was begun, and now waits for the company.",
+        "The enemy’s plan is complete. There is nothing left to learn, only {villain} to face.",
+        "Word comes all at once: {villain} is ready. The company must go now, whatever it knows."
+      ],
+      "announce-trail-cold": [
+        "The tracks fade, the witnesses fall silent, and {villain} slips away into the wide world.",
+        "Nothing more to follow: the trail has gone cold, and the enemy with it.",
+        "Days of searching, and every lead ends in nothing. {villain} is gone."
+      ],
+      "end-cold": [
+        "The hunt is over without a fight. The company will have to live with not knowing.",
+        "No victory, no defeat: only a trail that led nowhere.",
+        "The company turns back with empty hands and a name it will not forget."
+      ],
+      "end-cold-escaped": [
+        "{villain} got away without a fight. Somewhere, the enemy is already starting again.",
+        "The trail went cold, and {villain} with it. The company will hear that name again.",
+        "No battle, no ending: {villain} slipped through the company’s fingers, for now."
+      ]
     },
     "epic": {
       "opening": [
@@ -8954,6 +8974,26 @@
       ],
       "announce-debt-due": [
         "Old debts have long memories, and {creditor} longer still."
+      ],
+      "announce-scheme-complete": [
+        "The hour is come! {villain} stands ready, and the heroes must ride to meet their fate!",
+        "Hear the drums of doom: the dark plan is complete, and the last battle calls!",
+        "No more searching, no more waiting: the enemy’s work is done, and the storm breaks now!"
+      ],
+      "announce-trail-cold": [
+        "Alas! The shadows swallow every trace, and {villain} vanishes like smoke on the wind!",
+        "The trail grows cold as winter stone, and the enemy escapes the heroes’ wrath!",
+        "Lost! Every road leads to silence, and {villain} is gone into the dark!"
+      ],
+      "end-cold": [
+        "No song of triumph tonight, only the long road home and a vow to return!",
+        "The quest fades into mist, but heroes do not forget!",
+        "Empty-handed, but unbroken! The tale is not over!"
+      ],
+      "end-cold-escaped": [
+        "{villain} escapes into legend, but the heroes swear: the hunt will begin anew!",
+        "The enemy flees beyond the edge of the map! One day, the reckoning will come!",
+        "Gone, {villain}, gone into the night! But no shadow hides forever!"
       ]
     },
     "sarcastic": {
@@ -9107,7 +9147,27 @@
       ],
       "announce-omen-fulfilled": ["Remember that ominous thing? Well."],
       "announce-rival-ahead": ["{Rival} were winning. Naturally."],
-      "announce-debt-due": ["Guess who remembered the loan."]
+      "announce-debt-due": ["Guess who remembered the loan."],
+      "announce-scheme-complete": [
+        "While the company took its time, {villain} finished the job. Ready or not, here it comes.",
+        "Good news: no more clues to find. Bad news: {villain} is done plotting.",
+        "The plan is complete, and nobody stopped it. Off to the final fight, then, prepared or otherwise."
+      ],
+      "announce-trail-cold": [
+        "And the trail goes cold. Somewhere, {villain} is laughing, probably.",
+        "Nothing. Not a footprint, not a rumour. The enemy has simply wandered off.",
+        "The company searched every corner, except the right one. {villain} is gone."
+      ],
+      "end-cold": [
+        "Well, that was a long walk for nothing.",
+        "No fight, no glory, no refund.",
+        "The company lost the trail, and most of its dignity."
+      ],
+      "end-cold-escaped": [
+        "{villain} got away. Without even having to fight. Impressive, really.",
+        "The enemy escaped by the simple trick of not being found. Someone write that down.",
+        "Somewhere, {villain} is enjoying the company’s failure. At least someone is happy."
+      ]
     }
   },
   "items": {

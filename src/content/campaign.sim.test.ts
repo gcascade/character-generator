@@ -93,7 +93,7 @@ describe('campaign simulations (spec 018)', () => {
   // 1,000 arcs: 500 campaigns of two arcs (or fewer, when the company falls).
   const runs = Array.from({ length: 500 }, (_, i) => play(i, 2));
 
-  it('reaches every climax or a game over within 12 situations (and the preparations)', () => {
+  it('reaches every climax, a cold trail or a game over within the pace ceiling (spec 021)', () => {
     for (const { state } of runs) {
       const arcs = new Map<number, Set<string>>();
       let arc = 0;
@@ -108,23 +108,26 @@ describe('campaign simulations (spec 018)', () => {
         if (!arcs.has(arc)) arcs.set(arc, new Set());
         arcs.get(arc)!.add(`${e.situationId}`);
       }
-      // Spec 020 stage 2: preparing at the point of no return adds a situation each time.
+      // Spec 021 stage 1: no drawn length; the hidden ceiling forces the confrontation (one more scene).
       for (const told of arcs.values())
-        expect(told.size).toBeLessThanOrEqual(12 + CAMPAIGN.tuning.prepareMax);
+        expect(told.size).toBeLessThanOrEqual(
+          CAMPAIGN.tuning.pace.paceCeiling + 1,
+        );
       expect(
         state.pending?.kind === 'arcEnd' || state.ending === 'gameover',
       ).toBe(true);
     }
   });
 
-  it('ends arcs in all three ways, none above 60%', () => {
+  it('ends arcs in all four ways, none above 60%', () => {
     const endings: Record<ArcEnding, number> = {
       victory: 0,
       bittersweet: 0,
       defeat: 0,
+      cold: 0,
     };
     for (const { state } of runs) for (const e of state.endings) endings[e]++;
-    const total = endings.victory + endings.bittersweet + endings.defeat;
+    const total = Object.values(endings).reduce((a, b) => a + b, 0);
     expect(total).toBeGreaterThan(900);
     for (const count of Object.values(endings)) {
       expect(count).toBeGreaterThan(0);
@@ -220,8 +223,9 @@ describe('campaign simulations (spec 018)', () => {
       }
     }
     expect(share(hungry, arcs)).toBeGreaterThan(0.01);
-    // Spec 020 stage 5's harder scenes cost days: about half the arcs see hunger (the sample moves by ±0.02).
-    expect(share(hungry, arcs)).toBeLessThan(0.55);
+    // Spec 020 stage 5's harder scenes cost days, and spec 021's paced arcs run longer when the trail is hard: a bit
+    // more than half the arcs see hunger (the sample moves by ±0.02).
+    expect(share(hungry, arcs)).toBeLessThan(0.65);
     expect(share(first, arcs)).toBeGreaterThan(0.05);
     expect(share(last, arcs)).toBeLessThanOrEqual(0.5);
     expect(swift).toBeGreaterThan(0);

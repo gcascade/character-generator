@@ -3,7 +3,6 @@
  */
 import type { Campaign, CampaignState, Entry } from '../types/campaign';
 import {
-  arcPlan,
   choose,
   isClimax,
   situationById,
@@ -71,7 +70,7 @@ const begun = (e: Entry) => {
 describe('campaign plot simulations (spec 020)', () => {
   const runs = Array.from({ length: CAMPAIGNS }, (_, i) => play(i));
 
-  it('plays every arc in three acts, announced, vigils first, lengths unchanged', () => {
+  it('plays every arc in three acts, announced, vigils first, ended by its pace (spec 021)', () => {
     let arcs = 0;
     let finished = 0;
     for (const { campaign, state } of runs) {
@@ -82,17 +81,19 @@ describe('campaign plot simulations (spec 020)', () => {
         let act: keyof typeof counts = 'lead';
         let vigils = 0;
         let vigilOpen = false;
-        let prepared = 0;
         let noReturn = false;
         for (const e of entries) {
           // Stage 2: the point of no return comes before the confrontation's vigil.
           if (e.kind === 'noReturn') {
             expect(act).toBe('hunt');
             noReturn = e.option === 'strike';
-            if (e.option === 'prepare') prepared++;
           }
+          // Spec 021 stage 1: the company strikes, or the scheme forces the confrontation.
           if (e.kind === 'vigil' && act === 'hunt') {
-            expect(noReturn, 'the point of no return first').toBe(true);
+            const forced = entries.some(
+              (x) => x.announce === 'scheme-complete',
+            );
+            expect(noReturn || forced, 'struck or forced').toBe(true);
           }
           if (e.kind === 'vigil') {
             vigils++;
@@ -122,16 +123,21 @@ describe('campaign plot simulations (spec 020)', () => {
         const ended =
           entries.some((e) => e.kind === 'arcEnd') ||
           (arc === state.arc && state.pending?.kind === 'arcEnd');
-        if (ended) {
+        const cold = entries.some((e) => e.announce === 'trail-cold');
+        if (ended && !cold) {
           finished++;
           expect(vigils).toBe(2);
-          expect(counts.lead).toBeGreaterThanOrEqual(2);
-          expect(counts.hunt).toBeGreaterThanOrEqual(2);
+          expect(counts.lead).toBeGreaterThanOrEqual(T.pace.leadMin);
+          expect(counts.hunt).toBeGreaterThanOrEqual(1);
           expect(counts.confrontation).toBe(1);
-          expect(prepared).toBeLessThanOrEqual(T.prepareMax);
-          expect(counts.lead + counts.hunt + 1).toBe(
-            arcPlan(campaign.seed, arc).length + prepared,
+          // No drawn length: only the hidden ceiling bounds the arc.
+          expect(counts.lead + counts.hunt).toBeLessThanOrEqual(
+            T.pace.paceCeiling,
           );
+        } else if (ended) {
+          // A cold trail ends the arc before any confrontation.
+          finished++;
+          expect(counts.confrontation).toBe(0);
         }
       });
     }

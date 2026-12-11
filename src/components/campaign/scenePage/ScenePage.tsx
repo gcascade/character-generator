@@ -4,7 +4,7 @@ import {
 } from '@mui/icons-material';
 import { Box, ButtonBase, Typography } from '@mui/material';
 import React, { FC, ReactNode, useState } from 'react';
-import { dangerOf, seasonOf, townOf } from '../../../content/campaign';
+import { dangerHere, seasonOf, townOf } from '../../../content/campaign';
 import { iconOf } from '../../../content/campaignMap';
 import { standingOf } from '../../../content/campaignMarks';
 import { placeTitle } from '../../../content/campaignText';
@@ -81,7 +81,7 @@ const ScenePage: FC<ScenePageProps> = ({ campaign, state, children }) => {
   const standing = state.town ? standingOf(state, state.town.place) : 'neutral';
   const building = state.pending?.kind === 'service' && state.pending.building;
   const BuildingIcon = building ? BUILDING_ICONS[building] : undefined;
-  const danger = dangerOf(place);
+  const danger = dangerHere(state);
   const sky =
     state.pending?.kind === 'situation' ? state.situation?.sky : undefined;
   const previous = previousScene(campaign, state, locale);
