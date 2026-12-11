@@ -171,7 +171,49 @@ export const MOVES: readonly MoveId[] = [
 /** What became of a lieutenant. */
 export type LieutenantFate = 'unmet' | 'met' | 'beaten' | 'spared' | 'escaped';
 /** What became of an adversary at the end of an arc that was not a victory (or a victory: beaten). */
-export type VillainFate = 'escaped' | 'fallen' | 'banished' | 'holds';
+export type VillainFate =
+  | 'escaped'
+  | 'fallen'
+  | 'banished'
+  | 'holds'
+  /** Spec 021 stage 2: how a duel ends for the adversary (append only). */
+  | 'taken'
+  | 'slain'
+  | 'broken'
+  | 'surrendered'
+  | 'bargained';
+
+/** Spec 021 stage 2: what the adversary does between two exchanges of the confrontation. */
+export type DuelAction =
+  | 'press'
+  | 'reinforce'
+  | 'flee'
+  | 'bargain'
+  | 'surrender'
+  | 'sacrifice'
+  | 'turn';
+
+/** Spec 021 stage 2: the confrontation as a duel of wills. Replayed, never stored, never shown as numbers. */
+export type Duel = {
+  /** The adversary's resolve, and where it started. */
+  foe: number;
+  foeStart: number;
+  /** The company's resolve, and where it started. */
+  company: number;
+  companyStart: number;
+  exchanges: number;
+  actions: DuelAction[];
+  /** Extra wear on the company's next failure (reinforcements). */
+  reinforced: number;
+  /** The next exchange is a chase. */
+  fleeing: boolean;
+};
+
+/** Spec 021 stage 2: the fight in words. */
+export type FightWord = {
+  foe: 'falters' | 'wavers' | 'holds' | 'presses';
+  company: 'holds' | 'strained' | 'breaking';
+};
 export type FoeFate = 'escaped' | 'beaten';
 
 /** Spec 020 stage 5: lasting injuries (append only). */
@@ -347,7 +389,13 @@ export type Stop = { place: Place; arc: number };
 export type Who = 'actor' | 'other' | 'all' | 'weakest';
 
 /** Spec 021 stage 1: `cold`, the trail went cold and the adversary slipped away. */
-export type ArcEnding = 'victory' | 'bittersweet' | 'defeat' | 'cold';
+export type ArcEnding =
+  | 'victory'
+  | 'bittersweet'
+  | 'defeat'
+  | 'cold'
+  /** Spec 021 stage 2: the adversary fled the confrontation (never a victory). */
+  | 'escape';
 
 export type Effect =
   | { gold: number }
@@ -541,6 +589,9 @@ export type Villain = {
   moves?: MoveId[];
   /** Villains added later are drawn for new arcs only. */
   since?: number;
+  /** Spec 021 stage 2: how a beaten duel may end for this villain, and what its bargain leaves. */
+  fates?: VillainFate[];
+  bargain?: { mark: 'debt' | 'vow' | 'curse' };
 };
 export type Goal = {
   id: string;
@@ -676,6 +727,8 @@ export type Tuning = {
   omenAfter: number;
   /** Spec 021 stage 1: the arc's pace (research R2). Never shown. */
   pace: PaceTuning;
+  /** Spec 021 stage 2. */
+  duel: DuelTuning;
   /** Spec 020 stage 3: the sky's weights per season, and what it does to rolls (`'*'` = every other skill). */
   sky: {
     weights: Record<
@@ -686,6 +739,35 @@ export type Tuning = {
       Record<TimeOfDay | Weather, Partial<Record<string, number>>>
     >;
   };
+};
+
+export type DuelTuning = {
+  /** Starting resolves, and what adds to them. */
+  foe: number;
+  company: number;
+  bossResolve: number;
+  lieutenantResolve: number;
+  memberResolve: number;
+  memberResolveMax: number;
+  deathsDoorResolve: number;
+  /** Wear by outcome: on the adversary, and on the company. */
+  wear: Record<
+    'critical-success' | 'success' | 'failure' | 'critical-failure',
+    { foe: number; company: number }
+  >;
+  /** A failure costs the adversary up to this much too (drawn). */
+  failureFoeWear: number;
+  weaknessWear: number;
+  wardWear: number;
+  reinforceWear: number;
+  /** The chance the adversary acts after an exchange, and how it chooses (by how the fight goes). */
+  actionChance: number;
+  actionWeights: Record<
+    'losing' | 'even' | 'winning',
+    Record<DuelAction, number>
+  >;
+  /** Exchanges after which the adversary gets away. */
+  duelCeiling: number;
 };
 
 export type PaceTuning = {
@@ -843,6 +925,8 @@ export type Decision =
       actor?: string;
       /** Boss fights (stage 4): how shaken the enemy is, 0–3 (told in words). */
       pressure?: number;
+      /** Spec 021 stage 2: the confrontation's state in words, the adversary's last action, a chase. */
+      duel?: { words: FightWord; action?: DuelAction; chase?: true };
       options: OptionView[];
     }
   | { kind: 'crossroads'; options: OptionView[] }
@@ -860,7 +944,10 @@ export type Decision =
   | { kind: 'watch'; act: Act; options: OptionView[] }
   | { kind: 'camp'; act: Act; options: OptionView[] }
   /** Spec 020 stage 2: strike now, or prepare a little more. */
-  | { kind: 'noReturn'; options: OptionView[] };
+  | { kind: 'noReturn'; options: OptionView[] }
+  /** Spec 021 stage 2: the adversary offers a bargain (accept, refuse) or surrenders (spare, strike). */
+  | { kind: 'bargain'; options: OptionView[] }
+  | { kind: 'surrender'; options: OptionView[] };
 
 /** Narrator announcements told by the engine itself (stage 2). */
 export type Announcement =
@@ -898,7 +985,9 @@ export type Announcement =
   | 'debt-due'
   /** Spec 021 stage 1: the scheme forces the confrontation, the trail goes cold. */
   | 'scheme-complete'
-  | 'trail-cold';
+  | 'trail-cold'
+  /** Spec 021 stage 2: the adversary acts during the confrontation. */
+  | `duel-${DuelAction}`;
 
 export type Entry = {
   kind:
@@ -914,7 +1003,12 @@ export type Entry = {
     | 'watch'
     | 'camp'
     /** Spec 020 stage 2: the point of no return. */
-    | 'noReturn';
+    | 'noReturn'
+    /** Spec 021 stage 2: the answer to a bargain or a surrender. */
+    | 'bargain'
+    | 'surrender';
+  /** Spec 021 stage 2: an exchange of the confrontation (the fight in words after it, a chase). */
+  duel?: { words: FightWord; chase?: true };
   /** Vigil entries (spec 020): the act about to begin. */
   act?: Act;
   /** Recruit entries (stage 4): whether the newcomer was welcomed. */
@@ -1135,6 +1229,8 @@ export type CampaignState = {
   /** Spec 021 stage 1: the arc's pace (rules ≥ 6), and a twist due once the scheme reaches its second stage. */
   pace?: Pace;
   twistDue?: boolean;
+  /** Spec 021 stage 2: the confrontation while it lasts. */
+  duel?: Duel;
   /** Clues studied at a vigil, and what the watch saw (knowledge only). */
   studied: string[];
   seen: string[];

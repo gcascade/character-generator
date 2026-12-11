@@ -9,6 +9,9 @@ const MESSAGES: Record<Locale, Record<MessageKey, string>> = { en, fr };
 
 const PARAM = /\{(\w+)\}/g;
 
+/** Whether a key built at run time is a UI text (spec 021: arc-end titles per fate). */
+export const isMessageKey = (key: string): key is MessageKey => key in en;
+
 /** Looks up a UI text and fills its `{param}` placeholders. */
 export const translate = (
   locale: Locale,

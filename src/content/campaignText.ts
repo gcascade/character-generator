@@ -1,4 +1,4 @@
-import type { Locale } from '../i18n';
+import { isMessageKey, type Locale } from '../i18n';
 import type { Character, Gender } from '../types/character';
 import type {
   ArcEnding,
@@ -266,7 +266,9 @@ export type RenderedDecision = {
     | 'recruit'
     | 'watch'
     | 'camp'
-    | 'noReturn';
+    | 'noReturn'
+    | 'bargain'
+    | 'surrender';
   /** The scene (or follow-up) text; empty for an arc end. */
   text: string;
   /** The member the scene names, if any. */
@@ -368,6 +370,28 @@ export const renderDecision = (
           detail: [fill(texts.hints[id], [], villain), ...risks].join(' '),
         };
       }),
+    };
+  }
+  if (pending.kind === 'bargain' || pending.kind === 'surrender') {
+    // Spec 021 stage 2: the adversary offers a bargain, or lays down its arms.
+    const duel = CAMPAIGN_TEXTS[locale].duel;
+    const villain = villainOf(campaign, state.arc, locale);
+    const random = createRandom(`${campaign.seed}:duel:offer:${state.index}`);
+    const prompt =
+      pending.kind === 'bargain'
+        ? random.pick(duel.bargain.offer[bargainMark(campaign, state.arc)])
+        : random.pick(duel.surrender.offer);
+    const labels: Record<string, string> =
+      pending.kind === 'bargain'
+        ? duel.bargain.options
+        : duel.surrender.options;
+    return {
+      kind: pending.kind,
+      text: fill(prompt, [], villain),
+      options: pending.options.map((o) => ({
+        ...o,
+        label: fill(labels[o.id] ?? o.id, [], villain),
+      })),
     };
   }
   if (pending.kind === 'recruit') {
@@ -542,6 +566,18 @@ export const renderEntry = (
       createRandom(`${campaign.seed}:noReturn:told:${entry.index}`).pick(
         texts.told[entry.option === 'prepare' ? 'prepare' : 'strike'],
       ),
+      [],
+      villainOf(campaign, arc, locale),
+    );
+  }
+  if (entry.kind === 'bargain' || entry.kind === 'surrender') {
+    const duel = CAMPAIGN_TEXTS[locale].duel;
+    const told: Record<string, string[]> =
+      entry.kind === 'bargain' ? duel.bargain.told : duel.surrender.told;
+    const lines = told[entry.option ?? ''] ?? [];
+    if (!lines.length) return '';
+    return fill(
+      createRandom(`${campaign.seed}:duel:told:${entry.index}`).pick(lines),
       [],
       villainOf(campaign, arc, locale),
     );
@@ -800,6 +836,11 @@ export const endLine = (
     : `end-${ending}`;
 };
 
+/** Spec 021 stage 2: what the villain's bargain leaves (a debt by default). */
+export const bargainMark = (campaign: Campaign, arc: number) =>
+  CAMPAIGN.villains.find((v) => v.id === arcOf(campaign, arc).villainId)
+    ?.bargain?.mark ?? 'debt';
+
 /** Spec 020 stage 4: the arc's end title, with the adversary's fate when it is told apart. */
 export const endTitleKey = (
   state: CampaignState,
@@ -807,8 +848,10 @@ export const endTitleKey = (
   ending: ArcEnding,
 ) => {
   const fate = state.arcEnds.find((e) => e.arc === arc)?.fate;
-  return ending !== 'victory' && ending !== 'cold' && fate && fate !== 'beaten'
-    ? (`arcEnd.title.${ending}.${fate}` as const)
+  const own = `arcEnd.title.${ending}.${fate}`;
+  // Spec 021 stage 2: a title of its own for each fate that has one (a duel's victories name the fate too).
+  return ending !== 'cold' && fate && fate !== 'beaten' && isMessageKey(own)
+    ? own
     : (`arcEnd.title.${ending}` as const);
 };
 
