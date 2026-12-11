@@ -125,6 +125,7 @@ describe('campaign simulations (spec 018)', () => {
       bittersweet: 0,
       defeat: 0,
       cold: 0,
+      escape: 0,
     };
     for (const { state } of runs) for (const e of state.endings) endings[e]++;
     const total = Object.values(endings).reduce((a, b) => a + b, 0);

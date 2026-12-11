@@ -1285,3 +1285,97 @@ describe('campaign content, spec 021 stage 1: pace', () => {
     }
   });
 });
+
+describe('campaign content, spec 021 stage 2: the duel', () => {
+  const ACTIONS = [
+    'press',
+    'reinforce',
+    'flee',
+    'bargain',
+    'surrender',
+    'sacrifice',
+    'turn',
+  ];
+  const ENDS = [
+    'end-escape',
+    'end-escape-escaped',
+    'end-bittersweet-bargained',
+    ...['taken', 'slain', 'broken', 'banished', 'surrendered'].map(
+      (f) => `end-victory-${f}`,
+    ),
+    ...['taken', 'slain', 'broken', 'surrendered'].map(
+      (f) => `end-bittersweet-${f}`,
+    ),
+  ];
+  const ALLOWED: Record<string, string[]> = {
+    sacrifice: ['lieutenant', 'villain'],
+    turn: ['npc', 'villain'],
+  };
+
+  it('gives every villain fates and a bargain', () => {
+    const fates = ['taken', 'slain', 'broken', 'banished'];
+    for (const v of CAMPAIGN.villains) {
+      expect(v.fates?.length, v.id).toBeGreaterThanOrEqual(2);
+      expect(v.fates!.length, v.id).toBeLessThanOrEqual(4);
+      for (const f of v.fates!) expect(fates, v.id).toContain(f);
+      expect(['debt', 'vow', 'curse'], v.id).toContain(v.bargain?.mark);
+    }
+  });
+
+  it('tells every action and end in every voice, with only the allowed names', () => {
+    for (const texts of [en, fr]) {
+      for (const [name, voice] of Object.entries(texts.narrator)) {
+        const lines = voice as Record<string, string[]>;
+        for (const action of ACTIONS) {
+          const told = lines[`announce-duel-${action}`];
+          expect(told?.length, `${name}.${action}`).toBeGreaterThanOrEqual(3);
+          for (const line of told)
+            for (const p of params(line))
+              expect(ALLOWED[action] ?? ['villain'], line).toContain(p);
+        }
+        for (const end of ENDS) {
+          expect(lines[end]?.length, `${name}.${end}`).toBeGreaterThanOrEqual(
+            3,
+          );
+          for (const line of lines[end])
+            for (const p of params(line))
+              expect(['villain'], line).toContain(p);
+        }
+      }
+    }
+  });
+
+  it('writes the duel’s own texts in both languages, alike', () => {
+    for (const texts of [en, fr]) {
+      const duel = texts.duel;
+      expect(duel.chase.length).toBeGreaterThan(0);
+      for (const word of ['falters', 'wavers', 'holds', 'presses'] as const)
+        expect(duel.prompt[word].length, word).toBeGreaterThan(0);
+      for (const outcome of ROLLED_OUTCOMES)
+        expect(duel.exchange[outcome].length, outcome).toBeGreaterThan(0);
+      for (const outcome of ['critical-success', 'success'] as const)
+        expect(duel.approach[outcome]?.length, outcome).toBeGreaterThan(0);
+      for (const mark of ['debt', 'vow', 'curse'] as const)
+        expect(duel.bargain.offer[mark].length, mark).toBeGreaterThan(0);
+      expect(duel.surrender.offer.length).toBeGreaterThan(0);
+    }
+    const shape = (value: unknown): unknown =>
+      Array.isArray(value)
+        ? value.length
+        : typeof value === 'object' && value
+          ? Object.fromEntries(
+              Object.entries(value).map(([k, v]) => [k, shape(v)]),
+            )
+          : typeof value;
+    expect(shape(fr.duel)).toEqual(shape(en.duel));
+    for (const [path, text] of strings(en.duel)) {
+      const twin = strings(fr.duel).find(([p]) => p === path)?.[1] ?? '';
+      expect(params(twin), path).toEqual(params(text));
+      for (const p of params(text))
+        expect(['actor', 'villain'], path).toContain(p);
+      expect(text, path).not.toMatch(/\d/);
+    }
+    for (const [path, text] of strings(fr.duel))
+      expect(text, path).not.toMatch(/\d/);
+  });
+});

@@ -17,6 +17,8 @@ import {
   type Campaign,
   type CampaignState,
   type Decision,
+  type DuelAction,
+  type VillainFate,
   type DireFamily,
   type FoeFate,
   type DireId,
@@ -63,6 +65,7 @@ import {
   actAt,
   actPlan,
   actsOf,
+  hasDuel,
   hasPace,
   PLOT_RULES,
   rulesOf,
@@ -76,6 +79,16 @@ import {
   startPace,
 } from './campaignPace';
 import { skyModifiers, skyOf } from './campaignSky';
+import {
+  adversaryAction,
+  duelEnd,
+  fightWords,
+  startDuel,
+  turnable,
+  unbeatenLieutenants,
+  wear,
+  type DuelEnd,
+} from './campaignDuel';
 import {
   clueModifiers,
   cluesFor,
@@ -953,8 +966,20 @@ const situationDecision = (
     situationId: situation.id,
     node: current.node,
     ...(current.actor && { actor: current.actor }),
-    ...(situation.kind === 'boss' && {
-      pressure: pressureLevel(current.pressure ?? 0, situation.threshold ?? 1),
+    ...(situation.kind === 'boss' &&
+      !(hasDuel(campaign, state.arc) && isClimax(situation)) && {
+        pressure: pressureLevel(
+          current.pressure ?? 0,
+          situation.threshold ?? 1,
+        ),
+      }),
+    // Spec 021 stage 2: the fight in words, the adversary's last action, a chase.
+    ...(state.duel && {
+      duel: {
+        words: fightWords(state.duel),
+        ...(state.duel.last && { action: state.duel.last }),
+        ...(state.duel.fleeing && { chase: true as const }),
+      },
     }),
     options: withFavourSlots(
       state,
@@ -2373,6 +2398,8 @@ const finishSituation = (
   situation: Situation,
   result: Result,
   outcome: Outcome,
+  /** Spec 021 stage 2: how the duel ended, when the confrontation was one. */
+  end?: DuelEnd,
 ) => {
   state.situation = undefined;
   // Errands are told on the way out of a town, outside the arc's count (stage 4).
@@ -2407,14 +2434,17 @@ const finishSituation = (
     tellScheme(state, campaign);
   }
   if (isClimax(situation)) {
-    const ending = endingWithClues(
-      endingOf(state, result, outcome),
-      outcome,
-      campaign,
-      state,
-    );
+    const ending = end
+      ? duelEnding(state, campaign, end, outcome)
+      : endingWithClues(
+          endingOf(state, result, outcome),
+          outcome,
+          campaign,
+          state,
+        );
     state.endings[state.arc] = ending;
-    closeArc(state, campaign, ending);
+    closeArc(state, campaign, ending, end?.fate);
+    state.duel = undefined;
     state.pending = arcEndDecision(ending);
     return;
   }
@@ -2499,6 +2529,8 @@ const closeArc = (
   state: CampaignState,
   campaign: Campaign,
   ending: ArcEnding,
+  /** Spec 021 stage 2: the fate a duel gave the adversary. */
+  told?: VillainFate,
 ) => {
   const last = state.log.at(-1);
   const ctx = contextFor(state, campaign, 'arcEnd');
@@ -2508,13 +2540,15 @@ const closeArc = (
   );
   const fate = !hasAdversary(campaign, state.arc)
     ? undefined
-    : ending === 'victory'
-      ? ('beaten' as const)
-      : ending === 'cold'
-        ? ('escaped' as const)
-        : (fateOfEntry(
-            state.log.findLast((e) => e.kind === 'situation' && !e.inTown),
-          ) ?? 'escaped');
+    : told
+      ? told
+      : ending === 'victory'
+        ? ('beaten' as const)
+        : ending === 'cold'
+          ? ('escaped' as const)
+          : (fateOfEntry(
+              state.log.findLast((e) => e.kind === 'situation' && !e.inTown),
+            ) ?? 'escaped');
   state.arcEnds.push({
     arc: state.arc,
     ending,
@@ -2604,6 +2638,9 @@ const resolveSituation = (
   const option = situation?.nodes[current.node]?.options[choice];
   const view = state.pending?.options[choice];
   if (!situation || !option || !view?.available) return false;
+  // Spec 021 stage 2: the confrontation is a duel; its first roll is the first exchange.
+  const duelMode = hasDuel(campaign, state.arc) && isClimax(situation);
+  if (duelMode) state.duel ??= startDuel(campaign, state);
   const random = campaignDice.stream(`${campaign.seed}:roll:${state.index}`);
   const actor = view.actor;
   const others = freeMembers(state).filter((id) => id !== actor);
@@ -2693,7 +2730,7 @@ const resolveSituation = (
     }
   }
   // A boss gives way under pressure (research R11).
-  if (current.pressure !== undefined) {
+  if (current.pressure !== undefined && !duelMode) {
     if (outcome === 'critical-success') current.pressure += 2;
     else if (outcome === 'success') current.pressure += 1;
   }
@@ -2722,6 +2759,31 @@ const resolveSituation = (
     }
   }
   if (actor) state.members[actor].lastFeatured = state.index;
+  // Spec 021 stage 2: the exchange wears a side down; a lost chase lets the adversary go.
+  let fight: Entry['duel'];
+  let chaseLost = false;
+  const early =
+    duelMode && !!result.ending && !isTerminal(situation, current.node);
+  if (duelMode && state.duel) {
+    const chase = state.duel.fleeing;
+    state.duel = wear(
+      campaign,
+      state,
+      { ...state.duel, fleeing: false, last: undefined },
+      outcome,
+    );
+    chaseLost =
+      chase && (outcome === 'failure' || outcome === 'critical-failure');
+    fight = {
+      words: fightWords(state.duel),
+      ...(chase && { chase: true as const }),
+      ...(early
+        ? { text: 'approach' as const }
+        : isTerminal(situation, current.node)
+          ? { text: 'exchange' as const }
+          : {}),
+    };
+  }
   const adversary = adversaryAfter(ctx, situation, outcome);
   const entry: Entry = {
     kind: 'situation',
@@ -2743,6 +2805,7 @@ const resolveSituation = (
     ...(current.rival && { rival: current.rival }),
     ...(roll !== undefined &&
       view.modifiers.some((m) => m.source === 'move') && { warded: true }),
+    ...(fight && { duel: fight }),
     ...adversary,
     outcome,
     effects: ctx.applied,
@@ -2781,6 +2844,13 @@ const resolveSituation = (
   }
   expire(state);
   if (overIfNobody(state)) return true;
+  if (duelMode) {
+    continueDuel(state, campaign, situation, current, option, result, outcome, {
+      chaseLost,
+      early,
+    });
+    return true;
+  }
   const beaten =
     situation.threshold !== undefined &&
     current.node !== 'beaten' &&
@@ -2813,6 +2883,218 @@ const resolveSituation = (
     return true;
   }
   finishSituation(state, campaign, situation, result, outcome);
+  return true;
+};
+
+// --- The duel (spec 021 stage 2, research R3) -------------------------------------
+
+/** A climax node whose options lead nowhere further: the adversary's own ground (a boss's `beaten` node aside). */
+const isTerminal = (situation: Situation, node: string) =>
+  node !== 'beaten' &&
+  !!situation.nodes[node]?.options.every((o) =>
+    Object.values(o.outcomes).every((r) => !r?.next),
+  );
+
+const terminalNode = (situation: Situation) =>
+  Object.keys(situation.nodes).find((n) => isTerminal(situation, n)) ?? 'start';
+
+/** A duel's ending: a victory paid with a life is bittersweet, and spec 020's clues still weigh on a victory. */
+const duelEnding = (
+  state: CampaignState,
+  campaign: Campaign,
+  end: DuelEnd,
+  outcome: Outcome,
+): ArcEnding => {
+  if (end.ending !== 'victory') return end.ending;
+  const lost = state.log.some((e) => e.effects.some((x) => x.kind === 'death'));
+  return endingWithClues(
+    lost ? 'bittersweet' : 'victory',
+    outcome,
+    campaign,
+    state,
+  );
+};
+
+const duelChoice = (
+  kind: 'bargain' | 'surrender',
+  ids: string[],
+): Decision => ({
+  kind,
+  options: ids.map((id, index) => ({
+    index,
+    id,
+    modifiers: [],
+    available: true,
+  })),
+});
+
+/**
+ * After an exchange: the fight may be over; else the adversary may act (told by the narrator), and the next exchange
+ * is offered on the climax's next node, or on the adversary's own ground once the approach is over.
+ */
+const continueDuel = (
+  state: CampaignState,
+  campaign: Campaign,
+  situation: Situation,
+  current: NonNullable<CampaignState['situation']>,
+  option: SceneOption,
+  result: Result,
+  outcome: Outcome,
+  { chaseLost, early }: { chaseLost: boolean; early: boolean },
+) => {
+  const duel = state.duel!;
+  const over = duelEnd(campaign, state, duel, option.approach, chaseLost);
+  if (over) {
+    finishSituation(state, campaign, situation, result, outcome, over);
+    return;
+  }
+  const node =
+    result.next && situation.nodes[result.next]
+      ? result.next
+      : early
+        ? terminalNode(situation)
+        : current.node;
+  state.situation = { ...current, node };
+  if (current.actor && state.members[current.actor].status !== 'free') {
+    state.situation.actor = freeMembers(state)[0];
+  }
+  const action = adversaryAction(campaign, state, duel);
+  if (action) {
+    const after = takeAction(state, campaign, action);
+    if (after === 'decision') return;
+    if (after) {
+      finishSituation(state, campaign, situation, result, outcome, after);
+      return;
+    }
+  }
+  state.pending = situationDecision(state, campaign);
+};
+
+/** The adversary acts between two exchanges; returns how the fight ended, or `'decision'` for a bargain or surrender. */
+const takeAction = (
+  state: CampaignState,
+  campaign: Campaign,
+  action: DuelAction,
+): DuelEnd | 'decision' | undefined => {
+  const duel = state.duel!;
+  duel.actions.push(action);
+  duel.last = action;
+  const effects: AppliedEffect[] = [];
+  const extra: Partial<Entry> = {};
+  let cast: string | undefined;
+  if (action === 'press') duel.company = Math.max(0, duel.company - 1);
+  if (action === 'reinforce') duel.reinforced += T.duel.reinforceWear;
+  if (action === 'flee') duel.fleeing = true;
+  if (action === 'sacrifice') {
+    const lieutenant = unbeatenLieutenants(campaign, state)[0];
+    if (lieutenant) {
+      state.lieutenants[lieutenant] = 'beaten';
+      extra.lieutenant = lieutenant;
+      duel.foe += 1;
+    }
+  }
+  if (action === 'turn') {
+    cast = turnable(campaign, state);
+    if (cast) {
+      const before = state.attitudes[cast] ?? 0;
+      const value = Math.min(before, -2);
+      state.attitudes[cast] = value;
+      if (value !== before)
+        effects.push({ kind: 'attitude', cast, value, by: value - before });
+    }
+    duel.company = Math.max(0, duel.company - 1);
+  }
+  announce(state, `duel-${action}`, effects, undefined, cast, extra);
+  if (action === 'bargain') {
+    state.pending = duelChoice('bargain', ['refuse', 'accept']);
+    return 'decision';
+  }
+  if (action === 'surrender') {
+    state.pending = duelChoice('surrender', ['spare', 'strike']);
+    return 'decision';
+  }
+  return duelEnd(campaign, state, duel);
+};
+
+/**
+ * The company's answer to a bargain (accept: a bitter end and the adversary's mark; refuse: the fight goes on) or a
+ * surrender (spare: the adversary is taken alive; strike: slain, and good members disapprove).
+ */
+const resolveDuelChoice = (
+  state: CampaignState,
+  campaign: Campaign,
+  choice: number,
+) => {
+  const pending = state.pending;
+  const current = state.situation;
+  const situation = current && situationOf(current.id);
+  if (
+    !pending ||
+    (pending.kind !== 'bargain' && pending.kind !== 'surrender') ||
+    !situation
+  ) {
+    return false;
+  }
+  const view = pending.options[choice];
+  if (!view) return false;
+  const leader = current.actor ?? freeMembers(state)[0];
+  const ctx: Context = {
+    state,
+    campaign,
+    actor: leader,
+    random: createRandom(
+      `${campaign.seed}:duel:${state.arc}:${pending.kind}:${state.index}`,
+    ),
+    applied: [],
+    announced: [],
+  };
+  let end: DuelEnd | undefined;
+  if (pending.kind === 'bargain' && view.id === 'accept') {
+    const villain = arcOf(campaign, state.arc).villainId;
+    const mark =
+      CAMPAIGN.villains.find((v) => v.id === villain)?.bargain?.mark ?? 'debt';
+    if (mark === 'curse') {
+      if (leader) setDire(ctx, 'cursed', leader);
+    } else {
+      const { applied } = applyMark(
+        state,
+        campaign,
+        mark === 'debt' ? { debt: 'heavy' } : { favour: 'owing' },
+        { actor: leader, creditor: `villain:${villain}` },
+      );
+      ctx.applied.push(...applied);
+    }
+    end = { ending: 'bittersweet', fate: 'bargained' };
+  }
+  if (pending.kind === 'surrender') {
+    if (view.id === 'strike') {
+      clash(ctx, { clashes: ['good'] } as SceneOption);
+      end = { ending: 'victory', fate: 'slain' };
+    } else {
+      end = { ending: 'victory', fate: 'surrendered' };
+    }
+  }
+  const entry: Entry = {
+    kind: pending.kind,
+    option: view.id,
+    chosen: choice,
+    ...(leader && { actor: leader }),
+    outcome: 'auto',
+    effects: ctx.applied,
+    index: state.index,
+    day: state.day,
+  };
+  state.log.push(entry);
+  state.history.push(entry);
+  state.index += 1;
+  state.clock += 1;
+  flush(ctx);
+  if (overIfNobody(state)) return true;
+  if (end) {
+    finishSituation(state, campaign, situation, { effects: [] }, 'auto', end);
+    return true;
+  }
+  state.pending = situationDecision(state, campaign);
   return true;
 };
 
@@ -4035,6 +4317,9 @@ const advance = (
   }
   if (pending.kind === 'service') {
     return resolveService(state, campaign, choice);
+  }
+  if (pending.kind === 'bargain' || pending.kind === 'surrender') {
+    return resolveDuelChoice(state, campaign, choice);
   }
   if (!state.situation) return false;
   return resolveSituation(state, campaign, choice);

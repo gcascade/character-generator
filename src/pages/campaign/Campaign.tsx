@@ -501,6 +501,7 @@ const Play: FC<{ id: string }> = ({ id }) => {
                     bitter: counts('bittersweet'),
                     defeats: counts('defeat'),
                     cold: counts('cold'),
+                    escape: counts('escape'),
                   })}
                 </Typography>
               </Box>

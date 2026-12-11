@@ -6,8 +6,11 @@ import { CampaignProvider } from '@Contexts/CampaignContext';
 import { DataProvider } from '@Contexts/DataContext';
 import { PartyProvider } from '@Contexts/PartyContext';
 import {
+  bargainCampaign,
   coldCampaign,
+  duelCampaign,
   fateCampaign,
+  fledCampaign,
   playedCampaign,
   townCampaign,
   vigilCampaign,
@@ -19,7 +22,15 @@ import Campaign from './Campaign';
 
 type PageProps = {
   /** Which moment of a campaign the page opens on. */
-  state: 'scene' | 'town' | 'vigil' | 'arcEnd' | 'cold';
+  state:
+    | 'scene'
+    | 'town'
+    | 'vigil'
+    | 'arcEnd'
+    | 'cold'
+    | 'duel'
+    | 'bargain'
+    | 'fled';
 };
 
 const CAMPAIGNS: Record<PageProps['state'], () => { campaign: CampaignData }> =
@@ -29,6 +40,9 @@ const CAMPAIGNS: Record<PageProps['state'], () => { campaign: CampaignData }> =
     vigil: () => vigilCampaign('watch'),
     arcEnd: () => fateCampaign('escaped'),
     cold: () => coldCampaign(),
+    duel: () => duelCampaign('reinforce'),
+    bargain: () => bargainCampaign(),
+    fled: () => fledCampaign(),
   };
 
 /**
@@ -84,6 +98,15 @@ export const ArcEnd: Story = { args: { state: 'arcEnd' } };
 
 /** Spec 021 stage 1: an arc whose trail went cold, the adversary gone. */
 export const ColdTrail: Story = { args: { state: 'cold' } };
+
+/** Spec 021 stage 2: a confrontation in progress, told in words, after the adversary called reinforcements. */
+export const Duel: Story = { args: { state: 'duel' } };
+
+/** Spec 021 stage 2: the adversary offers a bargain. */
+export const Bargain: Story = { args: { state: 'bargain' } };
+
+/** Spec 021 stage 2: the adversary got away in the fight. */
+export const Fled: Story = { args: { state: 'fled' } };
 
 /** The same scene on a phone: the tab bar holds the sections. */
 export const Phone: Story = {

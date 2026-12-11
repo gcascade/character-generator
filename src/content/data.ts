@@ -587,6 +587,29 @@ export type CampaignTexts = {
     /** What the company did, for the journal. */
     told: { strike: string[]; prepare: string[] };
   };
+  /**
+   * Spec 021 stage 2: the confrontation as a duel. A chase's lead-in, the bargain offered (by what it leaves) and the
+   * surrender, their answers and what the company did (`{villain}`).
+   */
+  duel: {
+    chase: string[];
+    /** How the fight goes, by the adversary's word (`falters`, `wavers`, `holds`, `presses`). */
+    prompt: Record<'falters' | 'wavers' | 'holds' | 'presses', string[]>;
+    /** An approach that broke through early: the company reaches the adversary with the upper hand. */
+    approach: Partial<Record<RolledOutcome, string[]>>;
+    /** An exchange at the adversary's feet (`{actor}`, `{villain}`). */
+    exchange: Record<RolledOutcome, string[]>;
+    bargain: {
+      offer: Record<'debt' | 'vow' | 'curse', string[]>;
+      options: { accept: string; refuse: string };
+      told: { accept: string[]; refuse: string[] };
+    };
+    surrender: {
+      offer: string[];
+      options: { spare: string; strike: string };
+      told: { spare: string[]; strike: string[] };
+    };
+  };
   /** Stage 2: advice from friendly side characters, by role (`{npc}`, `{villain}`). */
   advice: Partial<Record<CastRole, string[]>>;
   /** Stage 4: a newcomer's question, and the company's refusal (`{actor}` = the recruit). */

@@ -236,6 +236,7 @@ export const chronicleOf = (
       bitter: count('bittersweet'),
       defeats: count('defeat'),
       cold: count('cold'),
+      escape: count('escape'),
     }),
     t('campaign.chronicle.days', { count: state.day }),
     t('campaign.chronicle.deaths', { count: deaths.length }),

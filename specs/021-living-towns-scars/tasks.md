@@ -229,3 +229,216 @@ length.
 Stage 1 is the MVP of spec 021: the maintainer can no longer count scenes to know when the end comes. Deliver it as its
 own PR. The other stages build on the pace: duel (2), costs (3), afflictions (4), towns (5), hubs (6), side quests (7),
 quest kinds (8) and town life (9). Each will be appended here with `/speckit-tasks` when its turn comes.
+
+---
+
+# Stage 2: the confrontation as a duel of wills (rules 7, US2)
+
+**Goal**: in a new arc, the confrontation lasts as long as the fight does. Two hidden resolves wear down exchange by
+exchange, the adversary acts between exchanges, and every ending names the adversary's fate. Older arcs replay exactly.
+
+**Independent test**: `campaign.duel.sim.test.ts` plays 1,000 duels. The exchanges range from two to at least seven,
+most duels include an adversary action, every end names a fate, and no victory ends with the adversary escaping
+(SC-002, SC-003).
+
+## Phase 5: Setup (stage 2)
+
+- [X] T020 Record the rules-6 fixture before any engine change:
+  - add a `rules6` entry to `FIXTURES` in `src/content/campaign.compat.test.ts`, with file
+    `src/content/__fixtures__/campaigns-021-rules6.json` and prefix `rules6`, like `rules5`;
+  - run `RECORD_FIXTURES=rules6 npx vitest run src/content/campaign.compat.test.ts`, import the file, and extend the
+    header comment ("on the engine of spec 021 stage 1, before stage 2").
+
+## Phase 6: Foundational (stage 2)
+
+- [X] T021 Add the duel types to `src/types/campaign.ts`, following data-model.md "Duel":
+  - `DuelAction` = `'press' | 'reinforce' | 'flee' | 'bargain' | 'surrender' | 'sacrifice' | 'turn'`;
+  - `Duel` = `{ foe: number; company: number; exchanges: number; actions: DuelAction[]; reinforced: number; fleeing:
+    boolean; pending?: 'bargain' | 'surrender' }` (resolves are never shown);
+  - `FightWord` = `{ foe: 'falters' | 'wavers' | 'holds' | 'presses'; company: 'holds' | 'strained' | 'breaking' }`;
+  - append `'taken' | 'slain' | 'broken' | 'surrendered' | 'bargained'` to `VillainFate`;
+  - append `'escape'` to `ArcEnding`, for a fight that ends with the adversary's flight, never `victory`;
+  - `CampaignState.duel?: Duel`; `Entry.duel?: { action?: DuelAction; words: FightWord; chase?: true }`;
+  - decision kinds `duel`, `bargain` (`accept` / `refuse`) and `surrender` (`spare` / `strike`);
+  - villain data `fates?: VillainFate[]` (allowed victory fates, default `['taken', 'slain', 'broken']`) and
+    `bargain?: { mark: 'debt' | 'vow' | 'curse' }`;
+  - `Tuning.duel`: `foe`, `company`, `bossResolve`, `lieutenantResolve`, `memberResolve`, `memberResolveMax`, `wear`
+    (by outcome, for foe and company), `weaknessWear`, `wardWear`, `reinforceWear`, `actionChance`, `actionWeights`
+    (`losing` / `even` / `winning`, by action), `duelCeiling`.
+  Fix every `Record<ArcEnding | VillainFate, …>` the compiler reports: the endings summary, `endTitleKey`, the
+  simulations' ending counts and `foeFateOf`. `taken`, `slain`, `broken` and `surrendered` count as `beaten`;
+  `bargained` and `escaped` as `escaped`, so the adversary can return.
+- [X] T022 [P] Add the duel data to `src/data/content/campaign.json`:
+  - `tuning.duel`, starting from research R3 (foe 6, company 5, boss +2, unbeaten lieutenant +1 each, +1 per free
+    member beyond the first up to 3, −1 when someone is at death's door, wear 3/2 against the foe on critical success
+    and success, 2/3 against the company on failure and critical failure, ceiling 12);
+  - for each villain, `fates` (two to four, fitting the villain: a lich may be `banished`, a crime lord `taken`) and
+    `bargain.mark`.
+  Run Prettier on the file.
+- [X] T023 Raise `PLOT_RULES` to 7 in `src/content/campaignPlot.ts` and add `hasDuel(campaign, arc)` (rules ≥ 7). Update
+      `withRules` in `src/content/storedCampaigns.test.ts` and any test that pins the current rules. Check that
+      `campaign.compat.test.ts` stays green with all fixtures.
+
+## Phase 7: User Story 2, the duel (stage 2)
+
+### Tests (write first; they fail until the engine exists)
+
+- [X] T024 [P] [US2] Write `src/content/campaignDuel.test.ts` (unit, pure):
+  - `startDuel` adds the boss, unbeaten-lieutenant and member bonuses, and the death's-door malus;
+  - `wear` follows `tuning.duel.wear` by outcome:
+    - a found weakness adds `weaknessWear` to each success;
+    - an active ward takes `wardWear` off until the weakness is found;
+    - `reinforced` adds to the next failure only, then resets;
+    - a failure's 0–1 wear on the foe comes from the exchange's seed;
+  - `adversaryAction`:
+    - weights follow `foe / company` (losing, even, winning);
+    - `sacrifice` only with an unbeaten lieutenant;
+    - `turn` never against a company of one;
+    - no action on a draw over `actionChance`;
+    - the same seed gives the same action;
+  - `duelEnd`:
+    - `undefined` while both resolves stand;
+    - the foe at 0 → `victory` with a fate from the villain's `fates`, shaped by the last option's approach;
+    - the company at 0 → `defeat` with `holds` or `escaped`;
+    - a lost chase or `duelCeiling` → `escape` with fate `escaped`;
+    - an accepted bargain → `bittersweet` with fate `bargained`;
+  - `fightWords` gives words only (no number), from the two resolves' share of their starts.
+- [X] T025 [P] [US2] Write `src/content/campaign.duel.sim.test.ts`: 1,000 duels (rules-7 arcs played to their
+      confrontation with seeded choices, as in `campaign.pace.sim.test.ts`). Assert:
+  - SC-002: exchanges from 2 to at least 7, and no single exchange count over 35% of duels;
+  - an adversary action in most duels, and every action reached at least once;
+  - SC-003: every end has a fate; no `victory` has fate `escaped`; every flight ends as `escape`;
+  - no duel goes past `duelCeiling`.
+  Keep it under the CI budget (fewer duels if needed, explained in the file).
+- [X] T026 [P] [US2] Write `src/content/campaign.duel.test.ts`, engine tests through `choose` with `campaignDice.stream`
+      mocked:
+  - the climax's first roll is the first exchange: after it, `state.duel` exists and the pending decision is `duel`,
+    unless that roll already broke a side;
+  - with rolls always 5, the adversary breaks within a few exchanges and the arc ends `victory` with a named fate;
+  - with rolls always 95, the company breaks and the arc ends `defeat`;
+  - a `flee` action makes the next exchange a chase: failing it ends the arc `escape`, fate `escaped`;
+  - a `bargain` gives a `bargain` decision:
+    - `accept` ends the arc `bittersweet`, fate `bargained`, and leaves the villain's mark: `debt` → a spec 020 debt
+      to `villain:<id>`, `curse` → the `cursed` dire state on the leader, `vow` → a favour owed to the villain;
+    - `refuse` goes on with the duel;
+  - a `surrender` gives a `surrender` decision:
+    - `spare` → fate `surrendered`;
+    - `strike` → fate `slain`, which offends good members through spec 018 `clashes`;
+  - a rules-6 arc of the same seed still ends on the climax node's own ending.
+
+### Engine
+
+- [X] T027 [US2] Create `src/content/campaignDuel.ts`, following contracts/engine.md "Duel":
+  - export `startDuel`, `wear`, `adversaryAction` (draw `${seed}:duel:${arc}:${n}`), `duelEnd` and `fightWords`;
+  - `duelOptions(campaign, state)` builds the exchange's options from the climax start node's options, keeping their
+    approach, skill and clue `replaces` slots; the cards keep the same count and shape as any scene;
+  - the module is pure; every draw goes through `createRandom`.
+- [X] T028 [US2] Wire the duel into `src/content/campaign.ts`, for `hasDuel` only:
+  - **Opening:** resolving the climax situation's first option starts the duel (`state.duel = startDuel(...)`) and applies
+    `wear` for that roll; the node's own `ending` / `next` are ignored, but its effects and texts still apply.
+  - **Each exchange:** after it, `duelEnd` either closes the arc or `adversaryAction` is drawn, applied and announced
+    (`announce-duel-<action>`, `Entry.duel`). Then the next `duel`, `bargain` or `surrender` decision is set.
+  - **Effects of actions:**
+    - `reinforce` sets `reinforced`, or nothing when the `wayIn` clue is found (FR-026);
+    - `sacrifice` marks the first unbeaten lieutenant `beaten` and gives the foe +1;
+    - `turn` makes a cast member hostile, or costs the foe 1 when no cast enemy remains;
+    - `press` costs the company 1;
+    - `flee` sets `fleeing`.
+  - **Resolving exchanges:** `duel` choices roll like scene options, with the same modifiers, sky, danger, ward and
+    `knew`, plus `clue:<kind>` bonuses. A chase uses the option's skill but always `athletics` for the leader's roll
+    when no option fits.
+  - **Bargain and surrender:** resolve them with the marks and clashes of T026.
+  - **Closing:** `closeArc` with the ending and fate from `duelEnd`, then spec 020's ending rules by clues (no clue
+    found turns a victory bittersweet). `state.duel` is cleared on arc end.
+  Rules < 7 keep the current climax code unchanged.
+- [X] T029 [US2] Make sure growth, records and fallen members still work after a duel:
+  - a victory raises each member's most used skill;
+  - `state.arcEnds` carries the new fates;
+  - `storedCampaignRecords.ts` counts `escape` like `defeat` for titles.
+  Add assertions to `campaign.duel.test.ts`.
+
+### Content (builder, outside the repo)
+
+- [X] T030 [P] [US2] Add the duel texts to `src/data/locales/{en,fr}/campaign.json`:
+  - narrator lines `announce-duel-<action>` for the seven actions, in every voice (at least three variants each, with
+    `{villain}`, `{lieutenant}` for `sacrifice`, `{npc}` for `turn`);
+  - `duel.prompt` (the exchange's lead-in by fight word);
+  - `duel.chase`;
+  - `bargain` (offer per mark, accept/refuse labels and told lines) and `surrender` (offer, spare/strike labels and
+    told lines);
+  - `end-victory-<fate>` for taken, slain, banished, broken and surrendered;
+  - `end-escape-escaped`;
+  - `end-bittersweet-bargained`;
+  - `end-defeat-holds` / `-escaped` where missing.
+  Add `arcEnd.title.<ending>.<fate>` and `campaign.duel.*` (fight words, decision titles), and the `{escape}` count in
+  `campaign.endings`, to `src/data/locales/{en,fr}/ui.json`. French rules apply: no agreement with `{villain}`,
+  `{lieutenant}` or `{npc}`, nothing after de/que/le…, U+202F, no digits. Extend `src/data/campaign.test.ts`: every
+  action, fate and ending key exists in both locales and every voice, with only the allowed placeholders.
+
+### Interface
+
+- [X] T031 [P] [US2] Create `src/components/campaign/duelPanel/DuelPanel.tsx` (+ `.test.tsx`, `.stories.tsx`). It
+      shows the fight in words: the adversary falters / wavers / holds / presses, the company holds / is strained / is
+      breaking, the adversary's last action, and "a chase" when fleeing.
+  - Theme tokens only (`campaign.*`, `outcome.*`); no number; an `aria-live` region for the change.
+  - Stories: holds, falters, fleeing, bargain, surrender.
+- [X] T032 [US2] Show the duel on the play page (`src/pages/campaign/Campaign.tsx`, `ScenePage`, `ChoiceCards`,
+      `DecisionPanel`):
+  - `duel` decisions render as choice cards (the same shape as scenes, keys 1–9);
+  - `bargain` and `surrender` render as two cards;
+  - `DuelPanel` sits above the cards during the confrontation;
+  - `OutcomeView` tells each exchange's outcome, then the adversary's action line.
+  Update `src/content/campaignView.ts` (`keyedOptions`, `newsOf`) and `useCampaignKeys` for the new kinds.
+- [X] T033 [P] [US2] Tell the duel and its fates everywhere the arc is told:
+  - in `Journal`, `QuestJournal` and `SharedArc`, through `renderEntry`;
+  - in `campaignChronicle.ts`, with exchanges and actions in words and the fate in the arc's ending;
+  - in `campaignEpilogue.ts`, with `bane:<villain>` only for the fates that beat the villain;
+  - in `questOf` (`adversary.fate` for the new fates).
+  Extend the existing chronicle and SharedArc tests.
+- [X] T034 [P] [US2] Add stubs to `test/stubs/Campaign.stubs.ts`:
+  - `duelCampaign(action?: DuelAction)`, at a `duel` decision, after that action if given;
+  - `bargainCampaign()`;
+  - `surrenderCampaign()`.
+  Add the page stories `Duel`, `Bargain` and `Fled` to `src/pages/campaign/Campaign.stories.tsx`.
+
+**Deviation (implementation)**: exchanges are ordinary `situation` decisions on the climax's nodes (with a `duel` field),
+not a separate `duel` decision kind; only `bargain` and `surrender` are new kinds. See research R3, "Implementation
+notes (stage 2)".
+
+**Checkpoint**: confrontations in rules-7 arcs last as long as the fight does; every ending names the adversary's fate;
+older arcs replay exactly.
+
+## Phase 8: Polish (stage 2)
+
+- [X] T035 Tune `tuning.duel` with `campaign.duel.sim.test.ts` until SC-002 and SC-003 hold with margin. Write the
+      measured values in `research.md` under R3, as "Measured (stage 2)":
+  - min, quartiles and max of the exchanges;
+  - the share of each action;
+  - the share of each ending and fate.
+- [X] T036 [P] Add a words-only test (`src/pages/campaign/Campaign.duel.test.tsx`): two states that differ only in the
+      resolves (`foe`, `company` within the same fight word) render the same `DuelPanel`, header and cards, with no
+      digit outside the dice (SC-009).
+- [X] T037 [P] Update `CLAUDE.md` with "Campaign spec 021, stage 2: the duel". Cover:
+  - `PLOT_RULES = 7` and the rules-6 fixture;
+  - `campaignDuel.ts`;
+  - the decision kinds;
+  - actions, fates, the `escape` ending, bargain marks and the ceiling;
+  - `DuelPanel` and the stubs.
+- [X] T038 Run `npm run test:run` (alone), `npm run typecheck`, `npm run lint`, `npm run build` and
+      `npm run build-storybook`. Take small desktop and phone screenshots of a duel in progress, a bargain and a fled
+      adversary. Mark the tasks [X], open the PR, wait for green CI, squash-merge, and sync the branch with master.
+
+## Dependencies (stage 2)
+
+- T020 comes before any engine change. T021–T023 block Phase 7.
+- The tests (T024–T026) are written first, in parallel.
+- T027 comes before T028, and T028 before T029.
+- T030 can run alongside the engine tasks.
+- T031 and T034 can run alongside T028. T032 needs T028 and T031; T033 needs T028.
+- T035 comes before T037.
+
+## Implementation strategy (stage 2)
+
+Deliver stage 2 as its own PR once stage 1 is merged (done: PR #211). The duel builds on the pace: the confrontation
+arrives when the story brings it, then lasts as long as the fight. Stages 3–9 are appended with `/speckit-tasks` in
+turn.

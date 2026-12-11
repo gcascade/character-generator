@@ -542,6 +542,30 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   with scene counts. Stubs `coldCampaign()`, `playedCampaign(decisions, rules?)`; simulation in
   `campaign.pace.sim.test.ts` (measured distribution in the spec's research R2).
 
+## Campaign spec 021, stage 2: the duel
+
+- `PLOT_RULES = 7`; rules-6 arcs are recorded in `src/content/__fixtures__/campaigns-021-rules6.json` and replayed
+  exactly by `campaign.compat.test.ts`. `hasDuel` = rules ≥ 7.
+- `src/content/campaignDuel.ts` (pure, seeded): `startDuel` (foe and company resolves: boss, unbeaten lieutenants,
+  members, death's door), `wear` (by outcome; weakness +, ward −, reinforcements on the next failure, a failure's chip
+  from `${seed}:duel:${arc}:${n}:wear`), `adversaryAction` (`${seed}:duel:${arc}:${n}`, `actionChance`, weights by
+  `fightBalance`: losing / even / winning), `duelEnd`, `victoryFate` (villain `fates`, leaning on the last approach)
+  and `fightWords` (words only). `state.duel` is replayed, never stored, never shown as numbers.
+- Exchanges are ordinary `situation` decisions on the climax's nodes with `duel` (words, last action, chase); the
+  approach nodes keep their texts, an early ending leads to the adversary's ground (`duel.approach`), exchanges there
+  are told with `duel.exchange`, later ones open on `duel.prompt` / `duel.chase`. Boss pressure is off in climaxes.
+- Actions: press, reinforce (never once `wayIn` is known), flee (the next exchange is a chase; losing it → ending
+  `escape`, fate `escaped`), bargain (decision `bargain`: refuse / accept → `bittersweet`, fate `bargained`, mark from
+  the villain's `bargain.mark`: a heavy debt or a favour owed to `villain:<id>`, or the leader cursed), surrender
+  (decision `surrender`: spare → `surrendered`, strike → `slain`, good members offended), sacrifice (a lieutenant
+  beaten, foe +1), turn (a side character met turns hostile, company −1). Told by `announce-duel-<action>`.
+- Ends: foe broken → `victory` with a fate (taken, slain, broken, banished, surrendered; still bittersweet with a death
+  or no clue), company broken → `defeat` (holds / escaped), `duelCeiling` → `escape`. `closeArc` takes the fate;
+  `foeFateOf` maps taken/slain/broken/surrendered to beaten, bargained to escaped. Titles `arcEnd.title.<ending>.<fate>`.
+- UI: `DuelPanel` (words, last move, chase, `aria-live`) above the cards; bargain and surrender are two cards. Stubs
+  `duelCampaign(action?)`, `bargainCampaign`, `surrenderCampaign`, `fledCampaign`, `climaxCampaign`; `bossCampaign(id,
+  rules?)`. Simulation in `campaign.duel.sim.test.ts` (measured in research R3).
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

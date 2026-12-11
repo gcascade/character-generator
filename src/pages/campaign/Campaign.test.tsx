@@ -27,6 +27,7 @@ import {
   placeName,
   placeTitle,
   renderDecision,
+  endTitleKey,
 } from '../../content/campaignText';
 import { CAMPAIGN_TEXTS } from '../../content/data';
 import enUi from '../../data/locales/en/ui.json';
@@ -430,7 +431,13 @@ describe('Campaign page (spec 018)', () => {
     }
     saveCampaigns({ campaigns: [campaign], npcUse: {} });
     renderPage(`/campaign/${campaign.id}`);
-    expect(screen.getByText('Victory')).toBeInTheDocument();
+    // Spec 021 stage 2: the title names what became of the adversary.
+    expect(state.endings[0]).toBe('victory');
+    expect(
+      screen.getByText(
+        (enUi as Record<string, string>)[endTitleKey(state, 0, 'victory')],
+      ),
+    ).toBeInTheDocument();
     const title = () =>
       within(screen.getByRole('region', { name: 'The quest' })).getByRole(
         'heading',
@@ -565,7 +572,7 @@ describe('Campaign page (spec 018)', () => {
     const ending = state.endings[0];
     expect(
       screen.getByText(
-        (enUi as Record<string, string>)[`arcEnd.title.${ending}`],
+        (enUi as Record<string, string>)[endTitleKey(state, 0, ending)],
       ),
     ).toBeInTheDocument();
     await userEvent.click(start);

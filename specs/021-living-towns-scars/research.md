@@ -107,6 +107,29 @@ depends on it. `paceOf(campaign, state)` derives the pace from replayed values:
 - A fixed number of steps: rejected by the maintainer.
 - Boss pressure (spec 018): it counts up to a threshold, which is again a fixed count in disguise.
 
+**Measured (stage 2)**, `campaign.duel.sim.test.ts`, about 1,100 duels in rules-7 arcs played with random choices
+(bargains accepted about half the time):
+
+- Exchanges: min 1 (a bargain accepted after the first exchange), quartiles 3 / 4 / 6, max 9; no count above 35%.
+- The adversary acts in 97% of duels. Shares of actions: press 33%, reinforce 19%, bargain 14%, flee 10%, turn 10%,
+  sacrifice 9%, surrender 5%.
+- Endings: defeat 34%, victory 32%, bittersweet 18% (16% bargained), escape 16%. Victory fates: slain 11%, broken 8%,
+  taken 6%, surrendered 5%, banished 3%. Defeats: holds 17%, escaped 18%.
+- Tuning after measuring: company resolve 7 (5 lost too often), a failure costs the company 1 and a critical failure 2,
+  and a losing adversary flees with weight 2.
+
+**Implementation notes (stage 2)**:
+
+- Exchanges are ordinary `situation` decisions on the climax's own nodes (cards, modifiers, clues, sky and dice are
+  reused); the decision carries `duel` (words, last action, chase). Only `bargain` and `surrender` are new decision
+  kinds.
+- The climax's approach nodes keep their texts. An approach outcome that used to end the arc early (a clue or a
+  critical success at the start) is told with `duel.approach` and leads to the adversary's ground (the node whose
+  options lead nowhere further; a boss's `beaten` node is skipped). Exchanges there are told with `duel.exchange`, and
+  the next exchanges open on `duel.prompt` by the adversary's word, or `duel.chase`.
+- `turn` turns a side character met in the arc against the company (hostile) and costs the company 1; it needs one
+  and a company of two or more. `reinforce` is never drawn once the way in is known.
+
 ## R4. Costs of failure
 
 **Decision**: under rules ≥ 8, after an outcome is applied, `costOf(situation, option, outcome, state)` adds a cost

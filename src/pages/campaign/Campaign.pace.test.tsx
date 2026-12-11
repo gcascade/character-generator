@@ -73,7 +73,7 @@ describe('Campaign page, paced arcs (spec 021 stage 1)', () => {
       // React's generated ids differ from one render to the next.
       const holder = document.createElement('div');
       holder.append(asFragment());
-      const html = holder.innerHTML.replace(/-r\d+/g, '-id');
+      const html = holder.innerHTML.replace(/-r[\da-z]+/g, '-id');
       unmount();
       return html;
     };

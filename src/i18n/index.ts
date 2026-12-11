@@ -3,7 +3,12 @@ import { LocaleContext } from './LocaleContext';
 
 export { LocaleProvider } from './LocaleContext';
 export { detectLocale, isLocale, LOCALES, type Locale } from './locale';
-export { translate, type MessageKey, type MessageParams } from './messages';
+export {
+  isMessageKey,
+  translate,
+  type MessageKey,
+  type MessageParams,
+} from './messages';
 
 const useLocaleContext = () => useContext(LocaleContext);
 
