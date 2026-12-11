@@ -12,6 +12,7 @@ import type {
   BuildingKind,
   Campaign,
   CampaignState,
+  DuelAction,
   LieutenantFate,
   MoveId,
   OptionView,
@@ -20,7 +21,7 @@ import type {
 } from '../../src/types/campaign';
 import { cluesFor, revealClue } from '../../src/content/campaignClues';
 import { createRandom } from '../../src/content/random';
-import { CAMPAIGN_TEXTS } from '../../src/content/data';
+import { CAMPAIGN, CAMPAIGN_TEXTS } from '../../src/content/data';
 import { eiraKragnir, eryndorThorne, korvusBlackiron } from './Character.stubs';
 
 /** The option that moves the story on: leaving a town, else the first one available. */
@@ -550,3 +551,46 @@ export const omenPlayed = () =>
     'omen',
     200,
   );
+
+/** Spec 021 stage 2: at an exchange of a duel (after that adversary action, if given). */
+export const duelCampaign = (action?: DuelAction) =>
+  searchPlay(
+    (s) =>
+      s.pending?.kind === 'situation' &&
+      !!s.pending.duel &&
+      (!action || s.pending.duel.action === action),
+    `duel-${action ?? 'any'}`,
+    200,
+  );
+
+/** Spec 021 stage 2: the adversary offers a bargain. */
+export const bargainCampaign = () =>
+  searchPlay((s) => s.pending?.kind === 'bargain', 'bargain', 200);
+
+/** Spec 021 stage 2: the adversary lays down its arms. */
+export const surrenderCampaign = () =>
+  searchPlay((s) => s.pending?.kind === 'surrender', 'surrender', 400);
+
+/** Spec 021 stage 2: an arc whose adversary got away in the fight. */
+export const fledCampaign = () =>
+  searchPlay(
+    (s) => s.pending?.kind === 'arcEnd' && s.pending.ending === 'escape',
+    'fled',
+    300,
+  );
+
+/** Spec 021 stage 2: at the confrontation's first decision, before any exchange. */
+export const climaxCampaign = () =>
+  searchPlay(
+    (s) =>
+      s.pending?.kind === 'situation' &&
+      !s.duel &&
+      !!s.situation &&
+      ['climax', 'boss'].includes(situationKind(s.situation.id)) &&
+      s.act === 'confrontation',
+    'climax',
+    100,
+  );
+
+const situationKind = (id: string) =>
+  CAMPAIGN.situations.find((s) => s.id === id)?.kind ?? '';
