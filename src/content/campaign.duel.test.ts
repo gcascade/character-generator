@@ -138,7 +138,7 @@ describe('the duel in the engine (spec 021 stage 2)', () => {
   });
 
   describe('a surrender', () => {
-    const offered = surrenderCampaign();
+    const [offered] = [surrenderCampaign()];
 
     it('takes the adversary alive when spared', () => {
       const { campaign, state: before } = offered;

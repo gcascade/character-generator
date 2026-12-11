@@ -92,9 +92,7 @@ describe('duel simulations (spec 021 stage 2)', () => {
     expect(counts[0]).toBeLessThanOrEqual(2);
     expect(counts.at(-1)!).toBeGreaterThanOrEqual(7);
     const most = Math.max(
-      ...[...new Set(counts)].map(
-        (n) => counts.filter((c) => c === n).length,
-      ),
+      ...[...new Set(counts)].map((n) => counts.filter((c) => c === n).length),
     );
     expect(most / counts.length).toBeLessThanOrEqual(0.35);
     expect(counts.at(-1)!).toBeLessThanOrEqual(D.duelCeiling);

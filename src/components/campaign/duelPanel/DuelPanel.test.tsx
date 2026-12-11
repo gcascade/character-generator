@@ -31,9 +31,7 @@ describe('DuelPanel (spec 021 stage 2)', () => {
   });
 
   it('announces changes politely', () => {
-    const { container } = render(
-      <DuelPanel words={{ foe: 'holds', company: 'holds' }} />,
-    );
-    expect(container.querySelector('[aria-live="polite"]')).not.toBeNull();
+    render(<DuelPanel words={{ foe: 'holds', company: 'holds' }} />);
+    expect(screen.getByRole('status')).toHaveAttribute('aria-live', 'polite');
   });
 });

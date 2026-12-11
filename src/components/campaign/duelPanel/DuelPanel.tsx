@@ -71,7 +71,7 @@ const DuelPanel: FC<DuelPanelProps> = ({ words, action, chase }) => {
       >
         {t('campaign.duel.label')}
       </Typography>
-      <Box aria-live="polite" sx={{ display: 'grid', gap: 0.75 }}>
+      <Box role="status" aria-live="polite" sx={{ display: 'grid', gap: 0.75 }}>
         <Line
           icon={<FoeIcon fontSize="small" />}
           color={FOE_TONE[words.foe]}
