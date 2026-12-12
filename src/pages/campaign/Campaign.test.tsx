@@ -212,8 +212,11 @@ describe('Campaign page (spec 018)', () => {
     await userEvent.click(
       within(counter).getByRole('button', { name: /Food for the road/ }),
     );
+    // The bar's purse (a price on the counter may read the same).
     expect(
-      screen.getByText(`${shop.gold - food.price!} gold`),
+      within(
+        screen.getByRole('banner', { name: "The company's state" }),
+      ).getByText(`${shop.gold - food.price!} gold`),
     ).toBeInTheDocument();
     // Still at the counter, without telling the shop again.
     expect(

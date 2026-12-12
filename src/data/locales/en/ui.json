@@ -1080,5 +1080,20 @@
   "campaign.affliction.title": "Afflictions",
   "campaign.affliction.deep": "It has taken deep root.",
   "campaign.affliction.overcome": "Overcome: {affliction}",
-  "campaign.affliction.broken": "Vow broken: {affliction}"
+  "campaign.affliction.broken": "Vow broken: {affliction}",
+  "campaign.reason.shunned": "The townsfolk turn the company away",
+  "campaign.reason.faction": "Its masters want nothing to do with the company",
+  "campaign.town.people": "People",
+  "campaign.town.ruler": "Who rules",
+  "campaign.town.district": "District",
+  "campaign.town.mood": "Mood",
+  "campaign.town.regard": "How the town sees the company: {word}",
+  "campaign.town.regardHint": "Built by what the company did, here and elsewhere.",
+  "campaign.regard.title": "Standing",
+  "campaign.regard.label": "{who}: {word}",
+  "campaign.regard.hint": "How they see the company, built by its deeds.",
+  "campaign.regard.ruler": "{who}, in {town}",
+  "effect.regard.up": "{who} think better of the company",
+  "effect.regard.down": "{who} think worse of the company",
+  "effect.rulerFell": "{town} has lost its ruler"
 }

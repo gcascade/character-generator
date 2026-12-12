@@ -115,7 +115,7 @@ export const townCampaign = (name = 9) => {
   const [first] = copy.order;
   copy.members[first].items = [...copy.members[first].items, 'item-sword'];
   copy.members[first].upgrades = { 'item-sword': 1 };
-  copy.pending = townDecision(copy);
+  copy.pending = townDecision(copy, campaign);
   return { campaign, state: copy };
 };
 
@@ -497,7 +497,7 @@ export const marksCampaign = (
 export const barredCampaign = () => {
   const { campaign, state } = townCampaign();
   state.marks.standing[`town:${state.place.name}`] = -2;
-  state.pending = townDecision(state);
+  state.pending = townDecision(state, campaign);
   return { campaign, state };
 };
 
@@ -668,3 +668,34 @@ export const overcomeCampaign = (kind = 'phobia-fire') => {
   beginSituation(copy, campaign, scene!.id, first);
   return { campaign, state: copy };
 };
+
+/**
+ * Spec 021 stage 5: the company in a living town (Harrowgate by default: humans, five districts, a ruler drawn for
+ * the stub's seed), with regards set beforehand.
+ */
+export const livingTownCampaign = (
+  name = 1,
+  regard: Record<string, number> = {},
+) => {
+  const { campaign, state } = townCampaign(name);
+  state.marks.regard = { ...state.marks.regard, ...regard };
+  state.pending = townDecision(state, campaign);
+  return { campaign, state };
+};
+
+/** Spec 021 stage 5: a street scene's decision in a living town (named by the first member who fits). */
+export const streetCampaign = (id = 'ts-agent', name = 1) => {
+  const { campaign, state } = livingTownCampaign(name);
+  beginSituation(state, campaign, id, state.order[0], true);
+  return { campaign, state };
+};
+
+/** Spec 021 stage 5, played for real: a street scene's decision on entering a town. */
+export const streetPlayed = () =>
+  searchPlay(
+    (s) =>
+      s.pending?.kind === 'situation' &&
+      CAMPAIGN.streets.includes(s.situation?.id ?? ''),
+    'street',
+    200,
+  );

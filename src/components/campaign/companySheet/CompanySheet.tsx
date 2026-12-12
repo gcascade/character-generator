@@ -29,6 +29,11 @@ import {
 import { CAMPAIGN, CAMPAIGN_TEXTS } from '../../../content/data';
 import { everyAffliction } from '../../../content/campaignAfflictions';
 import {
+  regardsOf,
+  regardWho,
+  regardWord,
+} from '../../../content/campaignTowns';
+import {
   companyNameOf,
   direText,
   foeName,
@@ -125,6 +130,43 @@ export const AfflictionChips: FC<{ state: CampaignState; member: string }> = ({
         );
       })}
     </>
+  );
+};
+
+/**
+ * Spec 021 stage 5: how peoples, factions and rulers see the company, in words (hatred … honour), built by its deeds.
+ */
+export const RegardChips: FC<{ campaign: Campaign; state: CampaignState }> = ({
+  campaign,
+  state,
+}) => {
+  const t = useT();
+  const { locale } = useLocale();
+  const regards = regardsOf(state);
+  if (!regards.length) return null;
+  return (
+    <Box>
+      <Typography variant="subtitle2" component="h3">
+        {t('campaign.regard.title')}
+      </Typography>
+      <Box
+        sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap', mt: 0.5 }}
+        aria-label={t('campaign.regard.title')}
+      >
+        {regards.map(([key, value]) => (
+          <HintChip
+            key={key}
+            label={t('campaign.regard.label', {
+              who: regardWho(campaign, key, locale),
+              word: CAMPAIGN_TEXTS[locale].living.regard[regardWord(value)],
+            })}
+            hint={t('campaign.regard.hint')}
+            color={value > 0 ? 'success' : 'error'}
+            variant="outlined"
+          />
+        ))}
+      </Box>
+    </Box>
   );
 };
 
@@ -412,6 +454,7 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state, plain }) => {
           );
         })}
       </Box>
+      <RegardChips campaign={campaign} state={state} />
       {!plain && <CastList campaign={campaign} state={state} />}
       {shown && skillsOf && (
         <Dialog

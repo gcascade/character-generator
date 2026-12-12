@@ -77,6 +77,12 @@ import type {
   InjuryId,
   RivalFortune,
   StandingWord,
+  DistrictId,
+  FactionKind,
+  RegardWord,
+  Rule,
+  Temper,
+  TownMood,
   CampAction,
   RolledOutcome,
   CostKind,
@@ -508,6 +514,25 @@ export type CampaignTexts = {
   rivals: Record<string, { name: string; motto: string }>;
   /** Omens: the narrator `told` them, and `recall`s them when their scene comes. */
   omens: Record<string, { told: string; recall: string }>;
+  /** Spec 021 stage 5: living towns (peoples, districts, factions with their article, rulers, moods, regard). */
+  living: {
+    peoples: Record<string, string>;
+    peopleHint: string;
+    districts: Record<DistrictId, string>;
+    factions: Record<string, string>;
+    factionKinds: Record<FactionKind, string>;
+    /** A person ruler's role, after the name (`{{m|f|n}}` by the ruler's gender). */
+    rulers: Record<string, string>;
+    councils: Record<'council' | 'merchants', string[]>;
+    councilHint: string;
+    tempers: Record<Temper, string>;
+    rules: Record<Rule, string>;
+    noRuler: string;
+    noRulerHint: string;
+    moods: Record<TownMood, string>;
+    moodHints: Record<TownMood, string>;
+    regard: Record<RegardWord, string>;
+  };
   /** A town's standing in words, and why its doors stay shut (`{place}`). */
   standing: Record<StandingWord, string> & {
     barred: string;

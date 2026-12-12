@@ -1080,5 +1080,20 @@
   "campaign.affliction.title": "Afflictions",
   "campaign.affliction.deep": "Le mal s’est profondément enraciné.",
   "campaign.affliction.overcome": "Victoire : {affliction}",
-  "campaign.affliction.broken": "Vœu rompu : {affliction}"
+  "campaign.affliction.broken": "Vœu rompu : {affliction}",
+  "campaign.reason.shunned": "Les habitants refusent la compagnie",
+  "campaign.reason.faction": "Ses maîtres ne veulent rien avoir à faire avec la compagnie",
+  "campaign.town.people": "Peuple",
+  "campaign.town.ruler": "Qui gouverne",
+  "campaign.town.district": "Quartier",
+  "campaign.town.mood": "Ambiance",
+  "campaign.town.regard": "Comment la ville voit la compagnie : {word}",
+  "campaign.town.regardHint": "Bâti par ce que la compagnie a fait, ici et ailleurs.",
+  "campaign.regard.title": "Réputation",
+  "campaign.regard.label": "{who} : {word}",
+  "campaign.regard.hint": "Ce qu’on pense de la compagnie, bâti par ses actes.",
+  "campaign.regard.ruler": "{who}, à {town}",
+  "effect.regard.up": "{who} : la compagnie monte dans leur estime",
+  "effect.regard.down": "{who} : la compagnie baisse dans leur estime",
+  "effect.rulerFell": "{town} a perdu qui la gouvernait"
 }

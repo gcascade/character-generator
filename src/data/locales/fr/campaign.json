@@ -9312,6 +9312,533 @@
         "failure": "La compagnie reprend la route, plus pauvre et silencieuse.",
         "critical-failure": "La compagnie reprend la route, et personne ne se retourne."
       }
+    },
+    "ts-audience": {
+      "nodes": {
+        "start": {
+          "text": "Un messager aux couleurs de la ville trouve la compagnie à la porte. {Ruler} a entendu parler d’elle, et souhaite la voir. La salle est simple et chaude, avec des solliciteurs qui attendent sur des bancs. Quand vient le tour de la compagnie, les questions sont aimables, mais ce sont des questions. On pourrait trouver ici une aide, ou une dette de reconnaissance.",
+          "options": {
+            "ask": "Demander de l’aide contre l’adversaire",
+            "serve": "Offrir un service à la ville"
+          },
+          "outcomes": {
+            "ask": {
+              "critical-success": "{actor} parle sans détour, et {ruler} écoute jusqu’au bout. On envoie chercher de vieux rapports, avec une bourse pour la route.",
+              "success": "{actor} expose ce que sait la compagnie. {Ruler} a entendu des choses, et les partage.",
+              "failure": "{actor} demande trop, trop vite. L’audience se termine poliment, et froidement.",
+              "critical-failure": "{actor} laisse échapper une menace qui se voulait une plaisanterie. Les gardes se rapprochent, et on raccompagne la compagnie."
+            },
+            "serve": {
+              "critical-success": "{actor} propose l’aide de la compagnie pour une querelle au moulin, et la règle avant le soir. La ville ne parle plus que de ça, et une récompense suit.",
+              "success": "{actor} offre un présent et des bras. La ville se souviendra des deux.",
+              "failure": "{actor} paie un banquet où personne ne vient. Les pièces sont parties, et c’est tout.",
+              "critical-failure": "Le présent passe pour un pot-de-vin. {Ruler} le renvoie, et les greffiers inscrivent le nom de la compagnie dans un registre."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie quitte la salle avec des amis haut placés.",
+        "success": "La compagnie quitte la salle mieux connue.",
+        "failure": "La compagnie quitte la salle sans rien de plus.",
+        "critical-failure": "La compagnie quitte la salle sous des regards attentifs."
+      }
+    },
+    "ts-gate-toll": {
+      "nodes": {
+        "start": {
+          "text": "À la porte pend un nouveau panneau, cloué de frais : un péage pour les étrangers. {Ruler} l’a voulu ainsi. Les gardes sont nombreux, et s’ennuient. Derrière eux, les charrettes attendent en longue file pendant qu’on pèse la bourse de chaque étranger. Les habitants qui passent détournent les yeux. Personne, ici, ne discute avec le panneau.",
+          "options": {
+            "pay": "Payer et marchander",
+            "argue": "Refuser le péage"
+          },
+          "outcomes": {
+            "pay": {
+              "critical-success": "{actor} paie, et obtient du sergent qu’il coupe la somme en deux. Même les gardes en restent bouche bée.",
+              "success": "{actor} paie ce que dit le panneau. La porte s’ouvre, lentement.",
+              "failure": "{actor} paie, puis paie encore pour un tampon que personne n’explique. La bourse a bien maigri.",
+              "critical-failure": "{actor} paie, puis compte la monnaie à voix haute. Le sergent le prend mal, et qui gouverne ici le prendra mal aussi."
+            },
+            "argue": {
+              "critical-success": "{actor} lit à voix haute la vieille charte de la ville : les étrangers ne paient rien les jours de marché. La foule applaudit, et les gardes laissent passer la compagnie.",
+              "success": "{actor} soutient le regard du sergent jusqu’à ce que la file s’impatiente. Les gardes font passer la compagnie pour s’en débarrasser.",
+              "failure": "{actor} discute, et le prix double pour la peine. La compagnie le paie.",
+              "critical-failure": "{actor} bouscule un garde. La compagnie entre, et les gardes retiennent chaque visage."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie passe la porte, et gagne quelques sympathies.",
+        "success": "La compagnie passe la porte.",
+        "failure": "La compagnie passe la porte, plus pauvre.",
+        "critical-failure": "La compagnie passe la porte, et les ennuis la suivent."
+      }
+    },
+    "ts-watcher": {
+      "nodes": {
+        "start": {
+          "text": "Un homme en manteau gris suit la compagnie à deux rues de distance depuis la porte. Quand elle s’arrête, il s’arrête. Quand elle tourne, il trouve une vitrine à regarder. Les habitants l’évitent, et évitent la compagnie aussi. Quelqu’un, dans cette ville, veut savoir où vont les étrangers, et à qui ils parlent.",
+          "options": {
+            "lose": "Le semer dans les ruelles",
+            "confront": "Le coincer"
+          },
+          "outcomes": {
+            "lose": {
+              "critical-success": "{actor} l’entraîne à travers trois cours et ressort par une cave. Mieux, il a laissé tomber un billet en chemin, et ce billet parlait de l’adversaire.",
+              "success": "{actor} fait passer la compagnie par les ruelles. Le manteau gris a disparu avant la cloche suivante.",
+              "failure": "{actor} revient sur ses pas une fois de trop. Il le voit, et le rapporte.",
+              "critical-failure": "{actor} mène la compagnie tout droit dans un poste de garde. L’homme sourit, et désigne la compagnie comme fauteuse de troubles."
+            },
+            "confront": {
+              "critical-success": "{actor} le coince près du puits et l’interroge gentiment. Il parle : on l’a payé deux fois, une fois la ville, une fois quelqu’un qui travaille pour {villain}.",
+              "success": "{actor} le plaque contre un mur jusqu’à ce qu’il s’enfuie. Il dira tout à ses maîtres.",
+              "failure": "{actor} le poursuit jusque dans une taverne pleine de ses amis. La compagnie paie les tabourets cassés.",
+              "critical-failure": "{actor} attrape son manteau et trouve un couteau dessous. La bagarre laisse une entaille, et les maîtres de la ville l’apprennent."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "L’homme qui guettait s’est trahi.",
+        "success": "La compagnie marche sans être suivie, pour l’instant.",
+        "failure": "La compagnie est toujours suivie.",
+        "critical-failure": "La compagnie est suivie, et blessée."
+      }
+    },
+    "ts-plea": {
+      "nodes": {
+        "start": {
+          "text": "Une femme attrape la manche de la compagnie sur le pas d’une porte. Son frère a été emmené cette nuit par les hommes de main qui servent {ruler}, pour une chanson chantée à la taverne. On le pendra à midi. Elle a entendu dire que les étrangers n’ont pas peur des maîtres de la ville. Plus loin dans la rue, un héraut cherche lui aussi des étrangers : {ruler} paie bien qui aide à garder l’ordre.",
+          "options": {
+            "help": "Libérer le prisonnier",
+            "serve": "Répondre au héraut"
+          },
+          "outcomes": {
+            "help": {
+              "critical-success": "{actor} le fait sortir, et la moitié des cellules avec lui. Le soir, toute la ville est sur la place, et qui gouvernait ici a fui par la porte de derrière.",
+              "success": "{actor} le fait sortir avant midi. La ville ne l’oubliera pas, ses maîtres non plus.",
+              "failure": "{actor} arrive trop tard aux cellules : on l’a déplacé. Les gardes ont vu un étranger poser des questions.",
+              "critical-failure": "On prend {actor} devant la porte de la cellule. La compagnie est désormais recherchée, et le frère est pendu quand même."
+            },
+            "serve": {
+              "critical-success": "{actor} raconte au héraut ce que la compagnie a vu, en ajoutant un peu. La bourse est lourde, et la ville crache sur l’ombre de la compagnie.",
+              "success": "{actor} prend l’argent du héraut. Les portes se ferment le long de la rue quand la compagnie passe.",
+              "failure": "{actor} propose son aide, et personne n’y croit. Les habitants ont tout de même vu la compagnie parler au héraut.",
+              "critical-failure": "{actor} donne au héraut le nom de la femme. On l’emmène, et le nom de la compagnie devient une injure ici."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La ville respire, et se souvient de qui l’a aidée.",
+        "success": "La ville se souvient de qui l’a aidée.",
+        "failure": "La compagnie quitte la place sans rien à montrer.",
+        "critical-failure": "La compagnie quitte la place avec une tache sur elle."
+      }
+    },
+    "ts-informer": {
+      "nodes": {
+        "start": {
+          "text": "À la taverne, un homme maigre offre à boire aux étrangers et écoute plus qu’il ne parle. Tout le monde se tait quand il approche. L’aubergiste chuchote qu’il vend des noms aux hommes de main qui servent {ruler}, et que trois familles ont perdu un fils ce mois-ci. Ce soir, il a choisi la table de la compagnie. Il sourit beaucoup.",
+          "options": {
+            "silence": "Lui faire peur pour de bon",
+            "feed": "Lui servir des mensonges"
+          },
+          "outcomes": {
+            "silence": {
+              "critical-success": "{actor} l’emmène dehors et lui explique deux ou trois choses. Il quitte la ville avant l’aube, et son carnet reste derrière lui, plein de noms, dont un qui travaille pour {villain}.",
+              "success": "{actor} lui fait comprendre qu’il devrait trouver une autre table, et une autre ville. C’est ce qu’il fait.",
+              "failure": "{actor} lui fait peur. Il court tout droit chez ses maîtres.",
+              "critical-failure": "{actor} lui fait peur devant tout le monde. Les habitants redoutent la suite, et la compagnie aussi."
+            },
+            "feed": {
+              "critical-success": "{actor} invente une histoire qui envoie les gardes fouiller un entrepôt vide toute la nuit. En échange, il laisse échapper qui d’autre le paie.",
+              "success": "{actor} ne lui dit rien de vrai. Apprend en échange une chose vraie.",
+              "failure": "{actor} ment mal. Il note chaque mot quand même, et les noms de la compagnie en premier.",
+              "critical-failure": "{actor} s’emmêle dans un mensonge. Au matin, les gardes cherchent la compagnie."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La taverne boit à la santé de la compagnie ce soir.",
+        "success": "La taverne respire mieux.",
+        "failure": "La compagnie quitte la taverne, soupçonnée.",
+        "critical-failure": "La compagnie quitte la taverne avec des ennuis."
+      }
+    },
+    "ts-raid": {
+      "nodes": {
+        "start": {
+          "text": "Des bottes dans la rue avant l’aube. Les hommes de main qui servent {ruler} vont de maison en maison avec une liste, et traînent dehors qui s’y trouve. Un enfant passe en courant devant la compagnie, pieds nus, vers la rivière. On enfonce une porte trois maisons plus loin. Personne ne regarde par la fenêtre.",
+          "options": {
+            "stop": "Leur barrer la route",
+            "hide": "Cacher les gens traqués"
+          },
+          "outcomes": {
+            "stop": {
+              "critical-success": "{actor} se plante au milieu de la rue, et la ville sort derrière. Les hommes lâchent leur liste et fuient, et à midi la grande salle est vide de ses maîtres.",
+              "success": "{actor} leur barre la route assez longtemps pour que les gens traqués s’échappent. Les hommes se souviendront du visage.",
+              "failure": "{actor} leur fait face, sans personne derrière. On jette {actor} au sol, et les hommes reprennent leur liste.",
+              "critical-failure": "{actor} prend un coup de gourdin sur la tête et se réveille avec une prime sur la compagnie. La rue se vide quand les bottes s’éloignent."
+            },
+            "hide": {
+              "critical-success": "{actor} cache une famille entière dans les chambres de la compagnie. Elle repart au crépuscule, avec des remerciements et quelques pièces glissées dans la main.",
+              "success": "{actor} tire l’enfant dans une cave jusqu’à ce que les bottes s’éloignent. Personne n’a pensé à regarder là.",
+              "failure": "{actor} cherche où les cacher. Ne trouve rien à temps.",
+              "critical-failure": "{actor} les cache mal. Les hommes les trouvent, et dévisagent la compagnie."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La ville a retrouvé son courage.",
+        "success": "Quelques personnes, ici, doivent la vie à la compagnie.",
+        "failure": "Les bottes continuent leur chemin.",
+        "critical-failure": "Les bottes continuent leur chemin, avec le signalement de la compagnie."
+      }
+    },
+    "ts-shut-doors": {
+      "nodes": {
+        "start": {
+          "text": "Les volets se ferment quand la compagnie remonte la rue. Une femme fait rentrer ses enfants ; un homme crache sur les pavés et tourne le dos. Ce que la compagnie a fait est arrivé ici avant elle. Sur la place, les habitants se sont tus pour regarder. La compagnie n’obtiendra rien ici, à moins que quelque chose change.",
+          "options": {
+            "plead": "Leur parler sur la place",
+            "pay": "Payer la tournée suivante à la taverne"
+          },
+          "outcomes": {
+            "plead": {
+              "critical-success": "{actor} monte sur la fontaine et raconte la version de la compagnie. À la fin, quelques-uns hochent la tête, et un vieil homme vient lui serrer la main.",
+              "success": "{actor} parle, et certains écoutent. Les volets restent entrouverts.",
+              "failure": "{actor} parle à une place vide. Tout le monde est rentré.",
+              "critical-failure": "{actor} parle, et quelqu’un lance un chou. La foule rit, et pas gentiment."
+            },
+            "pay": {
+              "critical-success": "{actor} paie toutes les coupes de la maison. Les langues se délient, et l’une d’elles sait quelque chose sur {villain}.",
+              "success": "{actor} paie une tournée. On la boit en silence, mais on la boit.",
+              "failure": "{actor} paie une tournée à laquelle personne ne touche. Les coupes restent pleines jusqu’à la fermeture.",
+              "critical-failure": "{actor} paie. La tournée est versée par terre devant la compagnie."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La ville s’est un peu adoucie.",
+        "success": "La ville regarde la compagnie un peu autrement.",
+        "failure": "La ville garde ses portes closes.",
+        "critical-failure": "La ville garde ses portes closes, et sa rancune."
+      }
+    },
+    "ts-kin": {
+      "nodes": {
+        "start": {
+          "text": "Une vieille femme arrête {actor} dans la rue et lui parle dans la langue de son peuple, comme si on se connaissait depuis toujours. Elle a une maison avec une longue table, et une famille qui voudra rencontrer les voyageurs. Ici, {actor} n’est pas une personne étrangère, et la compagnie est bienvenue grâce à cela. Ses fils connaissent chaque route à une semaine à la ronde.",
+          "options": {
+            "stay": "Accepter son hospitalité",
+            "ask": "Interroger ses fils sur les routes"
+          },
+          "outcomes": {
+            "stay": {
+              "critical-success": "{actor} mange, chante et doit promettre de revenir. La compagnie dort sous un bon toit, et les fils parlent d’un étranger passé par ici, qui posait des questions sur {villain}.",
+              "success": "{actor} passe une soirée dans une famille qui n’est pas la sienne. La compagnie se repose bien.",
+              "failure": "{actor} ne connaît pas les vieux chants. La soirée est aimable, mais courte.",
+              "critical-failure": "{actor} oublie une vieille coutume à table. La famille reste polie, et la ville l’apprend."
+            },
+            "ask": {
+              "critical-success": "{actor} pose les bonnes questions. Les fils dessinent une carte sur la table, avec le chemin de l’adversaire.",
+              "success": "{actor} apprend où vont les routes. Qui les a prises.",
+              "failure": "{actor} demande, et les fils haussent les épaules. Il ne passe pas grand monde par ici.",
+              "critical-failure": "{actor} demande avec trop d’insistance. Les fils se taisent, et l’accueil se refroidit."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie repart avec des amis, et des nouvelles.",
+        "success": "La compagnie repart avec des amis.",
+        "failure": "La compagnie repart le ventre plein.",
+        "critical-failure": "La compagnie quitte la maison un peu trop tôt."
+      }
+    },
+    "ts-distrust": {
+      "nodes": {
+        "start": {
+          "text": "Deux gardes arrêtent {actor} au coin du marché. Pas la compagnie : seulement {actor}. Les gens de ce peuple ne sont pas les bienvenus ici, disent-ils, et ils aimeraient savoir pourquoi {actor} se trouve ici. Une foule se forme pour voir comment ça finit. On dit aux autres de la compagnie de passer leur chemin.",
+          "options": {
+            "calm": "Répondre patiemment à chaque question",
+            "stare": "Refuser de répondre"
+          },
+          "outcomes": {
+            "calm": {
+              "critical-success": "{actor} répond à tout, et pose une question en retour. L’un des gardes, honteux, raconte ce qu’il sait des étrangers venus avant, et de qui les envoyait.",
+              "success": "{actor} répond à tout jusqu’à ce que les gardes n’aient plus de questions. Ils laissent partir {actor}.",
+              "failure": "{actor} répond, et ils ne croient pas un mot. La foule rentre chez elle, satisfaite.",
+              "critical-failure": "{actor} répond, et ils trouvent à redire à chaque réponse. L’amende est salée."
+            },
+            "stare": {
+              "critical-success": "{actor} se tait, et les gardes renoncent. La foule se souvient de l’insolence.",
+              "success": "{actor} se tait jusqu’à ce qu’ils s’en lassent. La foule se disperse, déçue.",
+              "failure": "{actor} se tait. La foule le prend comme une insulte.",
+              "critical-failure": "{actor} les bouscule pour passer. Toute la ville est contre la compagnie, maintenant."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "L’affaire est réglée, et quelque chose a été appris.",
+        "success": "L’affaire est réglée.",
+        "failure": "L’affaire n’est pas réglée.",
+        "critical-failure": "L’affaire a tourné à la querelle."
+      }
+    },
+    "ts-guild": {
+      "nodes": {
+        "start": {
+          "text": "Un commis de {faction} cloue un avis sur la porte de la guilde : une caravane à charger avant la nuit, et pas assez de bras. La paie est honnête, et la guilde se souvient de qui l’aide. Les maîtres regardent depuis une fenêtre. Dans cette ville, rien ne s’achète ni ne se vend sans eux.",
+          "options": {
+            "work": "Charger la caravane",
+            "haggle": "Discuter des conditions avec les maîtres"
+          },
+          "outcomes": {
+            "work": {
+              "critical-success": "{actor} fait travailler la compagnie comme un attelage de bœufs, et la caravane part en avance. {Faction} paie double, et le fait savoir.",
+              "success": "{actor} sue tout l’après-midi avec les autres. La guilde paie, et approuve d’un signe de tête.",
+              "failure": "{actor} laisse tomber une caisse de bouteilles. La journée finit courbatue et sans paie.",
+              "critical-failure": "{actor} casse un essieu. La guilde envoie la facture et un regard noir."
+            },
+            "haggle": {
+              "critical-success": "{actor} marchande si bien que les maîtres rient, paient. Partagent les nouvelles de la route, dont une sur {villain}.",
+              "success": "{actor} obtient un prix honnête pour un coup de main avec les registres. Les maîtres topent là.",
+              "failure": "{actor} marchande trop dur. Les maîtres ferment la fenêtre.",
+              "critical-failure": "{actor} traite les maîtres de voleurs en face. La guilde n’oubliera pas."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La guilde compte la compagnie parmi ses amis.",
+        "success": "La guilde connaît le nom de la compagnie.",
+        "failure": "La guilde n’a pas besoin de la compagnie aujourd’hui.",
+        "critical-failure": "La guilde a une rancune contre la compagnie."
+      }
+    },
+    "ts-temple": {
+      "nodes": {
+        "start": {
+          "text": "Les cloches de {faction} sonnent pour un jour de fête, et la place est pleine de cierges. Il manque des bras aux prêtres pour la procession, et des pièces pour les pauvres. L’ordre est ancien ici, et fier, et il a la mémoire longue. Un novice demande si les étrangers voudraient aider, d’une façon ou d’une autre.",
+          "options": {
+            "rite": "Marcher dans la procession",
+            "donate": "Donner au tronc des pauvres"
+          },
+          "outcomes": {
+            "rite": {
+              "critical-success": "{actor} porte une bannière et connaît chaque hymne. Les prêtres bénissent la compagnie, et ses fièvres avec.",
+              "success": "{actor} fait toute la procession sans un faux pas. Les prêtres le remarquent.",
+              "failure": "{actor} marche. La procession oublie la compagnie dès qu’elle se termine.",
+              "critical-failure": "{actor} laisse tomber la bannière dans la boue. Les prêtres ne disent rien, ce qui est pire."
+            },
+            "donate": {
+              "critical-success": "{actor} donne. Les prêtres insistent pour que la compagnie dorme dans les chambres des hôtes ce soir.",
+              "success": "{actor} donne. Un prêtre inscrit le nom de la compagnie dans un livre des amis.",
+              "failure": "{actor} donne. Les pièces disparaissent dans un tronc qu’on n’ouvre jamais devant témoins.",
+              "critical-failure": "{actor} donne, puis compte ce qui reste sous les yeux de tous. Les prêtres froncent les sourcils."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "L’ordre compte la compagnie parmi ses amis.",
+        "success": "L’ordre connaît le nom de la compagnie.",
+        "failure": "La fête continue sans la compagnie.",
+        "critical-failure": "L’ordre se souvient de la compagnie, et pas en bien."
+      }
+    },
+    "ts-watch": {
+      "nodes": {
+        "start": {
+          "text": "Un sergent de {faction} pose les mêmes questions à chaque étranger : d’où vient-on, où va-t-on, et a-t-on vu quelque chose d’étrange sur la route. Il y a eu des ennuis sur les routes, et {faction} veut des noms. Certains voyageurs répondent ; d’autres trouvent une ruelle. Le sergent a la mémoire des visages.",
+          "options": {
+            "report": "Raconter au sergent ce qu’a vu la compagnie",
+            "avoid": "Éviter les questions"
+          },
+          "outcomes": {
+            "report": {
+              "critical-success": "{actor} raconte tout. Le sergent échange un secret contre ce récit : la garde suit elle aussi les gens de l’adversaire.",
+              "success": "{actor} fait un récit clair. Le sergent remercie la compagnie, et le pense.",
+              "failure": "{actor} raconte une histoire que le sergent a déjà entendue dix fois aujourd’hui. Il remercie la compagnie sans lever les yeux.",
+              "critical-failure": "{actor} en dit trop. Le sergent met la compagnie à l’amende pour port d’armes."
+            },
+            "avoid": {
+              "critical-success": "{actor} se faufile. Trouve une bourse que quelqu’un a perdue dans la ruelle.",
+              "success": "{actor} fait contourner les questions à la compagnie sans histoires. Personne n’arrête la compagnie.",
+              "failure": "On voit {actor} s’éclipser. Le sergent note quelque chose.",
+              "critical-failure": "{actor} se met à courir, et le sergent crie. On recherche maintenant la compagnie pour l’interroger."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La garde compte la compagnie parmi ses amis.",
+        "success": "La garde connaît le nom de la compagnie, et l’approuve.",
+        "failure": "La garde garde un œil sur la compagnie.",
+        "critical-failure": "La garde cherche la compagnie."
+      }
+    },
+    "ts-ring": {
+      "nodes": {
+        "start": {
+          "text": "Dans une arrière-salle de la taverne, une femme à la voix douce, de {faction}, offre à boire à la compagnie, et un marché. La bande entend tout dans cette ville, dit-elle, et vend ce qu’elle entend. Elle sait des choses sur l’adversaire. Elle aimerait aussi un petit service en retour, de ceux que personne n’écrit.",
+          "options": {
+            "deal": "Conclure le marché",
+            "refuse": "Refuser, et le dire"
+          },
+          "outcomes": {
+            "deal": {
+              "critical-success": "{actor} négocie serré et obtient les nouvelles, une part du service et le respect de la bande. La femme lève sa coupe à la santé de la compagnie.",
+              "success": "{actor} rend le service. La bande paie en nouvelles sur {villain}.",
+              "failure": "{actor} paie des nouvelles qui datent d’une semaine. La femme est déjà partie.",
+              "critical-failure": "{actor} se fait rouler, puis entailler en se plaignant. L’entaille est légère, la leçon beaucoup moins."
+            },
+            "refuse": {
+              "critical-success": "{actor} refuse assez fort pour que toute la taverne l’entende. Les habitants, qui détestent la bande, apprécient.",
+              "success": "{actor} refuse. La femme hausse les épaules et finit son verre.",
+              "failure": "{actor} refuse. La bande le prend comme une insulte.",
+              "critical-failure": "{actor} refuse. On retrouve {actor} plus tard dans une ruelle, une cheville tordue et un message en prime."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La bande a une dette envers la compagnie, et paie ses dettes.",
+        "success": "La bande a parlé, et la compagnie a écouté.",
+        "failure": "La bande a jaugé la compagnie.",
+        "critical-failure": "La bande a marqué la compagnie."
+      }
+    },
+    "ts-house": {
+      "nodes": {
+        "start": {
+          "text": "Une invitation arrive sur un papier épais : {faction} donne un dîner ce soir, et serait honorée de la présence des voyageurs dont tout le monde parle. Ces maisons collectionnent les invités comme d’autres les pièces. Les vieilles familles savent tout ce qui se passe d’ici à la côte. Leurs caves, dit-on, en savent davantage.",
+          "options": {
+            "dine": "Assister au dîner",
+            "spy": "Fouiller la maison pendant le dîner"
+          },
+          "outcomes": {
+            "dine": {
+              "critical-success": "{actor} charme toute la tablée. Après le dessert, le maître de maison prend la compagnie à part pour parler de l’adversaire, et offre son amitié.",
+              "success": "{actor} fait la conversation avec esprit. La maison se souviendra de la compagnie en bien.",
+              "failure": "{actor} se retrouve entre deux raseurs et n’apprend rien. Le vin, au moins, est bon.",
+              "critical-failure": "{actor} se trompe de fourchette, puis de nom. La maison n’apprécie pas."
+            },
+            "spy": {
+              "critical-success": "{actor} trouve le bureau, les lettres et une bourse que personne ne regrettera. Une lettre porte le sceau de l’adversaire.",
+              "success": "{actor} lit les lettres sur le bureau. Les remet exactement à leur place.",
+              "failure": "On trouve {actor} dans le mauvais couloir. Un valet ramène tout le monde à table.",
+              "critical-failure": "On prend {actor} une lettre à la main. La maison appelle la garde."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie repart avec une amitié puissante.",
+        "success": "La compagnie repart avec quelque chose d’appris.",
+        "failure": "La compagnie repart à minuit, sans rien de plus.",
+        "critical-failure": "La compagnie repart en hâte."
+      }
+    },
+    "ts-agent": {
+      "nodes": {
+        "start": {
+          "text": "Au marché, un homme achète de la corde, de l’huile à lampe et trop de pain pour une seule personne. Il paie avec des pièces venues de loin, et ses bottes portent la boue de la route que la compagnie a prise. Deux fois, il regarde la compagnie par-dessus son épaule. Qui qu’il soit, il achète pour quelqu’un, et ce quelqu’un sert {villain}.",
+          "options": {
+            "tail": "Le suivre",
+            "seize": "Le saisir dans la foule"
+          },
+          "outcomes": {
+            "tail": {
+              "critical-success": "{actor} le suit jusqu’à un grenier d’écurie où deux autres attendent. Leurs paroles en disent plus qu’ils ne le croient.",
+              "success": "{actor} le suit jusqu’à une porte. Entend ce qu’il faut à travers.",
+              "failure": "{actor} le perd dans la foule. Quelqu’un, quelque part, sait maintenant que la compagnie approche.",
+              "critical-failure": "{actor} le suit dans un piège. Un coup de gourdin dans le genou, et il a disparu."
+            },
+            "seize": {
+              "critical-success": "{actor} l’attrape avant qu’il crie. Ses poches contiennent une lettre et une bourse bien pleine.",
+              "success": "{actor} le tire sous un porche. Il parle, pour qu’on le lâche.",
+              "failure": "{actor} tente de l’attraper et ne saisit que son manteau. Il court prévenir ses maîtres.",
+              "critical-failure": "{actor} se bat avec lui à travers trois étals. Il s’échappe, et le marché accuse la compagnie."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Les gens de l’adversaire se sont trahis.",
+        "success": "La compagnie a appris quelque chose.",
+        "failure": "L’adversaire sait que la compagnie approche.",
+        "critical-failure": "L’adversaire sait que la compagnie approche, et la ville est en colère."
+      }
+    },
+    "ts-bought-guard": {
+      "nodes": {
+        "start": {
+          "text": "Un garde à la porte de la ville porte des bottes neuves et une épée neuve, trop belles pour sa solde. Il laisse passer les charrettes sans regarder dedans, et regarde plutôt la compagnie avec insistance. L’aubergiste dit qu’il boit avec des étrangers qui ne restent jamais la nuit. Quelqu’un l’a acheté, et on devine sans mal qui.",
+          "options": {
+            "turn": "Le racheter",
+            "expose": "Montrer la vérité à son capitaine"
+          },
+          "outcomes": {
+            "turn": {
+              "critical-success": "{actor} surenchérit sur ses maîtres. Il parle pendant une heure, et dit à la compagnie comment entrer là où attend {villain}.",
+              "success": "{actor} paie, et il parle. Ça suffit.",
+              "failure": "{actor} paie. Il empoche les pièces sans rien dire d’utile.",
+              "critical-failure": "{actor} paie. Il vend les questions de la compagnie à ses maîtres le soir même."
+            },
+            "expose": {
+              "critical-success": "{actor} trouve la bourse cousue dans sa botte, et la lettre avec. Le capitaine remercie la compagnie devant toute la garde.",
+              "success": "{actor} montre au capitaine les bottes, l’épée et la bourse. On emmène le garde.",
+              "failure": "{actor} ne peut rien prouver. Le capitaine hausse les épaules.",
+              "critical-failure": "{actor} accuse le mauvais homme. La ville rit, puis grogne."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "L’adversaire a une paire d’yeux en moins, et la compagnie davantage de pistes.",
+        "success": "L’adversaire a une paire d’yeux en moins.",
+        "failure": "La porte est toujours surveillée.",
+        "critical-failure": "La porte est toujours surveillée, et la ville moins aimable."
+      }
+    },
+    "ts-moot": {
+      "nodes": {
+        "start": {
+          "text": "Personne ne gouverne ici, alors le soir du marché, tout le monde gouverne : le village entier s’assoit sur des bancs autour de la place pour régler ses querelles. On juge une chèvre, plus ou moins. Les étrangers ont le droit de parler, s’ils restent polis. Ici, tout le monde sait tout sur tout le monde, et cela vaut pour les routes.",
+          "options": {
+            "speak": "Prendre la parole",
+            "listen": "Écouter les querelles"
+          },
+          "outcomes": {
+            "speak": {
+              "critical-success": "{actor} règle l’affaire de la chèvre d’une plaisanterie, et le village adopte la compagnie sur-le-champ. Ensuite, trois personnes viennent raconter ce qu’elles ont vu sur les routes.",
+              "success": "{actor} parle bien, et brièvement. Le village approuve.",
+              "failure": "{actor} parle. Le village revient à la chèvre.",
+              "critical-failure": "{actor} prend le parti de la chèvre. Son propriétaire ne le pardonnera jamais."
+            },
+            "listen": {
+              "critical-success": "{actor} entend une querelle de foin volé qui parle en fait d’étrangers campant dans les collines. Le village, reconnaissant pour cet avis du dehors, remplit les sacs de la compagnie.",
+              "success": "{actor} écoute. L’une des querelles vaut la peine d’être entendue.",
+              "failure": "{actor} écoute jusqu’à ce que les lampes s’éteignent. Apprend beaucoup de choses sur les chèvres.",
+              "critical-failure": "{actor} rit au mauvais moment. Le village le remarque."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le village a adopté la compagnie.",
+        "success": "Le village pense du bien de la compagnie.",
+        "failure": "L’assemblée continue dans la nuit.",
+        "critical-failure": "L’assemblée finit sur une rancune."
+      }
     }
   },
   "villains": {
@@ -9862,6 +10389,14 @@
         "{villain} s’échappe dans la confusion, et l’on entendra encore parler de cette ombre.",
         "L’ennemi fuit hors d’atteinte. Ce n’est pas fini.",
         "{villain} court, et court loin. La compagnie ne peut que regarder."
+      ],
+      "announce-town-kin": [
+        "Ici, {actor} entend la langue du pays à chaque coin de rue.",
+        "Les habitants saluent {actor} comme un membre de la famille."
+      ],
+      "announce-town-distrust": [
+        "Les regards suivent {actor} dans chaque rue.",
+        "Ici, personne ne fait confiance au peuple dont vient {actor}, et personne ne s’en cache."
       ]
     },
     "epic": {
@@ -10142,6 +10677,14 @@
         "{villain} s’échappe ! L’histoire n’est pas finie !",
         "L’ennemi fuit dans la nuit en jurant de revenir !",
         "La proie s’échappe, et les héros jurent de la traquer encore !"
+      ],
+      "announce-town-kin": [
+        "Le pays appelle son enfant : la ville ouvre les bras à {actor} !",
+        "Le sang reconnaît le sang, et la ville salue {actor} à l’ancienne !"
+      ],
+      "announce-town-distrust": [
+        "De vieilles rancunes s’éveillent quand {actor} passe la porte !",
+        "La ville se souvient d’une ancienne querelle, et dévisage {actor}."
       ]
     },
     "sarcastic": {
@@ -10416,6 +10959,14 @@
         "{villain} a filé. Attendez-vous à une suite.",
         "L’ennemi s’échappe en promettant de revenir. Comme toujours.",
         "{villain} s’éloigne au loin. Très théâtral."
+      ],
+      "announce-town-kin": [
+        "Tiens, {actor} retrouve de la famille. Tâchez de bien vous tenir.",
+        "{actor} a une grand-mère que quelqu’un ici connaît. Évidemment."
+      ],
+      "announce-town-distrust": [
+        "Personne n’aime les gens comme {actor}, ici. Charmant endroit.",
+        "Les habitants lancent à {actor} ce regard. Vous savez lequel."
       ]
     }
   },
@@ -12990,6 +13541,121 @@
         ]
       },
       "title": "Sommeil retrouvé"
+    }
+  },
+  "living": {
+    "peoples": {
+      "Human": "Humains",
+      "Elf": "Elfes",
+      "Dwarf": "Nains",
+      "Orc": "Orques",
+      "Halfling": "Halfelins",
+      "Gnome": "Gnomes",
+      "Half-elf": "Demi-elfes",
+      "Dark elf": "Elfes noirs",
+      "Ashborn": "Cendrés",
+      "mixed": "Peuples mêlés"
+    },
+    "peopleHint": "Qui vit ici, pour l’essentiel.",
+    "districts": {
+      "market": "Quartier du marché",
+      "harbour": "Le port",
+      "temples": "Quartier des temples",
+      "hill": "La colline",
+      "slums": "Ville basse",
+      "gate": "Quartier de la porte",
+      "crafts": "Quartier des artisans",
+      "old": "Vieille ville",
+      "green": "Place du village"
+    },
+    "factions": {
+      "lantern-guild": "la Guilde des Lanternes",
+      "salt-guild": "la Guilde du Sel",
+      "copper-guild": "la Confrérie du Cuivre",
+      "lamplighters": "la Compagnie des Allumeurs",
+      "meadow-guild": "la Bourse des Prés",
+      "veiled-guild": "la Main voilée",
+      "grey-chapter": "la Chapelle grise",
+      "quiet-chapter": "la Chapelle du Silence",
+      "night-chapter": "la Chapelle de la Nuit",
+      "ember-chapter": "la Chapelle des Braises",
+      "grove-circle": "la Ronde du Bosquet",
+      "cinder-circle": "la Ronde des Cendres",
+      "iron-watch": "la Garde de Fer",
+      "harbour-watch": "la Garde du Port",
+      "ford-wardens": "la Garde du Gué",
+      "dusk-watch": "la Garde du Crépuscule",
+      "knife-ring": "la Bande des Couteaux",
+      "tide-ring": "la Bande des Marées",
+      "deep-ring": "la Bande des Profondeurs",
+      "ash-pit": "la Fosse aux Cendres",
+      "house-varrow": "la maison Varrow",
+      "house-merrow": "la maison Merrow",
+      "house-amberly": "la maison Amberly",
+      "house-sorrell": "la maison Sorrell",
+      "hollow-chiefs": "la Tablée des Chefs",
+      "well-keepers": "la Confrérie des Puits"
+    },
+    "factionKinds": {
+      "guild": "Une guilde",
+      "temple": "Un ordre religieux",
+      "watch": "La garde",
+      "ring": "Une bande criminelle",
+      "house": "Une maison noble"
+    },
+    "rulers": {
+      "elder": "{{doyen du village|doyenne du village|sage du village}}",
+      "headman": "chef du village",
+      "mayor": "maire",
+      "reeve": "syndic",
+      "lord": "{{seigneur de la ville|dame de la ville|à la tête de la ville}}",
+      "prince": "{{prince|princesse|de lignée princière}}"
+    },
+    "councils": {
+      "council": [
+        "le Conseil des Sept",
+        "le Conseil des Bourgeois",
+        "le Conseil de la Cloche"
+      ],
+      "merchants": [
+        "le Conseil des Marchands",
+        "la Guilde des Poids",
+        "la Maison des Comptes"
+      ]
+    },
+    "councilHint": "Un conseil gouverne ici.",
+    "tempers": {
+      "welcoming": "Accueille les étrangers",
+      "wary": "Se méfie des étrangers",
+      "hostile": "Hostile aux étrangers"
+    },
+    "rules": {
+      "loved": "Gouverne avec l’amour des habitants",
+      "feared": "Gouverne par la peur",
+      "persecuting": "Persécute les habitants"
+    },
+    "noRuler": "Personne ne gouverne ici",
+    "noRulerHint": "Personne ne commande : les habitants règlent leurs affaires entre eux.",
+    "moods": {
+      "fearful": "La peur dans les rues",
+      "hushed": "Des rues silencieuses",
+      "hostile": "Des regards froids",
+      "warm": "Des portes ouvertes",
+      "busy": "Des rues animées"
+    },
+    "moodHints": {
+      "fearful": "Les gens baissent la tête et gardent leurs portes closes.",
+      "hushed": "Les gens parlent bas et pèsent leurs mots.",
+      "hostile": "Les habitants ne veulent pas de la compagnie ici.",
+      "warm": "Les habitants sont contents de voir la compagnie.",
+      "busy": "La ville vaque à ses affaires."
+    },
+    "regard": {
+      "hated": "haine",
+      "shunned": "méfiance",
+      "neutral": "indifférence",
+      "liked": "estime",
+      "honoured": "honneur"
     }
   }
 }

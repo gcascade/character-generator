@@ -60,9 +60,9 @@ const arcsOf = (state: CampaignState) => {
   return arcs.filter((a) => a.length);
 };
 
-/** A situation begun on the road (towns and errands are outside the arc's count). */
+/** A situation begun (errands are outside the arc's count; spec 021 stage 5: town scenes count too). */
 const begun = (e: Entry) => {
-  if (e.kind !== 'situation' || e.node !== 'start' || e.inTown) return false;
+  if (e.kind !== 'situation' || e.node !== 'start') return false;
   const kind = situationById(e.situationId!)!.kind;
   return kind !== 'errand';
 };

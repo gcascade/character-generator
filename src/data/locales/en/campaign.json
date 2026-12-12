@@ -9248,6 +9248,533 @@
         "failure": "The company moves on, poorer and quiet.",
         "critical-failure": "The company moves on, and nobody looks back."
       }
+    },
+    "ts-audience": {
+      "nodes": {
+        "start": {
+          "text": "A messenger in the town’s colours finds the company at the gate. {Ruler} has heard of it, and wishes to see it. The hall is plain and warm, with petitioners waiting on benches. When the company’s turn comes, the questions are friendly, but they are questions all the same. A word of help could be had here, or a debt of gratitude.",
+          "options": {
+            "ask": "Ask for help against the adversary",
+            "serve": "Offer the town a service"
+          },
+          "outcomes": {
+            "ask": {
+              "critical-success": "{actor} speaks plainly, and {ruler} listens to the end. A clerk is sent for old reports, and a purse comes with them, for the road.",
+              "success": "{actor} lays out what the company knows. {Ruler} has heard things too, and shares them.",
+              "failure": "{actor} asks too much, too fast. The audience ends politely, and coldly.",
+              "critical-failure": "{actor} lets slip a threat that was meant as a joke. The guards move closer, and the company is shown out."
+            },
+            "serve": {
+              "critical-success": "{actor} offers the company’s help with a quarrel at the mill, and settles it by evening. The town talks of nothing else, and a reward follows.",
+              "success": "{actor} offers a gift and a pair of hands. The town remembers both.",
+              "failure": "{actor} pays for a feast nobody came to. The coins are gone, and that is all.",
+              "critical-failure": "The gift is taken as a bribe. {Ruler} sends it back, and the clerks write the company’s name in a ledger."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company leaves the hall with friends in high places.",
+        "success": "The company leaves the hall better known.",
+        "failure": "The company leaves the hall no wiser.",
+        "critical-failure": "The company leaves the hall under watchful eyes."
+      }
+    },
+    "ts-gate-toll": {
+      "nodes": {
+        "start": {
+          "text": "At the gate, a new board hangs from fresh nails: a toll for strangers. {Ruler} has decided it. The guards are many, and bored. Behind them, carts wait in a long line while every stranger’s purse is weighed. The townsfolk who pass look away. Nobody here argues with the board.",
+          "options": {
+            "pay": "Pay and haggle",
+            "argue": "Refuse the toll"
+          },
+          "outcomes": {
+            "pay": {
+              "critical-success": "{actor} pays, and talks the sergeant down to half. Even the guards seem surprised.",
+              "success": "{actor} pays what the board says. The gate opens, slowly.",
+              "failure": "{actor} pays, and then pays again for a stamp nobody explains. The purse is lighter by far.",
+              "critical-failure": "{actor} pays, then counts the change aloud. The sergeant takes that badly, and so will whoever rules here."
+            },
+            "argue": {
+              "critical-success": "{actor} reads the town’s old charter aloud: strangers pay nothing on market days. The crowd cheers, and the guards let the company through.",
+              "success": "{actor} stares the sergeant down until the line behind grows restless. The guards wave the company through to be rid of it.",
+              "failure": "{actor} argues, and the price doubles for the trouble. The company pays it.",
+              "critical-failure": "{actor} pushes past a guard. The company gets in, and the guards remember every face."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company passes the gate richer in goodwill.",
+        "success": "The company passes the gate.",
+        "failure": "The company passes the gate poorer.",
+        "critical-failure": "The company passes the gate, and trouble follows it."
+      }
+    },
+    "ts-watcher": {
+      "nodes": {
+        "start": {
+          "text": "A man in a grey cloak has been two streets behind the company since the gate. When the company stops, he stops. When it turns, he finds a window to look into. The townsfolk give him a wide berth, and the company the same. Somebody in this town wants to know where strangers go, and who they speak to.",
+          "options": {
+            "lose": "Lose him in the alleys",
+            "confront": "Corner him"
+          },
+          "outcomes": {
+            "lose": {
+              "critical-success": "{actor} leads him through three courtyards and out by a cellar. Better still, he dropped a note on the way, and the note was about the adversary.",
+              "success": "{actor} takes the company through the backstreets. The grey cloak is gone by the next bell.",
+              "failure": "{actor} doubles back once too often. He sees it, and reports it.",
+              "critical-failure": "{actor} leads the company straight into a guard post. The watcher smiles, and names the company as troublemakers."
+            },
+            "confront": {
+              "critical-success": "{actor} corners him by the well and asks kindly. He talks: he was paid twice, once by the town and once by someone working for {villain}.",
+              "success": "{actor} pins him to a wall until he runs. He will tell his masters everything.",
+              "failure": "{actor} chases him into a tavern full of his friends. The company pays for the broken stools.",
+              "critical-failure": "{actor} grabs his cloak and finds a knife beneath it. The scuffle leaves a cut, and the town’s masters hear of it."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The watcher has shown his hand.",
+        "success": "The company walks on unwatched, for now.",
+        "failure": "The company is still watched.",
+        "critical-failure": "The company is watched, and hurt."
+      }
+    },
+    "ts-plea": {
+      "nodes": {
+        "start": {
+          "text": "A woman catches the company’s sleeve in a doorway. Her brother was taken last night by the men of {ruler}, for a song he sang at the tavern. They will hang him at noon. She has heard that strangers are not afraid of the town’s masters. Down the street, a herald is also looking for strangers: {ruler} pays well for help keeping order.",
+          "options": {
+            "help": "Free the prisoner",
+            "serve": "Answer the herald"
+          },
+          "outcomes": {
+            "help": {
+              "critical-success": "{actor} gets the prisoner out, and half the cells with him. By evening the whole town is in the square, and whoever ruled here has fled by the back gate.",
+              "success": "{actor} slips him out before noon. The town will not forget it, and neither will its masters.",
+              "failure": "{actor} reaches the cells too late: he has been moved. The guards saw a stranger asking questions.",
+              "critical-failure": "{actor} is caught at the cell door. The company is now wanted, and the brother hangs anyway."
+            },
+            "serve": {
+              "critical-success": "{actor} tells the herald what the company has seen, and adds some invention. The purse is heavy, and the town spits on the company’s shadow.",
+              "success": "{actor} takes the herald’s coin. Doors close along the street as the company passes.",
+              "failure": "{actor} offers help, and is not believed. The townsfolk saw the company talking to the herald all the same.",
+              "critical-failure": "{actor} names the woman to the herald. She is taken, and the company’s name becomes a curse here."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The town breathes again, and remembers who helped it.",
+        "success": "The town remembers who helped it.",
+        "failure": "The company leaves the square with nothing to show for it.",
+        "critical-failure": "The company leaves the square with a stain on it."
+      }
+    },
+    "ts-informer": {
+      "nodes": {
+        "start": {
+          "text": "In the tavern, a thin man buys drinks for strangers and listens more than he talks. Everyone else falls silent when he comes near. The innkeeper whispers that he sells names to the men of {ruler}, and that three families have lost a son this month. Tonight he has chosen the company’s table. He smiles a great deal.",
+          "options": {
+            "silence": "Frighten him off for good",
+            "feed": "Feed him lies"
+          },
+          "outcomes": {
+            "silence": {
+              "critical-success": "{actor} walks him outside and explains things. He leaves town before dawn, and his notebook stays behind, full of names, and one of them works for {villain}.",
+              "success": "{actor} makes it clear he should find another table, and another town. He does.",
+              "failure": "{actor} frightens him. He runs straight to his masters.",
+              "critical-failure": "{actor} frightens him in front of everyone. The townsfolk are afraid of what comes next, and so is the company."
+            },
+            "feed": {
+              "critical-success": "{actor} spins a tale that sends the guards to search an empty warehouse all night. In return, he lets slip who else pays him.",
+              "success": "{actor} tells him nothing true and learns something true in exchange. His masters will chase shadows for a while.",
+              "failure": "{actor} lies badly. He writes down every word anyway, and the company’s names first.",
+              "critical-failure": "{actor} trips over a lie. By morning the guards are looking for the company."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The tavern drinks to the company tonight.",
+        "success": "The tavern breathes easier.",
+        "failure": "The company leaves the tavern under suspicion.",
+        "critical-failure": "The company leaves the tavern in trouble."
+      }
+    },
+    "ts-raid": {
+      "nodes": {
+        "start": {
+          "text": "Boots in the street before dawn. The men of {ruler} are going from house to house with a list, and dragging out whoever is on it. A child runs past the company, barefoot, toward the river. A door is broken down three houses away. Nobody looks out of a window.",
+          "options": {
+            "stop": "Stand in their way",
+            "hide": "Hide the hunted"
+          },
+          "outcomes": {
+            "stop": {
+              "critical-success": "{actor} stands in the street, and the town comes out behind. The men drop their list and run, and by noon the hall is empty of its masters.",
+              "success": "{actor} stands in their way long enough for the hunted to get out. The men will remember the face.",
+              "failure": "{actor} stands alone. The men knock {{actor:him|her|them}} down and go on with their list.",
+              "critical-failure": "{actor} takes a club to the head and wakes up with a price on the company. The street empties as the boots move on."
+            },
+            "hide": {
+              "critical-success": "{actor} hides a whole family in the company’s rooms. They leave at dusk, with thanks and a few coins pressed into the company’s hands.",
+              "success": "{actor} pulls the child into a cellar until the boots have gone. Nobody thought to look there.",
+              "failure": "{actor} looks for somewhere to hide them. Finds nothing in time.",
+              "critical-failure": "{actor} hides them badly. The men find them, and look hard at the company."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The town has found its courage again.",
+        "success": "A few in this town owe the company their lives.",
+        "failure": "The boots move on down the street.",
+        "critical-failure": "The boots move on, and they have the company’s description."
+      }
+    },
+    "ts-shut-doors": {
+      "nodes": {
+        "start": {
+          "text": "Shutters close as the company walks up the street. A woman pulls her children inside; a man spits on the cobbles and turns his back. Word of what the company did has come here before it. In the square, the townsfolk have stopped talking to watch. The company will get nothing here unless something changes.",
+          "options": {
+            "plead": "Speak to them in the square",
+            "pay": "Pay for the next round at the tavern"
+          },
+          "outcomes": {
+            "plead": {
+              "critical-success": "{actor} climbs onto the fountain and tells the company’s side of things. By the end, a few are nodding, and one old man shakes {{actor:his|her|their}} hand.",
+              "success": "{actor} speaks, and some of them listen. The shutters stay half open.",
+              "failure": "{actor} speaks to an empty square. Everyone has gone home.",
+              "critical-failure": "{actor} speaks, and someone throws a cabbage. The crowd laughs, and not kindly."
+            },
+            "pay": {
+              "critical-success": "{actor} pays for every cup in the house. Tongues loosen, and one of them knows something about {villain}.",
+              "success": "{actor} pays a round. It is drunk in silence, but it is drunk.",
+              "failure": "{actor} pays a round nobody touches. The cups stand full until closing time.",
+              "critical-failure": "{actor} pays. The round is poured on the floor in front of the company."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The town has softened a little.",
+        "success": "The town looks at the company a little differently.",
+        "failure": "The town keeps its doors shut.",
+        "critical-failure": "The town keeps its doors shut, and its grudge."
+      }
+    },
+    "ts-kin": {
+      "nodes": {
+        "start": {
+          "text": "An old woman stops {actor} in the street and speaks in the tongue of {actor}’s people, as if they had known each other forever. She has a house with a long table, and a family that will want to meet the travellers. Here, {actor} is not a stranger, and the company is welcome because of it. Her sons know every road for a week around.",
+          "options": {
+            "stay": "Accept her hospitality",
+            "ask": "Ask her sons about the roads"
+          },
+          "outcomes": {
+            "stay": {
+              "critical-success": "{actor} eats, sings and is made to promise to come back. The company sleeps under a good roof, and the sons talk of a stranger who passed through, asking about {villain}.",
+              "success": "{actor} spends an evening among family that is not family. The company rests well.",
+              "failure": "{actor} cannot follow the old songs. The evening is kind, but short.",
+              "critical-failure": "{actor} forgets an old custom at table. The family is polite, and the town hears of it."
+            },
+            "ask": {
+              "critical-success": "{actor} asks the right questions. The sons draw a map on the table, with the adversary’s path marked on it.",
+              "success": "{actor} learns where the roads go. Who has been on them.",
+              "failure": "{actor} asks, and the sons shrug. Nothing much passes this way.",
+              "critical-failure": "{actor} asks too eagerly. The sons go quiet, and the welcome cools."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company leaves with friends, and with news.",
+        "success": "The company leaves with friends.",
+        "failure": "The company leaves with a full stomach.",
+        "critical-failure": "The company leaves the house a little too soon."
+      }
+    },
+    "ts-distrust": {
+      "nodes": {
+        "start": {
+          "text": "Two watchmen stop {actor} at the corner of the market. Not the company: only {actor}. Folk of that people are not welcome here, they say, and they would like to know why {actor} has come. A crowd gathers to see how it ends. The others in the company are told to keep walking.",
+          "options": {
+            "calm": "Answer every question patiently",
+            "stare": "Refuse to answer"
+          },
+          "outcomes": {
+            "calm": {
+              "critical-success": "{actor} answers everything, and asks a question back. One of the watchmen, ashamed, tells what he knows of the strangers who came before, and who sent them.",
+              "success": "{actor} answers everything until the watchmen run out of questions. They let {actor} go.",
+              "failure": "{actor} answers, and they do not believe a word. The crowd goes home satisfied.",
+              "critical-failure": "{actor} answers, and they find something wrong with every answer. The fine is steep."
+            },
+            "stare": {
+              "critical-success": "{actor} says nothing, and the watchmen give up. The crowd remembers the insolence.",
+              "success": "{actor} says nothing until they tire of it. The crowd drifts away, disappointed.",
+              "failure": "{actor} says nothing. The crowd takes it as an insult.",
+              "critical-failure": "{actor} shoves past them. The whole town is against the company now."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The question is settled, and something learned.",
+        "success": "The question is settled.",
+        "failure": "The question is not settled.",
+        "critical-failure": "The question has become a quarrel."
+      }
+    },
+    "ts-guild": {
+      "nodes": {
+        "start": {
+          "text": "A clerk of {faction} is pinning a notice to the guild’s door: a caravan to load before dark, short of hands. The pay is fair, and the guild remembers who helps it. The masters are watching from a window. In this town, nothing is bought or sold without them.",
+          "options": {
+            "work": "Load the caravan",
+            "haggle": "Talk terms with the masters"
+          },
+          "outcomes": {
+            "work": {
+              "critical-success": "{actor} works the company like a team of oxen, and the caravan leaves early. {Faction} pays double, and says so loudly.",
+              "success": "{actor} sweats through the afternoon with the rest. The guild pays, and nods.",
+              "failure": "{actor} drops a crate of bottles. The day ends sore and unpaid.",
+              "critical-failure": "{actor} breaks an axle. The guild sends the bill and a dirty look."
+            },
+            "haggle": {
+              "critical-success": "{actor} haggles so well the masters laugh, pay. Share the gossip of the road, including word of {villain}.",
+              "success": "{actor} gets a fair price for a little help with the ledgers. The masters shake hands on it.",
+              "failure": "{actor} haggles too hard. The masters close the window.",
+              "critical-failure": "{actor} calls the masters thieves to their faces. The guild will not forget."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The guild counts the company among its friends.",
+        "success": "The guild knows the company’s name.",
+        "failure": "The guild has no use for the company today.",
+        "critical-failure": "The guild has a grudge against the company."
+      }
+    },
+    "ts-temple": {
+      "nodes": {
+        "start": {
+          "text": "The bells of {faction} ring for a feast day, and the square is full of candles. The priests are short of hands for the procession, and of coin for the poor. The order is old here, and proud, and keeps a long memory. A novice asks whether the strangers would help, one way or the other.",
+          "options": {
+            "rite": "Walk in the procession",
+            "donate": "Give to the poor box"
+          },
+          "outcomes": {
+            "rite": {
+              "critical-success": "{actor} carries a banner and knows every hymn. The priests bless the company, and its fevers with it.",
+              "success": "{actor} walks the whole procession without a misstep. The priests take note.",
+              "failure": "{actor} walks. The procession forgets the company the moment it ends.",
+              "critical-failure": "{actor} drops the banner in the mud. The priests say nothing, which is worse."
+            },
+            "donate": {
+              "critical-success": "{actor} gives. The priests insist the company sleep in the guest rooms tonight.",
+              "success": "{actor} gives. A priest writes the company’s name in a book of friends.",
+              "failure": "{actor} gives. The coins vanish into a box that is never opened while anyone watches.",
+              "critical-failure": "{actor} gives, and is seen counting what is left. The priests frown."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The order counts the company among its friends.",
+        "success": "The order knows the company’s name.",
+        "failure": "The feast goes on without the company.",
+        "critical-failure": "The order remembers the company, and not kindly."
+      }
+    },
+    "ts-watch": {
+      "nodes": {
+        "start": {
+          "text": "A sergeant of {faction} is asking every stranger the same questions: where from, where to, and whether they saw anything strange on the road. There has been trouble on the roads, and {faction} wants names. Some travellers answer; others find a side street. The sergeant has a good memory for faces.",
+          "options": {
+            "report": "Tell the sergeant what the company saw",
+            "avoid": "Slip past the questions"
+          },
+          "outcomes": {
+            "report": {
+              "critical-success": "{actor} tells everything. The sergeant trades a secret for it: the watch has been tracking the adversary’s people too.",
+              "success": "{actor} gives a clear account. The sergeant thanks the company and means it.",
+              "failure": "{actor} tells a story the sergeant has heard ten times today. He thanks the company without looking up.",
+              "critical-failure": "{actor} tells too much. The sergeant fines the company for travelling armed."
+            },
+            "avoid": {
+              "critical-success": "{actor} slips past. Finds a purse somebody dropped in the side street.",
+              "success": "{actor} takes the company around the questions without a fuss. Nobody stops the company.",
+              "failure": "{actor} is seen slipping away. The sergeant writes something down.",
+              "critical-failure": "{actor} runs, and the sergeant shouts. The company is now wanted for questioning."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The watch counts the company among its friends.",
+        "success": "The watch knows the company’s name, and approves.",
+        "failure": "The watch keeps an eye on the company.",
+        "critical-failure": "The watch is looking for the company."
+      }
+    },
+    "ts-ring": {
+      "nodes": {
+        "start": {
+          "text": "In a back room behind the tavern, a soft-spoken woman of {faction} offers the company a drink and a deal. The ring hears everything in this town, she says, and sells what it hears. She knows about the adversary. She would also like a small favour in return, the kind nobody writes down.",
+          "options": {
+            "deal": "Make the deal",
+            "refuse": "Refuse, and say so"
+          },
+          "outcomes": {
+            "deal": {
+              "critical-success": "{actor} drives a hard bargain and gets the news, a cut of the favour and the ring’s respect. The woman raises her cup to the company.",
+              "success": "{actor} does the favour. The ring pays in news about {villain}.",
+              "failure": "{actor} pays for news that turns out to be a week old. The woman is already gone.",
+              "critical-failure": "{actor} is cheated, then cut when complaining about it. The cut is shallow; the lesson is not."
+            },
+            "refuse": {
+              "critical-success": "{actor} refuses loudly enough for the tavern to hear. The townsfolk, who hate the ring, like that.",
+              "success": "{actor} refuses. The woman shrugs and finishes her drink.",
+              "failure": "{actor} refuses. The ring takes it as an insult.",
+              "critical-failure": "{actor} refuses. Is found in an alley later with a twisted ankle and a message."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The ring owes the company, and pays its debts.",
+        "success": "The ring has spoken, and the company listened.",
+        "failure": "The ring has the company’s measure.",
+        "critical-failure": "The ring has marked the company."
+      }
+    },
+    "ts-house": {
+      "nodes": {
+        "start": {
+          "text": "An invitation comes on heavy paper: {faction} gives a dinner tonight, and would be honoured by the presence of the travellers everyone is talking about. Such houses collect guests the way others collect coins. The old families know everything that happens between here and the coast. Their cellars, it is said, know even more.",
+          "options": {
+            "dine": "Attend the dinner",
+            "spy": "Search the house during the dinner"
+          },
+          "outcomes": {
+            "dine": {
+              "critical-success": "{actor} charms the whole table. After dessert, the head of the house takes the company aside to speak of the adversary, and offers friendship.",
+              "success": "{actor} makes good conversation. The house will remember the company kindly.",
+              "failure": "{actor} sits between two bores and learns nothing. The wine, at least, is good.",
+              "critical-failure": "{actor} uses the wrong fork, then the wrong name. The house is not amused."
+            },
+            "spy": {
+              "critical-success": "{actor} finds the study, the letters and a purse nobody will miss. One letter bears the adversary’s seal.",
+              "success": "{actor} reads the letters on the desk. Puts them back exactly where they were.",
+              "failure": "{actor} is found in the wrong corridor. Walked back to the table.",
+              "critical-failure": "{actor} is caught with a letter in hand. The house calls the watch."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company leaves with a powerful friend.",
+        "success": "The company leaves with something learned.",
+        "failure": "The company leaves at midnight, no wiser.",
+        "critical-failure": "The company leaves in a hurry."
+      }
+    },
+    "ts-agent": {
+      "nodes": {
+        "start": {
+          "text": "At the market, a man buys rope, lamp oil and too much bread for one. He pays with coins from far away, and his boots carry the mud of the road the company came by. Twice he looks over his shoulder at the company. Whoever he is, he is buying for someone, and that someone serves {villain}.",
+          "options": {
+            "tail": "Follow him",
+            "seize": "Take him in the crowd"
+          },
+          "outcomes": {
+            "tail": {
+              "critical-success": "{actor} follows him to a stable loft where two others wait. Their talk gives away more than they know.",
+              "success": "{actor} follows him to a door. Hears enough through it.",
+              "failure": "{actor} loses him in the crowd. Somebody, somewhere, now knows the company is close.",
+              "critical-failure": "{actor} follows him into a trap. A cudgel to the knee, and he is gone."
+            },
+            "seize": {
+              "critical-success": "{actor} takes him before he can shout. His pockets hold a letter and a heavy purse.",
+              "success": "{actor} drags him into a doorway. He talks, to be let go.",
+              "failure": "{actor} grabs at him and catches only his cloak. He runs to warn his masters.",
+              "critical-failure": "{actor} brawls with him across three stalls. He gets away, and the market blames the company."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The adversary’s people have given themselves away.",
+        "success": "The company has learned something.",
+        "failure": "The adversary knows the company is near.",
+        "critical-failure": "The adversary knows the company is near, and the town is angry."
+      }
+    },
+    "ts-bought-guard": {
+      "nodes": {
+        "start": {
+          "text": "A guard at the town gate wears new boots and a new sword, both too fine for his pay. He waves through carts without looking in them, and looks hard at the company instead. The innkeeper says he drinks with strangers who never stay the night. Somebody has bought him, and it is not hard to guess who.",
+          "options": {
+            "turn": "Buy him back",
+            "expose": "Show his captain the truth"
+          },
+          "outcomes": {
+            "turn": {
+              "critical-success": "{actor} outbids his masters. He talks for an hour, and tells the company how to get in where {villain} waits.",
+              "success": "{actor} pays, and he talks. It is enough.",
+              "failure": "{actor} pays. He pockets the coins and says nothing useful.",
+              "critical-failure": "{actor} pays. He sells the company’s questions to his masters that very night."
+            },
+            "expose": {
+              "critical-success": "{actor} finds the purse sewn into his boot and the letter with it. The captain thanks the company before the whole guard.",
+              "success": "{actor} shows the captain the new boots, the sword and the purse. The guard is taken away.",
+              "failure": "{actor} cannot prove anything. The captain shrugs.",
+              "critical-failure": "{actor} accuses the wrong man. The town laughs, then grumbles."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The adversary has one less pair of eyes, and the company more to go on.",
+        "success": "The adversary has one less pair of eyes.",
+        "failure": "The gate is still watched.",
+        "critical-failure": "The gate is still watched, and the town less friendly."
+      }
+    },
+    "ts-moot": {
+      "nodes": {
+        "start": {
+          "text": "Nobody rules this place, and so on market evening everyone does: the whole village sits on benches round the green to settle its quarrels. A goat is on trial, more or less. Strangers are allowed to speak, if they are polite about it. Everyone here knows everything about everyone, and that includes the roads.",
+          "options": {
+            "speak": "Speak at the moot",
+            "listen": "Listen to the quarrels"
+          },
+          "outcomes": {
+            "speak": {
+              "critical-success": "{actor} settles the goat’s case with a joke, and the village adopts the company on the spot. Afterwards, three people come to tell what they saw on the roads.",
+              "success": "{actor} speaks well and briefly. The village approves.",
+              "failure": "{actor} speaks. The village goes back to the goat.",
+              "critical-failure": "{actor} takes the goat’s side. Its owner will never forgive it."
+            },
+            "listen": {
+              "critical-success": "{actor} hears a quarrel about stolen hay that is really about strangers camping in the hills. The village, grateful for an outside opinion, fills the company’s bags.",
+              "success": "{actor} listens. One of the quarrels is worth hearing.",
+              "failure": "{actor} listens until the lamps go out. Learns a great deal about goats.",
+              "critical-failure": "{actor} laughs at the wrong moment. The village notices."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The village has adopted the company.",
+        "success": "The village thinks well of the company.",
+        "failure": "The moot goes on into the night.",
+        "critical-failure": "The moot ends in a grudge."
+      }
     }
   },
   "villains": {
@@ -9790,6 +10317,14 @@
         "{villain} gets away in the confusion, and will be heard of again.",
         "The enemy flees beyond reach. This is not over.",
         "{villain} runs, and runs far. The company can only watch."
+      ],
+      "announce-town-kin": [
+        "Here, {actor} hears the tongue of home on every corner.",
+        "The townsfolk greet {actor} as one of their own."
+      ],
+      "announce-town-distrust": [
+        "Eyes follow {actor} down every street.",
+        "Here, folk of {actor}’s people are not trusted, and nobody hides it."
       ]
     },
     "epic": {
@@ -10070,6 +10605,14 @@
         "{villain} escapes! The tale is not yet ended!",
         "Into the night flees the enemy, swearing to return!",
         "The prey escapes, and the heroes vow to hunt it still!"
+      ],
+      "announce-town-kin": [
+        "Home calls to its child: the town opens its arms to {actor}!",
+        "Kin knows kin, and the town hails {actor} by the old greetings!"
+      ],
+      "announce-town-distrust": [
+        "Old grudges wake as {actor} walks through the gate!",
+        "The town remembers an ancient quarrel, and stares at {actor}."
       ]
     },
     "sarcastic": {
@@ -10338,6 +10881,14 @@
         "{villain} got away. Expect a sequel.",
         "The enemy escapes, promising to be back. They always are.",
         "{villain} runs off into the distance. Very dramatic."
+      ],
+      "announce-town-kin": [
+        "Oh look, {actor}’s relatives. Try to behave.",
+        "Somebody here knows {actor}’s grandmother. Of course they do."
+      ],
+      "announce-town-distrust": [
+        "Nobody here likes {actor}’s sort. Charming place.",
+        "The locals give {actor} the look. You know the one."
       ]
     }
   },
@@ -12880,6 +13431,121 @@
         ]
       },
       "title": "Sleep Regained"
+    }
+  },
+  "living": {
+    "peoples": {
+      "Human": "Humans",
+      "Elf": "Elves",
+      "Dwarf": "Dwarves",
+      "Orc": "Orcs",
+      "Halfling": "Halflings",
+      "Gnome": "Gnomes",
+      "Half-elf": "Half-elves",
+      "Dark elf": "Dark elves",
+      "Ashborn": "Ashborn",
+      "mixed": "Many peoples"
+    },
+    "peopleHint": "Who lives here, for the most part.",
+    "districts": {
+      "market": "Market quarter",
+      "harbour": "Harbour",
+      "temples": "Temple quarter",
+      "hill": "The hill",
+      "slums": "Lower town",
+      "gate": "Gate quarter",
+      "crafts": "Craft quarter",
+      "old": "Old town",
+      "green": "Village green"
+    },
+    "factions": {
+      "lantern-guild": "the Lantern Guild",
+      "salt-guild": "the Salt Guild",
+      "copper-guild": "the Copper Brotherhood",
+      "lamplighters": "the Lamplighters",
+      "meadow-guild": "the Meadow Exchange",
+      "veiled-guild": "the Veiled Ledger",
+      "grey-chapter": "the Grey Chapter",
+      "quiet-chapter": "the Quiet Chapter",
+      "night-chapter": "the Chapter of Night",
+      "ember-chapter": "the Ember Chapter",
+      "grove-circle": "the Grove Circle",
+      "cinder-circle": "the Cinder Circle",
+      "iron-watch": "the Iron Watch",
+      "harbour-watch": "the Harbour Watch",
+      "ford-wardens": "the Ford Wardens",
+      "dusk-watch": "the Dusk Watch",
+      "knife-ring": "the Knife Ring",
+      "tide-ring": "the Tide Ring",
+      "deep-ring": "the Deep Ring",
+      "ash-pit": "the Ash Pit",
+      "house-varrow": "House Varrow",
+      "house-merrow": "House Merrow",
+      "house-amberly": "House Amberly",
+      "house-sorrell": "House Sorrell",
+      "hollow-chiefs": "the Hollow Chiefs",
+      "well-keepers": "the Well Keepers"
+    },
+    "factionKinds": {
+      "guild": "A guild",
+      "temple": "A temple order",
+      "watch": "The watch",
+      "ring": "A criminal ring",
+      "house": "A noble house"
+    },
+    "rulers": {
+      "elder": "{{elder of the village|elder of the village|elder of the village}}",
+      "headman": "{{headman|headwoman|head of the village}}",
+      "mayor": "mayor",
+      "reeve": "reeve",
+      "lord": "{{lord of the town|lady of the town|ruler of the town}}",
+      "prince": "{{prince|princess|of the princely line}}"
+    },
+    "councils": {
+      "council": [
+        "the Council of Seven",
+        "the Burgesses’ Council",
+        "the Bell Council"
+      ],
+      "merchants": [
+        "the Merchant Council",
+        "the Guild of Weights",
+        "the Counting House"
+      ]
+    },
+    "councilHint": "A council rules here.",
+    "tempers": {
+      "welcoming": "Welcomes strangers",
+      "wary": "Wary of strangers",
+      "hostile": "Hostile to strangers"
+    },
+    "rules": {
+      "loved": "Rules with the townsfolk’s love",
+      "feared": "Rules by fear",
+      "persecuting": "Persecutes the townsfolk"
+    },
+    "noRuler": "Nobody rules here",
+    "noRulerHint": "No one is in charge: the townsfolk settle things among themselves.",
+    "moods": {
+      "fearful": "Fear in the streets",
+      "hushed": "Hushed streets",
+      "hostile": "Cold stares",
+      "warm": "Open doors",
+      "busy": "Busy streets"
+    },
+    "moodHints": {
+      "fearful": "People keep their heads down and their doors shut.",
+      "hushed": "People speak low and watch what they say.",
+      "hostile": "The townsfolk do not want the company here.",
+      "warm": "The townsfolk are glad to see the company.",
+      "busy": "The town goes about its business."
+    },
+    "regard": {
+      "hated": "hatred",
+      "shunned": "mistrust",
+      "neutral": "indifference",
+      "liked": "esteem",
+      "honoured": "honour"
     }
   }
 }

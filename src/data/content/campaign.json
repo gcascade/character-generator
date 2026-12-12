@@ -326,6 +326,68 @@
       "nightmareChance": 0.35,
       "nightmareNight": 0.5,
       "vowDiscontent": 2
+    },
+    "towns": {
+      "rulers": {
+        "village": {
+          "elder": 4,
+          "headman": 3,
+          "mayor": 2,
+          "none": 2
+        },
+        "town": {
+          "reeve": 3,
+          "mayor": 3,
+          "council": 2,
+          "none": 1
+        },
+        "city": {
+          "lord": 3,
+          "prince": 2,
+          "merchants": 2,
+          "none": 0.5
+        }
+      },
+      "tempers": {
+        "welcoming": 3,
+        "wary": 4,
+        "hostile": 2
+      },
+      "rules": {
+        "loved": 3,
+        "feared": 3,
+        "persecuting": 1.5
+      },
+      "shift": {
+        "elder": {
+          "loved": 1.8,
+          "welcoming": 1.3
+        },
+        "headman": {
+          "wary": 1.3
+        },
+        "prince": {
+          "feared": 1.6,
+          "persecuting": 1.3
+        },
+        "lord": {
+          "feared": 1.3
+        },
+        "merchants": {
+          "welcoming": 1.4,
+          "loved": 0.7
+        },
+        "council": {
+          "wary": 1.2
+        }
+      },
+      "ownPeople": 0.75,
+      "streetChance": 0.4,
+      "ruleWeight": 1.6,
+      "peopleFactor": 0.1,
+      "kinDiscount": 0.1,
+      "hostileFactor": 1.2,
+      "shunChance": 0.6
     }
   },
   "situations": [
@@ -30622,6 +30684,2034 @@
           ]
         }
       }
+    },
+    {
+      "id": "ts-audience",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 11,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "when": {
+        "ruler": "welcoming"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "ask",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": 1
+                      }
+                    },
+                    {
+                      "gold": 15
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": 1
+                      }
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "serve",
+              "approach": "give",
+              "skill": "persuasion",
+              "difficulty": 5,
+              "cost": {
+                "gold": 10
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": 1
+                      }
+                    },
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "gold": 20
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": 1
+                      }
+                    },
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    },
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ts-gate-toll",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 11,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "when": {
+        "ruler": "hostile"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "pay",
+              "approach": "give",
+              "skill": "persuasion",
+              "difficulty": 10,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": -5
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -20
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -20
+                    },
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "argue",
+              "approach": "words",
+              "skill": "intimidation",
+              "difficulty": -5,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -15
+                    },
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -15
+                    },
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ts-watcher",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 11,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "when": {
+        "ruler": "hostile"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "lose",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    },
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "confront",
+              "approach": "force",
+              "skill": "intimidation",
+              "difficulty": -5,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ts-plea",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 11,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "when": {
+        "rule": "persecuting"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "help",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": -5,
+              "notable": true,
+              "clashes": ["evil"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 2
+                      }
+                    },
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    },
+                    {
+                      "ruler": "fall"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    },
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "serve",
+              "approach": "words",
+              "skill": "deception",
+              "difficulty": 0,
+              "clashes": ["good"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": 1
+                      }
+                    },
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -2
+                      }
+                    },
+                    {
+                      "gold": 30
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": 1
+                      }
+                    },
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -1
+                      }
+                    },
+                    {
+                      "gold": 15
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -2
+                      }
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ts-informer",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 11,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "when": {
+        "rule": "persecuting"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "silence",
+              "approach": "force",
+              "skill": "intimidation",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    },
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -1
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "feed",
+              "approach": "words",
+              "skill": "deception",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    },
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ts-raid",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 11,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "when": {
+        "rule": "persecuting"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "stop",
+              "approach": "force",
+              "skill": "melee",
+              "difficulty": -10,
+              "notable": true,
+              "tags": ["kill"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 2
+                      }
+                    },
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    },
+                    {
+                      "ruler": "fall"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    },
+                    {
+                      "wound": "head"
+                    },
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "hide",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ts-shut-doors",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 11,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "when": {
+        "regard": "shunned"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "plead",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": -5,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 2
+                      }
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -1
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pay",
+              "approach": "give",
+              "skill": "persuasion",
+              "difficulty": 5,
+              "cost": {
+                "gold": 10
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    },
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -1
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ts-kin",
+      "kind": "town",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 11,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "when": {
+        "kin": true
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "stay",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 10,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -1
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "ask",
+              "approach": "wits",
+              "skill": "lore",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -1
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ts-distrust",
+      "kind": "town",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 11,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "when": {
+        "distrusted": true
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "calm",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": -5,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -1
+                      }
+                    },
+                    {
+                      "gold": -15
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "stare",
+              "approach": "force",
+              "skill": "intimidation",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -2
+                      }
+                    },
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ts-guild",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 11,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "when": {
+        "townFaction": "guild"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "work",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "guild",
+                        "by": 2
+                      }
+                    },
+                    {
+                      "gold": 30
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "guild",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "gold": 15
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "guild",
+                        "by": -1
+                      }
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "haggle",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": -5,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "guild",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "gold": 20
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "guild",
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "guild",
+                        "by": -2
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ts-temple",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 11,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "when": {
+        "townFaction": "temple"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "rite",
+              "approach": "magic",
+              "skill": "lore",
+              "difficulty": 0,
+              "tags": ["crowds"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "temple",
+                        "by": 2
+                      }
+                    },
+                    {
+                      "cure": "ailments"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "temple",
+                        "by": 1
+                      }
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "temple",
+                        "by": -1
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "donate",
+              "approach": "give",
+              "skill": "persuasion",
+              "difficulty": 10,
+              "cost": {
+                "gold": 10
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "temple",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "temple",
+                        "by": 1
+                      }
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    },
+                    {
+                      "regard": {
+                        "faction": "temple",
+                        "by": -1
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ts-watch",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 11,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "when": {
+        "townFaction": "watch"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "report",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "watch",
+                        "by": 2
+                      }
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "watch",
+                        "by": 1
+                      }
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "watch",
+                        "by": -1
+                      }
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "avoid",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "watch",
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "watch",
+                        "by": -1
+                      }
+                    },
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ts-ring",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 11,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "when": {
+        "townFaction": "ring"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "deal",
+              "approach": "words",
+              "skill": "deception",
+              "difficulty": 0,
+              "clashes": ["lawful"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "ring",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "gold": 15
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "ring",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -15
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "ring",
+                        "by": -1
+                      }
+                    },
+                    {
+                      "gold": -15
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "refuse",
+              "approach": "force",
+              "skill": "intimidation",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "ring",
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "ring",
+                        "by": -2
+                      }
+                    },
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ts-house",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 11,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "when": {
+        "townFaction": "house"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "dine",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "tags": ["crowds"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "house",
+                        "by": 2
+                      }
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "house",
+                        "by": 1
+                      }
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "house",
+                        "by": -1
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "spy",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": -5,
+              "clashes": ["lawful"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "gold": 20
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "house",
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "house",
+                        "by": -2
+                      }
+                    },
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ts-agent",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 11,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "tail",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "seize",
+              "approach": "force",
+              "skill": "melee",
+              "difficulty": -5,
+              "tags": ["kill"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "gold": 15
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -1
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ts-bought-guard",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 11,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "turn",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": -5,
+              "cost": {
+                "gold": 10
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "wayIn"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "expose",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -1
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ts-moot",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 11,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "when": {
+        "ruler": "none"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "speak",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 2
+                      }
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -1
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "listen",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 5,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "supplies": 2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -1
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "villains": [
@@ -31408,7 +33498,15 @@
   "towns": [
     {
       "size": "village",
-      "buildings": ["merchant", "healer", "tavern"]
+      "buildings": ["merchant", "healer", "tavern"],
+      "people": "Halfling",
+      "districts": [
+        {
+          "id": "green",
+          "buildings": ["merchant", "healer", "tavern"]
+        }
+      ],
+      "factions": ["well-keepers"]
     },
     {
       "size": "city",
@@ -31420,7 +33518,34 @@
         "library",
         "guildHall",
         "arena"
-      ]
+      ],
+      "people": "Human",
+      "districts": [
+        {
+          "id": "market",
+          "buildings": ["merchant", "guildHall"]
+        },
+        {
+          "id": "crafts",
+          "buildings": ["blacksmith", "arena"]
+        },
+        {
+          "id": "temples",
+          "buildings": ["temple", "library"]
+        },
+        {
+          "id": "old",
+          "buildings": ["tavern"]
+        }
+      ],
+      "factions": [
+        "lantern-guild",
+        "grey-chapter",
+        "iron-watch",
+        "knife-ring",
+        "house-varrow"
+      ],
+      "distrusts": ["Orc"]
     },
     {
       "size": "city",
@@ -31431,31 +33556,123 @@
         "tavern",
         "guildHall",
         "stables"
-      ]
+      ],
+      "people": "mixed",
+      "districts": [
+        {
+          "id": "harbour",
+          "buildings": ["merchant", "tavern"]
+        },
+        {
+          "id": "market",
+          "buildings": ["guildHall", "stables"]
+        },
+        {
+          "id": "crafts",
+          "buildings": ["blacksmith", "healer"]
+        }
+      ],
+      "factions": ["salt-guild", "harbour-watch", "tide-ring", "house-merrow"],
+      "distrusts": ["Dark elf"]
     },
     {
       "size": "village",
-      "buildings": ["tavern", "shrine"]
+      "buildings": ["tavern", "shrine"],
+      "people": "Elf",
+      "districts": [
+        {
+          "id": "green",
+          "buildings": ["tavern", "shrine"]
+        }
+      ],
+      "factions": ["grove-circle"],
+      "distrusts": ["Orc", "Ashborn"]
     },
     {
       "size": "town",
-      "buildings": ["merchant", "blacksmith", "temple", "tavern", "library"]
+      "buildings": ["merchant", "blacksmith", "temple", "tavern", "library"],
+      "people": "Human",
+      "districts": [
+        {
+          "id": "market",
+          "buildings": ["merchant", "tavern"]
+        },
+        {
+          "id": "temples",
+          "buildings": ["temple", "library"]
+        },
+        {
+          "id": "crafts",
+          "buildings": ["blacksmith"]
+        }
+      ],
+      "factions": ["grey-chapter", "iron-watch", "house-amberly"]
     },
     {
       "size": "town",
-      "buildings": ["merchant", "blacksmith", "tavern", "stables"]
+      "buildings": ["merchant", "blacksmith", "tavern", "stables"],
+      "people": "Dwarf",
+      "districts": [
+        {
+          "id": "crafts",
+          "buildings": ["merchant", "blacksmith"]
+        },
+        {
+          "id": "gate",
+          "buildings": ["tavern", "stables"]
+        }
+      ],
+      "factions": ["copper-guild", "ford-wardens", "deep-ring"],
+      "distrusts": ["Elf"]
     },
     {
       "size": "town",
-      "buildings": ["merchant", "healer", "temple", "tavern", "mageTower"]
+      "buildings": ["merchant", "healer", "temple", "tavern", "mageTower"],
+      "people": "Gnome",
+      "districts": [
+        {
+          "id": "hill",
+          "buildings": ["temple", "mageTower"]
+        },
+        {
+          "id": "market",
+          "buildings": ["merchant", "healer", "tavern"]
+        }
+      ],
+      "factions": ["lamplighters", "quiet-chapter", "dusk-watch"]
     },
     {
       "size": "village",
-      "buildings": ["merchant", "healer", "stables", "shrine"]
+      "buildings": ["merchant", "healer", "stables", "shrine"],
+      "people": "Half-elf",
+      "districts": [
+        {
+          "id": "green",
+          "buildings": ["merchant", "healer", "stables", "shrine"]
+        }
+      ],
+      "factions": ["well-keepers", "grove-circle"]
     },
     {
       "size": "town",
-      "buildings": ["blacksmith", "temple", "tavern", "arena", "shrine"]
+      "buildings": ["blacksmith", "temple", "tavern", "arena", "shrine"],
+      "people": "Orc",
+      "districts": [
+        {
+          "id": "old",
+          "buildings": ["temple", "shrine"]
+        },
+        {
+          "id": "crafts",
+          "buildings": ["blacksmith", "arena"]
+        },
+        {
+          "id": "gate",
+          "buildings": ["tavern"]
+        }
+      ],
+      "factions": ["ember-chapter", "ash-pit", "hollow-chiefs"],
+      "distrusts": ["Elf"]
     },
     {
       "size": "city",
@@ -31468,15 +33685,63 @@
         "library",
         "mageTower",
         "arena"
-      ]
+      ],
+      "people": "Dark elf",
+      "districts": [
+        {
+          "id": "hill",
+          "buildings": ["library", "mageTower"]
+        },
+        {
+          "id": "temples",
+          "buildings": ["healer", "temple"]
+        },
+        {
+          "id": "market",
+          "buildings": ["merchant", "tavern"]
+        },
+        {
+          "id": "slums",
+          "buildings": ["blacksmith", "arena"]
+        }
+      ],
+      "factions": [
+        "veiled-guild",
+        "night-chapter",
+        "dusk-watch",
+        "knife-ring",
+        "house-sorrell"
+      ],
+      "distrusts": ["Elf", "Dwarf"]
     },
     {
       "size": "town",
-      "buildings": ["merchant", "healer", "tavern", "stables", "shrine"]
+      "buildings": ["merchant", "healer", "tavern", "stables", "shrine"],
+      "people": "Halfling",
+      "districts": [
+        {
+          "id": "market",
+          "buildings": ["merchant", "tavern"]
+        },
+        {
+          "id": "green",
+          "buildings": ["healer", "stables", "shrine"]
+        }
+      ],
+      "factions": ["meadow-guild", "house-merrow", "grove-circle"]
     },
     {
       "size": "village",
-      "buildings": ["merchant", "blacksmith", "shrine"]
+      "buildings": ["merchant", "blacksmith", "shrine"],
+      "people": "Ashborn",
+      "districts": [
+        {
+          "id": "old",
+          "buildings": ["merchant", "blacksmith", "shrine"]
+        }
+      ],
+      "factions": ["cinder-circle"],
+      "distrusts": ["Human"]
     }
   ],
   "buildings": {
@@ -31671,5 +33936,145 @@
       "burdens": ["undead", "closed"],
       "overcome": true
     }
+  ],
+  "factions": [
+    {
+      "id": "lantern-guild",
+      "kind": "guild",
+      "building": "guildHall"
+    },
+    {
+      "id": "salt-guild",
+      "kind": "guild",
+      "building": "guildHall"
+    },
+    {
+      "id": "copper-guild",
+      "kind": "guild",
+      "building": "blacksmith"
+    },
+    {
+      "id": "lamplighters",
+      "kind": "guild",
+      "building": "mageTower"
+    },
+    {
+      "id": "meadow-guild",
+      "kind": "guild",
+      "building": "merchant"
+    },
+    {
+      "id": "veiled-guild",
+      "kind": "guild",
+      "building": "library"
+    },
+    {
+      "id": "grey-chapter",
+      "kind": "temple",
+      "building": "temple"
+    },
+    {
+      "id": "quiet-chapter",
+      "kind": "temple",
+      "building": "temple"
+    },
+    {
+      "id": "night-chapter",
+      "kind": "temple",
+      "building": "temple"
+    },
+    {
+      "id": "ember-chapter",
+      "kind": "temple",
+      "building": "temple"
+    },
+    {
+      "id": "grove-circle",
+      "kind": "temple",
+      "building": "shrine"
+    },
+    {
+      "id": "cinder-circle",
+      "kind": "temple",
+      "building": "shrine"
+    },
+    {
+      "id": "iron-watch",
+      "kind": "watch"
+    },
+    {
+      "id": "harbour-watch",
+      "kind": "watch"
+    },
+    {
+      "id": "ford-wardens",
+      "kind": "watch"
+    },
+    {
+      "id": "dusk-watch",
+      "kind": "watch"
+    },
+    {
+      "id": "knife-ring",
+      "kind": "ring",
+      "building": "tavern"
+    },
+    {
+      "id": "tide-ring",
+      "kind": "ring",
+      "building": "tavern"
+    },
+    {
+      "id": "deep-ring",
+      "kind": "ring"
+    },
+    {
+      "id": "ash-pit",
+      "kind": "ring",
+      "building": "arena"
+    },
+    {
+      "id": "house-varrow",
+      "kind": "house"
+    },
+    {
+      "id": "house-merrow",
+      "kind": "house"
+    },
+    {
+      "id": "house-amberly",
+      "kind": "house"
+    },
+    {
+      "id": "house-sorrell",
+      "kind": "house"
+    },
+    {
+      "id": "hollow-chiefs",
+      "kind": "house"
+    },
+    {
+      "id": "well-keepers",
+      "kind": "house"
+    }
+  ],
+  "streets": [
+    "ts-audience",
+    "ts-gate-toll",
+    "ts-watcher",
+    "ts-plea",
+    "ts-informer",
+    "ts-raid",
+    "ts-shut-doors",
+    "ts-kin",
+    "ts-distrust",
+    "ts-guild",
+    "ts-temple",
+    "ts-watch",
+    "ts-ring",
+    "ts-house",
+    "ts-agent",
+    "ts-bought-guard",
+    "ts-moot"
   ]
 }

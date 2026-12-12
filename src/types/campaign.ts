@@ -1,5 +1,10 @@
 import type { AilmentId, Skill, Skills, Wound } from './arena';
-import type { Character, CharacterClass } from './character';
+import type {
+  Character,
+  CharacterClass,
+  CharacterRace,
+  Gender,
+} from './character';
 import type { Npc } from './npc';
 
 // --- Stored inputs (spec 018 data-model) --------------------------------------
@@ -357,6 +362,12 @@ export type Marks = {
   }[];
   /** Spec 021 stage 4: afflictions per member (no limit, never the same kind twice). */
   afflictions: Record<string, Affliction[]>;
+  /**
+   * Spec 021 stage 5: how peoples, factions and rulers see the company (−2..+2), by `people:<race>`,
+   * `faction:<id>` or `ruler:<town key>:<n>`; how many times each town's ruler fell.
+   */
+  regard: Record<string, number>;
+  falls: Record<string, number>;
 };
 
 export type AlignmentPart = 'lawful' | 'chaotic' | 'good' | 'evil';
@@ -425,7 +436,100 @@ export const BUILDINGS: readonly BuildingKind[] = [
 ];
 
 /** A town name's size and buildings (fixed: a town that comes back is the same). */
-export type Town = { size: TownSize; buildings: BuildingKind[] };
+export type Town = {
+  size: TownSize;
+  buildings: BuildingKind[];
+  /** Spec 021 stage 5 (rules ≥ 11): its people, districts (covering its buildings), factions, peoples it distrusts. */
+  people?: TownPeople;
+  districts?: { id: DistrictId; buildings: BuildingKind[] }[];
+  factions?: string[];
+  distrusts?: CharacterRace[];
+  /** Ruler kind weights for this town, over the defaults for its size. */
+  rulers?: Partial<Record<RulerKind | 'none', number>>;
+};
+
+// --- Living towns (spec 021 stage 5, research R6) ----------------------------------
+
+export type TownPeople = CharacterRace | 'mixed';
+
+export type DistrictId =
+  | 'market'
+  | 'harbour'
+  | 'temples'
+  | 'hill'
+  | 'slums'
+  | 'gate'
+  | 'crafts'
+  | 'old'
+  | 'green';
+
+export type FactionKind = 'guild' | 'temple' | 'watch' | 'ring' | 'house';
+
+export const FACTION_KINDS: readonly FactionKind[] = [
+  'guild',
+  'temple',
+  'watch',
+  'ring',
+  'house',
+];
+
+/** A faction, shared by the towns it holds ground in; a building it holds refuses the company when it hates it. */
+export type Faction = {
+  id: string;
+  kind: FactionKind;
+  building?: BuildingKind;
+};
+
+export type RulerKind =
+  | 'elder'
+  | 'headman'
+  | 'mayor'
+  | 'reeve'
+  | 'council'
+  | 'lord'
+  | 'prince'
+  | 'merchants';
+
+export type Temper = 'welcoming' | 'wary' | 'hostile';
+
+export type Rule = 'loved' | 'feared' | 'persecuting';
+
+/** Who rules a town (drawn per campaign, never stored): a person, or a body with a name and no gender. */
+export type Ruler = {
+  kind: RulerKind;
+  temper: Temper;
+  rule: Rule;
+  /** People: a first name, a gender and a people; bodies: an index into the locale's council names. */
+  name?: string;
+  gender?: Gender;
+  people?: CharacterRace;
+  body?: number;
+  /** How many rulers fell before this one. */
+  falls: number;
+};
+
+export type RegardWord = 'hated' | 'shunned' | 'neutral' | 'liked' | 'honoured';
+
+export type TownMood = 'fearful' | 'hushed' | 'hostile' | 'warm' | 'busy';
+
+export type TownsTuning = {
+  rulers: Record<TownSize, Partial<Record<RulerKind | 'none', number>>>;
+  tempers: Record<Temper, number>;
+  rules: Record<Rule, number>;
+  /** Multipliers by ruler kind (elders more often loved, princes more often feared). */
+  shift: Partial<Record<RulerKind, Partial<Record<Temper | Rule, number>>>>;
+  /** Chance a person ruler is of the town's own people. */
+  ownPeople: number;
+  /** Chance of a street scene on entering a town, and its multiplier where the ruler persecutes. */
+  streetChance: number;
+  ruleWeight: number;
+  /** Price per step of the people's regard, for a member of the town's people, under a hostile ruler. */
+  peopleFactor: number;
+  kinDiscount: number;
+  hostileFactor: number;
+  /** Chance each building refuses a company the town's people hate. */
+  shunChance: number;
+};
 
 export type BuildingData = {
   /** Situations that may start on entering (research R9). */
@@ -546,7 +650,20 @@ export type Effect =
   | { recover: true }
   /** Spec 021 stage 4: an affliction (a kind, or a kind of that family drawn) on the actor or the other; lifted. */
   | { affliction: string; who?: 'actor' | 'other' }
-  | { overcome: true };
+  | { overcome: true }
+  /**
+   * Spec 021 stage 5: how a people (a race, or `'town'` for the current town's), a faction (an id, or a kind for the
+   * current town's) or the current town's ruler sees the company; the current town's ruler falls.
+   */
+  | {
+      regard: {
+        people?: CharacterRace | 'town';
+        faction?: string;
+        ruler?: true;
+        by: number;
+      };
+    }
+  | { ruler: 'fall' };
 
 export type EffectKey = Effect extends infer E
   ? E extends Record<infer K, unknown>
@@ -668,6 +785,17 @@ export type SituationWhen = {
   lost?: true;
   /** Spec 021 stage 4: a free member carrying this affliction (a kind id or a family) that scenes can lift. */
   affliction?: string;
+  /**
+   * Spec 021 stage 5 (street scenes): the current town's ruler (a temper, any, or nobody) and rule; how its people
+   * see the company (the bad words at most, the good ones at least); a member of its people, or of a people it
+   * distrusts, in the company; a faction of that kind in the town.
+   */
+  ruler?: Temper | 'any' | 'none';
+  rule?: Rule;
+  regard?: Exclude<RegardWord, 'neutral'>;
+  kin?: true;
+  distrusted?: true;
+  townFaction?: FactionKind;
 };
 
 export type Situation = {
@@ -853,6 +981,8 @@ export type Tuning = {
   nights: NightsTuning;
   /** Spec 021 stage 4. */
   afflictions: AfflictionsTuning;
+  /** Spec 021 stage 5. */
+  towns: TownsTuning;
   /** Spec 020 stage 3: the sky's weights per season, and what it does to rolls (`'*'` = every other skill). */
   sky: {
     weights: Record<
@@ -1023,6 +1153,9 @@ export type CampaignContent = {
   omens: Record<string, string>;
   /** Spec 021 stage 4. */
   afflictions: AfflictionKind[];
+  /** Spec 021 stage 5: factions (ids append-only) and the scenes drawn on entering a town. */
+  factions: Faction[];
+  streets: string[];
 };
 
 // --- Engine state (recomputed, never stored) -----------------------------------
@@ -1081,6 +1214,8 @@ export type OptionView = {
   danger?: Danger;
   /** Towns (stage 3): the building, the service, and what it is about. */
   building?: BuildingKind;
+  /** Spec 021 stage 5: the district the building stands in (rules ≥ 11). */
+  district?: DistrictId;
   service?: ServiceKind;
   item?: string;
   /** Forging: the item made. */
@@ -1174,6 +1309,9 @@ export type Announcement =
   /** Spec 021 stage 1: the scheme forces the confrontation, the trail goes cold. */
   | 'scheme-complete'
   | 'trail-cold'
+  /** Spec 021 stage 5: a member is greeted as kin, or distrusted, on reaching a town. */
+  | 'town-kin'
+  | 'town-distrust'
   /** Spec 021 stage 2: the adversary acts during the confrontation. */
   | `duel-${DuelAction}`;
 
@@ -1251,6 +1389,9 @@ export type Entry = {
   omen?: string;
   creditor?: string;
   rival?: string;
+  /** Spec 021 stage 5: the faction (`{faction}`) and the ruler (`{ruler}`, a ruler key) a town scene names. */
+  faction?: string;
+  ruler?: string;
   /** Crossroads entries: where the company went (camping keeps the place). */
   place?: Place;
   /** Crossroads entries: the place was known before. */
@@ -1331,7 +1472,10 @@ export type AppliedEffect =
       member: string;
       affliction: string;
       how: AfflictionHow;
-    };
+    }
+  /** Spec 021 stage 5: a people, faction or ruler sees the company differently (the new value); a ruler fell. */
+  | { kind: 'regard'; key: string; value: number; by: number }
+  | { kind: 'rulerFell'; town: string };
 
 export type CampaignState = {
   arc: number;
@@ -1385,6 +1529,9 @@ export type CampaignState = {
     creditor?: string;
     rival?: string;
     omen?: string;
+    /** Spec 021 stage 5: the faction (`{faction}`) and the ruler (`{ruler}`, a ruler key) a town scene names. */
+    faction?: string;
+    ruler?: string;
   };
   /** Stage 5: side characters' attitudes (−3..+3) and the index they were last seen at. */
   attitudes: Record<string, number>;
@@ -1421,7 +1568,13 @@ export type CampaignState = {
   /** Skills used in this arc by member (victory progress). */
   used: Record<string, Partial<Record<Skill, number>>>;
   /** Stage 3: the town the company is visiting, and the building it is in. */
-  town?: { place: Place; building?: BuildingKind; entered: BuildingKind[] };
+  town?: {
+    place: Place;
+    building?: BuildingKind;
+    entered: BuildingKind[];
+    /** Spec 021 stage 5: what the town's people, kin and ruler do to its prices (rules ≥ 11). */
+    factor?: number;
+  };
   flags: CompanyFlag[];
   /** Rumours heard in the campaign (the open ones are in `rumours`). */
   heard: string[];

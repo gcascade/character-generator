@@ -98,6 +98,22 @@ import {
   type Weight,
 } from './campaignAfflictions';
 import {
+  applyRegard,
+  echoStanding,
+  factionIn,
+  fallRuler,
+  greetingsOf,
+  hasLivingTowns,
+  refusalOf,
+  rulerKeyHere,
+  streetChance,
+  townData,
+  townFits,
+  townMemberFits,
+  townPriceFactor,
+  townWeight,
+} from './campaignTowns';
+import {
   adversaryAction,
   duelEnd,
   fightWords,
@@ -1179,6 +1195,8 @@ const memberFits = (
   if (when.affliction && !sceneAffliction(state, id, when.affliction)) {
     return false;
   }
+  // Spec 021 stage 5: a scene about kin or distrust names a member of that people.
+  if (!townMemberFits(state, when, character.race)) return false;
   return true;
 };
 
@@ -1218,6 +1236,12 @@ const WHEN_KEYS = [
   'injury',
   'lost',
   'affliction',
+  'ruler',
+  'rule',
+  'regard',
+  'kin',
+  'distrusted',
+  'townFaction',
 ] as const satisfies readonly (keyof SituationWhen)[];
 const WHENS = new WeakMap<Situation, SituationWhen>();
 /**
@@ -1270,6 +1294,8 @@ const fits = (
   if (!markFits(state, situation, when)) return false;
   // Spec 021 stage 3: a recovery scene needs something lost.
   if (when.lost && !unrecovered(state).length) return false;
+  // Spec 021 stage 5: a street scene answers the town's ruler, regard and factions.
+  if (!townFits(campaign, state, when)) return false;
   if (
     situation.kind === 'boss' &&
     !isClimax(situation) &&
@@ -1611,6 +1637,7 @@ const startSituation = (
     ...(situation.kind === 'boss' && { pressure: 0, out: [] }),
     ...(sky && { sky }),
     ...marked,
+    ...townNames(state, campaign, situation, random),
   };
   state.pending = situationDecision(state, campaign);
 };
@@ -1628,6 +1655,8 @@ export const beginSituation = (
   campaign: Campaign,
   id: string,
   actor?: string,
+  /** Spec 021 stage 5: begun in a town (street scenes): the company comes back to it after. */
+  inTown = false,
 ) => {
   const situation = situationOf(id);
   if (!situation) return;
@@ -1651,12 +1680,36 @@ export const beginSituation = (
     node: situation.start,
     ...(actor && { actor }),
     ...(other && { other }),
+    ...(inTown && { inTown }),
     ...(cast && { cast }),
     ...(situation.kind === 'boss' && { pressure: 0, out: [] }),
     ...(sky && { sky }),
     ...marked,
+    ...townNames(
+      state,
+      campaign,
+      situation,
+      createRandom(`${campaign.seed}:town:${state.index}`),
+    ),
   };
   state.pending = situationDecision(state, campaign);
+};
+
+/** Spec 021 stage 5: the faction and ruler a town scene names (rules ≥ 11). */
+const townNames = (
+  state: CampaignState,
+  campaign: Campaign,
+  situation: Situation,
+  random: Random,
+): { faction?: string; ruler?: string } => {
+  if (situation.kind !== 'town' || !hasLivingTowns(campaign, state.arc)) {
+    return {};
+  }
+  const place = state.town?.place ?? state.place;
+  const kind = situation.when?.townFaction;
+  const faction = kind ? factionIn(place, kind, random) : undefined;
+  const ruler = rulerKeyHere(campaign, state);
+  return { ...(faction && { faction }), ...(ruler && { ruler }) };
 };
 
 /** A new place of a kind, its name not yet used (research R8). */
@@ -2187,6 +2240,18 @@ const applyEffect = (ctx: Context, effect: Effect) => {
   const { state } = ctx;
   if (isMarkEffect(effect)) {
     applyMarkEffect(ctx, effect);
+  } else if ('regard' in effect) {
+    // Spec 021 stage 5: a people, faction or ruler sees the company differently.
+    ctx.applied.push(
+      ...applyRegard(
+        ctx.campaign,
+        state,
+        effect.regard,
+        state.situation?.faction,
+      ),
+    );
+  } else if ('ruler' in effect) {
+    ctx.applied.push(...fallRuler(ctx.campaign, state));
   } else if ('lieutenant' in effect) {
     // Spec 020 stage 4: what became of the scene's lieutenant (first sight only for `met`).
     const id = ctx.lieutenant;
@@ -2386,6 +2451,10 @@ const applyMarkEffect = (ctx: Context, effect: MarkEffect) => {
     situationId: state.situation?.id,
   });
   ctx.applied.push(...applied);
+  // Spec 021 stage 5: in a town of one people, its people remember too.
+  if ('standing' in effect && applied.some((a) => a.kind === 'standing')) {
+    ctx.applied.push(...echoStanding(ctx.campaign, state, effect.standing));
+  }
   if (gold) applyEffect(ctx, { gold });
   for (const done of applied) {
     if (done.kind === 'omen' && !done.fulfilled)
@@ -3202,6 +3271,8 @@ const resolveSituation = (
     ...(foe && { swornBy: foe }),
     ...(current.creditor && { creditor: current.creditor }),
     ...(current.rival && { rival: current.rival }),
+    ...(current.faction && { faction: current.faction }),
+    ...(current.ruler && { ruler: current.ruler }),
     ...(roll !== undefined &&
       view.modifiers.some((m) => m.source === 'move') && { warded: true }),
     ...(fight && { duel: fight }),
@@ -3294,11 +3365,17 @@ const proceedAfter = (
     return true;
   }
   if (current.inTown && state.town) {
+    // Spec 021 stage 5: town scenes move the arc on too.
+    if (state.pace && hasLivingTowns(campaign, state.arc)) {
+      const last = state.log.findLast((e) => e.kind === 'situation');
+      if (last) notePace(state.pace, campaign, state, last);
+      tellScheme(state, campaign);
+    }
     // Back in town, where the company was (stage 3).
     state.situation = undefined;
     state.pending = state.town.building
       ? serviceDecision(state, campaign, state.town.building)
-      : townDecision(state);
+      : townDecision(state, campaign);
     return true;
   }
   finishSituation(state, campaign, situation, result, outcome);
@@ -3641,7 +3718,7 @@ const resolveRecruit = (
   if (offer.inTown && state.town) {
     state.pending = state.town.building
       ? serviceDecision(state, campaign, state.town.building)
-      : townDecision(state);
+      : townDecision(state, campaign);
     return true;
   }
   // Recruit scenes are never a climax: their outcome no longer matters.
@@ -4207,9 +4284,11 @@ export const priceOf = (state: CampaignState, base: number) => {
   const price = Math.round(base * (1 - T.priceStep * state.reputation));
   // Spec 020 stage 5: a town that welcomes the company sells cheaper, a cold one dearer.
   const standing = state.town ? standingFactor(state, state.town.place) : 1;
+  // Spec 021 stage 5: the town's people, kin and ruler (rules ≥ 11).
+  const town = state.town?.factor ?? 1;
   return Math.max(
     1,
-    Math.round(price * (wanted(state) ? T.wantedFactor : 1) * standing),
+    Math.round(price * (wanted(state) ? T.wantedFactor : 1) * standing * town),
   );
 };
 
@@ -4272,14 +4351,23 @@ export const stockOf = (
 };
 
 /** The town's buildings, in their order, then "Leave". */
-export const townDecision = (state: CampaignState): Decision => {
+export const townDecision = (
+  state: CampaignState,
+  campaign?: Campaign,
+): Decision => {
   const place = state.town?.place ?? state.place;
   const own = townOf(place).buildings;
+  // Spec 021 stage 5: districts, and doors shut by the townsfolk or a faction (rules ≥ 11).
+  const living = !!campaign && hasLivingTowns(campaign, state.arc);
+  const districts = living ? townData(place).districts : undefined;
   // Spec 020 stage 4: a town the adversary bought keeps its doors shut.
   const closed = isClosed(state, place);
   // Spec 020 stage 5: a town that barred the company keeps its buildings shut too.
   const barred = !closed && standingOf(state, place) === 'barred';
-  const buildings = BUILDINGS.filter((b) => own.includes(b));
+  const listed = BUILDINGS.filter((b) => own.includes(b));
+  const buildings = districts
+    ? districts.flatMap((d) => listed.filter((b) => d.buildings.includes(b)))
+    : listed;
   // Stage 4: one member may go about their own business while the others visit.
   const free = freeMembers(state);
   const errands =
@@ -4294,15 +4382,26 @@ export const townDecision = (state: CampaignState): Decision => {
     kind: 'town',
     place,
     options: [
-      ...buildings.map((building, index) => ({
-        index,
-        id: building,
-        building,
-        modifiers: [],
-        available: !closed && !barred,
-        ...(closed && { reason: 'closed' }),
-        ...(barred && { reason: 'barred' }),
-      })),
+      ...buildings.map((building, index) => {
+        const refused =
+          living && !closed && !barred
+            ? refusalOf(campaign!, state, place, building)
+            : undefined;
+        const district = districts?.find((d) =>
+          d.buildings.includes(building),
+        )?.id;
+        return {
+          index,
+          id: building,
+          building,
+          modifiers: [],
+          available: !closed && !barred && !refused,
+          ...(closed && { reason: 'closed' }),
+          ...(barred && { reason: 'barred' }),
+          ...(refused && { reason: refused }),
+          ...(district && { district }),
+        };
+      }),
       ...errands.map((errand, i) => ({
         ...errand,
         index: buildings.length + i,
@@ -4497,6 +4596,7 @@ export const serviceDecision = (
   campaign: Campaign,
   building: BuildingKind,
 ): Decision => {
+  refreshTownFactor(state, campaign);
   const offers: Offer[] = [];
   switch (building) {
     case 'merchant':
@@ -4594,6 +4694,7 @@ export const serviceDecision = (
 /** The company reaches a town: guards at the gate if it is hunted, else its streets. */
 const enterTown = (state: CampaignState, campaign: Campaign) => {
   state.town = { place: state.place, entered: [] };
+  if (hasLivingTowns(campaign, state.arc)) greet(state, campaign);
   // Spec 020 stage 4: a town the adversary bought turns the company away (the next one reached, if none yet).
   if (state.closedTown === '*') state.closedTown = placeKey(state.place);
   const random = createRandom(`${campaign.seed}:guards:${state.index}`);
@@ -4625,7 +4726,70 @@ const enterTown = (state: CampaignState, campaign: Campaign) => {
     startSituation(state, campaign, collector, random, true);
     return;
   }
-  state.pending = townDecision(state);
+  // Spec 021 stage 5: sometimes the streets have a story of their own.
+  const street = streetFor(state, campaign);
+  if (street) {
+    startSituation(
+      state,
+      campaign,
+      street,
+      createRandom(`${campaign.seed}:streets:${state.index}:who`),
+      true,
+    );
+    return;
+  }
+  state.pending = townDecision(state, campaign);
+};
+
+/** Spec 021 stage 5: what the town does to prices, as the company stands now. */
+const refreshTownFactor = (state: CampaignState, campaign: Campaign) => {
+  if (!state.town || !hasLivingTowns(campaign, state.arc)) return;
+  state.town.factor = townPriceFactor(
+    campaign,
+    state,
+    freeMembers(state).map((id) => characterOf(campaign, id)?.race),
+  );
+};
+
+/** Spec 021 stage 5: the first time the company reaches a town in an arc, kin are greeted and distrust shows. */
+const greet = (state: CampaignState, campaign: Campaign) => {
+  const place = state.place;
+  const stops = state.trail.filter(
+    (s) => s.arc === state.arc && samePlace(s.place, place),
+  ).length;
+  if (stops > 1) return;
+  const random = createRandom(`${campaign.seed}:greet:${state.index}`);
+  const { kin, distrusted } = greetingsOf(
+    place,
+    freeMembers(state).map((id) => ({
+      id,
+      race: characterOf(campaign, id)?.race,
+    })),
+  );
+  if (kin.length) announce(state, 'town-kin', [], random.pick(kin));
+  if (distrusted.length)
+    announce(state, 'town-distrust', [], random.pick(distrusted));
+};
+
+/** Spec 021 stage 5: a street scene on entering a town (`${seed}:streets:${index}`), or none. */
+const streetFor = (state: CampaignState, campaign: Campaign) => {
+  if (!hasLivingTowns(campaign, state.arc)) return undefined;
+  const random = createRandom(`${campaign.seed}:streets:${state.index}`);
+  if (random.next() >= streetChance(campaign, state)) return undefined;
+  const rules = rulesOf(campaign, state.arc);
+  const free = freeMembers(state).length;
+  const pool = CAMPAIGN.streets
+    .map(situationOf)
+    .filter(
+      (s): s is Situation =>
+        !!s &&
+        (s.since ?? 0) <= rules &&
+        state.told[s.id] !== state.arc &&
+        fits(state, campaign, s, free),
+    );
+  return pool.length
+    ? weightedPick(random, pool, (s) => (s.weight ?? 1) * townWeight(s.when))
+    : undefined;
 };
 
 const DEBT_COLLECTOR = 'debt-collector';
@@ -4695,7 +4859,7 @@ const resolveTown = (
       outcome: 'auto',
       effects: [{ kind: 'away', member: view.member }],
     });
-    state.pending = townDecision(state);
+    state.pending = townDecision(state, campaign);
     return true;
   }
   const building = view.building!;
@@ -4764,7 +4928,7 @@ const resolveService = (
   if (view.service === 'back') {
     state.index += 1;
     town.building = undefined;
-    state.pending = townDecision(state);
+    state.pending = townDecision(state, campaign);
     return true;
   }
   const ctx = contextFor(state, campaign, 'service');

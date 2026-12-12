@@ -16,6 +16,7 @@ import type { Campaign, CampaignState } from '../../../types/campaign';
 import HintChip from '../../common/hintChip/HintChip';
 import { BUILDING_ICONS } from '../decisionPanel/icons';
 import SkyChip from '../skyChip/SkyChip';
+import TownChips from '../townChips/TownChips';
 
 type ScenePageProps = {
   campaign: Campaign;
@@ -164,6 +165,7 @@ const ScenePage: FC<ScenePageProps> = ({ campaign, state, children }) => {
                 color={standing === 'welcome' ? 'success' : 'error'}
               />
             )}
+            <TownChips campaign={campaign} state={state} />
             {!building && danger !== 'low' && (
               <HintChip
                 icon={<DangerIcon fontSize="small" />}

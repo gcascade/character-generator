@@ -327,6 +327,39 @@ through `passDays`.
 - Generated towns: unwanted, since the map and the 12 towns are fixed (spec 019).
 - Factions as cast members: they need standing across arcs, while the cast is per arc.
 
+**As built (stage 5, rules 11)**:
+
+- Living towns came in at rules 11 (afflictions took 10); `hasLivingTowns` gates everything, and rules-10 arcs replay
+  through `campaigns-021-rules10.json`.
+- Standing effects are `{ regard: { people | faction | ruler, by } }` (spec 020's `{ standing }` keeps its meaning; in a
+  town of one people it also moves that people's regard). Regards live in `state.marks.regard` (`people:<race>`,
+  `faction:<id>`, `ruler:town:<name>:<falls>`), falls in `state.marks.falls`; both replayed, never stored.
+- Rulers: `rulerOf(campaign, place, falls)`; a ruler who follows a fall never persecutes. Person rulers' titles come
+  after their name ("Maera, elder of the village"); councils carry their article. French texts never put `{ruler}`
+  after de/à/le…; faction names all start with « la », so `{faction}` may follow « de ».
+- Street scenes (17, `CAMPAIGN.streets`): drawn on entering after the guards and the debt collector
+  (`${seed}:streets:${index}`, `streetChance`, ×`ruleWeight` where the ruler persecutes; conditional scenes weigh
+  ×`markWeight`); begun "in town", they return to it and count for the pace, like building scenes.
+- Kin and distrust: `announce-town-kin` / `-town-distrust` on the first stop in a town in an arc (one member each).
+- Prices: `state.town.factor` (people regard, kin, a distrusted member, a hostile ruler), refreshed when a building's
+  services are listed.
+- Not built here: rulers tied to the adversary (deferred to stage 8), per-member shunning.
+
+**Measured (stage 5)**: 200 campaigns × 3 arcs, random choices (`campaign.towns.sim.test.ts`):
+
+|                                        | rules 10 | rules 11            |
+| -------------------------------------- | -------- | ------------------- |
+| Game overs                             | 4%       | 4%                  |
+| Town visits                            | —        | 309                 |
+| Street scenes                          | 0        | 114 (37% of visits) |
+| Kin / distrust lines                   | 0        | 168                 |
+| Regard changes                         | 0        | 110                 |
+| Rulers fallen                          | 0        | 1                   |
+| Shut buildings seen (shunned, faction) | 0        | 0                   |
+
+Random play rarely makes a people or a faction hate the company (it takes two bad turns with the same people), so
+refusals are covered by tests rather than by the simulation.
+
 ## R9. New places without changing older arcs
 
 **Decision**: new places (hamlets, villages, a capital) are appended to `places.<kind>` with `since: 11`. Every draw of

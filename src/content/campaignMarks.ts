@@ -39,6 +39,8 @@ export const emptyMarks = (): Marks => ({
   rivals: [],
   omens: [],
   afflictions: {},
+  regard: {},
+  falls: {},
 });
 
 /** Arcs where marks are made and come back (plot rules ≥ 5). */

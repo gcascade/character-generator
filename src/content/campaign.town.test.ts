@@ -280,7 +280,8 @@ describe('campaign towns (spec 018 US1e)', () => {
     );
     expect(healed.members[id].dire.map((d) => d.id)).toEqual(['cursed']);
     expect(healed.gold).toBe(
-      500 - priceOf(hurt, CAMPAIGN.prices['service.cure.body']),
+      // Spec 021 stage 5: the town's own factor is set on entering a building.
+      500 - priceOf(healer, CAMPAIGN.prices['service.cure.body']),
     );
     const temple = enter(inTown(hurt, 9), campaign, 'temple');
     const lift = optionOf(temple.pending, `cure:${id}:cursed`);

@@ -11,6 +11,7 @@ import {
   placeTitle,
   skillName,
 } from './campaignText';
+import { regardWho } from './campaignTowns';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
 
 /* What a choice did, in words (chips, journal and chronicle; spec 018). */
@@ -294,6 +295,18 @@ export const effectText = (
         ),
         hint: t('campaign.hint.standing'),
       };
+    case 'regard':
+      return {
+        label: t(effect.by > 0 ? 'effect.regard.up' : 'effect.regard.down', {
+          who: regardWho(campaign, effect.key, locale),
+        }),
+        hint: t('campaign.regard.hint'),
+      };
+    case 'rulerFell':
+      return {
+        label: t('effect.rulerFell', { town: townTitle(effect.town, locale) }),
+        hint: '',
+      };
     case 'rival':
       return {
         label: t(`effect.rival.${effect.fortune}`, {
@@ -362,6 +375,8 @@ export const isBad = (effect: AppliedEffect) => {
     case 'favour':
       return effect.way === 'owing' && !effect.used;
     case 'standing':
+      return effect.by < 0;
+    case 'regard':
       return effect.by < 0;
     case 'rival':
       return effect.fortune === 'ahead';
