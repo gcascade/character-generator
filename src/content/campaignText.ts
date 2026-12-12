@@ -247,6 +247,8 @@ export type RenderedOption = OptionView & {
   actorName?: string;
   /** Towns: the member a service is for. */
   memberName?: string;
+  /** Spec 021 stage 4: why the best-suited member does not lead, in words. */
+  blockedLine?: string;
 };
 
 /** An item's description without its arena numbers: "A reliable blade." */
@@ -578,6 +580,9 @@ export const renderDecision = (
         actorName: o.actor
           ? characterOf(campaign, o.actor)?.firstName
           : undefined,
+        ...(o.blocked && {
+          blockedLine: blockedText(o.blocked, campaign, locale),
+        }),
       };
     }),
   };
@@ -670,8 +675,13 @@ export const renderEntry = (
       namesFor(state, campaign, { actor: entry.actor, other: entry.other }),
       villainOf(campaign, arc, locale),
     );
-    const cost = costLine(entry, state, campaign, locale, arc);
-    return cost ? `${told} ${cost}` : told;
+    return [
+      told,
+      costLine(entry, state, campaign, locale, arc),
+      afflictionLine(entry, state, campaign, locale),
+    ]
+      .filter(Boolean)
+      .join(' ');
   }
   if (entry.kind === 'night' && entry.night) {
     const after =
@@ -717,11 +727,16 @@ export const renderEntry = (
       entry.kind === 'bargain' ? duel.bargain.told : duel.surrender.told;
     const lines = told[entry.option ?? ''] ?? [];
     if (!lines.length) return '';
-    return fill(
-      createRandom(`${campaign.seed}:duel:told:${entry.index}`).pick(lines),
-      [],
-      villainOf(campaign, arc, locale),
-    );
+    return [
+      fill(
+        createRandom(`${campaign.seed}:duel:told:${entry.index}`).pick(lines),
+        [],
+        villainOf(campaign, arc, locale),
+      ),
+      afflictionLine(entry, state, campaign, locale),
+    ]
+      .filter(Boolean)
+      .join(' ');
   }
   if (entry.kind === 'recruit') {
     // A welcome is told by the narrator; a refusal by the company.
@@ -757,9 +772,62 @@ export const renderEntry = (
     peopleFor(campaign, locale, entry),
   );
   // Spec 021 stage 3: what the failure cost, told right after.
-  const cost = costLine(entry, state, campaign, locale, arc);
   const said = entry.item ? sentenceCase(outcome) : outcome;
-  return cost ? `${said} ${cost}` : said;
+  return [
+    said,
+    costLine(entry, state, campaign, locale, arc),
+    afflictionLine(entry, state, campaign, locale),
+  ]
+    .filter(Boolean)
+    .join(' ');
+};
+
+/**
+ * Spec 021 stage 4: what an entry did with afflictions, in words (a burden felt, a vow broken, a fear or a wound
+ * gained, deepened, eased or overcome). Empty when it did nothing.
+ */
+export const afflictionLine = (
+  entry: Entry,
+  state: CampaignState,
+  campaign: Campaign,
+  locale: Locale,
+): string => {
+  const texts = CAMPAIGN_TEXTS[locale].afflictions;
+  const random = createRandom(
+    `${campaign.seed}:affliction:told:${entry.index}`,
+  );
+  return entry.effects
+    .flatMap((effect) => {
+      if (effect.kind !== 'affliction') return [];
+      const lines = texts[effect.affliction]?.[effect.how];
+      if (!lines?.length) return [];
+      return [
+        sentenceCase(
+          fill(
+            random.pick(lines),
+            namesFor(state, campaign, { actor: effect.member }),
+            villainOf(campaign, state.arc, locale),
+          ),
+        ),
+      ];
+    })
+    .join(' ');
+};
+
+/** Spec 021 stage 4: the words on a card whose best-suited member was kept from leading. */
+export const blockedText = (
+  blocked: { member: string; kind: string },
+  campaign: Campaign,
+  locale: Locale,
+): string | undefined => {
+  const line = CAMPAIGN_TEXTS[locale].afflictions[blocked.kind]?.blocked;
+  return line
+    ? fill(
+        line,
+        [actorFor(campaign, blocked.member)],
+        villainOf(campaign, 0, locale),
+      )
+    : undefined;
 };
 
 /**

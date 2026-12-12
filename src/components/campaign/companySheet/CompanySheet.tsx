@@ -27,6 +27,7 @@ import {
   passivesOf,
 } from '../../../content/campaign';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from '../../../content/data';
+import { everyAffliction } from '../../../content/campaignAfflictions';
 import {
   companyNameOf,
   direText,
@@ -80,6 +81,49 @@ export const LostChips: FC<{ state: CampaignState; member: string }> = ({
           variant="outlined"
         />
       ))}
+    </>
+  );
+};
+
+/**
+ * Spec 021 stage 4: a member's afflictions in words: those carried (a deep one says so), then those overcome or
+ * broken. Never a number.
+ */
+export const AfflictionChips: FC<{ state: CampaignState; member: string }> = ({
+  state,
+  member,
+}) => {
+  const t = useT();
+  const { locale } = useLocale();
+  const texts = CAMPAIGN_TEXTS[locale].afflictions;
+  return (
+    <>
+      {everyAffliction(state, member).map((a) => {
+        const text = texts[a.kind];
+        if (!text) return null;
+        const over = a.overcome !== undefined || a.broken !== undefined;
+        return (
+          <HintChip
+            key={a.kind}
+            label={
+              a.broken !== undefined
+                ? t('campaign.affliction.broken', { affliction: text.label })
+                : a.overcome !== undefined
+                  ? t('campaign.affliction.overcome', {
+                      affliction: text.label,
+                    })
+                  : text.label
+            }
+            hint={
+              a.deep && !over
+                ? `${text.hint} ${t('campaign.affliction.deep')}`
+                : text.hint
+            }
+            color={over ? 'default' : 'error'}
+            variant="outlined"
+          />
+        );
+      })}
     </>
   );
 };
@@ -282,6 +326,7 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state, plain }) => {
                       />
                     );
                   })}
+                  <AfflictionChips state={state} member={id} />
                   {(state.marks?.injuries[id] ?? []).map((injury) => (
                     <HintChip
                       key={injury.id}

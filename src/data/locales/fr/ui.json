@@ -1070,5 +1070,15 @@
   "campaign.lost.how.left": "fuite",
   "campaign.lost.how.seized": "saisie",
   "campaign.lost.hint": "Perdu après un échec. On peut encore le retrouver.",
-  "quest.side.recover": "Récupérer {item}"
+  "quest.side.recover": "Récupérer {item}",
+  "effect.affliction.burden": "{name} : {affliction} pèse",
+  "effect.affliction.broke": "{name} rompt un vœu : {affliction}",
+  "effect.affliction.gained": "{name} : {affliction}",
+  "effect.affliction.deepened": "{name} : {affliction}, plus tenace",
+  "effect.affliction.eased": "{name} : {affliction}, moins tenace",
+  "effect.affliction.overcome": "{name} s’en libère : {affliction}",
+  "campaign.affliction.title": "Afflictions",
+  "campaign.affliction.deep": "Le mal s’est profondément enraciné.",
+  "campaign.affliction.overcome": "Victoire : {affliction}",
+  "campaign.affliction.broken": "Vœu rompu : {affliction}"
 }

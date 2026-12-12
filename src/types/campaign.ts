@@ -248,7 +248,75 @@ export type Toll = {
 
 /** Spec 021 stage 3: what a night on watch brings (FR-067). */
 export type NightKind =
-  'noise' | 'visitor' | 'thief' | 'beast' | 'weather' | 'sleepless' | 'sign';
+  | 'noise'
+  | 'visitor'
+  | 'thief'
+  | 'beast'
+  | 'weather'
+  | 'sleepless'
+  | 'sign'
+  /** Spec 021 stage 4 (rules ≥ 10): the watcher's nightmares. */
+  | 'nightmare';
+
+/** Spec 021 stage 4: what an option asks of whoever leads it (afflictions read them). */
+export type AfflictionTag =
+  | 'fire'
+  | 'water'
+  | 'undead'
+  | 'heights'
+  | 'crowds'
+  | 'closed'
+  | 'speak'
+  | 'twoHands'
+  | 'sight'
+  | 'lie'
+  | 'kill'
+  | 'gold'
+  | 'blood';
+export const AFFLICTION_TAGS: readonly AfflictionTag[] = [
+  'fire',
+  'water',
+  'undead',
+  'heights',
+  'crowds',
+  'closed',
+  'speak',
+  'twoHands',
+  'sight',
+  'lie',
+  'kill',
+  'gold',
+  'blood',
+];
+export type AfflictionFamily =
+  'phobia' | 'handicap' | 'vow' | 'curse' | 'nightmares';
+/** Spec 021 stage 4: a lasting affliction (ids append only). */
+export type AfflictionKind = {
+  id: string;
+  family: AfflictionFamily;
+  /** The bearer leads options with these tags only when nobody else can, and then burdened. */
+  blocks: AfflictionTag[];
+  /** The bearer leads them keeping the worse of two rolls. */
+  burdens: AfflictionTag[];
+  /** Vows: leading an option with these tags breaks the vow. */
+  breaks?: AfflictionTag[];
+  /** Whether scenes can lift it (handicaps never go). */
+  overcome: boolean;
+};
+/** One affliction carried (`since`: the decision index it came at). */
+export type Affliction = {
+  kind: string;
+  arc: number;
+  since: number;
+  /** Gained again while carried: a scene eases it before one can lift it. */
+  deep?: true;
+  /** The decision index it was overcome or broken at (then it no longer holds). */
+  overcome?: number;
+  broken?: number;
+};
+/** What happened to an affliction, told after the roll. */
+export type AfflictionHow =
+  'burden' | 'broke' | 'gained' | 'deepened' | 'eased' | 'overcome';
 
 /** Spec 020 stage 5: lasting injuries (append only). */
 export type InjuryId = 'limp' | 'scar' | 'blindEye' | 'stiffHand';
@@ -287,6 +355,8 @@ export type Marks = {
     at: number;
     fulfilled?: boolean;
   }[];
+  /** Spec 021 stage 4: afflictions per member (no limit, never the same kind twice). */
+  afflictions: Record<string, Affliction[]>;
 };
 
 export type AlignmentPart = 'lawful' | 'chaotic' | 'good' | 'evil';
@@ -473,7 +543,10 @@ export type Effect =
   | { rival: RivalFortune }
   | { omen: string }
   /** Spec 021 stage 3: the most recent lost item comes back. */
-  | { recover: true };
+  | { recover: true }
+  /** Spec 021 stage 4: an affliction (a kind, or a kind of that family drawn) on the actor or the other; lifted. */
+  | { affliction: string; who?: 'actor' | 'other' }
+  | { overcome: true };
 
 export type EffectKey = Effect extends infer E
   ? E extends Record<infer K, unknown>
@@ -538,6 +611,8 @@ export type SceneOption = {
   favour?: true;
   /** Spec 021 stage 3: what a failure of this option can cost (else the situation's, else by kind). */
   costs?: CostKind[];
+  /** Spec 021 stage 4: what it asks of its leader (besides the tags its skill and approach imply). */
+  tags?: AfflictionTag[];
   outcomes: Partial<Record<Outcome, Result>>;
 };
 
@@ -591,6 +666,8 @@ export type SituationWhen = {
   injury?: true;
   /** Spec 021 stage 3: something lost and not recovered yet (`{item}`, `{thief}`). */
   lost?: true;
+  /** Spec 021 stage 4: a free member carrying this affliction (a kind id or a family) that scenes can lift. */
+  affliction?: string;
 };
 
 export type Situation = {
@@ -774,6 +851,8 @@ export type Tuning = {
   /** Spec 021 stage 3: costs of failure and watch nights. */
   costs: CostsTuning;
   nights: NightsTuning;
+  /** Spec 021 stage 4. */
+  afflictions: AfflictionsTuning;
   /** Spec 020 stage 3: the sky's weights per season, and what it does to rolls (`'*'` = every other skill). */
   sky: {
     weights: Record<
@@ -842,8 +921,23 @@ export type CostsTuning = {
   };
 };
 
+export type AfflictionsTuning = {
+  /** A critical failure on an option that shows a fear gives that fear this often. */
+  phobiaChance: number;
+  /** A critically failed exchange of the confrontation leaves a handicap this often. */
+  handicapChance: number;
+  /** An accepted bargain binds its leader with a vow or the blood curse this often. */
+  bargainChance: number;
+  /** A death or a lost confrontation leaves someone nightmares this often. */
+  nightmareChance: number;
+  /** Rules ≥ 10: a watch kept by someone with nightmares turns into one this often. */
+  nightmareNight: number;
+  /** Hidden discontent a broken vow leaves its bearer (never shown). */
+  vowDiscontent: number;
+};
+
 export type NightsTuning = {
-  weights: Record<NightKind, number>;
+  weights: Record<Exclude<NightKind, 'nightmare'>, number>;
   /** Night kinds that ask the watcher something (two options, no roll). */
   choices: NightKind[];
   /** The chance following a sign finds a clue. */
@@ -927,6 +1021,8 @@ export type CampaignContent = {
   rivals: string[];
   /** Omen id → the situation it foretells. */
   omens: Record<string, string>;
+  /** Spec 021 stage 4. */
+  afflictions: AfflictionKind[];
 };
 
 // --- Engine state (recomputed, never stored) -----------------------------------
@@ -971,6 +1067,14 @@ export type OptionView = {
   modifiers: Modifier[];
   /** Cursed: the worse of two rolls is kept. */
   worseOfTwo?: boolean;
+  /**
+   * Spec 021 stage 4: the best-suited member could not lead this (an affliction), so someone else does; told in
+   * words on the card. Never set when the leader is the best-suited member.
+   */
+  blocked?: { member: string; kind: string };
+  /** The leader carries an affliction this option weighs on (two rolls, the worse kept) or breaks (a vow). */
+  burdened?: string;
+  breaks?: string;
   /** Crossroads: where the option leads. */
   destination?: { place: Place; known: boolean };
   cost?: { gold?: number; days?: number; supplies?: number };
@@ -1220,7 +1324,14 @@ export type AppliedEffect =
   | { kind: 'omen'; omen: string; fulfilled?: true }
   /** Spec 021 stage 3: an item lost to a failure, or recovered. */
   | { kind: 'lost'; item: string; member: string; how: LossHow }
-  | { kind: 'recovered'; item: string; member: string };
+  | { kind: 'recovered'; item: string; member: string }
+  /** Spec 021 stage 4: an affliction weighed, was broken, came, deepened, eased or was lifted. */
+  | {
+      kind: 'affliction';
+      member: string;
+      affliction: string;
+      how: AfflictionHow;
+    };
 
 export type CampaignState = {
   arc: number;
@@ -1362,7 +1473,8 @@ export type CampaignState = {
 export type Fate = 'free' | 'away' | 'captured' | 'gone' | 'betrayed' | 'dead';
 
 /** Titles a member may earn (records and epilogues). */
-export type CampaignTitle = `bane:${string}` | 'veteran' | 'lastStanding';
+export type CampaignTitle =
+  `bane:${string}` | `overcame:${string}` | 'veteran' | 'lastStanding';
 
 export type Epilogue = {
   member: string;

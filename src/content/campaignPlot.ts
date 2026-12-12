@@ -10,7 +10,7 @@ import { createRandom } from './random';
  * The plot rules new arcs begin with. Each delivery stage of spec 020 raises it; an arc keeps the rules it began with,
  * so arcs begun earlier replay exactly as they were told (research R1).
  */
-export const PLOT_RULES = 9;
+export const PLOT_RULES = 10;
 
 /** The plot rules of an arc (0: begun before spec 020). */
 export const rulesOf = (campaign: Campaign, arc: number) =>
@@ -95,3 +95,7 @@ export const hasCosts = (campaign: Campaign, arc: number) =>
 /** Spec 021 stage 3, maintainer feedback: costs grow by chance with each failure in a row, never at a threshold. */
 export const hasGradedCosts = (campaign: Campaign, arc: number) =>
   rulesOf(campaign, arc) >= 9;
+
+/** Spec 021 stage 4: lasting afflictions (phobias, handicaps, vows, the blood curse, nightmares). */
+export const hasAfflictions = (campaign: Campaign, arc: number) =>
+  rulesOf(campaign, arc) >= 10;

@@ -120,6 +120,16 @@ export const effectText = (
         hint: '',
       };
     }
+    case 'affliction': {
+      const texts = CAMPAIGN_TEXTS[locale].afflictions?.[effect.affliction];
+      return {
+        label: t(`effect.affliction.${effect.how}`, {
+          name,
+          affliction: texts?.label ?? effect.affliction,
+        }),
+        hint: texts?.hint ?? '',
+      };
+    }
     case 'death':
       return { label: t('effect.death', { name }), hint: '' };
     case 'saved':

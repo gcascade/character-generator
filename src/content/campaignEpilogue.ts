@@ -17,6 +17,7 @@ import {
   openFavours,
 } from './campaignMarks';
 import { withMarkPeople } from './campaignText';
+import { everyAffliction } from './campaignAfflictions';
 
 /** Arcs a member must live through to be called a veteran. */
 export const VETERAN_ARCS = 5;
@@ -51,6 +52,14 @@ export const titlesIn = (
     }
   }
   if (lived >= VETERAN_ARCS) titles.push('veteran');
+  // Spec 021 stage 4: an affliction overcome gives its own title, when it has one.
+  for (const a of everyAffliction(state, id)) {
+    if (
+      a.overcome !== undefined &&
+      CAMPAIGN_TEXTS.en.afflictions[a.kind]?.title
+    )
+      titles.push(`overcame:${a.kind}`);
+  }
   return titles;
 };
 
@@ -61,6 +70,10 @@ export const titleText = (title: string, locale: Locale) => {
     const villainId = title.slice('bane:'.length);
     const villain = CAMPAIGN_TEXTS[locale].villains[villainId];
     return texts.bane.replace('{villain}', villain?.name ?? villainId);
+  }
+  if (title.startsWith('overcame:')) {
+    const kind = title.slice('overcame:'.length);
+    return CAMPAIGN_TEXTS[locale].afflictions[kind]?.title ?? kind;
   }
   return texts[title as 'veteran' | 'lastStanding'] ?? title;
 };
@@ -106,6 +119,19 @@ export const epilogueOf = (
       const said = CAMPAIGN_TEXTS[locale].injuries?.[injury.id]?.epilogue;
       if (said?.length)
         result.push(random.pick(said).replaceAll('{name}', name));
+    }
+    // Spec 021 stage 4: what they carried to the end, overcame or broke.
+    for (const a of everyAffliction(state, id)) {
+      const said = CAMPAIGN_TEXTS[locale].afflictions[a.kind]?.epilogue;
+      const how =
+        a.broken !== undefined
+          ? 'broken'
+          : a.overcome !== undefined
+            ? 'overcome'
+            : 'carried';
+      const lines = said?.[how];
+      if (lines?.length)
+        result.push(random.pick(lines).replaceAll('{name}', name));
     }
     const titles = titlesIn(campaign, state, id);
     if (titles.length) {

@@ -1070,5 +1070,15 @@
   "campaign.lost.how.left": "left behind",
   "campaign.lost.how.seized": "seized",
   "campaign.lost.hint": "Lost after a failure. It may still be found again.",
-  "quest.side.recover": "Recover {item}"
+  "quest.side.recover": "Recover {item}",
+  "effect.affliction.burden": "{name}: {affliction} weighs on it",
+  "effect.affliction.broke": "{name} breaks a vow: {affliction}",
+  "effect.affliction.gained": "{name}: {affliction}",
+  "effect.affliction.deepened": "{name}: {affliction}, deeper",
+  "effect.affliction.eased": "{name}: {affliction}, easing",
+  "effect.affliction.overcome": "{name} is free of it: {affliction}",
+  "campaign.affliction.title": "Afflictions",
+  "campaign.affliction.deep": "It has taken deep root.",
+  "campaign.affliction.overcome": "Overcome: {affliction}",
+  "campaign.affliction.broken": "Vow broken: {affliction}"
 }

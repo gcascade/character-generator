@@ -244,6 +244,20 @@ arcs, against rules 7): 80% of failures and 98% of critical failures leave somet
 - Skill maluses: rejected by the maintainer.
 - Hiding blocked options: it would change the count of cards and tell the player something.
 
+**As built (stage 4)**: afflictions take rules **10** (rules 9 went to graded costs); rules-9 arcs replay through
+`campaigns-021-rules9.json`. Spec 020's injuries stay separate (a skill malus kept for older content). Leaders go in
+tiers: members the option does not weigh on (or only burdens), then blocked members, vow-breakers last. A broken vow
+ends, adds hidden discontent and costs a point of the company's name. A deep affliction is eased by a first won
+scene, lifted by a second; a kind lifted or broken never returns. Every source is a draw (`tuning.afflictions`):
+phobia on a critical failure facing the fear (0.45), handicap on a critically lost duel exchange (0.12), vow or blood
+curse on an accepted bargain (0.6), nightmares after a death or a defeat (0.35); a watcher with nightmares may get a
+nightmare night (0.5).
+
+**Measured (stage 4)**, `campaign.afflictions.sim.test.ts`, 300 campaigns × 3 arcs with random choices, rules 9 vs
+rules 10: 56% of campaigns see someone afflicted (0% before); gains: nightmares 100, vows 48, handicaps 34, phobias 32,
+blood curses 25; 8 deepened, 24 overcome, 9 vows broken, 19 burdens told. Game overs: 3% before, 3% after. A first
+run with the handicap chance at 0.3 gave 95 handicaps, too many for a wound that never heals: lowered to 0.12.
+
 ## R6. Living towns and rulers
 
 **Decision**: each entry of `CAMPAIGN.towns` (index = town id, names in the locale) gains:

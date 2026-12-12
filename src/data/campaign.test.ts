@@ -23,6 +23,7 @@ import {
   type Fate,
   MOVES,
   INJURIES,
+  AFFLICTION_TAGS,
 } from '../types/campaign';
 
 const { situations } = CAMPAIGN;
@@ -1492,5 +1493,93 @@ describe('campaign content, spec 021 stage 3: harsher failures', () => {
       );
     }
     expect(PLOT_RULES).toBeGreaterThanOrEqual(8);
+  });
+});
+
+describe('campaign content, spec 021 stage 4: afflictions', () => {
+  const kinds = CAMPAIGN.afflictions;
+
+  it('tells every affliction in both languages, the same way', () => {
+    for (const kind of kinds) {
+      for (const texts of [en, fr]) {
+        const t = texts.afflictions[kind.id];
+        expect(t, kind.id).toBeDefined();
+        expect(t.label && t.hint && t.blocked, kind.id).toBeTruthy();
+        expect(t.burden.length, kind.id).toBeGreaterThanOrEqual(1);
+        expect(t.gained.length, kind.id).toBeGreaterThanOrEqual(1);
+        expect(t.deepened.length, kind.id).toBeGreaterThanOrEqual(1);
+        expect(t.epilogue.carried.length, kind.id).toBeGreaterThanOrEqual(1);
+        if (kind.breaks) {
+          expect(t.broke?.length, kind.id).toBeGreaterThanOrEqual(1);
+          expect(t.epilogue.broken?.length, kind.id).toBeGreaterThanOrEqual(1);
+        }
+        if (kind.overcome) {
+          expect(t.overcome?.length, kind.id).toBeGreaterThanOrEqual(1);
+          expect(t.epilogue.overcome?.length, kind.id).toBeGreaterThanOrEqual(
+            1,
+          );
+        }
+      }
+      const twins = new Map(strings(fr.afflictions[kind.id]));
+      for (const [path, text] of strings(en.afflictions[kind.id])) {
+        const where = `${kind.id}.${path}`;
+        expect(twins.has(path), where).toBe(true);
+        const twin = twins.get(path)!;
+        expect(params(twin), where).toEqual(params(text));
+        for (const line of [text, twin]) {
+          expect(line, where).not.toMatch(/\d/);
+          // Epilogues name the member, the rest the one who leads.
+          for (const p of params(line))
+            expect(
+              path.startsWith('epilogue') ? ['name'] : ['actor'],
+              where,
+            ).toContain(p);
+        }
+        expect(twin, where).not.toMatch(/ [:;!?»]|« /);
+        expect(twin, where).not.toMatch(
+          /\b(de|que|le|la|ne|se|du|jusque|lorsque|puisque) \{(actor|name)\}/i,
+        );
+      }
+    }
+  });
+
+  it('gives every affliction that can be lifted at least two scenes of its own, for new arcs only', () => {
+    for (const kind of kinds.filter((k) => k.overcome)) {
+      const own = situations.filter(
+        (s) =>
+          s.when?.affliction === kind.id || s.when?.affliction === kind.family,
+      );
+      expect(own.length, kind.id).toBeGreaterThanOrEqual(2);
+      for (const s of own) {
+        expect(s.since, s.id).toBe(10);
+        expect(s.scope, s.id).toBe('personal');
+      }
+    }
+    expect(PLOT_RULES).toBeGreaterThanOrEqual(10);
+  });
+
+  it('tags options only with known tags, and every kind reads a tag some option asks for', () => {
+    const tagged = situations.flatMap((s) =>
+      Object.values(s.nodes).flatMap((n) =>
+        n.options.flatMap((o) => o.tags ?? []),
+      ),
+    );
+    for (const tag of tagged) expect(AFFLICTION_TAGS, tag).toContain(tag);
+    for (const kind of kinds) {
+      for (const tag of [
+        ...kind.blocks,
+        ...kind.burdens,
+        ...(kind.breaks ?? []),
+      ])
+        expect(AFFLICTION_TAGS, `${kind.id}.${tag}`).toContain(tag);
+    }
+  });
+
+  it('tells a nightmare night in two ways per outcome', () => {
+    for (const texts of [en, fr]) {
+      const night = texts.vigil.nights.nightmare;
+      for (const outcome of ROLLED_OUTCOMES)
+        expect(night[outcome]?.length, outcome).toBe(2);
+    }
   });
 });

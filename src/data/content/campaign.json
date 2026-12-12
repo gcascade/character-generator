@@ -318,6 +318,14 @@
       },
       "choices": ["visitor", "sleepless", "sign"],
       "signClueChance": 0.5
+    },
+    "afflictions": {
+      "phobiaChance": 0.45,
+      "handicapChance": 0.12,
+      "bargainChance": 0.6,
+      "nightmareChance": 0.35,
+      "nightmareNight": 0.5,
+      "vowDiscontent": 2
     }
   },
   "situations": [
@@ -730,7 +738,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["water", "twoHands"]
             }
           ]
         }
@@ -919,7 +928,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["fire"]
             },
             {
               "id": "fight",
@@ -2599,7 +2609,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["water"]
             },
             {
               "id": "rope",
@@ -3055,7 +3066,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["fire"]
             }
           ]
         }
@@ -4137,7 +4149,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["closed"]
             }
           ]
         }
@@ -4198,7 +4211,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["crowds"]
             },
             {
               "id": "grab",
@@ -5615,7 +5629,8 @@
                   "next": "top"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "tags": ["heights", "twoHands"]
             },
             {
               "id": "sewer",
@@ -5652,7 +5667,8 @@
                   "next": "top"
                 }
               },
-              "clues": ["weakness", "lieutenant"]
+              "clues": ["weakness", "lieutenant"],
+              "tags": ["closed"]
             },
             {
               "id": "known-way",
@@ -5890,7 +5906,8 @@
                   "next": "middle"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "tags": ["heights"]
             },
             {
               "id": "shoot",
@@ -6833,7 +6850,8 @@
                   "next": "verdict"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "tags": ["crowds"]
             },
             {
               "id": "threaten",
@@ -7963,7 +7981,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["water"]
             },
             {
               "id": "trade",
@@ -8050,7 +8069,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["closed"]
             },
             {
               "id": "grab",
@@ -8186,7 +8206,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["crowds"]
             },
             {
               "id": "work",
@@ -9484,7 +9505,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["water"]
             },
             {
               "id": "raft",
@@ -10212,7 +10234,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["fire"]
             },
             {
               "id": "river",
@@ -10229,7 +10252,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["water"]
             }
           ]
         }
@@ -10405,7 +10429,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["heights", "twoHands"]
             },
             {
               "id": "herbs",
@@ -10715,7 +10740,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["crowds"]
             },
             {
               "id": "scare",
@@ -11289,7 +11315,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["heights"]
             },
             {
               "id": "refuse",
@@ -11447,7 +11474,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["crowds"]
             },
             {
               "id": "dance",
@@ -11486,7 +11514,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["crowds"]
             }
           ]
         }
@@ -11543,7 +11572,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["heights", "twoHands"]
             },
             {
               "id": "listen",
@@ -11897,7 +11927,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["water"]
             },
             {
               "id": "hook",
@@ -12472,7 +12503,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["heights", "twoHands"]
             },
             {
               "id": "wolves",
@@ -13057,7 +13089,8 @@
                   "next": "step3"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "tags": ["fire"]
             },
             {
               "id": "smother",
@@ -13452,7 +13485,8 @@
                   "next": "step2"
                 }
               },
-              "clues": ["weakness", "lieutenant"]
+              "clues": ["weakness", "lieutenant"],
+              "tags": ["heights", "twoHands"]
             },
             {
               "id": "known-weakness",
@@ -14554,7 +14588,8 @@
                   "next": "step4"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "tags": ["water"]
             }
           ]
         },
@@ -15421,7 +15456,8 @@
                   ],
                   "next": "step2"
                 }
-              }
+              },
+              "tags": ["fire"]
             },
             {
               "id": "ward",
@@ -15460,7 +15496,8 @@
                   ],
                   "next": "step2"
                 }
-              }
+              },
+              "tags": ["fire"]
             }
           ]
         },
@@ -16372,7 +16409,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["water"]
             },
             {
               "id": "pole",
@@ -17482,7 +17520,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["undead"]
             },
             {
               "id": "search",
@@ -19859,7 +19898,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["crowds"]
             },
             {
               "id": "around",
@@ -19876,7 +19916,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["water"]
             }
           ],
           "dialogue": true
@@ -20485,7 +20526,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["heights", "twoHands"]
             },
             {
               "id": "back",
@@ -20695,7 +20737,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["undead"]
             },
             {
               "id": "leave",
@@ -20897,7 +20940,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["water", "closed", "twoHands"]
             },
             {
               "id": "leave",
@@ -23917,7 +23961,8 @@
                   ]
                 }
               },
-              "notable": true
+              "notable": true,
+              "tags": ["crowds"]
             },
             {
               "id": "talk",
@@ -24211,7 +24256,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["fire"]
             },
             {
               "id": "wall",
@@ -25312,7 +25358,8 @@
                   ]
                 }
               },
-              "notable": true
+              "notable": true,
+              "tags": ["heights", "twoHands"]
             },
             {
               "id": "bluff",
@@ -25436,7 +25483,8 @@
                   ]
                 }
               },
-              "notable": true
+              "notable": true,
+              "tags": ["water"]
             },
             {
               "id": "wait",
@@ -25942,7 +25990,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["fire", "heights", "twoHands"]
             },
             {
               "id": "buckets",
@@ -26172,7 +26221,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["crowds"]
             }
           ]
         }
@@ -28128,7 +28178,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["water"]
             },
             {
               "id": "track",
@@ -28231,7 +28282,8 @@
                     }
                   ]
                 }
-              }
+              },
+              "tags": ["crowds"]
             },
             {
               "id": "threaten",
@@ -28271,6 +28323,2297 @@
                     {
                       "wound": "arm",
                       "who": "actor"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fear-fire-forge",
+      "kind": "discovery",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 10,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "affliction": "phobia-fire"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "face",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "phobia-fire"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "think",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "phobia-fire"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "away",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fear-fire-pyre",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 10,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "affliction": "phobia-fire"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "face",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "phobia-fire"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "think",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "phobia-fire"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "away",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fear-water-ford",
+      "kind": "journey",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 10,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "affliction": "phobia-water",
+        "members": {
+          "min": 2
+        }
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "face",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "phobia-water"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "think",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "phobia-water"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "away",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fear-water-well",
+      "kind": "discovery",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 10,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "affliction": "phobia-water"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "face",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "phobia-water"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "think",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "phobia-water"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "away",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fear-undead-barrow",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 10,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "affliction": "phobia-undead"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "face",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "gold": 15
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "phobia-undead"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "think",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "gold": 15
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "phobia-undead"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "away",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fear-undead-wake",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 10,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "affliction": "phobia-undead"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "face",
+              "approach": "care",
+              "difficulty": 0,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "supplies": 2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "phobia-undead"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "think",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "supplies": 2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "phobia-undead"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "away",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fear-heights-bridge",
+      "kind": "journey",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 10,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "affliction": "phobia-heights"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "face",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "phobia-heights"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "think",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "phobia-heights"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "away",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fear-heights-tower",
+      "kind": "discovery",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 10,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "affliction": "phobia-heights"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "face",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "phobia-heights"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "think",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "phobia-heights"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "away",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fear-crowds-fair",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 10,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "affliction": "phobia-crowds"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "face",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "supplies": 3
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "phobia-crowds"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "think",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "supplies": 3
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "phobia-crowds"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "away",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fear-crowds-sermon",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 10,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "affliction": "phobia-crowds"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "face",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "phobia-crowds"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "think",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "phobia-crowds"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "away",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fear-closed-mine",
+      "kind": "discovery",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 10,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "affliction": "phobia-closed"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "face",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "gold": 20
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "phobia-closed"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "think",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "gold": 20
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "phobia-closed"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "away",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fear-closed-cellar",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 10,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "affliction": "phobia-closed",
+        "members": {
+          "min": 2
+        }
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "face",
+              "approach": "care",
+              "difficulty": 0,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "phobia-closed"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "think",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "phobia-closed"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "away",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "curse-blood-witch",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 10,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "affliction": "curse-blood"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "face",
+              "approach": "care",
+              "difficulty": 0,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "curse-blood"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "think",
+              "approach": "magic",
+              "difficulty": -5,
+              "skill": "magic",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "curse-blood"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "away",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "curse-blood-spring",
+      "kind": "discovery",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 10,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "affliction": "curse-blood"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "face",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "curse-blood"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "think",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "curse-blood"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "away",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "nightmares-sleepwalk",
+      "kind": "rest",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 10,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "affliction": "nightmares"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "face",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "nightmares"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "think",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "nightmares"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "away",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "nightmares-shrine",
+      "kind": "discovery",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 10,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "affliction": "nightmares"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "face",
+              "approach": "care",
+              "difficulty": 0,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "nightmares"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "think",
+              "approach": "wits",
+              "difficulty": -5,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "affliction": "nightmares"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "away",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "vow-truth-gate",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 10,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "affliction": "vow-truth"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "keep",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "break",
+              "approach": "trick",
+              "difficulty": 0,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": []
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "vow-truth-widow",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 10,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "affliction": "vow-truth"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "keep",
+              "approach": "care",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "break",
+              "approach": "trick",
+              "difficulty": 0,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": []
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "vow-mercy-bandit",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 10,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "affliction": "vow-mercy"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "keep",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "intimidation",
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "break",
+              "approach": "force",
+              "difficulty": 10,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": []
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "vow-mercy-rope",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 10,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "affliction": "vow-mercy"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "keep",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "break",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "intimidation",
+              "tags": ["kill"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": []
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "vow-poverty-purse",
+      "kind": "discovery",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 10,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "affliction": "vow-poverty"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "keep",
+              "approach": "care",
+              "difficulty": -5,
+              "skill": "endurance",
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "break",
+              "approach": "finesse",
+              "difficulty": 0,
+              "skill": "stealth",
+              "tags": ["gold"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 20
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 20
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "vow-poverty-reward",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 10,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "affliction": "vow-poverty"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "keep",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "overcome": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "break",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "tags": ["gold"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 25
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 25
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
                     }
                   ]
                 }
@@ -29225,5 +31568,108 @@
     "crow-council": "om-crow-council",
     "still-wind": "om-still-wind",
     "black-candle": "om-black-candle"
-  }
+  },
+  "afflictions": [
+    {
+      "id": "phobia-fire",
+      "family": "phobia",
+      "blocks": ["fire"],
+      "burdens": [],
+      "overcome": true
+    },
+    {
+      "id": "phobia-water",
+      "family": "phobia",
+      "blocks": ["water"],
+      "burdens": [],
+      "overcome": true
+    },
+    {
+      "id": "phobia-undead",
+      "family": "phobia",
+      "blocks": ["undead"],
+      "burdens": [],
+      "overcome": true
+    },
+    {
+      "id": "phobia-heights",
+      "family": "phobia",
+      "blocks": ["heights"],
+      "burdens": [],
+      "overcome": true
+    },
+    {
+      "id": "phobia-crowds",
+      "family": "phobia",
+      "blocks": ["crowds"],
+      "burdens": [],
+      "overcome": true
+    },
+    {
+      "id": "phobia-closed",
+      "family": "phobia",
+      "blocks": ["closed"],
+      "burdens": [],
+      "overcome": true
+    },
+    {
+      "id": "handicap-hand",
+      "family": "handicap",
+      "blocks": [],
+      "burdens": ["twoHands"],
+      "overcome": false
+    },
+    {
+      "id": "handicap-eye",
+      "family": "handicap",
+      "blocks": [],
+      "burdens": ["sight"],
+      "overcome": false
+    },
+    {
+      "id": "handicap-mute",
+      "family": "handicap",
+      "blocks": ["speak"],
+      "burdens": [],
+      "overcome": false
+    },
+    {
+      "id": "vow-truth",
+      "family": "vow",
+      "blocks": [],
+      "burdens": [],
+      "breaks": ["lie"],
+      "overcome": true
+    },
+    {
+      "id": "vow-mercy",
+      "family": "vow",
+      "blocks": [],
+      "burdens": [],
+      "breaks": ["kill"],
+      "overcome": true
+    },
+    {
+      "id": "vow-poverty",
+      "family": "vow",
+      "blocks": [],
+      "burdens": [],
+      "breaks": ["gold"],
+      "overcome": true
+    },
+    {
+      "id": "curse-blood",
+      "family": "curse",
+      "blocks": [],
+      "burdens": ["blood"],
+      "overcome": true
+    },
+    {
+      "id": "nightmares",
+      "family": "nightmares",
+      "blocks": [],
+      "burdens": ["undead", "closed"],
+      "overcome": true
+    }
+  ]
 }

@@ -70,6 +70,7 @@ import {
   actsOf,
   hasDuel,
   hasCosts,
+  hasAfflictions,
   hasGradedCosts,
   hasPace,
   PLOT_RULES,
@@ -84,6 +85,18 @@ import {
   startPace,
 } from './campaignPace';
 import { skyModifiers, skyOf } from './campaignSky';
+import {
+  anyAfflicted,
+  breakVow,
+  easeAffliction,
+  fearsOf,
+  gainAffliction,
+  sceneAffliction,
+  tagsOf as afflictionTags,
+  tierOf,
+  weightOn,
+  type Weight,
+} from './campaignAfflictions';
 import {
   adversaryAction,
   duelEnd,
@@ -878,6 +891,19 @@ export const bestActor = (
   const candidates = fighters(state).filter(
     (id) => !forbidden(campaign, id, option),
   );
+  // Spec 021 stage 4: afflictions decide who may lead before skills do.
+  if (hasAfflictions(campaign, state.arc) && anyAfflicted(state)) {
+    return leaderFor(state, campaign, option, candidates).actor;
+  }
+  return bestOf(state, campaign, option, candidates);
+};
+
+const bestOf = (
+  state: CampaignState,
+  campaign: Campaign,
+  option: SceneOption,
+  candidates: readonly string[],
+): string | undefined => {
   let best: string | undefined;
   let bestValue = -Infinity;
   for (const id of candidates) {
@@ -894,6 +920,51 @@ export const bestActor = (
   }
   return best;
 };
+
+/**
+ * Spec 021 stage 4 (research R5): who leads an option when afflictions weigh on it. Members it does not weigh on come
+ * first; then those it blocks (they lead burdened); a vow-bearer leads only when nobody else can, and breaks the vow.
+ * `blocked` names the best-suited member when an affliction kept them from leading.
+ */
+const leaderFor = (
+  state: CampaignState,
+  campaign: Campaign,
+  option: SceneOption,
+  candidates: readonly string[],
+): { actor?: string; blocked?: { member: string; kind: string } } => {
+  const tags = afflictionTags(option);
+  if (!tags.length)
+    return { actor: bestOf(state, campaign, option, candidates) };
+  const weights = new Map(
+    candidates.map((id) => [id, weightOn(state, id, tags)]),
+  );
+  let actor: string | undefined;
+  for (const tier of [0, 1, 2]) {
+    const pool = candidates.filter((id) => tierOf(weights.get(id)!) === tier);
+    if (pool.length) {
+      actor = bestOf(state, campaign, option, pool);
+      break;
+    }
+  }
+  const best = bestOf(state, campaign, option, candidates);
+  const weight = best ? weights.get(best) : undefined;
+  const kind = weight && (weight.breaks ?? weight.blocks);
+  return {
+    actor,
+    ...(best && kind && best !== actor && { blocked: { member: best, kind } }),
+  };
+};
+
+/** How the leader's afflictions weigh on an option (rules ≥ 10). */
+const leaderWeight = (
+  state: CampaignState,
+  campaign: Campaign,
+  actor: string,
+  option: SceneOption,
+): Weight =>
+  hasAfflictions(campaign, state.arc) && anyAfflicted(state)
+    ? weightOn(state, actor, afflictionTags(option))
+    : {};
 
 const situationOf = (id: string) =>
   CAMPAIGN.situations.find((s) => s.id === id);
@@ -947,6 +1018,20 @@ export const optionView = (
   if (!actor || (personal && forbidden(campaign, personal, option))) {
     return { ...view, available: false, reason: 'forbidden' };
   }
+  // Spec 021 stage 4: a leader an affliction weighs on keeps the worse of two rolls; a vow may break.
+  const weight = leaderWeight(state, campaign, actor, option);
+  const burden = weight.blocks ?? weight.burdens;
+  const blocked =
+    !personal && hasAfflictions(campaign, state.arc) && anyAfflicted(state)
+      ? leaderFor(
+          state,
+          campaign,
+          option,
+          fighters(state).filter((id) => !forbidden(campaign, id, option)),
+        ).blocked
+      : undefined;
+  if (weight.breaks) view.breaks = weight.breaks;
+  if (blocked) view.blocked = blocked;
   if (!option.skill || option.outcomes.auto) return view;
   const own = skillBreakdown(state, actor, option.skill);
   const modifiers = [
@@ -971,7 +1056,8 @@ export const optionView = (
     base: own.base,
     modifiers,
     chance: shownChance(own.base + sum(modifiers)),
-    ...(isCursed(state.members[actor]) && { worseOfTwo: true }),
+    ...((isCursed(state.members[actor]) || burden) && { worseOfTwo: true }),
+    ...(burden && { burdened: burden }),
   };
 };
 
@@ -1089,6 +1175,10 @@ const memberFits = (
   }
   // Spec 020 stage 5: an injury scene names the injured.
   if (!markMemberFits(state, when, id)) return false;
+  // Spec 021 stage 4: a scene about an affliction names someone who carries it.
+  if (when.affliction && !sceneAffliction(state, id, when.affliction)) {
+    return false;
+  }
   return true;
 };
 
@@ -1127,6 +1217,7 @@ const WHEN_KEYS = [
   'omen',
   'injury',
   'lost',
+  'affliction',
 ] as const satisfies readonly (keyof SituationWhen)[];
 const WHENS = new WeakMap<Situation, SituationWhen>();
 /**
@@ -1297,6 +1388,8 @@ const weightOf = (
   }
   // Spec 021 stage 3: what was lost can be found again.
   if (when.lost) weight *= T.markWeight;
+  // Spec 021 stage 4: an affliction brings its own scenes.
+  if (when.affliction) weight *= T.markWeight;
   // Spec 020 stage 5: what the company left behind comes back first.
   return hasMarks(campaign, state.arc)
     ? weight * markWeight(situation)
@@ -1710,6 +1803,75 @@ type Context = {
   )[];
 };
 
+/** Spec 021 stage 4: gives a free member an affliction (a kind or a family), drawn from its own stream. */
+const afflict = (
+  ctx: Context,
+  member: string,
+  kindOrFamily: string,
+  key: string,
+) => {
+  const { state, campaign } = ctx;
+  if (state.members[member]?.status !== 'free') return;
+  const done = gainAffliction(
+    state,
+    member,
+    kindOrFamily,
+    state.index,
+    createRandom(`${campaign.seed}:affliction:${state.index}:${key}`),
+  );
+  if (done) ctx.applied.push(done);
+};
+
+/**
+ * Spec 021 stage 4 (research R5): what an option's roll did with afflictions. A burden is told; a vow broken ends,
+ * offends its bearer and costs the company's name; a critical failure facing a fear may leave it, a critically lost
+ * exchange of the confrontation a handicap, a death nightmares. Every source is a draw, never certain.
+ */
+const afflictionsAfter = (
+  ctx: Context,
+  view: OptionView,
+  option: SceneOption,
+  outcome: Outcome,
+  duelMode: boolean,
+  rolled: boolean,
+) => {
+  const { state, campaign, actor } = ctx;
+  const A = T.afflictions;
+  if (actor && view.burdened && rolled) {
+    ctx.applied.push({
+      kind: 'affliction',
+      member: actor,
+      affliction: view.burdened,
+      how: 'burden',
+    });
+  }
+  if (actor && view.breaks) {
+    const done = breakVow(state, actor, view.breaks, state.index);
+    if (done) {
+      ctx.applied.push(done);
+      state.members[actor].discontent += A.vowDiscontent;
+      applyEffect(ctx, { reputation: -1 });
+    }
+  }
+  const random = createRandom(`${campaign.seed}:affliction:${state.index}`);
+  if (actor && outcome === 'critical-failure') {
+    const fears = fearsOf(option);
+    if (fears.length && random.next() < A.phobiaChance) {
+      afflict(ctx, actor, random.pick(fears), 'fear');
+    } else if (duelMode && random.next() < A.handicapChance) {
+      afflict(ctx, actor, 'handicap', 'duel');
+    }
+  }
+  if (ctx.applied.some((e) => e.kind === 'death')) nightmares(ctx, random);
+};
+
+/** A death or a lost confrontation may leave someone nightmares (a draw, never certain). */
+const nightmares = (ctx: Context, random: Random) => {
+  const free = freeMembers(ctx.state);
+  if (!free.length || random.next() >= T.afflictions.nightmareChance) return;
+  afflict(ctx, random.pick(free), 'nightmares', 'dread');
+};
+
 const contextFor = (
   state: CampaignState,
   campaign: Campaign,
@@ -2042,6 +2204,21 @@ const applyEffect = (ctx: Context, effect: Effect) => {
     makeAmends(ctx);
   } else if ('recover' in effect) {
     recover(ctx);
+  } else if ('affliction' in effect) {
+    // Spec 021 stage 4: an affliction comes (or deepens) on the actor or the other.
+    if (!hasAfflictions(ctx.campaign, state.arc)) return;
+    const member = effect.who === 'other' ? ctx.other : ctx.actor;
+    if (member) afflict(ctx, member, effect.affliction, 'effect');
+  } else if ('overcome' in effect) {
+    // The scene's affliction eases, or lets go of its bearer.
+    const wanted = state.situation
+      ? situationOf(state.situation.id)?.when?.affliction
+      : undefined;
+    const member = ctx.actor;
+    const kind = wanted && member && sceneAffliction(state, member, wanted);
+    if (!kind || !hasAfflictions(ctx.campaign, state.arc)) return;
+    const done = easeAffliction(state, member, kind, state.index);
+    if (done) ctx.applied.push(done);
   } else if ('clue' in effect) {
     // Stage 2: something learned about the adversary (nothing in arcs without clues).
     const clue = revealClue(ctx.campaign, state, effect.clue);
@@ -2761,6 +2938,13 @@ const closeArc = (
     }
     m.discontent = Math.max(0, m.discontent - soothe);
   }
+  // Spec 021 stage 4: a lost confrontation may haunt someone's sleep.
+  if (ending === 'defeat' && hasAfflictions(campaign, state.arc)) {
+    nightmares(
+      ctx,
+      createRandom(`${campaign.seed}:affliction:${state.arc}:defeat`),
+    );
+  }
   if (last) last.effects.push(...ctx.applied);
   // Spec 020 stage 4: what became of the adversary decides whether it may come back.
   if (fate) {
@@ -2878,6 +3062,9 @@ const resolveSituation = (
   }
   if (option.cost?.days) applyEffect(ctx, { days: option.cost.days });
   for (const effect of result.effects) applyEffect(ctx, effect);
+  if (hasAfflictions(campaign, state.arc)) {
+    afflictionsAfter(ctx, view, option, outcome, duelMode, !!rolls);
+  }
   // Spec 020 stage 5: a wound taken in a critically failed fight or climb may last for good.
   if (
     outcome === 'critical-failure' &&
@@ -3362,6 +3549,14 @@ const resolveDuelChoice = (
       );
       ctx.applied.push(...applied);
     }
+    // Spec 021 stage 4: a dark bargain may bind its leader with a vow, or the blood curse.
+    if (leader && hasAfflictions(campaign, state.arc)) {
+      const bound = createRandom(`${campaign.seed}:affliction:${state.index}`);
+      if (bound.next() < T.afflictions.bargainChance) {
+        const curse = mark !== 'curse' && bound.next() < 0.5;
+        afflict(ctx, leader, curse ? 'curse-blood' : 'vow', 'bargain');
+      }
+    }
     end = { ending: 'bittersweet', fate: 'bargained' };
   }
   if (pending.kind === 'surrender') {
@@ -3608,13 +3803,25 @@ const resolveWatch = (
   };
   const free = freeMembers(state);
   // Spec 021 stage 3 (FR-067): the night brings something of its own.
-  const night = hasCosts(campaign, state.arc)
+  let night: Entry['night'] = hasCosts(campaign, state.arc)
     ? nightFor(
         campaign,
         state,
         createRandom(`${campaign.seed}:night:${state.arc}:${act}`),
       )
     : undefined;
+  // Spec 021 stage 4: a watcher with nightmares may spend the night with them instead.
+  if (
+    hasAfflictions(campaign, state.arc) &&
+    sceneAffliction(state, actor, 'nightmares')
+  ) {
+    const dream = createRandom(
+      `${campaign.seed}:nightmare:${state.arc}:${act}`,
+    );
+    if (dream.next() < T.afflictions.nightmareNight) {
+      night = { kind: 'nightmare', variant: dream.int(2) };
+    }
+  }
   const thief =
     night?.kind === 'thief' &&
     (outcome === 'failure' || outcome === 'critical-failure');
@@ -3655,6 +3862,13 @@ const resolveWatch = (
   } else if (outcome === 'critical-failure') {
     ctx.other = random.pick(free);
     applyEffect(ctx, { wound: random.pick(WATCH_WOUNDS), who: 'other' });
+  }
+  // A night spent with nightmares leaves the watcher worn.
+  if (
+    night?.kind === 'nightmare' &&
+    (outcome === 'failure' || outcome === 'critical-failure')
+  ) {
+    tire(ctx, actor, 1);
   }
   pushEntry(state, {
     kind: 'watch',

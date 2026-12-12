@@ -74,6 +74,8 @@ describe('watch nights (spec 021 stage 3)', () => {
       });
     }
     expect(watches).toBeGreaterThan(20);
+    // Spec 021 stage 4: a watcher with nightmares may spend the night with them (rules ≥ 10).
+    kinds.delete('nightmare');
     expect(kinds.size).toBe(NIGHT_KINDS.length);
     for (const kind of kinds) expect(NIGHT_KINDS).toContain(kind);
   });
