@@ -297,6 +297,13 @@
       "goldLoss": {
         "light": 10,
         "heavy": 25
+      },
+      "graded": {
+        "criticalChance": 0.85,
+        "runStep": 0.1,
+        "heavyStep": 0.22,
+        "heavyCritical": 0.2,
+        "ceiling": 0.95
       }
     },
     "nights": {

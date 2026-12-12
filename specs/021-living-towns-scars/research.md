@@ -193,6 +193,20 @@ SC-004 holds: most failures and nearly every critical failure now leave a mark. 
 tuning was needed. Because recovery scenes take a few turns that clue scenes used to get, arcs where every clue is
 found fell from about 15% to just under it. The clue simulation now checks 13%.
 
+**Revised (maintainer feedback, rules 9)**: rules 8 made a cost heavy from the third failure in a row (the second
+for a critical failure), always charged a heavy cost and always charged a critical failure that left nothing. Those
+are fixed counts the player can feel, and certainties, which the spec rules out. Rules 9 (`gradedCostWanted`) keeps
+the same kinds and tolls but only raises chances:
+
+- a cost comes with `failureChance` (0.55), or `criticalChance` (0.85) on a critical failure, plus `runStep` (0.1)
+  per earlier failure in a row;
+- it is heavy with `heavyStep` (0.22) per earlier failure, plus `heavyCritical` (0.2) on a critical failure;
+- every chance stays under a hidden `ceiling` (0.95), so nothing is ever certain.
+
+Rules-8 arcs replay as they were (`campaigns-021-rules8.json`). Measured the same way as above (300 campaigns × 3
+arcs, against rules 7): 80% of failures and 98% of critical failures leave something lasting, 411 tolls offered,
+191 items won back, and 7 game overs out of 300, as before.
+
 ## R5. Afflictions
 
 **Decision**: afflictions extend spec 020's marks (`state.marks.afflictions`). Kinds live in

@@ -130,14 +130,19 @@ describe('Campaign page, harsher failures (spec 021 stage 3)', () => {
       unmount();
       return holder.innerHTML.replace(/-r[\da-z]+/g, '-id');
     };
-    // The same moment after a longer run of failures: nothing on the page tells it.
-    const longer = structuredClone(state);
-    for (const e of longer.log) {
-      if (e.kind === 'situation' && e.roll !== undefined) e.outcome = 'failure';
-    }
+    // The same moment after a run of successes, then after a run of failures: nothing on the page tells which.
+    const withOutcomes = (outcome: 'success' | 'failure') => {
+      const copy = structuredClone(state);
+      for (const e of copy.log) {
+        if (e.kind === 'situation' && e.roll !== undefined) e.outcome = outcome;
+      }
+      return copy;
+    };
+    const shorter = withOutcomes('success');
+    const longer = withOutcomes('failure');
     expect(failureRun(longer, 'failure')).toBeGreaterThan(
-      failureRun(state, 'failure'),
+      failureRun(shorter, 'failure'),
     );
-    expect(html(longer)).toBe(html(state));
+    expect(html(longer)).toBe(html(shorter));
   });
 });

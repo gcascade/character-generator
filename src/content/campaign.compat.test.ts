@@ -9,7 +9,8 @@
  * (`RECORD_FIXTURES=rules4`, which also writes `drawArc-stage4.json`: arcs drawn with foes); `campaigns-020-rules5.json`
  * on the engine of spec 020 stage 5, before spec 021 stage 1 (`RECORD_FIXTURES=rules5`); `campaigns-021-rules6.json` on the
  * engine of spec 021 stage 1, before stage 2 (`RECORD_FIXTURES=rules6`); `campaigns-021-rules7.json` on the engine of spec
- * 021 stage 2, before stage 3 (`RECORD_FIXTURES=rules7`). Record again only if that engine itself is meant to change:
+ * 021 stage 2, before stage 3 (`RECORD_FIXTURES=rules7`); `campaigns-021-rules8.json` on the engine of spec 021
+ * stage 3, before graded costs (`RECORD_FIXTURES=rules8`). Record again only if that engine itself is meant to change:
  * `RECORD_FIXTURES=<set> npx vitest run src/content/campaign.compat.test.ts`.
  */
 import { writeFileSync } from 'node:fs';
@@ -38,6 +39,7 @@ import rules4 from './__fixtures__/campaigns-020-rules4.json';
 import rules5 from './__fixtures__/campaigns-020-rules5.json';
 import rules6 from './__fixtures__/campaigns-021-rules6.json';
 import rules7 from './__fixtures__/campaigns-021-rules7.json';
+import rules8 from './__fixtures__/campaigns-021-rules8.json';
 import drawnStage4 from './__fixtures__/drawArc-stage4.json';
 
 type Fixture = { campaign: Campaign; arcs: string[] };
@@ -82,6 +84,11 @@ const FIXTURES = {
     file: 'src/content/__fixtures__/campaigns-021-rules7.json',
     prefix: 'rules7',
     data: rules7,
+  },
+  rules8: {
+    file: 'src/content/__fixtures__/campaigns-021-rules8.json',
+    prefix: 'rules8',
+    data: rules8,
   },
 } as const;
 

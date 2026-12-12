@@ -70,6 +70,7 @@ import {
   actsOf,
   hasDuel,
   hasCosts,
+  hasGradedCosts,
   hasPace,
   PLOT_RULES,
   rulesOf,
@@ -99,6 +100,7 @@ import {
   costKindsOf,
   costStream,
   costWanted,
+  gradedCostWanted,
   failureRun,
   goldLoss,
   itemToLose,
@@ -2264,12 +2266,10 @@ const planCost = (
 ): CostPlan | undefined => {
   const { state, campaign } = ctx;
   const random = costStream(campaign, state);
-  const wanted = costWanted(
-    random,
-    outcome,
-    leftAMark(ctx.applied),
-    failureRun(state, outcome),
-  );
+  // Rules 8 had a threshold (heavy from the third failure in a row); later rules only raise chances.
+  const wanted = (
+    hasGradedCosts(campaign, state.arc) ? gradedCostWanted : costWanted
+  )(random, outcome, leftAMark(ctx.applied), failureRun(state, outcome));
   if (!wanted) return undefined;
   const { heavy } = wanted;
   let kind = random.pick(costKindsOf(situation, option));

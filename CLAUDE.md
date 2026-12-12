@@ -568,7 +568,7 @@ rules?)`. Simulation in `campaign.duel.sim.test.ts` (measured in research R3).
 
 ## Campaign spec 021, stage 3: harsher failures
 
-- `PLOT_RULES = 8`; rules-7 arcs are recorded in `src/content/__fixtures__/campaigns-021-rules7.json` and replayed
+- Rules 8 (stage 3), then 9 (graded costs, below); rules-7 arcs are recorded in `src/content/__fixtures__/campaigns-021-rules7.json` and replayed
   exactly by `campaign.compat.test.ts`. `hasCosts` = rules ≥ 8; new scenes carry `since: 8`.
 - Costs (`src/content/campaignCosts.ts`, research R4): after a rolled scene's outcome (not in duels or errands),
   `costWanted` on `failureRun` (rolled failures in a row) gives a cost: a failure that left nothing lasting
@@ -589,6 +589,11 @@ rules?)`. Simulation in `campaign.duel.sim.test.ts` (measured in research R3).
   follow/ignore) before the camp. Stubs `tollCampaign`, `nightCampaign`, `lostCampaign`, `costCampaign`; measured in
   `campaign.costs.sim.test.ts` (82% of failures and 99% of critical failures leave a mark, game overs unchanged).
 - The failure run is never shown (page test compares renders).
+- Graded costs (maintainer feedback: no threshold the player can feel, nothing certain): `PLOT_RULES = 9`; rules-8
+  arcs are recorded in `src/content/__fixtures__/campaigns-021-rules8.json` and keep `costWanted` (heavy from
+  `costRun`). `hasGradedCosts` = rules ≥ 9 uses `gradedCostWanted` (`tuning.costs.graded`): each earlier failure in
+  the run adds `runStep` to the chance of a cost and `heavyStep` to the chance it is heavy (`heavyCritical` more on a
+  critical failure, `criticalChance` < 1), all under a hidden `ceiling` < 1; two draws, cost then weight.
 
 ## Share links (spec 007)
 
