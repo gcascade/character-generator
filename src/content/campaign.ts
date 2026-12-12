@@ -18,6 +18,9 @@ import {
   type CampaignState,
   type Decision,
   type DuelAction,
+  type CostKind,
+  type NightKind,
+  type Toll,
   type VillainFate,
   type DireFamily,
   type FoeFate,
@@ -66,6 +69,7 @@ import {
   actPlan,
   actsOf,
   hasDuel,
+  hasCosts,
   hasPace,
   PLOT_RULES,
   rulesOf,
@@ -89,6 +93,21 @@ import {
   wear,
   type DuelEnd,
 } from './campaignDuel';
+import {
+  ITEM_COSTS,
+  TOLL_KINDS,
+  costKindsOf,
+  costStream,
+  costWanted,
+  failureRun,
+  goldLoss,
+  itemToLose,
+  leftAMark,
+  nightAsks,
+  nightFor,
+  tollPrice,
+  unrecovered,
+} from './campaignCosts';
 import {
   clueModifiers,
   cluesFor,
@@ -124,6 +143,7 @@ import {
   markFits,
   markMemberFits,
   markWeight,
+  townKey,
   openDebts,
   sceneMarks,
   standingFactor,
@@ -560,6 +580,7 @@ export const startState = (campaign: Campaign): CampaignState => {
     lieutenants: {},
     foes: {},
     marks: emptyMarks(),
+    lost: [],
   };
   beginArc(state, campaign, 0);
   return state;
@@ -1103,6 +1124,7 @@ const WHEN_KEYS = [
   'rival',
   'omen',
   'injury',
+  'lost',
 ] as const satisfies readonly (keyof SituationWhen)[];
 const WHENS = new WeakMap<Situation, SituationWhen>();
 /**
@@ -1153,6 +1175,8 @@ const fits = (
   if (when.sworn && !state.sworn) return false;
   // Spec 020 stage 5: debts, favours, standing, rivals, omens and injuries come back.
   if (!markFits(state, situation, when)) return false;
+  // Spec 021 stage 3: a recovery scene needs something lost.
+  if (when.lost && !unrecovered(state).length) return false;
   if (
     situation.kind === 'boss' &&
     !isClimax(situation) &&
@@ -1269,6 +1293,8 @@ const weightOf = (
     if (haunts && situation.places!.some((p) => haunts.includes(p)))
       weight *= T.placeWeight;
   }
+  // Spec 021 stage 3: what was lost can be found again.
+  if (when.lost) weight *= T.markWeight;
   // Spec 020 stage 5: what the company left behind comes back first.
   return hasMarks(campaign, state.arc)
     ? weight * markWeight(situation)
@@ -2012,6 +2038,8 @@ const applyEffect = (ctx: Context, effect: Effect) => {
     });
   } else if ('amends' in effect) {
     makeAmends(ctx);
+  } else if ('recover' in effect) {
+    recover(ctx);
   } else if ('clue' in effect) {
     // Stage 2: something learned about the adversary (nothing in arcs without clues).
     const clue = revealClue(ctx.campaign, state, effect.clue);
@@ -2198,6 +2226,163 @@ const changeAttitude = (ctx: Context, by: number) => {
   ctx.state.attitudes[cast] = value;
   ctx.applied.push({ kind: 'attitude', cast, value, by: value - before });
 };
+
+// --- Costs of failure (spec 021 stage 3, research R4) ----------------------------
+
+type CostPlan = {
+  kind: CostKind;
+  heavy: boolean;
+  item?: { member: string; item: string };
+  cast?: string;
+  creditor?: string;
+};
+
+/** The side character a cost to an ally falls on: the scene's, else the friendliest one met in this arc. */
+const allyTarget = (state: CampaignState, cast: string | undefined) => {
+  const ok = (id: string) =>
+    (state.attitudes[id] ?? 0) > -3 && id !== state.hostage;
+  if (cast && ok(cast)) return cast;
+  return Object.keys(state.lastSeen)
+    .filter((id) => id.startsWith(`c${state.arc}-`) && ok(id))
+    .sort(
+      (a, b) =>
+        (state.attitudes[b] ?? 0) - (state.attitudes[a] ?? 0) ||
+        a.localeCompare(b),
+    )[0];
+};
+
+/**
+ * What this outcome costs, if anything: the kind comes from the option, the situation or its kind; an item cost with
+ * an empty bag takes gold, with an empty purse the company's name; a cost to an ally with nobody met does too.
+ */
+const planCost = (
+  ctx: Context,
+  situation: Situation,
+  option: SceneOption,
+  outcome: Outcome,
+  creditor: string | undefined,
+): CostPlan | undefined => {
+  const { state, campaign } = ctx;
+  const random = costStream(campaign, state);
+  const wanted = costWanted(
+    random,
+    outcome,
+    leftAMark(ctx.applied),
+    failureRun(state, outcome),
+  );
+  if (!wanted) return undefined;
+  const { heavy } = wanted;
+  let kind = random.pick(costKindsOf(situation, option));
+  if (ITEM_COSTS[kind]) {
+    const item = itemToLose(state, random, ctx.actor, heavy);
+    if (item) return { kind, heavy, item };
+    if (state.gold > 0) return { kind, heavy };
+    kind = 'name';
+  }
+  if (kind === 'ally') {
+    const cast = allyTarget(state, ctx.cast);
+    if (cast) return { kind, heavy, cast };
+    kind = 'name';
+  }
+  if (kind === 'debt') {
+    const person =
+      creditor ??
+      (ctx.cast
+        ? `cast:${ctx.cast}`
+        : `creditor:${random.pick(CAMPAIGN.creditors)}`);
+    return { kind, heavy, creditor: person };
+  }
+  return { kind, heavy };
+};
+
+/** Applies a cost; returns what the entry tells of it. */
+const applyCost = (
+  ctx: Context,
+  plan: CostPlan,
+): NonNullable<Entry['cost']> => {
+  const { state } = ctx;
+  const { kind, heavy } = plan;
+  const how = ITEM_COSTS[kind];
+  if (how) {
+    if (!plan.item) {
+      applyEffect(ctx, { gold: -goldLoss(heavy) });
+      return { kind, heavy };
+    }
+    const { member, item } = plan.item;
+    const items = state.members[member].items;
+    const at = items.indexOf(item);
+    if (at >= 0) items.splice(at, 1);
+    forgetUpgrade(state.members[member], item);
+    const by =
+      kind === 'theft' || kind === 'seizure'
+        ? ctx.cast
+          ? `cast:${ctx.cast}`
+          : townKey(state)
+        : undefined;
+    state.lost.push({
+      item,
+      member,
+      how,
+      ...(by && { by }),
+      arc: state.arc,
+    });
+    ctx.applied.push({ kind: 'lost', item, member, how });
+    return { kind, heavy, item, how };
+  }
+  if (kind === 'ally') {
+    changeAttitude({ ...ctx, cast: plan.cast }, heavy ? -3 : -1);
+    return { kind, heavy, ...(plan.cast && { cast: plan.cast }) };
+  }
+  if (kind === 'debt' && plan.creditor) {
+    const size = heavy ? 'heavy' : 'small';
+    state.marks.debts.push({
+      creditor: plan.creditor,
+      size,
+      arc: state.arc,
+      state: 'open',
+    });
+    ctx.applied.push({
+      kind: 'debt',
+      creditor: plan.creditor,
+      size,
+      state: 'open',
+    });
+    return { kind, heavy, creditor: plan.creditor };
+  }
+  // The company's name: in a town, the town's welcome; elsewhere, its reputation.
+  if (townKey(state)) applyEffect(ctx, { standing: heavy ? -2 : -1 });
+  else applyEffect(ctx, { reputation: heavy ? -2 : -1 });
+  return { kind: 'name', heavy };
+};
+
+/** A lost item comes back (the most recent one), to its owner or whoever has room. */
+const recover = (ctx: Context) => {
+  const { state } = ctx;
+  const loss = unrecovered(state).at(-1);
+  if (!loss) return;
+  loss.recovered = true;
+  const free = freeMembers(state);
+  const member = [loss.member, ...free].find(
+    (id) =>
+      state.members[id]?.status === 'free' &&
+      state.members[id].items.length < T.maxItems,
+  );
+  if (!member) return;
+  state.members[member].items.push(loss.item);
+  ctx.applied.push({ kind: 'recovered', item: loss.item, member });
+};
+
+const tollDecision = (toll: Toll): Decision => ({
+  kind: 'toll',
+  toll,
+  options: ['pay', 'yield'].map((id, index) => ({
+    index,
+    id,
+    modifiers: [],
+    available: true,
+    ...(id === 'pay' && { price: toll.price }),
+  })),
+});
 
 /** A skill grows (stage 4): never past `base + progressCeiling`, nor `skillMax`. */
 const grow = (ctx: Context, id: string, skill: Skill, by: number) => {
@@ -2655,6 +2840,10 @@ const resolveSituation = (
         ? random.pick(others)
         : undefined;
   const day = state.day;
+  // Spec 021 stage 3: a recovery scene is about the most recent lost item.
+  const lostItem = situation.when?.lost
+    ? unrecovered(state).at(-1)?.item
+    : undefined;
   // Spec 020 stage 4: a sworn enemy's scene keeps who swore, even if amends are made in it.
   const foe = situation.when?.sworn ? state.sworn?.by : undefined;
   let outcome: Outcome = 'auto';
@@ -2784,6 +2973,29 @@ const resolveSituation = (
           : {}),
     };
   }
+  // Spec 021 stage 3: a failure costs something; some costs can be paid off (a toll, no roll).
+  let toll: Toll | undefined;
+  let cost: Entry['cost'];
+  if (
+    hasCosts(campaign, state.arc) &&
+    !duelMode &&
+    situation.kind !== 'errand' &&
+    roll !== undefined
+  ) {
+    const plan = planCost(ctx, situation, option, outcome, current.creditor);
+    if (plan) {
+      const price = tollPrice(plan.heavy);
+      if (TOLL_KINDS.includes(plan.kind) && state.gold >= price) {
+        toll = {
+          kind: plan.kind,
+          heavy: plan.heavy,
+          price,
+          ...(plan.cast && { cast: plan.cast }),
+          ...(plan.creditor && { creditor: plan.creditor }),
+        };
+      } else cost = applyCost(ctx, plan);
+    }
+  }
   const adversary = adversaryAfter(ctx, situation, outcome);
   const entry: Entry = {
     kind: 'situation',
@@ -2806,6 +3018,8 @@ const resolveSituation = (
     ...(roll !== undefined &&
       view.modifiers.some((m) => m.source === 'move') && { warded: true }),
     ...(fight && { duel: fight }),
+    ...(cost && { cost }),
+    ...(lostItem && { item: lostItem }),
     ...adversary,
     outcome,
     effects: ctx.applied,
@@ -2851,6 +3065,24 @@ const resolveSituation = (
     });
     return true;
   }
+  if (toll) {
+    state.toll = { ...toll, choice };
+    state.pending = tollDecision(toll);
+    return true;
+  }
+  proceedAfter(state, campaign, situation, current, result, outcome);
+  return true;
+};
+
+/** Where the story goes once a scene's outcome is told: the next node, a newcomer, the town, or the scene's end. */
+const proceedAfter = (
+  state: CampaignState,
+  campaign: Campaign,
+  situation: Situation,
+  current: NonNullable<CampaignState['situation']>,
+  result: Result,
+  outcome: Outcome,
+) => {
   const beaten =
     situation.threshold !== undefined &&
     current.node !== 'beaten' &&
@@ -2883,6 +3115,72 @@ const resolveSituation = (
     return true;
   }
   finishSituation(state, campaign, situation, result, outcome);
+  return true;
+};
+
+/** Spec 021 stage 3: the company pays the toll, or yields to the cost; then the story goes on. */
+const resolveToll = (
+  state: CampaignState,
+  campaign: Campaign,
+  choice: number,
+) => {
+  const pending = state.pending;
+  const toll = state.toll;
+  const current = state.situation;
+  const view = pending?.kind === 'toll' ? pending.options[choice] : undefined;
+  if (!toll || !current || !view?.available) return false;
+  const situation = situationOf(current.id);
+  const option = situation?.nodes[current.node]?.options[toll.choice];
+  const told = state.log.findLast((e) => e.kind === 'situation');
+  if (!situation || !option || !told) return false;
+  const ctx = contextFor(state, campaign, 'toll');
+  ctx.actor = told.actor;
+  if (toll.cast) ctx.cast = toll.cast;
+  let cost: NonNullable<Entry['cost']>;
+  if (view.id === 'pay') {
+    applyEffect(ctx, { gold: -toll.price });
+    cost = {
+      kind: toll.kind,
+      heavy: toll.heavy,
+      paid: true,
+      ...(toll.cast && { cast: toll.cast }),
+      ...(toll.creditor && { creditor: toll.creditor }),
+    };
+  } else {
+    cost = applyCost(ctx, {
+      kind: toll.kind,
+      heavy: toll.heavy,
+      ...(toll.cast && { cast: toll.cast }),
+      ...(toll.creditor && { creditor: toll.creditor }),
+    });
+  }
+  pushEntry(state, {
+    kind: 'toll',
+    chosen: choice,
+    option: view.id,
+    ...(told.actor && { actor: told.actor }),
+    ...(toll.cast && { cast: toll.cast }),
+    ...(toll.creditor && { creditor: toll.creditor }),
+    ...(current.inTown && { inTown: true }),
+    cost,
+    outcome: 'auto',
+    effects: ctx.applied,
+    index: state.index,
+    day: state.day,
+  });
+  state.index += 1;
+  state.clock += 1;
+  state.toll = undefined;
+  flush(ctx);
+  if (overIfNobody(state)) return true;
+  proceedAfter(
+    state,
+    campaign,
+    situation,
+    current,
+    resultFor(option, told.outcome),
+    told.outcome,
+  );
   return true;
 };
 
@@ -3309,7 +3607,34 @@ const resolveWatch = (
     announced: [],
   };
   const free = freeMembers(state);
-  if (outcome === 'critical-success') {
+  // Spec 021 stage 3 (FR-067): the night brings something of its own.
+  const night = hasCosts(campaign, state.arc)
+    ? nightFor(
+        campaign,
+        state,
+        createRandom(`${campaign.seed}:night:${state.arc}:${act}`),
+      )
+    : undefined;
+  const thief =
+    night?.kind === 'thief' &&
+    (outcome === 'failure' || outcome === 'critical-failure');
+  if (night?.kind === 'sleepless') {
+    ctx.other = createRandom(`${campaign.seed}:night:who:${state.index}`).pick(
+      free.filter((id) => id !== actor),
+    );
+  }
+  let stolen: Entry['cost'];
+  if (thief) {
+    // Someone crept into the camp: a light purse or bag, a relic on a critical failure.
+    const heavy = outcome === 'critical-failure';
+    const item = itemToLose(
+      state,
+      createRandom(`${campaign.seed}:night:thief:${state.index}`),
+      undefined,
+      heavy,
+    );
+    stolen = applyCost(ctx, { kind: 'theft', heavy, ...(item && { item }) });
+  } else if (outcome === 'critical-success') {
     // A quiet night, well kept: everyone wakes rested.
     for (const id of free) tire(ctx, id, -state.members[id].fatigue);
     // Stage 2: the watch saw something: a clue, or something worth knowing.
@@ -3336,6 +3661,8 @@ const resolveWatch = (
     act,
     actor,
     ...(ctx.other && { other: ctx.other }),
+    ...(night && { night }),
+    ...(stolen && { cost: stolen }),
     chosen: alone ? -1 : choice,
     roll,
     ...(rolls && { rolls }),
@@ -3350,7 +3677,90 @@ const resolveWatch = (
   flush(ctx);
   expire(state);
   if (overIfNobody(state)) return true;
-  state.pending = campDecision(state, campaign, act);
+  state.pending =
+    night && nightAsks(night.kind) && state.members[actor].status === 'free'
+      ? nightDecision(night.kind, act)
+      : campDecision(state, campaign, act);
+  return true;
+};
+
+/** Spec 021 stage 3: what a night asks of the watcher (two options, no roll). */
+const NIGHT_OPTIONS: Partial<Record<NightKind, [string, string]>> = {
+  visitor: ['share', 'send'],
+  sleepless: ['sit', 'rest'],
+  sign: ['follow', 'ignore'],
+};
+
+const nightDecision = (night: NightKind, act: Act): Decision => ({
+  kind: 'night',
+  night,
+  act,
+  options: (NIGHT_OPTIONS[night] ?? ['rest', 'rest']).map((id, index) => ({
+    index,
+    id,
+    modifiers: [],
+    available: true,
+  })),
+});
+
+const resolveNight = (
+  state: CampaignState,
+  campaign: Campaign,
+  choice: number,
+) => {
+  const pending = state.pending;
+  const view = pending?.kind === 'night' ? pending.options[choice] : undefined;
+  const watch = state.log.findLast((e) => e.kind === 'watch');
+  if (pending?.kind !== 'night' || !view || !watch?.night || !watch.actor) {
+    return false;
+  }
+  const ctx = contextFor(state, campaign, 'night');
+  ctx.actor = watch.actor;
+  if (watch.other) ctx.other = watch.other;
+  const watcher = watch.actor;
+  if (view.id === 'share') {
+    // A stranger fed and warmed: the road talks kindly of the company, the stores a little less full.
+    applyEffect(ctx, { supplies: -1 });
+    applyEffect(ctx, { reputation: 1 });
+  } else if (view.id === 'sit' && watch.other) {
+    const value = addBond(state, watcher, watch.other, 1);
+    ctx.applied.push({
+      kind: 'bond',
+      member: watcher,
+      other: watch.other,
+      value: value || 1,
+    });
+  } else if (view.id === 'rest') {
+    tire(ctx, watcher, -state.members[watcher].fatigue);
+  } else if (view.id === 'follow') {
+    const look = createRandom(`${campaign.seed}:night:sign:${state.index}`);
+    if (
+      clueWanted(campaign, state, 'any') &&
+      look.next() < T.nights.signClueChance
+    ) {
+      applyEffect(ctx, { clue: 'any' });
+    } else {
+      applyEffect(ctx, { wound: 'leg', who: 'actor' });
+    }
+  }
+  pushEntry(state, {
+    kind: 'night',
+    act: pending.act,
+    actor: watcher,
+    ...(watch.other && { other: watch.other }),
+    night: { ...watch.night, choice: view.id },
+    chosen: choice,
+    option: view.id,
+    outcome: 'auto',
+    effects: ctx.applied,
+    index: state.index,
+    day: state.day,
+  });
+  state.index += 1;
+  state.clock += 1;
+  flush(ctx);
+  if (overIfNobody(state)) return true;
+  state.pending = campDecision(state, campaign, pending.act);
   return true;
 };
 
@@ -4321,6 +4731,8 @@ const advance = (
   if (pending.kind === 'bargain' || pending.kind === 'surrender') {
     return resolveDuelChoice(state, campaign, choice);
   }
+  if (pending.kind === 'toll') return resolveToll(state, campaign, choice);
+  if (pending.kind === 'night') return resolveNight(state, campaign, choice);
   if (!state.situation) return false;
   return resolveSituation(state, campaign, choice);
 };

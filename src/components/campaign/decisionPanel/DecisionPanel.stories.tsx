@@ -1,10 +1,12 @@
 import {
   bossCampaign,
   clueCampaign,
+  nightCampaign,
   noReturnCampaign,
   recruitCampaign,
   shopCampaign,
   studyCampaign,
+  tollCampaign,
   townCampaign,
   vigilCampaign,
 } from '@Test/stubs/Campaign.stubs';
@@ -155,3 +157,7 @@ export const ConfrontationBlind: Story = {
 export const CampStudy: Story = {
   args: { decision: decisionOf(studyCampaign()) },
 };
+/** Spec 021 stage 3: pay to soften a failure, or yield to it (no roll). */
+export const Toll: Story = { args: { decision: decisionOf(tollCampaign()) } };
+/** Spec 021 stage 3: the watch night asks the watcher something (no roll). */
+export const Night: Story = { args: { decision: decisionOf(nightCampaign()) } };

@@ -483,6 +483,14 @@ and draws on their secret when one fits; a quest to bring down a ruler ends in t
 - **FR-064**: Hidden values (resolve, scheme progress, ceilings, standing scores, discontent) MUST NOT be rendered; a test
   MUST compare renders to check it.
 - **FR-065**: New names (peoples' towns, factions, districts) MUST NOT come from existing settings.
+- **FR-066** (maintainer playtest, after stage 2): From stage 3 on, every new mechanism MUST offer choices that need no
+  roll where the story allows it (what to give up after a failure, paying or refusing a debt, keeping a vow or breaking
+  it, accepting a town's terms, who takes the blame): the choice itself has consequences, and the card looks like any
+  other.
+- **FR-067** (maintainer playtest, after stage 2): The vigil's watch MUST stop telling the same thing: a night on watch
+  draws an event (a noise in the dark, a visitor, a thief, a beast, the weather, a member who cannot sleep, a sign of
+  the adversary), told with variants, some asking a choice without a roll; failures may cost an item or rations
+  (stage 3), nightmares and afflictions colour the night (stage 4).
 
 ### Key Entities
 

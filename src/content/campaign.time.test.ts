@@ -329,25 +329,28 @@ describe('campaign roads (spec 018 US1g)', () => {
   });
 
   it('leaves rolls alone in quiet places and in town', () => {
-    let { campaign, state } = setup(3, 'quiet');
     let seen = 0;
-    for (let i = 0; i < 80; i++) {
-      const pending = state.pending;
-      if (!pending) break;
-      if (
-        pending.kind === 'situation' &&
-        (dangerHere(state) === 'low' || state.situation?.inTown)
-      ) {
-        seen++;
-        for (const o of pending.options) {
-          expect(o.modifiers.map((m) => m.source)).not.toContain('danger');
+    // Several seeds: harsher failures (spec 021 stage 3) change where one company wanders.
+    for (const seed of ['quiet', 'calm', 'still', 'hush']) {
+      let { campaign, state } = setup(3, seed);
+      for (let i = 0; i < 80; i++) {
+        const pending = state.pending;
+        if (!pending) break;
+        if (
+          pending.kind === 'situation' &&
+          (dangerHere(state) === 'low' || state.situation?.inTown)
+        ) {
+          seen++;
+          for (const o of pending.options) {
+            expect(o.modifiers.map((m) => m.source)).not.toContain('danger');
+          }
         }
+        ({ campaign, state } = choose(
+          campaign,
+          state,
+          onward(pending.options).index,
+        ));
       }
-      ({ campaign, state } = choose(
-        campaign,
-        state,
-        onward(pending.options).index,
-      ));
     }
     expect(seen).toBeGreaterThan(0);
   });

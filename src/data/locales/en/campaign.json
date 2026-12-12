@@ -8362,6 +8362,130 @@
         "critical-failure": "The company leaves with a debt heavier than its purse.",
         "auto": "The company leaves as poor as it came, and owes nothing to anyone."
       }
+    },
+    "recover-pawnshop": {
+      "nodes": {
+        "start": {
+          "text": "In the window of a pawnshop, between a rusty helmet and a cracked mirror, sits {theLost}. There is no mistaking it. The pawnbroker swears it came in honestly, last week, from a stranger in a hurry. The price chalked on the slate is an insult. Behind the counter, a heavy door leads to the back rooms.",
+          "options": {
+            "buy": "Buy it back",
+            "steal": "Take it back at night"
+          },
+          "outcomes": {
+            "buy": {
+              "critical-success": "{actor} haggles so well that the pawnbroker throws in a few coins just to be rid of the company. {TheLost} is back where it belongs.",
+              "success": "{actor} pays without a word. {TheLost} comes home, and the pawnbroker smiles at the coins.",
+              "failure": "The price keeps climbing with every question. The coins run out before {actor} can buy anything back.",
+              "critical-failure": "The pawnbroker takes the coins, then calls the watch. The company is accused of trying to fence stolen goods."
+            },
+            "steal": {
+              "critical-success": "At night, {actor} slips in through the back and out again with {theLost}. Nobody will ever know.",
+              "success": "{actor} gets {theLost} back before dawn. But a neighbour saw a shadow leave the shop, and tongues wag in the morning.",
+              "failure": "A bell rings as {actor} touches the shutter. The company leaves town under suspicious looks, empty-handed.",
+              "critical-failure": "The watch was waiting inside the shop. The company is now wanted in this town."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "What was lost is found, and the company is richer for the trouble.",
+        "success": "What was lost is back in the company’s hands.",
+        "failure": "The company leaves without what it came for.",
+        "critical-failure": "The company leaves empty-handed, and in trouble."
+      }
+    },
+    "recover-camp": {
+      "nodes": {
+        "start": {
+          "text": "Smoke rises from a camp in a hollow. Around the fire, a few rough figures are dividing a pile of gear between them. Among it, the company recognises {theLost}. The robbers are laughing and passing a jug around. Their weapons lie close at hand.",
+          "options": {
+            "raid": "Charge the camp",
+            "sneak": "Creep in while they sleep"
+          },
+          "outcomes": {
+            "raid": {
+              "critical-success": "The company falls on the camp like a storm. The robbers flee into the dark, leaving {theLost} and a purse behind.",
+              "success": "A short, hard fight, and {theLost} is back. {actor} takes a cut for it.",
+              "failure": "The robbers fight back hard. {actor} is driven off bleeding, without the prize.",
+              "critical-failure": "The charge goes badly wrong. {actor} takes a blow to the head, and the company limps away exhausted."
+            },
+            "sneak": {
+              "critical-success": "Not a twig snaps. {actor} lifts {theLost} from under a sleeping robber’s arm, and the company rests easy afterwards.",
+              "success": "{actor} creeps in and out again in the dead of night. {TheLost} is back.",
+              "failure": "A dog barks before {actor} even reaches the fire. The company runs all night with nothing to show for it.",
+              "critical-failure": "{actor} trips over a guy rope and wakes the whole camp. The escape costs a twisted leg."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The robbers are scattered, and the company has its own back.",
+        "success": "The company leaves the hollow with what is rightfully its own.",
+        "failure": "The robbers keep their loot, and the company its bruises.",
+        "critical-failure": "The company leaves the hollow hurt, and poorer than it came."
+      }
+    },
+    "recover-river": {
+      "nodes": {
+        "start": {
+          "text": "A fisherman says he saw something shining in the river, caught between two stones in the current. From his description, it can only be {theLost}. Someone must have thrown it in, or lost it while fleeing. The water is fast and cold here. Downstream, the river slows and spreads over sandbars.",
+          "options": {
+            "dive": "Dive in after it",
+            "track": "Follow the bank downstream"
+          },
+          "outcomes": {
+            "dive": {
+              "critical-success": "{actor} comes up gasping, with {theLost} in one hand. In the other are a few coins someone else lost to the river.",
+              "success": "The water is freezing, and the current pulls hard. {actor} comes back up with {theLost}.",
+              "failure": "{actor} dives again and again. There is nothing down there but cold and stones.",
+              "critical-failure": "The current is foul and full of rot. {actor} finds nothing, and comes out shivering with fever."
+            },
+            "track": {
+              "critical-success": "{actor} reads the current like a page. {TheLost} lies on a sandbar, waiting.",
+              "success": "After a long day along the bank, {actor} spots it among the roots. {TheLost} is back.",
+              "failure": "A whole day is lost walking the river. Nothing is found.",
+              "critical-failure": "A day is lost along the bank. Then {actor} slips on the wet stones and hurts a leg."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The river gives back what it took, and a little more.",
+        "success": "The river gives back what it took.",
+        "failure": "The river keeps what it took.",
+        "critical-failure": "The river keeps what it took, and takes its toll besides."
+      }
+    },
+    "recover-market": {
+      "nodes": {
+        "start": {
+          "text": "At a stall in the market, a trader is showing {theLost} to customers as if it had always been hers. She did not come by it honestly, but she paid for it, and she will say so loudly. A crowd is gathering to look at the goods. Two large men lean against the back of the stall. They look like her brothers.",
+          "options": {
+            "ask": "Explain, and ask for it back",
+            "threaten": "Demand it back"
+          },
+          "outcomes": {
+            "ask": {
+              "critical-success": "{actor} tells the story so well that the trader hands {theLost} back with an apology. The crowd cheers.",
+              "success": "The trader returns {theLost}, but asks for what she paid. Fair enough.",
+              "failure": "The trader listens politely, then sells it to someone else. The company even pays for her time.",
+              "critical-failure": "The crowd takes the trader’s side. The company is booed out of the market."
+            },
+            "threaten": {
+              "critical-success": "{actor} gives the trader one long look. {TheLost} is on the counter a moment later.",
+              "success": "The trader gives it up, white-faced. The market talks about it all day.",
+              "failure": "The trader shouts for help. The company leaves before trouble comes, without the prize.",
+              "critical-failure": "The trader’s brothers step out from behind the stall. {actor} leaves with a sore arm and nothing else."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company leaves the market with its property and its pride.",
+        "success": "The company leaves the market with what was its own.",
+        "failure": "The company leaves the market with nothing.",
+        "critical-failure": "The company leaves the market in disgrace."
+      }
     }
   },
   "villains": {
@@ -10077,7 +10201,190 @@
       "On watch, voices on the road at night, speaking of the company.",
       "On watch, fresh tracks of many boots, all going the same way.",
       "On watch, a distant fire that went out the moment it was noticed."
-    ]
+    ],
+    "nights": {
+      "noise": {
+        "critical-success": [
+          "A branch snaps in the dark. {actor} waits, still as stone, until a fox trots past, and the rest of the night is as quiet as a held breath. Everyone wakes rested.",
+          "Something moves at the edge of the firelight. {actor} does not stir, and it moves on. Nobody else even wakes."
+        ],
+        "success": [
+          "All night, small noises circle the camp. {actor} answers each with a look into the dark, and nothing comes closer.",
+          "A noise, then another. {actor} checks the shadows twice, and finds only the wind."
+        ],
+        "failure": [
+          "A noise sends {actor} off into the brush after nothing. When {actor} gets back, something has been at the food.",
+          "{actor} chases a sound into the trees and finds nothing. Behind, a hungry animal finds the supplies."
+        ],
+        "critical-failure": [
+          "{actor} hears the noise too late. Something bursts out of the dark, and by the time it is driven off, someone is bleeding.",
+          "The noise is real, and it is right behind {actor}. A short, ugly struggle in the dark leaves someone hurt."
+        ]
+      },
+      "visitor": {
+        "critical-success": [
+          "A lone traveller comes to the fire with empty hands raised. {actor} watched the road and saw them coming long before. The rest of the camp sleeps on, rested.",
+          "An old pilgrim asks to warm up by the fire. {actor} saw the lantern far off and has the kettle on already."
+        ],
+        "success": [
+          "Footsteps on the road, then a voice asking for the fire. {actor} keeps a hand on a weapon and lets the stranger come.",
+          "A stranger walks out of the night towards the camp. {actor} hails them before they get close."
+        ],
+        "failure": [
+          "A stranger is at the fire before {actor} even notices. Nothing is stolen, but the food sack is open and lighter.",
+          "{actor} startles awake to find a traveller already sitting by the embers, eating the company’s bread."
+        ],
+        "critical-failure": [
+          "The visitor is no pilgrim. By the time {actor} understands, the knife is out, and someone is hurt before the stranger runs.",
+          "{actor} lets a stranger near the fire, and the stranger repays it with a blade before vanishing."
+        ],
+        "choice": {
+          "prompt": [
+            "The stranger asks to share the fire until dawn.",
+            "The traveller looks cold and hungry, and glances at the pot."
+          ],
+          "options": {
+            "share": "Share the fire and the food",
+            "send": "Send them on their way"
+          },
+          "after": {
+            "share": [
+              "The stranger eats, talks, and leaves at dawn with a blessing. The road will hear good things of the company."
+            ],
+            "send": ["The stranger shrugs and walks back into the night."]
+          }
+        }
+      },
+      "thief": {
+        "critical-success": [
+          "A shadow creeps towards the packs. {actor} lets it come close, then grabs a wrist. The thief begs, and runs empty-handed. The camp sleeps well.",
+          "{actor} hears the soft step of someone who does not want to be heard, and is waiting when the thief reaches the bags."
+        ],
+        "success": [
+          "Someone tries the packs in the dark. {actor} coughs loudly, and the shadow melts away.",
+          "A thief circles the camp, sees {actor} awake, and thinks better of it."
+        ],
+        "failure": [
+          "In the morning, a pack has been opened. {actor} never heard a thing.",
+          "A thief came and went while {actor} watched the wrong side of the camp."
+        ],
+        "critical-failure": [
+          "{actor} dozes for a moment, and a moment is all the thief needs. The finest thing in the packs is gone.",
+          "The thief knew what to look for, and {actor} slept through all of it."
+        ]
+      },
+      "beast": {
+        "critical-success": [
+          "Eyes shine at the edge of the light. {actor} throws a burning branch, and whatever it was flees howling. The rest sleep soundly.",
+          "A great shape sniffs at the camp. {actor} stands tall by the fire until it loses interest."
+        ],
+        "success": [
+          "Something large prowls nearby all night. {actor} keeps the fire high, and it never comes close.",
+          "A beast howls, near, then farther. {actor} does not sleep, and neither does it come."
+        ],
+        "failure": [
+          "A beast comes in the night, and {actor} only manages to drive it off from the food after it has eaten its fill.",
+          "By the time {actor} chases the animal away, the supplies are torn open and scattered."
+        ],
+        "critical-failure": [
+          "The beast comes out of nowhere. {actor} fights it off, but not before someone has been mauled.",
+          "Teeth in the dark. The camp wakes to screaming, and when the beast is gone, someone is badly hurt."
+        ]
+      },
+      "weather": {
+        "critical-success": [
+          "The wind turns before the rain, and {actor} has the camp moved under the rocks in time. Everyone wakes dry and rested.",
+          "{actor} reads the sky and keeps the fire sheltered all night. The storm passes by."
+        ],
+        "success": [
+          "Rain falls on and off through the night. {actor} keeps the fire alive, barely.",
+          "The cold bites hard. {actor} feeds the fire through the small hours."
+        ],
+        "failure": [
+          "The rain comes in sideways, and {actor} cannot save the food from the water.",
+          "A gust scatters the camp. Part of the supplies is lost in the mud before {actor} can save it."
+        ],
+        "critical-failure": [
+          "The storm breaks over the camp. A falling branch hurts someone before {actor} can wake anyone.",
+          "Lightning strikes nearby, and in the panic someone takes a bad fall."
+        ]
+      },
+      "sleepless": {
+        "critical-success": [
+          "{other} cannot sleep and comes to sit by {actor}. They watch together, and the night passes quickly. In the morning, everyone is rested.",
+          "{actor} hears {other} tossing and turning, and the two of them share the watch until dawn."
+        ],
+        "success": [
+          "Halfway through the night, {other} gives up on sleep and joins {actor} by the fire.",
+          "{other} is still awake when {actor} takes the watch, staring at the embers."
+        ],
+        "failure": [
+          "{other} cannot sleep, and neither can {actor} watch well with the talk. Someone forgets to hang the food, and animals find it.",
+          "Between {other}’s restless pacing and {actor}’s weary eyes, nobody notices the food sack being dragged away."
+        ],
+        "critical-failure": [
+          "{other} wanders off in the dark, sleepless, and {actor} finds {{other:him|her|them}} only after a nasty fall.",
+          "Unable to sleep, {other} goes for a walk; {actor} hears the cry too late."
+        ],
+        "choice": {
+          "prompt": [
+            "{other} cannot sleep and clearly wants to talk.",
+            "{other} sits up, eyes open, staring at the fire."
+          ],
+          "options": {
+            "sit": "Sit up and talk",
+            "rest": "Let {other} be, and rest"
+          },
+          "after": {
+            "sit": [
+              "{actor} and {other} talk until the sky turns grey. Something is easier between them in the morning."
+            ],
+            "rest": [
+              "{actor} leaves {other} to the fire and catches what rest there is."
+            ]
+          }
+        }
+      },
+      "sign": {
+        "critical-success": [
+          "Far away, a light burns where none should. {actor} marks the place and lets the others sleep. It is a sign of {villain}’s people, and now the company knows where they camp.",
+          "{actor} sees riders pass on the ridge, carrying {villain}’s colours, and notes where they are going."
+        ],
+        "success": [
+          "A signal fire burns on a far hill, then goes out. {villain}’s people are not far.",
+          "Strange marks on a tree near the camp: {villain}’s people have been here."
+        ],
+        "failure": [
+          "Something watches the camp all night, and {actor} cannot find it. In the morning, the food is fouled.",
+          "A cold feeling of being watched keeps {actor} turning in circles, while the supplies are spoiled behind."
+        ],
+        "critical-failure": [
+          "The sign was bait. Someone hidden in the dark strikes at the camp, and is gone before {actor} can see a face.",
+          "{actor} goes to look at the strange light, and it was waiting. Someone comes back hurt."
+        ],
+        "choice": {
+          "prompt": [
+            "Out there, the sign is still visible. Someone could go and look closer.",
+            "The trail of the sign leads away from the camp, into the dark."
+          ],
+          "options": {
+            "follow": "Go and look",
+            "ignore": "Stay by the fire"
+          },
+          "after": {
+            "follow-clue": [
+              "{actor} creeps out into the night and comes back with something worth knowing about {villain}."
+            ],
+            "follow-hurt": [
+              "{actor} goes out into the dark and comes back limping, having learned nothing."
+            ],
+            "ignore": [
+              "{actor} stays by the fire. Whatever was out there keeps its secrets."
+            ]
+          }
+        }
+      }
+    }
   },
   "clues": {
     "clue-lantern-widow-weakness": {
@@ -11325,6 +11632,166 @@
           "There is no mercy left. {villain} dies on the spot, and the silence afterwards is heavy."
         ]
       }
+    }
+  },
+  "costs": {
+    "theft": {
+      "light": [
+        "In the confusion, a quick hand finds {actor}’s pack: {theItem} is gone before anyone notices.",
+        "When the company counts its gear, {theItem} is missing. Someone helped themselves.",
+        "A child bumps into {actor} and runs off laughing, with {theItem}."
+      ],
+      "heavy": [
+        "The worst of it comes after: {theItem}, the most precious thing the company carried, has been stolen.",
+        "Someone was watching for exactly this moment. {theItem} vanishes with them, and no trail is left.",
+        "By the time {actor} reaches for {theItem}, the strap has been cut clean through. It is gone."
+      ],
+      "purse": [
+        "A purse is cut while everyone looks elsewhere. The company is poorer for it.",
+        "Coins vanish from the common purse, and nobody saw the hand that took them."
+      ]
+    },
+    "fall": {
+      "light": [
+        "In the scramble, {theItem} slips from {actor}’s grip and shatters on the rocks.",
+        "{actor} falls hard, and {theItem} breaks beyond any mending.",
+        "{theItem} cracks against a stone and is no longer good for anything."
+      ],
+      "heavy": [
+        "A sickening crack: {theItem}, which nothing should have broken, lies in pieces.",
+        "{actor} catches the fall, but {theItem} does not survive it. Something rare has been lost for good.",
+        "The worst sound of the day is not a scream but {theItem} breaking in two."
+      ],
+      "purse": [
+        "The purse tears open in the fall, and coins roll away into the dark.",
+        "Gear and coins scatter down the slope; not all of it can be gathered again."
+      ]
+    },
+    "flight": {
+      "light": [
+        "In the rush to get away, {theItem} is left behind. Nobody goes back for it.",
+        "{actor} drops {theItem} to run faster, and does not look back.",
+        "The company escapes, lighter by {theItem}."
+      ],
+      "heavy": [
+        "To save their skins, the company abandons {theItem}. It hurts more than any wound.",
+        "{theItem} stays behind on the ground they fled. Someone else will pick it up now.",
+        "There was no time to choose: {actor} lets go of {theItem}, and the treasure is lost."
+      ],
+      "purse": [
+        "In the flight, a purse is dropped and left where it fell.",
+        "The company runs, and part of its coin stays behind in the mud."
+      ]
+    },
+    "seizure": {
+      "light": [
+        "Before anyone can argue, {theItem} is taken “until this is settled”. It will not be settled.",
+        "Stern hands take {theItem} from {actor}, as a fine.",
+        "{theItem} is confiscated, and the company is told to be grateful that is all."
+      ],
+      "heavy": [
+        "{theItem}, the finest thing the company owned, is seized by those who have the right to take it.",
+        "They know exactly what to take: {theItem}. No plea will bring it back.",
+        "The fine is {theItem}, and the look on {actor}’s face says what it is worth."
+      ],
+      "purse": [
+        "A fine is demanded on the spot, and the purse is lighter when it is paid.",
+        "There is nothing worth seizing, so they take coin instead."
+      ]
+    },
+    "ally": {
+      "light": [
+        "Word of the blunder reaches {npc}, who will be cooler with the company from now on.",
+        "{npc} hears what happened and says nothing, which says enough.",
+        "Somewhere, {npc} shakes {{npc:his|her|their}} head at the news."
+      ],
+      "heavy": [
+        "{npc} has heard enough. Whatever trust there was is gone; the company has lost a friend.",
+        "This is the last straw for {npc}, who wants nothing more to do with the company.",
+        "{npc} sends word: no more help, no more favours, no more welcome."
+      ]
+    },
+    "debt": {
+      "light": [
+        "To set things right, the company has to borrow. {Creditor} lends, and writes it down.",
+        "{Creditor} covers the damage, for now. The company owes a little more than it did.",
+        "The damage is paid with someone else’s coin. {Creditor} will want it back."
+      ],
+      "heavy": [
+        "The damage is too great to pay. {Creditor} pays it instead, and the company now owes a heavy debt.",
+        "{Creditor} lends what is needed, at a price the company will regret.",
+        "It takes a ruinous loan to make it right. {Creditor} smiles while writing the sum down."
+      ]
+    },
+    "name": {
+      "light": [
+        "The story spreads, and it does not flatter the company.",
+        "People talk, and what they say about the company is not kind.",
+        "By evening, the tale has grown in the telling, and the company looks worse in every version."
+      ],
+      "heavy": [
+        "The tale runs ahead of the company: from now on, doors will close when it arrives.",
+        "This is the kind of story that follows a company for years. People will remember.",
+        "The company’s name is mud, and every tavern along the road will hear it."
+      ]
+    }
+  },
+  "toll": {
+    "seizure": {
+      "prompt": [
+        "Stern officials want to take something from the company as a fine. A purse could make the matter go away.",
+        "Someone with the right to do it reaches for the company’s gear. Coin might change their mind."
+      ],
+      "options": {
+        "pay": "Pay the fine",
+        "yield": "Let them take it"
+      },
+      "paid": [
+        "The coins change hands, and the officials look the other way.",
+        "The fine is paid. The company keeps its gear, and loses its gold."
+      ]
+    },
+    "ally": {
+      "prompt": [
+        "The blunder will reach {npc}. A gift, sent quickly, might soften the blow.",
+        "{npc} will hear of this. The company could pay to make amends before it does."
+      ],
+      "options": {
+        "pay": "Send a gift",
+        "yield": "Let it be"
+      },
+      "paid": [
+        "A generous gift reaches {npc} before the bad news does. The friendship holds.",
+        "The company pays to make amends, and {npc} lets it pass."
+      ]
+    },
+    "debt": {
+      "prompt": [
+        "The damage has to be paid for. {Creditor} offers to lend, or the company can pay it now.",
+        "Someone must pay for this. The company can empty its purse, or let {creditor} lend it."
+      ],
+      "options": {
+        "pay": "Pay from the purse",
+        "yield": "Borrow it"
+      },
+      "paid": [
+        "The company pays its way, and owes nobody.",
+        "The purse is lighter, but the company’s name stays off anyone’s ledger."
+      ]
+    },
+    "name": {
+      "prompt": [
+        "People saw what happened. A few coins in the right hands could keep the story quiet.",
+        "The tale will spread, unless the company pays for silence."
+      ],
+      "options": {
+        "pay": "Pay for silence",
+        "yield": "Let them talk"
+      },
+      "paid": [
+        "A few coins buy silence, at least for now.",
+        "The witnesses are paid, and the story goes no further."
+      ]
     }
   }
 }

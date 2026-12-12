@@ -1,4 +1,8 @@
-import { marksCampaign, troubledCampaign } from '@Test/stubs/Campaign.stubs';
+import {
+  lostCampaign,
+  marksCampaign,
+  troubledCampaign,
+} from '@Test/stubs/Campaign.stubs';
 import { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 import CharacterSheet from './CharacterSheet';
@@ -24,5 +28,13 @@ export const Troubled: Story = {
   args: (() => {
     const t = troubledCampaign();
     return { ...t, member: t.state.order[1] };
+  })(),
+};
+/** Spec 021 stage 3: an item lost after a failure, still to win back. */
+export const Lost: Story = {
+  args: (() => {
+    const l = lostCampaign();
+    const loss = l.state.lost.findLast((x) => !x.recovered)!;
+    return { ...l, member: loss.member };
   })(),
 };

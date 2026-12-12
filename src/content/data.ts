@@ -79,6 +79,8 @@ import type {
   StandingWord,
   CampAction,
   RolledOutcome,
+  CostKind,
+  NightKind,
   BuildingKind,
   Announcement,
   CampaignContent,
@@ -564,7 +566,40 @@ export type CampaignTexts = {
     options: Record<CampAction | 'watch', string>;
     /** Stage 2: what a good watch saw, as knowledge for the journal (`{villain}`). */
     seen: string[];
+    /**
+     * Spec 021 stage 3: what a night brings, by kind and outcome (two variants each, `{actor}`, `{other}`,
+     * `{villain}`); kinds that ask something have a `choice` (prompt, options, and what follows each answer).
+     */
+    nights: Record<
+      NightKind,
+      Record<RolledOutcome, string[]> & {
+        choice?: {
+          prompt: string[];
+          options: Record<string, string>;
+          after: Record<string, string[]>;
+        };
+      }
+    >;
   };
+  /**
+   * Spec 021 stage 3: what a failure costs, by kind: `light` and `heavy` (`{actor}`, `{theItem}`, `{npc}`,
+   * `{Creditor}`), and `purse` when the bag was empty and gold went instead.
+   */
+  costs: Record<
+    CostKind,
+    { light: string[]; heavy: string[]; purse?: string[] }
+  >;
+  /** Spec 021 stage 3: a cost the company may pay off (prompt, `pay` / `yield`, and the line once paid). */
+  toll: Partial<
+    Record<
+      CostKind,
+      {
+        prompt: string[];
+        options: { pay: string; yield: string };
+        paid: string[];
+      }
+    >
+  >;
   /**
    * Stage 2: clue texts by clue id: the fact once `found`, the shadow while `unknown`, the `option` it opens in the
    * confrontation, and what a vigil's `study` adds (`{villain}`).

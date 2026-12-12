@@ -158,6 +158,41 @@ when the outcome is a failure without a lasting effect, or is a critical failure
 
 - Rewriting every failure outcome: too large, and it would change older arcs unless duplicated.
 
+**As built (stage 3)**: a few choices moved from the plan while building.
+
+- **When**: a failure that left nothing lasting costs something with `failureChance` (0.55). A critical failure that
+  left nothing always costs something (`criticalChance` 1); one that did costs more with `criticalExtra` (0.3).
+- **Heavy**: from `costRun` (3) failures in a row, a critical failure one sooner. A heavy failure always costs
+  something. Heavy costs take a relic when one is carried, are larger debts, cost two standing or reputation steps,
+  and three attitude steps for an ally. Light costs never take a relic.
+- **Fallbacks**: with no item to take, gold goes instead (`goldLoss` 10/25). With an empty purse, the company's name
+  pays.
+- **Tolls (FR-066)**: seizure, ally, debt and name costs can be bought off when the purse holds `tollPrice` (15/40).
+  The company gets a `toll` decision, pay or yield, with no roll. The price shows on the paying card, never the odds.
+- **Recovery**: four scenes (`recover-*`: pawnshop, robbers' camp, river, market) come only while something is lost
+  (×`markWeight`). Their success returns the most recent lost item.
+- **Watch nights (FR-067)**: each watch draws a night kind: noise, visitor, thief, beast, weather, sleepless or sign.
+  Each night has two lines per outcome. A thief takes something on a failed watch. Visitor, sleepless and sign nights
+  ask a question with no roll before the camp.
+
+**Measured (stage 3)**, `campaign.costs.sim.test.ts`: the same 300 campaigns × 3 arcs, played once pinned to rules 7
+and once on rules 8, with seeded random choices. Confrontation exchanges are left out.
+
+|                                | Rules 7 | Rules 8 |
+| ------------------------------ | ------- | ------- |
+| Failures                       | 3,645   | 3,586   |
+| … that leave something lasting | 42%     | 82%     |
+| Critical failures              | 753     | 756     |
+| … that leave something lasting | 92%     | 99%     |
+| Costs paid by the company      | 0       | 2,166   |
+| Tolls offered                  | 0       | 366     |
+| Items won back                 | 0       | 205     |
+| Game overs                     | 7 / 300 | 7 / 300 |
+
+SC-004 holds: most failures and nearly every critical failure now leave a mark. Game overs did not rise, so no
+tuning was needed. Because recovery scenes take a few turns that clue scenes used to get, arcs where every clue is
+found fell from about 15% to just under it. The clue simulation now checks 13%.
+
 ## R5. Afflictions
 
 **Decision**: afflictions extend spec 020's marks (`state.marks.afflictions`). Kinds live in
@@ -353,4 +388,8 @@ different hidden values.
 failures that leave a lasting consequence. The result is written in this file. Stage 3's simulation then checks
 SC-004 against it.
 
-**Result**: (filled during stage 3)
+**Result**: measured on rules 7 (the last rules before stage 3) over 300 campaigns × 3 arcs, not rules 5. Rules 6
+and 7 left failures as they were, and rules 7 is what stage 3 is compared with. Outside confrontations, 1,543 of
+3,645 failures (42%) and 695 of 753 critical failures (92%) left something lasting: a wound, an ailment, a dire
+state, a lost item, a debt, an injury, a death, a departure, lost goodwill or standing, or lost gold, food or
+reputation. Stage 3's figures are under R4.

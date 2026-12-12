@@ -19,6 +19,7 @@ import {
   clueText,
   endTitleKey,
   goalOf,
+  itemThe,
   lieutenantName,
   placeTitle,
   renderEntry,
@@ -62,7 +63,14 @@ export type QuestView = {
   sideQuests: { kind: SideQuestKind; text: string; arc?: number }[];
 };
 
-export type SideQuestKind = 'debt' | 'favour' | 'rival' | 'omen' | 'standing';
+export type SideQuestKind =
+  | 'debt'
+  | 'favour'
+  | 'rival'
+  | 'omen'
+  | 'standing'
+  /** Spec 021 stage 3: an item lost after a failure, still to win back. */
+  | 'recover';
 
 /** Spec 020 stage 5: the open marks, one line each (an omen never says which scene it foretells). */
 const sideQuestsOf = (
@@ -70,13 +78,25 @@ const sideQuestsOf = (
   state: CampaignState,
   locale: Locale,
 ): QuestView['sideQuests'] => {
+  // Spec 021 stage 3: items lost after a failure, most recent first.
+  const recover = (state.lost ?? [])
+    .filter((l) => !l.recovered)
+    .reverse()
+    .map((l) => ({
+      kind: 'recover' as const,
+      text: translate(locale, 'quest.side.recover', {
+        item: itemThe(l.item, locale),
+      }),
+      arc: l.arc,
+    }));
   const marks = state.marks;
   const texts = CAMPAIGN_TEXTS[locale].marks;
-  if (!marks || !texts) return [];
+  if (!marks || !texts) return recover;
   const named = (text: string, who: { creditor?: string; rival?: string }) =>
     withMarkPeople(text, campaign, locale, who);
   const rival = activeRival(state);
   return [
+    ...recover,
     ...openDebts(state).map((d) => ({
       kind: 'debt' as const,
       text: named(texts.debt[d.size], { creditor: d.creditor }),

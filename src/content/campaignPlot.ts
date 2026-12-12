@@ -10,7 +10,7 @@ import { createRandom } from './random';
  * The plot rules new arcs begin with. Each delivery stage of spec 020 raises it; an arc keeps the rules it began with,
  * so arcs begun earlier replay exactly as they were told (research R1).
  */
-export const PLOT_RULES = 7;
+export const PLOT_RULES = 8;
 
 /** The plot rules of an arc (0: begun before spec 020). */
 export const rulesOf = (campaign: Campaign, arc: number) =>
@@ -87,3 +87,7 @@ export const hasPace = (campaign: Campaign, arc: number) =>
 /** Spec 021 stage 2: the confrontation is a duel of wills that lasts as long as the fight. */
 export const hasDuel = (campaign: Campaign, arc: number) =>
   rulesOf(campaign, arc) >= 7;
+
+/** Spec 021 stage 3: failures cost more, tolls and watch nights (rules ≥ 8). */
+export const hasCosts = (campaign: Campaign, arc: number) =>
+  rulesOf(campaign, arc) >= 8;

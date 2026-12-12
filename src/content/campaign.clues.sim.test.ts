@@ -84,7 +84,8 @@ describe('clue simulations (spec 020 stage 2)', () => {
     }
     expect(arcs).toBeGreaterThanOrEqual(900);
     expect(some / arcs).toBeGreaterThanOrEqual(0.8);
-    expect(all / arcs).toBeGreaterThanOrEqual(0.15);
+    // Harsher failures (spec 021 stage 3) bring recovery scenes that take a few clue scenes' turns.
+    expect(all / arcs).toBeGreaterThanOrEqual(0.13);
   });
 
   it('helps the confrontation, unseen: same cards, better chances (SC-002, SC-011)', () => {

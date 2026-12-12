@@ -594,3 +594,30 @@ export const climaxCampaign = () =>
 
 const situationKind = (id: string) =>
   CAMPAIGN.situations.find((s) => s.id === id)?.kind ?? '';
+
+/** Spec 021 stage 3: a toll to pay or yield to (a failure's cost the company can buy off). */
+export const tollCampaign = () =>
+  searchPlay((s) => s.pending?.kind === 'toll', 'toll', 200);
+
+/** Spec 021 stage 3: a night of the watch that asks the company something (no roll). */
+export const nightCampaign = () =>
+  searchPlay((s) => s.pending?.kind === 'night', 'night', 200);
+
+/** Spec 021 stage 3: at a scene's decision, after a failure cost the company an item. */
+export const lostCampaign = () =>
+  searchPlay(
+    (s) => s.pending?.kind === 'situation' && s.lost.some((l) => !l.recovered),
+    'lost',
+    200,
+  );
+
+/** Spec 021 stage 3: right after a failure that cost something (the last entry carries the cost). */
+export const costCampaign = () =>
+  searchPlay(
+    (s) =>
+      s.pending?.kind === 'situation' &&
+      s.log.at(-1)?.kind === 'situation' &&
+      !!s.log.at(-1)?.cost,
+    'cost',
+    200,
+  );

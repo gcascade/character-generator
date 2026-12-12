@@ -1055,5 +1055,20 @@
   "campaign.journal.tab.tale": "Récit",
   "campaign.journal.tab.encounters": "Rencontres",
   "campaign.journal.tab.company": "Compagnie",
-  "campaign.quote": "« {text} »"
+  "campaign.quote": "« {text} »",
+  "effect.lost.stolen": "{name} se fait voler {item}",
+  "effect.lost.broken": "{name} brise {item}",
+  "effect.lost.left": "{name} abandonne {item}",
+  "effect.lost.seized": "{name} se voit confisquer {item}",
+  "effect.recovered": "{name} récupère {item}",
+  "campaign.toll.title": "Un prix à payer",
+  "campaign.night.title": "Dans la nuit",
+  "campaign.lost.title": "Perdu en chemin",
+  "campaign.lost.item": "{item} ({how})",
+  "campaign.lost.how.stolen": "vol",
+  "campaign.lost.how.broken": "casse",
+  "campaign.lost.how.left": "fuite",
+  "campaign.lost.how.seized": "saisie",
+  "campaign.lost.hint": "Perdu après un échec. On peut encore le retrouver.",
+  "quest.side.recover": "Récupérer {item}"
 }

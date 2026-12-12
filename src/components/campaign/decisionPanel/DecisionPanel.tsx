@@ -217,6 +217,8 @@ const CARD_KINDS: readonly string[] = [
   'noReturn',
   'bargain',
   'surrender',
+  'toll',
+  'night',
 ] satisfies CardKind[];
 
 const isCards = (kind: RenderedDecision['kind']): kind is CardKind =>
@@ -276,7 +278,9 @@ const DecisionPanel: FC<DecisionPanelProps> = ({
                   ? t('campaign.noReturn.title')
                   : decision.kind === 'bargain' || decision.kind === 'surrender'
                     ? t(`campaign.duel.${decision.kind}`)
-                    : t('campaign.decision')}
+                    : decision.kind === 'toll' || decision.kind === 'night'
+                      ? t(`campaign.${decision.kind}.title`)
+                      : t('campaign.decision')}
       </Typography>
       {decision.pressure !== undefined && (
         <Box sx={{ mb: 1.5 }}>

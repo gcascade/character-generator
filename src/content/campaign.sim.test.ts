@@ -87,7 +87,8 @@ const play = (i: number, arcs: number, npcs: Npc[] = []): Played => {
 
 /** Situations started in a town's building (they do not count as the arc's). */
 const inTown = (e: Entry) =>
-  (e.kind === 'situation' || e.kind === 'recruit') && !!e.inTown;
+  (e.kind === 'situation' || e.kind === 'recruit' || e.kind === 'toll') &&
+  !!e.inTown;
 
 describe('campaign simulations (spec 018)', () => {
   // 1,000 arcs: 500 campaigns of two arcs (or fewer, when the company falls).
@@ -254,8 +255,10 @@ describe('campaign simulations (spec 018)', () => {
           if (e.kind !== 'crossroads') return;
           // Never first, never twice in a row, never right before the climax.
           expect(i).toBeGreaterThan(0);
-          // A recruit's answer closes the scene before (stage 4).
-          expect(['situation', 'recruit']).toContain(decisions[i - 1].kind);
+          // A recruit's answer (stage 4) or a toll (spec 021 stage 3) closes the scene before.
+          expect(['situation', 'recruit', 'toll']).toContain(
+            decisions[i - 1].kind,
+          );
           const next = decisions[i + 1];
           if (!next) return;
           expect(next.kind).toBe('situation');

@@ -28,17 +28,17 @@ stored.
 
 Delivery in nine stages, each its own pull request (merged after green CI):
 
-| Stage | Content                                                                                                | Rules | Stories  |
-| ----- | ------------------------------------------------------------------------------------------------------ | ----- | -------- |
-| 1     | Pace: scheme clock, knowledge, failure run, trail gone cold, point of no return on knowledge, ceiling  | 6     | US1      |
-| 2     | Confrontation of wills: resolves, exchanges, adversary actions, fates, bargains                        | 7     | US2      |
-| 3     | Harsher failures: costs by failure run, lost items and relics, lost allies, debts, a name that spreads | 8     | US3      |
-| 4     | Afflictions: phobias, handicaps, vows, blood curses, nightmares; option tags; overcoming scenes        | 9     | US4      |
-| 5     | Living towns: people, districts, factions, rulers, standing, town scenes that advance the arc          | 10    | US5, US6 |
-| 6     | Hubs: place sizes (hamlet → capital), districts to move between, incidents, the lair in a town         | 11    | US8      |
-| 7     | Side quests: notice boards, townsfolk, factions, the adventurers' guild; quests across arcs            | 12    | US9      |
-| 8     | Main quest kinds: a town's trouble (bring down a ruler…) and members' personal quests                  | 13    | US10     |
-| 9     | Town life tied to the company, journal and sheet polish, chronicle and epilogue, balance pass          | 13    | US7      |
+| Stage | Content                                                                                                                                                              | Rules | Stories  |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | -------- |
+| 1     | Pace: scheme clock, knowledge, failure run, trail gone cold, point of no return on knowledge, ceiling                                                                | 6     | US1      |
+| 2     | Confrontation of wills: resolves, exchanges, adversary actions, fates, bargains                                                                                      | 7     | US2      |
+| 3     | Harsher failures: costs by failure run, lost items and relics, lost allies, debts, a name that spreads; varied watch nights (FR-067); choices without rolls (FR-066) | 8     | US3      |
+| 4     | Afflictions: phobias, handicaps, vows, blood curses, nightmares; option tags; overcoming scenes                                                                      | 9     | US4      |
+| 5     | Living towns: people, districts, factions, rulers, standing, town scenes that advance the arc                                                                        | 10    | US5, US6 |
+| 6     | Hubs: place sizes (hamlet → capital), districts to move between, incidents, the lair in a town                                                                       | 11    | US8      |
+| 7     | Side quests: notice boards, townsfolk, factions, the adventurers' guild; quests across arcs                                                                          | 12    | US9      |
+| 8     | Main quest kinds: a town's trouble (bring down a ruler…) and members' personal quests                                                                                | 13    | US10     |
+| 9     | Town life tied to the company, journal and sheet polish, chronicle and epilogue, balance pass                                                                        | 13    | US7      |
 
 ## Technical Context
 

@@ -564,7 +564,31 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   `foeFateOf` maps taken/slain/broken/surrendered to beaten, bargained to escaped. Titles `arcEnd.title.<ending>.<fate>`.
 - UI: `DuelPanel` (words, last move, chase, `aria-live`) above the cards; bargain and surrender are two cards. Stubs
   `duelCampaign(action?)`, `bargainCampaign`, `surrenderCampaign`, `fledCampaign`, `climaxCampaign`; `bossCampaign(id,
-  rules?)`. Simulation in `campaign.duel.sim.test.ts` (measured in research R3).
+rules?)`. Simulation in `campaign.duel.sim.test.ts` (measured in research R3).
+
+## Campaign spec 021, stage 3: harsher failures
+
+- `PLOT_RULES = 8`; rules-7 arcs are recorded in `src/content/__fixtures__/campaigns-021-rules7.json` and replayed
+  exactly by `campaign.compat.test.ts`. `hasCosts` = rules ≥ 8; new scenes carry `since: 8`.
+- Costs (`src/content/campaignCosts.ts`, research R4): after a rolled scene's outcome (not in duels or errands),
+  `costWanted` on `failureRun` (rolled failures in a row) gives a cost: a failure that left nothing lasting
+  (`leftAMark`) with `failureChance`, a critical failure always (`criticalChance`), or more with `criticalExtra`; heavy
+  from `costRun`. Kinds (option `costs`, situation `costs`, `tuning.costs.byKind`): theft, fall, flight, seizure take
+  an item (`state.lost`, `Loss.how`: stolen, broken, left, seized; relics only when heavy; gold, then the name when
+  nothing fits), ally (attitude), debt (a marks debt), name (town standing, else reputation). Draws
+  `${seed}:cost:${index}`; `Entry.cost` tells it with `costLine` (`costs.<kind>.light|heavy|purse`, `{theItem}`).
+- Tolls (FR-066): seizure, ally, debt and name costs with gold ≥ `tollPrice` become a `toll` decision (pay / yield,
+  no roll, the price on the paying card); `resolveToll` pushes a `toll` entry (`inTown` kept), then `proceedAfter`.
+- Recovery scenes (`when.lost`, `recover-*`; `{theLost}` / `{TheLost}`, passed through `peopleFor`'s `item`):
+  `{ recover: true }` gives back the most recent lost item. `when` keys must be listed in `WHEN_KEYS` or `fits`
+  never sees them. Lost items show as `LostChips` (sheets, words: `campaign.lost.how.*`, French nouns) and as
+  "Recover …" leads (`sideQuests` kind `recover`).
+- Watch nights (FR-067): `nightFor` (`${seed}:night:${arc}:${act}`; no thief without items, no sleepless companion
+  alone) puts `night: { kind, variant }` on the watch entry (`vigil.nights.<kind>.<outcome>[2]`); a thief on a failed
+  watch steals; visitor, sleepless and sign ask a `night` decision (two cards, no roll: share/send, sit/rest,
+  follow/ignore) before the camp. Stubs `tollCampaign`, `nightCampaign`, `lostCampaign`, `costCampaign`; measured in
+  `campaign.costs.sim.test.ts` (82% of failures and 99% of critical failures leave a mark, game overs unchanged).
+- The failure run is never shown (page test compares renders).
 
 ## Share links (spec 007)
 

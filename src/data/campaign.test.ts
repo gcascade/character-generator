@@ -239,6 +239,8 @@ describe('campaign content (spec 018)', () => {
         ...(s.when?.cast || s.when?.move === 'hostage' ? withCast : allowed),
         ...(s.when?.lieutenant ? ['lieutenant'] : []),
         ...(s.when?.sworn ? ['foe', 'Foe'] : []),
+        // Spec 021 stage 3: recovery scenes name the lost item.
+        ...(s.when?.lost ? ['theLost', 'TheLost'] : []),
         // Stage 5: scenes about a debt or a favour name the creditor, rival scenes the rival company.
         ...(usesMark(s, 'debt') || usesMark(s, 'favour')
           ? ['creditor', 'Creditor']
@@ -1377,5 +1379,118 @@ describe('campaign content, spec 021 stage 2: the duel', () => {
     }
     for (const [path, text] of strings(fr.duel))
       expect(text, path).not.toMatch(/\d/);
+  });
+});
+
+describe('campaign content, spec 021 stage 3: harsher failures', () => {
+  const COSTS = ['theft', 'fall', 'flight', 'seizure', 'ally', 'debt', 'name'];
+  const ITEMS = ['theft', 'fall', 'flight', 'seizure'];
+  const TOLLS = ['seizure', 'ally', 'debt', 'name'];
+  const NIGHTS = [
+    'noise',
+    'visitor',
+    'thief',
+    'beast',
+    'weather',
+    'sleepless',
+    'sign',
+  ];
+  const CHOICES: Record<string, string[]> = {
+    visitor: ['share', 'send'],
+    sleepless: ['sit', 'rest'],
+    sign: ['follow-clue', 'follow-hurt', 'ignore'],
+  };
+
+  /** Same paths, same placeholders, no digits, French typography. */
+  const alike = (a: unknown, b: unknown, where: string) => {
+    const twins = new Map(strings(b));
+    const ours = strings(a);
+    expect(ours.length, where).toBe(twins.size);
+    for (const [path, text] of ours) {
+      expect(twins.has(path), `${where}${path}`).toBe(true);
+      const twin = twins.get(path)!;
+      expect(params(twin), `${where}${path}`).toEqual(params(text));
+      expect(text, `${where}${path}`).not.toMatch(/\d/);
+      expect(twin, `${where}${path}`).not.toMatch(/\d/);
+      expect(twin, `${where}${path}`).not.toMatch(/ [:;!?»]|« /);
+    }
+  };
+
+  it('tells every cost, light and heavy, and an empty purse for item costs', () => {
+    for (const texts of [en, fr]) {
+      for (const kind of COSTS) {
+        const cost = texts.costs[kind as keyof typeof texts.costs];
+        expect(cost.light.length, kind).toBeGreaterThanOrEqual(2);
+        expect(cost.heavy.length, kind).toBeGreaterThanOrEqual(2);
+        if (ITEMS.includes(kind)) {
+          expect(cost.purse?.length, kind).toBeGreaterThanOrEqual(1);
+          for (const line of [...cost.light, ...cost.heavy])
+            expect(params(line), kind).toContain('theItem');
+        }
+      }
+    }
+    alike(en.costs, fr.costs, 'costs.');
+  });
+
+  it('offers a toll for the costs that can be bought off', () => {
+    for (const texts of [en, fr]) {
+      for (const kind of TOLLS) {
+        const toll = texts.toll[kind as keyof typeof texts.toll]!;
+        expect(toll.prompt.length, kind).toBeGreaterThanOrEqual(2);
+        expect(toll.paid.length, kind).toBeGreaterThanOrEqual(1);
+        expect(toll.options.pay, kind).toBeTruthy();
+        expect(toll.options.yield, kind).toBeTruthy();
+      }
+    }
+    alike(en.toll, fr.toll, 'toll.');
+  });
+
+  it('tells every night in two ways per outcome, and its choices', () => {
+    for (const texts of [en, fr]) {
+      for (const kind of NIGHTS) {
+        const night =
+          texts.vigil.nights[kind as keyof typeof texts.vigil.nights];
+        for (const outcome of ROLLED_OUTCOMES) {
+          expect(night[outcome]?.length, `${kind}.${outcome}`).toBe(2);
+        }
+        const told = ROLLED_OUTCOMES.flatMap((o) => night[o] ?? []);
+        expect(
+          told.some((line) => line.includes('{actor}')),
+          kind,
+        ).toBe(true);
+        if (CHOICES[kind]) {
+          expect(night.choice?.prompt, kind).toBeTruthy();
+          for (const after of CHOICES[kind])
+            expect(night.choice?.after[after], `${kind}.${after}`).toBeTruthy();
+        }
+      }
+    }
+    alike(en.vigil.nights, fr.vigil.nights, 'vigil.nights.');
+    // The sleepless companion is the only night that names a second member.
+    for (const [path, text] of strings(en.vigil.nights)) {
+      if (params(text).includes('other'))
+        expect(path, path).toMatch(/^sleepless/);
+    }
+  });
+
+  it('adds recovery scenes for new arcs only, each about the lost item', () => {
+    const recovery = situations.filter((s) => s.when?.lost);
+    expect(recovery.length).toBeGreaterThanOrEqual(4);
+    for (const s of recovery) {
+      expect(s.since, s.id).toBe(8);
+      const effects = Object.values(s.nodes).flatMap((n) =>
+        n.options.flatMap((o) =>
+          Object.values(o.outcomes ?? {}).flatMap((x) => x?.effects ?? []),
+        ),
+      ) as Effect[];
+      expect(
+        effects.some((e) => 'recover' in e),
+        s.id,
+      ).toBe(true);
+      expect(params(en.situations[s.id].nodes.start.text), s.id).toContain(
+        'theLost',
+      );
+    }
+    expect(PLOT_RULES).toBeGreaterThanOrEqual(8);
   });
 });
