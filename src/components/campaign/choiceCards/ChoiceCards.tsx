@@ -209,6 +209,17 @@ const ChoiceCards: FC<ChoiceCardsProps> = ({
               >
                 {label}
               </Typography>
+              {o.blockedLine && (
+                <Typography
+                  component="span"
+                  variant="caption"
+                  color="text.secondary"
+                  data-blocked
+                  sx={{ fontStyle: 'italic' }}
+                >
+                  {o.blockedLine}
+                </Typography>
+              )}
               {(tags.length > 0 || text) && (
                 <Box
                   component="span"

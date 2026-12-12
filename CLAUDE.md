@@ -595,6 +595,27 @@ rules?)`. Simulation in `campaign.duel.sim.test.ts` (measured in research R3).
   the run adds `runStep` to the chance of a cost and `heavyStep` to the chance it is heavy (`heavyCritical` more on a
   critical failure, `criticalChance` < 1), all under a hidden `ceiling` < 1; two draws, cost then weight.
 
+## Campaign spec 021, stage 4: afflictions
+
+- `PLOT_RULES = 10`; rules-9 arcs are recorded in `src/content/__fixtures__/campaigns-021-rules9.json` and replayed
+  exactly by `campaign.compat.test.ts`. `hasAfflictions` = rules ≥ 10; new scenes carry `since: 10`.
+- `src/content/campaignAfflictions.ts` (research R5): `state.marks.afflictions[member]` = `{ kind, arc, since, deep?,
+overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` (`blocks`, `burdens`, `breaks`,
+  `overcome`): six phobias, three handicaps (never lifted), three vows, the blood curse, nightmares. Options ask for
+  tags (`option.tags`, plus implicit ones from the skill, approach and gold: `tagsOf`, `AFFLICTION_TAGS`).
+- Leaders (`leaderFor`, only when someone is afflicted): members the option does not weigh on first (a burden counts
+  here), then blocked members, vow-breakers last; a burdened or blocked leader keeps the worse of two rolls. The card
+  says why the best-suited member does not lead (`OptionView.blocked` → `blockedLine`, same card shape, no odds).
+- Sources, each a draw (`tuning.afflictions`, `${seed}:affliction:<index>[:key]`): critical failure facing a fear,
+  critically lost duel exchange (handicap), accepted bargain (vow or blood curse), a death or a defeat (nightmares;
+  a nightmare watch night may follow). A broken vow ends, adds discontent and −1 reputation. A kind carried deepens
+  once; lifted or broken never returns. Scenes `when.affliction` (kind or family) and `{ overcome: true }` ease a deep
+  one, else lift it; a critical failure there may deepen it (`{ affliction }`).
+- Rendering: `afflictionLine` after the roll (situation, watch, bargain), `AfflictionChips` on `CompanySheet` and
+  `CharacterSheet` (words; "deep" in the hint; overcome / broken), epilogue lines (`carried`, `overcome`, `broken`,
+  `{name}`) and titles `overcame:<kind>`. Stubs `afflictedCampaign`, `blockedCampaign`, `overcomeCampaign`;
+  simulation `campaign.afflictions.sim.test.ts`.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

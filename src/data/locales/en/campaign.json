@@ -8486,6 +8486,768 @@
         "failure": "The company leaves the market with nothing.",
         "critical-failure": "The company leaves the market in disgrace."
       }
+    },
+    "fear-fire-forge": {
+      "nodes": {
+        "start": {
+          "text": "In a ruined smithy by the road, the hearth still smoulders under the ash. Someone left a blade half-forged on the anvil. A note beside it says that whoever finishes it may keep it. {actor} stares at the embers and does not move.",
+          "options": {
+            "face": "Work the fire",
+            "think": "Learn how the fire breathes",
+            "away": "Leave the forge be"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "{actor} walks up to the flames and stays there, breathing slowly, until the fear has nothing left to say. Something old lets go.",
+              "success": "It takes a long time. But {actor} stands before the flames without looking away, and the fear gives ground.",
+              "failure": "{actor} gets close, closer than before, then has to turn back, shaking. It will take another day.",
+              "critical-failure": "Halfway there, the fear comes back all at once. {actor} flees, and it follows, stronger than before."
+            },
+            "think": {
+              "critical-success": "{actor} looks at the flames the way one looks at a tool: something to know, to measure, to use. The fear finds no grip.",
+              "success": "Step by step, {actor} learns to know the flames. Knowing helps. The fear loosens its hold.",
+              "failure": "{actor} tries to reason with the fear. The fear does not listen, not today.",
+              "critical-failure": "Thinking about it only feeds it. {actor} lies awake that night, and the fear grows roots."
+            },
+            "away": {
+              "auto": "{actor} turns away. Not today."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The fear stays behind, where it belongs.",
+        "success": "The company moves on, a little lighter.",
+        "failure": "The company moves on, and the fear comes along.",
+        "critical-failure": "The company moves on in silence.",
+        "auto": "The company moves on, and nobody says a word about it."
+      }
+    },
+    "fear-fire-pyre": {
+      "nodes": {
+        "start": {
+          "text": "Villagers are lighting a pyre for their feast. They want a stranger to bring the first flame: it brings luck, they say. The fire is already roaring at the base. They hand the torch to {actor}.",
+          "options": {
+            "face": "Carry the flame to the pyre",
+            "think": "Watch the old woman who keeps the fire",
+            "away": "Hand the torch to someone else"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "{actor} walks up to the flames and stays there, breathing slowly, until the fear has nothing left to say. Something old lets go.",
+              "success": "It takes a long time. But {actor} stands before the flames without looking away, and the fear gives ground.",
+              "failure": "{actor} gets close, closer than before, then has to turn back, shaking. It will take another day.",
+              "critical-failure": "Halfway there, the fear comes back all at once. {actor} flees, and it follows, stronger than before."
+            },
+            "think": {
+              "critical-success": "{actor} looks at the flames the way one looks at a tool: something to know, to measure, to use. The fear finds no grip.",
+              "success": "Step by step, {actor} learns to know the flames. Knowing helps. The fear loosens its hold.",
+              "failure": "{actor} tries to reason with the fear. The fear does not listen, not today.",
+              "critical-failure": "Thinking about it only feeds it. {actor} lies awake that night, and the fear grows roots."
+            },
+            "away": {
+              "auto": "{actor} turns away. Not today."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The fear stays behind, where it belongs.",
+        "success": "The company moves on, a little lighter.",
+        "failure": "The company moves on, and the fear comes along.",
+        "critical-failure": "The company moves on in silence.",
+        "auto": "The company moves on, and nobody says a word about it."
+      }
+    },
+    "fear-water-ford": {
+      "nodes": {
+        "start": {
+          "text": "After the rains, the ford is deeper than it should be. The others are already across. They wait on the far bank, waving. {actor} stands at the edge, before the black, fast water.",
+          "options": {
+            "face": "Wade in",
+            "think": "Read the current first",
+            "away": "Go the long way round"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "{actor} walks up to the deep water and stays there, breathing slowly, until the fear has nothing left to say. Something old lets go.",
+              "success": "It takes a long time. But {actor} stands before the deep water without looking away, and the fear gives ground.",
+              "failure": "{actor} gets close, closer than before, then has to turn back, shaking. It will take another day.",
+              "critical-failure": "Halfway there, the fear comes back all at once. {actor} flees, and it follows, stronger than before."
+            },
+            "think": {
+              "critical-success": "{actor} looks at the deep water the way one looks at a tool: something to know, to measure, to use. The fear finds no grip.",
+              "success": "Step by step, {actor} learns to know the deep water. Knowing helps. The fear loosens its hold.",
+              "failure": "{actor} tries to reason with the fear. The fear does not listen, not today.",
+              "critical-failure": "Thinking about it only feeds it. {actor} lies awake that night, and the fear grows roots."
+            },
+            "away": {
+              "auto": "{actor} turns away. Not today."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The fear stays behind, where it belongs.",
+        "success": "The company moves on, a little lighter.",
+        "failure": "The company moves on, and the fear comes along.",
+        "critical-failure": "The company moves on in silence.",
+        "auto": "The company moves on, and nobody says a word about it."
+      }
+    },
+    "fear-water-well": {
+      "nodes": {
+        "start": {
+          "text": "A child’s toy has fallen into an old well, and the child will not stop crying. The rope is sound. Down there, the water waits, cold and still. The mother looks at {actor}.",
+          "options": {
+            "face": "Go down the rope",
+            "think": "Fish it out from the edge",
+            "away": "Promise to send someone"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "{actor} walks up to the deep water and stays there, breathing slowly, until the fear has nothing left to say. Something old lets go.",
+              "success": "It takes a long time. But {actor} stands before the deep water without looking away, and the fear gives ground.",
+              "failure": "{actor} gets close, closer than before, then has to turn back, shaking. It will take another day.",
+              "critical-failure": "Halfway there, the fear comes back all at once. {actor} flees, and it follows, stronger than before."
+            },
+            "think": {
+              "critical-success": "{actor} looks at the deep water the way one looks at a tool: something to know, to measure, to use. The fear finds no grip.",
+              "success": "Step by step, {actor} learns to know the deep water. Knowing helps. The fear loosens its hold.",
+              "failure": "{actor} tries to reason with the fear. The fear does not listen, not today.",
+              "critical-failure": "Thinking about it only feeds it. {actor} lies awake that night, and the fear grows roots."
+            },
+            "away": {
+              "auto": "{actor} turns away. Not today."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The fear stays behind, where it belongs.",
+        "success": "The company moves on, a little lighter.",
+        "failure": "The company moves on, and the fear comes along.",
+        "critical-failure": "The company moves on in silence.",
+        "auto": "The company moves on, and nobody says a word about it."
+      }
+    },
+    "fear-undead-barrow": {
+      "nodes": {
+        "start": {
+          "text": "At dusk the road passes an open barrow. Inside, something shifts among the bones, slow and patient. It has not noticed the company yet. {actor} feels the old cold climb up the spine.",
+          "options": {
+            "face": "Go in and lay it to rest",
+            "think": "Speak the old words of burial",
+            "away": "Hurry past"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "{actor} walks up to the dead and stays there, breathing slowly, until the fear has nothing left to say. Something old lets go.",
+              "success": "It takes a long time. But {actor} stands before the dead without looking away, and the fear gives ground.",
+              "failure": "{actor} gets close, closer than before, then has to turn back, shaking. It will take another day.",
+              "critical-failure": "Halfway there, the fear comes back all at once. {actor} flees, and it follows, stronger than before."
+            },
+            "think": {
+              "critical-success": "{actor} looks at the dead the way one looks at a tool: something to know, to measure, to use. The fear finds no grip.",
+              "success": "Step by step, {actor} learns to know the dead. Knowing helps. The fear loosens its hold.",
+              "failure": "{actor} tries to reason with the fear. The fear does not listen, not today.",
+              "critical-failure": "Thinking about it only feeds it. {actor} lies awake that night, and the fear grows roots."
+            },
+            "away": {
+              "auto": "{actor} turns away. Not today."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The fear stays behind, where it belongs.",
+        "success": "The company moves on, a little lighter.",
+        "failure": "The company moves on, and the fear comes along.",
+        "critical-failure": "The company moves on in silence.",
+        "auto": "The company moves on, and nobody says a word about it."
+      }
+    },
+    "fear-undead-wake": {
+      "nodes": {
+        "start": {
+          "text": "A family keeps a wake for their grandfather. They ask travellers to sit with the body for an hour, as custom wants. Candles, silence, the smell of wax. {actor} stays there, beside the dead man.",
+          "options": {
+            "face": "Sit with the dead",
+            "think": "Ask who the old man was",
+            "away": "Make an excuse"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "{actor} walks up to the dead and stays there, breathing slowly, until the fear has nothing left to say. Something old lets go.",
+              "success": "It takes a long time. But {actor} stands before the dead without looking away, and the fear gives ground.",
+              "failure": "{actor} gets close, closer than before, then has to turn back, shaking. It will take another day.",
+              "critical-failure": "Halfway there, the fear comes back all at once. {actor} flees, and it follows, stronger than before."
+            },
+            "think": {
+              "critical-success": "{actor} looks at the dead the way one looks at a tool: something to know, to measure, to use. The fear finds no grip.",
+              "success": "Step by step, {actor} learns to know the dead. Knowing helps. The fear loosens its hold.",
+              "failure": "{actor} tries to reason with the fear. The fear does not listen, not today.",
+              "critical-failure": "Thinking about it only feeds it. {actor} lies awake that night, and the fear grows roots."
+            },
+            "away": {
+              "auto": "{actor} turns away. Not today."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The fear stays behind, where it belongs.",
+        "success": "The company moves on, a little lighter.",
+        "failure": "The company moves on, and the fear comes along.",
+        "critical-failure": "The company moves on in silence.",
+        "auto": "The company moves on, and nobody says a word about it."
+      }
+    },
+    "fear-heights-bridge": {
+      "nodes": {
+        "start": {
+          "text": "A rope bridge sways over a gorge, the only way across for a day’s walk. The boards are old. The wind is not kind. {actor} grips the first post and looks down.",
+          "options": {
+            "face": "Cross without looking down",
+            "think": "Test every board first",
+            "away": "Take the long way"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "{actor} walks up to the drop and stays there, breathing slowly, until the fear has nothing left to say. Something old lets go.",
+              "success": "It takes a long time. But {actor} stands before the drop without looking away, and the fear gives ground.",
+              "failure": "{actor} gets close, closer than before, then has to turn back, shaking. It will take another day.",
+              "critical-failure": "Halfway there, the fear comes back all at once. {actor} flees, and it follows, stronger than before."
+            },
+            "think": {
+              "critical-success": "{actor} looks at the drop the way one looks at a tool: something to know, to measure, to use. The fear finds no grip.",
+              "success": "Step by step, {actor} learns to know the drop. Knowing helps. The fear loosens its hold.",
+              "failure": "{actor} tries to reason with the fear. The fear does not listen, not today.",
+              "critical-failure": "Thinking about it only feeds it. {actor} lies awake that night, and the fear grows roots."
+            },
+            "away": {
+              "auto": "{actor} turns away. Not today."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The fear stays behind, where it belongs.",
+        "success": "The company moves on, a little lighter.",
+        "failure": "The company moves on, and the fear comes along.",
+        "critical-failure": "The company moves on in silence.",
+        "auto": "The company moves on, and nobody says a word about it."
+      }
+    },
+    "fear-heights-tower": {
+      "nodes": {
+        "start": {
+          "text": "A watchtower stands on the hill, its ladder still whole. From the top, they say, one sees three valleys and every road. The wind whistles through the planks up there. {actor} sets a foot on the first rung.",
+          "options": {
+            "face": "Climb to the top",
+            "think": "Climb slowly, counting the rungs",
+            "away": "Stay on the ground"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "{actor} walks up to the drop and stays there, breathing slowly, until the fear has nothing left to say. Something old lets go.",
+              "success": "It takes a long time. But {actor} stands before the drop without looking away, and the fear gives ground.",
+              "failure": "{actor} gets close, closer than before, then has to turn back, shaking. It will take another day.",
+              "critical-failure": "Halfway there, the fear comes back all at once. {actor} flees, and it follows, stronger than before."
+            },
+            "think": {
+              "critical-success": "{actor} looks at the drop the way one looks at a tool: something to know, to measure, to use. The fear finds no grip.",
+              "success": "Step by step, {actor} learns to know the drop. Knowing helps. The fear loosens its hold.",
+              "failure": "{actor} tries to reason with the fear. The fear does not listen, not today.",
+              "critical-failure": "Thinking about it only feeds it. {actor} lies awake that night, and the fear grows roots."
+            },
+            "away": {
+              "auto": "{actor} turns away. Not today."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The fear stays behind, where it belongs.",
+        "success": "The company moves on, a little lighter.",
+        "failure": "The company moves on, and the fear comes along.",
+        "critical-failure": "The company moves on in silence.",
+        "auto": "The company moves on, and nobody says a word about it."
+      }
+    },
+    "fear-crowds-fair": {
+      "nodes": {
+        "start": {
+          "text": "A horse fair fills the village square: shoulder to shoulder, shouting and dust. The company needs a mule. The trader stands in the middle of it all. {actor} is the one who knows mules.",
+          "options": {
+            "face": "Push through the crowd",
+            "think": "Find a quiet edge and wait",
+            "away": "Let someone else go"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "{actor} walks up to the crowd and stays there, breathing slowly, until the fear has nothing left to say. Something old lets go.",
+              "success": "It takes a long time. But {actor} stands before the crowd without looking away, and the fear gives ground.",
+              "failure": "{actor} gets close, closer than before, then has to turn back, shaking. It will take another day.",
+              "critical-failure": "Halfway there, the fear comes back all at once. {actor} flees, and it follows, stronger than before."
+            },
+            "think": {
+              "critical-success": "{actor} looks at the crowd the way one looks at a tool: something to know, to measure, to use. The fear finds no grip.",
+              "success": "Step by step, {actor} learns to know the crowd. Knowing helps. The fear loosens its hold.",
+              "failure": "{actor} tries to reason with the fear. The fear does not listen, not today.",
+              "critical-failure": "Thinking about it only feeds it. {actor} lies awake that night, and the fear grows roots."
+            },
+            "away": {
+              "auto": "{actor} turns away. Not today."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The fear stays behind, where it belongs.",
+        "success": "The company moves on, a little lighter.",
+        "failure": "The company moves on, and the fear comes along.",
+        "critical-failure": "The company moves on in silence.",
+        "auto": "The company moves on, and nobody says a word about it."
+      }
+    },
+    "fear-crowds-sermon": {
+      "nodes": {
+        "start": {
+          "text": "A preacher draws a crowd at the crossroads. The crowd presses in, hot and loud. Someone shoves {actor} toward the front. The preacher wants a volunteer.",
+          "options": {
+            "face": "Step up in front of everyone",
+            "think": "Breathe, and look at one face at a time",
+            "away": "Slip out of the crowd"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "{actor} walks up to the crowd and stays there, breathing slowly, until the fear has nothing left to say. Something old lets go.",
+              "success": "It takes a long time. But {actor} stands before the crowd without looking away, and the fear gives ground.",
+              "failure": "{actor} gets close, closer than before, then has to turn back, shaking. It will take another day.",
+              "critical-failure": "Halfway there, the fear comes back all at once. {actor} flees, and it follows, stronger than before."
+            },
+            "think": {
+              "critical-success": "{actor} looks at the crowd the way one looks at a tool: something to know, to measure, to use. The fear finds no grip.",
+              "success": "Step by step, {actor} learns to know the crowd. Knowing helps. The fear loosens its hold.",
+              "failure": "{actor} tries to reason with the fear. The fear does not listen, not today.",
+              "critical-failure": "Thinking about it only feeds it. {actor} lies awake that night, and the fear grows roots."
+            },
+            "away": {
+              "auto": "{actor} turns away. Not today."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The fear stays behind, where it belongs.",
+        "success": "The company moves on, a little lighter.",
+        "failure": "The company moves on, and the fear comes along.",
+        "critical-failure": "The company moves on in silence.",
+        "auto": "The company moves on, and nobody says a word about it."
+      }
+    },
+    "fear-closed-mine": {
+      "nodes": {
+        "start": {
+          "text": "An old mine opens in the hillside, its timbers groaning. A lamp still hangs inside. Beyond it runs a narrow passage where, the locals say, the miners left their last pay. {actor} would have to crawl.",
+          "options": {
+            "face": "Crawl in",
+            "think": "Count the timbers and breathe",
+            "away": "Leave the mine to the dark"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "{actor} walks up to the close walls and stays there, breathing slowly, until the fear has nothing left to say. Something old lets go.",
+              "success": "It takes a long time. But {actor} stands before the close walls without looking away, and the fear gives ground.",
+              "failure": "{actor} gets close, closer than before, then has to turn back, shaking. It will take another day.",
+              "critical-failure": "Halfway there, the fear comes back all at once. {actor} flees, and it follows, stronger than before."
+            },
+            "think": {
+              "critical-success": "{actor} looks at the close walls the way one looks at a tool: something to know, to measure, to use. The fear finds no grip.",
+              "success": "Step by step, {actor} learns to know the close walls. Knowing helps. The fear loosens its hold.",
+              "failure": "{actor} tries to reason with the fear. The fear does not listen, not today.",
+              "critical-failure": "Thinking about it only feeds it. {actor} lies awake that night, and the fear grows roots."
+            },
+            "away": {
+              "auto": "{actor} turns away. Not today."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The fear stays behind, where it belongs.",
+        "success": "The company moves on, a little lighter.",
+        "failure": "The company moves on, and the fear comes along.",
+        "critical-failure": "The company moves on in silence.",
+        "auto": "The company moves on, and nobody says a word about it."
+      }
+    },
+    "fear-closed-cellar": {
+      "nodes": {
+        "start": {
+          "text": "A storm drives the company into a farm cellar, and the door jams behind it. Dark, damp, low beams. The others joke about it. Not {actor}.",
+          "options": {
+            "face": "Sit in the dark and wait it out",
+            "think": "Work the door loose",
+            "away": "Bang on the door until someone comes"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "{actor} walks up to the close walls and stays there, breathing slowly, until the fear has nothing left to say. Something old lets go.",
+              "success": "It takes a long time. But {actor} stands before the close walls without looking away, and the fear gives ground.",
+              "failure": "{actor} gets close, closer than before, then has to turn back, shaking. It will take another day.",
+              "critical-failure": "Halfway there, the fear comes back all at once. {actor} flees, and it follows, stronger than before."
+            },
+            "think": {
+              "critical-success": "{actor} looks at the close walls the way one looks at a tool: something to know, to measure, to use. The fear finds no grip.",
+              "success": "Step by step, {actor} learns to know the close walls. Knowing helps. The fear loosens its hold.",
+              "failure": "{actor} tries to reason with the fear. The fear does not listen, not today.",
+              "critical-failure": "Thinking about it only feeds it. {actor} lies awake that night, and the fear grows roots."
+            },
+            "away": {
+              "auto": "{actor} turns away. Not today."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The fear stays behind, where it belongs.",
+        "success": "The company moves on, a little lighter.",
+        "failure": "The company moves on, and the fear comes along.",
+        "critical-failure": "The company moves on in silence.",
+        "auto": "The company moves on, and nobody says a word about it."
+      }
+    },
+    "curse-blood-witch": {
+      "nodes": {
+        "start": {
+          "text": "A hedge witch smells the curse on {actor} from across the road. She can draw it out, she says, with blood, salt and a long night. It will hurt. She does not ask for money.",
+          "options": {
+            "face": "Bear the long night",
+            "think": "Help her with the rite",
+            "away": "Thank her and walk on"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "The night is long and it hurts, as promised. At dawn, {actor} feels the blood running clean, and only a tiredness remains that sleep will mend.",
+              "success": "It is hard. But {actor} feels something in the veins loosen, then let go.",
+              "failure": "The curse holds. {actor} comes out of it pale, at the end of every strength.",
+              "critical-failure": "The curse fights back and sinks deeper. By morning, {actor} is shivering."
+            },
+            "think": {
+              "critical-success": "{actor} finds the knot the curse is tied with. Thread by thread, it comes undone.",
+              "success": "{actor} understands how the curse holds, and that is half the work. It gives way.",
+              "failure": "The old words make no sense tonight. The curse waits.",
+              "critical-failure": "A wrong word, and the curse wakes. It is angry now."
+            },
+            "away": {
+              "auto": "{actor} walks on. The curse comes along."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company moves on, and the morning is bright.",
+        "success": "The company moves on, a little lighter.",
+        "failure": "The company moves on, and the curse with it.",
+        "critical-failure": "The company moves on in silence.",
+        "auto": "The company moves on."
+      }
+    },
+    "curse-blood-spring": {
+      "nodes": {
+        "start": {
+          "text": "A spring runs red among the stones. The old stories say it washes away what blood has bound. {actor} kneels at the edge. The water is warm.",
+          "options": {
+            "face": "Bathe in it at midnight",
+            "think": "Read the stones around it",
+            "away": "Walk on"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "The night is long and it hurts, as promised. At dawn, {actor} feels the blood running clean, and only a tiredness remains that sleep will mend.",
+              "success": "It is hard. But {actor} feels something in the veins loosen, then let go.",
+              "failure": "The curse holds. {actor} comes out of it pale, at the end of every strength.",
+              "critical-failure": "The curse fights back and sinks deeper. By morning, {actor} is shivering."
+            },
+            "think": {
+              "critical-success": "{actor} finds the knot the curse is tied with. Thread by thread, it comes undone.",
+              "success": "{actor} understands how the curse holds, and that is half the work. It gives way.",
+              "failure": "The old words make no sense tonight. The curse waits.",
+              "critical-failure": "A wrong word, and the curse wakes. It is angry now."
+            },
+            "away": {
+              "auto": "{actor} walks on. The curse comes along."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company moves on, and the morning is bright.",
+        "success": "The company moves on, a little lighter.",
+        "failure": "The company moves on, and the curse with it.",
+        "critical-failure": "The company moves on in silence.",
+        "auto": "The company moves on."
+      }
+    },
+    "nightmares-sleepwalk": {
+      "nodes": {
+        "start": {
+          "text": "In the middle of the night, {actor} is found walking toward the edge of the camp. The eyes are open. The voice speaks to someone who is not there. The fire is almost out.",
+          "options": {
+            "face": "Tell the dream, all of it",
+            "think": "Face the dream awake",
+            "away": "Go back to sleep"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "That night, for the first time in a long while, {actor} sleeps until morning. The dream does not come back.",
+              "success": "Saying it aloud takes something out of the dream. {actor} sleeps better, and the nights grow quieter.",
+              "failure": "The dream comes back, the same as before. Nothing has changed.",
+              "critical-failure": "The dream comes back, worse. There are new faces in it now."
+            },
+            "think": {
+              "critical-success": "{actor} looks the dream in the face, awake. It shrinks to what it is: a memory, nothing more.",
+              "success": "{actor} learns the dream by heart. It loses its teeth.",
+              "failure": "{actor} stays up all night. The dream simply waits.",
+              "critical-failure": "{actor} does not sleep at all. The dream comes anyway, in broad daylight."
+            },
+            "away": {
+              "auto": "{actor} goes back to sleep. Maybe tonight will be different."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company moves on, rested.",
+        "success": "The company moves on.",
+        "failure": "The company moves on, tired.",
+        "critical-failure": "The company moves on, and {actor} keeps looking at the shadows.",
+        "auto": "The company moves on."
+      }
+    },
+    "nightmares-shrine": {
+      "nodes": {
+        "start": {
+          "text": "A shrine to the gods of sleep stands in a birch wood, hung with ribbons. Pilgrims leave their bad dreams here, tied in knots. There are hundreds of them. {actor} holds a ribbon and hesitates.",
+          "options": {
+            "face": "Tie the knot and name the dream",
+            "think": "Read the old prayers",
+            "away": "Leave the ribbon"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "That night, for the first time in a long while, {actor} sleeps until morning. The dream does not come back.",
+              "success": "Saying it aloud takes something out of the dream. {actor} sleeps better, and the nights grow quieter.",
+              "failure": "The dream comes back, the same as before. Nothing has changed.",
+              "critical-failure": "The dream comes back, worse. There are new faces in it now."
+            },
+            "think": {
+              "critical-success": "{actor} looks the dream in the face, awake. It shrinks to what it is: a memory, nothing more.",
+              "success": "{actor} learns the dream by heart. It loses its teeth.",
+              "failure": "{actor} stays up all night. The dream simply waits.",
+              "critical-failure": "{actor} does not sleep at all. The dream comes anyway, in broad daylight."
+            },
+            "away": {
+              "auto": "{actor} goes back to sleep. Maybe tonight will be different."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company moves on, rested.",
+        "success": "The company moves on.",
+        "failure": "The company moves on, tired.",
+        "critical-failure": "The company moves on, and {actor} keeps looking at the shadows.",
+        "auto": "The company moves on."
+      }
+    },
+    "vow-truth-gate": {
+      "nodes": {
+        "start": {
+          "text": "A guard at a toll gate asks where the company comes from. The true answer will cost dearly. A lie would cost nothing. Everyone looks at {actor}, sworn never to lie.",
+          "options": {
+            "keep": "Tell the truth, and pay",
+            "break": "Lie, just this once"
+          },
+          "outcomes": {
+            "keep": {
+              "critical-success": "{actor} keeps the word given, and it costs something. But when it is done, the vow feels lighter, like a debt paid in full. It has been kept long enough: it lets go.",
+              "success": "It is neither easy nor cheap, but {actor} keeps the vow. Something settles: the oath has been honoured.",
+              "failure": "{actor} keeps the vow, but clumsily, and the company pays for it. The vow holds; nobody is grateful.",
+              "critical-failure": "{actor} keeps the vow, and it goes badly. Nobody thanks anyone."
+            },
+            "break": {
+              "critical-success": "{actor} does it, and it works. Only later does the silence settle in.",
+              "success": "{actor} does it. It works, more or less. Nobody speaks of it again.",
+              "failure": "{actor} does it. It was not even worth it.",
+              "critical-failure": "{actor} does it, and it goes wrong anyway. The vow is broken for nothing."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company moves on, and the road seems wider.",
+        "success": "The company moves on.",
+        "failure": "The company moves on, poorer and quiet.",
+        "critical-failure": "The company moves on, and nobody looks back."
+      }
+    },
+    "vow-truth-widow": {
+      "nodes": {
+        "start": {
+          "text": "A widow asks {actor} whether her son died bravely. He did not. A kind lie would let her sleep. She waits, both hands on her heart.",
+          "options": {
+            "keep": "Tell her the truth, gently",
+            "break": "Tell her he was a hero"
+          },
+          "outcomes": {
+            "keep": {
+              "critical-success": "{actor} keeps the word given, and it costs something. But when it is done, the vow feels lighter, like a debt paid in full. It has been kept long enough: it lets go.",
+              "success": "It is neither easy nor cheap, but {actor} keeps the vow. Something settles: the oath has been honoured.",
+              "failure": "{actor} keeps the vow, but clumsily, and the company pays for it. The vow holds; nobody is grateful.",
+              "critical-failure": "{actor} keeps the vow, and it goes badly. Nobody thanks anyone."
+            },
+            "break": {
+              "critical-success": "{actor} does it, and it works. Only later does the silence settle in.",
+              "success": "{actor} does it. It works, more or less. Nobody speaks of it again.",
+              "failure": "{actor} does it. It was not even worth it.",
+              "critical-failure": "{actor} does it, and it goes wrong anyway. The vow is broken for nothing."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company moves on, and the road seems wider.",
+        "success": "The company moves on.",
+        "failure": "The company moves on, poorer and quiet.",
+        "critical-failure": "The company moves on, and nobody looks back."
+      }
+    },
+    "vow-mercy-bandit": {
+      "nodes": {
+        "start": {
+          "text": "A bandit lies on the ground before {actor}, begging. He is the one who wounded the company on the road. The others say end it. But {actor} swore never to take a life that could be spared.",
+          "options": {
+            "keep": "Spare him, and bind him",
+            "break": "End it"
+          },
+          "outcomes": {
+            "keep": {
+              "critical-success": "{actor} keeps the word given, and it costs something. But when it is done, the vow feels lighter, like a debt paid in full. It has been kept long enough: it lets go.",
+              "success": "It is neither easy nor cheap, but {actor} keeps the vow. Something settles: the oath has been honoured.",
+              "failure": "{actor} keeps the vow, but clumsily, and the company pays for it. The vow holds; nobody is grateful.",
+              "critical-failure": "{actor} keeps the vow, and it goes badly. Nobody thanks anyone."
+            },
+            "break": {
+              "critical-success": "{actor} does it, and it works. Only later does the silence settle in.",
+              "success": "{actor} does it. It works, more or less. Nobody speaks of it again.",
+              "failure": "{actor} does it. It was not even worth it.",
+              "critical-failure": "{actor} does it, and it goes wrong anyway. The vow is broken for nothing."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company moves on, and the road seems wider.",
+        "success": "The company moves on.",
+        "failure": "The company moves on, poorer and quiet.",
+        "critical-failure": "The company moves on, and nobody looks back."
+      }
+    },
+    "vow-mercy-rope": {
+      "nodes": {
+        "start": {
+          "text": "Villagers have caught a thief who stole their winter grain. They mean to hang him. They hold out the rope to {actor}, so that no neighbour has to. The thief is barely more than a boy.",
+          "options": {
+            "keep": "Plead for his life",
+            "break": "Take the rope"
+          },
+          "outcomes": {
+            "keep": {
+              "critical-success": "{actor} keeps the word given, and it costs something. But when it is done, the vow feels lighter, like a debt paid in full. It has been kept long enough: it lets go.",
+              "success": "It is neither easy nor cheap, but {actor} keeps the vow. Something settles: the oath has been honoured.",
+              "failure": "{actor} keeps the vow, but clumsily, and the company pays for it. The vow holds; nobody is grateful.",
+              "critical-failure": "{actor} keeps the vow, and it goes badly. Nobody thanks anyone."
+            },
+            "break": {
+              "critical-success": "{actor} does it, and it works. Only later does the silence settle in.",
+              "success": "{actor} does it. It works, more or less. Nobody speaks of it again.",
+              "failure": "{actor} does it. It was not even worth it.",
+              "critical-failure": "{actor} does it, and it goes wrong anyway. The vow is broken for nothing."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company moves on, and the road seems wider.",
+        "success": "The company moves on.",
+        "failure": "The company moves on, poorer and quiet.",
+        "critical-failure": "The company moves on, and nobody looks back."
+      }
+    },
+    "vow-poverty-purse": {
+      "nodes": {
+        "start": {
+          "text": "A dead traveller lies by the road. He still wears a heavy purse. Nobody would know. {actor} swore to own nothing beyond what the road requires.",
+          "options": {
+            "keep": "Bury him with his purse",
+            "break": "Take the purse"
+          },
+          "outcomes": {
+            "keep": {
+              "critical-success": "{actor} keeps the word given, and it costs something. But when it is done, the vow feels lighter, like a debt paid in full. It has been kept long enough: it lets go.",
+              "success": "It is neither easy nor cheap, but {actor} keeps the vow. Something settles: the oath has been honoured.",
+              "failure": "{actor} keeps the vow, but clumsily, and the company pays for it. The vow holds; nobody is grateful.",
+              "critical-failure": "{actor} keeps the vow, and it goes badly. Nobody thanks anyone."
+            },
+            "break": {
+              "critical-success": "{actor} does it, and it works. Only later does the silence settle in.",
+              "success": "{actor} does it. It works, more or less. Nobody speaks of it again.",
+              "failure": "{actor} does it. It was not even worth it.",
+              "critical-failure": "{actor} does it, and it goes wrong anyway. The vow is broken for nothing."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company moves on, and the road seems wider.",
+        "success": "The company moves on.",
+        "failure": "The company moves on, poorer and quiet.",
+        "critical-failure": "The company moves on, and nobody looks back."
+      }
+    },
+    "vow-poverty-reward": {
+      "nodes": {
+        "start": {
+          "text": "The merchant the company saved insists on paying {actor} a reward. It is a fat one. He counts it out in front of everyone. The crowd cheers.",
+          "options": {
+            "keep": "Refuse it, and ask that it go to the poor",
+            "break": "Accept it"
+          },
+          "outcomes": {
+            "keep": {
+              "critical-success": "{actor} keeps the word given, and it costs something. But when it is done, the vow feels lighter, like a debt paid in full. It has been kept long enough: it lets go.",
+              "success": "It is neither easy nor cheap, but {actor} keeps the vow. Something settles: the oath has been honoured.",
+              "failure": "{actor} keeps the vow, but clumsily, and the company pays for it. The vow holds; nobody is grateful.",
+              "critical-failure": "{actor} keeps the vow, and it goes badly. Nobody thanks anyone."
+            },
+            "break": {
+              "critical-success": "{actor} does it, and it works. Only later does the silence settle in.",
+              "success": "{actor} does it. It works, more or less. Nobody speaks of it again.",
+              "failure": "{actor} does it. It was not even worth it.",
+              "critical-failure": "{actor} does it, and it goes wrong anyway. The vow is broken for nothing."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company moves on, and the road seems wider.",
+        "success": "The company moves on.",
+        "failure": "The company moves on, poorer and quiet.",
+        "critical-failure": "The company moves on, and nobody looks back."
+      }
     }
   },
   "villains": {
@@ -10383,6 +11145,24 @@
             ]
           }
         }
+      },
+      "nightmare": {
+        "critical-success": [
+          "The dream comes, as it always does, but {actor} sits up and waits it out by the fire. Nothing else comes in the night, and everyone wakes rested.",
+          "{actor} dozes, dreams, wakes, and holds the dream at arm’s length until dawn. The camp sleeps soundly."
+        ],
+        "success": [
+          "Between two nightmares, {actor} keeps an eye on the dark. Nothing comes.",
+          "{actor} wakes with a start more than once, but each time looks around the camp before closing both eyes again. The night passes."
+        ],
+        "failure": [
+          "The nightmare drags {actor} under, and the fire goes out. Something gets into the food in the dark.",
+          "{actor} fights the dream all night and wakes worn out. The rations left by the fire are gone."
+        ],
+        "critical-failure": [
+          "{actor} wakes screaming, lashing out at the dream, and someone gets hurt in the dark.",
+          "The nightmare walks {actor} out of the camp. The search, in the dark, costs someone a wound."
+        ]
       }
     }
   },
@@ -11792,6 +12572,314 @@
         "A few coins buy silence, at least for now.",
         "The witnesses are paid, and the story goes no further."
       ]
+    }
+  },
+  "afflictions": {
+    "phobia-fire": {
+      "label": "Fear of fire",
+      "hint": "Will not lead what goes near flames while anyone else can; made to, does it badly.",
+      "blocked": "{actor} cannot go near the flames.",
+      "burden": [
+        "The flames are close, and {actor} has shaking hands.",
+        "{actor} flinches at every spark."
+      ],
+      "gained": [
+        "Since that day, {actor} cannot look at a fire without flinching."
+      ],
+      "deepened": ["The fear of fire sinks its roots deeper into {actor}."],
+      "eased": ["The flames frighten {actor} a little less now."],
+      "overcome": ["{actor} can sit by a fire again without fear."],
+      "epilogue": {
+        "carried": [
+          "{name} never again lit a fire without someone else’s help."
+        ],
+        "overcome": [
+          "{name} keeps a forge now, of all things, and laughs about it."
+        ]
+      },
+      "title": "Fire-Tamer"
+    },
+    "phobia-water": {
+      "label": "Fear of deep water",
+      "hint": "Will not lead what means swimming or diving while anyone else can; made to, does it badly.",
+      "blocked": "{actor} cannot face deep water.",
+      "burden": [
+        "The water is deep here, and {actor} feels it closing in.",
+        "{actor} keeps both eyes on the far bank and does not breathe."
+      ],
+      "gained": [
+        "Since that day, {actor} cannot look into deep water without going pale."
+      ],
+      "deepened": ["The fear of deep water grips {actor} harder."],
+      "eased": ["Deep water frightens {actor} a little less now."],
+      "overcome": ["{actor} can swim again, and does, laughing."],
+      "epilogue": {
+        "carried": [
+          "{name} chose a house far from any river, and never said why."
+        ],
+        "overcome": [
+          "{name} ferries travellers across a wide river now, and sings while rowing."
+        ]
+      },
+      "title": "Deep-Diver"
+    },
+    "phobia-undead": {
+      "label": "Fear of the dead",
+      "hint": "Will not lead what goes among graves and the restless dead while anyone else can; made to, does it badly.",
+      "blocked": "{actor} cannot face the dead.",
+      "burden": [
+        "The dead are near, and {actor} feels their cold.",
+        "{actor} keeps looking over a shoulder at the graves."
+      ],
+      "gained": [
+        "Since that day, {actor} cannot pass a grave without a shiver."
+      ],
+      "deepened": ["The dead come back to haunt {actor}, more often now."],
+      "eased": ["The dead weigh a little less on {actor} now."],
+      "overcome": [
+        "{actor} can look the dead in the face now, and wish them peace."
+      ],
+      "epilogue": {
+        "carried": ["{name} always slept with a lamp lit."],
+        "overcome": ["{name} tends a graveyard now, and talks to its sleepers."]
+      },
+      "title": "Grave-Walker"
+    },
+    "phobia-heights": {
+      "label": "Fear of heights",
+      "hint": "Will not lead a climb or a crossing over a drop while anyone else can; made to, does it badly.",
+      "blocked": "{actor} cannot face the drop.",
+      "burden": [
+        "The drop is right there, and {actor} feels dizzy.",
+        "{actor} hugs the wall and does not look down."
+      ],
+      "gained": ["Since that day, {actor} cannot look down from any height."],
+      "deepened": ["The fear of heights tightens its grip on {actor}."],
+      "eased": ["Heights frighten {actor} a little less now."],
+      "overcome": ["{actor} can stand on a ledge again and enjoy the view."],
+      "epilogue": {
+        "carried": [
+          "{name} never climbs higher than a stool, and is happy that way."
+        ],
+        "overcome": [
+          "{name} keeps a lighthouse on a cliff now, and climbs its stairs every night."
+        ]
+      },
+      "title": "Cliff-Strider"
+    },
+    "phobia-crowds": {
+      "label": "Fear of crowds",
+      "hint": "Will not lead what happens in a press of people while anyone else can; made to, does it badly.",
+      "blocked": "{actor} cannot face the crowd.",
+      "burden": [
+        "Too many people, too close: {actor} can hardly breathe.",
+        "{actor} keeps an eye on the nearest way out."
+      ],
+      "gained": ["Since that day, {actor} cannot stand a crowd."],
+      "deepened": ["Crowds weigh on {actor} more than ever."],
+      "eased": ["Crowds frighten {actor} a little less now."],
+      "overcome": [
+        "{actor} can walk through a market again without a racing heart."
+      ],
+      "epilogue": {
+        "carried": [
+          "{name} spent the later years in a hut at the edge of a forest, and loved the quiet."
+        ],
+        "overcome": [
+          "{name} tells stories on market days now, to the biggest crowds in the province."
+        ]
+      },
+      "title": "Face in the Crowd"
+    },
+    "phobia-closed": {
+      "label": "Fear of tight places",
+      "hint": "Will not lead what goes into caves, tunnels or cellars while anyone else can; made to, does it badly.",
+      "blocked": "{actor} cannot face tight places.",
+      "burden": [
+        "The walls are close, and {actor} feels them pressing in.",
+        "{actor} breathes too fast in the dark."
+      ],
+      "gained": ["Since that day, {actor} cannot bear a closed door at night."],
+      "deepened": ["Tight places frighten {actor} more than ever."],
+      "eased": ["Tight places frighten {actor} a little less now."],
+      "overcome": ["{actor} can crawl through a tunnel again without panic."],
+      "epilogue": {
+        "carried": ["{name} always slept under the open sky, even in winter."],
+        "overcome": [
+          "{name} guides travellers through the old mines now, lamp in hand."
+        ]
+      },
+      "title": "Deep-Delver"
+    },
+    "handicap-hand": {
+      "label": "Lost hand",
+      "hint": "Work for two hands comes hard: the bow, the rope, the climb.",
+      "blocked": "{actor} cannot do this with one hand.",
+      "burden": [
+        "{actor} manages with one hand, but only just.",
+        "{actor} uses teeth, knee and stump, and it is not enough."
+      ],
+      "gained": ["The blow costs {actor} a hand. It will not grow back."],
+      "deepened": [
+        "The stump aches with every change of weather, and {actor} feels it."
+      ],
+      "epilogue": {
+        "carried": [
+          "{name} learned to do everything with one hand, and some things better than before."
+        ]
+      }
+    },
+    "handicap-eye": {
+      "label": "Bad eye",
+      "hint": "Sight fails at a distance: harder to watch, harder to aim.",
+      "blocked": "{actor} cannot see well enough for this.",
+      "burden": [
+        "{actor} squints with the good eye, and hopes.",
+        "Everything far away is a blur to {actor}."
+      ],
+      "gained": [
+        "The blow leaves {actor} with one eye that sees only shadows."
+      ],
+      "deepened": ["{actor} feels the bad eye cloud over a little more."],
+      "epilogue": {
+        "carried": [
+          "{name} wears a patch with a painted eye on it, and finds it very funny."
+        ]
+      }
+    },
+    "handicap-mute": {
+      "label": "Muteness",
+      "hint": "No voice left: someone else must do the talking.",
+      "blocked": "{actor} has no voice to do this.",
+      "burden": [
+        "{actor} makes the point with gestures, and it mostly works.",
+        "{actor} writes in the dust, and people have to lean in to read."
+      ],
+      "gained": [
+        "The blow takes the voice from {actor}. Only a breath comes out now."
+      ],
+      "deepened": ["{actor} stops even trying to whisper."],
+      "epilogue": {
+        "carried": [
+          "{name} speaks with the hands now, and the village children have all learned to answer."
+        ]
+      }
+    },
+    "vow-truth": {
+      "label": "Vow of truth",
+      "hint": "Sworn never to lie: lying would break the vow.",
+      "blocked": "{actor} has sworn never to lie.",
+      "burden": ["{actor} weighs every word."],
+      "broke": [
+        "{actor} lies, and the vow breaks. Nobody else heard it snap, but {actor} did."
+      ],
+      "gained": ["{actor} swears never to lie again, whatever it costs."],
+      "deepened": [
+        "{actor} swears the vow of truth again, more solemnly than before."
+      ],
+      "overcome": [
+        "The vow has been kept long enough: it releases {actor}, with honour."
+      ],
+      "epilogue": {
+        "carried": [
+          "{name} never told a lie, not even a kind one, to the very end."
+        ],
+        "overcome": [
+          "People still say that a promise made by {name} is worth a sealed contract."
+        ],
+        "broken": ["{name} broke a vow once, and never quite forgave it."]
+      },
+      "title": "Word Kept"
+    },
+    "vow-mercy": {
+      "label": "Vow of mercy",
+      "hint": "Sworn never to take a life that can be spared: striking to kill would break the vow.",
+      "blocked": "{actor} has sworn to spare every life that can be spared.",
+      "burden": ["{actor} holds back every blow."],
+      "broke": ["{actor} strikes to kill, and the vow breaks with the blow."],
+      "gained": [
+        "{actor} swears never again to take a life that can be spared."
+      ],
+      "deepened": ["{actor} swears mercy again, on the blood already spilled."],
+      "overcome": [
+        "The vow has been kept long enough: it releases {actor}, with honour."
+      ],
+      "epilogue": {
+        "carried": [
+          "{name} never drew blood again, and settled more quarrels than any blade."
+        ],
+        "overcome": [
+          "{name} teaches the young that mercy is a strength, and the young listen."
+        ],
+        "broken": ["{name} broke a vow once, and never quite forgave it."]
+      },
+      "title": "Mercy Kept"
+    },
+    "vow-poverty": {
+      "label": "Vow of poverty",
+      "hint": "Sworn to own nothing beyond what the road requires: taking gold would break the vow.",
+      "blocked": "{actor} has sworn to own nothing.",
+      "burden": ["{actor} touches the gold as if it burned."],
+      "broke": ["{actor} takes the gold, and the vow breaks."],
+      "gained": [
+        "{actor} swears to own nothing beyond what the road requires."
+      ],
+      "deepened": ["{actor} gives away the little left, and swears again."],
+      "overcome": [
+        "The vow has been kept long enough: it releases {actor}, with honour."
+      ],
+      "epilogue": {
+        "carried": [
+          "{name} owns a cloak, a bowl and a great many friends, and wants nothing more."
+        ],
+        "overcome": ["{name} built a hospice with the first gold ever kept."],
+        "broken": ["{name} broke a vow once, and never quite forgave it."]
+      },
+      "title": "Empty Purse"
+    },
+    "curse-blood": {
+      "label": "Blood curse",
+      "hint": "Healing and magic come hard: the curse fights every spell and every bandage.",
+      "blocked": "{actor} cannot risk this with cursed blood.",
+      "burden": [
+        "{actor} feels the curse stir in the veins.",
+        "The spell sours as it leaves {actor}, and the curse laughs."
+      ],
+      "gained": ["{actor} feels something cold enter the blood, and stay."],
+      "deepened": ["{actor} feels the curse sink deeper into the blood."],
+      "eased": ["The curse loosens its grip on {actor}."],
+      "overcome": ["{actor} feels clean blood running again."],
+      "epilogue": {
+        "carried": [
+          "{name} carried the curse to the end, and cursed it back every morning."
+        ],
+        "overcome": [
+          "{name} keeps the scar the rite left, and shows it to anyone who doubts a curse can be broken."
+        ]
+      },
+      "title": "Blood Unbound"
+    },
+    "nightmares": {
+      "label": "Nightmares",
+      "hint": "Sleep brings the same dream back: the dead and dark places come hard, and so do some watches.",
+      "blocked": "{actor} has not slept enough for this.",
+      "burden": [
+        "Last night’s dream still clings to {actor}.",
+        "{actor} sees the dream again, wide awake."
+      ],
+      "gained": ["Since then, the same dream comes to {actor} every night."],
+      "deepened": ["The nightmares grow worse, and {actor} dreads the dark."],
+      "eased": ["The nightmares come less often to {actor} now."],
+      "overcome": ["{actor} sleeps through the night again."],
+      "epilogue": {
+        "carried": [
+          "{name} still wakes before dawn, every night, and listens to the dark."
+        ],
+        "overcome": [
+          "{name} sleeps like a stone now, and snores, to the despair of everyone near."
+        ]
+      },
+      "title": "Sleep Regained"
     }
   }
 }

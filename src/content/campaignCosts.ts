@@ -48,7 +48,7 @@ export const TOLL_KINDS: readonly CostKind[] = [
   'name',
 ];
 
-export const NIGHT_KINDS: readonly NightKind[] = [
+export const NIGHT_KINDS: readonly Exclude<NightKind, 'nightmare'>[] = [
   'noise',
   'visitor',
   'thief',

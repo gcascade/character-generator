@@ -1,4 +1,4 @@
-import { playedCampaign } from '@Test/stubs/Campaign.stubs';
+import { blockedCampaign, playedCampaign } from '@Test/stubs/Campaign.stubs';
 import { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 import { characterOf } from '../../../content/campaign';
@@ -57,4 +57,15 @@ export const Roads: Story = {
       },
     ],
   },
+};
+
+/** Spec 021 stage 4: the one best suited to the fire is afraid of it; the card names someone else and says why. */
+export const Blocked: Story = {
+  args: (() => {
+    const b = blockedCampaign();
+    return {
+      options: renderDecision(b.state, b.campaign, 'en')!.options,
+      characterOf: (m: string) => characterOf(b.campaign, m),
+    };
+  })(),
 };

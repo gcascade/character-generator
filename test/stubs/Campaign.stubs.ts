@@ -621,3 +621,50 @@ export const costCampaign = () =>
     'cost',
     200,
   );
+
+/**
+ * Spec 021 stage 4: a campaign whose first member carries afflictions: a fear of fire taken deep, a vow of truth and
+ * the nightmares overcome (sheet, journal, epilogue).
+ */
+export const afflictedCampaign = (kind = 'phobia-fire') => {
+  const { campaign, state } = playedCampaign();
+  const copy = structuredClone(state);
+  const [first] = copy.order;
+  copy.marks.afflictions[first] = [
+    { kind, arc: 0, since: 0, deep: true },
+    { kind: 'vow-truth', arc: 0, since: 1 },
+    { kind: 'nightmares', arc: 0, since: 1, overcome: 2 },
+  ];
+  return { campaign, state: copy };
+};
+
+/**
+ * Spec 021 stage 4: the wolves at night, with the member best suited to drive them off by fire afraid of it: the card
+ * names someone else and says why.
+ */
+export const blockedCampaign = (kind = 'phobia-fire') => {
+  const { campaign, state } = playedCampaign(0);
+  const plain = structuredClone(state);
+  beginSituation(plain, campaign, 'wolves');
+  const fire =
+    plain.pending?.kind === 'situation'
+      ? plain.pending.options.find((o) => o.id === 'fire')
+      : undefined;
+  const copy = structuredClone(state);
+  copy.marks.afflictions[fire?.actor ?? copy.order[0]] = [
+    { kind, arc: 0, since: 0 },
+  ];
+  beginSituation(copy, campaign, 'wolves');
+  return { campaign, state: copy };
+};
+
+/** Spec 021 stage 4: a scene where a member faces a fear of fire, at its first decision. */
+export const overcomeCampaign = (kind = 'phobia-fire') => {
+  const { campaign, state } = playedCampaign(0);
+  const copy = structuredClone(state);
+  const [first] = copy.order;
+  copy.marks.afflictions[first] = [{ kind, arc: 0, since: 0 }];
+  const scene = CAMPAIGN.situations.find((s) => s.when?.affliction === kind);
+  beginSituation(copy, campaign, scene!.id, first);
+  return { campaign, state: copy };
+};

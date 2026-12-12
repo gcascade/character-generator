@@ -479,6 +479,27 @@ export type CampaignTexts = {
     InjuryId,
     { name: string; hint: string; epilogue: string[] }
   >;
+  /**
+   * Spec 021 stage 4: afflictions by kind id: `label` and `hint` (sheets), `blocked` (the card's line, `{actor}`),
+   * lines after a roll (`burden`, `broke`, `gained`, `deepened`, `eased`, `overcome`, `{actor}`), the `epilogue`
+   * (`{name}`, carried or lifted) and the `title` earned by lifting it.
+   */
+  afflictions: Record<
+    string,
+    {
+      label: string;
+      hint: string;
+      blocked: string;
+      burden: string[];
+      broke?: string[];
+      gained: string[];
+      deepened: string[];
+      eased?: string[];
+      overcome?: string[];
+      epilogue: { carried: string[]; overcome?: string[]; broken?: string[] };
+      title?: string;
+    }
+  >;
   /** People the company owes or is owed (`{creditor}`), rival companies (`{rival}`). */
   creditors: Record<
     string,

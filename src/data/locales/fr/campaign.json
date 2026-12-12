@@ -8550,6 +8550,768 @@
         "failure": "La compagnie quitte le marché sans rien.",
         "critical-failure": "La compagnie quitte le marché dans la honte."
       }
+    },
+    "fear-fire-forge": {
+      "nodes": {
+        "start": {
+          "text": "Dans une forge en ruine au bord de la route, le foyer couve encore sous la cendre. Quelqu’un a laissé une lame à moitié forgée sur l’enclume. Un mot, à côté, dit que qui la finira pourra la garder. {actor} fixe les braises sans bouger.",
+          "options": {
+            "face": "Travailler le feu",
+            "think": "Apprendre comment respire le feu",
+            "away": "Laisser la forge tranquille"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "{actor} s’avance jusque devant les flammes et y reste, à respirer lentement, jusqu’à ce que la peur n’ait plus rien à dire. Quelque chose de très ancien lâche prise.",
+              "success": "Cela prend longtemps. Mais {actor} tient bon devant les flammes sans détourner les yeux, et la peur recule.",
+              "failure": "{actor} s’approche, plus près que jamais, puis doit faire demi-tour en tremblant. Ce sera pour un autre jour.",
+              "critical-failure": "À mi-chemin, la peur revient d’un coup. {actor} s’enfuit, et elle suit, plus forte qu’avant."
+            },
+            "think": {
+              "critical-success": "{actor} regarde les flammes comme on regarde un outil : une chose à connaître, à mesurer, à utiliser. La peur ne trouve plus de prise.",
+              "success": "Pas à pas, {actor} apprend à connaître les flammes. Savoir aide. La peur desserre son étreinte.",
+              "failure": "{actor} tente de raisonner la peur. La peur n’écoute pas, pas aujourd’hui.",
+              "critical-failure": "Y penser ne fait que la nourrir. Cette nuit-là, {actor} ne dort pas, et la peur s’enracine."
+            },
+            "away": {
+              "auto": "{actor} se détourne. Pas aujourd’hui."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La peur reste en arrière, à sa place.",
+        "success": "La compagnie reprend la route, un peu plus légère.",
+        "failure": "La compagnie reprend la route, et la peur la suit.",
+        "critical-failure": "La compagnie reprend la route en silence.",
+        "auto": "La compagnie reprend la route, et personne n’en dit un mot."
+      }
+    },
+    "fear-fire-pyre": {
+      "nodes": {
+        "start": {
+          "text": "Des villageois allument un bûcher pour leur fête. Ils veulent qu’un étranger porte la première flamme : cela porte chance, disent-ils. Le feu ronfle déjà à la base. On tend la torche à {actor}.",
+          "options": {
+            "face": "Porter la flamme jusqu’au bûcher",
+            "think": "Observer la vieille qui garde le feu",
+            "away": "Tendre la torche à quelqu’un d’autre"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "{actor} s’avance jusque devant les flammes et y reste, à respirer lentement, jusqu’à ce que la peur n’ait plus rien à dire. Quelque chose de très ancien lâche prise.",
+              "success": "Cela prend longtemps. Mais {actor} tient bon devant les flammes sans détourner les yeux, et la peur recule.",
+              "failure": "{actor} s’approche, plus près que jamais, puis doit faire demi-tour en tremblant. Ce sera pour un autre jour.",
+              "critical-failure": "À mi-chemin, la peur revient d’un coup. {actor} s’enfuit, et elle suit, plus forte qu’avant."
+            },
+            "think": {
+              "critical-success": "{actor} regarde les flammes comme on regarde un outil : une chose à connaître, à mesurer, à utiliser. La peur ne trouve plus de prise.",
+              "success": "Pas à pas, {actor} apprend à connaître les flammes. Savoir aide. La peur desserre son étreinte.",
+              "failure": "{actor} tente de raisonner la peur. La peur n’écoute pas, pas aujourd’hui.",
+              "critical-failure": "Y penser ne fait que la nourrir. Cette nuit-là, {actor} ne dort pas, et la peur s’enracine."
+            },
+            "away": {
+              "auto": "{actor} se détourne. Pas aujourd’hui."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La peur reste en arrière, à sa place.",
+        "success": "La compagnie reprend la route, un peu plus légère.",
+        "failure": "La compagnie reprend la route, et la peur la suit.",
+        "critical-failure": "La compagnie reprend la route en silence.",
+        "auto": "La compagnie reprend la route, et personne n’en dit un mot."
+      }
+    },
+    "fear-water-ford": {
+      "nodes": {
+        "start": {
+          "text": "Après les pluies, le gué est plus profond qu’il ne devrait. Les autres ont déjà traversé. Ils attendent sur l’autre rive, en faisant signe. {actor} reste au bord, devant l’eau noire et rapide.",
+          "options": {
+            "face": "Entrer dans l’eau",
+            "think": "Lire le courant d’abord",
+            "away": "Faire le grand détour"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "{actor} s’avance jusque devant l’eau profonde et y reste, à respirer lentement, jusqu’à ce que la peur n’ait plus rien à dire. Quelque chose de très ancien lâche prise.",
+              "success": "Cela prend longtemps. Mais {actor} tient bon devant l’eau profonde sans détourner les yeux, et la peur recule.",
+              "failure": "{actor} s’approche, plus près que jamais, puis doit faire demi-tour en tremblant. Ce sera pour un autre jour.",
+              "critical-failure": "À mi-chemin, la peur revient d’un coup. {actor} s’enfuit, et elle suit, plus forte qu’avant."
+            },
+            "think": {
+              "critical-success": "{actor} regarde l’eau profonde comme on regarde un outil : une chose à connaître, à mesurer, à utiliser. La peur ne trouve plus de prise.",
+              "success": "Pas à pas, {actor} apprend à connaître l’eau profonde. Savoir aide. La peur desserre son étreinte.",
+              "failure": "{actor} tente de raisonner la peur. La peur n’écoute pas, pas aujourd’hui.",
+              "critical-failure": "Y penser ne fait que la nourrir. Cette nuit-là, {actor} ne dort pas, et la peur s’enracine."
+            },
+            "away": {
+              "auto": "{actor} se détourne. Pas aujourd’hui."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La peur reste en arrière, à sa place.",
+        "success": "La compagnie reprend la route, un peu plus légère.",
+        "failure": "La compagnie reprend la route, et la peur la suit.",
+        "critical-failure": "La compagnie reprend la route en silence.",
+        "auto": "La compagnie reprend la route, et personne n’en dit un mot."
+      }
+    },
+    "fear-water-well": {
+      "nodes": {
+        "start": {
+          "text": "Le jouet d’un enfant est tombé dans un vieux puits, et l’enfant ne cesse de pleurer. La corde tient bon. En bas, l’eau attend, froide et immobile. La mère regarde {actor}.",
+          "options": {
+            "face": "Descendre à la corde",
+            "think": "Le repêcher depuis la margelle",
+            "away": "Promettre d’envoyer quelqu’un"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "{actor} s’avance jusque devant l’eau profonde et y reste, à respirer lentement, jusqu’à ce que la peur n’ait plus rien à dire. Quelque chose de très ancien lâche prise.",
+              "success": "Cela prend longtemps. Mais {actor} tient bon devant l’eau profonde sans détourner les yeux, et la peur recule.",
+              "failure": "{actor} s’approche, plus près que jamais, puis doit faire demi-tour en tremblant. Ce sera pour un autre jour.",
+              "critical-failure": "À mi-chemin, la peur revient d’un coup. {actor} s’enfuit, et elle suit, plus forte qu’avant."
+            },
+            "think": {
+              "critical-success": "{actor} regarde l’eau profonde comme on regarde un outil : une chose à connaître, à mesurer, à utiliser. La peur ne trouve plus de prise.",
+              "success": "Pas à pas, {actor} apprend à connaître l’eau profonde. Savoir aide. La peur desserre son étreinte.",
+              "failure": "{actor} tente de raisonner la peur. La peur n’écoute pas, pas aujourd’hui.",
+              "critical-failure": "Y penser ne fait que la nourrir. Cette nuit-là, {actor} ne dort pas, et la peur s’enracine."
+            },
+            "away": {
+              "auto": "{actor} se détourne. Pas aujourd’hui."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La peur reste en arrière, à sa place.",
+        "success": "La compagnie reprend la route, un peu plus légère.",
+        "failure": "La compagnie reprend la route, et la peur la suit.",
+        "critical-failure": "La compagnie reprend la route en silence.",
+        "auto": "La compagnie reprend la route, et personne n’en dit un mot."
+      }
+    },
+    "fear-undead-barrow": {
+      "nodes": {
+        "start": {
+          "text": "Au crépuscule, la route longe un tertre ouvert. À l’intérieur, quelque chose remue parmi les os, lent et patient. La chose n’a pas encore remarqué la compagnie. {actor} sent le vieux froid remonter le long de son dos.",
+          "options": {
+            "face": "Entrer et l’apaiser",
+            "think": "Dire les vieux mots des funérailles",
+            "away": "Passer vite"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "{actor} s’avance jusque devant les morts et y reste, à respirer lentement, jusqu’à ce que la peur n’ait plus rien à dire. Quelque chose de très ancien lâche prise.",
+              "success": "Cela prend longtemps. Mais {actor} tient bon devant les morts sans détourner les yeux, et la peur recule.",
+              "failure": "{actor} s’approche, plus près que jamais, puis doit faire demi-tour en tremblant. Ce sera pour un autre jour.",
+              "critical-failure": "À mi-chemin, la peur revient d’un coup. {actor} s’enfuit, et elle suit, plus forte qu’avant."
+            },
+            "think": {
+              "critical-success": "{actor} regarde les morts comme on regarde un outil : une chose à connaître, à mesurer, à utiliser. La peur ne trouve plus de prise.",
+              "success": "Pas à pas, {actor} apprend à connaître les morts. Savoir aide. La peur desserre son étreinte.",
+              "failure": "{actor} tente de raisonner la peur. La peur n’écoute pas, pas aujourd’hui.",
+              "critical-failure": "Y penser ne fait que la nourrir. Cette nuit-là, {actor} ne dort pas, et la peur s’enracine."
+            },
+            "away": {
+              "auto": "{actor} se détourne. Pas aujourd’hui."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La peur reste en arrière, à sa place.",
+        "success": "La compagnie reprend la route, un peu plus légère.",
+        "failure": "La compagnie reprend la route, et la peur la suit.",
+        "critical-failure": "La compagnie reprend la route en silence.",
+        "auto": "La compagnie reprend la route, et personne n’en dit un mot."
+      }
+    },
+    "fear-undead-wake": {
+      "nodes": {
+        "start": {
+          "text": "Une famille veille son grand-père. Elle demande aux voyageurs de rester une heure auprès du corps, comme le veut la coutume. Des bougies, le silence, l’odeur de la cire. {actor} reste là, auprès du mort.",
+          "options": {
+            "face": "Veiller le mort",
+            "think": "Demander qui était le vieil homme",
+            "away": "Trouver une excuse"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "{actor} s’avance jusque devant les morts et y reste, à respirer lentement, jusqu’à ce que la peur n’ait plus rien à dire. Quelque chose de très ancien lâche prise.",
+              "success": "Cela prend longtemps. Mais {actor} tient bon devant les morts sans détourner les yeux, et la peur recule.",
+              "failure": "{actor} s’approche, plus près que jamais, puis doit faire demi-tour en tremblant. Ce sera pour un autre jour.",
+              "critical-failure": "À mi-chemin, la peur revient d’un coup. {actor} s’enfuit, et elle suit, plus forte qu’avant."
+            },
+            "think": {
+              "critical-success": "{actor} regarde les morts comme on regarde un outil : une chose à connaître, à mesurer, à utiliser. La peur ne trouve plus de prise.",
+              "success": "Pas à pas, {actor} apprend à connaître les morts. Savoir aide. La peur desserre son étreinte.",
+              "failure": "{actor} tente de raisonner la peur. La peur n’écoute pas, pas aujourd’hui.",
+              "critical-failure": "Y penser ne fait que la nourrir. Cette nuit-là, {actor} ne dort pas, et la peur s’enracine."
+            },
+            "away": {
+              "auto": "{actor} se détourne. Pas aujourd’hui."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La peur reste en arrière, à sa place.",
+        "success": "La compagnie reprend la route, un peu plus légère.",
+        "failure": "La compagnie reprend la route, et la peur la suit.",
+        "critical-failure": "La compagnie reprend la route en silence.",
+        "auto": "La compagnie reprend la route, et personne n’en dit un mot."
+      }
+    },
+    "fear-heights-bridge": {
+      "nodes": {
+        "start": {
+          "text": "Un pont de cordes se balance au-dessus d’une gorge : le seul passage à une journée de marche. Les planches sont vieilles. Le vent n’a aucune pitié. {actor} agrippe le premier poteau et regarde en bas.",
+          "options": {
+            "face": "Traverser sans regarder en bas",
+            "think": "Éprouver chaque planche d’abord",
+            "away": "Prendre le long chemin"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "{actor} s’avance jusque devant le vide et y reste, à respirer lentement, jusqu’à ce que la peur n’ait plus rien à dire. Quelque chose de très ancien lâche prise.",
+              "success": "Cela prend longtemps. Mais {actor} tient bon devant le vide sans détourner les yeux, et la peur recule.",
+              "failure": "{actor} s’approche, plus près que jamais, puis doit faire demi-tour en tremblant. Ce sera pour un autre jour.",
+              "critical-failure": "À mi-chemin, la peur revient d’un coup. {actor} s’enfuit, et elle suit, plus forte qu’avant."
+            },
+            "think": {
+              "critical-success": "{actor} regarde le vide comme on regarde un outil : une chose à connaître, à mesurer, à utiliser. La peur ne trouve plus de prise.",
+              "success": "Pas à pas, {actor} apprend à connaître le vide. Savoir aide. La peur desserre son étreinte.",
+              "failure": "{actor} tente de raisonner la peur. La peur n’écoute pas, pas aujourd’hui.",
+              "critical-failure": "Y penser ne fait que la nourrir. Cette nuit-là, {actor} ne dort pas, et la peur s’enracine."
+            },
+            "away": {
+              "auto": "{actor} se détourne. Pas aujourd’hui."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La peur reste en arrière, à sa place.",
+        "success": "La compagnie reprend la route, un peu plus légère.",
+        "failure": "La compagnie reprend la route, et la peur la suit.",
+        "critical-failure": "La compagnie reprend la route en silence.",
+        "auto": "La compagnie reprend la route, et personne n’en dit un mot."
+      }
+    },
+    "fear-heights-tower": {
+      "nodes": {
+        "start": {
+          "text": "Une tour de guet se dresse sur la colline, son échelle encore intacte. Du sommet, dit-on, on voit trois vallées et toutes les routes. Là-haut, le vent siffle entre les planches. {actor} pose le pied sur le premier barreau.",
+          "options": {
+            "face": "Grimper jusqu’en haut",
+            "think": "Monter lentement en comptant les barreaux",
+            "away": "Rester au sol"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "{actor} s’avance jusque devant le vide et y reste, à respirer lentement, jusqu’à ce que la peur n’ait plus rien à dire. Quelque chose de très ancien lâche prise.",
+              "success": "Cela prend longtemps. Mais {actor} tient bon devant le vide sans détourner les yeux, et la peur recule.",
+              "failure": "{actor} s’approche, plus près que jamais, puis doit faire demi-tour en tremblant. Ce sera pour un autre jour.",
+              "critical-failure": "À mi-chemin, la peur revient d’un coup. {actor} s’enfuit, et elle suit, plus forte qu’avant."
+            },
+            "think": {
+              "critical-success": "{actor} regarde le vide comme on regarde un outil : une chose à connaître, à mesurer, à utiliser. La peur ne trouve plus de prise.",
+              "success": "Pas à pas, {actor} apprend à connaître le vide. Savoir aide. La peur desserre son étreinte.",
+              "failure": "{actor} tente de raisonner la peur. La peur n’écoute pas, pas aujourd’hui.",
+              "critical-failure": "Y penser ne fait que la nourrir. Cette nuit-là, {actor} ne dort pas, et la peur s’enracine."
+            },
+            "away": {
+              "auto": "{actor} se détourne. Pas aujourd’hui."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La peur reste en arrière, à sa place.",
+        "success": "La compagnie reprend la route, un peu plus légère.",
+        "failure": "La compagnie reprend la route, et la peur la suit.",
+        "critical-failure": "La compagnie reprend la route en silence.",
+        "auto": "La compagnie reprend la route, et personne n’en dit un mot."
+      }
+    },
+    "fear-crowds-fair": {
+      "nodes": {
+        "start": {
+          "text": "Une foire aux chevaux remplit la place du village : épaule contre épaule, des cris, de la poussière. La compagnie a besoin d’une mule. Le marchand se tient au beau milieu. C’est {actor} qui s’y connaît en mules.",
+          "options": {
+            "face": "Fendre la foule",
+            "think": "Trouver un coin calme et attendre",
+            "away": "Laisser quelqu’un d’autre y aller"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "{actor} s’avance jusque devant la foule et y reste, à respirer lentement, jusqu’à ce que la peur n’ait plus rien à dire. Quelque chose de très ancien lâche prise.",
+              "success": "Cela prend longtemps. Mais {actor} tient bon devant la foule sans détourner les yeux, et la peur recule.",
+              "failure": "{actor} s’approche, plus près que jamais, puis doit faire demi-tour en tremblant. Ce sera pour un autre jour.",
+              "critical-failure": "À mi-chemin, la peur revient d’un coup. {actor} s’enfuit, et elle suit, plus forte qu’avant."
+            },
+            "think": {
+              "critical-success": "{actor} regarde la foule comme on regarde un outil : une chose à connaître, à mesurer, à utiliser. La peur ne trouve plus de prise.",
+              "success": "Pas à pas, {actor} apprend à connaître la foule. Savoir aide. La peur desserre son étreinte.",
+              "failure": "{actor} tente de raisonner la peur. La peur n’écoute pas, pas aujourd’hui.",
+              "critical-failure": "Y penser ne fait que la nourrir. Cette nuit-là, {actor} ne dort pas, et la peur s’enracine."
+            },
+            "away": {
+              "auto": "{actor} se détourne. Pas aujourd’hui."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La peur reste en arrière, à sa place.",
+        "success": "La compagnie reprend la route, un peu plus légère.",
+        "failure": "La compagnie reprend la route, et la peur la suit.",
+        "critical-failure": "La compagnie reprend la route en silence.",
+        "auto": "La compagnie reprend la route, et personne n’en dit un mot."
+      }
+    },
+    "fear-crowds-sermon": {
+      "nodes": {
+        "start": {
+          "text": "Un prêcheur attire la foule au carrefour. La foule se serre, chaude et bruyante. Quelqu’un pousse {actor} vers le premier rang. Le prêcheur cherche un volontaire.",
+          "options": {
+            "face": "Monter devant tout le monde",
+            "think": "Respirer, et ne regarder qu’un visage à la fois",
+            "away": "Se glisser hors de la foule"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "{actor} s’avance jusque devant la foule et y reste, à respirer lentement, jusqu’à ce que la peur n’ait plus rien à dire. Quelque chose de très ancien lâche prise.",
+              "success": "Cela prend longtemps. Mais {actor} tient bon devant la foule sans détourner les yeux, et la peur recule.",
+              "failure": "{actor} s’approche, plus près que jamais, puis doit faire demi-tour en tremblant. Ce sera pour un autre jour.",
+              "critical-failure": "À mi-chemin, la peur revient d’un coup. {actor} s’enfuit, et elle suit, plus forte qu’avant."
+            },
+            "think": {
+              "critical-success": "{actor} regarde la foule comme on regarde un outil : une chose à connaître, à mesurer, à utiliser. La peur ne trouve plus de prise.",
+              "success": "Pas à pas, {actor} apprend à connaître la foule. Savoir aide. La peur desserre son étreinte.",
+              "failure": "{actor} tente de raisonner la peur. La peur n’écoute pas, pas aujourd’hui.",
+              "critical-failure": "Y penser ne fait que la nourrir. Cette nuit-là, {actor} ne dort pas, et la peur s’enracine."
+            },
+            "away": {
+              "auto": "{actor} se détourne. Pas aujourd’hui."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La peur reste en arrière, à sa place.",
+        "success": "La compagnie reprend la route, un peu plus légère.",
+        "failure": "La compagnie reprend la route, et la peur la suit.",
+        "critical-failure": "La compagnie reprend la route en silence.",
+        "auto": "La compagnie reprend la route, et personne n’en dit un mot."
+      }
+    },
+    "fear-closed-mine": {
+      "nodes": {
+        "start": {
+          "text": "Une vieille mine s’ouvre dans la colline, ses étais gémissent. Une lampe pend encore à l’entrée. Au-delà court un boyau étroit où, disent les gens du coin, les mineurs ont laissé leur dernière paie. {actor} devrait ramper.",
+          "options": {
+            "face": "Ramper à l’intérieur",
+            "think": "Compter les étais et respirer",
+            "away": "Laisser la mine au noir"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "{actor} s’avance jusque devant ces murs serrés et y reste, à respirer lentement, jusqu’à ce que la peur n’ait plus rien à dire. Quelque chose de très ancien lâche prise.",
+              "success": "Cela prend longtemps. Mais {actor} tient bon devant ces murs serrés sans détourner les yeux, et la peur recule.",
+              "failure": "{actor} s’approche, plus près que jamais, puis doit faire demi-tour en tremblant. Ce sera pour un autre jour.",
+              "critical-failure": "À mi-chemin, la peur revient d’un coup. {actor} s’enfuit, et elle suit, plus forte qu’avant."
+            },
+            "think": {
+              "critical-success": "{actor} regarde ces murs serrés comme on regarde un outil : une chose à connaître, à mesurer, à utiliser. La peur ne trouve plus de prise.",
+              "success": "Pas à pas, {actor} apprend à connaître ces murs serrés. Savoir aide. La peur desserre son étreinte.",
+              "failure": "{actor} tente de raisonner la peur. La peur n’écoute pas, pas aujourd’hui.",
+              "critical-failure": "Y penser ne fait que la nourrir. Cette nuit-là, {actor} ne dort pas, et la peur s’enracine."
+            },
+            "away": {
+              "auto": "{actor} se détourne. Pas aujourd’hui."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La peur reste en arrière, à sa place.",
+        "success": "La compagnie reprend la route, un peu plus légère.",
+        "failure": "La compagnie reprend la route, et la peur la suit.",
+        "critical-failure": "La compagnie reprend la route en silence.",
+        "auto": "La compagnie reprend la route, et personne n’en dit un mot."
+      }
+    },
+    "fear-closed-cellar": {
+      "nodes": {
+        "start": {
+          "text": "Un orage pousse la compagnie dans une cave de ferme, et la porte se coince derrière elle. Noir, humide, poutres basses. Les autres en plaisantent. Pas {actor}.",
+          "options": {
+            "face": "S’asseoir dans le noir et attendre",
+            "think": "Dégager la porte",
+            "away": "Frapper à la porte jusqu’à ce qu’on vienne"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "{actor} s’avance jusque devant ces murs serrés et y reste, à respirer lentement, jusqu’à ce que la peur n’ait plus rien à dire. Quelque chose de très ancien lâche prise.",
+              "success": "Cela prend longtemps. Mais {actor} tient bon devant ces murs serrés sans détourner les yeux, et la peur recule.",
+              "failure": "{actor} s’approche, plus près que jamais, puis doit faire demi-tour en tremblant. Ce sera pour un autre jour.",
+              "critical-failure": "À mi-chemin, la peur revient d’un coup. {actor} s’enfuit, et elle suit, plus forte qu’avant."
+            },
+            "think": {
+              "critical-success": "{actor} regarde ces murs serrés comme on regarde un outil : une chose à connaître, à mesurer, à utiliser. La peur ne trouve plus de prise.",
+              "success": "Pas à pas, {actor} apprend à connaître ces murs serrés. Savoir aide. La peur desserre son étreinte.",
+              "failure": "{actor} tente de raisonner la peur. La peur n’écoute pas, pas aujourd’hui.",
+              "critical-failure": "Y penser ne fait que la nourrir. Cette nuit-là, {actor} ne dort pas, et la peur s’enracine."
+            },
+            "away": {
+              "auto": "{actor} se détourne. Pas aujourd’hui."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La peur reste en arrière, à sa place.",
+        "success": "La compagnie reprend la route, un peu plus légère.",
+        "failure": "La compagnie reprend la route, et la peur la suit.",
+        "critical-failure": "La compagnie reprend la route en silence.",
+        "auto": "La compagnie reprend la route, et personne n’en dit un mot."
+      }
+    },
+    "curse-blood-witch": {
+      "nodes": {
+        "start": {
+          "text": "Une sorcière des haies sent la malédiction sur {actor} depuis l’autre côté du chemin. Elle peut l’extraire, dit-elle, avec du sang, du sel et une longue nuit. Cela fera mal. Elle ne demande pas d’argent.",
+          "options": {
+            "face": "Endurer la longue nuit",
+            "think": "L’aider dans le rite",
+            "away": "La remercier et passer son chemin"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "La nuit est longue et elle fait mal, comme promis. À l’aube, {actor} sent son sang couler pur, et il ne reste qu’une fatigue que le sommeil guérira.",
+              "success": "C’est dur. Mais {actor} sent quelque chose se dénouer dans ses veines, puis lâcher.",
+              "failure": "La malédiction tient bon. {actor} en ressort blême, à bout de forces.",
+              "critical-failure": "La malédiction se défend, et s’enfonce plus profond. Au matin, {actor} grelotte."
+            },
+            "think": {
+              "critical-success": "{actor} trouve le nœud qui tient la malédiction. Fil après fil, il se défait.",
+              "success": "{actor} comprend comment tient la malédiction, et c’est la moitié du travail. Elle cède.",
+              "failure": "Les vieux mots n’ont aucun sens ce soir. La malédiction attend.",
+              "critical-failure": "Un mot de travers, et la malédiction se réveille. Elle est furieuse, à présent."
+            },
+            "away": {
+              "auto": "{actor} passe son chemin. La malédiction suit."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie reprend la route, et le matin est clair.",
+        "success": "La compagnie reprend la route, un peu plus légère.",
+        "failure": "La compagnie reprend la route, et la malédiction avec elle.",
+        "critical-failure": "La compagnie reprend la route en silence.",
+        "auto": "La compagnie reprend la route."
+      }
+    },
+    "curse-blood-spring": {
+      "nodes": {
+        "start": {
+          "text": "Une source coule rouge entre les pierres. Les vieilles histoires disent qu’elle lave ce que le sang a lié. {actor} s’agenouille au bord. L’eau est tiède.",
+          "options": {
+            "face": "S’y baigner à minuit",
+            "think": "Lire les pierres autour",
+            "away": "Passer son chemin"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "La nuit est longue et elle fait mal, comme promis. À l’aube, {actor} sent son sang couler pur, et il ne reste qu’une fatigue que le sommeil guérira.",
+              "success": "C’est dur. Mais {actor} sent quelque chose se dénouer dans ses veines, puis lâcher.",
+              "failure": "La malédiction tient bon. {actor} en ressort blême, à bout de forces.",
+              "critical-failure": "La malédiction se défend, et s’enfonce plus profond. Au matin, {actor} grelotte."
+            },
+            "think": {
+              "critical-success": "{actor} trouve le nœud qui tient la malédiction. Fil après fil, il se défait.",
+              "success": "{actor} comprend comment tient la malédiction, et c’est la moitié du travail. Elle cède.",
+              "failure": "Les vieux mots n’ont aucun sens ce soir. La malédiction attend.",
+              "critical-failure": "Un mot de travers, et la malédiction se réveille. Elle est furieuse, à présent."
+            },
+            "away": {
+              "auto": "{actor} passe son chemin. La malédiction suit."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie reprend la route, et le matin est clair.",
+        "success": "La compagnie reprend la route, un peu plus légère.",
+        "failure": "La compagnie reprend la route, et la malédiction avec elle.",
+        "critical-failure": "La compagnie reprend la route en silence.",
+        "auto": "La compagnie reprend la route."
+      }
+    },
+    "nightmares-sleepwalk": {
+      "nodes": {
+        "start": {
+          "text": "Au milieu de la nuit, on trouve {actor} en train de marcher vers le bord du camp. Les yeux sont ouverts. La voix parle à quelqu’un qui n’est pas là. Le feu est presque éteint.",
+          "options": {
+            "face": "Raconter le rêve, en entier",
+            "think": "Affronter le rêve sans dormir",
+            "away": "Retourner dormir"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "Cette nuit-là, pour la première fois depuis longtemps, {actor} dort jusqu’au matin. Le rêve ne revient pas.",
+              "success": "Le dire à voix haute lui ôte quelque chose. {actor} dort mieux, et les nuits se font plus calmes.",
+              "failure": "Le rêve revient, le même qu’avant. Rien n’a changé.",
+              "critical-failure": "Le rêve revient, pire. Il y a de nouveaux visages, maintenant."
+            },
+            "think": {
+              "critical-success": "{actor} regarde le rêve en face, sans dormir. Il rétrécit jusqu’à n’être plus qu’un souvenir.",
+              "success": "{actor} apprend le rêve par cœur. Il perd ses dents.",
+              "failure": "{actor} veille toute la nuit. Le rêve attend, simplement.",
+              "critical-failure": "{actor} ne dort pas du tout. Le rêve vient quand même, en plein jour."
+            },
+            "away": {
+              "auto": "{actor} retourne dormir. Peut-être que cette nuit sera différente."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie reprend la route, reposée.",
+        "success": "La compagnie reprend la route.",
+        "failure": "La compagnie reprend la route, fatiguée.",
+        "critical-failure": "La compagnie reprend la route, et {actor} ne quitte pas les ombres des yeux.",
+        "auto": "La compagnie reprend la route."
+      }
+    },
+    "nightmares-shrine": {
+      "nodes": {
+        "start": {
+          "text": "Un sanctuaire aux dieux du sommeil se dresse dans un bois de bouleaux, couvert de rubans. Les pèlerins y laissent leurs mauvais rêves, noués. Il y en a des centaines. {actor} tient un ruban et hésite.",
+          "options": {
+            "face": "Faire le nœud et nommer le rêve",
+            "think": "Lire les vieilles prières",
+            "away": "Laisser le ruban"
+          },
+          "outcomes": {
+            "face": {
+              "critical-success": "Cette nuit-là, pour la première fois depuis longtemps, {actor} dort jusqu’au matin. Le rêve ne revient pas.",
+              "success": "Le dire à voix haute lui ôte quelque chose. {actor} dort mieux, et les nuits se font plus calmes.",
+              "failure": "Le rêve revient, le même qu’avant. Rien n’a changé.",
+              "critical-failure": "Le rêve revient, pire. Il y a de nouveaux visages, maintenant."
+            },
+            "think": {
+              "critical-success": "{actor} regarde le rêve en face, sans dormir. Il rétrécit jusqu’à n’être plus qu’un souvenir.",
+              "success": "{actor} apprend le rêve par cœur. Il perd ses dents.",
+              "failure": "{actor} veille toute la nuit. Le rêve attend, simplement.",
+              "critical-failure": "{actor} ne dort pas du tout. Le rêve vient quand même, en plein jour."
+            },
+            "away": {
+              "auto": "{actor} retourne dormir. Peut-être que cette nuit sera différente."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie reprend la route, reposée.",
+        "success": "La compagnie reprend la route.",
+        "failure": "La compagnie reprend la route, fatiguée.",
+        "critical-failure": "La compagnie reprend la route, et {actor} ne quitte pas les ombres des yeux.",
+        "auto": "La compagnie reprend la route."
+      }
+    },
+    "vow-truth-gate": {
+      "nodes": {
+        "start": {
+          "text": "Au péage, un garde demande d’où vient la compagnie. La vraie réponse coûtera cher. Un mensonge ne coûterait rien. Tout le monde regarde {actor}, dont le serment interdit de mentir.",
+          "options": {
+            "keep": "Dire la vérité, et payer",
+            "break": "Mentir, rien qu’une fois"
+          },
+          "outcomes": {
+            "keep": {
+              "critical-success": "{actor} tient parole, et cela coûte. Mais une fois la chose faite, le vœu pèse moins, comme une dette réglée. Il a été tenu assez longtemps : il se dénoue.",
+              "success": "Ce n’est ni facile ni gratuit, mais {actor} tient son vœu. Quelque chose s’apaise : le serment a été honoré.",
+              "failure": "{actor} tient son vœu, mais maladroitement, et la compagnie le paie. Le vœu tient ; personne n’en est reconnaissant.",
+              "critical-failure": "{actor} tient son vœu, et cela tourne mal. Personne ne remercie personne."
+            },
+            "break": {
+              "critical-success": "{actor} le fait, et ça marche. C’est plus tard seulement que le silence s’installe.",
+              "success": "{actor} le fait. Cela marche, à peu près. Personne n’en reparle.",
+              "failure": "{actor} le fait. Cela n’en valait même pas la peine.",
+              "critical-failure": "{actor} le fait, et tout tourne mal quand même. Le vœu est rompu pour rien."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie reprend la route, et la route semble plus large.",
+        "success": "La compagnie reprend la route.",
+        "failure": "La compagnie reprend la route, plus pauvre et silencieuse.",
+        "critical-failure": "La compagnie reprend la route, et personne ne se retourne."
+      }
+    },
+    "vow-truth-widow": {
+      "nodes": {
+        "start": {
+          "text": "Une veuve demande à {actor} si son fils est mort courageusement. Ce n’est pas le cas. Un pieux mensonge lui rendrait le sommeil. Elle attend, les deux mains sur le cœur.",
+          "options": {
+            "keep": "Lui dire la vérité, avec douceur",
+            "break": "Lui dire qu’il fut un héros"
+          },
+          "outcomes": {
+            "keep": {
+              "critical-success": "{actor} tient parole, et cela coûte. Mais une fois la chose faite, le vœu pèse moins, comme une dette réglée. Il a été tenu assez longtemps : il se dénoue.",
+              "success": "Ce n’est ni facile ni gratuit, mais {actor} tient son vœu. Quelque chose s’apaise : le serment a été honoré.",
+              "failure": "{actor} tient son vœu, mais maladroitement, et la compagnie le paie. Le vœu tient ; personne n’en est reconnaissant.",
+              "critical-failure": "{actor} tient son vœu, et cela tourne mal. Personne ne remercie personne."
+            },
+            "break": {
+              "critical-success": "{actor} le fait, et ça marche. C’est plus tard seulement que le silence s’installe.",
+              "success": "{actor} le fait. Cela marche, à peu près. Personne n’en reparle.",
+              "failure": "{actor} le fait. Cela n’en valait même pas la peine.",
+              "critical-failure": "{actor} le fait, et tout tourne mal quand même. Le vœu est rompu pour rien."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie reprend la route, et la route semble plus large.",
+        "success": "La compagnie reprend la route.",
+        "failure": "La compagnie reprend la route, plus pauvre et silencieuse.",
+        "critical-failure": "La compagnie reprend la route, et personne ne se retourne."
+      }
+    },
+    "vow-mercy-bandit": {
+      "nodes": {
+        "start": {
+          "text": "Un brigand gît à terre devant {actor} et supplie. C’est lui qui a blessé la compagnie sur la route. Les autres disent d’en finir. Mais {actor} a juré de ne jamais prendre une vie qui pouvait être épargnée.",
+          "options": {
+            "keep": "L’épargner, et le ligoter",
+            "break": "En finir"
+          },
+          "outcomes": {
+            "keep": {
+              "critical-success": "{actor} tient parole, et cela coûte. Mais une fois la chose faite, le vœu pèse moins, comme une dette réglée. Il a été tenu assez longtemps : il se dénoue.",
+              "success": "Ce n’est ni facile ni gratuit, mais {actor} tient son vœu. Quelque chose s’apaise : le serment a été honoré.",
+              "failure": "{actor} tient son vœu, mais maladroitement, et la compagnie le paie. Le vœu tient ; personne n’en est reconnaissant.",
+              "critical-failure": "{actor} tient son vœu, et cela tourne mal. Personne ne remercie personne."
+            },
+            "break": {
+              "critical-success": "{actor} le fait, et ça marche. C’est plus tard seulement que le silence s’installe.",
+              "success": "{actor} le fait. Cela marche, à peu près. Personne n’en reparle.",
+              "failure": "{actor} le fait. Cela n’en valait même pas la peine.",
+              "critical-failure": "{actor} le fait, et tout tourne mal quand même. Le vœu est rompu pour rien."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie reprend la route, et la route semble plus large.",
+        "success": "La compagnie reprend la route.",
+        "failure": "La compagnie reprend la route, plus pauvre et silencieuse.",
+        "critical-failure": "La compagnie reprend la route, et personne ne se retourne."
+      }
+    },
+    "vow-mercy-rope": {
+      "nodes": {
+        "start": {
+          "text": "Des villageois ont attrapé un voleur qui a pris leur grain d’hiver. Ils veulent le pendre. Ils tendent la corde à {actor}, pour qu’aucun voisin n’ait à le faire. Le voleur est à peine plus qu’un gamin.",
+          "options": {
+            "keep": "Plaider pour sa vie",
+            "break": "Prendre la corde"
+          },
+          "outcomes": {
+            "keep": {
+              "critical-success": "{actor} tient parole, et cela coûte. Mais une fois la chose faite, le vœu pèse moins, comme une dette réglée. Il a été tenu assez longtemps : il se dénoue.",
+              "success": "Ce n’est ni facile ni gratuit, mais {actor} tient son vœu. Quelque chose s’apaise : le serment a été honoré.",
+              "failure": "{actor} tient son vœu, mais maladroitement, et la compagnie le paie. Le vœu tient ; personne n’en est reconnaissant.",
+              "critical-failure": "{actor} tient son vœu, et cela tourne mal. Personne ne remercie personne."
+            },
+            "break": {
+              "critical-success": "{actor} le fait, et ça marche. C’est plus tard seulement que le silence s’installe.",
+              "success": "{actor} le fait. Cela marche, à peu près. Personne n’en reparle.",
+              "failure": "{actor} le fait. Cela n’en valait même pas la peine.",
+              "critical-failure": "{actor} le fait, et tout tourne mal quand même. Le vœu est rompu pour rien."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie reprend la route, et la route semble plus large.",
+        "success": "La compagnie reprend la route.",
+        "failure": "La compagnie reprend la route, plus pauvre et silencieuse.",
+        "critical-failure": "La compagnie reprend la route, et personne ne se retourne."
+      }
+    },
+    "vow-poverty-purse": {
+      "nodes": {
+        "start": {
+          "text": "Un voyageur mort gît au bord du chemin. Il porte encore une bourse bien pleine. Personne n’en saurait rien. {actor} a juré de ne rien posséder au-delà de ce que la route exige.",
+          "options": {
+            "keep": "L’enterrer avec sa bourse",
+            "break": "Prendre la bourse"
+          },
+          "outcomes": {
+            "keep": {
+              "critical-success": "{actor} tient parole, et cela coûte. Mais une fois la chose faite, le vœu pèse moins, comme une dette réglée. Il a été tenu assez longtemps : il se dénoue.",
+              "success": "Ce n’est ni facile ni gratuit, mais {actor} tient son vœu. Quelque chose s’apaise : le serment a été honoré.",
+              "failure": "{actor} tient son vœu, mais maladroitement, et la compagnie le paie. Le vœu tient ; personne n’en est reconnaissant.",
+              "critical-failure": "{actor} tient son vœu, et cela tourne mal. Personne ne remercie personne."
+            },
+            "break": {
+              "critical-success": "{actor} le fait, et ça marche. C’est plus tard seulement que le silence s’installe.",
+              "success": "{actor} le fait. Cela marche, à peu près. Personne n’en reparle.",
+              "failure": "{actor} le fait. Cela n’en valait même pas la peine.",
+              "critical-failure": "{actor} le fait, et tout tourne mal quand même. Le vœu est rompu pour rien."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie reprend la route, et la route semble plus large.",
+        "success": "La compagnie reprend la route.",
+        "failure": "La compagnie reprend la route, plus pauvre et silencieuse.",
+        "critical-failure": "La compagnie reprend la route, et personne ne se retourne."
+      }
+    },
+    "vow-poverty-reward": {
+      "nodes": {
+        "start": {
+          "text": "Le marchand que la compagnie a sauvé tient à payer une récompense à {actor}. Elle est belle. Il la compte devant tout le monde. La foule applaudit.",
+          "options": {
+            "keep": "La refuser, et demander qu’elle aille aux pauvres",
+            "break": "L’accepter"
+          },
+          "outcomes": {
+            "keep": {
+              "critical-success": "{actor} tient parole, et cela coûte. Mais une fois la chose faite, le vœu pèse moins, comme une dette réglée. Il a été tenu assez longtemps : il se dénoue.",
+              "success": "Ce n’est ni facile ni gratuit, mais {actor} tient son vœu. Quelque chose s’apaise : le serment a été honoré.",
+              "failure": "{actor} tient son vœu, mais maladroitement, et la compagnie le paie. Le vœu tient ; personne n’en est reconnaissant.",
+              "critical-failure": "{actor} tient son vœu, et cela tourne mal. Personne ne remercie personne."
+            },
+            "break": {
+              "critical-success": "{actor} le fait, et ça marche. C’est plus tard seulement que le silence s’installe.",
+              "success": "{actor} le fait. Cela marche, à peu près. Personne n’en reparle.",
+              "failure": "{actor} le fait. Cela n’en valait même pas la peine.",
+              "critical-failure": "{actor} le fait, et tout tourne mal quand même. Le vœu est rompu pour rien."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie reprend la route, et la route semble plus large.",
+        "success": "La compagnie reprend la route.",
+        "failure": "La compagnie reprend la route, plus pauvre et silencieuse.",
+        "critical-failure": "La compagnie reprend la route, et personne ne se retourne."
+      }
     }
   },
   "villains": {
@@ -10461,6 +11223,24 @@
             ]
           }
         }
+      },
+      "nightmare": {
+        "critical-success": [
+          "Le rêve vient, comme toujours, mais {actor} se redresse et l’attend au coin du feu. Rien d’autre ne vient dans la nuit, et tout le monde se réveille reposé.",
+          "{actor} somnole, rêve, se réveille, et tient le rêve à distance jusqu’à l’aube. Le camp dort profondément."
+        ],
+        "success": [
+          "Entre deux cauchemars, {actor} garde un œil sur le noir. Rien ne vient.",
+          "{actor} se réveille en sursaut plus d’une fois, mais à chaque fois fait le tour du camp du regard avant de refermer les yeux. La nuit passe."
+        ],
+        "failure": [
+          "Le cauchemar entraîne {actor} au fond, et le feu s’éteint. Quelque chose se glisse jusqu’aux vivres dans le noir.",
+          "{actor} lutte contre le rêve toute la nuit et se réveille à bout de forces. Les rations laissées près du feu ont disparu."
+        ],
+        "critical-failure": [
+          "{actor} se réveille en hurlant, frappe le rêve à l’aveugle, et quelqu’un est blessé dans le noir.",
+          "Le cauchemar entraîne {actor} hors du camp. La recherche, dans le noir, coûte une blessure à quelqu’un."
+        ]
       }
     }
   },
@@ -11874,6 +12654,342 @@
         "Quelques pièces achètent le silence, du moins pour l’instant.",
         "Les témoins sont payés, et l’histoire ne va pas plus loin."
       ]
+    }
+  },
+  "afflictions": {
+    "phobia-fire": {
+      "label": "Peur du feu",
+      "hint": "Ne mène pas ce qui approche des flammes tant que quelqu’un d’autre le peut ; si on l’y pousse, s’y prend mal.",
+      "blocked": "{actor} ne peut pas approcher des flammes.",
+      "burden": [
+        "Les flammes sont proches, et {actor} a les mains qui tremblent.",
+        "{actor} tressaille à chaque étincelle."
+      ],
+      "gained": [
+        "Depuis ce jour, {actor} ne peut plus regarder un feu sans tressaillir."
+      ],
+      "deepened": ["La peur du feu s’enracine plus profond chez {actor}."],
+      "eased": ["Les flammes effraient un peu moins {actor} désormais."],
+      "overcome": [
+        "{actor} peut de nouveau s’asseoir près d’un feu sans crainte."
+      ],
+      "epilogue": {
+        "carried": [
+          "{name} n’a plus jamais allumé un feu sans l’aide de quelqu’un."
+        ],
+        "overcome": [
+          "{name} tient une forge aujourd’hui, comble de l’ironie, et en rit volontiers."
+        ]
+      },
+      "title": "Dompte-Feu"
+    },
+    "phobia-water": {
+      "label": "Peur de l’eau profonde",
+      "hint": "Ne mène pas ce qui oblige à nager ou plonger tant que quelqu’un d’autre le peut ; si on l’y pousse, s’y prend mal.",
+      "blocked": "{actor} ne peut pas affronter l’eau profonde.",
+      "burden": [
+        "L’eau est profonde ici, et {actor} la sent se refermer.",
+        "{actor} garde les yeux sur l’autre rive et ne respire plus."
+      ],
+      "gained": [
+        "Depuis ce jour, {actor} ne peut plus regarder une eau profonde sans pâlir."
+      ],
+      "deepened": ["La peur de l’eau profonde serre {actor} plus fort."],
+      "eased": ["L’eau profonde effraie un peu moins {actor} désormais."],
+      "overcome": ["{actor} peut de nouveau nager, et le fait en riant."],
+      "epilogue": {
+        "carried": [
+          "{name} a choisi une maison loin de toute rivière, sans jamais dire pourquoi."
+        ],
+        "overcome": [
+          "{name} fait passer les voyageurs sur une large rivière aujourd’hui, et chante en ramant."
+        ]
+      },
+      "title": "Brave-Flots"
+    },
+    "phobia-undead": {
+      "label": "Peur des morts",
+      "hint": "Ne mène pas ce qui passe parmi les tombes et les morts sans repos tant que quelqu’un d’autre le peut ; si on l’y pousse, s’y prend mal.",
+      "blocked": "{actor} ne peut pas affronter les morts.",
+      "burden": [
+        "Les morts sont proches, et {actor} sent leur froid.",
+        "{actor} ne cesse de jeter des regards vers les tombes."
+      ],
+      "gained": [
+        "Depuis ce jour, {actor} ne peut plus passer près d’une tombe sans frissonner."
+      ],
+      "deepened": [
+        "Les morts reviennent hanter {actor}, plus souvent qu’avant."
+      ],
+      "eased": ["Les morts pèsent un peu moins sur {actor} désormais."],
+      "overcome": [
+        "{actor} peut regarder les morts en face, à présent, et leur souhaiter la paix."
+      ],
+      "epilogue": {
+        "carried": ["{name} a toujours dormi avec une lampe allumée."],
+        "overcome": [
+          "{name} entretient un cimetière aujourd’hui, et parle à ceux qui y dorment."
+        ]
+      },
+      "title": "Passe-Tombes"
+    },
+    "phobia-heights": {
+      "label": "Peur du vide",
+      "hint": "Ne mène pas une escalade ou une traversée au-dessus du vide tant que quelqu’un d’autre le peut ; si on l’y pousse, s’y prend mal.",
+      "blocked": "{actor} ne peut pas affronter le vide.",
+      "burden": [
+        "Le vide est juste là, et {actor} a le vertige.",
+        "{actor} se colle à la paroi et ne regarde pas en bas."
+      ],
+      "gained": [
+        "Depuis ce jour, {actor} ne peut plus regarder en bas, d’où que ce soit."
+      ],
+      "deepened": ["La peur du vide resserre son emprise sur {actor}."],
+      "eased": ["Le vide effraie un peu moins {actor} désormais."],
+      "overcome": [
+        "{actor} peut de nouveau se tenir au bord d’une corniche et profiter de la vue."
+      ],
+      "epilogue": {
+        "carried": [
+          "{name} ne grimpe jamais plus haut qu’un tabouret, et s’en porte très bien."
+        ],
+        "overcome": [
+          "{name} garde un phare sur une falaise aujourd’hui, et en gravit l’escalier chaque soir."
+        ]
+      },
+      "title": "Brave-Cimes"
+    },
+    "phobia-crowds": {
+      "label": "Peur de la foule",
+      "hint": "Ne mène pas ce qui se passe au milieu de la foule tant que quelqu’un d’autre le peut ; si on l’y pousse, s’y prend mal.",
+      "blocked": "{actor} ne peut pas affronter la foule.",
+      "burden": [
+        "Trop de monde, trop près : {actor} respire à peine.",
+        "{actor} garde un œil sur la sortie la plus proche."
+      ],
+      "gained": ["Depuis ce jour, {actor} ne supporte plus la foule."],
+      "deepened": ["La foule pèse sur {actor} plus que jamais."],
+      "eased": ["La foule effraie un peu moins {actor} désormais."],
+      "overcome": [
+        "{actor} peut de nouveau traverser un marché sans que son cœur s’emballe."
+      ],
+      "epilogue": {
+        "carried": [
+          "{name} a passé ses vieux jours dans une cabane à l’orée d’une forêt, et aimait le calme."
+        ],
+        "overcome": [
+          "{name} raconte des histoires les jours de marché, devant les plus grandes foules de la province."
+        ]
+      },
+      "title": "Visage de la foule"
+    },
+    "phobia-closed": {
+      "label": "Peur des lieux clos",
+      "hint": "Ne mène pas ce qui entre dans les grottes, les tunnels ou les caves tant que quelqu’un d’autre le peut ; si on l’y pousse, s’y prend mal.",
+      "blocked": "{actor} ne peut pas affronter les lieux clos.",
+      "burden": [
+        "Les murs sont proches, et {actor} les sent se resserrer.",
+        "{actor} respire trop vite dans le noir."
+      ],
+      "gained": [
+        "Depuis ce jour, {actor} ne supporte plus une porte fermée la nuit."
+      ],
+      "deepened": ["Les lieux clos effraient {actor} plus que jamais."],
+      "eased": ["Les lieux clos effraient un peu moins {actor} désormais."],
+      "overcome": [
+        "{actor} peut de nouveau ramper dans un tunnel sans paniquer."
+      ],
+      "epilogue": {
+        "carried": ["{name} a toujours dormi à la belle étoile, même l’hiver."],
+        "overcome": [
+          "{name} guide les voyageurs dans les vieilles mines aujourd’hui, lampe à la main."
+        ]
+      },
+      "title": "Brave-Galeries"
+    },
+    "handicap-hand": {
+      "label": "Main perdue",
+      "hint": "Le travail à deux mains est difficile : l’arc, la corde, l’escalade.",
+      "blocked": "{actor} ne peut pas faire cela d’une seule main.",
+      "burden": [
+        "{actor} s’en sort d’une seule main, mais de justesse.",
+        "{actor} s’aide des dents, du genou et du moignon, et cela ne suffit pas."
+      ],
+      "gained": ["Le coup coûte une main à {actor}. Elle ne repoussera pas."],
+      "deepened": [
+        "Le moignon fait souffrir {actor} à chaque changement de temps."
+      ],
+      "epilogue": {
+        "carried": [
+          "{name} a appris à tout faire d’une seule main, et certaines choses mieux qu’avant."
+        ]
+      }
+    },
+    "handicap-eye": {
+      "label": "Mauvais œil",
+      "hint": "La vue faiblit au loin : plus de mal à guetter, plus de mal à viser.",
+      "blocked": "{actor} n’y voit pas assez bien pour cela.",
+      "burden": [
+        "{actor} plisse son bon œil, et espère.",
+        "Tout ce qui est loin n’est qu’un flou pour {actor}."
+      ],
+      "gained": [
+        "Le coup laisse à {actor} un œil qui ne voit plus que des ombres."
+      ],
+      "deepened": ["{actor} sent son mauvais œil se voiler un peu plus."],
+      "epilogue": {
+        "carried": [
+          "{name} porte un bandeau orné d’un œil peint, et trouve cela très drôle."
+        ]
+      }
+    },
+    "handicap-mute": {
+      "label": "Mutisme",
+      "hint": "Plus de voix : quelqu’un d’autre doit parler.",
+      "blocked": "{actor} n’a plus de voix pour cela.",
+      "burden": [
+        "{actor} se fait comprendre par gestes, et cela marche à peu près.",
+        "{actor} écrit dans la poussière, et il faut se pencher pour lire."
+      ],
+      "gained": [
+        "Le coup prive {actor} de sa voix. Seul un souffle sort encore."
+      ],
+      "deepened": ["{actor} renonce même à chuchoter."],
+      "epilogue": {
+        "carried": [
+          "{name} parle avec les mains, et les enfants du village ont tous appris à répondre."
+        ]
+      }
+    },
+    "vow-truth": {
+      "label": "Vœu de vérité",
+      "hint": "Serment de ne jamais mentir : mentir romprait le vœu.",
+      "blocked": "{actor} a juré de ne jamais mentir.",
+      "burden": ["{actor} pèse chaque mot."],
+      "broke": [
+        "{actor} ment, et le vœu se brise. Personne d’autre ne l’a entendu craquer, mais {actor}, si."
+      ],
+      "gained": ["{actor} jure de ne plus jamais mentir, quoi qu’il en coûte."],
+      "deepened": [
+        "{actor} renouvelle son vœu de vérité, plus solennellement qu’avant."
+      ],
+      "overcome": [
+        "Le vœu a été tenu assez longtemps : il rend sa liberté à {actor}, avec honneur."
+      ],
+      "epilogue": {
+        "carried": [
+          "{name} n’a jamais menti, pas même par bonté, jusqu’au bout."
+        ],
+        "overcome": [
+          "On dit encore qu’une promesse faite par {name} vaut un contrat scellé."
+        ],
+        "broken": [
+          "{name} a rompu un vœu, un jour, et ne se l’est jamais tout à fait pardonné."
+        ]
+      },
+      "title": "Parole tenue"
+    },
+    "vow-mercy": {
+      "label": "Vœu de clémence",
+      "hint": "Serment de ne jamais prendre une vie qui peut être épargnée : frapper pour tuer romprait le vœu.",
+      "blocked": "{actor} a juré d’épargner toute vie qui peut l’être.",
+      "burden": ["{actor} retient chacun de ses coups."],
+      "broke": ["{actor} frappe pour tuer, et le vœu se brise avec le coup."],
+      "gained": [
+        "{actor} jure de ne plus jamais prendre une vie qui peut être épargnée."
+      ],
+      "deepened": [
+        "{actor} jure de nouveau la clémence, sur le sang déjà versé."
+      ],
+      "overcome": [
+        "Le vœu a été tenu assez longtemps : il rend sa liberté à {actor}, avec honneur."
+      ],
+      "epilogue": {
+        "carried": [
+          "{name} n’a plus jamais versé le sang, et a réglé plus de querelles qu’aucune lame."
+        ],
+        "overcome": [
+          "{name} enseigne aux jeunes que la clémence est une force, et les jeunes écoutent."
+        ],
+        "broken": [
+          "{name} a rompu un vœu, un jour, et ne se l’est jamais tout à fait pardonné."
+        ]
+      },
+      "title": "Main clémente"
+    },
+    "vow-poverty": {
+      "label": "Vœu de pauvreté",
+      "hint": "Serment de ne rien posséder au-delà de ce que la route exige : prendre de l’or romprait le vœu.",
+      "blocked": "{actor} a juré de ne rien posséder.",
+      "burden": ["{actor} touche l’or comme s’il brûlait."],
+      "broke": ["{actor} prend l’or, et le vœu se brise."],
+      "gained": [
+        "{actor} jure de ne rien posséder au-delà de ce que la route exige."
+      ],
+      "deepened": ["{actor} donne le peu qui reste, et jure de nouveau."],
+      "overcome": [
+        "Le vœu a été tenu assez longtemps : il rend sa liberté à {actor}, avec honneur."
+      ],
+      "epilogue": {
+        "carried": [
+          "{name} possède un manteau, un bol et beaucoup d’amis, et ne veut rien de plus."
+        ],
+        "overcome": [
+          "{name} a bâti un hospice avec le premier or jamais gardé."
+        ],
+        "broken": [
+          "{name} a rompu un vœu, un jour, et ne se l’est jamais tout à fait pardonné."
+        ]
+      },
+      "title": "Bourse vide"
+    },
+    "curse-blood": {
+      "label": "Malédiction du sang",
+      "hint": "Soins et magie viennent mal : la malédiction combat chaque sort et chaque bandage.",
+      "blocked": "{actor} ne peut pas risquer cela avec un sang maudit.",
+      "burden": [
+        "{actor} sent la malédiction remuer dans ses veines.",
+        "Le sort tourne à l’aigre en quittant {actor}, et la malédiction ricane."
+      ],
+      "gained": [
+        "{actor} sent quelque chose de froid entrer dans ses veines, et y rester."
+      ],
+      "deepened": [
+        "{actor} sent la malédiction s’enfoncer plus profond dans son sang."
+      ],
+      "eased": ["La malédiction desserre son emprise sur {actor}."],
+      "overcome": ["{actor} sent son sang couler de nouveau, pur."],
+      "epilogue": {
+        "carried": [
+          "{name} a porté la malédiction jusqu’au bout, et l’a maudite en retour chaque matin."
+        ],
+        "overcome": [
+          "{name} garde la cicatrice laissée par le rite, et la montre à qui doute qu’une malédiction puisse être brisée."
+        ]
+      },
+      "title": "Sang délivré"
+    },
+    "nightmares": {
+      "label": "Cauchemars",
+      "hint": "Le sommeil ramène le même rêve : les morts et les lieux sombres sont durs, et certaines veilles aussi.",
+      "blocked": "{actor} n’a pas assez dormi pour cela.",
+      "burden": [
+        "Le rêve de la nuit dernière colle encore à {actor}.",
+        "{actor} revoit le rêve, les yeux grands ouverts."
+      ],
+      "gained": ["Depuis, le même rêve vient chaque nuit visiter {actor}."],
+      "deepened": ["Les cauchemars empirent, et {actor} redoute le noir."],
+      "eased": ["Les cauchemars visitent {actor} moins souvent désormais."],
+      "overcome": ["{actor} dort de nouveau d’une traite."],
+      "epilogue": {
+        "carried": [
+          "{name} se réveille encore avant l’aube, chaque nuit, et écoute le noir."
+        ],
+        "overcome": [
+          "{name} dort comme une pierre aujourd’hui, et ronfle, au désespoir de tout son entourage."
+        ]
+      },
+      "title": "Sommeil retrouvé"
     }
   }
 }

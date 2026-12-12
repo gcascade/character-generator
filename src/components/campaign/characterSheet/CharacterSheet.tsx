@@ -21,7 +21,11 @@ import { DISPLAY_FONT } from '../../../themes/themes';
 import type { Campaign, CampaignState } from '../../../types/campaign';
 import SkillGrid from '../../arena/skillGrid/SkillGrid';
 import HintChip from '../../common/hintChip/HintChip';
-import { ItemChip, LostChips } from '../companySheet/CompanySheet';
+import {
+  AfflictionChips,
+  ItemChip,
+  LostChips,
+} from '../companySheet/CompanySheet';
 import { ConditionMark, FramedPortrait } from '../partyFrames/PartyFrames';
 
 type CharacterSheetProps = {
@@ -196,6 +200,7 @@ const CharacterSheet: FC<CharacterSheetProps> = ({
               />
             )}
             <LostChips state={state} member={member} />
+            <AfflictionChips state={state} member={member} />
             {injuries.map((injury) => (
               <HintChip
                 key={injury.id}

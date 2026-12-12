@@ -1,4 +1,5 @@
 import {
+  afflictedCampaign,
   lostCampaign,
   marksCampaign,
   troubledCampaign,
@@ -37,4 +38,8 @@ export const Lost: Story = {
     const loss = l.state.lost.findLast((x) => !x.recovered)!;
     return { ...l, member: loss.member };
   })(),
+};
+/** Spec 021 stage 4: a fear taken deep, a vow, nightmares overcome. */
+export const Afflicted: Story = {
+  args: afflictedCampaign(),
 };

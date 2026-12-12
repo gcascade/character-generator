@@ -595,3 +595,109 @@ recovered?: boolean }`;
 One PR. Costs are layered on top of existing outcomes (research R4), so the 139 older scenes need no rewrite; tolls
 give choices without a roll (FR-066), and watch nights replace the single line per outcome (FR-067). Stages 4–9 follow
 with `/speckit-tasks` in turn.
+
+---
+
+# Stage 4: lasting afflictions (rules 10)
+
+Goal: members carry afflictions that are not numbers (phobias, handicaps, vows, a blood curse, nightmares). An
+affliction closes some options to its bearer, burdens others (the worse of two rolls, told after it), or breaks a vow;
+it brings scenes of its own, and some can be overcome. Older arcs replay exactly. Rules 9 now belong to graded costs, so
+afflictions take rules 10 (research R5 is otherwise unchanged).
+
+Maintainer rules apply throughout: nothing certain, no threshold the player can feel, no count shown. Every gain is a
+draw under a hidden ceiling, and every overcoming is a scene played and won, never a counter.
+
+**Independent test**: give a member a fear of fire; fire options are led by someone else and the card says why in
+words; with nobody else free, the bearer leads, burdened; a scene to face the fear can end it, and the sheet and the
+epilogue remember it.
+
+## Phase 13: Setup (stage 4)
+
+- [x] T061 Record the rules-9 fixture before any engine change: `rules9` entry in `FIXTURES` of
+      `src/content/campaign.compat.test.ts` (file `src/content/__fixtures__/campaigns-021-rules9.json`), recorded with
+      `RECORD_FIXTURES=rules9`; extend the header comment ("graded costs, before stage 4").
+
+## Phase 14: Foundational (stage 4)
+
+- [x] T062 Types in `src/types/campaign.ts` (data-model "Afflictions"): `AfflictionTag` (fire, water, undead,
+      heights, crowds, closed, speak, twoHands, sight, lie, kill, gold, blood), `AfflictionFamily` (phobia, handicap,
+      vow, curse, nightmares), `AfflictionKind` (`id`, `family`, `blocks`, `burdens`, `breaks?`, `overcome`),
+      `Affliction` (`kind`, `arc`, `since` entry index, `deep?`, `overcome?`, `broken?`), `CampaignMarks.afflictions`
+      (`Record<member, Affliction[]>`); option field `tags?`; effects `{ affliction: id | family }`, `{ overcome: true }`;
+      condition `when.affliction: id | family` (listed in `WHEN_KEYS`); `Entry.afflicted?: { member, kind, how:
+    'burden' | 'broke' | 'gained' | 'deepened' | 'eased' | 'overcome' }` (a list); `OptionView.blocked?: { member,
+    kind }`; `Tuning.afflictions` (chances and weights, below).
+- [x] T063 [P] Data through the builder (outside the repo, idempotent): `CAMPAIGN.afflictions` (6 phobias, hand, eye,
+      mute, 3 vows, blood curse, nightmares; ids append-only), `tuning.afflictions` (`phobiaChance`, `handicapChance`,
+      `bargainChance`, `nightmareChance`, `overcomeWeight`, `ceiling` < 1), `tags` on existing options whose texts show
+      fire, deep water, the dead, heights, crowds or tight places. Implicit tags by skill (persuasion, deception,
+      intimidation → speak; deception → lie; ranged → twoHands; perception → sight; magic, healing → blood) and by kind
+      (a melee option with approach `force` → kill; an option whose success gives gold → gold) are computed in code.
+- [x] T064 Raise `PLOT_RULES` to 10 in `src/content/campaignPlot.ts`; add `hasAfflictions` (rules ≥ 10); keep the
+      compat tests green.
+
+## Phase 15: User Story 4, afflictions (stage 4)
+
+### Tests (write first)
+
+- [x] T065 [P] [US4] `src/content/campaignAfflictions.test.ts` (unit): `tagsOf` (explicit and implicit tags),
+      `afflictionsOf` (open ones, spec 020 injuries read as handicaps), `gainAffliction` (a new kind, or deepens one
+      already carried, never twice the same), `overcome` (a deep affliction eases first; handicaps never go),
+      `leaderOrder` (members not blocked first; nobody free of it → the best one burdened; a vow-bearer leads only when
+      nobody else can and breaks it), draws seeded by `${seed}:affliction:${index}`.
+- [x] T066 [P] [US4] `src/content/campaign.afflictions.test.ts` (engine, mocked dice): a blocked member never leads a
+      tagged option while someone else can, and the view carries `blocked`; alone, the bearer leads burdened (two
+      rolls, the worse kept, `Entry.afflicted` `burden`); a vow broken ends the vow, offends the bearer and is told;
+      critical failures on tagged options can give the matching phobia, lost duel exchanges a handicap, accepted
+      bargains a vow or the blood curse, defeats and deaths nightmares (each a draw, never certain); overcoming scenes
+      are drawn only with a bearer, name them, and a success eases or ends the affliction; rules-9 arcs get none of it;
+      every decision keeps an available option (SC-006, FR-045).
+
+### Engine
+
+- [x] T067 [US4] Create `src/content/campaignAfflictions.ts` (pure): `AFFLICTIONS`, `tagsOf(option)`,
+      `afflictionsOf(state, member)`, `blocksOf` / `burdensOf` / `breaksOf`, `gainAffliction`, `overcome`,
+      `afflictionFor(...)` (which kind a source gives, drawn), `fitsAffliction(when, state, member)`, `bearers(state,
+    when)`, `overcomeOf(state)` (for titles and the epilogue).
+- [x] T068 [US4] Wire into `src/content/campaign.ts` for rules ≥ 10: `bestActor` orders candidates (not blocked first,
+      then burdened, vow-breaking last); `optionView` adds `blocked` (the best-suited member who cannot lead) and
+      `worseOfTwo` for a burdened leader; the roll pushes `Entry.afflicted`; leading a `breaks` tag breaks the vow
+      (discontent, reputation, `broken`); the sources above; effects `{ affliction }` / `{ overcome }`; personal scenes
+      `when.affliction` weigh ×`markWeight` and name a bearer as `{actor}`.
+- [x] T069 [US4] Nightmares at vigils: a watch whose watcher has nightmares may turn into a `nightmare` night (rules ≥ 10
+      only, a weight in `tuning.nights`), told from `vigil.nights.nightmare`.
+
+### Content (builder, outside the repo)
+
+- [x] T070 [US4] Two overcoming scenes per overcomable kind (`since: 10`, personal, `when.affliction`), each with an
+      outcome that eases or ends it on success and can deepen it on a critical failure; locale `afflictions.<id>`
+      (`label`, `hint`, `blocked`, `burden`, `broke`, `gained`, `deepened`, `eased`, `overcome`, `epilogue`, `title`),
+      `vigil.nights.nightmare`; English and French with the French rules, no digits.
+- [x] T071 [P] [US4] Extend `src/data/campaign.test.ts` ("spec 021 stage 4"): every kind has all its texts in both
+      locales with the same placeholders; every overcomable kind has at least two reachable scenes; tags are known;
+      French rules; no digits.
+
+### Interface
+
+- [x] T072 [US4] `campaignText.ts`: `afflictionLine` (blocked line for cards, burden / broke / gained / deepened / eased
+      / overcome after the roll); `OutcomeView` tells them; `ChoiceCards` shows the blocked line under the label, same
+      card shape; `CharacterSheet` and `CompanySheet` list afflictions as `HintChip`s (label + hint, "deep" in words);
+      the Journal's company tab lists them; chronicles and `epilogueOf` remember those overcome (title) and carried.
+- [x] T073 [P] [US4] Stubs `afflictedCampaign(kind)`, `blockedCampaign(kind)`, `overcomeCampaign(kind)`; stories
+      (ChoiceCards blocked, CharacterSheet afflictions, page Afflicted); page test `Campaign.afflictions.test.tsx`
+      (card says who cannot lead and why, sheet lists it, no digit, no odds).
+
+## Phase 16: Polish (stage 4)
+
+- [x] T074 Simulation `src/content/campaign.afflictions.sim.test.ts` (300 campaigns × 3 arcs): share of members with an
+      affliction, gains by source, overcomings, game overs against rules 9 (must not rise by more than a third);
+      record under R5 "Measured (stage 4)" in research.md and tune.
+- [x] T075 [P] Update `CLAUDE.md` with "Campaign spec 021, stage 4: afflictions".
+- [x] T076 Run `npm run test:run` (alone), typecheck, lint, build, `build-storybook`; small screenshots (blocked card,
+      sheet); mark tasks [X], open the PR, wait for green CI, squash-merge, sync.
+
+## Dependencies (stage 4)
+
+- T061 before any engine change; T062–T064 block Phase 15. T065–T066 first. T067 before T068–T069. T070 alongside;
+  T071 after T070. T072 after T068; T073 after T072. T074 after everything.
