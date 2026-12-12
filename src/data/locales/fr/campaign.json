@@ -8426,6 +8426,130 @@
         "critical-failure": "La compagnie repart avec une dette plus lourde que sa bourse.",
         "auto": "La compagnie repart aussi pauvre qu’elle est venue, sans rien devoir à personne."
       }
+    },
+    "recover-pawnshop": {
+      "nodes": {
+        "start": {
+          "text": "Dans la vitrine d’un prêteur sur gages, entre un casque rouillé et un miroir fêlé, se trouve {theLost}. Impossible de s’y tromper. Le prêteur jure que c’est arrivé honnêtement, la semaine dernière, des mains d’un inconnu pressé. Le prix inscrit à la craie est une insulte. Derrière le comptoir, une lourde porte mène à l’arrière-boutique.",
+          "options": {
+            "buy": "Racheter l’objet",
+            "steal": "Reprendre l’objet de nuit"
+          },
+          "outcomes": {
+            "buy": {
+              "critical-success": "{actor} marchande si bien que le prêteur ajoute quelques pièces pour se débarrasser de la compagnie. {TheLost} retrouve sa place.",
+              "success": "{actor} paie sans un mot. {TheLost} revient à la compagnie, et le prêteur sourit en comptant.",
+              "failure": "Le prix monte à chaque question. Les pièces viennent à manquer, et {actor} ne peut rien racheter.",
+              "critical-failure": "Le prêteur prend les pièces, puis appelle la garde. On accuse la compagnie de receler."
+            },
+            "steal": {
+              "critical-success": "De nuit, {actor} se glisse par l’arrière et ressort avec {theLost}. Personne n’en saura jamais rien.",
+              "success": "{actor} récupère {theLost} avant l’aube. Mais un voisin a vu une ombre quitter la boutique, et au matin les langues vont bon train.",
+              "failure": "Une clochette tinte quand {actor} touche le volet. La compagnie quitte la ville sous des regards soupçonneux, les mains vides.",
+              "critical-failure": "La garde attendait dans la boutique. La compagnie est désormais recherchée dans cette ville."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Ce qui était perdu est retrouvé, et la compagnie y gagne même un peu.",
+        "success": "Ce qui était perdu revient entre les mains de la compagnie.",
+        "failure": "La compagnie repart sans ce qu’elle était venue chercher.",
+        "critical-failure": "La compagnie repart les mains vides, et avec des ennuis."
+      }
+    },
+    "recover-camp": {
+      "nodes": {
+        "start": {
+          "text": "De la fumée monte d’un campement au creux d’un vallon. Autour du feu, quelques silhouettes rudes se partagent un tas d’affaires. La compagnie y reconnaît {theLost}. Les brigands rient et se passent une cruche. Leurs armes sont à portée de main.",
+          "options": {
+            "raid": "Charger le camp",
+            "sneak": "S’y glisser pendant leur sommeil"
+          },
+          "outcomes": {
+            "raid": {
+              "critical-success": "La compagnie s’abat sur le camp comme un orage. Les brigands s’enfuient dans le noir en abandonnant {theLost} et une bourse.",
+              "success": "Un combat bref et rude, et {theLost} revient. Cela coûte une entaille à {actor}.",
+              "failure": "Les brigands rendent coup pour coup. {actor} doit reculer en saignant, sans le butin.",
+              "critical-failure": "La charge tourne mal. {actor} prend un coup à la tête, et la compagnie s’éloigne à bout de forces."
+            },
+            "sneak": {
+              "critical-success": "Pas une brindille ne craque. {actor} dégage {theLost} sous le bras d’un brigand endormi, et la compagnie dort tranquille ensuite.",
+              "success": "{actor} entre et ressort au cœur de la nuit. {TheLost} est de retour.",
+              "failure": "Un chien aboie bien avant le feu, et {actor} doit rebrousser chemin. Il faut courir toute la nuit, pour rien.",
+              "critical-failure": "{actor} se prend les pieds dans une corde de tente et réveille tout le camp. La fuite coûte une jambe tordue."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Les brigands sont dispersés, et la compagnie a repris son bien.",
+        "success": "La compagnie quitte le vallon avec ce qui lui revient.",
+        "failure": "Les brigands gardent leur butin, et la compagnie ses bleus.",
+        "critical-failure": "La compagnie quitte le vallon meurtrie, et plus pauvre qu’à l’arrivée."
+      }
+    },
+    "recover-river": {
+      "nodes": {
+        "start": {
+          "text": "Un pêcheur dit avoir vu briller quelque chose dans la rivière, coincé entre deux pierres dans le courant. D’après sa description, ce ne peut être que {theLost}. Quelqu’un a dû s’en débarrasser, de gré ou de force. L’eau est rapide et froide à cet endroit. En aval, la rivière ralentit et s’étale sur des bancs de sable.",
+          "options": {
+            "dive": "Plonger dans la rivière",
+            "track": "Suivre la berge en aval"
+          },
+          "outcomes": {
+            "dive": {
+              "critical-success": "{actor} remonte à bout de souffle, {theLost} dans une main. Dans l’autre, quelques pièces que la rivière avait prises à quelqu’un d’autre.",
+              "success": "L’eau est glacée, et le courant tire fort. {actor} remonte avec {theLost}.",
+              "failure": "{actor} plonge encore et encore. Il n’y a là-dessous que le froid et les pierres.",
+              "critical-failure": "Le courant est mauvais et charrie de la pourriture. {actor} ne trouve rien, et ressort grelottant de fièvre."
+            },
+            "track": {
+              "critical-success": "{actor} lit le courant comme une page. {TheLost} attend sur un banc de sable.",
+              "success": "Après une longue journée le long de la berge, {actor} aperçoit enfin quelque chose au milieu des racines. {TheLost} est de retour.",
+              "failure": "Une journée entière perdue à longer la rivière. On ne trouve rien.",
+              "critical-failure": "Une journée perdue le long de la berge. Puis {actor} glisse sur les pierres mouillées et se fait mal à la jambe."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La rivière rend ce qu’elle avait pris, et un peu plus.",
+        "success": "La rivière rend ce qu’elle avait pris.",
+        "failure": "La rivière garde ce qu’elle a pris.",
+        "critical-failure": "La rivière garde ce qu’elle a pris, et se paie en plus."
+      }
+    },
+    "recover-market": {
+      "nodes": {
+        "start": {
+          "text": "À un étal du marché, une marchande montre {theLost} aux clients comme si l’objet lui avait toujours appartenu. Elle ne l’a pas obtenu honnêtement, mais elle l’a payé, et elle le dira bien fort. Une foule se forme pour regarder la marchandise. Deux grands gaillards s’appuient au fond de l’étal. Ce sont sans doute ses frères.",
+          "options": {
+            "ask": "Expliquer, et demander à récupérer l’objet",
+            "threaten": "Exiger qu’elle rende l’objet"
+          },
+          "outcomes": {
+            "ask": {
+              "critical-success": "{actor} raconte si bien l’histoire que la marchande rend {theLost} en s’excusant. La foule applaudit.",
+              "success": "La marchande rend {theLost}, mais demande le prix qu’elle a payé. C’est de bonne guerre.",
+              "failure": "La marchande écoute poliment, puis vend l’objet à quelqu’un d’autre. La compagnie paie même pour son temps.",
+              "critical-failure": "La foule prend le parti de la marchande. La compagnie quitte le marché sous les huées."
+            },
+            "threaten": {
+              "critical-success": "{actor} lance un seul long regard à la marchande. {TheLost} est sur le comptoir un instant plus tard.",
+              "success": "La marchande cède, livide. Le marché en parle toute la journée.",
+              "failure": "La marchande crie à l’aide. La compagnie s’en va avant les ennuis, sans le butin.",
+              "critical-failure": "Les frères de la marchande sortent de derrière l’étal. {actor} repart avec un bras douloureux, et rien d’autre."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie quitte le marché avec son bien et sa fierté.",
+        "success": "La compagnie quitte le marché avec ce qui lui appartenait.",
+        "failure": "La compagnie quitte le marché sans rien.",
+        "critical-failure": "La compagnie quitte le marché dans la honte."
+      }
     }
   },
   "villains": {
@@ -10155,7 +10279,190 @@
       "Pendant la garde, des voix sur la route, la nuit, qui parlaient de la compagnie.",
       "Pendant la garde, des traces fraîches de nombreuses bottes, allant toutes dans la même direction.",
       "Pendant la garde, un feu lointain qui s'est éteint dès qu'on l'a remarqué."
-    ]
+    ],
+    "nights": {
+      "noise": {
+        "critical-success": [
+          "Une branche craque dans le noir. {actor} attend sans bouger, jusqu’à ce qu’un renard passe, et le reste de la nuit est aussi calme qu’un souffle retenu. Tout le monde se réveille reposé.",
+          "Quelque chose bouge à la lisière du feu. {actor} ne fait pas un geste, et la chose s’éloigne. Personne d’autre ne se réveille."
+        ],
+        "success": [
+          "Toute la nuit, de petits bruits tournent autour du camp. {actor} répond à chacun d’un regard dans le noir, et rien ne s’approche.",
+          "Un bruit, puis un autre. {actor} fouille deux fois l’ombre du regard, et n’y trouve que le vent."
+        ],
+        "failure": [
+          "Un bruit entraîne {actor} dans les fourrés, pour rien. Au retour, une bête s’est servie dans les vivres.",
+          "{actor} suit un bruit sous les arbres et ne trouve rien. Derrière, un animal affamé trouve les provisions."
+        ],
+        "critical-failure": [
+          "Le bruit, {actor} l’entend trop tard. Quelque chose surgit du noir, et quand on parvient à le chasser, quelqu’un saigne.",
+          "Le bruit est bien réel, et juste derrière {actor}. Une lutte brève et laide dans le noir fait couler du sang."
+        ]
+      },
+      "visitor": {
+        "critical-success": [
+          "Un voyageur solitaire s’approche du feu, mains vides levées. {actor} surveillait la route et l’a vu venir de loin. Le reste du camp dort, et se réveille reposé.",
+          "Un vieux pèlerin demande à se réchauffer. {actor} a vu sa lanterne de loin et la bouilloire chauffe déjà."
+        ],
+        "success": [
+          "Des pas sur la route, puis une voix qui demande le feu. {actor} garde une main sur une arme et laisse approcher l’inconnu.",
+          "Un inconnu sort de la nuit et marche vers le camp. {actor} le hèle avant qu’il soit trop près."
+        ],
+        "failure": [
+          "Un inconnu est déjà près du feu quand {actor} le remarque enfin. Rien n’est volé, mais le sac de vivres est ouvert, et plus léger.",
+          "{actor} sursaute en découvrant un voyageur assis près des braises, en train de manger le pain de la compagnie."
+        ],
+        "critical-failure": [
+          "Ce visiteur n’a rien d’un pèlerin. Quand {actor} comprend, le couteau est sorti, et le sang coule avant que l’inconnu s’enfuie.",
+          "{actor} laisse un inconnu approcher du feu, et l’inconnu le paie d’un coup de lame avant de disparaître."
+        ],
+        "choice": {
+          "prompt": [
+            "L’inconnu demande à partager le feu jusqu’à l’aube.",
+            "Le voyageur a l’air d’avoir froid et faim, et lorgne la marmite."
+          ],
+          "options": {
+            "share": "Partager le feu et le repas",
+            "send": "Le renvoyer sur la route"
+          },
+          "after": {
+            "share": [
+              "L’inconnu mange, parle, et repart à l’aube avec une bénédiction. La route entendra du bien de la compagnie."
+            ],
+            "send": ["L’inconnu hausse les épaules et repart dans la nuit."]
+          }
+        }
+      },
+      "thief": {
+        "critical-success": [
+          "Une ombre rampe vers les sacs. {actor} la laisse approcher, puis saisit un poignet. Le voleur supplie et s’enfuit les mains vides. Le camp dort bien.",
+          "{actor} entend le pas feutré de quelqu’un qui ne veut pas être entendu, et attend le voleur près des sacs."
+        ],
+        "success": [
+          "Quelqu’un tente sa chance avec les sacs dans le noir. {actor} tousse bruyamment, et l’ombre se fond dans la nuit.",
+          "Un voleur rôde autour du camp, voit {actor} en éveil, et y renonce."
+        ],
+        "failure": [
+          "Au matin, un sac a été ouvert. {actor} n’a rien entendu.",
+          "Un voleur est venu et reparti ; {actor} surveillait le mauvais côté du camp."
+        ],
+        "critical-failure": [
+          "{actor} ferme les yeux un instant, et un instant suffit au voleur. Le plus beau trésor des sacs a disparu.",
+          "Le voleur savait quoi chercher, et {actor} a dormi tout du long."
+        ]
+      },
+      "beast": {
+        "critical-success": [
+          "Des yeux brillent à la lisière de la lumière. {actor} lance une branche enflammée, et la chose s’enfuit en hurlant. Les autres dorment d’un bon sommeil.",
+          "Une grande forme renifle le camp. {actor} se dresse près du feu jusqu’à ce qu’elle s’en désintéresse."
+        ],
+        "success": [
+          "Quelque chose de gros rôde tout près toute la nuit. {actor} entretient un grand feu, et la bête n’approche jamais.",
+          "Une bête hurle, tout près, puis plus loin. {actor} ne dort pas, et elle ne vient pas."
+        ],
+        "failure": [
+          "Une bête vient dans la nuit, et {actor} ne parvient à l’écarter des vivres qu’une fois qu’elle s’est rassasiée.",
+          "Quand {actor} chasse enfin l’animal, les provisions sont éventrées et éparpillées."
+        ],
+        "critical-failure": [
+          "La bête surgit de nulle part. {actor} la repousse, mais pas avant qu’elle ait lacéré quelqu’un.",
+          "Des crocs dans le noir. Le camp se réveille dans les cris, et quand la bête s’en va, quelqu’un souffre d’une vilaine blessure."
+        ]
+      },
+      "weather": {
+        "critical-success": [
+          "Le vent tourne avant la pluie, et {actor} fait déplacer le camp sous les rochers à temps. Tout le monde se réveille au sec, reposé.",
+          "{actor} lit le ciel et garde le feu à l’abri toute la nuit. L’orage passe à côté."
+        ],
+        "success": [
+          "La pluie va et vient toute la nuit. {actor} garde le feu en vie, de justesse.",
+          "Le froid mord fort. {actor} nourrit le feu jusqu’aux petites heures."
+        ],
+        "failure": [
+          "La pluie arrive de côté, et {actor} ne parvient pas à sauver les vivres de l’eau.",
+          "Une rafale disperse le camp, et {actor} a beau faire, une part des provisions se perd dans la boue."
+        ],
+        "critical-failure": [
+          "L’orage éclate sur le camp. {actor} n’a pas le temps de réveiller les autres : une branche tombe et blesse quelqu’un.",
+          "La foudre frappe tout près, et dans la panique quelqu’un fait une mauvaise chute."
+        ]
+      },
+      "sleepless": {
+        "critical-success": [
+          "{other} ne trouve pas le sommeil et vient tenir compagnie à {actor}. La garde à deux passe vite. Au matin, tout le monde est reposé.",
+          "{actor} entend {other} se retourner sans fin, et les deux partagent la garde jusqu’à l’aube."
+        ],
+        "success": [
+          "Au milieu de la nuit, {other} renonce au sommeil et rejoint {actor} près du feu.",
+          "{other} ne dort toujours pas quand {actor} prend la garde, le regard perdu dans les braises."
+        ],
+        "failure": [
+          "{other} ne dort pas, et à force de bavarder, {actor} surveille mal. On oublie de suspendre les vivres, et les bêtes les trouvent.",
+          "{other} fait les cent pas, {actor} lutte contre la fatigue, et personne ne voit le sac de vivres disparaître."
+        ],
+        "critical-failure": [
+          "{other} s’éloigne dans le noir, sans sommeil, et {actor} ne retrouve la trace qu’après une vilaine chute.",
+          "Faute de sommeil, {other} part marcher ; {actor} entend le cri trop tard."
+        ],
+        "choice": {
+          "prompt": [
+            "{other} ne trouve pas le sommeil et a visiblement envie de parler.",
+            "Les yeux grands ouverts, {other} fixe le feu."
+          ],
+          "options": {
+            "sit": "Veiller et parler",
+            "rest": "Laisser {other} tranquille, et se reposer"
+          },
+          "after": {
+            "sit": [
+              "{actor} et {other} parlent jusqu’à ce que le ciel grisonne. Au matin, quelque chose s’est apaisé entre les deux."
+            ],
+            "rest": [
+              "{actor} laisse {other} au feu et prend le repos qu’il reste."
+            ]
+          }
+        }
+      },
+      "sign": {
+        "critical-success": [
+          "Au loin brûle une lumière qui ne devrait pas être là. {actor} note l’endroit et laisse les autres dormir. Ce sont des gens qui servent {villain}, et la compagnie sait désormais où ils campent.",
+          "{actor} voit passer sur la crête des cavaliers qui servent {villain}, et note leur direction."
+        ],
+        "success": [
+          "Un feu de signal brûle sur une colline lointaine, puis s’éteint. Ceux qui servent {villain} ne sont pas loin.",
+          "D’étranges marques sur un arbre près du camp : ceux qui servent {villain} sont passés par ici."
+        ],
+        "failure": [
+          "Quelque chose observe le camp toute la nuit, et {actor} ne le trouve pas. Au matin, les vivres sont gâtés.",
+          "Un froid sentiment d’être observé fait tourner {actor} en rond, pendant que les provisions se gâtent derrière."
+        ],
+        "critical-failure": [
+          "Le signe était un appât. Quelqu’un de caché frappe le camp et disparaît, et {actor} n’a pas même vu un visage.",
+          "{actor} va voir l’étrange lumière, et elle attendait. Quelqu’un en revient avec une blessure."
+        ],
+        "choice": {
+          "prompt": [
+            "Là-bas, le signe est encore visible. Quelqu’un pourrait aller voir de plus près.",
+            "La piste du signe s’éloigne du camp, dans le noir."
+          ],
+          "options": {
+            "follow": "Aller voir",
+            "ignore": "Rester près du feu"
+          },
+          "after": {
+            "follow-clue": [
+              "{actor} se glisse dans la nuit et revient avec quelque chose d’utile sur {villain}."
+            ],
+            "follow-hurt": [
+              "{actor} s’enfonce dans le noir et revient en boitant, sans rien avoir appris."
+            ],
+            "ignore": [
+              "{actor} reste près du feu. Ce qui était là-bas garde ses secrets."
+            ]
+          }
+        }
+      }
+    }
   },
   "clues": {
     "clue-lantern-widow-weakness": {
@@ -11407,6 +11714,166 @@
           "Il n’y a plus de pitié. {villain} meurt sur place, et le silence qui suit pèse lourd."
         ]
       }
+    }
+  },
+  "costs": {
+    "theft": {
+      "light": [
+        "Dans la confusion, une main leste se glisse dans les affaires portées par {actor} : {theItem} disparaît avant que quiconque s’en aperçoive.",
+        "Quand la compagnie fait le compte de son équipement, {theItem} manque. Quelqu’un s’est servi.",
+        "Un enfant bouscule {actor} et file en riant, avec {theItem}."
+      ],
+      "heavy": [
+        "Le pire vient ensuite : on a volé {theItem}, le bien le plus précieux de la compagnie.",
+        "Quelqu’un guettait justement ce moment. {theItem} s’en va avec lui, sans laisser de trace.",
+        "Quand {actor} cherche {theItem}, la sangle a été tranchée net. Plus rien."
+      ],
+      "purse": [
+        "Une bourse est coupée pendant que tout le monde regarde ailleurs. La compagnie s’en trouve plus pauvre.",
+        "Des pièces disparaissent de la bourse commune, et personne n’a vu la main qui les a prises."
+      ]
+    },
+    "fall": {
+      "light": [
+        "Dans la bousculade, {theItem} échappe à {actor} et se brise sur les rochers.",
+        "La chute est rude pour {actor}, et {theItem} n’y survit pas.",
+        "{theItem} heurte une pierre et ne sert plus à rien."
+      ],
+      "heavy": [
+        "Un craquement qui serre le cœur : rien n’aurait dû briser {theItem}, et pourtant tout est en morceaux.",
+        "{actor} amortit la chute, mais {theItem} y reste. Une chose rare s’est perdue pour de bon.",
+        "Le pire bruit de la journée n’est pas un cri, mais {theItem} qui se rompt en deux."
+      ],
+      "purse": [
+        "La bourse se déchire dans la chute, et les pièces roulent dans le noir.",
+        "Affaires et pièces dévalent la pente ; on n’en retrouve pas tout."
+      ]
+    },
+    "flight": {
+      "light": [
+        "Dans la hâte de fuir, {theItem} reste derrière. Personne ne fait demi-tour.",
+        "Pour courir plus vite, {actor} lâche {theItem} sans se retourner.",
+        "La compagnie s’échappe, mais {theItem} reste en arrière."
+      ],
+      "heavy": [
+        "Pour sauver sa peau, la compagnie abandonne {theItem}. Cela fait plus mal qu’une blessure.",
+        "{theItem} reste sur le terrain de la fuite. Quelqu’un d’autre en profitera.",
+        "Pas le temps de choisir : {actor} lâche {theItem}, et le trésor est perdu."
+      ],
+      "purse": [
+        "Dans la fuite, une bourse tombe et reste là où elle est tombée.",
+        "La compagnie court, et une partie de ses pièces reste dans la boue."
+      ]
+    },
+    "seizure": {
+      "light": [
+        "Avant toute discussion, on prend {theItem} « le temps de régler l’affaire ». L’affaire ne se réglera pas.",
+        "Des mains sévères prennent {theItem} à {actor}, en guise d’amende.",
+        "On confisque {theItem}, et on conseille à la compagnie de s’estimer heureuse."
+      ],
+      "heavy": [
+        "Ceux qui en ont le droit saisissent {theItem}, ce que la compagnie possédait de plus beau.",
+        "Ils savent exactement quoi prendre : {theItem}. Aucune supplique n’y changera rien.",
+        "L’amende, c’est {theItem}, et {actor} pâlit en comprenant ce que cela coûte."
+      ],
+      "purse": [
+        "On exige une amende sur-le-champ, et la bourse en sort plus légère.",
+        "Rien ne vaut d’être saisi, alors on prend des pièces à la place."
+      ]
+    },
+    "ally": {
+      "light": [
+        "La nouvelle de la bévue parvient à {npc}, qui gardera désormais ses distances avec la compagnie.",
+        "{npc} apprend ce qui s’est passé et ne dit rien, ce qui en dit assez.",
+        "Quelque part, {npc} secoue la tête en apprenant la nouvelle."
+      ],
+      "heavy": [
+        "C’en est trop pour {npc}. La confiance s’est envolée ; la compagnie a perdu un ami.",
+        "C’est la goutte de trop pour {npc}, qui ne veut plus rien avoir à faire avec la compagnie.",
+        "{npc} fait savoir qu’il n’y aura plus d’aide, plus de faveurs, plus d’accueil."
+      ]
+    },
+    "debt": {
+      "light": [
+        "Pour réparer les choses, la compagnie doit emprunter. {Creditor} prête, et note la somme.",
+        "{Creditor} couvre les dégâts, pour l’instant. La compagnie doit un peu plus qu’avant.",
+        "Les dégâts sont payés avec l’argent d’un autre. {Creditor} voudra être payé de retour."
+      ],
+      "heavy": [
+        "Les dégâts sont trop lourds. {Creditor} paie à la place de la compagnie, qui porte désormais une lourde dette.",
+        "{Creditor} prête ce qu’il faut, à un prix que la compagnie regrettera.",
+        "Il faut un prêt ruineux pour réparer. {Creditor} sourit en inscrivant la somme."
+      ]
+    },
+    "name": {
+      "light": [
+        "L’histoire se répand, et elle ne flatte pas la compagnie.",
+        "Les gens parlent, et ce qu’ils disent de la compagnie n’a rien d’aimable.",
+        "Le soir venu, le récit a grossi de bouche en bouche, et la compagnie y fait piètre figure."
+      ],
+      "heavy": [
+        "Le récit court devant la compagnie : désormais, les portes se fermeront à son arrivée.",
+        "C’est le genre d’histoire qui suit une compagnie pendant des années. On s’en souviendra.",
+        "Le nom de la compagnie est traîné dans la boue, et toutes les tavernes de la route l’entendront."
+      ]
+    }
+  },
+  "toll": {
+    "seizure": {
+      "prompt": [
+        "Des officiels sévères veulent prendre quelque chose à la compagnie, en guise d’amende. Une bourse pourrait arranger l’affaire.",
+        "Quelqu’un qui en a le droit tend la main vers l’équipement de la compagnie. Des pièces pourraient le faire changer d’avis."
+      ],
+      "options": {
+        "pay": "Payer l’amende",
+        "yield": "Les laisser prendre"
+      },
+      "paid": [
+        "Les pièces changent de main, et les officiels regardent ailleurs.",
+        "L’amende est payée. La compagnie garde son équipement, et perd son or."
+      ]
+    },
+    "ally": {
+      "prompt": [
+        "La bévue parviendra jusqu’à {npc}. Un présent, envoyé vite, pourrait adoucir le coup.",
+        "La nouvelle atteindra {npc}. La compagnie pourrait payer pour se faire pardonner avant cela."
+      ],
+      "options": {
+        "pay": "Envoyer un présent",
+        "yield": "Laisser faire"
+      },
+      "paid": [
+        "Un présent généreux parvient à {npc} avant la mauvaise nouvelle. L’amitié tient bon.",
+        "La compagnie paie pour se faire pardonner, et {npc} passe l’éponge."
+      ]
+    },
+    "debt": {
+      "prompt": [
+        "Il faut payer les dégâts. {Creditor} propose de prêter, à moins que la compagnie paie tout de suite.",
+        "Quelqu’un doit payer. La compagnie peut vider sa bourse, ou bien {creditor} prêtera la somme."
+      ],
+      "options": {
+        "pay": "Payer de sa bourse",
+        "yield": "Emprunter"
+      },
+      "paid": [
+        "La compagnie paie de sa poche, et ne doit rien à personne.",
+        "La bourse est plus légère, mais le nom de la compagnie n’apparaît dans aucun registre."
+      ]
+    },
+    "name": {
+      "prompt": [
+        "Des gens ont tout vu. Quelques pièces dans les bonnes mains feraient taire l’histoire.",
+        "Le récit va se répandre, à moins que la compagnie paie pour le silence."
+      ],
+      "options": {
+        "pay": "Acheter le silence",
+        "yield": "Les laisser parler"
+      },
+      "paid": [
+        "Quelques pièces achètent le silence, du moins pour l’instant.",
+        "Les témoins sont payés, et l’histoire ne va pas plus loin."
+      ]
     }
   }
 }

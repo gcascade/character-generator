@@ -192,7 +192,11 @@ describe('the adversary over many arcs (spec 020 stage 4)', () => {
   it('sends the sworn enemy back to strike', () => {
     let sworn = 0;
     let revenged = 0;
-    for (const { state } of runs) {
+    // Sworn enemies are rare: more campaigns than the shared runs give a fair share.
+    const more = Array.from({ length: 60 }, (_, n) =>
+      travelledCampaign(4, `sworn-${n}`),
+    );
+    for (const { state } of [...runs, ...more]) {
       state.history.forEach((e, i) => {
         if (e.announce !== 'sworn') return;
         const after = state.history.slice(i + 1);

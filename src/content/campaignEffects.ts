@@ -52,6 +52,22 @@ export const effectText = (
       };
     case 'ate':
       return { label: t('effect.ate'), hint: '' };
+    case 'lost':
+      return {
+        label: t(`effect.lost.${effect.how}`, {
+          name,
+          item: itemName(effect.item, locale),
+        }),
+        hint: '',
+      };
+    case 'recovered':
+      return {
+        label: t('effect.recovered', {
+          name,
+          item: itemName(effect.item, locale),
+        }),
+        hint: '',
+      };
     case 'item':
     case 'loseItem':
       return {
@@ -316,6 +332,7 @@ export const isBad = (effect: AppliedEffect) => {
     case 'dire':
     case 'death':
     case 'loseItem':
+    case 'lost':
     case 'offended':
     case 'left':
     case 'betrayed':

@@ -271,6 +271,46 @@
         }
       },
       "duelCeiling": 12
+    },
+    "costs": {
+      "failureChance": 0.55,
+      "criticalChance": 1,
+      "criticalExtra": 0.3,
+      "costRun": 3,
+      "byKind": {
+        "investigation": ["name", "seizure"],
+        "social": ["ally", "debt", "name"],
+        "journey": ["fall", "flight"],
+        "encounter": ["flight", "theft"],
+        "discovery": ["fall", "theft"],
+        "town": ["seizure", "name", "debt"],
+        "recruit": ["ally"],
+        "rest": ["theft"],
+        "twist": ["flight", "ally"],
+        "boss": ["flight", "fall"],
+        "errand": ["theft", "name"]
+      },
+      "tollPrice": {
+        "light": 15,
+        "heavy": 40
+      },
+      "goldLoss": {
+        "light": 10,
+        "heavy": 25
+      }
+    },
+    "nights": {
+      "weights": {
+        "noise": 3,
+        "visitor": 2,
+        "thief": 2,
+        "beast": 2,
+        "weather": 2,
+        "sleepless": 2,
+        "sign": 2
+      },
+      "choices": ["visitor", "sleepless", "sign"],
+      "signClueChance": 0.5
     }
   },
   "situations": [
@@ -27810,6 +27850,426 @@
             }
           ],
           "dialogue": true
+        }
+      }
+    },
+    {
+      "id": "recover-pawnshop",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 8,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "lost": true
+      },
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "buy",
+              "approach": "give",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "cost": {
+                "gold": 15
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "recover": true
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "recover": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    },
+                    {
+                      "standing": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "steal",
+              "approach": "stealth",
+              "difficulty": -10,
+              "skill": "stealth",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "recover": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "recover": true
+                    },
+                    {
+                      "standing": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "standing": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "recover-camp",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 8,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "lost": true
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "raid",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "recover": true
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "recover": true
+                    },
+                    {
+                      "wound": "arm",
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm",
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head",
+                      "who": "actor"
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "sneak",
+              "approach": "stealth",
+              "difficulty": -5,
+              "skill": "stealth",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "recover": true
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "recover": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg",
+                      "who": "actor"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "recover-river",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 8,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "lost": true
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "dive",
+              "approach": "body",
+              "difficulty": -5,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "recover": true
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "recover": true
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick",
+                      "who": "actor"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "track",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "recover": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "recover": true
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    },
+                    {
+                      "wound": "leg",
+                      "who": "actor"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "recover-market",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 8,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "lost": true
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "ask",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "recover": true
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "recover": true
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -5
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "threaten",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "intimidation",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "recover": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "recover": true
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "wound": "arm",
+                      "who": "actor"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
         }
       }
     }

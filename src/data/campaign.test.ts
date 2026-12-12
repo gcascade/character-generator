@@ -239,6 +239,8 @@ describe('campaign content (spec 018)', () => {
         ...(s.when?.cast || s.when?.move === 'hostage' ? withCast : allowed),
         ...(s.when?.lieutenant ? ['lieutenant'] : []),
         ...(s.when?.sworn ? ['foe', 'Foe'] : []),
+        // Spec 021 stage 3: recovery scenes name the lost item.
+        ...(s.when?.lost ? ['theLost', 'TheLost'] : []),
         // Stage 5: scenes about a debt or a favour name the creditor, rival scenes the rival company.
         ...(usesMark(s, 'debt') || usesMark(s, 'favour')
           ? ['creditor', 'Creditor']

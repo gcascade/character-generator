@@ -194,9 +194,14 @@ export const peopleFor = (
     cast?: string;
     creditor?: string;
     rival?: string;
+    /** Spec 021 stage 3: the lost item a recovery scene is about (`{theLost}`). */
+    item?: string;
   },
 ): Record<string, Person> => {
   const people: Record<string, Person> = {};
+  if (named.item) {
+    people.theLost = { name: itemThe(named.item, locale), gender: 'Male' };
+  }
   // Spec 020 stage 5: the person the company owes or is owed, and the rival company.
   const creditor = named.creditor && personOf(campaign, locale, named.creditor);
   if (creditor) people.creditor = creditor;
@@ -280,7 +285,9 @@ export type RenderedDecision = {
     | 'camp'
     | 'noReturn'
     | 'bargain'
-    | 'surrender';
+    | 'surrender'
+    | 'toll'
+    | 'night';
   /** The scene (or follow-up) text; empty for an arc end. */
   text: string;
   /** The member the scene names, if any. */
@@ -408,6 +415,54 @@ export const renderDecision = (
       })),
     };
   }
+  if (pending.kind === 'toll') {
+    // Spec 021 stage 3: pay to avoid a cost, or yield to it (no roll).
+    const texts = CAMPAIGN_TEXTS[locale].toll[pending.toll.kind];
+    const villain = villainOf(campaign, state.arc, locale);
+    const people = peopleFor(campaign, locale, {
+      cast: pending.toll.cast,
+      creditor: pending.toll.creditor,
+    });
+    const prompt = createRandom(`${campaign.seed}:toll:${state.index}`).pick(
+      texts?.prompt ?? [''],
+    );
+    return {
+      kind: 'toll',
+      text: fill(prompt, [], villain, {}, people),
+      options: pending.options.map((o) => ({
+        ...o,
+        label: fill(
+          texts?.options[o.id as 'pay' | 'yield'] ?? o.id,
+          [],
+          villain,
+          {},
+          people,
+        ),
+      })),
+    };
+  }
+  if (pending.kind === 'night') {
+    // Spec 021 stage 3: the night asks the watcher something (no roll).
+    const watch = state.log.findLast((e) => e.kind === 'watch');
+    const choice = CAMPAIGN_TEXTS[locale].vigil.nights[pending.night].choice;
+    const names = namesFor(state, campaign, {
+      actor: watch?.actor,
+      other: watch?.other,
+    });
+    const villain = villainOf(campaign, state.arc, locale);
+    const prompt = createRandom(`${campaign.seed}:night:${state.index}`).pick(
+      choice?.prompt ?? [''],
+    );
+    return {
+      kind: 'night',
+      text: fill(prompt, names, villain),
+      ...(watch?.actor && { actor: watch.actor }),
+      options: pending.options.map((o) => ({
+        ...o,
+        label: fill(choice?.options[o.id] ?? o.id, names, villain),
+      })),
+    };
+  }
   if (pending.kind === 'recruit') {
     const newcomer = campaign.arcs
       .flatMap((a) => a.recruits ?? [])
@@ -464,6 +519,9 @@ export const renderDecision = (
     cast: state.situation?.cast,
     creditor: state.situation?.creditor,
     rival: state.situation?.rival,
+    item: situationById(pending.situationId)?.when?.lost
+      ? state.lost.filter((l) => !l.recovered).at(-1)?.item
+      : undefined,
   });
   const speakers = {
     actor: pending.actor ?? freeMembers(state)[0],
@@ -600,6 +658,42 @@ export const renderEntry = (
       entry,
     );
   }
+  if (entry.kind === 'watch' && entry.night) {
+    // Spec 021 stage 3: the night the watch drew, and what it cost.
+    const lines =
+      CAMPAIGN_TEXTS[locale].vigil.nights[entry.night.kind]?.[
+        entry.outcome as RolledOutcome
+      ] ?? [];
+    const line = lines[entry.night.variant % Math.max(1, lines.length)] ?? '';
+    const told = fill(
+      line,
+      namesFor(state, campaign, { actor: entry.actor, other: entry.other }),
+      villainOf(campaign, arc, locale),
+    );
+    const cost = costLine(entry, state, campaign, locale, arc);
+    return cost ? `${told} ${cost}` : told;
+  }
+  if (entry.kind === 'night' && entry.night) {
+    const after =
+      CAMPAIGN_TEXTS[locale].vigil.nights[entry.night.kind]?.choice?.after ??
+      {};
+    const key =
+      entry.option === 'follow'
+        ? entry.effects.some((e) => e.kind === 'clue')
+          ? 'follow-clue'
+          : 'follow-hurt'
+        : (entry.option ?? '');
+    const lines = after[key] ?? [];
+    if (!lines.length) return '';
+    return fill(
+      createRandom(`${campaign.seed}:night:told:${entry.index}`).pick(lines),
+      namesFor(state, campaign, { actor: entry.actor, other: entry.other }),
+      villainOf(campaign, arc, locale),
+    );
+  }
+  if (entry.kind === 'toll') {
+    return costLine(entry, state, campaign, locale, arc);
+  }
   if (
     entry.kind === 'vigil' ||
     entry.kind === 'watch' ||
@@ -655,14 +749,65 @@ export const renderEntry = (
       : undefined;
   const text = fought || texts?.outcomes[entry.option ?? '']?.[entry.outcome];
   if (!text) return '';
-  return fill(
+  const outcome = fill(
     text,
     namesFor(state, campaign, { actor: entry.actor, other: entry.other }),
     villainOf(campaign, arc, locale),
     castExtras(campaign, entry.cast, locale),
     peopleFor(campaign, locale, entry),
   );
+  // Spec 021 stage 3: what the failure cost, told right after.
+  const cost = costLine(entry, state, campaign, locale, arc);
+  const said = entry.item ? sentenceCase(outcome) : outcome;
+  return cost ? `${said} ${cost}` : said;
 };
+
+/**
+ * Spec 021 stage 3: what a failure cost, in words (an item gone and how, a purse, an ally, a debt, the company's
+ * name), or the toll paid instead. Empty when the entry cost nothing.
+ */
+export const costLine = (
+  entry: Entry,
+  state: CampaignState,
+  campaign: Campaign,
+  locale: Locale,
+  arc = state.arc,
+): string => {
+  const cost = entry.cost;
+  if (!cost) return '';
+  const texts = CAMPAIGN_TEXTS[locale];
+  const random = createRandom(`${campaign.seed}:cost:told:${entry.index}`);
+  const lines = cost.paid
+    ? (texts.toll[cost.kind]?.paid ?? [])
+    : cost.item
+      ? texts.costs[cost.kind][cost.heavy ? 'heavy' : 'light']
+      : ['theft', 'fall', 'flight', 'seizure'].includes(cost.kind)
+        ? (texts.costs[cost.kind].purse ?? [])
+        : texts.costs[cost.kind][cost.heavy ? 'heavy' : 'light'];
+  if (!lines.length) return '';
+  return sentenceCase(
+    fill(
+      random.pick(lines),
+      namesFor(state, campaign, { actor: entry.actor }),
+      villainOf(campaign, arc, locale),
+      {
+        ...castExtras(campaign, cost.cast, locale),
+        ...(cost.item && { theItem: itemThe(cost.item, locale) }),
+      },
+      peopleFor(campaign, locale, {
+        cast: cost.cast,
+        creditor: cost.creditor,
+      }),
+    ),
+  );
+};
+
+/** Each sentence starts with a capital (an item's name may open one: "the sword" → "The sword"). */
+const sentenceCase = (text: string) =>
+  text.replace(
+    /(^|[.!?]\s+)(\p{Ll})/gu,
+    (_, before: string, letter: string) => before + letter.toLocaleUpperCase(),
+  );
 
 /**
  * Who goes over the clues at camp: the camp entry names nobody (its digest is frozen for older arcs), so the line

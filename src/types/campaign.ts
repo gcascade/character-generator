@@ -218,6 +218,50 @@ export type FightWord = {
 };
 export type FoeFate = 'escaped' | 'beaten';
 
+/** Spec 021 stage 3: what a failure can cost (research R4). */
+export type CostKind =
+  | 'theft'
+  | 'fall'
+  | 'flight'
+  | 'seizure'
+  | 'ally'
+  | 'debt'
+  | 'name';
+
+/** How an item left the bag. */
+export type LossHow = 'stolen' | 'broken' | 'left' | 'seized';
+
+/** An item lost to a failure (campaign-wide, replayed, never stored). */
+export type Loss = {
+  item: string;
+  member: string;
+  how: LossHow;
+  /** `cast:<id>`, `creditor:<id>` or a town key, when someone took it. */
+  by?: string;
+  arc: number;
+  recovered?: boolean;
+};
+
+/** A cost that waits for the company's answer (pay to avoid it, or yield). */
+export type Toll = {
+  kind: CostKind;
+  heavy: boolean;
+  price: number;
+  /** The side character or person concerned, when there is one. */
+  cast?: string;
+  creditor?: string;
+};
+
+/** Spec 021 stage 3: what a night on watch brings (FR-067). */
+export type NightKind =
+  | 'noise'
+  | 'visitor'
+  | 'thief'
+  | 'beast'
+  | 'weather'
+  | 'sleepless'
+  | 'sign';
+
 /** Spec 020 stage 5: lasting injuries (append only). */
 export type InjuryId = 'limp' | 'scar' | 'blindEye' | 'stiffHand';
 export const INJURIES: readonly InjuryId[] = [
@@ -439,7 +483,9 @@ export type Effect =
   | { favour: FavourWay | 'called' | 'repaid' }
   | { standing: number }
   | { rival: RivalFortune }
-  | { omen: string };
+  | { omen: string }
+  /** Spec 021 stage 3: the most recent lost item comes back. */
+  | { recover: true };
 
 export type EffectKey = Effect extends infer E
   ? E extends Record<infer K, unknown>
@@ -502,6 +548,8 @@ export type SceneOption = {
    * is owed, like a clue's option (never marked).
    */
   favour?: true;
+  /** Spec 021 stage 3: what a failure of this option can cost (else the situation's, else by kind). */
+  costs?: CostKind[];
   outcomes: Partial<Record<Outcome, Result>>;
 };
 
@@ -553,6 +601,8 @@ export type SituationWhen = {
   omen?: true;
   /** A free member with a lasting injury (personal scenes name them). */
   injury?: true;
+  /** Spec 021 stage 3: something lost and not recovered yet (`{item}`, `{thief}`). */
+  lost?: true;
 };
 
 export type Situation = {
@@ -574,6 +624,8 @@ export type Situation = {
   acts?: Act[];
   /** Spec 020 stage 4: who swears the company's ruin when this scene gives `swornEnemy` (a `foes` id). */
   swornBy?: string;
+  /** Spec 021 stage 3: what a failure here can cost (else by kind). */
+  costs?: CostKind[];
   start: string;
   nodes: Record<string, SceneNode>;
 };
@@ -731,6 +783,9 @@ export type Tuning = {
   pace: PaceTuning;
   /** Spec 021 stage 2. */
   duel: DuelTuning;
+  /** Spec 021 stage 3: costs of failure and watch nights. */
+  costs: CostsTuning;
+  nights: NightsTuning;
   /** Spec 020 stage 3: the sky's weights per season, and what it does to rolls (`'*'` = every other skill). */
   sky: {
     weights: Record<
@@ -770,6 +825,29 @@ export type DuelTuning = {
   >;
   /** Exchanges after which the adversary gets away. */
   duelCeiling: number;
+};
+
+export type CostsTuning = {
+  /** A failure that left nothing lasting gets a cost this often; a critical failure always unless it did. */
+  failureChance: number;
+  criticalChance: number;
+  /** A critical failure that already left a mark gets a cost this often too. */
+  criticalExtra: number;
+  /** Failures in a row (this one included) from which a cost is heavy. */
+  costRun: number;
+  /** Cost kinds by situation kind, when neither the option nor the situation names any. */
+  byKind: Partial<Record<SituationKind, CostKind[]>>;
+  /** Gold that pays a toll instead (light, heavy); the gold an empty bag costs instead of an item. */
+  tollPrice: { light: number; heavy: number };
+  goldLoss: { light: number; heavy: number };
+};
+
+export type NightsTuning = {
+  weights: Record<NightKind, number>;
+  /** Night kinds that ask the watcher something (two options, no roll). */
+  choices: NightKind[];
+  /** The chance following a sign finds a clue. */
+  signClueChance: number;
 };
 
 export type PaceTuning = {
@@ -949,7 +1027,11 @@ export type Decision =
   | { kind: 'noReturn'; options: OptionView[] }
   /** Spec 021 stage 2: the adversary offers a bargain (accept, refuse) or surrenders (spare, strike). */
   | { kind: 'bargain'; options: OptionView[] }
-  | { kind: 'surrender'; options: OptionView[] };
+  | { kind: 'surrender'; options: OptionView[] }
+  /** Spec 021 stage 3: pay to avoid a cost, or yield (`pay`, `yield`; no roll). */
+  | { kind: 'toll'; toll: Toll; options: OptionView[] }
+  /** Spec 021 stage 3: a night on watch asks something (two options, no roll). */
+  | { kind: 'night'; night: NightKind; act: Act; options: OptionView[] };
 
 /** Narrator announcements told by the engine itself (stage 2). */
 export type Announcement =
@@ -1008,7 +1090,23 @@ export type Entry = {
     | 'noReturn'
     /** Spec 021 stage 2: the answer to a bargain or a surrender. */
     | 'bargain'
-    | 'surrender';
+    | 'surrender'
+    /** Spec 021 stage 3: a toll paid or yielded, a night's choice. */
+    | 'toll'
+    | 'night';
+  /** Spec 021 stage 3: what the failure cost (told after the roll), whether gold paid it instead. */
+  cost?: {
+    kind: CostKind;
+    heavy: boolean;
+    item?: string;
+    how?: LossHow;
+    paid?: true;
+    /** The side character or person the cost falls on (ally, debt). */
+    cast?: string;
+    creditor?: string;
+  };
+  /** Spec 021 stage 3: the night a watch drew (kind and variant), and what was chosen in it. */
+  night?: { kind: NightKind; variant: number; choice?: string };
   /** Spec 021 stage 2: an exchange of the confrontation (the fight in words after it, a chase). */
   duel?: {
     words: FightWord;
@@ -1119,7 +1217,10 @@ export type AppliedEffect =
   | { kind: 'favour'; who: string; way: FavourWay; used?: true }
   | { kind: 'standing'; town: string; value: number; by: number }
   | { kind: 'rival'; rival: string; fortune: RivalFortune }
-  | { kind: 'omen'; omen: string; fulfilled?: true };
+  | { kind: 'omen'; omen: string; fulfilled?: true }
+  /** Spec 021 stage 3: an item lost to a failure, or recovered. */
+  | { kind: 'lost'; item: string; member: string; how: LossHow }
+  | { kind: 'recovered'; item: string; member: string };
 
 export type CampaignState = {
   arc: number;
@@ -1252,6 +1353,9 @@ export type CampaignState = {
   sworn?: { by: string; since: number };
   /** Spec 020 stage 5: what outlives a scene (campaign-wide). */
   marks: Marks;
+  /** Spec 021 stage 3: items lost to failures (campaign-wide), and the cost waiting for an answer. */
+  lost: Loss[];
+  toll?: Toll & { choice: number };
 };
 
 /** What became of a member (epilogues, stage 5). */

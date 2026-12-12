@@ -1055,5 +1055,10 @@
   "campaign.journal.tab.tale": "Récit",
   "campaign.journal.tab.encounters": "Rencontres",
   "campaign.journal.tab.company": "Compagnie",
-  "campaign.quote": "« {text} »"
+  "campaign.quote": "« {text} »",
+  "effect.lost.stolen": "{name} se fait voler {item}",
+  "effect.lost.broken": "{name} brise {item}",
+  "effect.lost.left": "{name} abandonne {item}",
+  "effect.lost.seized": "{name} se voit confisquer {item}",
+  "effect.recovered": "{name} récupère {item}"
 }

@@ -15,7 +15,7 @@ import {
   travelledCampaign,
 } from '../../test/stubs/Campaign.stubs';
 import { questOf } from './campaignQuest';
-import { epilogueOf, fateOf } from './campaignEpilogue';
+import { epilogueOf, fateOf, marksEpilogue } from './campaignEpilogue';
 import { createRandom } from './random';
 
 /** A campaign played through two arcs, then retired. */
@@ -64,7 +64,9 @@ describe('campaign chronicle (spec 018 US4)', () => {
         expect(line.text).not.toMatch(/\{\w+\}|undefined/);
       }
       expect(chronicle.ending).toBeTruthy();
-      expect(chronicle.epilogue).toHaveLength(state.order.length);
+      // One paragraph per member, and one for the marks the company left behind (debts, standing…).
+      const marks = marksEpilogue(campaign, state, locale).length ? 1 : 0;
+      expect(chronicle.epilogue).toHaveLength(state.order.length + marks);
       expect(chronicle.facts.length).toBeGreaterThanOrEqual(5);
       const text = chronicleText(chronicle);
       expect(text).toContain(`# ${chronicle.title}`);
