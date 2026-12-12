@@ -2296,7 +2296,10 @@ const planCost = (
 };
 
 /** Applies a cost; returns what the entry tells of it. */
-const applyCost = (ctx: Context, plan: CostPlan): NonNullable<Entry['cost']> => {
+const applyCost = (
+  ctx: Context,
+  plan: CostPlan,
+): NonNullable<Entry['cost']> => {
   const { state } = ctx;
   const { kind, heavy } = plan;
   const how = ITEM_COSTS[kind];

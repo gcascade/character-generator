@@ -220,13 +220,7 @@ export type FoeFate = 'escaped' | 'beaten';
 
 /** Spec 021 stage 3: what a failure can cost (research R4). */
 export type CostKind =
-  | 'theft'
-  | 'fall'
-  | 'flight'
-  | 'seizure'
-  | 'ally'
-  | 'debt'
-  | 'name';
+  'theft' | 'fall' | 'flight' | 'seizure' | 'ally' | 'debt' | 'name';
 
 /** How an item left the bag. */
 export type LossHow = 'stolen' | 'broken' | 'left' | 'seized';
@@ -254,13 +248,7 @@ export type Toll = {
 
 /** Spec 021 stage 3: what a night on watch brings (FR-067). */
 export type NightKind =
-  | 'noise'
-  | 'visitor'
-  | 'thief'
-  | 'beast'
-  | 'weather'
-  | 'sleepless'
-  | 'sign';
+  'noise' | 'visitor' | 'thief' | 'beast' | 'weather' | 'sleepless' | 'sign';
 
 /** Spec 020 stage 5: lasting injuries (append only). */
 export type InjuryId = 'limp' | 'scar' | 'blindEye' | 'stiffHand';
