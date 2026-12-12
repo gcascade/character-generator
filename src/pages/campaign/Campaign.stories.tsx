@@ -11,7 +11,9 @@ import {
   duelCampaign,
   fateCampaign,
   fledCampaign,
+  nightCampaign,
   playedCampaign,
+  tollCampaign,
   townCampaign,
   vigilCampaign,
 } from '@Test/stubs/Campaign.stubs';
@@ -30,7 +32,9 @@ type PageProps = {
     | 'cold'
     | 'duel'
     | 'bargain'
-    | 'fled';
+    | 'fled'
+    | 'toll'
+    | 'night';
 };
 
 const CAMPAIGNS: Record<PageProps['state'], () => { campaign: CampaignData }> =
@@ -43,6 +47,8 @@ const CAMPAIGNS: Record<PageProps['state'], () => { campaign: CampaignData }> =
     duel: () => duelCampaign('reinforce'),
     bargain: () => bargainCampaign(),
     fled: () => fledCampaign(),
+    toll: () => tollCampaign(),
+    night: () => nightCampaign(),
   };
 
 /**
@@ -107,6 +113,12 @@ export const Bargain: Story = { args: { state: 'bargain' } };
 
 /** Spec 021 stage 2: the adversary got away in the fight. */
 export const Fled: Story = { args: { state: 'fled' } };
+
+/** Spec 021 stage 3: a failure's price, to pay or yield to. */
+export const Toll: Story = { args: { state: 'toll' } };
+
+/** Spec 021 stage 3: a watch night that asks something. */
+export const Night: Story = { args: { state: 'night' } };
 
 /** The same scene on a phone: the tab bar holds the sections. */
 export const Phone: Story = {

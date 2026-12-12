@@ -18,7 +18,10 @@ export type CardKind =
   | 'noReturn'
   /** Spec 021 stage 2: the answer to the adversary's bargain or surrender. */
   | 'bargain'
-  | 'surrender';
+  | 'surrender'
+  /** Spec 021 stage 3: pay a failure's price or yield to it, and what a watch night asks (no roll). */
+  | 'toll'
+  | 'night';
 
 type ChoiceCardsProps = {
   kind: CardKind;
@@ -77,8 +80,15 @@ const useDetail = () => {
     if (kind === 'camp')
       return { tags: [], text: t(`campaign.vigil.hint.${o.id}` as MessageKey) };
     if (kind === 'noReturn') return { tags: [], text: o.detail ?? '' };
-    if (kind === 'bargain' || kind === 'surrender')
+    if (kind === 'bargain' || kind === 'surrender' || kind === 'night')
       return { tags: [], text: '' };
+    if (kind === 'toll') {
+      return {
+        tags: [],
+        text:
+          o.price !== undefined ? t('campaign.price', { price: o.price }) : '',
+      };
+    }
     // A scene, the watch: the approach and the skill, never the odds.
     const approach = o.approach ? t(`campaign.approach.${o.approach}`) : '';
     const skill = o.skill ? skillName(o.skill, locale) : '';

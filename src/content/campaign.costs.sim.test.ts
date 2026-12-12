@@ -76,9 +76,23 @@ const measure = (rules: number) => {
     lastingFailures: 0,
     criticals: 0,
     lastingCriticals: 0,
+    campaigns: 0,
+    fallen: 0,
+    costs: 0,
+    tolls: 0,
+    recovered: 0,
   };
   for (let i = 0; i < CAMPAIGNS; i++) {
-    const { history } = play(i, rules).state;
+    const { state } = play(i, rules);
+    const { history } = state;
+    tally.campaigns += 1;
+    // Game over: nobody left free to carry on.
+    if (state.ending === 'gameover') tally.fallen += 1;
+    tally.costs += history.filter((e) => e.cost && !e.cost.paid).length;
+    tally.tolls += history.filter((e) => e.kind === 'toll').length;
+    tally.recovered += history.filter((e) =>
+      e.effects.some((x) => x.kind === 'recovered'),
+    ).length;
     history.forEach((entry, at) => {
       if (entry.kind !== 'situation' || entry.duel) return;
       const next = history[at + 1];
@@ -95,6 +109,7 @@ const measure = (rules: number) => {
     ...tally,
     failureShare: tally.lastingFailures / tally.failures,
     criticalShare: tally.lastingCriticals / tally.criticals,
+    fallenShare: tally.fallen / tally.campaigns,
   };
 };
 
@@ -110,14 +125,30 @@ describe('costs of failure (spec 021 stage 3)', () => {
           ...baseline,
           failureShare: pct(baseline.failureShare),
           criticalShare: pct(baseline.criticalShare),
+          fallenShare: pct(baseline.fallenShare),
         },
         current: {
           ...current,
           failureShare: pct(current.failureShare),
           criticalShare: pct(current.criticalShare),
+          fallenShare: pct(current.fallenShare),
         },
       }),
     );
     expect(baseline.failures).toBeGreaterThan(500);
+  });
+
+  it('makes most failures and nearly every critical failure leave a mark (SC-004)', () => {
+    expect(current.failureShare).toBeGreaterThanOrEqual(0.5);
+    expect(current.failureShare).toBeGreaterThan(baseline.failureShare);
+    expect(current.criticalShare).toBeGreaterThanOrEqual(0.97);
+    expect(current.tolls).toBeGreaterThan(0);
+    expect(current.recovered).toBeGreaterThan(0);
+  });
+
+  it('keeps game overs within a third more than before', () => {
+    expect(current.fallenShare).toBeLessThanOrEqual(
+      baseline.fallenShare * (4 / 3) + 0.01,
+    );
   });
 });

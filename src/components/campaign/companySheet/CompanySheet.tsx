@@ -57,6 +57,33 @@ const capitalized = (text: string) =>
   text.charAt(0).toUpperCase() + text.slice(1);
 
 /** An item as a chip whose hint says what it is and what it helps with (maintainer feedback). */
+/** Spec 021 stage 3: what a member lost after a failure and has not won back, in words. */
+export const LostChips: FC<{ state: CampaignState; member: string }> = ({
+  state,
+  member,
+}) => {
+  const t = useT();
+  const { locale } = useLocale();
+  const lost = (state.lost ?? []).filter(
+    (l) => l.member === member && !l.recovered,
+  );
+  return (
+    <>
+      {lost.map((l, i) => (
+        <HintChip
+          key={`${l.item}-${i}`}
+          label={t('campaign.lost.item', {
+            item: capitalized(itemName(l.item, locale)),
+            how: t(`campaign.lost.how.${l.how}`),
+          })}
+          hint={t('campaign.lost.hint')}
+          variant="outlined"
+        />
+      ))}
+    </>
+  );
+};
+
 export const ItemChip: FC<{ item: string; member: MemberState }> = ({
   item,
   member,
@@ -98,6 +125,8 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state, plain }) => {
   const [skillsOf, setSkillsOf] = useState<string>();
   const name = companyNameOf(campaign, locale);
   const shown = skillsOf ? state.members[skillsOf] : undefined;
+  const lostBy = (id: string) =>
+    (state.lost ?? []).some((l) => l.member === id && !l.recovered);
 
   const body = (
     <>
@@ -313,7 +342,7 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state, plain }) => {
                     />
                   )}
                 </Box>
-                {m.items.length ? (
+                {m.items.length || lostBy(id) ? (
                   <Box
                     sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap' }}
                     aria-label={t('campaign.items')}
@@ -321,6 +350,7 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state, plain }) => {
                     {m.items.map((item, i) => (
                       <ItemChip key={`${item}-${i}`} item={item} member={m} />
                     ))}
+                    <LostChips state={state} member={id} />
                   </Box>
                 ) : (
                   <Typography variant="body2" color="text.secondary">

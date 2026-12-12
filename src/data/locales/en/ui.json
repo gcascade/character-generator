@@ -1060,5 +1060,15 @@
   "effect.lost.broken": "{name} breaks {item}",
   "effect.lost.left": "{name} leaves {item} behind",
   "effect.lost.seized": "{item} seized from {name}",
-  "effect.recovered": "{name} gets back {item}"
+  "effect.recovered": "{name} gets back {item}",
+  "campaign.toll.title": "A price to pay",
+  "campaign.night.title": "In the night",
+  "campaign.lost.title": "Lost on the way",
+  "campaign.lost.item": "{item} ({how})",
+  "campaign.lost.how.stolen": "stolen",
+  "campaign.lost.how.broken": "broken",
+  "campaign.lost.how.left": "left behind",
+  "campaign.lost.how.seized": "seized",
+  "campaign.lost.hint": "Lost after a failure. It may still be found again.",
+  "quest.side.recover": "Recover {item}"
 }

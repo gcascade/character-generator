@@ -456,12 +456,12 @@ leave a lasting consequence (SC-004); play a watch several times and get differe
 
 ## Phase 9: Setup (stage 3)
 
-- [ ] T039 Record the rules-7 fixture before any engine change:
+- [x] T039 Record the rules-7 fixture before any engine change:
   - add a `rules7` entry to `FIXTURES` in `src/content/campaign.compat.test.ts` (file
     `src/content/__fixtures__/campaigns-021-rules7.json`, prefix `rules7`), like `rules6`;
   - run `RECORD_FIXTURES=rules7 npx vitest run src/content/campaign.compat.test.ts`, import the file and extend the
     header comment ("on the engine of spec 021 stage 2, before stage 3").
-- [ ] T040 Measure the SC-004 baseline (research R8) in `src/content/campaign.costs.sim.test.ts`: play 400 campaigns × 3
+- [x] T040 Measure the SC-004 baseline (research R8) in `src/content/campaign.costs.sim.test.ts`: play 400 campaigns × 3
       arcs on rules 7 with seeded random choices (as `campaign.duel.sim.test.ts` does); count failures and critical
       failures outside climaxes, and those whose entry carries a lasting effect (item lost, wound, ailment, dire state,
       debt, standing, attitude ≤ −1 change, injury, supplies or gold lost). Log the shares and write them under R8
@@ -469,7 +469,7 @@ leave a lasting consequence (SC-004); play a watch several times and get differe
 
 ## Phase 10: Foundational (stage 3)
 
-- [ ] T041 Add the cost and night types to `src/types/campaign.ts`, following data-model.md "Costs":
+- [x] T041 Add the cost and night types to `src/types/campaign.ts`, following data-model.md "Costs":
   - `CostKind` = `'theft' | 'fall' | 'flight' | 'seizure' | 'ally' | 'debt' | 'name'`;
   - `Loss` = `{ item: string; member: string; how: 'stolen' | 'broken' | 'left' | 'seized'; by?: string; arc: number;
 recovered?: boolean }`;
@@ -484,10 +484,10 @@ recovered?: boolean }`;
     (`{ light, heavy }` gold), `debtSize`; `Tuning.nights`: `weights` (by `NightKind`), `choiceKinds` (kinds that ask a
     choice), `thiefLoss`.
     Fix every `Record<…>` the compiler reports.
-- [ ] T042 [P] Add the data to `src/data/content/campaign.json`: `tuning.costs` (failureChance 0.6, criticalChance 1,
+- [x] T042 [P] Add the data to `src/data/content/campaign.json`: `tuning.costs` (failureChance 0.6, criticalChance 1,
       costRun 2, byKind: investigation → name, social → ally, journey → fall, encounter → flight, discovery → theft;
       tollPrice light 15 heavy 40) and `tuning.nights`. Run Prettier.
-- [ ] T043 Raise `PLOT_RULES` to 8 in `src/content/campaignPlot.ts`; add `hasCosts(campaign, arc)` (rules ≥ 8). Update
+- [x] T043 Raise `PLOT_RULES` to 8 in `src/content/campaignPlot.ts`; add `hasCosts(campaign, arc)` (rules ≥ 8). Update
       `withRules` in `src/content/storedCampaigns.test.ts` and every test that pins the current rules; keep
       `campaign.compat.test.ts` green.
 
@@ -495,7 +495,7 @@ recovered?: boolean }`;
 
 ### Tests (write first)
 
-- [ ] T044 [P] [US3] Write `src/content/campaignCosts.test.ts` (unit, pure):
+- [x] T044 [P] [US3] Write `src/content/campaignCosts.test.ts` (unit, pure):
   - `costKindOf` takes the option's `costs`, then the situation's, then `byKind`, drawn from `${seed}:cost:${index}`;
   - a failure with no lasting effect gets a cost with `failureChance`, a critical failure with `criticalChance`, a
     failure that already left a lasting effect gets none (unless heavy by the run);
@@ -503,7 +503,7 @@ recovered?: boolean }`;
     leaving (−3), a small debt a heavy one, standing −1 becomes −2;
   - theft with an empty bag falls back to gold, then to standing;
   - `price` follows `tollPrice`; the same seed gives the same cost.
-- [ ] T045 [P] [US3] Write `src/content/campaign.costs.test.ts` (engine, mocked dice like `campaign.duel.test.ts`):
+- [x] T045 [P] [US3] Write `src/content/campaign.costs.test.ts` (engine, mocked dice like `campaign.duel.test.ts`):
   - a failed roll in a rules-8 arc adds `Entry.cost` and the item leaves the bag into `state.lost` with its `how`;
   - three failures in a row give a heavy cost; a success resets the run;
   - a seizure, debt, ally or name cost with enough gold asks a `toll` decision; `pay` takes the gold and nothing else,
@@ -511,7 +511,7 @@ recovered?: boolean }`;
   - a recovery scene (`when.lost`) can be drawn once something is lost, and `{ recover: true }` returns the item to its
     member (or the member with room) and marks the loss `recovered`;
   - a rules-7 arc gets no cost, no toll and no night.
-- [ ] T046 [P] [US3] Write `src/content/campaign.watch.test.ts`:
+- [x] T046 [P] [US3] Write `src/content/campaign.watch.test.ts`:
   - a rules-8 watch draws a night kind and variant from `${seed}:night:${arc}:${act}` and stores it in `Entry.night`;
   - ten seeds give at least four different night kinds;
   - a choice kind (`visitor`, `sleepless`, `sign`) asks a `night` decision with two options and no roll, then the camp;
@@ -521,21 +521,21 @@ recovered?: boolean }`;
 
 ### Engine
 
-- [ ] T047 [US3] Create `src/content/campaignCosts.ts` (pure): `costKindOf`, `costFor(ctx-like inputs)` returning a
+- [x] T047 [US3] Create `src/content/campaignCosts.ts` (pure): `costKindOf`, `costFor(ctx-like inputs)` returning a
       `Toll` or nothing, `heavier`, `pickItem` (relics first when heavy: arena `rarity` rare or legendary; else the
       least useful item), `applyCost` (theft/fall/flight/seizure → item into `state.lost` with `how` stolen/broken/left/
       seized and `by` the scene's cast member, town key or villain; ally → attitude −1 or −3 on the scene's cast member,
       or the arc's friendliest if none; debt → a small or heavy debt to the scene's person through the marks; name →
       standing −1/−2 in the current or last town, reputation −1 elsewhere), `lostItems(state)`.
-- [ ] T048 [US3] Wire costs into `src/content/campaign.ts`: after an outcome is applied in a rules-8 situation (not in a
+- [x] T048 [US3] Wire costs into `src/content/campaign.ts`: after an outcome is applied in a rules-8 situation (not in a
       duel exchange, not in errands), call `costFor`; for seizure, debt, ally and name, when gold ≥ price, set
       `state.toll` and a `toll` decision (options `pay`, `yield`; the cards look like any other); else apply the cost.
       `resolveToll` applies the choice, pushes a `toll` entry and resumes where the scene would have gone (next node,
       crossroads or next situation). Add `lost: []` to the initial state and `Entry.cost` to the situation entry.
-- [ ] T049 [US3] Recovery: situations with `when.lost` weigh ×`markWeight` while an unrecovered loss exists in the
+- [x] T049 [US3] Recovery: situations with `when.lost` weigh ×`markWeight` while an unrecovered loss exists in the
       campaign; the effect `{ recover: true }` returns the most recent unrecovered item (`campaign.ts`,
       `campaignCosts.ts`). Recovery scenes name `{item}` and, when known, `{thief}` (the `by` person).
-- [ ] T050 [US3] Watch nights in `src/content/campaign.ts`: in `resolveWatch` for rules ≥ 8, draw the night kind by
+- [x] T050 [US3] Watch nights in `src/content/campaign.ts`: in `resolveWatch` for rules ≥ 8, draw the night kind by
       `tuning.nights.weights` (`sign` only when the adversary has a lieutenant or a scheme stage; `thief` only when
       someone carries an item) and a variant; on a failure a thief night steals an item instead of rations; for choice
       kinds set a `night` decision (two options from the locale, no roll) before the camp; `resolveNight` applies the
@@ -545,41 +545,41 @@ recovered?: boolean }`;
 
 ### Content (builder, outside the repo)
 
-- [ ] T051 [US3] Extend the Python builder: `costs` tags on situations and options where a theft, fall, flight or
+- [x] T051 [US3] Extend the Python builder: `costs` tags on situations and options where a theft, fall, flight or
       seizure is plausible; locale `costs.<kind>.<light|heavy>` lines (at least three variants each, `{actor}`,
       `{item}`, `{npc}`, `{place}`), `toll.<kind>` prompt and options (`pay`, `yield`) and their outcome lines; four
       recovery scenes (`since: 8`, `when.lost`); `vigil.nights.<kind>.<outcome>` (two variants each, seven kinds) and
       `vigil.nights.<kind>.choice` (prompt, two options, one line per option). English and French with the French rules
       (no agreement with `{actor}`, U+202F, never a name after de/que/le…), no digits.
-- [ ] T052 [P] [US3] Extend `src/data/campaign.test.ts` ("spec 021 stage 3"): every cost kind has light and heavy lines in
+- [x] T052 [P] [US3] Extend `src/data/campaign.test.ts` ("spec 021 stage 3"): every cost kind has light and heavy lines in
       both locales with the same placeholders; every toll kind has its prompt and options; every night kind has two
       variants per outcome and choice kinds have their choice; recovery scenes are reachable; French rules; no digits.
 
 ### Interface
 
-- [ ] T053 [US3] Rendering in `src/content/campaignText.ts`: `costLine(entry, locale)` (seeded variant), the `toll`
+- [x] T053 [US3] Rendering in `src/content/campaignText.ts`: `costLine(entry, locale)` (seeded variant), the `toll`
       decision and entry, the `night` entry (variant per outcome) and decision; the Journal and both chronicles tell
       them.
-- [ ] T054 [US3] `OutcomeView` tells the cost after the outcome in words; `DecisionPanel` / `ChoiceCards` render `toll`
+- [x] T054 [US3] `OutcomeView` tells the cost after the outcome in words; `DecisionPanel` / `ChoiceCards` render `toll`
       and `night` as cards (`CardKind`), same shape as the others; `CharacterSheet` and `CompanySheet` list lost items
       ("Lost: … (stolen)") in words; `questOf(...).sideQuests` lists "Recover …" for unrecovered losses.
-- [ ] T055 [P] [US3] Stubs in `test/stubs/Campaign.stubs.ts`: `costCampaign(kind, heavy?)`, `tollCampaign(kind)`,
+- [x] T055 [P] [US3] Stubs in `test/stubs/Campaign.stubs.ts`: `costCampaign(kind, heavy?)`, `tollCampaign(kind)`,
       `nightCampaign(kind)`, `lostCampaign()`; stories (Toll, Night, Lost) in `src/pages/campaign/Campaign.stories.tsx`
       and component stories for the new card kinds.
-- [ ] T056 [P] [US3] Page test `src/pages/campaign/Campaign.costs.test.tsx`: a toll shows two cards and paying removes
+- [x] T056 [P] [US3] Page test `src/pages/campaign/Campaign.costs.test.tsx`: a toll shows two cards and paying removes
       the gold; a lost item shows on the sheet and in the journal's side leads; a night with a choice shows two cards;
       no digit in story lines.
 
 ## Phase 12: Polish (stage 3)
 
-- [ ] T057 Simulation in `src/content/campaign.costs.sim.test.ts` on rules 8: shares of failures and critical failures
+- [x] T057 Simulation in `src/content/campaign.costs.sim.test.ts` on rules 8: shares of failures and critical failures
       with a lasting consequence (SC-004: at least half and nearly all, against T040's baseline), the share of each cost
       kind, tolls paid vs yielded, night kinds; write the result under R4 "Measured (stage 3)" in research.md and tune
       `tuning.costs` until SC-004 holds without game overs rising by more than a third.
-- [ ] T058 [P] Words-only test: two states that differ only in the run render the same cards and header (SC-009).
-- [ ] T059 [P] Update `CLAUDE.md` with "Campaign spec 021, stage 3: harsher failures" (`PLOT_RULES = 8`, rules-7 fixture,
+- [x] T058 [P] Words-only test: two states that differ only in the run render the same cards and header (SC-009).
+- [x] T059 [P] Update `CLAUDE.md` with "Campaign spec 021, stage 3: harsher failures" (`PLOT_RULES = 8`, rules-7 fixture,
       `campaignCosts.ts`, cost kinds and run, tolls, losses and recovery, watch nights, stubs).
-- [ ] T060 Run `npm run test:run` (alone), `npm run typecheck`, `npm run lint`, `npm run build` and
+- [x] T060 Run `npm run test:run` (alone), `npm run typecheck`, `npm run lint`, `npm run build` and
       `npm run build-storybook`. Small desktop and phone screenshots of a toll, a night and a lost item. Mark the tasks
       [X], open the PR, wait for green CI, squash-merge, and sync the branch with master.
 
