@@ -8,6 +8,7 @@ import {
   costWanted,
   failureRun,
   goldLoss,
+  gradedCostWanted,
   isRelic,
   itemToLose,
   leftAMark,
@@ -176,5 +177,65 @@ describe('costs of failure (spec 021 stage 3)', () => {
       expect(night.kind).not.toBe('sleepless');
       expect([0, 1]).toContain(night.variant);
     }
+  });
+});
+
+describe('graded costs (rules 9, maintainer feedback: no threshold, nothing certain)', () => {
+  const G = C.graded;
+  /** How often a cost comes, and how often it is heavy, over many seeded draws. */
+  const rates = (outcome: Entry['outcome'], run: number, marked = false) => {
+    let costs = 0;
+    let heavy = 0;
+    for (let n = 0; n < 4000; n++) {
+      const cost = gradedCostWanted(
+        createRandom(`graded:${n}`),
+        outcome,
+        marked,
+        run,
+      );
+      if (cost) costs++;
+      if (cost?.heavy) heavy++;
+    }
+    return { costs: costs / 4000, heavy: heavy / 4000 };
+  };
+
+  it('costs nothing on a success', () => {
+    expect(gradedCostWanted(fixed(0), 'success', false, 0)).toBeUndefined();
+  });
+
+  it('never makes a cost or its weight certain, however long the run', () => {
+    expect(G.ceiling).toBeLessThan(1);
+    expect(G.criticalChance).toBeLessThan(1);
+    for (let run = 1; run <= 30; run++) {
+      for (const outcome of ['failure', 'critical-failure'] as const) {
+        // A draw above the hidden ceiling escapes the cost at any run.
+        expect(
+          gradedCostWanted(fixed(G.ceiling), outcome, false, run),
+        ).toBeUndefined();
+      }
+    }
+  });
+
+  it('raises the chances a little with each failure in a row, without a step', () => {
+    const series = [1, 2, 3, 4, 5, 6].map((run) => rates('failure', run));
+    for (let i = 1; i < series.length; i++) {
+      expect(series[i].costs).toBeGreaterThanOrEqual(series[i - 1].costs);
+      expect(series[i].heavy).toBeGreaterThan(series[i - 1].heavy);
+      // No jump from one failure to the next: the step stays small.
+      expect(series[i].heavy - series[i - 1].heavy).toBeLessThan(0.3);
+    }
+    expect(series[0].heavy).toBe(0);
+    expect(series.at(-1)!.heavy).toBeLessThan(1);
+  });
+
+  it('weighs a critical failure a little more, never surely', () => {
+    const plain = rates('failure', 2);
+    const critical = rates('critical-failure', 2);
+    expect(critical.costs).toBeGreaterThan(plain.costs);
+    expect(critical.heavy).toBeGreaterThan(plain.heavy);
+    expect(critical.costs).toBeLessThan(1);
+    // A failure that already left a mark can still cost something once the run grows.
+    expect(rates('failure', 1, true).costs).toBe(0);
+    expect(rates('failure', 4, true).costs).toBeGreaterThan(0);
   });
 });

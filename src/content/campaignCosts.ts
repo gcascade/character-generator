@@ -140,6 +140,37 @@ export const costWanted = (
   return { heavy };
 };
 
+/**
+ * Rules ≥ 9 (maintainer feedback): the same question with no threshold and nothing certain. Each earlier failure in
+ * the run adds a little to the chance of a cost and to the chance it is heavy; every chance stays under a hidden
+ * ceiling. Two draws, always in this order.
+ */
+export const gradedCostWanted = (
+  random: Random,
+  outcome: Outcome,
+  marked: boolean,
+  run: number,
+): { heavy: boolean } | undefined => {
+  if (!failed(outcome)) return undefined;
+  const g = C().graded;
+  const critical = outcome === 'critical-failure';
+  const earlier = Math.max(0, run - 1);
+  const base = critical
+    ? marked
+      ? C().criticalExtra
+      : g.criticalChance
+    : marked
+      ? 0
+      : C().failureChance;
+  const chance = Math.min(g.ceiling, base + g.runStep * earlier);
+  if (random.next() >= chance) return undefined;
+  const heavyChance = Math.min(
+    g.ceiling,
+    g.heavyStep * earlier + (critical ? g.heavyCritical : 0),
+  );
+  return { heavy: random.next() < heavyChance };
+};
+
 export const tollPrice = (heavy: boolean) =>
   heavy ? C().tollPrice.heavy : C().tollPrice.light;
 

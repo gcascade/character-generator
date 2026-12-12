@@ -828,6 +828,18 @@ export type CostsTuning = {
   /** Gold that pays a toll instead (light, heavy); the gold an empty bag costs instead of an item. */
   tollPrice: { light: number; heavy: number };
   goldLoss: { light: number; heavy: number };
+  /**
+   * Rules ≥ 9: no threshold and nothing certain. A cost comes with its chance plus `runStep` per earlier failure in a
+   * row; it is heavy with `heavyStep` per earlier failure (plus `heavyCritical` on a critical failure). Every chance
+   * stays under the hidden `ceiling`.
+   */
+  graded: {
+    criticalChance: number;
+    runStep: number;
+    heavyStep: number;
+    heavyCritical: number;
+    ceiling: number;
+  };
 };
 
 export type NightsTuning = {
