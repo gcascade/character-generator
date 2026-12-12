@@ -215,7 +215,8 @@ describe('the adversary over many arcs (spec 020 stage 4)', () => {
     }
     expect(sworn).toBeGreaterThan(0);
     expect(revenged / sworn).toBeGreaterThanOrEqual(0.8);
-  });
+    // Sixty more campaigns of four arcs: a simulation, slower on CI runners.
+  }, 30_000);
 
   it('tells everything without a placeholder left, and replays exactly', () => {
     for (const { campaign, state } of runs.slice(0, 15)) {
