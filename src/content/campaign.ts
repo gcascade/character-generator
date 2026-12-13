@@ -73,6 +73,7 @@ import {
   hasAfflictions,
   hasGradedCosts,
   hasGradedRules,
+  hasInfiltration,
   hasPace,
   PLOT_RULES,
   rulesOf,
@@ -108,11 +109,14 @@ import {
   greetingsOf,
   hasLivingTowns,
   refusalOf,
+  regardWord,
+  rulerHere,
   rulerKeyHere,
   streetChance,
   townData,
   townFits,
   townMemberFits,
+  townRegard,
   townPriceFactor,
   townWeight,
 } from './campaignTowns';
@@ -171,6 +175,7 @@ import {
   fulfilOmen,
   injuryModifiers,
   hasMarks,
+  injuriesOf,
   injure,
   isMarkEffect,
   limpDays,
@@ -1798,6 +1803,8 @@ const beginArc = (state: CampaignState, campaign: Campaign, arc: number) => {
   const graded = hasGradedRules(campaign, arc);
   if (graded) state.graded = true;
   else delete state.graded;
+  if (rulesOf(campaign, arc) >= 13) state.rules = rulesOf(campaign, arc);
+  else delete state.rules;
   if (hasPace(campaign, arc)) {
     state.pace = startPace(
       graded
@@ -2304,6 +2311,10 @@ const applyEffect = (ctx: Context, effect: Effect) => {
     );
   } else if ('ruler' in effect) {
     ctx.applied.push(...fallRuler(ctx.campaign, state));
+  } else if ('sneak' in effect) {
+    applySneak(ctx, effect);
+  } else if ('arrest' in effect) {
+    applyArrest(ctx, effect.arrest);
   } else if ('lieutenant' in effect) {
     // Spec 020 stage 4: what became of the scene's lieutenant (first sight only for `met`).
     const id = ctx.lieutenant;
@@ -3197,7 +3208,13 @@ const resolveSituation = (
       (e) => e.kind === 'wound' && e.member === actor,
     );
     const marks = createRandom(`${campaign.seed}:marks:${state.index}:injury`);
-    if (wound?.kind === 'wound' && marks.next() < T.injuryChance) {
+    // Rules ≥ 13: no cap, but each injury carried makes another less likely.
+    const carried =
+      (state.rules ?? 0) >= 13 ? injuriesOf(state, actor).length : 0;
+    if (
+      wound?.kind === 'wound' &&
+      marks.next() < T.injuryChance * G().injuryFade ** carried
+    ) {
       const injury =
         wound.wound === 'leg'
           ? 'limp'
@@ -3288,6 +3305,7 @@ const resolveSituation = (
     hasCosts(campaign, state.arc) &&
     !duelMode &&
     situation.kind !== 'errand' &&
+    !isInfiltration(situation.id) &&
     roll !== undefined
   ) {
     const plan = planCost(ctx, situation, option, outcome, current.creditor);
@@ -3423,8 +3441,16 @@ const proceedAfter = (
       if (last) notePace(state.pace, campaign, state, last);
       tellScheme(state, campaign);
     }
-    // Back in town, where the company was (stage 3).
+    // Rules ≥ 13: caught slipping in, the watch closes in; after an arrest, the company leaves the town.
+    const after = state.town.after;
+    delete state.town.after;
     state.situation = undefined;
+    if (after === 'arrest' && startArrest(state, campaign)) return true;
+    if (after === 'leave') {
+      leaveTown(state, campaign);
+      return true;
+    }
+    // Back in town, where the company was (stage 3).
     state.pending = state.town.building
       ? serviceDecision(state, campaign, state.town.building)
       : townDecision(state, campaign);
@@ -4437,47 +4463,53 @@ export const townDecision = (
           member,
         }))
       : [];
+  // Rules ≥ 13: a door that refused the company can be slipped through (a row of its own, after the building).
+  const sneaky = !!campaign && hasInfiltration(campaign, state.arc);
+  const rows: Omit<OptionView, 'index'>[] = [];
+  for (const building of buildings) {
+    const refused = closed
+      ? undefined
+      : graded
+        ? gradedRefusal(campaign!, state, place, building)
+        : living && !barred
+          ? refusalOf(campaign!, state, place, building)
+          : undefined;
+    const district = districts?.find((d) => d.buildings.includes(building))?.id;
+    const shut = closed || barred || !!refused;
+    rows.push({
+      id: building,
+      building,
+      modifiers: [],
+      available: !shut,
+      ...(closed && { reason: 'closed' }),
+      ...(barred && { reason: 'barred' }),
+      ...(refused && { reason: refused }),
+      ...(district && { district }),
+    });
+    if (shut && sneaky) {
+      rows.push({
+        id: `sneak:${building}`,
+        service: 'sneak',
+        building,
+        modifiers: [],
+        available: true,
+        ...(district && { district }),
+      });
+    }
+  }
+  for (const errand of errands) {
+    rows.push({ ...errand, modifiers: [], available: true });
+  }
+  rows.push({
+    id: 'leave',
+    service: 'leave',
+    modifiers: [],
+    available: true,
+  });
   return {
     kind: 'town',
     place,
-    options: [
-      ...buildings.map((building, index) => {
-        const refused = closed
-          ? undefined
-          : graded
-            ? gradedRefusal(campaign!, state, place, building)
-            : living && !barred
-              ? refusalOf(campaign!, state, place, building)
-              : undefined;
-        const district = districts?.find((d) =>
-          d.buildings.includes(building),
-        )?.id;
-        return {
-          index,
-          id: building,
-          building,
-          modifiers: [],
-          available: !closed && !barred && !refused,
-          ...(closed && { reason: 'closed' }),
-          ...(barred && { reason: 'barred' }),
-          ...(refused && { reason: refused }),
-          ...(district && { district }),
-        };
-      }),
-      ...errands.map((errand, i) => ({
-        ...errand,
-        index: buildings.length + i,
-        modifiers: [],
-        available: true,
-      })),
-      {
-        index: buildings.length + errands.length,
-        id: 'leave',
-        service: 'leave' as const,
-        modifiers: [],
-        available: true,
-      },
-    ],
+    options: rows.map((row, index) => ({ ...row, index })),
   };
 };
 
@@ -4895,6 +4927,137 @@ const logTown = (state: CampaignState, entry: Omit<Entry, 'index' | 'day'>) => {
   state.index += 1;
 };
 
+// --- Infiltration (rules ≥ 13) ------------------------------------------------------------------------------
+
+const SNEAK_SCENE = 'town-sneak';
+
+/** Slipping in and arrests carry their own price (heat, prison, a seized item): no ordinary failure cost on top. */
+const isInfiltration = (id: string) =>
+  id === SNEAK_SCENE ||
+  id.startsWith('town-arrest-') ||
+  id.startsWith('town-chase-');
+
+/** How a slip into a refused building went. */
+const applySneak = (
+  ctx: Context,
+  effect: { sneak: 'in' | 'out' | 'caught'; heat?: number },
+) => {
+  const town = ctx.state.town;
+  if (!town?.sneaking) return;
+  town.heat = (town.heat ?? 0) + (effect.heat ?? 0);
+  if (effect.sneak === 'in') {
+    town.building = town.sneaking;
+    if (!town.entered.includes(town.sneaking)) town.entered.push(town.sneaking);
+    ctx.applied.push({ kind: 'sneaked', building: town.sneaking });
+  } else if (effect.sneak === 'out') {
+    ctx.applied.push({ kind: 'turnedBack' });
+  } else {
+    town.after = 'arrest';
+    ctx.applied.push({ kind: 'caught' });
+  }
+  delete town.sneaking;
+};
+
+/** How an arrest ends: free (fled or talked out), in prison (a city), or driven out; the town is left after. */
+const applyArrest = (ctx: Context, how: 'free' | 'prison' | 'driven') => {
+  const { state, campaign } = ctx;
+  const town = state.town;
+  if (!town) return;
+  town.after = 'leave';
+  if (how === 'free') {
+    ctx.applied.push({ kind: 'slipped' });
+    return;
+  }
+  if (how === 'driven') {
+    ctx.applied.push({ kind: 'driven' });
+    applyEffect(ctx, { standing: -1 });
+    return;
+  }
+  // Prison: days behind bars (fed, if poorly), a fine, and something seized.
+  const random = createRandom(`${campaign.seed}:prison:${state.index}`);
+  const [d0, d1] = G().prisonDays;
+  const days = d0 + random.int(d1 - d0 + 1);
+  const [f0, f1] = G().prisonFine;
+  const fine = Math.round(state.gold * (f0 + random.next() * (f1 - f0)));
+  ctx.applied.push({ kind: 'jailed', days });
+  passDays(ctx, days, true);
+  if (fine > 0) applyEffect(ctx, { gold: -fine });
+  const item = itemToLose(state, random, undefined, false);
+  if (item) applyCost(ctx, { kind: 'seizure', heavy: false, item });
+  applyEffect(ctx, { standing: -1 });
+};
+
+/** The arrest's scene: a city threatens prison, a smaller town only wants the company gone; fight, talk, or both. */
+const arrestScene = (state: CampaignState, campaign: Campaign) => {
+  const place = state.town?.place ?? state.place;
+  const prefix = townOf(place).size === 'city' ? 'town-arrest' : 'town-chase';
+  const ruler = rulerHere(campaign, state);
+  const harsh =
+    ruler?.temper === 'hostile' ||
+    ruler?.rule === 'persecuting' ||
+    regardWord(townRegard(state, place)) === 'hated';
+  const mild = ruler?.temper === 'welcoming' || ruler?.rule === 'loved';
+  const w = G().arrestWeights;
+  const weights = {
+    both: w.both,
+    fight: w.fight * (harsh ? G().arrestHarsh : 1),
+    talk: w.talk * (mild ? G().arrestMild : 1),
+  };
+  const random = createRandom(`${campaign.seed}:arrest:${state.index}`);
+  const variant = weightedPick(
+    random,
+    ['both', 'fight', 'talk'] as const,
+    (id) => weights[id],
+  );
+  return situationOf(`${prefix}-${variant}`);
+};
+
+/** The town's watch closes in: the arrest scene starts, in town. */
+const startArrest = (state: CampaignState, campaign: Campaign) => {
+  const scene = arrestScene(state, campaign);
+  if (!scene || !state.town) return false;
+  state.town.building = undefined;
+  startSituation(
+    state,
+    campaign,
+    scene,
+    createRandom(`${campaign.seed}:arrest:${state.index}:start`),
+    true,
+  );
+  return true;
+};
+
+/** After slipping in somewhere, each step in town may get the company spotted (`${seed}:spotted:${index}`). */
+const spotted = (state: CampaignState, campaign: Campaign) =>
+  (state.town?.heat ?? 0) > 0 &&
+  happens(
+    `${campaign.seed}:spotted:${state.index}`,
+    state.town!.heat!,
+    G().spotted,
+  );
+
+/** The company leaves the town; a member sent on an errand comes back with a story of their own (stage 4). */
+const leaveTown = (state: CampaignState, campaign: Campaign) => {
+  state.town = undefined;
+  const errand = state.errand;
+  if (errand) {
+    // The member sent away comes back with a story of their own (stage 4).
+    state.errand = undefined;
+    const m = state.members[errand];
+    if (m.status === 'away') m.status = 'free';
+    const random = createRandom(`${campaign.seed}:errand:${state.index}`);
+    const rules = rulesOf(campaign, state.arc);
+    const pool = ERRANDS.filter(
+      (s) => state.told[s.id] !== state.arc && (s.since ?? 0) <= rules,
+    );
+    if (m.status === 'free' && pool.length) {
+      startSituation(state, campaign, random.pick(pool), random, false, errand);
+      return;
+    }
+  }
+  drawSituation(state, campaign);
+};
+
 /** A building chosen, or the town left (stage 3). */
 const resolveTown = (
   state: CampaignState,
@@ -4904,6 +5067,41 @@ const resolveTown = (
   const view = state.pending?.options[choice];
   const town = state.town;
   if (!view || !town) return false;
+  // Rules ≥ 13: whoever slipped in somewhere may be spotted on the next step (even at the gate).
+  if (view.service !== 'errand' && spotted(state, campaign)) {
+    logTown(state, {
+      kind: 'town',
+      option: view.id,
+      chosen: choice,
+      place: town.place,
+      outcome: 'auto',
+      effects: [{ kind: 'caught' }],
+    });
+    return startArrest(state, campaign);
+  }
+  if (view.service === 'sneak' && view.building) {
+    logTown(state, {
+      kind: 'town',
+      option: view.id,
+      service: 'sneak',
+      building: view.building,
+      chosen: choice,
+      place: town.place,
+      outcome: 'auto',
+      effects: [],
+    });
+    const scene = situationOf(SNEAK_SCENE);
+    if (!scene) return false;
+    town.sneaking = view.building;
+    startSituation(
+      state,
+      campaign,
+      scene,
+      createRandom(`${campaign.seed}:sneak:${state.index}`),
+      true,
+    );
+    return true;
+  }
   if (view.service === 'leave') {
     logTown(state, {
       kind: 'town',
@@ -4913,31 +5111,7 @@ const resolveTown = (
       outcome: 'auto',
       effects: [],
     });
-    state.town = undefined;
-    const errand = state.errand;
-    if (errand) {
-      // The member sent away comes back with a story of their own (stage 4).
-      state.errand = undefined;
-      const m = state.members[errand];
-      if (m.status === 'away') m.status = 'free';
-      const random = createRandom(`${campaign.seed}:errand:${state.index}`);
-      const rules = rulesOf(campaign, state.arc);
-      const pool = ERRANDS.filter(
-        (s) => state.told[s.id] !== state.arc && (s.since ?? 0) <= rules,
-      );
-      if (m.status === 'free' && pool.length) {
-        startSituation(
-          state,
-          campaign,
-          random.pick(pool),
-          random,
-          false,
-          errand,
-        );
-        return true;
-      }
-    }
-    drawSituation(state, campaign);
+    leaveTown(state, campaign);
     return true;
   }
   if (view.service === 'errand' && view.member) {
@@ -5019,6 +5193,19 @@ const resolveService = (
     return false;
   }
   const building = pending.building;
+  // Rules ≥ 13: whoever slipped in somewhere may be spotted while busy inside.
+  if (spotted(state, campaign)) {
+    logTown(state, {
+      kind: 'service',
+      option: view.id,
+      building,
+      chosen: choice,
+      place: town.place,
+      outcome: 'auto',
+      effects: [{ kind: 'caught' }],
+    });
+    return startArrest(state, campaign);
+  }
   if (view.service === 'back') {
     state.index += 1;
     town.building = undefined;

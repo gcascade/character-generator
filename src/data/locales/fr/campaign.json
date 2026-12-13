@@ -9839,6 +9839,223 @@
         "failure": "L’assemblée continue dans la nuit.",
         "critical-failure": "L’assemblée finit sur une rancune."
       }
+    },
+    "town-sneak": {
+      "nodes": {
+        "start": {
+          "text": "La porte qui a refusé la compagnie n’est pas le seul chemin. Il y a une cour derrière, une trappe de livraison, un domestique qui s’ennuie, et le bruit de la rue pour couvrir quelques pas prudents. À l’intérieur, personne ne questionne les gens qui ont l’air d’être à leur place. Dehors, quelqu’un pourrait se souvenir des visages qui ne l’étaient pas.",
+          "options": {
+            "shadow": "Se glisser par la cour",
+            "pose": "Entrer comme si on était attendu"
+          },
+          "outcomes": {
+            "shadow": {
+              "critical-success": "{actor} attend que la cour se vide, puis fait signe à la compagnie de passer par la porte de derrière. À l’intérieur, personne ne lève même les yeux.",
+              "success": "{actor} trouve une porte mal fermée, et la compagnie se glisse à l’intérieur derrière une charrette. Un garçon de cuisine la fixe, puis hausse les épaules.",
+              "failure": "{actor} est au milieu de la cour quand un chien se met à aboyer. La compagnie ressort dans la rue avant que quiconque arrive.",
+              "critical-failure": "Dans le noir, {actor} renverse une pile de caisses. Les lanternes se tournent vers le bruit, et une voix appelle le guet."
+            },
+            "pose": {
+              "critical-success": "{actor} s’avance comme si l’endroit appartenait à la compagnie, et le portier tient la porte. À l’intérieur, on salue poliment.",
+              "success": "{actor} cite un client que personne ne peut vérifier, et le portier laisse entrer la compagnie. Il la suit des yeux un peu trop longtemps.",
+              "failure": "{actor} tente l’histoire, et le portier en rit. La porte se referme, plus fermement.",
+              "critical-failure": "{actor} cite le mauvais maître, et le portier ne s’y trompe pas. Il siffle, et des bottes lui répondent depuis la rue."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie est à l’intérieur, sans que personne s’en doute.",
+        "success": "La compagnie est à l’intérieur, pour l’instant.",
+        "failure": "La compagnie est de retour dans la rue, remarquée.",
+        "critical-failure": "La compagnie est prise à la porte."
+      }
+    },
+    "town-arrest-both": {
+      "nodes": {
+        "start": {
+          "text": "Un sergent et une douzaine de gardes se déploient dans la rue, et la foule s’écarte. Quelqu’un a vu la compagnie là où elle n’avait rien à faire. Le sergent parle des cachots sous la citadelle, et d’un juge qui siège une fois par saison. Il reste un instant avant que le cercle se referme, pour les coups ou pour les mots.",
+          "options": {
+            "fight": "Forcer le passage",
+            "talk": "Parlementer avec le sergent"
+          },
+          "outcomes": {
+            "fight": {
+              "critical-success": "{actor} abat le sergent en premier, et les autres perdent courage. La compagnie passe la porte avant que les cloches sonnent.",
+              "success": "{actor} ouvre un chemin à coups de poing, et en reçoit quelques-uns. La compagnie court vers la porte, meurtrie mais libre.",
+              "failure": "{actor} se bat, et ils sont trop nombreux. La compagnie passe les jours suivants dans les cachots sous la citadelle.",
+              "critical-failure": "{actor} porte un coup et en reçoit dix. On traîne la compagnie en bas, et son nom est affiché à la porte."
+            },
+            "talk": {
+              "critical-success": "{actor} parle d’erreur et du bon sens d’un sergent, et le sergent laisse partir la compagnie. Il indique même la porte la plus proche.",
+              "success": "{actor} parlemente, et une bourse change de mains. Le sergent décide que la compagnie n’est jamais venue.",
+              "failure": "{actor} parlemente, mais le sergent a déjà tout entendu. La compagnie passe des jours dans les cachots en attendant le juge.",
+              "critical-failure": "{actor} parle trop et cite le mauvais nom. La compagnie descend aux cachots, et la ville inscrit son nom au livre des proscrits."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie quitte la ville, libre et sans traîner.",
+        "success": "La compagnie quitte la ville, libre.",
+        "failure": "La compagnie sort des cachots, plus pauvre et plus lente.",
+        "critical-failure": "La compagnie sort des cachots, et son nom reste derrière elle."
+      }
+    },
+    "town-arrest-fight": {
+      "nodes": {
+        "start": {
+          "text": "Un sergent et une douzaine de gardes se déploient dans la rue, et la foule s’écarte. Quelqu’un a vu la compagnie là où elle n’avait rien à faire. Le sergent parle des cachots sous la citadelle, et d’un juge qui siège une fois par saison. Personne ici n’a l’intention d’écouter : les gourdins sont déjà levés.",
+          "options": {
+            "fight": "Forcer le passage",
+            "run": "Fuir par les toits"
+          },
+          "outcomes": {
+            "fight": {
+              "critical-success": "{actor} abat le sergent en premier, et les autres perdent courage. La compagnie passe la porte avant que les cloches sonnent.",
+              "success": "{actor} ouvre un chemin à coups de poing, et en reçoit quelques-uns. La compagnie court vers la porte, meurtrie mais libre.",
+              "failure": "{actor} se bat, et ils sont trop nombreux. La compagnie passe les jours suivants dans les cachots sous la citadelle.",
+              "critical-failure": "{actor} porte un coup et en reçoit dix. On traîne la compagnie en bas, et son nom est affiché à la porte."
+            },
+            "run": {
+              "critical-success": "{actor} trouve une échelle que personne ne surveille, et la compagnie traverse la moitié de la ville par les toits. En bas, les gardes crient encore.",
+              "success": "{actor} ouvre la voie par-dessus les murs et à travers les cours. La compagnie atteint la porte essoufflée, mais libre.",
+              "failure": "{actor} se trompe de ruelle et tombe sur un cul-de-sac. Les gardes prennent leur temps, et la compagnie passe des jours derrière les barreaux.",
+              "critical-failure": "{actor} glisse sur une tuile mouillée et tombe droit dans les bras des gardes. La compagnie suit, et les cachots sont froids."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie quitte la ville, libre et sans traîner.",
+        "success": "La compagnie quitte la ville, libre.",
+        "failure": "La compagnie sort des cachots, plus pauvre et plus lente.",
+        "critical-failure": "La compagnie sort des cachots, et son nom reste derrière elle."
+      }
+    },
+    "town-arrest-talk": {
+      "nodes": {
+        "start": {
+          "text": "Un sergent et une douzaine de gardes se déploient dans la rue, et la foule s’écarte. Quelqu’un a vu la compagnie là où elle n’avait rien à faire. Le sergent parle des cachots sous la citadelle, et d’un juge qui siège une fois par saison. Ils sont bien trop nombreux pour qu’on se batte, mais ils hésitent, et une hésitation se travaille.",
+          "options": {
+            "talk": "Parlementer avec le sergent",
+            "bluff": "Se réclamer d’amis puissants"
+          },
+          "outcomes": {
+            "talk": {
+              "critical-success": "{actor} parle d’erreur et du bon sens d’un sergent, et le sergent laisse partir la compagnie. Il indique même la porte la plus proche.",
+              "success": "{actor} parlemente, et une bourse change de mains. Le sergent décide que la compagnie n’est jamais venue.",
+              "failure": "{actor} parlemente, mais le sergent a déjà tout entendu. La compagnie passe des jours dans les cachots en attendant le juge.",
+              "critical-failure": "{actor} parle trop et cite le mauvais nom. La compagnie descend aux cachots, et la ville inscrit son nom au livre des proscrits."
+            },
+            "bluff": {
+              "critical-success": "{actor} cite une grande maison et montre une bague qui pourrait bien porter son sceau. Les gardes reculent en s’excusant.",
+              "success": "{actor} parle d’amis au palais, et personne ne veut vérifier. On raccompagne poliment la compagnie jusqu’à la porte.",
+              "failure": "{actor} cite un seigneur, et le sergent l’envoie chercher. Le seigneur n’a jamais entendu parler de la compagnie, qui passe des jours aux cachots.",
+              "critical-failure": "{actor} cite un seigneur qui se tient justement là. La compagnie descend aux cachots, et son nom est affiché à chaque porte."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie quitte la ville, libre et sans traîner.",
+        "success": "La compagnie quitte la ville, libre.",
+        "failure": "La compagnie sort des cachots, plus pauvre et plus lente.",
+        "critical-failure": "La compagnie sort des cachots, et son nom reste derrière elle."
+      }
+    },
+    "town-chase-both": {
+      "nodes": {
+        "start": {
+          "text": "Des portes claquent le long de la rue, et une cloche se met à sonner. Quelqu’un a vu la compagnie là où elle n’avait rien à faire, et la ville ne l’entend pas ainsi. Des hommes armés de gourdins et de fourches sortent de chaque ruelle, quelques gardes parmi eux. Il reste un instant avant que le cercle se referme, pour les coups ou pour les mots.",
+          "options": {
+            "fight": "Se frayer un chemin",
+            "talk": "Calmer la foule"
+          },
+          "outcomes": {
+            "fight": {
+              "critical-success": "{actor} écarte le premier gourdin, et la foule s’éclaircit aussitôt. La compagnie sort de la ville sans que personne ose la suivre.",
+              "success": "{actor} échange des coups avec les plus hardis. La compagnie passe, meurtrie, et continue son chemin.",
+              "failure": "{actor} se bat, mais une fourche trouve une jambe. On chasse la compagnie à travers champs, et la ville s’en souviendra.",
+              "critical-failure": "Sous les gourdins, {actor} s’effondre. On jette la compagnie dehors à la porte, et le guet fait passer le mot sur toutes les routes."
+            },
+            "talk": {
+              "critical-success": "{actor} grimpe sur une charrette et parle jusqu’à ce que les gourdins s’abaissent. La compagnie part sous quelques hochements de tête, presque amicaux.",
+              "success": "{actor} parlemente, et paie une tournée à l’auberge que personne ne boira avec la compagnie. Elle part sans bruit, et entière.",
+              "failure": "{actor} parle, et personne n’écoute. On reconduit la compagnie à la porte en lui disant de ne pas revenir.",
+              "critical-failure": "{actor} parle, et un mot malheureux rend la foule plus mauvaise encore. On jette la compagnie dehors, et son nom la précède jusqu’à la ville suivante."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie laisse la ville derrière elle, indemne.",
+        "success": "La compagnie laisse la ville derrière elle.",
+        "failure": "La compagnie laisse la ville derrière elle, chassée.",
+        "critical-failure": "La compagnie laisse la ville derrière elle, traquée."
+      }
+    },
+    "town-chase-fight": {
+      "nodes": {
+        "start": {
+          "text": "Des portes claquent le long de la rue, et une cloche se met à sonner. Quelqu’un a vu la compagnie là où elle n’avait rien à faire, et la ville ne l’entend pas ainsi. Des hommes armés de gourdins et de fourches sortent de chaque ruelle, quelques gardes parmi eux. Personne ici n’a l’intention d’écouter : les gourdins sont déjà levés.",
+          "options": {
+            "fight": "Se frayer un chemin",
+            "run": "Fuir à travers champs"
+          },
+          "outcomes": {
+            "fight": {
+              "critical-success": "{actor} écarte le premier gourdin, et la foule s’éclaircit aussitôt. La compagnie sort de la ville sans que personne ose la suivre.",
+              "success": "{actor} échange des coups avec les plus hardis. La compagnie passe, meurtrie, et continue son chemin.",
+              "failure": "{actor} se bat, mais une fourche trouve une jambe. On chasse la compagnie à travers champs, et la ville s’en souviendra.",
+              "critical-failure": "Sous les gourdins, {actor} s’effondre. On jette la compagnie dehors à la porte, et le guet fait passer le mot sur toutes les routes."
+            },
+            "run": {
+              "critical-success": "{actor} connaît une trouée dans les haies, et la compagnie a disparu avant que la cloche se taise. Derrière, la foule crie dans une ruelle vide.",
+              "success": "{actor} mène la course à travers les potagers et par-dessus un ruisseau. La compagnie s’en tire, trempée et essoufflée.",
+              "failure": "{actor} s’engouffre dans une cour sans issue. On reconduit la compagnie à la porte sous une pluie d’insultes.",
+              "critical-failure": "Sur les pavés, {actor} se tord la cheville. On chasse la compagnie, qui boite, et la ville barre sa porte derrière elle."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie laisse la ville derrière elle, indemne.",
+        "success": "La compagnie laisse la ville derrière elle.",
+        "failure": "La compagnie laisse la ville derrière elle, chassée.",
+        "critical-failure": "La compagnie laisse la ville derrière elle, traquée."
+      }
+    },
+    "town-chase-talk": {
+      "nodes": {
+        "start": {
+          "text": "Des portes claquent le long de la rue, et une cloche se met à sonner. Quelqu’un a vu la compagnie là où elle n’avait rien à faire, et la ville ne l’entend pas ainsi. Des hommes armés de gourdins et de fourches sortent de chaque ruelle, quelques gardes parmi eux. Ils sont bien trop nombreux pour qu’on se batte, mais ils hésitent, et une hésitation se travaille.",
+          "options": {
+            "talk": "Calmer la foule",
+            "bluff": "Jurer que tout est un malentendu"
+          },
+          "outcomes": {
+            "talk": {
+              "critical-success": "{actor} grimpe sur une charrette et parle jusqu’à ce que les gourdins s’abaissent. La compagnie part sous quelques hochements de tête, presque amicaux.",
+              "success": "{actor} parlemente, et paie une tournée à l’auberge que personne ne boira avec la compagnie. Elle part sans bruit, et entière.",
+              "failure": "{actor} parle, et personne n’écoute. On reconduit la compagnie à la porte en lui disant de ne pas revenir.",
+              "critical-failure": "{actor} parle, et un mot malheureux rend la foule plus mauvaise encore. On jette la compagnie dehors, et son nom la précède jusqu’à la ville suivante."
+            },
+            "bluff": {
+              "critical-success": "{actor} jure qu’on a fait venir la compagnie, et cite même le cousin qui l’a fait venir. La foule grogne, et la laisse partir.",
+              "success": "{actor} raconte une histoire de charrette perdue et de mauvaise porte. La foule n’y croit pas, mais laisse partir la compagnie.",
+              "failure": "{actor} jure, et personne n’en croit un mot. On reconduit la compagnie à la porte et on la pousse dehors.",
+              "critical-failure": "{actor} jure par un saint dont la ville n’a jamais entendu parler. La foule s’en offense, et on jette la compagnie dehors en maudissant son nom."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie laisse la ville derrière elle, indemne.",
+        "success": "La compagnie laisse la ville derrière elle.",
+        "failure": "La compagnie laisse la ville derrière elle, chassée.",
+        "critical-failure": "La compagnie laisse la ville derrière elle, traquée."
+      }
     }
   },
   "villains": {

@@ -18,6 +18,7 @@ import type {
 import { lieutenantOrder, villainAt } from './campaignAdversary';
 import { foundOfKind } from './campaignClues';
 import { CAMPAIGN } from './data';
+import { G } from './campaignGrades';
 import { createRandom } from './random';
 
 const D = () => CAMPAIGN.tuning.duel;
@@ -81,11 +82,20 @@ export const startDuel = (campaign: Campaign, state: CampaignState): Duel => {
         ? t.deathsDoorResolve
         : 0),
   );
+  // Rules ≥ 13: neither side starts from a set resolve.
+  const spread = (state.rules ?? 0) >= 13 ? G().duelSpread : undefined;
+  const random = createRandom(`${campaign.seed}:duel:${state.arc}:resolve`);
+  const by = ([low, high]: [number, number]) =>
+    low + random.int(high - low + 1);
+  const foeAt = spread ? Math.max(1, foe + by(spread.foe)) : foe;
+  const companyAt = spread
+    ? Math.max(1, company + by(spread.company))
+    : company;
   return {
-    foe,
-    foeStart: foe,
-    company,
-    companyStart: company,
+    foe: foeAt,
+    foeStart: foeAt,
+    company: companyAt,
+    companyStart: companyAt,
     exchanges: 0,
     actions: [],
     reinforced: 0,

@@ -46,8 +46,9 @@ describe('marks (spec 020 stage 5)', () => {
     ).toEqual({ applied: [] });
   });
 
-  it('never gives the same injury twice, nor more than two', () => {
+  it('never gives the same injury twice, nor more than two (rules < 13)', () => {
     const { state } = playedCampaign();
+    delete state.rules;
     const [id] = state.order;
     expect(injure(state, id, 'limp', 'x')).toBeTruthy();
     expect(injure(state, id, 'limp', 'x')).toBeUndefined();
@@ -121,7 +122,10 @@ describe('marks (spec 020 stage 5)', () => {
   it('keeps a barred town shut, and makes prices follow the town’s feelings', () => {
     const { state } = barredCampaign();
     expect(standingOf(state, state.place)).toBe('barred');
-    const buildings = state.pending!.options.filter((o) => o.building);
+    // The buildings themselves (rules ≥ 13 add a row to slip into each one).
+    const buildings = state.pending!.options.filter(
+      (o) => o.building && o.service !== 'sneak',
+    );
     expect(buildings.length).toBeGreaterThan(0);
     for (const b of buildings) {
       expect(b.available).toBe(false);

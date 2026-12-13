@@ -307,6 +307,27 @@ export const effectText = (
         label: t('effect.rulerFell', { town: townTitle(effect.town, locale) }),
         hint: '',
       };
+    case 'sneaked':
+      return {
+        label: t('effect.sneaked', {
+          building: t(`campaign.building.${effect.building}`),
+        }),
+        hint: t('campaign.hint.sneaked'),
+      };
+    case 'turnedBack':
+    case 'caught':
+    case 'slipped':
+    case 'driven':
+      return { label: t(`effect.${effect.kind}`), hint: '' };
+    case 'jailed':
+      return {
+        label: t('effect.jailed', {
+          days: t(
+            effect.days > 3 ? 'campaign.jail.long' : 'campaign.jail.short',
+          ),
+        }),
+        hint: '',
+      };
     case 'rival':
       return {
         label: t(`effect.rival.${effect.fortune}`, {
@@ -378,6 +399,11 @@ export const isBad = (effect: AppliedEffect) => {
       return effect.by < 0;
     case 'regard':
       return effect.by < 0;
+    case 'caught':
+    case 'turnedBack':
+    case 'jailed':
+    case 'driven':
+      return true;
     case 'rival':
       return effect.fortune === 'ahead';
     default:

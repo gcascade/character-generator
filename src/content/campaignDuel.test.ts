@@ -28,10 +28,12 @@ const duelOf = (over: Partial<Duel> = {}): Duel => ({
   ...over,
 });
 
-const withState = (over: Partial<CampaignState>): CampaignState => ({
-  ...structuredClone(played),
-  ...over,
-});
+/** The played state, on the set resolves of rules < 13 (drawn resolves are tested in campaignGrades.test.ts). */
+const withState = (over: Partial<CampaignState>): CampaignState => {
+  const state: CampaignState = { ...structuredClone(played), ...over };
+  delete state.rules;
+  return state;
+};
 
 const clueOf = (kind: string) =>
   cluesFor(campaign, played.arc).find((c) => c.kind === kind)?.id;

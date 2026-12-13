@@ -659,6 +659,25 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   (`strikeDrawn`: knowledge and recency), the trail going cold, danger after failures (`pace.raised`), debts called
   in, omens coming, mourning before a recruit, bonds (every point counts). Tests in `campaignGrades.test.ts`.
 
+## Campaign infiltration and unfixed marks (maintainer feedback, rules 13)
+
+- `PLOT_RULES = 13`; rules-12 arcs are recorded in `src/content/__fixtures__/campaigns-021-rules12.json` and replayed
+  exactly. `hasInfiltration` = rules ≥ 13; `state.rules` is set at each arc start so marks, afflictions and duels can
+  read it (tests of older rules `delete state.rules`). New scenes carry `since: 13`.
+- Infiltration: after each refused building, `townDecision` lists a `sneak:<building>` row (service `sneak`); it starts
+  `town-sneak` in town (`town.sneaking`). `{ sneak: 'in' | 'out' | 'caught', heat }`: in → inside the building
+  (`town.building`), out → back to the street, caught → an arrest. `town.heat` adds up; each later step in town may get
+  the company spotted (`happens(${seed}:spotted:${index}, heat, grades.spotted)`), which starts an arrest too.
+- Arrests (`arrestScene`): cities play `town-arrest-<variant>` (failure → prison), smaller towns `town-chase-<variant>`
+  (failure → driven out); the variant (both, fight, talk) is drawn (`${seed}:arrest:${index}`, `arrestWeights`, fight
+  more likely under a hostile or persecuting ruler or a hating people, talk under a welcoming one). `{ arrest }`:
+  free (slipped), prison (drawn days through `passDays`, a drawn fine, an item seized, standing −1), driven (standing
+  −1); every arrest ends with the town left (`town.after`). No ordinary failure cost in these scenes (`isInfiltration`).
+- Unfixed: no cap on injuries (the critical-failure chance fades by `injuryFade` per injury carried); afflictions deepen
+  again with chance `deepFade ** depth` (`Affliction.depth`, eased level by level); debts are drawn (`lent` grows with
+  the arc, `owed` with a drawn interest); duels start from drawn resolves (`duelSpread`, `${seed}:duel:${arc}:resolve`).
+  Tests in `campaign.infiltration.test.ts` and `campaignGrades.test.ts`.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

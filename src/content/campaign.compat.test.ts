@@ -12,7 +12,8 @@
  * 021 stage 2, before stage 3 (`RECORD_FIXTURES=rules7`); `campaigns-021-rules8.json` on the engine of spec 021
  * stage 3, before graded costs (`RECORD_FIXTURES=rules8`); `campaigns-021-rules9.json` on graded costs, before stage 4
  * (`RECORD_FIXTURES=rules9`); `campaigns-021-rules10.json` on afflictions, before stage 5 (`RECORD_FIXTURES=rules10`);
- * `campaigns-021-rules11.json` on living towns, before graded thresholds (`RECORD_FIXTURES=rules11`).
+ * `campaigns-021-rules11.json` on living towns, before graded thresholds (`RECORD_FIXTURES=rules11`);
+ * `campaigns-021-rules12.json` on graded rules, before infiltration (`RECORD_FIXTURES=rules12`).
  * Record again only if that engine itself is meant to change:
  * `RECORD_FIXTURES=<set> npx vitest run src/content/campaign.compat.test.ts`.
  */
@@ -46,6 +47,7 @@ import rules8 from './__fixtures__/campaigns-021-rules8.json';
 import rules9 from './__fixtures__/campaigns-021-rules9.json';
 import rules10 from './__fixtures__/campaigns-021-rules10.json';
 import rules11 from './__fixtures__/campaigns-021-rules11.json';
+import rules12 from './__fixtures__/campaigns-021-rules12.json';
 import drawnStage4 from './__fixtures__/drawArc-stage4.json';
 
 type Fixture = { campaign: Campaign; arcs: string[] };
@@ -110,6 +112,11 @@ const FIXTURES = {
     file: 'src/content/__fixtures__/campaigns-021-rules11.json',
     prefix: 'rules11',
     data: rules11,
+  },
+  rules12: {
+    file: 'src/content/__fixtures__/campaigns-021-rules12.json',
+    prefix: 'rules12',
+    data: rules12,
   },
 } as const;
 

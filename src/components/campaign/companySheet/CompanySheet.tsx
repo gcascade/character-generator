@@ -27,7 +27,7 @@ import {
   passivesOf,
 } from '../../../content/campaign';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from '../../../content/data';
-import { everyAffliction } from '../../../content/campaignAfflictions';
+import { depthOf, everyAffliction } from '../../../content/campaignAfflictions';
 import {
   regardsOf,
   regardWho,
@@ -121,7 +121,11 @@ export const AfflictionChips: FC<{ state: CampaignState; member: string }> = ({
             }
             hint={
               a.deep && !over
-                ? `${text.hint} ${t('campaign.affliction.deep')}`
+                ? `${text.hint} ${t(
+                    depthOf(a) > 1
+                      ? 'campaign.affliction.deeper'
+                      : 'campaign.affliction.deep',
+                  )}`
                 : text.hint
             }
             color={over ? 'default' : 'error'}

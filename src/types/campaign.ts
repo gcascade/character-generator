@@ -315,6 +315,8 @@ export type Affliction = {
   since: number;
   /** Gained again while carried: a scene eases it before one can lift it. */
   deep?: true;
+  /** Graded rules (rules ≥ 13): how many times it deepened (each takes a scene to ease); absent = `deep` once. */
+  depth?: number;
   /** The decision index it was overcome or broken at (then it no longer holds). */
   overcome?: number;
   broken?: number;
@@ -348,7 +350,15 @@ export type Marks = {
     string,
     { id: InjuryId; arc: number; situationId: string }[]
   >;
-  debts: { creditor: string; size: DebtSize; arc: number; state: DebtState }[];
+  debts: {
+    creditor: string;
+    size: DebtSize;
+    arc: number;
+    state: DebtState;
+    /** Graded rules (rules ≥ 13): the sum lent and the sum owed, drawn (else the tuning's fixed sums). */
+    lent?: number;
+    owed?: number;
+  }[];
   favours: { who: string; way: FavourWay; arc: number; used?: boolean }[];
   standing: Record<string, number>;
   rivals: { id: string; fortune: RivalFortune; arc: number }[];
@@ -555,6 +565,8 @@ export type ServiceKind =
   | 'fight'
   /** Stage 4: a member sent on an errand while the others visit. */
   | 'errand'
+  /** Rules ≥ 13: slip into a building that turned the company away. */
+  | 'sneak'
   | 'back'
   | 'leave';
 
@@ -663,7 +675,13 @@ export type Effect =
         by: number;
       };
     }
-  | { ruler: 'fall' };
+  | { ruler: 'fall' }
+  /**
+   * Rules ≥ 13: how an infiltration went (inside, turned back, caught at once), with the suspicion it leaves; how an
+   * arrest in town ends (free, in prison, driven out). The company leaves the town after an arrest.
+   */
+  | { sneak: 'in' | 'out' | 'caught'; heat?: number }
+  | { arrest: 'free' | 'prison' | 'driven' };
 
 export type EffectKey = Effect extends infer E
   ? E extends Record<infer K, unknown>
@@ -1163,6 +1181,24 @@ export type GradesTuning = {
   /** A bond's modifier per point, and the largest. */
   bondStep: number;
   bondMax: number;
+  /** Rules ≥ 13: each injury carried makes another this much less likely (no cap). */
+  injuryFade: number;
+  /** Rules ≥ 13: each depth makes an affliction this much less likely to deepen again (no "once"). */
+  deepFade: number;
+  /** Rules ≥ 13: debts: the share added to a loan per arc played, and the interest asked (drawn between). */
+  debtGrowth: number;
+  debtInterest: [number, number];
+  /** Rules ≥ 13: each resolve at a duel's start moves by a drawn amount between these. */
+  duelSpread: { foe: [number, number]; company: [number, number] };
+  /** Rules ≥ 13: after slipping in, each step in town may get the company spotted, by suspicion. */
+  spotted: Rising;
+  /** Rules ≥ 13: an arrest's scene: weights of fight-only, talk-only or both, by the town's ruler and regard. */
+  arrestWeights: { both: number; fight: number; talk: number };
+  arrestHarsh: number;
+  arrestMild: number;
+  /** Rules ≥ 13: days in prison (drawn between) and the share of gold taken as a fine (drawn between). */
+  prisonDays: [number, number];
+  prisonFine: [number, number];
 };
 
 export type PlaceKindData = {
@@ -1525,7 +1561,14 @@ export type AppliedEffect =
     }
   /** Spec 021 stage 5: a people, faction or ruler sees the company differently (the new value); a ruler fell. */
   | { kind: 'regard'; key: string; value: number; by: number }
-  | { kind: 'rulerFell'; town: string };
+  | { kind: 'rulerFell'; town: string }
+  /** Rules ≥ 13: infiltration and arrests in town. */
+  | { kind: 'sneaked'; building: BuildingKind }
+  | { kind: 'turnedBack' }
+  | { kind: 'caught' }
+  | { kind: 'slipped' }
+  | { kind: 'jailed'; days: number }
+  | { kind: 'driven' };
 
 export type CampaignState = {
   arc: number;
@@ -1626,6 +1669,10 @@ export type CampaignState = {
     factor?: number;
     /** Graded rules: the step the company came in on; doors and merchants draw per visit. */
     visit?: number;
+    /** Rules ≥ 13: the building the company is slipping into, the suspicion it left, and what comes after a scene. */
+    sneaking?: BuildingKind;
+    heat?: number;
+    after?: 'arrest' | 'leave';
   };
   flags: CompanyFlag[];
   /** Rumours heard in the campaign (the open ones are in `rumours`). */
@@ -1654,6 +1701,8 @@ export type CampaignState = {
   pace?: Pace;
   /** Graded rules (rules ≥ 12, set at each arc's start): no threshold the player can feel. */
   graded?: true;
+  /** The arc's plot rules from 13 on (set at each arc's start), for code that has no campaign at hand. */
+  rules?: number;
   twistDue?: boolean;
   /** Spec 021 stage 2: the confrontation while it lasts. */
   duel?: Duel;

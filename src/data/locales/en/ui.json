@@ -1079,6 +1079,7 @@
   "effect.affliction.overcome": "{name} is free of it: {affliction}",
   "campaign.affliction.title": "Afflictions",
   "campaign.affliction.deep": "It has taken deep root.",
+  "campaign.affliction.deeper": "It has sunk deeper still, and will take more than one victory to ease.",
   "campaign.affliction.overcome": "Overcome: {affliction}",
   "campaign.affliction.broken": "Vow broken: {affliction}",
   "campaign.reason.shunned": "The townsfolk turn the company away",
@@ -1095,5 +1096,16 @@
   "campaign.regard.ruler": "{who}, in {town}",
   "effect.regard.up": "{who} think better of the company",
   "effect.regard.down": "{who} think worse of the company",
-  "effect.rulerFell": "{town} has lost its ruler"
+  "effect.rulerFell": "{town} has lost its ruler",
+  "campaign.service.sneak": "Slip in anyway",
+  "effect.sneaked": "Slipped in: {building}",
+  "campaign.hint.sneaked": "Nobody let the company in. Someone may notice.",
+  "effect.turnedBack": "Turned back at the door",
+  "effect.caught": "Spotted by the watch",
+  "effect.slipped": "Free, and leaving town",
+  "effect.jailed": "Behind bars {days}",
+  "campaign.jail.short": "for a few days",
+  "campaign.jail.long": "for many days",
+  "effect.driven": "Driven out of town",
+  "campaign.sneak.detail": "{building}, by another way"
 }

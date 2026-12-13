@@ -9775,6 +9775,223 @@
         "failure": "The moot goes on into the night.",
         "critical-failure": "The moot ends in a grudge."
       }
+    },
+    "town-sneak": {
+      "nodes": {
+        "start": {
+          "text": "The door that refused the company is not the only way in. There is a yard behind, a delivery hatch, a servant who looks bored, and the noise of the street to cover a few careful steps. Inside, nobody asks questions of people who look as if they belong. Outside, someone may remember the faces that did not.",
+          "options": {
+            "shadow": "Slip in by the yard",
+            "pose": "Walk in as if expected"
+          },
+          "outcomes": {
+            "shadow": {
+              "critical-success": "{actor} waits for the yard to empty, then waves the company through the back door. Nobody inside even looks up.",
+              "success": "{actor} finds a door left on the latch, and the company slips in behind a cart. A kitchen boy stares, then shrugs.",
+              "failure": "{actor} is halfway across the yard when a dog starts barking. The company backs out into the street before anyone comes.",
+              "critical-failure": "In the dark, {actor} knocks over a stack of crates. Lanterns swing towards the noise, and a voice calls for the watch."
+            },
+            "pose": {
+              "critical-success": "{actor} walks up as if the place belonged to the company, and the doorman holds the door. Inside, people nod politely.",
+              "success": "{actor} names a customer nobody can check, and the doorman lets the company in. He watches it a little too long.",
+              "failure": "{actor} tries the story, and the doorman laughs at it. The door closes again, more firmly.",
+              "critical-failure": "{actor} names the wrong master, and the doorman knows it. He whistles, and boots answer from the street."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company is inside, and nobody the wiser.",
+        "success": "The company is inside, for now.",
+        "failure": "The company is back in the street, noticed.",
+        "critical-failure": "The company is caught at the door."
+      }
+    },
+    "town-arrest-both": {
+      "nodes": {
+        "start": {
+          "text": "A sergeant and a dozen guards fan out across the street, and the crowd parts around them. Someone saw the company where it had no business being. The sergeant speaks of the cells under the citadel, and of a judge who sits once a season. There is still a moment before the ring closes, for blows or for words.",
+          "options": {
+            "fight": "Fight through the guards",
+            "talk": "Talk to the sergeant"
+          },
+          "outcomes": {
+            "fight": {
+              "critical-success": "{actor} takes the sergeant down first, and the others lose heart. The company is out of the gate before the bells start.",
+              "success": "{actor} clears a way with blows, and takes a few in return. The company runs for the gate, bruised and free.",
+              "failure": "{actor} fights, and there are too many of them. The company spends the next days in the cells under the citadel.",
+              "critical-failure": "{actor} lands one blow and takes ten. The company is dragged below, and its name goes up on the gate."
+            },
+            "talk": {
+              "critical-success": "{actor} talks of mistakes and of a sergeant’s good sense, and the sergeant lets the company go. He even points to the nearest gate.",
+              "success": "{actor} talks, and a purse changes hands. The sergeant decides the company was never here.",
+              "failure": "{actor} talks, and the sergeant has heard it all before. The company spends days in the cells waiting for the judge.",
+              "critical-failure": "{actor} talks too much and says the wrong name. The company goes below, and the city writes its name in the book of outlaws."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company leaves the city, free and quickly.",
+        "success": "The company leaves the city, free.",
+        "failure": "The company leaves the cells, poorer and slower.",
+        "critical-failure": "The company leaves the cells, and its name stays behind."
+      }
+    },
+    "town-arrest-fight": {
+      "nodes": {
+        "start": {
+          "text": "A sergeant and a dozen guards fan out across the street, and the crowd parts around them. Someone saw the company where it had no business being. The sergeant speaks of the cells under the citadel, and of a judge who sits once a season. Nobody here means to listen: the clubs are already raised.",
+          "options": {
+            "fight": "Fight through the guards",
+            "run": "Run for the rooftops"
+          },
+          "outcomes": {
+            "fight": {
+              "critical-success": "{actor} takes the sergeant down first, and the others lose heart. The company is out of the gate before the bells start.",
+              "success": "{actor} clears a way with blows, and takes a few in return. The company runs for the gate, bruised and free.",
+              "failure": "{actor} fights, and there are too many of them. The company spends the next days in the cells under the citadel.",
+              "critical-failure": "{actor} lands one blow and takes ten. The company is dragged below, and its name goes up on the gate."
+            },
+            "run": {
+              "critical-success": "{actor} finds a ladder nobody watches, and the company crosses half the city by the roofs. The guards are still shouting below.",
+              "success": "{actor} leads the way over walls and through yards. The company reaches the gate out of breath, and free.",
+              "failure": "{actor} takes a wrong turn into a dead end. The guards take their time, and the company spends days behind bars.",
+              "critical-failure": "{actor} slips on wet tiles and falls into the guards’ arms. The company follows, and the cells are cold."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company leaves the city, free and quickly.",
+        "success": "The company leaves the city, free.",
+        "failure": "The company leaves the cells, poorer and slower.",
+        "critical-failure": "The company leaves the cells, and its name stays behind."
+      }
+    },
+    "town-arrest-talk": {
+      "nodes": {
+        "start": {
+          "text": "A sergeant and a dozen guards fan out across the street, and the crowd parts around them. Someone saw the company where it had no business being. The sergeant speaks of the cells under the citadel, and of a judge who sits once a season. There are far too many of them to fight, but they hesitate, and hesitation can be talked into something.",
+          "options": {
+            "talk": "Talk to the sergeant",
+            "bluff": "Claim powerful friends"
+          },
+          "outcomes": {
+            "talk": {
+              "critical-success": "{actor} talks of mistakes and of a sergeant’s good sense, and the sergeant lets the company go. He even points to the nearest gate.",
+              "success": "{actor} talks, and a purse changes hands. The sergeant decides the company was never here.",
+              "failure": "{actor} talks, and the sergeant has heard it all before. The company spends days in the cells waiting for the judge.",
+              "critical-failure": "{actor} talks too much and says the wrong name. The company goes below, and the city writes its name in the book of outlaws."
+            },
+            "bluff": {
+              "critical-success": "{actor} names a great house and shows a ring that might be its seal. The guards step back, apologising.",
+              "success": "{actor} speaks of friends in the palace, and nobody wants to check. The company is escorted to the gate, politely.",
+              "failure": "{actor} names a lord, and the sergeant sends for him. The lord has never heard of the company, which spends days in the cells.",
+              "critical-failure": "{actor} names a lord who is standing right there. The company goes below, and its name goes on every gate."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company leaves the city, free and quickly.",
+        "success": "The company leaves the city, free.",
+        "failure": "The company leaves the cells, poorer and slower.",
+        "critical-failure": "The company leaves the cells, and its name stays behind."
+      }
+    },
+    "town-chase-both": {
+      "nodes": {
+        "start": {
+          "text": "Doors slam along the street, and a bell starts ringing. Somebody saw the company where it had no business, and the town will not have it. Men with clubs and pitchforks come out of every lane, a few of the watch among them. There is still a moment before the ring closes, for blows or for words.",
+          "options": {
+            "fight": "Fight through the crowd",
+            "talk": "Talk the crowd down"
+          },
+          "outcomes": {
+            "fight": {
+              "critical-success": "{actor} knocks the first club aside and the crowd thins at once. The company walks out of town with nobody daring to follow.",
+              "success": "{actor} trades blows with the boldest of them. The company gets through, bruised, and keeps walking.",
+              "failure": "{actor} fights, but a pitchfork finds a leg. The company is chased out through the fields, and the town remembers it.",
+              "critical-failure": "{actor} goes down under the clubs. The company is thrown out at the gate, and the watch sends word to every road."
+            },
+            "talk": {
+              "critical-success": "{actor} climbs on a cart and speaks until the clubs come down. The company leaves with a few nods, almost friendly.",
+              "success": "{actor} talks, and pays for a round at the inn nobody will drink with the company. It leaves quietly, and in one piece.",
+              "failure": "{actor} talks, and nobody listens. The company is walked to the gate and told not to come back.",
+              "critical-failure": "{actor} talks, and a careless word turns the crowd uglier. The company is thrown out, and its name goes to the next town before it."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company leaves the town behind, unharmed.",
+        "success": "The company leaves the town behind.",
+        "failure": "The company leaves the town behind, chased out.",
+        "critical-failure": "The company leaves the town behind, hunted."
+      }
+    },
+    "town-chase-fight": {
+      "nodes": {
+        "start": {
+          "text": "Doors slam along the street, and a bell starts ringing. Somebody saw the company where it had no business, and the town will not have it. Men with clubs and pitchforks come out of every lane, a few of the watch among them. Nobody here means to listen: the clubs are already raised.",
+          "options": {
+            "fight": "Fight through the crowd",
+            "run": "Run for the fields"
+          },
+          "outcomes": {
+            "fight": {
+              "critical-success": "{actor} knocks the first club aside and the crowd thins at once. The company walks out of town with nobody daring to follow.",
+              "success": "{actor} trades blows with the boldest of them. The company gets through, bruised, and keeps walking.",
+              "failure": "{actor} fights, but a pitchfork finds a leg. The company is chased out through the fields, and the town remembers it.",
+              "critical-failure": "{actor} goes down under the clubs. The company is thrown out at the gate, and the watch sends word to every road."
+            },
+            "run": {
+              "critical-success": "{actor} knows a gap in the hedges, and the company is gone before the bell stops. Behind, the crowd shouts at an empty lane.",
+              "success": "{actor} leads the run through gardens and over a stream. The company gets away, soaked and out of breath.",
+              "failure": "{actor} runs into a yard with no way out. The company is marched to the gate under a rain of insults.",
+              "critical-failure": "{actor} twists an ankle on the cobbles. The company is driven out limping, and the town bars its gate behind it."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company leaves the town behind, unharmed.",
+        "success": "The company leaves the town behind.",
+        "failure": "The company leaves the town behind, chased out.",
+        "critical-failure": "The company leaves the town behind, hunted."
+      }
+    },
+    "town-chase-talk": {
+      "nodes": {
+        "start": {
+          "text": "Doors slam along the street, and a bell starts ringing. Somebody saw the company where it had no business, and the town will not have it. Men with clubs and pitchforks come out of every lane, a few of the watch among them. There are far too many of them to fight, but they hesitate, and hesitation can be talked into something.",
+          "options": {
+            "talk": "Talk the crowd down",
+            "bluff": "Swear it was all a mistake"
+          },
+          "outcomes": {
+            "talk": {
+              "critical-success": "{actor} climbs on a cart and speaks until the clubs come down. The company leaves with a few nods, almost friendly.",
+              "success": "{actor} talks, and pays for a round at the inn nobody will drink with the company. It leaves quietly, and in one piece.",
+              "failure": "{actor} talks, and nobody listens. The company is walked to the gate and told not to come back.",
+              "critical-failure": "{actor} talks, and a careless word turns the crowd uglier. The company is thrown out, and its name goes to the next town before it."
+            },
+            "bluff": {
+              "critical-success": "{actor} swears the company was sent for, and even names the cousin who sent for it. The crowd grumbles, and lets it go.",
+              "success": "{actor} spins a tale about a lost cart and a wrong door. The crowd does not believe it, but lets the company leave.",
+              "failure": "{actor} swears, and nobody believes a word. The company is marched to the gate and pushed through.",
+              "critical-failure": "{actor} swears by a saint the town has never heard of. The crowd takes offence, and the company is thrown out with its name cursed."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company leaves the town behind, unharmed.",
+        "success": "The company leaves the town behind.",
+        "failure": "The company leaves the town behind, chased out.",
+        "critical-failure": "The company leaves the town behind, hunted."
+      }
     }
   },
   "villains": {
