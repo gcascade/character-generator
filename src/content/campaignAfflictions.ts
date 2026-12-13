@@ -15,6 +15,7 @@ import type {
   SceneOption,
 } from '../types/campaign';
 import { CAMPAIGN } from './data';
+import { G } from './campaignGrades';
 import type { Random } from './random';
 
 export const AFFLICTIONS: readonly AfflictionKind[] = CAMPAIGN.afflictions;
@@ -120,6 +121,19 @@ const fresh = (
   return pool.filter((k) => !carried.has(k.id));
 };
 
+/** How deep an affliction has sunk (0: not deep). */
+export const depthOf = (affliction: Affliction) =>
+  affliction.depth ?? (affliction.deep ? 1 : 0);
+
+/** Rules ≥ 13: a deep affliction may sink deeper, less likely each time (before: never more than once). */
+const deepensAgain = (state: CampaignState, held: Affliction, random: Random) =>
+  (state.rules ?? 0) >= 13 && random.next() < G().deepFade ** depthOf(held);
+
+const deepen = (state: CampaignState, held: Affliction) => {
+  if ((state.rules ?? 0) >= 13) held.depth = depthOf(held) + 1;
+  held.deep = true;
+};
+
 const told = (
   member: string,
   affliction: string,
@@ -128,7 +142,7 @@ const told = (
 
 /**
  * Gives a member an affliction: a kind, or one of a family drawn among those never carried. A kind already carried
- * deepens instead (once); a kind lifted or broken before never comes back.
+ * deepens instead (once before rules 13, ever less likely since); a kind lifted or broken before never comes back.
  */
 export const gainAffliction = (
   state: CampaignState,
@@ -142,21 +156,25 @@ export const gainAffliction = (
   if (kind) {
     const held = list.find((a) => a.kind === kind.id);
     if (held) {
-      if (!open(held) || held.deep) return undefined;
-      held.deep = true;
+      if (!open(held)) return undefined;
+      if (held.deep && !deepensAgain(state, held, random)) return undefined;
+      deepen(state, held);
       return told(member, kind.id, 'deepened');
     }
   }
   const choices = fresh(state, member, kindOrFamily);
   if (!choices.length) {
     // Every kind of the family is carried: one of them deepens.
-    const deepen = list.filter(
+    const deeper = list.filter(
       (a) =>
-        open(a) && !a.deep && afflictionKind(a.kind)?.family === kindOrFamily,
+        open(a) &&
+        (!a.deep || (state.rules ?? 0) >= 13) &&
+        afflictionKind(a.kind)?.family === kindOrFamily,
     );
-    if (!deepen.length) return undefined;
-    const held = random.pick(deepen);
-    held.deep = true;
+    if (!deeper.length) return undefined;
+    const held = random.pick(deeper);
+    if (held.deep && !deepensAgain(state, held, random)) return undefined;
+    deepen(state, held);
     return told(member, held.kind, 'deepened');
   }
   const chosen = choices.length === 1 ? choices[0] : random.pick(choices);
@@ -173,8 +191,13 @@ export const easeAffliction = (
 ): AfflictionApplied | undefined => {
   const held = afflictionsOf(state, member).find((a) => a.kind === kind);
   if (!held || !afflictionKind(kind)?.overcome) return undefined;
+  if ((held.depth ?? 0) > 1) {
+    held.depth! -= 1;
+    return told(member, kind, 'eased');
+  }
   if (held.deep) {
     delete held.deep;
+    delete held.depth;
     return told(member, kind, 'eased');
   }
   held.overcome = index;

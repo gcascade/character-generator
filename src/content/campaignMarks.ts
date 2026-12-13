@@ -184,7 +184,7 @@ export const isMarkEffect = (effect: Effect): effect is MarkEffect =>
   'rival' in effect ||
   'omen' in effect;
 
-/** Gives a member a lasting injury (never twice the same, at most `MAX_INJURIES`). */
+/** Gives a member a lasting injury (never twice the same; at most `MAX_INJURIES` before rules 13). */
 export const injure = (
   state: CampaignState,
   member: string,
@@ -192,7 +192,9 @@ export const injure = (
   situationId: string,
 ): AppliedEffect | undefined => {
   const list = (state.marks.injuries[member] ??= []);
-  if (list.length >= MAX_INJURIES || list.some((i) => i.id === injury)) {
+  // Rules ≥ 13: no cap (each kind still only once); the chance of another fades with each one carried.
+  const capped = (state.rules ?? 0) < 13 && list.length >= MAX_INJURIES;
+  if (capped || list.some((i) => i.id === injury)) {
     return undefined;
   }
   list.push({ id: injury, arc: state.arc, situationId });
@@ -223,17 +225,35 @@ export const applyMark = (
     if (effect.debt === 'small' || effect.debt === 'heavy') {
       if (!scene.creditor) return { applied: [] };
       const size = effect.debt;
+      // Rules ≥ 13: the sums are drawn, larger as the campaign goes on, with an interest drawn too.
+      const drawn =
+        (state.rules ?? 0) >= 13
+          ? (() => {
+              const random = createRandom(
+                `${campaign.seed}:marks:${state.index}:loan`,
+              );
+              const [low, high] = T.debtGold[size];
+              const lent = Math.round(
+                (low + random.next() * (high - low)) *
+                  (1 + G().debtGrowth * state.arc),
+              );
+              const [i0, i1] = G().debtInterest;
+              const owed = Math.round(lent * (i0 + random.next() * (i1 - i0)));
+              return { lent, owed };
+            })()
+          : undefined;
       marks.debts.push({
         creditor: scene.creditor,
         size,
         arc: state.arc,
         state: 'open',
+        ...drawn,
       });
       return {
         applied: [
           { kind: 'debt', creditor: scene.creditor, size, state: 'open' },
         ],
-        gold: T.debtGold[size][0],
+        gold: drawn?.lent ?? T.debtGold[size][0],
       };
     }
     const debt =
@@ -251,7 +271,7 @@ export const applyMark = (
         },
       ],
       ...(effect.debt === 'paid' && {
-        gold: -Math.min(state.gold, T.debtGold[debt.size][1]),
+        gold: -Math.min(state.gold, debt.owed ?? T.debtGold[debt.size][1]),
       }),
     };
   }

@@ -1,6 +1,7 @@
 import {
   ArrowBack as BackIcon,
   DirectionsWalk as ErrandIcon,
+  VisibilityOff as SneakIcon,
   ExitToApp as LeaveIcon,
 } from '@mui/icons-material';
 import { Box, Button, Typography } from '@mui/material';
@@ -93,18 +94,22 @@ const BuildingRow: FC<{
   shortcut?: string;
 }> = ({ option, onChoose, disabled, shortcut }) => {
   const t = useT();
-  const building = option.building;
+  const sneak = option.service === 'sneak';
+  // Rules ≥ 13: slipping into a building that refused the company is a row of its own.
+  const building = sneak ? undefined : option.building;
   const errand = option.service === 'errand';
-  const Icon = building
-    ? BUILDING_ICONS[building]
-    : errand
-      ? ErrandIcon
-      : LeaveIcon;
+  const Icon = sneak
+    ? SneakIcon
+    : building
+      ? BUILDING_ICONS[building]
+      : errand
+        ? ErrandIcon
+        : LeaveIcon;
   return (
     <Box component="li">
       <Button
         fullWidth
-        variant={building || errand ? 'outlined' : 'text'}
+        variant={building || errand || sneak ? 'outlined' : 'text'}
         onClick={() => onChoose(option.index)}
         aria-keyshortcuts={shortcut}
         // A shut building (closed by the adversary, or a town that barred the company) says why.
@@ -120,21 +125,27 @@ const BuildingRow: FC<{
       >
         <Box component="span" sx={{ display: 'grid', gap: 0.25 }}>
           <Typography component="span" sx={{ fontWeight: 600 }}>
-            {building
-              ? t(`campaign.building.${building}`)
-              : errand
-                ? t('campaign.errand', { name: option.memberName ?? '' })
-                : t('campaign.town.leave')}
+            {sneak
+              ? t('campaign.service.sneak')
+              : building
+                ? t(`campaign.building.${building}`)
+                : errand
+                  ? t('campaign.errand', { name: option.memberName ?? '' })
+                  : t('campaign.town.leave')}
           </Typography>
-          {(building || errand) && (
+          {(building || errand || sneak) && (
             <Typography component="span" variant="body2" color="text.secondary">
-              {!option.available
-                ? t(
-                    `campaign.reason.${option.reason ?? 'forbidden'}` as MessageKey,
-                  )
-                : building
-                  ? t(`campaign.building.${building}.detail`)
-                  : t('campaign.errand.detail')}
+              {sneak
+                ? t('campaign.sneak.detail', {
+                    building: t(`campaign.building.${option.building!}`),
+                  })
+                : !option.available
+                  ? t(
+                      `campaign.reason.${option.reason ?? 'forbidden'}` as MessageKey,
+                    )
+                  : building
+                    ? t(`campaign.building.${building}.detail`)
+                    : t('campaign.errand.detail')}
             </Typography>
           )}
         </Box>

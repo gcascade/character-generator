@@ -449,7 +449,29 @@
         "step": 0.35
       },
       "bondStep": 1.7,
-      "bondMax": 8
+      "bondMax": 8,
+      "injuryFade": 0.55,
+      "deepFade": 0.6,
+      "debtGrowth": 0.15,
+      "debtInterest": [1.2, 1.5],
+      "duelSpread": {
+        "foe": [-1, 2],
+        "company": [-1, 1]
+      },
+      "spotted": {
+        "step": 0.12,
+        "power": 1.3,
+        "ceiling": 0.7
+      },
+      "arrestWeights": {
+        "both": 3,
+        "fight": 2,
+        "talk": 2
+      },
+      "arrestHarsh": 2,
+      "arrestMild": 2,
+      "prisonDays": [2, 5],
+      "prisonFine": [0.2, 0.5]
     }
   },
   "situations": [
@@ -32766,6 +32788,780 @@
                         "people": "town",
                         "by": -1
                       }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "town-sneak",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 13,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "shadow",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "sneak": "in",
+                      "heat": 0.5
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "sneak": "in",
+                      "heat": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "sneak": "out",
+                      "heat": 0.5
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "sneak": "caught"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pose",
+              "approach": "trick",
+              "skill": "deception",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "sneak": "in",
+                      "heat": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "sneak": "in",
+                      "heat": 1.5
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "sneak": "out",
+                      "heat": 0.5
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "sneak": "caught"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "town-arrest-both",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 13,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "fight",
+              "approach": "force",
+              "skill": "melee",
+              "difficulty": -5,
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "arrest": "free"
+                    },
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "arrest": "free"
+                    },
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -1
+                      }
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "arrest": "prison"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    },
+                    {
+                      "arrest": "prison"
+                    },
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "talk",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": -5,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "arrest": "free"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "arrest": "free"
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "arrest": "prison"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "arrest": "prison"
+                    },
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "town-arrest-fight",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 13,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "fight",
+              "approach": "force",
+              "skill": "melee",
+              "difficulty": -5,
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "arrest": "free"
+                    },
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "arrest": "free"
+                    },
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -1
+                      }
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "arrest": "prison"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    },
+                    {
+                      "arrest": "prison"
+                    },
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "run",
+              "approach": "flee",
+              "skill": "athletics",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "arrest": "free"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "arrest": "free"
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    },
+                    {
+                      "arrest": "prison"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "arrest": "prison"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "town-arrest-talk",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 13,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "talk",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": -5,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "arrest": "free"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "arrest": "free"
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "arrest": "prison"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "arrest": "prison"
+                    },
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "bluff",
+              "approach": "trick",
+              "skill": "deception",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "arrest": "free"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "arrest": "free"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "arrest": "prison"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "arrest": "prison"
+                    },
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "town-chase-both",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 13,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "fight",
+              "approach": "force",
+              "skill": "melee",
+              "difficulty": -5,
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "arrest": "free"
+                    },
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "arrest": "free"
+                    },
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -1
+                      }
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "arrest": "driven"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    },
+                    {
+                      "arrest": "driven"
+                    },
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "talk",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": -5,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "arrest": "free"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "arrest": "free"
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "arrest": "driven"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "arrest": "driven"
+                    },
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "town-chase-fight",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 13,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "fight",
+              "approach": "force",
+              "skill": "melee",
+              "difficulty": -5,
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "arrest": "free"
+                    },
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "arrest": "free"
+                    },
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": -1
+                      }
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "arrest": "driven"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    },
+                    {
+                      "arrest": "driven"
+                    },
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "run",
+              "approach": "flee",
+              "skill": "athletics",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "arrest": "free"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "arrest": "free"
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    },
+                    {
+                      "arrest": "driven"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "arrest": "driven"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "town-chase-talk",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 13,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "talk",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": -5,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "arrest": "free"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "arrest": "free"
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "arrest": "driven"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "arrest": "driven"
+                    },
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "bluff",
+              "approach": "trick",
+              "skill": "deception",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "arrest": "free"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "arrest": "free"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "arrest": "driven"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "arrest": "driven"
+                    },
+                    {
+                      "dire": "outlawed"
                     }
                   ]
                 }

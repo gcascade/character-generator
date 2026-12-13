@@ -16,7 +16,10 @@ import {
   townDecision,
   villainDaysOf,
 } from './campaign';
+import { depthOf, easeAffliction, gainAffliction } from './campaignAfflictions';
+import { startDuel } from './campaignDuel';
 import { G, jittered, rising } from './campaignGrades';
+import { applyMark, injure } from './campaignMarks';
 import { notePace, startPace, strikeDrawn } from './campaignPace';
 import { factionKey, peopleKey } from './campaignTowns';
 import { CAMPAIGN } from './data';
@@ -242,5 +245,80 @@ describe('graded rules', () => {
     const step = CAMPAIGN.tuning.grades.bondStep;
     expect(Math.round(1 * step)).toBeGreaterThan(0);
     expect(Math.round(2 * step)).toBeGreaterThan(Math.round(1 * step));
+  });
+});
+
+describe('rules 13: no set caps, depths, sums or resolves', () => {
+  it('lets a member carry every kind of injury, each once', () => {
+    const { state } = playedCampaign();
+    expect(state.rules).toBe(13);
+    const member = state.order[0];
+    for (const id of ['limp', 'scar', 'blindEye', 'stiffHand'] as const) {
+      expect(injure(state, member, id, 'x')).toBeDefined();
+    }
+    expect(injure(state, member, 'scar', 'x')).toBeUndefined();
+    expect(state.marks.injuries[member]).toHaveLength(4);
+  });
+
+  it('lets an affliction sink deeper more than once, ever less likely, and ease level by level', () => {
+    const depths: number[] = [];
+    for (let n = 0; n < 200; n++) {
+      const { state } = playedCampaign();
+      const member = state.order[0];
+      for (let i = 0; i < 6; i++) {
+        gainAffliction(
+          state,
+          member,
+          'phobia-fire',
+          i,
+          createRandom(`deep:${n}:${i}`),
+        );
+      }
+      depths.push(depthOf(state.marks.afflictions[member][0]));
+    }
+    expect(Math.min(...depths)).toBeGreaterThanOrEqual(1);
+    expect(Math.max(...depths)).toBeGreaterThan(2);
+    const deeper = depths.filter((d) => d >= 3).length;
+    const deepest = depths.filter((d) => d >= 5).length;
+    expect(deepest).toBeLessThan(deeper);
+
+    const { state } = playedCampaign();
+    const member = state.order[0];
+    state.marks.afflictions[member] = [
+      { kind: 'phobia-fire', arc: 0, since: 0, deep: true, depth: 2 },
+    ];
+    expect(easeAffliction(state, member, 'phobia-fire', 1)?.how).toBe('eased');
+    expect(depthOf(state.marks.afflictions[member][0])).toBe(1);
+  });
+
+  it('draws what a loan brings and what it costs to repay', () => {
+    const { campaign, state } = playedCampaign();
+    const lent = new Set<number>();
+    for (let n = 0; n < 20; n++) {
+      const copy = structuredClone(state);
+      copy.index = n;
+      const { gold } = applyMark(
+        copy,
+        campaign,
+        { debt: 'small' },
+        { creditor: 'creditor:amabel' },
+      );
+      lent.add(gold!);
+      const debt = copy.marks.debts.at(-1)!;
+      expect(debt.lent).toBe(gold);
+      expect(debt.owed!).toBeGreaterThan(debt.lent!);
+    }
+    expect(lent.size).toBeGreaterThan(3);
+  });
+
+  it('starts duels from drawn resolves', () => {
+    const { campaign, state } = playedCampaign();
+    const foes = new Set<number>();
+    for (let n = 0; n < 30; n++) {
+      foes.add(
+        startDuel({ ...campaign, seed: `${campaign.seed}:${n}` }, state).foe,
+      );
+    }
+    expect(foes.size).toBeGreaterThan(1);
   });
 });

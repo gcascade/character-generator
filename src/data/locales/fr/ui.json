@@ -1079,6 +1079,7 @@
   "effect.affliction.overcome": "{name} s’en libère : {affliction}",
   "campaign.affliction.title": "Afflictions",
   "campaign.affliction.deep": "Le mal s’est profondément enraciné.",
+  "campaign.affliction.deeper": "Le mal s’est enfoncé plus loin encore, et une seule victoire ne suffira pas à l’apaiser.",
   "campaign.affliction.overcome": "Victoire : {affliction}",
   "campaign.affliction.broken": "Vœu rompu : {affliction}",
   "campaign.reason.shunned": "Les habitants refusent la compagnie",
@@ -1095,5 +1096,16 @@
   "campaign.regard.ruler": "{who}, à {town}",
   "effect.regard.up": "{who} : la compagnie monte dans leur estime",
   "effect.regard.down": "{who} : la compagnie baisse dans leur estime",
-  "effect.rulerFell": "{town} a perdu qui la gouvernait"
+  "effect.rulerFell": "{town} a perdu qui la gouvernait",
+  "campaign.service.sneak": "Entrer quand même",
+  "effect.sneaked": "Entrée en douce : {building}",
+  "campaign.hint.sneaked": "Personne n’a ouvert à la compagnie. Quelqu’un pourrait le remarquer.",
+  "effect.turnedBack": "Refoulée à la porte",
+  "effect.caught": "Repérée par le guet",
+  "effect.slipped": "Libre, et sur le départ",
+  "effect.jailed": "Derrière les barreaux {days}",
+  "campaign.jail.short": "pour quelques jours",
+  "campaign.jail.long": "pour de longs jours",
+  "effect.driven": "Chassée de la ville",
+  "campaign.sneak.detail": "{building}, par un autre chemin"
 }

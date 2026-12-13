@@ -25,17 +25,24 @@ export const happens = (key: string, value: number, curve: Rising) => {
   return chance > 0 && drawOf(key) < chance;
 };
 
-/** Thresholds scaled per arc between two factors, kept rising (`${key}`). */
+const drawnThresholds = new Map<string, number[]>();
+
+/** Thresholds scaled per arc between two factors, kept rising (`${key}`); cached, they never change for a key. */
 export const jittered = (
   key: string,
   base: readonly number[],
   [low, high]: [number, number],
 ) => {
+  const cacheKey = `${key}|${base.join(',')}|${low}|${high}`;
+  const known = drawnThresholds.get(cacheKey);
+  if (known) return known;
   const random = createRandom(key);
   const out: number[] = [];
   for (const value of base) {
     const scaled = Math.round(value * (low + (high - low) * random.next()));
     out.push(Math.max(scaled, (out.at(-1) ?? 0) + 1));
   }
+  if (drawnThresholds.size > 5000) drawnThresholds.clear();
+  drawnThresholds.set(cacheKey, out);
   return out;
 };
