@@ -33,6 +33,7 @@ import {
   type DialogueSpeaker,
   type NarratorLine,
 } from './data';
+import { factionName, rulerNameOf } from './campaignTowns';
 import { renderCharacter } from './character';
 import { label } from './labels';
 import { createRandom } from './random';
@@ -196,9 +197,20 @@ export const peopleFor = (
     rival?: string;
     /** Spec 021 stage 3: the lost item a recovery scene is about (`{theLost}`). */
     item?: string;
+    /** Spec 021 stage 5: the faction (`{faction}`) and the ruler (`{ruler}`, a ruler key) a town scene names. */
+    faction?: string;
+    ruler?: string;
   },
 ): Record<string, Person> => {
   const people: Record<string, Person> = {};
+  if (named.faction) {
+    people.faction = {
+      name: factionName(named.faction, locale),
+      gender: 'Non-binary',
+    };
+  }
+  const ruler = named.ruler && rulerNameOf(campaign, named.ruler, locale);
+  if (ruler) people.ruler = { name: ruler, gender: 'Non-binary' };
   if (named.item) {
     people.theLost = { name: itemThe(named.item, locale), gender: 'Male' };
   }
@@ -521,6 +533,8 @@ export const renderDecision = (
     cast: state.situation?.cast,
     creditor: state.situation?.creditor,
     rival: state.situation?.rival,
+    faction: state.situation?.faction,
+    ruler: state.situation?.ruler,
     item: situationById(pending.situationId)?.when?.lost
       ? state.lost.filter((l) => !l.recovered).at(-1)?.item
       : undefined,

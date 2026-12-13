@@ -247,6 +247,9 @@ describe('campaign content (spec 018)', () => {
           ? ['creditor', 'Creditor']
           : []),
         ...(usesMark(s, 'rival') ? ['rival', 'Rival'] : []),
+        // Spec 021 stage 5: street scenes name the town's ruler and the faction they are about.
+        ...(CAMPAIGN.streets.includes(s.id) ? ['ruler', 'Ruler'] : []),
+        ...(s.when?.townFaction ? ['faction', 'Faction'] : []),
       ]);
       for (const [path, text] of strings(en.situations[s.id])) {
         for (const p of params(text))

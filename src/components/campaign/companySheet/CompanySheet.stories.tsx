@@ -5,6 +5,7 @@ import {
   splitCampaign,
   townCampaign,
   troubledCampaign,
+  livingTownCampaign,
 } from '@Test/stubs/Campaign.stubs';
 import { Box } from '@mui/material';
 import { Meta, StoryObj } from '@storybook/react-vite';
@@ -36,3 +37,10 @@ export const Bonds: Story = { args: splitCampaign() };
 /** Spec 020 stage 6: inside the journal's Company tab. */
 export const Plain: Story = { args: { ...playedCampaign(), plain: true } };
 export const WithInjury: Story = { args: marksCampaign('injury') };
+export const Remembered: Story = {
+  args: livingTownCampaign(1, {
+    'people:Dwarf': 2,
+    'people:Human': -1,
+    'faction:knife-ring': -2,
+  }),
+};

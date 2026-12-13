@@ -616,6 +616,30 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   `{name}`) and titles `overcame:<kind>`. Stubs `afflictedCampaign`, `blockedCampaign`, `overcomeCampaign`;
   simulation `campaign.afflictions.sim.test.ts`.
 
+## Campaign spec 021, stage 5: living towns
+
+- `PLOT_RULES = 11`; rules-10 arcs are recorded in `src/content/__fixtures__/campaigns-021-rules10.json` and replayed
+  exactly by `campaign.compat.test.ts`. `hasLivingTowns` = rules ≥ 11; street scenes carry `since: 11`.
+- `src/content/campaignTowns.ts` (research R6): towns have `people` (a race or `mixed`), `districts` (covering their
+  buildings), `factions` (`CAMPAIGN.factions`: guild, temple, watch, ring, house; some hold a building) and
+  `distrusts`. `rulerOf(campaign, place, falls)` draws kind (or nobody), temper, rule and, for people, a name of their
+  race (`${seed}:ruler:<name>[:<falls>]`); after a fall, never persecuting. `state.marks.regard` (`people:<race>`,
+  `faction:<id>`, `ruler:town:<name>:<falls>`, −2..+2, words hated…honoured) and `marks.falls`, replayed.
+- Effects `{ regard: { people: race | 'town', faction: id | kind, ruler: true, by } }` (`'town'` in a mixed town moves
+  its standing), `{ ruler: 'fall' }`; a `{ standing }` effect in a town of one people moves that people too
+  (`echoStanding`). Conditions `when.ruler` (temper, `any`, `none`), `rule`, `regard`, `kin`, `distrusted`,
+  `townFaction` (in `WHEN_KEYS`).
+- On entering (`enterTown`): kin / distrust lines on the first stop in that town in the arc (`announce-town-kin`,
+  `-town-distrust`, a member named), then guards, the debt collector, else maybe a street scene (`CAMPAIGN.streets`,
+  `streetFor`); street and building scenes return to the town and count for the pace. Scenes name `{ruler}` /
+  `{Ruler}` and `{faction}` / `{Faction}` (`state.situation` and entries keep `ruler` and `faction`; `peopleFor`).
+- `townDecision(state, campaign?)` groups buildings by district (`OptionView.district`) and refuses with `shunned`
+  (hated by the townsfolk, a seeded subset) or `faction`; prices use `state.town.factor` (`townPriceFactor`).
+- UI: `TownChips` in `ScenePage`'s header (people, ruler with temper and rule in the hint, mood, the people's regard),
+  district headings in `DecisionPanel`, `RegardChips` on `CompanySheet`; effect lines `effect.regard.*`,
+  `effect.rulerFell`. Stubs `livingTownCampaign(name, regard)`, `streetCampaign(id)`, `streetPlayed()`; simulation
+  `campaign.towns.sim.test.ts`.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

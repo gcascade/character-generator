@@ -5,7 +5,7 @@ import {
 } from '@mui/icons-material';
 import { Box, Button, Typography } from '@mui/material';
 import React, { FC } from 'react';
-import { CAMPAIGN } from '../../../content/data';
+import { CAMPAIGN, CAMPAIGN_TEXTS } from '../../../content/data';
 import {
   direText,
   itemName,
@@ -232,6 +232,7 @@ const DecisionPanel: FC<DecisionPanelProps> = ({
   characterOf,
 }) => {
   const t = useT();
+  const { locale } = useLocale();
   if (decision.kind === 'recruit' && decision.newcomer) {
     return (
       <RecruitCard
@@ -323,15 +324,34 @@ const DecisionPanel: FC<DecisionPanelProps> = ({
                 : '1fr',
           }}
         >
-          {decision.options.map((o) =>
+          {decision.options.map((o, i) =>
             decision.kind === 'town' ? (
-              <BuildingRow
-                key={o.id}
-                option={o}
-                shortcut={keyOf(decision.options, o)}
-                onChoose={onChoose}
-                disabled={disabled}
-              />
+              <React.Fragment key={o.id}>
+                {/* Spec 021 stage 5: a living town's buildings, by district. */}
+                {o.district &&
+                  o.district !== decision.options[i - 1]?.district && (
+                    <Box
+                      component="li"
+                      sx={{
+                        gridColumn: '1 / -1',
+                        mt: i ? 1 : 0,
+                        fontFamily: 'inherit',
+                        fontSize: '0.8rem',
+                        fontVariant: 'small-caps',
+                        letterSpacing: '0.04em',
+                        color: 'text.secondary',
+                      }}
+                    >
+                      {CAMPAIGN_TEXTS[locale].living.districts[o.district]}
+                    </Box>
+                  )}
+                <BuildingRow
+                  option={o}
+                  shortcut={keyOf(decision.options, o)}
+                  onChoose={onChoose}
+                  disabled={disabled}
+                />
+              </React.Fragment>
             ) : (
               <ServiceRow
                 key={o.id}

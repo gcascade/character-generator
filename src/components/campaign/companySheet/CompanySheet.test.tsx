@@ -1,6 +1,7 @@
 import {
   bossCampaign,
   hungryCampaign,
+  livingTownCampaign,
   marksCampaign,
   splitCampaign,
   townCampaign,
@@ -149,5 +150,19 @@ describe('CompanySheet (spec 018)', () => {
     const { campaign, state } = marksCampaign('injury');
     render(<CompanySheet campaign={campaign} state={state} />);
     expect(screen.getByText('Limp')).toBeInTheDocument();
+  });
+
+  it('says how peoples, factions and rulers see the company, in words (spec 021 stage 5)', () => {
+    const { campaign, state } = livingTownCampaign(1, {
+      'people:Dwarf': 2,
+      'faction:knife-ring': -1,
+    });
+    render(<CompanySheet campaign={campaign} state={state} />);
+    const regard = screen.getByLabelText('Standing');
+    expect(within(regard).getByText('Dwarves: honour')).toBeInTheDocument();
+    expect(
+      within(regard).getByText('The Knife Ring: mistrust'),
+    ).toBeInTheDocument();
+    expect(regard.textContent).not.toMatch(/\d/);
   });
 });
