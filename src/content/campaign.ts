@@ -72,10 +72,12 @@ import {
   hasCosts,
   hasAfflictions,
   hasGradedCosts,
+  hasGradedRules,
   hasPace,
   PLOT_RULES,
   rulesOf,
 } from './campaignPlot';
+import { drawOf, G, happens, jittered, rising } from './campaignGrades';
 import {
   notePace,
   noteMove,
@@ -102,6 +104,7 @@ import {
   echoStanding,
   factionIn,
   fallRuler,
+  gradedRefusal,
   greetingsOf,
   hasLivingTowns,
   refusalOf,
@@ -731,7 +734,11 @@ export const skillBreakdown = (
   if (m.fatigue > 0) {
     modifiers.push({ source: 'fatigue', value: -5 * m.fatigue });
   }
-  if (m.hunger >= T.hungerFrom) {
+  if (state.graded) {
+    // Graded rules: the first hungry day already weighs a little, then more.
+    const malus = Math.round(rising(m.hunger, G().hunger));
+    if (malus) modifiers.push({ source: 'hunger', value: -malus });
+  } else if (m.hunger >= T.hungerFrom) {
     modifiers.push({
       source: 'hunger',
       value: -Math.min(MAX_HUNGER_PENALTY, 5 * (m.hunger - 1)),
@@ -818,7 +825,15 @@ const optionModifiers = (
   const other = state.situation?.other;
   if (other && other !== id && NAMES_OTHER.has(state.situation!.id)) {
     const bond = bondOf(state, id, other);
-    if (Math.abs(bond) >= T.bondAt) {
+    if (state.graded) {
+      // Graded rules: every point of a bond counts a little.
+      const value = Math.min(
+        G().bondMax,
+        Math.round(Math.abs(bond) * G().bondStep),
+      );
+      if (value)
+        modifiers.push({ source: 'bond', value: Math.sign(bond) * value });
+    } else if (Math.abs(bond) >= T.bondAt) {
       modifiers.push({
         source: 'bond',
         value: Math.sign(bond) * T.bondModifier,
@@ -1291,7 +1306,7 @@ const fits = (
   if (when.move === 'hostage' && !state.hostage) return false;
   if (when.sworn && !state.sworn) return false;
   // Spec 020 stage 5: debts, favours, standing, rivals, omens and injuries come back.
-  if (!markFits(state, situation, when)) return false;
+  if (!markFits(state, situation, when, campaign.seed)) return false;
   // Spec 021 stage 3: a recovery scene needs something lost.
   if (when.lost && !unrecovered(state).length) return false;
   // Spec 021 stage 5: a street scene answers the town's ruler, regard and factions.
@@ -1343,12 +1358,16 @@ const recruitFor = (
   if (!T.recruitWeights[companySize(state)]) return undefined;
   if (state.recruitedArc === state.arc) return undefined;
   const death = state.lastDeath;
-  if (
-    death &&
-    death.arc === state.arc &&
-    state.turn - death.turn < T.recruitCooldown
-  ) {
-    return undefined;
+  if (death && death.arc === state.arc) {
+    const since = state.turn - death.turn;
+    if (state.graded) {
+      // Graded rules: mourning fades turn by turn, never at a set count.
+      const { start, step } = G().mourning;
+      const key = `${campaign.seed}:mourning:${state.arc}:${state.turn}:${origin}`;
+      if (drawOf(key) < start - step * since) return undefined;
+    } else if (since < T.recruitCooldown) {
+      return undefined;
+    }
   }
   return arcOf(campaign, state.arc).recruits?.find(
     (m) =>
@@ -1775,8 +1794,21 @@ const beginArc = (state: CampaignState, campaign: Campaign, arc: number) => {
   state.clues = [];
   state.prepared = 0;
   // Spec 021 stage 1: no drawn length: the arc's pace decides when it ends.
-  if (hasPace(campaign, arc)) state.pace = startPace();
-  else delete state.pace;
+  // Graded rules (rules ≥ 12): no threshold the player can feel.
+  const graded = hasGradedRules(campaign, arc);
+  if (graded) state.graded = true;
+  else delete state.graded;
+  if (hasPace(campaign, arc)) {
+    state.pace = startPace(
+      graded
+        ? (jittered(
+            `${campaign.seed}:schemeAt:${arc}`,
+            CAMPAIGN.tuning.pace.schemeAt,
+            G().schemeJitter,
+          ) as [number, number, number])
+        : undefined,
+    );
+  } else delete state.pace;
   delete state.twistDue;
   state.studied = [];
   state.seen = [];
@@ -1975,11 +2007,22 @@ const flush = (ctx: Context) => {
 export const villainClock = (state: CampaignState) =>
   state.day - state.arcDay + state.villainBonus;
 
+/** The villain's thresholds: fixed before rules 12, drawn per arc around them after (`${seed}:villainDays:${arc}`). */
+export const villainDaysOf = (campaign: Campaign, state: CampaignState) =>
+  state.graded
+    ? jittered(
+        `${campaign.seed}:villainDays:${state.arc}`,
+        T.villainDays,
+        G().villainJitter,
+      )
+    : T.villainDays;
+
 const advanceVillain = (ctx: Context) => {
   const { state } = ctx;
+  const days = villainDaysOf(ctx.campaign, state);
   while (
-    state.villainStage < T.villainDays.length &&
-    villainClock(state) >= T.villainDays[state.villainStage]
+    state.villainStage < days.length &&
+    villainClock(state) >= days[state.villainStage]
   ) {
     state.villainStage += 1;
     ctx.announced.push(`villain-${state.villainStage}` as Announcement);
@@ -2031,9 +2074,18 @@ const passDays = (ctx: Context, days: number, fed = false) => {
           ctx.announced.push('hungry');
         }
         // Starving (R7): ailments, never death; they last until the company eats.
-        const starving = m.hunger - T.starveFrom;
-        if (starving >= 0 && starving % 2 === 0) {
-          addAilment(ctx, id, starving % 4 === 0 ? 'exhausted' : 'sick');
+        if (state.graded) {
+          // Graded rules: each hungry day may bring one, more likely as hunger lasts.
+          const key = `${campaign.seed}:starve:${state.day}:${id}`;
+          if (happens(key, m.hunger, G().starve)) {
+            const sick = drawOf(`${key}:kind`) < 0.5;
+            addAilment(ctx, id, sick ? 'sick' : 'exhausted');
+          }
+        } else {
+          const starving = m.hunger - T.starveFrom;
+          if (starving >= 0 && starving % 2 === 0) {
+            addAilment(ctx, id, starving % 4 === 0 ? 'exhausted' : 'sick');
+          }
         }
       }
     }
@@ -3741,7 +3793,13 @@ const closerChance = (
   const shared = pa.filter((p) => pb.includes(p)).length;
   const opposed = pa.filter((p) => pb.includes(OPPOSED_PART[p])).length;
   const bond = bondOf(state, a, b);
-  const leaning = bond >= T.bondAt ? 0.1 : bond <= -T.bondAt ? -0.1 : 0;
+  const leaning = state.graded
+    ? Math.max(-0.15, Math.min(0.15, (0.1 * bond) / T.bondAt))
+    : bond >= T.bondAt
+      ? 0.1
+      : bond <= -T.bondAt
+        ? -0.1
+        : 0;
   return Math.max(
     0.15,
     Math.min(0.85, 0.55 + 0.15 * shared - 0.2 * opposed + leaning),
@@ -4362,8 +4420,9 @@ export const townDecision = (
   const districts = living ? townData(place).districts : undefined;
   // Spec 020 stage 4: a town the adversary bought keeps its doors shut.
   const closed = isClosed(state, place);
-  // Spec 020 stage 5: a town that barred the company keeps its buildings shut too.
-  const barred = !closed && standingOf(state, place) === 'barred';
+  // Spec 020 stage 5: a town that barred the company keeps its buildings shut too (graded rules: door by door).
+  const graded = !!campaign && !!state.graded;
+  const barred = !graded && !closed && standingOf(state, place) === 'barred';
   const listed = BUILDINGS.filter((b) => own.includes(b));
   const buildings = districts
     ? districts.flatMap((d) => listed.filter((b) => d.buildings.includes(b)))
@@ -4383,10 +4442,13 @@ export const townDecision = (
     place,
     options: [
       ...buildings.map((building, index) => {
-        const refused =
-          living && !closed && !barred
-            ? refusalOf(campaign!, state, place, building)
-            : undefined;
+        const refused = closed
+          ? undefined
+          : graded
+            ? gradedRefusal(campaign!, state, place, building)
+            : living && !barred
+              ? refusalOf(campaign!, state, place, building)
+              : undefined;
         const district = districts?.find((d) =>
           d.buildings.includes(building),
         )?.id;
@@ -4479,6 +4541,17 @@ export const merchantMood = (state: CampaignState, campaign: Campaign) => {
   const moods = castOf(campaign, state.arc)
     .filter((c) => c.role === 'merchant')
     .map((c) => state.attitudes[c.id] ?? 0);
+  if (state.graded) {
+    // Graded rules: per visit, warmth may lower prices and coldness may shut the stall, never for certain.
+    const key = `${campaign.seed}:merchant:${state.town?.visit ?? state.index}`;
+    const best = Math.max(0, ...moods);
+    const worst = Math.min(0, ...moods);
+    if (happens(`${key}:friendly`, best, G().friendly))
+      return 'friendly' as const;
+    if (happens(`${key}:hostile`, -worst, G().merchant))
+      return 'hostile' as const;
+    return undefined;
+  }
   if (moods.some(isFriendly)) return 'friendly' as const;
   if (moods.some(isHostile)) return 'hostile' as const;
   return undefined;
@@ -4519,9 +4592,18 @@ const buyOffers = (
 /** A friendly informant tells one rumour per arc for nothing (stage 5). */
 export const informantFree = (state: CampaignState, campaign: Campaign) =>
   !state.informed.includes(state.arc) &&
-  castOf(campaign, state.arc).some(
-    (c) => c.role === 'informant' && isFriendly(state.attitudes[c.id] ?? 0),
-  );
+  castOf(campaign, state.arc).some((c) => {
+    const attitude = state.attitudes[c.id] ?? 0;
+    if (c.role !== 'informant') return false;
+    // Graded rules: a warm informant may share for nothing, drawn per visit.
+    return state.graded
+      ? happens(
+          `${campaign.seed}:informant:${state.town?.visit ?? state.index}:${c.id}`,
+          attitude,
+          G().friendly,
+        )
+      : isFriendly(attitude);
+  });
 
 const smithOffers = (state: CampaignState): Offer[] => {
   const offers: Offer[] = [];
@@ -4693,7 +4775,11 @@ export const serviceDecision = (
 
 /** The company reaches a town: guards at the gate if it is hunted, else its streets. */
 const enterTown = (state: CampaignState, campaign: Campaign) => {
-  state.town = { place: state.place, entered: [] };
+  state.town = {
+    place: state.place,
+    entered: [],
+    ...(state.graded && { visit: state.index }),
+  };
   if (hasLivingTowns(campaign, state.arc)) greet(state, campaign);
   // Spec 020 stage 4: a town the adversary bought turns the company away (the next one reached, if none yet).
   if (state.closedTown === '*') state.closedTown = placeKey(state.place);
@@ -4710,7 +4796,15 @@ const enterTown = (state: CampaignState, campaign: Campaign) => {
   }
   // Spec 020 stage 5: a debt from an earlier arc may wait at the gate.
   const collector = situationOf(DEBT_COLLECTOR);
-  const due = openDebts(state).find((d) => d.arc + T.debtDue <= state.arc);
+  const due = openDebts(state).find((d) =>
+    state.graded
+      ? happens(
+          `${campaign.seed}:debt:${state.index}:${d.creditor}`,
+          state.arc - d.arc + 1,
+          G().debt,
+        )
+      : d.arc + T.debtDue <= state.arc,
+  );
   if (
     collector &&
     due &&

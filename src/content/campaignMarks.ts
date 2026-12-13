@@ -24,6 +24,7 @@ import type { Skill } from '../types/arena';
 import { placeKey } from './campaignAdversary';
 import { rulesOf } from './campaignPlot';
 import { CAMPAIGN } from './data';
+import { G, happens } from './campaignGrades';
 import { createRandom } from './random';
 
 const T = CAMPAIGN.tuning;
@@ -343,6 +344,7 @@ export const markFits = (
   state: CampaignState,
   situation: Situation,
   when: SituationWhen,
+  seed = '',
 ) => {
   if (when.debt && !openDebts(state).length) return false;
   if (when.favour && !openFavours(state, when.favour).length) return false;
@@ -362,7 +364,13 @@ export const markFits = (
   }
   if (when.omen) {
     const omen = omenFor(state, situation.id);
-    if (!omen || state.situations - omen.at < T.omenAfter) return false;
+    if (!omen) return false;
+    const since = state.situations - omen.at;
+    if (state.graded) {
+      // Graded rules: the foretold scene grows likelier with each scene since, never at a set count.
+      const key = `${seed}:omen:${omen.id}:${state.situations}`;
+      if (!happens(key, since, G().omen)) return false;
+    } else if (since < T.omenAfter) return false;
   }
   if (when.injury && !free(state).some((id) => injuriesOf(state, id).length)) {
     return false;

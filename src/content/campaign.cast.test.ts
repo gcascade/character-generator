@@ -236,8 +236,9 @@ describe('campaign cast (spec 018 US3)', () => {
     expect(ally.situation?.cast).not.toBe(traitor.id);
   });
 
-  it('lowers prices with a friendly merchant and closes the shop with a hostile one', () => {
+  it('lowers prices with a friendly merchant and closes the shop with a hostile one (rules < 12)', () => {
     const { campaign, state } = shopCampaign('merchant');
+    delete state.graded;
     const merchant = castIn(campaign, state, 'merchant');
     const priced = (s: CampaignState) =>
       serviceDecision(s, campaign, 'merchant').options.filter(
@@ -270,8 +271,9 @@ describe('campaign cast (spec 018 US3)', () => {
     ).toBe(true);
   });
 
-  it('lets a friendly informant tell one rumour per arc for nothing', () => {
+  it('lets a friendly informant tell one rumour per arc for nothing (rules < 12)', () => {
     const { campaign, state } = shopCampaign('tavern');
+    delete state.graded;
     const informant = castIn(campaign, state, 'informant');
     const copy = structuredClone(state);
     copy.attitudes[informant.id] = 2;

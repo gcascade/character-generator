@@ -30,6 +30,8 @@ const entry = (outcome: Outcome, extra: Partial<Entry> = {}): Entry => ({
 const fresh = () => {
   const { campaign, state } = playedCampaign(0);
   const copy: CampaignState = structuredClone(state);
+  // The fixed thresholds of rules 6–11; graded rules are tested in campaignGrades.test.ts.
+  delete copy.graded;
   copy.pace = startPace();
   copy.clues = [];
   copy.studied = [];

@@ -13,6 +13,7 @@ import type {
 } from '../types/campaign';
 import { cluesFor } from './campaignClues';
 import { CAMPAIGN } from './data';
+import { G, happens, rising } from './campaignGrades';
 import { createRandom } from './random';
 
 const P = () => CAMPAIGN.tuning.pace;
@@ -20,7 +21,7 @@ const P = () => CAMPAIGN.tuning.pace;
 /** Clue kinds that count double: they open the way to the adversary. */
 const KEY_CLUES = new Set(['weakness', 'wayIn']);
 
-export const startPace = (): Pace => ({
+export const startPace = (at?: [number, number, number]): Pace => ({
   scheme: 0,
   clock: 0,
   knowledge: 0,
@@ -28,6 +29,7 @@ export const startPace = (): Pace => ({
   stale: 0,
   scenes: 0,
   offered: -1,
+  ...(at && { at }),
 });
 
 const succeeded = (outcome: Outcome | undefined) =>
@@ -52,12 +54,18 @@ export const knowledgeOf = (campaign: Campaign, state: CampaignState) => {
 
 /** Friendly allies and informants of the arc (attitude ≥ 2): each gives a word of advice. */
 const friendlyAdvice = (campaign: Campaign, state: CampaignState) => {
-  const cast = campaign.arcs[state.arc]?.cast ?? [];
-  return cast.filter(
-    (c) =>
-      (c.role === 'ally' || c.role === 'informant') &&
-      (state.attitudes[c.id] ?? 0) >= 2,
-  ).length;
+  const cast = (campaign.arcs[state.arc]?.cast ?? []).filter(
+    (c) => c.role === 'ally' || c.role === 'informant',
+  );
+  // Graded rules: every bit of warmth counts a little, not only friendship.
+  if (state.graded) {
+    return cast.reduce(
+      (sum, c) =>
+        sum + Math.min(1.5, Math.max(0, state.attitudes[c.id] ?? 0) / 2),
+      0,
+    );
+  }
+  return cast.filter((c) => (state.attitudes[c.id] ?? 0) >= 2).length;
 };
 
 /** Whether a scene moved the hunt forward: a clue, a notable success, a lieutenant met, a critical success. */
@@ -74,8 +82,10 @@ export const schemeClock = (pace: Pace, state: CampaignState) =>
   pace.clock + Math.max(0, state.day - state.arcDay);
 
 /** The scheme's stage (0–3) for a clock value. */
-export const schemeStage = (clock: number): Pace['scheme'] => {
-  const at = P().schemeAt;
+export const schemeStage = (
+  clock: number,
+  at: readonly number[] = P().schemeAt,
+): Pace['scheme'] => {
   return (at.filter((t) => clock >= t).length as Pace['scheme']) ?? 0;
 };
 
@@ -83,7 +93,7 @@ export const schemeStage = (clock: number): Pace['scheme'] => {
  * Updates the scheme's stage from its clock; returns how many stages it rose (each is told once).
  */
 export const raiseScheme = (pace: Pace, state: CampaignState) => {
-  const stage = schemeStage(schemeClock(pace, state));
+  const stage = schemeStage(schemeClock(pace, state), pace.at);
   const risen = Math.max(0, stage - pace.scheme);
   if (risen) pace.scheme = stage;
   return risen;
@@ -107,6 +117,16 @@ export const notePace = (
   }
   pace.stale = progressed(entry) ? 0 : pace.stale + 1;
   pace.knowledge = knowledgeOf(campaign, state);
+  // Graded rules: each failure in a row makes it likelier that danger rises; a success ends it.
+  if (state.graded) {
+    pace.raised =
+      pace.run > 0 &&
+      happens(
+        `${campaign.seed}:run:${state.arc}:${pace.scenes}`,
+        pace.run,
+        G().run,
+      );
+  }
 };
 
 /** The adversary moved: its scheme goes on. */
@@ -118,6 +138,16 @@ export const noteMove = (pace: Pace) => {
 export const canStrike = (pace: Pace) =>
   pace.knowledge >= P().strikeKnowledge &&
   (pace.offered < 0 || pace.scenes - pace.offered >= P().strikeEvery);
+
+/**
+ * Graded rules: the offer to strike comes by chance, likelier with knowledge, and fades back in after an offer
+ * declined.
+ */
+export const strikeDrawn = (pace: Pace, draw: number) => {
+  const since = pace.offered < 0 ? Infinity : pace.scenes - pace.offered;
+  const recency = Math.min(1, since * G().strikeRecency);
+  return draw < rising(pace.knowledge, G().strike) * recency;
+};
 
 export type PaceStep = 'go' | 'hunt' | 'strikeOffer' | 'forced' | 'cold';
 
@@ -137,7 +167,14 @@ export const paceStep = (
   if (due) return state.act === 'lead' ? 'hunt' : 'forced';
   const draw = (what: string) =>
     createRandom(`${campaign.seed}:${what}:${state.arc}:${state.turn}`).next();
-  if (state.act === 'lead') {
+  if (state.act === 'lead' && state.graded) {
+    // Graded rules: the lead may end after any scene, likelier with a clue and as scenes pass.
+    const g = G();
+    const chance =
+      (state.clues.length > 0 ? g.leadWithClue : g.leadWithout) *
+      Math.min(1, pace.scenes / g.leadScenes);
+    if (draw('lead') < chance) return 'hunt';
+  } else if (state.act === 'lead') {
     // The lead lasts a little while; then the first clue, or the trail itself, leads on to the hunt.
     if (
       pace.scenes >= T.leadMin &&
@@ -145,10 +182,16 @@ export const paceStep = (
     ) {
       return 'hunt';
     }
-  } else if (canStrike(pace)) {
+  } else if (
+    state.graded ? strikeDrawn(pace, draw('strike')) : canStrike(pace)
+  ) {
     return 'strikeOffer';
   }
-  if (pace.stale >= T.coldAfter) {
+  if (state.graded) {
+    if (pace.stale > 0 && draw('cold') < rising(pace.stale, G().cold)) {
+      return 'cold';
+    }
+  } else if (pace.stale >= T.coldAfter) {
     const chance = T.coldChance + T.coldStep * (pace.stale - T.coldAfter);
     if (draw('cold') < chance) return 'cold';
   }
@@ -157,4 +200,4 @@ export const paceStep = (
 
 /** A danger step higher after a run of failures (outside towns). */
 export const runRaisesDanger = (pace: Pace | undefined) =>
-  Boolean(pace && pace.run >= P().runDanger);
+  Boolean(pace && (pace.raised ?? pace.run >= P().runDanger));

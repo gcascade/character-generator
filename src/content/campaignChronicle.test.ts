@@ -159,7 +159,26 @@ describe('campaign epilogues (spec 018 FR-006o)', () => {
   it.each(['en', 'fr'] as const)(
     'tells arcs act by act, and older arcs as before, in %s (spec 020)',
     (locale) => {
-      const { campaign, state } = finished();
+      // An arc that went as far as the confrontation (a trail can also go cold before it).
+      const confronted = (seed: string) => {
+        const played = finished(seed);
+        const first = played.state.history.findIndex(
+          (e) => e.kind === 'arcEnd',
+        );
+        return played.state.history
+          .slice(0, first)
+          .some((e) => e.announce === 'act-confrontation')
+          ? played
+          : undefined;
+      };
+      const { campaign, state } = [
+        'chronicle',
+        'chronicle-2',
+        'chronicle-3',
+        'chronicle-4',
+      ]
+        .map(confronted)
+        .find(Boolean)!;
       const chronicle = chronicleOf(campaign, state, locale, 'classic');
       const acts = CAMPAIGN_TEXTS[locale].acts;
       const headings = chronicle.arcs[0].lines

@@ -154,8 +154,9 @@ describe('campaign tensions (spec 018 US1f)', () => {
     expect(after.log.some((e) => e.announce === 'betrayal')).toBe(true);
   });
 
-  it('lets close companions help each other, and rivals hinder', () => {
+  it('lets close companions help each other, and rivals hinder (rules < 12)', () => {
     const { campaign, state } = mixed();
+    delete state.graded;
     const scene = (bond: number) => {
       const copy = structuredClone(state);
       beginSituation(copy, campaign, 'bull');

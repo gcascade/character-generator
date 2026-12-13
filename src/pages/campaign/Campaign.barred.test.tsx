@@ -1,6 +1,7 @@
 /**
- * Spec 020 stage 5: a town that barred the company. Being barred takes two bad turns in the same town, which seeded
- * play rarely reaches, so this file mocks every town's standing as barred (engine and page alike).
+ * Spec 020 stage 5: a town that barred the company, as arcs before graded rules told it (rules 11: graded rules shut
+ * doors one by one, by chance, never a whole town at a set count). Being barred takes two bad turns in the same town,
+ * which seeded play rarely reaches, so this file mocks every town's standing as barred (engine and page alike).
  */
 import { townPlayed } from '@Test/stubs/Campaign.stubs';
 import { render, screen } from '@testing-library/react';
@@ -33,7 +34,7 @@ describe('Campaign page, barred town (spec 020 stage 5)', () => {
   afterEach(() => localStorage.clear());
 
   it('is turned away: the header says so in words, the tale tells why, every building refuses', async () => {
-    const { campaign, state } = townPlayed();
+    const { campaign, state } = townPlayed(11);
     saveCampaigns({ campaigns: [campaign], npcUse: {} });
     render(
       <MemoryRouter initialEntries={[`/campaign/${campaign.id}`]}>

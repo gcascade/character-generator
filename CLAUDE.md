@@ -640,6 +640,25 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   `effect.rulerFell`. Stubs `livingTownCampaign(name, regard)`, `streetCampaign(id)`, `streetPlayed()`; simulation
   `campaign.towns.sim.test.ts`.
 
+## Campaign graded rules (maintainer feedback after spec 021 stage 5)
+
+- **Rule for every new campaign mechanic: no threshold, count, cap or certainty the player can feel.** Never write
+  "at −2 the shop refuses", "after two failures danger rises", "at most twice", "from day 8". Instead a value raises a
+  chance (`rising(value, curve)` in `src/content/campaignGrades.ts`: `step × (value − from)^power`, under a hidden
+  `ceiling` < 1), drawn on its own seeded stream; or a threshold is drawn per arc around the tuning (`jittered`).
+  Words shown to the player (hated, cold, close…) may have bands; consequences never hang on them alone. Visible game
+  structure (bag slots, company of six, skill range, critical bands) is not a threshold.
+- `PLOT_RULES = 12`; rules-11 arcs are recorded in `src/content/__fixtures__/campaigns-021-rules11.json` and replayed
+  exactly. `state.graded` is set at each arc start (rules ≥ 12) so functions without the campaign can read it; tests
+  of the older fixed rules `delete state.graded`. Tuning in `tuning.grades`.
+- Graded: town doors (standing → `barred`, people → `shunned`, holder faction → `faction`, per building and per visit,
+  `state.town.visit`, `${seed}:door:<visit>:<building>:<source>`; the gate line only when every door refused),
+  merchants (hostile / friendly per visit), a warm informant's free rumour, friendly advice in knowledge (by
+  attitude), the hunger penalty (from the first day, hidden cap) and starving ailments (daily draw), the villain's
+  days and the scheme's stages (drawn per arc: `villainDaysOf`, `pace.at`), the lead's end, the offer to strike
+  (`strikeDrawn`: knowledge and recency), the trail going cold, danger after failures (`pace.raised`), debts called
+  in, omens coming, mourning before a recruit, bonds (every point counts). Tests in `campaignGrades.test.ts`.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

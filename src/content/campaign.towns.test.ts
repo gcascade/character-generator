@@ -35,10 +35,12 @@ describe('living towns in play', () => {
     expect(plain.some((o) => o.district)).toBe(false);
   });
 
-  it('shuts a building its faction holds when that faction hates the company', () => {
-    const { state } = livingTownCampaign(1, {
+  it('shuts a building its faction holds when that faction hates the company (rules < 12)', () => {
+    const { campaign, state } = livingTownCampaign(1, {
       [factionKey('lantern-guild')]: -2,
     });
+    delete state.graded;
+    state.pending = townDecision(state, campaign);
     const hall = state.pending!.options.find((o) => o.building === 'guildHall');
     expect(hall).toMatchObject({ available: false, reason: 'faction' });
   });

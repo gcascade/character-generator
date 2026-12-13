@@ -82,7 +82,8 @@ describe('paced arcs (spec 021 stage 1)', () => {
     state.pace!.stale = 0;
     state.pace!.scheme = 2;
     // One failed scene completes the scheme.
-    state.pace!.clock = P.schemeAt[2] - P.schemeScene - P.schemeFailure;
+    state.pace!.clock =
+      (state.pace!.at ?? P.schemeAt)[2] - P.schemeScene - P.schemeFailure;
     loaded(95);
     const done = finishScene(campaign, state).state;
     expect(done.pace!.scheme).toBe(3);

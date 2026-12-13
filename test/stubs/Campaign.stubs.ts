@@ -320,7 +320,11 @@ export const studyCampaign = () => {
   const { campaign, state } = noReturnCampaign();
   let played = { campaign, state: knowing(campaign, structuredClone(state)) };
   played = choose(played.campaign, played.state, 0);
-  return choose(played.campaign, played.state, 0);
+  played = choose(played.campaign, played.state, 0);
+  // A watch night may ask something before the camp (spec 021 stage 3).
+  return played.state.pending?.kind === 'night'
+    ? choose(played.campaign, played.state, 0)
+    : played;
 };
 
 /** Spec 020 stage 3: a scene waiting under the given weather (snow only falls in winter). */
@@ -366,9 +370,10 @@ const searchPlay = (
   until: (state: CampaignState) => boolean,
   name: string,
   tries = 60,
+  rules?: number,
 ) => {
   for (let n = 0; n < tries; n++) {
-    const played = playUntil(until, `${name}-${n}`);
+    const played = playUntil(until, `${name}-${n}`, playedCampaign(0, rules));
     if (until(played.state)) return played;
   }
   throw new Error(`no ${name} found`);
@@ -496,6 +501,8 @@ export const marksCampaign = (
 /** Spec 020 stage 5: a town that barred the company (its buildings refuse). */
 export const barredCampaign = () => {
   const { campaign, state } = townCampaign();
+  // A whole town barred: the fixed rule of arcs before graded rules (rules < 12).
+  delete state.graded;
   state.marks.standing[`town:${state.place.name}`] = -2;
   state.pending = townDecision(state, campaign);
   return { campaign, state };
@@ -539,8 +546,8 @@ export const debtPlayed = () =>
   );
 
 /** Spec 020 stage 5, played for real: arriving in a town (its standing is mocked by the page test). */
-export const townPlayed = () =>
-  searchPlay((s) => s.pending?.kind === 'town', 'town', 20);
+export const townPlayed = (rules?: number) =>
+  searchPlay((s) => s.pending?.kind === 'town', 'town', 20, rules);
 
 /** Spec 020 stage 5, played for real: an omen's scene has come and the narrator recalled it. */
 export const omenPlayed = () =>
