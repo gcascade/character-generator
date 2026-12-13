@@ -983,6 +983,8 @@ export type Tuning = {
   afflictions: AfflictionsTuning;
   /** Spec 021 stage 5. */
   towns: TownsTuning;
+  /** Graded rules (rules ≥ 12): chances that rise with a value under a hidden ceiling, never certain. */
+  grades: GradesTuning;
   /** Spec 020 stage 3: the sky's weights per season, and what it does to rolls (`'*'` = every other skill). */
   sky: {
     weights: Record<
@@ -1113,6 +1115,54 @@ export type Pace = {
   scenes: number;
   /** `scenes` at the last offer to strike (-1: never offered). */
   offered: number;
+  /** Graded rules: the scheme's stages for this arc, drawn around `schemeAt`. */
+  at?: [number, number, number];
+  /** Graded rules: whether the last run of failures raised the danger (drawn after each scene). */
+  raised?: boolean;
+};
+
+/** A chance that rises with a value: `step × (value − from)^power`, never above `ceiling` (< 1). */
+export type Rising = {
+  step: number;
+  power?: number;
+  from?: number;
+  ceiling: number;
+};
+
+export type GradesTuning = {
+  /** A building refuses, per visit, as standing, the people's or the holder's regard sink below zero. */
+  door: Rising;
+  /** The arc's merchants: a hostile one refuses, a friendly one lowers prices; per visit, by attitude. */
+  merchant: Rising;
+  /** A friendly informant's free rumour, a friendly ally's advice: by attitude. */
+  friendly: Rising;
+  /** The hunger penalty per level (a value, not a chance; `ceiling` is the largest penalty). */
+  hunger: Rising;
+  /** Each hungry day, the chance of an ailment. */
+  starve: Rising;
+  /** The villain's thresholds and the scheme's stages, scaled per arc between these factors. */
+  villainJitter: [number, number];
+  schemeJitter: [number, number];
+  /** The offer to strike, by knowledge; the share of it regained per scene since the last offer. */
+  strike: Rising;
+  strikeRecency: number;
+  /** The lead gives way to the hunt: chance per scene with or without a clue, reached after `leadScenes`. */
+  leadWithClue: number;
+  leadWithout: number;
+  leadScenes: number;
+  /** The trail goes cold, by scenes without progress. */
+  cold: Rising;
+  /** Danger rises, by failures in a row. */
+  run: Rising;
+  /** The debt collector waits, by arcs since the debt (plus one). */
+  debt: Rising;
+  /** An omen's scene may come, by scenes since it was told. */
+  omen: Rising;
+  /** No recruit while mourning: the chance at the death's turn, lowered by `step` per turn after. */
+  mourning: { start: number; step: number };
+  /** A bond's modifier per point, and the largest. */
+  bondStep: number;
+  bondMax: number;
 };
 
 export type PlaceKindData = {
@@ -1574,6 +1624,8 @@ export type CampaignState = {
     entered: BuildingKind[];
     /** Spec 021 stage 5: what the town's people, kin and ruler do to its prices (rules ≥ 11). */
     factor?: number;
+    /** Graded rules: the step the company came in on; doors and merchants draw per visit. */
+    visit?: number;
   };
   flags: CompanyFlag[];
   /** Rumours heard in the campaign (the open ones are in `rumours`). */
@@ -1600,6 +1652,8 @@ export type CampaignState = {
   prepared: number;
   /** Spec 021 stage 1: the arc's pace (rules ≥ 6), and a twist due once the scheme reaches its second stage. */
   pace?: Pace;
+  /** Graded rules (rules ≥ 12, set at each arc's start): no threshold the player can feel. */
+  graded?: true;
   twistDue?: boolean;
   /** Spec 021 stage 2: the confrontation while it lasts. */
   duel?: Duel;

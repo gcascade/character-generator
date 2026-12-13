@@ -1403,7 +1403,11 @@ export const refusedLine = (
   const place = state.town?.place;
   if (state.pending?.kind !== 'town' || !place || !state.marks)
     return undefined;
-  if (standingOf(state, place) !== 'barred') return undefined;
+  if (state.graded) {
+    // Graded rules: the gate line only when every building turned the company away on this visit.
+    const doors = state.pending.options.filter((o) => o.building);
+    if (!doors.length || doors.some((o) => o.available)) return undefined;
+  } else if (standingOf(state, place) !== 'barred') return undefined;
   const lines = CAMPAIGN_TEXTS[locale].standing.refused;
   const random = createRandom(
     `${campaign.seed}:refused:${state.day}:${place.name}`,

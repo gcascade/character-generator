@@ -41,6 +41,13 @@ const setup = (size = 3, seed = 'seed', extra: Partial<Campaign> = {}) => {
   return { campaign, state: startState(campaign) };
 };
 
+/** The same, on the fixed thresholds arcs had before graded rules (rules < 12). */
+const fixed = (size = 3, seed = 'seed') => {
+  const { campaign, state } = setup(size, seed);
+  delete state.graded;
+  return { campaign, state };
+};
+
 const forceRoll = (value: number) =>
   vi.spyOn(campaignDice, 'stream').mockImplementation((seed) => ({
     ...createRandom(seed),
@@ -93,8 +100,8 @@ describe('campaign time (spec 018 US1d)', () => {
     expect(announced(state)).toContain('season-summer');
   });
 
-  it('starves the company: hunger, then a penalty, then ailments, until it eats', () => {
-    const { campaign, state } = setup(2);
+  it('starves the company: hunger, then a penalty, then ailments, until it eats (rules < 12)', () => {
+    const { campaign, state } = fixed(2);
     const [a] = state.order;
     state.supplies = 0;
     applyEffects(state, campaign, [{ days: 1 }]);
@@ -161,8 +168,8 @@ describe('campaign time (spec 018 US1d)', () => {
     ).toBe(true);
   });
 
-  it("advances the villain's plan with the days, and hardens the climax", () => {
-    const { campaign, state } = setup(2);
+  it("advances the villain's plan with the days, and hardens the climax (rules < 12)", () => {
+    const { campaign, state } = fixed(2);
     applyEffects(state, campaign, [{ supplies: 100 }]);
     applyEffects(state, campaign, [{ days: T.villainDays[0] }]);
     expect(state.villainStage).toBe(1);

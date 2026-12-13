@@ -127,7 +127,10 @@ describe('campaign plot simulations (spec 020)', () => {
         if (ended && !cold) {
           finished++;
           expect(vigils).toBe(2);
-          expect(counts.lead).toBeGreaterThanOrEqual(T.pace.leadMin);
+          // Graded rules: the lead may end after any scene, never before the first.
+          expect(counts.lead).toBeGreaterThanOrEqual(
+            campaign.arcs[arc].rules! >= 12 ? 1 : T.pace.leadMin,
+          );
           expect(counts.hunt).toBeGreaterThanOrEqual(1);
           expect(counts.confrontation).toBe(1);
           // No drawn length: only the hidden ceiling bounds the arc.

@@ -26,6 +26,7 @@ import { hasLivingTowns } from './campaignPlot';
 export { hasLivingTowns };
 import type { Locale } from '../i18n';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
+import { G as TG, happens } from './campaignGrades';
 import { createRandom, type Random } from './random';
 import { firstNamesFor } from './template';
 
@@ -411,6 +412,40 @@ export const refusalOf = (
   }
   const holder = factionsOf(place).find((f) => f.building === building);
   if (holder && regardValue(state, factionKey(holder.id)) <= -2) {
+    return 'faction';
+  }
+  return undefined;
+};
+
+/**
+ * Graded rules (rules ≥ 12): each building may turn the company away on each visit, likelier as the town's standing,
+ * its people's regard or its holder's regard sink below zero, never for certain and never at a set count. Draws
+ * `${seed}:door:<visit>:<building>:<source>`.
+ */
+export const gradedRefusal = (
+  campaign: Campaign,
+  state: CampaignState,
+  place: Place,
+  building: BuildingKind,
+): 'barred' | TownRefusal | undefined => {
+  if (!isTown(place)) return undefined;
+  const key = `${campaign.seed}:door:${state.town?.visit ?? state.index}:${building}`;
+  const curve = TG().door;
+  const standing = state.marks.standing[placeKey(place)] ?? 0;
+  if (happens(`${key}:standing`, -standing, curve)) return 'barred';
+  if (!hasLivingTowns(campaign, state.arc)) return undefined;
+  const people = peopleOf(place);
+  if (
+    people &&
+    happens(`${key}:people`, -regardValue(state, peopleKey(people)), curve)
+  ) {
+    return 'shunned';
+  }
+  const holder = factionsOf(place).find((f) => f.building === building);
+  if (
+    holder &&
+    happens(`${key}:faction`, -regardValue(state, factionKey(holder.id)), curve)
+  ) {
     return 'faction';
   }
   return undefined;

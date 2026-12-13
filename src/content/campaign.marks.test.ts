@@ -45,11 +45,15 @@ const play = (i: number, arcs: number) => {
       ({ campaign, state } = choose(campaign, state, 0));
       continue;
     }
-    // A barred town keeps every building shut.
+    // A barred town keeps every building shut (rules < 12); with graded rules, a door shut for the town's standing
+    // needs a standing below zero.
     if (
       pending.kind === 'town' &&
-      standingOf(state, state.town!.place) === 'barred' &&
-      pending.options.some((o) => o.building && o.available)
+      (state.graded
+        ? (state.marks.standing[`town:${state.town!.place.name}`] ?? 0) >= 0 &&
+          pending.options.some((o) => o.reason === 'barred')
+        : standingOf(state, state.town!.place) === 'barred' &&
+          pending.options.some((o) => o.building && o.available))
     ) {
       seen.barredRefused = false;
     }
@@ -135,7 +139,10 @@ describe('marks over many arcs (spec 020 stage 5)', () => {
         const between = state.history
           .slice(told, came)
           .filter((e) => e.kind === 'situation' && e.node === 'start').length;
-        expect(between).toBeGreaterThanOrEqual(T.omenAfter - 1);
+        // Graded rules: never the scene right after the omen, then likelier with each scene.
+        expect(between).toBeGreaterThanOrEqual(
+          state.graded ? 1 : T.omenAfter - 1,
+        );
       }
     }
     expect(fulfilled).toBeGreaterThan(0);

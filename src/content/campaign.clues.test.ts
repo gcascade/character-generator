@@ -106,6 +106,8 @@ describe('clues in the engine (spec 020 stage 2)', () => {
     expect(lastOf(next, 'noReturn').option).toBe('strike');
     expect(next.pending?.kind).toBe('watch');
     next = choose(campaign, next, 0).state;
+    // A watch night may ask something first (spec 021 stage 3).
+    if (next.pending?.kind === 'night') next = choose(campaign, next, 0).state;
     expect(next.pending?.kind).toBe('camp');
     next = choose(campaign, next, 0).state;
     expect(next.act).toBe('confrontation');

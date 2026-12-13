@@ -40,6 +40,10 @@ describe('the duel (spec 021 stage 2)', () => {
   describe('startDuel', () => {
     it('adds the boss, unbeaten lieutenants and members, and takes off for death’s door', () => {
       const state = withState({ lieutenants: {} });
+      // Nobody at death's door to begin with, whatever the seeded play left.
+      for (const m of Object.values(state.members)) {
+        m.dire = m.dire.filter((d) => d.id !== 'deathsDoor');
+      }
       const duel = startDuel(campaign, state);
       const free = state.order.filter(
         (id) => state.members[id].status === 'free',
