@@ -27,14 +27,37 @@ const T = CAMPAIGN.tuning;
 const KEY_KINDS: readonly ClueKind[] = ['weakness', 'wayIn'];
 
 const cache = new Map<string, Clue[]>();
+/** Per stored arc, the last answer (replays ask thousands of times); checked against what it was drawn from. */
+const byArc = new WeakMap<
+  object,
+  { seed: string; arc: number; villainId: string; clues: Clue[] }
+>();
+const NONE: Clue[] = [];
 
 /** The arc's clues: 3–4 of its villain's, one per kind at most, the weakness first; none before stage 2. */
 export const cluesFor = (campaign: Campaign, arc: number): Clue[] => {
-  if (rulesOf(campaign, arc) < 2) return [];
+  const stored = campaign.arcs[arc];
+  if (stored) {
+    if ((stored.rules ?? 0) < 2) return NONE;
+    const hit = byArc.get(stored);
+    if (
+      hit &&
+      hit.seed === campaign.seed &&
+      hit.arc === arc &&
+      hit.villainId === stored.villainId
+    ) {
+      return hit.clues;
+    }
+  }
+  if (rulesOf(campaign, arc) < 2) return NONE;
   const villainId = arcOf(campaign, arc).villainId;
   const key = `${campaign.seed}|${arc}|${villainId}`;
   const known = cache.get(key);
-  if (known) return known;
+  if (known) {
+    if (stored)
+      byArc.set(stored, { seed: campaign.seed, arc, villainId, clues: known });
+    return known;
+  }
   const villain = CAMPAIGN.villains.find((v) => v.id === villainId);
   const all = villain?.clues ?? [];
   const random = createRandom(`${campaign.seed}:clues:${arc}`);
@@ -55,6 +78,7 @@ export const cluesFor = (campaign: Campaign, arc: number): Clue[] => {
     random.pick(all.filter((c) => c.kind === kind)),
   );
   cache.set(key, clues);
+  if (stored) byArc.set(stored, { seed: campaign.seed, arc, villainId, clues });
   return clues;
 };
 
