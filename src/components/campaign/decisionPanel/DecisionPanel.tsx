@@ -3,6 +3,7 @@ import {
   DirectionsWalk as ErrandIcon,
   VisibilityOff as SneakIcon,
   ExitToApp as LeaveIcon,
+  Signpost as WalkIcon,
 } from '@mui/icons-material';
 import { Box, Button, Typography } from '@mui/material';
 import React, { FC } from 'react';
@@ -94,22 +95,30 @@ const BuildingRow: FC<{
   shortcut?: string;
 }> = ({ option, onChoose, disabled, shortcut }) => {
   const t = useT();
+  const { locale } = useLocale();
   const sneak = option.service === 'sneak';
   // Rules ≥ 13: slipping into a building that refused the company is a row of its own.
   const building = sneak ? undefined : option.building;
   const errand = option.service === 'errand';
-  const Icon = sneak
-    ? SneakIcon
-    : building
-      ? BUILDING_ICONS[building]
-      : errand
-        ? ErrandIcon
-        : LeaveIcon;
+  // Spec 021 stage 6: a walk to another district of a large town.
+  const walk = option.service === 'district' && !!option.district;
+  const districtName = walk
+    ? CAMPAIGN_TEXTS[locale].living.districts[option.district!]
+    : '';
+  const Icon = walk
+    ? WalkIcon
+    : sneak
+      ? SneakIcon
+      : building
+        ? BUILDING_ICONS[building]
+        : errand
+          ? ErrandIcon
+          : LeaveIcon;
   return (
     <Box component="li">
       <Button
         fullWidth
-        variant={building || errand || sneak ? 'outlined' : 'text'}
+        variant={building || errand || sneak || walk ? 'outlined' : 'text'}
         onClick={() => onChoose(option.index)}
         aria-keyshortcuts={shortcut}
         // A shut building (closed by the adversary, or a town that barred the company) says why.
@@ -125,13 +134,15 @@ const BuildingRow: FC<{
       >
         <Box component="span" sx={{ display: 'grid', gap: 0.25 }}>
           <Typography component="span" sx={{ fontWeight: 600 }}>
-            {sneak
-              ? t('campaign.service.sneak')
-              : building
-                ? t(`campaign.building.${building}`)
-                : errand
-                  ? t('campaign.errand', { name: option.memberName ?? '' })
-                  : t('campaign.town.leave')}
+            {walk
+              ? t('campaign.service.district', { district: districtName })
+              : sneak
+                ? t('campaign.service.sneak')
+                : building
+                  ? t(`campaign.building.${building}`)
+                  : errand
+                    ? t('campaign.errand', { name: option.memberName ?? '' })
+                    : t('campaign.town.leave')}
           </Typography>
           {(building || errand || sneak) && (
             <Typography component="span" variant="body2" color="text.secondary">
@@ -339,23 +350,32 @@ const DecisionPanel: FC<DecisionPanelProps> = ({
             decision.kind === 'town' ? (
               <React.Fragment key={o.id}>
                 {/* Spec 021 stage 5: a living town's buildings, by district. */}
-                {o.district &&
-                  o.district !== decision.options[i - 1]?.district && (
-                    <Box
-                      component="li"
-                      sx={{
-                        gridColumn: '1 / -1',
-                        mt: i ? 1 : 0,
-                        fontFamily: 'inherit',
-                        fontSize: '0.8rem',
-                        fontVariant: 'small-caps',
-                        letterSpacing: '0.04em',
-                        color: 'text.secondary',
-                      }}
-                    >
-                      {CAMPAIGN_TEXTS[locale].living.districts[o.district]}
-                    </Box>
-                  )}
+                {(o.service === 'district'
+                  ? decision.options[i - 1]?.service !== 'district'
+                  : o.district &&
+                    (o.district !== decision.options[i - 1]?.district ||
+                      decision.options[i - 1]?.service === 'district')) && (
+                  <Box
+                    component="li"
+                    sx={{
+                      gridColumn: '1 / -1',
+                      mt: i ? 1 : 0,
+                      fontFamily: 'inherit',
+                      fontSize: '0.8rem',
+                      fontVariant: 'small-caps',
+                      letterSpacing: '0.04em',
+                      color: 'text.secondary',
+                    }}
+                  >
+                    {o.service === 'district'
+                      ? t(
+                          i
+                            ? 'campaign.town.districts'
+                            : 'campaign.district.choose',
+                        )
+                      : CAMPAIGN_TEXTS[locale].living.districts[o.district!]}
+                  </Box>
+                )}
                 <BuildingRow
                   option={o}
                   shortcut={keyOf(decision.options, o)}

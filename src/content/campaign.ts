@@ -46,6 +46,7 @@ import {
   type Announcement,
   type BuildingKind,
   type CompanyFlag,
+  type DistrictId,
   type CureTarget,
   type ServiceKind,
   type Passive,
@@ -73,6 +74,7 @@ import {
   hasAfflictions,
   hasGradedCosts,
   hasGradedRules,
+  hasHubs,
   hasInfiltration,
   hasPace,
   PLOT_RULES,
@@ -194,6 +196,7 @@ import {
 // --- Tuning ---------------------------------------------------------------------
 
 const T = CAMPAIGN.tuning;
+const HUB = () => T.hubs;
 
 /** Skills each wound hampers, as in the arena (spec 014). */
 export const WOUNDED_SKILLS: Record<Wound, Skill[]> = {
@@ -1581,6 +1584,8 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
   const situation =
     (climax && villainBossOf(campaign, state.arc)) ||
     weightedPick(random, pool, (s) => weightOf(state, campaign, s));
+  // Spec 021 stage 6: an adversary with a lair in a town waits for the company there, in one of its districts.
+  if (climax) goToLair(state, campaign);
   // Reaching the climax before the villain's plan has moved is rewarded (R7).
   if (climax && state.villainStage === 0) {
     const ctx = contextFor(state, campaign, 'swift');
@@ -1589,6 +1594,49 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
     announce(state, 'swift', ctx.applied);
   }
   startSituation(state, campaign, situation, random);
+};
+
+/** Spec 021 stage 6: a town lair (rules ≥ 14), drawn at the confrontation: a town met before, or a new one. */
+const goToLair = (state: CampaignState, campaign: Campaign) => {
+  if (state.lairTown || !hasHubs(campaign, state.arc)) return;
+  const villainId = arcOf(campaign, state.arc).villainId;
+  if (CAMPAIGN.villains.find((v) => v.id === villainId)?.lair !== 'town')
+    return;
+  const random = createRandom(`${campaign.seed}:lair:${state.arc}`);
+  const known = state.places.filter((p) => p.kind === 'town');
+  const place =
+    known.length && random.next() < 0.7
+      ? random.pick(known)
+      : newPlace(state, random, 'town', rulesOf(campaign, state.arc));
+  const districts = townData(place).districts ?? [];
+  const district = districts.length ? random.pick(districts).id : undefined;
+  state.lairTown = { place, ...(district && { district }) };
+  state.town = undefined;
+  visit(state, place);
+  announce(state, 'lair-town', [], undefined, undefined, {
+    place,
+    ...(district && { district }),
+  });
+};
+
+/** Spec 021 stage 6: the lair's town takes the confrontation's outcome to heart. */
+const lairTownReacts = (ctx: Context, ending: ArcEnding) => {
+  const { state } = ctx;
+  const lair = state.lairTown;
+  if (!lair || !samePlace(state.place, lair.place)) return;
+  const won = ending === 'victory' || ending === 'bittersweet';
+  const by = HUB().lairStanding * (won ? 1 : -1);
+  applyEffect(ctx, { standing: by });
+  announce(
+    state,
+    won ? 'lair-town-won' : 'lair-town-lost',
+    [],
+    undefined,
+    undefined,
+    {
+      place: lair.place,
+    },
+  );
 };
 
 /** The sky over a scene (spec 020 stage 3): none in towns, on errands, or in arcs begun before rules 3. */
@@ -1741,12 +1789,16 @@ const newPlace = (
   state: CampaignState,
   random: Random,
   kind: PlaceKind,
+  rules: number,
 ): Place => {
   const count = CAMPAIGN.places[kind].names;
   const used = new Set(
     state.places.filter((p) => p.kind === kind).map((p) => p.name),
   );
-  const names = Array.from({ length: count }, (_, i) => i);
+  // Spec 021 stage 6: places added later (hamlets, the capital) only reach new arcs (research R9).
+  const names = Array.from({ length: count }, (_, i) => i).filter(
+    (i) => kind !== 'town' || (CAMPAIGN.towns[i]?.since ?? 0) <= rules,
+  );
   const fresh = names.filter((n) => !used.has(n));
   return { kind, name: random.pick(fresh.length ? fresh : names) };
 };
@@ -1823,11 +1875,12 @@ const beginArc = (state: CampaignState, campaign: Campaign, arc: number) => {
   state.moves = [];
   delete state.hostage;
   delete state.closedTown;
+  delete state.lairTown;
   const random = createRandom(`${campaign.seed}:place:${arc}`);
   const hooked = arc === 0 ? arcOf(campaign, 0).placeId : undefined;
   const kind =
     (hooked && CAMPAIGN.hookPlaces[hooked]) || random.pick(PLACE_KINDS);
-  visit(state, newPlace(state, random, kind));
+  visit(state, newPlace(state, random, kind, rulesOf(campaign, arc)));
   // Spec 020 stage 4: an adversary who got away comes back, and the company remembers where.
   const villainId = arcOf(campaign, arc).villainId;
   if (hasAdversary(campaign, arc) && state.foes[villainId] === 'escaped') {
@@ -2842,7 +2895,10 @@ export const crossroadsFor = (
   while (places.length < count) {
     const kind = random.pick(kinds);
     kinds.splice(kinds.indexOf(kind), 1);
-    places.push({ place: newPlace(state, random, kind), known: false });
+    places.push({
+      place: newPlace(state, random, kind, rulesOf(campaign, state.arc)),
+      known: false,
+    });
   }
   places.sort(
     (a, b) =>
@@ -3077,6 +3133,7 @@ const closeArc = (
       createRandom(`${campaign.seed}:affliction:${state.arc}:defeat`),
     );
   }
+  lairTownReacts(ctx, ending);
   if (last) last.effects.push(...ctx.applied);
   // Spec 020 stage 4: what became of the adversary decides whether it may come back.
   if (fate) {
@@ -4450,9 +4507,19 @@ export const townDecision = (
   const graded = !!campaign && !!state.graded;
   const barred = !graded && !closed && standingOf(state, place) === 'barred';
   const listed = BUILDINGS.filter((b) => own.includes(b));
-  const buildings = districts
-    ? districts.flatMap((d) => listed.filter((b) => d.buildings.includes(b)))
-    : listed;
+  // Spec 021 stage 6: in a town of several districts, the company is in one of them at a time (rules ≥ 14).
+  const walks =
+    !!districts && districts.length > 1 && hasHubs(campaign!, state.arc);
+  const here = walks ? state.town?.district : undefined;
+  const buildings = walks
+    ? here
+      ? listed.filter((b) =>
+          districts!.find((d) => d.id === here)?.buildings.includes(b),
+        )
+      : []
+    : districts
+      ? districts.flatMap((d) => listed.filter((b) => d.buildings.includes(b)))
+      : listed;
   // Stage 4: one member may go about their own business while the others visit.
   const free = freeMembers(state);
   const errands =
@@ -4494,6 +4561,18 @@ export const townDecision = (
         modifiers: [],
         available: true,
         ...(district && { district }),
+      });
+    }
+  }
+  if (walks) {
+    for (const d of districts!) {
+      if (d.id === here) continue;
+      rows.push({
+        id: `district:${d.id}`,
+        service: 'district',
+        district: d.id,
+        modifiers: [],
+        available: true,
       });
     }
   }
@@ -4864,6 +4943,9 @@ const enterTown = (state: CampaignState, campaign: Campaign) => {
     );
     return;
   }
+  // Spec 021 stage 6: incidents break out on arrival in a town walked as one (else in each district).
+  const districts = townData(state.place).districts ?? [];
+  if (districts.length <= 1 && startIncident(state, campaign)) return;
   state.pending = townDecision(state, campaign);
 };
 
@@ -5058,6 +5140,88 @@ const leaveTown = (state: CampaignState, campaign: Campaign) => {
   drawSituation(state, campaign);
 };
 
+// --- Hubs (spec 021 stage 6, rules ≥ 14) -----------------------------------------------------------------
+
+/** A walk to another district: hours pass (a full day of them passes a day), then maybe an incident. */
+const walkTo = (
+  state: CampaignState,
+  campaign: Campaign,
+  option: string,
+  choice: number,
+  district: DistrictId,
+) => {
+  const town = state.town!;
+  const ctx = contextFor(state, campaign, 'walk');
+  const hours = (town.hours ?? 0) + HUB().districtHours;
+  town.hours = hours % 24;
+  if (hours >= 24) {
+    ctx.applied.push({ kind: 'days', value: 1 });
+    passDays(ctx, 1);
+  }
+  town.district = district;
+  town.building = undefined;
+  logTown(state, {
+    kind: 'town',
+    option,
+    service: 'district',
+    district,
+    chosen: choice,
+    place: town.place,
+    outcome: 'auto',
+    effects: ctx.applied,
+  });
+  if (startIncident(state, campaign)) return;
+  state.pending = townDecision(state, campaign);
+};
+
+/** An incident breaking out where the company is (`${seed}:incident:${index}`), by the town's size; or none. */
+const incidentFor = (state: CampaignState, campaign: Campaign) => {
+  if (!hasHubs(campaign, state.arc) || !state.town) return undefined;
+  const place = state.town.place;
+  const random = createRandom(`${campaign.seed}:incident:${state.index}`);
+  if (random.next() >= HUB().incidentChance[townOf(place).size]) {
+    return undefined;
+  }
+  const rules = rulesOf(campaign, state.arc);
+  const free = freeMembers(state).length;
+  const district = state.town.district;
+  const pool = CAMPAIGN.incidents
+    .map(situationOf)
+    .filter(
+      (s): s is Situation =>
+        !!s &&
+        (s.since ?? 0) <= rules &&
+        (!s.acts || !state.act || s.acts.includes(state.act)) &&
+        state.told[s.id] !== state.arc &&
+        (!district || !s.districts || s.districts.includes(district)) &&
+        fits(state, campaign, s, free),
+    );
+  return pool.length
+    ? weightedPick(
+        random,
+        pool,
+        (s) =>
+          (s.weight ?? 1) *
+          townWeight(s.when) *
+          (s.acts?.length === 1 && s.acts[0] === 'hunt' ? HUB().huntAgents : 1),
+      )
+    : undefined;
+};
+
+const startIncident = (state: CampaignState, campaign: Campaign) => {
+  const incident = incidentFor(state, campaign);
+  if (!incident) return false;
+  state.town!.building = undefined;
+  startSituation(
+    state,
+    campaign,
+    incident,
+    createRandom(`${campaign.seed}:incident:${state.index}:who`),
+    true,
+  );
+  return true;
+};
+
 /** A building chosen, or the town left (stage 3). */
 const resolveTown = (
   state: CampaignState,
@@ -5100,6 +5264,10 @@ const resolveTown = (
       createRandom(`${campaign.seed}:sneak:${state.index}`),
       true,
     );
+    return true;
+  }
+  if (view.service === 'district' && view.district) {
+    walkTo(state, campaign, view.id, choice, view.district);
     return true;
   }
   if (view.service === 'leave') {

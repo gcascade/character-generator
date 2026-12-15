@@ -50,10 +50,12 @@ describe('Campaign page, living town (spec 021 stage 5)', () => {
     expect(
       within(header).getByText(ruler ? rulerName(ruler, 'en') : texts.noRuler),
     ).toBeInTheDocument();
+    // A heading per district, or (rules ≥ 14) a way to walk there, or the district the company is in.
     for (const district of data.districts!) {
+      const name = texts.districts[district.id];
       expect(
-        within(page).getByText(texts.districts[district.id]),
-      ).toBeInTheDocument();
+        within(page).getAllByText((text) => text.includes(name)).length,
+      ).toBeGreaterThan(0);
     }
     expect(header.textContent).not.toMatch(/\d/);
   });

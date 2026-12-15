@@ -14,7 +14,7 @@ import {
   vigilCampaign,
 } from '../../../../test/stubs/Campaign.stubs';
 import { CAMPAIGN_TEXTS } from '../../../content/data';
-import { townOf } from '../../../content/campaign';
+import { townDecision, townOf } from '../../../content/campaign';
 import {
   renderDecision,
   type RenderedDecision,
@@ -214,6 +214,42 @@ describe('DecisionPanel (spec 018)', () => {
     );
     // After the buildings, one errand per member (stage 4), then the way out.
     expect(onChoose).toHaveBeenCalledWith(state.pending!.options.length - 1);
+  });
+
+  it('asks a capital’s visitors which district to walk to, then lists its buildings (spec 021 stage 6)', async () => {
+    const { campaign, state } = townCampaign(17, true);
+    const onChoose = vi.fn();
+    const { rerender } = render(
+      <DecisionPanel
+        decision={renderDecision(state, campaign, 'en')!}
+        onChoose={onChoose}
+      />,
+    );
+    expect(screen.getByText('Choose a district')).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: /Tavern/ }),
+    ).not.toBeInTheDocument();
+    const market = state.pending!.options.find((o) => o.district === 'market')!;
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Walk to Market quarter' }),
+    );
+    expect(onChoose).toHaveBeenCalledWith(market.index);
+    // Inside a district: its buildings, then the other districts under their own heading.
+    state.town!.district = 'market';
+    state.pending = townDecision(state, campaign);
+    rerender(
+      <DecisionPanel
+        decision={renderDecision(state, campaign, 'en')!}
+        onChoose={onChoose}
+      />,
+    );
+    expect(screen.getByText('Districts')).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Walk to Market quarter' }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Walk to Harbour' }),
+    ).toBeInTheDocument();
   });
 
   it('lists the services of a building with their prices and reasons', async () => {

@@ -383,6 +383,10 @@ export type Marks = {
 export type AlignmentPart = 'lawful' | 'chaotic' | 'good' | 'evil';
 
 export type Approach =
+  /** Approaches named by some scenes (shown like the others). */
+  | 'trick'
+  | 'charm'
+  | 'body'
   | 'force'
   | 'finesse'
   | 'wits'
@@ -417,7 +421,8 @@ export const PLACE_KINDS: readonly PlaceKind[] = [
 
 // --- Towns (stage 3, research R9) --------------------------------------------------
 
-export type TownSize = 'village' | 'town' | 'city';
+/** Spec 021 stage 6 (rules ≥ 14): hamlets and the capital, only in new places. */
+export type TownSize = 'hamlet' | 'village' | 'town' | 'city' | 'capital';
 
 export const CORE_BUILDINGS = [
   'merchant',
@@ -456,6 +461,8 @@ export type Town = {
   distrusts?: CharacterRace[];
   /** Ruler kind weights for this town, over the defaults for its size. */
   rulers?: Partial<Record<RulerKind | 'none', number>>;
+  /** Spec 021 stage 6: places added later are drawn for new arcs only. */
+  since?: number;
 };
 
 // --- Living towns (spec 021 stage 5, research R6) ----------------------------------
@@ -550,6 +557,17 @@ export type BuildingData = {
   stock?: number;
 };
 
+export type HubsTuning = {
+  /** Hours a walk to another district takes; every full day of walking passes a day. */
+  districtHours: number;
+  /** The chance an incident breaks out on entering a town or a district, by size. */
+  incidentChance: Record<TownSize, number>;
+  /** How much more the adversary's agents are drawn during the hunt. */
+  huntAgents: number;
+  /** Standing won or lost in the lair's town by the confrontation's outcome. */
+  lairStanding: number;
+};
+
 export type ServiceKind =
   | 'buy'
   | 'sell'
@@ -567,6 +585,8 @@ export type ServiceKind =
   | 'errand'
   /** Rules ≥ 13: slip into a building that turned the company away. */
   | 'sneak'
+  /** Spec 021 stage 6 (rules ≥ 14): walk to another district of a large town. */
+  | 'district'
   | 'back'
   | 'leave';
 
@@ -837,6 +857,8 @@ export type Situation = {
   swornBy?: string;
   /** Spec 021 stage 3: what a failure here can cost (else by kind). */
   costs?: CostKind[];
+  /** Spec 021 stage 6: the districts an incident may break out in (any when absent). */
+  districts?: DistrictId[];
   start: string;
   nodes: Record<string, SceneNode>;
 };
@@ -857,6 +879,8 @@ export type Villain = {
   /** Spec 021 stage 2: how a beaten duel may end for this villain, and what its bargain leaves. */
   fates?: VillainFate[];
   bargain?: { mark: 'debt' | 'vow' | 'curse' };
+  /** Spec 021 stage 6 (rules ≥ 14): the lair may be in a town; the confrontation is played in one of its districts. */
+  lair?: 'town';
 };
 export type Goal = {
   id: string;
@@ -1003,6 +1027,8 @@ export type Tuning = {
   towns: TownsTuning;
   /** Graded rules (rules ≥ 12): chances that rise with a value under a hidden ceiling, never certain. */
   grades: GradesTuning;
+  /** Spec 021 stage 6: walking between districts, incidents by size, the town that hid a lair. */
+  hubs: HubsTuning;
   /** Spec 020 stage 3: the sky's weights per season, and what it does to rolls (`'*'` = every other skill). */
   sky: {
     weights: Record<
@@ -1242,6 +1268,8 @@ export type CampaignContent = {
   /** Spec 021 stage 5: factions (ids append-only) and the scenes drawn on entering a town. */
   factions: Faction[];
   streets: string[];
+  /** Spec 021 stage 6: the scenes that may break out in a town or a district. */
+  incidents: string[];
 };
 
 // --- Engine state (recomputed, never stored) -----------------------------------
@@ -1398,6 +1426,10 @@ export type Announcement =
   /** Spec 021 stage 5: a member is greeted as kin, or distrusted, on reaching a town. */
   | 'town-kin'
   | 'town-distrust'
+  /** Spec 021 stage 6: the adversary's lair is in a town, and how the town takes the outcome. */
+  | 'lair-town'
+  | 'lair-town-won'
+  | 'lair-town-lost'
   /** Spec 021 stage 2: the adversary acts during the confrontation. */
   | `duel-${DuelAction}`;
 
@@ -1480,6 +1512,8 @@ export type Entry = {
   ruler?: string;
   /** Crossroads entries: where the company went (camping keeps the place). */
   place?: Place;
+  /** Spec 021 stage 6: the district the company walked to. */
+  district?: DistrictId;
   /** Crossroads entries: the place was known before. */
   known?: boolean;
   situationId?: string;
@@ -1673,7 +1707,12 @@ export type CampaignState = {
     sneaking?: BuildingKind;
     heat?: number;
     after?: 'arrest' | 'leave';
+    /** Spec 021 stage 6 (rules ≥ 14): the district the company is in, and the hours spent walking between them. */
+    district?: DistrictId;
+    hours?: number;
   };
+  /** Spec 021 stage 6: this arc's lair, when it is in a town (drawn at the confrontation). */
+  lairTown?: { place: Place; district?: DistrictId };
   flags: CompanyFlag[];
   /** Rumours heard in the campaign (the open ones are in `rumours`). */
   heard: string[];

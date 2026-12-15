@@ -161,7 +161,8 @@ export const ICON_VARIANTS: Record<GlyphId, number> = {
 
 /** The icon of a place: always the same variant for the same place in the same campaign. */
 export const iconOf = (seed: string, place: Place) => {
-  const id: GlyphId = place.kind === 'town' ? townOf(place).size : place.kind;
+  const id: GlyphId =
+    place.kind === 'town' ? mapSize(townOf(place).size) : place.kind;
   const n = createRandom(`${seed}:map:icon:${keyOf(place)}`).int(
     ICON_VARIANTS[id],
   );
@@ -313,7 +314,13 @@ export const itineraryOf = (state: CampaignState): Itinerary => {
 
 // --- Drawing (shared by the component and the chronicle) ------------------------------
 
-export type GlyphId = Exclude<PlaceKind, 'town'> | TownSize;
+/** Hamlets and the capital (spec 021 stage 6) are drawn as villages and cities until painted. */
+type MapSize = 'village' | 'town' | 'city';
+
+export const mapSize = (size: TownSize): MapSize =>
+  size === 'hamlet' ? 'village' : size === 'capital' ? 'city' : size;
+
+export type GlyphId = Exclude<PlaceKind, 'town'> | MapSize;
 
 /** Line drawings in a 24 × 24 box centred on 0, 0 (stroked, never filled). */
 export const GLYPHS: Record<GlyphId, string[]> = {
@@ -361,7 +368,9 @@ export const GLYPHS: Record<GlyphId, string[]> = {
 };
 
 export const glyphOf = (place: MapPlace): GlyphId =>
-  place.place.kind === 'town' ? (place.size ?? 'town') : place.place.kind;
+  place.place.kind === 'town'
+    ? mapSize(place.size ?? 'town')
+    : place.place.kind;
 
 /** A road as a gentle curve between two places, stopping `trim` short of each (the icon's edge). */
 export const roadPath = (a: MapPlace, b: MapPlace, bend: number, trim = 0) => {

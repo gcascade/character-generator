@@ -571,6 +571,8 @@ export type CampaignTexts = {
     enter: Record<BuildingKind, string[]>;
     services: Partial<Record<ServiceKind, string>>;
     leave: string;
+    /** Spec 021 stage 6: a walk to another district (`{district}`). */
+    walked: string;
     went: Record<BuildingKind, string>;
     rumours: Record<string, string>;
   };

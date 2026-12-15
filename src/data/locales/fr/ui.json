@@ -1107,5 +1107,14 @@
   "campaign.jail.short": "pour quelques jours",
   "campaign.jail.long": "pour de longs jours",
   "effect.driven": "Chassée de la ville",
-  "campaign.sneak.detail": "{building}, par un autre chemin"
+  "campaign.sneak.detail": "{building}, par un autre chemin",
+  "campaign.approach.trick": "Ruse",
+  "campaign.approach.charm": "Charme",
+  "campaign.approach.body": "Corps",
+  "campaign.size.hamlet": "Hameau",
+  "campaign.size.capital": "Capitale",
+  "campaign.service.district": "Aller vers {district}",
+  "campaign.district.here": "Vous êtes ici",
+  "campaign.town.districts": "Quartiers",
+  "campaign.district.choose": "Choisir un quartier"
 }
