@@ -10360,6 +10360,981 @@
           "auto": "La compagnie les laisse partir. Le soir, les signes sont sur une douzaine de portes de plus."
         }
       }
+    },
+    "talk-hermit": {
+      "nodes": {
+        "start": {
+          "text": "Un mince filet de fumée monte d'une cabane à l'orée du bois. L'ermite qui y vit a servi {villain} autrefois, disent les villageois. Il a quitté ce service en pleine nuit, sans un mot, et n'y est jamais retourné. Il est assis sur le pas de sa porte et regarde venir la compagnie, sans paraître surpris.",
+          "options": {
+            "ask": "Lui demander ce qu'il sait",
+            "search": "Fouiller les abords de la cabane",
+            "leave": "Le laisser en paix"
+          },
+          "outcomes": {
+            "ask": {
+              "auto": "La compagnie s’assied sur le banc, devant la porte de l’ermite. Il verse une boisson chaude dans des tasses ébréchées et attend la première question."
+            },
+            "search": {
+              "critical-success": "Sous une planche descellée, {actor} trouve une liasse de lettres que l'ermite n'a jamais envoyées. Elles disent tout ce qu'il avait trop peur de dire à voix haute.",
+              "success": "{actor} remarque ce que l'ermite garde près de son lit, et comprend pourquoi. Le vieil homme s'en aperçoit, et hoche la tête.",
+              "failure": "{actor} ne trouve que des herbes séchées et un vieux chien. L'ermite observe la scène, amusé.",
+              "critical-failure": "Le vieux chien n'est pas si vieux qu'il en a l'air. Il mord {actor} jusqu'au sang avant que l'ermite ne le rappelle."
+            },
+            "leave": {
+              "auto": "La compagnie laisse l'ermite à sa fumée et à son silence. Ce qu'il sait restera avec lui."
+            }
+          }
+        },
+        "open": {
+          "text": "L’ermite se réchauffe les mains sur sa tasse. Il a la patience de ceux qui attendent des visiteurs depuis longtemps. Son regard passe d’un visage à l’autre.",
+          "dialogue": [
+            [
+              "person",
+              "« Vous avez fait bien du chemin pour vous asseoir sur un banc. »"
+            ],
+            [
+              "person",
+              "« Tous ceux qui montent jusqu’ici veulent quelque chose. Dites-le, alors. »"
+            ]
+          ],
+          "options": {
+            "t-ask": "« On dit que vous avez servi l’ennemi. Pourquoi être parti ? »",
+            "t-flatter": "« Peu de gens auraient eu le courage de partir comme vous l’avez fait. »",
+            "t-threaten": "« Vous pouvez parler ici, ou nous demanderons à la vallée ce que vous avez fait. »",
+            "t-leave": "« Nous vous avons assez dérangé. Bonne journée. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "L’ermite fixe longtemps le fond de sa tasse. La question a remué quelque chose d’ancien."
+            },
+            "t-flatter": {
+              "auto": "Le vieil homme renifle, mais ses épaules se relâchent. Il ne s’attendait pas à de la gentillesse."
+            },
+            "t-threaten": {
+              "critical-success": "L’ermite blêmit, puis rit de sa propre peur. Le passé l’effrayait plus que la compagnie.",
+              "success": "Le vieil homme repose sa tasse d’une main tremblante. Il préfère parler plutôt que de laisser parler les autres.",
+              "failure": "L’ermite ne bronche pas. Il a connu pire comme menaces, et il le dit.",
+              "critical-failure": "L’ermite se lève, ouvre sa porte et montre le sentier. Le soir même, la vallée sait que des étrangers posent des questions sur l’ennemi."
+            },
+            "t-leave": {
+              "auto": "La compagnie se lève et le remercie pour la boisson. L’ermite la regarde partir sans un mot."
+            }
+          }
+        },
+        "guarded": {
+          "text": "Le visage de l’ermite se ferme comme un volet. Il boit à petites gorgées et regarde les arbres, derrière la compagnie. Ce qu’il sait, il le garde depuis longtemps.",
+          "dialogue": [
+            [
+              "person",
+              "« De vieilles histoires. Elles ne vous aideraient pas, et elles pourraient me nuire. »"
+            ],
+            [
+              "person",
+              "« Pourquoi dirais-je à des inconnus ce que je n’ai jamais dit à personne ? »"
+            ]
+          ],
+          "options": {
+            "g-offer": "« Pour votre peine, et pour un hiver plus doux. »",
+            "g-lie": "« Nous servons l’ennemi, nous aussi. Nous voulons seulement savoir qui est parti. »",
+            "g-press": "« Parce que nous comptons finir ce que vous avez laissé derrière vous. »",
+            "g-leave": "« Alors gardez vos histoires. Nous trouverons notre chemin. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "L’ermite soupèse la bourse, puis la range. L’argent n’a jamais acheté son silence, mais il achète son temps."
+            },
+            "g-lie": {
+              "critical-success": "Le mensonge tombe si juste que l’ermite soupire de soulagement. Il attendait que quelqu’un vienne poser la question.",
+              "success": "L’ermite dévisage longtemps la compagnie et semble la croire. Il se penche en avant.",
+              "failure": "Le vieil homme sourit tristement. Il connaît les gens de l’ennemi, et la compagnie n’en fait pas partie.",
+              "critical-failure": "L’ermite jette les tasses au feu et claque sa porte. Mentir sur ce service était la pire chose à apporter ici."
+            },
+            "g-press": {
+              "critical-success": "L’ermite regarde la compagnie comme s’il la voyait pour la première fois. Puis il hoche lentement la tête et commence.",
+              "success": "Le vieil homme se frotte le visage à deux mains. Soit, dit-il, s’il faut bien que quelqu’un en finisse.",
+              "failure": "L’ermite secoue la tête. D’autres ont dit la même chose, et aucun n’est revenu.",
+              "critical-failure": "Le vieil homme prend peur devant de tels mots et chasse la compagnie. Avant la nuit, toute la vallée en a entendu parler."
+            },
+            "g-leave": {
+              "auto": "La compagnie quitte le banc et les tasses qui refroidissent. L’ermite ne la rappelle pas."
+            }
+          }
+        },
+        "tells": {
+          "text": "L’ermite baisse la voix, bien qu’il n’y ait personne à des lieues. Il parle de la nuit de son départ, de ce qu’il a vu avant de fuir. Ses mains ne tremblent plus.",
+          "dialogue": [
+            [
+              "person",
+              "« J’étais cuisinier dans cette maison. Les cuisiniers voient tout, et personne ne les voit. »"
+            ],
+            [
+              "person",
+              "« Il y a une chose qui lui fait peur. Je vais vous la dire, et ensuite je ne veux plus jamais en entendre parler. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Dites-nous. Nous écoutons. »",
+            "x-probe": "« Et qu’avez-vous vu dans les cuisines, exactement ? »",
+            "x-leave": "« Certaines choses sont mieux gardées par vous. Nous partons. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "La compagnie écoute sans un mot jusqu’au bout. L’ermite paraît plus léger quand il a fini."
+            },
+            "x-probe": {
+              "critical-success": "Le vieil homme se souvient des moindres détails : les heures, les gardes, les portes. La compagnie repart avec bien plus qu’elle n’espérait.",
+              "success": "L’ermite se rappelle quand les gens de l’ennemi vont et viennent. C’est bon à savoir.",
+              "failure": "Le vieil homme perd le fil de ses souvenirs. Il dit l’essentiel, puis se tait.",
+              "critical-failure": "L’ermite dit tout ce qu’il sait, mais les questions l’effraient. Le soir même, il descend au village et parle trop."
+            },
+            "x-leave": {
+              "auto": "La compagnie se lève avant qu’il ait pu le dire. Il en paraît presque déçu."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie repart avec une vérité sur l'ennemi, et sa réputation s'en trouve meilleure.",
+        "success": "La compagnie repart avec une vérité sur l'ennemi.",
+        "failure": "Ce que cet endroit savait de l'ennemi, la compagnie ne l'a pas appris.",
+        "critical-failure": "Rien n'a été appris ici, et il en a coûté à la compagnie en plus.",
+        "auto": "La compagnie repart sans rien demander, et ce qu'il y avait ici reste inconnu.",
+        "x-listen": {
+          "auto": "La compagnie repart en sachant une chose vraie sur l’ennemi."
+        },
+        "x-probe": {
+          "critical-success": "La compagnie repart en sachant une chose vraie sur l’ennemi, et comment ses gens se déplacent.",
+          "success": "La compagnie repart en sachant une chose vraie sur l’ennemi, et quand ses gens se déplacent.",
+          "failure": "La compagnie repart en sachant une chose vraie sur l’ennemi, sinon tout.",
+          "critical-failure": "La compagnie connaît la vérité, et bientôt la vallée aussi."
+        },
+        "x-leave": {
+          "auto": "La compagnie laisse le secret au vieil homme qui l’a gardé."
+        },
+        "t-leave": {
+          "auto": "La compagnie laisse le secret au vieil homme qui l’a gardé."
+        },
+        "g-leave": {
+          "auto": "La compagnie laisse le secret au vieil homme qui l’a gardé."
+        }
+      },
+      "person": "l’ermite"
+    },
+    "talk-deserter": {
+      "nodes": {
+        "start": {
+          "text": "Un jeune soldat se cache dans une grange, portant encore les couleurs de l'ennemi. Affamé et terrifié, le déserteur supplie la compagnie de ne rien dire à personne. Là-bas, dit-il, d'autres pensent la même chose. Personne n'est heureux au service de l'ennemi, et {villain} ne s'en doute pas.",
+          "options": {
+            "reassure": "Nourrir et rassurer le déserteur",
+            "threaten": "Faire parler le déserteur",
+            "leave": "Laisser partir le déserteur"
+          },
+          "outcomes": {
+            "reassure": {
+              "auto": "La compagnie s’accroupit dans la paille, les mains bien en vue. Quelqu’un rompt une miche en deux et en tend la moitié."
+            },
+            "threaten": {
+              "critical-success": "{actor} n'a qu'à hausser un sourcil. Le déserteur dit tout : qui est mécontent, qui pourrait être acheté, et qui ouvrirait une porte.",
+              "success": "{actor} fixe le déserteur sans ciller. Le soldat donne un nom et un lieu.",
+              "failure": "{actor} hausse le ton en vain. Le déserteur craint davantage l'ennemi, et ne dit rien.",
+              "critical-failure": "Pris de terreur, le déserteur saisit une fourche. Un coup atteint {actor} avant que le jeune soldat ne s'enfuie."
+            },
+            "leave": {
+              "auto": "La compagnie détourne les yeux et laisse le soldat disparaître dans les champs. Un ennemi de moins, au moins."
+            }
+          }
+        },
+        "open": {
+          "text": "Le déserteur prend le pain et l’avale en quatre bouchées. Ses yeux ne quittent pas la porte de la grange. Chaque bruit du dehors fait sursauter tout le monde.",
+          "dialogue": [
+            [
+              "person",
+              "« Vous ne direz rien à personne. Je vous en prie. Ils pendent les déserteurs sur les remparts. »"
+            ],
+            [
+              "person",
+              "« Qu’est-ce que vous me voulez ? Il ne me reste que ce manteau. »"
+            ]
+          ],
+          "options": {
+            "t-ask": "« Qui d’autre, là-bas, pense comme toi ? »",
+            "t-flatter": "« Il fallait plus de cran pour partir que pour rester. Tu as bien fait. »",
+            "t-threaten": "« Parle, ou on te laisse attaché au carrefour pour la patrouille. »",
+            "t-leave": "« Garde ton secret. Rentre chez toi, s’il te reste un chez-toi. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "Le déserteur mâche plus lentement. Il est dangereux de répondre à cette question."
+            },
+            "t-flatter": {
+              "auto": "Le jeune soldat cligne des yeux et détourne le regard. Personne ne lui a dit un mot aimable depuis des semaines."
+            },
+            "t-threaten": {
+              "critical-success": "Le déserteur s’effondre d’un coup, trop épuisé pour faire le brave. Les mots commencent à venir.",
+              "success": "Le jeune soldat avale sa salive et acquiesce vite. Tout plutôt que la patrouille.",
+              "failure": "Le déserteur tremble de plus belle. La peur de l’ennemi l’emporte sur la peur de la compagnie.",
+              "critical-failure": "Le déserteur file par le fond de la grange, droit sur une patrouille. Au matin, l’ennemi sait que la compagnie est proche."
+            },
+            "t-leave": {
+              "auto": "La compagnie quitte la grange et le soldat qui grelotte. Personne ne se retourne."
+            }
+          }
+        },
+        "guarded": {
+          "text": "Le déserteur serre son vieux manteau et fixe la paille. Un nom peut faire tuer quelqu’un. Le jeune soldat le sait, et la compagnie aussi.",
+          "dialogue": [
+            [
+              "person",
+              "« Si je vous donne un nom et qu’on vous prend, ils sauront qui l’a dit. »"
+            ],
+            [
+              "person",
+              "« Je suis parti pour que plus personne ne meure à cause de moi. »"
+            ]
+          ],
+          "options": {
+            "g-offer": "« Prends ça. De quoi aller loin d’ici. »",
+            "g-lie": "« Nous avons déjà un ami à l’intérieur. Nous voulons juste savoir à qui d’autre nous fier. »",
+            "g-press": "« Des gens mourront de toute façon, si personne n’arrête ça. Aide-nous. »",
+            "g-leave": "« Alors nous ne demanderons plus. Bonne chance. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "Le déserteur fixe les pièces, puis referme le poing dessus. Une route loin d’ici vaut bien un nom."
+            },
+            "g-lie": {
+              "critical-success": "Le visage du déserteur s’éclaire et il croit chaque mot. Cela fait du bien de ne pas être seul.",
+              "success": "Le jeune soldat hésite, puis veut y croire. Le nom sort dans un murmure.",
+              "failure": "Le déserteur secoue la tête. Personne là-bas ne se fierait à des inconnus, et le soldat le sait.",
+              "critical-failure": "Le mensonge effraie le déserteur plus qu’une menace. Dans la nuit, le soldat s’éclipse et parle aux mauvaises personnes."
+            },
+            "g-press": {
+              "critical-success": "Le déserteur s’essuie les yeux et se redresse. Pour une fois, quelqu’un lui demande d’être courageux.",
+              "success": "Le jeune soldat réfléchit longtemps. Puis il cède, tout bas.",
+              "failure": "Le déserteur se recroqueville un peu plus. On lui en a déjà trop demandé.",
+              "critical-failure": "Le déserteur panique et s’enfuit à travers champs. Avant l’aube, une patrouille fouille les granges."
+            },
+            "g-leave": {
+              "auto": "La compagnie se lève et souhaite bonne chance au soldat. La porte de la grange grince derrière elle."
+            }
+          }
+        },
+        "tells": {
+          "text": "Le déserteur se penche et parle vite, comme si les mots brûlaient. Là-bas, d’autres en ont assez. L’un d’eux garde une porte.",
+          "dialogue": [
+            [
+              "person",
+              "« Il y a une sergente de la garde de nuit. Dites-lui que les hirondelles sont revenues tôt. »"
+            ],
+            ["person", "« C’est le signe. Ne me demandez rien de plus. »"]
+          ],
+          "options": {
+            "x-listen": "« Les hirondelles sont revenues tôt. Nous nous en souviendrons. »",
+            "x-probe": "« Quelle porte, et à quelle heure ? »",
+            "x-leave": "« Non. Mieux vaut pour toi que nous ne sachions pas. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "La compagnie répète le signe une fois, pour être sûre. Le déserteur hoche la tête, soulagé que ce soit dit."
+            },
+            "x-probe": {
+              "critical-success": "Le déserteur dessine du doigt la porte et la garde dans la poussière. La compagnie a une entrée, et une amie pour l’ouvrir.",
+              "success": "Le jeune soldat nomme la porte et l’heure de la garde. Cela épargnera une nuit à deviner.",
+              "failure": "Le déserteur n’est plus sûr de l’heure. Le signe devra suffire.",
+              "critical-failure": "Le déserteur répond, puis s’affole d’en avoir trop dit. Le soldat s’enfuit et parle aux mauvaises personnes."
+            },
+            "x-leave": {
+              "auto": "La compagnie arrête le déserteur avant que le nom soit dit. Le jeune soldat a l’air reconnaissant, et un peu perdu."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie repart avec une vérité sur l'ennemi, et sa réputation s'en trouve meilleure.",
+        "success": "La compagnie repart avec une vérité sur l'ennemi.",
+        "failure": "Ce que cet endroit savait de l'ennemi, la compagnie ne l'a pas appris.",
+        "critical-failure": "Rien n'a été appris ici, et il en a coûté à la compagnie en plus.",
+        "auto": "La compagnie repart sans rien demander, et ce qu'il y avait ici reste inconnu.",
+        "x-listen": {
+          "auto": "La compagnie repart avec le nom d’une alliée à l’intérieur, et le signe à donner."
+        },
+        "x-probe": {
+          "critical-success": "La compagnie repart avec une alliée à l’intérieur, un signe, une porte et une heure.",
+          "success": "La compagnie repart avec une alliée à l’intérieur, un signe et une heure.",
+          "failure": "La compagnie repart avec le nom d’une alliée à l’intérieur, et le signe à donner.",
+          "critical-failure": "La compagnie a maintenant une alliée à l’intérieur, et l’ennemi un avertissement."
+        },
+        "x-leave": {
+          "auto": "La compagnie laisse le secret du soldat non dit."
+        },
+        "t-leave": {
+          "auto": "La compagnie laisse le secret du soldat non dit."
+        },
+        "g-leave": {
+          "auto": "La compagnie laisse le secret du soldat non dit."
+        }
+      },
+      "person": "le déserteur"
+    },
+    "talk-smugglers": {
+      "nodes": {
+        "start": {
+          "text": "Dans une crique cachée de la route, des contrebandiers déchargent des tonneaux à la lueur des lanternes. Ils portent la main à leurs couteaux en voyant la compagnie, puis attendent. On dit que leur chef connaît toutes les portes dérobées du pays. Certaines mènent jusqu'à {villain}.",
+          "options": {
+            "bargain": "Conclure un marché",
+            "drink": "Partager un verre et écouter",
+            "leave": "Les laisser à leurs tonneaux"
+          },
+          "outcomes": {
+            "bargain": {
+              "auto": "La compagnie descend vers l’eau, les mains ouvertes. La cheffe fait baisser les couteaux et s’assied sur un tonneau pour attendre."
+            },
+            "drink": {
+              "critical-success": "{actor} boit avec eux jusqu'à l'aube et les laisse parler. Au matin, la compagnie connaît le chemin et l'heure où il est sûr.",
+              "success": "Au troisième verre, un contrebandier se vante de la porte dérobée que personne ne connaît. {actor} retient chaque mot.",
+              "failure": "{actor} boit trop et apprend trop peu. La matinée est longue.",
+              "critical-failure": "Les contrebandiers percent {actor} à jour et s'en offusquent. La compagnie est chassée de la crique, couverte de bleus."
+            },
+            "leave": {
+              "auto": "La compagnie s'éloigne de la crique, et les contrebandiers la laissent partir. Personne ne veut d'ennuis ce soir."
+            }
+          }
+        },
+        "open": {
+          "text": "La cheffe est une femme large et tannée, une bague à chaque doigt. Son équipage retourne aux tonneaux mais garde l’oreille tendue. La lumière des lanternes danse sur les pierres mouillées.",
+          "dialogue": [
+            [
+              "person",
+              "« Les voyageurs qui trouvent cette crique regrettent souvent de l’avoir trouvée. »"
+            ],
+            ["person", "« Mais vous n’avez ni fui ni crié. Alors parlez. »"]
+          ],
+          "options": {
+            "t-ask": "« On dit que vous connaissez toutes les portes dérobées du pays. Il nous en faut une. »",
+            "t-flatter": "« Personne d’autre ne saurait débarquer une cargaison sous le nez des péagers. »",
+            "t-threaten": "« Les péagers paieraient cher pour entendre parler de cette crique. »",
+            "t-leave": "« Nous n’avons rien vu. Bonne nuit. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "La cheffe fait tourner une bague à son doigt, songeuse. Une porte vaut très cher, et elle le sait."
+            },
+            "t-flatter": {
+              "auto": "La cheffe éclate d’un rire qui résonne contre les falaises. Elle aime qu’on le dise."
+            },
+            "t-threaten": {
+              "critical-success": "L’équipage se fige, et la cheffe lève la main pour calmer tout le monde. Elle préfère vendre que saigner.",
+              "success": "Le sourire de la cheffe s’amincit, mais elle acquiesce. Les menaces sont aussi une façon de marchander.",
+              "failure": "La cheffe hausse les épaules. Les péagers boivent avec elle les jours de fête.",
+              "critical-failure": "L’équipage se resserre, et la compagnie achète sa sortie de la crique au prix d’une bourse. Personne ne suit."
+            },
+            "t-leave": {
+              "auto": "La compagnie remonte vers la route. Derrière elle, les lanternes s’éteignent une à une."
+            }
+          }
+        },
+        "guarded": {
+          "text": "La cheffe s’adosse à son tonneau et croise les bras. Les portes sont son métier, et elle ne les donne pas. Derrière elle, l’équipage a cessé de travailler.",
+          "dialogue": [
+            [
+              "person",
+              "« Une porte vers cette maison coûte plus que ce que vous portez. »"
+            ],
+            [
+              "person",
+              "« Donnez-moi une raison de vous faire confiance, ou donnez-moi un prix. »"
+            ]
+          ],
+          "options": {
+            "g-offer": "« Voici un prix. La moitié maintenant, et le silence pour toujours. »",
+            "g-lie": "« Nous travaillons pour un acheteur qui vous rendrait riche, si tout se passe bien. »",
+            "g-press": "« Cette maison fermera toutes les criques de la côte quand elle aura fini. Nous sommes votre seule chance de l’arrêter. »",
+            "g-leave": "« Alors nous trouverons une autre porte. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "La cheffe compte les pièces deux fois et en lance une à son équipage. Ici, le silence s’est toujours vendu."
+            },
+            "g-lie": {
+              "critical-success": "Les yeux de la cheffe brillent à l’idée d’un riche acheteur. Elle compte déjà.",
+              "success": "La cheffe décide qu’un acheteur vaut bien le risque. Elle se penche.",
+              "failure": "La cheffe rit au nez de la compagnie. Chaque idiot de la côte a un riche acheteur.",
+              "critical-failure": "La cheffe prend le mensonge pour une insulte et renvoie la compagnie, une bourse en moins. Personne ne suit."
+            },
+            "g-press": {
+              "critical-success": "La cheffe se tait, puis crache dans l’eau. Elle sait ce que cette maison fait aux criques.",
+              "success": "La cheffe pense à son équipage et à ses criques. Elle préférerait que ça s’arrête.",
+              "failure": "La cheffe hausse les épaules. Cette maison ne l’a jamais gênée.",
+              "critical-failure": "L’équipage gronde à l’idée de criques fermées, et la compagnie repart avec moins qu’à l’arrivée. Personne ne suit."
+            },
+            "g-leave": {
+              "auto": "La compagnie reprend le sentier. La cheffe ne la retient pas."
+            }
+          }
+        },
+        "tells": {
+          "text": "La cheffe trace une ligne dans le sable mouillé du bout de sa botte. Sous la maison, dit-elle, les vieilles caves rejoignent la mer. Son équipage s’en est déjà servi.",
+          "dialogue": [
+            [
+              "person",
+              "« Il y a une grille sous le mur est, à marée basse. Les barreaux sont pourris. »"
+            ],
+            [
+              "person",
+              "« Vous ne le tenez pas de moi. Vous n’avez jamais vu cette crique. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Le mur est, à marée basse. Compris. »",
+            "x-probe": "« Qui d’autre se sert de ces caves ? »",
+            "x-leave": "« Gardez votre grille. Nous n’en aurons pas besoin. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "La compagnie retient la marée et le mur. La cheffe efface la ligne dans le sable."
+            },
+            "x-probe": {
+              "critical-success": "La cheffe nomme le cuisinier qui laisse la grille ouverte, et l’heure de la relève. Elle rend même une pièce, pour la chance.",
+              "success": "La cheffe nomme le cuisinier qui lui achète son vin, et la nuit de la livraison. Elle prend quelques pièces de moins pour ça.",
+              "failure": "La cheffe refuse de nommer qui que ce soit d’autre. La grille devra suffire.",
+              "critical-failure": "La cheffe répond, puis juge qu’elle en a trop dit et demande à être payée. La compagnie paie."
+            },
+            "x-leave": {
+              "auto": "La compagnie laisse le secret dans le sable. La cheffe hausse les épaules et retourne au travail."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie repart avec une vérité sur l'ennemi, et sa réputation s'en trouve meilleure.",
+        "success": "La compagnie repart avec une vérité sur l'ennemi.",
+        "failure": "Ce que cet endroit savait de l'ennemi, la compagnie ne l'a pas appris.",
+        "critical-failure": "Rien n'a été appris ici, et il en a coûté à la compagnie en plus.",
+        "auto": "La compagnie repart sans rien demander, et ce qu'il y avait ici reste inconnu.",
+        "x-listen": {
+          "auto": "La compagnie repart en connaissant un chemin vers la maison de l’ennemi."
+        },
+        "x-probe": {
+          "critical-success": "La compagnie repart en connaissant un chemin vers la maison de l’ennemi, et le moment de le prendre.",
+          "success": "La compagnie repart en connaissant un chemin vers la maison de l’ennemi, et qui l’ouvre.",
+          "failure": "La compagnie repart en connaissant un chemin vers la maison de l’ennemi.",
+          "critical-failure": "La compagnie connaît maintenant un chemin, au prix d’une contrebandière."
+        },
+        "x-leave": {
+          "auto": "La compagnie laisse la porte des contrebandiers aux contrebandiers."
+        },
+        "t-leave": {
+          "auto": "La compagnie laisse la porte des contrebandiers aux contrebandiers."
+        },
+        "g-leave": {
+          "auto": "La compagnie laisse la porte des contrebandiers aux contrebandiers."
+        }
+      },
+      "person": "la cheffe des contrebandiers"
+    },
+    "talk-shepherd": {
+      "nodes": {
+        "start": {
+          "text": "Une cabane de pierre s'accroche à la pente, de la fumée s'échappant du toit. Une vieille bergère regarde arriver la compagnie, un chien à ses pieds et une houlette à la main. Derrière la cabane, le troupeau est éparpillé sur tout le versant. Des nuages s'amassent au-dessus des sommets.",
+          "options": {
+            "ask": "Demander l'hospitalité",
+            "flock": "Aider à rassembler le troupeau",
+            "pass": "La remercier et poursuivre"
+          },
+          "outcomes": {
+            "ask": {
+              "auto": "La compagnie gravit le dernier bout de pente jusqu’à la cabane et salue la vieille bergère. Le chien se lève en grognant doucement, et elle le laisse faire."
+            },
+            "flock": {
+              "critical-success": "{actor} court les pentes avec le chien jusqu'à ce que chaque mouton soit rentré. La bergère tue un agneau pour le souper et offre un fromage pour la route.",
+              "success": "Le troupeau est rentré à la nuit tombée. Le souper et un toit servent de paie.",
+              "failure": "Les moutons s'éparpillent plus qu'avant. La bergère soupire et offre quand même la bergerie.",
+              "critical-failure": "{actor} dévale un éboulis en poursuivant un bélier. Le bélier regarde d'en haut, nullement impressionné."
+            },
+            "pass": {
+              "auto": "La bergère indique le meilleur chemin pour descendre. La compagnie poursuit sa route."
+            }
+          }
+        },
+        "open": {
+          "text": "La bergère s’appuie sur sa houlette et examine la compagnie, des bottes jusqu’aux têtes. Son chien renifle chaque main. Au-dessus des sommets, les nuages s’assombrissent.",
+          "dialogue": [
+            ["person", "« Orage avant la nuit. Ça se sent. »"],
+            [
+              "person",
+              "« J’ai un toit et un feu. Qu’est-ce que vous leur voulez ? »"
+            ]
+          ],
+          "options": {
+            "t-ask": "« Juste un coin près du feu, le temps que l’orage passe. »",
+            "t-flatter": "« C’est le plus beau troupeau que nous ayons vu dans ces montagnes. »",
+            "t-threaten": "« Nous entrerons de toute façon. Mieux vaut être amis. »",
+            "t-leave": "« Nous ne vous dérangerons pas. Bonne soirée. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "La bergère rumine la demande. Des inconnus lui ont déjà coûté des moutons."
+            },
+            "t-flatter": {
+              "auto": "Le visage de la vieille femme se plisse en un presque sourire. Son troupeau est sa fierté."
+            },
+            "t-threaten": {
+              "critical-success": "La bergère jauge la compagnie et décide de ne pas se battre. Le chien se couche.",
+              "success": "La bergère soupire et rappelle son chien. Inutile de discuter avec des gens armés sous l’orage.",
+              "failure": "Le chien montre les dents et la bergère lève sa houlette. Elle a déjà chassé des loups.",
+              "critical-failure": "Le chien bondit et la bergère appelle ses voisins. La compagnie repart avant l’orage, trempée et les mains vides."
+            },
+            "t-leave": {
+              "auto": "La compagnie reprend la route, face au vent. Les premières gouttes tombent avant le prochain tournant."
+            }
+          }
+        },
+        "guarded": {
+          "text": "La bergère plante sa houlette dans la boue et ne quitte pas sa porte. Son chien reste entre elle et la compagnie. Le vent se lève.",
+          "dialogue": [
+            [
+              "person",
+              "« Les derniers voyageurs que j’ai fait entrer sont partis avec deux agneaux et mon bon couteau. »"
+            ],
+            ["person", "« Pourquoi est-ce que vous seriez différents ? »"]
+          ],
+          "options": {
+            "g-offer": "« Nous paierons le toit, et le bois. »",
+            "g-lie": "« Nous venons de la part du seigneur, pour compter les troupeaux. Vous devez nous laisser entrer. »",
+            "g-press": "« Regardez-nous. Nous sommes trop fatigués pour voler quoi que ce soit. »",
+            "g-leave": "« Alors nous trouverons un rocher pour dormir dessous. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "La bergère mord une pièce pour la vérifier, puis s’écarte. L’argent reste l’argent, même en montagne."
+            },
+            "g-lie": {
+              "critical-success": "La bergère se dépêche d’ouvrir aux gens du seigneur. Elle va même chercher la bonne couverture.",
+              "success": "La bergère ronchonne contre les seigneurs et leurs comptes, mais laisse entrer la compagnie. Le feu est déjà allumé.",
+              "failure": "La bergère éclate de rire. Le seigneur n’a envoyé personne ici depuis vingt ans.",
+              "critical-failure": "La bergère lâche son chien sur les menteurs. La compagnie passe l’orage sous un rocher qui goutte."
+            },
+            "g-press": {
+              "critical-success": "La bergère regarde la compagnie boueuse et chancelante, et s’adoucit aussitôt. Elle met la bouilloire sur le feu.",
+              "success": "La vieille femme examine les visages fatigués, puis s’écarte avec un grognement. Le feu est déjà allumé.",
+              "failure": "La bergère n’en croit rien. Les voleurs sont toujours fatigués.",
+              "critical-failure": "La bergère claque la porte et la barre. La compagnie passe la nuit sous l’orage."
+            },
+            "g-leave": {
+              "auto": "La compagnie retourne au sentier. La bergère la regarde partir, houlette en main."
+            }
+          }
+        },
+        "tells": {
+          "text": "La bergère ouvre grand sa porte et écarte doucement le chien du pied. Dedans, la cabane est chaude et sent la laine et la fumée. Elle montre l’âtre.",
+          "dialogue": [
+            ["person", "« Asseyez-vous. Les bottes près du feu, pas dedans. »"],
+            [
+              "person",
+              "« Il y a de la soupe, et il y aura du tonnerre. Vous aurez les deux. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Merci. Nous partirons aux premières lueurs. »",
+            "x-probe": "« Connaissez-vous un chemin sûr pour descendre après l’orage ? »",
+            "x-leave": "« Merci, mais nous devons continuer. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "La compagnie dort près du feu pendant que l’orage secoue le toit. La bergère ronfle plus fort que le tonnerre."
+            },
+            "x-probe": {
+              "critical-success": "La bergère connaît chaque sentier de chèvre jusqu’en bas et les dessine sur la table. Au matin, elle donne du fromage et du pain pour la route.",
+              "success": "La vieille femme décrit le chemin sûr et donne un peu de nourriture pour la route. La compagnie dort au chaud.",
+              "failure": "La bergère a trop sommeil pour expliquer les sentiers. Le feu est chaud, en tout cas.",
+              "critical-failure": "Les questions tiennent la bergère éveillée et grognon la moitié de la nuit. Personne ne dort beaucoup."
+            },
+            "x-leave": {
+              "auto": "La compagnie refuse le feu et ressort. La bergère secoue la tête devant pareille folie."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La cabane du berger a donné à la compagnie du repos et des vivres pour la route.",
+        "success": "La compagnie quitte la cabane reposée.",
+        "failure": "Un court repos à la cabane, sans plus.",
+        "critical-failure": "La visite à la cabane finit mal, et la compagnie repart sans y avoir rien gagné.",
+        "pass": {
+          "auto": "La cabane est laissée à sa fumée, et la compagnie poursuit sa route."
+        },
+        "x-listen": {
+          "auto": "La compagnie se repose sous un toit pendant que l’orage passe."
+        },
+        "x-probe": {
+          "critical-success": "La compagnie se repose sous un toit et repart avec des vivres et un chemin sûr.",
+          "success": "La compagnie se repose sous un toit et repart avec des vivres pour la route.",
+          "failure": "La compagnie se repose sous un toit pendant que l’orage passe.",
+          "critical-failure": "La compagnie a eu un toit, mais peu de repos dessous."
+        },
+        "x-leave": {
+          "auto": "La compagnie retourne de son plein gré sous le mauvais temps."
+        },
+        "t-leave": {
+          "auto": "La compagnie retourne de son plein gré sous le mauvais temps."
+        },
+        "g-leave": {
+          "auto": "La compagnie retourne de son plein gré sous le mauvais temps."
+        }
+      },
+      "leave": ["La cabane de pierre et sa fumée restent sur la pente."],
+      "person": "la bergère"
+    },
+    "talk-informant": {
+      "nodes": {
+        "start": {
+          "text": "Dans un coin du marché, {npc}, {npcRole}, fait signe à {actor} d'approcher. On dit que la compagnie cherche {villain}, et {npc} entend des choses. Qui va et vient, quelles routes sont surveillées, où va l'argent. Rien n'est gratuit, bien sûr. Mais un ami des bonnes personnes paie moins cher.",
+          "options": {
+            "listen": "Écouter, et lire entre les lignes",
+            "press": "Exiger tout, tout de suite",
+            "pay": "Payer le prix demandé"
+          },
+          "outcomes": {
+            "listen": {
+              "auto": "{actor} suit {npc} derrière un étal de tapis suspendus, à l’abri des regards. {npc} vérifie des deux côtés avant de dire un mot."
+            },
+            "press": {
+              "critical-success": "{npc} parle vite et vrai, et ne demande rien. La compagnie gagne un jour.",
+              "success": "{npc} lâche quelques noms en boudant. Cela suffira.",
+              "failure": "{npc} se fond dans la foule. Cette porte est fermée pour l'instant.",
+              "critical-failure": "{npc} appelle la garde. La compagnie est chassée du marché."
+            },
+            "pay": {
+              "auto": "{npc} compte les pièces deux fois, puis parle. C'est une bonne information, vendue honnêtement."
+            }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "« Approche. On dit que vous en voulez à quelqu’un de dangereux. J’entends des choses. »"
+            ],
+            ["actor", "« Quelles choses ? »"],
+            [
+              "npc",
+              "« Qui vient, qui part, où file l’argent. Rien n’est gratuit, l’ami. »"
+            ]
+          ]
+        },
+        "open": {
+          "text": "{npc} garde un œil sur la foule au-delà des tapis. Chaque passant est jaugé, puis oublié. {actor} attend.",
+          "dialogue": [
+            ["npc", "« Pas ici. Enfin, ici, mais vite. »"],
+            ["actor", "« Vite nous va. Qu’as-tu entendu ? »"],
+            [
+              "npc",
+              "« Ça dépend. Que veux-tu savoir, et combien ça vaut pour toi ? »"
+            ]
+          ],
+          "options": {
+            "t-ask": "« Quelles routes l’ennemi surveille-t-il, et qui paie les guetteurs ? »",
+            "t-flatter": "« Personne dans cette ville n’entend la moitié de ce que tu entends. »",
+            "t-threaten": "« Tu entends des choses. La garde aussi, si quelqu’un lui parle de toi. »",
+            "t-leave": "« Une autre fois. Garde l’oreille ouverte. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "{npc} sourit sans montrer les dents. Les questions sont le début de tout marché."
+            },
+            "t-flatter": {
+              "auto": "{npc} se rengorge un peu. Le prix baisse dans le même souffle."
+            },
+            "t-threaten": {
+              "critical-success": "{npc} blêmit. Entre amis, semble-t-il, on doit s’entraider.",
+              "success": "{npc} juge plus sage de parler que de discuter. La voix baisse encore.",
+              "failure": "{npc} se contente de rire. La garde achète au même étal.",
+              "critical-failure": "{npc} se glisse entre les tapis et disparaît. Le soir, des mots peu aimables sur la compagnie font le tour du marché."
+            },
+            "t-leave": {
+              "auto": "{actor} se fond dans la foule. {npc} sert déjà le client suivant."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{npc} croise les bras et étudie {actor} d’un œil de marchand. L’information est un commerce comme un autre. Rien n’est donné.",
+          "dialogue": [
+            [
+              "npc",
+              "« J’ai entendu des choses. Des choses dangereuses, de celles pour lesquelles on se fait blesser. »"
+            ],
+            ["actor", "« Et alors ? »"],
+            [
+              "npc",
+              "« Et alors, je tiens à mon cou. Donne-moi une raison de le risquer. »"
+            ]
+          ],
+          "options": {
+            "g-offer": "« Tiens. Et il y en aura plus si c’est bon. »",
+            "g-lie": "« C’est le conseil qui nous envoie. Aide-nous, et personne ne demandera d’où vient ta marchandise. »",
+            "g-press": "« Si l’ennemi gagne, il ne restera plus de marché où vendre. »",
+            "g-leave": "« Garde ton cou, alors. Bonne journée. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "{npc} empoche les pièces bien vite. Voilà une raison, et une bonne."
+            },
+            "g-lie": {
+              "critical-success": "Être dans les bonnes grâces du conseil soulage {npc}. Les mots viennent librement, désormais.",
+              "success": "{npc} hésite un long moment. Le conseil, après tout, vaut bien qu’on lui plaise.",
+              "failure": "{npc} rit à l’idée que le conseil envoie quelqu’un. Le prix monte.",
+              "critical-failure": "{npc} connaît de vue les gens du conseil et prend le mensonge pour une insulte. La discussion s’arrête là."
+            },
+            "g-press": {
+              "critical-success": "{npc} se tait, en pensant aux étals vides. Puis vient un hochement de tête.",
+              "success": "{npc} soupire. Un marché sans clients n’est plus un marché.",
+              "failure": "{npc} hausse les épaules. Les marchés trouvent toujours un moyen.",
+              "critical-failure": "{npc} prend mal la leçon et s’en va. Bientôt, tout le marché dit que la compagnie attire les ennuis."
+            },
+            "g-leave": {
+              "auto": "{actor} laisse la foule reprendre {npc}. Personne ne se retourne."
+            }
+          }
+        },
+        "tells": {
+          "text": "{npc} se penche assez près pour chuchoter. Les mots viennent vite et bas, sous le bruit du marché. {actor} écoute sans bouger.",
+          "dialogue": [
+            [
+              "npc",
+              "« Des cavaliers gris sortent une nuit sur trois par la route du nord. Quelqu’un à la maison des taxes les renseigne. »"
+            ],
+            ["actor", "« Qui ? »"],
+            [
+              "npc",
+              "« C’est tout ce dont je suis sûr. Le reste, ce sont des suppositions. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Ça suffit. Merci. »",
+            "x-probe": "« Alors suppose. Qu’achète la maison des taxes, et à qui ? »",
+            "x-leave": "« Garde ça. Nous ne sommes jamais venus. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} hoche la tête et laisse {npc} retourner à l’étal. La nouvelle valait le détour."
+            },
+            "x-probe": {
+              "critical-success": "{npc} suppose juste et cite un commis, un registre et une nuit. Les yeux de l’ennemi sur cette route seront bientôt aveugles.",
+              "success": "{npc} donne le nom du commis qui signe pour les cavaliers. C’est un fil à tirer.",
+              "failure": "{npc} n’a plus rien à donner, supposition ou pas. Le reste demeure dans l’ombre.",
+              "critical-failure": "{npc} suppose tout haut, trop haut, et des têtes se tournent. Le soir, on parle de la compagnie."
+            },
+            "x-leave": {
+              "auto": "{actor} arrête {npc} avant que le nom soit dit. Certains savoirs sont trop lourds à porter."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le murmure a donné de l'avance à la compagnie sur l'ennemi, et lui a fait un ami.",
+        "success": "Le murmure a donné un pas d'avance à la compagnie sur l'ennemi.",
+        "failure": "La rencontre finit sans grand gain.",
+        "critical-failure": "La rencontre a mal tourné, et quelqu'un est désormais plus froid envers la compagnie.",
+        "auto": "La compagnie suit son propre chemin.",
+        "pay": {
+          "auto": "Le murmure est acheté, et l'ennemi a un pas de retard."
+        },
+        "press": {
+          "critical-success": "Les nouvelles sont sorties, mais l'informateur n'oubliera pas qu'on l'a pressé.",
+          "success": "Les nouvelles sont sorties, mais l'informateur est plus froid désormais."
+        },
+        "x-listen": {
+          "auto": "La nouvelle est entre les mains de la compagnie, et elle peut mener quelque part."
+        },
+        "x-probe": {
+          "critical-success": "La nouvelle est entre les mains de la compagnie, et l’ennemi a perdu un œil sur la route.",
+          "success": "La nouvelle est entre les mains de la compagnie, avec un nom à suivre.",
+          "failure": "La nouvelle est entre les mains de la compagnie, et elle peut mener quelque part.",
+          "critical-failure": "La nouvelle est entre les mains de la compagnie, et la compagnie dans toutes les bouches."
+        },
+        "x-leave": {
+          "auto": "La compagnie suit son chemin, la nouvelle non entendue."
+        },
+        "t-leave": {
+          "auto": "La compagnie suit son chemin, la nouvelle non entendue."
+        },
+        "g-leave": {
+          "auto": "La compagnie suit son chemin, la nouvelle non entendue."
+        }
+      }
+    },
+    "talk-ally-cold": {
+      "nodes": {
+        "start": {
+          "text": "{npc}, {npcRole}, attend au bord de la route, les bras croisés. Toute amitié a quitté ce visage. Depuis le passage de la compagnie, les cavaliers gris sont venus poser des questions, et quelqu'un en a payé le prix. Désormais, {npc} veut quelque chose en retour, sinon les cavaliers sauront où dort la compagnie. {actor} s'avance pour répondre.",
+          "options": {
+            "apologize": "Présenter des excuses, sincères",
+            "threaten": "Faire comprendre ce que coûterait une indiscrétion",
+            "pay": "Payer pour le tort causé"
+          },
+          "outcomes": {
+            "apologize": {
+              "auto": "{actor} s’avance seul vers {npc} et s’arrête à une longueur de bras. Pendant un long moment, personne ne parle."
+            },
+            "threaten": {
+              "critical-success": "{npc} pâlit et jure de se taire. La promesse tiendra, mais rien d'autre.",
+              "success": "La menace porte. {npc} s'écarte, les yeux pleins de haine.",
+              "failure": "{npc} ne bronche pas. Le soir venu, les cavaliers connaissent la route de la compagnie.",
+              "critical-failure": "{npc} appelle à l'aide, et la moitié du hameau accourt. La compagnie s'en va sous les pierres, avec un nom à laver."
+            },
+            "pay": {
+              "auto": "{actor} compte les pièces sans un mot. {npc} les prend, et la colère retombe."
+            }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "« Ils sont venus après votre départ. Quelqu’un a payé pour vous. »"
+            ],
+            ["actor", "« Que veux-tu ? »"],
+            [
+              "npc",
+              "« Quelque chose en retour. Sinon, les cavaliers sauront où vous dormez ce soir. »"
+            ]
+          ]
+        },
+        "open": {
+          "text": "{npc} garde les bras croisés. Il y a de nouvelles rides sur ce visage depuis la dernière rencontre. {actor} voit ce que les cavaliers ont coûté.",
+          "dialogue": [
+            [
+              "npc",
+              "« Ils sont venus le lendemain de votre départ. Ils ont posé des questions sur vous. »"
+            ],
+            ["actor", "« Nous ne savions pas qu’ils nous suivaient. »"],
+            [
+              "npc",
+              "« Mon frère le sait, maintenant. Il a une main brisée pour s’en souvenir. »"
+            ]
+          ],
+          "options": {
+            "t-ask": "« Dis-nous ce qu’ils ont demandé, et ce que tu leur as dit. »",
+            "t-flatter": "« Tu étais notre seul ami sur cette route. Pour nous, ça n’a pas changé. »",
+            "t-threaten": "« Si tu nous vends aux cavaliers, tu te vends avec nous. »",
+            "t-leave": "« Rien de ce que nous dirons ne réparera ça. Nous partons. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "{npc} se tait un moment, le temps de peser ce qui est dû. La question est juste, au moins."
+            },
+            "t-flatter": {
+              "auto": "{npc} laisse échapper un long souffle. Une vieille amitié ne meurt pas en un jour."
+            },
+            "t-threaten": {
+              "critical-success": "{npc} fixe la compagnie, puis rit avec amertume. C’est vrai, et chacun le sait.",
+              "success": "{npc} détourne le regard le premier. Vendre la compagnie ferait revenir les cavaliers.",
+              "failure": "{npc} hoche la tête, froidement. C’est la réponse qu’on attendait.",
+              "critical-failure": "{npc} fait demi-tour et marche droit vers l’auberge des cavaliers. Personne ne rappelle ces pas."
+            },
+            "t-leave": {
+              "auto": "{actor} fait demi-tour et s’éloigne. {npc} ne rappelle personne."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{npc} regarde ailleurs, la route, n’importe quoi d’autre. La colère est plus facile que le chagrin. Le silence s’étire.",
+          "dialogue": [
+            [
+              "npc",
+              "« Vous les avez attirés sur nous. Les mots ne remettent pas un os en place. »"
+            ],
+            ["actor", "« Alors dis-nous ce qui le fera. »"]
+          ],
+          "options": {
+            "g-offer": "« Pour le guérisseur, et pour ton frère. C’est le moins que nous devions. »",
+            "g-lie": "« Les cavaliers ne nous ont jamais suivis. Quelqu’un de ton village vous a vendus. »",
+            "g-press": "« Aide-nous à en finir, et plus aucun cavalier ne reviendra ici. »",
+            "g-leave": "« Nous sommes désolés. Nous ne t’ennuierons plus. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "{npc} prend la bourse sans un mot, puis hoche une seule fois la tête. Ça ne répare rien, mais ça aide."
+            },
+            "g-lie": {
+              "critical-success": "{npc} pâlit sous un nouveau soupçon. La colère se tourne ailleurs.",
+              "success": "{npc} hésite. C’est plus facile à croire que la vérité.",
+              "failure": "{npc} perce le mensonge aussitôt. Ce qui restait de confiance s’en va.",
+              "critical-failure": "{npc} ne supporte pas le mensonge. Les cavaliers entendent parler de la compagnie le soir même."
+            },
+            "g-press": {
+              "critical-success": "{npc} relève les yeux, et l’ancienne amitié revient un instant. Une main se tend.",
+              "success": "{npc} expire lentement. C’est la seule promesse qui vaille d’être entendue.",
+              "failure": "{npc} a déjà entendu ce genre de promesse. Elles n’ont pas été tenues.",
+              "critical-failure": "{npc} n’entend dans ces mots que d’autres dangers. Les cavaliers apprennent bientôt où dort la compagnie."
+            },
+            "g-leave": {
+              "auto": "{actor} s’en va sans un mot de plus. Derrière, {npc} ne bouge pas."
+            }
+          }
+        },
+        "tells": {
+          "text": "{npc} décroise enfin les bras et s’assied sur une borne. La colère s’est consumée, et il reste autre chose. On dirait un avertissement.",
+          "dialogue": [
+            [
+              "npc",
+              "« Les cavaliers ont dit où ils allaient ensuite. Ils ne parlaient pas bas. »"
+            ],
+            ["actor", "« Où ? »"],
+            [
+              "npc",
+              "« Chez celui que vous cherchez. Ils avaient des ordres, scellés. J’ai vu le sceau. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Merci. Nous n’oublierons pas ce que ça t’a coûté. »",
+            "x-probe": "« Décris le sceau. Chaque détail. »",
+            "x-leave": "« Tu en as assez donné. Garde le reste. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} écoute jusqu’au bout et pose une main sur cette épaule avant de partir. {npc} ne se dérobe pas."
+            },
+            "x-probe": {
+              "critical-success": "{npc} se souvient du sceau jusqu’à la fêlure de la cire. C’est un nom, une maison et une date.",
+              "success": "{npc} décrit assez bien le sceau. Il appartient à quelqu’un que la compagnie peut trouver.",
+              "failure": "{npc} ne se souvient pas bien du sceau. L’avertissement devra suffire.",
+              "critical-failure": "{npc} se lasse des questions et part à mi-chemin, l’amertume intacte. Les cavaliers l’apprennent."
+            },
+            "x-leave": {
+              "auto": "{actor} se lève et remercie {npc}. Rien de plus n’est demandé."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La rencontre s'est passée au mieux, et l'amitié a grandi.",
+        "success": "La rencontre finit plutôt bien, et la compagnie s'est un peu rapprochée de quelqu'un.",
+        "failure": "La rencontre finit sans grand gain.",
+        "critical-failure": "La rencontre a mal tourné, et quelqu'un est désormais plus froid envers la compagnie.",
+        "auto": "La compagnie suit son propre chemin.",
+        "pay": {
+          "auto": "La dette est payée, et la froideur s'atténue."
+        },
+        "threaten": {
+          "critical-success": "La peur a remplacé l'amitié, et la peur ne dure pas.",
+          "success": "La peur a remplacé l'amitié."
+        },
+        "x-listen": {
+          "auto": "La compagnie sait où sont allés les cavaliers, et une amitié est un peu moins brisée."
+        },
+        "x-probe": {
+          "critical-success": "La compagnie sait où sont allés les cavaliers, et quel sceau ils portaient.",
+          "success": "La compagnie sait où sont allés les cavaliers, et qui les a envoyés.",
+          "failure": "La compagnie sait où sont allés les cavaliers.",
+          "critical-failure": "La compagnie sait où sont allés les cavaliers, et les cavaliers savent où elle est."
+        },
+        "x-leave": {
+          "auto": "La compagnie laisse en paix un ami blessé."
+        },
+        "t-leave": {
+          "auto": "La compagnie laisse en paix un ami blessé."
+        },
+        "g-leave": {
+          "auto": "La compagnie laisse en paix un ami blessé."
+        }
+      }
     }
   },
   "villains": {
@@ -14238,6 +15213,157 @@
       "rich": [
         "Il y a aussi une bourse bien lourde : la compagnie ne manquera de rien pendant un moment."
       ]
+    }
+  },
+  "talk": {
+    "said": "{actor} : {line}",
+    "labels": {
+      "ask": ["« Dites-nous ce que vous savez. »", "« Qu’avez-vous vu ? »"],
+      "flatter": ["« Personne ne connaît ce pays mieux que vous. »"],
+      "press": ["« Il nous faut une réponse, et maintenant. »"],
+      "lie": ["« Nous ne sommes que des voyageurs, rien de plus. »"],
+      "promise": ["« Aidez-nous, et vous ne le regretterez pas. »"],
+      "threaten": ["« Il vaudrait mieux pour vous de parler. »"],
+      "offer": ["« Prenez ceci, pour votre peine. »"],
+      "silent": ["« Continuez. Nous écoutons. »"],
+      "leave": ["« Nous ne vous retenons pas plus longtemps. »"]
+    },
+    "replies": {
+      "ask": {
+        "auto": [
+          "{Person} prend un moment avant de répondre. La discussion continue."
+        ],
+        "critical-success": [
+          "{Person} répond aussitôt, et plus librement que prévu. La discussion prend un bon tour."
+        ],
+        "success": ["{Person} réfléchit, puis répond. Les mots ont porté."],
+        "failure": [
+          "{Person} ne répond pas à cela. Les mots sont tombés à plat."
+        ],
+        "critical-failure": [
+          "{Person} se raidit à ces mots. La discussion a pris un mauvais tour."
+        ]
+      },
+      "flatter": {
+        "auto": [
+          "{Person} prend un moment avant de répondre. La discussion continue."
+        ],
+        "critical-success": [
+          "{Person} répond aussitôt, et plus librement que prévu. La discussion prend un bon tour."
+        ],
+        "success": ["{Person} réfléchit, puis répond. Les mots ont porté."],
+        "failure": [
+          "{Person} ne répond pas à cela. Les mots sont tombés à plat."
+        ],
+        "critical-failure": [
+          "{Person} se raidit à ces mots. La discussion a pris un mauvais tour."
+        ]
+      },
+      "press": {
+        "auto": [
+          "{Person} prend un moment avant de répondre. La discussion continue."
+        ],
+        "critical-success": [
+          "{Person} répond aussitôt, et plus librement que prévu. La discussion prend un bon tour."
+        ],
+        "success": ["{Person} réfléchit, puis répond. Les mots ont porté."],
+        "failure": [
+          "{Person} ne répond pas à cela. Les mots sont tombés à plat."
+        ],
+        "critical-failure": [
+          "{Person} se raidit à ces mots. La discussion a pris un mauvais tour."
+        ]
+      },
+      "lie": {
+        "auto": [
+          "{Person} prend un moment avant de répondre. La discussion continue."
+        ],
+        "critical-success": [
+          "{Person} répond aussitôt, et plus librement que prévu. La discussion prend un bon tour."
+        ],
+        "success": ["{Person} réfléchit, puis répond. Les mots ont porté."],
+        "failure": [
+          "{Person} ne répond pas à cela. Les mots sont tombés à plat."
+        ],
+        "critical-failure": [
+          "{Person} se raidit à ces mots. La discussion a pris un mauvais tour."
+        ]
+      },
+      "promise": {
+        "auto": [
+          "{Person} prend un moment avant de répondre. La discussion continue."
+        ],
+        "critical-success": [
+          "{Person} répond aussitôt, et plus librement que prévu. La discussion prend un bon tour."
+        ],
+        "success": ["{Person} réfléchit, puis répond. Les mots ont porté."],
+        "failure": [
+          "{Person} ne répond pas à cela. Les mots sont tombés à plat."
+        ],
+        "critical-failure": [
+          "{Person} se raidit à ces mots. La discussion a pris un mauvais tour."
+        ]
+      },
+      "threaten": {
+        "auto": [
+          "{Person} prend un moment avant de répondre. La discussion continue."
+        ],
+        "critical-success": [
+          "{Person} répond aussitôt, et plus librement que prévu. La discussion prend un bon tour."
+        ],
+        "success": ["{Person} réfléchit, puis répond. Les mots ont porté."],
+        "failure": [
+          "{Person} ne répond pas à cela. Les mots sont tombés à plat."
+        ],
+        "critical-failure": [
+          "{Person} se raidit à ces mots. La discussion a pris un mauvais tour."
+        ]
+      },
+      "offer": {
+        "auto": [
+          "{Person} prend un moment avant de répondre. La discussion continue."
+        ],
+        "critical-success": [
+          "{Person} répond aussitôt, et plus librement que prévu. La discussion prend un bon tour."
+        ],
+        "success": ["{Person} réfléchit, puis répond. Les mots ont porté."],
+        "failure": [
+          "{Person} ne répond pas à cela. Les mots sont tombés à plat."
+        ],
+        "critical-failure": [
+          "{Person} se raidit à ces mots. La discussion a pris un mauvais tour."
+        ]
+      },
+      "silent": {
+        "auto": [
+          "{Person} prend un moment avant de répondre. La discussion continue."
+        ],
+        "critical-success": [
+          "{Person} répond aussitôt, et plus librement que prévu. La discussion prend un bon tour."
+        ],
+        "success": ["{Person} réfléchit, puis répond. Les mots ont porté."],
+        "failure": [
+          "{Person} ne répond pas à cela. Les mots sont tombés à plat."
+        ],
+        "critical-failure": [
+          "{Person} se raidit à ces mots. La discussion a pris un mauvais tour."
+        ]
+      },
+      "leave": {
+        "auto": [
+          "{Person} prend un moment avant de répondre. La discussion continue."
+        ],
+        "critical-success": [
+          "{Person} répond aussitôt, et plus librement que prévu. La discussion prend un bon tour."
+        ],
+        "success": ["{Person} réfléchit, puis répond. Les mots ont porté."],
+        "failure": [
+          "{Person} ne répond pas à cela. Les mots sont tombés à plat."
+        ],
+        "critical-failure": [
+          "{Person} se raidit à ces mots. La discussion a pris un mauvais tour."
+        ]
+      }
     }
   }
 }

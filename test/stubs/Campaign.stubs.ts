@@ -716,3 +716,48 @@ export const streetPlayed = () =>
     'street',
     200,
   );
+
+/**
+ * Spec 022 stage 2: a conversation on the road, at its start or at one of its exchanges. `mood` is the other person's
+ * humour when the conversation opens (−1 leads to `guarded`, 1 to `tells` after a question).
+ */
+export const talkCampaign = (
+  id = 'talk-hermit',
+  at: 'start' | 'open' | 'guarded' | 'tells' = 'open',
+  mood?: number,
+) => {
+  let { campaign, state } = playedCampaign(0);
+  state = structuredClone(state);
+  beginSituation(state, campaign, id, state.order[0]);
+  if (mood !== undefined && state.situation) {
+    state.situation.mood = mood;
+    state.situation.moodFrom = mood;
+  }
+  const pick = (option: string) => {
+    const view = state.pending?.options.find((o) => o.id === option);
+    if (view) ({ campaign, state } = choose(campaign, state, view.index));
+  };
+  const replaced = CAMPAIGN.situations
+    .find((s) => s.id === id)
+    ?.nodes.start.options.find((o) => o.outcomes.auto?.next === 'open')?.id;
+  if (at !== 'start' && replaced) pick(replaced);
+  if (at === 'guarded' || at === 'tells') {
+    if (state.situation) state.situation.mood = at === 'guarded' ? -1 : 1;
+    pick('t-ask');
+  }
+  return { campaign, state };
+};
+
+/** Spec 022 stage 2, played for real: the first exchange of a conversation (for page tests: it replays). */
+export const talkPlayed = () =>
+  searchPlay(
+    (s) =>
+      s.pending?.kind === 'situation' &&
+      !!situationOfStub(s.situation?.id)?.talk &&
+      s.situation?.node === 'open',
+    'talk',
+    200,
+  );
+
+const situationOfStub = (id: string | undefined) =>
+  CAMPAIGN.situations.find((s) => s.id === id);

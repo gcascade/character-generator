@@ -10,7 +10,7 @@ import { createRandom } from './random';
  * The plot rules new arcs begin with. Each delivery stage of spec 020 raises it; an arc keeps the rules it began with,
  * so arcs begun earlier replay exactly as they were told (research R1).
  */
-export const PLOT_RULES = 15;
+export const PLOT_RULES = 16;
 
 /** The plot rules of an arc (0: begun before spec 020). */
 export const rulesOf = (campaign: Campaign, arc: number) =>
@@ -119,3 +119,7 @@ export const hasHubs = (campaign: Campaign, arc: number) =>
 /** Spec 022 stage 1: chests, caches and searches give gold or an item. */
 export const hasLoot = (campaign: Campaign, arc: number) =>
   rulesOf(campaign, arc) >= 15;
+
+/** Spec 022 stage 2: people met talk back (conversations replace one-roll talk scenes). */
+export const hasTalk = (campaign: Campaign, arc: number) =>
+  rulesOf(campaign, arc) >= 16;

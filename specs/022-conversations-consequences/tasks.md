@@ -45,3 +45,38 @@ member?, sold? }`.
 
 - [x] T011 Update `CLAUDE.md` ("Campaign spec 022, stage 1"); run `npm run test:run` (alone), typecheck, lint, build,
       build-storybook; PR.
+
+## Stage 2: conversations on the road (rules 16)
+
+### Foundations
+
+- [x] T012 Record rules-15 arcs in `src/content/__fixtures__/campaigns-022-rules15.json` and replay them in
+      `src/content/campaign.compat.test.ts`; `PLOT_RULES = 16`, `hasTalk` (`src/content/campaignPlot.ts`).
+- [x] T013 Types (`src/types/campaign.ts`): `Situation.talk`, `Situation.until`, `SceneOption.reply` (`REPLY_KINDS`),
+      `Result.nextBy` (by `Mood`: hostile, wary, friendly), effect `{ mood }`, `state.situation.mood` / `moodFrom`,
+      `tuning.talk.moods`; `OptionView.reply`, decision `talk`.
+
+### US1 — conversations (P1)
+
+- [x] T014 [US1] `src/content/campaignTalk.ts`: `moodWord`, `clampMood`, `openingMood` (a side character's attitude,
+      else a stranger's humour drawn on `${seed}:mood:${index}`), `nextOf` (by mood, else `next`), `isTalk`.
+- [x] T015 [US1] Engine (`src/content/campaign.ts`): situations kept by `since` and `until` (`inRules`); the mood set when
+      a conversation starts; `{ mood }` effects; replies route by `nextOf`; a side character's attitude moves by the
+      mood the talk ended on (unless the reply moved it); replies never carry a failure cost.
+- [x] T016 [US1] Content (builder `scratchpad/talk_content.py`): six conversations (hermit, deserter, smugglers,
+      shepherd; the informant and the cold ally) retelling one-roll scenes (`until: 16`), with exchanges `open`,
+      `guarded`, `tells`, a way out at each, rolls only for threats, lies, insistence and a deeper question; generic
+      `talk` texts (labels and replies per kind, `said`).
+- [x] T017 [US1] Rendering (`src/content/campaignText.ts`): `{person}` (the side character, or the scene's `person`),
+      speaker `person`, reply labels (scene's own, else `talk.labels`), `talkReply` and the journal's "Name: “…”".
+- [x] T018 [US1] UI: reply kind and skill on `ChoiceCards`; `OutcomeView` shows the reply said as the company's bubble
+      (no seal when no roll) — no separate view: exchanges reuse `DialogueView` and the cards.
+- [x] T019 [US1] Tests: `src/content/campaign.talk.test.ts`, data tests (four replies per exchange, `nextBy`
+      reachability and exits, clue `since`, `{person}` French rule), `ChoiceCards` / `OutcomeView` tests and stories,
+      `src/pages/campaign/Campaign.talk.test.tsx` (stubs `talkCampaign`, `talkPlayed`); simulations: building coverage
+      plays on until every kind was entered, replies are not counted as scene failures.
+
+### Polish
+
+- [x] T020 Update `CLAUDE.md` ("Campaign spec 022, stage 2"); run `npm run test:run` (alone), typecheck, lint, build,
+      build-storybook; PR.

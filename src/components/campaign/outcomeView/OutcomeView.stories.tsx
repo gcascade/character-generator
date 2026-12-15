@@ -123,3 +123,25 @@ export const ExitAndSky: Story = {
     },
   },
 };
+
+/** Spec 022 stage 2: a reply in a conversation, said by the company, then how it landed. */
+export const Reply: Story = {
+  args: {
+    entry: {
+      kind: 'situation',
+      chosen: 1,
+      actor: 'm1',
+      option: 't-flatter',
+      outcome: 'auto',
+      effects: [],
+      index: 6,
+    },
+    said: {
+      speaker: 'actor',
+      member: 'm1',
+      name: 'Korvus',
+      text: '“Few would have the courage to walk away like you did.”',
+    },
+    text: 'The old man snorts, but his shoulders loosen. He did not expect kindness.',
+  },
+};

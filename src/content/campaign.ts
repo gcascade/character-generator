@@ -80,9 +80,11 @@ import {
   hasLoot,
   hasInfiltration,
   hasPace,
+  hasTalk,
   PLOT_RULES,
   rulesOf,
 } from './campaignPlot';
+import { clampMood, nextOf, openingMood } from './campaignTalk';
 import { drawOf, G, happens, jittered, rising } from './campaignGrades';
 import {
   notePace,
@@ -1076,6 +1078,7 @@ export const optionView = (
     actor,
     modifiers: [],
     available: true,
+    ...(option.reply && { reply: option.reply }),
   };
   const needs = option.needs;
   if (needs?.gold !== undefined && state.gold < needs.gold) {
@@ -1160,6 +1163,10 @@ const situationDecision = (
     situationId: situation.id,
     node: current.node,
     ...(current.actor && { actor: current.actor }),
+    // Spec 022 stage 2: an exchange of a conversation (its node speaks).
+    ...(situation.talk &&
+      situation.nodes[current.node]?.dialogue &&
+      current.mood !== undefined && { talk: true as const }),
     ...(situation.kind === 'boss' &&
       !(hasDuel(campaign, state.arc) && isClimax(situation)) && {
         pressure: pressureLevel(
@@ -1569,6 +1576,10 @@ const BY_STAGE = Object.fromEntries(
  * The stage's situations that fit a place, a rules level and an act, in content order (cached: these never change).
  * `place` undefined keeps every place.
  */
+/** A situation drawn in arcs of these rules: not before its `since`, not from its `until` (spec 022 stage 2). */
+const inRules = (s: Situation, rules: number) =>
+  (s.since ?? 0) <= rules && (s.until === undefined || rules < s.until);
+
 type Pool = {
   situations: Situation[];
   /** Ids, read in one place: situations have many shapes, so reading `s.id` in the loop is slow. */
@@ -1590,7 +1601,7 @@ const poolFor = (
     const situations = BY_STAGE[stage][climax ? 'climax' : 'other'].filter(
       (s) =>
         (!place || !s.places || s.places.includes(place as PlaceKind)) &&
-        (s.since ?? 0) <= rules &&
+        inRules(s, rules) &&
         (!act || actsOf(s).includes(act as Act)),
     );
     pool = {
@@ -1632,7 +1643,7 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
   const free = freeMembers(state).length;
   // Spec 020: newer scenes never reach older arcs; with acts, a scene keeps to its acts.
   const rules = rulesOf(campaign, state.arc);
-  const known = (s: Situation) => (s.since ?? 0) <= rules;
+  const known = (s: Situation) => inRules(s, rules);
   // Place, rules and act come from a cached pool; only what changes with the state is checked here.
   const byStage = (wanted: Stage, placed: boolean) => {
     const { situations, ids, plain } = poolFor(
@@ -1808,6 +1819,12 @@ const startSituation = (
     ...marked,
     ...townNames(state, campaign, situation, random),
   };
+  // Spec 022 stage 2: the other person in a conversation starts from their attitude, or a stranger's humour.
+  if (situation.talk && hasTalk(campaign, state.arc)) {
+    const mood = openingMood(campaign, state, cast);
+    state.situation.mood = mood;
+    state.situation.moodFrom = mood;
+  }
   state.pending = situationDecision(state, campaign);
 };
 
@@ -2522,6 +2539,12 @@ const applyEffect = (ctx: Context, effect: Effect) => {
     }
   } else if ('attitude' in effect) {
     changeAttitude(ctx, effect.attitude);
+  } else if ('mood' in effect) {
+    // Spec 022 stage 2: told by the other's next line, never as a number.
+    const current = state.situation;
+    if (current?.mood !== undefined) {
+      current.mood = clampMood(current.mood + effect.mood);
+    }
   } else if ('villain' in effect) {
     state.villainBonus += effect.villain;
     advanceVillain(ctx);
@@ -3348,6 +3371,18 @@ const resolveSituation = (
   }
   if (option.cost?.days) applyEffect(ctx, { days: option.cost.days });
   for (const effect of result.effects) applyEffect(ctx, effect);
+  // Spec 022 stage 2: a side character leaves a conversation warmer or colder than it began.
+  const talkNext = nextOf(result, current.mood);
+  if (
+    cast &&
+    current.moodFrom !== undefined &&
+    current.mood !== undefined &&
+    current.mood !== current.moodFrom &&
+    !(talkNext && situation.nodes[talkNext]) &&
+    !result.effects.some((e) => 'attitude' in e)
+  ) {
+    changeAttitude(ctx, Math.sign(current.mood - current.moodFrom));
+  }
   // Spec 022 stage 1: a chest, a cache or a search that succeeds really gives something.
   if (
     option.loot &&
@@ -3468,6 +3503,8 @@ const resolveSituation = (
     !duelMode &&
     situation.kind !== 'errand' &&
     !isInfiltration(situation.id) &&
+    // Spec 022 stage 2: a reply that lands badly costs goodwill, not gear.
+    !option.reply &&
     roll !== undefined
   ) {
     const plan = planCost(ctx, situation, option, outcome, current.creditor);
@@ -3580,7 +3617,7 @@ const proceedAfter = (
     situation.nodes.beaten
       ? 'beaten'
       : undefined;
-  const nextNode = beaten ?? result.next;
+  const nextNode = beaten ?? nextOf(result, current.mood);
   if (nextNode && situation.nodes[nextNode]) {
     state.situation = { ...current, node: nextNode };
     // The member named by a personal situation may have fallen: someone else steps in.
@@ -5139,7 +5176,7 @@ const streetFor = (state: CampaignState, campaign: Campaign) => {
     .filter(
       (s): s is Situation =>
         !!s &&
-        (s.since ?? 0) <= rules &&
+        inRules(s, rules) &&
         state.told[s.id] !== state.arc &&
         fits(state, campaign, s, free),
     );
@@ -5278,7 +5315,7 @@ const leaveTown = (state: CampaignState, campaign: Campaign) => {
     const random = createRandom(`${campaign.seed}:errand:${state.index}`);
     const rules = rulesOf(campaign, state.arc);
     const pool = ERRANDS.filter(
-      (s) => state.told[s.id] !== state.arc && (s.since ?? 0) <= rules,
+      (s) => state.told[s.id] !== state.arc && inRules(s, rules),
     );
     if (m.status === 'free' && pool.length) {
       startSituation(state, campaign, random.pick(pool), random, false, errand);
@@ -5338,7 +5375,7 @@ const incidentFor = (state: CampaignState, campaign: Campaign) => {
     .filter(
       (s): s is Situation =>
         !!s &&
-        (s.since ?? 0) <= rules &&
+        inRules(s, rules) &&
         (!s.acts || !state.act || s.acts.includes(state.act)) &&
         state.told[s.id] !== state.arc &&
         (!district || !s.districts || s.districts.includes(district)) &&
@@ -5472,7 +5509,7 @@ const resolveTown = (
     .filter(
       (s): s is Situation =>
         !!s &&
-        (s.since ?? 0) <= rulesOf(campaign, state.arc) &&
+        inRules(s, rulesOf(campaign, state.arc)) &&
         state.told[s.id] !== state.arc &&
         fits(state, campaign, s),
     );

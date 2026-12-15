@@ -710,6 +710,26 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
 - Effect labels lose their final period inside the chronicle's list. The French agreement test covers more verbs
   (revient, repart, sort…) and placeholders; say it otherwise ("revient avec des forces neuves").
 
+## Campaign spec 022, stage 2: conversations (rules 16)
+
+- `PLOT_RULES = 16`; rules-15 arcs are recorded in `src/content/__fixtures__/campaigns-022-rules15.json` and replayed
+  exactly. `hasTalk` = rules ≥ 16. Situations are kept by `since` and `until` (`inRules`): a scene with `until: 16` is
+  only drawn in older arcs, its conversation (`since: 16`) in newer ones.
+- A conversation is a situation with `talk: true`: its start node's talk option becomes an `auto` option leading to
+  `open`; exchanges `open`, `guarded`, `tells` are `dialogue` nodes whose options carry a `reply` kind (ask, flatter,
+  press, lie, promise, threaten, offer, silent, leave). Only some replies roll (threaten, lie, press, a deeper question);
+  every exchange has a `leave`. Replies never carry a failure cost.
+- Mood (`src/content/campaignTalk.ts`, `state.situation.mood`, −2..+2, never shown): a side character's attitude, else
+  a stranger's humour drawn on `${seed}:mood:${index}` (`tuning.talk.moods`). `{ mood }` effects; `Result.nextBy`
+  routes by `moodWord` (hostile, wary, friendly). A side character leaves a conversation warmer or colder by the sign
+  of the mood's change (unless the reply moved the attitude itself).
+- Texts: `{person}` / `{Person}` (the side character, else the scene's locale `person`; never after à/de/le…), speaker
+  `person`; reply labels are quoted spoken lines (scene's own, else `talk.labels`); `talk.replies` per kind and outcome
+  as fallbacks; the journal and chronicles tell a reply as `talk.said` ("Name: “…”"); the page shows it as the
+  company's bubble in `OutcomeView` (`said`), no seal when no roll. Cards show the reply kind (`campaign.reply.*`).
+- Stubs `talkCampaign(id, at, mood)` (state only) and `talkPlayed()` (played, for page tests). Tests in
+  `campaign.talk.test.ts`, `Campaign.talk.test.tsx`; data tests allow four replies per exchange and follow `nextBy`.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

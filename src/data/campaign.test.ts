@@ -55,6 +55,16 @@ const sentences = (text: string) =>
     .filter(Boolean).length;
 
 /** Whether a scene deals with a stage 5 mark (by its effects or its condition). */
+/** Spec 022 stage 2: where an outcome leads, whatever the mood (`next`, `nextBy`). */
+const nextsOf = (
+  r: { next?: string; nextBy?: Partial<Record<string, string>> } | undefined,
+) =>
+  r
+    ? [...new Set([r.next, ...Object.values(r.nextBy ?? {})])].filter(
+        (x): x is string => !!x,
+      )
+    : [];
+
 const usesMark = (s: Situation, key: 'debt' | 'favour' | 'rival') =>
   Boolean(s.when?.[key]) || effectsOf(s).some((e) => key in e);
 
@@ -88,7 +98,10 @@ describe('campaign content (spec 018)', () => {
         );
         // Spec 020 stage 2: an option opened by a clue stands in its partner's place, never beside it.
         const shown = node.options.filter((o) => !o.needs?.clue);
-        expect(shown.length, `${s.id}.${id}`).toBeLessThanOrEqual(3);
+        // Spec 022 stage 2: a conversation's exchanges offer up to four replies.
+        expect(shown.length, `${s.id}.${id}`).toBeLessThanOrEqual(
+          s.talk && node.dialogue && id !== s.start ? 4 : 3,
+        );
         for (const o of node.options) {
           const keys = Object.keys(o.outcomes).sort();
           if (o.outcomes.auto) expect(keys, o.id).toEqual(['auto']);
@@ -99,8 +112,8 @@ describe('campaign content (spec 018)', () => {
             expect(o.skill, `${s.id}.${o.id}`).toBeTruthy();
           }
           for (const r of Object.values(o.outcomes)) {
-            if (r?.next)
-              expect(s.nodes, `${s.id}.${o.id}`).toHaveProperty(r.next);
+            for (const next of nextsOf(r))
+              expect(s.nodes, `${s.id}.${o.id}`).toHaveProperty(next);
           }
         }
       }
@@ -117,8 +130,8 @@ describe('campaign content (spec 018)', () => {
       while (frontier.length) {
         const next = frontier
           .flatMap((id) => s.nodes[id].options)
-          .flatMap((o) => Object.values(o.outcomes).map((r) => r?.next))
-          .filter((id): id is string => !!id && !seen.has(id));
+          .flatMap((o) => Object.values(o.outcomes).flatMap(nextsOf))
+          .filter((id) => !seen.has(id));
         next.forEach((id) => seen.add(id));
         if (next.length) depth++;
         frontier = [...new Set(next)];
@@ -310,7 +323,7 @@ describe('campaign content (spec 018)', () => {
       expect(text, path).not.toMatch(/\biels?\b|·|\w\.e\b|\(e\)/i);
       // Place names carry their own article ("la forêt de Brumeval"): never after à, de, le…
       expect(text, path).not.toMatch(
-        /(?<!\p{L})(à|de|du|des|le|la|les|au|aux)\s\{(place|rival|Rival)\}/iu,
+        /(?<!\p{L})(à|de|du|des|le|la|les|au|aux)\s\{(place|rival|Rival|person|Person)\}/iu,
       );
     }
   });
@@ -831,7 +844,8 @@ describe('campaign content (spec 018)', () => {
         const scenes = situations.filter((s) => s.when?.clue === kind);
         expect(scenes.length, kind).toBeGreaterThanOrEqual(2);
         for (const s of scenes) {
-          expect(s.since, s.id).toBe(2);
+          // Spec 022 stage 2: conversations retell older clue scenes for newer arcs.
+          expect(s.since, s.id).toBe(s.talk ? 16 : 2);
           expect(
             effectsOf(s).some((e) => 'clue' in e && e.clue === kind),
             s.id,
@@ -885,7 +899,7 @@ describe('campaign content, stage 3 (spec 020): exits, leavings, settings', () =
     Object.values(s.nodes).flatMap((n) =>
       n.options.flatMap((o) =>
         Object.entries(o.outcomes)
-          .filter(([, r]) => r && !r.next)
+          .filter(([, r]) => r && !nextsOf(r).length)
           .map(([outcome]) => [o.id, outcome] as const),
       ),
     );

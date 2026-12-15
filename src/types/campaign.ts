@@ -701,7 +701,9 @@ export type Effect =
    * arrest in town ends (free, in prison, driven out). The company leaves the town after an arrest.
    */
   | { sneak: 'in' | 'out' | 'caught'; heat?: number }
-  | { arrest: 'free' | 'prison' | 'driven' };
+  | { arrest: 'free' | 'prison' | 'driven' }
+  /** Spec 022 stage 2: the other person in a conversation warms up or cools down (never shown as such). */
+  | { mood: number };
 
 export type EffectKey = Effect extends infer E
   ? E extends Record<infer K, unknown>
@@ -729,7 +731,41 @@ export type Result = {
   ending?: ArcEnding;
   /** Spec 020 stage 4: what becomes of the adversary when an ending is not a victory. */
   fate?: VillainFate;
+  /**
+   * Spec 022 stage 2: in a conversation, the next exchange by the other person's mood once the reply is made (falls
+   * back to `next`; no target ends the conversation).
+   */
+  nextBy?: Partial<Record<Mood, string>>;
 };
+
+/** Spec 022 stage 2: how the other person feels in a conversation, in words. */
+export type Mood = 'hostile' | 'wary' | 'friendly';
+
+export const MOODS: readonly Mood[] = ['hostile', 'wary', 'friendly'];
+
+/** Spec 022 stage 2: what a reply in a conversation does (shown as a word on the card, never the odds). */
+export type ReplyKind =
+  | 'ask'
+  | 'flatter'
+  | 'press'
+  | 'lie'
+  | 'promise'
+  | 'threaten'
+  | 'offer'
+  | 'silent'
+  | 'leave';
+
+export const REPLY_KINDS: readonly ReplyKind[] = [
+  'ask',
+  'flatter',
+  'press',
+  'lie',
+  'promise',
+  'threaten',
+  'offer',
+  'silent',
+  'leave',
+];
 
 export type Needs = {
   gold?: number;
@@ -770,6 +806,8 @@ export type SceneOption = {
   tags?: AfflictionTag[];
   /** Spec 022 stage 1 (rules ≥ 15): a success finds gold or an item of this size (richer on a critical success). */
   loot?: LootSize;
+  /** Spec 022 stage 2: a reply in a conversation (its words may come from `talk.replies` when the scene has none). */
+  reply?: ReplyKind;
   outcomes: Partial<Record<Outcome, Result>>;
 };
 
@@ -858,6 +896,10 @@ export type Situation = {
   threshold?: number;
   /** Spec 020: drawn only in arcs whose plot rules are at least this. */
   since?: number;
+  /** Spec 022 stage 2: no longer drawn in arcs whose plot rules are at least this (a newer version replaces it). */
+  until?: number;
+  /** Spec 022 stage 2: a conversation: its nodes with `dialogue` are exchanges, its replies route by mood. */
+  talk?: true;
   /** Spec 020: the acts it may be drawn in (default: from its stages). */
   acts?: Act[];
   /** Spec 020 stage 4: who swears the company's ruin when this scene gives `swornEnemy` (a `foes` id). */
@@ -1041,6 +1083,8 @@ export type Tuning = {
     LootSize,
     { gold: [number, number]; item: number; rare: number }
   >;
+  /** Spec 022 stage 2: how a stranger feels when a conversation opens (weights of −1, 0 and +1). */
+  talk: { moods: [number, number, number] };
   /** Spec 020 stage 3: the sky's weights per season, and what it does to rolls (`'*'` = every other skill). */
   sky: {
     weights: Record<
@@ -1360,6 +1404,8 @@ export type OptionView = {
    */
   hidden?: boolean;
   slot?: number;
+  /** Spec 022 stage 2: a reply in a conversation (its kind in words on the card). */
+  reply?: ReplyKind;
 };
 
 export type Decision =
@@ -1372,6 +1418,8 @@ export type Decision =
       pressure?: number;
       /** Spec 021 stage 2: the confrontation's state in words, the adversary's last action, a chase. */
       duel?: { words: FightWord; action?: DuelAction; chase?: true };
+      /** Spec 022 stage 2: an exchange of a conversation. */
+      talk?: true;
       options: OptionView[];
     }
   | { kind: 'crossroads'; options: OptionView[] }
@@ -1680,6 +1728,9 @@ export type CampaignState = {
     /** Spec 021 stage 5: the faction (`{faction}`) and the ruler (`{ruler}`, a ruler key) a town scene names. */
     faction?: string;
     ruler?: string;
+    /** Spec 022 stage 2: the other person's mood in a conversation (−2..+2), and where it started. */
+    mood?: number;
+    moodFrom?: number;
   };
   /** Stage 5: side characters' attitudes (−3..+3) and the index they were last seen at. */
   attitudes: Record<string, number>;

@@ -1,6 +1,7 @@
 import { isMessageKey, type Locale } from '../i18n';
 import type { Character, Gender } from '../types/character';
 import type {
+  ReplyKind,
   ArcEnding,
   Modifier,
   Campaign,
@@ -200,9 +201,12 @@ export const peopleFor = (
     /** Spec 021 stage 5: the faction (`{faction}`) and the ruler (`{ruler}`, a ruler key) a town scene names. */
     faction?: string;
     ruler?: string;
+    /** Spec 022 stage 2: a conversation's scene names its other person (`{person}`). */
+    situationId?: string;
   },
 ): Record<string, Person> => {
   const people: Record<string, Person> = {};
+  const talking = named.situationId && situationById(named.situationId)?.talk;
   if (named.faction) {
     people.faction = {
       name: factionName(named.faction, locale),
@@ -227,6 +231,13 @@ export const peopleFor = (
   }
   const cast = named.cast ? castMember(campaign, named.cast) : undefined;
   if (cast) people.npc = { name: cast.npc.firstName, gender: cast.npc.gender };
+  if (talking) {
+    const described =
+      CAMPAIGN_TEXTS[locale].situations[named.situationId!]?.person;
+    if (cast) people.person = people.npc!;
+    else if (described)
+      people.person = { name: described, gender: 'Non-binary' };
+  }
   if (named.swornBy) {
     if (named.swornBy.startsWith('cast:')) {
       const foe = castMember(campaign, named.swornBy.slice(5));
@@ -535,6 +546,7 @@ export const renderDecision = (
     rival: state.situation?.rival,
     faction: state.situation?.faction,
     ruler: state.situation?.ruler,
+    situationId: pending.situationId,
     item: situationById(pending.situationId)?.when?.lost
       ? state.lost.filter((l) => !l.recovered).at(-1)?.item
       : undefined,
@@ -557,7 +569,7 @@ export const renderDecision = (
       name,
       text: fill(line, names, villain, extras, people),
       ...(member && { member }),
-      ...(speaker === 'npc' &&
+      ...((speaker === 'npc' || speaker === 'person') &&
         state.situation?.cast && { cast: state.situation.cast }),
     };
   });
@@ -578,6 +590,7 @@ export const renderDecision = (
     ...(state.situation?.cast && { cast: state.situation.cast }),
     ...(pending.pressure !== undefined && { pressure: pending.pressure }),
     ...(pending.duel && { duel: pending.duel }),
+    ...(pending.talk && { talk: true as const }),
     // Spec 020 stage 2: options hidden by clues are left out; an opened one stands in its partner's place and
     // takes its words from the clue found, with nothing to tell it apart.
     options: shownOptions(pending.options).map((o) => {
@@ -590,7 +603,15 @@ export const renderDecision = (
           ? fill(words, names, villain, extras, people)
           : texts?.options[o.id]
             ? fill(texts.options[o.id], names, villain, extras, people)
-            : o.id,
+            : o.reply
+              ? fill(
+                  replyLabel(campaign, o.reply, locale, o.id, state.index),
+                  names,
+                  villain,
+                  extras,
+                  people,
+                )
+              : o.id,
         actorName: o.actor
           ? characterOf(campaign, o.actor)?.firstName
           : undefined,
@@ -644,6 +665,92 @@ export const clueText = (
   return text ? fill(text, [], villainOf(campaign, arc, locale)) : '';
 };
 
+/** Spec 022 stage 2: the reply an entry made in a conversation, if it was one. */
+const replyOf = (entry: Entry): ReplyKind | undefined => {
+  if (entry.kind !== 'situation' || !entry.situationId || !entry.node) return;
+  const situation = situationById(entry.situationId);
+  if (!situation?.talk) return;
+  return situation.nodes[entry.node]?.options.find((o) => o.id === entry.option)
+    ?.reply;
+};
+
+/** A reply kind's own words, when the scene wrote none (`talk.labels`), drawn once per decision. */
+const replyLabel = (
+  campaign: Campaign,
+  reply: ReplyKind,
+  locale: Locale,
+  option: string,
+  index: number,
+) => {
+  const lines = CAMPAIGN_TEXTS[locale].talk.labels[reply];
+  return lines.length
+    ? createRandom(`${campaign.seed}:reply:${index}:${option}`).pick(lines)
+    : option;
+};
+
+/** How a reply landed, when the scene wrote nothing for it (`talk.replies`). */
+const replyText = (
+  campaign: Campaign,
+  reply: ReplyKind,
+  entry: Entry,
+  locale: Locale,
+) => {
+  const lines = CAMPAIGN_TEXTS[locale].talk.replies[reply]?.[entry.outcome];
+  return lines?.length
+    ? createRandom(`${campaign.seed}:reply:told:${entry.index}`).pick(lines)
+    : undefined;
+};
+
+/** Spec 022 stage 2: the words of a reply a conversation's entry made, and who said them. */
+export const talkReply = (
+  entry: Entry,
+  state: CampaignState,
+  campaign: Campaign,
+  locale: Locale,
+  arc = state.arc,
+): DialogueLine | undefined => {
+  const reply = replyOf(entry);
+  if (!reply || !entry.situationId || !entry.node || !entry.option) return;
+  const texts =
+    CAMPAIGN_TEXTS[locale].situations[entry.situationId]?.nodes[entry.node];
+  const names = namesFor(state, campaign, {
+    actor: entry.actor,
+    other: entry.other,
+  });
+  const raw =
+    texts?.options[entry.option] ??
+    replyLabel(campaign, reply, locale, entry.option, entry.index);
+  const member = entry.actor ?? freeMembers(state)[0];
+  return {
+    speaker: 'actor',
+    name: (member && characterOf(campaign, member)?.firstName) ?? '',
+    text: fill(
+      raw,
+      names,
+      villainOf(campaign, arc, locale),
+      castExtras(campaign, entry.cast, locale),
+      peopleFor(campaign, locale, entry),
+    ),
+    ...(member && { member }),
+  };
+};
+
+/** A reply as told in the journal and the chronicles: "Mira: “…”". */
+const saidLine = (
+  entry: Entry,
+  state: CampaignState,
+  campaign: Campaign,
+  locale: Locale,
+  arc: number,
+) => {
+  const line = talkReply(entry, state, campaign, locale, arc);
+  return line
+    ? CAMPAIGN_TEXTS[locale].talk.said
+        .replace('{actor}', line.name)
+        .replace('{line}', line.text)
+    : '';
+};
+
 /** What happened, in words: the outcome's own text, a road taken, a narrator line. */
 export const renderEntry = (
   entry: Entry,
@@ -652,6 +759,8 @@ export const renderEntry = (
   locale: Locale,
   arc = state.arc,
   voice: Voice = 'classic',
+  /** Spec 022 stage 2: tell a conversation's reply too (the page shows it as a bubble instead). */
+  said = true,
 ): string => {
   if (entry.kind === 'crossroads') {
     const roads = CAMPAIGN_TEXTS[locale].roads;
@@ -777,19 +886,32 @@ export const renderEntry = (
           CAMPAIGN_TEXTS[locale].duel[told][entry.outcome] ?? [''],
         )
       : undefined;
-  const text = fought || texts?.outcomes[entry.option ?? '']?.[entry.outcome];
+  const reply = replyOf(entry);
+  const text =
+    fought ||
+    texts?.outcomes[entry.option ?? '']?.[entry.outcome] ||
+    (reply && replyText(campaign, reply, entry, locale));
   if (!text) return '';
+  const names = namesFor(state, campaign, {
+    actor: entry.actor,
+    other: entry.other,
+  });
+  const people = peopleFor(campaign, locale, entry);
   const outcome = fill(
     text,
-    namesFor(state, campaign, { actor: entry.actor, other: entry.other }),
+    names,
     villainOf(campaign, arc, locale),
     castExtras(campaign, entry.cast, locale),
-    peopleFor(campaign, locale, entry),
+    people,
   );
+  // Spec 022 stage 2: what was said, before how it landed (the page shows it as a bubble instead).
+  const spoken =
+    said && reply ? saidLine(entry, state, campaign, locale, arc) : '';
   // Spec 021 stage 3: what the failure cost, told right after.
-  const said = entry.item ? sentenceCase(outcome) : outcome;
+  const heard = entry.item ? sentenceCase(outcome) : outcome;
   return [
-    said,
+    spoken,
+    heard,
     // Spec 022 stage 1: what was found, and what was learned, in full.
     lootLine(entry, campaign, locale),
     ...clueLines(entry, campaign, locale),

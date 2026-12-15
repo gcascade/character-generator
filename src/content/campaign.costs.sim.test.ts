@@ -1,10 +1,11 @@
 /**
  * Costs of failure (spec 021 stage 3, SC-004): campaigns played with random choices, once on rules 7 (the baseline,
  * research R8) and once on the current rules. Counts the failures and critical failures outside confrontations, and
- * the share of them that leave a lasting consequence.
+ * the share of them that leave a lasting consequence. Replies in a conversation (spec 022 stage 2) are not scenes:
+ * a reply that falls flat sours the talk instead.
  */
 import type { Campaign, CampaignState, Entry } from '../types/campaign';
-import { choose, startCampaign, startState } from './campaign';
+import { choose, situationById, startCampaign, startState } from './campaign';
 import { PLOT_RULES } from './campaignPlot';
 import { generateRandomCharacter } from './generate';
 import { createRandom, withSeededRandom } from './random';
@@ -95,6 +96,8 @@ const measure = (rules: number) => {
     ).length;
     history.forEach((entry, at) => {
       if (entry.kind !== 'situation' || entry.duel) return;
+      const situation = entry.situationId && situationById(entry.situationId);
+      if (situation && situation.talk && entry.node !== situation.start) return;
       const next = history[at + 1];
       if (entry.outcome === 'failure') {
         tally.failures += 1;
