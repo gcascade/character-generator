@@ -10,7 +10,7 @@ import { createRandom } from './random';
  * The plot rules new arcs begin with. Each delivery stage of spec 020 raises it; an arc keeps the rules it began with,
  * so arcs begun earlier replay exactly as they were told (research R1).
  */
-export const PLOT_RULES = 13;
+export const PLOT_RULES = 14;
 
 /** The plot rules of an arc (0: begun before spec 020). */
 export const rulesOf = (campaign: Campaign, arc: number) =>
@@ -111,3 +111,7 @@ export const hasGradedRules = (campaign: Campaign, arc: number) =>
 /** No caps or "once" left: injuries, deeper afflictions, debts and duel resolves drawn; infiltration (rules ≥ 13). */
 export const hasInfiltration = (campaign: Campaign, arc: number) =>
   rulesOf(campaign, arc) >= 13;
+
+/** Spec 021 stage 6: hamlets and a capital, districts to walk between, incidents, lairs in towns (rules ≥ 14). */
+export const hasHubs = (campaign: Campaign, arc: number) =>
+  rulesOf(campaign, arc) >= 14;

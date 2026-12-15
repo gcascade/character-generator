@@ -9992,6 +9992,310 @@
         "failure": "The company leaves the town behind, chased out.",
         "critical-failure": "The company leaves the town behind, hunted."
       }
+    },
+    "inc-fire": {
+      "nodes": {
+        "start": {
+          "text": "Smoke pours out of a row of houses, and the street fills with shouting. A chain of buckets is forming at the well, too short and too slow. Somewhere upstairs, a child is crying. Nobody has thought to send for the watch.",
+          "options": {
+            "buckets": "Join the bucket chain",
+            "rescue": "Go in for the child",
+            "stay": "Keep out of it"
+          },
+          "outcomes": {
+            "buckets": {
+              "critical-success": "{actor} takes the head of the chain and keeps it moving. The fire dies before it reaches the next street, and people remember who stood closest.",
+              "success": "{actor} passes buckets until the arms burn. The fire goes out, and the street thanks the company.",
+              "failure": "{actor} works the chain until everyone is spent. The fire burns itself out anyway.",
+              "critical-failure": "{actor} is too close when a beam falls, and the sparks leave their mark. The houses are lost all the same."
+            },
+            "rescue": {
+              "critical-success": "{actor} comes out of the smoke with the child, unhurt, and the whole street cheers. The tale will be told in every tavern.",
+              "success": "{actor} brings the child out, coughing and singed. The mother will not let go of the company’s hands.",
+              "failure": "{actor} cannot find the stairs in the smoke and comes out burned. A neighbour has already saved the child.",
+              "critical-failure": "{actor} is carried out by the others, half choked, a burn across the brow. The child was never upstairs."
+            },
+            "stay": {
+              "auto": "The company watches the smoke from a distance. By evening, the houses are ash, and nobody blames it."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The fire is out, and the street knows the company’s faces.",
+        "success": "The fire is out.",
+        "failure": "The fire is over, and nobody is thanking anyone.",
+        "critical-failure": "The fire is over, and the company pays for having come close.",
+        "stay": {
+          "auto": "The company watches the smoke from a distance. By evening, the houses are ash, and nobody blames it."
+        }
+      }
+    },
+    "inc-riot": {
+      "nodes": {
+        "start": {
+          "text": "A crowd has gathered in front of the tax house, and stones are already flying. The guards behind the door are few and frightened. One more stone, and someone will die on these steps. The company is close enough to be counted on one side or the other.",
+          "options": {
+            "calm": "Speak to the crowd",
+            "shield": "Stand between them",
+            "stay": "Keep out of it"
+          },
+          "outcomes": {
+            "calm": {
+              "critical-success": "{actor} climbs onto a cart and finds the words the crowd needed. The stones drop one by one, and even the guards nod.",
+              "success": "{actor} speaks, and the front rows listen. The crowd breaks into grumbling groups, and nobody dies.",
+              "failure": "{actor} speaks, and the crowd shouts louder. Someone points: whose side is the company on?",
+              "critical-failure": "A stone meant for the guards finds {actor} instead. The crowd decides the company is with the tax men."
+            },
+            "shield": {
+              "critical-success": "{actor} plants a shield on the steps, and the boldest rioters think again. The street empties without blood.",
+              "success": "{actor} holds the steps and takes a few blows for it. The crowd gives up first.",
+              "failure": "{actor} pushes back too hard, and the guards are blamed for it. Then the company is.",
+              "critical-failure": "{actor} lays out a rioter who turns out to be a guild master’s son. The company’s names go up on the gate."
+            },
+            "stay": {
+              "auto": "The company takes another street. Behind it, the shouting goes on long into the evening."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The square is quiet again, and the company had a hand in it.",
+        "success": "The square is quiet again.",
+        "failure": "The riot burns itself out, and nobody thanks the company.",
+        "critical-failure": "The riot is over, and the company is on the wrong side of it.",
+        "stay": {
+          "auto": "The company takes another street. Behind it, the shouting goes on long into the evening."
+        }
+      }
+    },
+    "inc-murder": {
+      "nodes": {
+        "start": {
+          "text": "A body lies in the gutter at the end of an alley, and a small crowd stands around it without touching anything. The watch has not come yet. The dead man’s hands are full of ink, and his purse is still on him. Whoever did this was in a hurry, or wanted the body found.",
+          "options": {
+            "search": "Look at the body",
+            "ask": "Ask the onlookers",
+            "stay": "Walk on"
+          },
+          "outcomes": {
+            "search": {
+              "critical-success": "{actor} finds a folded note sewn into the coat lining, and what it says matters to the company’s quarrel. The watch arrives to find the crime half solved.",
+              "success": "{actor} notices the boot prints and the torn sleeve, and pieces together where the man had been. It is worth remembering.",
+              "failure": "{actor} looks, and learns nothing the crowd did not already know. The watch arrives and sends everyone home.",
+              "critical-failure": "The watch arrives while {actor} is going through the dead man’s pockets. It takes a long time to explain."
+            },
+            "ask": {
+              "critical-success": "{actor} finds the one witness who saw the killer’s face, and the name means something to the company. The witness was waiting for someone to ask.",
+              "success": "{actor} listens to everyone, and the street is glad someone did. A few faces in the crowd will smile at the company next time.",
+              "failure": "{actor} asks, and everyone suddenly saw nothing. Doors close one after the other.",
+              "critical-failure": "{actor} asks one question too many, and the whisper goes round that the company knows more than it says. By evening, the story has grown in the telling."
+            },
+            "stay": {
+              "auto": "The company walks on. By morning, the murder is the talk of every tavern, and nobody knows anything."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company leaves the alley knowing something it did not know.",
+        "success": "The company leaves the alley with a little more than it came with.",
+        "failure": "The alley keeps its secret.",
+        "critical-failure": "The alley keeps its secret, and the street talks about the company instead.",
+        "stay": {
+          "auto": "The company walks on. By morning, the murder is the talk of every tavern, and nobody knows anything."
+        }
+      }
+    },
+    "inc-festival": {
+      "nodes": {
+        "start": {
+          "text": "Garlands hang across the street, and the whole quarter is out: music, roasting meat, a puppet show, a race of pigs. Everyone is in a good mood, and every purse hangs loose. Somewhere, a fiddler starts a tune everyone seems to know. It is a good day to make friends, or to make money.",
+          "options": {
+            "join": "Join the feast",
+            "pockets": "Work the crowd",
+            "stay": "Keep to the edges"
+          },
+          "outcomes": {
+            "join": {
+              "critical-success": "{actor} wins the pig race, the dancing and a toast to the town. By nightfall the company has friends on every corner.",
+              "success": "{actor} drinks, dances and sings off key. The quarter decides the company is good company.",
+              "failure": "{actor} joins in, and the day passes pleasantly. Nobody will remember it.",
+              "critical-failure": "{actor} drinks too much and insults the brewer’s mother. The tale goes round faster than the beer."
+            },
+            "pockets": {
+              "critical-success": "{actor} drifts through the crowd like a breeze, and comes back heavy with other people’s coins. Nobody feels a thing.",
+              "success": "{actor} lifts a few purses while the puppets fight. Nobody notices until much later.",
+              "failure": "A stallkeeper sees {actor}’s hand where it should not be. The company leaves the festival under hard looks.",
+              "critical-failure": "A hand closes on {actor}’s wrist inside a stranger’s pocket. The watch takes names, and keeps them."
+            },
+            "stay": {
+              "auto": "The company keeps to the edges and watches the town enjoy itself. Nobody minds, and nobody remembers the company either."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The festival goes on late, and the company is part of it.",
+        "success": "The festival goes on, a little merrier.",
+        "failure": "The festival goes on without the company.",
+        "critical-failure": "The festival goes on, and the company is no longer welcome at it.",
+        "stay": {
+          "auto": "The company keeps to the edges and watches the town enjoy itself. Nobody minds, and nobody remembers the company either."
+        }
+      }
+    },
+    "inc-plague": {
+      "nodes": {
+        "start": {
+          "text": "Chalk crosses mark half the doors of the street, and the healers have stopped coming. People cough behind shutters. Someone has nailed a rag to the well, which nobody draws from any more. The few people in the street walk fast and do not look up.",
+          "options": {
+            "tend": "Tend the sick",
+            "source": "Look for the cause",
+            "stay": "Go round the street"
+          },
+          "outcomes": {
+            "tend": {
+              "critical-success": "{actor} works through the night, and by morning the fevers break in house after house. The street will not forget it.",
+              "success": "{actor} brews, bathes and watches, and a few of the sick get up again. The doors stay open a crack.",
+              "failure": "{actor} tends the sick, and the fever passes from them to the company. By morning, someone in the company is coughing too.",
+              "critical-failure": "{actor} works until falling asleep among the sick, and wakes up burning. The others carry the fever away with them."
+            },
+            "source": {
+              "critical-success": "{actor} traces the sickness to the well, and to whoever poisoned it. The poisoner’s mark is one the company has seen before.",
+              "success": "{actor} finds the dead rat in the cistern. The well is cleaned, and the coughing slows.",
+              "failure": "{actor} reads every book on fevers and finds nothing. The fever keeps its secret.",
+              "critical-failure": "{actor} drinks from the wrong cup while testing the water. The fever is in the company by nightfall."
+            },
+            "stay": {
+              "auto": "The company goes round by the next street, and holds its breath until the chalk crosses are behind it. Nobody stops the company, and nobody thanks it."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The street breathes again, and the company is why.",
+        "success": "The street breathes a little easier.",
+        "failure": "The street is no better, and the company carries some of it away.",
+        "critical-failure": "The street is no better, and the company carries the fever with it.",
+        "stay": {
+          "auto": "The company goes round by the next street, and holds its breath until the chalk crosses are behind it. Nobody stops the company, and nobody thanks it."
+        }
+      }
+    },
+    "inc-raid": {
+      "nodes": {
+        "start": {
+          "text": "Bells ring from the walls: riders at the gate, a band of raiders come for the grain stores. The watch is outnumbered, and the townsfolk are arming themselves with whatever they find. From the walls, the dust of the riders is already close. Whoever can hold a weapon is wanted at the gate.",
+          "options": {
+            "defend": "Hold the gate",
+            "archers": "Shoot from the walls",
+            "stay": "Shelter until it is over"
+          },
+          "outcomes": {
+            "defend": {
+              "critical-success": "{actor} holds the gate at the head of the townsfolk, and the raiders break against it. Songs will be sung.",
+              "success": "{actor} fights in the gateway until the raiders give up, and comes away with a cut to show for it. The town will remember who stood there.",
+              "failure": "{actor} stands in the gate and is ridden down. The raiders leave with a few sacks.",
+              "critical-failure": "{actor} falls under the hooves at the first charge. The raiders leave with what they came for."
+            },
+            "archers": {
+              "critical-success": "{actor} shoots the raiders’ leader off his horse, and the rest turn tail. From the gate, the townsfolk cheer.",
+              "success": "{actor} keeps the raiders away from the walls until they tire of it. The grain stays in the stores.",
+              "failure": "{actor} shoots until the quiver is empty, and the raiders take their time. A few carts of grain go with them.",
+              "critical-failure": "{actor} leans out too far, and an arrow answers. The wound is not deep, but it bleeds."
+            },
+            "stay": {
+              "auto": "The company shelters in a cellar until the bells stop. The town notices who did not come to the walls."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The raiders are gone, and the town owes the company.",
+        "success": "The raiders are gone.",
+        "failure": "The raiders leave with part of the grain, and the company is spent.",
+        "critical-failure": "The raiders leave with what they came for, and the company is hurt.",
+        "stay": {
+          "auto": "The company shelters in a cellar until the bells stop. The town notices who did not come to the walls."
+        }
+      }
+    },
+    "inc-execution": {
+      "nodes": {
+        "start": {
+          "text": "A scaffold stands in the square, and a crowd waits in silence. The condemned is young and keeps looking at the faces, as if one of them owed him something. The herald reads a charge nobody believes. The drummer is already tightening his drum.",
+          "options": {
+            "free": "Cut the prisoner loose",
+            "listen": "Listen to the crowd",
+            "stay": "Look away"
+          },
+          "outcomes": {
+            "free": {
+              "critical-success": "{actor} cuts the rope in the confusion, and the prisoner vanishes into the crowd. Before going, he whispers something the company needed to hear.",
+              "success": "{actor} creates the confusion, and the prisoner escapes. The guards are sure someone helped.",
+              "failure": "{actor} gets close enough to be seen, and not close enough to help. The company’s faces are drawn on the gate by evening.",
+              "critical-failure": "{actor} is knocked from the scaffold steps, and the company flees with the guards on its heels. Behind it, the prisoner is dragged back to the rope."
+            },
+            "listen": {
+              "critical-success": "{actor} hears who really denounced the prisoner, and the name matters to the company. It is a name the company has heard before.",
+              "success": "{actor} listens to the murmurs and learns whose men built the scaffold. It is worth knowing whose hand is behind this.",
+              "failure": "{actor} listens, and hears only fear. Nobody here dares to say anything.",
+              "critical-failure": "A guard notices {actor} listening too closely, and a description goes to the castle. The company leaves before the drum stops."
+            },
+            "stay": {
+              "auto": "The company looks away. Behind it, the drum rolls, then stops."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The square empties, and the company carries something away from it.",
+        "success": "The square empties.",
+        "failure": "The square empties, and the company is watched as it leaves.",
+        "critical-failure": "The square empties, and the company runs.",
+        "stay": {
+          "auto": "The company looks away. Behind it, the drum rolls, then stops."
+        }
+      }
+    },
+    "inc-agents": {
+      "nodes": {
+        "start": {
+          "text": "Strangers in grey cloaks are chalking signs on doors, two streets ahead, and walking on quickly. Whoever they serve, the signs are the ones the company has learned to fear. Nobody else in the street seems to notice them. They will be gone in a moment.",
+          "options": {
+            "follow": "Follow them",
+            "confront": "Catch one of them",
+            "stay": "Let them go"
+          },
+          "outcomes": {
+            "follow": {
+              "critical-success": "{actor} trails them to a cellar door, and hears enough through it to change the company’s plans. The agents never know they were followed.",
+              "success": "{actor} follows them far enough to learn where they meet. It is a door worth remembering.",
+              "failure": "{actor} loses them in the crowd. Grey cloaks are everywhere, and none of them are theirs.",
+              "critical-failure": "{actor} follows straight into their waiting knives, and gets away with a cut. The agents are gone before anyone can stop them."
+            },
+            "confront": {
+              "critical-success": "{actor} pins one of them to a wall, and the frightened man talks. The street is glad to see them go.",
+              "success": "{actor} catches one, and gets a name before the others pull him away. The name is one the company will hear again.",
+              "failure": "{actor} catches one, and the others come back for him with knives. The company has to let go and step back.",
+              "critical-failure": "{actor} grabs the wrong man, a cobbler, and the street turns on the company while the agents slip away. It takes a long time to calm the cobbler’s neighbours."
+            },
+            "stay": {
+              "auto": "The company lets them go. By evening, the signs are on a dozen more doors."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company knows more about its enemy than this morning.",
+        "success": "The company knows a little more about its enemy.",
+        "failure": "The agents are gone, and the signs stay on the doors.",
+        "critical-failure": "The agents are gone, and the company is hurt and blamed.",
+        "stay": {
+          "auto": "The company lets them go. By evening, the signs are on a dozen more doors."
+        }
+      }
     }
   },
   "villains": {
@@ -10542,6 +10846,18 @@
       "announce-town-distrust": [
         "Eyes follow {actor} down every street.",
         "Here, folk of {actor}’s people are not trusted, and nobody hides it."
+      ],
+      "announce-lair-town": [
+        "The trail ends inside walls: {villain} waits in {place}, among ordinary people.",
+        "Not a cave nor a tower: {villain} has made a lair in the heart of {place}."
+      ],
+      "announce-lair-town-won": [
+        "{Place} wakes up free, and every window is lit for the company.",
+        "The news runs through {place}: the company has done it."
+      ],
+      "announce-lair-town-lost": [
+        "{Place} saw the company fail, and will not forget it.",
+        "Doors close quietly in {place} as the company passes."
       ]
     },
     "epic": {
@@ -10830,6 +11146,15 @@
       "announce-town-distrust": [
         "Old grudges wake as {actor} walks through the gate!",
         "The town remembers an ancient quarrel, and stares at {actor}."
+      ],
+      "announce-lair-town": [
+        "Behind walls and crowds the enemy hides: {villain} rules from the shadows of {place}!"
+      ],
+      "announce-lair-town-won": [
+        "Bells peal over {place}: its streets are free, and they sing the company’s name!"
+      ],
+      "announce-lair-town-lost": [
+        "A shadow falls on {place}, and its people turn their faces from the company."
       ]
     },
     "sarcastic": {
@@ -11106,6 +11431,15 @@
       "announce-town-distrust": [
         "Nobody here likes {actor}’s sort. Charming place.",
         "The locals give {actor} the look. You know the one."
+      ],
+      "announce-lair-town": [
+        "A lair with neighbours. {villain} lives in {place}, between a bakery and a tailor."
+      ],
+      "announce-lair-town-won": [
+        "{Place} is grateful. For about a week. Enjoy it."
+      ],
+      "announce-lair-town-lost": [
+        "{Place} watched the whole thing. From the windows. With opinions."
       ]
     }
   },
@@ -11209,7 +11543,13 @@
       "Greyhollow",
       "Duskmoor",
       "Fairmeadow",
-      "Thistledown"
+      "Thistledown",
+      "Coldspring",
+      "Pipkin’s End",
+      "Anvilrest",
+      "Tinkersby",
+      "Redpost",
+      "Highcrown"
     ],
     "ruins": [
       "the Sunken Abbey",
@@ -11254,7 +11594,13 @@
       "Greyhollow sits in a fold of the hills, under the smoke of its forges. Its people fight for sport and pray for luck.",
       "Duskmoor is a sprawling city on the edge of the moor, all spires, markets and alleys where you can buy anything.",
       "Fairmeadow is a pleasant market town of hedges, orchards and horse fairs, proud of its shrine to the harvest.",
-      "Thistledown is a hamlet of tough people, a smithy and a roadside shrine, and not much else."
+      "Thistledown is a hamlet of tough people, a smithy and a roadside shrine, and not much else.",
+      "Coldspring is a well, an inn and six houses that lean on each other against the wind. The innkeeper is also the miller, the reeve and the gossip.",
+      "Pipkin’s End is where the road stops pretending. A hedge, a herb garden, an inn with a round door, and a healer who asks after everyone’s feet.",
+      "Anvilrest is a forge with a few houses around it, dug half into the hillside. The smoke never stops, and neither does the hammer.",
+      "Tinkersby has more clocks than people, and all of them disagree. The shrine on the knoll keeps its own time.",
+      "Redpost grew around a painted post where caravans used to pay their way. The post is still there; so are the people who collect.",
+      "Highcrown sprawls over seven hills and a harbour, and every quarter thinks it is the real city. The palace looks down on all of them."
     ],
     "enter": {
       "merchant": [
@@ -11341,7 +11687,8 @@
       "rumour-spy": "They say someone has been asking about the company, and paying well for answers.",
       "rumour-buried-library": "They say a library lies buried under the old ruins, its books still dry.",
       "rumour-champion": "They say a wandering champion challenges travellers on the road, and pays those who win."
-    }
+    },
+    "walked": "The company crosses the town on foot, through streets that do not end. Next stop: {district}."
   },
   "openings": {
     "prologue": [

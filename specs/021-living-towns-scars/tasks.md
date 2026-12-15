@@ -626,8 +626,8 @@ epilogue remember it.
       `Affliction` (`kind`, `arc`, `since` entry index, `deep?`, `overcome?`, `broken?`), `CampaignMarks.afflictions`
       (`Record<member, Affliction[]>`); option field `tags?`; effects `{ affliction: id | family }`, `{ overcome: true }`;
       condition `when.affliction: id | family` (listed in `WHEN_KEYS`); `Entry.afflicted?: { member, kind, how:
-    'burden' | 'broke' | 'gained' | 'deepened' | 'eased' | 'overcome' }` (a list); `OptionView.blocked?: { member,
-    kind }`; `Tuning.afflictions` (chances and weights, below).
+  'burden' | 'broke' | 'gained' | 'deepened' | 'eased' | 'overcome' }` (a list); `OptionView.blocked?: { member,
+  kind }`; `Tuning.afflictions` (chances and weights, below).
 - [x] T063 [P] Data through the builder (outside the repo, idempotent): `CAMPAIGN.afflictions` (6 phobias, hand, eye,
       mute, 3 vows, blood curse, nightmares; ids append-only), `tuning.afflictions` (`phobiaChance`, `handicapChance`,
       `bargainChance`, `nightmareChance`, `overcomeWeight`, `ceiling` < 1), `tags` on existing options whose texts show
@@ -659,7 +659,7 @@ epilogue remember it.
 - [x] T067 [US4] Create `src/content/campaignAfflictions.ts` (pure): `AFFLICTIONS`, `tagsOf(option)`,
       `afflictionsOf(state, member)`, `blocksOf` / `burdensOf` / `breaksOf`, `gainAffliction`, `overcome`,
       `afflictionFor(...)` (which kind a source gives, drawn), `fitsAffliction(when, state, member)`, `bearers(state,
-    when)`, `overcomeOf(state)` (for titles and the epilogue).
+  when)`, `overcomeOf(state)` (for titles and the epilogue).
 - [x] T068 [US4] Wire into `src/content/campaign.ts` for rules ≥ 10: `bestActor` orders candidates (not blocked first,
       then burdened, vow-breaking last); `optionView` adds `blocked` (the best-suited member who cannot lead) and
       `worseOfTwo` for a burdened leader; the roll pushes `Entry.afflicted`; leading a `breaks` tag breaks the vow
@@ -719,13 +719,13 @@ why, the header says how the town sees the company, and a watchman scene can com
 
 ## Phase 17: Setup (stage 5)
 
-- [X] T077 Record the rules-10 fixture before any engine change: `rules10` in `FIXTURES` of
+- [x] T077 Record the rules-10 fixture before any engine change: `rules10` in `FIXTURES` of
       `src/content/campaign.compat.test.ts` (`src/content/__fixtures__/campaigns-021-rules10.json`,
       `RECORD_FIXTURES=rules10`); extend the header comment.
 
 ## Phase 18: Foundational (stage 5)
 
-- [X] T078 Types in `src/types/campaign.ts`: `TownPeople` (a race or `mixed`), `DistrictId`, `FactionKind` (guild,
+- [x] T078 Types in `src/types/campaign.ts`: `TownPeople` (a race or `mixed`), `DistrictId`, `FactionKind` (guild,
       temple, watch, ring, house), `Faction` (`id`, `kind`, `building?`), town data `people`, `districts`
       (`{ id, buildings }[]`), `factions`, `distrusts?`; `RulerKind` (elder, headman, mayor, reeve, council, lord,
       prince, merchants), `Temper` (welcoming, wary, hostile), `Rule` (loved, feared, persecuting), `Ruler`;
@@ -735,24 +735,24 @@ why, the header says how the town sees the company, and a watchman scene can com
       conditions `when.ruler` (a temper, `any` or `none`), `when.rule`, `when.regard` (a word, ≤ for the bad ones and
       ≥ for the good ones), `when.kin`, `when.distrusted`, `when.townFaction` (a kind); applied effects `regard`,
       `rulerFell`; refusal reasons `shunned`, `faction`; `Tuning.towns`.
-- [X] T079 [P] Data through the builder (outside the repo, idempotent): people, districts, factions and distrusts for
+- [x] T079 [P] Data through the builder (outside the repo, idempotent): people, districts, factions and distrusts for
       the 12 towns; `CAMPAIGN.factions` (about a dozen, shared by towns, ids append-only); `CAMPAIGN.streets` (street
       scenes drawn on entering a town); `tuning.towns` (ruler weights per size, temper and rule weights with shifts
       by kind, `ownPeople`, `streetChance`, `ruleWeight`, `peopleFactor`, `kinDiscount`, `hostileFactor`,
       `shunChance`).
-- [X] T080 Raise `PLOT_RULES` to 11 in `src/content/campaignPlot.ts`; `hasLivingTowns` (rules ≥ 11); compat green.
+- [x] T080 Raise `PLOT_RULES` to 11 in `src/content/campaignPlot.ts`; `hasLivingTowns` (rules ≥ 11); compat green.
 
 ## Phase 19: User Stories 5 and 6, living towns (stage 5)
 
 ### Tests (write first)
 
-- [X] T081 [P] [US5] `src/content/campaignTowns.test.ts` (unit): `rulerOf` (drawn per campaign and town, the same
+- [x] T081 [P] [US5] `src/content/campaignTowns.test.ts` (unit): `rulerOf` (drawn per campaign and town, the same
       when asked again, a new one after a fall, sometimes nobody; person rulers have a name, gender and people,
       councils have no gender; a campaign can draw any temper and rule), `regardOf` / `regardWord`, `applyRegard`
       (clamped, `'town'` and faction kinds resolved, ruler a no-op without one), `townRefusal` (`shunned` only when
       hated, on a seeded subset of buildings; `faction` on the hated faction's building), `townPriceFactor` (people
       standing, kin, hostile ruler), `moodOf`.
-- [X] T082 [P] [US5] `src/content/campaign.towns.test.ts` (engine): rules-10 arcs never see any of it; under rules 11
+- [x] T082 [P] [US5] `src/content/campaign.towns.test.ts` (engine): rules-10 arcs never see any of it; under rules 11
       the town decision carries districts and refusals; street scenes come on entering (a draw), fit their
       conditions (persecuting rule, hostile ruler, shunned, kin, faction) and return to the town; a finished town
       scene counts for the pace and can find a clue; kin and distrust lines are announced; a fallen ruler is
@@ -760,11 +760,11 @@ why, the header says how the town sees the company, and a watchman scene can com
 
 ### Engine
 
-- [X] T083 [US5] Create `src/content/campaignTowns.ts` (pure): `townPeople`, `districtOf`, `factionsOf`,
+- [x] T083 [US5] Create `src/content/campaignTowns.ts` (pure): `townPeople`, `districtOf`, `factionsOf`,
       `rulerOf(campaign, state, place)` (`${seed}:ruler:${town}[:${falls}]`), `regardKey`, `regardOf`, `regardWord`,
       `applyRegard`, `fallRuler`, `kinOf`, `distrustedOf`, `townRefusal` (`${seed}:shun:${town}:${building}`),
       `townPriceFactor`, `moodOf`, `streetFits` (conditions).
-- [X] T084 [US5] [US6] Wire into `src/content/campaign.ts` for rules ≥ 11: `townDecision(state, campaign?)` adds
+- [x] T084 [US5] [US6] Wire into `src/content/campaign.ts` for rules ≥ 11: `townDecision(state, campaign?)` adds
       `district` to building options and refuses with `shunned` / `faction`; `priceOf` multiplies by
       `townPriceFactor`; `enterTown` announces kin / distrust (`announce-town-kin`, `-town-distrust`) and may start a
       street scene (`${seed}:streets:${index}`, `streetChance`, persecuting towns ×`ruleWeight`, fitting scenes
@@ -773,37 +773,37 @@ why, the header says how the town sees the company, and a watchman scene can com
 
 ### Content (builder, outside the repo)
 
-- [X] T085 [US5] [US6] Street scenes (`since: 11`, kind `town`, places `town`): an audience with a welcoming ruler, a
+- [x] T085 [US5] [US6] Street scenes (`since: 11`, kind `town`, places `town`): an audience with a welcoming ruler, a
       hostile ruler's toll at the gate, a watcher who follows the company, three persecuted-town scenes (help the
       townsfolk or serve the ruler; a critical success can bring the ruler down), shut doors for a shunned company, a
       member welcomed by their own people, a member questioned by a distrustful town, one scene per faction kind,
       the adversary's agents in town (clues), a moot where nobody rules. Locale: peoples' town names, districts,
       factions, ruler kinds with gendered titles (`{{ruler:m|f|n}}` never used to agree other words), council names,
       tempers, rules, moods, regard words, `announce-town-kin` / `-town-distrust` in every voice; English and French.
-- [X] T086 [P] [US5] Extend `src/data/campaign.test.ts` ("spec 021 stage 5"): every town has a people, districts
+- [x] T086 [P] [US5] Extend `src/data/campaign.test.ts` ("spec 021 stage 5"): every town has a people, districts
       covering its buildings exactly, known factions; every faction, district, ruler kind, temper, rule, mood and
       regard word has its texts in both locales; street scenes are gated `since: 11` and their conditions are known;
       French rules; no digits.
 
 ### Interface
 
-- [X] T087 [US5] Town header in `ScenePage`: the people, the ruler (title and name, or nothing), the district of the
+- [x] T087 [US5] Town header in `ScenePage`: the people, the ruler (title and name, or nothing), the district of the
       building, the mood and how the town sees the company, all in words (`HintChip`s); `DecisionPanel` groups
       building rows under district headings and says why a shut building refuses (`campaign.reason.shunned` /
       `faction`).
-- [X] T088 [US5] Standing in words: `RegardChips` (peoples, factions and rulers met) in `CompanySheet` (and so in the
+- [x] T088 [US5] Standing in words: `RegardChips` (peoples, factions and rulers met) in `CompanySheet` (and so in the
       Journal's company tab); effect lines `effect.regard.*`, `effect.rulerFell`.
-- [X] T089 [P] [US5] Stubs `livingTownCampaign(options)` (a town with chosen people, regard, ruler), `streetCampaign(id)`;
+- [x] T089 [P] [US5] Stubs `livingTownCampaign(options)` (a town with chosen people, regard, ruler), `streetCampaign(id)`;
       stories (ScenePage in a living town, DecisionPanel with districts and refusals, CompanySheet with standing);
       page test `Campaign.towns.test.tsx` (header words, shut buildings with reasons, no digits, no odds).
 
 ## Phase 20: Polish (stage 5)
 
-- [X] T090 Simulation `src/content/campaign.towns.sim.test.ts` (300 campaigns × 3 arcs, rules 10 vs 11): street scenes
+- [x] T090 Simulation `src/content/campaign.towns.sim.test.ts` (300 campaigns × 3 arcs, rules 10 vs 11): street scenes
       per visit, rulers by kind, temper and rule, share of clues found in towns, refusals, game overs; record under
       R6 "Measured (stage 5)" in research.md and tune.
-- [X] T091 [P] Update `CLAUDE.md` with "Campaign spec 021, stage 5: living towns".
-- [ ] T092 Run `npm run test:run` (alone), typecheck, lint, build, `build-storybook`; small screenshots; mark tasks
+- [x] T091 [P] Update `CLAUDE.md` with "Campaign spec 021, stage 5: living towns".
+- [x] T092 Run `npm run test:run` (alone), typecheck, lint, build, `build-storybook`; small screenshots; mark tasks
       [X], open the PR, wait for green CI, squash-merge, sync.
 
 ## Dependencies (stage 5)
@@ -812,3 +812,21 @@ why, the header says how the town sees the company, and a watchman scene can com
   after T085. T087–T088 after T084; T089 after them. T090 after everything.
 
 Deferred to stage 8 (a town’s trouble): rulers tied to the adversary (`tie`), whose draw needs the arc's town list.
+
+## Stage 6: hubs (rules 14, US8)
+
+- [x] T093 Record the rules-13 fixture `src/content/__fixtures__/campaigns-021-rules13.json`; `PLOT_RULES = 14`,
+      `hasHubs` in `src/content/campaignPlot.ts`; replay it in `campaign.compat.test.ts`.
+- [x] T094 Types (`src/types/campaign.ts`): sizes hamlet and capital, `Town.since`, service `district`,
+      `Situation.districts`, `Villain.lair`, `tuning.hubs`, `state.town.district` / `hours`, `state.lairTown`, incidents.
+- [x] T095 Content (builder): three hamlets, two villages of two districts and a capital of six (`since: 14`), eight
+      incidents (each with an `auto` "stay" option), `lair: 'town'` villains, narrator lines `announce-lair-town[-won|-lost]`,
+      `towns.walked`.
+- [x] T096 Engine (`src/content/campaign.ts`): new towns only in new arcs, district step and walks (`districtHours`,
+      a day per full day of walking), incidents by size (`${seed}:incident:<index>`), the lair in a town
+      (`${seed}:lair:<arc>`, standing after the arc), `mapSize` for icons.
+- [x] T097 UI: district rows in `DecisionPanel` (headings "Choose a district" / "Districts"), the district in the
+      `ScenePage` header, the walk in the tale; missing approach labels (trick, charm, body).
+- [x] T098 Tests: `src/content/campaign.hubs.test.ts`, a district test in `DecisionPanel.test.tsx`; stubs
+      `townCampaign(name, walk)` and sturdier `noReturnCampaign` / `studyCampaign`.
+- [x] T099 Update `CLAUDE.md`; run every check; PR.

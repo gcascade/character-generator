@@ -6,6 +6,7 @@ import {
   startCampaign,
   startState,
   townDecision,
+  freeMembers,
 } from '../../src/content/campaign';
 import type {
   Act,
@@ -103,8 +104,16 @@ export const hungryCampaign = () => {
 };
 
 /** The company in the streets of a town (stage 3): Duskmoor, a city with most buildings, by default. */
-export const townCampaign = (name = 9) => {
+export const townCampaign = (
+  name = 9,
+  /** Spec 021 stage 6: walk the town district by district (rules ≥ 14); else every building is listed at once. */
+  walk = false,
+) => {
   const { campaign, state } = troubledCampaign();
+  if (!walk) {
+    const arc = campaign.arcs[state.arc];
+    campaign.arcs[state.arc] = { ...arc, rules: Math.min(arc.rules ?? 0, 13) };
+  }
   const copy = structuredClone(state);
   copy.situation = undefined;
   copy.place = { kind: 'town', name };
@@ -273,8 +282,9 @@ export const knowing = (campaign: Campaign, state: CampaignState) => {
 
 /** Spec 020 stage 2: the point of no return, after `prepared` preparations (strike chosen never, until then). */
 export const noReturnCampaign = (prepared = 0, rules?: number) => {
+  // At least two free members: one keeps the watch while the others sleep (alone, the watch passes by itself).
   let played = playUntil(
-    (s) => s.pending?.kind === 'noReturn',
+    (s) => s.pending?.kind === 'noReturn' && freeMembers(s).length > 1,
     'plot',
     playedCampaign(0, rules),
   );
@@ -320,11 +330,11 @@ export const studyCampaign = () => {
   const { campaign, state } = noReturnCampaign();
   let played = { campaign, state: knowing(campaign, structuredClone(state)) };
   played = choose(played.campaign, played.state, 0);
-  played = choose(played.campaign, played.state, 0);
-  // A watch night may ask something before the camp (spec 021 stage 3).
-  return played.state.pending?.kind === 'night'
-    ? choose(played.campaign, played.state, 0)
-    : played;
+  // The watch, and a watch night that may ask something (spec 021 stage 3), come before the camp when they come.
+  for (let n = 0; n < 3 && played.state.pending?.kind !== 'camp'; n++) {
+    played = choose(played.campaign, played.state, 0);
+  }
+  return played;
 };
 
 /** Spec 020 stage 3: a scene waiting under the given weather (snow only falls in winter). */

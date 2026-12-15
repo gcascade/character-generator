@@ -678,6 +678,24 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   the arc, `owed` with a drawn interest); duels start from drawn resolves (`duelSpread`, `${seed}:duel:${arc}:resolve`).
   Tests in `campaign.infiltration.test.ts` and `campaignGrades.test.ts`.
 
+## Campaign spec 021, stage 6: hubs (rules 14)
+
+- `PLOT_RULES = 14`; rules-13 arcs are recorded in `src/content/__fixtures__/campaigns-021-rules13.json` and replayed
+  exactly. `hasHubs` = rules ≥ 14. Towns 12–17 (hamlets, two-district villages, the capital Highcrown) carry
+  `since: 14` and are only offered to new arcs (`newPlace(..., rules)`); `mapSize` draws hamlets as villages and capitals
+  as cities on the map.
+- Districts: in a town of several districts, `townDecision` first lists the districts (`district:<id>` rows, service
+  `district`), then the buildings of the one the company is in (`state.town.district`) and walks to the others. Each
+  walk adds `tuning.hubs.districtHours` (`town.hours`); a full day of walking passes a day. Walks are told by
+  `towns.walked`; `DecisionPanel` heads them "Choose a district" / "Districts"; the header names the district.
+- Incidents (`CAMPAIGN.incidents`, `Situation.districts`): on entering a district (or a town of one district) an
+  incident may break out (`${seed}:incident:<index>`, chance by size in `tuning.hubs.incidentChance`); every incident
+  has an `auto` "stay" option. Hunt-only agents weigh ×`huntAgents`.
+- Lairs in town: villains with `lair: 'town'` may wait in a town (`goToLair`, `${seed}:lair:<arc>`, a known town most
+  of the time) when the climax is drawn: `state.lairTown`, `announce-lair-town`; the arc's end moves that town's
+  standing (`lairStanding`, `announce-lair-town-won` / `-lost`).
+- `townCampaign(name, walk = false)` pins the arc to rules 13 unless `walk` is set (tests of the older flat list).
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

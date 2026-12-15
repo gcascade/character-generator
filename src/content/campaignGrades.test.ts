@@ -251,7 +251,7 @@ describe('graded rules', () => {
 describe('rules 13: no set caps, depths, sums or resolves', () => {
   it('lets a member carry every kind of injury, each once', () => {
     const { state } = playedCampaign();
-    expect(state.rules).toBe(13);
+    expect(state.rules).toBeGreaterThanOrEqual(13);
     const member = state.order[0];
     for (const id of ['limp', 'scar', 'blindEye', 'stiffHand'] as const) {
       expect(injure(state, member, id, 'x')).toBeDefined();

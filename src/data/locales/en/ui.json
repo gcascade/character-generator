@@ -1107,5 +1107,14 @@
   "campaign.jail.short": "for a few days",
   "campaign.jail.long": "for many days",
   "effect.driven": "Driven out of town",
-  "campaign.sneak.detail": "{building}, by another way"
+  "campaign.sneak.detail": "{building}, by another way",
+  "campaign.approach.trick": "Trickery",
+  "campaign.approach.charm": "Charm",
+  "campaign.approach.body": "Body",
+  "campaign.size.hamlet": "Hamlet",
+  "campaign.size.capital": "Capital",
+  "campaign.service.district": "Walk to {district}",
+  "campaign.district.here": "You are here",
+  "campaign.town.districts": "Districts",
+  "campaign.district.choose": "Choose a district"
 }

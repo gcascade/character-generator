@@ -82,6 +82,8 @@ const ScenePage: FC<ScenePageProps> = ({ campaign, state, children }) => {
   const standing = state.town ? standingOf(state, state.town.place) : 'neutral';
   const building = state.pending?.kind === 'service' && state.pending.building;
   const BuildingIcon = building ? BUILDING_ICONS[building] : undefined;
+  // Spec 021 stage 6: the district the company walks in, in a large town.
+  const district = state.town?.district;
   const danger = dangerHere(state);
   const sky =
     state.pending?.kind === 'situation' ? state.situation?.sky : undefined;
@@ -147,6 +149,11 @@ const ScenePage: FC<ScenePageProps> = ({ campaign, state, children }) => {
                 : t(`place.${place.kind}`)}{' '}
               · {t(`season.${season}`)}
             </Typography>
+            {district && (
+              <Typography variant="body2" title={t('campaign.district.here')}>
+                {CAMPAIGN_TEXTS[locale].living.districts[district]}
+              </Typography>
+            )}
             {building && BuildingIcon && (
               <Typography
                 variant="body2"

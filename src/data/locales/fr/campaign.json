@@ -10056,6 +10056,310 @@
         "failure": "La compagnie laisse la ville derrière elle, chassée.",
         "critical-failure": "La compagnie laisse la ville derrière elle, traquée."
       }
+    },
+    "inc-fire": {
+      "nodes": {
+        "start": {
+          "text": "De la fumée s’échappe d’une rangée de maisons, et la rue se remplit de cris. Une chaîne de seaux se forme au puits, trop courte et trop lente. Quelque part à l’étage, un enfant pleure. Personne n’a pensé à prévenir la garde.",
+          "options": {
+            "buckets": "Rejoindre la chaîne de seaux",
+            "rescue": "Entrer chercher l’enfant",
+            "stay": "Rester à l’écart"
+          },
+          "outcomes": {
+            "buckets": {
+              "critical-success": "{actor} prend la tête de la chaîne et la fait tourner. Le feu meurt avant d’atteindre la rue suivante, et les gens se souviennent de qui se tenait au plus près.",
+              "success": "{actor} passe des seaux jusqu’à en avoir les bras en feu. L’incendie s’éteint, et la rue remercie la compagnie.",
+              "failure": "{actor} tient la chaîne jusqu’à l’épuisement de tous. Le feu s’éteint de lui-même, de toute façon.",
+              "critical-failure": "Une poutre tombe, {actor} est trop près, et les étincelles laissent leur marque. Les maisons sont perdues quand même."
+            },
+            "rescue": {
+              "critical-success": "{actor} ressort de la fumée avec l’enfant, sans une égratignure, et toute la rue acclame. L’histoire sera racontée dans chaque taverne.",
+              "success": "{actor} ramène l’enfant, toussant et roussi. La mère ne veut plus lâcher les mains de la compagnie.",
+              "failure": "Dans la fumée, {actor} ne trouve pas l’escalier et ressort couvert de brûlures. Un voisin a déjà sauvé l’enfant.",
+              "critical-failure": "Les autres doivent sortir {actor} à bout de bras, la gorge pleine de fumée, une brûlure en travers du front. L’enfant n’a jamais été à l’étage."
+            },
+            "stay": {
+              "auto": "La compagnie regarde la fumée de loin. Le soir venu, les maisons ne sont plus que cendres, et personne ne lui en veut."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le feu est éteint, et la rue connaît les visages de la compagnie.",
+        "success": "Le feu est éteint.",
+        "failure": "L’incendie est fini, et personne ne remercie personne.",
+        "critical-failure": "L’incendie est fini, et la compagnie paie le prix d’être venue trop près.",
+        "stay": {
+          "auto": "La compagnie regarde la fumée de loin. Le soir venu, les maisons ne sont plus que cendres, et personne ne lui en veut."
+        }
+      }
+    },
+    "inc-riot": {
+      "nodes": {
+        "start": {
+          "text": "Une foule s’est rassemblée devant la maison des impôts, et les pierres volent déjà. Derrière la porte, les gardes sont peu nombreux et ont peur. Encore une pierre, et quelqu’un mourra sur ces marches. La compagnie est assez près pour qu’on la range d’un côté ou de l’autre.",
+          "options": {
+            "calm": "Parler à la foule",
+            "shield": "S’interposer",
+            "stay": "Rester à l’écart"
+          },
+          "outcomes": {
+            "calm": {
+              "critical-success": "{actor} grimpe sur une charrette et trouve les mots dont la foule avait besoin. Les pierres tombent une à une, et même les gardes approuvent.",
+              "success": "{actor} parle, et les premiers rangs écoutent. La foule se disperse en petits groupes qui grognent, et personne ne meurt.",
+              "failure": "{actor} parle, et la foule crie plus fort. Quelqu’un pointe du doigt : de quel côté est la compagnie ?",
+              "critical-failure": "Une pierre destinée aux gardes atteint {actor}. La foule décide que la compagnie est du côté des percepteurs."
+            },
+            "shield": {
+              "critical-success": "{actor} plante un bouclier sur les marches, et les plus hardis réfléchissent. La rue se vide sans une goutte de sang.",
+              "success": "{actor} tient les marches et y prend quelques coups. La foule abandonne la première.",
+              "failure": "{actor} repousse trop fort, et ce sont les gardes qu’on accuse. Puis la compagnie.",
+              "critical-failure": "{actor} assomme un émeutier qui se révèle être le fils d’un maître de guilde. Les noms de la compagnie sont affichés à la porte."
+            },
+            "stay": {
+              "auto": "La compagnie prend une autre rue. Derrière elle, les cris durent jusque tard dans la soirée."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La place a retrouvé son calme, et la compagnie y est pour quelque chose.",
+        "success": "La place a retrouvé son calme.",
+        "failure": "L’émeute s’épuise d’elle-même, et personne ne remercie la compagnie.",
+        "critical-failure": "L’émeute est finie, et la compagnie se retrouve du mauvais côté.",
+        "stay": {
+          "auto": "La compagnie prend une autre rue. Derrière elle, les cris durent jusque tard dans la soirée."
+        }
+      }
+    },
+    "inc-murder": {
+      "nodes": {
+        "start": {
+          "text": "Un corps gît dans le caniveau au bout d’une ruelle, et quelques badauds l’entourent sans rien toucher. La garde n’est pas encore venue. Le mort a les mains pleines d’encre, et sa bourse est toujours sur lui. Celui qui a fait ça était pressé, ou voulait qu’on trouve le corps.",
+          "options": {
+            "search": "Examiner le corps",
+            "ask": "Interroger les badauds",
+            "stay": "Passer son chemin"
+          },
+          "outcomes": {
+            "search": {
+              "critical-success": "{actor} trouve un billet plié cousu dans la doublure du manteau, et ce qu’il dit compte pour la querelle de la compagnie. La garde arrive pour trouver le crime à moitié résolu.",
+              "success": "{actor} remarque les traces de bottes et la manche déchirée, et reconstitue le chemin du mort. Cela vaut la peine de s’en souvenir.",
+              "failure": "{actor} regarde, et n’apprend rien que la foule ne sache déjà. La garde arrive et renvoie tout le monde chez soi.",
+              "critical-failure": "La garde arrive au moment où {actor} fouille les poches du mort. Les explications prennent longtemps."
+            },
+            "ask": {
+              "critical-success": "{actor} trouve le seul témoin qui a vu le visage du tueur, et ce nom dit quelque chose à la compagnie. Le témoin n’attendait qu’une chose : qu’on lui pose la question.",
+              "success": "{actor} écoute tout le monde, et la rue est contente que quelqu’un l’ait fait. Quelques visages dans la foule lui souriront la prochaine fois.",
+              "failure": "{actor} pose des questions, et soudain personne n’a rien vu. Les portes se ferment l’une après l’autre.",
+              "critical-failure": "{actor} pose une question de trop, et la rumeur court que la compagnie en sait plus qu’elle ne le dit. Le soir venu, l’histoire a grossi en passant de bouche en bouche."
+            },
+            "stay": {
+              "auto": "La compagnie passe son chemin. Au matin, le meurtre est sur toutes les lèvres, et personne ne sait rien."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie quitte la ruelle en sachant une chose qu’elle ignorait.",
+        "success": "La compagnie quitte la ruelle avec un peu plus qu’en arrivant.",
+        "failure": "La ruelle garde son secret.",
+        "critical-failure": "La ruelle garde son secret, et la rue parle de la compagnie à la place.",
+        "stay": {
+          "auto": "La compagnie passe son chemin. Au matin, le meurtre est sur toutes les lèvres, et personne ne sait rien."
+        }
+      }
+    },
+    "inc-festival": {
+      "nodes": {
+        "start": {
+          "text": "Des guirlandes traversent la rue, et tout le quartier est dehors : musique, viande à la broche, théâtre de marionnettes, course de cochons. Tout le monde est de bonne humeur, et chaque bourse pend mollement. Quelque part, un violoneux lance un air que tout le monde semble connaître. C’est un bon jour pour se faire des amis, ou pour faire de l’argent.",
+          "options": {
+            "join": "Se joindre à la fête",
+            "pockets": "Travailler la foule",
+            "stay": "Rester en marge"
+          },
+          "outcomes": {
+            "join": {
+              "critical-success": "{actor} gagne la course de cochons, le concours de danse et porte un toast à la ville. À la nuit tombée, la compagnie a des amis à chaque coin de rue.",
+              "success": "{actor} boit, danse et chante faux. Le quartier décide que la compagnie est de bonne compagnie.",
+              "failure": "{actor} se joint à la fête, et la journée passe agréablement. Personne ne s’en souviendra.",
+              "critical-failure": "{actor} boit trop et insulte la mère du brasseur. L’histoire fait le tour plus vite que la bière."
+            },
+            "pockets": {
+              "critical-success": "{actor} traverse la foule comme une brise, et revient les poches pleines des pièces des autres. Personne ne sent rien.",
+              "success": "{actor} subtilise quelques bourses pendant que les marionnettes se battent. Personne ne remarque rien avant longtemps.",
+              "failure": "Un marchand surprend {actor} la main dans une bourse. La compagnie quitte la fête sous des regards durs.",
+              "critical-failure": "Une main se referme sur le poignet qui fouillait la poche d’un inconnu : c’est {actor}. La garde prend les noms, et les garde."
+            },
+            "stay": {
+              "auto": "La compagnie reste en marge et regarde la ville s’amuser. Personne n’y trouve à redire, et personne ne se souvient de la compagnie non plus."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La fête dure tard, et la compagnie en fait partie.",
+        "success": "La fête continue, un peu plus joyeuse.",
+        "failure": "La fête continue sans la compagnie.",
+        "critical-failure": "La fête continue, et la compagnie n’y est plus la bienvenue.",
+        "stay": {
+          "auto": "La compagnie reste en marge et regarde la ville s’amuser. Personne n’y trouve à redire, et personne ne se souvient de la compagnie non plus."
+        }
+      }
+    },
+    "inc-plague": {
+      "nodes": {
+        "start": {
+          "text": "Des croix à la craie marquent la moitié des portes de la rue, et les guérisseurs ne viennent plus. On tousse derrière les volets. Quelqu’un a cloué un chiffon au puits, où plus personne ne puise. Les rares passants marchent vite et ne lèvent pas les yeux.",
+          "options": {
+            "tend": "Soigner les malades",
+            "source": "Chercher la cause",
+            "stay": "Contourner la rue"
+          },
+          "outcomes": {
+            "tend": {
+              "critical-success": "{actor} travaille toute la nuit, et au matin la fièvre tombe dans une maison après l’autre. La rue ne l’oubliera pas.",
+              "success": "{actor} prépare des tisanes, baigne et veille, et quelques malades se relèvent. Les portes restent entrouvertes.",
+              "failure": "{actor} soigne les malades, et la fièvre passe d’eux à la compagnie. Au matin, quelqu’un dans la compagnie tousse aussi.",
+              "critical-failure": "{actor} travaille jusqu’à s’endormir parmi les malades, et se réveille avec une fièvre brûlante. Les autres emportent la fièvre avec eux."
+            },
+            "source": {
+              "critical-success": "{actor} remonte la maladie jusqu’au puits, et jusqu’à celui qui l’a empoisonné. La marque de l’empoisonneur, la compagnie l’a déjà vue.",
+              "success": "{actor} trouve le rat mort dans la citerne. On nettoie le puits, et la toux ralentit.",
+              "failure": "{actor} lit tous les livres sur les fièvres et ne trouve rien. La fièvre garde son secret.",
+              "critical-failure": "En goûtant l’eau, {actor} boit dans la mauvaise coupe. À la nuit tombée, la fièvre est dans la compagnie."
+            },
+            "stay": {
+              "auto": "La compagnie passe par la rue voisine, et retient son souffle jusqu’à ce que les croix soient loin derrière. Personne n’arrête la compagnie, et personne ne la remercie."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La rue respire de nouveau, grâce à la compagnie.",
+        "success": "La rue respire un peu mieux.",
+        "failure": "La rue ne va pas mieux, et la compagnie en emporte un peu.",
+        "critical-failure": "La rue ne va pas mieux, et la compagnie emporte la fièvre avec elle.",
+        "stay": {
+          "auto": "La compagnie passe par la rue voisine, et retient son souffle jusqu’à ce que les croix soient loin derrière. Personne n’arrête la compagnie, et personne ne la remercie."
+        }
+      }
+    },
+    "inc-raid": {
+      "nodes": {
+        "start": {
+          "text": "Les cloches sonnent sur les remparts : des cavaliers à la porte, une bande de pillards venue pour les greniers. La garde est débordée, et les habitants s’arment de tout ce qu’ils trouvent. Du haut des remparts, la poussière des cavaliers est déjà proche. Quiconque sait tenir une arme est attendu à la porte.",
+          "options": {
+            "defend": "Tenir la porte",
+            "archers": "Tirer depuis les remparts",
+            "stay": "S’abriter en attendant"
+          },
+          "outcomes": {
+            "defend": {
+              "critical-success": "{actor} tient la porte à la tête des habitants, et les pillards s’y brisent. On en fera des chansons.",
+              "success": "{actor} se bat sous la porte jusqu’à ce que les pillards renoncent, et en garde une entaille. La ville se souviendra de ceux qui se tenaient là.",
+              "failure": "{actor} tient la porte et se fait renverser par les chevaux. Les pillards repartent avec quelques sacs.",
+              "critical-failure": "Dès la première charge, {actor} tombe sous les sabots. Les pillards emportent ce qu’ils étaient venus chercher."
+            },
+            "archers": {
+              "critical-success": "{actor} fait tomber le chef des pillards de sa monture, et les autres tournent bride. Depuis la porte, les habitants acclament.",
+              "success": "{actor} tient les pillards à distance des murs jusqu’à ce qu’ils se lassent. Le grain reste dans les greniers.",
+              "failure": "{actor} tire jusqu’à vider son carquois, et les pillards prennent leur temps. Quelques charrettes de grain partent avec eux.",
+              "critical-failure": "{actor} se penche trop, et une flèche répond. La blessure n’est pas profonde, mais elle saigne."
+            },
+            "stay": {
+              "auto": "La compagnie s’abrite dans une cave jusqu’à ce que les cloches se taisent. La ville remarque qui n’est pas venu aux remparts."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Les pillards sont partis, et la ville a une dette envers la compagnie.",
+        "success": "Les pillards sont partis.",
+        "failure": "Les pillards emportent une partie du grain, et la compagnie est à bout.",
+        "critical-failure": "Les pillards emportent ce qu’ils voulaient, et la compagnie est blessée.",
+        "stay": {
+          "auto": "La compagnie s’abrite dans une cave jusqu’à ce que les cloches se taisent. La ville remarque qui n’est pas venu aux remparts."
+        }
+      }
+    },
+    "inc-execution": {
+      "nodes": {
+        "start": {
+          "text": "Un échafaud se dresse sur la place, et une foule attend en silence. Le condamné est jeune et dévisage les gens, comme si l’un d’eux lui devait quelque chose. Le héraut lit une accusation à laquelle personne ne croit. Le tambour est déjà en train de tendre sa peau.",
+          "options": {
+            "free": "Libérer le prisonnier",
+            "listen": "Écouter la foule",
+            "stay": "Détourner les yeux"
+          },
+          "outcomes": {
+            "free": {
+              "critical-success": "{actor} coupe la corde dans la confusion, et le prisonnier disparaît dans la foule. Avant de partir, il murmure ce que la compagnie avait besoin d’entendre.",
+              "success": "{actor} sème la confusion, et le prisonnier s’échappe. Les gardes sont sûrs que quelqu’un l’a aidé.",
+              "failure": "{actor} s’approche assez pour attirer les regards, pas assez pour aider. Le soir, les visages de la compagnie sont dessinés à la porte.",
+              "critical-failure": "On fait tomber {actor} des marches de l’échafaud, et la compagnie fuit, les gardes aux trousses. Derrière elle, on ramène le prisonnier à la corde."
+            },
+            "listen": {
+              "critical-success": "{actor} entend qui a vraiment dénoncé le prisonnier, et ce nom compte pour la compagnie. C’est un nom que la compagnie a déjà entendu.",
+              "success": "{actor} écoute les murmures et apprend quels hommes ont bâti l’échafaud. Cela vaut la peine de savoir quelle main se cache derrière.",
+              "failure": "{actor} écoute, et n’entend que la peur. Ici, personne n’ose rien dire.",
+              "critical-failure": "Un garde surprend {actor} à écouter de trop près, et une description part au château. La compagnie s’en va avant que le tambour se taise."
+            },
+            "stay": {
+              "auto": "La compagnie détourne les yeux. Derrière elle, le tambour roule, puis se tait."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La place se vide, et la compagnie en emporte quelque chose.",
+        "success": "La place se vide.",
+        "failure": "La place se vide, et on surveille la compagnie qui s’en va.",
+        "critical-failure": "La place se vide, et la compagnie s’enfuit.",
+        "stay": {
+          "auto": "La compagnie détourne les yeux. Derrière elle, le tambour roule, puis se tait."
+        }
+      }
+    },
+    "inc-agents": {
+      "nodes": {
+        "start": {
+          "text": "Des inconnus en capes grises tracent des signes à la craie sur les portes, deux rues plus loin, puis repartent vite. Quels que soient leurs maîtres, ces signes sont ceux que la compagnie a appris à craindre. Personne d’autre dans la rue ne semble les remarquer. Dans un instant, ils auront disparu.",
+          "options": {
+            "follow": "Les suivre",
+            "confront": "En attraper un",
+            "stay": "Les laisser partir"
+          },
+          "outcomes": {
+            "follow": {
+              "critical-success": "{actor} les suit jusqu’à une porte de cave, et en entend assez à travers pour changer les plans de la compagnie. Les agents ne sauront jamais qu’on les a suivis.",
+              "success": "{actor} les suit assez loin pour apprendre où ils se retrouvent. C’est une porte dont il vaut la peine de se souvenir.",
+              "failure": "{actor} les perd dans la foule. Des capes grises, il y en a partout, et aucune n’est la leur.",
+              "critical-failure": "{actor} les suit droit vers leurs couteaux, et s’en tire avec une entaille. Les agents disparaissent avant qu’on puisse les arrêter."
+            },
+            "confront": {
+              "critical-success": "{actor} plaque l’un d’eux contre un mur, et l’homme terrifié parle. La rue est contente de les voir partir.",
+              "success": "{actor} en attrape un, et obtient un nom avant que les autres l’emmènent. Ce nom, la compagnie l’entendra de nouveau.",
+              "failure": "{actor} en attrape un, et les autres reviennent le chercher, couteau en main. La compagnie doit lâcher prise et reculer.",
+              "critical-failure": "{actor} saisit le mauvais homme, un cordonnier, et la rue se retourne contre la compagnie pendant que les agents filent. Il faut longtemps pour calmer les voisins du cordonnier."
+            },
+            "stay": {
+              "auto": "La compagnie les laisse partir. Le soir, les signes sont sur une douzaine de portes de plus."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie en sait plus sur son ennemi que ce matin.",
+        "success": "La compagnie en sait un peu plus sur son ennemi.",
+        "failure": "Les agents sont partis, et les signes restent sur les portes.",
+        "critical-failure": "Les agents sont partis, et la compagnie est blessée et accusée.",
+        "stay": {
+          "auto": "La compagnie les laisse partir. Le soir, les signes sont sur une douzaine de portes de plus."
+        }
+      }
     }
   },
   "villains": {
@@ -10614,6 +10918,18 @@
       "announce-town-distrust": [
         "Les regards suivent {actor} dans chaque rue.",
         "Ici, personne ne fait confiance au peuple dont vient {actor}, et personne ne s’en cache."
+      ],
+      "announce-lair-town": [
+        "La piste s’arrête entre des murs : {villain} attend en pleine ville, et {place} ne se doute de rien.",
+        "Ni grotte ni tour : {villain} se cache en pleine ville, et {place} l’abrite sans le savoir."
+      ],
+      "announce-lair-town-won": [
+        "{Place} s’éveille libre, et chaque fenêtre s’allume pour la compagnie.",
+        "La nouvelle court dans les rues : la compagnie a réussi, et {place} le sait."
+      ],
+      "announce-lair-town-lost": [
+        "{Place} a vu la compagnie échouer, et ne l’oubliera pas.",
+        "Dans les rues, {place} ferme ses portes sans bruit sur le passage de la compagnie."
       ]
     },
     "epic": {
@@ -10902,6 +11218,15 @@
       "announce-town-distrust": [
         "De vieilles rancunes s’éveillent quand {actor} passe la porte !",
         "La ville se souvient d’une ancienne querelle, et dévisage {actor}."
+      ],
+      "announce-lair-town": [
+        "Derrière les murs et les foules se cache l’ennemi : {villain} règne dans l’ombre, et {place} tremble sans le savoir !"
+      ],
+      "announce-lair-town-won": [
+        "Les cloches sonnent, {place} respire enfin, et ses rues chantent le nom de la compagnie !"
+      ],
+      "announce-lair-town-lost": [
+        "Une ombre tombe sur les toits, et {place} détourne le visage de la compagnie."
       ]
     },
     "sarcastic": {
@@ -11184,6 +11509,15 @@
       "announce-town-distrust": [
         "Personne n’aime les gens comme {actor}, ici. Charmant endroit.",
         "Les habitants lancent à {actor} ce regard. Vous savez lequel."
+      ],
+      "announce-lair-town": [
+        "Un repaire avec des voisins. {villain} habite {place}, entre une boulangerie et un tailleur."
+      ],
+      "announce-lair-town-won": [
+        "{Place} vous remercie. Pendant une semaine environ. Profitez-en."
+      ],
+      "announce-lair-town-lost": [
+        "{Place} a tout vu. Depuis ses fenêtres. Avec des avis sur la question."
       ]
     }
   },
@@ -11287,7 +11621,13 @@
       "Creux-Gris",
       "Landebrune",
       "Beaupré",
-      "Chardonbourg"
+      "Chardonbourg",
+      "Froidesource",
+      "Bout-de-Pépin",
+      "Repos-de-l’Enclume",
+      "Bricolin",
+      "Poteau-Rouge",
+      "Hautecouronne"
     ],
     "ruins": [
       "l'abbaye engloutie",
@@ -11332,7 +11672,13 @@
       "Creux-Gris se niche dans un repli des collines, sous la fumée de ses forges. On s'y bat pour le plaisir et on y prie pour la chance.",
       "Landebrune est une vaste cité au bord de la lande, toute en flèches, marchés et ruelles où l'on peut tout acheter.",
       "Beaupré est un bourg agréable de haies, de vergers et de foires aux chevaux, fier de son sanctuaire des moissons.",
-      "Chardonbourg est un hameau de gens rudes, avec une forge et un sanctuaire au bord de la route, et pas grand-chose d'autre."
+      "Chardonbourg est un hameau de gens rudes, avec une forge et un sanctuaire au bord de la route, et pas grand-chose d'autre.",
+      "Froidesource, c’est un puits, une auberge et six maisons appuyées les unes aux autres contre le vent. L’aubergiste est aussi le meunier, le bailli et la commère.",
+      "Bout-de-Pépin, c’est là où la route cesse de faire semblant. Une haie, un jardin d’herbes, une auberge à porte ronde, et une guérisseuse qui demande des nouvelles des pieds de chacun.",
+      "Repos-de-l’Enclume, c’est une forge entourée de quelques maisons à demi creusées dans la colline. La fumée ne s’arrête jamais, le marteau non plus.",
+      "Bricolin compte plus d’horloges que d’habitants, et aucune n’est d’accord avec les autres. Le sanctuaire sur la butte garde sa propre heure.",
+      "Poteau-Rouge a poussé autour d’un poteau peint où les caravanes payaient leur passage. Le poteau est toujours là, et ceux qui encaissent aussi.",
+      "Hautecouronne s’étale sur sept collines et un port, et chaque quartier se croit la vraie ville. Le palais les regarde tous de haut."
     ],
     "enter": {
       "merchant": [
@@ -11419,7 +11765,8 @@
       "rumour-spy": "On dit que quelqu'un pose des questions sur la compagnie, et paie bien pour les réponses.",
       "rumour-buried-library": "On dit qu'une bibliothèque dort sous les vieilles ruines, ses livres encore au sec.",
       "rumour-champion": "On dit qu'un champion errant défie les voyageurs sur la route, et paie ceux qui le battent."
-    }
+    },
+    "walked": "La compagnie traverse la ville à pied, par des rues qui n’en finissent pas. Prochaine étape : {district}."
   },
   "openings": {
     "prologue": [

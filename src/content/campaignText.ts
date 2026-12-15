@@ -969,6 +969,13 @@ const townLine = (entry: Entry, campaign: Campaign, locale: Locale) => {
   const towns = CAMPAIGN_TEXTS[locale].towns;
   if (entry.kind === 'town') {
     if (entry.building) return towns.went[entry.building] ?? '';
+    // Spec 021 stage 6: a walk to another district of a large town.
+    if (entry.service === 'district' && entry.district) {
+      return towns.walked.replace(
+        '{district}',
+        CAMPAIGN_TEXTS[locale].living.districts[entry.district],
+      );
+    }
     return entry.place
       ? towns.leave.replace('{place}', placeName(entry.place, locale))
       : '';
@@ -1379,6 +1386,8 @@ export const placeAt = (state: CampaignState, index: number): Place => {
       arc += 1;
       roads = 0;
     } else if (entry.kind === 'crossroads' && entry.place) roads += 1;
+    // Spec 021 stage 6: the confrontation took the company to its adversary's town.
+    else if (entry.announce === 'lair-town' && entry.place) roads += 1;
   }
   const stops = state.trail.filter((s) => s.arc === arc);
   return (stops[roads] ?? stops.at(-1) ?? { place: state.place }).place;
