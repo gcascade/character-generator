@@ -316,10 +316,10 @@ describe('campaign content (spec 018)', () => {
   });
 
   it('never makes a participle or adjective agree with a name whose gender it cannot know', () => {
-    // "{actor} est allé", "{villain} n'est pas resté": the name's gender varies, so such texts say it otherwise
-    // (or use a {{actor:m|f|n}} selection).
+    // "{actor} est allé", "{villain} n'est pas resté", "{actor} revient fatigué": the name's gender varies, so such
+    // texts say it otherwise (or use a {{actor:m|f|n}} selection). Spec 022: more verbs and placeholders.
     const agreeing =
-      /\{(actor|other|villain)\} (?:n[’']|ne )?(?:est|était|sera|a été|reste|restera|semble|devient)(?: pas| plus| déjà| bien| trop| tout)* (?:\p{L}+(?:é|ée|és|ées)|assis|pris|mis|seul|seule|prêt|prête|fort|forte|sûr|sûre)(?!\p{L})/u;
+      /\{(actor|other|villain|npc|name|lieutenant|creditor|foe|ruler|member|first|Actor|Other|Villain|Npc|Name|Lieutenant|Creditor|Foe|Ruler)\} (?:n[’']|ne )?(?:est|était|sera|a été|reste|restera|resta|semble|semblait|paraît|devient|revient|reviendra|repart|rentre|ressort|sort|arrive|demeure|part|tombe|finit|s[’']endort|se retrouve|se sent)(?: pas| plus| déjà| bien| trop| tout| enfin| encore| presque| à peine)* (?!jamais|parmi|aussi|ainsi|depuis|puis|lui|sous|aucun|chacun)(?:\p{L}+(?:é|ée|és|ées)|\p{L}{3,}(?:i|ie|is|ies|u|ue)|assis|pris|mis|seul|seule|prêt|prête|fort|forte|sûr|sûre|las|lasse|épuisé|heureux|heureuse|soulagé|ravi|furieux|furieuse|content|contente|blessé|vivant|vivante|mort|morte)(?!\p{L})/u;
     for (const [path, text] of strings(fr)) {
       expect(text, path).not.toMatch(agreeing);
     }

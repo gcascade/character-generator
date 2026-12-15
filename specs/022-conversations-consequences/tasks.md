@@ -1,0 +1,47 @@
+# Tasks: Conversations and consequences (spec 022)
+
+**Input**: [spec.md](./spec.md), [plan.md](./plan.md), [research.md](./research.md), [data-model.md](./data-model.md)
+
+Stages are delivered one pull request each. Stage 1 below; stages 2–4 are appended when they start.
+
+## Stage 1: fixes, real loot, clues told in full (rules 15)
+
+### Foundations
+
+- [x] T001 Record rules-14 arcs in `src/content/__fixtures__/campaigns-022-rules14.json` (`RECORD_FIXTURES`), replay
+      them in `src/content/campaign.compat.test.ts`; `PLOT_RULES = 15` and `hasLoot` (rules ≥ 15) in
+      `src/content/campaignPlot.ts`.
+- [x] T002 Types in `src/types/campaign.ts`: `LootSize = 'small' | 'good' | 'rich'`, `SceneOption.loot?: LootSize`,
+      `Tuning.loot` (gold bands, item chance and rare chance per size), `AppliedEffect` `{ kind: 'loot', item?, gold?,
+member?, sold? }`.
+
+### US5 — text fixes (P3, all rules: rendering and texts only)
+
+- [x] T003 [US5] French line `errand-temple-vigil` success: no agreement with `{actor}` (builder
+      `scratchpad/loot_content.py`), and every other line the stricter test finds.
+- [x] T004 [US5] Stricter test in `src/data/campaign.test.ts`: `{placeholder}` + verb of state (revient, repart,
+      rentre, reste, semble, paraît, sort, arrive, est, demeure) + a masculine adjective or participle, unless a gender
+      selection follows.
+- [x] T005 [US5] No doubled period: effect labels lose their final period before being joined
+      (`src/content/campaignChronicle.ts`, anywhere labels are joined into a sentence); test.
+
+### US3 — loot and clues told (P2)
+
+- [x] T006 [US3] `src/content/campaignLoot.ts`: `lootOf(seed, index, size, critical)` → gold within the size's band
+      or an item (`STARTING_ITEMS`, rare arena items with the size's rare chance), drawn on `${seed}:loot:${index}`; a
+      critical success draws one size richer.
+- [x] T007 [US3] Engine (`src/content/campaign.ts`): on success or better of an option with `loot` (rules ≥ 15), give
+      the item to the actor, else the free member with room, else sell it for half its price (told); gold as gold.
+- [x] T008 [US3] Rendering: `lootLine` (locale `loot.item`, `loot.sold`, `loot.gold.<size>`, gold in words, no digits)
+      appended to the outcome in `renderEntry`; `effectText` label for `loot`; the clue's `found` sentence appended to the
+      outcome whenever an entry found a clue (`clueLine`, every rules version).
+- [x] T009 [US3] Content (builder): `loot` on chest, cache and search options (strongbox, house, cave, graves, hut,
+      bones, mill wheel, spoiled camp, the dinner's house).
+- [x] T010 [US3] Tests: `src/content/campaign.loot.test.ts` (draw bands, critical richer, full bags sell, older rules
+      give nothing extra, 100% of looted successes give gold or an item over many seeds); `OutcomeView` / tale test that
+      a found clue's sentence is told.
+
+### Polish
+
+- [x] T011 Update `CLAUDE.md` ("Campaign spec 022, stage 1"); run `npm run test:run` (alone), typecheck, lint, build,
+      build-storybook; PR.

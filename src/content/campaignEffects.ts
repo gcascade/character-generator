@@ -69,6 +69,26 @@ export const effectText = (
         }),
         hint: '',
       };
+    case 'loot':
+      // Spec 022 stage 1: a find kept, sold on the spot, or gold.
+      if (effect.item && !effect.sold) {
+        return {
+          label: t('effect.item', {
+            name,
+            item: itemName(effect.item, locale),
+          }),
+          hint: '',
+        };
+      }
+      return {
+        label: effect.item
+          ? t('effect.loot.sold', {
+              item: itemName(effect.item, locale),
+              value: signed(effect.gold ?? 0),
+            })
+          : t('effect.gold', { value: signed(effect.gold ?? 0) }),
+        hint: effect.item ? t('campaign.hint.lootSold') : '',
+      };
     case 'item':
     case 'loseItem':
       return {

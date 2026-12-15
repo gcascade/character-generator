@@ -47,6 +47,7 @@ import {
   type BuildingKind,
   type CompanyFlag,
   type DistrictId,
+  type LootSize,
   type CureTarget,
   type ServiceKind,
   type Passive,
@@ -60,6 +61,7 @@ import {
   SEASONS,
 } from '../types/campaign';
 import { ARENA, CAMPAIGN, CAMPAIGN_TEXTS, STARTING_ITEMS } from './data';
+import { lootOf } from './campaignLoot';
 import { withDepth } from './depth';
 import { generateRandomCharacter } from './generate';
 import { generateNpc } from './npc';
@@ -75,6 +77,7 @@ import {
   hasGradedCosts,
   hasGradedRules,
   hasHubs,
+  hasLoot,
   hasInfiltration,
   hasPace,
   PLOT_RULES,
@@ -3251,6 +3254,14 @@ const resolveSituation = (
   }
   if (option.cost?.days) applyEffect(ctx, { days: option.cost.days });
   for (const effect of result.effects) applyEffect(ctx, effect);
+  // Spec 022 stage 1: a chest, a cache or a search that succeeds really gives something.
+  if (
+    option.loot &&
+    (outcome === 'success' || outcome === 'critical-success') &&
+    hasLoot(campaign, state.arc)
+  ) {
+    findLoot(ctx, option.loot, outcome);
+  }
   if (hasAfflictions(campaign, state.arc)) {
     afflictionsAfter(ctx, view, option, outcome, duelMode, !!rolls);
   }
@@ -4489,6 +4500,49 @@ export const stockOf = (
   }
   const sells = data.sells ?? [];
   return data.stock ? random.shuffle([...sells]).slice(0, data.stock) : sells;
+};
+
+/**
+ * Spec 022 stage 1: the find goes to whoever found it, else to a free member with room; with every bag full it is sold
+ * on the spot for what a buyer would pay. Gold is gold.
+ */
+const findLoot = (
+  ctx: Context,
+  size: LootSize,
+  outcome: 'success' | 'critical-success',
+) => {
+  const { state, campaign } = ctx;
+  const loot = lootOf(campaign.seed, state.index, size, outcome);
+  if (loot.item) {
+    const room = (id: string) => state.members[id].items.length < T.maxItems;
+    const free = freeMembers(state);
+    const member =
+      ctx.actor && free.includes(ctx.actor) && room(ctx.actor)
+        ? ctx.actor
+        : free.find(room);
+    if (member) {
+      state.members[member].items.push(loot.item);
+      ctx.applied.push({
+        kind: 'loot',
+        size: loot.size,
+        item: loot.item,
+        member,
+      });
+      return;
+    }
+    const gold = Math.max(1, Math.floor(basePrice(loot.item) * T.sellRate));
+    state.gold += gold;
+    ctx.applied.push({
+      kind: 'loot',
+      size: loot.size,
+      item: loot.item,
+      sold: true,
+      gold,
+    });
+    return;
+  }
+  state.gold += loot.gold!;
+  ctx.applied.push({ kind: 'loot', size: loot.size, gold: loot.gold });
 };
 
 /** The town's buildings, in their order, then "Leave". */

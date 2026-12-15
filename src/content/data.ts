@@ -54,7 +54,7 @@ import type {
 } from '../types/character';
 import type { BalanceArea } from '../types/party';
 import type { NpcSection, Occupation } from '../types/npc';
-import type { CastRole } from '../types/campaign';
+import type { CastRole, LootSize } from '../types/campaign';
 import type { GenderedText } from './renderText';
 import type {
   AilmentId,
@@ -559,6 +559,12 @@ export type CampaignTexts = {
   /** Place names per kind (stage 2); a place stores an index in its kind's list. */
   places: Record<PlaceKind, string[]>;
   /** Crossroads: the prompt per place kind, and the journal lines (`{place}`). */
+  /** Spec 022 stage 1: what a find held (`{actor}`, `{theItem}`), gold in words by size. */
+  loot: {
+    item: string[];
+    sold: string[];
+    gold: Record<LootSize, string[]>;
+  };
   roads: {
     prompt: Record<PlaceKind, string>;
     took: string;

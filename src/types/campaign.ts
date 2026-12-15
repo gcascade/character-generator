@@ -768,8 +768,15 @@ export type SceneOption = {
   costs?: CostKind[];
   /** Spec 021 stage 4: what it asks of its leader (besides the tags its skill and approach imply). */
   tags?: AfflictionTag[];
+  /** Spec 022 stage 1 (rules ≥ 15): a success finds gold or an item of this size (richer on a critical success). */
+  loot?: LootSize;
   outcomes: Partial<Record<Outcome, Result>>;
 };
+
+/** Spec 022 stage 1: how rich a find is. */
+export type LootSize = 'small' | 'good' | 'rich';
+
+export const LOOT_SIZES: readonly LootSize[] = ['small', 'good', 'rich'];
 
 export type SceneNode = {
   options: SceneOption[];
@@ -1029,6 +1036,11 @@ export type Tuning = {
   grades: GradesTuning;
   /** Spec 021 stage 6: walking between districts, incidents by size, the town that hid a lair. */
   hubs: HubsTuning;
+  /** Spec 022 stage 1: gold bands, and the chances of an item and of a rare one, by size. */
+  loot: Record<
+    LootSize,
+    { gold: [number, number]; item: number; rare: number }
+  >;
   /** Spec 020 stage 3: the sky's weights per season, and what it does to rolls (`'*'` = every other skill). */
   sky: {
     weights: Record<
@@ -1538,6 +1550,15 @@ export type Entry = {
 
 /** What an effect did, for chips and the journal. */
 export type AppliedEffect =
+  /** Spec 022 stage 1: what a chest, a cache or a search gave (an item kept or sold on the spot, or gold). */
+  | {
+      kind: 'loot';
+      size: LootSize;
+      item?: string;
+      member?: string;
+      sold?: true;
+      gold?: number;
+    }
   | { kind: 'gold' | 'reputation' | 'supplies' | 'days'; value: number }
   | { kind: 'fatigue'; member: string; value: number }
   /** The company goes hungry: the worst hunger reached. */
