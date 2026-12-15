@@ -691,6 +691,7 @@ export const renderEntry = (
     );
     return [
       told,
+      ...clueLines(entry, campaign, locale),
       costLine(entry, state, campaign, locale, arc),
       afflictionLine(entry, state, campaign, locale),
     ]
@@ -789,6 +790,9 @@ export const renderEntry = (
   const said = entry.item ? sentenceCase(outcome) : outcome;
   return [
     said,
+    // Spec 022 stage 1: what was found, and what was learned, in full.
+    lootLine(entry, campaign, locale),
+    ...clueLines(entry, campaign, locale),
     costLine(entry, state, campaign, locale, arc),
     afflictionLine(entry, state, campaign, locale),
   ]
@@ -990,6 +994,47 @@ const townLine = (entry: Entry, campaign: Campaign, locale: Locale) => {
     .replaceAll('{theItem}', item ? itemThe(item, locale) : '');
   return entry.rumour ? `${told} ${towns.rumours[entry.rumour] ?? ''}` : told;
 };
+
+/** Spec 022 stage 1: what a chest, a cache or a search held, in words (gold never in digits). */
+export const lootLine = (entry: Entry, campaign: Campaign, locale: Locale) => {
+  const loot = entry.effects.find((e) => e.kind === 'loot');
+  if (!loot || loot.kind !== 'loot') return '';
+  const texts = CAMPAIGN_TEXTS[locale].loot;
+  const random = createRandom(`${campaign.seed}:loot:told:${entry.index}`);
+  if (!loot.item) return random.pick(texts.gold[loot.size]);
+  const member = loot.member && characterOf(campaign, loot.member);
+  return random
+    .pick(loot.sold ? texts.sold : texts.item)
+    .replaceAll('{actor}', member ? member.firstName : '')
+    .replaceAll('{theItem}', itemThe(loot.item, locale));
+};
+
+/** Spec 022 stage 1: a clue found in a scene is told in full at once (every rules version: rendering only). */
+export const clueLines = (entry: Entry, campaign: Campaign, locale: Locale) =>
+  entry.effects.flatMap((e) =>
+    e.kind === 'clue' && !e.studied
+      ? [
+          clueText(
+            campaign,
+            clueArcOf(campaign, e.clue),
+            e.clue,
+            'found',
+            locale,
+          ),
+        ].filter(Boolean)
+      : [],
+  );
+
+/** The arc a clue belongs to (its id is unique across the campaign). */
+const clueArcOf = (campaign: Campaign, id: string) =>
+  Math.max(
+    0,
+    campaign.arcs.findIndex((a) =>
+      CAMPAIGN.villains
+        .find((v) => v.id === a.villainId)
+        ?.clues?.some((c) => c.id === id),
+    ),
+  );
 
 /** The scene text an entry answered (for the journal). */
 export const renderEntryScene = (

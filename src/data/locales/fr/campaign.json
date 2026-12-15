@@ -4775,7 +4775,7 @@
             "share": {
               "critical-success": "Ils parlent jusqu'à l'aube, et la solitude se lève comme un brouillard. {other} n'a nulle part où aller, et décide de suivre {actor} sur sa route.",
               "success": "Du pain, du silence, puis quelques mots. Au matin, {other} fait route avec {actor}, comme si cela allait de soi.",
-              "failure": "{actor} est trop las et trop méfiant pour parler. Pourtant, {other} est là à l'aube, et ne demande pas la permission de suivre.",
+              "failure": "La fatigue et la méfiance empêchent {actor} de parler. Pourtant, {other} est là à l'aube, et ne demande pas la permission de suivre.",
               "critical-failure": "Au réveil, {actor} découvre que l'inconnu est parti, avec le pain. Le feu n'est plus que cendres."
             },
             "wary": {
@@ -4967,7 +4967,7 @@
           "outcomes": {
             "accept": {
               "critical-success": "L'ami ouvre un vieux coffre et tend un cadeau gardé depuis des années. {actor} revient le cœur plus léger et le sac plus lourd.",
-              "success": "Un repas chaud, un sac plein, et une accolade sur le seuil. {actor} revient reposé.",
+              "success": "Un repas chaud, un sac plein, et une accolade sur le seuil. {actor} revient avec des forces neuves.",
               "failure": "L'ami donne le peu qu'il a, et {actor} a honte de le prendre. Le sac est un peu plus plein.",
               "critical-failure": "De vieilles rancunes ressurgissent autour du vin. {actor} repart en colère, sans rien."
             },
@@ -5029,7 +5029,7 @@
           "outcomes": {
             "pray": {
               "critical-success": "À l'aube, les cierges brûlent droits et hauts, et le prêtre bénit {actor} les larmes aux yeux. Quelque chose de lourd s'est envolé.",
-              "success": "La nuit passe, longue et calme. {actor} revient fatigué, mais apaisé.",
+              "success": "La nuit passe, longue et calme. {actor} revient avec la fatigue d’une nuit blanche, mais l’esprit en paix.",
               "failure": "{actor} s'assoupit avant l'aube, et se réveille devant un prêtre déçu. Rien n'est perdu, sauf le sommeil.",
               "critical-failure": "Le courant d'air froid trouve {actor} dans le noir et laisse quelque chose derrière lui. Le prêtre évite ce regard."
             },
@@ -14220,6 +14220,24 @@
       "neutral": "indifférence",
       "liked": "estime",
       "honoured": "honneur"
+    }
+  },
+  "loot": {
+    "item": [
+      "Il y a là une trouvaille qui vaut la peine : {theItem}. {actor} s’en charge désormais.",
+      "Parmi le reste, une trouvaille encore en bon état : {theItem}. {actor} la prend en charge."
+    ],
+    "sold": [
+      "Il y a là une trouvaille qui vaut la peine : {theItem}. Les sacs sont pleins : elle part chez le premier acheteur venu."
+    ],
+    "gold": {
+      "small": [
+        "Il y a aussi quelques pièces, de quoi payer un repas ou deux."
+      ],
+      "good": ["Il y a aussi une bourse, et elle valait la peine."],
+      "rich": [
+        "Il y a aussi une bourse bien lourde : la compagnie ne manquera de rien pendant un moment."
+      ]
     }
   }
 }

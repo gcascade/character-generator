@@ -185,6 +185,8 @@ export const chronicleOf = (
       if (exit) lines.push({ text: exit, kind: 'plain' });
       const effects = shownEffects(entry.effects)
         .map((e) => effectText(e, campaign, t, locale).label)
+        // Spec 022 stage 1: a label that is a sentence ("… improves.") loses its period inside the list.
+        .map((label) => label.replace(/[.!]+$/, ''))
         .filter(Boolean);
       if (effects.length) {
         lines.push({

@@ -696,6 +696,20 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   standing (`lairStanding`, `announce-lair-town-won` / `-lost`).
 - `townCampaign(name, walk = false)` pins the arc to rules 13 unless `walk` is set (tests of the older flat list).
 
+## Campaign spec 022, stage 1: loot and clues told (rules 15)
+
+- Specs in `specs/022-conversations-consequences/` (later stages: conversations, town talks, harsh defeats).
+- `PLOT_RULES = 15`; rules-14 arcs are recorded in `src/content/__fixtures__/campaigns-022-rules14.json` and replayed
+  exactly. `hasLoot` = rules ≥ 15.
+- Loot (`src/content/campaignLoot.ts`): options with `loot` (`small`, `good`, `rich`) give, on success or better, gold
+  within `tuning.loot[size].gold` or an item (chance `item`, a rare arena item with chance `rare`), drawn on
+  `${seed}:loot:<index>`; a critical success is one size richer. The item goes to the actor, else a free member with
+  room, else is sold for half its price. Applied effect `{ kind: 'loot', size, item?, member?, sold?, gold? }`;
+  `lootLine` tells it (locale `loot`, gold in words, never digits).
+- Every found clue is told in full right after the outcome (`clueLines`, rendering only, every rules version).
+- Effect labels lose their final period inside the chronicle's list. The French agreement test covers more verbs
+  (revient, repart, sort…) and placeholders; say it otherwise ("revient avec des forces neuves").
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

@@ -47,6 +47,7 @@ import {
   type BuildingKind,
   type CompanyFlag,
   type DistrictId,
+  type LootSize,
   type CureTarget,
   type ServiceKind,
   type Passive,
@@ -60,6 +61,7 @@ import {
   SEASONS,
 } from '../types/campaign';
 import { ARENA, CAMPAIGN, CAMPAIGN_TEXTS, STARTING_ITEMS } from './data';
+import { lootOf } from './campaignLoot';
 import { withDepth } from './depth';
 import { generateRandomCharacter } from './generate';
 import { generateNpc } from './npc';
@@ -75,6 +77,7 @@ import {
   hasGradedCosts,
   hasGradedRules,
   hasHubs,
+  hasLoot,
   hasInfiltration,
   hasPace,
   PLOT_RULES,
@@ -669,17 +672,27 @@ const depthOf = (character: Character) => {
   return depths.get(character);
 };
 
-export const partsOf = (alignment: string): AlignmentPart[] => {
-  const lower = alignment.toLowerCase();
-  return (['lawful', 'chaotic', 'good', 'evil'] as const).filter((p) =>
-    lower.includes(p),
-  );
+const PARTS = new Map<string, readonly AlignmentPart[]>();
+
+/** The parts of an alignment (cached: asked for every member and scene). */
+export const partsOf = (alignment: string): readonly AlignmentPart[] => {
+  let parts = PARTS.get(alignment);
+  if (!parts) {
+    const lower = alignment.toLowerCase();
+    parts = (['lawful', 'chaotic', 'good', 'evil'] as const).filter((p) =>
+      lower.includes(p),
+    );
+    PARTS.set(alignment, parts);
+  }
+  return parts;
 };
 
 /** What a member's items lend them (stage 4, research R12). */
-export const passivesOf = (m: MemberState): Passive[] => [
-  ...new Set(m.items.flatMap((item) => CAMPAIGN.passives[item] ?? [])),
-];
+const NO_PASSIVES: Passive[] = [];
+export const passivesOf = (m: MemberState): Passive[] =>
+  m.items.length
+    ? [...new Set(m.items.flatMap((item) => CAMPAIGN.passives[item] ?? []))]
+    : NO_PASSIVES;
 
 const isPassive = (tag: string): tag is Passive =>
   (PASSIVES as readonly string[]).includes(tag);
@@ -716,7 +729,7 @@ export const skillBreakdown = (
 ): { base: number; modifiers: Modifier[] } => {
   const m = state.members[id];
   const modifiers: Modifier[] = [];
-  for (const itemId of new Set(m.items)) {
+  for (const itemId of m.items.length > 1 ? new Set(m.items) : m.items) {
     const bonus = itemBonus(m, itemId, skill);
     if (bonus) modifiers.push({ source: `item.${itemId}`, value: bonus });
   }
@@ -782,6 +795,16 @@ const optionModifiers = (
   campaign: Campaign,
   id: string,
   option: SceneOption,
+): Modifier[] => [
+  ...sharedModifiers(state, campaign, option),
+  ...memberModifiers(state, campaign, id, option),
+];
+
+/** What weighs on an option whoever leads it: difficulty, danger, sky, the adversary's ward. */
+const sharedModifiers = (
+  state: CampaignState,
+  campaign: Campaign,
+  option: SceneOption,
 ): Modifier[] => {
   const modifiers: Modifier[] = [];
   if (option.difficulty) {
@@ -805,9 +828,21 @@ const optionModifiers = (
   ) {
     modifiers.push({ source: 'move', value: T.wardPenalty });
   }
+  return modifiers;
+};
+
+/** What weighs on an option for the member who leads it: injuries, traits, items, bonds. */
+const memberModifiers = (
+  state: CampaignState,
+  campaign: Campaign,
+  id: string,
+  option: SceneOption,
+): Modifier[] => {
+  const modifiers: Modifier[] = [];
   // Spec 020 stage 5: lasting injuries (told only after the roll).
   if (option.skill) modifiers.push(...injuryModifiers(state, id, option.skill));
-  const tags = tagsOf(state, campaign, id);
+  // Tags are only read for options that name some (most do not).
+  const tags = option.bonusFor ? tagsOf(state, campaign, id) : [];
   for (const [tag, value] of Object.entries(option.bonusFor ?? {})) {
     if (!tags.includes(tag)) continue;
     const kind = tag.startsWith('trait-')
@@ -895,13 +930,16 @@ const valueFor = (
   campaign: Campaign,
   id: string,
   option: SceneOption,
+  // The same for every member: counted once by the caller.
+  shared: number,
 ) => {
   if (!option.skill) return 0;
   const own = skillBreakdown(state, id, option.skill);
   return (
     own.base +
     sum(own.modifiers) +
-    sum(optionModifiers(state, campaign, id, option))
+    shared +
+    sum(memberModifiers(state, campaign, id, option))
   );
 };
 
@@ -945,8 +983,12 @@ const bestOf = (
 ): string | undefined => {
   let best: string | undefined;
   let bestValue = -Infinity;
+  const shared =
+    option.skill && candidates.length
+      ? sum(sharedModifiers(state, campaign, option))
+      : 0;
   for (const id of candidates) {
-    const value = valueFor(state, campaign, id, option);
+    const value = valueFor(state, campaign, id, option, shared);
     if (
       value > bestValue ||
       (value === bestValue &&
@@ -1005,8 +1047,12 @@ const leaderWeight = (
     ? weightOn(state, actor, afflictionTags(option))
     : {};
 
-const situationOf = (id: string) =>
-  CAMPAIGN.situations.find((s) => s.id === id);
+/** Situations by id, the first of each id (asked for at every step). */
+const SITUATIONS = new Map<string, Situation>();
+for (const s of CAMPAIGN.situations) {
+  if (!SITUATIONS.has(s.id)) SITUATIONS.set(s.id, s);
+}
+const situationOf = (id: string) => SITUATIONS.get(id);
 
 const hasItem = (state: CampaignState, itemId: string) =>
   freeMembers(state).some((id) => state.members[id].items.includes(itemId));
@@ -1283,6 +1329,35 @@ const whenOf = (situation: Situation): SituationWhen => {
   return when;
 };
 
+/** Conditions `memberFits` reads about the member (the rest are about the company). */
+const MEMBER_KEYS = [
+  'betrayer',
+  'classes',
+  'alignments',
+  'weakness',
+  'trait',
+  'secret',
+  'dire',
+  'injury',
+  'affliction',
+  'kin',
+  'distrusted',
+] as const;
+const NAMES_MEMBER = new Map<Situation, boolean>();
+const namesMember = (situation: Situation) => {
+  let names = NAMES_MEMBER.get(situation);
+  if (names === undefined) {
+    const when = (situation.when ?? {}) as Record<string, unknown>;
+    names = MEMBER_KEYS.some((key) => when[key] !== undefined);
+    NAMES_MEMBER.set(situation, names);
+  }
+  return names;
+};
+
+/** A scene without conditions, season or roaming boss: `fits` only asks for a free member. */
+const isPlain = (situation: Situation) =>
+  !situation.when && !situation.seasons && situation.kind !== 'boss';
+
 const fits = (
   state: CampaignState,
   campaign: Campaign,
@@ -1290,6 +1365,8 @@ const fits = (
   // Counted once per draw by the caller (replays draw thousands of times).
   free = freeMembers(state).length,
 ) => {
+  // Most scenes set no condition: nothing below could refuse them (replays draw thousands of times).
+  if (isPlain(situation)) return free > 0;
   const when = whenOf(situation);
   if (when.members?.min && free < when.members.min) return false;
   if (when.members?.max && free > when.members.max) return false;
@@ -1332,8 +1409,8 @@ const fits = (
   ) {
     return false;
   }
-  // Without conditions, any free member fits.
-  if (!situation.when) return free > 0;
+  // Without conditions, any free member fits; nor do conditions about the company, not about who acts.
+  if (!situation.when || !namesMember(situation)) return free > 0;
   return state.order.some(
     (id) =>
       state.members[id].status === 'free' &&
@@ -1492,23 +1569,35 @@ const BY_STAGE = Object.fromEntries(
  * The stage's situations that fit a place, a rules level and an act, in content order (cached: these never change).
  * `place` undefined keeps every place.
  */
-const POOLS = new Map<string, Situation[]>();
+type Pool = {
+  situations: Situation[];
+  /** Ids, read in one place: situations have many shapes, so reading `s.id` in the loop is slow. */
+  ids: string[];
+  /** Scenes without any condition: only a free member is needed. */
+  plain: boolean[];
+};
+const POOLS = new Map<string, Pool>();
 const poolFor = (
   stage: Stage,
   climax: boolean,
   place: string | undefined,
   rules: number,
   act: string | undefined,
-) => {
+): Pool => {
   const key = `${stage}|${climax}|${place}|${rules}|${act}`;
   let pool = POOLS.get(key);
   if (!pool) {
-    pool = BY_STAGE[stage][climax ? 'climax' : 'other'].filter(
+    const situations = BY_STAGE[stage][climax ? 'climax' : 'other'].filter(
       (s) =>
         (!place || !s.places || s.places.includes(place as PlaceKind)) &&
         (s.since ?? 0) <= rules &&
         (!act || actsOf(s).includes(act as Act)),
     );
+    pool = {
+      situations,
+      ids: situations.map((s) => s.id),
+      plain: situations.map(isPlain),
+    };
     POOLS.set(key, pool);
   }
   return pool;
@@ -1539,21 +1628,29 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
   const stage = stageAt(state, campaign.seed);
   // The twist is drawn once.
   if (stage === 'twist' && state.pace) state.twistDue = false;
-  const untold = (s: Situation) => state.told[s.id] !== state.arc;
   const climax = stage === 'climax';
   const free = freeMembers(state).length;
   // Spec 020: newer scenes never reach older arcs; with acts, a scene keeps to its acts.
   const rules = rulesOf(campaign, state.arc);
   const known = (s: Situation) => (s.since ?? 0) <= rules;
   // Place, rules and act come from a cached pool; only what changes with the state is checked here.
-  const byStage = (wanted: Stage, placed: boolean) =>
-    poolFor(
+  const byStage = (wanted: Stage, placed: boolean) => {
+    const { situations, ids, plain } = poolFor(
       wanted,
       climax,
       placed ? state.place.kind : undefined,
       rules,
       state.act,
-    ).filter((s) => untold(s) && fits(state, campaign, s, free));
+    );
+    const fitting: Situation[] = [];
+    for (let i = 0; i < situations.length; i++) {
+      if (state.told[ids[i]] === state.arc) continue;
+      if (plain[i] ? free > 0 : fits(state, campaign, situations[i], free)) {
+        fitting.push(situations[i]);
+      }
+    }
+    return fitting;
+  };
   // The place first (R8), then any place: the arc never gets stuck.
   let pool = byStage(stage, true);
   if (!pool.length && !climax) pool = byStage('middle', true);
@@ -3251,6 +3348,14 @@ const resolveSituation = (
   }
   if (option.cost?.days) applyEffect(ctx, { days: option.cost.days });
   for (const effect of result.effects) applyEffect(ctx, effect);
+  // Spec 022 stage 1: a chest, a cache or a search that succeeds really gives something.
+  if (
+    option.loot &&
+    (outcome === 'success' || outcome === 'critical-success') &&
+    hasLoot(campaign, state.arc)
+  ) {
+    findLoot(ctx, option.loot, outcome);
+  }
   if (hasAfflictions(campaign, state.arc)) {
     afflictionsAfter(ctx, view, option, outcome, duelMode, !!rolls);
   }
@@ -4489,6 +4594,49 @@ export const stockOf = (
   }
   const sells = data.sells ?? [];
   return data.stock ? random.shuffle([...sells]).slice(0, data.stock) : sells;
+};
+
+/**
+ * Spec 022 stage 1: the find goes to whoever found it, else to a free member with room; with every bag full it is sold
+ * on the spot for what a buyer would pay. Gold is gold.
+ */
+const findLoot = (
+  ctx: Context,
+  size: LootSize,
+  outcome: 'success' | 'critical-success',
+) => {
+  const { state, campaign } = ctx;
+  const loot = lootOf(campaign.seed, state.index, size, outcome);
+  if (loot.item) {
+    const room = (id: string) => state.members[id].items.length < T.maxItems;
+    const free = freeMembers(state);
+    const member =
+      ctx.actor && free.includes(ctx.actor) && room(ctx.actor)
+        ? ctx.actor
+        : free.find(room);
+    if (member) {
+      state.members[member].items.push(loot.item);
+      ctx.applied.push({
+        kind: 'loot',
+        size: loot.size,
+        item: loot.item,
+        member,
+      });
+      return;
+    }
+    const gold = Math.max(1, Math.floor(basePrice(loot.item) * T.sellRate));
+    state.gold += gold;
+    ctx.applied.push({
+      kind: 'loot',
+      size: loot.size,
+      item: loot.item,
+      sold: true,
+      gold,
+    });
+    return;
+  }
+  state.gold += loot.gold!;
+  ctx.applied.push({ kind: 'loot', size: loot.size, gold: loot.gold });
 };
 
 /** The town's buildings, in their order, then "Leave". */

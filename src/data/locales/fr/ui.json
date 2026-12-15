@@ -1116,5 +1116,7 @@
   "campaign.service.district": "Aller vers {district}",
   "campaign.district.here": "Vous êtes ici",
   "campaign.town.districts": "Quartiers",
-  "campaign.district.choose": "Choisir un quartier"
+  "campaign.district.choose": "Choisir un quartier",
+  "effect.loot.sold": "Vente sur place : {item}, {value} pièces d’or",
+  "campaign.hint.lootSold": "Tous les sacs étaient pleins : la trouvaille est partie au premier acheteur."
 }

@@ -14111,5 +14111,21 @@
       "liked": "esteem",
       "honoured": "honour"
     }
+  },
+  "loot": {
+    "item": [
+      "There is something worth keeping: {theItem}. {actor} carries it from now on.",
+      "Among the rest lies {theItem}, still good. {actor} takes charge of it."
+    ],
+    "sold": [
+      "There is something worth keeping: {theItem}. Every bag is full, so it goes to the first buyer met."
+    ],
+    "gold": {
+      "small": ["There are a few coins too, enough for a meal or two."],
+      "good": ["There is a purse too, and it was worth the trouble."],
+      "rich": [
+        "There is a heavy purse too: the company will want for nothing for a while."
+      ]
+    }
   }
 }

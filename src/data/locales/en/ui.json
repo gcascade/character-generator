@@ -1116,5 +1116,7 @@
   "campaign.service.district": "Walk to {district}",
   "campaign.district.here": "You are here",
   "campaign.town.districts": "Districts",
-  "campaign.district.choose": "Choose a district"
+  "campaign.district.choose": "Choose a district",
+  "effect.loot.sold": "{item} sold on the spot: {value} gold",
+  "campaign.hint.lootSold": "Every bag was full: what was found went to the nearest buyer."
 }
