@@ -10412,7 +10412,7 @@
           },
           "outcomes": {
             "x-listen": {
-              "auto": "The company listens without a word until the end. The hermit looks lighter when he is done."
+              "auto": "The hermit talks for a long time, eyes on the fire. “There. Now leave me be.” The company rises without a word, and the hermit looks lighter."
             },
             "x-probe": {
               "critical-success": "The old man remembers the smallest details: the hours, the guards, the doors. The company leaves with far more than it hoped for.",
@@ -10786,7 +10786,10 @@
         "open": {
           "text": "The shepherd leans on her crook and looks the company over, boots first. Her dog sniffs every hand. Above the peaks, the clouds are getting darker.",
           "dialogue": [
-            ["person", "“Storm by nightfall. You can smell it.”"],
+            [
+              "person",
+              "“There will be a storm by nightfall. You can smell it.”"
+            ],
             [
               "person",
               "“I have one roof and one fire. What do you want with them?”"
@@ -11197,7 +11200,7 @@
             ["actor", "“Where?”"],
             [
               "npc",
-              "“To the one you are after. They had orders, sealed. I saw the seal.”"
+              "“They were going to your enemy, with sealed orders. I saw the seal.”"
             ]
           ],
           "options": {
@@ -12205,7 +12208,7 @@
           "dialogue": [
             [
               "person",
-              "“Three nights ago, men with covered lanterns. They paid in new silver.”"
+              "“Three nights ago, some men crossed with covered lanterns. They paid in new silver.”"
             ],
             [
               "person",
@@ -12219,7 +12222,7 @@
           },
           "outcomes": {
             "x-listen": {
-              "auto": "The company listens all the way across the river. On the far bank, the ferryman waves his pipe in farewell."
+              "auto": "The ferryman talks all the way across, until the ferry bumps the far bank. “That is all I know. Safe roads.” He waves his pipe in farewell."
             },
             "x-probe": {
               "critical-success": "The old man remembers everything: the boots, the brands, a name spoken in anger. He refuses any fare after that.",
@@ -12363,7 +12366,7 @@
           "dialogue": [
             [
               "person",
-              "“Riders have been crossing my land by night. Not poachers, too well armed.”"
+              "“Riders have been crossing my land by night. They are not poachers; they are far too well armed.”"
             ],
             [
               "person",
@@ -12377,7 +12380,7 @@
           },
           "outcomes": {
             "x-listen": {
-              "auto": "The lord talks until the horns call him back. He leaves the company with a lot to think about."
+              "auto": "The lord talks until the horns call him back. “The hunt awaits. Come back and tell me how it ends.” He leaves the company with a lot to think about."
             },
             "x-probe": {
               "critical-success": "The lord sees it at once: the new rings, the new horse, the steward’s late nights. He presses a purse into the company’s hands for opening his eyes.",
@@ -12675,15 +12678,15 @@
           }
         },
         "tells": {
-          "text": "The soldier leans across the table, voice low and thick. The officer’s name, the officer’s habits, the officer’s temper. It all spills out between mouthfuls.",
+          "text": "The soldier leans across the table, voice low and thick. Out come the officer’s name, habits and temper. It all spills out between mouthfuls.",
           "dialogue": [
             [
               "person",
-              "“Never sleeps in the same bed two nights running. Paranoid, that one.”"
+              "“My officer never sleeps in the same bed two nights running. An old soldier’s caution.”"
             ],
             [
               "person",
-              "“But every week, same day, rides out alone to the old chapel. Nobody knows why.”"
+              "“But every week, on the same day, my officer rides out without an escort to the old chapel. Nobody knows why.”"
             ]
           ],
           "options": {
@@ -12693,7 +12696,7 @@
           },
           "outcomes": {
             "x-listen": {
-              "auto": "The company listens until the soldier falls asleep on the table. It has learned a great deal."
+              "auto": "The soldier sniggers. “The name, then, the one nobody dares say.” He breathes it to the company, then falls asleep on the table, cheek in the beer."
             },
             "x-probe": {
               "critical-success": "The soldier guesses, and guesses well: a meeting, a letter, a second master. The company learns more than the soldier knows.",
@@ -13454,7 +13457,7 @@
           "dialogue": [
             [
               "person",
-              "“Your enemy sleeps with a candle burning, every night. Afraid of the dark, that one.”"
+              "“Your enemy sleeps with a candle burning every night, for fear of the dark.”"
             ],
             [
               "person",
@@ -13621,7 +13624,7 @@
           },
           "outcomes": {
             "x-listen": {
-              "auto": "The company listens while the string falls loose. The weight of the curse is gone."
+              "auto": "The hermit speaks softly while the string falls loose. “It is done. Go, and do not come back to me.” The weight of the curse is gone."
             },
             "x-probe": {
               "critical-success": "The hermit reads the string, and every ache in the company is pulled loose with it. The hermit names the one who tied the first knot.",
@@ -13759,7 +13762,7 @@
             ],
             [
               "person",
-              "“The man with the cart sold me three others like it. Same story.”"
+              "“The man with the cart sold me three others like it, with the same story.”"
             ]
           ],
           "options": {
@@ -13904,11 +13907,11 @@
           "dialogue": [
             [
               "person",
-              "“The officer who signed it came himself to take my grain. Scarred lip, rides a grey.”"
+              "“The officer who signed it came in person to take my grain. That officer has a scarred lip and rides a grey horse.”"
             ],
             [
               "person",
-              "“Stops at the inn by the bridge every market day. Drinks alone.”"
+              "“Every market day, that officer stops at the inn by the bridge and drinks without company.”"
             ]
           ],
           "options": {
@@ -14050,7 +14053,7 @@
           "dialogue": [
             [
               "person",
-              "“Household accounts, and letters copied in. Nobody has read them in years.”"
+              "“These are household accounts and copied letters. Nobody has read them in years.”"
             ],
             [
               "person",
@@ -14346,7 +14349,7 @@
           "dialogue": [
             [
               "person",
-              "“Three caravans robbed this month. Always the same road, always at the bridge.”"
+              "“Three caravans have been robbed this month, always on the same road, always at the bridge.”"
             ],
             [
               "person",
@@ -14360,7 +14363,7 @@
           },
           "outcomes": {
             "x-listen": {
-              "auto": "The company listens and tells what it saw on the road. The sergeant shakes hands on it."
+              "auto": "The company listens, then tells what it saw on the road. “Good. Keep your eyes open, and come back to me.” The sergeant shakes hands on it."
             },
             "x-probe": {
               "critical-success": "The sergeant thinks it through aloud, and the answer falls out: a clerk at the toll house. She claps the company on the shoulder and promises the watch will remember.",
@@ -14495,7 +14498,7 @@
             ],
             [
               "person",
-              "“And now, the favour. Nothing much. A letter, carried, unopened.”"
+              "“And now, the favour. It is nothing much: a letter to carry, unopened.”"
             ]
           ],
           "options": {
@@ -14942,7 +14945,7 @@
             ],
             [
               "person",
-              "“And there is another buyer, in a black coat. Pays better, asks about the roads.”"
+              "“And there is another buyer, in a black coat. That one pays better and asks about the roads.”"
             ]
           ],
           "options": {
@@ -14952,7 +14955,7 @@
           },
           "outcomes": {
             "x-listen": {
-              "auto": "The company lets him talk until he sleeps on the table. The innkeeper nods at the company with something like gratitude."
+              "auto": "The informer talks and talks, then his head drops onto the table. “Where was I…” he mumbles, and starts to snore. The innkeeper nods at the company with something like gratitude."
             },
             "x-probe": {
               "critical-success": "The informer describes the black coat, the ring, the house it serves, and then falls asleep. In the morning, the whole tavern quietly thanks the company.",
@@ -16437,36 +16440,36 @@
     },
     "placeScenes": {
       "road": [
-        "{Place} runs on ahead, rutted by carts and marked by old milestones.",
-        "{Place} is busy at this hour: a drover, a pedlar, a priest on a tired mule."
+        "{Place}: the road runs on ahead, rutted by carts and marked by old milestones.",
+        "{Place}: at this hour there is a drover, a pedlar, a priest on a tired mule."
       ],
       "forest": [
-        "{Place} closes in around the camp, all moss, roots and green half-light.",
-        "{Place} creaks and whispers overhead, and something small runs away through the ferns."
+        "{Place}: the woods close in around the camp, all moss, roots and green half-light.",
+        "{Place}: the trees creak and whisper overhead, and something small runs away through the ferns."
       ],
       "mountain": [
-        "{Place} rises above everything, grey stone and thin air, with snow on the highest ledges.",
-        "{Place} towers over the valley. The path up is narrow, and the wind already sings in it."
+        "{Place}: the peaks rise above everything, grey stone and thin air, with snow on the highest ledges.",
+        "{Place}: the mountain towers over the valley. The path up is narrow, and the wind already sings in it."
       ],
       "marsh": [
-        "{Place} spreads out in pools and reeds, and the mist never quite lifts.",
-        "{Place} gurgles and stinks. Frogs fall silent whenever someone moves."
+        "{Place}: the marsh spreads out in pools and reeds, and the mist never quite lifts.",
+        "{Place}: everything gurgles and stinks. Frogs fall silent whenever someone moves."
       ],
       "river": [
-        "{Place} rolls by, broad and brown, carrying branches and the sound of distant mills.",
-        "{Place} glitters in the low light. The ferryman's bell rings somewhere downstream."
+        "{Place}: the water rolls by, broad and brown, carrying branches and the sound of distant mills.",
+        "{Place}: the water glitters in the low light. The ferryman’s bell rings somewhere downstream."
       ],
       "coast": [
-        "{Place} smells of salt and tar. Gulls quarrel over the boats drawn up on the shingle.",
-        "{Place} is all wind and spray, and the sea keeps throwing itself at the rocks."
+        "{Place}: the air smells of salt and tar. Gulls quarrel over the boats drawn up on the shingle.",
+        "{Place}: all wind and spray, and the sea keeps throwing itself at the rocks."
       ],
       "town": [
         "{Place} is noisy with carts, bells and hawkers, and nobody looks twice at another band of travellers.",
         "{Place} huddles behind its walls. The guards at the gate look bored, and the taverns look busy."
       ],
       "ruins": [
-        "{Place} lies broken and silent, its old stones furred with ivy.",
-        "{Place} keeps its secrets under rubble and nettles. Crows watch from what is left of a tower."
+        "{Place}: broken, silent stones furred with ivy.",
+        "{Place}: secrets sleep under rubble and nettles. Crows watch from what is left of a tower."
       ]
     },
     "rumours": [
@@ -16477,8 +16480,8 @@
     ],
     "returning": [
       "{villain} is back. The company remembers {place} and how the enemy slipped away; it seems the enemy remembers too.",
-      "Old news, new fears: {Place} saw {villain} run once, and now the enemy is back, stronger, they say.",
-      "In an inn, a face on a poster: {villain}. {Place} was the last place the enemy was seen, the day the company let the enemy go."
+      "Old news, new fears: {Place}, that is where {villain} ran once, and now the enemy is back, stronger, they say.",
+      "In an inn, a face on a poster: {villain}. {Place}: that was the last place the enemy was seen, the day the company let the enemy go."
     ]
   },
   "recruits": {
@@ -17526,7 +17529,7 @@
       "The company gathers itself and leaves {place} behind.",
       "Packs are shouldered again, and the company walks out of {place}.",
       "Nobody says much as the company leaves {place}.",
-      "The company does not linger: {place} is soon out of sight.",
+      "The company does not linger, and soon leaves {place} far behind.",
       "With a last look over their shoulders, the company leaves {place}."
     ],
     "social": [
@@ -17554,8 +17557,8 @@
       "The worst of the way is behind the company, and {place} with it.",
       "The company finds its stride again and leaves {place} behind.",
       "The path ahead is easier, and the company is glad to leave {place}.",
-      "Step by step, {place} falls away behind the company.",
-      "The company counts its steps no more: {place} is behind it."
+      "Step by step, the company leaves {place} behind.",
+      "The company counts its steps no more; it has left {place} behind."
     ],
     "twist": [
       "The company leaves {place}, with the feeling that the enemy is close.",

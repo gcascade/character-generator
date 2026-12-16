@@ -10479,7 +10479,7 @@
           },
           "outcomes": {
             "x-listen": {
-              "auto": "La compagnie écoute sans un mot jusqu’au bout. L’ermite paraît plus léger quand il a fini."
+              "auto": "L’ermite parle longtemps, les yeux sur le feu. « Voilà. Maintenant, laissez-moi. » La compagnie se lève sans un mot, et l’ermite paraît plus léger."
             },
             "x-probe": {
               "critical-success": "Le vieil homme se souvient des moindres détails : les heures, les gardes, les portes. La compagnie repart avec bien plus qu’elle n’espérait.",
@@ -10859,7 +10859,7 @@
         "open": {
           "text": "La bergère s’appuie sur sa houlette et examine la compagnie, des bottes jusqu’aux têtes. Son chien renifle chaque main. Au-dessus des sommets, les nuages s’assombrissent.",
           "dialogue": [
-            ["person", "« Orage avant la nuit. Ça se sent. »"],
+            ["person", "« Il y aura de l’orage avant la nuit. Ça se sent. »"],
             [
               "person",
               "« J’ai un toit et un feu. Qu’est-ce que vous leur voulez ? »"
@@ -11279,7 +11279,7 @@
             ["actor", "« Où ? »"],
             [
               "npc",
-              "« Chez celui que vous cherchez. Ils avaient des ordres, scellés. J’ai vu le sceau. »"
+              "« Ils allaient retrouver votre ennemi, avec des ordres scellés. J’ai vu le sceau. »"
             ]
           ],
           "options": {
@@ -12292,7 +12292,7 @@
           "dialogue": [
             [
               "person",
-              "« Il y a trois nuits, des hommes avec des lanternes voilées. Ils payaient en argent neuf. »"
+              "« Il y a trois nuits, des hommes sont passés avec des lanternes voilées. Ils payaient en argent neuf. »"
             ],
             [
               "person",
@@ -12306,7 +12306,7 @@
           },
           "outcomes": {
             "x-listen": {
-              "auto": "La compagnie écoute pendant toute la traversée. Sur l’autre rive, le passeur agite sa pipe en guise d’adieu."
+              "auto": "Le passeur parle pendant toute la traversée, jusqu’à ce que le bac touche l’autre rive. « Voilà tout ce que je sais. Bonne route. » Il agite sa pipe en guise d’adieu."
             },
             "x-probe": {
               "critical-success": "Le vieil homme se souvient de tout : les bottes, les marques, un nom lancé avec colère. Après ça, il refuse d’être payé.",
@@ -12453,7 +12453,7 @@
           "dialogue": [
             [
               "person",
-              "« Des cavaliers traversent mes terres de nuit. Pas des braconniers : trop bien armés. »"
+              "« Des cavaliers traversent mes terres de nuit. Ce ne sont pas des braconniers, ils sont bien trop armés. »"
             ],
             [
               "person",
@@ -12467,7 +12467,7 @@
           },
           "outcomes": {
             "x-listen": {
-              "auto": "Le seigneur parle jusqu’à ce que les cors le rappellent. Il laisse la compagnie avec beaucoup à méditer."
+              "auto": "Le seigneur parle jusqu’à ce que les cors le rappellent. « La chasse m’attend. Revenez me raconter la fin. » Il laisse la compagnie avec beaucoup à méditer."
             },
             "x-probe": {
               "critical-success": "Le seigneur comprend aussitôt : les bagues neuves, le cheval neuf, les veillées tardives de l’intendant. Il glisse une bourse dans les mains de la compagnie pour lui avoir ouvert les yeux.",
@@ -12771,15 +12771,15 @@
           }
         },
         "tells": {
-          "text": "Le soldat se penche par-dessus la table, la voix basse et pâteuse. Le nom de l’officier, ses habitudes, ses colères. Tout se déverse entre deux bouchées.",
+          "text": "Le soldat se penche par-dessus la table, la voix basse et pâteuse. Il livre le nom de l’officier, ses habitudes, ses colères. Tout se déverse entre deux bouchées.",
           "dialogue": [
             [
               "person",
-              "« Ne dort jamais deux nuits de suite dans le même lit. Méfiant, celui-là. »"
+              "« Mon officier ne dort jamais deux nuits de suite dans le même lit. Une méfiance de vieux soldat. »"
             ],
             [
               "person",
-              "« Mais chaque semaine, le même jour, sort seul à cheval jusqu’à la vieille chapelle. Personne ne sait pourquoi. »"
+              "« Mais chaque semaine, le même jour, mon officier part à cheval sans escorte jusqu’à la vieille chapelle. Personne ne sait pourquoi. »"
             ]
           ],
           "options": {
@@ -12789,7 +12789,7 @@
           },
           "outcomes": {
             "x-listen": {
-              "auto": "La compagnie écoute jusqu’à ce que le soldat s’endorme sur la table. Elle en a beaucoup appris."
+              "auto": "Le soldat ricane : « Le nom, tiens, celui que personne n’ose dire. » Il le souffle à la compagnie, puis s’endort sur la table, la joue dans la bière."
             },
             "x-probe": {
               "critical-success": "Le soldat devine, et devine bien : un rendez-vous, une lettre, un second maître. La compagnie en apprend plus que le soldat n’en sait.",
@@ -13577,7 +13577,7 @@
           "dialogue": [
             [
               "person",
-              "« Ton ennemi dort avec une bougie allumée, chaque nuit. Peur du noir, celui-là. »"
+              "« Ton ennemi dort chaque nuit avec une bougie allumée, par peur du noir. »"
             ],
             [
               "person",
@@ -13749,7 +13749,7 @@
           },
           "outcomes": {
             "x-listen": {
-              "auto": "La compagnie écoute pendant que le fil retombe. Le poids de la malédiction a disparu."
+              "auto": "L’ermite parle à voix basse pendant que le fil retombe. « C’est fini. Allez, et ne revenez pas me voir. » Le poids de la malédiction a disparu."
             },
             "x-probe": {
               "critical-success": "L’ermite lit le fil, et chaque douleur de la compagnie se dénoue avec lui. L’ermite nomme qui a fait le premier nœud.",
@@ -13893,7 +13893,7 @@
             ],
             [
               "person",
-              "« L’homme à la charrette m’en a vendu trois autres du même genre. Même histoire. »"
+              "« L’homme à la charrette m’en a vendu trois autres du même genre, avec la même histoire. »"
             ]
           ],
           "options": {
@@ -14044,11 +14044,11 @@
           "dialogue": [
             [
               "person",
-              "« L’officier qui l’a signé est venu en personne prendre mon grain. Lèvre balafrée, monte un cheval gris. »"
+              "« L’officier qui l’a signé est venu en personne prendre mon grain. Cet officier a une lèvre balafrée et monte un cheval gris. »"
             ],
             [
               "person",
-              "« S’arrête à l’auberge du pont chaque jour de marché. Boit seul. »"
+              "« Chaque jour de marché, cet officier s’arrête à l’auberge du pont et boit sans compagnie. »"
             ]
           ],
           "options": {
@@ -14193,7 +14193,7 @@
           "dialogue": [
             [
               "person",
-              "« Des comptes de maison, et des lettres recopiées. Personne ne les a lus depuis des années. »"
+              "« Ce sont des comptes de maison et des lettres recopiées. Personne ne les a lus depuis des années. »"
             ],
             [
               "person",
@@ -14489,7 +14489,7 @@
           "dialogue": [
             [
               "person",
-              "« Trois caravanes dévalisées ce mois-ci. Toujours la même route, toujours au pont. »"
+              "« On a dévalisé trois caravanes ce mois-ci, toujours sur la même route, toujours au pont. »"
             ],
             [
               "person",
@@ -14503,7 +14503,7 @@
           },
           "outcomes": {
             "x-listen": {
-              "auto": "La compagnie écoute et raconte ce qu’elle a vu sur la route. La sergente tope dans la main tendue."
+              "auto": "La compagnie écoute, puis raconte ce qu’elle a vu sur la route. « Bien. Gardez l’œil ouvert, et revenez me voir. » La sergente tope dans la main tendue."
             },
             "x-probe": {
               "critical-success": "La sergente réfléchit tout haut, et la réponse tombe : un commis du péage. Elle tape sur l’épaule de la compagnie et promet que la garde s’en souviendra.",
@@ -14641,7 +14641,7 @@
             ],
             [
               "person",
-              "« Et maintenant, la faveur. Pas grand-chose. Une lettre, portée, sans l’ouvrir. »"
+              "« Et maintenant, la faveur. Ce n’est pas grand-chose : une lettre à porter, sans l’ouvrir. »"
             ]
           ],
           "options": {
@@ -15094,7 +15094,7 @@
             ],
             [
               "person",
-              "« Et il y a un autre acheteur, en manteau noir. Paie mieux, pose des questions sur les routes. »"
+              "« Et il y a un autre acheteur, en manteau noir. Celui-là paie mieux et pose des questions sur les routes. »"
             ]
           ],
           "options": {
@@ -15104,7 +15104,7 @@
           },
           "outcomes": {
             "x-listen": {
-              "auto": "La compagnie le laisse parler jusqu’à ce qu’il s’endorme sur la table. L’aubergiste fait à la compagnie un signe de tête presque reconnaissant."
+              "auto": "L’indicateur parle, parle encore, puis sa tête tombe sur la table. « Où en étais-je… » marmonne-t-il avant de ronfler. L’aubergiste fait à la compagnie un signe de tête presque reconnaissant."
             },
             "x-probe": {
               "critical-success": "Le mouchard décrit le manteau noir, la bague, la maison qu’il sert, puis s’endort. Au matin, toute la taverne remercie discrètement la compagnie.",
@@ -16603,36 +16603,36 @@
     },
     "placeScenes": {
       "road": [
-        "{Place} file droit devant, creusée d'ornières et jalonnée de vieilles bornes.",
-        "{Place} s'anime à cette heure-ci : un bouvier, un colporteur, un prêtre sur une mule fatiguée."
+        "{Place} : la route file droit devant, creusée d’ornières et jalonnée de vieilles bornes.",
+        "{Place} : à cette heure-ci, on croise un bouvier, un colporteur, un prêtre sur une mule fatiguée."
       ],
       "forest": [
-        "{Place} se referme autour du camp, toute en mousse, en racines et en pénombre verte.",
-        "{Place} craque et chuchote au-dessus des têtes, et une petite bête détale dans les fougères."
+        "{Place} : la forêt se referme autour du camp, toute en mousse, en racines et en pénombre verte.",
+        "{Place} : les arbres craquent et chuchotent au-dessus des têtes, et une petite bête détale dans les fougères."
       ],
       "mountain": [
-        "{Place} domine tout, pierre grise et air rare, avec de la neige sur les plus hautes corniches.",
-        "{Place} écrase la vallée de sa masse. Le sentier qui monte est étroit, et le vent y chante déjà."
+        "{Place} : les sommets dominent tout, pierre grise et air rare, avec de la neige sur les plus hautes corniches.",
+        "{Place} : la montagne écrase la vallée de sa masse. Le sentier qui monte est étroit, et le vent y chante déjà."
       ],
       "marsh": [
-        "{Place} s'étale en mares et en roseaux, et la brume ne se lève jamais tout à fait.",
-        "{Place} gargouille et empeste. Les grenouilles se taisent dès que quelqu'un bouge."
+        "{Place} : le marais s’étale en mares et en roseaux, et la brume ne se lève jamais tout à fait.",
+        "{Place} : tout gargouille et empeste. Les grenouilles se taisent dès que quelqu’un bouge."
       ],
       "river": [
-        "{Place} coule tout près, large et brune, charriant des branches et le bruit de moulins lointains.",
-        "{Place} scintille dans la lumière basse. Quelque part en aval, la cloche du passeur sonne."
+        "{Place} : l’eau coule tout près, large et brune, charriant des branches et le bruit de moulins lointains.",
+        "{Place} : l’eau scintille dans la lumière basse. Quelque part en aval, la cloche du passeur sonne."
       ],
       "coast": [
-        "{Place} sent le sel et le goudron. Les mouettes se disputent au-dessus des barques tirées sur les galets.",
-        "{Place} n'est que vent et embruns, et la mer ne cesse de se jeter contre les rochers."
+        "{Place} : l’air sent le sel et le goudron. Les mouettes se disputent au-dessus des barques tirées sur les galets.",
+        "{Place} : rien que le vent et les embruns, et la mer ne cesse de se jeter contre les rochers."
       ],
       "town": [
         "{Place} résonne de charrettes, de cloches et de marchands, et personne ne remarque une bande de voyageurs de plus.",
         "{Place} se blottit derrière ses murailles. Les gardes à la porte s'ennuient, les tavernes, elles, ne désemplissent pas."
       ],
       "ruins": [
-        "{Place} gît, brisée et silencieuse, ses vieilles pierres mangées de lierre.",
-        "{Place} garde ses secrets sous les gravats et les orties. Des corneilles observent depuis ce qui reste d'une tour."
+        "{Place} : des pierres brisées et silencieuses, mangées de lierre.",
+        "{Place} : les secrets dorment sous les gravats et les orties. Des corneilles observent depuis ce qui reste d’une tour."
       ]
     },
     "rumours": [
@@ -16643,8 +16643,8 @@
     ],
     "returning": [
       "{villain} est de retour. La compagnie se souvient : {place}, et l’ennemi qui s’échappait. L’ennemi, semble-t-il, s’en souvient aussi.",
-      "Vieille nouvelle, peurs nouvelles : {Place} a vu fuir {villain} jadis, et l’ennemi est de retour, plus redoutable dit-on.",
-      "Dans une auberge, un visage sur une affiche : {villain}. {Place} fut le dernier lieu où l’on vit l’ennemi, le jour où la compagnie le laissa filer."
+      "Vieille nouvelle, peurs nouvelles : {Place}, voilà où {villain} avait fui jadis, et l’ennemi est de retour, plus redoutable dit-on.",
+      "Dans une auberge, un visage sur une affiche : {villain}. {Place} : voilà le dernier lieu où l’on vit l’ennemi, le jour où la compagnie le laissa filer."
     ]
   },
   "recruits": {
@@ -17692,7 +17692,7 @@
       "La compagnie se rassemble et laisse {place} derrière elle.",
       "Les sacs retrouvent les épaules, et la compagnie quitte {place}.",
       "Personne ne dit grand-chose tandis que la compagnie quitte {place}.",
-      "La compagnie ne s'attarde pas : {place} disparaît bientôt derrière elle.",
+      "La compagnie ne s’attarde pas et laisse bientôt {place} loin derrière elle.",
       "Avec un dernier regard en arrière, la compagnie quitte {place}."
     ],
     "social": [
@@ -17720,8 +17720,8 @@
       "Le pire du chemin est derrière la compagnie, et {place} avec lui.",
       "La compagnie retrouve son pas et laisse {place} derrière elle.",
       "Le chemin devant est plus facile, et la compagnie est contente de quitter {place}.",
-      "Pas à pas, {place} s'éloigne derrière la compagnie.",
-      "La compagnie ne compte plus ses pas : {place} est derrière elle."
+      "Pas à pas, la compagnie laisse {place} derrière elle.",
+      "La compagnie ne compte plus ses pas ; elle a laissé {place} derrière elle."
     ],
     "twist": [
       "La compagnie quitte {place}, avec le sentiment que l'ennemi est proche.",
