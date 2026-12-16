@@ -83,6 +83,7 @@ import {
   hasTalk,
   hasTownTalk,
   hasHarshDefeats,
+  hasVariedDuel,
   PLOT_RULES,
   rulesOf,
 } from './campaignPlot';
@@ -3589,8 +3590,8 @@ const resolveSituation = (
   // Spec 021 stage 2: the exchange wears a side down; a lost chase lets the adversary go.
   let fight: Entry['duel'];
   let chaseLost = false;
-  const early =
-    duelMode && !!result.ending && !isTerminal(situation, current.node);
+  const ground = duelMode && onGround(campaign, state, situation, current.node);
+  const early = duelMode && !!result.ending && !ground;
   if (duelMode && state.duel) {
     const chase = state.duel.fleeing;
     state.duel = wear(
@@ -3606,7 +3607,7 @@ const resolveSituation = (
       ...(chase && { chase: true as const }),
       ...(early
         ? { text: 'approach' as const }
-        : isTerminal(situation, current.node)
+        : ground
           ? { text: 'exchange' as const }
           : {}),
     };
@@ -3853,6 +3854,39 @@ const isTerminal = (situation: Situation, node: string) =>
 const terminalNode = (situation: Situation) =>
   Object.keys(situation.nodes).find((n) => isTerminal(situation, n)) ?? 'start';
 
+/**
+ * Whether an exchange is fought at the adversary's feet: on the climax's last node, or (rules 20) anywhere once the
+ * fight has reached it, since later exchanges move between the climax's grounds.
+ */
+const onGround = (
+  campaign: Campaign,
+  state: CampaignState,
+  situation: Situation,
+  node: string,
+) =>
+  isTerminal(situation, node) ||
+  (hasVariedDuel(campaign, state.arc) && !!state.duel?.ground);
+
+/**
+ * Maintainer feedback (rules 20): the next exchange is drawn among the climax's grounds (every node with choices but
+ * `beaten`), never the one just fought on, so the same two choices do not come back again and again.
+ */
+const groundFor = (
+  campaign: Campaign,
+  state: CampaignState,
+  situation: Situation,
+  current: string,
+) => {
+  const grounds = Object.keys(situation.nodes).filter(
+    (n) =>
+      n !== 'beaten' && n !== current && situation.nodes[n].options.length > 0,
+  );
+  if (!grounds.length) return current;
+  return createRandom(
+    `${campaign.seed}:duel:${state.arc}:${state.duel?.exchanges ?? 0}:ground`,
+  ).pick(grounds);
+};
+
 /** A duel's ending: a victory paid with a life is bittersweet, and spec 020's clues still weigh on a victory. */
 const duelEnding = (
   state: CampaignState,
@@ -3903,8 +3937,13 @@ const continueDuel = (
     finishSituation(state, campaign, situation, result, outcome, over);
     return;
   }
-  const node =
-    result.next && situation.nodes[result.next]
+  const varied =
+    hasVariedDuel(campaign, state.arc) &&
+    (early || onGround(campaign, state, situation, current.node));
+  if (varied) duel.ground = true;
+  const node = varied
+    ? groundFor(campaign, state, situation, current.node)
+    : result.next && situation.nodes[result.next]
       ? result.next
       : early
         ? terminalNode(situation)

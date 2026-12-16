@@ -78,9 +78,8 @@ const fightsOf = (state: CampaignState): Fight[] => {
 };
 
 describe('duel simulations (spec 021 stage 2)', () => {
-  const fights = Array.from({ length: CAMPAIGNS }, (_, i) => play(i)).flatMap(
-    ({ state }) => fightsOf(state),
-  );
+  const games = Array.from({ length: CAMPAIGNS }, (_, i) => play(i));
+  const fights = games.flatMap(({ state }) => fightsOf(state));
   const ended = fights.filter((f) => f.ending);
 
   it('plays about a thousand duels', () => {
@@ -147,5 +146,29 @@ describe('duel simulations (spec 021 stage 2)', () => {
       }),
     );
     expect(counts.length).toBeGreaterThan(0);
+  });
+
+  it('moves the exchanges between grounds, never the same twice in a row (rules 20)', () => {
+    let pairs = 0;
+    let nodes = new Set<string>();
+    let grounds = 0;
+    for (const { state } of games) {
+      let previous: Entry | undefined;
+      for (const e of state.history) {
+        const exchange = e.kind === 'situation' && e.duel?.text === 'exchange';
+        if (exchange && previous && previous.situationId === e.situationId) {
+          pairs++;
+          expect(e.node, e.situationId).not.toBe(previous.node);
+        }
+        if (exchange) nodes.add(`${e.situationId}:${e.node}`);
+        if (e.kind === 'arcEnd') {
+          grounds = Math.max(grounds, nodes.size);
+          nodes = new Set();
+        }
+        previous = exchange ? e : e.kind === 'situation' ? undefined : previous;
+      }
+    }
+    expect(pairs).toBeGreaterThan(500);
+    expect(grounds).toBeGreaterThanOrEqual(3);
   });
 });

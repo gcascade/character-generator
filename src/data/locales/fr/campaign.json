@@ -5876,7 +5876,7 @@
     "cast-rival-sabotage": {
       "nodes": {
         "start": {
-          "text": "Au matin, les sacs de la compagnie ont été éventrés et la moitié des vivres a disparu. Les traces mènent vers les fourrés, et un gant tombé porte une couture familière. {npc}, {npcRole}, a rôdé ici dans la nuit. Le rival veut la compagnie affamée et lente. {actor} s'agenouille près des traces.",
+          "text": "Au matin, les sacs de la compagnie ont été éventrés et la moitié des vivres a disparu. Un berger de passage a vu quelqu’un rôder autour du camp dans la nuit, et son portrait ne laisse aucun doute : {npc}, {npcRole}, qui court après la même proie que la compagnie. Ce rival veut la compagnie affamée et lente. Les traces mènent vers les fourrés. {actor} s’agenouille près d’elles.",
           "options": {
             "track": "Suivre les traces",
             "confront": "Retrouver {npc} et exiger qu'on rende tout",
@@ -11016,7 +11016,7 @@
             ["actor", "« Quelles choses ? »"],
             [
               "npc",
-              "« Qui vient, qui part, où file l’argent. Rien n’est gratuit, l’ami. »"
+              "« Qui vient, qui part, où file l’argent. Rien n’est gratuit, ici. »"
             ]
           ]
         },
@@ -11104,7 +11104,7 @@
             ["actor", "« Qui ? »"],
             [
               "npc",
-              "« C’est tout ce dont je suis sûr. Le reste, ce sont des suppositions. »"
+              "« C’est tout ce que je sais de sûr. Le reste, ce sont des suppositions. »"
             ]
           ],
           "options": {
@@ -11172,7 +11172,7 @@
           },
           "outcomes": {
             "apologize": {
-              "auto": "{actor} s’avance seul vers {npc} et s’arrête à une longueur de bras. Pendant un long moment, personne ne parle."
+              "auto": "{actor} s’avance vers {npc}, sans personne derrière, et s’arrête à une longueur de bras. Pendant un long moment, personne ne parle."
             },
             "threaten": {
               "critical-success": "{npc} pâlit et jure de se taire. La promesse tiendra, mais rien d'autre.",
@@ -11211,7 +11211,7 @@
           ],
           "options": {
             "t-ask": "« Dis-nous ce qu’ils ont demandé, et ce que tu leur as dit. »",
-            "t-flatter": "« Tu étais notre seul ami sur cette route. Pour nous, ça n’a pas changé. »",
+            "t-flatter": "« Personne ne nous a aidés comme toi sur cette route. Pour nous, ça n’a pas changé. »",
             "t-threaten": "« Si tu nous vends aux cavaliers, tu te vends avec nous. »",
             "t-leave": "« Rien de ce que nous dirons ne réparera ça. Nous partons. »"
           },
@@ -13200,7 +13200,7 @@
               "auto": "{npc} expire longuement et regarde le feu. Il y a autre chose, bien sûr."
             },
             "t-flatter": {
-              "auto": "{npc} esquisse un sourire fatigué. Ça fait du bien d’être remercié."
+              "auto": "{npc} esquisse un sourire fatigué. Un merci, ça fait du bien."
             },
             "t-threaten": {
               "critical-success": "{npc} tressaille, puis rit nerveusement. Soit, il y a encore une chose.",
@@ -13351,14 +13351,14 @@
           "dialogue": [
             [
               "person",
-              "« Je ne suis pas venu pour qu’on soit amis. Je suis venu parce qu’on est en train de perdre, tous les deux. »"
+              "« Je ne viens pas pour qu’on s’aime. Je viens parce qu’on est en train de perdre, tous les deux. »"
             ],
             ["person", "« Alors. Les conditions. À vous. »"]
           ],
           "options": {
             "t-ask": "« Que savez-vous que nous ignorons ? »",
-            "t-flatter": "« Vous êtes le seul rival que nous ayons jamais respecté. »",
-            "t-threaten": "« Vous êtes venu seul. C’était courageux, ou idiot. »",
+            "t-flatter": "« De tous nos rivaux, c’est vous que nous respectons le plus. »",
+            "t-threaten": "« Venir sans escorte, c’était courageux, ou idiot. »",
             "t-leave": "« Pas de conditions. Rentrez chez vous. »"
           },
           "outcomes": {
@@ -13370,7 +13370,7 @@
             },
             "t-threaten": {
               "critical-success": "{npc} éclate de rire. C’est juste, et c’est bien la réponse de quelqu’un avec qui s’allier.",
-              "success": "{npc} hausse les épaules. Courageux, donc, et prêt à le prouver.",
+              "success": "{npc} hausse les épaules. Du courage, donc, et l’envie de le prouver.",
               "failure": "{npc} lève les yeux au ciel. Toujours les mêmes vieilles menaces.",
               "critical-failure": "{npc} se lève et envoie de la terre sur le feu d’un coup de pied. La rivalité est de retour, en pire."
             },
@@ -13439,7 +13439,7 @@
             "x-probe": {
               "critical-success": "Les deux cartes réunies montrent la route de ravitaillement de l’ennemi aussi clairement que le jour. {npc} siffle et jure de la frapper ensemble.",
               "success": "{npc} marque les collines plus précisément. Un chemin apparaît.",
-              "failure": "{npc} ne peut pas être plus précis. La carte grossière devra suffire.",
+              "failure": "{npc} n’en sait pas davantage. La carte grossière devra suffire.",
               "critical-failure": "Les questions sonnent comme de la méfiance, et {npc} se hérisse. La trêve tient, mais de justesse."
             },
             "x-leave": {
@@ -15143,6 +15143,164 @@
         }
       },
       "person": "le mouchard"
+    },
+    "talk-rival-sabotage": {
+      "nodes": {
+        "start": {
+          "text": "Au matin, les sacs de la compagnie ont été éventrés et la moitié des vivres a disparu. Un berger de passage a vu quelqu’un rôder autour du camp dans la nuit, et son portrait ne laisse aucun doute : {npc}, {npcRole}, qui court après la même proie que la compagnie. Ce rival veut la compagnie affamée et lente. Les traces mènent vers les fourrés. {actor} s’agenouille près d’elles.",
+          "options": {
+            "track": "Suivre les traces",
+            "confront": "Retrouver {npc} et exiger qu'on rende tout",
+            "let": "Se serrer la ceinture et repartir"
+          },
+          "outcomes": {
+            "track": {
+              "critical-success": "Les traces mènent à une cache où {npc} a caché les vivres, et plus encore. La compagnie reprend tout, avec les intérêts.",
+              "success": "{actor} retrouve la plupart des vivres sous un arbre tombé. Cela suffira.",
+              "failure": "Les traces disparaissent dans un ruisseau. Les vivres sont perdus.",
+              "critical-failure": "Les traces étaient un piège : {actor} met le pied dans un collet. Les vivres sont perdus, et la jambe fait mal."
+            },
+            "confront": {
+              "auto": "{actor} suit les traces jusqu’à un petit feu dans les fourrés. Près des flammes, {npc} mange le pain de la compagnie sans le moindre souci."
+            },
+            "let": {
+              "auto": "{actor} referme les sacs éventrés et ne dit rien. La compagnie repart, le ventre plus creux."
+            }
+          }
+        },
+        "open": {
+          "text": "{npc} ne se lève pas. Un sac noué à la manière de la compagnie traîne ouvert près du feu. {npc} mâche lentement et attend de voir comment {actor} va réagir.",
+          "dialogue": [
+            [
+              "person",
+              "« Ah. Vous avez suivi les traces. J’espérais que ça vous prendrait plus de temps. »"
+            ],
+            [
+              "person",
+              "« Asseyez-vous, si vous voulez. Le pain est bon. Vous devriez le savoir, c’est le vôtre. »"
+            ]
+          ],
+          "options": {
+            "t-ask": "« Pourquoi s’en prendre à nos vivres ? Que cherchez-vous ? »",
+            "t-flatter": "« Du beau travail, je l’avoue. Nous n’avons rien entendu. »",
+            "t-threaten": "« Rendez tout, ou ce feu sera le dernier de votre vie. »",
+            "t-leave": "« Gardez-le. Nous avons mieux à faire. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "{npc} hausse les épaules, la bouche pleine. La réponse se fera prier."
+            },
+            "t-flatter": {
+              "auto": "{npc} sourit malgré tout. L’orgueil est un point faible."
+            },
+            "t-threaten": {
+              "critical-success": "{npc} lâche le pain et lève les deux mains. Mieux vaut peut-être parler que se battre.",
+              "success": "{npc} cesse de mâcher. La menace a porté.",
+              "failure": "{npc} rit et arrache un autre morceau de pain. Les menaces ne coûtent rien.",
+              "critical-failure": "{npc} siffle, et deux comparses sortent des fourrés. La compagnie recule, les mains vides."
+            },
+            "t-leave": {
+              "auto": "{actor} retourne vers le camp. Derrière, {npc} continue de manger."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{npc} essuie les miettes et toise {actor}. Entre rivaux, on ne rend rien pour rien. Il faut échanger quelque chose.",
+          "dialogue": [
+            [
+              "person",
+              "« Nous courons après le même trophée, vous et moi. Pourquoi vous faciliterais-je la route ? »"
+            ],
+            ["person", "« Donnez-moi une raison, et qu’elle soit bonne. »"]
+          ],
+          "options": {
+            "g-offer": "« Tenez, pour votre peine. Maintenant, rendez-nous nos sacs. »",
+            "g-lie": "« L’ennemi sait que vous êtes ici. Nous venons vous prévenir, pas vous combattre. »",
+            "g-press": "« Si nous mourons de faim tous les deux, l’ennemi gagne. Vous le savez. »",
+            "g-leave": "« Laissez tomber. Bon appétit. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "{npc} mord la pièce, puis pousse le sac du pied par-dessus le feu. Un marché est un marché."
+            },
+            "g-lie": {
+              "critical-success": "{npc} pâlit et remballe en hâte. Les sacs restent derrière, avec quelques mots de plus.",
+              "success": "{npc} jette un regard inquiet vers les fourrés. La compagnie mérite peut-être d’être écoutée.",
+              "failure": "{npc} ricane. Bien essayé.",
+              "critical-failure": "{npc} voit clair dans le jeu et envoie les braises au visage de la compagnie d’un coup de pied. Les sacs disparaissent dans le noir."
+            },
+            "g-press": {
+              "critical-success": "{npc} soupire et pose le pain. Il y a du bon sens là-dedans.",
+              "success": "{npc} regarde longtemps le sac, puis hoche la tête. Des rivaux affamés n’aident personne.",
+              "failure": "{npc} secoue la tête. La route ne se partage pas.",
+              "critical-failure": "{npc} n’entend qu’une leçon et s’en va avec les sacs. La rivalité empire."
+            },
+            "g-leave": {
+              "auto": "{actor} s’éloigne. {npc} lève le pain en un salut moqueur."
+            }
+          }
+        },
+        "tells": {
+          "text": "{npc} repousse le sac vers {actor} du bout du pied. Le pain est à moitié mangé, mais le reste est là. Et la langue semble se délier un peu.",
+          "dialogue": [
+            [
+              "person",
+              "« Prenez-le. Je voulais vous ralentir, pas vous tuer. »"
+            ],
+            [
+              "person",
+              "« Et puisqu’on parle : l’ennemi paie bien pour des nouvelles de vous. Je n’en ai pas encore vendu. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Nous reprenons le sac, et l’avertissement. Bonne nuit. »",
+            "x-probe": "« Qui paie, exactement, pour des nouvelles de nous ? »",
+            "x-leave": "« Gardez vos nouvelles. Nous avons nos vivres. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{npc} hoche la tête et ajoute une dernière chose. « Surveillez la route derrière vous, pas seulement celle de devant. » {actor} rapporte le sac au camp."
+            },
+            "x-probe": {
+              "critical-success": "{npc} lâche un nom, et le lieu où attend l’acheteur. Ce sourire dit que c’est un cadeau, et une dette.",
+              "success": "{npc} décrit l’acheteur : un homme discret aux doigts tachés d’encre. C’est déjà quelque chose.",
+              "failure": "{npc} se contente de hausser les épaules. Il y a des choses qu’un rival garde pour soi.",
+              "critical-failure": "Tant de questions agacent {npc}. Le sac revient, mais pas la bonne volonté."
+            },
+            "x-leave": {
+              "auto": "{actor} ramasse le sac et s’en va. {npc} regarde, sans cesser de mâcher."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Les vivres sont revenus, et plus encore, et le rival sait que la compagnie n'est pas une proie facile.",
+        "success": "Une partie des vivres est revenue.",
+        "failure": "Les vivres sont perdus pour de bon.",
+        "critical-failure": "Les vivres sont perdus, et quelqu'un s'est blessé à les chercher.",
+        "auto": "La compagnie suit son propre chemin.",
+        "let": {
+          "auto": "Les vivres volés sont passés par pertes et profits."
+        },
+        "x-listen": {
+          "auto": "{actor} rapporte les vivres volés, et un avertissement."
+        },
+        "x-probe": {
+          "critical-success": "{actor} rapporte les vivres volés, et un nom qui vaut la peine.",
+          "success": "{actor} rapporte les vivres volés, et le portrait de l’acheteur.",
+          "failure": "{actor} rapporte les vivres volés, et rien de plus.",
+          "critical-failure": "{actor} rapporte les vivres volés, et une rivalité plus aigre qu’avant."
+        },
+        "x-leave": {
+          "auto": "{actor} rapporte ce qui reste des vivres."
+        },
+        "t-leave": {
+          "auto": "{actor} rapporte ce qui reste des vivres."
+        },
+        "g-leave": {
+          "auto": "{actor} rapporte ce qui reste des vivres."
+        }
+      }
     }
   },
   "villains": {
@@ -15517,8 +15675,8 @@
         "La compagnie en sait désormais un peu plus sur {villain}."
       ],
       "announce-move-lieutenant": [
-        "{villain} envoie {lieutenant} au-devant de la compagnie pour s’en occuper.",
-        "La rumeur court sur la route : {lieutenant} a reçu la compagnie pour gibier."
+        "Pour s’occuper de la compagnie, {villain} envoie quelqu’un au-devant d’elle : {lieutenant}.",
+        "La rumeur court sur la route : la compagnie a désormais un chasseur, {lieutenant}."
       ],
       "announce-move-closeTown": [
         "De l’or a changé de mains dans une ville proche : ses portes seront closes à la compagnie.",
@@ -15822,7 +15980,7 @@
         "Voyez, un fil de vérité ! La tapisserie que tisse {villain} commence à se défaire !"
       ],
       "announce-move-lieutenant": [
-        "{villain} lance un serviteur hors de l’ombre : {lieutenant} marche à la rencontre des héros !"
+        "{villain} lance un serviteur hors de l’ombre, à la rencontre des héros : {lieutenant} !"
       ],
       "announce-move-closeTown": [
         "Des murailles se dressent contre les héros ! {villain} a fermé d’or le cœur d’une cité !"
@@ -16119,7 +16277,7 @@
         "Quelque chose d'utile, pour une fois. Notez-le."
       ],
       "announce-move-lieutenant": [
-        "{villain} ne se dérange pas en personne, alors {lieutenant} hérite du travail. Flatteur."
+        "{villain} ne se dérange pas en personne, alors le travail revient à {lieutenant}. Flatteur."
       ],
       "announce-move-closeTown": [
         "Une ville de moins à visiter. {villain} a acheté les portiers. Moins cher qu’une armée, à vrai dire."
@@ -18033,8 +18191,8 @@
   },
   "moves": {
     "lieutenant": [
-      "{villain} envoie {lieutenant} au-devant de la compagnie pour s’en occuper.",
-      "La rumeur court sur la route : {lieutenant} a reçu la compagnie pour gibier."
+      "Pour s’occuper de la compagnie, {villain} envoie quelqu’un au-devant d’elle : {lieutenant}.",
+      "La rumeur court sur la route : la compagnie a désormais un chasseur, {lieutenant}."
     ],
     "closeTown": [
       "De l’or a changé de mains dans une ville proche : ses portes seront closes à la compagnie.",
@@ -18392,6 +18550,11 @@
           "Il n’y a plus de pitié. {villain} meurt sur place, et le silence qui suit pèse lourd."
         ]
       }
+    },
+    "everyone": {
+      "leg": "Le contrecoup n’épargne personne, et toute la compagnie en repart en boitant.",
+      "arm": "Le contrecoup n’épargne personne, et chacun en garde le bras meurtri.",
+      "head": "Le contrecoup n’épargne personne, et toute la compagnie en garde la tête qui tourne."
     }
   },
   "costs": {

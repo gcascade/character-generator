@@ -760,6 +760,19 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   exactly. Nineteen more conversations (`since: 19`, their one-roll scenes `until: 19`; thirty in all, seven more in
   town) and loot on 27 more options: `option.lootSince` (19) keeps older arcs from finding it.
 
+## Campaign duel grounds and told clues (maintainer feedback, rules 20)
+
+- `PLOT_RULES = 20`; rules-19 arcs are recorded in `src/content/__fixtures__/campaigns-022-rules19.json` and replayed
+  exactly. `hasVariedDuel` = rules ≥ 20: once a confrontation reaches the adversary's feet (`Duel.ground`), each next
+  exchange is drawn among the climax's nodes (`groundFor`, `${seed}:duel:<arc>:<exchanges>:ground`, never the node
+  just fought on, `beaten` aside); outcomes' `next` and `ending` are ignored there and told with `duel.exchange`.
+- `talk-rival-sabotage` (`since: 20`) replaces `cast-rival-sabotage`'s confront option (`until: 20`); the old scene now
+  says how the company learns who stole (rendering only).
+- Rendering only, every rules version: after a roll, a clue that counted is told by its kind (`campaign.knew.<kind>`);
+  a duel exchange that wounds several members adds `duel.everyone.<part>`; lieutenant move lines end on the full name
+  (its epithet holds a comma). Places may be plural: `{place}` / `{Place}` is never the subject of a verb outside town
+  lines (test).
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

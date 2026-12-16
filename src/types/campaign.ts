@@ -214,6 +214,8 @@ export type Duel = {
   fleeing: boolean;
   /** What the adversary did after the last exchange, if anything. */
   last?: DuelAction;
+  /** Rules 20: the fight has reached the adversary's feet; exchanges now move between the climax's grounds. */
+  ground?: boolean;
 };
 
 /** Spec 021 stage 2: the fight in words. */

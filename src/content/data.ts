@@ -706,6 +706,8 @@ export type CampaignTexts = {
     approach: Partial<Record<RolledOutcome, string[]>>;
     /** An exchange at the adversary's feet (`{actor}`, `{villain}`). */
     exchange: Record<RolledOutcome, string[]>;
+    /** A blow that wounds the whole company, by the part hurt (no placeholder). */
+    everyone: Record<'leg' | 'arm' | 'head', string>;
     bargain: {
       offer: Record<'debt' | 'vow' | 'curse', string[]>;
       options: { accept: string; refuse: string };
