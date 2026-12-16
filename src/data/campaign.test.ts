@@ -612,6 +612,30 @@ describe('campaign content (spec 018)', () => {
         for (const season of SEASONS) expect(o.seasons[season]).toBeTruthy();
       }
     });
+
+    it('never makes a place that may be plural the subject of a verb', () => {
+      // Maintainer feedback: "les Rapides jumeaux disparaît". Wild places may be plural ("the Twin Rapids"); only
+      // town lines (always one town) may use a place as a subject.
+      const townOnly =
+        /^(narrator\.\w+\.announce-lair-town|standing\.|marks\.standing\.|openings\.placeScenes\.town)/;
+      const after = new Set(
+        'behind far with and to as derrière loin avec à tandis'.split(' '),
+      );
+      const strings = (o: unknown, path: string): [string, string][] =>
+        typeof o === 'string'
+          ? [[path, o]]
+          : o && typeof o === 'object'
+            ? Object.entries(o).flatMap(([k, v]) =>
+                strings(v, path ? `${path}.${k}` : k),
+              )
+            : [];
+      for (const texts of [en, fr])
+        for (const [path, line] of strings(texts, '')) {
+          if (townOnly.test(path)) continue;
+          for (const m of line.matchAll(/\{(place|Place)\} (\p{L}+)/gu))
+            expect(after.has(m[2]), `${path}: ${line}`).toBe(true);
+        }
+    });
   });
   describe('stage 5: cast, villains, epilogues', () => {
     const castScenes = situations.filter((s) => s.when?.cast);
