@@ -3502,7 +3502,8 @@ const resolveSituation = (
   if (
     option.loot &&
     (outcome === 'success' || outcome === 'critical-success') &&
-    hasLoot(campaign, state.arc)
+    hasLoot(campaign, state.arc) &&
+    rulesOf(campaign, state.arc) >= (option.lootSince ?? 0)
   ) {
     findLoot(ctx, option.loot, outcome);
   }

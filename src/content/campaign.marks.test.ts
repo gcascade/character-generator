@@ -174,7 +174,10 @@ describe('marks over many arcs (spec 020 stage 5)', () => {
       }
       for (const id of state.order) {
         const injuries = injuriesOf(state, id);
-        expect(injuries.length).toBeLessThanOrEqual(MAX_INJURIES);
+        // The cap only holds before rules 13 (since then, the chance of another injury fades instead).
+        if ((state.rules ?? 0) < 13) {
+          expect(injuries.length).toBeLessThanOrEqual(MAX_INJURIES);
+        }
         expect(new Set(injuries.map((i) => i.id)).size).toBe(injuries.length);
       }
     }

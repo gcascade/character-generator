@@ -12193,6 +12193,2956 @@
         "failure": "Les traces sont perdues, et avec elles, pour l’instant, celui ou celle que la compagnie suivait.",
         "critical-failure": "La compagnie finit la poursuite égarée et les pieds en sang."
       }
+    },
+    "talk-ferryman": {
+      "nodes": {
+        "start": {
+          "text": "La rivière est haute et brune des pluies de printemps. Un unique bac plat attend à l'embarcadère, attaché à une corde tendue au-dessus de l'eau. Son propriétaire, un vieil homme avec une pipe et sans dents, est assis sur un tonneau renversé. Il annonce un prix à faire ciller un seigneur. Derrière lui, le courant arrache les roseaux.",
+          "options": {
+            "pay": "Payer son prix",
+            "haggle": "Marchander",
+            "swim": "Traverser le long de la corde"
+          },
+          "outcomes": {
+            "pay": {
+              "auto": "Le vieil homme compte les pièces deux fois, en mord une et pousse le bac. La traversée est lente et sûre, et il fredonne tout du long."
+            },
+            "haggle": {
+              "auto": "La compagnie descend jusqu’à l’embarcadère au lieu de sortir sa bourse. Le vieux passeur retire sa pipe de sa bouche, curieux malgré lui."
+            },
+            "swim": {
+              "critical-success": "{actor} avance main après main le long de la corde et revient chercher chacun des autres en riant. Sur l'autre rive, les roseaux cachent la cache d'un contrebandier.",
+              "success": "Trempée jusqu'aux os et grelottante, la compagnie se hisse sur l'autre rive. Le vieil homme leur crie quelque chose de grossier.",
+              "failure": "Le courant arrache {actor} à la corde. {actor} atteint la rive loin en aval, {{actor:à demi noyé|à demi noyée|au bord de la noyade}}, malade de l'eau de la rivière.",
+              "critical-failure": "La corde casse. {actor} disparaît sous l'eau brune et en ressort un mille plus bas, les lèvres bleues, le souffle à peine perceptible, avec une fièvre qui monte déjà."
+            }
+          }
+        },
+        "open": {
+          "text": "Le passeur tapote sa pipe contre le tonneau. Il a fait traverser des soldats, des contrebandiers et des mariées. Il sent venir le marchandage.",
+          "dialogue": [
+            [
+              "person",
+              "« Le prix, c’est le prix. La rivière ne marchande pas. »"
+            ],
+            [
+              "person",
+              "« Mais j’ai le temps, et vous avez des questions. Je les vois sur vos visages. »"
+            ]
+          ],
+          "options": {
+            "t-ask": "« Qui d’autre a traversé ici, ces derniers temps ? »",
+            "t-flatter": "« Personne d’autre n’oserait affronter ce courant. Vous seul. »",
+            "t-threaten": "« Nous pourrions couper votre corde et traverser seuls. »",
+            "t-leave": "« Tant pis. Nous trouverons un gué. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "Le vieil homme mâchonne le tuyau de sa pipe. Certaines traversées, semble-t-il, lui reviennent très bien."
+            },
+            "t-flatter": {
+              "auto": "Le passeur ricane et se tape sur le genou. Personne ne l’a complimenté depuis des années."
+            },
+            "t-threaten": {
+              "critical-success": "Le passeur regarde la corde, puis la compagnie, et rit nerveusement. Le prix peut peut-être se discuter.",
+              "success": "Le vieil homme crache dans la rivière. Une querelle lui coûterait plus cher qu’un passage.",
+              "failure": "Le passeur hausse les épaules. Coupez-la, dit-il, et noyez-vous avec.",
+              "critical-failure": "Le passeur détache le bac et l’éloigne à la perche. Du milieu de la rivière, il double son prix."
+            },
+            "t-leave": {
+              "auto": "La compagnie s’éloigne de l’embarcadère. Le passeur rallume sa pipe sans un mot."
+            }
+          }
+        },
+        "guarded": {
+          "text": "Le passeur croise les bras. Les étrangers qui posent des questions sont mauvais pour les affaires. La rivière garde ses secrets, et lui aussi.",
+          "dialogue": [
+            ["person", "« Je fais traverser les gens. Je ne les compte pas. »"],
+            ["person", "« Pourquoi retiendrais-je des visages pour vous ? »"]
+          ],
+          "options": {
+            "g-offer": "« Voici le prix entier, et un peu plus pour votre mémoire. »",
+            "g-lie": "« Nous sommes les hommes du seigneur. Il veut savoir qui se sert de sa rivière. »",
+            "g-press": "« Les gens que vous avez fait passer ont brûlé un village en amont. »",
+            "g-leave": "« Gardez vos secrets, alors. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "Les pièces disparaissent dans la manche du passeur. Sa mémoire, semble-t-il, revient aussitôt."
+            },
+            "g-lie": {
+              "critical-success": "Le passeur se redresse et touche son bonnet. Il ne cacherait jamais rien au seigneur.",
+              "success": "Le vieil homme hésite, puis hoche la tête. On obéit aux hommes du seigneur plutôt que de douter d’eux.",
+              "failure": "Le passeur rit en voyant les bottes boueuses de la compagnie. Les hommes du seigneur vont à cheval.",
+              "critical-failure": "Le passeur a fait traverser le seigneur en personne et connaît ses hommes par leur nom. Il crache aux pieds de la compagnie."
+            },
+            "g-press": {
+              "critical-success": "Le passeur devient gris sous son hâle. Il a de la famille en amont.",
+              "success": "Le vieil homme regarde longtemps vers l’amont. Puis il soupire.",
+              "failure": "Le passeur n’y croit pas. Des villages brûlent tous les ans.",
+              "critical-failure": "Le passeur le prend pour une accusation. Il coulerait son bac plutôt que d’aider la compagnie, désormais."
+            },
+            "g-leave": {
+              "auto": "La compagnie quitte l’embarcadère. Le passeur la regarde partir, toujours les bras croisés."
+            }
+          }
+        },
+        "tells": {
+          "text": "Le passeur rapproche le bac et tapote le banc à côté de lui. Sur l’eau, dit-il, personne n’entend rien. Il parle pendant que la corde grince.",
+          "dialogue": [
+            [
+              "person",
+              "« Il y a trois nuits, des hommes avec des lanternes voilées. Ils payaient en argent neuf. »"
+            ],
+            [
+              "person",
+              "« Ils demandaient les routes de l’est. Je leur ai indiqué les mauvaises. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Continuez. Nous écoutons. »",
+            "x-probe": "« Leurs bottes, leurs chevaux, leurs visages : à quoi ressemblaient-ils ? »",
+            "x-leave": "« Ça suffit. Faites-nous seulement traverser. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "La compagnie écoute pendant toute la traversée. Sur l’autre rive, le passeur agite sa pipe en guise d’adieu."
+            },
+            "x-probe": {
+              "critical-success": "Le vieil homme se souvient de tout : les bottes, les marques, un nom lancé avec colère. Après ça, il refuse d’être payé.",
+              "success": "Le passeur se rappelle la marque sur leurs chevaux. C’est un fil à tirer.",
+              "failure": "La mémoire du passeur flanche sur les détails. Ce qu’il a déjà dit devra suffire.",
+              "critical-failure": "Les questions durent si longtemps que le bac dérive et que la corde casse. La traversée coûte cher, au bout du compte."
+            },
+            "x-leave": {
+              "auto": "La compagnie traverse en silence. Le passeur en paraît presque vexé."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie a traversé, avec quelques pièces ou un sac de vivres en plus.",
+        "success": "La rivière est franchie ; il en a coûté un peu d'argent ou un peu de force, rien de plus.",
+        "failure": "La compagnie a traversé, mais plus pauvre, ou grelottante d'un froid pris dans l'eau brune.",
+        "critical-failure": "La traversée a coûté cher : soit la loi recherche la compagnie, soit quelqu'un est gravement malade.",
+        "pay": {
+          "auto": "Le prix du passeur est payé, et la compagnie se tient au sec sur l'autre rive."
+        },
+        "x-listen": {
+          "auto": "La compagnie atteint l’autre rive en sachant qui est passé avant elle."
+        },
+        "x-probe": {
+          "critical-success": "La compagnie atteint l’autre rive en sachant qui est passé avant elle, avec en prime l’amitié de la rivière.",
+          "success": "La compagnie atteint l’autre rive en sachant qui est passé avant elle, et sous quelle marque.",
+          "failure": "La compagnie atteint l’autre rive en sachant une partie de ce qui est passé avant elle.",
+          "critical-failure": "La compagnie atteint l’autre rive trempée, plus pauvre et plus sage."
+        },
+        "x-leave": {
+          "auto": "La compagnie atteint l’autre rive et laisse la rivière derrière elle."
+        },
+        "t-leave": {
+          "auto": "La compagnie atteint l’autre rive et laisse la rivière derrière elle."
+        },
+        "g-leave": {
+          "auto": "La compagnie atteint l’autre rive et laisse la rivière derrière elle."
+        }
+      },
+      "leave": [
+        "Le passeur repart en chantonnant, et la compagnie se détourne de la rivière."
+      ],
+      "person": "le passeur"
+    },
+    "talk-lords-hunt": {
+      "nodes": {
+        "start": {
+          "text": "Une partie de chasse en vert et or sort des arbres, les chiens aboyant. Leur seigneur, un homme au visage rouge avec un faucon au poing, se prend aussitôt d'affection pour la compagnie. Il insiste pour qu'elle se joigne à la chasse d'un cerf blanc qui lui échappe depuis des années. Refuser un seigneur sur ses propres terres n'est pas toujours sage.",
+          "options": {
+            "shoot": "Tirer sur le cerf",
+            "flatter": "Chevaucher à ses côtés et le flatter",
+            "decline": "Décliner poliment"
+          },
+          "outcomes": {
+            "shoot": {
+              "critical-success": "{actor} abat le cerf blanc d'une seule flèche à deux cents pas. Le seigneur pleure de joie et donne à la compagnie une bourse, un arc et son amitié.",
+              "success": "{actor} blesse le cerf, et les chiens l'achèvent. Le seigneur est content et paie le dîner de la compagnie.",
+              "failure": "La flèche manque, et le cerf disparaît pour une année de plus. Le seigneur boude, et la compagnie n'est pas invitée au dîner.",
+              "critical-failure": "La flèche manque le cerf et touche le chien préféré du seigneur. Il tire l'épée, et seuls ses veneurs le retiennent. Il jure que la compagnie le paiera."
+            },
+            "flatter": {
+              "auto": "La compagnie se place à côté du cheval du seigneur tandis que les chiens filent devant. Il parle aussi fort qu’il chevauche, et il attend qu’on lui réponde."
+            },
+            "decline": {
+              "auto": "La compagnie s'incline et décline, invoquant une affaire urgente. Le seigneur fronce les sourcils, puis hausse les épaules et repart. Il ne se souviendra pas d'elle, et c'est peut-être mieux."
+            }
+          }
+        },
+        "open": {
+          "text": "Le seigneur s’arrête au bord d’une clairière pendant que ses veneurs battent les fougères. Son faucon remue sur son gant. Il jauge la compagnie comme des chevaux neufs.",
+          "dialogue": [
+            [
+              "person",
+              "« Des voyageurs ! Je les collectionne. D’où venez-vous, et quelles nouvelles ? »"
+            ],
+            [
+              "person",
+              "« Et attention, je sais distinguer une histoire ennuyeuse d’une bonne. »"
+            ]
+          ],
+          "options": {
+            "t-ask": "« Quelles nouvelles un seigneur tel que vous voudrait-il entendre d’abord, monseigneur ? »",
+            "t-flatter": "« Votre faucon est le plus bel oiseau que nous ayons vu sur toutes les routes. »",
+            "t-threaten": "« Il y a pire que des cerfs dans vos bois, et vous devriez nous écouter. »",
+            "t-leave": "« Nous ne voudrions pas ralentir votre chasse, monseigneur. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "Le seigneur rit de la question. Il aime les voyageurs qui le laissent parler en premier."
+            },
+            "t-flatter": {
+              "auto": "Le seigneur rayonne et caresse le dos du faucon. L’oiseau est le cadeau d’un roi, dit-il."
+            },
+            "t-threaten": {
+              "critical-success": "Le rire du seigneur s’éteint. D’un geste, il éloigne ses veneurs.",
+              "success": "Le seigneur fronce les sourcils, puis hoche la tête. Un seigneur doit savoir ce qui marche sur ses terres.",
+              "failure": "Le seigneur croit à une plaisanterie et en rit. Personne ne lui dit quoi craindre.",
+              "critical-failure": "Le seigneur devient cramoisi et appelle ses veneurs. La compagnie est escortée jusqu’à la limite de ses terres."
+            },
+            "t-leave": {
+              "auto": "La compagnie s’incline et laisse passer la chasse. Le seigneur crie déjà après ses chiens."
+            }
+          }
+        },
+        "guarded": {
+          "text": "La bonne humeur du seigneur refroidit. On demande sans cesse des choses aux grands, et il flaire une requête. Il caresse son faucon et attend.",
+          "dialogue": [
+            [
+              "person",
+              "« Tous ceux qui louent mon oiseau veulent quelque chose de moi. »"
+            ],
+            ["person", "« Eh bien ? Dites-le, ou passez votre chemin. »"]
+          ],
+          "options": {
+            "g-offer": "« Un présent pour le festin de la chasse, monseigneur, de la part d’hôtes reconnaissants. »",
+            "g-lie": "« C’est votre cousin, à la cour, qui nous envoie, monseigneur. »",
+            "g-press": "« Quelqu’un monte vos voisins contre vous, et nous savons qui. »",
+            "g-leave": "« Alors nous passons notre chemin, monseigneur. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "Le seigneur soupèse la bourse et rit. Les hôtes qui apportent des présents sont les meilleurs."
+            },
+            "g-lie": {
+              "critical-success": "Le seigneur s’illumine en entendant parler de son cousin. La compagnie fait soudain partie de la famille.",
+              "success": "Le seigneur grogne. Son cousin a toujours envoyé des gens étranges.",
+              "failure": "Le seigneur hausse un sourcil. Son cousin est mort depuis un an.",
+              "critical-failure": "Le cousin du seigneur chevauche juste derrière lui, et n’a jamais vu la compagnie. La chasse devient glaciale."
+            },
+            "g-press": {
+              "critical-success": "Le seigneur devient pensif, puis sombre. Il s’interroge sur ses voisins depuis un moment.",
+              "success": "Le seigneur fronce les sourcils et se rapproche. Il écoute, maintenant.",
+              "failure": "Le seigneur balaie ça d’un geste. Ses voisins sont des sots, mais ce sont ses sots.",
+              "critical-failure": "Le seigneur y voit une insulte à ses amis. Le bruit court dans toute la chasse que ces voyageurs sont grossiers."
+            },
+            "g-leave": {
+              "auto": "La compagnie laisse partir la chasse. Le seigneur ne se retourne pas."
+            }
+          }
+        },
+        "tells": {
+          "text": "Le seigneur met pied à terre et marche avec la compagnie le long de la clairière. Loin de ses veneurs, il parle plus bas. Il y a des choses qu’un seigneur voit depuis sa tour.",
+          "dialogue": [
+            [
+              "person",
+              "« Des cavaliers traversent mes terres de nuit. Pas des braconniers : trop bien armés. »"
+            ],
+            [
+              "person",
+              "« Mon intendant dit qu’ils paient pour qu’on se taise. Mon intendant est un sot. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Dites-nous tout ce que vous avez vu, monseigneur. »",
+            "x-probe": "« Et votre intendant, monseigneur, comment vit-il ces temps-ci ? »",
+            "x-leave": "« Merci, monseigneur. Nous nous chargeons du reste. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "Le seigneur parle jusqu’à ce que les cors le rappellent. Il laisse la compagnie avec beaucoup à méditer."
+            },
+            "x-probe": {
+              "critical-success": "Le seigneur comprend aussitôt : les bagues neuves, le cheval neuf, les veillées tardives de l’intendant. Il glisse une bourse dans les mains de la compagnie pour lui avoir ouvert les yeux.",
+              "success": "Le seigneur fronce les sourcils, puis rit sombrement. Son intendant a un cheval neuf.",
+              "failure": "Le seigneur ne suit pas l’idée. Son intendant le sert depuis vingt ans.",
+              "critical-failure": "Le seigneur supporte mal que des étrangers soupçonnent sa maison. Il le fait savoir à toute la chasse."
+            },
+            "x-leave": {
+              "auto": "La compagnie s’incline et laisse le seigneur à sa chasse. Il semble regretter de la voir partir."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le seigneur s'est fait de nouveaux amis dans la compagnie, et les paie comme tels.",
+        "success": "La chasse repart, un peu mieux disposée envers la compagnie.",
+        "failure": "La chasse s'éloigne, et il ne reste à la compagnie que l'aboiement des chiens.",
+        "critical-failure": "Un seigneur compte désormais la compagnie parmi ses ennemis, et les seigneurs ont la mémoire longue.",
+        "decline": {
+          "auto": "La chasse continue sans la compagnie, et rien n'est perdu ni gagné."
+        },
+        "x-listen": {
+          "auto": "La compagnie quitte la chasse avec la bonne parole d’un seigneur et ses secrets."
+        },
+        "x-probe": {
+          "critical-success": "La compagnie quitte la chasse avec la bonne parole d’un seigneur, ses secrets et son argent.",
+          "success": "La compagnie quitte la chasse avec la bonne parole d’un seigneur, ses secrets et un nom.",
+          "failure": "La compagnie quitte la chasse avec la bonne parole d’un seigneur et une partie de ses secrets.",
+          "critical-failure": "La compagnie quitte la chasse en sachant beaucoup, mais moins aimée."
+        },
+        "x-leave": {
+          "auto": "La compagnie laisse la chasse derrière elle, les cors sonnant encore sous les arbres."
+        },
+        "t-leave": {
+          "auto": "La compagnie laisse la chasse derrière elle, les cors sonnant encore sous les arbres."
+        },
+        "g-leave": {
+          "auto": "La compagnie laisse la chasse derrière elle, les cors sonnant encore sous les arbres."
+        }
+      },
+      "leave": [
+        "Les aboiements des chiens s'éteignent dans les arbres derrière la compagnie."
+      ],
+      "person": "le seigneur"
+    },
+    "talk-hedge-witch": {
+      "nodes": {
+        "start": {
+          "text": "À l'orée d'un bois de bouleaux se dresse une chaumière de travers, des bottes d'herbes pendues à chaque poutre. La femme qui y vit a un œil bleu et un œil brun, et elle savait que la compagnie viendrait. Elle propose du thé, des remèdes et des prédictions, le tout contre un prix. Son chat observe depuis le toit sans cligner des yeux.",
+          "options": {
+            "trade": "Marchander des remèdes",
+            "help": "Lui proposer de l'aide",
+            "steal": "La voler pendant qu'elle parle"
+          },
+          "outcomes": {
+            "trade": {
+              "auto": "La compagnie accepte le thé et s’assied sur le banc, sous les herbes. La sorcière verse d’une main sûre et ne demande pas encore d’argent."
+            },
+            "help": {
+              "critical-success": "{actor} passe une journée à l'aider avec ses herbes et en apprend plus qu'en un an d'études. Elle renvoie la compagnie avec des remèdes et un baiser sur chaque front.",
+              "success": "La sorcière accepte l'aide et paie en thé et en une bonne nuit de sommeil sous son toit. Son chat dort sur les sacs de la compagnie.",
+              "failure": "{actor} confond deux bocaux, et la sorcière chasse la compagnie à coups de balai. Le chat semble ravi.",
+              "critical-failure": "{actor} renverse un bocal qui n'aurait jamais dû être ouvert. Quelque chose de gris et de vif s'en échappe, et la sorcière hurle à la compagnie de partir et de ne jamais revenir."
+            },
+            "steal": {
+              "critical-success": "{actor} subtilise une potion et une cuillère d'argent pendant que la sorcière lit les lignes de la main. Le chat voit tout, mais il ne semble pas l'aimer beaucoup non plus.",
+              "success": "{actor} empoche quelques herbes. Personne ne remarque rien, ou personne ne dit rien.",
+              "failure": "Le chat miaule, et la sorcière se retourne. La compagnie part précipitamment, les mains vides.",
+              "critical-failure": "La sorcière attrape la main dans le bocal et sourit. « Garde-le, alors. » La main ne cesse plus de démanger, et quelque chose suit les traces de la compagnie."
+            }
+          }
+        },
+        "open": {
+          "text": "La sorcière s’assied en face, ses yeux dépareillés passant d’un visage à l’autre. Le chat est descendu du toit pour regarder. Le thé sent la menthe et quelque chose de plus ancien.",
+          "dialogue": [
+            [
+              "person",
+              "« Remèdes, bonne aventure ou commérages. Tout a son prix, ici. »"
+            ],
+            [
+              "person",
+              "« Buvez d’abord. Ensuite, dites-moi ce qui vous fait souffrir. »"
+            ]
+          ],
+          "options": {
+            "t-ask": "« Que prendriez-vous pour vos remèdes, sinon de l’argent ? »",
+            "t-flatter": "« Dans trois vallées, on parle de vos remèdes. »",
+            "t-threaten": "« Nous savons ce que les gens font aux sorcières qui trompent les voyageurs. »",
+            "t-leave": "« Merci pour le thé. Nous devons repartir. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "La sorcière sourit à la question. Un juste prix ne se paie pas toujours en argent, dit-elle."
+            },
+            "t-flatter": {
+              "auto": "La sorcière renifle, mais son chat ronronne. Dans cette maison, c’est le chat qui décide."
+            },
+            "t-threaten": {
+              "critical-success": "La sorcière repose sa tasse très lentement. Elle a vu les bûchers, et elle décide de se montrer serviable.",
+              "success": "Le visage de la sorcière se durcit, mais elle hoche la tête. Les vieilles peurs sont tenaces.",
+              "failure": "La sorcière a un petit rire sec. Les gens d’ici lui doivent trop d’enfants pour la brûler.",
+              "critical-failure": "La sorcière se lève, le chat crache, et la compagnie se retrouve dehors sur le sentier. Allez savoir comment, la porte n’est plus là."
+            },
+            "t-leave": {
+              "auto": "La compagnie finit son thé et s’en va. Le chat la suit des yeux jusqu’au bout du sentier."
+            }
+          }
+        },
+        "guarded": {
+          "text": "La sorcière resserre son châle sur ses épaules. Elle a déjà été volée par des gens qui buvaient son thé. Ses remèdes ne sont pas pour tout le monde.",
+          "dialogue": [
+            [
+              "person",
+              "« Il m’a fallu quarante ans pour apprendre mes remèdes. Pourquoi les donnerais-je ? »"
+            ],
+            ["person", "« Montrez-moi que vous en valez la peine. »"]
+          ],
+          "options": {
+            "g-offer": "« De l’argent pour votre peine, et nos remerciements en plus. »",
+            "g-lie": "« Nous soignons, nous aussi. Nous pourrions partager ce que nous savons. »",
+            "g-press": "« Ces remèdes nous garderont en vie assez longtemps pour arrêter ce qui vient. »",
+            "g-leave": "« Alors nous nous en passerons. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "La sorcière mord une pièce, hoche la tête et va chercher ses pots. L’argent, au moins, est honnête."
+            },
+            "g-lie": {
+              "critical-success": "La sorcière est ravie de rencontrer des guérisseurs. Elle montre toute son étagère.",
+              "success": "La sorcière pose une question ou deux sur les racines et semble satisfaite. Elle se lève pour chercher ses pots.",
+              "failure": "La sorcière demande ce qui pousse sous les ifs, et personne ne sait. Elle se rassied.",
+              "critical-failure": "La sorcière tend un remède qui retourne l’estomac de tout le monde. Mentir à une sorcière n’est jamais sage."
+            },
+            "g-press": {
+              "critical-success": "La sorcière regarde au fond de sa tasse et pâlit. Elle l’a vu, elle aussi.",
+              "success": "La sorcière se tait un moment. Puis elle soupire et se lève.",
+              "failure": "La sorcière secoue la tête. Tout le monde dit que quelque chose arrive.",
+              "critical-failure": "Ces paroles effraient la sorcière, qui claque ses volets. Dans la vallée, on dit que des étrangers apportent de mauvais présages."
+            },
+            "g-leave": {
+              "auto": "La compagnie quitte la chaumière. Derrière elle, la sorcière ferme ses volets."
+            }
+          }
+        },
+        "tells": {
+          "text": "La sorcière descend des pots de chaque étagère et mélange en parlant. Des herbes, des racines, une pincée de quelque chose de gris. Sa voix baisse quand elle parle de la route.",
+          "dialogue": [
+            [
+              "person",
+              "« Ceci pour les fièvres, ceci pour les plaies qui ne se ferment pas. Attention à la dose. »"
+            ],
+            [
+              "person",
+              "« Et un mot gratuit : les corbeaux volent vers l’ouest depuis une semaine. Quelque chose meurt, là-bas. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Nous retiendrons tout. »",
+            "x-probe": "« Que vous disent encore les corbeaux ? »",
+            "x-leave": "« Les remèdes suffiront, merci. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "La compagnie écoute et prend les remèdes. Chaque douleur semble plus légère quand elle repart."
+            },
+            "x-probe": {
+              "critical-success": "La sorcière lit les corbeaux, les feuilles de thé et la fumée, et y voit beaucoup. Elle insiste pour que la compagnie dorme sous son toit cette nuit.",
+              "success": "La sorcière lit les corbeaux et parle d’un camp à l’ouest. C’est bon à savoir.",
+              "failure": "Les corbeaux ne disent rien de plus aujourd’hui. Les remèdes devront suffire.",
+              "critical-failure": "La sorcière lit un mauvais présage et le raconte tout haut, longuement. L’histoire atteint le village voisin avant la compagnie."
+            },
+            "x-leave": {
+              "auto": "La compagnie remercie la sorcière et s’en va. Elle semblait s’y attendre."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Les remèdes de la sorcière entrent dans les sacs de la compagnie, et les douleurs de la route en sortent.",
+        "success": "La compagnie quitte la chaumière en meilleure santé qu'à son arrivée.",
+        "failure": "La sorcière ne donne rien qui vaille, ou prend quelques pièces pour cela.",
+        "critical-failure": "La sorcière s'est offensée, et sa malédiction suit la compagnie.",
+        "x-listen": {
+          "auto": "La compagnie quitte la chaumière, ses douleurs apaisées."
+        },
+        "x-probe": {
+          "critical-success": "La compagnie quitte la chaumière reposée, soignée et avertie.",
+          "success": "La compagnie quitte la chaumière soignée et avertie.",
+          "failure": "La compagnie quitte la chaumière, ses douleurs apaisées.",
+          "critical-failure": "La compagnie quitte la chaumière soignée, et l’on parle d’elle."
+        },
+        "x-leave": {
+          "auto": "La compagnie laisse la chaumière de travers derrière elle."
+        },
+        "t-leave": {
+          "auto": "La compagnie laisse la chaumière de travers derrière elle."
+        },
+        "g-leave": {
+          "auto": "La compagnie laisse la chaumière de travers derrière elle."
+        }
+      },
+      "leave": [
+        "La chaumière tordue et ses herbes restent à l'orée des bouleaux."
+      ],
+      "person": "la sorcière"
+    },
+    "talk-tavern-boast": {
+      "nodes": {
+        "start": {
+          "text": "Dans une taverne au bord de la route, un soldat aux couleurs de l'ennemi boit bien plus que de raison. Il se vante aussi plus fort qu'il n'est prudent. Toutes ses histoires parlent du même officier : celui qui commande vraiment pour {villain}. Tout le monde le craint, dit le soldat en riant.",
+          "options": {
+            "drink": "Boire verre pour verre avec le soldat",
+            "flatter": "Feindre d'admirer l'officier",
+            "leave": "Finir le repas et partir"
+          },
+          "outcomes": {
+            "drink": {
+              "critical-success": "{actor} boit le soldat sous la table et tient encore debout pour entendre les derniers secrets marmonnés dans une chope. Le nom de l'officier, ses habitudes et sa faiblesse, tout y passe.",
+              "success": "Trois chopes plus tard, le soldat raconte tout à {actor}. Il livre le nom de l'officier, et où le trouver.",
+              "failure": "{actor} cède avant le soldat, et il ne reste rien de la soirée en mémoire. Ce que le soldat a laissé échapper s'est noyé dans la bière.",
+              "critical-failure": "{actor} se réveille dans un fossé. La tête est lourde et la bourse vide."
+            },
+            "flatter": {
+              "auto": "La compagnie apporte ses chopes et s’assied à la table du soldat. Le soldat est ravi d’avoir enfin un public."
+            },
+            "leave": {
+              "auto": "La compagnie mange en silence et laisse le soldat à ses vantardises. Tout sera oublié au matin."
+            }
+          }
+        },
+        "open": {
+          "text": "Le soldat tape sur la table et commande une autre tournée. Les couleurs de l’ennemi sont tachées de bière et de sauce. Un mot sur deux est une vantardise.",
+          "dialogue": [
+            [
+              "person",
+              "« Vous voulez entendre parler de la vraie vie de soldat ? Asseyez-vous, asseyez-vous. »"
+            ],
+            [
+              "person",
+              "« Mon officier pourrait avaler cette taverne entière au petit déjeuner. »"
+            ]
+          ],
+          "options": {
+            "t-ask": "« Parlez-nous de cet officier. »",
+            "t-flatter": "« Personne dans cette taverne n’a vu la moitié de ce que vous avez vu. »",
+            "t-threaten": "« Criez encore ces couleurs, et quelqu’un ici vous tranchera la gorge. »",
+            "t-leave": "« Une autre fois, l’ami. Bonne nuit. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "Le soldat sourit et se penche, l’haleine chargée de bière. Rien ne plaît plus au soldat que cette histoire."
+            },
+            "t-flatter": {
+              "auto": "Le soldat se gonfle d’orgueil. Les chopes sont remplies aussitôt."
+            },
+            "t-threaten": {
+              "critical-success": "Le soldat dessoûle d’un coup et regarde autour de lui. Soudain, la compagnie ressemble à des amis.",
+              "success": "Le soldat baisse la voix jusqu’au murmure. L’histoire n’en est que meilleure.",
+              "failure": "Le soldat rit et crie plus fort. Qu’ils essaient.",
+              "critical-failure": "Le soldat se lève, renverse le banc et braille pour appeler la garde. Au matin, l’officier entendra parler de la compagnie."
+            },
+            "t-leave": {
+              "auto": "La compagnie laisse le soldat à sa bière. Les vantardises continuent sans public."
+            }
+          }
+        },
+        "guarded": {
+          "text": "Le soldat plisse les yeux au-dessus de sa chope, soudain méfiant. Ivre ne veut pas dire stupide. Une main glisse vers le couteau de ceinture.",
+          "dialogue": [
+            [
+              "person",
+              "« Attendez. Pourquoi toutes ces questions sur mon officier ? »"
+            ],
+            ["person", "« Qui êtes-vous, d’abord ? »"]
+          ],
+          "options": {
+            "g-offer": "« Des voyageurs qui paient leur tournée. Patron, la même chose ! »",
+            "g-lie": "« Nous voulons nous enrôler. On dit que votre officier paie bien. »",
+            "g-press": "« Votre officier envoie des gens comme vous mourir, et vous le savez. »",
+            "g-leave": "« Personne. Profitez de votre verre. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "La chope pleine l’emporte. Le soldat oublie la question."
+            },
+            "g-lie": {
+              "critical-success": "Le soldat est ravi et promet de glisser un bon mot. Les recrues ont le droit de tout savoir.",
+              "success": "Le soldat grogne son approbation. Les recrues doivent savoir qui elles serviront.",
+              "failure": "Le soldat regarde l’équipement de la compagnie et rit. On ne prend pas les mendiants.",
+              "critical-failure": "Le soldat reconnaît un faux engagé quand il en voit un. La taverne se tait, et quelqu’un file prévenir l’officier."
+            },
+            "g-press": {
+              "critical-success": "Le soldat fixe longtemps le fond de sa chope. Puis la vérité sort, toute entière.",
+              "success": "Le visage du soldat s’affaisse. Il y avait des amis, autrefois, qui ne sont pas revenus.",
+              "failure": "Le soldat hausse les épaules. On meurt toujours de quelque chose.",
+              "critical-failure": "Le soldat tire son couteau et la taverne explose. Quelqu’un court prévenir l’officier."
+            },
+            "g-leave": {
+              "auto": "La compagnie s’éclipse de la table. Le soldat marmonne encore."
+            }
+          }
+        },
+        "tells": {
+          "text": "Le soldat se penche par-dessus la table, la voix basse et pâteuse. Le nom de l’officier, ses habitudes, ses colères. Tout se déverse entre deux bouchées.",
+          "dialogue": [
+            [
+              "person",
+              "« Ne dort jamais deux nuits de suite dans le même lit. Méfiant, celui-là. »"
+            ],
+            [
+              "person",
+              "« Mais chaque semaine, le même jour, sort seul à cheval jusqu’à la vieille chapelle. Personne ne sait pourquoi. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Continuez. Quoi d’autre ? »",
+            "x-probe": "« Et selon vous, que fait l’officier dans cette chapelle ? »",
+            "x-leave": "« Ça ira. Allez cuver, l’ami. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "La compagnie écoute jusqu’à ce que le soldat s’endorme sur la table. Elle en a beaucoup appris."
+            },
+            "x-probe": {
+              "critical-success": "Le soldat devine, et devine bien : un rendez-vous, une lettre, un second maître. La compagnie en apprend plus que le soldat n’en sait.",
+              "success": "Le soldat jure que c’est pour une femme, mais les détails disent autre chose. L’officier rencontre quelqu’un.",
+              "failure": "Le soldat n’en a aucune idée, et le dit longuement. La chapelle gardera son secret.",
+              "critical-failure": "Le soldat répète la question tout haut à toute la salle. Quelqu’un ici travaille pour l’officier."
+            },
+            "x-leave": {
+              "auto": "La compagnie laisse le soldat ronfler. Le patron secoue la tête."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie repart avec une vérité sur l'ennemi, et sa réputation s'en trouve meilleure.",
+        "success": "La compagnie repart avec une vérité sur l'ennemi.",
+        "failure": "Ce que cet endroit savait de l'ennemi, la compagnie ne l'a pas appris.",
+        "critical-failure": "Rien n'a été appris ici, et il en a coûté à la compagnie en plus.",
+        "auto": "La compagnie repart sans rien demander, et ce qu'il y avait ici reste inconnu.",
+        "x-listen": {
+          "auto": "La compagnie quitte la taverne en connaissant le nom de l’officier et ses habitudes."
+        },
+        "x-probe": {
+          "critical-success": "La compagnie quitte la taverne en connaissant l’officier, la chapelle et plus encore.",
+          "success": "La compagnie quitte la taverne en connaissant l’officier et la chapelle.",
+          "failure": "La compagnie quitte la taverne en connaissant le nom de l’officier et ses habitudes.",
+          "critical-failure": "La compagnie quitte la taverne en sachant beaucoup, mais désormais connue."
+        },
+        "x-leave": {
+          "auto": "La compagnie laisse derrière elle la taverne et ses vantardises."
+        },
+        "t-leave": {
+          "auto": "La compagnie laisse derrière elle la taverne et ses vantardises."
+        },
+        "g-leave": {
+          "auto": "La compagnie laisse derrière elle la taverne et ses vantardises."
+        }
+      },
+      "person": "le soldat"
+    },
+    "talk-fishing-village": {
+      "nodes": {
+        "start": {
+          "text": "Une poignée de maisons, des filets qui sèchent sur des perches, des barques tirées sur les galets. Les pêcheurs observent la compagnie avec la méfiance patiente des gens qui vivent au gré du temps. Des poissons fument sur un feu d'algues. Un vieil homme qui ravaude un filet salue la compagnie d'un signe de tête sans s'interrompre.",
+          "options": {
+            "haul": "Aider à haler les filets",
+            "trade": "Acheter du poisson séché",
+            "stories": "Échanger des nouvelles contre un lit"
+          },
+          "outcomes": {
+            "haul": {
+              "critical-success": "{actor} hale aussi bien que les meilleurs, et la prise est la plus grosse de la saison. Le village la partage, avec un lit près du feu.",
+              "success": "Des bras douloureux et une part de la pêche. Les pêcheurs hochent la tête avec respect.",
+              "failure": "Les filets remontent presque vides. Les pêcheurs haussent les épaules et partagent ce qu'il y a.",
+              "critical-failure": "{actor} passe par-dessus bord avec le filet. Il faut trois pêcheurs pour sortir {actor} de l'eau."
+            },
+            "trade": {
+              "auto": "Du poisson séché, du sel et des biscuits durs : pas délicieux, mais cela se garde des semaines. Les pêcheurs y ajoutent un sourire, ce qui est plus rare."
+            },
+            "stories": {
+              "auto": "La compagnie s’assied sur une barque retournée, près du vieil homme et de son filet. Il continue à ravauder, mais il se pousse pour faire de la place."
+            }
+          }
+        },
+        "open": {
+          "text": "Les doigts du vieux pêcheur ne s’arrêtent jamais, nœud après nœud. Derrière lui, les autres font semblant de travailler et écoutent. Les nouvelles sont rares ici, et valent plus que le poisson.",
+          "dialogue": [
+            [
+              "person",
+              "« Des étrangers. Vous êtes venus par la route de la falaise, à voir vos bottes. »"
+            ],
+            [
+              "person",
+              "« Que voulez-vous : du poisson, un lit, ou juste la sortie ? »"
+            ]
+          ],
+          "options": {
+            "t-ask": "« Un lit, s’il y en a un, et des nouvelles de la côte. »",
+            "t-flatter": "« C’est le plus beau filet que nous ayons vu, et les mains les plus rapides. »",
+            "t-threaten": "« Nous dormirons ici cette nuit, que cela vous plaise ou non. »",
+            "t-leave": "« Nous ne faisons que passer. Bon vent. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "Le vieux pêcheur grogne. Un lit peut se trouver, dit-il, contre une bonne histoire."
+            },
+            "t-flatter": {
+              "auto": "Le vieil homme lève le filet à la lumière, content. C’est son grand-père qui lui a appris ce nœud."
+            },
+            "t-threaten": {
+              "critical-success": "Le vieux pêcheur regarde les armes de la compagnie et soupire. Il y a un hangar, dit-il, et il est sec.",
+              "success": "Les pêcheurs échangent un regard. Personne ici ne veut d’ennuis.",
+              "failure": "Les pêcheurs se lèvent ensemble, gaffe à la main. Le vieil homme continue de ravauder.",
+              "critical-failure": "Toutes les portes du village se ferment d’un coup. Au matin, toute la côte entend parler de ces étrangers grossiers."
+            },
+            "t-leave": {
+              "auto": "La compagnie poursuit sa route sur les galets. Les pêcheurs retournent à leurs filets."
+            }
+          }
+        },
+        "guarded": {
+          "text": "Le vieux pêcheur serre un nœud, plus fort que nécessaire. Les derniers étrangers venus ici ont pris des barques et ne les ont jamais rendues. Le village s’en souvient.",
+          "dialogue": [
+            [
+              "person",
+              "« Nous avons donné des lits à des voyageurs, une fois. Ils sont partis avec notre meilleure barque. »"
+            ],
+            ["person", "« Pourquoi vous ferions-nous plus confiance ? »"]
+          ],
+          "options": {
+            "g-offer": "« Nous paierons le lit, et le poisson. »",
+            "g-lie": "« Nous sommes là pour le seigneur. Il entendra parler de votre bonté. »",
+            "g-press": "« Nous traquons justement le genre de gens qui volent des barques. »",
+            "g-leave": "« C’est juste. Nous dormirons sur la route. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "Le vieil homme prend les pièces et désigne une cabane d’un signe de tête. Payer, c’est une sorte de promesse."
+            },
+            "g-lie": {
+              "critical-success": "Le nom du seigneur impressionne les pêcheurs. On balaie la meilleure cabane pour la compagnie.",
+              "success": "Le vieux pêcheur hausse les épaules. Les gens du seigneur peuvent bien dormir au sec.",
+              "failure": "Le vieil homme rit. Le seigneur n’a jamais mis les pieds sur cette plage.",
+              "critical-failure": "Les pêcheurs détestent le seigneur, qui taxe leurs prises. Le village ferme ses portes à la compagnie."
+            },
+            "g-press": {
+              "critical-success": "Le vieux pêcheur s’arrête de ravauder pour la première fois. Il sait exactement qui a volé la barque, et où ils sont allés.",
+              "success": "Les pêcheurs se radoucissent. Ceux qui chassent les voleurs sont les bienvenus ici.",
+              "failure": "Le vieil homme secoue la tête. Tout le monde dit chasser quelqu’un.",
+              "critical-failure": "Les pêcheurs prennent ces mots pour une menace contre leurs cousins, plus haut sur la côte. La compagnie n’est pas la bienvenue."
+            },
+            "g-leave": {
+              "auto": "La compagnie laisse le village derrière elle. Personne ne fait signe."
+            }
+          }
+        },
+        "tells": {
+          "text": "Le soir tombe, et la compagnie reçoit une place près du feu, avec du poisson fumé et du pain dur. Le vieux pêcheur parle de la côte comme d’une chose vivante. Les autres écoutent comme s’ils ne l’avaient jamais entendu.",
+          "dialogue": [
+            [
+              "person",
+              "« Les marées sont étranges cette saison. Des barques sans lumière passent la nuit. »"
+            ],
+            [
+              "person",
+              "« Dormez ici ce soir. Demain, je vous dirai quelles criques éviter. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Merci. Nous dormirons bien. »",
+            "x-probe": "« Quelles criques, et pourquoi ? Parlez-nous de ces barques. »",
+            "x-leave": "« Nous ne pouvons pas rester. Merci pour le repas. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "La compagnie dort dans une cabane sèche, au bruit des vagues. Pour une fois, personne ne monte la garde."
+            },
+            "x-probe": {
+              "critical-success": "Le vieil homme dessine toute la côte dans le sable, chaque crique, chaque rocher. Au matin, les pêcheurs chargent la compagnie de poisson fumé.",
+              "success": "Le vieux pêcheur nomme la crique où accostent les barques sombres. Elle vaut un détour.",
+              "failure": "L’histoire du vieil homme dérive vers les tempêtes de sa jeunesse. La compagnie dort bien malgré tout.",
+              "critical-failure": "Les questions inquiètent les pêcheurs, qui murmurent que les étrangers en veulent à l’argent des contrebandiers. La rumeur suit la compagnie le long de la côte."
+            },
+            "x-leave": {
+              "auto": "La compagnie remercie les pêcheurs et repart dans le crépuscule. Ils semblent déçus."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le village a nourri la compagnie et lui a appris bien des choses.",
+        "success": "La compagnie quitte le village avec des vivres et de bons souvenirs.",
+        "failure": "Le village donne peu, et la compagnie repart avec peu.",
+        "critical-failure": "Le village est content de voir partir la compagnie.",
+        "trade": {
+          "auto": "L'échange est fait, et les sacs sentent le poisson et sont pleins."
+        },
+        "haul": {
+          "critical-failure": "Les filets ont blessé et glacé quelqu'un, et rien n'a été pris."
+        },
+        "x-listen": {
+          "auto": "La compagnie quitte le village reposée, la mer dans le dos."
+        },
+        "x-probe": {
+          "critical-success": "La compagnie quitte le village reposée, rassasiée, et connaît chaque crique.",
+          "success": "La compagnie quitte le village reposée, et sait où accostent les barques sombres.",
+          "failure": "La compagnie quitte le village reposée, la mer dans le dos.",
+          "critical-failure": "La compagnie quitte le village reposée, et l’on parle d’elle."
+        },
+        "x-leave": {
+          "auto": "La compagnie laisse les pêcheurs à leurs filets."
+        },
+        "t-leave": {
+          "auto": "La compagnie laisse les pêcheurs à leurs filets."
+        },
+        "g-leave": {
+          "auto": "La compagnie laisse les pêcheurs à leurs filets."
+        }
+      },
+      "person": "le vieux pêcheur"
+    },
+    "talk-true-culprit": {
+      "nodes": {
+        "start": {
+          "text": "Dans une taverne pleine de fumée, un greffier ivre se vante des fausses accusations qu'il a rédigées contre bonne monnaie. Il ne reconnaît pas la compagnie. Il nomme l'hôtel de ville où sont gardés les papiers, et le prix qu'on lui a payé, et il rit. Si l'on trouvait ces papiers, la traque prendrait fin.",
+          "options": {
+            "steal": "Voler les papiers",
+            "confront": "Faire avouer le greffier"
+          },
+          "outcomes": {
+            "steal": {
+              "critical-success": "{actor} se glisse de nuit dans l'hôtel de ville et en ressort avec les papiers, le registre du greffier et la bourse qu'on lui a payée. Le magistrat lit le tout au petit-déjeuner et abandonne toutes les accusations.",
+              "success": "Les papiers sont trouvés et remis au magistrat. Cela prend une semaine, mais la traque est levée.",
+              "failure": "Les papiers ne sont pas là où le greffier l'a dit. La compagnie repart les mains vides, et la traque continue.",
+              "critical-failure": "Un garde surprend {actor} la main dans les archives de la ville. Désormais, les accusations sont vraies. La compagnie fuit avant l'aube."
+            },
+            "confront": {
+              "auto": "La compagnie approche des tabourets autour du commis ivre, ravi d’avoir de la compagnie. Il ne remarque pas que personne d’autre ne boit."
+            }
+          }
+        },
+        "open": {
+          "text": "Le commis essuie ses doigts tachés d’encre sur son manteau et commande du vin à crédit. Il est content de lui et veut que tout le monde sache pourquoi. Il n’a toujours aucune idée de qui l’écoute.",
+          "dialogue": [
+            [
+              "person",
+              "« L’argent le plus facile de ma vie. Quelques lignes, un sceau, et toute une compagnie devient hors-la-loi ! »"
+            ],
+            [
+              "person",
+              "« Vous avez l’air de gens qui apprécient une bonne plaisanterie. »"
+            ]
+          ],
+          "options": {
+            "t-ask": "« Qui vous a payé pour ces lignes ? »",
+            "t-flatter": "« Une main habile comme la vôtre mérite un meilleur vin que celui-ci. »",
+            "t-threaten": "« Regardez-nous bien. La plaisanterie, c’est nous. »",
+            "t-leave": "« Nous en avons assez entendu. Bonne nuit. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "Le commis se tapote le nez et sourit. Un commis ne nomme jamais un client, dit-il, l’air pourtant tenté."
+            },
+            "t-flatter": {
+              "auto": "Le commis se rengorge et commande la meilleure bouteille. Quelqu’un comprend enfin son talent."
+            },
+            "t-threaten": {
+              "critical-success": "Le commis regarde, et reconnaît les visages de ses propres affiches. Le vin retourne dans la coupe sans être bu.",
+              "success": "Le sourire du commis vacille tandis qu’il passe d’un visage à l’autre. Il a dessiné ces visages lui-même.",
+              "failure": "Le commis est trop ivre pour comprendre. Il rit et tapote une épaule.",
+              "critical-failure": "Le commis comprend aussitôt et hurle pour appeler la garde. La compagnie doit sortir par la fenêtre."
+            },
+            "t-leave": {
+              "auto": "La compagnie laisse le commis à son vin. Il rit encore de sa propre plaisanterie."
+            }
+          }
+        },
+        "guarded": {
+          "text": "Le commis dessoûle un peu et serre sa coupe. Quelque chose dans les questions lui fait peur. Il regarde vers la porte.",
+          "dialogue": [
+            ["person", "« Je n’ai rien dit. Je n’ai jamais donné de noms. »"],
+            [
+              "person",
+              "« Ceux qui parlent de cette affaire finissent dans la rivière. »"
+            ]
+          ],
+          "options": {
+            "g-offer": "« Assez d’argent pour quitter la ville ce soir, et ne jamais revenir. »",
+            "g-lie": "« Nous travaillons pour les mêmes gens. Ils nous envoient vérifier que vous vous taisez. »",
+            "g-press": "« Ceux qui vous ont payé mettront fin à votre plaisanterie, eux aussi, un de ces jours. »",
+            "g-leave": "« Alors buvez et oubliez-nous. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "Le commis fixe la bourse, puis la porte, puis la bourse encore. Sa main se referme dessus."
+            },
+            "g-lie": {
+              "critical-success": "Le commis blêmit et bredouille qu’il n’a rien dit à personne, absolument personne. Puis il raconte tout, pour le prouver.",
+              "success": "Le commis hoche frénétiquement la tête et baisse la voix. Il veut montrer combien il est prudent.",
+              "failure": "Le commis fronce les sourcils. Ces gens-là n’envoient jamais personne deux fois.",
+              "critical-failure": "Le commis panique et court droit chez ses maîtres. Ils sauront que quelqu’un pose des questions."
+            },
+            "g-press": {
+              "critical-success": "Le commis lâche sa coupe. Il pense la même chose depuis des semaines, chaque nuit.",
+              "success": "Les mains du commis tremblent. Il cherche un ami, et ne trouve que la compagnie.",
+              "failure": "Le commis rit trop fort. Ses maîtres ont besoin de lui, dit-il.",
+              "critical-failure": "Le commis s’enfuit dans la nuit pour prévenir ses maîtres. Quelqu’un viendra chercher."
+            },
+            "g-leave": {
+              "auto": "La compagnie laisse le commis trembler au-dessus de son vin. Il ne le finit pas."
+            }
+          }
+        },
+        "tells": {
+          "text": "Le commis parle d’une traite, effrayé, comme si les mots lui brûlaient la bouche. Des noms, des dates, le prix de chaque mensonge. Il supplie la compagnie de se rappeler qu’il a aidé.",
+          "dialogue": [
+            [
+              "person",
+              "« Les papiers sont à l’hôtel de ville, troisième armoire, sous les rôles d’impôts. Je peux écrire des aveux. »"
+            ],
+            [
+              "person",
+              "« Gardez seulement mon nom en dehors de tout ça. Par pitié. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Écrivez. Chaque mot. »",
+            "x-probe": "« Qui a apporté le paiement ? Décrivez cette personne. »",
+            "x-leave": "« Gardez vos aveux. Nous en avons assez entendu. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "Le commis écrit des aveux complets d’une main tremblante et les scelle. La traque de la compagnie a perdu sa raison d’être."
+            },
+            "x-probe": {
+              "critical-success": "Le commis se souvient parfaitement de l’intermédiaire, jusqu’à une bague et une claudication. Il rédige aussi l’annulation de l’ordre de proscription, sous son propre sceau.",
+              "success": "Le commis décrit l’intermédiaire qui l’a payé. C’est quelqu’un que la compagnie peut retrouver.",
+              "failure": "Le commis était trop ivre ce soir-là pour se rappeler le visage. Les aveux suffiront.",
+              "critical-failure": "Le commis écrit les aveux, puis s’affole des questions et en parle à ses maîtres. Ils savent maintenant ce que détient la compagnie."
+            },
+            "x-leave": {
+              "auto": "La compagnie repart sans les aveux. Le commis pleure dans sa coupe."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Les fausses accusations sont déchirées, et la compagnie repart libre et plus riche.",
+        "success": "La preuve est entre les mains de la compagnie, et les chasseurs vont se lasser.",
+        "failure": "Le clerc s'échappe, et les fausses accusations demeurent.",
+        "critical-failure": "Les amis du clerc cognent mieux que prévu, et rien n'est gagné.",
+        "x-listen": {
+          "auto": "La compagnie quitte la taverne avec des aveux qui mettent fin à la traque."
+        },
+        "x-probe": {
+          "critical-success": "La compagnie quitte la taverne lavée de toute accusation, avec un nom à suivre.",
+          "success": "La compagnie quitte la taverne avec des aveux et un nom à suivre.",
+          "failure": "La compagnie quitte la taverne avec des aveux qui mettent fin à la traque.",
+          "critical-failure": "La compagnie quitte la taverne avec des aveux, et des ennemis qui le savent."
+        },
+        "x-leave": {
+          "auto": "La compagnie laisse le commis et sa taverne derrière elle."
+        },
+        "t-leave": {
+          "auto": "La compagnie laisse le commis et sa taverne derrière elle."
+        },
+        "g-leave": {
+          "auto": "La compagnie laisse le commis et sa taverne derrière elle."
+        }
+      },
+      "person": "le commis"
+    },
+    "talk-informant-secret": {
+      "nodes": {
+        "start": {
+          "text": "{npc}, {npcRole}, trouve la compagnie à l'aube, avec une nouvelle qui ne peut attendre. {villain} veut cacher quelque chose, et {npc} sait où. Les vieilles archives en parlent, pour qui sait les lire. {npc} a recopié ce qui pouvait l'être. {actor} déroule les pages près du feu.",
+          "options": {
+            "read": "Déchiffrer les vieilles archives",
+            "ask": "Demander à {npc} ce qu'on murmure d'autre",
+            "thank": "Remercier {npc} et garder les pages"
+          },
+          "outcomes": {
+            "read": {
+              "critical-success": "Les pages parlent d'un espion dans l'entourage même de l'ennemi, et d'une bibliothèque enfouie. {npc} sourit : cela valait la peine.",
+              "success": "{actor} distingue un nom et un lieu. C'est une piste qui vaut d'être suivie.",
+              "failure": "La copie est trop mauvaise pour être lue. {npc} promet de réessayer.",
+              "critical-failure": "{actor} laisse tomber les pages dans le feu par accident. {npc} les regarde brûler, sans voix."
+            },
+            "ask": {
+              "auto": "{actor} pose les feuillets et se tourne vers {npc}. Le feu crépite ; {npc} se réchauffe les mains en attendant les questions."
+            },
+            "thank": {
+              "auto": "{actor} range les pages pour plus tard. {npc} s'en va avant que le soleil soit tout à fait levé."
+            }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "« Ça ne pouvait pas attendre. J’ai copié ce que j’ai pu des vieux registres. »"
+            ],
+            ["actor", "« Qu’est-ce que ça dit ? »"],
+            [
+              "npc",
+              "« Lis toi-même, près du feu. Je préfère ne pas le dire tout haut. »"
+            ]
+          ]
+        },
+        "open": {
+          "text": "{npc} ne cesse de jeter des regards vers l’obscurité, au-delà du feu. Ces nouvelles ont coûté du sommeil, peut-être plus. En parler semble soulager un peu.",
+          "dialogue": [
+            [
+              "person",
+              "« J’ai copié ce que j’ai pu. Le reste, je l’ai seulement entendu, et entendre est dangereux, ces temps-ci. »"
+            ],
+            [
+              "person",
+              "« Demandez, alors. Mais vite, avant que je perde courage. »"
+            ]
+          ],
+          "options": {
+            "t-ask": "« Que murmure-t-on encore sur l’ennemi ? »",
+            "t-flatter": "« Personne d’autre n’aurait osé copier ces pages. »",
+            "t-threaten": "« Si vous gardez quelque chose pour vous, cela nous coûtera à tous les deux. »",
+            "t-leave": "« Vous en avez assez fait. Reposez-vous. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "{npc} expire longuement et regarde le feu. Il y a autre chose, bien sûr."
+            },
+            "t-flatter": {
+              "auto": "{npc} esquisse un sourire fatigué. Ça fait du bien d’être remercié."
+            },
+            "t-threaten": {
+              "critical-success": "{npc} tressaille, puis rit nerveusement. Soit, il y a encore une chose.",
+              "success": "{npc} soupire et hoche la tête. Se taire n’a jamais été sage avec cette compagnie.",
+              "failure": "{npc} se raidit. Ce n’est pas le merci espéré.",
+              "critical-failure": "{npc} se lève sans un mot et s’éloigne dans le noir. L’amitié en a pris un coup."
+            },
+            "t-leave": {
+              "auto": "{actor} laisse {npc} dormir près du feu. Les questions peuvent attendre."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{npc} resserre sa cape et fixe les flammes. Certaines choses sont dangereuses rien qu’à dire. Le silence se prolonge.",
+          "dialogue": [
+            [
+              "person",
+              "« Le reste n’est que rumeur. Les rumeurs font tuer des gens. »"
+            ],
+            [
+              "person",
+              "« Pourquoi risquerais-je plus que je ne l’ai déjà fait ? »"
+            ]
+          ],
+          "options": {
+            "g-offer": "« Pour le risque pris, et pour la route du retour. »",
+            "g-lie": "« Nous en savons déjà l’essentiel. Il suffit que vous confirmiez. »",
+            "g-press": "« Parce que la prochaine personne à payer le prix du silence pourrait être vous. »",
+            "g-leave": "« Vous avez raison. Gardez-le pour vous. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "{npc} prend les pièces lentement. Une route vers chez soi, ça sonne bien."
+            },
+            "g-lie": {
+              "critical-success": "Ne plus porter ce secret en solitaire soulage {npc}. Les mots viennent librement.",
+              "success": "{npc} hoche lentement la tête. Confirmer, ce n’est pas raconter.",
+              "failure": "{npc} plisse les yeux. La compagnie ne sait rien, de toute évidence.",
+              "critical-failure": "{npc} a l’impression d’avoir servi d’outil et le dit avec amertume. L’amitié se refroidit."
+            },
+            "g-press": {
+              "critical-success": "{npc} se fige, puis hoche la tête. La peur s’est changée en résolution.",
+              "success": "{npc} se frotte les yeux et cède. C’est vrai, après tout.",
+              "failure": "{npc} secoue la tête. La peur est un mauvais argument.",
+              "critical-failure": "{npc} y voit une menace et part avant l’aube. L’amitié en a pris un coup."
+            },
+            "g-leave": {
+              "auto": "{actor} laisse le secret à {npc}. Personne ne dort bien."
+            }
+          }
+        },
+        "tells": {
+          "text": "{npc} se penche vers le feu et parle vite, sous le crépitement du bois. Un lieu, une date, quelque chose de caché. Les feuillets prennent tout leur sens.",
+          "dialogue": [
+            [
+              "person",
+              "« Il y a un trésor. Pas seulement de l’or : des lettres, des sceaux, la preuve de chaque marché. »"
+            ],
+            [
+              "person",
+              "« Et quelqu’un, dans la maison de l’ennemi, veille dessus. Quelqu’un qui boite. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Merci. Chaque mot compte. »",
+            "x-probe": "« Relisez-moi ces vieux registres, lentement, ligne par ligne. »",
+            "x-leave": "« Ça suffit pour cette nuit. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} écoute jusqu’au bout et range les feuillets. {npc} respire mieux de l’avoir dit."
+            },
+            "x-probe": {
+              "critical-success": "Ligne après ligne, les registres livrent un second secret : un espion parmi les serviteurs de l’ennemi. {npc} rayonne d’avoir tant aidé.",
+              "success": "Les registres confirment le trésor et y ajoutent un chemin. {npc} rayonne.",
+              "failure": "La vieille écriture est trop pâlie pour aller plus loin. Ce qu’a dit {npc} devra suffire.",
+              "critical-failure": "La lecture traîne jusqu’à l’aube, et {npc} perd patience. La séparation est fraîche."
+            },
+            "x-leave": {
+              "auto": "{actor} remercie {npc} et couvre le feu. Le reste peut attendre."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La rencontre s'est passée au mieux, et l'amitié a grandi.",
+        "success": "Les nouvelles sont entre les mains de la compagnie, et pourraient mener quelque part.",
+        "failure": "La rencontre finit sans grand gain.",
+        "critical-failure": "La rencontre a mal tourné, et quelqu'un est désormais plus froid envers la compagnie.",
+        "auto": "La compagnie suit son propre chemin.",
+        "thank": {
+          "auto": "Les nouvelles sont reçues avec gratitude, et pourraient mener quelque part."
+        },
+        "x-listen": {
+          "auto": "{actor} repart à l’aube avec un secret qui vaut la peine."
+        },
+        "x-probe": {
+          "critical-success": "{actor} repart à l’aube avec deux secrets qui valent la peine.",
+          "success": "{actor} repart à l’aube avec un secret et le chemin qui y mène.",
+          "failure": "{actor} repart à l’aube avec un secret qui vaut la peine.",
+          "critical-failure": "{actor} repart à l’aube avec un secret, et une amitié un peu refroidie."
+        },
+        "x-leave": {
+          "auto": "{actor} repart à l’aube, les feuillets toujours pliés."
+        },
+        "t-leave": {
+          "auto": "{actor} repart à l’aube, les feuillets toujours pliés."
+        },
+        "g-leave": {
+          "auto": "{actor} repart à l’aube, les feuillets toujours pliés."
+        }
+      }
+    },
+    "talk-rival-truce": {
+      "nodes": {
+        "start": {
+          "text": "{npc}, {npcRole}, entre dans le camp sans armes et s'assoit près du feu sans invitation. La rivalité s'est adoucie en une sorte de respect. {villain} est un adversaire trop redoutable pour un groupe seul, dit {npc}. Une trêve, jusqu'à la fin. {actor} pèse l'offre.",
+          "options": {
+            "accept": "Accepter, et fixer les conditions",
+            "spar": "Sceller la trêve par un assaut amical",
+            "decline": "Remercier {npc}, mais faire route seuls"
+          },
+          "outcomes": {
+            "accept": {
+              "auto": "{actor} s’assied face à {npc}, de l’autre côté du feu. Une trêve a besoin de conditions, et les conditions se discutent."
+            },
+            "spar": {
+              "critical-success": "L'assaut est un plaisir à regarder, et finit dans les rires. {npc} laisse une belle pierre à aiguiser et une promesse.",
+              "success": "Un bel assaut, loyalement disputé. La trêve tient.",
+              "failure": "L'assaut devient un peu trop sérieux. La trêve tient, de justesse.",
+              "critical-failure": "Un coup porte trop fort, et la vieille colère s'embrase. {npc} part sans trêve."
+            },
+            "decline": {
+              "auto": "{actor} décline poliment. {npc} hausse les épaules et souhaite bonne chance à la compagnie, apparemment avec sincérité."
+            }
+          },
+          "dialogue": [
+            ["npc", "« Range ça. Je viens sans lame. »"],
+            ["actor", "« Pourquoi es-tu là ? »"],
+            [
+              "npc",
+              "« Parce qu’aucun de nous ne gagnera seul. Une trêve, jusqu’à la fin. »"
+            ]
+          ]
+        },
+        "open": {
+          "text": "{npc} tend les mains vers le feu, sans arme et sans hâte. Les vieux rivaux connaissent leurs ruses. Aucun ne veut parler le premier.",
+          "dialogue": [
+            [
+              "person",
+              "« Je ne suis pas venu pour qu’on soit amis. Je suis venu parce qu’on est en train de perdre, tous les deux. »"
+            ],
+            ["person", "« Alors. Les conditions. À vous. »"]
+          ],
+          "options": {
+            "t-ask": "« Que savez-vous que nous ignorons ? »",
+            "t-flatter": "« Vous êtes le seul rival que nous ayons jamais respecté. »",
+            "t-threaten": "« Vous êtes venu seul. C’était courageux, ou idiot. »",
+            "t-leave": "« Pas de conditions. Rentrez chez vous. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "{npc} a un sourire en coin. Une bonne question pour commencer."
+            },
+            "t-flatter": {
+              "auto": "{npc} renifle, mais se carre en arrière. Le compliment a porté."
+            },
+            "t-threaten": {
+              "critical-success": "{npc} éclate de rire. C’est juste, et c’est bien la réponse de quelqu’un avec qui s’allier.",
+              "success": "{npc} hausse les épaules. Courageux, donc, et prêt à le prouver.",
+              "failure": "{npc} lève les yeux au ciel. Toujours les mêmes vieilles menaces.",
+              "critical-failure": "{npc} se lève et envoie de la terre sur le feu d’un coup de pied. La rivalité est de retour, en pire."
+            },
+            "t-leave": {
+              "auto": "{npc} se lève sans un mot et quitte le camp. Une autre fois, peut-être."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{npc} observe {actor} par-dessus les flammes. La confiance entre rivaux est une corde mince. Un mot de travers, et elle casse.",
+          "dialogue": [
+            [
+              "person",
+              "« La dernière fois qu’on a travaillé ensemble, vous m’avez laissé porter le chapeau. »"
+            ],
+            ["person", "« Pourquoi cette fois serait-elle différente ? »"]
+          ],
+          "options": {
+            "g-offer": "« Un gage de bonne foi. Prenez. »",
+            "g-lie": "« Nous avons déjà battu la moitié de ce que l’ennemi envoie. Nous n’avons guère besoin de vous. »",
+            "g-press": "« Parce que si nous continuons à nous battre entre nous, l’ennemi gagne. »",
+            "g-leave": "« Elle ne le sera pas. Bonne nuit. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "{npc} soupèse la bourse et l’empoche. La bonne foi a un prix, et il est payé."
+            },
+            "g-lie": {
+              "critical-success": "Malgré tout, la vantardise fait son effet sur {npc}, qui veut sa part de gloire. La discussion continue.",
+              "success": "{npc} hausse un sourcil. Des mots si audacieux méritent qu’on les écoute.",
+              "failure": "{npc} rit. Les cicatrices de la compagnie racontent autre chose.",
+              "critical-failure": "{npc} perce la vantardise à jour et s’en offense. La trêve est rompue."
+            },
+            "g-press": {
+              "critical-success": "{npc} hoche lentement la tête et tend la main par-dessus le feu. La poignée est ferme.",
+              "success": "{npc} grimace, mais accepte. L’ennemi est le plus gros problème.",
+              "failure": "{npc} n’y croit pas. Les vieilles blessures demandent du temps.",
+              "critical-failure": "{npc} n’entend qu’une leçon et repart plus en colère qu’avant. La rivalité se rallume."
+            },
+            "g-leave": {
+              "auto": "{npc} quitte le camp en silence. La trêve devra attendre."
+            }
+          }
+        },
+        "tells": {
+          "text": "{npc} trace une carte grossière dans les cendres avec un bâton. Chaque rival a vu une face différente de l’ennemi. Ensemble, les morceaux s’assemblent.",
+          "dialogue": [
+            [
+              "person",
+              "« Mes gens ont vu leurs éclaireurs ici, et ici. Toujours vers les mêmes collines. »"
+            ],
+            [
+              "person",
+              "« Partagez ce que vous savez, et nous vivrons plus longtemps, tous les deux. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« D’accord. Voici ce que nous savons. »",
+            "x-probe": "« Montrez-moi exactement où vos gens les ont vus. »",
+            "x-leave": "« Cela suffit pour avancer. Merci. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} et {npc} échangent tout ce que chacun sait. À minuit, la trêve est scellée."
+            },
+            "x-probe": {
+              "critical-success": "Les deux cartes réunies montrent la route de ravitaillement de l’ennemi aussi clairement que le jour. {npc} siffle et jure de la frapper ensemble.",
+              "success": "{npc} marque les collines plus précisément. Un chemin apparaît.",
+              "failure": "{npc} ne peut pas être plus précis. La carte grossière devra suffire.",
+              "critical-failure": "Les questions sonnent comme de la méfiance, et {npc} se hérisse. La trêve tient, mais de justesse."
+            },
+            "x-leave": {
+              "auto": "{actor} remercie {npc}, et le feu s’éteint peu à peu. La trêve tient, pour l’instant."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La rencontre s'est passée au mieux, et l'amitié a grandi.",
+        "success": "La rencontre finit plutôt bien, et la compagnie s'est un peu rapprochée de quelqu'un.",
+        "failure": "La rencontre finit sans grand gain.",
+        "critical-failure": "La rencontre a mal tourné, et quelqu'un est désormais plus froid envers la compagnie.",
+        "auto": "La compagnie suit son propre chemin.",
+        "decline": {
+          "auto": "La trêve est refusée, et le rival repart dans l'obscurité."
+        },
+        "x-listen": {
+          "auto": "{actor} quitte le feu avec une trêve et une meilleure carte."
+        },
+        "x-probe": {
+          "critical-success": "{actor} quitte le feu avec une trêve, une meilleure carte et une cible commune.",
+          "success": "{actor} quitte le feu avec une trêve et un chemin à travers les collines.",
+          "failure": "{actor} quitte le feu avec une trêve et une carte grossière.",
+          "critical-failure": "{actor} quitte le feu avec une trêve qui grince déjà."
+        },
+        "x-leave": {
+          "auto": "{actor} quitte le feu tandis que s’éteignent les dernières braises."
+        },
+        "t-leave": {
+          "auto": "{actor} quitte le feu tandis que s’éteignent les dernières braises."
+        },
+        "g-leave": {
+          "auto": "{actor} quitte le feu tandis que s’éteignent les dernières braises."
+        }
+      }
+    },
+    "talk-bog-witch": {
+      "nodes": {
+        "start": {
+          "text": "Sur une butte du marais, une hutte sur des pilotis grêles, et une femme aux cheveux vert de rivière qui fume la pipe sur le seuil. Elle regarde {actor} droit dans les yeux. « Un secret contre une faveur, dit-elle. Le tien contre le mien. Je sais où dort ton ennemi. »",
+          "options": {
+            "trade": "Échanger un secret, vrai ou non",
+            "honest": "Lui confier un vrai secret"
+          },
+          "outcomes": {
+            "trade": {
+              "critical-success": "{actor} invente un secret sur-le-champ, la sorcière en rit, et paie avec un vrai. Les plans du méchant perdent une marche.",
+              "success": "Un échange équitable. Le secret de la sorcière est utile, et celui de la compagnie est en sécurité avec elle, dit-elle.",
+              "failure": "La sorcière voit clair dans le mensonge et ferme sa porte. Le marais se tait.",
+              "critical-failure": "La sorcière prend le secret et garde le sien. Puis elle souffle sa fumée en plein visage, et {actor} tousse pendant une heure."
+            },
+            "honest": {
+              "auto": "{actor} grimpe les marches branlantes et s’assied à côté d’elle sur le seuil. La sorcière des marais tire sur sa pipe et attend d’entendre à quoi ressemble un vrai secret."
+            }
+          }
+        },
+        "open": {
+          "text": "La sorcière des marais souffle des ronds de fumée qui flottent au-dessus des marais sans se défaire. Les grenouilles se taisent autour de la cabane. Ses yeux verts ne quittent pas {actor}.",
+          "dialogue": [
+            [
+              "person",
+              "« Un secret contre un secret. C’est le vieux marché. »"
+            ],
+            [
+              "person",
+              "« Mais d’abord, dis-moi pourquoi tu veux le lit de ton ennemi. »"
+            ]
+          ],
+          "options": {
+            "t-ask": "« Qu’achèterait un secret de moi, exactement ? »",
+            "t-flatter": "« On dit que les marais eux-mêmes vous obéissent. »",
+            "t-threaten": "« Le feu brûle les pilotis comme le reste. »",
+            "t-leave": "« Pas de marché aujourd’hui. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "La sorcière des marais glousse doucement. Un acheteur prudent, dit-elle, est un bon acheteur."
+            },
+            "t-flatter": {
+              "auto": "La sorcière des marais sourit de ses dents brunes. Les marais répondent, de temps en temps."
+            },
+            "t-threaten": {
+              "critical-success": "La sorcière des marais rit si fort qu’elle en lâche sa pipe. Un tel aplomb, dit-elle, vaut bien un secret.",
+              "success": "Le sourire de la sorcière des marais s’amincit. On l’a déjà menacée, elle y a survécu, mais elle décide de parler.",
+              "failure": "La sorcière des marais souffle sa fumée vers {actor}. Les marais sont trop humides pour brûler.",
+              "critical-failure": "La sorcière des marais siffle une fois, et quelque chose de gros remue dans l’eau. Elle crie le nom de la compagnie à travers les marais, et {actor} recule."
+            },
+            "t-leave": {
+              "auto": "{actor} redescend des pilotis. La sorcière des marais rit et ne dit pas au revoir."
+            }
+          }
+        },
+        "guarded": {
+          "text": "La sorcière des marais vide sa pipe contre la marche. Les secrets sont sa monnaie, et elle ne les dépense pas à la légère. Les grenouilles reprennent, plus fort.",
+          "dialogue": [
+            [
+              "person",
+              "« Tout le monde veut ce que je sais. Bien peu donnent quelque chose en retour. »"
+            ],
+            [
+              "person",
+              "« Montre-moi quelque chose qui en vaille la peine, ou retourne à ta route. »"
+            ]
+          ],
+          "options": {
+            "g-offer": "« De l’argent, alors, pour ceux qui le préfèrent. »",
+            "g-lie": "« Voici mon secret : j’ai trahi un ami pour de l’or, autrefois. »",
+            "g-press": "« Mon secret, c’est que j’ai peur que nous perdions. C’est la vérité. »",
+            "g-leave": "« Alors je n’ai rien pour vous. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "La sorcière des marais lève les yeux au ciel, mais empoche l’argent. Les pièces sont ennuyeuses, mais elles se dépensent."
+            },
+            "g-lie": {
+              "critical-success": "La sorcière des marais savoure le mensonge comme s’il était vrai, et le trouve délicieux. Sa part du marché suit.",
+              "success": "La sorcière des marais renifle ces mots et semble les accepter. Elle se penche.",
+              "failure": "La sorcière des marais crache dans l’eau. Ce secret sent la peinture fraîche.",
+              "critical-failure": "La sorcière des marais reconnaît un mensonge comme un chien reconnaît un os. Elle maudit la compagnie assez fort pour que tout le marais l’entende."
+            },
+            "g-press": {
+              "critical-success": "La sorcière des marais se tait, puis tend une main froide vers {actor}. Une vraie peur est la plus rare des monnaies.",
+              "success": "La sorcière des marais hoche lentement la tête. C’est vrai, et ça suffit.",
+              "failure": "La sorcière des marais hausse les épaules. Tout le monde a peur.",
+              "critical-failure": "La sorcière des marais rit de cette peur et la raconte aux marais. Quelque part, l’ennemi en entendra parler."
+            },
+            "g-leave": {
+              "auto": "{actor} quitte la cabane sur ses pilotis. Derrière, les grenouilles se taisent."
+            }
+          }
+        },
+        "tells": {
+          "text": "La sorcière des marais trace une ligne dans la boue avec le tuyau de sa pipe, puis une autre. Ici l’eau, ici la route, ici la maison qui dort mal. Sa voix se fait douce et chantante.",
+          "dialogue": [
+            [
+              "person",
+              "« Ton ennemi dort avec une bougie allumée, chaque nuit. Peur du noir, celui-là. »"
+            ],
+            [
+              "person",
+              "« Et la bougie est près de la fenêtre nord. Souviens-t’en. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Je m’en souviendrai. »",
+            "x-probe": "« Et quel sort tient cette fenêtre fermée ? »",
+            "x-leave": "« Ça suffit. Merci. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} écoute jusqu’à ce que la pipe s’éteigne. Le marché est tenu des deux côtés."
+            },
+            "x-probe": {
+              "critical-success": "La sorcière des marais décrit la protection posée sur la fenêtre, et comment la briser avec une pincée de sel. Elle a rarement pris autant de plaisir à un marché.",
+              "success": "La sorcière des marais nomme la protection et sa faiblesse. Cela vaut beaucoup.",
+              "failure": "La sorcière des marais hausse les épaules. Les sorts ne sont pas son affaire, seulement les secrets.",
+              "critical-failure": "La sorcière des marais en dit trop, trop fort, et les marais le portent loin. L’ennemi changera peut-être de chambre."
+            },
+            "x-leave": {
+              "auto": "{actor} se lève et salue. La sorcière des marais rallume déjà sa pipe."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Les paroles de la sorcière des tourbières ont mis la compagnie bien en avance sur l'ennemi.",
+        "success": "L'aide de la sorcière a fait gagner un peu de temps à la compagnie sur l'ennemi.",
+        "failure": "La sorcière ne donne rien, et la compagnie quitte le marais comme elle est venue.",
+        "critical-failure": "Le prix de la sorcière était trop élevé, et la compagnie le paie maintenant.",
+        "x-listen": {
+          "auto": "{actor} quitte les marais en sachant où dort l’ennemi."
+        },
+        "x-probe": {
+          "critical-success": "{actor} quitte les marais en sachant où dort l’ennemi, et comment atteindre cette fenêtre.",
+          "success": "{actor} quitte les marais en sachant où dort l’ennemi, et ce qui garde cette fenêtre.",
+          "failure": "{actor} quitte les marais en sachant où dort l’ennemi.",
+          "critical-failure": "{actor} quitte les marais avec un secret qui pourrait ne pas le rester."
+        },
+        "x-leave": {
+          "auto": "{actor} quitte les marais, le marché à moitié tenu."
+        },
+        "t-leave": {
+          "auto": "{actor} quitte les marais, le marché à moitié tenu."
+        },
+        "g-leave": {
+          "auto": "{actor} quitte les marais, le marché à moitié tenu."
+        }
+      },
+      "leave": [
+        "La hutte de la sorcière sur ses échasses reste dans le marais."
+      ],
+      "person": "la sorcière des marais"
+    },
+    "talk-wood-hermit": {
+      "nodes": {
+        "start": {
+          "text": "La rumeur disait vrai : au fond du bois, une hutte de branches tressées s'appuie contre un vieil if. L'ermite qui y vit n'a plus de dents, beaucoup de chats et des yeux très perçants. « Une malédiction, c'est un nœud, dit l'ermite. Je défais les nœuds, contre un présent qui vous coûte quelque chose. »",
+          "options": {
+            "gift": "Offrir de l'or",
+            "story": "Offrir plutôt une histoire",
+            "herbs": "Échanger des savoirs d'herboriste"
+          },
+          "outcomes": {
+            "gift": {
+              "auto": "L'ermite mord chaque pièce, puis marmonne au-dessus de la compagnie pendant une heure. Ce qui pesait sur elle a disparu."
+            },
+            "story": {
+              "auto": "La compagnie s’assied parmi les chats, sur le sol de terre battue. L’ermite s’installe dans un nid de couvertures et attend l’histoire."
+            },
+            "herbs": {
+              "critical-success": "L'ermite est ravi d'un nouveau remède et paie en nature : une guérison, et une bourse de racines rares. Les chats escortent la compagnie jusqu'au sentier.",
+              "success": "Un juste échange de recettes, et une tisane apaisante pour tout le monde. Douleurs et fièvres s'effacent au matin.",
+              "failure": "L'ermite sait déjà tout cela, et le dit longuement. La compagnie repart les oreilles rebattues.",
+              "critical-failure": "La tisane de l'ermite n'est pas faite pour les visiteurs. Les chats regardent la compagnie vomir avec un grand intérêt."
+            }
+          }
+        },
+        "open": {
+          "text": "Les yeux perçants de l’ermite brillent dans la pénombre de la hutte. Un chat grimpe sur des genoux sans y être invité. Dehors, le vieil if grince dans le vent.",
+          "dialogue": [
+            [
+              "person",
+              "« Une histoire, donc. Mais pas une jolie. Les jolies histoires ne dénouent rien. »"
+            ],
+            ["person", "« Racontez-moi comment le nœud a été noué. »"]
+          ],
+          "options": {
+            "t-ask": "« Par où commencer une histoire pareille ? »",
+            "t-flatter": "« On dit que vous avez entendu toutes les histoires du monde. »",
+            "t-threaten": "« Défaites la malédiction, ou nous défaisons votre hutte. »",
+            "t-leave": "« Nous n’avons pas d’histoire digne d’être racontée. Pardonnez-nous. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "L’ermite glousse. Par le commencement, bien sûr, là où commencent tous les nœuds."
+            },
+            "t-flatter": {
+              "auto": "L’ermite secoue la tête en souriant. Pas toutes, mais beaucoup."
+            },
+            "t-threaten": {
+              "critical-success": "L’ermite rit à en tousser. Une telle fougue est une histoire en soi.",
+              "success": "L’ermite soupire. Les menaces sont aussi des histoires, et des tristes.",
+              "failure": "L’ermite se contente de caresser un chat. L’if tient cette hutte depuis cent ans.",
+              "critical-failure": "Tous les chats crachent à la fois, et l’ermite montre la porte. L’histoire de ces visiteurs grossiers ira loin."
+            },
+            "t-leave": {
+              "auto": "La compagnie quitte la hutte de branches. L’ermite a l’air de le regretter."
+            }
+          }
+        },
+        "guarded": {
+          "text": "L’ermite ramène les couvertures sur ses épaules. Les malédictions sont dangereuses à toucher, et l’ermite a beaucoup vécu. Chaque nœud défait laisse une marque sur les mains qui le défont.",
+          "dialogue": [
+            [
+              "person",
+              "« Ce n’est pas une histoire, ça. C’est une requête avec un manteau. »"
+            ],
+            [
+              "person",
+              "« Donnez-moi quelque chose de vrai, ou gardez votre malédiction. »"
+            ]
+          ],
+          "options": {
+            "g-offer": "« Alors prenez aussi ceci, pour le risque. »",
+            "g-lie": "« Soit. Il était une fois un prince du nord qui aimait un esprit de la rivière… »",
+            "g-press": "« La vérité, alors : nous sommes maudits parce que nous avons combattu qui nous a maudits. »",
+            "g-leave": "« Nous la garderons, alors. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "L’ermite prend les pièces et les jette dans un bocal plein de boutons. Un présent est un présent."
+            },
+            "g-lie": {
+              "critical-success": "Le conte est si beau que l’ermite essuie une larme. Les mensonges peuvent être vrais à leur manière.",
+              "success": "L’ermite écoute les yeux fermés. Ça ira.",
+              "failure": "L’ermite interrompt : celle-là appartient à un ménestrel. Et elle est mal racontée.",
+              "critical-failure": "L’ermite voit une insulte dans ce conte emprunté. Toute la forêt en entendra parler."
+            },
+            "g-press": {
+              "critical-success": "L’ermite se penche, l’œil brillant. C’est la meilleure sorte d’histoire : vraie et inachevée.",
+              "success": "L’ermite hoche la tête. Une histoire vraie, enfin.",
+              "failure": "L’ermite connaît déjà celle-là. Tout le monde combat quelqu’un.",
+              "critical-failure": "Le nom de l’ennemi effraie l’ermite, qui renvoie la compagnie. La forêt en entend parler."
+            },
+            "g-leave": {
+              "auto": "La compagnie repart avec sa malédiction. L’ermite ne la regarde pas partir."
+            }
+          }
+        },
+        "tells": {
+          "text": "L’ermite prend un fil rouge et y fait un nœud pendant que la compagnie parle. Puis, lentement, le fil se défait. Quelque chose dans l’air se défait avec lui.",
+          "dialogue": [
+            [
+              "person",
+              "« Voilà. Une malédiction n’est qu’une histoire que quelqu’un d’autre a racontée sur vous. »"
+            ],
+            [
+              "person",
+              "« Maintenant, écoutez, tant que le fil est lâche. Je vais vous dire qui l’a noué. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Nous écoutons. »",
+            "x-probe": "« Pouvez-vous lire autre chose dans ce fil ? »",
+            "x-leave": "« Cela suffit. Merci. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "La compagnie écoute pendant que le fil retombe. Le poids de la malédiction a disparu."
+            },
+            "x-probe": {
+              "critical-success": "L’ermite lit le fil, et chaque douleur de la compagnie se dénoue avec lui. L’ermite nomme qui a fait le premier nœud.",
+              "success": "L’ermite lit le fil et nomme un lieu. Il vaut la peine de s’en souvenir.",
+              "failure": "Le fil n’a plus rien à dire. La malédiction est partie, au moins.",
+              "critical-failure": "L’ermite lit le fil trop longtemps, et il casse. La forêt murmure que des étrangers ont brisé le fil de l’ermite."
+            },
+            "x-leave": {
+              "auto": "La compagnie remercie l’ermite et sort dans le bois. Les chats la suivent jusqu’au bord de la clairière."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "L'aide de l'ermite accompagne la compagnie, et la forêt semble plus bienveillante.",
+        "success": "L'ermite a soulagé ce qui pesait sur la compagnie.",
+        "failure": "L'ermite n'avait rien pour la compagnie aujourd'hui.",
+        "critical-failure": "Le remède de l'ermite a mal tourné, et quelqu'un en paie le prix.",
+        "gift": {
+          "auto": "Le présent est accepté, et l'ermite lève ce qu'il peut."
+        },
+        "x-listen": {
+          "auto": "La compagnie quitte l’if plus légère, sa malédiction dénouée."
+        },
+        "x-probe": {
+          "critical-success": "La compagnie quitte l’if entière et soignée, avec un nom à suivre.",
+          "success": "La compagnie quitte l’if, sa malédiction dénouée et un lieu en mémoire.",
+          "failure": "La compagnie quitte l’if plus légère, sa malédiction dénouée.",
+          "critical-failure": "La compagnie quitte l’if libérée de sa malédiction, et l’on parle d’elle."
+        },
+        "x-leave": {
+          "auto": "La compagnie laisse derrière elle l’if et les chats de l’ermite."
+        },
+        "t-leave": {
+          "auto": "La compagnie laisse derrière elle l’if et les chats de l’ermite."
+        },
+        "g-leave": {
+          "auto": "La compagnie laisse derrière elle l’if et les chats de l’ermite."
+        }
+      },
+      "person": "l’ermite"
+    },
+    "talk-recover-market": {
+      "nodes": {
+        "start": {
+          "text": "À un étal du marché, une marchande montre {theLost} aux clients comme si l’objet lui avait toujours appartenu. Elle ne l’a pas obtenu honnêtement, mais elle l’a payé, et elle le dira bien fort. Une foule se forme pour regarder la marchandise. Deux grands gaillards s’appuient au fond de l’étal. Ce sont sans doute ses frères.",
+          "options": {
+            "ask": "Expliquer, et demander à récupérer l’objet",
+            "threaten": "Exiger qu’elle rende l’objet"
+          },
+          "outcomes": {
+            "ask": {
+              "auto": "La compagnie attend que la foule se disperse, puis s’approche de l’étal. La marchande voit le regard de chacun et pose une main sur sa marchandise."
+            },
+            "threaten": {
+              "critical-success": "{actor} lance un seul long regard à la marchande. {TheLost} est sur le comptoir un instant plus tard.",
+              "success": "La marchande cède, livide. Le marché en parle toute la journée.",
+              "failure": "La marchande crie à l’aide. La compagnie s’en va avant les ennuis, sans le butin.",
+              "critical-failure": "Les frères de la marchande sortent de derrière l’étal. {actor} repart avec un bras douloureux, et rien d’autre."
+            }
+          }
+        },
+        "open": {
+          "text": "La marchande se tient derrière son étal, les bras croisés. Ses deux frères se redressent derrière elle. Quelques acheteurs curieux s’attardent pour regarder.",
+          "dialogue": [
+            [
+              "person",
+              "« Vous regardez ou vous achetez ? Regarder, c’est gratuit ; acheter, non. »"
+            ],
+            [
+              "person",
+              "« Et j’ai payé de bon argent pour tout ce qui est sur ce drap. »"
+            ]
+          ],
+          "options": {
+            "t-ask": "« D’où vient cette pièce, si on peut se permettre ? »",
+            "t-flatter": "« Vous avez l’œil pour la qualité, c’est évident. »",
+            "t-threaten": "« C’est volé, et vous le savez. Rendez-le. »",
+            "t-leave": "« Nous regardons seulement. Bonne journée. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "La marchande plisse les yeux, mais répond. Elle l’a acheté à un homme avec une charrette, dit-elle, et il était pressé."
+            },
+            "t-flatter": {
+              "auto": "La marchande se radoucit un peu. Elle a l’œil, et elle le sait."
+            },
+            "t-threaten": {
+              "critical-success": "La marchande regarde ses frères, puis la compagnie, et pâlit. Il y a peut-être eu un malentendu.",
+              "success": "Les frères s’avancent, mais la marchande les arrête. Elle préfère parler plutôt que de se battre devant les clients.",
+              "failure": "Les frères s’avancent, et la marchande rit. Volé ou non, c’est à elle maintenant.",
+              "critical-failure": "Les frères repoussent la compagnie dans la foule, et la marchande crie au voleur. La moitié du marché prend son parti."
+            },
+            "t-leave": {
+              "auto": "La compagnie s’éloigne de l’étal. La marchande la suit des yeux jusqu’au bout de la rue."
+            }
+          }
+        },
+        "guarded": {
+          "text": "La marchande range la pièce sous le comptoir, hors de vue. Les clients regardent, et elle ne peut pas paraître faible. Ses frères croisent les bras.",
+          "dialogue": [
+            [
+              "person",
+              "« Tout le monde prétend avoir perdu quelque chose. Personne n’a de preuve. »"
+            ],
+            ["person", "« Je l’ai payé. Je ne me ferai pas voler deux fois. »"]
+          ],
+          "options": {
+            "g-offer": "« Nous paierons ce que vous avez payé. C’est juste. »",
+            "g-lie": "« La garde arrive. Il vaudrait mieux régler ça avant. »",
+            "g-press": "« On vous a trompée, vous aussi. L’homme qui vous l’a vendu nous a volés tous les deux. »",
+            "g-leave": "« Gardez-le, alors. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "La marchande compte les pièces, soupire et hoche la tête. Ce qui est juste est juste."
+            },
+            "g-lie": {
+              "critical-success": "Les frères de la marchande échangent un regard inquiet. Elle juge plus sage de se montrer généreuse.",
+              "success": "La marchande jette un coup d’œil inquiet vers le bout de la rue. Un arrangement est peut-être possible.",
+              "failure": "La marchande rit. La garde, c’est son cousin.",
+              "critical-failure": "La marchande appelle elle-même la garde, et la garde lui donne raison. C’est la compagnie qui a l’air de voleurs."
+            },
+            "g-press": {
+              "critical-success": "La marchande jure et crache. Cet homme à la charrette lui doit de l’argent aussi, et elle aidera à le retrouver.",
+              "success": "Le visage de la marchande s’affaisse. Trompée, donc, et elle déteste être trompée.",
+              "failure": "La marchande hausse les épaules. Trompée ou non, elle a payé.",
+              "critical-failure": "La marchande comprend qu’on la traite de sotte, devant ses clients. Tout le marché entend ce qu’elle pense de la compagnie."
+            },
+            "g-leave": {
+              "auto": "La compagnie quitte l’étal les mains vides. Les frères sourient."
+            }
+          }
+        },
+        "tells": {
+          "text": "La marchande sort la pièce de sous le comptoir et la pose. De près, elle a l’air fatiguée, pas avide. Elle parle tout en l’emballant.",
+          "dialogue": [
+            [
+              "person",
+              "« Prenez-le. Je ne veux pas de marchandise volée sur mon drap, je n’en ai jamais voulu. »"
+            ],
+            [
+              "person",
+              "« L’homme à la charrette m’en a vendu trois autres du même genre. Même histoire. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Merci. C’est honnête de votre part. »",
+            "x-probe": "« À quoi ressemblait l’homme à la charrette ? »",
+            "x-leave": "« Rendez-le simplement, et nous partons. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "La marchande le rend d’un signe de tête. La foule murmure son approbation."
+            },
+            "x-probe": {
+              "critical-success": "La marchande décrit l’homme jusqu’à ses bottes, et rend même quelques pièces pour la peine. Le marché acclame la compagnie.",
+              "success": "La marchande décrit l’homme à la charrette. La foule se souviendra de la compagnie avec bienveillance.",
+              "failure": "La marchande a à peine vu l’homme. La pièce est revenue, au moins.",
+              "critical-failure": "Les questions durent si longtemps que la foule reproche à la compagnie de la harceler. La pièce est revenue, mais le marché grogne."
+            },
+            "x-leave": {
+              "auto": "La compagnie reprend son bien et s’en va sans un mot. La marchande hausse les épaules."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie quitte le marché avec son bien et sa fierté.",
+        "success": "La compagnie quitte le marché avec ce qui lui appartenait.",
+        "failure": "La compagnie quitte le marché sans rien.",
+        "critical-failure": "La compagnie quitte le marché dans la honte.",
+        "x-listen": {
+          "auto": "La compagnie quitte le marché avec ce qu’elle avait perdu."
+        },
+        "x-probe": {
+          "critical-success": "La compagnie quitte le marché avec ce qu’elle avait perdu, sous les acclamations de la foule.",
+          "success": "La compagnie quitte le marché avec ce qu’elle avait perdu, et une bonne réputation.",
+          "failure": "La compagnie quitte le marché avec ce qu’elle avait perdu.",
+          "critical-failure": "La compagnie quitte le marché avec ce qu’elle avait perdu, et le marché qui grogne."
+        },
+        "x-leave": {
+          "auto": "La compagnie laisse derrière elle le marché et l’étal de la marchande."
+        },
+        "t-leave": {
+          "auto": "La compagnie laisse derrière elle le marché et l’étal de la marchande."
+        },
+        "g-leave": {
+          "auto": "La compagnie laisse derrière elle le marché et l’étal de la marchande."
+        }
+      },
+      "person": "la marchande"
+    },
+    "talk-wanted-poster": {
+      "nodes": {
+        "start": {
+          "text": "Sur la porte d'un moulin, un avis tout frais promet une récompense pour des nouvelles de la compagnie. Il est écrit au nom que porte {villain}. Il est pourtant signé par quelqu'un d'autre : un officier. Le meunier dit avoir déjà vu ce sceau, sur les hommes venus lui prendre son grain.",
+          "options": {
+            "ask": "Interroger le meunier sur le sceau",
+            "follow": "Suivre les soldats qui l'ont affiché",
+            "leave": "Arracher l'avis et partir"
+          },
+          "outcomes": {
+            "ask": {
+              "auto": "La compagnie laisse l’avis là où il est accroché et frappe à la porte du moulin. Le meunier sort, blanc de farine jusqu’aux coudes."
+            },
+            "follow": {
+              "critical-success": "{actor} suit les soldats jusqu'à leur camp et regarde leur officier donner ses ordres près du feu. La compagnie en apprend plus en une soirée qu'en une semaine.",
+              "success": "{actor} suit les soldats assez loin. Là, donnant ses ordres, se tient l'officier dont ils dépendent.",
+              "failure": "Les bois sont épais, et {actor} perd les soldats parmi les arbres. D'où venaient leurs ordres, la compagnie ne l'apprendra pas par eux.",
+              "critical-failure": "Les soldats remarquent {actor} et font demi-tour. La compagnie passe la nuit cachée dans un fossé."
+            },
+            "leave": {
+              "auto": "La compagnie arrache l'avis et repart avant que quiconque ne la voie. Ce ne sera pas le dernier."
+            }
+          }
+        },
+        "open": {
+          "text": "Le meunier s’essuie les mains sur son tablier et regarde l’avis, puis la compagnie, puis l’avis encore. La grande roue tourne derrière lui. Il a une bonne mémoire des visages, et une meilleure encore des rancunes.",
+          "dialogue": [
+            [
+              "person",
+              "« Vous avez lu l’avis, alors. Ça fait beaucoup d’argent, tout ça. »"
+            ],
+            [
+              "person",
+              "« Qu’est-ce qui vous amène à ma porte, entre toutes ? »"
+            ]
+          ],
+          "options": {
+            "t-ask": "« Ce sceau sur l’avis. Où l’avez-vous déjà vu ? »",
+            "t-flatter": "« Un meunier voit passer tout le monde. Vous devez connaître cette vallée mieux que personne. »",
+            "t-threaten": "« Si vous pensez à cette récompense, réfléchissez bien. »",
+            "t-leave": "« Rien. Nous ne faisions que passer. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "Le meunier crache dans le bief. Ce sceau, il l’a vu, et pas qu’une fois."
+            },
+            "t-flatter": {
+              "auto": "Le meunier sourit. Tout le monde a besoin de farine, et tout le monde parle en attendant."
+            },
+            "t-threaten": {
+              "critical-success": "Le meunier rit nerveusement et lève ses deux mains enfarinées. Il ne vendrait jamais personne à ces gens-là.",
+              "success": "Le meunier fronce les sourcils, mais hoche la tête. La récompense ne vaut pas une tête cassée.",
+              "failure": "Le meunier croise les bras. Il a un chien, et un grand frère.",
+              "critical-failure": "Le meunier appelle ses fils, et la compagnie s’en va en courant. La récompense lui paraît soudain tentante."
+            },
+            "t-leave": {
+              "auto": "La compagnie s’éloigne du moulin. Le meunier la regarde partir, pensif."
+            }
+          }
+        },
+        "guarded": {
+          "text": "Le meunier regarde l’avis à nouveau, plus longtemps cette fois. Une récompense pareille paierait une meule neuve. Il se mordille la lèvre.",
+          "dialogue": [
+            [
+              "person",
+              "« Ces hommes ont pris la moitié de mon grain. Mais leur argent vaut celui de tout le monde. »"
+            ],
+            ["person", "« Pourquoi vous aiderais-je plutôt qu’eux ? »"]
+          ],
+          "options": {
+            "g-offer": "« Parce que nous payons maintenant, et qu’eux ne paient jamais. »",
+            "g-lie": "« Nous sommes les hommes du seigneur. Cet avis est faux, et il veut savoir qui l’a posé. »",
+            "g-press": "« Parce qu’ils prendront l’autre moitié de votre grain l’an prochain. »",
+            "g-leave": "« Alors faites comme vous voulez. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "Le meunier empoche les pièces et baisse la voix. L’argent tout de suite vaut mieux que l’argent jamais."
+            },
+            "g-lie": {
+              "critical-success": "Le meunier arrache l’avis lui-même et crache dessus. Les hommes du seigneur sont toujours les bienvenus ici.",
+              "success": "Le meunier a l’air soulagé. Mieux vaut le seigneur que ces autres.",
+              "failure": "Le meunier rit. Les hommes du seigneur ne vont pas à pied.",
+              "critical-failure": "Le meunier connaît bien les hommes du seigneur, et la compagnie n’en fait pas partie. La récompense lui plaît de plus en plus."
+            },
+            "g-press": {
+              "critical-success": "Le visage du meunier s’assombrit. Il arrache l’avis de la porte.",
+              "success": "Le meunier soupire. C’est bien vrai, et il les déteste pour ça.",
+              "failure": "Le meunier hausse les épaules. L’an prochain, c’est l’an prochain.",
+              "critical-failure": "Le meunier le prend mal. Il le dit tout haut aux soldats la fois suivante."
+            },
+            "g-leave": {
+              "auto": "La compagnie laisse le meunier avec son avis et son choix. La roue continue de tourner."
+            }
+          }
+        },
+        "tells": {
+          "text": "Le meunier fait entrer la compagnie, à l’abri des regards de la route. Parmi les sacs, il parle d’une voix basse et furieuse. Le grondement de la roue couvre chaque mot.",
+          "dialogue": [
+            [
+              "person",
+              "« L’officier qui l’a signé est venu en personne prendre mon grain. Lèvre balafrée, monte un cheval gris. »"
+            ],
+            [
+              "person",
+              "« S’arrête à l’auberge du pont chaque jour de marché. Boit seul. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Merci. Nous nous en souviendrons. »",
+            "x-probe": "« Avez-vous vu par où les soldats sont partis ensuite ? »",
+            "x-leave": "« Ça ira. Bonne journée. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "La compagnie écoute jusqu’à ce que la roue ralentisse. Le meunier semble soulagé de l’avoir dit."
+            },
+            "x-probe": {
+              "critical-success": "Le meunier a tout vu depuis le haut du moulin : la route, le camp, les couleurs. Il charge la compagnie de farine et bénit sa route.",
+              "success": "Le meunier montre les collines. Il remplit même un sac de farine pour la route.",
+              "failure": "Le meunier n’a pas vu où ils sont allés. Le nom de l’officier devra suffire.",
+              "critical-failure": "Le meunier parle trop longtemps, et un soldat qui passe sur la route entend des voix dans le moulin. Quelqu’un sera prévenu."
+            },
+            "x-leave": {
+              "auto": "La compagnie quitte le moulin avec ce qu’elle était venue chercher. Le meunier retourne à sa roue."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie repart avec une vérité sur l'ennemi, et sa réputation s'en trouve meilleure.",
+        "success": "La compagnie repart avec une vérité sur l'ennemi.",
+        "failure": "Ce que cet endroit savait de l'ennemi, la compagnie ne l'a pas appris.",
+        "critical-failure": "Rien n'a été appris ici, et il en a coûté à la compagnie en plus.",
+        "auto": "La compagnie repart sans rien demander, et ce qu'il y avait ici reste inconnu.",
+        "x-listen": {
+          "auto": "La compagnie quitte le moulin en connaissant le visage de l’officier."
+        },
+        "x-probe": {
+          "critical-success": "La compagnie quitte le moulin en connaissant l’officier, le camp, et avec l’amitié de la vallée.",
+          "success": "La compagnie quitte le moulin en connaissant l’officier, avec de la farine pour la route.",
+          "failure": "La compagnie quitte le moulin en connaissant le visage de l’officier.",
+          "critical-failure": "La compagnie quitte le moulin en connaissant l’officier, mais désormais connue."
+        },
+        "x-leave": {
+          "auto": "La compagnie laisse derrière elle le moulin et son avis."
+        },
+        "t-leave": {
+          "auto": "La compagnie laisse derrière elle le moulin et son avis."
+        },
+        "g-leave": {
+          "auto": "La compagnie laisse derrière elle le moulin et son avis."
+        }
+      },
+      "person": "le meunier"
+    },
+    "talk-librarian": {
+      "nodes": {
+        "start": {
+          "text": "Derrière une grille de laiton, la bibliothèque garde un rayon de livres interdits. {actor} remarque que l'un d'eux porte la marque de la maison du méchant. La bibliothécaire somnole à son bureau, un trousseau de clés à la ceinture. La serrure de la grille a l'air ancienne.",
+          "options": {
+            "ask": "Demander la permission",
+            "pick": "Emprunter le trousseau"
+          },
+          "outcomes": {
+            "ask": {
+              "auto": "{actor} tousse poliment devant le bureau jusqu’à ce que la bibliothécaire se réveille. Le trousseau tinte tandis que la vieille gardienne des livres se redresse en clignant des yeux."
+            },
+            "pick": {
+              "critical-success": "Le trousseau part et revient sans un tintement. {actor} lit tout le livre à la lueur d'une lampe et découvre le point faible du méchant.",
+              "success": "Un coup d'œil rapide au bon chapitre avant que la bibliothécaire ne remue. Cela suffit.",
+              "failure": "La bibliothécaire se réveille au tintement des clés. {actor} fait semblant de chercher la sortie.",
+              "critical-failure": "Prise la main sur les clés, la compagnie paie une lourde amende, et l'histoire se répand. Les portes de la bibliothèque lui restent fermées."
+            }
+          }
+        },
+        "open": {
+          "text": "La bibliothécaire dévisage {actor} par-dessus des lunettes fêlées. La poussière flotte dans la lumière des hautes fenêtres. Quelque part derrière les rayonnages, une horloge fait tic-tac.",
+          "dialogue": [
+            [
+              "person",
+              "« La bibliothèque est ouverte à tous. La grille, non. »"
+            ],
+            ["person", "« Que voulez-vous, les rayonnages ou la grille ? »"]
+          ],
+          "options": {
+            "t-ask": "« Pourquoi cette étagère est-elle sous clé ? »",
+            "t-flatter": "« Peu de bibliothèques sont aussi bien tenues que celle-ci. »",
+            "t-threaten": "« Le conseil aimerait peut-être savoir ce qu’il y a derrière cette grille. »",
+            "t-leave": "« Les rayonnages suffiront. Merci. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "La bibliothécaire soupire, comme si la question était une vieille amie. Tout le monde finit par la poser."
+            },
+            "t-flatter": {
+              "auto": "La bibliothécaire remonte ses lunettes, l’air content. Quarante ans de poussière, et quelqu’un l’a remarqué."
+            },
+            "t-threaten": {
+              "critical-success": "La bibliothécaire pâlit et jette un regard vers la porte. Inutile, peut-être, de déranger le conseil.",
+              "success": "La bibliothécaire fronce les sourcils, mais baisse la voix. Le conseil n’aime pas les vieux livres.",
+              "failure": "La bibliothécaire glousse. C’est le conseil qui a posé le cadenas.",
+              "critical-failure": "La bibliothécaire agite une clochette, et deux commis reconduisent {actor} dehors. La ville entendra parler de ce lecteur grossier."
+            },
+            "t-leave": {
+              "auto": "{actor} s’éloigne parmi les rayonnages ouverts. La bibliothécaire se rendort."
+            }
+          }
+        },
+        "guarded": {
+          "text": "La bibliothécaire referme la main sur le trousseau. Certains livres sont sous clé parce qu’ils sont dangereux. D’autres parce que quelqu’un a payé pour.",
+          "dialogue": [
+            [
+              "person",
+              "« Cette étagère a été scellée par une famille qui ne vient plus. Elle a bien payé. »"
+            ],
+            ["person", "« Donnez-moi une raison de rompre une promesse. »"]
+          ],
+          "options": {
+            "g-offer": "« Un don à la bibliothèque, pour son entretien. »",
+            "g-lie": "« Je viens de la capitale, en savant chargé de cataloguer cette étagère précisément. »",
+            "g-press": "« Cette famille est la raison pour laquelle des gens meurent sur les routes. »",
+            "g-leave": "« Alors tenez votre promesse. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "La bibliothécaire glisse les pièces dans le tronc pour le toit. Les promesses, semble-t-il, ont un prix."
+            },
+            "g-lie": {
+              "critical-success": "La bibliothécaire n’en revient pas de joie : un vrai savant, enfin. La grille s’ouvre.",
+              "success": "La bibliothécaire pose quelques questions sur les reliures. Les réponses semblent lui convenir.",
+              "failure": "La bibliothécaire demande quel collège. La réponse vient trop tard.",
+              "critical-failure": "La bibliothécaire connaît tous les savants de la capitale par leur nom, et appelle la garde. La ville entend parler de l’imposture."
+            },
+            "g-press": {
+              "critical-success": "La bibliothécaire retire ses lunettes et se frotte les yeux. Puis le trousseau quitte la ceinture.",
+              "success": "La bibliothécaire se tait longtemps, puis hoche la tête. Une promesse faite à de mauvaises gens est une piètre promesse.",
+              "failure": "La bibliothécaire secoue la tête. Ce n’est pas l’affaire de la bibliothèque.",
+              "critical-failure": "Ces mots effraient la bibliothécaire, qui va droit au conseil. La porte de la bibliothèque est désormais fermée à {actor}."
+            },
+            "g-leave": {
+              "auto": "{actor} laisse la grille fermée. La bibliothécaire semble soulagée."
+            }
+          }
+        },
+        "tells": {
+          "text": "La grille grince en s’ouvrant, et la bibliothécaire descend le livre à deux mains. La marque de la maison ennemie est frappée sur la couverture. À l’intérieur, des pages d’une écriture serrée et soigneuse.",
+          "dialogue": [
+            [
+              "person",
+              "« Des comptes de maison, et des lettres recopiées. Personne ne les a lus depuis des années. »"
+            ],
+            [
+              "person",
+              "« Vous pouvez lire ici, près de la fenêtre. Rien ne sort de la bibliothèque. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Alors je lirai ici. Merci. »",
+            "x-probe": "« Aidez-moi à lire les lettres. Vous connaissez les vieilles écritures mieux que moi. »",
+            "x-leave": "« J’en ai assez vu. Remettez-le en place. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} lit jusqu’à ce que la lumière baisse. La maison ennemie avait des dettes, et ses propres ennemis."
+            },
+            "x-probe": {
+              "critical-success": "Ensemble, ils lisent les lettres, et la bibliothécaire trouve un nom caché dans un post-scriptum. La vieille gardienne raconte à toute la ville combien {actor} a été d’une aide précieuse.",
+              "success": "La bibliothécaire lit tout haut l’écriture pâlie. Une lettre vaut bien plus que les autres.",
+              "failure": "Même la bibliothécaire ne parvient pas à lire les lettres pâlies. Les comptes devront suffire.",
+              "critical-failure": "Une page se déchire entre des mains maladroites, et la bibliothécaire pousse un cri. La ville entend parler du lecteur qui abîme les livres."
+            },
+            "x-leave": {
+              "auto": "{actor} referme le livre. La bibliothécaire le remet sous clé."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Les livres interdits ont dit à la compagnie où va l'ennemi, et bien plus tôt que prévu.",
+        "success": "L'étagère fermée a livré une page ou deux des plans de l'ennemi.",
+        "failure": "La grille reste close, et les livres gardent leurs secrets.",
+        "critical-failure": "La bibliothèque a surpris la compagnie à son étagère, et cela coûtera des pièces et la réputation.",
+        "x-listen": {
+          "auto": "{actor} quitte la bibliothèque en connaissant les points faibles de l’ennemi."
+        },
+        "x-probe": {
+          "critical-success": "{actor} quitte la bibliothèque en connaissant les points faibles de l’ennemi, avec un ami parmi les livres.",
+          "success": "{actor} quitte la bibliothèque en connaissant les points faibles de l’ennemi, et un nom caché.",
+          "failure": "{actor} quitte la bibliothèque en connaissant les points faibles de l’ennemi.",
+          "critical-failure": "{actor} quitte la bibliothèque en sachant beaucoup, et la ville le sait."
+        },
+        "x-leave": {
+          "auto": "{actor} laisse derrière soi la bibliothèque et son étagère sous clé."
+        },
+        "t-leave": {
+          "auto": "{actor} laisse derrière soi la bibliothèque et son étagère sous clé."
+        },
+        "g-leave": {
+          "auto": "{actor} laisse derrière soi la bibliothèque et son étagère sous clé."
+        }
+      },
+      "person": "la bibliothécaire"
+    },
+    "talk-pilgrim": {
+      "nodes": {
+        "start": {
+          "text": "Au sanctuaire, une vieille pèlerine peine à nouer un ruban à la plus haute branche, comme le veut la coutume. Elle a marché trois cents lieues pour cela. Il faudrait quelqu'un d'assez grand pour l'aider, ou d'assez patient pour essayer, et {actor} est là. Le gardien observe avec intérêt.",
+          "options": {
+            "climb": "Grimper et nouer le ruban",
+            "listen": "S'asseoir et écouter l'histoire de la pèlerine"
+          },
+          "outcomes": {
+            "climb": {
+              "critical-success": "Le ruban flotte tout en haut, et la pèlerine pleure de joie. Le gardien offre une bénédiction gratuite à la compagnie.",
+              "success": "Noué un peu plus bas que le sommet, mais assez haut. La pèlerine est contente.",
+              "failure": "La branche ploie, le ruban glisse, et la pèlerine soupire. L'an prochain, peut-être.",
+              "critical-failure": "La branche casse, et {actor} tombe avec elle, le ruban à la main. Le gardien a l'air horrifié."
+            },
+            "listen": {
+              "auto": "{actor} s’assied sur le muret du sanctuaire, à côté de la pèlerine. Le ruban peut attendre ; la pèlerine semble surtout vouloir de la compagnie."
+            }
+          }
+        },
+        "open": {
+          "text": "Les pieds de la pèlerine sont enveloppés de chiffons, et son bâton est poli par la longue route. De près, ses yeux sont vifs et curieux. Le gardien du sanctuaire fait semblant de balayer.",
+          "dialogue": [
+            [
+              "person",
+              "« Trois cents lieues, et la branche est toujours trop haute. Les dieux ont de l’humour. »"
+            ],
+            [
+              "person",
+              "« Vous aussi, vous avez une route sur le visage. Où va la vôtre ? »"
+            ]
+          ],
+          "options": {
+            "t-ask": "« Pourquoi marcher si loin, pour un ruban ? »",
+            "t-flatter": "« Trois cents lieues. Il y a peu d’âmes aussi têtues que la vôtre. »",
+            "t-threaten": "« Vous ne devriez pas errer seule sur ces routes. Pas avec ce qui y rôde maintenant. »",
+            "t-leave": "« Bonne route, pèlerine. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "La pèlerine rit doucement. Ce n’est pas pour le ruban, bien sûr."
+            },
+            "t-flatter": {
+              "auto": "La pèlerine sourit, il lui manque des dents. Têtue, c’est ce que sa famille a toujours dit."
+            },
+            "t-threaten": {
+              "critical-success": "La pèlerine hoche gravement la tête. La route lui a montré des choses qu’il vaut mieux confier à quelqu’un qui écoute.",
+              "success": "Le sourire de la pèlerine s’efface. Oui, la route a changé.",
+              "failure": "La pèlerine se contente de rire. Trois cents lieues, et rien n’a encore mangé ses vieux os.",
+              "critical-failure": "La pèlerine prend cela pour une menace et appelle le gardien. Sur la place, on dévisage {actor}."
+            },
+            "t-leave": {
+              "auto": "{actor} laisse la pèlerine au sanctuaire. Le ruban reste où il est."
+            }
+          }
+        },
+        "guarded": {
+          "text": "La pèlerine resserre sa cape et regarde le sanctuaire, pas {actor}. Certaines routes se font pour des raisons que personne d’autre ne doit connaître. Le gardien cesse de balayer.",
+          "dialogue": [
+            ["person", "« Mes raisons sont à moi, et aux dieux. »"],
+            ["person", "« Pourquoi un étranger les voudrait-il ? »"]
+          ],
+          "options": {
+            "g-offer": "« Pour la route du retour. Elle est longue. »",
+            "g-lie": "« J’ai fait le même pèlerinage, autrefois. Je sais ce qu’il coûte. »",
+            "g-press": "« Parce que, quoi que vous portiez, vous ne devriez pas le porter seule. »",
+            "g-leave": "« Pardonnez-moi. Gardez-les. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "La pèlerine prend les pièces en s’inclinant. La route du retour est longue, en effet."
+            },
+            "g-lie": {
+              "critical-success": "Le visage de la pèlerine s’illumine, et les routes se comparent. La discussion coule de source.",
+              "success": "La pèlerine semble y croire. Entre marcheurs, on se doit la vérité.",
+              "failure": "La pèlerine regarde les bottes usées et secoue doucement la tête. Pas cette route-là, sûrement.",
+              "critical-failure": "Le gardien a entendu le mensonge et s’en scandalise. Les fidèles du sanctuaire en parlent tout l’après-midi."
+            },
+            "g-press": {
+              "critical-success": "Les yeux de la pèlerine s’emplissent de larmes, puis les mots viennent. C’est un soulagement de le dire enfin.",
+              "success": "La pèlerine soupire et hoche la tête. C’est lourd, après tout.",
+              "failure": "La pèlerine secoue la tête. Certaines choses se portent seule.",
+              "critical-failure": "La pèlerine s’offusque de cette intrusion, et le gardien prend bruyamment son parti. La place regarde partir {actor}."
+            },
+            "g-leave": {
+              "auto": "{actor} salue et quitte le sanctuaire. La pèlerine regarde toujours la haute branche."
+            }
+          }
+        },
+        "tells": {
+          "text": "La pèlerine parle d’un fils parti servir une grande maison et jamais revenu. Des lettres qui se sont arrêtées. Des couleurs de cette maison, qu’on voit encore sur les routes.",
+          "dialogue": [
+            [
+              "person",
+              "« Le ruban est pour lui. Les dieux prennent d’abord les hautes branches, dit-on. »"
+            ],
+            [
+              "person",
+              "« Asseyez-vous un moment. J’ai un baume pour vos mains, et une histoire pour votre route. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Je m’assieds. Parlez-moi de lui. »",
+            "x-probe": "« Ces couleurs sur les routes. Où les avez-vous vues pour la dernière fois ? »",
+            "x-leave": "« Pardon, je dois partir. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} écoute et laisse la pèlerine soigner chaque douleur avec le baume. Puis {actor} grimpe nouer le ruban sur la plus haute branche."
+            },
+            "x-probe": {
+              "critical-success": "La pèlerine se souvient de chaque endroit où les couleurs ont été vues, de chaque auberge. Le gardien raconte à la ville avec quelle bonté {actor} a traité une vieille pèlerine.",
+              "success": "La pèlerine nomme un carrefour où les couleurs se rassemblent. C’est une piste qui vaut la peine.",
+              "failure": "La pèlerine ne se souvient plus où. Le baume, au moins, fait son œuvre.",
+              "critical-failure": "Les questions bouleversent la pèlerine, qui pleure sur la place. Les habitants fusillent {actor} du regard."
+            },
+            "x-leave": {
+              "auto": "{actor} se lève en s’excusant. La pèlerine sourit tristement et laisse faire."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La bénédiction du pèlerin accompagne la compagnie, et plus encore.",
+        "success": "Le pèlerin est reconnaissant, et le sanctuaire semble plus bienveillant.",
+        "failure": "Le ruban est noué, sans plus.",
+        "critical-failure": "Le sanctuaire n'a pas aimé ce qui s'est passé à son arbre.",
+        "x-listen": {
+          "auto": "{actor} quitte le sanctuaire, ses douleurs apaisées, le ruban noué tout en haut."
+        },
+        "x-probe": {
+          "critical-success": "{actor} quitte le sanctuaire avec une piste et le respect de la ville.",
+          "success": "{actor} quitte le sanctuaire avec une piste à suivre.",
+          "failure": "{actor} quitte le sanctuaire, le ruban noué tout en haut.",
+          "critical-failure": "{actor} quitte le sanctuaire sous les regards désapprobateurs."
+        },
+        "x-leave": {
+          "auto": "{actor} laisse derrière soi le sanctuaire et la pèlerine."
+        },
+        "t-leave": {
+          "auto": "{actor} laisse derrière soi le sanctuaire et la pèlerine."
+        },
+        "g-leave": {
+          "auto": "{actor} laisse derrière soi le sanctuaire et la pèlerine."
+        }
+      },
+      "person": "la pèlerine"
+    },
+    "talk-watch": {
+      "nodes": {
+        "start": {
+          "text": "Un sergent de {faction} pose les mêmes questions à chaque étranger : d’où vient-on, où va-t-on, et a-t-on vu quelque chose d’étrange sur la route. Il y a eu des ennuis sur les routes, et {faction} veut des noms. Certains voyageurs répondent ; d’autres trouvent une ruelle. Le sergent a la mémoire des visages.",
+          "options": {
+            "report": "Raconter au sergent ce qu’a vu la compagnie",
+            "avoid": "Éviter les questions"
+          },
+          "outcomes": {
+            "report": {
+              "auto": "La compagnie marche droit vers la sergente au lieu de prendre une ruelle. Elle a l’air surprise, puis contente, et ouvre son carnet."
+            },
+            "avoid": {
+              "critical-success": "{actor} se faufile. Trouve une bourse que quelqu’un a perdue dans la ruelle.",
+              "success": "{actor} fait contourner les questions à la compagnie sans histoires. Personne n’arrête la compagnie.",
+              "failure": "On voit {actor} s’éclipser. Le sergent note quelque chose.",
+              "critical-failure": "{actor} se met à courir, et le sergent crie. On recherche maintenant la compagnie pour l’interroger."
+            }
+          }
+        },
+        "open": {
+          "text": "La sergente humecte son crayon et passe la compagnie en revue, visage après visage. Derrière elle, deux gardes s’appuient sur leurs lances. La rue continue autour d’eux en faisant semblant de ne pas écouter.",
+          "dialogue": [
+            ["person", "« D’où, vers où, et qu’avez-vous vu sur la route ? »"],
+            [
+              "person",
+              "« Prenez votre temps. J’ai toute la journée, et mes gars aussi. »"
+            ]
+          ],
+          "options": {
+            "t-ask": "« Quel genre d’ennuis y a-t-il eu sur les routes ? »",
+            "t-flatter": "« Ça fait plaisir de voir une garde qui fait son travail. Peu de villes s’en donnent la peine. »",
+            "t-threaten": "« Nous n’avons de comptes à rendre à aucune sergente. Écartez-vous. »",
+            "t-leave": "« Rien qui vaille d’être noté. Bonne journée, sergente. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "La sergente hausse un sourcil. D’habitude, les étrangers répondent aux questions au lieu d’en poser."
+            },
+            "t-flatter": {
+              "auto": "La sergente sourit presque. On remercie rarement la garde."
+            },
+            "t-threaten": {
+              "critical-success": "La sergente étudie longuement les armes de la compagnie, puis ferme son carnet. Une discussion plus aimable, alors.",
+              "success": "Les gars de la sergente se redressent, mais elle les fait reculer d’un geste. Elle préfère parler plutôt que de se battre dans la rue.",
+              "failure": "La sergente note lentement quelque chose. Les noms de la compagnie, sans doute.",
+              "critical-failure": "La sergente siffle, et la moitié de la garde accourt. La compagnie est escortée jusqu’à la porte, et on s’en souviendra."
+            },
+            "t-leave": {
+              "auto": "La compagnie poursuit son chemin. La sergente note quand même quelque chose dans son carnet."
+            }
+          }
+        },
+        "guarded": {
+          "text": "La sergente tapote son crayon contre le carnet. Les étrangers qui esquivent les questions ont généralement leurs raisons. Elle en a vu assez pendre pour le savoir.",
+          "dialogue": [
+            [
+              "person",
+              "« Drôle. Tous ceux qui viennent de cette route n’ont rien à dire. »"
+            ],
+            ["person", "« Alors pourquoi vous croirais-je ? »"]
+          ],
+          "options": {
+            "g-offer": "« Une contribution à la caisse de la taverne de la garde, sergente. »",
+            "g-lie": "« Nous sommes marchands. Nous n’avons vu que de la boue et de la pluie. »",
+            "g-press": "« Parce que les gens que vous cherchez sont ceux que nous traquons. »",
+            "g-leave": "« Croyez ce que vous voulez. Bonne journée. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "La sergente empoche les pièces sans les regarder. La caisse de la taverne est toujours à court."
+            },
+            "g-lie": {
+              "critical-success": "La sergente hoche la tête, lassée, et passe à des questions plus simples. Les marchands sont ennuyeux, et l’ennui, c’est bien.",
+              "success": "La sergente hausse les épaules et le note. Des marchands, donc.",
+              "failure": "La sergente regarde les armes de la compagnie, puis ses mains vides. Drôles de marchands.",
+              "critical-failure": "La sergente a déjà vu ces visages sur une affiche. La garde cherchera la compagnie, désormais."
+            },
+            "g-press": {
+              "critical-success": "La sergente ferme son carnet et attire la compagnie sous un porche. C’est une conversation pour voix basses.",
+              "success": "La sergente fronce les sourcils, intéressée. Elle renvoie ses gars d’un geste.",
+              "failure": "La sergente renifle. À les entendre, tout le monde traque quelqu’un.",
+              "critical-failure": "La sergente y voit une moquerie envers la garde. Les noms de la compagnie entrent dans le carnet, soulignés."
+            },
+            "g-leave": {
+              "auto": "La compagnie s’éloigne. La sergente la suit des yeux jusqu’au bout de la rue."
+            }
+          }
+        },
+        "tells": {
+          "text": "La sergente entraîne la compagnie à l’écart, à l’ombre d’une arche. Loin de ses gars, elle parle sans détour. La garde en sait plus qu’elle n’a le droit d’en dire.",
+          "dialogue": [
+            [
+              "person",
+              "« Trois caravanes dévalisées ce mois-ci. Toujours la même route, toujours au pont. »"
+            ],
+            [
+              "person",
+              "« Et chaque fois, quelqu’un en ville connaissait l’heure. Quelqu’un parle. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Dites-nous tout. Nous garderons l’œil ouvert. »",
+            "x-probe": "« Qui, en ville, connaissait l’heure des trois caravanes ? »",
+            "x-leave": "« Bonne chance, sergente. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "La compagnie écoute et raconte ce qu’elle a vu sur la route. La sergente tope dans la main tendue."
+            },
+            "x-probe": {
+              "critical-success": "La sergente réfléchit tout haut, et la réponse tombe : un commis du péage. Elle tape sur l’épaule de la compagnie et promet que la garde s’en souviendra.",
+              "success": "La sergente nomme trois personnes qui savaient. L’une d’elles a des bottes neuves.",
+              "failure": "La sergente n’arrive pas à resserrer la liste. La moitié de la ville savait, semble-t-il.",
+              "critical-failure": "Les questions sonnent comme un soupçon envers la garde elle-même. Le visage de la sergente se ferme."
+            },
+            "x-leave": {
+              "auto": "La compagnie salue d’un signe de tête et repart. La sergente retourne à ses questions."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La garde compte la compagnie parmi ses amis.",
+        "success": "La garde connaît le nom de la compagnie, et l’approuve.",
+        "failure": "La garde garde un œil sur la compagnie.",
+        "critical-failure": "La garde cherche la compagnie.",
+        "x-listen": {
+          "auto": "La compagnie quitte la sergente avec une amie dans la garde."
+        },
+        "x-probe": {
+          "critical-success": "La compagnie quitte la sergente avec une amie dans la garde, et un nom.",
+          "success": "La compagnie quitte la sergente avec une amie dans la garde, et trois noms.",
+          "failure": "La compagnie quitte la sergente avec une amie dans la garde.",
+          "critical-failure": "La compagnie quitte la sergente avec une amie dans la garde, un peu moins confiante."
+        },
+        "x-leave": {
+          "auto": "La compagnie laisse la sergente à son carnet."
+        },
+        "t-leave": {
+          "auto": "La compagnie laisse la sergente à son carnet."
+        },
+        "g-leave": {
+          "auto": "La compagnie laisse la sergente à son carnet."
+        }
+      },
+      "person": "la sergente"
+    },
+    "talk-ring": {
+      "nodes": {
+        "start": {
+          "text": "Dans une arrière-salle de la taverne, une femme à la voix douce, de {faction}, offre à boire à la compagnie, et un marché. La bande entend tout dans cette ville, dit-elle, et vend ce qu’elle entend. Elle sait des choses sur l’adversaire. Elle aimerait aussi un petit service en retour, de ceux que personne n’écrit.",
+          "options": {
+            "deal": "Conclure le marché",
+            "refuse": "Refuser, et le dire"
+          },
+          "outcomes": {
+            "deal": {
+              "auto": "La compagnie accepte le verre et s’assied à la petite table. La femme sourit comme si tout était déjà accepté."
+            },
+            "refuse": {
+              "critical-success": "{actor} refuse assez fort pour que toute la taverne l’entende. Les habitants, qui détestent la bande, apprécient.",
+              "success": "{actor} refuse. La femme hausse les épaules et finit son verre.",
+              "failure": "{actor} refuse. La bande le prend comme une insulte.",
+              "critical-failure": "{actor} refuse. On retrouve {actor} plus tard dans une ruelle, une cheville tordue et un message en prime."
+            }
+          }
+        },
+        "open": {
+          "text": "L’intermédiaire fait lentement tourner sa coupe sur la table. Derrière elle, un homme au visage balafré garde la seule porte. Le bruit de la taverne semble très loin.",
+          "dialogue": [
+            [
+              "person",
+              "« Tout le monde dans cette ville nous doit quelque chose. Bientôt, vous aussi. »"
+            ],
+            ["person", "« Mais d’abord, dites-moi ce que vous voulez savoir. »"]
+          ],
+          "options": {
+            "t-ask": "« Qu’entendez-vous dire sur notre adversaire ? »",
+            "t-flatter": "« Une ville si bien tenue doit avoir des gens habiles dans ses arrière-salles. »",
+            "t-threaten": "« Votre portier ne nous arrêterait pas, si on en venait là. »",
+            "t-leave": "« Merci pour le verre. Nous y réfléchirons. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "L’intermédiaire sourit. Droit aux affaires ; elle aime ça."
+            },
+            "t-flatter": {
+              "auto": "L’intermédiaire incline la tête. La flatterie est aussi une monnaie, dit-elle, quoique petite."
+            },
+            "t-threaten": {
+              "critical-success": "L’intermédiaire rit, ravie. Elle aime les gens qui ont des dents, et décide de montrer son jeu.",
+              "success": "Le portier bouge, mais l’intermédiaire lève un doigt. Inutile, entre amis.",
+              "failure": "L’intermédiaire continue de sourire. Le portier a des frères, dit-elle.",
+              "critical-failure": "L’intermédiaire se lève, et soudain il y a trois portiers. La compagnie sort par l’arrière, et l’anneau s’en souviendra."
+            },
+            "t-leave": {
+              "auto": "La compagnie laisse les verres à moitié pleins. L’intermédiaire lève sa coupe dans son dos."
+            }
+          }
+        },
+        "guarded": {
+          "text": "Le sourire de l’intermédiaire ne bouge pas, mais son regard se glace. L’anneau vend ce qu’il entend, et il ne donne pas d’échantillons. Le portier fait craquer ses doigts.",
+          "dialogue": [
+            [
+              "person",
+              "« Les renseignements ne sont pas gratuits. Ni ici, ni ailleurs. »"
+            ],
+            ["person", "« Qu’avez-vous à échanger ? »"]
+          ],
+          "options": {
+            "g-offer": "« De l’argent. Le plus vieux commerce qui soit. »",
+            "g-lie": "« Nous avons des amis dans la capitale qui apprécieraient l’aide de l’anneau. »",
+            "g-press": "« Notre adversaire ne laissera aucune place à l’anneau une fois cette ville prise. »",
+            "g-leave": "« Rien qui vous intéresse. Bonne soirée. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "L’intermédiaire compte les pièces sans les toucher. Puis elle hoche la tête."
+            },
+            "g-lie": {
+              "critical-success": "Les yeux de l’intermédiaire s’allument au mot « capitale ». Des amis là-bas valent beaucoup.",
+              "success": "L’intermédiaire réfléchit. Les amis sont toujours utiles.",
+              "failure": "L’intermédiaire demande un nom. Elle n’en obtient pas de convaincant.",
+              "critical-failure": "L’intermédiaire connaît la capitale, et reconnaît un mensonge. L’anneau tient désormais la compagnie pour indigne de confiance."
+            },
+            "g-press": {
+              "critical-success": "L’intermédiaire cesse de tourner sa coupe. C’est exactement ce qui l’inquiète.",
+              "success": "L’intermédiaire pince les lèvres, puis hoche la tête. Les affaires vont mieux quand la ville est libre.",
+              "failure": "L’intermédiaire hausse les épaules. L’anneau a survécu à bien des maîtres.",
+              "critical-failure": "L’intermédiaire y voit une menace contre l’anneau. Le portier raccompagne la compagnie, sans douceur."
+            },
+            "g-leave": {
+              "auto": "La compagnie se lève. Le portier ouvre la porte sans un mot."
+            }
+          }
+        },
+        "tells": {
+          "text": "L’intermédiaire se penche et parle très bas. L’anneau a des oreilles dans chaque cuisine et chaque écurie. Elle étale ce qu’il sait, pièce par pièce.",
+          "dialogue": [
+            [
+              "person",
+              "« Votre adversaire a acheté un entrepôt au bord de la rivière, et l’a rempli de nuit. »"
+            ],
+            [
+              "person",
+              "« Et maintenant, la faveur. Pas grand-chose. Une lettre, portée, sans l’ouvrir. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Entendu. Donnez-moi la lettre. »",
+            "x-probe": "« Rempli de quoi ? Et qui garde les clés ? »",
+            "x-leave": "« Nous passerons notre tour pour la faveur. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "La compagnie prend la lettre et le secret. L’intermédiaire sourit comme un chat."
+            },
+            "x-probe": {
+              "critical-success": "L’intermédiaire nomme le gardien des clés et son goût pour les dés. Elle est si contente de ses invités que la lettre s’accompagne d’une bourse.",
+              "success": "L’intermédiaire nomme le gardien des clés. Cela vaut bien la faveur.",
+              "failure": "L’intermédiaire ne sait pas ce qu’il y a dedans. L’entrepôt devra suffire.",
+              "critical-failure": "L’intermédiaire n’aime pas les invités qui creusent plus loin qu’ils n’ont payé. L’anneau se refroidit envers la compagnie."
+            },
+            "x-leave": {
+              "auto": "La compagnie repart sans la lettre. L’intermédiaire hausse les épaules ; il y aura d’autres invités."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La bande a une dette envers la compagnie, et paie ses dettes.",
+        "success": "La bande a parlé, et la compagnie a écouté.",
+        "failure": "La bande a jaugé la compagnie.",
+        "critical-failure": "La bande a marqué la compagnie.",
+        "x-listen": {
+          "auto": "La compagnie quitte l’arrière-salle avec un secret et une dette envers l’anneau."
+        },
+        "x-probe": {
+          "critical-success": "La compagnie quitte l’arrière-salle avec deux secrets, une bourse et une dette envers l’anneau.",
+          "success": "La compagnie quitte l’arrière-salle avec deux secrets et une dette envers l’anneau.",
+          "failure": "La compagnie quitte l’arrière-salle avec un secret et une dette envers l’anneau.",
+          "critical-failure": "La compagnie quitte l’arrière-salle avec un secret, et un anneau qui l’apprécie moins."
+        },
+        "x-leave": {
+          "auto": "La compagnie laisse derrière elle l’arrière-salle et le sourire de l’anneau."
+        },
+        "t-leave": {
+          "auto": "La compagnie laisse derrière elle l’arrière-salle et le sourire de l’anneau."
+        },
+        "g-leave": {
+          "auto": "La compagnie laisse derrière elle l’arrière-salle et le sourire de l’anneau."
+        }
+      },
+      "person": "l’intermédiaire"
+    },
+    "talk-cold-inn": {
+      "nodes": {
+        "start": {
+          "text": "L’aubergiste sert la compagnie en dernier et lui fait payer le double. Un homme en manteau gris la suit depuis la porte de la ville. Ici, personne n’a oublié ce que la compagnie a fait. Même les chiens semblent aboyer plus fort.",
+          "options": {
+            "amends": "Faire amende honorable en public",
+            "shadow": "Semer l’homme en gris"
+          },
+          "outcomes": {
+            "amends": {
+              "auto": "{actor} attend que l’aubergiste vienne débarrasser les verres et demande à lui parler. L’aubergiste s’arrête, torchon en main, et la salle se tait."
+            },
+            "shadow": {
+              "critical-success": "{actor} fait demi-tour et suit le suiveur. Il fait son rapport à quelqu’un qui sert l’adversaire.",
+              "success": "L’homme en gris perd la compagnie dans le marché. La nuit est calme.",
+              "failure": "L’homme en gris colle aux talons. Les prix suivent la compagnie de boutique en boutique.",
+              "critical-failure": "L’homme en gris appelle le guet. La compagnie passe la nuit à s’expliquer."
+            }
+          }
+        },
+        "open": {
+          "text": "L’aubergiste regarde {actor} de haut, les bras croisés. Toutes les tables écoutent, même si personne ne se retourne. Dans le coin, l’homme en gris sirote son verre.",
+          "dialogue": [
+            [
+              "person",
+              "« Parler. Vous aviez beaucoup de choses à dire, la dernière fois. »"
+            ],
+            ["person", "« Allez-y, alors. La salle écoute. »"]
+          ],
+          "options": {
+            "t-ask": "« Que nous reproche la ville, exactement ? »",
+            "t-flatter": "« Votre auberge reste la meilleure de cette route. Ça n’a pas changé. »",
+            "t-threaten": "« Faites-nous encore payer double, et vous verrez. »",
+            "t-leave": "« Laissez. Gardez la monnaie. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "L’aubergiste renifle. Une question honnête, au moins, et la salle se penche pour entendre la réponse."
+            },
+            "t-flatter": {
+              "auto": "Les bras de l’aubergiste se relâchent un peu. L’auberge est une affaire d’honneur."
+            },
+            "t-threaten": {
+              "critical-success": "L’aubergiste cligne des yeux, puis rit malgré tout. Au moins, la compagnie ne cache pas son caractère.",
+              "success": "L’aubergiste juge qu’une dispute est mauvaise pour les affaires. La voix baisse.",
+              "failure": "L’aubergiste se contente de remonter le prix. Le triple, désormais.",
+              "critical-failure": "L’aubergiste montre la porte, et la moitié de la salle se lève. La rancune de la ville grandit."
+            },
+            "t-leave": {
+              "auto": "{actor} laisse les pièces sur la table et retourne dans le coin. Les conversations reprennent."
+            }
+          }
+        },
+        "guarded": {
+          "text": "L’aubergiste essuie encore et encore le même endroit de la table. La vieille rancune est toujours vive ici. Un cousin a perdu sa boutique à cause de ce qu’a fait la compagnie.",
+          "dialogue": [
+            [
+              "person",
+              "« Les excuses ne réparent pas un toit. Les excuses ne nourrissent pas une famille. »"
+            ],
+            ["person", "« Que comptez-vous faire, concrètement ? »"]
+          ],
+          "options": {
+            "g-offer": "« Ceci est pour votre cousin, pour qu’il reparte. »",
+            "g-lie": "« Ce n’était pas nous. D’autres se sont servis de notre nom. »",
+            "g-press": "« Nous avons commis une erreur. Nous voulons la réparer, ici et maintenant. »",
+            "g-leave": "« Rien, alors. Nous partons. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "L’aubergiste regarde longtemps la bourse, puis la prend. La salle murmure."
+            },
+            "g-lie": {
+              "critical-success": "L’aubergiste hésite. La salle se met à chuchoter sur qui d’autre ça aurait pu être.",
+              "success": "L’aubergiste fronce les sourcils. C’est possible, peut-être.",
+              "failure": "L’aubergiste rit avec amertume. La moitié de la ville a vu les visages de la compagnie.",
+              "critical-failure": "Toute la salle crie à la fois. Un mensonge par-dessus le vieux tort, c’est trop."
+            },
+            "g-press": {
+              "critical-success": "L’aubergiste pose son torchon et regarde vraiment {actor} pour la première fois. La salle se tait tout à fait.",
+              "success": "L’aubergiste hoche lentement la tête. Les mots ne coûtent rien, mais ceux-là sonnent juste.",
+              "failure": "L’aubergiste hausse les épaules. La compagnie a déjà dit ça.",
+              "critical-failure": "Quelqu’un dans la salle rit de la promesse, et bientôt tout le monde rit. La rancune se durcit."
+            },
+            "g-leave": {
+              "auto": "{actor} retourne dans le coin. L’aubergiste retourne au comptoir."
+            }
+          }
+        },
+        "tells": {
+          "text": "L’aubergiste tire un tabouret et s’assied, face à {actor}. La salle se détend, comme après un orage. Puis, à voix basse, vient la vraie histoire.",
+          "dialogue": [
+            [
+              "person",
+              "« D’accord. Je leur dirai que vous avez fait la démarche, et que c’était sincère. »"
+            ],
+            [
+              "person",
+              "« Et cet homme en gris ? On l’a payé pour vous suivre. Je sais qui l’a payé. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Merci. Ça compte beaucoup. »",
+            "x-probe": "« Qui l’a payé ? Dites-moi tout ce que vous avez vu. »",
+            "x-leave": "« Merci. C’est tout ce qu’il me fallait. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} écoute et serre la main de l’aubergiste devant tout le monde. La salle lève ses verres."
+            },
+            "x-probe": {
+              "critical-success": "L’aubergiste nomme l’homme qui a payé, et la maison qu’il sert. Le soir même, toute la ville sait que la compagnie a voulu réparer.",
+              "success": "L’aubergiste décrit la personne qui a payé l’homme en gris. C’est un fil à tirer.",
+              "failure": "L’aubergiste n’a vu qu’une silhouette encapuchonnée. La paix, au moins, est faite.",
+              "critical-failure": "Les questions sonnent comme un soupçon envers les amis de l’aubergiste. La paix est faite, mais elle est mince."
+            },
+            "x-leave": {
+              "auto": "{actor} remercie l’aubergiste et finit son verre. La salle est plus chaleureuse qu’avant."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La ville commence à pardonner.",
+        "success": "La ville est un peu moins froide.",
+        "failure": "La ville est toujours aussi froide.",
+        "critical-failure": "La ville est plus froide encore.",
+        "x-listen": {
+          "auto": "{actor} quitte l’auberge, la ville un peu radoucie."
+        },
+        "x-probe": {
+          "critical-success": "{actor} quitte l’auberge, la ville radoucie, avec un nom à suivre.",
+          "success": "{actor} quitte l’auberge, la ville radoucie, avec un fil à tirer.",
+          "failure": "{actor} quitte l’auberge, la ville un peu radoucie.",
+          "critical-failure": "{actor} quitte l’auberge sur une paix qui pourrait ne pas durer."
+        },
+        "x-leave": {
+          "auto": "{actor} laisse derrière soi l’auberge et ses regards."
+        },
+        "t-leave": {
+          "auto": "{actor} laisse derrière soi l’auberge et ses regards."
+        },
+        "g-leave": {
+          "auto": "{actor} laisse derrière soi l’auberge et ses regards."
+        }
+      },
+      "person": "l’aubergiste"
+    },
+    "talk-moot": {
+      "nodes": {
+        "start": {
+          "text": "Personne ne gouverne ici, alors le soir du marché, tout le monde gouverne : le village entier s’assoit sur des bancs autour de la place pour régler ses querelles. On juge une chèvre, plus ou moins. Les étrangers ont le droit de parler, s’ils restent polis. Ici, tout le monde sait tout sur tout le monde, et cela vaut pour les routes.",
+          "options": {
+            "speak": "Prendre la parole",
+            "listen": "Écouter les querelles"
+          },
+          "outcomes": {
+            "speak": {
+              "auto": "La compagnie demande la parole, et l’aïeule du premier banc tape du bâton pour obtenir le silence. On emmène la chèvre, pour l’instant."
+            },
+            "listen": {
+              "critical-success": "{actor} entend une querelle de foin volé qui parle en fait d’étrangers campant dans les collines. Le village, reconnaissant pour cet avis du dehors, remplit les sacs de la compagnie.",
+              "success": "{actor} écoute. L’une des querelles vaut la peine d’être entendue.",
+              "failure": "{actor} écoute jusqu’à ce que les lampes s’éteignent. Apprend beaucoup de choses sur les chèvres.",
+              "critical-failure": "{actor} rit au mauvais moment. Le village le remarque."
+            }
+          }
+        },
+        "open": {
+          "text": "Tous les visages autour du pré se tournent vers la compagnie. L’aïeule, toute petite femme enveloppée de trois châles, s’appuie sur son bâton. Ici, personne ne gouverne, et tout le monde juge.",
+          "dialogue": [
+            [
+              "person",
+              "« Des étrangers à l’assemblée. Ça faisait longtemps. »"
+            ],
+            [
+              "person",
+              "« Parlez, alors. Mais sachez que nous votons sur tout, même pour savoir si vous nous avez plu. »"
+            ]
+          ],
+          "options": {
+            "t-ask": "« Quels soucis le village apporte-t-il à l’assemblée ce soir ? »",
+            "t-flatter": "« Un village qui se gouverne lui-même, c’est une chose rare et belle. »",
+            "t-threaten": "« Il y a du danger sur vos routes, et vous feriez bien d’écouter. »",
+            "t-leave": "« Nous sommes seulement venus regarder. Je vous en prie, continuez. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "L’aïeule glousse. Des étrangers qui demandent avant de raconter, voilà du nouveau."
+            },
+            "t-flatter": {
+              "auto": "Un murmure satisfait parcourt les bancs. Le village est fier de son assemblée."
+            },
+            "t-threaten": {
+              "critical-success": "Le pré se tait. L’aïeule hoche lentement la tête ; la compagnie a toute son attention.",
+              "success": "Certains visages se renfrognent, d’autres se penchent. L’aïeule lève son bâton pour le silence.",
+              "failure": "Les bancs rient. Personne ne dit à l’assemblée ce qu’elle ferait bien de faire.",
+              "critical-failure": "Tout le pré hue, et l’aïeule met au vote le renvoi des étrangers. Il passe sans peine."
+            },
+            "t-leave": {
+              "auto": "La compagnie s’assied au fond. Le procès de la chèvre reprend."
+            }
+          }
+        },
+        "guarded": {
+          "text": "Des murmures courent le long des bancs. Des étrangers ont déjà apporté des ennuis, et le village se souvient lesquels. L’aïeule tapote son bâton et attend.",
+          "dialogue": [
+            [
+              "person",
+              "« Les derniers étrangers à parler ici sont partis avec la fille du meunier. »"
+            ],
+            ["person", "« Pourquoi l’assemblée vous écouterait-elle ? »"]
+          ],
+          "options": {
+            "g-offer": "« Un tonneau pour le souper de l’assemblée, de la part d’hôtes reconnaissants. »",
+            "g-lie": "« Nous sommes parents d’une famille de cette vallée même. »",
+            "g-press": "« Parce que ce qui vient ne s’arrêtera pas au bord de votre pré. »",
+            "g-leave": "« Elle n’a pas à le faire. Pardonnez l’interruption. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "Une acclamation monte des bancs. Un tonneau est un argument que tout le monde comprend."
+            },
+            "g-lie": {
+              "critical-success": "La moitié du village se découvre cousine de cette famille. La compagnie fait désormais partie des leurs.",
+              "success": "Quelques têtes hochent. Il y avait une famille comme ça, autrefois.",
+              "failure": "L’aïeule demande quelle famille, et les bancs les connaissent toutes. La réponse ne convainc pas.",
+              "critical-failure": "La famille nommée vit toujours ici, et n’a jamais entendu parler de la compagnie. L’assemblée s’indigne."
+            },
+            "g-press": {
+              "critical-success": "L’assemblée se tait. L’aïeule invite la compagnie à s’asseoir au premier banc.",
+              "success": "Les murmures changent de ton. Inquiets, désormais, plutôt qu’hostiles.",
+              "failure": "Quelqu’un crie que les étrangers disent toujours ça. Les bancs approuvent.",
+              "critical-failure": "L’assemblée prend ces mots pour une menace et vote la mise à l’écart des étrangers. Personne ne vendra plus un œuf à la compagnie."
+            },
+            "g-leave": {
+              "auto": "La compagnie s’assied au fond. Les murmures s’éteignent lentement."
+            }
+          }
+        },
+        "tells": {
+          "text": "L’aïeule fait signe à la compagnie de venir au premier banc. Tout le village écoute, puis il parle : chaque voisin sait quelque chose, et chacun veut le dire en premier.",
+          "dialogue": [
+            [
+              "person",
+              "« Le tanneur a vu des cavaliers sur la route haute. Le berger a perdu trois moutons, à cause d’hommes, pas de loups. »"
+            ],
+            [
+              "person",
+              "« Faites le lien, étrangers. C’est pour ça que vous êtes là. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Merci, à vous tous. Nous nous en souviendrons. »",
+            "x-probe": "« Que le tanneur et le berger racontent encore, lentement. »",
+            "x-leave": "« Merci. Nous devrions partir. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "La compagnie écoute tout le village, une voix après l’autre. L’assemblée vote, à l’unanimité, qu’elle aime bien ces étrangers."
+            },
+            "x-probe": {
+              "critical-success": "Le tanneur et le berger racontent ensemble, et les morceaux s’emboîtent : un camp dans les hauts pâturages. L’assemblée fait de la compagnie des voisins d’honneur.",
+              "success": "Le tanneur se rappelle par où sont partis les cavaliers. Le berger se rappelle les couleurs.",
+              "failure": "Le tanneur et le berger se disputent à propos des moutons. L’assemblée aime bien les étrangers malgré tout.",
+              "critical-failure": "Les questions lancent une querelle entre le tanneur et le berger. L’assemblée en accuse les étrangers."
+            },
+            "x-leave": {
+              "auto": "La compagnie se lève et salue les bancs. Le procès de la chèvre reprend."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le village a adopté la compagnie.",
+        "success": "Le village pense du bien de la compagnie.",
+        "failure": "L’assemblée continue dans la nuit.",
+        "critical-failure": "L’assemblée finit sur une rancune.",
+        "x-listen": {
+          "auto": "La compagnie quitte le pré avec la sympathie du village."
+        },
+        "x-probe": {
+          "critical-success": "La compagnie quitte le pré avec la chaleureuse sympathie du village, et un camp à trouver.",
+          "success": "La compagnie quitte le pré avec la sympathie du village, et une direction.",
+          "failure": "La compagnie quitte le pré avec la sympathie du village.",
+          "critical-failure": "La compagnie quitte le pré en laissant le village divisé à son sujet."
+        },
+        "x-leave": {
+          "auto": "La compagnie laisse derrière elle le pré et son assemblée."
+        },
+        "t-leave": {
+          "auto": "La compagnie laisse derrière elle le pré et son assemblée."
+        },
+        "g-leave": {
+          "auto": "La compagnie laisse derrière elle le pré et son assemblée."
+        }
+      },
+      "person": "l’aïeule"
+    },
+    "talk-informer": {
+      "nodes": {
+        "start": {
+          "text": "À la taverne, un homme maigre offre à boire aux étrangers et écoute plus qu’il ne parle. Tout le monde se tait quand il approche. L’aubergiste chuchote qu’il vend des noms aux hommes de main qui servent {ruler}, et que trois familles ont perdu un fils ce mois-ci. Ce soir, il a choisi la table de la compagnie. Il sourit beaucoup.",
+          "options": {
+            "silence": "Lui faire peur pour de bon",
+            "feed": "Lui servir des mensonges"
+          },
+          "outcomes": {
+            "silence": {
+              "critical-success": "{actor} l’emmène dehors et lui explique deux ou trois choses. Il quitte la ville avant l’aube, et son carnet reste derrière lui, plein de noms, dont un qui travaille pour {villain}.",
+              "success": "{actor} lui fait comprendre qu’il devrait trouver une autre table, et une autre ville. C’est ce qu’il fait.",
+              "failure": "{actor} lui fait peur. Il court tout droit chez ses maîtres.",
+              "critical-failure": "{actor} lui fait peur devant tout le monde. Les habitants redoutent la suite, et la compagnie aussi."
+            },
+            "feed": {
+              "auto": "La compagnie laisse l’homme maigre s’asseoir et remplir ses verres. Lui parler est dangereux ; ne pas lui parler paraîtrait pire."
+            }
+          }
+        },
+        "open": {
+          "text": "Le mouchard sourit au-dessus de son verre, montrant de petites dents grises. Dans la salle, personne ne regarde de ce côté. Chaque mot dit à cette table pourrait finir devant {ruler}.",
+          "dialogue": [
+            [
+              "person",
+              "« Des voyageurs ! J’adore les voyageurs. Ils ont les meilleures histoires. »"
+            ],
+            [
+              "person",
+              "« Où êtes-vous allés, et qui avez-vous rencontré là-bas ? »"
+            ]
+          ],
+          "options": {
+            "t-ask": "« Et à qui racontez-vous nos histoires, l’ami ? »",
+            "t-flatter": "« Un homme qui paie des tournées à des inconnus. Une âme rare et généreuse. »",
+            "t-threaten": "« Asseyez-vous ailleurs, avant de regretter de vous être assis ici. »",
+            "t-leave": "« Nous sommes fatigués. Bonne nuit. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "Le mouchard rit trop fort. Personne, dit-il, absolument personne."
+            },
+            "t-flatter": {
+              "auto": "Le mouchard se rengorge. Généreux, oui, c’est le mot."
+            },
+            "t-threaten": {
+              "critical-success": "Le sourire du mouchard vacille. Il décide de se montrer aimable plutôt que curieux.",
+              "success": "Le mouchard lève les deux mains, tout innocent. Il veut seulement parler.",
+              "failure": "Le mouchard continue de sourire. Il a des amis haut placés, dit-il.",
+              "critical-failure": "Le mouchard part aussitôt, droit chez les hommes de {ruler}. La salle regarde la compagnie comme si elle était déjà perdue."
+            },
+            "t-leave": {
+              "auto": "La compagnie monte se coucher. Le mouchard cherche une autre table."
+            }
+          }
+        },
+        "guarded": {
+          "text": "Les yeux du mouchard se plissent au-dessus du sourire. Il a l’habitude des gens qui le craignent, pas de ceux qui jouent avec lui. Il tapote la table.",
+          "dialogue": [
+            [
+              "person",
+              "« Vous êtes prudents. Les gens prudents ont quelque chose à cacher. »"
+            ],
+            [
+              "person",
+              "« Dites-moi quelque chose, n’importe quoi. Ce sera plus simple. »"
+            ]
+          ],
+          "options": {
+            "g-offer": "« Un verre de notre part, l’ami. Et quelque chose pour votre peine. »",
+            "g-lie": "« Nous avons croisé une bande de rebelles sur la route du nord. Six, armés. »",
+            "g-press": "« Les familles que vous vendez se souviendront de votre visage, un jour. »",
+            "g-leave": "« Rien à dire. Bonne nuit. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "Le mouchard prend les pièces et le verre, les deux. L’argent parle plus fort que le soupçon."
+            },
+            "g-lie": {
+              "critical-success": "Les yeux du mouchard brillent. Des rebelles sur la route du nord : ça vaut une fortune pour lui.",
+              "success": "Le mouchard le note sur sa manchette. Il y croit.",
+              "failure": "Le mouchard fronce les sourcils. Il n’y a que des moutons sur la route du nord.",
+              "critical-failure": "Le mouchard perce le mensonge, et sourit. Maintenant, il sait que la compagnie a quelque chose à cacher."
+            },
+            "g-press": {
+              "critical-success": "Le mouchard blêmit et regarde autour de lui la salle silencieuse. Pour une fois, c’est lui qui a peur.",
+              "success": "Le sourire du mouchard glisse. Il boit vite.",
+              "failure": "Le mouchard hausse les épaules. Les familles oublient.",
+              "critical-failure": "Le mouchard se lève et désigne la compagnie devant toute la salle. Tout le monde détourne les yeux, terrifié."
+            },
+            "g-leave": {
+              "auto": "La compagnie quitte la table. Le mouchard la regarde monter l’escalier."
+            }
+          }
+        },
+        "tells": {
+          "text": "Le mouchard est ivre, maintenant, ou fait semblant. En échange de l’histoire de la compagnie, il offre la sienne. Il se vante des gens qu’il a vendus et de ceux qui achètent.",
+          "dialogue": [
+            [
+              "person",
+              "« Les hommes de {ruler} paient au nom. Double pour les étrangers. »"
+            ],
+            [
+              "person",
+              "« Et il y a un autre acheteur, en manteau noir. Paie mieux, pose des questions sur les routes. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Passionnant. Continuez. »",
+            "x-probe": "« Parlez-moi de cet acheteur au manteau noir. »",
+            "x-leave": "« Ça ira. Bonne nuit, l’ami. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "La compagnie le laisse parler jusqu’à ce qu’il s’endorme sur la table. L’aubergiste fait à la compagnie un signe de tête presque reconnaissant."
+            },
+            "x-probe": {
+              "critical-success": "Le mouchard décrit le manteau noir, la bague, la maison qu’il sert, puis s’endort. Au matin, toute la taverne remercie discrètement la compagnie.",
+              "success": "Le mouchard décrit l’acheteur au manteau noir. Les habitants qui ont entendu regardent la compagnie avec un respect nouveau.",
+              "failure": "Le mouchard est trop ivre pour décrire qui que ce soit. La taverne est soulagée qu’il dorme, au moins.",
+              "critical-failure": "La question réveille d’un coup le mouchard, qui retient les visages de la compagnie. La taverne a peur de la suite."
+            },
+            "x-leave": {
+              "auto": "La compagnie laisse le mouchard à sa table. Il cherche déjà sa prochaine tournée."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La taverne boit à la santé de la compagnie ce soir.",
+        "success": "La taverne respire mieux.",
+        "failure": "La compagnie quitte la taverne, soupçonnée.",
+        "critical-failure": "La compagnie quitte la taverne avec des ennuis.",
+        "x-listen": {
+          "auto": "La compagnie monte se coucher en sachant qui vend des noms ici."
+        },
+        "x-probe": {
+          "critical-success": "La compagnie monte se coucher en sachant qui vend des noms ici, et qui les achète.",
+          "success": "La compagnie monte se coucher en sachant qui vend des noms ici, et le visage d’un acheteur.",
+          "failure": "La compagnie monte se coucher en sachant qui vend des noms ici.",
+          "critical-failure": "La compagnie monte se coucher en sachant beaucoup, mais connue du mauvais homme."
+        },
+        "x-leave": {
+          "auto": "La compagnie monte se coucher et laisse le mouchard à ses verres."
+        },
+        "t-leave": {
+          "auto": "La compagnie monte se coucher et laisse le mouchard à ses verres."
+        },
+        "g-leave": {
+          "auto": "La compagnie monte se coucher et laisse le mouchard à ses verres."
+        }
+      },
+      "person": "le mouchard"
     }
   },
   "villains": {

@@ -141,3 +141,22 @@ member?, sold? }`.
 
 - [x] T035 Update `CLAUDE.md` ("Campaign spec 022, stage 4") and research R5 with the measures; run
       `npm run test:run` (alone), typecheck, lint, build, build-storybook; PR.
+
+## Content pass: more conversations and finds (rules 19)
+
+The plan aimed at about thirty conversations and forty options that find something; stages 2 to 4 shipped eleven and
+eleven. This pass brings the content up to that, without new mechanics.
+
+- [x] T036 Record `campaigns-022-rules18.json` (`RECORD_FIXTURES=rules18`) and set `PLOT_RULES = 19`
+      (`src/content/campaignPlot.ts`, `src/content/campaign.compat.test.ts`).
+- [x] T037 Add `SceneOption.lootSince` (`src/types/campaign.ts`): an option's loot is only found in arcs on that rules
+      version or later (`src/content/campaign.ts`), so finds added to older options never change older arcs.
+- [x] T038 Content (Python builder outside the repo): nineteen conversations (`since: 19`, their scenes `until: 19`):
+      twelve on the road (ferryman, lord's hunt, hedge witch, tavern boast, fishing village, true culprit, informant's
+      secret, rival's truce, bog witch, wood hermit, market recovery, wanted poster) and seven in town (librarian,
+      pilgrim, watch, ring, cold inn, moot, informer), held in the same buildings and streets; loot on 27 more
+      options (`lootSince: 19`).
+- [x] T039 Tests: loot gating and count (`campaign.loot.test.ts`), conversations' `since` (`campaign.talk.test.ts`,
+      `src/data/campaign.test.ts` clue and recovery scenes); the marks simulation checks the injury cap only before
+      rules 13, as the engine does.
+- [x] T040 Update `CLAUDE.md`; run `npm run test:run` (alone), typecheck, lint, build, build-storybook; PR.

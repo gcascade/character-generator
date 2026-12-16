@@ -754,6 +754,12 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   Leads `quest.side.rescue`; never rescued → the epilogue's `captured` fates. Tests `campaign.defeat.test.ts`,
   `campaign.defeat.sim.test.ts`; older game-over guards measure their stage on rules 17.
 
+## Campaign spec 022: content pass (rules 19)
+
+- `PLOT_RULES = 19`; rules-18 arcs are recorded in `src/content/__fixtures__/campaigns-022-rules18.json` and replayed
+  exactly. Nineteen more conversations (`since: 19`, their one-roll scenes `until: 19`; thirty in all, seven more in
+  town) and loot on 27 more options: `option.lootSince` (19) keeps older arcs from finding it.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array
