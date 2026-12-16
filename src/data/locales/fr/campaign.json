@@ -11335,6 +11335,771 @@
           "auto": "La compagnie laisse en paix un ami blessé."
         }
       }
+    },
+    "talk-guild": {
+      "nodes": {
+        "start": {
+          "text": "Un commis de {faction} cloue un avis sur la porte de la guilde : une caravane à charger avant la nuit, et pas assez de bras. La paie est honnête, et la guilde se souvient de qui l’aide. Les maîtres regardent depuis une fenêtre. Dans cette ville, rien ne s’achète ni ne se vend sans eux.",
+          "options": {
+            "work": "Charger la caravane",
+            "haggle": "Discuter des conditions avec les maîtres"
+          },
+          "outcomes": {
+            "work": {
+              "critical-success": "{actor} fait travailler la compagnie comme un attelage de bœufs, et la caravane part en avance. {Faction} paie double, et le fait savoir.",
+              "success": "{actor} sue tout l’après-midi avec les autres. La guilde paie, et approuve d’un signe de tête.",
+              "failure": "{actor} laisse tomber une caisse de bouteilles. La journée finit courbatue et sans paie.",
+              "critical-failure": "{actor} casse un essieu. La guilde envoie la facture et un regard noir."
+            },
+            "haggle": {
+              "auto": "Une intendante au col de fourrure descend de la fenêtre et s’assied à la longue table. Elle ouvre un registre entre eux et attend."
+            }
+          }
+        },
+        "open": {
+          "text": "L’intendante suit du doigt une colonne de chiffres. Chaque paire de bras de cette ville est inscrite quelque part dans ce livre. Elle ne lève pas encore les yeux.",
+          "dialogue": [
+            [
+              "person",
+              "« Les maîtres sont occupés. Je parle pour eux, et je suis occupée aussi. »"
+            ],
+            ["person", "« Alors, étrangers. Que veut la route à la guilde ? »"]
+          ],
+          "options": {
+            "t-ask": "« Du travail, et un mot honnête sur qui paie quoi dans cette ville. »",
+            "t-flatter": "« On dit que rien ne bouge ici sans la permission de votre livre. »",
+            "t-threaten": "« Certains registres intéresseraient la garde bien plus que nous. »",
+            "t-leave": "« Nous ne prendrons pas davantage de votre temps. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "L’intendante referme le registre sur un doigt. Les mots honnêtes, dit-elle, sont ce que la guilde vend le plus cher."
+            },
+            "t-flatter": {
+              "auto": "L’intendante s’accorde un mince sourire. La flatterie coûte peu, mais ce n’est pas rien."
+            },
+            "t-threaten": {
+              "critical-success": "L’intendante se fige, puis ferme le livre. Elle décide qu’il vaut mieux garder les amis de la guilde tout près.",
+              "success": "L’intendante soupèse la menace comme une pièce. Elle vaut bien un peu de franchise, décide-t-elle.",
+              "failure": "L’intendante se contente de rire. La moitié de la garde doit de l’argent à la guilde.",
+              "critical-failure": "L’intendante sonne une clochette, et deux porteurs raccompagnent la compagnie à la rue. Les maîtres en entendront parler."
+            },
+            "t-leave": {
+              "auto": "La compagnie laisse l’intendante à ses chiffres. Elle a déjà tourné la page."
+            }
+          }
+        },
+        "guarded": {
+          "text": "L’intendante croise les mains sur le registre. La guilde a déjà été volée par des gens au visage honnête. Rien n’est gratuit de part et d’autre de cette table.",
+          "dialogue": [
+            [
+              "person",
+              "« Tout le monde veut un mot honnête. Les mots honnêtes coûtent à la guilde son avance. »"
+            ],
+            [
+              "person",
+              "« Donnez-moi une raison d’écrire votre nom dans la bonne colonne. »"
+            ]
+          ],
+          "options": {
+            "g-offer": "« Nos cotisations, payées d’avance, pour la bienveillance de la guilde. »",
+            "g-lie": "« Nous portons des lettres pour la guilde de la capitale. Elle voudra savoir comment on nous a reçus. »",
+            "g-press": "« Celui qui cause des ennuis sur les routes coûte plus cher à la guilde qu’à nous. »",
+            "g-leave": "« Alors nous chercherons du travail ailleurs. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "L’intendante compte les pièces deux fois et écrit quelque chose dans la marge. La bonne colonne, semble-t-il."
+            },
+            "g-lie": {
+              "critical-success": "L’intendante se redresse en entendant parler de la capitale. Soudain, la guilde a beaucoup à dire.",
+              "success": "L’intendante hésite, puis juge que la prudence coûte peu. Elle se penche.",
+              "failure": "L’intendante demande à voir les lettres. Il n’y en a aucune, et la table se refroidit.",
+              "critical-failure": "L’intendante connaît chaque sceau de la guilde de la capitale, et le dit bien fort. On montre la sortie à la compagnie."
+            },
+            "g-press": {
+              "critical-success": "L’intendante remonte de plusieurs pages jusqu’aux pertes. Puis elle hoche lentement la tête.",
+              "success": "L’intendante tapote le registre. Les pertes sont le seul argument que la guilde entend toujours.",
+              "failure": "L’intendante hausse les épaules. La guilde a survécu à de pires routes.",
+              "critical-failure": "L’intendante prend mal la leçon et ferme le livre. Le soir, la guilde dit que la compagnie attire les ennuis."
+            },
+            "g-leave": {
+              "auto": "La compagnie quitte la longue table. L’intendante ne lève pas les yeux."
+            }
+          }
+        },
+        "tells": {
+          "text": "L’intendante baisse la voix et tourne le registre vers eux. Certains noms n’appartiennent à aucun marchand. Elle en montre un du doigt.",
+          "dialogue": [
+            [
+              "person",
+              "« Ces charrettes sont sorties sous le sceau de la guilde. Personne ici ne les a envoyées. »"
+            ],
+            [
+              "person",
+              "« Chargez la caravane de demain, et la guilde paie. Renseignez-vous sur ces charrettes, et la guilde s’en souviendra. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Nous chargerons la caravane, et cela restera entre nous. »",
+            "x-probe": "« Où sont allées ces charrettes, et qui a signé pour elles ? »",
+            "x-leave": "« Nous en avons assez entendu. Bonne journée. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "L’intendante inscrit la compagnie au travail du matin, et ajoute, plus bas, ce que les caravanes ont vu de l’ennemi. La guilde paie, et la guilde se souvient."
+            },
+            "x-probe": {
+              "critical-success": "L’intendante retrouve la signature et la route qu’elle a suivie. Elle mène tout droit chez l’ennemi.",
+              "success": "L’intendante retrouve où sont allées les charrettes. C’est un fil qui vaut d’être suivi.",
+              "failure": "L’intendante ne trouve rien de plus dans le livre. Les charrettes n’ont laissé aucune trace.",
+              "critical-failure": "L’intendante fouille trop bruyamment les vieux registres. Quelqu’un à la guilde n’aime pas ces questions."
+            },
+            "x-leave": {
+              "auto": "La compagnie se lève avant que l’affaire soit conclue. L’intendante ferme le registre avec un soupir."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La guilde compte la compagnie parmi ses amis.",
+        "success": "La guilde connaît le nom de la compagnie.",
+        "failure": "La guilde n’a pas besoin de la compagnie aujourd’hui.",
+        "critical-failure": "La guilde a une rancune contre la compagnie.",
+        "x-listen": {
+          "auto": "La guilde compte la compagnie parmi ceux qu’elle paie."
+        },
+        "x-probe": {
+          "critical-success": "La guilde compte la compagnie parmi ses amis, et l’ennemi a perdu une route.",
+          "success": "La guilde compte la compagnie parmi ses amis, avec une piste à suivre.",
+          "failure": "La guilde compte la compagnie parmi ceux qu’elle paie.",
+          "critical-failure": "La guilde paie, mais quelqu’un en son sein surveille désormais la compagnie."
+        },
+        "x-leave": {
+          "auto": "La compagnie quitte la guilde sans rien de promis, d’un côté comme de l’autre."
+        },
+        "t-leave": {
+          "auto": "La compagnie quitte la guilde sans rien de promis, d’un côté comme de l’autre."
+        },
+        "g-leave": {
+          "auto": "La compagnie quitte la guilde sans rien de promis, d’un côté comme de l’autre."
+        }
+      },
+      "person": "l’intendante de la guilde"
+    },
+    "talk-temple": {
+      "nodes": {
+        "start": {
+          "text": "Les cloches de {faction} sonnent pour un jour de fête, et la place est pleine de cierges. Il manque des bras aux prêtres pour la procession, et des pièces pour les pauvres. L’ordre est ancien ici, et fier, et il a la mémoire longue. Un novice demande si les étrangers voudraient aider, d’une façon ou d’une autre.",
+          "options": {
+            "rite": "Marcher dans la procession",
+            "donate": "Donner au tronc des pauvres"
+          },
+          "outcomes": {
+            "rite": {
+              "critical-success": "{actor} porte une bannière et connaît chaque hymne. Les prêtres bénissent la compagnie, et ses fièvres avec.",
+              "success": "{actor} fait toute la procession sans un faux pas. Les prêtres le remarquent.",
+              "failure": "{actor} marche. La procession oublie la compagnie dès qu’elle se termine.",
+              "critical-failure": "{actor} laisse tomber la bannière dans la boue. Les prêtres ne disent rien, ce qui est pire."
+            },
+            "donate": {
+              "auto": "Un vieux prêtre quitte l’autel et vient à la rencontre de la compagnie dans la nef. Il garde les mains dans ses manches et les yeux sur chaque visage."
+            }
+          }
+        },
+        "open": {
+          "text": "Les cierges brûlent bas le long des murs. Le vieux prêtre a entendu beaucoup de confessions et en a cru peu. Il attend que la compagnie parle la première.",
+          "dialogue": [
+            [
+              "person",
+              "« Les voyageurs viennent ici pour deux choses. Un abri, ou le pardon. »"
+            ],
+            ["person", "« Lequel des deux cherchez-vous ? »"]
+          ],
+          "options": {
+            "t-ask": "« Un abri pour la nuit, et ce que le temple entend dire de la route. »",
+            "t-flatter": "« Même sur la route, on parle de la bonté de ce temple. »",
+            "t-threaten": "« Un temple qui abrite les gens de l’ennemi pourrait perdre son toit. »",
+            "t-leave": "« Nous prierons ailleurs, mon père. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "Le vieux prêtre hoche lentement la tête. Un abri, c’est facile, dit-il, mais les nouvelles de la route pèsent plus lourd."
+            },
+            "t-flatter": {
+              "auto": "Le vieux prêtre sourit malgré lui. On lui parle rarement de bonté en face."
+            },
+            "t-threaten": {
+              "critical-success": "Le vieux prêtre pâlit, puis soupire. Il a eu peur des mauvaises personnes trop longtemps.",
+              "success": "Le vieux prêtre regarde l’autel un long moment. Puis il décide de parler.",
+              "failure": "Le vieux prêtre ne cille pas. Le temple a survécu à de pires menaces.",
+              "critical-failure": "Le vieux prêtre élève la voix, et les fidèles se retournent. La compagnie sort sous leurs regards."
+            },
+            "t-leave": {
+              "auto": "La compagnie s’incline et quitte la nef. Le vieux prêtre retourne à ses cierges."
+            }
+          }
+        },
+        "guarded": {
+          "text": "Le vieux prêtre sort les mains de ses manches et les croise. Le temple abrite tout le monde, et il a donc appris la prudence. Son visage ne trahit rien.",
+          "dialogue": [
+            [
+              "person",
+              "« Beaucoup entrent avec des mots doux et repartent avec l’argenterie. »"
+            ],
+            ["person", "« Que donnerez-vous au temple, en plus des mots ? »"]
+          ],
+          "options": {
+            "g-offer": "« Une offrande pour les pauvres qui dorment sur vos marches. »",
+            "g-lie": "« La maison de l’ordre, dans les collines, nous envoie. On nous a demandé de voir comment vous allez. »",
+            "g-press": "« Si l’ennemi gagne, il ne restera plus personne à abriter. »",
+            "g-leave": "« Alors nous n’ennuierons pas le temple davantage. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "Le vieux prêtre porte lui-même les pièces au tronc des pauvres. À son retour, son visage s’est adouci."
+            },
+            "g-lie": {
+              "critical-success": "Le vieux prêtre s’éclaire à l’idée de nouvelles de son ordre. Il a beaucoup à confier aux messagers de ses frères.",
+              "success": "Le vieux prêtre hésite, puis y croit. Il attend des nouvelles des collines depuis longtemps.",
+              "failure": "Le vieux prêtre demande des nouvelles d’un frère des collines, par son nom. Personne ne le connaît, et le silence en dit assez.",
+              "critical-failure": "Le vieux prêtre connaît chaque visage de son ordre, et aucun de ceux-là. Il prie la compagnie de quitter la terre sainte."
+            },
+            "g-press": {
+              "critical-success": "Le vieux prêtre ferme les yeux, puis les rouvre, le regard clair. Il aidera, quoi qu’il en coûte.",
+              "success": "Le vieux prêtre regarde les dormeurs sur les marches. Puis il hoche la tête.",
+              "failure": "Le vieux prêtre a entendu ce sermon de meilleurs prêcheurs. Il n’est pas ému.",
+              "critical-failure": "Le vieux prêtre y voit une menace pour son troupeau. Les fidèles entendent parler de la compagnie avant la nuit."
+            },
+            "g-leave": {
+              "auto": "La compagnie quitte le temple. Derrière, les portes se referment sans bruit."
+            }
+          }
+        },
+        "tells": {
+          "text": "Le vieux prêtre conduit la compagnie vers un banc derrière l’autel, où les cierges n’éclairent pas. Il parle bas, comme au sol. Ce qu’il dit n’est pas un sermon.",
+          "dialogue": [
+            [
+              "person",
+              "« Il y a une cellule au fond. Dormez-y cette nuit, et les sœurs soigneront vos blessures. »"
+            ],
+            [
+              "person",
+              "« Et il y a une femme qui vient se confesser chaque semaine. Ce qu’elle confesse vous intéresserait. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Nous acceptons la cellule, mon père, avec nos remerciements. »",
+            "x-probe": "« Parlez-nous de cette femme. Que confesse-t-elle ? »",
+            "x-leave": "« Certaines confessions doivent rester au temple. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "La compagnie dort derrière l’autel, et les sœurs sont bonnes. Le temple se souviendra de la visite."
+            },
+            "x-probe": {
+              "critical-success": "Le vieux prêtre raconte tout, et tout concerne les plans de l’ennemi. Il en paraît soulagé.",
+              "success": "Le vieux prêtre en dit assez pour suivre la piste. La femme sert quelqu’un de proche de l’ennemi.",
+              "failure": "Le vieux prêtre s’arrête à mi-chemin, honteux. Le secret de la confession tient bon.",
+              "critical-failure": "Le vieux prêtre raconte, puis le regrette tout haut devant ses fidèles. Le troupeau tourne le dos à la compagnie."
+            },
+            "x-leave": {
+              "auto": "La compagnie remercie le vieux prêtre et ne demande rien de plus. Il semble lui en savoir gré."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "L’ordre compte la compagnie parmi ses amis.",
+        "success": "L’ordre connaît le nom de la compagnie.",
+        "failure": "La fête continue sans la compagnie.",
+        "critical-failure": "L’ordre se souvient de la compagnie, et pas en bien.",
+        "x-listen": {
+          "auto": "Le temple compte la compagnie parmi ses hôtes."
+        },
+        "x-probe": {
+          "critical-success": "Le temple compte la compagnie parmi ses hôtes, et l’ennemi a perdu un secret.",
+          "success": "Le temple compte la compagnie parmi ses hôtes, avec une piste à suivre.",
+          "failure": "Le temple compte la compagnie parmi ses hôtes.",
+          "critical-failure": "La compagnie quitte le temple reposée, et regardée de travers."
+        },
+        "x-leave": {
+          "auto": "La compagnie quitte le temple comme elle y est entrée."
+        },
+        "t-leave": {
+          "auto": "La compagnie quitte le temple comme elle y est entrée."
+        },
+        "g-leave": {
+          "auto": "La compagnie quitte le temple comme elle y est entrée."
+        }
+      },
+      "person": "le vieux prêtre"
+    },
+    "talk-house": {
+      "nodes": {
+        "start": {
+          "text": "Une invitation arrive sur un papier épais : {faction} donne un dîner ce soir, et serait honorée de la présence des voyageurs dont tout le monde parle. Ces maisons collectionnent les invités comme d’autres les pièces. Les vieilles familles savent tout ce qui se passe d’ici à la côte. Leurs caves, dit-on, en savent davantage.",
+          "options": {
+            "dine": "Assister au dîner",
+            "spy": "Fouiller la maison pendant le dîner"
+          },
+          "outcomes": {
+            "dine": {
+              "auto": "On installe la compagnie entre un marchand de vin et un magistrat. Au bout de la table, la maîtresse de maison lève son verre aux nouveaux venus."
+            },
+            "spy": {
+              "critical-success": "{actor} trouve le bureau, les lettres et une bourse que personne ne regrettera. Une lettre porte le sceau de l’adversaire.",
+              "success": "{actor} lit les lettres sur le bureau. Les remet exactement à leur place.",
+              "failure": "On trouve {actor} dans le mauvais couloir. Un valet ramène tout le monde à table.",
+              "critical-failure": "On prend {actor} une lettre à la main. La maison appelle la garde."
+            }
+          }
+        },
+        "open": {
+          "text": "L’argenterie brille sous les chandelles, et chaque convive écoute en feignant de ne pas écouter. La maîtresse de maison a invité la compagnie pour une raison. Elle ne l’a pas encore dite.",
+          "dialogue": [
+            [
+              "person",
+              "« Des voyageurs à ma table. Quel bonheur, après une saison de cousins. »"
+            ],
+            [
+              "person",
+              "« Parlez-nous donc de la route. Tout le monde ici meurt d’envie de savoir. »"
+            ]
+          ],
+          "options": {
+            "t-ask": "« Volontiers, madame. Mais dites-nous d’abord qui, dans cette ville, craint la route. »",
+            "t-flatter": "« Personne sur la route ne tient une table comme celle-ci. »",
+            "t-threaten": "« Certains de vos invités ont des amis que nous avons croisés sur la route, madame. »",
+            "t-leave": "« Pardonnez-nous, nous devons partir tôt. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "La maîtresse de maison rit et repose son verre. Une question pour une question, dit-elle, quelle audace."
+            },
+            "t-flatter": {
+              "auto": "La maîtresse de maison rayonne, et le magistrat fronce les sourcils. La flatterie est l’usage, ici."
+            },
+            "t-threaten": {
+              "critical-success": "La table se tait, et la maîtresse de maison sourit d’un air aigu. Elle aime les invités qui ont des dents.",
+              "success": "La maîtresse de maison jette un regard à un convive, puis à un autre. Elle décide de parler plus tôt que prévu.",
+              "failure": "La maîtresse de maison rit comme d’une plaisanterie. Ses invités rient avec elle, bruyamment.",
+              "critical-failure": "La maîtresse de maison se lève, et le dîner est fini. La compagnie sort sous les chuchotements."
+            },
+            "t-leave": {
+              "auto": "La compagnie quitte la table avant le dessert. Derrière, les conversations reprennent aussitôt."
+            }
+          }
+        },
+        "guarded": {
+          "text": "La maîtresse de maison fait lentement tourner son verre entre ses doigts. Ses invités sont ses alliés et ses rivaux, et chaque mot dit à cette table sera répété. Elle est prudente.",
+          "dialogue": [
+            [
+              "person",
+              "« Tout le monde à cette table a quelque chose à vendre. Que vendez-vous ? »"
+            ],
+            ["person", "« Amusez-moi, et je pourrais vous être utile. »"]
+          ],
+          "options": {
+            "g-offer": "« Un présent pour la maison, venu de la route, avec nos respects. »",
+            "g-lie": "« Nous servons une grande maison de la capitale. Elle cherche des amis dans cette ville. »",
+            "g-press": "« Les ennuis de la route atteindront bien assez tôt votre table, madame. »",
+            "g-leave": "« Nous n’avons rien à vendre ce soir. Merci pour le dîner. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "La maîtresse de maison accepte le présent avec un ravissement bien rodé. Les invités en prennent note."
+            },
+            "g-lie": {
+              "critical-success": "La maîtresse de maison se penche au mot de capitale. Désormais, la compagnie mérite qu’on lui chuchote des choses.",
+              "success": "La maîtresse de maison hausse un sourcil, et y croit assez. Elle baisse la voix.",
+              "failure": "La maîtresse de maison demande quelle maison, et la réponse vient trop lentement. Son sourire refroidit.",
+              "critical-failure": "Le magistrat connaît toutes les grandes maisons de la capitale, et le dit devant toute la table. Le dîner finit mal."
+            },
+            "g-press": {
+              "critical-success": "La maîtresse de maison cesse de sourire et, un instant, paraît avoir peur. Puis elle hoche la tête.",
+              "success": "La maîtresse de maison jette un œil aux fenêtres. La route est plus proche que ses invités ne le croient.",
+              "failure": "La maîtresse de maison soupire. La morosité est si lassante à dîner.",
+              "critical-failure": "La maîtresse de maison y voit une insulte à sa table. Au matin, toutes les maisons de la ville en ont entendu parler."
+            },
+            "g-leave": {
+              "auto": "La compagnie remercie la maîtresse de maison et s’en va. Elle ne se lève pas."
+            }
+          }
+        },
+        "tells": {
+          "text": "Après le dessert, la maîtresse de maison prend la compagnie à part dans une galerie froide. Les invités ne peuvent plus entendre. Sa voix a bien changé.",
+          "dialogue": [
+            [
+              "person",
+              "« Un de mes invités de ce soir dîne avec les gens de l’ennemi une semaine sur deux. »"
+            ],
+            [
+              "person",
+              "« Je ne dirai pas lequel. Mais je dirai où ils se retrouvent. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Le lieu suffira, madame. »",
+            "x-probe": "« Et qui paie ces dîners ? »",
+            "x-leave": "« Nous préférons ne pas savoir, madame. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "La maîtresse de maison nomme un lieu et une nuit, puis retourne à ses invités. La maison se souviendra du service."
+            },
+            "x-probe": {
+              "critical-success": "La maîtresse de maison nomme celui qui paie, et tend une bourse pour que l’affaire soit réglée. La maison ne plaisante pas.",
+              "success": "La maîtresse de maison nomme celui qui paie, tout bas. C’est quelqu’un que la compagnie peut trouver.",
+              "failure": "La maîtresse de maison ne sait pas qui paie. C’est bien là, dit-elle, tout le problème.",
+              "critical-failure": "La question s’entend depuis la porte. Quelqu’un du dîner sait maintenant ce que cherche la compagnie."
+            },
+            "x-leave": {
+              "auto": "La compagnie prend congé dans la galerie. La maîtresse de maison la regarde partir, perplexe."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie repart avec une amitié puissante.",
+        "success": "La compagnie repart avec quelque chose d’appris.",
+        "failure": "La compagnie repart à minuit, sans rien de plus.",
+        "critical-failure": "La compagnie repart en hâte.",
+        "x-listen": {
+          "auto": "La maison compte la compagnie parmi ses invités, et sait où regarder."
+        },
+        "x-probe": {
+          "critical-success": "La maison compte la compagnie parmi ses amis, et la paie pour en finir.",
+          "success": "La maison compte la compagnie parmi ses amis, avec un nom à suivre.",
+          "failure": "La maison compte la compagnie parmi ses invités, et sait où regarder.",
+          "critical-failure": "La maison compte la compagnie parmi ses invités, mais quelqu’un d’autre à table la surveille."
+        },
+        "x-leave": {
+          "auto": "La compagnie quitte le dîner avec un bon repas, et rien d’autre."
+        },
+        "t-leave": {
+          "auto": "La compagnie quitte le dîner avec un bon repas, et rien d’autre."
+        },
+        "g-leave": {
+          "auto": "La compagnie quitte le dîner avec un bon repas, et rien d’autre."
+        }
+      },
+      "person": "la maîtresse de maison"
+    },
+    "talk-audience": {
+      "nodes": {
+        "start": {
+          "text": "Un messager aux couleurs de la ville trouve la compagnie à la porte. {Ruler} a entendu parler d’elle, et souhaite la voir. La salle est simple et chaude, avec des solliciteurs qui attendent sur des bancs. Quand vient le tour de la compagnie, les questions sont aimables, mais ce sont des questions. On pourrait trouver ici une aide, ou une dette de reconnaissance.",
+          "options": {
+            "ask": "Demander de l’aide contre l’adversaire",
+            "serve": "Offrir un service à la ville"
+          },
+          "outcomes": {
+            "ask": {
+              "auto": "Un chambellan au bâton d’office vient à la rencontre de la compagnie dans l’antichambre. Personne n’atteint le siège du pouvoir sans passer d’abord par lui."
+            },
+            "serve": {
+              "critical-success": "{actor} propose l’aide de la compagnie pour une querelle au moulin, et la règle avant le soir. La ville ne parle plus que de ça, et une récompense suit.",
+              "success": "{actor} offre un présent et des bras. La ville se souviendra des deux.",
+              "failure": "{actor} paie un banquet où personne ne vient. Les pièces sont parties, et c’est tout.",
+              "critical-failure": "Le présent passe pour un pot-de-vin. {Ruler} le renvoie, et les greffiers inscrivent le nom de la compagnie dans un registre."
+            }
+          }
+        },
+        "open": {
+          "text": "Des solliciteurs garnissent les bancs de l’antichambre, certains depuis l’aube. Le chambellan décide qui entre et qui rentre chez soi. Il détaille la compagnie des bottes jusqu’aux cols.",
+          "dialogue": [
+            [
+              "person",
+              "« Tout le monde sur ces bancs a une affaire urgente. La plupart ne le sont pas. »"
+            ],
+            [
+              "person",
+              "« Dites-moi la vôtre, et je jugerai si elle va plus loin. »"
+            ]
+          ],
+          "options": {
+            "t-ask": "« Des nouvelles de la route que la ville doit entendre avant que l’ennemi n’agisse. »",
+            "t-flatter": "« On dit que rien n’atteint le trône sans que vous l’ayez pesé d’abord. »",
+            "t-threaten": "« Si l’on apprend plus tard que vous nous avez fait attendre, c’est votre tête qui tombera. »",
+            "t-leave": "« Nous reviendrons un autre jour. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "Le chambellan frappe le sol de son bâton, une fois. Des nouvelles de l’ennemi pèsent plus lourd que la plupart des affaires."
+            },
+            "t-flatter": {
+              "auto": "Le chambellan se redresse, flatté malgré lui. Les solliciteurs le lui disent rarement."
+            },
+            "t-threaten": {
+              "critical-success": "Le chambellan blêmit et abaisse son bâton. Il décide qu’il ne faut pas faire attendre la compagnie.",
+              "success": "Le chambellan pèse le risque pour sa propre place. Il se rapproche.",
+              "failure": "Le chambellan sourit à peine. Il a fait attendre des ducs, et a toujours sa tête.",
+              "critical-failure": "Le chambellan appelle la garde, et la compagnie sort devant tous les solliciteurs. La cour entendra parler de la scène."
+            },
+            "t-leave": {
+              "auto": "La compagnie laisse les bancs aux autres solliciteurs. Le chambellan appelle le suivant."
+            }
+          }
+        },
+        "guarded": {
+          "text": "Le chambellan plante son bâton et barre la porte de son corps. Il a entendu toutes les histoires jamais racontées dans cette antichambre. Son visage le dit assez.",
+          "dialogue": [
+            ["person", "« Des nouvelles de l’ennemi. Comme c’est original. »"],
+            [
+              "person",
+              "« Le temps de la cour est précieux. Qu’est-ce qui rend le vôtre digne de lui ? »"
+            ]
+          ],
+          "options": {
+            "g-offer": "« Une contribution aux frais de la cour, pour votre peine. »",
+            "g-lie": "« Nous venons de la capitale, à la demande de la couronne. »",
+            "g-press": "« Les gens de l’ennemi sont déjà dans cette ville. Attendre n’aide qu’eux. »",
+            "g-leave": "« Alors nous ne ferons pas perdre son temps à la cour. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "Le chambellan fait disparaître les pièces sans les regarder. La porte, semble-t-il, s’est un peu entrouverte."
+            },
+            "g-lie": {
+              "critical-success": "Le chambellan s’incline bien bas au mot de couronne. La compagnie est soudain la bienvenue.",
+              "success": "Le chambellan hésite, puis décide de ne pas risquer de fâcher la capitale. Il s’écarte un peu.",
+              "failure": "Le chambellan demande la lettre de la couronne. Il n’y en a pas, et il soupire.",
+              "critical-failure": "Le chambellan connaît par leur nom les messagers de la couronne, et aucun de ceux-là. Il fait jeter la compagnie dehors."
+            },
+            "g-press": {
+              "critical-success": "Le chambellan parcourt du regard les visages sur les bancs. Puis il ouvre lui-même la porte.",
+              "success": "Le chambellan fronce les sourcils, troublé. Lui aussi a remarqué des inconnus à la cour.",
+              "failure": "Le chambellan entend cet avertissement chaque semaine depuis le début de la saison. Il n’en est plus ému.",
+              "critical-failure": "Le chambellan y voit une insulte à la garde de la cour. On fait de la compagnie un portrait peu flatteur."
+            },
+            "g-leave": {
+              "auto": "La compagnie quitte l’antichambre. Le chambellan ne la regarde pas partir."
+            }
+          }
+        },
+        "tells": {
+          "text": "Le chambellan conduit la compagnie par une porte dérobée dans un couloir tranquille. On les recevra, dit-il, mais il a d’abord quelque chose à dire pour son compte. Il regarde par-dessus son épaule avant de parler.",
+          "dialogue": [
+            [
+              "person",
+              "« On vous écoutera, et on vous en sera reconnaissant. Ici, la reconnaissance est réelle. »"
+            ],
+            [
+              "person",
+              "« Mais quelqu’un à la cour lit chaque lettre qui part sur les routes. Je veux savoir qui. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Menez-nous au trône. Nous garderons les yeux ouverts à la cour. »",
+            "x-probe": "« Alors dites-nous qui vous soupçonnez, et pourquoi. »",
+            "x-leave": "« Les querelles de cour ne nous regardent pas. Nous partons. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "L’audience se passe bien, et les remerciements sont chaleureux. Le chambellan hoche la tête depuis la porte."
+            },
+            "x-probe": {
+              "critical-success": "Le chambellan nomme son suspect, et la compagnie est récompensée pour l’avertissement. La cour en est plus sûre.",
+              "success": "Le chambellan nomme son suspect, et l’audience l’écoute de près. Les habitants apprennent que la compagnie a rendu service à la cour.",
+              "failure": "Le chambellan ne peut nommer personne, finalement. L’audience se passe assez bien.",
+              "critical-failure": "Le soupçon du chambellan se dit trop fort dans le couloir. De mauvaises oreilles l’entendent."
+            },
+            "x-leave": {
+              "auto": "La compagnie fait demi-tour avant d’atteindre le trône. Le chambellan la regarde partir, interdit."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie quitte la salle avec des amis haut placés.",
+        "success": "La compagnie quitte la salle mieux connue.",
+        "failure": "La compagnie quitte la salle sans rien de plus.",
+        "critical-failure": "La compagnie quitte la salle sous des regards attentifs.",
+        "x-listen": {
+          "auto": "La cour connaît le nom de la compagnie, et en pense du bien."
+        },
+        "x-probe": {
+          "critical-success": "La cour connaît le nom de la compagnie, et l’a payée pour un avertissement.",
+          "success": "La cour connaît le nom de la compagnie, et la ville aussi.",
+          "failure": "La cour connaît le nom de la compagnie, et en pense du bien.",
+          "critical-failure": "La cour connaît le nom de la compagnie, et quelqu’un qui ne devrait pas aussi."
+        },
+        "x-leave": {
+          "auto": "La compagnie quitte la cour sans avoir été entendue."
+        },
+        "t-leave": {
+          "auto": "La compagnie quitte la cour sans avoir été entendue."
+        },
+        "g-leave": {
+          "auto": "La compagnie quitte la cour sans avoir été entendue."
+        }
+      },
+      "person": "le chambellan"
+    },
+    "talk-market": {
+      "nodes": {
+        "start": {
+          "text": "C'est jour de marché, et la place est pleine : jambons fumés, sacs de fèves, meules de fromage, pain encore tiède. Les marchands crient leurs prix, et chacun a remarqué les sacs vides de la compagnie. Un pickpocket ou deux se glissent dans la foule. Quelque part, un cochon s'est échappé, et personne ne se donne beaucoup de mal pour le rattraper.",
+          "options": {
+            "buy": "Acheter des vivres pour la route",
+            "haggle": "Marchander âprement",
+            "work": "Décharger des charrettes contre un repas"
+          },
+          "outcomes": {
+            "buy": {
+              "auto": "Les sacs se remplissent de pain, de fromage et de viande fumée. Pour la première fois depuis des jours, personne ne s'inquiète du prochain repas."
+            },
+            "haggle": {
+              "auto": "La compagnie s’arrête devant un étal couvert de sacs d’épices et de fruits secs. La marchande, une femme robuste aux manches farineuses, détaille la compagnie sans encore dire de prix."
+            },
+            "work": {
+              "critical-success": "{actor} décharge trois charrettes avant midi. Les marchands reconnaissants paient en nourriture et en monnaie.",
+              "success": "Une matinée de dur labeur, payée en pain et en saucisses. Les dos sont douloureux, mais les ventres sont pleins.",
+              "failure": "Le travail est long et la paie maigre. C'est toujours mieux que rien.",
+              "critical-failure": "Un tonneau glisse, et {actor} le reçoit sur le pied. Le marchand rend la compagnie responsable du tonneau brisé."
+            }
+          }
+        },
+        "open": {
+          "text": "Le marché gronde de tous côtés. La marchande d’épices a vu toutes sortes d’acheteurs et sent de loin les bourses vides. Elle croise les bras et attend.",
+          "dialogue": [
+            [
+              "person",
+              "« De la poussière de route sur vos bottes. Vous voudrez de quoi tenir. »"
+            ],
+            [
+              "person",
+              "« Ce qui tient est cher, cette saison. Demandez, et on verra. »"
+            ]
+          ],
+          "options": {
+            "t-ask": "« Des provisions pour la route, à un prix qui nous laisse de quoi marcher. »",
+            "t-flatter": "« Le meilleur étal du marché, nous a-t-on dit à la porte. »",
+            "t-threaten": "« Nous pourrions parler de vos balances au gardien du marché. »",
+            "t-leave": "« Nous allons d’abord faire un tour. »"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "La marchande renifle et tapote un sac. Une question honnête, dit-elle, mérite un bon début."
+            },
+            "t-flatter": {
+              "auto": "La marchande rit assez fort pour faire tourner les têtes. Elle sait que c’est vrai, et aime l’entendre."
+            },
+            "t-threaten": {
+              "critical-success": "La marchande jette un œil à ses balances et pâlit. Le prix baisse avant que personne ne le demande.",
+              "success": "La marchande ronchonne contre les honnêtes gens. Mais elle préfère ne pas voir le gardien aujourd’hui.",
+              "failure": "La marchande hausse les épaules. Le gardien est son cousin.",
+              "critical-failure": "La marchande crie au voleur à pleins poumons, et la moitié du marché se retourne. La compagnie repart avec des regards, et rien d’autre."
+            },
+            "t-leave": {
+              "auto": "La compagnie passe à l’étal suivant. La marchande hèle déjà quelqu’un d’autre."
+            }
+          }
+        },
+        "guarded": {
+          "text": "La marchande pose les deux poings sur ses sacs. Les voyageurs marchandent dur et ne reviennent jamais, alors elle ne leur fait pas de cadeau. Ses prix sont écrits à la craie, et la craie est fraîche.",
+          "dialogue": [
+            [
+              "person",
+              "« Tout le monde veut un bon prix. Mes enfants aussi veulent manger. »"
+            ],
+            [
+              "person",
+              "« Donnez-moi une raison de perdre de l’argent avec vous. »"
+            ]
+          ],
+          "options": {
+            "g-offer": "« Quelque chose pour vos enfants, en plus du prix. »",
+            "g-lie": "« Nous achetons pour une grande caravane qui nous suit. Traitez-nous bien, et elle achètera ici aussi. »",
+            "g-press": "« Les routes se ferment. Bientôt, il n’y aura plus d’acheteurs du tout. »",
+            "g-leave": "« Alors nous achèterons ailleurs. »"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "La marchande empoche la pièce pour ses enfants et efface un chiffre à la craie. Le nouveau est plus doux."
+            },
+            "g-lie": {
+              "critical-success": "Les yeux de la marchande brillent à l’idée d’une caravane entière. Elle remplit les sacs avant que le prix soit fixé.",
+              "success": "La marchande regarde vers la route, à moitié convaincue. Elle s’adoucit un peu.",
+              "failure": "La marchande regarde vers la porte, vide. Pas de caravane, et pas de rabais.",
+              "critical-failure": "La marchande a déjà entendu parler de la grande caravane, par tous les filous du pays. Elle prévient les étals voisins."
+            },
+            "g-press": {
+              "critical-success": "La marchande se tait, en pensant aux routes fermées. Puis elle efface toute une ligne de craie.",
+              "success": "La marchande soupire. Chaque semaine, il vient moins de charrettes, et elle le sait.",
+              "failure": "La marchande a déjà entendu ça. Les routes finissent toujours par rouvrir.",
+              "critical-failure": "La marchande y voit des prophéties de malheur et le dit bien fort. Le marché trouve que la compagnie porte malheur."
+            },
+            "g-leave": {
+              "auto": "La compagnie s’éloigne de l’étal. La marchande ne la rappelle pas."
+            }
+          }
+        },
+        "tells": {
+          "text": "La marchande pèse les provisions d’une main plus légère que ne le promettait sa craie. En nouant les sacs, elle se met à parler. Les gens du marché entendent tout.",
+          "dialogue": [
+            [
+              "person",
+              "« Voilà. De la bonne nourriture, et vous n’avez pas payé la poussière. »"
+            ],
+            [
+              "person",
+              "« Et puisque vous allez par là : d’étranges acheteurs sont passés. Ils achètent trop, et paient trop bien. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Merci. Nous prenons les sacs et nous partons. »",
+            "x-probe": "« Que voulaient ces étranges acheteurs, exactement ? »",
+            "x-leave": "« Gardez les ragots. Juste les sacs, s’il vous plaît. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "La compagnie charge les sacs, bien pourvue pour la route. La marchande la salue de la main, avec un dernier bruit du marché sur l’ennemi."
+            },
+            "x-probe": {
+              "critical-success": "La marchande se souvient de tout, et raconte à tout le marché combien la compagnie l’a bien traitée. La ville s’en réchauffe.",
+              "success": "La marchande décrit bien les étranges acheteurs. Ils servent l’ennemi, et sont partis vers le nord.",
+              "failure": "La marchande ne se souvient pas de grand-chose. Ils payaient, et c’est tout ce qui lui importait.",
+              "critical-failure": "Les questions se posent trop fort entre les étals. Le marché se met à jaser sur la compagnie à la place."
+            },
+            "x-leave": {
+              "auto": "La compagnie prend les sacs et laisse les ragots à l’étal. La marchande hausse les épaules."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Les sacs sont pleins, et le marché a même payé la compagnie pour cela.",
+        "success": "La compagnie quitte le marché avec des vivres pour bien des jours.",
+        "failure": "Le marché a été rude, et la compagnie repart avec peu de vivres.",
+        "critical-failure": "Le marché laisse la compagnie presque les mains vides, et les marchands bavards.",
+        "buy": {
+          "auto": "Les achats sont faits, et les sacs sont de nouveau pleins."
+        },
+        "x-listen": {
+          "auto": "La compagnie quitte le marché, les sacs pleins."
+        },
+        "x-probe": {
+          "critical-success": "La compagnie quitte le marché, les sacs pleins et le nom bien vu.",
+          "success": "La compagnie quitte le marché, les sacs pleins et une piste en tête.",
+          "failure": "La compagnie quitte le marché, les sacs pleins.",
+          "critical-failure": "La compagnie quitte le marché, les sacs pleins et le marché en train de jaser."
+        },
+        "x-leave": {
+          "auto": "La compagnie quitte l’étal les mains vides."
+        },
+        "t-leave": {
+          "auto": "La compagnie quitte l’étal les mains vides."
+        },
+        "g-leave": {
+          "auto": "La compagnie quitte l’étal les mains vides."
+        }
+      },
+      "leave": [
+        "La compagnie laisse derrière elle la place du marché et ses odeurs."
+      ],
+      "person": "la marchande d’épices"
     }
   },
   "villains": {

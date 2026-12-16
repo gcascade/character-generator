@@ -29,9 +29,14 @@ export const openingMood = (
   campaign: Campaign,
   state: CampaignState,
   cast: string | undefined,
+  /** Spec 022 stage 3: how the town sees the company (regard −2..+2): each point makes a cold or warm humour likelier. */
+  regard = 0,
 ): number => {
   if (cast) return clampMood(state.attitudes[cast] ?? 0);
-  const [cold, even, warm] = T.talk.moods;
+  const lean = T.talk.lean ?? 1;
+  const [base, even, kind] = T.talk.moods;
+  const cold = regard < 0 ? base * lean ** -regard : base;
+  const warm = regard > 0 ? kind * lean ** regard : kind;
   const draw =
     createRandom(`${campaign.seed}:mood:${state.index}`).next() *
     (cold + even + warm);
@@ -46,3 +51,22 @@ export const nextOf = (result: Result, mood: number | undefined) =>
 
 /** Whether a situation is a conversation. */
 export const isTalk = (situation: Situation | undefined) => !!situation?.talk;
+
+/** Spec 022 stage 3: a conversation held in a town (its scenes, its streets, its buildings). */
+export const isTownTalk = (situation: Situation | undefined) =>
+  !!situation?.talk &&
+  (situation.kind === 'town' || !!situation.places?.includes('town'));
+
+/**
+ * Spec 022 stage 3: whose regard a town conversation leans on and moves: the scene's faction, the ruler (audiences),
+ * else the townsfolk.
+ */
+export const townTalkRegard = (
+  situation: Situation,
+  faction: string | undefined,
+): { faction: string } | { ruler: true } | { people: 'town' } =>
+  faction
+    ? { faction }
+    : situation.when?.ruler
+      ? { ruler: true }
+      : { people: 'town' };

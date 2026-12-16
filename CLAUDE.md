@@ -730,6 +730,17 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
 - Stubs `talkCampaign(id, at, mood)` (state only) and `talkPlayed()` (played, for page tests). Tests in
   `campaign.talk.test.ts`, `Campaign.talk.test.tsx`; data tests allow four replies per exchange and follow `nextBy`.
 
+## Campaign spec 022, stage 3: conversations in town (rules 17)
+
+- `PLOT_RULES = 17`; rules-16 arcs are recorded in `src/content/__fixtures__/campaigns-022-rules16.json` and replayed
+  exactly. `hasTownTalk` = rules ≥ 17. Five town conversations (`talk-guild`, `talk-temple`, `talk-house`,
+  `talk-audience`, `talk-market`, `since: 17`) replace one-roll town scenes (`until: 17`) in the same building and
+  street lists.
+- `isTownTalk` (a talk of kind or place `town`); `townTalkRegard`: the scene's faction, else the ruler (`when.ruler`),
+  else the townsfolk. A stranger's opening humour leans on that regard (`tuning.talk.lean ** |regard|` on the cold or
+  warm weight, never certain); at the end of a town talk without a side character, a mood that moved may move that
+  regard the same way (`${seed}:talk:regard:${index}`, `tuning.talk.regardChance`) unless an outcome already did.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

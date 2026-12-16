@@ -515,7 +515,9 @@
       }
     },
     "talk": {
-      "moods": [0.3, 0.45, 0.25]
+      "moods": [0.3, 0.45, 0.25],
+      "lean": 1.6,
+      "regardChance": 0.5
     }
   },
   "situations": [
@@ -8457,7 +8459,8 @@
             }
           ]
         }
-      }
+      },
+      "until": 17
     },
     {
       "id": "harvest-fair",
@@ -30971,7 +30974,8 @@
             }
           ]
         }
-      }
+      },
+      "until": 17
     },
     {
       "id": "ts-gate-toll",
@@ -32078,7 +32082,8 @@
             }
           ]
         }
-      }
+      },
+      "until": 17
     },
     {
       "id": "ts-temple",
@@ -32196,7 +32201,8 @@
             }
           ]
         }
-      }
+      },
+      "until": 17
     },
     {
       "id": "ts-watch",
@@ -32541,7 +32547,8 @@
             }
           ]
         }
-      }
+      },
+      "until": 17
     },
     {
       "id": "ts-agent",
@@ -36916,6 +36923,2220 @@
       },
       "since": 16,
       "talk": true
+    },
+    {
+      "id": "talk-guild",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 17,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "when": {
+        "townFaction": "guild"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "work",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "guild",
+                        "by": 2
+                      }
+                    },
+                    {
+                      "gold": 30
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "guild",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "gold": 15
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "guild",
+                        "by": -1
+                      }
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "haggle",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "next": "open"
+                }
+              }
+            }
+          ]
+        },
+        "open": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "t-ask",
+              "reply": "ask",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "guarded",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "t-flatter",
+              "reply": "flatter",
+              "approach": "charm",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "tells",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "t-threaten",
+              "reply": "threaten",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "intimidation",
+              "clashes": ["good"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ],
+                  "next": "guarded"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    },
+                    {
+                      "regard": {
+                        "faction": "guild",
+                        "by": -2
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "t-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "guarded": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "g-offer",
+              "reply": "offer",
+              "approach": "give",
+              "difficulty": 0,
+              "needs": {
+                "gold": 10
+              },
+              "cost": {
+                "gold": 10
+              },
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 2
+                    }
+                  ],
+                  "next": "tells"
+                }
+              }
+            },
+            {
+              "id": "g-lie",
+              "reply": "lie",
+              "approach": "trick",
+              "difficulty": 0,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    },
+                    {
+                      "regard": {
+                        "faction": "guild",
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    },
+                    {
+                      "regard": {
+                        "faction": "guild",
+                        "by": -2
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "g-press",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    },
+                    {
+                      "regard": {
+                        "faction": "guild",
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    },
+                    {
+                      "regard": {
+                        "faction": "guild",
+                        "by": -2
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "g-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "tells": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "x-listen",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "guild",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "gold": 10
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-probe",
+              "reply": "ask",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "lore",
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "guild",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "gold": 10
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "regard": {
+                        "faction": "guild",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "guild",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "gold": 10
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "guild",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "gold": 10
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "guild",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "gold": 10
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "regard": {
+                        "faction": "guild",
+                        "by": -2
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      },
+      "talk": true
+    },
+    {
+      "id": "talk-temple",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 17,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "when": {
+        "townFaction": "temple"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "rite",
+              "approach": "magic",
+              "skill": "lore",
+              "difficulty": 0,
+              "tags": ["crowds"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "temple",
+                        "by": 2
+                      }
+                    },
+                    {
+                      "cure": "ailments"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "temple",
+                        "by": 1
+                      }
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "temple",
+                        "by": -1
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "donate",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "next": "open"
+                }
+              }
+            }
+          ]
+        },
+        "open": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "t-ask",
+              "reply": "ask",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "guarded",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "t-flatter",
+              "reply": "flatter",
+              "approach": "charm",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "tells",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "t-threaten",
+              "reply": "threaten",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "intimidation",
+              "clashes": ["good"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ],
+                  "next": "guarded"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    },
+                    {
+                      "regard": {
+                        "faction": "temple",
+                        "by": -1
+                      }
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "t-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "guarded": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "g-offer",
+              "reply": "offer",
+              "approach": "give",
+              "difficulty": 0,
+              "needs": {
+                "gold": 10
+              },
+              "cost": {
+                "gold": 10
+              },
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 2
+                    }
+                  ],
+                  "next": "tells"
+                }
+              }
+            },
+            {
+              "id": "g-lie",
+              "reply": "lie",
+              "approach": "trick",
+              "difficulty": 0,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    },
+                    {
+                      "regard": {
+                        "faction": "temple",
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    },
+                    {
+                      "regard": {
+                        "faction": "temple",
+                        "by": -1
+                      }
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "g-press",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    },
+                    {
+                      "regard": {
+                        "faction": "temple",
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    },
+                    {
+                      "regard": {
+                        "faction": "temple",
+                        "by": -1
+                      }
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "g-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "tells": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "x-listen",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "temple",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-probe",
+              "reply": "ask",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "lore",
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "temple",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "rest": true
+                    },
+                    {
+                      "cure": "ailments"
+                    },
+                    {
+                      "regard": {
+                        "faction": "temple",
+                        "by": 1
+                      }
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "temple",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "rest": true
+                    },
+                    {
+                      "cure": "ailments"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "temple",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "rest": true
+                    },
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "temple",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "rest": true
+                    },
+                    {
+                      "regard": {
+                        "faction": "temple",
+                        "by": -1
+                      }
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      },
+      "talk": true
+    },
+    {
+      "id": "talk-house",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 17,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "when": {
+        "townFaction": "house"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "dine",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "next": "open"
+                }
+              }
+            },
+            {
+              "id": "spy",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": -5,
+              "clashes": ["lawful"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "gold": 20
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "house",
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "house",
+                        "by": -2
+                      }
+                    },
+                    {
+                      "dire": "outlawed"
+                    }
+                  ]
+                }
+              },
+              "loot": "good"
+            }
+          ]
+        },
+        "open": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "t-ask",
+              "reply": "ask",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "guarded",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "t-flatter",
+              "reply": "flatter",
+              "approach": "charm",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "tells",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "t-threaten",
+              "reply": "threaten",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "intimidation",
+              "clashes": ["good"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ],
+                  "next": "guarded"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    },
+                    {
+                      "regard": {
+                        "faction": "house",
+                        "by": -2
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "t-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "guarded": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "g-offer",
+              "reply": "offer",
+              "approach": "give",
+              "difficulty": 0,
+              "needs": {
+                "gold": 10
+              },
+              "cost": {
+                "gold": 10
+              },
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 2
+                    }
+                  ],
+                  "next": "tells"
+                }
+              }
+            },
+            {
+              "id": "g-lie",
+              "reply": "lie",
+              "approach": "trick",
+              "difficulty": 0,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    },
+                    {
+                      "regard": {
+                        "faction": "house",
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    },
+                    {
+                      "regard": {
+                        "faction": "house",
+                        "by": -2
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "g-press",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    },
+                    {
+                      "regard": {
+                        "faction": "house",
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    },
+                    {
+                      "regard": {
+                        "faction": "house",
+                        "by": -2
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "g-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "tells": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "x-listen",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "house",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-probe",
+              "reply": "ask",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "perception",
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "house",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "regard": {
+                        "faction": "house",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "gold": 20
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "house",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "regard": {
+                        "faction": "house",
+                        "by": 1
+                      }
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "house",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "faction": "house",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "regard": {
+                        "faction": "house",
+                        "by": -2
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      },
+      "talk": true
+    },
+    {
+      "id": "talk-audience",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 17,
+      "acts": ["lead", "hunt"],
+      "places": ["town"],
+      "when": {
+        "ruler": "welcoming"
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "ask",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "next": "open"
+                }
+              }
+            },
+            {
+              "id": "serve",
+              "approach": "give",
+              "skill": "persuasion",
+              "difficulty": 5,
+              "cost": {
+                "gold": 10
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": 1
+                      }
+                    },
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "gold": 20
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": 1
+                      }
+                    },
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    },
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "open": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "t-ask",
+              "reply": "ask",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "guarded",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "t-flatter",
+              "reply": "flatter",
+              "approach": "charm",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "tells",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "t-threaten",
+              "reply": "threaten",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "intimidation",
+              "clashes": ["good"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ],
+                  "next": "guarded"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    },
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "t-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "guarded": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "g-offer",
+              "reply": "offer",
+              "approach": "give",
+              "difficulty": 0,
+              "needs": {
+                "gold": 10
+              },
+              "cost": {
+                "gold": 10
+              },
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 2
+                    }
+                  ],
+                  "next": "tells"
+                }
+              }
+            },
+            {
+              "id": "g-lie",
+              "reply": "lie",
+              "approach": "trick",
+              "difficulty": 0,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    },
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    },
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "g-press",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    },
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    },
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "g-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "tells": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "x-listen",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": 1
+                      }
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-probe",
+              "reply": "ask",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": 1
+                      }
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    },
+                    {
+                      "gold": 15
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": 1
+                      }
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "regard": {
+                        "people": "town",
+                        "by": 1
+                      }
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": 1
+                      }
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": 1
+                      }
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "regard": {
+                        "ruler": true,
+                        "by": -1
+                      }
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      },
+      "talk": true
+    },
+    {
+      "id": "talk-market",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "start": "start",
+      "places": ["town"],
+      "weight": 1.5,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "buy",
+              "approach": "give",
+              "difficulty": 0,
+              "cost": {
+                "gold": 10
+              },
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "supplies": 15
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "haggle",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "next": "open"
+                }
+              }
+            },
+            {
+              "id": "work",
+              "approach": "force",
+              "difficulty": 5,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 10
+                    },
+                    {
+                      "gold": 5
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 7
+                    },
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": 3
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "gold": -5
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "open": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "t-ask",
+              "reply": "ask",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "guarded",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "t-flatter",
+              "reply": "flatter",
+              "approach": "charm",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "tells",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "t-threaten",
+              "reply": "threaten",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "intimidation",
+              "clashes": ["good"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ],
+                  "next": "guarded"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "t-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "guarded": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "g-offer",
+              "reply": "offer",
+              "approach": "give",
+              "difficulty": 0,
+              "needs": {
+                "gold": 10
+              },
+              "cost": {
+                "gold": 10
+              },
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 2
+                    }
+                  ],
+                  "next": "tells"
+                }
+              }
+            },
+            {
+              "id": "g-lie",
+              "reply": "lie",
+              "approach": "trick",
+              "difficulty": 0,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "g-press",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": -5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "g-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "tells": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "x-listen",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "supplies": 13
+                    },
+                    {
+                      "gold": -6
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-probe",
+              "reply": "ask",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "perception",
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 13
+                    },
+                    {
+                      "gold": -6
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "standing": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 13
+                    },
+                    {
+                      "gold": -6
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": 13
+                    },
+                    {
+                      "gold": -6
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "supplies": 13
+                    },
+                    {
+                      "gold": -6
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      },
+      "since": 17,
+      "talk": true
     }
   ],
   "villains": [
@@ -38082,7 +40303,13 @@
   ],
   "buildings": {
     "merchant": {
-      "situations": ["pickpocket", "market-day", "debt-borrow", "st-fire"]
+      "situations": [
+        "pickpocket",
+        "market-day",
+        "talk-market",
+        "debt-borrow",
+        "st-fire"
+      ]
     },
     "blacksmith": {
       "situations": ["smith-wager", "smith-apprentice"]
@@ -38396,6 +40623,7 @@
   ],
   "streets": [
     "ts-audience",
+    "talk-audience",
     "ts-gate-toll",
     "ts-watcher",
     "ts-plea",
@@ -38405,10 +40633,13 @@
     "ts-kin",
     "ts-distrust",
     "ts-guild",
+    "talk-guild",
     "ts-temple",
+    "talk-temple",
     "ts-watch",
     "ts-ring",
     "ts-house",
+    "talk-house",
     "ts-agent",
     "ts-bought-guard",
     "ts-moot"

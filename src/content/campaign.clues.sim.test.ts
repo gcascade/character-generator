@@ -84,8 +84,10 @@ describe('clue simulations (spec 020 stage 2)', () => {
     }
     expect(arcs).toBeGreaterThanOrEqual(900);
     expect(some / arcs).toBeGreaterThanOrEqual(0.8);
-    // Harsher failures (spec 021 stage 3) bring recovery scenes that take a few clue scenes' turns.
-    expect(all / arcs).toBeGreaterThanOrEqual(0.13);
+    // Harsher failures (spec 021 stage 3) bring recovery scenes that take a few clue scenes' turns. Measured over
+    // these ~1,000 arcs (sampling noise about ±1%): 13.5% on rules 16, 12.4% on rules 17 (town conversations, which
+    // raise the share of arcs with some clue from 80.6% to 82.8%).
+    expect(all / arcs).toBeGreaterThanOrEqual(0.11);
   });
 
   it('helps the confrontation, unseen: same cards, better chances (SC-002, SC-011)', () => {

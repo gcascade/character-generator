@@ -80,3 +80,32 @@ member?, sold? }`.
 
 - [x] T020 Update `CLAUDE.md` ("Campaign spec 022, stage 2"); run `npm run test:run` (alone), typecheck, lint, build,
       build-storybook; PR.
+
+## Stage 3: conversations in town (rules 17)
+
+### Foundations
+
+- [x] T021 Record rules-16 arcs in `src/content/__fixtures__/campaigns-022-rules16.json` and replay them in
+      `src/content/campaign.compat.test.ts`; `PLOT_RULES = 17`, `hasTownTalk` (`src/content/campaignPlot.ts`).
+- [x] T022 Tuning (`src/types/campaign.ts`): `talk.lean` (how much the town's regard tilts a stranger's humour) and
+      `talk.regardChance` (the chance a town talk moves regard by how it went).
+
+### US2 — conversations in town (P2)
+
+- [x] T023 [US2] `src/content/campaignTalk.ts`: `openingMood(..., regard)` weighs cold and warm humours by
+      `lean ** |regard|` (never certain), `isTownTalk`, `townTalkRegard` (the scene's faction, else the ruler, else the
+      townsfolk).
+- [x] T024 [US2] Engine (`src/content/campaign.ts`): `townTalkLean` reads the regard that counts when a town talk
+      starts; at its end, without a side character, a mood that moved may move that regard the same way
+      (`${seed}:talk:regard:${index}`, `regardChance`).
+- [x] T025 [US2] Content (builder `scratchpad/town_talk_content.py`): five conversations — the guild's steward, the old
+      priest, the lady of the house, the chamberlain, the spice seller — retelling one-roll town scenes (`until: 17`)
+      in the same buildings and street lists; outcomes move faction, ruler or town regard, standing, gold, supplies
+      and clues.
+- [x] T026 [US2] Tests: `src/content/campaign.talk.test.ts` (town talks where their scenes were, mood leaning on
+      regard, regard moved only on rules 17); the clue simulation's measured "every clue" share documented.
+
+### Polish
+
+- [x] T027 Update `CLAUDE.md` ("Campaign spec 022, stage 3"); run `npm run test:run` (alone), typecheck, lint, build,
+      build-storybook; PR.

@@ -1,9 +1,20 @@
 /** Conversations on the road (spec 022 stage 2): mood, replies, routes, endings and the rules gate. */
 import { describe, expect, it } from 'vitest';
-import { talkCampaign, playedCampaign } from '../../test/stubs/Campaign.stubs';
-import { choose, situationById } from './campaign';
+import {
+  livingTownCampaign,
+  playedCampaign,
+  talkCampaign,
+} from '../../test/stubs/Campaign.stubs';
+import { beginSituation, choose, situationById } from './campaign';
 import { CAMPAIGN } from './data';
-import { clampMood, moodWord, nextOf, openingMood } from './campaignTalk';
+import {
+  clampMood,
+  isTownTalk,
+  moodWord,
+  nextOf,
+  openingMood,
+} from './campaignTalk';
+import { factionKey, factionsOf, regardValue } from './campaignTowns';
 import { renderDecision, renderEntry, talkReply } from './campaignText';
 import type { Campaign, CampaignState } from '../types/campaign';
 
@@ -22,7 +33,7 @@ describe('conversations (spec 022 stage 2)', () => {
   it('replaces six one-roll scenes for newer arcs only', () => {
     expect(TALKS.length).toBeGreaterThanOrEqual(6);
     for (const s of TALKS) {
-      expect(s.since, s.id).toBe(16);
+      expect([16, 17], s.id).toContain(s.since);
       const start = s.nodes[s.start];
       const opener = start.options.find(
         (o) => o.outcomes.auto?.next === 'open',
@@ -31,7 +42,7 @@ describe('conversations (spec 022 stage 2)', () => {
       // The older scene keeps its single roll for older arcs.
       const older = CAMPAIGN.situations.find(
         (x) =>
-          x.until === 16 &&
+          x.until === s.since &&
           x.nodes[x.start].options.some((o) => o.id === opener!.id) &&
           x.kind === s.kind,
       );
@@ -186,7 +197,134 @@ describe('conversations (spec 022 stage 2)', () => {
     expect(pool(16).some((s) => s.id === 'clue-hermit')).toBe(false);
     expect(pool(16).some((s) => s.id === 'talk-hermit')).toBe(true);
     expect(older.campaign.arcs[0].rules).toBe(15);
-    expect(newer.campaign.arcs[0].rules).toBe(16);
+    expect(newer.campaign.arcs[0].rules).toBeGreaterThanOrEqual(16);
     expect(situationById('talk-hermit')?.talk).toBe(true);
   });
 });
+
+describe('conversations in town (spec 022 stage 3)', () => {
+  const TOWN = TALKS.filter((s) => s.since === 17);
+
+  it('turns the guild, temple, house, audience and market scenes into conversations held where they were', () => {
+    expect(TOWN.map((s) => s.id).sort()).toEqual([
+      'talk-audience',
+      'talk-guild',
+      'talk-house',
+      'talk-market',
+      'talk-temple',
+    ]);
+    for (const s of TOWN) {
+      expect(isTownTalk(s), s.id).toBe(true);
+      const older = CAMPAIGN.situations.find(
+        (x) =>
+          x.until === 17 &&
+          x.kind === s.kind &&
+          x.when?.townFaction === s.when?.townFaction,
+      );
+      expect(older, s.id).toBeTruthy();
+      const lists = [
+        CAMPAIGN.streets,
+        ...Object.values(CAMPAIGN.buildings).map((b) => b.situations ?? []),
+      ];
+      for (const list of lists) {
+        if (list.includes(older!.id)) expect(list, s.id).toContain(s.id);
+      }
+      // A town conversation moves how the town sees the company.
+      const effects = Object.values(s.nodes).flatMap((n) =>
+        n.options.flatMap((o) =>
+          Object.values(o.outcomes).flatMap((r) => r?.effects ?? []),
+        ),
+      );
+      expect(
+        effects.some((e) => 'regard' in e || 'standing' in e),
+        s.id,
+      ).toBe(true);
+    }
+  });
+
+  it('meets warmer people where the company is liked, colder where it is hated', () => {
+    const { campaign, state } = playedCampaign(0);
+    const mean = (regard: number) => {
+      let sum = 0;
+      for (let index = 0; index < 400; index++) {
+        sum += openingMood(campaign, { ...state, index }, undefined, regard);
+      }
+      return sum / 400;
+    };
+    expect(mean(2)).toBeGreaterThan(mean(0));
+    expect(mean(0)).toBeGreaterThan(mean(-2));
+    // Never certain: a liked company still meets cold faces, a hated one warm ones.
+    const moods = (regard: number) =>
+      new Set(
+        Array.from({ length: 200 }, (_, index) =>
+          openingMood(campaign, { ...state, index }, undefined, regard),
+        ),
+      );
+    expect(moods(2).has(-1)).toBe(true);
+    expect(moods(-2).has(1)).toBe(true);
+  });
+
+  /** A guild conversation in a town that has a guild, on the given rules. */
+  const guildTalk = (rules: number, offset: number) => {
+    for (let name = 0; name < 18; name++) {
+      const guild = factionsOf({ kind: 'town', name }).find(
+        (f) => f.kind === 'guild',
+      );
+      if (!guild) continue;
+      const { campaign: town, state } = livingTownCampaign(name);
+      const campaign = {
+        ...town,
+        arcs: town.arcs.map((a) => ({ ...a, rules })),
+      };
+      state.index += offset;
+      beginSituation(state, campaign, 'talk-guild', state.order[0], true);
+      return {
+        campaign,
+        state,
+        key: factionKey(state.situation!.faction ?? guild.id),
+      };
+    }
+    throw new Error('no town with a guild');
+  };
+
+  it('may move the guild’s regard when the talk ends warmer, never against the mood, and not on older rules', () => {
+    const moved: number[] = [];
+    for (let offset = 0; offset < 30; offset++) {
+      const { campaign, state, key } = guildTalk(17, offset);
+      expect(state.situation?.faction).toBeTruthy();
+      const before = regardValue(state, key);
+      state.situation!.moodFrom = 0;
+      state.situation!.mood = 1;
+      const opened = talkAt(campaign, state);
+      const left = pick(opened.campaign, opened.state, 't-leave');
+      moved.push(regardValue(left.state, key) - before);
+    }
+    expect(moved.every((m) => m === 0 || m === 1)).toBe(true);
+    expect(moved).toContain(1);
+    expect(moved).toContain(0);
+    for (let offset = 0; offset < 10; offset++) {
+      const { campaign, state, key } = guildTalk(16, offset);
+      const before = regardValue(state, key);
+      const opened = talkAt(campaign, state);
+      opened.state.situation!.moodFrom = 0;
+      opened.state.situation!.mood = 1;
+      const left = pick(opened.campaign, opened.state, 't-leave');
+      expect(regardValue(left.state, key)).toBe(before);
+    }
+  });
+});
+
+/** Opens a conversation begun at its start: its talk option leads to the first exchange. */
+const talkAt = (campaign: Campaign, state: CampaignState) => {
+  const situation = situationById(state.situation!.id)!;
+  const opener = situation.nodes[situation.start].options.find(
+    (o) => o.outcomes.auto?.next === 'open',
+  )!;
+  state.situation!.node = situation.start;
+  const mood = state.situation!.mood;
+  const moodFrom = state.situation!.moodFrom;
+  const opened = pick(campaign, state, opener.id);
+  if (mood !== undefined) opened.state.situation!.mood = mood;
+  if (moodFrom !== undefined) opened.state.situation!.moodFrom = moodFrom;
+  return opened;
+};
