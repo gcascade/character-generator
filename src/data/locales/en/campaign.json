@@ -12016,6 +12016,99 @@
       },
       "leave": ["The company leaves the market square and its smells behind."],
       "person": "the spice seller"
+    },
+    "rescue-stockade": {
+      "nodes": {
+        "start": {
+          "text": "Smoke rises from a stockade of sharpened logs in a clearing. Through a gap between two posts, the company sees {other}, thin and dirty but alive, chained to a stake. Half a dozen guards play dice by the gate. Nobody watches the back.",
+          "options": {
+            "storm": "Storm the gate",
+            "creep": "Creep round the back at dusk"
+          },
+          "outcomes": {
+            "storm": {
+              "critical-success": "{actor} goes through the gate like a falling tree. The guards scatter into the woods, and {other} walks out free, to the company’s cheers.",
+              "success": "{actor} breaks the gate and the guards with it, and takes a deep cut on the arm doing so. {other} is free.",
+              "failure": "The gate holds, the guards shout, and the company has to pull back into the trees, worn out. {other} is still inside.",
+              "critical-failure": "The guards were waiting for exactly this. {actor} limps away under a rain of stones, and word of the attack flies to the enemy."
+            },
+            "creep": {
+              "critical-success": "{actor} cuts the chain without a sound and finds the guards’ purse on the way out. By the time the dice game ends, {other} is long gone.",
+              "success": "{actor} slips between the posts at dusk and back out with {other}, quiet as the falling dark. The guards will find an empty chain in the morning.",
+              "failure": "A dog barks at the wrong moment. {actor} has to slip away alone, and {other} stays chained.",
+              "critical-failure": "A guard turns round with a club. {actor} gets away with a bleeding head, and the enemy learns the company is near."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The stockade burns behind the company, and nobody is chained to its stake.",
+        "success": "The company leaves the clearing whole again, or nearly.",
+        "failure": "The company leaves the clearing without the one it came for.",
+        "critical-failure": "The company leaves the clearing bloodied, and the enemy now knows it came."
+      }
+    },
+    "rescue-ransom": {
+      "nodes": {
+        "start": {
+          "text": "A messenger with a crooked smile finds the company at an inn. The enemy’s people are holding {other}, he says, and they are practical folk: gold can open any door. He names a price, and a place to bring it. Behind him, through the window, two riders wait with their hoods up.",
+          "options": {
+            "pay": "Pay the ransom",
+            "bluff": "Bring a sack of stones and a good story"
+          },
+          "outcomes": {
+            "pay": {
+              "critical-success": "{actor} haggles the price down to almost nothing. {other} is brought out blinking into the daylight, and the messenger counts the coins with a sour face.",
+              "success": "The ransom is paid, and more on top for the trouble. {other} is handed over at the crossroads, as promised.",
+              "failure": "The messenger takes the gold and asks for more. The company leaves poorer, and {other} is still held.",
+              "critical-failure": "The gold is taken, and nobody comes to the crossroads. Word spreads that the company pays anyone who asks."
+            },
+            "bluff": {
+              "critical-success": "{actor} talks so well that the captors hand {other} over before opening the sack, and then argue among themselves about whose fault it was. The quarrel sets the enemy back a little.",
+              "success": "By the time the sack is opened, {other} is already running down the road with the company. The messenger’s curses follow them for a mile.",
+              "failure": "The messenger kicks the sack, hears stones, and laughs. Nobody will take the company’s word in these parts for a while.",
+              "critical-failure": "The trick is found out at once. The captors swear to make the company pay for the insult."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company walks away with its own, and the captors with very little.",
+        "success": "The company is whole again, whatever it cost.",
+        "failure": "The company leaves the meeting place lighter, and alone.",
+        "critical-failure": "The company leaves the meeting place worse off than it came."
+      }
+    },
+    "rescue-convoy": {
+      "nodes": {
+        "start": {
+          "text": "Fresh cart tracks cross the road, deep as if the load were heavy. A torn scrap of cloth hangs on a thorn bush: {other} wore that colour. The enemy is moving its prisoners somewhere, and not long ago. The ruts lead off the road towards the hills.",
+          "options": {
+            "ambush": "Run ahead and ambush the convoy",
+            "track": "Follow the tracks to where they stop"
+          },
+          "outcomes": {
+            "ambush": {
+              "critical-success": "The arrows fly true from the hedges. The drivers run, the cart stops, and {other} climbs down from it with a coil of rope still round the wrists.",
+              "success": "The company runs all afternoon to get ahead of the cart, and the ambush works. {other} is free, and everyone is exhausted.",
+              "failure": "The company gets there too late: the cart has already passed. Everyone collapses on the roadside, spent.",
+              "critical-failure": "The escort sees the ambush coming and shoots first. {actor} takes a bolt in the arm, and the convoy rolls on."
+            },
+            "track": {
+              "critical-success": "{actor} follows the ruts to a barn where the guards are asleep. The company leaves with {other} and a cartload of the enemy’s food.",
+              "success": "A day on the tracks leads to an old mill. {other} is inside, and the guards are not quick enough.",
+              "failure": "The tracks fade into a stony stream and never come out again. Two days are lost in the search.",
+              "critical-failure": "The tracks go round in circles until everyone is footsore and lost. Whoever drove that cart knew the trick."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company takes the road again with one more pair of hands and a full cart.",
+        "success": "The company takes the road again, its own back among it.",
+        "failure": "The tracks are lost, and so, for now, is the one the company was following.",
+        "critical-failure": "The company ends the chase lost and footsore."
+      }
     }
   },
   "villains": {

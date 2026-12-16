@@ -109,3 +109,35 @@ member?, sold? }`.
 
 - [x] T027 Update `CLAUDE.md` ("Campaign spec 022, stage 3"); run `npm run test:run` (alone), typecheck, lint, build,
       build-storybook; PR.
+
+## Stage 4: harsh defeats and captives (rules 18)
+
+### Foundations
+
+- [x] T028 Record rules-17 arcs in `src/content/__fixtures__/campaigns-022-rules17.json` and replay them in
+      `src/content/campaign.compat.test.ts`; `PLOT_RULES = 18`, `hasHarshDefeats` (`src/content/campaignPlot.ts`).
+- [x] T029 Types (`src/types/campaign.ts`): `tuning.defeat` (severity, death curve, capture, injury, loss, ally,
+      rescue weight and injury), `MemberState.captiveSince`, `SituationWhen.captive`, effect `{ rescue: true }`,
+      applied effects `captured` / `rescued`.
+
+### US4 — defeats that hurt (P2)
+
+- [x] T030 [US4] `src/content/campaignDefeat.ts`: `severityOf`, `deathChance` (`rising`, hidden ceiling), `defeatPlan`
+      (per member `${seed}:defeat:<arc>:<id>`: death, else capture — never the last one free —, else an injury; the
+      company loses an item or an ally), `captivesOf`.
+- [x] T031 [US4] Engine (`src/content/campaign.ts`): `closeArc` applies the plan on a lost confrontation (rules ≥ 18:
+      `kill` with the healing draught, captives, `injure`, a seizure and an ally cost); a defeat that leaves nobody
+      free ends the campaign; rescue scenes (`when.captive`, weight `rescueWeight`) name the captive as `{other}`;
+      `{ rescue }` frees them, maybe injured (`${seed}:rescue:<index>`).
+- [x] T032 [US4] Content (builder `scratchpad/defeat_content.py`): tuning and three personal rescue scenes (stockade,
+      ransom, convoy), English and French.
+- [x] T033 [US4] Rendering: effect lines `effect.captured` / `effect.rescued`, the lead `quest.side.rescue` (Journal,
+      chronicles), the sheet's "Captured" status and the epilogue's `captured` fates (already there).
+- [x] T034 [US4] Tests: `src/content/campaign.defeat.test.ts` (death likelier when hurt, never certain, no captive
+      left alone, rescue lead and scene), `src/content/campaign.defeat.sim.test.ts` (SC-005 on played defeats); the
+      older game-over guards measure their own stage on rules 17.
+
+### Polish
+
+- [x] T035 Update `CLAUDE.md` ("Campaign spec 022, stage 4") and research R5 with the measures; run
+      `npm run test:run` (alone), typecheck, lint, build, build-storybook; PR.

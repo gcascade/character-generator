@@ -39,6 +39,10 @@
   consequence in most defeats is a measured outcome, never a rule.
 - **Captives**: status `captured` (exists); the next arcs add a `rescue` lead and rescue scenes (`when.captive`);
   rescued members rejoin with an injury drawn; never rescued → epilogue line.
+- **Measured** (stage 4): 404 played defeats, 96% leave a lasting mark (death, captive, injury, item, ally,
+  nightmare), never all; game overs over three arcs rise on rules 18 (4.3%, 8.7% and 10% of campaigns in the costs,
+  afflictions and towns simulations, where rules 17 stays under 2.3%, 4.1% and 5.7%): the maintainer asked for
+  defeats that can kill.
 
 ## R6. Stricter French test
 
