@@ -33,7 +33,7 @@ describe('conversations (spec 022 stage 2)', () => {
   it('replaces six one-roll scenes for newer arcs only', () => {
     expect(TALKS.length).toBeGreaterThanOrEqual(6);
     for (const s of TALKS) {
-      expect([16, 17, 19], s.id).toContain(s.since);
+      expect([16, 17, 19, 20], s.id).toContain(s.since);
       const start = s.nodes[s.start];
       const opener = start.options.find(
         (o) => o.outcomes.auto?.next === 'open',

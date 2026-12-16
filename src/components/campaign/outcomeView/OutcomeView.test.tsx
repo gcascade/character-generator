@@ -160,7 +160,8 @@ describe('OutcomeView (spec 018)', () => {
       />,
     );
     expect(
-      screen.getByText(/^What the company knew counted: .+\./),
+      // Maintainer feedback: the line says how the clue helped, by its kind.
+      screen.getByText(/^The company knew where the enemy was weak: .+\./),
     ).toBeVisible();
   });
 

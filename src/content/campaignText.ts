@@ -624,6 +624,17 @@ export const renderDecision = (
 };
 
 /**
+ * Maintainer feedback: a duel's words name one fighter, so a blow that wounds the whole company says so (the scene's
+ * own outcome, which told it, is not shown during an exchange).
+ */
+const everyoneHurt = (entry: Entry, locale: Locale) => {
+  const wounds = entry.effects.filter((e) => e.kind === 'wound');
+  if (new Set(wounds.map((e) => e.member)).size < 2) return '';
+  const part = wounds[0].kind === 'wound' ? wounds[0].wound : undefined;
+  return (part && CAMPAIGN_TEXTS[locale].duel.everyone[part]) ?? '';
+};
+
+/**
  * Spec 021 stage 2: a duel's lead-in: the chase when the adversary runs, else how the fight goes once the company
  * stands on the adversary's ground again (the node's own text is told only the first time).
  */
@@ -882,9 +893,14 @@ export const renderEntry = (
   const told = entry.duel?.text;
   const fought =
     told && entry.outcome !== 'auto'
-      ? createRandom(`${campaign.seed}:duel:text:${entry.index}`).pick(
-          CAMPAIGN_TEXTS[locale].duel[told][entry.outcome] ?? [''],
-        )
+      ? [
+          createRandom(`${campaign.seed}:duel:text:${entry.index}`).pick(
+            CAMPAIGN_TEXTS[locale].duel[told][entry.outcome] ?? [''],
+          ),
+          everyoneHurt(entry, locale),
+        ]
+          .filter(Boolean)
+          .join(' ')
       : undefined;
   const reply = replyOf(entry);
   const text =

@@ -5859,7 +5859,7 @@
     "cast-rival-sabotage": {
       "nodes": {
         "start": {
-          "text": "In the morning, the company's packs have been slit open and half the food is gone. The tracks lead off into the brush, and a dropped glove has a familiar stitch. {npc}, {npcRole}, has been here in the night. The rival wants the company hungry and slow. {actor} kneels by the tracks.",
+          "text": "At dawn, the company’s sacks are slit open and half the food is gone. A shepherd passing by saw someone prowl around the camp in the night, and the description leaves no doubt: {npc}, {npcRole}, who chases the same prey as the company. That rival wants the company hungry and slow. The tracks lead into the thickets. {actor} kneels beside them.",
           "options": {
             "track": "Follow the tracks",
             "confront": "Find {npc} and demand it back",
@@ -14994,6 +14994,161 @@
         }
       },
       "person": "the informer"
+    },
+    "talk-rival-sabotage": {
+      "nodes": {
+        "start": {
+          "text": "At dawn, the company’s sacks are slit open and half the food is gone. A shepherd passing by saw someone prowl around the camp in the night, and the description leaves no doubt: {npc}, {npcRole}, who chases the same prey as the company. That rival wants the company hungry and slow. The tracks lead into the thickets. {actor} kneels beside them.",
+          "options": {
+            "track": "Follow the tracks",
+            "confront": "Find {npc} and demand it back",
+            "let": "Tighten belts and move on"
+          },
+          "outcomes": {
+            "track": {
+              "critical-success": "The tracks lead to a cache where {npc} hid the food, and more besides. The company takes back everything, with interest.",
+              "success": "{actor} finds most of the food under a fallen tree. It will do.",
+              "failure": "The tracks vanish in a stream. The food is gone.",
+              "critical-failure": "The tracks were a trap: {actor} steps into a snare. The food is gone, and the leg hurts."
+            },
+            "confront": {
+              "auto": "{actor} follows the tracks to a small fire in the thickets. By the flames, {npc} is eating the company’s bread without a care in the world."
+            },
+            "let": {
+              "auto": "{actor} ties up the slit packs and says nothing. The company walks on, hungrier."
+            }
+          }
+        },
+        "open": {
+          "text": "{npc} does not get up. A sack tied with the company’s knots lies open by the fire. {npc} chews slowly, waiting to see what {actor} will do.",
+          "dialogue": [
+            [
+              "person",
+              "“Ah. You followed the tracks. I hoped it would take you longer.”"
+            ],
+            [
+              "person",
+              "“Sit, if you like. The bread is good. You should know, it is yours.”"
+            ]
+          ],
+          "options": {
+            "t-ask": "“Why go after our food? What are you after?”",
+            "t-flatter": "“Clever work, I admit. We never heard a thing.”",
+            "t-threaten": "“Give it all back, or this is the last fire you sit by.”",
+            "t-leave": "“Keep it. We have better things to do.”"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "{npc} shrugs, mouth full. The answer will take some coaxing."
+            },
+            "t-flatter": {
+              "auto": "{npc} grins despite everything. Pride is a weak spot."
+            },
+            "t-threaten": {
+              "critical-success": "{npc} drops the bread and raises both hands. Perhaps talking is wiser than fighting.",
+              "success": "{npc} stops chewing. The threat has been heard.",
+              "failure": "{npc} laughs and tears off another piece of bread. Threats are cheap.",
+              "critical-failure": "{npc} whistles, and two friends step out of the thickets. The company backs off empty-handed."
+            },
+            "t-leave": {
+              "auto": "{actor} turns back towards the camp. Behind, {npc} goes on eating."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{npc} wipes the crumbs away and looks {actor} up and down. Between rivals, nothing is given back for nothing. Something has to be traded.",
+          "dialogue": [
+            [
+              "person",
+              "“We are after the same prize, you and I. Why should I make your road any easier?”"
+            ],
+            ["person", "“Give me a reason, and make it a good one.”"]
+          ],
+          "options": {
+            "g-offer": "“Here, for your trouble. Now give us back our sacks.”",
+            "g-lie": "“The enemy knows you are here. We came to warn you, not to fight.”",
+            "g-press": "“If we both starve, the enemy wins. You know it.”",
+            "g-leave": "“Forget it. Enjoy the bread.”"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "{npc} bites the coin, then pushes the sack across the fire with one foot. A deal is a deal."
+            },
+            "g-lie": {
+              "critical-success": "{npc} goes pale and starts packing in a hurry. The sacks are left behind, and a few words with them.",
+              "success": "{npc} glances at the thickets, worried. Perhaps the company is worth hearing out.",
+              "failure": "{npc} snorts. Nice try.",
+              "critical-failure": "{npc} sees through it and kicks the embers into the company’s faces. The sacks vanish into the dark."
+            },
+            "g-press": {
+              "critical-success": "{npc} sighs and sets the bread down. There is sense in that.",
+              "success": "{npc} looks at the sack for a long moment, then nods. Starving rivals help nobody.",
+              "failure": "{npc} shakes the head. The road is not for sharing.",
+              "critical-failure": "{npc} hears only a lecture and leaves with the sacks. The rivalry grows worse."
+            },
+            "g-leave": {
+              "auto": "{actor} walks away. {npc} raises the bread in a mocking salute."
+            }
+          }
+        },
+        "tells": {
+          "text": "{npc} pushes the sack back towards {actor} with one foot. The bread is half eaten, but the rest is there. And {npc} seems ready to talk, a little.",
+          "dialogue": [
+            ["person", "“Take it. I wanted you slow, not dead.”"],
+            [
+              "person",
+              "“And since we are talking: the enemy pays well for news of you. I have not sold any. Yet.”"
+            ]
+          ],
+          "options": {
+            "x-listen": "“We will take the sack, and the warning. Good night.”",
+            "x-probe": "“Who exactly is paying for news of us?”",
+            "x-leave": "“Keep your news. We have our food.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{npc} nods and adds one last thing. “Watch the road behind you, not only the road ahead.” {actor} carries the sack back to camp."
+            },
+            "x-probe": {
+              "critical-success": "{npc} gives a name, and the place where the buyer waits. The grin says it is a gift, and a debt.",
+              "success": "{npc} describes the buyer: a quiet man with ink on his fingers. It is something.",
+              "failure": "{npc} only shrugs. Some things a rival keeps.",
+              "critical-failure": "So many questions annoy {npc}. The sack comes back, but the goodwill does not."
+            },
+            "x-leave": {
+              "auto": "{actor} picks up the sack and goes. {npc} watches, still chewing."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The food is back, and more, and the rival knows the company is not easy prey.",
+        "success": "Part of the food is back.",
+        "failure": "The food is gone for good.",
+        "critical-failure": "The food is gone, and someone was hurt looking for it.",
+        "auto": "The company goes its own way.",
+        "let": {
+          "auto": "The stolen food is written off."
+        },
+        "x-listen": {
+          "auto": "{actor} brings back the stolen food, and a warning."
+        },
+        "x-probe": {
+          "critical-success": "{actor} brings back the stolen food, and a name worth knowing.",
+          "success": "{actor} brings back the stolen food, and a description of the buyer.",
+          "failure": "{actor} brings back the stolen food, and nothing more.",
+          "critical-failure": "{actor} brings back the stolen food, and a rivalry gone sour."
+        },
+        "x-leave": {
+          "auto": "{actor} brings back what is left of the food."
+        },
+        "t-leave": {
+          "auto": "{actor} brings back what is left of the food."
+        },
+        "g-leave": {
+          "auto": "{actor} brings back what is left of the food."
+        }
+      }
     }
   },
   "villains": {
@@ -15364,8 +15519,8 @@
         "Now the company knows a little more about {villain}."
       ],
       "announce-move-lieutenant": [
-        "{villain} sends {lieutenant} ahead to deal with the company.",
-        "Word on the road: {lieutenant} has been given the company to hunt."
+        "To deal with the company, {villain} sends someone ahead: {lieutenant}.",
+        "Word on the road: the company has a hunter now, {lieutenant}."
       ],
       "announce-move-closeTown": [
         "Gold has changed hands in a town ahead: its gates will be closed to the company.",
@@ -15667,7 +15822,7 @@
         "Lo, a thread of truth! The tapestry of {villain} begins to unravel!"
       ],
       "announce-move-lieutenant": [
-        "From the shadow of {villain}, a servant rises: {lieutenant} walks the road to meet the heroes!"
+        "From the shadow of {villain}, a servant rises to meet the heroes: {lieutenant}!"
       ],
       "announce-move-closeTown": [
         "Walls rise against the heroes! The gold of {villain} has shut a city’s heart!"
@@ -15958,7 +16113,7 @@
         "Something useful, for once. Write it down."
       ],
       "announce-move-lieutenant": [
-        "{villain} cannot be bothered personally, so {lieutenant} gets the job. Flattering."
+        "{villain} cannot be bothered personally, so the job goes to {lieutenant}. Flattering."
       ],
       "announce-move-closeTown": [
         "One town fewer to visit. {villain} bought the gatekeepers. Cheaper than an army, really."
@@ -17866,8 +18021,8 @@
   },
   "moves": {
     "lieutenant": [
-      "{villain} sends {lieutenant} ahead to deal with the company.",
-      "Word on the road: {lieutenant} has been given the company to hunt."
+      "To deal with the company, {villain} sends someone ahead: {lieutenant}.",
+      "Word on the road: the company has a hunter now, {lieutenant}."
     ],
     "closeTown": [
       "Gold has changed hands in a town ahead: its gates will be closed to the company.",
@@ -18225,6 +18380,11 @@
           "There is no mercy left. {villain} dies on the spot, and the silence afterwards is heavy."
         ]
       }
+    },
+    "everyone": {
+      "leg": "The blow lands on everyone: the whole company limps away from it.",
+      "arm": "The blow lands on everyone: every arm in the company is bruised.",
+      "head": "The blow lands on everyone: the whole company reels from it."
     }
   },
   "costs": {

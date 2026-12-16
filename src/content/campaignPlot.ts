@@ -10,7 +10,7 @@ import { createRandom } from './random';
  * The plot rules new arcs begin with. Each delivery stage of spec 020 raises it; an arc keeps the rules it began with,
  * so arcs begun earlier replay exactly as they were told (research R1).
  */
-export const PLOT_RULES = 19;
+export const PLOT_RULES = 20;
 
 /** The plot rules of an arc (0: begun before spec 020). */
 export const rulesOf = (campaign: Campaign, arc: number) =>
@@ -131,3 +131,7 @@ export const hasTownTalk = (campaign: Campaign, arc: number) =>
 /** Spec 022 stage 4: lost confrontations kill, take captives and scar; rescues bring captives back. */
 export const hasHarshDefeats = (campaign: Campaign, arc: number) =>
   rulesOf(campaign, arc) >= 18;
+
+/** Maintainer feedback after spec 022: at the adversary's feet, each exchange is fought on another of the climax's grounds. */
+export const hasVariedDuel = (campaign: Campaign, arc: number) =>
+  rulesOf(campaign, arc) >= 20;

@@ -19,7 +19,7 @@ import {
   skyCounted,
   skyCountedKey,
 } from '../../../content/campaignText';
-import { useLocale, useT } from '../../../i18n';
+import { useLocale, useT, type MessageKey } from '../../../i18n';
 import { outcomeToken } from '../../../themes/palette';
 import { DISPLAY_FONT } from '../../../themes/themes';
 import type { Campaign, Entry, Outcome } from '../../../types/campaign';
@@ -46,6 +46,19 @@ type OutcomeViewProps = {
 };
 
 /** What a choice gave: the roll, the outcome, its text and consequences (spec 018). */
+/** How a clue helped, by its kind (`clue-<villain>-<kind>`); the plain line for anything else. */
+const KNEW_KINDS = [
+  'weakness',
+  'lieutenant',
+  'insideAlly',
+  'wayIn',
+  'truePlan',
+] as const;
+const knewKey = (id: string): MessageKey => {
+  const kind = KNEW_KINDS.find((k) => id.endsWith(`-${k}`));
+  return kind ? `campaign.knew.${kind}` : 'campaign.knew';
+};
+
 const OutcomeView: FC<OutcomeViewProps> = ({
   entry,
   text,
@@ -150,7 +163,7 @@ const OutcomeView: FC<OutcomeViewProps> = ({
       {entry.knew?.map((id) => (
         // Spec 020 stage 2: what the company knew is told after the roll, never on the cards.
         <Typography key={id} variant="body2" sx={{ color: 'text.secondary' }}>
-          {t('campaign.knew', {
+          {t(knewKey(id), {
             fact: clueText(
               campaign,
               clueArc(campaign, id),

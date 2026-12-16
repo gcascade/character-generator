@@ -143,7 +143,11 @@ describe('campaign simulations (spec 018)', () => {
     for (const { state } of runs) {
       arcs += Math.max(1, state.arc + 1);
       const begun = state.history.filter(
-        (e) => e.kind === 'situation' && e.node === 'start',
+        // Rules 20: a duel exchange can come back to the climax's first node; it does not begin a scene.
+        (e) =>
+          e.kind === 'situation' &&
+          e.node === 'start' &&
+          e.duel?.text !== 'exchange',
       );
       for (const e of begun)
         counts.set(e.situationId!, (counts.get(e.situationId!) ?? 0) + 1);

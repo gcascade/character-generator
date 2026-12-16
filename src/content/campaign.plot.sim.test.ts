@@ -63,7 +63,13 @@ const arcsOf = (state: CampaignState) => {
 
 /** A situation begun (errands are outside the arc's count; spec 021 stage 5: town scenes count too). */
 const begun = (e: Entry) => {
-  if (e.kind !== 'situation' || e.node !== 'start') return false;
+  // Rules 20: a duel exchange can come back to the climax's first node; it does not begin a scene.
+  if (
+    e.kind !== 'situation' ||
+    e.node !== 'start' ||
+    e.duel?.text === 'exchange'
+  )
+    return false;
   const kind = situationById(e.situationId!)!.kind;
   return kind !== 'errand';
 };
