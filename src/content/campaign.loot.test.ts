@@ -137,3 +137,38 @@ describe('looting in play (rules 15)', () => {
     );
   });
 });
+
+describe('more loot (spec 022 content pass, rules 19)', () => {
+  const vault = (rules?: number) => {
+    const { campaign, state } = playedCampaign(0, rules);
+    if (rules !== undefined) {
+      delete state.graded;
+      delete state.rules;
+    }
+    beginSituation(state, campaign, 'buried-vault', state.order[0]);
+    const lock = state.pending!.options.findIndex((o) => o.id === 'lock');
+    return { campaign, state, lock };
+  };
+
+  it('marks the new finds for newer arcs, and keeps about forty options that find something', () => {
+    const options = CAMPAIGN.situations.flatMap((s) =>
+      Object.values(s.nodes).flatMap((n) => n.options),
+    );
+    const finds = options.filter((o) => o.loot);
+    expect(finds.length).toBeGreaterThanOrEqual(36);
+    expect(finds.filter((o) => o.lootSince === 19).length).toBeGreaterThan(20);
+    for (const o of finds) expect([undefined, 19], o.id).toContain(o.lootSince);
+  });
+
+  it('finds something in the vault on the new rules only', () => {
+    forceRoll(5);
+    const newer = vault();
+    expect(
+      lootOfEntry(step(newer.state, newer.campaign, newer.lock)),
+    ).toBeDefined();
+    const older = vault(18);
+    expect(
+      lootOfEntry(step(older.state, older.campaign, older.lock)),
+    ).toBeUndefined();
+  });
+});

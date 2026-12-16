@@ -808,6 +808,8 @@ export type SceneOption = {
   tags?: AfflictionTag[];
   /** Spec 022 stage 1 (rules ≥ 15): a success finds gold or an item of this size (richer on a critical success). */
   loot?: LootSize;
+  /** Spec 022 content pass: the first rules version whose arcs find this option's loot (default 15). */
+  lootSince?: number;
   /** Spec 022 stage 2: a reply in a conversation (its words may come from `talk.replies` when the scene has none). */
   reply?: ReplyKind;
   outcomes: Partial<Record<Outcome, Result>>;

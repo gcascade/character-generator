@@ -18,7 +18,8 @@
  * hubs, before spec 022 (`RECORD_FIXTURES=rules14`); `campaigns-022-rules15.json` on loot, before conversations
  * (`RECORD_FIXTURES=rules15`); `campaigns-022-rules16.json` on road conversations, before town conversations
  * (`RECORD_FIXTURES=rules16`); `campaigns-022-rules17.json` on town conversations, before harsh defeats
- * (`RECORD_FIXTURES=rules17`).
+ * (`RECORD_FIXTURES=rules17`); `campaigns-022-rules18.json` on harsh defeats, before the content pass
+ * (`RECORD_FIXTURES=rules18`).
  * Record again only if that engine itself is meant to change:
  * `RECORD_FIXTURES=<set> npx vitest run src/content/campaign.compat.test.ts`.
  */
@@ -58,6 +59,7 @@ import rules14 from './__fixtures__/campaigns-022-rules14.json';
 import rules15 from './__fixtures__/campaigns-022-rules15.json';
 import rules16 from './__fixtures__/campaigns-022-rules16.json';
 import rules17 from './__fixtures__/campaigns-022-rules17.json';
+import rules18 from './__fixtures__/campaigns-022-rules18.json';
 import drawnStage4 from './__fixtures__/drawArc-stage4.json';
 
 type Fixture = { campaign: Campaign; arcs: string[] };
@@ -152,6 +154,11 @@ const FIXTURES = {
     file: 'src/content/__fixtures__/campaigns-022-rules17.json',
     prefix: 'rules17',
     data: rules17,
+  },
+  rules18: {
+    file: 'src/content/__fixtures__/campaigns-022-rules18.json',
+    prefix: 'rules18',
+    data: rules18,
   },
 } as const;
 

@@ -844,8 +844,8 @@ describe('campaign content (spec 018)', () => {
         const scenes = situations.filter((s) => s.when?.clue === kind);
         expect(scenes.length, kind).toBeGreaterThanOrEqual(2);
         for (const s of scenes) {
-          // Spec 022 stage 2: conversations retell older clue scenes for newer arcs.
-          expect(s.since, s.id).toBe(s.talk ? 16 : 2);
+          // Spec 022: conversations retell older clue scenes for newer arcs (stage 2, then the content pass).
+          expect(s.talk ? [16, 19] : [2], s.id).toContain(s.since);
           expect(
             effectsOf(s).some((e) => 'clue' in e && e.clue === kind),
             s.id,
@@ -1495,7 +1495,8 @@ describe('campaign content, spec 021 stage 3: harsher failures', () => {
     const recovery = situations.filter((s) => s.when?.lost);
     expect(recovery.length).toBeGreaterThanOrEqual(4);
     for (const s of recovery) {
-      expect(s.since, s.id).toBe(8);
+      // Spec 022 content pass: a conversation retells the market recovery for newer arcs.
+      expect(s.talk ? 19 : 8, s.id).toBe(s.since);
       const effects = Object.values(s.nodes).flatMap((n) =>
         n.options.flatMap((o) =>
           Object.values(o.outcomes ?? {}).flatMap((x) => x?.effects ?? []),
