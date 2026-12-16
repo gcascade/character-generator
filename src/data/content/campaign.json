@@ -518,6 +518,27 @@
       "moods": [0.3, 0.45, 0.25],
       "lean": 1.6,
       "regardChance": 0.5
+    },
+    "defeat": {
+      "severity": {
+        "base": 1,
+        "deathsDoor": 4,
+        "gravelyIll": 3,
+        "wound": 1,
+        "injury": 0.5
+      },
+      "death": {
+        "step": 0.04,
+        "from": 0,
+        "power": 1.2,
+        "ceiling": 0.6
+      },
+      "capture": 0.22,
+      "injury": 0.3,
+      "loss": 0.5,
+      "ally": 0.35,
+      "rescueWeight": 4,
+      "rescueInjury": 0.3
     }
   },
   "situations": [
@@ -39137,6 +39158,328 @@
       },
       "since": 17,
       "talk": true
+    },
+    {
+      "id": "rescue-stockade",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "since": 18,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "captive": true
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "storm",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rescue": true
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rescue": true
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "villain": 2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "creep",
+              "approach": "stealth",
+              "difficulty": -5,
+              "skill": "stealth",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rescue": true
+                    },
+                    {
+                      "gold": 12
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rescue": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    },
+                    {
+                      "villain": 2
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rescue-ransom",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "since": 18,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "captive": true
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "pay",
+              "approach": "give",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "cost": {
+                "gold": 20
+              },
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rescue": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rescue": true
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "bluff",
+              "approach": "words",
+              "difficulty": -10,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rescue": true
+                    },
+                    {
+                      "villain": -2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rescue": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "villain": 2
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rescue-convoy",
+      "kind": "discovery",
+      "scope": "personal",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "since": 18,
+      "acts": ["lead", "hunt"],
+      "when": {
+        "captive": true
+      },
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "ambush",
+              "approach": "force",
+              "difficulty": -5,
+              "skill": "ranged",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rescue": true
+                    },
+                    {
+                      "item": "item-rope"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rescue": true
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "villain": 2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "track",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rescue": true
+                    },
+                    {
+                      "supplies": 6
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rescue": true
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 2
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "days": 2
+                    },
+                    {
+                      "ailment": "exhausted",
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "villains": [

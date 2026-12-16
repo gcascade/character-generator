@@ -10,7 +10,8 @@ import type {
   ClueKind,
   Pace,
 } from '../types/campaign';
-import { arcOf, castOf, isFriendly } from './campaign';
+import { arcOf, castOf, characterOf, isFriendly } from './campaign';
+import { captivesOf } from './campaignDefeat';
 import { cluesFor } from './campaignClues';
 import { rulesOf } from './campaignPlot';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
@@ -70,7 +71,9 @@ export type SideQuestKind =
   | 'omen'
   | 'standing'
   /** Spec 021 stage 3: an item lost after a failure, still to win back. */
-  | 'recover';
+  | 'recover'
+  /** Spec 022 stage 4: a member taken captive after a defeat, still to free. */
+  | 'rescue';
 
 /** Spec 020 stage 5: the open marks, one line each (an omen never says which scene it foretells). */
 const sideQuestsOf = (
@@ -79,7 +82,7 @@ const sideQuestsOf = (
   locale: Locale,
 ): QuestView['sideQuests'] => {
   // Spec 021 stage 3: items lost after a failure, most recent first.
-  const recover = (state.lost ?? [])
+  const recover: QuestView['sideQuests'] = (state.lost ?? [])
     .filter((l) => !l.recovered)
     .reverse()
     .map((l) => ({
@@ -89,6 +92,15 @@ const sideQuestsOf = (
       }),
       arc: l.arc,
     }));
+  // Spec 022 stage 4: captives still held, the longest held first.
+  const rescue = captivesOf(state).map((id) => ({
+    kind: 'rescue' as const,
+    text: translate(locale, 'quest.side.rescue', {
+      name: characterOf(campaign, id)?.firstName ?? id,
+    }),
+    arc: state.members[id].captiveSince,
+  }));
+  recover.unshift(...rescue);
   const marks = state.marks;
   const texts = CAMPAIGN_TEXTS[locale].marks;
   if (!marks || !texts) return recover;

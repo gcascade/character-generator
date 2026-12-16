@@ -82,9 +82,11 @@ import {
   hasPace,
   hasTalk,
   hasTownTalk,
+  hasHarshDefeats,
   PLOT_RULES,
   rulesOf,
 } from './campaignPlot';
+import { captivesOf, defeatPlan, INJURIES } from './campaignDefeat';
 import {
   clampMood,
   isTownTalk,
@@ -1320,6 +1322,7 @@ const WHEN_KEYS = [
   'omen',
   'injury',
   'lost',
+  'captive',
   'affliction',
   'ruler',
   'rule',
@@ -1410,6 +1413,8 @@ const fits = (
   if (!markFits(state, situation, when, campaign.seed)) return false;
   // Spec 021 stage 3: a recovery scene needs something lost.
   if (when.lost && !unrecovered(state).length) return false;
+  // Spec 022 stage 4: a rescue needs someone held.
+  if (when.captive && !captivesOf(state).length) return false;
   // Spec 021 stage 5: a street scene answers the town's ruler, regard and factions.
   if (!townFits(campaign, state, when)) return false;
   if (
@@ -1534,6 +1539,7 @@ const weightOf = (
   }
   // Spec 021 stage 3: what was lost can be found again.
   if (when.lost) weight *= T.markWeight;
+  if (when.captive) weight *= T.defeat?.rescueWeight ?? 1;
   // Spec 021 stage 4: an affliction brings its own scenes.
   if (when.affliction) weight *= T.markWeight;
   // Spec 020 stage 5: what the company left behind comes back first.
@@ -1795,7 +1801,10 @@ const startSituation = (
     ? recruitFor(state, campaign, situation.when.recruit)?.id
     : undefined;
   if (recruit) state.offered.push(recruit);
-  const other = recruit ?? (others.length ? random.pick(others) : undefined);
+  // Spec 022 stage 4: a rescue names the captive, the longest held first.
+  const captive = situation.when?.captive ? captivesOf(state)[0] : undefined;
+  const other =
+    recruit ?? captive ?? (others.length ? random.pick(others) : undefined);
   // Spec 020 stage 4: a rescue names the hostage; a lieutenant scene the first lieutenant still free.
   const cast =
     situation.when?.move === 'hostage'
@@ -1886,7 +1895,8 @@ export const beginSituation = (
     ? recruitFor(state, campaign, situation.when.recruit)?.id
     : undefined;
   if (recruit) state.offered.push(recruit);
-  const other = recruit ?? others[0];
+  const captive = situation.when?.captive ? captivesOf(state)[0] : undefined;
+  const other = recruit ?? captive ?? others[0];
   const cast = castFit(state, campaign, situation)?.id;
   if (cast) state.lastSeen[cast] = state.index;
   const marked = sceneMarks(state, campaign, situation, cast);
@@ -2530,6 +2540,8 @@ const applyEffect = (ctx: Context, effect: Effect) => {
     makeAmends(ctx);
   } else if ('recover' in effect) {
     recover(ctx);
+  } else if ('rescue' in effect) {
+    rescue(ctx);
   } else if ('affliction' in effect) {
     // Spec 021 stage 4: an affliction comes (or deepens) on the actor or the other.
     if (!hasAfflictions(ctx.campaign, state.arc)) return;
@@ -2885,6 +2897,51 @@ const recover = (ctx: Context) => {
   ctx.applied.push({ kind: 'recovered', item: loss.item, member });
 };
 
+/** Spec 022 stage 4: the captive a rescue scene names comes back, maybe with a lasting injury. */
+const rescue = (ctx: Context) => {
+  const { state, campaign } = ctx;
+  const id = ctx.other;
+  const m = id ? state.members[id] : undefined;
+  if (!id || !m || m.status !== 'captured') return;
+  m.status = 'free';
+  delete m.captiveSince;
+  ctx.applied.push({ kind: 'rescued', member: id });
+  const random = createRandom(`${campaign.seed}:rescue:${state.index}`);
+  if (random.next() < (T.defeat?.rescueInjury ?? 0)) {
+    const done = injure(state, id, random.pick(INJURIES), 'rescue');
+    if (done) ctx.applied.push(done);
+  }
+};
+
+/** Spec 022 stage 4: a lost confrontation's price, drawn for each free member and for the company. */
+const harshDefeat = (ctx: Context) => {
+  const { state, campaign } = ctx;
+  const plan = defeatPlan(campaign, state);
+  for (const { member, kind, injury } of plan.members) {
+    const m = state.members[member];
+    if (kind === 'death') kill(ctx, member);
+    else if (kind === 'capture') {
+      m.status = 'captured';
+      m.captiveSince = state.arc;
+      delete m.awayUntil;
+      if (state.betrayer === member) state.betrayer = undefined;
+      ctx.applied.push({ kind: 'captured', member });
+    } else if (injury) {
+      const done = injure(state, member, injury, 'defeat');
+      if (done) ctx.applied.push(done);
+    }
+  }
+  if (plan.loss) {
+    const random = createRandom(`${campaign.seed}:defeat:${state.arc}:loss`);
+    const item = itemToLose(state, random, undefined, false);
+    if (item) applyCost(ctx, { kind: 'seizure', heavy: false, item });
+  }
+  if (plan.ally) {
+    const cast = allyTarget(state, undefined);
+    if (cast) applyCost(ctx, { kind: 'ally', heavy: false, cast });
+  }
+};
+
 const tollDecision = (toll: Toll): Decision => ({
   kind: 'toll',
   toll,
@@ -3146,6 +3203,8 @@ const finishSituation = (
     state.endings[state.arc] = ending;
     closeArc(state, campaign, ending, end?.fate);
     state.duel = undefined;
+    // Spec 022 stage 4: a defeat may have left nobody standing.
+    if (overIfNobody(state)) return;
     state.pending = arcEndDecision(ending);
     return;
   }
@@ -3235,6 +3294,10 @@ const closeArc = (
 ) => {
   const last = state.log.at(-1);
   const ctx = contextFor(state, campaign, 'arcEnd');
+  // Spec 022 stage 4: a lost confrontation may kill, take captives, scar, strip and estrange.
+  if (ending === 'defeat' && hasHarshDefeats(campaign, state.arc)) {
+    harshDefeat(ctx);
+  }
   // What the arc's end leaves (records and epilogues, stage 5).
   const present = state.order.filter((id) =>
     ['free', 'away', 'captured'].includes(state.members[id].status),
@@ -3354,7 +3417,8 @@ const resolveSituation = (
   const actor = view.actor;
   const others = freeMembers(state).filter((id) => id !== actor);
   // A recruit scene keeps its newcomer, who is not (yet) one of the company.
-  const keepsOther = !!situation.when?.recruit && !!current.other;
+  const keepsOther =
+    (!!situation.when?.recruit || !!situation.when?.captive) && !!current.other;
   const other =
     current.other &&
     current.other !== actor &&

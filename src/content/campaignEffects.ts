@@ -153,6 +153,9 @@ export const effectText = (
     }
     case 'death':
       return { label: t('effect.death', { name }), hint: '' };
+    case 'captured':
+    case 'rescued':
+      return { label: t(`effect.${effect.kind}`, { name }), hint: '' };
     case 'saved':
       return {
         label: t('effect.saved', { name, item: itemName(effect.item, locale) }),
@@ -395,6 +398,7 @@ export const isBad = (effect: AppliedEffect) => {
     case 'ailment':
     case 'dire':
     case 'death':
+    case 'captured':
     case 'loseItem':
     case 'lost':
     case 'offended':

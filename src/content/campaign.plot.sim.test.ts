@@ -25,7 +25,8 @@ import { createRandom, withSeededRandom } from './random';
 const T = CAMPAIGN.tuning;
 const ARCS = 3;
 // A few campaigns end early (the whole company falls), so a few more than 1,000 / 3 are played.
-const CAMPAIGNS = 340;
+// Spec 022 stage 4: deadlier defeats end a few more campaigns early.
+const CAMPAIGNS = 360;
 
 const play = (i: number) => {
   const random = createRandom(`plot:${i}`);

@@ -12100,6 +12100,99 @@
         "La compagnie laisse derrière elle la place du marché et ses odeurs."
       ],
       "person": "la marchande d’épices"
+    },
+    "rescue-stockade": {
+      "nodes": {
+        "start": {
+          "text": "Une fumée s’élève d’une palissade de pieux taillés, au milieu d’une clairière. Par un jour entre deux poteaux, la compagnie aperçoit {other}, maigre et sale mais en vie, une chaîne à la cheville attachée à un pieu. Une demi-douzaine de gardes jouent aux dés près de la porte. Personne ne surveille l’arrière.",
+          "options": {
+            "storm": "Enfoncer la porte",
+            "creep": "Contourner par l’arrière au crépuscule"
+          },
+          "outcomes": {
+            "storm": {
+              "critical-success": "{actor} passe la porte comme un arbre qui tombe. Les gardes s’égaillent dans les bois, et {other} sort libre sous les vivats de la compagnie.",
+              "success": "{actor} brise la porte, et les gardes avec, au prix d’une entaille profonde au bras. {other} est libre.",
+              "failure": "La porte tient, les gardes crient, et la compagnie doit se replier sous les arbres, à bout de forces. {other} est toujours à l’intérieur.",
+              "critical-failure": "Les gardes n’attendaient que cela. {actor} s’éloigne en boitant sous une pluie de pierres, et la nouvelle de l’attaque vole jusqu’à l’ennemi."
+            },
+            "creep": {
+              "critical-success": "{actor} tranche la chaîne sans un bruit et trouve la bourse des gardes en repartant. Quand la partie de dés se termine, {other} est loin.",
+              "success": "{actor} se glisse entre les pieux au crépuscule et ressort avec {other}, aussi silencieusement que la nuit qui tombe. Les gardes ne trouveront qu’une chaîne vide au matin.",
+              "failure": "Un chien aboie au mauvais moment. {actor} doit filer sans personne, et {other} reste à la chaîne.",
+              "critical-failure": "Un garde se retourne, gourdin levé. {actor} s’en tire la tête en sang, et l’ennemi apprend que la compagnie rôde."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La palissade brûle derrière la compagnie, et personne n’est plus enchaîné à son pieu.",
+        "success": "La compagnie quitte la clairière au complet, ou presque.",
+        "failure": "La compagnie quitte la clairière sans celui ou celle qu’elle était venue chercher.",
+        "critical-failure": "La compagnie quitte la clairière en sang, et l’ennemi sait désormais qu’elle est venue."
+      }
+    },
+    "rescue-ransom": {
+      "nodes": {
+        "start": {
+          "text": "Un messager au sourire de travers trouve la compagnie dans une auberge. Les gens de l’ennemi retiennent {other}, dit-il, et ce sont des gens pratiques : l’or ouvre toutes les portes. Il donne un prix, et un lieu où l’apporter. Derrière lui, par la fenêtre, deux cavaliers attendent, capuche baissée.",
+          "options": {
+            "pay": "Payer la rançon",
+            "bluff": "Apporter un sac de cailloux et une belle histoire"
+          },
+          "outcomes": {
+            "pay": {
+              "critical-success": "{actor} marchande la rançon jusqu’à presque rien. On ramène {other}, qui cligne des yeux au grand jour, et le messager compte les pièces en faisant la grimace.",
+              "success": "La rançon est payée, avec un supplément pour la peine. On rend {other} au carrefour, comme promis.",
+              "failure": "Le messager prend l’or et en réclame davantage. La compagnie repart plus pauvre, et {other} reste aux mains de l’ennemi.",
+              "critical-failure": "L’or disparaît, et personne ne vient au carrefour. Le bruit court que la compagnie paie quiconque le lui demande."
+            },
+            "bluff": {
+              "critical-success": "{actor} parle si bien que les geôliers rendent {other} avant d’ouvrir le sac, puis se disputent pour savoir à qui la faute. La querelle retarde un peu l’ennemi.",
+              "success": "Quand le sac est enfin ouvert, {other} court déjà sur la route avec la compagnie. Les jurons du messager la poursuivent sur une lieue.",
+              "failure": "Le messager donne un coup de pied dans le sac, entend les cailloux et éclate de rire. Personne ne croira plus la compagnie sur parole dans la région.",
+              "critical-failure": "La ruse est éventée sur-le-champ. Les geôliers jurent de faire payer l’affront à la compagnie."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie repart avec les siens, et les geôliers avec bien peu.",
+        "success": "La compagnie est de nouveau au complet, quoi qu’il en ait coûté.",
+        "failure": "La compagnie quitte le lieu du rendez-vous plus légère, et seule.",
+        "critical-failure": "La compagnie quitte le lieu du rendez-vous en plus mauvaise posture qu’à l’arrivée."
+      }
+    },
+    "rescue-convoy": {
+      "nodes": {
+        "start": {
+          "text": "Des traces de charrette fraîches coupent la route, profondes comme sous une lourde charge. Un lambeau d’étoffe pend à un buisson d’épines : {other} portait cette couleur. L’ennemi déplace ses prisonniers, et il n’y a pas longtemps. Les ornières quittent la route en direction des collines.",
+          "options": {
+            "ambush": "Devancer le convoi et lui tendre une embuscade",
+            "track": "Suivre les traces jusqu’à leur bout"
+          },
+          "outcomes": {
+            "ambush": {
+              "critical-success": "Les flèches partent des haies sans manquer. Les charretiers s’enfuient, la charrette s’arrête, et {other} en descend, une corde encore autour des poignets.",
+              "success": "La compagnie court tout l’après-midi pour devancer la charrette, et l’embuscade réussit. {other} est libre, et tout le monde est épuisé.",
+              "failure": "La compagnie arrive trop tard : la charrette est déjà passée. Tout le monde s’effondre au bord de la route, à bout de souffle.",
+              "critical-failure": "L’escorte voit venir l’embuscade et tire la première. {actor} prend un carreau dans le bras, et le convoi poursuit sa route."
+            },
+            "track": {
+              "critical-success": "{actor} suit les ornières jusqu’à une grange où les gardes dorment. La compagnie repart avec {other} et une charrette des vivres de l’ennemi.",
+              "success": "Une journée sur les traces mène à un vieux moulin. {other} est à l’intérieur, et les gardes ne sont pas assez rapides.",
+              "failure": "Les traces se perdent dans un ruisseau caillouteux et n’en ressortent jamais. Deux jours passent à chercher.",
+              "critical-failure": "Les traces tournent en rond jusqu’à ce que tout le monde ait mal aux pieds et ne sache plus où aller. Le charretier connaissait le tour."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie reprend la route avec une paire de bras en plus et une charrette pleine.",
+        "success": "La compagnie reprend la route, avec les siens.",
+        "failure": "Les traces sont perdues, et avec elles, pour l’instant, celui ou celle que la compagnie suivait.",
+        "critical-failure": "La compagnie finit la poursuite égarée et les pieds en sang."
+      }
     }
   },
   "villains": {

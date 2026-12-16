@@ -680,6 +680,8 @@ export type Effect =
   | { omen: string }
   /** Spec 021 stage 3: the most recent lost item comes back. */
   | { recover: true }
+  /** Spec 022 stage 4: the captive a rescue scene names (`{other}`) is freed. */
+  | { rescue: true }
   /** Spec 021 stage 4: an affliction (a kind, or a kind of that family drawn) on the actor or the other; lifted. */
   | { affliction: string; who?: 'actor' | 'other' }
   | { overcome: true }
@@ -866,6 +868,8 @@ export type SituationWhen = {
   injury?: true;
   /** Spec 021 stage 3: something lost and not recovered yet (`{item}`, `{thief}`). */
   lost?: true;
+  /** Spec 022 stage 4: a member taken captive after a defeat (the scene names them as `{other}`). */
+  captive?: true;
   /** Spec 021 stage 4: a free member carrying this affliction (a kind id or a family) that scenes can lift. */
   affliction?: string;
   /**
@@ -1092,6 +1096,28 @@ export type Tuning = {
     moods: [number, number, number];
     lean?: number;
     regardChance?: number;
+  };
+  /**
+   * Spec 022 stage 4: what a lost confrontation may cost each free member. `death` rises with how hurt they are
+   * (`severity`: death's door, gravely ill, each wound, each lasting injury, plus `base`); else `capture`, else an
+   * `injury`; the company may also lose an item (`loss`) or an ally (`ally`). Rescue scenes weigh ×`rescueWeight`; a
+   * rescued member comes back injured with chance `rescueInjury`. All chances, none certain.
+   */
+  defeat?: {
+    severity: {
+      base: number;
+      deathsDoor: number;
+      gravelyIll: number;
+      wound: number;
+      injury: number;
+    };
+    death: Rising;
+    capture: number;
+    injury: number;
+    loss: number;
+    ally: number;
+    rescueWeight: number;
+    rescueInjury: number;
   };
   /** Spec 020 stage 3: the sky's weights per season, and what it does to rolls (`'*'` = every other skill). */
   sky: {
@@ -1361,6 +1387,8 @@ export type MemberState = {
   tolerance: number;
   /** Away: back once this many situations have been told in the campaign. */
   awayUntil?: number;
+  /** Spec 022 stage 4: the arc a captive was taken in. */
+  captiveSince?: number;
 };
 
 export type Modifier = { source: string; value: number };
@@ -1632,6 +1660,9 @@ export type AppliedEffect =
       member?: string;
     }
   | { kind: 'death'; member: string }
+  /** Spec 022 stage 4: taken captive after a defeat; freed by a rescue. */
+  | { kind: 'captured'; member: string }
+  | { kind: 'rescued'; member: string }
   | { kind: 'saved'; member: string; item: string }
   | { kind: 'reveal'; member: string }
   | { kind: 'bought' | 'sold'; item: string; member: string }

@@ -741,6 +741,19 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   warm weight, never certain); at the end of a town talk without a side character, a mood that moved may move that
   regard the same way (`${seed}:talk:regard:${index}`, `tuning.talk.regardChance`) unless an outcome already did.
 
+## Campaign spec 022, stage 4: harsh defeats and captives (rules 18)
+
+- `PLOT_RULES = 18`; rules-17 arcs are recorded in `src/content/__fixtures__/campaigns-022-rules17.json` and replayed
+  exactly. `hasHarshDefeats` = rules ≥ 18.
+- `src/content/campaignDefeat.ts`: on a lost confrontation `closeArc` applies `defeatPlan` (per free member on
+  `${seed}:defeat:<arc>:<id>`: death with `rising(severityOf)` — death's door, gravely ill, wounds, injuries —, else
+  capture, never the last one free, else an injury; the company may lose an item (seizure) or an ally). A healing
+  draught still saves; nobody left free → game over. `tuning.defeat`.
+- Captives: status `captured`, `captiveSince`; never back at an arc start. Rescue scenes (`when.captive`, personal,
+  ×`rescueWeight`) name the longest held as `{other}`; `{ rescue: true }` frees them (`rescued`, maybe an injury).
+  Leads `quest.side.rescue`; never rescued → the epilogue's `captured` fates. Tests `campaign.defeat.test.ts`,
+  `campaign.defeat.sim.test.ts`; older game-over guards measure their stage on rules 17.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

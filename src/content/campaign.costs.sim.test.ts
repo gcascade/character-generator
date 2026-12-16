@@ -150,8 +150,11 @@ describe('costs of failure (spec 021 stage 3)', () => {
   });
 
   it('keeps game overs within a third more than before', () => {
-    expect(current.fallenShare).toBeLessThanOrEqual(
+    // Spec 022 stage 4 (rules 18) makes lost confrontations deadly on purpose: this stage's own share is measured on
+    // the rules just before them.
+    const own = measure(Math.min(PLOT_RULES, 17));
+    expect(own.fallenShare).toBeLessThanOrEqual(
       baseline.fallenShare * (4 / 3) + 0.01,
     );
-  });
+  }, 120_000);
 });
