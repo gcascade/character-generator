@@ -54,7 +54,7 @@ import type {
 } from '../types/character';
 import type { BalanceArea } from '../types/party';
 import type { NpcSection, Occupation } from '../types/npc';
-import type { CastRole, LootSize } from '../types/campaign';
+import type { CastRole, LootSize, ReplyKind } from '../types/campaign';
 import type { GenderedText } from './renderText';
 import type {
   AilmentId,
@@ -426,7 +426,14 @@ export type CampaignNodeTexts = {
 };
 
 export type DialogueSpeaker =
-  'npc' | 'lieutenant' | 'actor' | 'other' | 'creditor' | 'rival';
+  | 'npc'
+  | 'lieutenant'
+  | 'actor'
+  | 'other'
+  | 'creditor'
+  | 'rival'
+  /** Spec 022 stage 2: the other person of a conversation (`{person}`). */
+  | 'person';
 
 /** The narrator's lines: arc opening, arc ends, dire states, deaths, game over, retiring. */
 export type NarratorLine =
@@ -453,6 +460,8 @@ export type CampaignTexts = {
         Record<string, string | Partial<Record<Outcome, string>> | undefined>;
       /** Spec 020 stage 3: the company leaving the place or person of this scene. */
       leave?: string[];
+      /** Spec 022 stage 2: who a conversation is with, when it is no side character (`{person}`, with its article). */
+      person?: string;
     }
   >;
   /** Spec 020 stage 3: leaving lines by situation kind (`{place}`), `person` (`{npc}`). */
@@ -564,6 +573,15 @@ export type CampaignTexts = {
     item: string[];
     sold: string[];
     gold: Record<LootSize, string[]>;
+  };
+  /**
+   * Spec 022 stage 2: conversations. `said` puts a reply in someone's mouth (`{actor}`, `{line}`); `labels` and
+   * `replies` are the words of a reply kind and how it lands (`{person}`) when a scene has none of its own.
+   */
+  talk: {
+    said: string;
+    labels: Record<ReplyKind, string[]>;
+    replies: Record<ReplyKind, Partial<Record<Outcome, string[]>>>;
   };
   roads: {
     prompt: Record<PlaceKind, string>;

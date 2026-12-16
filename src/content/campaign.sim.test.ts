@@ -313,11 +313,20 @@ describe('campaign simulations (spec 018)', () => {
       }
     }
     expect(share(withTown, arcs)).toBeGreaterThanOrEqual(0.3);
+    // Some buildings stand in two or three cities only: play more campaigns until each kind was entered (or give up).
+    for (
+      let i = runs.length;
+      entered.size < BUILDINGS.length && i < 2000;
+      i++
+    ) {
+      for (const e of play(i, 2).state.history)
+        if (e.kind === 'town' && e.building) entered.add(e.building);
+    }
     expect(entered.size).toBe(BUILDINGS.length);
     // Random choices leave a third of the time: half the visits would be a steadier player's.
     expect(share(spending, visits)).toBeGreaterThanOrEqual(0.25);
     expect(rumoured).toBeGreaterThan(0);
-  });
+  }, 120_000);
 
   it('stage 4: bosses won and lost, recruits, growth within ceilings, departures', () => {
     const T = CAMPAIGN.tuning;

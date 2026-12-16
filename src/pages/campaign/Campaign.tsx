@@ -53,9 +53,11 @@ import {
   refusedLine,
   renderDecision,
   renderEntry,
+  talkReply,
   villainOf,
   type DialogueLine,
 } from '../../content/campaignText';
+import type { SpokenLine } from '../../components/campaign/dialogueView/DialogueView';
 import { keyedOptions, newsOf, type News } from '../../content/campaignView';
 import { renderParty } from '../../content/party';
 import {
@@ -94,6 +96,22 @@ const lastDecision = (state: CampaignState) => {
 
 /** The dice take longer when the tale is told slowly. */
 const DICE_PACE = { slow: 1.3, normal: 1, fast: 0.6 } as const;
+
+/** Spec 022 stage 2: the reply made in a conversation, with the face of who said it. */
+const spokenReply = (
+  entry: Entry,
+  state: CampaignState,
+  campaign: CampaignData,
+  locale: ReturnType<typeof useLocale>['locale'],
+): SpokenLine | undefined => {
+  const line = talkReply(entry, state, campaign, locale);
+  return (
+    line && {
+      ...line,
+      ...(line.member && { character: characterOf(campaign, line.member) }),
+    }
+  );
+};
 
 /** The narrator's lines and the scene, for the decision now waiting. */
 const taleLines = (
@@ -265,7 +283,17 @@ const Play: FC<{ id: string }> = ({ id }) => {
       decision,
       outcome: shownOutcome && {
         entry: shownOutcome,
-        text: renderEntry(shownOutcome, state, campaign, locale),
+        // Spec 022 stage 2: a reply in a conversation is shown as a bubble, not in the text.
+        text: renderEntry(
+          shownOutcome,
+          state,
+          campaign,
+          locale,
+          state.arc,
+          'classic',
+          false,
+        ),
+        said: spokenReply(shownOutcome, state, campaign, locale),
         exit: exitOf(state, campaign, at, locale),
       },
       lines: taleLines(
@@ -465,6 +493,7 @@ const Play: FC<{ id: string }> = ({ id }) => {
                     entry={view.outcome.entry}
                     text={view.outcome.text}
                     exit={view.outcome.exit}
+                    said={view.outcome.said}
                     campaign={campaign}
                   />
                 )}

@@ -24,6 +24,7 @@ import { outcomeToken } from '../../../themes/palette';
 import { DISPLAY_FONT } from '../../../themes/themes';
 import type { Campaign, Entry, Outcome } from '../../../types/campaign';
 import HintChip from '../../common/hintChip/HintChip';
+import DialogueView, { type SpokenLine } from '../dialogueView/DialogueView';
 
 const ICONS: Record<Outcome, typeof AutoIcon> = {
   'critical-success': CriticalSuccessIcon,
@@ -40,10 +41,18 @@ type OutcomeViewProps = {
   /** Spec 020 stage 3: what the outcome meant, when it ended the scene. */
   exit?: string;
   campaign: Campaign;
+  /** Spec 022 stage 2: the reply said in a conversation, shown as the company's bubble before how it landed. */
+  said?: SpokenLine;
 };
 
 /** What a choice gave: the roll, the outcome, its text and consequences (spec 018). */
-const OutcomeView: FC<OutcomeViewProps> = ({ entry, text, exit, campaign }) => {
+const OutcomeView: FC<OutcomeViewProps> = ({
+  entry,
+  text,
+  exit,
+  campaign,
+  said,
+}) => {
   const t = useT();
   const { locale } = useLocale();
   const Icon = ICONS[entry.outcome];
@@ -55,6 +64,8 @@ const OutcomeView: FC<OutcomeViewProps> = ({ entry, text, exit, campaign }) => {
     entry.kind === 'town' ||
     entry.kind === 'service' ||
     entry.kind === 'recruit';
+  // A reply in a conversation that asked no roll: the words are the outcome.
+  const spoken = !!said && entry.roll === undefined;
   const roll =
     entry.roll === undefined
       ? t('campaign.noRoll', { name })
@@ -86,7 +97,7 @@ const OutcomeView: FC<OutcomeViewProps> = ({ entry, text, exit, campaign }) => {
     >
       <Box
         sx={{
-          display: road || town ? 'none' : 'flex',
+          display: road || town || spoken ? 'none' : 'flex',
           gap: 1,
           alignItems: 'center',
           flexWrap: 'wrap',
@@ -133,6 +144,7 @@ const OutcomeView: FC<OutcomeViewProps> = ({ entry, text, exit, campaign }) => {
           {roll}
         </Typography>
       </Box>
+      {said && <DialogueView lines={[said]} />}
       <Typography variant="story">{text}</Typography>
       {exit && <Typography variant="story">{exit}</Typography>}
       {entry.knew?.map((id) => (

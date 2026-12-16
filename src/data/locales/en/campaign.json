@@ -10296,6 +10296,963 @@
           "auto": "The company lets them go. By evening, the signs are on a dozen more doors."
         }
       }
+    },
+    "talk-hermit": {
+      "nodes": {
+        "start": {
+          "text": "A thin column of smoke rises from a hut at the edge of the trees. The hermit who lives there once served {villain}, the villagers say. He left that service in the night, without a word, and never went back. Now he sits at his door and watches the company come, and he does not look surprised.",
+          "options": {
+            "ask": "Ask him what he knows",
+            "search": "Look around the hut",
+            "leave": "Leave him in peace"
+          },
+          "outcomes": {
+            "ask": {
+              "auto": "The company sits down on the bench by the hermit’s door. He pours something hot into chipped cups and waits for the first question."
+            },
+            "search": {
+              "critical-success": "Under a loose board, {actor} finds a bundle of letters the hermit never sent. They say everything he was too afraid to say aloud.",
+              "success": "{actor} notices what the hermit keeps by his bed, and understands why. The old man sees it too, and nods.",
+              "failure": "{actor} finds nothing but dried herbs and an old dog. The hermit watches, amused.",
+              "critical-failure": "The old dog is not as old as it looks. It bites {actor} hard before the hermit calls it off."
+            },
+            "leave": {
+              "auto": "The company leaves the hermit to his smoke and his silence. Whatever he knows will stay with him."
+            }
+          }
+        },
+        "open": {
+          "text": "The hermit warms his hands on his cup. He has the patience of a man who has been waiting for visitors a long time. His eyes go from one face to the next.",
+          "dialogue": [
+            ["person", "“You came a long way to sit on a bench.”"],
+            [
+              "person",
+              "“Everyone who climbs up here wants something. Say it, then.”"
+            ]
+          ],
+          "options": {
+            "t-ask": "“They say you once served the enemy. Why did you leave?”",
+            "t-flatter": "“Few would have the courage to walk away like you did.”",
+            "t-threaten": "“You can tell us here, or we can ask the valley what you did.”",
+            "t-leave": "“We have troubled you enough. Good day.”"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "The hermit looks into his cup for a long moment. The question has stirred something old."
+            },
+            "t-flatter": {
+              "auto": "The old man snorts, but his shoulders loosen. He did not expect kindness."
+            },
+            "t-threaten": {
+              "critical-success": "The hermit goes pale, then laughs at himself for it. He was more afraid of the past than of the company.",
+              "success": "The old man sets down his cup with a shaking hand. He decides he would rather talk than be talked about.",
+              "failure": "The hermit does not flinch. He has been threatened by worse, and he says so.",
+              "critical-failure": "The hermit stands, opens his door and points down the path. By evening, the valley knows strangers are asking about the enemy."
+            },
+            "t-leave": {
+              "auto": "The company rises and thanks him for the drink. The hermit watches them go without a word."
+            }
+          }
+        },
+        "guarded": {
+          "text": "The hermit’s face closes like a shutter. He sips, slowly, and looks past the company at the trees. Whatever he knows, he has kept it a long time.",
+          "dialogue": [
+            [
+              "person",
+              "“Old stories. They would not help you, and they could hurt me.”"
+            ],
+            [
+              "person",
+              "“Why should I tell strangers what I never told anyone?”"
+            ]
+          ],
+          "options": {
+            "g-offer": "“For your trouble, and for a warmer winter.”",
+            "g-lie": "“We serve the enemy too. We only want to know who left.”",
+            "g-press": "“Because we mean to finish what you walked away from.”",
+            "g-leave": "“Then keep your stories. We will find our own way.”"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "The hermit weighs the purse in his palm, then tucks it away. Coin has never bought his silence, but it buys his time."
+            },
+            "g-lie": {
+              "critical-success": "The lie lands so well that the hermit sighs with relief. He has been waiting for someone to come and ask.",
+              "success": "The hermit studies the company for a long time, and seems to believe it. He leans in.",
+              "failure": "The old man smiles sadly. He knows the enemy’s people, and the company is not among them.",
+              "critical-failure": "The hermit throws the cups in the fire and slams his door. A lie about that service was the worst thing to bring here."
+            },
+            "g-press": {
+              "critical-success": "The hermit stares at the company as if seeing it for the first time. Then he nods, slowly, and begins.",
+              "success": "The old man rubs his face with both hands. Very well, he says, if someone must finish it.",
+              "failure": "The hermit shakes his head. Others have said the same, and none came back.",
+              "critical-failure": "The old man takes fright at such talk and sends the company away. Before night, the whole valley has heard of it."
+            },
+            "g-leave": {
+              "auto": "The company leaves the bench and the cooling cups. The hermit does not call after them."
+            }
+          }
+        },
+        "tells": {
+          "text": "The hermit lowers his voice, though there is nobody for miles. He speaks of the night he left, of what he saw before he ran. His hands are steady now.",
+          "dialogue": [
+            [
+              "person",
+              "“I was a cook in that house. Cooks see everything and nobody sees them.”"
+            ],
+            [
+              "person",
+              "“There is one thing it fears. I will tell you, and then I never want to hear of it again.”"
+            ]
+          ],
+          "options": {
+            "x-listen": "“Tell us. We are listening.”",
+            "x-probe": "“And what did you see in the kitchens, exactly?”",
+            "x-leave": "“Some things are better left with you. We will go.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "The company listens without a word until the end. The hermit looks lighter when he is done."
+            },
+            "x-probe": {
+              "critical-success": "The old man remembers the smallest details: the hours, the guards, the doors. The company leaves with far more than it hoped for.",
+              "success": "The hermit recalls when the enemy’s people come and go. It is worth knowing.",
+              "failure": "The old man loses the thread of his memories. He tells the main thing, then falls silent.",
+              "critical-failure": "The hermit tells all he knows, but the questions frighten him. That night he walks to the village and talks too much."
+            },
+            "x-leave": {
+              "auto": "The company stands before the hermit can say it. He looks almost disappointed."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company leaves knowing something true about the enemy, and its name is better for it.",
+        "success": "The company leaves knowing something true about the enemy.",
+        "failure": "Whatever this place knew about the enemy, the company did not learn it.",
+        "critical-failure": "Nothing was learnt here, and it cost the company besides.",
+        "auto": "The company moves on without asking, and whatever was here stays unknown.",
+        "x-listen": {
+          "auto": "The company leaves knowing something true about the enemy."
+        },
+        "x-probe": {
+          "critical-success": "The company leaves knowing something true about the enemy, and how its people move.",
+          "success": "The company leaves knowing something true about the enemy, and when its people move.",
+          "failure": "The company leaves knowing something true about the enemy, if not all of it.",
+          "critical-failure": "The company knows the truth now, and soon so will the valley."
+        },
+        "x-leave": {
+          "auto": "The company leaves the secret with the old man who kept it."
+        },
+        "t-leave": {
+          "auto": "The company leaves the secret with the old man who kept it."
+        },
+        "g-leave": {
+          "auto": "The company leaves the secret with the old man who kept it."
+        }
+      },
+      "person": "the hermit"
+    },
+    "talk-deserter": {
+      "nodes": {
+        "start": {
+          "text": "A young soldier is hiding in a barn, still wearing the colours of the enemy. Starving and frightened, the deserter begs the company not to tell anyone. Back there, the deserter says, others think the same way. Nobody is happy in the service of {villain}.",
+          "options": {
+            "reassure": "Feed and reassure the deserter",
+            "threaten": "Make the deserter talk",
+            "leave": "Let the deserter go"
+          },
+          "outcomes": {
+            "reassure": {
+              "auto": "The company crouches in the straw and keeps its hands where the deserter can see them. Someone breaks a loaf in two and holds out half."
+            },
+            "threaten": {
+              "critical-success": "{actor} only has to raise an eyebrow. The deserter tells everything: who is unhappy, who could be bought, and who would open a door.",
+              "success": "{actor} stares the deserter down. The soldier gives a name and a place.",
+              "failure": "{actor} raises a voice in vain. The deserter fears the enemy more, and says nothing.",
+              "critical-failure": "The deserter grabs a pitchfork in terror. {actor} is hurt before the young soldier runs off."
+            },
+            "leave": {
+              "auto": "The company turns away and lets the soldier vanish into the fields. One less enemy, at least."
+            }
+          }
+        },
+        "open": {
+          "text": "The deserter takes the bread and eats it in four bites. The young soldier’s eyes never leave the barn door. Every sound outside makes them both flinch.",
+          "dialogue": [
+            [
+              "person",
+              "“You will not tell anyone. Please. They hang deserters on the walls.”"
+            ],
+            [
+              "person",
+              "“What do you want from me? I have nothing left but this coat.”"
+            ]
+          ],
+          "options": {
+            "t-ask": "“Who else back there thinks the way you do?”",
+            "t-flatter": "“Walking out took more nerve than staying. You did right.”",
+            "t-threaten": "“Talk, or we leave you tied up at the crossroads for the patrol.”",
+            "t-leave": "“Keep your secret. Go home, if you still have one.”"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "The deserter chews more slowly. The question is a dangerous one to answer."
+            },
+            "t-flatter": {
+              "auto": "The young soldier blinks hard and looks away. Nobody has said anything kind for weeks."
+            },
+            "t-threaten": {
+              "critical-success": "The deserter sags at once, too tired to be brave. The words start to come.",
+              "success": "The young soldier swallows and nods quickly. Anything but the patrol.",
+              "failure": "The deserter only shakes harder. Fear of the enemy is stronger than fear of the company.",
+              "critical-failure": "The deserter bolts through the back of the barn, straight into a patrol. By morning, the enemy knows the company is near."
+            },
+            "t-leave": {
+              "auto": "The company leaves the barn and the shivering soldier in it. Nobody looks back."
+            }
+          }
+        },
+        "guarded": {
+          "text": "The deserter hugs the old coat tighter and stares at the straw. A name could get someone killed. The young soldier knows it, and so does the company.",
+          "dialogue": [
+            [
+              "person",
+              "“If I give you a name and you are caught, they will find out who said it.”"
+            ],
+            ["person", "“I left so that nobody else would die because of me.”"]
+          ],
+          "options": {
+            "g-offer": "“Take this. Enough to get far from here.”",
+            "g-lie": "“We have a friend inside already. We only need to know who else to trust.”",
+            "g-press": "“People will die anyway, unless someone stops this. Help us do it.”",
+            "g-leave": "“Then we will not ask again. Good luck to you.”"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "The deserter stares at the coins, then closes a fist around them. A road away from here is worth a name."
+            },
+            "g-lie": {
+              "critical-success": "The deserter brightens at once and believes every word. It is good not to be alone.",
+              "success": "The young soldier hesitates, then wants to believe it. The name comes out in a whisper.",
+              "failure": "The deserter shakes their head. Nobody inside would trust strangers, and the soldier knows it.",
+              "critical-failure": "The lie frightens the deserter more than any threat. In the night, the soldier slips away and talks to the wrong people."
+            },
+            "g-press": {
+              "critical-success": "The deserter wipes their eyes and sits up straight. For once, someone is asking them to be brave.",
+              "success": "The young soldier thinks about it for a long time. Then gives in, very quietly.",
+              "failure": "The deserter only curls up tighter. Too much has been asked already.",
+              "critical-failure": "The deserter panics and runs out into the fields. Before dawn, a patrol is searching the barns."
+            },
+            "g-leave": {
+              "auto": "The company stands and wishes the soldier luck. The barn door creaks shut behind it."
+            }
+          }
+        },
+        "tells": {
+          "text": "The deserter leans close and speaks fast, as if the words burned. There are others back there who have had enough. One of them keeps a door.",
+          "dialogue": [
+            [
+              "person",
+              "“There is a sergeant on the night watch. Tell the sergeant the swallows came back early.”"
+            ],
+            ["person", "“That is the sign. Do not ask me for anything more.”"]
+          ],
+          "options": {
+            "x-listen": "“The swallows came back early. We will remember it.”",
+            "x-probe": "“Which door, and at what hour?”",
+            "x-leave": "“No. It is safer for you if we do not know.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "The company repeats the sign once, to be sure. The deserter nods, relieved it is said."
+            },
+            "x-probe": {
+              "critical-success": "The deserter draws the gate and the watch in the dust with a finger. The company has a way in, and a friend at it.",
+              "success": "The young soldier names the gate and the hour of the watch. It will save a night of guessing.",
+              "failure": "The deserter is not sure of the hour any more. The sign will have to do.",
+              "critical-failure": "The deserter answers, then panics at having said so much. The soldier runs off, and talks to the wrong people."
+            },
+            "x-leave": {
+              "auto": "The company stops the deserter before the name is said. The young soldier looks grateful, and a little lost."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company leaves knowing something true about the enemy, and its name is better for it.",
+        "success": "The company leaves knowing something true about the enemy.",
+        "failure": "Whatever this place knew about the enemy, the company did not learn it.",
+        "critical-failure": "Nothing was learnt here, and it cost the company besides.",
+        "auto": "The company moves on without asking, and whatever was here stays unknown.",
+        "x-listen": {
+          "auto": "The company leaves with the name of a friend on the inside, and the sign to use."
+        },
+        "x-probe": {
+          "critical-success": "The company leaves with a friend on the inside, a sign, a gate and an hour.",
+          "success": "The company leaves with a friend on the inside, a sign and an hour.",
+          "failure": "The company leaves with the name of a friend on the inside, and the sign to use.",
+          "critical-failure": "The company has a friend on the inside now, and the enemy has a warning."
+        },
+        "x-leave": {
+          "auto": "The company leaves the soldier’s secret unsaid."
+        },
+        "t-leave": {
+          "auto": "The company leaves the soldier’s secret unsaid."
+        },
+        "g-leave": {
+          "auto": "The company leaves the soldier’s secret unsaid."
+        }
+      },
+      "person": "the deserter"
+    },
+    "talk-smugglers": {
+      "nodes": {
+        "start": {
+          "text": "In a cove hidden from the road, smugglers are unloading barrels by lantern light. They reach for their knives when they see the company, then wait. Their leader knows every back door in the country, it is said. Some of those doors lead to {villain}.",
+          "options": {
+            "bargain": "Strike a bargain",
+            "drink": "Share a drink and listen",
+            "leave": "Leave them to their barrels"
+          },
+          "outcomes": {
+            "bargain": {
+              "auto": "The company walks down to the water with open hands. The leader waves the knives down and sits on a barrel, waiting."
+            },
+            "drink": {
+              "critical-success": "{actor} drinks with them until dawn and lets them do the talking. By morning, the company knows the way in and the hour when it is safe.",
+              "success": "Over the third cup, a smuggler boasts of the back door nobody knows. {actor} remembers every word.",
+              "failure": "{actor} drinks too much and learns too little. The morning is long.",
+              "critical-failure": "The smugglers see through {actor} and take offence. The company is thrown out of the cove, bruised."
+            },
+            "leave": {
+              "auto": "The company backs away from the cove, and the smugglers let it go. Nobody wants trouble tonight."
+            }
+          }
+        },
+        "open": {
+          "text": "The leader is a broad, weathered woman with rings on every finger. Her crew goes back to the barrels but keeps listening. Lantern light dances on the wet stones.",
+          "dialogue": [
+            [
+              "person",
+              "“Travellers who find this cove usually wish they had not.”"
+            ],
+            ["person", "“But you did not run, and you did not shout. So talk.”"]
+          ],
+          "options": {
+            "t-ask": "“They say you know every back door in the country. We need one.”",
+            "t-flatter": "“Nobody else could land a cargo under the toll-keepers’ noses.”",
+            "t-threaten": "“The toll-keepers would pay well to hear about this cove.”",
+            "t-leave": "“We saw nothing. Good night to you.”"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "The leader turns a ring on her finger, thinking. A door is worth a great deal, and she knows it."
+            },
+            "t-flatter": {
+              "auto": "The leader laughs, loud enough to echo off the cliffs. She likes to hear it said."
+            },
+            "t-threaten": {
+              "critical-success": "The crew freezes, and the leader holds up a hand to keep the peace. She would rather sell than bleed.",
+              "success": "The leader’s smile thins, but she nods. Threats are a kind of bargaining too.",
+              "failure": "The leader only shrugs. The toll-keepers drink with her on feast days.",
+              "critical-failure": "The crew closes in, and the company pays its way out of the cove with a lighter purse. Nobody follows."
+            },
+            "t-leave": {
+              "auto": "The company climbs back to the road. The lanterns go out behind it, one by one."
+            }
+          }
+        },
+        "guarded": {
+          "text": "The leader leans back on her barrel and folds her arms. Doors are her trade, and she does not give them away. Behind her, the crew has stopped working.",
+          "dialogue": [
+            [
+              "person",
+              "“A door into that house costs more than you are carrying.”"
+            ],
+            ["person", "“Give me a reason to trust you, or give me a price.”"]
+          ],
+          "options": {
+            "g-offer": "“Here is a price. Half now, and silence forever.”",
+            "g-lie": "“We work for a buyer who would make you rich, if this goes well.”",
+            "g-press": "“That house will close every cove on this coast once it is done. Ours is the only way to stop it.”",
+            "g-leave": "“Then we will find another door.”"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "The leader counts the coins twice and tosses one to her crew. Silence has always been for sale here."
+            },
+            "g-lie": {
+              "critical-success": "The leader’s eyes shine at the thought of a rich buyer. She is already counting.",
+              "success": "The leader decides a buyer is worth the risk. She leans closer.",
+              "failure": "The leader laughs in the company’s face. Every fool on the coast has a rich buyer.",
+              "critical-failure": "The leader takes the lie as an insult and sends the company off lighter by a purse. Nobody follows."
+            },
+            "g-press": {
+              "critical-success": "The leader goes quiet, then spits in the water. She has heard what that house does to coves.",
+              "success": "The leader thinks of her crew and her coves. She decides she would rather it stopped.",
+              "failure": "The leader shrugs. The house has never bothered her yet.",
+              "critical-failure": "The crew mutters at the talk of closing coves, and the company leaves with less than it brought. Nobody follows."
+            },
+            "g-leave": {
+              "auto": "The company turns back to the path. The leader does not stop it."
+            }
+          }
+        },
+        "tells": {
+          "text": "The leader draws a line in the wet sand with her boot. Under the house, she says, the old cellars meet the sea. Her crew has used them before.",
+          "dialogue": [
+            [
+              "person",
+              "“There is a grate under the east wall, at low tide. The bars are rotten.”"
+            ],
+            [
+              "person",
+              "“You did not hear it from me. You never saw this cove.”"
+            ]
+          ],
+          "options": {
+            "x-listen": "“The east wall, at low tide. Understood.”",
+            "x-probe": "“Who else uses those cellars?”",
+            "x-leave": "“Keep your grate. We will not need it.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "The company commits the tide and the wall to memory. The leader wipes out the line in the sand."
+            },
+            "x-probe": {
+              "critical-success": "The leader names the cook who leaves the grate unlocked, and the hour the guards change. She even returns a coin for luck.",
+              "success": "The leader names the cook who buys her wine, and the night it is delivered. She takes a few coins less for it.",
+              "failure": "The leader will not name anyone else. The grate will have to do.",
+              "critical-failure": "The leader answers, then decides she said too much and asks to be paid for it. The company pays."
+            },
+            "x-leave": {
+              "auto": "The company leaves the secret in the sand. The leader shrugs and gets back to work."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company leaves knowing something true about the enemy, and its name is better for it.",
+        "success": "The company leaves knowing something true about the enemy.",
+        "failure": "Whatever this place knew about the enemy, the company did not learn it.",
+        "critical-failure": "Nothing was learnt here, and it cost the company besides.",
+        "auto": "The company moves on without asking, and whatever was here stays unknown.",
+        "x-listen": {
+          "auto": "The company leaves knowing a way into the enemy’s house."
+        },
+        "x-probe": {
+          "critical-success": "The company leaves knowing a way into the enemy’s house, and when to take it.",
+          "success": "The company leaves knowing a way into the enemy’s house, and who opens it.",
+          "failure": "The company leaves knowing a way into the enemy’s house.",
+          "critical-failure": "The company knows a way in now, at a smuggler’s price."
+        },
+        "x-leave": {
+          "auto": "The company leaves the smugglers’ door to the smugglers."
+        },
+        "t-leave": {
+          "auto": "The company leaves the smugglers’ door to the smugglers."
+        },
+        "g-leave": {
+          "auto": "The company leaves the smugglers’ door to the smugglers."
+        }
+      },
+      "person": "the smugglers’ leader"
+    },
+    "talk-shepherd": {
+      "nodes": {
+        "start": {
+          "text": "A stone hut clings to the slope, smoke rising from its roof. An old shepherd watches the company come, a dog at her feet and a crook in her hand. Beyond the hut, the flock is scattered all over the hillside. Clouds are gathering over the peaks.",
+          "options": {
+            "ask": "Ask for shelter",
+            "flock": "Help gather the flock",
+            "pass": "Thank her and walk on"
+          },
+          "outcomes": {
+            "ask": {
+              "auto": "The company climbs the last stretch to the hut and greets the old shepherd. The dog stands up, growling softly, and she lets it."
+            },
+            "flock": {
+              "critical-success": "{actor} runs the slopes with the dog until every sheep is in. The shepherd kills a lamb for supper and gives a cheese for the road.",
+              "success": "The flock is in by nightfall. Supper and a roof are the pay.",
+              "failure": "The sheep scatter worse than before. The shepherd sighs and offers the fold anyway.",
+              "critical-failure": "{actor} falls down a scree slope chasing a ram. The ram watches from the top, unimpressed."
+            },
+            "pass": {
+              "auto": "The shepherd points out the best path down. The company walks on."
+            }
+          }
+        },
+        "open": {
+          "text": "The shepherd leans on her crook and looks the company over, boots first. Her dog sniffs every hand. Above the peaks, the clouds are getting darker.",
+          "dialogue": [
+            ["person", "“Storm by nightfall. You can smell it.”"],
+            [
+              "person",
+              "“I have one roof and one fire. What do you want with them?”"
+            ]
+          ],
+          "options": {
+            "t-ask": "“Only a corner by the fire until the storm passes.”",
+            "t-flatter": "“That is the finest flock we have seen in these mountains.”",
+            "t-threaten": "“We are coming in either way. Better to be friends.”",
+            "t-leave": "“We will not trouble you. Good evening.”"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "The shepherd chews on the request. Strangers have cost her sheep before."
+            },
+            "t-flatter": {
+              "auto": "The old woman’s face creases into something like a smile. Her flock is her pride."
+            },
+            "t-threaten": {
+              "critical-success": "The shepherd sizes the company up and decides not to fight it. The dog sits down.",
+              "success": "The shepherd sighs and calls the dog to heel. There is no point arguing with armed people in a storm.",
+              "failure": "The dog bares its teeth and the shepherd raises her crook. She has seen off wolves.",
+              "critical-failure": "The dog lunges and the shepherd shouts for her neighbours. The company leaves before the storm, soaked and empty-handed."
+            },
+            "t-leave": {
+              "auto": "The company walks on into the wind. The first drops fall before the next bend."
+            }
+          }
+        },
+        "guarded": {
+          "text": "The shepherd plants her crook in the mud and does not move from her door. Her dog stays between her and the company. The wind is rising.",
+          "dialogue": [
+            [
+              "person",
+              "“Last travellers I let in left with two lambs and my good knife.”"
+            ],
+            ["person", "“Why should you be any different?”"]
+          ],
+          "options": {
+            "g-offer": "“We will pay for the roof, and for the wood.”",
+            "g-lie": "“We are the lord’s people, sent to count the flocks. You must let us in.”",
+            "g-press": "“Look at us. We are too tired to steal anything.”",
+            "g-leave": "“Then we will find a rock to sleep under.”"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "The shepherd bites one coin to check it, then steps aside. Money is money, even in the mountains."
+            },
+            "g-lie": {
+              "critical-success": "The shepherd hurries to open the door for the lord’s people. She even fetches the good blanket.",
+              "success": "The shepherd grumbles about lords and counting, but lets them in. The fire is already lit.",
+              "failure": "The shepherd laughs. The lord has not sent anyone up here in twenty years.",
+              "critical-failure": "The shepherd sets the dog on the liars. They spend the storm under a dripping rock."
+            },
+            "g-press": {
+              "critical-success": "The shepherd looks at the muddy, swaying company and softens at once. She puts the kettle on.",
+              "success": "The old woman studies the tired faces, then steps aside with a grunt. The fire is already lit.",
+              "failure": "The shepherd does not believe it. Thieves are always tired.",
+              "critical-failure": "The shepherd slams the door and bars it. The company spends the night in the storm."
+            },
+            "g-leave": {
+              "auto": "The company turns back to the path. The shepherd watches it go, crook in hand."
+            }
+          }
+        },
+        "tells": {
+          "text": "The shepherd opens her door wide and kicks the dog gently aside. Inside, the hut is warm and smells of wool and smoke. She points at the hearth.",
+          "dialogue": [
+            ["person", "“Sit. Boots by the fire, not on it.”"],
+            [
+              "person",
+              "“There is soup, and there will be thunder. You can have both.”"
+            ]
+          ],
+          "options": {
+            "x-listen": "“Thank you. We will be gone at first light.”",
+            "x-probe": "“Do you know a safe way down once the storm is over?”",
+            "x-leave": "“Thank you, but we should keep moving.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "The company sleeps by the fire while the storm shakes the roof. The shepherd snores louder than the thunder."
+            },
+            "x-probe": {
+              "critical-success": "The shepherd knows every goat track down the mountain and draws them on the table. In the morning, she sends the company off with cheese and bread.",
+              "success": "The old woman describes the safe path and gives a little food for the road. The company sleeps warm.",
+              "failure": "The shepherd is too sleepy to explain the paths. Still, the fire is warm.",
+              "critical-failure": "The questions keep the shepherd up and grumbling half the night. Nobody sleeps much."
+            },
+            "x-leave": {
+              "auto": "The company declines the fire and heads back out. The shepherd shakes her head at such folly."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The shepherd's hut gave the company rest and food for the road.",
+        "success": "The company leaves the hut rested.",
+        "failure": "A short rest at the hut, and no more.",
+        "critical-failure": "The visit to the hut ends badly, and the company leaves no better off.",
+        "pass": {
+          "auto": "The hut is left to its smoke, and the company walks on."
+        },
+        "x-listen": {
+          "auto": "The company rests under a roof while the storm passes."
+        },
+        "x-probe": {
+          "critical-success": "The company rests under a roof and leaves with food and a safe road down.",
+          "success": "The company rests under a roof and leaves with food for the road.",
+          "failure": "The company rests under a roof while the storm passes.",
+          "critical-failure": "The company had a roof, but little rest under it."
+        },
+        "x-leave": {
+          "auto": "The company goes back out into the weather of its own choice."
+        },
+        "t-leave": {
+          "auto": "The company goes back out into the weather of its own choice."
+        },
+        "g-leave": {
+          "auto": "The company goes back out into the weather of its own choice."
+        }
+      },
+      "leave": ["The stone hut and its smoke are left on the slope."],
+      "person": "the shepherd"
+    },
+    "talk-informant": {
+      "nodes": {
+        "start": {
+          "text": "In a corner of the market, {npc}, {npcRole}, beckons {actor} closer. Word is that the company is after {villain}, and {npc} hears things. Who comes and goes, which roads are watched, where the money goes. Nothing is free, of course. But a friend of the right people pays less.",
+          "options": {
+            "listen": "Listen, and read between the lines",
+            "press": "Press for everything, now",
+            "pay": "Pay the price asked"
+          },
+          "outcomes": {
+            "listen": {
+              "auto": "{actor} follows {npc} behind a stall of hanging rugs, where nobody can see them. {npc} checks both ways before saying a word."
+            },
+            "press": {
+              "critical-success": "{npc} talks fast and true, and asks for nothing. The company gains a day.",
+              "success": "{npc} gives up a few names, sulking. They will do.",
+              "failure": "{npc} slips away into the crowd. That door is closed for now.",
+              "critical-failure": "{npc} cries for the guards. The company is chased out of the market."
+            },
+            "pay": {
+              "auto": "{npc} counts the coins twice, then talks. It is good information, honestly sold."
+            }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "“Closer. They say you are after someone dangerous. I hear things.”"
+            ],
+            ["actor", "“What things?”"],
+            [
+              "npc",
+              "“Who comes, who goes, where the money runs. Nothing is free, friend.”"
+            ]
+          ]
+        },
+        "open": {
+          "text": "{npc} keeps an eye on the crowd beyond the rugs. Every passer-by is weighed and set aside. {actor} waits.",
+          "dialogue": [
+            ["npc", "“Not here. Well, here, but quickly.”"],
+            ["actor", "“Quickly suits us. What have you heard?”"],
+            [
+              "npc",
+              "“That depends. What do you want to know, and what is it worth to you?”"
+            ]
+          ],
+          "options": {
+            "t-ask": "“Which roads does the enemy watch, and who pays the watchers?”",
+            "t-flatter": "“Nobody in this town hears half of what you hear.”",
+            "t-threaten": "“You hear things. So does the watch, if someone tells it about you.”",
+            "t-leave": "“Another time. Keep your ears open.”"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "{npc} smiles without showing teeth. Questions are the beginning of every bargain."
+            },
+            "t-flatter": {
+              "auto": "{npc} preens a little. The price drops in the same breath."
+            },
+            "t-threaten": {
+              "critical-success": "{npc} goes white. Friends, it seems, should help each other.",
+              "success": "{npc} decides it is wiser to talk than to argue. The voice drops even lower.",
+              "failure": "{npc} only laughs. The watch buys from the same stall.",
+              "critical-failure": "{npc} slips away between the rugs. By evening, unkind words about the company go round the market."
+            },
+            "t-leave": {
+              "auto": "{actor} steps back into the crowd. {npc} has already turned to the next customer."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{npc} folds both arms and studies {actor} with a trader’s eye. Information is a trade, like any other. Nothing is given for free.",
+          "dialogue": [
+            [
+              "npc",
+              "“I have heard things. Dangerous things, the sort people get hurt for.”"
+            ],
+            ["actor", "“And?”"],
+            ["npc", "“And I like my neck. Give me a reason to risk it.”"]
+          ],
+          "options": {
+            "g-offer": "“Here. And there is more if it is good.”",
+            "g-lie": "“The council sent us. Help us, and nobody will ask where your goods come from.”",
+            "g-press": "“If the enemy wins, there will be no market left to sell in.”",
+            "g-leave": "“Keep your neck, then. Good day.”"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "{npc} pockets the coins quickly. That is a reason, and a good one."
+            },
+            "g-lie": {
+              "critical-success": "{npc} looks relieved to be on the council’s good side. The words come freely now.",
+              "success": "{npc} hesitates for a while. The council, after all, is worth pleasing.",
+              "failure": "{npc} laughs at the idea of the council sending anyone. The price goes up.",
+              "critical-failure": "{npc} knows the council’s people by sight, and takes the lie as an insult. The talk ends there."
+            },
+            "g-press": {
+              "critical-success": "{npc} goes quiet, thinking of empty stalls. Then comes a nod.",
+              "success": "{npc} sighs. A market without customers is no market at all.",
+              "failure": "{npc} shrugs. Markets always find a way.",
+              "critical-failure": "{npc} takes offence at the lecture and walks off. Soon the whole market says the company is trouble."
+            },
+            "g-leave": {
+              "auto": "{actor} leaves {npc} to the crowd. Neither looks back."
+            }
+          }
+        },
+        "tells": {
+          "text": "{npc} leans in close enough to whisper. The words come fast and low, under the noise of the market. {actor} listens without moving.",
+          "dialogue": [
+            [
+              "npc",
+              "“Grey riders go out every third night by the north road. Someone in the tax house feeds them.”"
+            ],
+            ["actor", "“Who?”"],
+            ["npc", "“That is all I am sure of. The rest is guessing.”"]
+          ],
+          "options": {
+            "x-listen": "“That is enough. Thank you.”",
+            "x-probe": "“Then guess. What does the tax house buy, and from whom?”",
+            "x-leave": "“Keep it. We were never here.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} nods and lets {npc} go back to the stall. The news was worth the trip."
+            },
+            "x-probe": {
+              "critical-success": "{npc} guesses well, and names a clerk, a ledger and a night. The enemy’s eyes on this road will soon be blind.",
+              "success": "{npc} names the clerk who signs for the riders. It is a thread to pull.",
+              "failure": "{npc} has no more to give, guessing or not. The rest stays in the dark.",
+              "critical-failure": "{npc} guesses aloud, too loudly, and people turn to look. The company is talked about by evening."
+            },
+            "x-leave": {
+              "auto": "{actor} stops {npc} before the name is said. Some knowledge is too heavy to carry."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The whisper has put the company ahead of the enemy, and made a friend.",
+        "success": "The whisper has given the company a step on the enemy.",
+        "failure": "The meeting ends without much gained.",
+        "critical-failure": "The meeting has gone badly, and someone is cooler toward the company now.",
+        "auto": "The company goes its own way.",
+        "pay": {
+          "auto": "The whisper is bought, and the enemy is a step behind."
+        },
+        "press": {
+          "critical-success": "The news is out, but the informant will not forget being pressed.",
+          "success": "The news is out, but the informant is cooler now."
+        },
+        "x-listen": {
+          "auto": "The news is in the company’s hands, and it may lead somewhere."
+        },
+        "x-probe": {
+          "critical-success": "The news is in the company’s hands, and the enemy has lost an eye on the road.",
+          "success": "The news is in the company’s hands, with a name to follow.",
+          "failure": "The news is in the company’s hands, and it may lead somewhere.",
+          "critical-failure": "The news is in the company’s hands, and the company is in everyone’s mouth."
+        },
+        "x-leave": {
+          "auto": "The company goes its own way, the news left unheard."
+        },
+        "t-leave": {
+          "auto": "The company goes its own way, the news left unheard."
+        },
+        "g-leave": {
+          "auto": "The company goes its own way, the news left unheard."
+        }
+      }
+    },
+    "talk-ally-cold": {
+      "nodes": {
+        "start": {
+          "text": "{npc}, {npcRole}, is waiting by the road, arms crossed. The friendship is gone from that face. Since the company passed, the grey riders have come asking, and someone paid the price. Now {npc} wants something back, or else the riders will hear where the company sleeps. {actor} steps forward to answer.",
+          "options": {
+            "apologize": "Apologize, and mean it",
+            "threaten": "Make it clear what talking would cost",
+            "pay": "Pay for the harm done"
+          },
+          "outcomes": {
+            "apologize": {
+              "auto": "{actor} walks up to {npc} alone and stops an arm’s length away. Neither speaks first for a long moment."
+            },
+            "threaten": {
+              "critical-success": "{npc} goes pale and swears silence. The promise will hold, but nothing else will.",
+              "success": "The threat lands. {npc} steps aside, eyes full of hate.",
+              "failure": "{npc} does not flinch. By evening, the riders know the company's road.",
+              "critical-failure": "{npc} shouts for help, and half a hamlet comes running. The company leaves with stones at its back and a name to clear."
+            },
+            "pay": {
+              "auto": "{actor} counts out the coins without a word. {npc} takes them, and the anger goes out of the moment."
+            }
+          },
+          "dialogue": [
+            ["npc", "“They came asking after you left. Someone paid for it.”"],
+            ["actor", "“What do you want?”"],
+            [
+              "npc",
+              "“Something back. Or the riders hear where you sleep tonight.”"
+            ]
+          ]
+        },
+        "open": {
+          "text": "{npc} keeps both arms crossed. There are new lines on that face since the last meeting. {actor} can see what the riders cost.",
+          "dialogue": [
+            [
+              "npc",
+              "“They came the day after you left. They asked about you.”"
+            ],
+            ["actor", "“We did not know they were following us.”"],
+            [
+              "npc",
+              "“My brother knows now. He has a broken hand to remember it by.”"
+            ]
+          ],
+          "options": {
+            "t-ask": "“Tell us what they asked, and what you told them.”",
+            "t-flatter": "“You were the only friend we had on this road. That has not changed for us.”",
+            "t-threaten": "“If you sell us to the riders, you sell yourself with us.”",
+            "t-leave": "“There is nothing we can say that will mend this. We will go.”"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "{npc} is silent for a moment, weighing what is owed. The question is fair, at least."
+            },
+            "t-flatter": {
+              "auto": "{npc} lets out a long breath. Old friendship does not die in a day."
+            },
+            "t-threaten": {
+              "critical-success": "{npc} stares, then lets out a bitter laugh. It is true, and they both know it.",
+              "success": "{npc} looks away first. Selling the company would bring the riders back.",
+              "failure": "{npc} only nods, coldly. That is the kind of answer that was expected.",
+              "critical-failure": "{npc} turns on a heel and walks straight to the riders’ inn. Nobody calls after the footsteps."
+            },
+            "t-leave": {
+              "auto": "{actor} turns and walks away. {npc} does not call out."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{npc} looks away, at the road, at anything else. Anger is easier than grief. The silence stretches.",
+          "dialogue": [
+            [
+              "npc",
+              "“You brought them down on us. Words will not set a bone.”"
+            ],
+            ["actor", "“Then tell us what will.”"]
+          ],
+          "options": {
+            "g-offer": "“For the healer, and for your brother. It is the least we owe.”",
+            "g-lie": "“The riders were never after us. Someone in your village sold you.”",
+            "g-press": "“Help us finish this, and no rider will ever come back here.”",
+            "g-leave": "“We are sorry. We will not trouble you again.”"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "{npc} takes the purse without a word, then nods once. It does not mend things, but it helps."
+            },
+            "g-lie": {
+              "critical-success": "{npc} pales with a new suspicion. That anger turns elsewhere.",
+              "success": "{npc} wavers. It is easier to believe than the truth.",
+              "failure": "{npc} sees through it at once. The trust that was left is gone.",
+              "critical-failure": "{npc} is sickened by the lie. The riders hear of the company that very night."
+            },
+            "g-press": {
+              "critical-success": "{npc} looks up, and for a moment the old friend is back. A hand is held out.",
+              "success": "{npc} breathes out slowly. It is the only promise worth hearing.",
+              "failure": "{npc} has heard such promises before. They were not kept.",
+              "critical-failure": "{npc} hears only more danger coming. The riders soon learn where the company sleeps."
+            },
+            "g-leave": {
+              "auto": "{actor} walks off without another word. Behind, {npc} does not move."
+            }
+          }
+        },
+        "tells": {
+          "text": "{npc} uncrosses both arms at last and sits down on a milestone. The anger has burnt out, and something else is left. It sounds like a warning.",
+          "dialogue": [
+            [
+              "npc",
+              "“The riders said where they were going next. They were loud about it.”"
+            ],
+            ["actor", "“Where?”"],
+            [
+              "npc",
+              "“To the one you are after. They had orders, sealed. I saw the seal.”"
+            ]
+          ],
+          "options": {
+            "x-listen": "“Thank you. We will not forget what this cost you.”",
+            "x-probe": "“Describe the seal. Every detail.”",
+            "x-leave": "“You have given enough. Keep the rest.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} listens to the end and grips an old friend by the shoulder before going. {npc} does not pull away."
+            },
+            "x-probe": {
+              "critical-success": "{npc} remembers the seal down to the crack in the wax. It is a name, and a house, and a date.",
+              "success": "{npc} describes the seal well enough. It belongs to someone the company can find.",
+              "failure": "{npc} cannot remember the seal clearly. The warning will have to do.",
+              "critical-failure": "{npc} grows tired of questions and leaves halfway, still bitter. The riders hear of it."
+            },
+            "x-leave": {
+              "auto": "{actor} stands and thanks {npc}. Nothing more is asked."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The meeting has gone as well as it could, and the friendship has grown.",
+        "success": "The meeting ends well enough, and the company has a friend a little closer.",
+        "failure": "The meeting ends without much gained.",
+        "critical-failure": "The meeting has gone badly, and someone is cooler toward the company now.",
+        "auto": "The company goes its own way.",
+        "pay": {
+          "auto": "The debt is paid, and the coldness eases."
+        },
+        "threaten": {
+          "critical-success": "Fear has replaced friendship, and fear does not last.",
+          "success": "Fear has replaced friendship."
+        },
+        "x-listen": {
+          "auto": "The company knows where the riders went, and a friendship is less broken."
+        },
+        "x-probe": {
+          "critical-success": "The company knows where the riders went, and whose seal they carried.",
+          "success": "The company knows where the riders went, and who sent them.",
+          "failure": "The company knows where the riders went.",
+          "critical-failure": "The company knows where the riders went, and the riders know where it is."
+        },
+        "x-leave": {
+          "auto": "The company leaves a hurt friend in peace."
+        },
+        "t-leave": {
+          "auto": "The company leaves a hurt friend in peace."
+        },
+        "g-leave": {
+          "auto": "The company leaves a hurt friend in peace."
+        }
+      }
     }
   },
   "villains": {
@@ -14126,6 +15083,157 @@
       "rich": [
         "There is a heavy purse too: the company will want for nothing for a while."
       ]
+    }
+  },
+  "talk": {
+    "said": "{actor}: {line}",
+    "labels": {
+      "ask": ["“Tell us what you know.”", "“What have you seen?”"],
+      "flatter": ["“You know this country better than anyone.”"],
+      "press": ["“We need an answer, and we need it now.”"],
+      "lie": ["“We are only travellers, nothing more.”"],
+      "promise": ["“Help us, and you will not regret it.”"],
+      "threaten": ["“It would be better for you to talk.”"],
+      "offer": ["“Take this, for your trouble.”"],
+      "silent": ["“Go on. We are listening.”"],
+      "leave": ["“We will not keep you any longer.”"]
+    },
+    "replies": {
+      "ask": {
+        "auto": ["{Person} takes a moment before answering. The talk goes on."],
+        "critical-success": [
+          "{Person} answers at once, and more freely than expected. The talk takes a good turn."
+        ],
+        "success": [
+          "{Person} thinks it over, then answers. The words have landed."
+        ],
+        "failure": [
+          "{Person} does not answer that. The words have fallen flat."
+        ],
+        "critical-failure": [
+          "{Person} stiffens at the words. The talk has taken a bad turn."
+        ]
+      },
+      "flatter": {
+        "auto": ["{Person} takes a moment before answering. The talk goes on."],
+        "critical-success": [
+          "{Person} answers at once, and more freely than expected. The talk takes a good turn."
+        ],
+        "success": [
+          "{Person} thinks it over, then answers. The words have landed."
+        ],
+        "failure": [
+          "{Person} does not answer that. The words have fallen flat."
+        ],
+        "critical-failure": [
+          "{Person} stiffens at the words. The talk has taken a bad turn."
+        ]
+      },
+      "press": {
+        "auto": ["{Person} takes a moment before answering. The talk goes on."],
+        "critical-success": [
+          "{Person} answers at once, and more freely than expected. The talk takes a good turn."
+        ],
+        "success": [
+          "{Person} thinks it over, then answers. The words have landed."
+        ],
+        "failure": [
+          "{Person} does not answer that. The words have fallen flat."
+        ],
+        "critical-failure": [
+          "{Person} stiffens at the words. The talk has taken a bad turn."
+        ]
+      },
+      "lie": {
+        "auto": ["{Person} takes a moment before answering. The talk goes on."],
+        "critical-success": [
+          "{Person} answers at once, and more freely than expected. The talk takes a good turn."
+        ],
+        "success": [
+          "{Person} thinks it over, then answers. The words have landed."
+        ],
+        "failure": [
+          "{Person} does not answer that. The words have fallen flat."
+        ],
+        "critical-failure": [
+          "{Person} stiffens at the words. The talk has taken a bad turn."
+        ]
+      },
+      "promise": {
+        "auto": ["{Person} takes a moment before answering. The talk goes on."],
+        "critical-success": [
+          "{Person} answers at once, and more freely than expected. The talk takes a good turn."
+        ],
+        "success": [
+          "{Person} thinks it over, then answers. The words have landed."
+        ],
+        "failure": [
+          "{Person} does not answer that. The words have fallen flat."
+        ],
+        "critical-failure": [
+          "{Person} stiffens at the words. The talk has taken a bad turn."
+        ]
+      },
+      "threaten": {
+        "auto": ["{Person} takes a moment before answering. The talk goes on."],
+        "critical-success": [
+          "{Person} answers at once, and more freely than expected. The talk takes a good turn."
+        ],
+        "success": [
+          "{Person} thinks it over, then answers. The words have landed."
+        ],
+        "failure": [
+          "{Person} does not answer that. The words have fallen flat."
+        ],
+        "critical-failure": [
+          "{Person} stiffens at the words. The talk has taken a bad turn."
+        ]
+      },
+      "offer": {
+        "auto": ["{Person} takes a moment before answering. The talk goes on."],
+        "critical-success": [
+          "{Person} answers at once, and more freely than expected. The talk takes a good turn."
+        ],
+        "success": [
+          "{Person} thinks it over, then answers. The words have landed."
+        ],
+        "failure": [
+          "{Person} does not answer that. The words have fallen flat."
+        ],
+        "critical-failure": [
+          "{Person} stiffens at the words. The talk has taken a bad turn."
+        ]
+      },
+      "silent": {
+        "auto": ["{Person} takes a moment before answering. The talk goes on."],
+        "critical-success": [
+          "{Person} answers at once, and more freely than expected. The talk takes a good turn."
+        ],
+        "success": [
+          "{Person} thinks it over, then answers. The words have landed."
+        ],
+        "failure": [
+          "{Person} does not answer that. The words have fallen flat."
+        ],
+        "critical-failure": [
+          "{Person} stiffens at the words. The talk has taken a bad turn."
+        ]
+      },
+      "leave": {
+        "auto": ["{Person} takes a moment before answering. The talk goes on."],
+        "critical-success": [
+          "{Person} answers at once, and more freely than expected. The talk takes a good turn."
+        ],
+        "success": [
+          "{Person} thinks it over, then answers. The words have landed."
+        ],
+        "failure": [
+          "{Person} does not answer that. The words have fallen flat."
+        ],
+        "critical-failure": [
+          "{Person} stiffens at the words. The talk has taken a bad turn."
+        ]
+      }
     }
   }
 }

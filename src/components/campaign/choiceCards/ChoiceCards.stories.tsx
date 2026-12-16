@@ -1,4 +1,8 @@
-import { blockedCampaign, playedCampaign } from '@Test/stubs/Campaign.stubs';
+import {
+  blockedCampaign,
+  playedCampaign,
+  talkCampaign,
+} from '@Test/stubs/Campaign.stubs';
 import { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 import { characterOf } from '../../../content/campaign';
@@ -66,6 +70,17 @@ export const Blocked: Story = {
     return {
       options: renderDecision(b.state, b.campaign, 'en')!.options,
       characterOf: (m: string) => characterOf(b.campaign, m),
+    };
+  })(),
+};
+
+/** Spec 022 stage 2: a conversation's replies, each with its kind; one is weighed by a skill. */
+export const Conversation: Story = {
+  args: (() => {
+    const c = talkCampaign('talk-hermit', 'open', 0);
+    return {
+      options: renderDecision(c.state, c.campaign, 'en')!.options,
+      characterOf: (m: string) => characterOf(c.campaign, m),
     };
   })(),
 };

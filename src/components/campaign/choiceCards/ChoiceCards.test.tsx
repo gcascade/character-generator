@@ -2,6 +2,7 @@ import {
   clueCampaign,
   favourCampaign,
   playedCampaign,
+  talkCampaign,
 } from '@Test/stubs/Campaign.stubs';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -79,5 +80,23 @@ describe('ChoiceCards (spec 020 stage 6)', () => {
       screen.getByRole('button', { name: new RegExp(open[0].label) }),
     );
     expect(onChoose).toHaveBeenCalledWith(open[0].index);
+  });
+
+  it('shows a conversation’s replies with the kind of reply, quoted (spec 022 stage 2)', () => {
+    const { campaign, state } = talkCampaign('talk-hermit', 'open', 0);
+    const decision = renderDecision(state, campaign, 'en')!;
+    render(
+      <ChoiceCards
+        kind="situation"
+        options={decision.options}
+        onChoose={vi.fn()}
+        characterOf={(m) => characterOf(campaign, m)}
+      />,
+    );
+    expect(screen.getByText('Flatter')).toBeVisible();
+    expect(screen.getByText('Threaten')).toBeVisible();
+    expect(screen.getByText('Leave')).toBeVisible();
+    expect(screen.getAllByRole('button')).toHaveLength(4);
+    expect(screen.getByRole('list').textContent).not.toMatch(/\d+ ?%/);
   });
 });

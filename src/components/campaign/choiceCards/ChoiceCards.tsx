@@ -89,6 +89,14 @@ const useDetail = () => {
           o.price !== undefined ? t('campaign.price', { price: o.price }) : '',
       };
     }
+    // Spec 022 stage 2: a reply in a conversation says what kind of reply it is (and its skill when it is weighed).
+    if (o.reply) {
+      const skill = o.skill ? skillName(o.skill, locale) : '';
+      return {
+        tags: [t(`campaign.reply.${o.reply}`), skill].filter(Boolean),
+        text: '',
+      };
+    }
     // A scene, the watch: the approach and the skill, never the odds.
     const approach = o.approach ? t(`campaign.approach.${o.approach}`) : '';
     const skill = o.skill ? skillName(o.skill, locale) : '';

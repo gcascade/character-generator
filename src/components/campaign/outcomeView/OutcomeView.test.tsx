@@ -211,4 +211,30 @@ describe('OutcomeView (spec 018)', () => {
     expect(screen.getByText('The dark hid them.')).toBeVisible();
     expect(screen.queryByText(/counted against/)).toBeNull();
   });
+
+  it('shows a reply as the company’s bubble, with no roll and no seal (spec 022 stage 2)', () => {
+    render(
+      <OutcomeView
+        entry={{
+          kind: 'situation',
+          chosen: 0,
+          option: 't-flatter',
+          outcome: 'auto',
+          effects: [],
+          index: 6,
+        }}
+        text="The old man snorts, but his shoulders loosen."
+        campaign={campaign}
+        said={{ speaker: 'actor', name: 'Korvus', text: '“You are brave.”' }}
+      />,
+    );
+    expect(screen.getByText('“You are brave.”')).toBeVisible();
+    expect(screen.getByText('Korvus')).toBeVisible();
+    expect(
+      screen.getByText('The old man snorts, but his shoulders loosen.'),
+    ).toBeVisible();
+    expect(
+      screen.getByRole('img', { name: 'Done', hidden: true }),
+    ).not.toBeVisible();
+  });
 });
