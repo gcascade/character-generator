@@ -11253,6 +11253,769 @@
           "auto": "The company leaves a hurt friend in peace."
         }
       }
+    },
+    "talk-guild": {
+      "nodes": {
+        "start": {
+          "text": "A clerk of {faction} is pinning a notice to the guild’s door: a caravan to load before dark, short of hands. The pay is fair, and the guild remembers who helps it. The masters are watching from a window. In this town, nothing is bought or sold without them.",
+          "options": {
+            "work": "Load the caravan",
+            "haggle": "Talk terms with the masters"
+          },
+          "outcomes": {
+            "work": {
+              "critical-success": "{actor} works the company like a team of oxen, and the caravan leaves early. {Faction} pays double, and says so loudly.",
+              "success": "{actor} sweats through the afternoon with the rest. The guild pays, and nods.",
+              "failure": "{actor} drops a crate of bottles. The day ends sore and unpaid.",
+              "critical-failure": "{actor} breaks an axle. The guild sends the bill and a dirty look."
+            },
+            "haggle": {
+              "auto": "A steward in a fur collar comes down from the window and sits at the long table. She lays a ledger open between them and waits."
+            }
+          }
+        },
+        "open": {
+          "text": "The steward runs a finger down a column of figures. Every hand in this town is written somewhere in that book. She does not look up yet.",
+          "dialogue": [
+            [
+              "person",
+              "“The masters are busy. I speak for them, and I am busy too.”"
+            ],
+            [
+              "person",
+              "“So, strangers. What does the road want from the guild?”"
+            ]
+          ],
+          "options": {
+            "t-ask": "“Work, and a fair word about who pays for what in this town.”",
+            "t-flatter": "“They say nothing moves here unless your book allows it.”",
+            "t-threaten": "“Some ledgers would interest the watch more than they interest us.”",
+            "t-leave": "“We will not take more of your time.”"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "The steward closes the ledger on one finger. Fair words, she says, are the dearest thing the guild sells."
+            },
+            "t-flatter": {
+              "auto": "The steward allows herself a thin smile. Flattery is cheap, but it is not nothing."
+            },
+            "t-threaten": {
+              "critical-success": "The steward goes very still, then shuts the book. She decides that friends of the guild should be kept close.",
+              "success": "The steward weighs the threat like a coin. It is worth a little honesty, she decides.",
+              "failure": "The steward only laughs. Half the watch owes the guild money.",
+              "critical-failure": "The steward rings a bell, and two porters see the company to the street. The masters will hear of this."
+            },
+            "t-leave": {
+              "auto": "The company leaves the steward to her figures. She has already turned the page."
+            }
+          }
+        },
+        "guarded": {
+          "text": "The steward folds her hands on the ledger. The guild has been robbed before by people with honest faces. Nothing comes free across this table.",
+          "dialogue": [
+            [
+              "person",
+              "“Everyone wants a fair word. Fair words cost the guild its edge.”"
+            ],
+            [
+              "person",
+              "“Give me a reason to write your name in the good column.”"
+            ]
+          ],
+          "options": {
+            "g-offer": "“Our dues, paid in advance, for the guild’s good will.”",
+            "g-lie": "“We carry letters for the guild in the capital. They will want to know how we were received.”",
+            "g-press": "“Whoever is behind the trouble on the roads is costing the guild more than us.”",
+            "g-leave": "“Then we will find our work elsewhere.”"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "The steward counts the coins twice and writes something in the margin. The good column, it seems."
+            },
+            "g-lie": {
+              "critical-success": "The steward straightens at the mention of the capital. Suddenly the guild has a great deal to say.",
+              "success": "The steward hesitates, then decides it costs little to be careful. She leans in.",
+              "failure": "The steward asks for the letters. There are none, and the table grows colder.",
+              "critical-failure": "The steward knows every seal of the capital’s guild, and says so loudly. The company is shown out."
+            },
+            "g-press": {
+              "critical-success": "The steward turns back several pages to the losses. Then she nods slowly.",
+              "success": "The steward taps the ledger. Losses are the one argument the guild always hears.",
+              "failure": "The steward shrugs. The guild has survived worse roads than these.",
+              "critical-failure": "The steward takes the lecture badly and closes the book. By evening, the guild calls the company trouble."
+            },
+            "g-leave": {
+              "auto": "The company leaves the long table. The steward does not look up."
+            }
+          }
+        },
+        "tells": {
+          "text": "The steward lowers her voice and turns the ledger around. Some names in it are not merchants. She points to one of them.",
+          "dialogue": [
+            [
+              "person",
+              "“These carts went out under the guild’s seal. Nobody here sent them.”"
+            ],
+            [
+              "person",
+              "“Load the morning caravan, and the guild pays. Ask about those carts, and the guild remembers you.”"
+            ]
+          ],
+          "options": {
+            "x-listen": "“We will load the caravan, and keep this between us.”",
+            "x-probe": "“Where did those carts go, and who signed for them?”",
+            "x-leave": "“We have heard enough. Good day.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "The steward writes the company into the morning’s work, and adds, lower, what the caravans have seen of the enemy. The guild pays, and the guild remembers."
+            },
+            "x-probe": {
+              "critical-success": "The steward finds the signature and the road it led to. It ends at the enemy’s door.",
+              "success": "The steward finds where the carts went. It is a thread worth following.",
+              "failure": "The steward finds nothing more in the book. The carts left no trace.",
+              "critical-failure": "The steward digs too loudly in the old books. Someone in the guild does not like the questions."
+            },
+            "x-leave": {
+              "auto": "The company stands before the deal is struck. The steward closes the ledger with a sigh."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The guild counts the company among its friends.",
+        "success": "The guild knows the company’s name.",
+        "failure": "The guild has no use for the company today.",
+        "critical-failure": "The guild has a grudge against the company.",
+        "x-listen": {
+          "auto": "The guild counts the company among those it pays."
+        },
+        "x-probe": {
+          "critical-success": "The guild counts the company among its friends, and the enemy has lost a road.",
+          "success": "The guild counts the company among its friends, with a lead to follow.",
+          "failure": "The guild counts the company among those it pays.",
+          "critical-failure": "The guild pays, but someone in it is watching the company now."
+        },
+        "x-leave": {
+          "auto": "The company leaves the guild with nothing promised on either side."
+        },
+        "t-leave": {
+          "auto": "The company leaves the guild with nothing promised on either side."
+        },
+        "g-leave": {
+          "auto": "The company leaves the guild with nothing promised on either side."
+        }
+      },
+      "person": "the guild’s steward"
+    },
+    "talk-temple": {
+      "nodes": {
+        "start": {
+          "text": "The bells of {faction} ring for a feast day, and the square is full of candles. The priests are short of hands for the procession, and of coin for the poor. The order is old here, and proud, and keeps a long memory. A novice asks whether the strangers would help, one way or the other.",
+          "options": {
+            "rite": "Walk in the procession",
+            "donate": "Give to the poor box"
+          },
+          "outcomes": {
+            "rite": {
+              "critical-success": "{actor} carries a banner and knows every hymn. The priests bless the company, and its fevers with it.",
+              "success": "{actor} walks the whole procession without a misstep. The priests take note.",
+              "failure": "{actor} walks. The procession forgets the company the moment it ends.",
+              "critical-failure": "{actor} drops the banner in the mud. The priests say nothing, which is worse."
+            },
+            "donate": {
+              "auto": "An old priest leaves the altar and comes to meet the company in the nave. He keeps his hands in his sleeves and his eyes on every face."
+            }
+          }
+        },
+        "open": {
+          "text": "Candles burn low along the walls. The old priest has heard a great many confessions and believed few of them. He waits for the company to speak first.",
+          "dialogue": [
+            [
+              "person",
+              "“Travellers come here for two things. Shelter, or forgiveness.”"
+            ],
+            ["person", "“Which is it you are after?”"]
+          ],
+          "options": {
+            "t-ask": "“Shelter for a night, and whatever the temple hears of the road.”",
+            "t-flatter": "“Even on the road, people speak of this temple’s kindness.”",
+            "t-threaten": "“A temple that shelters the enemy’s people might lose its roof.”",
+            "t-leave": "“We will pray elsewhere, father.”"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "The old priest nods slowly. Shelter is easy, he says, but the road’s news is heavier."
+            },
+            "t-flatter": {
+              "auto": "The old priest smiles despite himself. Kindness is rarely mentioned to his face."
+            },
+            "t-threaten": {
+              "critical-success": "The old priest pales, then sighs. He has been afraid of the wrong people for too long.",
+              "success": "The old priest looks at the altar for a long moment. Then he decides to talk.",
+              "failure": "The old priest does not blink. The temple has outlived worse threats.",
+              "critical-failure": "The old priest raises his voice, and the faithful turn to stare. The company leaves under their eyes."
+            },
+            "t-leave": {
+              "auto": "The company bows and leaves the nave. The old priest goes back to his candles."
+            }
+          }
+        },
+        "guarded": {
+          "text": "The old priest draws his hands from his sleeves and folds them. The temple shelters everyone, and so it has learnt to be careful. His face gives nothing away.",
+          "dialogue": [
+            [
+              "person",
+              "“Many come in with soft words and leave with the silver.”"
+            ],
+            ["person", "“What will you give the temple, besides words?”"]
+          ],
+          "options": {
+            "g-offer": "“An offering for the poor who sleep on your steps.”",
+            "g-lie": "“We were sent by the order’s house in the hills. They asked us to see how you fare.”",
+            "g-press": "“If the enemy wins, there will be nobody left to shelter.”",
+            "g-leave": "“Then we will not trouble the temple further.”"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "The old priest takes the coins to the poor box himself. When he comes back, his face has softened."
+            },
+            "g-lie": {
+              "critical-success": "The old priest brightens at news of his order. He has a great deal to tell his brothers’ messengers.",
+              "success": "The old priest hesitates, then believes it. He has wanted news from the hills for a long time.",
+              "failure": "The old priest asks after a brother in the hills by name. Nobody knows him, and the silence says enough.",
+              "critical-failure": "The old priest knows every face of his order, and none of these. He asks the company to leave holy ground."
+            },
+            "g-press": {
+              "critical-success": "The old priest closes his eyes, then opens them clear. He will help, whatever it costs.",
+              "success": "The old priest looks at the sleepers on the steps. Then he nods.",
+              "failure": "The old priest has heard that sermon from better preachers. He is not moved.",
+              "critical-failure": "The old priest takes it as a threat to his flock. The faithful hear of the company before nightfall."
+            },
+            "g-leave": {
+              "auto": "The company leaves the temple. Behind, the doors close softly."
+            }
+          }
+        },
+        "tells": {
+          "text": "The old priest leads the company to a bench behind the altar, where the candles do not reach. He speaks low, as if to the floor. What he says is not a sermon.",
+          "dialogue": [
+            [
+              "person",
+              "“There is a cell at the back. Sleep there tonight, and the sisters will see to your hurts.”"
+            ],
+            [
+              "person",
+              "“And there is a woman who comes to confess every week. What she confesses would interest you.”"
+            ]
+          ],
+          "options": {
+            "x-listen": "“We accept the cell, father, with thanks.”",
+            "x-probe": "“Tell us about the woman. What does she confess?”",
+            "x-leave": "“Some confessions should stay in the temple.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "The company sleeps behind the altar, and the sisters are kind. The temple will remember the visit."
+            },
+            "x-probe": {
+              "critical-success": "The old priest tells it all, and it is about the enemy’s plans. He looks lighter for it.",
+              "success": "The old priest tells enough to follow. The woman serves someone close to the enemy.",
+              "failure": "The old priest stops halfway, ashamed. The secret of the confession holds.",
+              "critical-failure": "The old priest tells, then regrets it aloud before his whole flock. The faithful turn their backs on the company."
+            },
+            "x-leave": {
+              "auto": "The company thanks the old priest and asks nothing more. He seems grateful for it."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The order counts the company among its friends.",
+        "success": "The order knows the company’s name.",
+        "failure": "The feast goes on without the company.",
+        "critical-failure": "The order remembers the company, and not kindly.",
+        "x-listen": {
+          "auto": "The temple counts the company among its guests."
+        },
+        "x-probe": {
+          "critical-success": "The temple counts the company among its guests, and the enemy has lost a secret.",
+          "success": "The temple counts the company among its guests, with a lead to follow.",
+          "failure": "The temple counts the company among its guests.",
+          "critical-failure": "The company leaves the temple rested, and frowned upon."
+        },
+        "x-leave": {
+          "auto": "The company leaves the temple as it came."
+        },
+        "t-leave": {
+          "auto": "The company leaves the temple as it came."
+        },
+        "g-leave": {
+          "auto": "The company leaves the temple as it came."
+        }
+      },
+      "person": "the old priest"
+    },
+    "talk-house": {
+      "nodes": {
+        "start": {
+          "text": "An invitation comes on heavy paper: {faction} gives a dinner tonight, and would be honoured by the presence of the travellers everyone is talking about. Such houses collect guests the way others collect coins. The old families know everything that happens between here and the coast. Their cellars, it is said, know even more.",
+          "options": {
+            "dine": "Attend the dinner",
+            "spy": "Search the house during the dinner"
+          },
+          "outcomes": {
+            "dine": {
+              "auto": "The company is shown to the table between a wine merchant and a magistrate. At its head, the lady of the house raises her glass to the newcomers."
+            },
+            "spy": {
+              "critical-success": "{actor} finds the study, the letters and a purse nobody will miss. One letter bears the adversary’s seal.",
+              "success": "{actor} reads the letters on the desk. Puts them back exactly where they were.",
+              "failure": "{actor} is found in the wrong corridor. Walked back to the table.",
+              "critical-failure": "{actor} is caught with a letter in hand. The house calls the watch."
+            }
+          }
+        },
+        "open": {
+          "text": "Silver glints under the candles, and every guest is listening while pretending not to. The lady of the house has invited the company for a reason. She has not said which yet.",
+          "dialogue": [
+            [
+              "person",
+              "“Travellers at my table. How refreshing, after a season of cousins.”"
+            ],
+            [
+              "person",
+              "“Do tell us about the road. Everyone here is dying to know.”"
+            ]
+          ],
+          "options": {
+            "t-ask": "“Gladly, my lady. But tell us first who in this town fears the road.”",
+            "t-flatter": "“Nobody on the road keeps a table like this one.”",
+            "t-threaten": "“Some of your guests have friends we have met on the road, my lady.”",
+            "t-leave": "“Forgive us, we must take our leave early.”"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "The lady of the house laughs and sets down her glass. A question for a question, she says, how very bold."
+            },
+            "t-flatter": {
+              "auto": "The lady of the house glows, and the magistrate scowls. Flattery is the custom here."
+            },
+            "t-threaten": {
+              "critical-success": "The table goes quiet, and the lady of the house smiles sharply. She likes guests with teeth.",
+              "success": "The lady of the house glances at one guest, then another. She decides to talk sooner than planned.",
+              "failure": "The lady of the house laughs as if it were a joke. Her guests laugh with her, loudly.",
+              "critical-failure": "The lady of the house rises, and the dinner is over. The company leaves to whispers."
+            },
+            "t-leave": {
+              "auto": "The company leaves the table before the dessert. Behind, the talk resumes at once."
+            }
+          }
+        },
+        "guarded": {
+          "text": "The lady of the house turns her glass slowly in her fingers. Her guests are her allies and her rivals, and every word at this table will be repeated. She is careful.",
+          "dialogue": [
+            [
+              "person",
+              "“Everyone at this table has something to sell. What are you selling?”"
+            ],
+            ["person", "“Amuse me, and I may be useful to you.”"]
+          ],
+          "options": {
+            "g-offer": "“A gift for the house, from the road, with our respects.”",
+            "g-lie": "“We serve a great house of the capital. It is looking for friends in this town.”",
+            "g-press": "“The trouble on the roads will reach your table soon enough, my lady.”",
+            "g-leave": "“We have nothing to sell tonight. Thank you for the dinner.”"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "The lady of the house accepts the gift with practised delight. The guests take note of it."
+            },
+            "g-lie": {
+              "critical-success": "The lady of the house leans forward at the word capital. Now the company is worth whispering to.",
+              "success": "The lady of the house raises an eyebrow, and believes it enough. She lowers her voice.",
+              "failure": "The lady of the house asks which house, and the answer comes too slowly. Her smile cools.",
+              "critical-failure": "The magistrate knows every great house of the capital, and says so before the whole table. The dinner ends badly."
+            },
+            "g-press": {
+              "critical-success": "The lady of the house stops smiling, and for a moment looks afraid. Then she nods.",
+              "success": "The lady of the house glances at the windows. The road is closer than her guests think.",
+              "failure": "The lady of the house sighs. Gloom is so tiresome at dinner.",
+              "critical-failure": "The lady of the house takes it as an insult to her table. By morning, every house in town has heard of it."
+            },
+            "g-leave": {
+              "auto": "The company thanks the lady of the house and leaves. She does not rise."
+            }
+          }
+        },
+        "tells": {
+          "text": "After the dessert, the lady of the house takes the company aside into a cold gallery. The guests are out of hearing. Her voice is quite different now.",
+          "dialogue": [
+            [
+              "person",
+              "“One of my guests tonight dines with the enemy’s people every other week.”"
+            ],
+            [
+              "person",
+              "“I will not say which. But I will say where they meet.”"
+            ]
+          ],
+          "options": {
+            "x-listen": "“Where they meet is enough, my lady.”",
+            "x-probe": "“And who pays for those dinners?”",
+            "x-leave": "“We would rather not know, my lady.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "The lady of the house names a place and a night, then goes back to her guests. The house will remember the favour."
+            },
+            "x-probe": {
+              "critical-success": "The lady of the house names the payer, and hands over a purse to see it settled. The house is very much in earnest.",
+              "success": "The lady of the house names the payer, very softly. It is someone the company can find.",
+              "failure": "The lady of the house does not know who pays. That, she says, is the whole problem.",
+              "critical-failure": "The question is heard from the doorway. Someone at the dinner now knows what the company is after."
+            },
+            "x-leave": {
+              "auto": "The company takes its leave in the gallery. The lady of the house watches it go, puzzled."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company leaves with a powerful friend.",
+        "success": "The company leaves with something learned.",
+        "failure": "The company leaves at midnight, no wiser.",
+        "critical-failure": "The company leaves in a hurry.",
+        "x-listen": {
+          "auto": "The house counts the company among its guests, and knows where to look."
+        },
+        "x-probe": {
+          "critical-success": "The house counts the company among its friends, and pays it to finish the matter.",
+          "success": "The house counts the company among its friends, with a name to follow.",
+          "failure": "The house counts the company among its guests, and knows where to look.",
+          "critical-failure": "The house counts the company among its guests, but someone else at the table is watching."
+        },
+        "x-leave": {
+          "auto": "The company leaves the dinner with nothing but a good meal."
+        },
+        "t-leave": {
+          "auto": "The company leaves the dinner with nothing but a good meal."
+        },
+        "g-leave": {
+          "auto": "The company leaves the dinner with nothing but a good meal."
+        }
+      },
+      "person": "the lady of the house"
+    },
+    "talk-audience": {
+      "nodes": {
+        "start": {
+          "text": "A messenger in the town’s colours finds the company at the gate. {Ruler} has heard of it, and wishes to see it. The hall is plain and warm, with petitioners waiting on benches. When the company’s turn comes, the questions are friendly, but they are questions all the same. A word of help could be had here, or a debt of gratitude.",
+          "options": {
+            "ask": "Ask for help against the adversary",
+            "serve": "Offer the town a service"
+          },
+          "outcomes": {
+            "ask": {
+              "auto": "A chamberlain with a staff of office comes out to meet the company in the antechamber. Nobody reaches the seat of power without passing him first."
+            },
+            "serve": {
+              "critical-success": "{actor} offers the company’s help with a quarrel at the mill, and settles it by evening. The town talks of nothing else, and a reward follows.",
+              "success": "{actor} offers a gift and a pair of hands. The town remembers both.",
+              "failure": "{actor} pays for a feast nobody came to. The coins are gone, and that is all.",
+              "critical-failure": "The gift is taken as a bribe. {Ruler} sends it back, and the clerks write the company’s name in a ledger."
+            }
+          }
+        },
+        "open": {
+          "text": "Petitioners line the benches of the antechamber, some of them since dawn. The chamberlain decides who goes in and who goes home. He studies the company from boots to collars.",
+          "dialogue": [
+            [
+              "person",
+              "“Everyone on these benches has urgent business. Most of it is not.”"
+            ],
+            [
+              "person",
+              "“Tell me yours, and I will judge whether it goes further.”"
+            ]
+          ],
+          "options": {
+            "t-ask": "“News from the road that the town’s ruler should hear before the enemy acts.”",
+            "t-flatter": "“They say nothing reaches the throne that you have not weighed first.”",
+            "t-threaten": "“If the ruler learns later that you kept us waiting, it will be your head.”",
+            "t-leave": "“We will come back another day.”"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "The chamberlain taps his staff on the floor, once. News of the enemy is a heavier matter than most."
+            },
+            "t-flatter": {
+              "auto": "The chamberlain straightens, pleased despite himself. He hears that rarely from petitioners."
+            },
+            "t-threaten": {
+              "critical-success": "The chamberlain blanches and lowers his staff. He decides the company should not be kept waiting.",
+              "success": "The chamberlain weighs the risk to his own position. He leans closer.",
+              "failure": "The chamberlain smiles thinly. He has kept dukes waiting, and still has his head.",
+              "critical-failure": "The chamberlain calls the guard, and the company is shown out past the petitioners. The court will hear of the scene."
+            },
+            "t-leave": {
+              "auto": "The company leaves the benches to the other petitioners. The chamberlain calls the next one."
+            }
+          }
+        },
+        "guarded": {
+          "text": "The chamberlain plants his staff and blocks the door with his body. He has heard every story ever told in this antechamber. His face says so.",
+          "dialogue": [
+            ["person", "“News of the enemy. How very original.”"],
+            [
+              "person",
+              "“The ruler’s time is precious. What makes yours worth it?”"
+            ]
+          ],
+          "options": {
+            "g-offer": "“A contribution to the court’s expenses, for your trouble.”",
+            "g-lie": "“We come from the capital, at the crown’s request.”",
+            "g-press": "“The enemy’s people are already in this town. Waiting helps nobody but them.”",
+            "g-leave": "“Then we will not waste the court’s time.”"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "The chamberlain makes the coins disappear without looking at them. The door, it seems, has opened a little."
+            },
+            "g-lie": {
+              "critical-success": "The chamberlain bows deeply at the word crown. The company is suddenly very welcome.",
+              "success": "The chamberlain hesitates, then decides not to risk offending the capital. He steps aside a little.",
+              "failure": "The chamberlain asks for the crown’s letter. There is none, and he sighs.",
+              "critical-failure": "The chamberlain knows the crown’s messengers by name, and none of these. He has the company thrown out."
+            },
+            "g-press": {
+              "critical-success": "The chamberlain looks around the antechamber at the faces on the benches. Then he opens the door himself.",
+              "success": "The chamberlain frowns, troubled. He has noticed strangers at court too.",
+              "failure": "The chamberlain has heard that warning every week this season. It moves him no more.",
+              "critical-failure": "The chamberlain takes it as a slur on the court’s guard. The ruler hears an unflattering account of the company."
+            },
+            "g-leave": {
+              "auto": "The company leaves the antechamber. The chamberlain does not watch it go."
+            }
+          }
+        },
+        "tells": {
+          "text": "The chamberlain leads the company through a side door into a quiet passage. The ruler will see them, he says, but first he has something of his own to say. He looks over his shoulder before he speaks.",
+          "dialogue": [
+            [
+              "person",
+              "“The ruler will hear you, and will be grateful. Gratitude here is real.”"
+            ],
+            [
+              "person",
+              "“But someone at court reads every letter that goes out to the roads. I want to know who.”"
+            ]
+          ],
+          "options": {
+            "x-listen": "“Take us to the ruler. We will keep our eyes open at court.”",
+            "x-probe": "“Then tell us who you suspect, and why.”",
+            "x-leave": "“Court quarrels are not ours. We will go.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "The ruler hears the company out and thanks it warmly. The chamberlain nods from the door."
+            },
+            "x-probe": {
+              "critical-success": "The chamberlain names his suspect, and the ruler rewards the company for the warning. The court is safer for it.",
+              "success": "The chamberlain names his suspect, and the ruler listens closely. The townsfolk hear the company did the court a service.",
+              "failure": "The chamberlain cannot name anyone after all. The audience goes well enough.",
+              "critical-failure": "The chamberlain’s suspicion is spoken too loudly in the passage. The wrong ears hear it."
+            },
+            "x-leave": {
+              "auto": "The company turns back before reaching the throne. The chamberlain stares after it, baffled."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company leaves the hall with friends in high places.",
+        "success": "The company leaves the hall better known.",
+        "failure": "The company leaves the hall no wiser.",
+        "critical-failure": "The company leaves the hall under watchful eyes.",
+        "x-listen": {
+          "auto": "The ruler knows the company’s name, and thinks well of it."
+        },
+        "x-probe": {
+          "critical-success": "The ruler knows the company’s name, and has paid it for a warning.",
+          "success": "The ruler knows the company’s name, and so does the town.",
+          "failure": "The ruler knows the company’s name, and thinks well of it.",
+          "critical-failure": "The ruler knows the company’s name, and so does someone who should not."
+        },
+        "x-leave": {
+          "auto": "The company leaves the court without being heard."
+        },
+        "t-leave": {
+          "auto": "The company leaves the court without being heard."
+        },
+        "g-leave": {
+          "auto": "The company leaves the court without being heard."
+        }
+      },
+      "person": "the chamberlain"
+    },
+    "talk-market": {
+      "nodes": {
+        "start": {
+          "text": "It is market day, and the square is full: smoked hams, sacks of beans, wheels of cheese, bread still warm. Merchants shout their prices, and every one of them has spotted the company's empty packs. A pickpocket or two drifts through the crowd. Somewhere, a pig has escaped, and nobody is trying very hard to catch it.",
+          "options": {
+            "buy": "Buy food for the road",
+            "haggle": "Haggle hard",
+            "work": "Unload carts for a meal"
+          },
+          "outcomes": {
+            "buy": {
+              "auto": "The packs are filled with bread, cheese and smoked meat. For the first time in days, nobody worries about the next meal."
+            },
+            "haggle": {
+              "auto": "The company stops at a stall heaped with sacks of spice and dried fruit. The seller, a broad woman with flour on her sleeves, looks the company over and names no price yet."
+            },
+            "work": {
+              "critical-success": "{actor} unloads three carts before noon. The grateful merchants pay in food and coin.",
+              "success": "A morning of hard work, paid in bread and sausage. Backs ache, but bellies are full.",
+              "failure": "The work is long and the pay is meagre. Still, it is better than nothing.",
+              "critical-failure": "A barrel slips and lands on {actor}'s foot. The merchant blames the company for the broken barrel."
+            }
+          }
+        },
+        "open": {
+          "text": "The market roars on every side. The spice seller has seen every kind of buyer and can smell the ones with empty purses. She folds her arms and waits.",
+          "dialogue": [
+            [
+              "person",
+              "“Road dust on your boots. You will want food that keeps.”"
+            ],
+            [
+              "person",
+              "“Good food that keeps is dear this season. Ask, and we will see.”"
+            ]
+          ],
+          "options": {
+            "t-ask": "“Provisions for the road, at a price that leaves us something to walk on.”",
+            "t-flatter": "“Best stall in the market, they told us at the gate.”",
+            "t-threaten": "“We could tell the market warden about your scales.”",
+            "t-leave": "“We will look around first.”"
+          },
+          "outcomes": {
+            "t-ask": {
+              "auto": "The spice seller sniffs and pats a sack. A fair question, she says, deserves a fair start."
+            },
+            "t-flatter": {
+              "auto": "The spice seller laughs loudly enough to turn heads. She knows it is true, and likes to hear it."
+            },
+            "t-threaten": {
+              "critical-success": "The spice seller glances at her scales and turns pale. The price comes down before anyone asks.",
+              "success": "The spice seller grumbles about honest folk. Still, she would rather not see the warden today.",
+              "failure": "The spice seller shrugs. The warden is her cousin.",
+              "critical-failure": "The spice seller shouts thief at the top of her voice, and half the market turns. The company leaves with nothing but stares."
+            },
+            "t-leave": {
+              "auto": "The company moves on to the next stall. The spice seller is already calling to someone else."
+            }
+          }
+        },
+        "guarded": {
+          "text": "The spice seller rests both fists on her sacks. Travellers bargain hard and never come back, so she gives them nothing. Her prices are written in chalk, and the chalk is fresh.",
+          "dialogue": [
+            [
+              "person",
+              "“Everybody wants a good price. My children want to eat too.”"
+            ],
+            ["person", "“Give me a reason to lose money on you.”"]
+          ],
+          "options": {
+            "g-offer": "“Something for your children, on top of the price.”",
+            "g-lie": "“We buy for a great caravan behind us. Treat us well, and it will buy here too.”",
+            "g-press": "“The roads are closing. Soon there will be no buyers at all.”",
+            "g-leave": "“Then we will buy somewhere else.”"
+          },
+          "outcomes": {
+            "g-offer": {
+              "auto": "The spice seller pockets the coin for her children and rubs out a number in chalk. The new one is kinder."
+            },
+            "g-lie": {
+              "critical-success": "The spice seller’s eyes shine at the thought of a whole caravan. She starts filling sacks before the price is settled.",
+              "success": "The spice seller looks down the road, half believing it. She softens a little.",
+              "failure": "The spice seller looks down the road at the empty gate. No caravan, and no discount.",
+              "critical-failure": "The spice seller has heard of the great caravan before, from every cheat in the land. She tells the neighbouring stalls."
+            },
+            "g-press": {
+              "critical-success": "The spice seller goes quiet, thinking of the closed roads. Then she rubs out a whole line of chalk.",
+              "success": "The spice seller sighs. Fewer carts come every week, and she knows it.",
+              "failure": "The spice seller has heard that before. The roads always open again.",
+              "critical-failure": "The spice seller takes it for doom-mongering and says so loudly. The market thinks the company is bad luck."
+            },
+            "g-leave": {
+              "auto": "The company walks away from the stall. The spice seller does not call it back."
+            }
+          }
+        },
+        "tells": {
+          "text": "The spice seller weighs out the provisions with a lighter hand than her chalk promised. While she ties the sacks, she starts to talk. Market people hear everything.",
+          "dialogue": [
+            [
+              "person",
+              "“There. Good food, and you did not pay for the dust in it.”"
+            ],
+            [
+              "person",
+              "“And since you are going that way: strange buyers have been through here. They buy too much, and pay too well.”"
+            ]
+          ],
+          "options": {
+            "x-listen": "“Thank you. We will take the sacks and go.”",
+            "x-probe": "“What did those strange buyers want, exactly?”",
+            "x-leave": "“Keep the gossip. Just the sacks, please.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "The company shoulders the sacks, well fed for the road. The spice seller waves it off with a last piece of market gossip about the enemy."
+            },
+            "x-probe": {
+              "critical-success": "The spice seller remembers everything, and tells the whole market how well the company treated her. The town is warmer for it.",
+              "success": "The spice seller describes the strange buyers well. They serve the enemy, and they went north.",
+              "failure": "The spice seller cannot remember much about them. They paid, and that was all she cared about.",
+              "critical-failure": "The questions are asked too loudly between the stalls. The market starts gossiping about the company instead."
+            },
+            "x-leave": {
+              "auto": "The company takes the sacks and leaves the gossip at the stall. The spice seller shrugs."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The packs are full, and the market even paid the company for it.",
+        "success": "The company leaves the market with food for many days.",
+        "failure": "The market was hard, and the company leaves with little food.",
+        "critical-failure": "The market leaves the company nearly empty-handed, and the stallholders talking.",
+        "buy": {
+          "auto": "The purchases are made, and the packs are full again."
+        },
+        "x-listen": {
+          "auto": "The company leaves the market with full sacks."
+        },
+        "x-probe": {
+          "critical-success": "The company leaves the market with full sacks and a good name.",
+          "success": "The company leaves the market with full sacks and a lead.",
+          "failure": "The company leaves the market with full sacks.",
+          "critical-failure": "The company leaves the market with full sacks, and the market talking."
+        },
+        "x-leave": {
+          "auto": "The company leaves the stall with empty hands."
+        },
+        "t-leave": {
+          "auto": "The company leaves the stall with empty hands."
+        },
+        "g-leave": {
+          "auto": "The company leaves the stall with empty hands."
+        }
+      },
+      "leave": ["The company leaves the market square and its smells behind."],
+      "person": "the spice seller"
     }
   },
   "villains": {

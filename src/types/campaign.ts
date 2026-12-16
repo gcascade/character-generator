@@ -1084,7 +1084,15 @@ export type Tuning = {
     { gold: [number, number]; item: number; rare: number }
   >;
   /** Spec 022 stage 2: how a stranger feels when a conversation opens (weights of −1, 0 and +1). */
-  talk: { moods: [number, number, number] };
+  /**
+   * Spec 022 stage 2: a stranger's humour (cold, even, warm). Stage 3: in town, each point of regard multiplies the
+   * cold or warm weight by `lean`; a talk that ends warmer or colder moves the regard with chance `regardChance`.
+   */
+  talk: {
+    moods: [number, number, number];
+    lean?: number;
+    regardChance?: number;
+  };
   /** Spec 020 stage 3: the sky's weights per season, and what it does to rolls (`'*'` = every other skill). */
   sky: {
     weights: Record<

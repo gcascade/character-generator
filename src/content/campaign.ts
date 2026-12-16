@@ -81,10 +81,17 @@ import {
   hasInfiltration,
   hasPace,
   hasTalk,
+  hasTownTalk,
   PLOT_RULES,
   rulesOf,
 } from './campaignPlot';
-import { clampMood, nextOf, openingMood } from './campaignTalk';
+import {
+  clampMood,
+  isTownTalk,
+  nextOf,
+  openingMood,
+  townTalkRegard,
+} from './campaignTalk';
 import { drawOf, G, happens, jittered, rising } from './campaignGrades';
 import {
   notePace,
@@ -116,6 +123,8 @@ import {
   greetingsOf,
   hasLivingTowns,
   refusalOf,
+  factionKey,
+  regardValue,
   regardWord,
   rulerHere,
   rulerKeyHere,
@@ -1821,11 +1830,33 @@ const startSituation = (
   };
   // Spec 022 stage 2: the other person in a conversation starts from their attitude, or a stranger's humour.
   if (situation.talk && hasTalk(campaign, state.arc)) {
-    const mood = openingMood(campaign, state, cast);
+    const mood = openingMood(
+      campaign,
+      state,
+      cast,
+      townTalkLean(campaign, state, situation),
+    );
     state.situation.mood = mood;
     state.situation.moodFrom = mood;
   }
   state.pending = situationDecision(state, campaign);
+};
+
+/** Spec 022 stage 3: how the town sees the company, for a conversation held there (0 elsewhere and before). */
+const townTalkLean = (
+  campaign: Campaign,
+  state: CampaignState,
+  situation: Situation,
+) => {
+  if (!hasTownTalk(campaign, state.arc) || !isTownTalk(situation)) return 0;
+  const who = townTalkRegard(situation, state.situation?.faction);
+  if ('faction' in who) return regardValue(state, factionKey(who.faction));
+  if ('ruler' in who) {
+    const key = state.situation?.ruler;
+    return key ? regardValue(state, key) : 0;
+  }
+  const place = state.town?.place ?? state.place;
+  return place.kind === 'town' ? townRegard(state, place) : 0;
 };
 
 /** The omen of a scene comes true (spec 020 stage 5): the narrator recalls it. */
@@ -3382,6 +3413,26 @@ const resolveSituation = (
     !result.effects.some((e) => 'attitude' in e)
   ) {
     changeAttitude(ctx, Math.sign(current.mood - current.moodFrom));
+  }
+  // Spec 022 stage 3: a town conversation that ends warmer or colder may move how the town sees the company.
+  if (
+    !cast &&
+    isTownTalk(situation) &&
+    hasTownTalk(campaign, state.arc) &&
+    current.moodFrom !== undefined &&
+    current.mood !== undefined &&
+    current.mood !== current.moodFrom &&
+    !(talkNext && situation.nodes[talkNext]) &&
+    !result.effects.some((e) => 'regard' in e) &&
+    createRandom(`${campaign.seed}:talk:regard:${state.index}`).next() <
+      (T.talk.regardChance ?? 0)
+  ) {
+    applyEffect(ctx, {
+      regard: {
+        ...townTalkRegard(situation, current.faction),
+        by: Math.sign(current.mood - current.moodFrom),
+      },
+    });
   }
   // Spec 022 stage 1: a chest, a cache or a search that succeeds really gives something.
   if (
