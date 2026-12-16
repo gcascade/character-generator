@@ -372,7 +372,7 @@ describe('campaign simulations (spec 018)', () => {
         }
         if (e.kind !== 'situation' || !e.situationId) continue;
         const situation = situationById(e.situationId)!;
-        if (e.node === 'start' && !e.inTown) {
+        if (e.node === 'start' && !e.inTown && e.duel?.text !== 'exchange') {
           told++;
           if (situation.kind === 'encounter' || situation.kind === 'boss')
             fights++;

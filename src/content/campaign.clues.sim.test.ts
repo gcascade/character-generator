@@ -36,6 +36,8 @@ const play = (i: number) => {
     if (
       state.pending.kind === 'situation' &&
       state.situation?.node === 'start' &&
+      // Rules 20: later exchanges can come back to the first node; only the opening counts.
+      !state.duel &&
       isClimax(situationById(state.situation.id)!)
     ) {
       confrontations.push({ campaign, state: structuredClone(state) });
