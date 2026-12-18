@@ -97,6 +97,28 @@ describe('clues (spec 020 stage 2)', () => {
     );
   });
 
+  it('relies on the clues that match what an option does from rules 21, on the older kinds before', () => {
+    const state = structuredClone(base.state);
+    state.clues = [];
+    const older = withRules(base.campaign, 20);
+    const newer = withRules(base.campaign, 21);
+    const weakness = cluesFor(newer, 0)[0];
+    revealClue(newer, state, weakness.kind);
+    const option = {
+      id: 'x',
+      clues: ['wayIn'],
+      relies: ['weakness'],
+    } as SceneOption;
+    const sources = (campaign: Campaign) =>
+      clueModifiers(campaign, state, option, false).map((m) => m.source);
+    expect(sources(older)).toEqual([]);
+    expect(sources(newer)).toEqual(['clue:weakness']);
+    const plain = { id: 'y', clues: ['weakness'] } as SceneOption;
+    expect(
+      clueModifiers(newer, state, plain, false).map((m) => m.source),
+    ).toEqual(['clue:weakness']);
+  });
+
   it('shows the same number of cards in the same places, known or not', () => {
     const campaign = withRules(base.campaign, 2);
     const state = structuredClone(base.state);

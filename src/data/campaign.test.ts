@@ -851,9 +851,17 @@ describe('campaign content (spec 018)', () => {
               `${s.id}.${o.id}`,
             ).toHaveLength(1);
           }
-          for (const o of node.options)
-            for (const kind of o.clues ?? [])
+          for (const o of node.options) {
+            for (const kind of [...(o.clues ?? []), ...(o.relies ?? [])])
               expect(CLUE_KINDS).toContain(kind);
+            // Rules 21: an option the company chooses for what it does relies on the clues that match it.
+            if (o.clues && !o.needs?.clue && s.id !== 'boss-lieutenant')
+              expect(o.relies?.length, `${s.id}.${o.id}`).toBeGreaterThan(0);
+            if (o.relies)
+              expect(new Set(o.relies).size, `${s.id}.${o.id}`).toBe(
+                o.relies.length,
+              );
+          }
         }
       }
       expect(openers).toBeGreaterThanOrEqual(12);
