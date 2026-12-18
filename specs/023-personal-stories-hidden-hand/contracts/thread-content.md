@@ -24,7 +24,9 @@ What the Python builder must produce and what `src/data/campaign.test.ts` checks
   with them.
 - `threads.aims.<goalId>` and `threads.pasts.<secretId>`: one short phrase each, with its article.
 - `threads.generic.<motif>`: aim or past phrase for characters without content.
-- `threads.leads.<kind>.<motif>`: journal lead (`{name}`, `{aim}` / `{past}` / `{figure}`).
+- `threads.titles.<motif>`: 2–3 personal quest titles, title case in English, sentence case in French.
+- `threads.sentences.<kind>.<motif>`: the personal quest's sentence (`{name}`, `{aim}` / `{past}` / `{figure}`).
+- `threads.notes.<change>.<kind>`: a notebook line per change (`{name}`, `{figure}`), 1 sentence, no digits.
 - `threads.lines.<change>.<kind>`: line after the outcome (`{name}`).
 - `threads.epilogue.<kind>.<end>`: 2 lines each (`{name}`), with `<end>` one of resolved, betrayed, abandoned,
   unfinished.

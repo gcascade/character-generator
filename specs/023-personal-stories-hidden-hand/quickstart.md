@@ -25,7 +25,8 @@ npm run test:run
   no digits.
 - `src/content/campaign.compat.test.ts` replays rules-21 arcs exactly (`campaigns-022-rules21.json`).
 - Page tests:
-  - the journal lists an open thread as a lead in words;
+  - the journal shows a met thread as a personal quest; selecting it opens its page with sentence, known facts and
+    notebook; an ended one moves to the accomplished quests with its ending;
   - the sheet shows a `ThreadChip` after an end;
   - no rendered page contains a thread's progress (renders compared with progress changed).
 
@@ -45,7 +46,8 @@ npm start
 
 1. Start a campaign with three members or more. Play until a scene names one member with someone or something from
    their past, weakness or goal.
-2. Open the journal: the thread is listed in words, with no step or count.
+2. Open the journal: the thread is a personal quest under the quest in progress. Select it: its page shows the
+   sentence, what is known and a notebook of its scenes, with no step or count.
 3. Keep playing across arcs until a resolution scene offers to see it through, betray it or let it go. Choose one and
    check the line after the outcome and the chip on the member's sheet.
 4. Retire the campaign: the epilogue tells every member's thread end, including threads never met (unfinished).

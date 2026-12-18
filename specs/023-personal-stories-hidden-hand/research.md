@@ -77,8 +77,24 @@
   thread then, even if they joined earlier. Rules-21 arcs are recorded in `campaigns-022-rules21.json`.
 - **Rationale**: same pattern as every earlier stage.
 
-## R7. Showing threads without numbers
+## R7. Personal quests in the journal (maintainer feedback)
 
-- **Decision**: the journal's quests tab lists `sideQuests` of kind `thread` with `threads.leads.<kind>.<motif>`
-  ("{name} still seeks {aim}"). Dormant threads are not listed until met. `ThreadChip` shows only ends. Progress,
-  `due` and sleep are never rendered (a page test compares renders). Chronicles list the leads and ends under each arc.
+- **Decision**: a met thread is a **personal quest** in the journal's quests tab, not a one-line lead.
+  - **Left column**: under the quest in progress, a "Personal quests" section lists each open one. Each shows its
+    title (`threads.titles.<motif>`, one of 2–3 drawn per thread: "The Ashes of the Hall"), the member's name and
+    portrait, and the kind as a word (past, weakness, goal).
+  - **Ended quests**: they join "Accomplished" with their ending word (seen through, betrayed, let go, unfinished).
+  - **Selection**: picking a personal quest swaps the right page, which shows the main quest by default.
+  - **The right page**: title, the sentence (`threads.sentences.<kind>.<motif>` with `{name}` and `{aim}` / `{past}`),
+    "What is known" (the member's secret once revealed, the figure met), and a notebook by day of every scene of
+    that quest (`threads.notes.<change>.<kind>`, words only).
+  - `questOf` gains `personal: PersonalQuestView[]`. The component is `PersonalQuestPage`, and keyboard and
+    screen-reader access works like the main quest's.
+  - Dormant threads are not shown. `ThreadChip` on the sheets shows only ends. Progress, `due` and sleep are never
+    rendered (a page test compares renders).
+  - Chronicles list personal quests with their notes and ending under each arc, and `SharedArc` shows them read-only.
+- **Rationale**: the maintainer asked for threads to be real quests in the journal ("en mode quête personnelle"). The
+  journal already has the shape of a quest (title, sentence, known, notebook), so reusing it makes a personal quest
+  read like the main one.
+- **Alternatives**: a line among the side leads (first draft; too thin for a story that spans arcs); a separate journal
+  tab (hides them from the main quest).

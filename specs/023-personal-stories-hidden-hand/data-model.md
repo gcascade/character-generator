@@ -80,6 +80,20 @@ tuning.threads: {
 - `Entry.thread?: { member: string; change: ThreadChange; revealed?: boolean }`, told after the outcome by
   `threadLine`, plus the secret in full when `revealed`.
 
+## PersonalQuestView (`questOf(...).personal`, rendering only)
+
+| Field     | Type                             | Notes                                                        |
+| --------- | -------------------------------- | ------------------------------------------------------------ |
+| `member`  | string                           | Member id (name and portrait come from the company).         |
+| `title`   | string                           | `threads.titles.<motif>[n]`, `n` drawn on the thread stream. |
+| `kind`    | ThreadKind                       | Shown as a word (`campaign.quest.personal.kind.<kind>`).     |
+| `sentence`| string                           | `threads.sentences.<kind>.<motif>`.                          |
+| `ending`  | string?                          | The ending word, once ended (`threads.chip.<end>`).          |
+| `known`   | string[]                         | The revealed secret in full, the figure met.                 |
+| `notebook`| { day: number; text: string }[]  | One note per thread entry (`threads.notes.<change>.<kind>`). |
+
+Open quests come first, in company order; ended ones follow, in the order they ended.
+
 ## Placeholders (rendering)
 
 - `{figure}` / `{Figure}`: the thread's figure, a role noun with its article.

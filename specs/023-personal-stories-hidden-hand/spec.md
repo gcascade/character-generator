@@ -21,8 +21,8 @@ it for gain), or abandoned (the company never followed it). The epilogue says wh
 on their page but never plays. This gives every campaign stories that belong to its own company.
 
 **Independent Test**: play a campaign of several arcs with a company of three or more; check that at least one
-member's thread surfaces in a scene that names them, that a choice there moves the thread, that the journal lists it
-as a lead in words, and that the epilogue tells its end.
+member's thread surfaces in a scene that names them, that a choice there moves the thread, that the journal shows it
+as a personal quest with its own page and notebook, and that the epilogue tells its end.
 
 **Acceptance Scenarios**:
 
@@ -39,8 +39,13 @@ as a lead in words, and that the epilogue tells its end.
 5. **Given** a recruit who joins mid-campaign, **When** they join, **Then** they get a thread of their own.
 6. **Given** a member who dies, is captured or leaves, **When** the epilogue is told, **Then** their thread ends as
    abandoned or unfinished in words, never silently dropped.
-7. **Given** the journal, **When** it is opened, **Then** each open thread appears as a lead in words ("Brenna still
-   seeks who burned her clan's hall") with no progress bar, count or step.
+7. **Given** the journal, **When** it is opened, **Then** each thread once met appears as a **personal quest** in the
+   quests tab, next to the main quest: its own title ("The Ashes of the Hall"), the member's name, and a sentence
+   ("Brenna still seeks who burned her clan's hall"), with no progress bar, count or step.
+8. **Given** a personal quest selected in the journal, **When** its page opens, **Then** it shows, like the main quest,
+   what is known (the member's secret once revealed, the figure met), and a notebook by day of every scene of that
+   quest in words; an ended quest moves to the accomplished quests with how it ended (seen through, betrayed, let go,
+   unfinished).
 
 ---
 
@@ -149,8 +154,10 @@ a final arc against it can be reached and ends the campaign with its own epilogu
   far it has advanced is hidden; the resolution scene comes by a graded draw on that progress.
 - **FR-013**: A resolved thread MUST leave a lasting gift, a betrayed one a mark, both told in words and visible on the
   member's sheet.
-- **FR-014**: The journal MUST list open threads as leads in words; the epilogue MUST tell each member's thread end; the
-  chronicles MUST tell personal scenes and endings.
+- **FR-014**: The journal MUST show each met thread as a personal quest (title, member, sentence, what is known, a
+  notebook by day of its scenes), selectable like the main quest, and ended ones among the accomplished quests with how
+  they ended; dormant threads are not shown. The epilogue MUST tell each member's thread end; the chronicles MUST tell
+  personal quests, their scenes and endings.
 - **FR-015**: There MUST be at least four personal scene families per thread kind (meeting, temptation or step,
   setback, resolution), each with outcomes for every roll result, in both languages.
 

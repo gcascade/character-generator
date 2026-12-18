@@ -75,7 +75,8 @@ src/content/campaign.ts                threads at each arc start and on joining;
                                        weightOf (WHEN_KEYS, MEMBER_KEYS); { thread } effect; endings on death, capture,
                                        leaving, retirement
 src/content/campaignText.ts            {figure}, {aim}, {past} through peopleFor; threadLine after the roll
-src/content/campaignQuest.ts           sideQuests kind 'thread'
+src/content/campaignQuest.ts           personal: PersonalQuestView[] (title, sentence, known, notebook, ending)
+src/components/campaign/questJournal/  "Personal quests" section, selection, PersonalQuestPage (right page)
 src/content/campaignEpilogue.ts        thread line per member (own stream), titles resolved:<kind>
 src/content/campaignChronicle.ts       leads and thread ends under each arc
 src/components/campaign/threadChip/    (new) ThreadChip: how a thread ended, in words (sheets)
