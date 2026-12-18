@@ -12,8 +12,9 @@ phrase from the member's own fragment. Their outcomes carry a `{ thread }` effec
 resolves, betrays or abandons the thread. How far a thread has gone stays hidden. The resolution scene comes from a
 graded draw on that progress.
 
-A resolved thread leaves a gift and a betrayed one leaves a mark. The journal lists open threads as leads in words,
-the sheet shows how a thread ended, and the epilogue and chronicles tell each thread's end. Rules 22. Rules-21 arcs
+A resolved thread leaves a gift and a betrayed one leaves a mark. In the journal each met thread is a **personal
+quest** (its own title, the member, a sentence, what is known and a notebook of its scenes), selectable like the main
+quest. The sheet shows how a thread ended, and the epilogue and chronicles tell each thread's end. Rules 22. Rules-21 arcs
 replay exactly through a recorded fixture. Stages 2 (camp conversations, rules 23) and 3 (the hidden hand, rules 24)
 are planned later.
 
@@ -38,7 +39,7 @@ it matters), plus aim and past phrases for the 40 goals and 42 secrets, in en an
 - **II. Content Is Data**: motifs and fragment-to-motif maps go in `campaign.json`, texts in the locale files, all
   built by the Python builder outside the repo. Pass.
 - **III. Everything Tested**: engine unit tests (`campaignThreads.test.ts`), data tests (graphs, parity, French, every
-  fragment mapped), a simulation measuring SC-001, page tests (journal lead, sheet chip, no progress rendered), and a
+  fragment mapped), a simulation measuring SC-001, page tests (personal quest page, sheet chip, no progress rendered), and a
   compat fixture for rules 21. Pass.
 - **IV. Validate External Inputs**: nothing new is stored. Links carry `rules` as before. Pass.
 - **V. Client-Side Only**: pass.
