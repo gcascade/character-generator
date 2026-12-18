@@ -5810,7 +5810,8 @@
                   "next": "top"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["insideAlly", "lieutenant"]
             },
             {
               "id": "climb",
@@ -5856,6 +5857,7 @@
                 }
               },
               "clues": ["wayIn", "truePlan"],
+              "relies": ["wayIn", "lieutenant"],
               "tags": ["heights", "twoHands"]
             },
             {
@@ -5894,6 +5896,7 @@
                 }
               },
               "clues": ["weakness", "lieutenant"],
+              "relies": ["wayIn", "insideAlly"],
               "tags": ["closed"]
             },
             {
@@ -6034,7 +6037,8 @@
                   "fate": "escaped"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["weakness", "lieutenant"]
             },
             {
               "id": "talk",
@@ -6080,7 +6084,8 @@
                   "fate": "holds"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["insideAlly", "truePlan"]
             }
           ]
         }
@@ -6133,6 +6138,7 @@
                 }
               },
               "clues": ["insideAlly", "lieutenant"],
+              "relies": ["lieutenant", "weakness"],
               "tags": ["heights"]
             },
             {
@@ -6170,7 +6176,8 @@
                   "next": "middle"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["weakness", "wayIn"]
             },
             {
               "id": "talk",
@@ -6210,7 +6217,8 @@
                   "next": "middle"
                 }
               },
-              "clues": ["weakness", "lieutenant"]
+              "clues": ["weakness", "lieutenant"],
+              "relies": ["insideAlly", "lieutenant"]
             },
             {
               "id": "known-way",
@@ -6338,7 +6346,8 @@
                   "fate": "escaped"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["truePlan", "lieutenant"]
             },
             {
               "id": "ward",
@@ -6381,7 +6390,8 @@
                   "fate": "escaped"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["truePlan", "weakness"]
             }
           ]
         }
@@ -6433,7 +6443,8 @@
                   "next": "heart"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["truePlan", "weakness"]
             },
             {
               "id": "rush",
@@ -6470,7 +6481,8 @@
                   "next": "heart"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["lieutenant", "insideAlly"]
             },
             {
               "id": "candles",
@@ -6507,7 +6519,8 @@
                   "next": "heart"
                 }
               },
-              "clues": ["weakness", "lieutenant"]
+              "clues": ["weakness", "lieutenant"],
+              "relies": ["wayIn", "insideAlly"]
             },
             {
               "id": "known-way",
@@ -6640,7 +6653,8 @@
                   "fate": "holds"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["weakness", "lieutenant"]
             },
             {
               "id": "seal",
@@ -6683,7 +6697,8 @@
                   "fate": "holds"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["truePlan", "weakness"]
             }
           ]
         }
@@ -6740,7 +6755,8 @@
                   "next": "river"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["lieutenant", "weakness"]
             },
             {
               "id": "track",
@@ -6780,7 +6796,8 @@
                   "next": "river"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["wayIn", "truePlan"]
             },
             {
               "id": "shoot",
@@ -6817,7 +6834,8 @@
                   "next": "river"
                 }
               },
-              "clues": ["weakness", "lieutenant"]
+              "clues": ["weakness", "lieutenant"],
+              "relies": ["weakness", "lieutenant"]
             },
             {
               "id": "known-way",
@@ -6949,7 +6967,8 @@
                   "fate": "escaped"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["weakness", "wayIn"]
             },
             {
               "id": "call",
@@ -6987,7 +7006,8 @@
                   "fate": "escaped"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["insideAlly", "truePlan"]
             }
           ]
         }
@@ -7039,7 +7059,8 @@
                   "next": "verdict"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["truePlan", "insideAlly"]
             },
             {
               "id": "sway",
@@ -7077,6 +7098,7 @@
                 }
               },
               "clues": ["wayIn", "truePlan"],
+              "relies": ["insideAlly", "lieutenant"],
               "tags": ["crowds"]
             },
             {
@@ -7114,7 +7136,8 @@
                   "next": "verdict"
                 }
               },
-              "clues": ["weakness", "lieutenant"]
+              "clues": ["weakness", "lieutenant"],
+              "relies": ["weakness", "truePlan"]
             },
             {
               "id": "known-way",
@@ -7245,7 +7268,8 @@
                   "fate": "holds"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["truePlan", "weakness"]
             },
             {
               "id": "witness",
@@ -7284,7 +7308,8 @@
                   "fate": "holds"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["insideAlly", "truePlan"]
             }
           ]
         }
@@ -7342,7 +7367,8 @@
                   "next": "crest"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["wayIn", "lieutenant"]
             },
             {
               "id": "fuse",
@@ -7375,7 +7401,8 @@
                   "next": "crest"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["truePlan", "wayIn"]
             },
             {
               "id": "warn",
@@ -7415,7 +7442,8 @@
                   "next": "crest"
                 }
               },
-              "clues": ["weakness", "lieutenant"]
+              "clues": ["weakness", "lieutenant"],
+              "relies": ["insideAlly", "truePlan"]
             },
             {
               "id": "known-way",
@@ -7539,7 +7567,8 @@
                   "fate": "escaped"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["weakness", "lieutenant"]
             },
             {
               "id": "talk",
@@ -7574,7 +7603,8 @@
                   "fate": "escaped"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["truePlan", "insideAlly"]
             }
           ]
         }
@@ -13182,7 +13212,8 @@
                   "next": "step2"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["lieutenant", "weakness"]
             },
             {
               "id": "ward",
@@ -13222,7 +13253,8 @@
                   "next": "step2"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["weakness", "truePlan"]
             },
             {
               "id": "shadow",
@@ -13261,7 +13293,8 @@
                   "next": "step2"
                 }
               },
-              "clues": ["weakness", "lieutenant"]
+              "clues": ["weakness", "lieutenant"],
+              "relies": ["wayIn", "weakness"]
             },
             {
               "id": "known-weakness",
@@ -13353,6 +13386,7 @@
                 }
               },
               "clues": ["insideAlly", "lieutenant"],
+              "relies": ["wayIn", "lieutenant"],
               "tags": ["fire"]
             },
             {
@@ -13393,7 +13427,8 @@
                   "next": "step3"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["weakness", "truePlan"]
             }
           ]
         },
@@ -13434,7 +13469,8 @@
                   "next": "step4"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["weakness", "lieutenant"]
             },
             {
               "id": "shoot",
@@ -13471,7 +13507,8 @@
                   "next": "step4"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["weakness", "wayIn"]
             }
           ]
         },
@@ -13516,7 +13553,8 @@
                   "fate": "holds"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["weakness", "lieutenant"]
             },
             {
               "id": "free",
@@ -13557,7 +13595,8 @@
                   "fate": "holds"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["insideAlly", "truePlan"]
             },
             {
               "id": "read",
@@ -13598,7 +13637,8 @@
                   "fate": "holds"
                 }
               },
-              "clues": ["weakness", "lieutenant"]
+              "clues": ["weakness", "lieutenant"],
+              "relies": ["truePlan", "weakness"]
             }
           ]
         },
@@ -13672,7 +13712,8 @@
                   "next": "step2"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["lieutenant", "wayIn"]
             },
             {
               "id": "water",
@@ -13709,7 +13750,8 @@
                   "next": "step2"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["weakness", "truePlan"]
             },
             {
               "id": "climb",
@@ -13749,6 +13791,7 @@
                 }
               },
               "clues": ["weakness", "lieutenant"],
+              "relies": ["wayIn", "weakness"],
               "tags": ["heights", "twoHands"]
             },
             {
@@ -13840,7 +13883,8 @@
                   "next": "step3"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["lieutenant", "truePlan"]
             },
             {
               "id": "cover",
@@ -13876,7 +13920,8 @@
                   "next": "step3"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["truePlan", "wayIn"]
             }
           ]
         },
@@ -13916,7 +13961,8 @@
                   "next": "step4"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["wayIn", "weakness"]
             },
             {
               "id": "spell",
@@ -13953,7 +13999,8 @@
                   "next": "step4"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["weakness", "truePlan"]
             }
           ]
         },
@@ -13998,7 +14045,8 @@
                   "fate": "holds"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["weakness", "lieutenant"]
             },
             {
               "id": "taunt",
@@ -14043,7 +14091,8 @@
                   "fate": "holds"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["truePlan", "insideAlly"]
             }
           ]
         },
@@ -14117,7 +14166,8 @@
                   "next": "step2"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["lieutenant", "weakness"]
             },
             {
               "id": "audit",
@@ -14153,7 +14203,8 @@
                   "next": "step2"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["truePlan", "insideAlly"]
             },
             {
               "id": "dark",
@@ -14192,7 +14243,8 @@
                   "next": "step2"
                 }
               },
-              "clues": ["weakness", "lieutenant"]
+              "clues": ["weakness", "lieutenant"],
+              "relies": ["weakness", "wayIn"]
             },
             {
               "id": "known-weakness",
@@ -14287,7 +14339,8 @@
                   "next": "step3"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["wayIn", "lieutenant"]
             },
             {
               "id": "net",
@@ -14323,7 +14376,8 @@
                   "next": "step3"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["weakness", "truePlan"]
             }
           ]
         },
@@ -14363,7 +14417,8 @@
                   "next": "step4"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["weakness", "lieutenant"]
             },
             {
               "id": "lie",
@@ -14402,7 +14457,8 @@
                   "next": "step4"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["truePlan", "insideAlly"]
             }
           ]
         },
@@ -14447,7 +14503,8 @@
                   "fate": "holds"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["weakness", "lieutenant"]
             },
             {
               "id": "burn",
@@ -14491,7 +14548,8 @@
                   "fate": "holds"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["weakness", "truePlan"]
             }
           ]
         },
@@ -14565,7 +14623,8 @@
                   "next": "step2"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["wayIn", "lieutenant"]
             },
             {
               "id": "fire",
@@ -14604,7 +14663,8 @@
                   "next": "step2"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["weakness", "wayIn"]
             },
             {
               "id": "song",
@@ -14640,7 +14700,8 @@
                   "next": "step2"
                 }
               },
-              "clues": ["weakness", "lieutenant"]
+              "clues": ["weakness", "lieutenant"],
+              "relies": ["weakness", "truePlan"]
             },
             {
               "id": "known-weakness",
@@ -14735,7 +14796,8 @@
                   "next": "step3"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["truePlan", "lieutenant"]
             },
             {
               "id": "charge",
@@ -14771,7 +14833,8 @@
                   "next": "step3"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["lieutenant", "weakness"]
             }
           ]
         },
@@ -14815,7 +14878,8 @@
                   "next": "step4"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["wayIn", "insideAlly"]
             },
             {
               "id": "swim",
@@ -14852,6 +14916,7 @@
                 }
               },
               "clues": ["wayIn", "truePlan"],
+              "relies": ["wayIn", "weakness"],
               "tags": ["water"]
             }
           ]
@@ -14897,7 +14962,8 @@
                   "fate": "holds"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["weakness", "truePlan"]
             },
             {
               "id": "strike",
@@ -14938,7 +15004,8 @@
                   "fate": "holds"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["weakness", "lieutenant"]
             }
           ]
         },
@@ -15012,7 +15079,8 @@
                   "next": "step2"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["lieutenant", "wayIn"]
             },
             {
               "id": "rush",
@@ -15048,7 +15116,8 @@
                   "next": "step2"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["weakness", "lieutenant"]
             },
             {
               "id": "known-weakness",
@@ -15136,7 +15205,8 @@
                   "next": "step3"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["wayIn", "lieutenant"]
             },
             {
               "id": "smoke",
@@ -15175,7 +15245,8 @@
                   "next": "step3"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["wayIn", "insideAlly"]
             }
           ]
         },
@@ -15215,7 +15286,8 @@
                   "next": "step4"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["insideAlly", "truePlan"]
             },
             {
               "id": "shot",
@@ -15251,7 +15323,8 @@
                   "next": "step4"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["weakness", "lieutenant"]
             }
           ]
         },
@@ -15296,7 +15369,8 @@
                   "fate": "holds"
                 }
               },
-              "clues": ["insideAlly", "lieutenant"]
+              "clues": ["insideAlly", "lieutenant"],
+              "relies": ["weakness", "lieutenant"]
             },
             {
               "id": "trick",
@@ -15339,7 +15413,8 @@
                   "fate": "holds"
                 }
               },
-              "clues": ["wayIn", "truePlan"]
+              "clues": ["wayIn", "truePlan"],
+              "relies": ["truePlan", "weakness"]
             }
           ]
         },

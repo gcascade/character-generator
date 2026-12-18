@@ -17,7 +17,7 @@ import type {
   SceneOption,
 } from '../types/campaign';
 import { arcOf } from './campaign';
-import { rulesOf } from './campaignPlot';
+import { hasSensibleClues, rulesOf } from './campaignPlot';
 import { CAMPAIGN } from './data';
 import { createRandom } from './random';
 
@@ -144,7 +144,11 @@ export const clueModifiers = (
   const clues = cluesFor(campaign, state.arc);
   if (!clues.length) return [];
   const modifiers: Modifier[] = [];
-  for (const kind of option.clues ?? []) {
+  const kinds =
+    hasSensibleClues(campaign, state.arc) && option.relies
+      ? option.relies
+      : option.clues;
+  for (const kind of kinds ?? []) {
     const clue = clues.find((c) => c.kind === kind);
     if (!clue || !state.clues.includes(clue.id)) continue;
     const studied = state.studied.includes(clue.id);

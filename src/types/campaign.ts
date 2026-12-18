@@ -797,6 +797,11 @@ export type SceneOption = {
   forbids?: AlignmentPart[];
   /** Spec 020 stage 2: clue kinds that secretly help this option (never shown before the roll). */
   clues?: ClueKind[];
+  /**
+   * Rules 21: the clue kinds this option really relies on, matching what it does (a climb on the way in, a blow on the
+   * weakness); older arcs keep `clues`.
+   */
+  relies?: ClueKind[];
   /** Spec 020 stage 2: with `needs.clue`, the option shown in this one's place while the clue is unknown. */
   replaces?: string;
   /**

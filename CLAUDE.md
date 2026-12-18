@@ -773,6 +773,14 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   (its epithet holds a comma). Places may be plural: `{place}` / `{Place}` is never the subject of a verb outside town
   lines (test).
 
+## Campaign clues that make sense (maintainer feedback, rules 21)
+
+- `PLOT_RULES = 21`; rules-20 arcs are recorded in `src/content/__fixtures__/campaigns-022-rules20.json` and replayed
+  exactly. `hasSensibleClues` = rules ≥ 21: `clueModifiers` reads an option's `relies` (the clue kinds that match what
+  it does: a climb or a sewer on the way in, a blow on the weakness, a parley on the inside ally or the true plan)
+  instead of its older slot-based `clues`. Every climax and boss option with `clues` has `relies` (data test), except
+  clue openers (`needs.clue`) and `boss-lieutenant`.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

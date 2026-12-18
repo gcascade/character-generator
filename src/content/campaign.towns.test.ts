@@ -72,8 +72,23 @@ describe('living towns in play', () => {
     let { campaign, state } = streetPlayed();
     expect(state.situation?.inTown).toBe(true);
     const scenes = state.pace?.scenes ?? 0;
+    const street = state.situation!.id;
     const option = state.pending!.options.find((o) => o.available)!;
     ({ campaign, state } = choose(campaign, state, option.index));
+    // A street conversation goes on until someone leaves it.
+    for (
+      let n = 0;
+      n < 6 &&
+      state.pending?.kind === 'situation' &&
+      state.situation?.id === street;
+      n++
+    ) {
+      const leave =
+        state.pending.options.find(
+          (o) => o.available && o.id.endsWith('-leave'),
+        ) ?? state.pending.options.find((o) => o.available)!;
+      ({ campaign, state } = choose(campaign, state, leave.index));
+    }
     // A toll or a night may come between; otherwise the town is back.
     if (state.pending?.kind === 'toll') {
       ({ campaign, state } = choose(campaign, state, 1));
