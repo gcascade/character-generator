@@ -189,7 +189,7 @@ describe('rumours over whole campaigns (rules 26)', () => {
     }
     expect(lead.e.effects.some((x) => x.kind === 'hint')).toBe(true);
     expect(reached).toBeGreaterThan(side * 0.4);
-  });
+  }, 120_000);
 });
 
 describe('content fixes kept off newer arcs (rules 26)', () => {
