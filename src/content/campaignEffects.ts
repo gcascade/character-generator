@@ -168,6 +168,11 @@ export const effectText = (
       };
     case 'reveal':
       return { label: t('effect.reveal', { name }), hint: '' };
+    case 'hand':
+      return {
+        label: t('effect.hand'),
+        hint: t(`effect.hand.${effect.hint}`),
+      };
     case 'hint':
       return effect.hint === 'lead'
         ? {

@@ -25,6 +25,8 @@ import {
   INJURIES,
   AFFLICTION_TAGS,
   THREAD_KINDS,
+  HAND_HINTS,
+  HAND_MOVES,
   type ThreadKind,
 } from '../types/campaign';
 import fragments from './content/fragments.json';
@@ -622,7 +624,7 @@ describe('campaign content (spec 018)', () => {
       // Maintainer feedback: "les Rapides jumeaux disparaît". Wild places may be plural ("the Twin Rapids"); only
       // town lines (always one town) may use a place as a subject.
       const townOnly =
-        /^(narrator\.\w+\.announce-lair-town|standing\.|marks\.standing\.|openings\.placeScenes\.town)/;
+        /^(narrator\.\w+\.announce-(lair-town|hand-turnTown)|standing\.|marks\.standing\.|openings\.placeScenes\.town)/;
       const after = new Set(
         'behind far with and to as derrière loin avec à tandis'.split(' '),
       );
@@ -648,8 +650,15 @@ describe('campaign content (spec 018)', () => {
       castScenes.filter((s) => s.when!.cast!.includes(role));
 
     it('has eighteen villains and eighteen goals, named in both languages', () => {
-      expect(CAMPAIGN.villains).toHaveLength(18);
-      expect(CAMPAIGN.goals).toHaveLength(18);
+      // Spec 023 stage 3: plus three masterminds (hidden hands) and their last goals.
+      expect(CAMPAIGN.villains.filter((v) => !v.hand)).toHaveLength(18);
+      expect(CAMPAIGN.goals.filter((g) => !g.hand)).toHaveLength(18);
+      expect(CAMPAIGN.villains.filter((v) => v.hand)).toHaveLength(3);
+      for (const v of CAMPAIGN.villains.filter((h) => h.hand))
+        expect(
+          CAMPAIGN.goals.filter((g) => g.hand === v.id),
+          v.id,
+        ).toHaveLength(1);
       for (const locale of [en, fr]) {
         for (const v of CAMPAIGN.villains) {
           expect(locale.villains[v.id]?.epithet, v.id).toBeTruthy();
@@ -1056,7 +1065,7 @@ describe('campaign content, stage 4 (spec 020): the adversary', () => {
   const voices = Object.keys(fr.narrator);
 
   it('gives every adversary people, a scheme, haunts and moves, in both languages', () => {
-    expect(CAMPAIGN.villains).toHaveLength(18);
+    expect(CAMPAIGN.villains).toHaveLength(21);
     const names = new Set<string>();
     for (const v of CAMPAIGN.villains) {
       expect(v.lieutenants?.length, v.id).toBeGreaterThanOrEqual(1);
@@ -1714,6 +1723,42 @@ describe('campaign content, spec 023 stage 1: personal quests', () => {
     for (const [i, [path, text]] of a.entries()) {
       expect(params(b[i][1]).sort(), path).toEqual(params(text).sort());
       expect(text, path).not.toMatch(/\d/);
+    }
+  });
+});
+
+describe('the hidden hand (spec 023 stage 3)', () => {
+  const hands = CAMPAIGN.villains.filter((v) => v.hand);
+  const fates = ['overthrown', 'escaped', 'triumphant', 'unknown', 'atLarge'];
+  const lines = [
+    'hand-named',
+    'hand-final',
+    ...HAND_MOVES.map((m) => `hand-${m}`),
+  ];
+
+  it('gives every mastermind a sign, every trace and fate two texts, every voice its lines', () => {
+    for (const texts of [CAMPAIGN_TEXTS.en, CAMPAIGN_TEXTS.fr]) {
+      for (const h of hands) expect(texts.hand?.signs[h.id], h.id).toBeTruthy();
+      for (const hint of HAND_HINTS)
+        expect(texts.hand?.hints[hint]?.length, hint).toBeGreaterThanOrEqual(2);
+      for (const fate of fates)
+        expect(texts.hand?.epilogue[fate]?.length, fate).toBeGreaterThanOrEqual(
+          2,
+        );
+      for (const voice of ['classic', 'epic', 'sarcastic'])
+        for (const line of lines)
+          expect(
+            (texts.narrator[voice] as Record<string, string[]> | undefined)?.[
+              `announce-${line}`
+            ]?.length,
+            `${voice}.${line}`,
+          ).toBe(2);
+      for (const text of [
+        ...Object.values(texts.hand!.hints).flat(),
+        ...Object.values(texts.hand!.epilogue).flat(),
+        ...Object.values(texts.hand!.signs),
+      ])
+        expect(text).not.toMatch(/\d/);
     }
   });
 });

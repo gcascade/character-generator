@@ -17056,6 +17056,33 @@
         "The passes stay shut, the granaries run low, and the mountain towns sell her their stores to eat.",
         "If the register is closed at year’s end, the winter will never end, and every town will be hers."
       ]
+    },
+    "villain-hand-grey-chancellor": {
+      "name": "Maudrel Quill",
+      "epithet": "the Grey Chancellor",
+      "scheme": [
+        "{villain} no longer hides: every council that obeyed in secret now obeys in the open.",
+        "The roads are closed by decree, one after another, and the decrees all bear the same seal.",
+        "Before the season turns, the crown itself will sign whatever {villain} puts in front of it."
+      ]
+    },
+    "villain-hand-thorn-mother": {
+      "name": "Ysolde Brack",
+      "epithet": "the Thorn Mother",
+      "scheme": [
+        "{villain} has stopped waiting: the briars close every road out of the old forest.",
+        "Villages wake surrounded by thorns, and those who cut their way out do not come back.",
+        "When the briars meet the sea, every land between will belong to {villain}."
+      ]
+    },
+    "villain-hand-pale-cartographer": {
+      "name": "Corvane Hesk",
+      "epithet": "the Pale Cartographer",
+      "scheme": [
+        "{villain} is redrawing the maps: towns vanish from them, and travellers cannot find them anymore.",
+        "Whole valleys are lost now, roads that lead nowhere, rivers that run uphill on the new charts.",
+        "When the last true map is burned, the land will be whatever {villain} draws."
+      ]
     }
   },
   "goals": {
@@ -17130,6 +17157,18 @@
     "goal-missing-envoys": {
       "title": "The Missing Envoys",
       "text": "Three envoys set out to sign a peace and never arrived. Their last letter mentions {villain}. If the peace fails, the border will burn."
+    },
+    "goal-grey-chancellor": {
+      "title": "The Grey Chancery",
+      "text": "The traces all lead to one name now: {villain}. Behind every adversary the company faced stood the same grey seal, and the realm is almost his."
+    },
+    "goal-thorn-mother": {
+      "title": "The Thorn Hall",
+      "text": "Every trace pointed at the same ring of thorns, and now the name is known: {villain}. The briars are closing on the last roads, and the hall at their heart waits."
+    },
+    "goal-pale-cartographer": {
+      "title": "The Pale Observatory",
+      "text": "Behind every adversary, the same torn map; and now the name: {villain}. The land is being redrawn from a high observatory, and soon there will be nothing left to find."
     }
   },
   "dire": {
@@ -17454,6 +17493,30 @@
       "announce-lair-town-lost": [
         "{Place} saw the company fail, and will not forget it.",
         "Doors close quietly in {place} as the company passes."
+      ],
+      "announce-hand-named": [
+        "The traces meet at last. Behind every adversary stood one name: {hand}.",
+        "The sign has a name now, and the company knows it: {hand}."
+      ],
+      "announce-hand-buyAlly": [
+        "Gold from far away has found {npc}. The company has one friend fewer.",
+        "{hand} has bought a friend of the company: {npc} looks away now."
+      ],
+      "announce-hand-turnTown": [
+        "A letter sealed with {sign} has reached the notables, and {Place} wants no more of the company.",
+        "{hand} has spoken to the notables, and they listened. {Place} closes its doors to the company."
+      ],
+      "announce-hand-freeFoe": [
+        "A door was left open in the night: {lieutenant} walks free again.",
+        "{hand} does not forget servants: {lieutenant} is free, and owes a debt."
+      ],
+      "announce-hand-agent": [
+        "An agent of the hand reaches {villain} with fresh orders. The scheme hurries.",
+        "Riders come and go by night. Someone is helping {villain} from afar."
+      ],
+      "announce-hand-final": [
+        "No more servants, no more traces: this time the road leads to {hand}.",
+        "Everything the company learned points one way. The last road begins, towards {hand}."
       ]
     },
     "epic": {
@@ -17751,6 +17814,30 @@
       ],
       "announce-lair-town-lost": [
         "A shadow falls on {place}, and its people turn their faces from the company."
+      ],
+      "announce-hand-named": [
+        "Hear it, and remember: behind every shadow the company fought stood {hand}!",
+        "The veil tears at last, and a name thunders across the land: {hand}!"
+      ],
+      "announce-hand-buyAlly": [
+        "Gold, cold gold, has bought {npc}. A friend is lost to the darkness!",
+        "Even {npc} bends the knee to the hidden hand! The company stands more alone."
+      ],
+      "announce-hand-turnTown": [
+        "{Place} has turned its face away, at a word from the hidden hand!",
+        "A sealed letter, a whispered threat, and the gates close! {Place} turns the company away."
+      ],
+      "announce-hand-freeFoe": [
+        "Chains fall in the dark: {lieutenant} rises again!",
+        "No prison holds the servants of the hand! {lieutenant} walks free."
+      ],
+      "announce-hand-agent": [
+        "From the shadows, the hand sends aid, and {villain} grows bolder!",
+        "Dark riders gallop through the night with orders for {villain}!"
+      ],
+      "announce-hand-final": [
+        "The last road opens! At its end waits {hand}, and the fate of all!",
+        "No more servants: the company marches on {hand} at last!"
       ]
     },
     "sarcastic": {
@@ -18036,6 +18123,30 @@
       ],
       "announce-lair-town-lost": [
         "{Place} watched the whole thing. From the windows. With opinions."
+      ],
+      "announce-hand-named": [
+        "Surprise: there was a boss behind the bosses. Meet {hand}.",
+        "All those villains, and one signature at the bottom: {hand}. Charming."
+      ],
+      "announce-hand-buyAlly": [
+        "{npc} found a better offer. Loyalty is so expensive these days.",
+        "The hand paid {npc} more than the company ever did. Hardly a high bar."
+      ],
+      "announce-hand-turnTown": [
+        "{Place} has decided it never liked the company anyway. A letter helped.",
+        "One sealed letter, and every favour is forgotten. {Place} is like that."
+      ],
+      "announce-hand-freeFoe": [
+        "{lieutenant} is back. Prisons are more of a suggestion around here.",
+        "Good news for {lieutenant}: someone important paid the bail."
+      ],
+      "announce-hand-agent": [
+        "{villain} got reinforcements. Someone clearly believes in the project.",
+        "A helpful agent of the hand drops by. The company's job just got harder, naturally."
+      ],
+      "announce-hand-final": [
+        "Finally, the one actually in charge. Let us go and meet {hand}.",
+        "No more middlemen. The road leads to {hand}, and probably to a lot of trouble."
       ]
     }
   },
@@ -19385,6 +19496,78 @@
       "unknown": "The name of the enemy's right hand is still unknown.",
       "option": "Steal the frost-warden's seal",
       "study": "Garrick Sleet wears the seal on a cord under his furs."
+    },
+    "clue-hand-grey-chancellor-weakness": {
+      "found": "Maudrel Quill's power is paper: burn the registers in the chancery vault and half the realm forgets it owes him anything.",
+      "unknown": "What {villain} fears remains in shadow.",
+      "option": "Le pouvoir de Maudrel Quill est fait de papier : brûlez les registres du caveau de la chancellerie, et la moitié du royaume oublie ce qu'elle lui doit.",
+      "study": "An old clerk says the vault's ink was mixed with lamp oil, so that the registers burn at a touch."
+    },
+    "clue-hand-grey-chancellor-wayIn": {
+      "found": "The chancery has a door for petitioners that nobody guards: it opens at the hour of the bells.",
+      "unknown": "The way into the enemy's refuge is still unknown.",
+      "option": "La chancellerie a une porte des suppliques que personne ne garde : elle s'ouvre à l'heure des cloches.",
+      "study": "The bells of the chancery ring a little early on feast days: the door is open longer."
+    },
+    "clue-hand-grey-chancellor-insideAlly": {
+      "found": "A secretary who copies the Chancellor's letters has kept a copy of each, and is afraid.",
+      "unknown": "Whether anyone close to the enemy would turn is still unknown.",
+      "option": "Un secrétaire qui recopie les lettres du Chancelier en a gardé un double de chacune, et il a peur.",
+      "study": "The secretary's sister lives in the lower town; a word from her would be enough."
+    },
+    "clue-hand-grey-chancellor-truePlan": {
+      "found": "Every villain the company faced was paid to weaken the crown, so that a chancellor could save it.",
+      "unknown": "What {villain} truly intends remains in shadow.",
+      "option": "Chaque adversaire affronté par la compagnie était payé pour affaiblir la couronne, afin qu'un chancelier puisse la sauver.",
+      "study": "The payments went through a single counting house, and its books are still kept."
+    },
+    "clue-hand-thorn-mother-weakness": {
+      "found": "Ysolde Brack's briars drink from a single root under her hall: cut it, and every thorn in the land withers.",
+      "unknown": "What {villain} fears remains in shadow.",
+      "option": "Les ronces d'Ysolde Brack boivent à une seule racine sous sa halle : tranchez-la, et chaque épine du pays se fane.",
+      "study": "A woodcutter swears the root bleeds sap that burns like acid: gloves of oiled leather keep the hands whole."
+    },
+    "clue-hand-thorn-mother-wayIn": {
+      "found": "A dry streambed runs under the thorn wall; the briars never grow where water once ran.",
+      "unknown": "The way into the enemy's refuge is still unknown.",
+      "option": "Un lit de ruisseau à sec passe sous le mur d'épines : les ronces ne poussent jamais là où l'eau a coulé.",
+      "study": "The streambed floods with the first autumn rain: it has to be taken before."
+    },
+    "clue-hand-thorn-mother-insideAlly": {
+      "found": "One of the Thorn Mother's wards was a child stolen from a village, and still remembers the way home.",
+      "unknown": "Whether anyone close to the enemy would turn is still unknown.",
+      "option": "L'un des pupilles de la Mère des ronces est un enfant volé à un village, qui se souvient encore du chemin du retour.",
+      "study": "The ward still hums a lullaby from that village; whoever sings it back will be listened to."
+    },
+    "clue-hand-thorn-mother-truePlan": {
+      "found": "The villains the company faced were all promised a forest of their own, once the briars had taken everything.",
+      "unknown": "What {villain} truly intends remains in shadow.",
+      "option": "Les adversaires affrontés par la compagnie s'étaient tous vu promettre une forêt à eux, une fois que les ronces auraient tout pris.",
+      "study": "The promises were carved on wooden tokens; the company has seen one already, without knowing it."
+    },
+    "clue-hand-pale-cartographer-weakness": {
+      "found": "Corvane Hesk's maps only hold while the master chart is whole: a single tear in it undoes the rest.",
+      "unknown": "What {villain} fears remains in shadow.",
+      "option": "Les cartes de Corvane Hesk ne tiennent que tant que la carte mère est intacte : une seule déchirure défait toutes les autres.",
+      "study": "The master chart is drawn on calfskin and fears water more than blades."
+    },
+    "clue-hand-pale-cartographer-wayIn": {
+      "found": "The observatory can be reached by an old survey path that no new map shows.",
+      "unknown": "The way into the enemy's refuge is still unknown.",
+      "option": "On peut atteindre l'observatoire par un ancien sentier d'arpenteur qu'aucune nouvelle carte ne montre.",
+      "study": "The survey path is marked by cairns every hundred steps, and the cairns are still there."
+    },
+    "clue-hand-pale-cartographer-insideAlly": {
+      "found": "An apprentice copies the new maps by night and leaves one true line in each, out of shame.",
+      "unknown": "Whether anyone close to the enemy would turn is still unknown.",
+      "option": "Un apprenti recopie les nouvelles cartes la nuit et y laisse une ligne vraie dans chacune, par honte.",
+      "study": "The true lines all point to the same inn, where the apprentice drinks alone."
+    },
+    "clue-hand-pale-cartographer-truePlan": {
+      "found": "The villains the company faced were each given a map: a land redrawn for them alone, once the old one was erased.",
+      "unknown": "What {villain} truly intends remains in shadow.",
+      "option": "Les adversaires affrontés par la compagnie avaient chacun reçu une carte : un pays redessiné pour eux seuls, une fois l'ancien effacé.",
+      "study": "Every map given out bears a torn edge; pressed together, they show the same lie."
     }
   },
   "noReturn": {
@@ -19763,6 +19946,36 @@
     "lt-winter-clerk-2": {
       "name": "Edda Pale",
       "epithet": "the stamp-bearer",
+      "gender": "f"
+    },
+    "lt-hand-grey-chancellor-1": {
+      "name": "Ressa Vane",
+      "epithet": "the seal-bearer",
+      "gender": "f"
+    },
+    "lt-hand-grey-chancellor-2": {
+      "name": "Captain Orme",
+      "epithet": "of the grey guard",
+      "gender": "m"
+    },
+    "lt-hand-thorn-mother-1": {
+      "name": "Haskel",
+      "epithet": "the briar-warden",
+      "gender": "m"
+    },
+    "lt-hand-thorn-mother-2": {
+      "name": "Old Wenna",
+      "epithet": "who speaks for the roots",
+      "gender": "f"
+    },
+    "lt-hand-pale-cartographer-1": {
+      "name": "Ilan Dusk",
+      "epithet": "the surveyor",
+      "gender": "m"
+    },
+    "lt-hand-pale-cartographer-2": {
+      "name": "Sabeth",
+      "epithet": "keeper of the erased roads",
       "gender": "f"
     }
   },
@@ -21370,6 +21583,57 @@
           "{other} would rather look further first: there is still something to find before the end."
         ]
       }
+    }
+  },
+  "hand": {
+    "signs": {
+      "villain-hand-grey-chancellor": "a grey seal with a closed eye",
+      "villain-hand-thorn-mother": "a briar knotted into a ring",
+      "villain-hand-pale-cartographer": "a map torn along one edge"
+    },
+    "hints": {
+      "seal": [
+        "On the orders the company found, the same mark again: {sign}.",
+        "{Sign}, pressed into wax: someone signs for more than one villain."
+      ],
+      "whisper": [
+        "Before the end, the adversary whispered that it had only ever served; the name stayed unsaid.",
+        "A last word, half a name, and a look towards someone who was not there."
+      ],
+      "double": [
+        "The lieutenant admits serving two masters, and fears the second far more than the first.",
+        "Questioned, the lieutenant shows {sign} sewn inside a sleeve, and says nothing more."
+      ],
+      "ledger": [
+        "A ledger shows payments from far away, each marked with {sign}.",
+        "Someone has been paying for all of this; the receipts all bear the same mark."
+      ],
+      "rumour": [
+        "People speak low of someone higher up, whose sign is {sign}.",
+        "In the inns they say the villains come and go, but the one who pays them stays."
+      ]
+    },
+    "epilogue": {
+      "overthrown": [
+        "{hand} fell at last, and with that fall the threads behind every villain came loose. The land breathed easier for a generation.",
+        "The hidden hand was dragged into the light: {hand} would pull no more strings."
+      ],
+      "escaped": [
+        "{hand} slipped away in the end, and the company never learned where. Some nights, the old sign still turns up on a letter.",
+        "The hand let go of its plans and vanished; the company had stopped it, without ever quite catching it."
+      ],
+      "triumphant": [
+        "{hand} won. The land was redrawn to its liking, and the company's story became a warning told in whispers.",
+        "The hand closed over everything. Those who remember the company say it came closer than anyone."
+      ],
+      "unknown": [
+        "Someone stood behind the villains the company faced, and was never named. The sign still turns up, now and then.",
+        "The traces led somewhere the company never reached. Whoever paid for it all is still out there."
+      ],
+      "atLarge": [
+        "{hand} was named, but never faced. Somewhere, the strings are still being pulled.",
+        "The company knew the name, {hand}, and left it at large. Others will have to finish what it began."
+      ]
     }
   }
 }

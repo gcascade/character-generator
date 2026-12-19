@@ -10,7 +10,7 @@ import { createRandom } from './random';
  * The plot rules new arcs begin with. Each delivery stage of spec 020 raises it; an arc keeps the rules it began with,
  * so arcs begun earlier replay exactly as they were told (research R1).
  */
-export const PLOT_RULES = 24;
+export const PLOT_RULES = 25;
 
 /** The plot rules of an arc (0: begun before spec 020). */
 export const rulesOf = (campaign: Campaign, arc: number) =>
@@ -151,3 +151,7 @@ export const hasCamp = (campaign: Campaign, arc: number) =>
 /** Spec 023 stage 2 (maintainer feedback): two members may hold a council on the hunt, and have an idea. */
 export const hasCouncil = (campaign: Campaign, arc: number) =>
   rulesOf(campaign, arc) >= 24;
+
+/** Spec 023 stage 3: someone stands behind the arcs' villains; hints, a name, moves and a last arc. */
+export const hasHand = (campaign: Campaign, arc: number) =>
+  rulesOf(campaign, arc) >= 25;

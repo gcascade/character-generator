@@ -109,3 +109,16 @@ None of them is ever put after à/de/du/des/le/la/les/au/aux, nor after de/que/l
 - `DialogueLine.side?: 'left'`: the member spoken to sits across the fire.
 - `tuning.camp` = `{ chance: Rising, events: { offence, rescue, grief, quarrel, silence }, kinds: { base, event, bond,
 secret, opposed, shared, sameClass } }`.
+
+## The hidden hand (stage 3, rules 25)
+
+- `Villain.hand?: true` (masterminds, `since: 25`); `Goal.hand?: string` (the mastermind's last goal).
+- `HAND_HINTS` = seal | whisper | double | ledger | rumour; `HandSource` = villain | lieutenant | clue | talk;
+  `HAND_MOVES` = buyAlly | turnTown | freeFoe | agent; `HandFate` = overthrown | escaped | triumphant | unknown | atLarge.
+- `CampaignState.hand?: { hints: { kind, arc, index, variant }[]; named?: { arc, index }; moves: number }`: replayed,
+  never stored. Applied effect `{ kind: 'hand', hint, variant }`. Announcements `hand-named`, `hand-<move>`,
+  `hand-final`.
+- `tuning.hand` = `{ sources: Record<HandSource, number>, fade, name: Rising, move, final: Rising }`.
+- Locale `hand` = `{ signs: { <villain id>: text }, hints: { <kind>: [2] }, epilogue: { <fate>: [2] } }` (`{sign}`,
+  `{Sign}`, `{hand}`); narrator lines `announce-hand-*` per voice (`{hand}`, `{sign}`, `{villain}`, `{npc}`,
+  `{place}`/`{Place}` — a town —, `{lieutenant}`).

@@ -15,7 +15,12 @@ import {
   travelledCampaign,
 } from '../../test/stubs/Campaign.stubs';
 import { questOf } from './campaignQuest';
-import { epilogueOf, fateOf, marksEpilogue } from './campaignEpilogue';
+import {
+  epilogueOf,
+  fateOf,
+  handEpilogue,
+  marksEpilogue,
+} from './campaignEpilogue';
 import { createRandom } from './random';
 
 /** A campaign played through two arcs, then retired. */
@@ -65,8 +70,12 @@ describe('campaign chronicle (spec 018 US4)', () => {
       }
       expect(chronicle.ending).toBeTruthy();
       // One paragraph per member, and one for the marks the company left behind (debts, standing…).
+      // Spec 023 stage 3: and one for the hidden hand, once a trace of it was found.
       const marks = marksEpilogue(campaign, state, locale).length ? 1 : 0;
-      expect(chronicle.epilogue).toHaveLength(state.order.length + marks);
+      const hand = handEpilogue(campaign, state, locale) ? 1 : 0;
+      expect(chronicle.epilogue).toHaveLength(
+        state.order.length + marks + hand,
+      );
       expect(chronicle.facts.length).toBeGreaterThanOrEqual(5);
       const text = chronicleText(chronicle);
       expect(text).toContain(`# ${chronicle.title}`);

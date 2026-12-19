@@ -8,6 +8,8 @@ import type { Character } from '../types/character';
 import { Occupations, type Npc, type Occupation } from '../types/npc';
 import {
   type Danger,
+  type HandMove,
+  type HandSource,
   type ThreadChange,
   type QuestRef,
   COMPANY_DIRE,
@@ -89,6 +91,7 @@ import {
   hasThreads,
   hasCamp,
   hasCouncil,
+  hasHand,
   PLOT_RULES,
   rulesOf,
 } from './campaignPlot';
@@ -102,6 +105,7 @@ import {
   questDrawn,
 } from './campaignThreads';
 import { captivesOf, defeatPlan, INJURIES } from './campaignDefeat';
+import { handGoalOf, handOf, hintDrawn, isFinalArc } from './campaignHand';
 import {
   campDrawn,
   campKind,
@@ -311,26 +315,24 @@ export const drawArc = (
   }
   const last = previous.at(-1)?.villainId;
   const recent = previous.slice(-2).map((a) => a.villainId);
-  const open = CAMPAIGN.villains.filter(
+  const ordinary = CAMPAIGN.villains.filter((v) => !v.hand);
+  const open = ordinary.filter(
     (v) =>
       foes[v.id] !== 'beaten' &&
       v.id !== last &&
       (foes[v.id] === 'escaped' || !recent.includes(v.id)),
   );
-  const villain = weightedPick(
-    random,
-    open.length ? open : CAMPAIGN.villains,
-    (v) => (foes[v.id] === 'escaped' ? T.returnWeight : 1),
+  const villain = weightedPick(random, open.length ? open : ordinary, (v) =>
+    foes[v.id] === 'escaped' ? T.returnWeight : 1,
   );
   const had = previous
     .filter((a) => a.villainId === villain.id)
     .map((a) => a.goalId);
-  const goals = CAMPAIGN.goals.filter(
-    (g) => g.id !== lastGoal && !had.includes(g.id),
-  );
+  const anyGoal = CAMPAIGN.goals.filter((g) => !g.hand);
+  const goals = anyGoal.filter((g) => g.id !== lastGoal && !had.includes(g.id));
   return {
     villainId: villain.id,
-    goalId: random.pick(goals.length ? goals : CAMPAIGN.goals).id,
+    goalId: random.pick(goals.length ? goals : anyGoal).id,
   };
 };
 
@@ -2137,6 +2139,10 @@ const beginArc = (state: CampaignState, campaign: Campaign, arc: number) => {
       ...(where && { place: where }),
     });
   }
+  // Spec 023 stage 3: the last arc, against the hand itself.
+  if (hasHand(campaign, arc) && isFinalArc(campaign, arc)) {
+    announce(state, 'hand-final');
+  }
   // Spec 023 stage 2: between two arcs, two members may talk by the fire before the road begins.
   const camp = arc > 0 ? campFor(state, campaign, 'arc') : undefined;
   if (camp) {
@@ -2690,6 +2696,9 @@ const applyEffect = (ctx: Context, effect: Effect) => {
       lieutenant: id,
       fate: effect.lieutenant,
     });
+    // Spec 023 stage 3: a lieutenant beaten or spared may let slip who they really serve.
+    if (effect.lieutenant === 'beaten' || effect.lieutenant === 'spared')
+      handHint(ctx, 'lieutenant');
   } else if ('amends' in effect) {
     makeAmends(ctx);
   } else if ('recover' in effect) {
@@ -2739,6 +2748,7 @@ const applyEffect = (ctx: Context, effect: Effect) => {
     if (clue) {
       ctx.applied.push({ kind: 'clue', clue });
       ctx.announced.push('clue');
+      handHint(ctx, 'clue');
     }
   } else if ('gold' in effect) {
     const value = Math.max(-state.gold, effect.gold);
@@ -3228,10 +3238,11 @@ const expire = (state: CampaignState) => {
   }
 };
 
-const arcEndDecision = (ending: ArcEnding): Decision => ({
+/** An arc's end: set out again or retire; the last arc against the hand only ends the campaign. */
+const arcEndDecision = (ending: ArcEnding, final = false): Decision => ({
   kind: 'arcEnd',
   ending,
-  options: ['next', 'retire'].map((id, index) => ({
+  options: (final ? ['end'] : ['next', 'retire']).map((id, index) => ({
     index,
     id,
     modifiers: [],
@@ -3396,7 +3407,7 @@ const finishSituation = (
     state.duel = undefined;
     // Spec 022 stage 4: a defeat may have left nobody standing.
     if (overIfNobody(state)) return;
-    state.pending = arcEndDecision(ending);
+    state.pending = arcEndDecision(ending, isFinalArc(campaign, state.arc));
     return;
   }
   if (pace) {
@@ -3468,7 +3479,7 @@ const pacedTurn = (state: CampaignState, campaign: Campaign) => {
     state.endings[state.arc] = 'cold';
     closeArc(state, campaign, 'cold');
     announce(state, 'trail-cold');
-    state.pending = arcEndDecision('cold');
+    state.pending = arcEndDecision('cold', isFinalArc(campaign, state.arc));
     return true;
   }
   return false;
@@ -3541,7 +3552,12 @@ const closeArc = (
     );
   }
   lairTownReacts(ctx, ending);
+  // Spec 023 stage 3: a beaten villain may leave a trace of whoever stood behind it.
+  if (ending === 'victory' || (fate && foeFateOf(fate) === 'beaten')) {
+    handHint(ctx, 'villain');
+  }
   if (last) last.effects.push(...ctx.applied);
+  flush(ctx);
   // Spec 020 stage 4: what became of the adversary decides whether it may come back.
   if (fate) {
     const foe = foeFateOf(fate);
@@ -3696,6 +3712,15 @@ const resolveSituation = (
         by: Math.sign(current.mood - current.moodFrom),
       },
     });
+  }
+  // Spec 023 stage 3: a conversation that ends warmly may tell of someone behind the villain.
+  if (
+    situation.talk &&
+    !current.camp &&
+    !(talkNext && situation.nodes[talkNext]) &&
+    (current.mood ?? 0) >= 1
+  ) {
+    handHint(ctx, 'talk');
   }
   // Spec 022 stage 1: a chest, a cache or a search that succeeds really gives something.
   if (
@@ -4997,7 +5022,10 @@ const resolveNoReturn = (
     return true;
   }
   state.prepared += 1;
-  if (preparing) makeMove(state, campaign);
+  if (preparing) {
+    makeMove(state, campaign);
+    handMove(state, campaign);
+  }
   drawSituation(state, campaign);
   return true;
 };
@@ -5009,6 +5037,7 @@ const startAct = (state: CampaignState, campaign: Campaign, act: Act) => {
   // Spec 020 stage 4: while the company camped, the adversary moved; the scheme goes on.
   if (act !== 'lead' && hasAdversary(campaign, state.arc)) {
     makeMove(state, campaign);
+    handMove(state, campaign);
     // Spec 021 stage 1: in a paced arc, the scheme is told when its clock says so, not at each act.
     if (!state.pace) {
       announce(state, 'scheme', [], undefined, undefined, { act });
@@ -5023,6 +5052,112 @@ const lieutenantNamed = (state: CampaignState) =>
   state.log.some((e) => e.lieutenant);
 
 /** Spec 020 stage 4: the adversary's next move, told and applied (between acts, and on each "prepare more"). */
+/**
+ * Spec 023 stage 3: a source may leave a trace of the hidden hand (graded, fading with what is known); each new trace
+ * may get the hand named (graded on the traces known, never certain). Never in the last arc against it.
+ */
+const handHint = (ctx: Context, source: HandSource) => {
+  const { state, campaign } = ctx;
+  if (!hasHand(campaign, state.arc) || isFinalArc(campaign, state.arc)) return;
+  const hand = (state.hand ??= { hints: [], moves: 0 });
+  const drawn = hintDrawn(
+    campaign.seed,
+    state.index,
+    source,
+    hand.hints.length,
+  );
+  if (!drawn) return;
+  hand.hints.push({ ...drawn, arc: state.arc, index: state.index });
+  ctx.applied.push({ kind: 'hand', hint: drawn.kind, variant: drawn.variant });
+  if (
+    !hand.named &&
+    happens(
+      `${campaign.seed}:hand:name:${state.index}`,
+      hand.hints.length,
+      CAMPAIGN.tuning.hand!.name,
+    )
+  ) {
+    hand.named = { arc: state.arc, index: state.index };
+    ctx.announced.push('hand-named');
+  }
+};
+
+/** Spec 023 stage 3: once named, the next arc may be the last, against the hand (graded on what is known and time). */
+const finalDrawn = (
+  campaign: Campaign,
+  state: CampaignState,
+  n: number,
+): Arc | undefined => {
+  const named = state.hand?.named;
+  if (!named || PLOT_RULES < 25) return undefined;
+  const known = state.hand!.hints.length + (n - 1 - named.arc);
+  if (
+    !happens(
+      `${campaign.seed}:hand:final:${n}`,
+      known,
+      CAMPAIGN.tuning.hand!.final,
+    )
+  )
+    return undefined;
+  const hand = handOf(campaign);
+  return { villainId: hand.id, goalId: handGoalOf(hand.id) };
+};
+
+/**
+ * Spec 023 stage 3: where the adversary moves, a named hand may move too (a draw below certainty, so never more
+ * often): it buys an ally, turns a town, frees a beaten lieutenant, or sends an agent (the scheme hurries).
+ */
+const handMove = (state: CampaignState, campaign: Campaign) => {
+  if (!hasHand(campaign, state.arc) || isFinalArc(campaign, state.arc)) return;
+  if (!state.hand?.named) return;
+  const key = `${campaign.seed}:hand:move:${state.index}`;
+  const random = createRandom(key);
+  if (random.next() >= CAMPAIGN.tuning.hand!.move) return;
+  const ally = allyCandidates(campaign, state)[0];
+  const towns = [
+    ...new Map(
+      state.trail
+        .filter((s) => s.place.kind === 'town')
+        .map((s) => [placeKey(s.place), s.place] as const),
+    ).values(),
+  ].filter((p) => (state.marks.standing[placeKey(p)] ?? 0) > -2);
+  const freed = Object.entries(state.lieutenants)
+    .filter(([, fate]) => fate === 'beaten')
+    .map(([id]) => id);
+  const moves: HandMove[] = [
+    ...(ally ? (['buyAlly'] as const) : []),
+    ...(towns.length ? (['turnTown'] as const) : []),
+    ...(freed.length ? (['freeFoe'] as const) : []),
+    'agent',
+  ];
+  const move = random.pick(moves);
+  const ctx = contextFor(state, campaign, `hand:${state.hand.moves}`);
+  const extra: Partial<Entry> = {};
+  let cast: string | undefined;
+  if (move === 'buyAlly') {
+    cast = ally.id;
+    const was = state.attitudes[cast] ?? 0;
+    state.attitudes[cast] = -2;
+    ctx.applied.push({ kind: 'attitude', cast, value: -2, by: -2 - was });
+  } else if (move === 'turnTown') {
+    const place = random.pick(towns);
+    const town = placeKey(place);
+    const before = state.marks.standing[town] ?? 0;
+    state.marks.standing[town] = before - 1;
+    ctx.applied.push({ kind: 'standing', town, value: before - 1, by: -1 });
+    extra.place = place;
+  } else if (move === 'freeFoe') {
+    const id = random.pick(freed);
+    state.lieutenants[id] = 'escaped';
+    extra.lieutenant = id;
+  } else {
+    applyEffect(ctx, { villain: 1 });
+  }
+  state.hand.moves += 1;
+  announce(state, `hand-${move}`, ctx.applied, undefined, cast, extra);
+  flush(ctx);
+};
+
 const makeMove = (state: CampaignState, campaign: Campaign) => {
   let move = moveFor(campaign, state, state.moves.length);
   // Before the confrontation, the company has at least heard of one of the adversary's people.
@@ -6244,7 +6379,8 @@ const advance = (
     });
     state.index += 1;
     state.clock += 1;
-    if (choice === 1) {
+    // Spec 023 stage 3: the last arc against the hand ends the campaign, whatever its end.
+    if (choice === 1 || isFinalArc(campaign, state.arc)) {
       state.ending = 'retired';
       state.pending = undefined;
       return true;
@@ -6339,12 +6475,19 @@ export const choose = (
   let arcs = campaign.arcs;
   // A new arc is drawn before it begins, with its recruits (the state reads them).
   const n = state.arc + 1;
-  if (state.pending?.kind === 'arcEnd' && choice === 0 && !arcs[n]) {
+  if (
+    state.pending?.kind === 'arcEnd' &&
+    choice === 0 &&
+    !arcs[n] &&
+    !isFinalArc(campaign, state.arc)
+  ) {
     arcs = [
       ...arcs,
       {
         // Spec 020 stage 4: escaped adversaries may come back, beaten ones never.
-        ...drawArc(campaign.seed, n, arcs, state.foes),
+        // Spec 023 stage 3: once named, the hand itself may be the next arc's adversary.
+        ...(finalDrawn(campaign, state, n) ??
+          drawArc(campaign.seed, n, arcs, state.foes)),
         rules: PLOT_RULES,
         recruits: recruitsFor(campaign.seed, n, campaign.company, arcs, pool),
         cast: castFor(campaign.seed, n, npcs, npcUse),

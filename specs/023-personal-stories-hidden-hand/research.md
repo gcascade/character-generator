@@ -157,3 +157,27 @@ and way in still unknown)`: it is the council's kind weight and, times `draw`, a
   without (was 71% / 33%); councils are 27% of talks when the hunt has stalled for two scenes or more, 11% otherwise.
 - **Alternatives**: a fixed "stalled after N scenes" trigger (a threshold the player can feel); hints as numbers or
   chances (never shown).
+
+## R12. The hidden hand (stage 3, rules 25)
+
+- **Decision (who)**: three masterminds are villains with `hand: true` (`since: 25`), each with its own last goal
+  (`Goal.hand`), clues, lieutenants, scheme and sign. One is drawn per campaign on `${seed}:hand`; ordinary draws
+  (`drawArc`) never take them. The last arc is an ordinary arc whose villain is the mastermind, so nothing new is stored
+  (`isFinalArc` reads the villain's flag); links and storage carry it like any arc.
+- **Decision (traces)**: a beaten or spared lieutenant, a clue found, a conversation ending warm (not a camp talk) and an
+  arc won against a villain may each leave a trace: chance `sources[source] × fade^known` (under 0.95), drawn on
+  `${seed}:hand:hint:<index>:<source>`. Five kinds (seal, whisper, double, ledger, rumour), two lines each, told in
+  words after what revealed them and listed in the journal ("Someone behind them").
+- **Decision (name)**: each new trace may get the hand named: `happens(${seed}:hand:name:<index>, traces, name)`, never
+  certain; the narrator tells it (`announce-hand-named`, every voice) and the journal names it.
+- **Decision (moves)**: once named, after each adversary move (act changes, "prepare"), one draw under `move` (so never
+  more often than the adversary): buy an ally (a side character met turns hostile), turn a known town (standing −1),
+  free a beaten lieutenant (escaped), or an agent (the villain's clock +1); told by `announce-hand-<move>`.
+- **Decision (last arc)**: once named, each next arc may be the last: `happens(${seed}:hand:final:<n>, traces + arcs
+  since the naming, final)`. It opens with `announce-hand-final`; its arc end offers only "End the campaign". Fates
+  (`handFateOf`): won → overthrown (bargained → escaped), lost → triumphant, else escaped; never faced → at large
+  (named) or unknown (traces only). The epilogue opens with it (`hand.epilogue`).
+- **Measured** (`campaign.hand.sim.test.ts`, 80 campaigns up to six arcs, random choices): traces in 95%, named in 65%,
+  faced in 47%, moves in 46%; never named without a trace.
+- **Alternatives**: a fixed number of traces to name the hand (a threshold the player can feel); a stored "final" flag
+  on the arc (a new stored field when the villain already says it).

@@ -373,6 +373,17 @@ const QuestJournal: FC<QuestJournalProps> = ({
           lines={quest.sideQuests.map((q) => q.text)}
           icon={ShadowIcon}
         />
+        {quest.hand && (
+          <QuestList
+            title={
+              quest.hand.name
+                ? t('campaign.quest.hand.named', { name: quest.hand.name })
+                : t('campaign.quest.hand')
+            }
+            lines={quest.hand.traces}
+            icon={ShadowIcon}
+          />
+        )}
       </>
     ) : tab === 'tale' ? (
       <Journal campaign={campaign} state={state} voice={voice} />

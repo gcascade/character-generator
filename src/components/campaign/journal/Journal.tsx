@@ -1,7 +1,11 @@
 import { Box, Typography } from '@mui/material';
 import React, { FC } from 'react';
 import { characterOf } from '../../../content/campaign';
-import { epilogueOf, marksEpilogue } from '../../../content/campaignEpilogue';
+import {
+  epilogueOf,
+  handEpilogue,
+  marksEpilogue,
+} from '../../../content/campaignEpilogue';
 import {
   entryOption,
   exitOf,
@@ -129,6 +133,11 @@ const Journal: FC<JournalProps> = ({ campaign, state, voice = 'classic' }) => {
           <Typography variant="subtitle2" component="h3" sx={{ mb: 1 }}>
             {t('campaign.epilogue')}
           </Typography>
+          {handEpilogue(campaign, state, locale) && (
+            <Typography variant="body2" sx={{ mb: 1 }}>
+              {handEpilogue(campaign, state, locale)}
+            </Typography>
+          )}
           {epilogueOf(campaign, state, locale).map((epilogue) => (
             <Typography key={epilogue.member} variant="body2" sx={{ mb: 1 }}>
               {epilogue.parts.join(' ')}
