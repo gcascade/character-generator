@@ -63,6 +63,7 @@ import {
   PASSIVES,
   PLACE_KINDS,
   SEASONS,
+  type ClueKind,
 } from '../types/campaign';
 import { ARENA, CAMPAIGN, CAMPAIGN_TEXTS, STARTING_ITEMS } from './data';
 import { lootOf } from './campaignLoot';
@@ -92,6 +93,7 @@ import {
   hasCamp,
   hasCouncil,
   hasHand,
+  hasLeadingRumours,
   PLOT_RULES,
   rulesOf,
 } from './campaignPlot';
@@ -2055,6 +2057,80 @@ const visit = (state: CampaignState, place: Place) => {
   if (!state.places.some((p) => samePlace(p, place))) state.places.push(place);
 };
 
+/** Rules ≥ 26: the scenes a rumour leads to. */
+const rumourScenes = (rumour: string, rules: number) =>
+  CAMPAIGN.situations.filter(
+    (s) => s.when?.rumour === rumour && inRules(s, rules),
+  );
+
+/**
+ * Rules ≥ 26 (maintainer feedback): a rumour heard leads somewhere the roads will then show: a known place of the
+ * kind its scene is found in, or a new one (`${seed}:rumour:place:<rumour>:<index>`). Rumours found anywhere lead
+ * nowhere in particular.
+ */
+const placeRumour = (
+  state: CampaignState,
+  campaign: Campaign,
+  rumour: string,
+) => {
+  if (!hasLeadingRumours(campaign, state.arc)) return;
+  const rules = rulesOf(campaign, state.arc);
+  const kinds = [
+    ...new Set(rumourScenes(rumour, rules).flatMap((s) => s.places ?? [])),
+  ].filter((k) => k !== 'town');
+  if (!kinds.length) return;
+  const random = createRandom(
+    `${campaign.seed}:rumour:place:${rumour}:${state.index}`,
+  );
+  const known = state.places.filter(
+    (p) =>
+      (kinds as PlaceKind[]).includes(p.kind) && !samePlace(p, state.place),
+  );
+  const place =
+    known.length && random.next() < 0.5
+      ? random.pick(known)
+      : newPlace(state, random, random.pick(kinds), rules);
+  (state.rumourPlaces ??= {})[rumour] = place;
+};
+
+/** Rules ≥ 26: the rumour the roads point to (the oldest one heard whose place is elsewhere). */
+const leadingRumour = (state: CampaignState, campaign: Campaign) =>
+  hasLeadingRumours(campaign, state.arc)
+    ? state.rumours.find((r) => {
+        const place = state.rumourPlaces?.[r];
+        return !!place && !samePlace(place, state.place);
+      })
+    : undefined;
+
+/**
+ * Rules ≥ 26: the company reached the place a rumour spoke of: its scene, most likely (`tuning.rumours.follow`,
+ * `${seed}:rumour:follow:<index>`), else the narrator says it led nowhere and the road goes on.
+ */
+const followRumour = (
+  state: CampaignState,
+  campaign: Campaign,
+  rumour: string,
+) => {
+  const rules = rulesOf(campaign, state.arc);
+  if (state.rumourPlaces) delete state.rumourPlaces[rumour];
+  const scenes = rumourScenes(rumour, rules).filter(
+    (s) =>
+      (!s.places || s.places.includes(state.place.kind)) &&
+      fits(state, campaign, s),
+  );
+  const random = createRandom(`${campaign.seed}:rumour:follow:${state.index}`);
+  if (
+    scenes.length &&
+    random.next() < (CAMPAIGN.tuning.rumours?.follow ?? 0.85)
+  ) {
+    beginSituation(state, campaign, random.pick(scenes).id);
+    return true;
+  }
+  state.rumours = state.rumours.filter((r) => r !== rumour);
+  announce(state, 'rumour-cold', [], undefined, undefined, { rumour });
+  return false;
+};
+
 const beginArc = (state: CampaignState, campaign: Campaign, arc: number) => {
   state.arc = arc;
   state.turn = 0;
@@ -2665,6 +2741,9 @@ const knewOf = (
 
 const applyEffect = (ctx: Context, effect: Effect) => {
   const { state } = ctx;
+  // A content fix kept off newer arcs: the effect only holds under older rules.
+  const until = (effect as { until?: number }).until;
+  if (until !== undefined && rulesOf(ctx.campaign, state.arc) >= until) return;
   if (isMarkEffect(effect)) {
     applyMarkEffect(ctx, effect);
   } else if ('regard' in effect) {
@@ -2840,8 +2919,10 @@ const applyEffect = (ctx: Context, effect: Effect) => {
       m.fatigue = 0;
     }
   } else if ('rumour' in effect) {
-    if (!state.rumours.includes(effect.rumour))
+    if (!state.rumours.includes(effect.rumour)) {
       state.rumours.push(effect.rumour);
+      placeRumour(state, ctx.campaign, effect.rumour);
+    }
   } else if ('hint' in effect) {
     giveHint(ctx, effect.hint);
   } else if ('reveal' in effect) {
@@ -3069,8 +3150,12 @@ const applyCost = (
     });
     return { kind, heavy, creditor: plan.creditor };
   }
-  // The company's name: in a town, the town's welcome; elsewhere, its reputation.
-  if (townKey(state)) applyEffect(ctx, { standing: heavy ? -2 : -1 });
+  // The company's name: in a town, the town's welcome; elsewhere, its reputation. Rules ≥ 26: the welcome moves one
+  // step, and a heavy cost reaches the company's name too (maintainer feedback: one failure closed a whole town).
+  if (townKey(state) && hasLeadingRumours(ctx.campaign, state.arc)) {
+    applyEffect(ctx, { standing: -1 });
+    if (heavy) applyEffect(ctx, { reputation: -1 });
+  } else if (townKey(state)) applyEffect(ctx, { standing: heavy ? -2 : -1 });
   else applyEffect(ctx, { reputation: heavy ? -2 : -1 });
   return { kind: 'name', heavy };
 };
@@ -3304,6 +3389,16 @@ export const crossroadsFor = (
       known: false,
     });
   }
+  // Rules ≥ 26: a rumour heard points one road to where it leads (in place of the road of that kind, else the last).
+  const rumour = leadingRumour(state, campaign);
+  const rumoured = rumour ? state.rumourPlaces![rumour] : undefined;
+  if (rumoured && !places.some((p) => samePlace(p.place, rumoured))) {
+    const same = places.findIndex((p) => p.place.kind === rumoured.kind);
+    places[same >= 0 ? same : places.length - 1] = {
+      place: rumoured,
+      known: state.places.some((p) => samePlace(p, rumoured)),
+    };
+  }
   places.sort(
     (a, b) =>
       PLACE_KINDS.indexOf(a.place.kind) - PLACE_KINDS.indexOf(b.place.kind),
@@ -3323,6 +3418,8 @@ export const crossroadsFor = (
       index,
       id: destination.place.kind,
       destination,
+      ...(rumoured &&
+        samePlace(destination.place, rumoured) && { rumour: rumour! }),
       // Spec 020 stage 5: a limp slows the company on wild roads.
       cost: {
         days:
@@ -3603,6 +3700,13 @@ const resolveCrossroads = (
   flush(ctx);
   expire(state);
   if (overIfNobody(state)) return true;
+  // Rules ≥ 26: the place a rumour spoke of.
+  if (
+    view.rumour &&
+    view.destination &&
+    followRumour(state, campaign, view.rumour)
+  )
+    return true;
   // A town opens its gates (stage 3); anywhere else, the road goes on.
   if (view.destination?.place.kind === 'town') enterTown(state, campaign);
   else drawSituation(state, campaign);
@@ -5068,13 +5172,15 @@ const handHint = (ctx: Context, source: HandSource) => {
   );
   if (!drawn) return;
   hand.hints.push({ ...drawn, arc: state.arc, index: state.index });
+  const slowHand = hasLeadingRumours(campaign, state.arc);
   ctx.applied.push({ kind: 'hand', hint: drawn.kind, variant: drawn.variant });
   if (
     !hand.named &&
     happens(
       `${campaign.seed}:hand:name:${state.index}`,
-      hand.hints.length,
-      CAMPAIGN.tuning.hand!.name,
+      // Rules ≥ 26 (maintainer feedback: named at the first arc's end): the traces and the arcs already played.
+      slowHand ? hand.hints.length + state.arc : hand.hints.length,
+      (slowHand && CAMPAIGN.tuning.hand!.named) || CAMPAIGN.tuning.hand!.name,
     )
   ) {
     hand.named = { arc: state.arc, index: state.index };
@@ -5544,6 +5650,28 @@ const buyOffers = (
       ...(refused && { available: false, reason: 'hostile' }),
     };
   });
+};
+
+/**
+ * Rules ≥ 26: whether the tavern talks of the adversary (`tuning.rumours.adversary`, always once every other rumour
+ * is heard): a clue kind still unknown and not yet pointed to, else nothing.
+ */
+const adversaryRumour = (
+  state: CampaignState,
+  campaign: Campaign,
+  noneLeft: boolean,
+): ClueKind | undefined => {
+  if (!hasLeadingRumours(campaign, state.arc)) return undefined;
+  const unknown = cluesFor(campaign, state.arc).filter(
+    (c) => !state.clues.includes(c.id) && !state.leads?.includes(c.kind),
+  );
+  if (!unknown.length) return undefined;
+  const random = createRandom(
+    `${campaign.seed}:rumour:adversary:${state.index}`,
+  );
+  if (!noneLeft && random.next() >= (CAMPAIGN.tuning.rumours?.adversary ?? 0))
+    return undefined;
+  return random.pick(unknown).kind;
 };
 
 /** A friendly informant tells one rumour per arc for nothing (stage 5). */
@@ -6288,11 +6416,21 @@ const resolveService = (
       break;
     case 'rumour': {
       const left = CAMPAIGN.rumours.filter((r) => !state.heard.includes(r));
+      // Rules ≥ 26: some talk is of the adversary, a lead on a clue still unknown.
+      const lead = adversaryRumour(state, campaign, !left.length);
+      if (lead) {
+        (state.leads ??= []).push(lead);
+        ctx.applied.push({ kind: 'hint', hint: 'lead', clue: lead });
+        rumour = `adversary:${lead}`;
+        if (view.price === 0) state.informed.push(state.arc);
+        break;
+      }
       rumour = createRandom(
         `${campaign.seed}:rumour:${state.heard.length}`,
       ).pick(left);
       state.heard.push(rumour);
       state.rumours.push(rumour);
+      placeRumour(state, campaign, rumour);
       ctx.applied.push({ kind: 'rumour', rumour });
       if (view.price === 0) state.informed.push(state.arc);
       break;

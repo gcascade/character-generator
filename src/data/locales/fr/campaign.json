@@ -13946,7 +13946,7 @@
     "talk-wanted-poster": {
       "nodes": {
         "start": {
-          "text": "Sur la porte d'un moulin, un avis tout frais promet une récompense pour des nouvelles de la compagnie. Il est écrit au nom que porte {villain}. Il est pourtant signé par quelqu'un d'autre : un officier. Le meunier dit avoir déjà vu ce sceau, sur les hommes venus lui prendre son grain.",
+          "text": "Sur la porte d'un moulin, un avis tout frais promet une récompense pour des nouvelles de la compagnie. Le nom en tête de l'avis : {villain}. Il est pourtant signé par quelqu'un d'autre : un officier. Le meunier dit avoir déjà vu ce sceau, sur les hommes venus lui prendre son grain.",
           "options": {
             "ask": "Interroger le meunier sur le sceau",
             "follow": "Suivre les soldats qui l'ont affiché",
@@ -17722,6 +17722,10 @@
       "announce-hand-final": [
         "Plus de serviteurs, plus de traces : cette fois, la route mène à {hand}.",
         "Tout ce que la compagnie a appris montre la même direction. La dernière route commence, vers {hand}."
+      ],
+      "announce-rumour-cold": [
+        "La rumeur ne menait nulle part : celui qui l'a racontée se trompait, ou quelqu'un est passé avant.",
+        "Rien ici ne ressemble à ce qu'on racontait à la taverne. La rumeur s'éteint comme les autres."
       ]
     },
     "epic": {
@@ -18043,6 +18047,10 @@
       "announce-hand-final": [
         "La dernière route s'ouvre ! À son terme attend {hand}, et le sort de tous !",
         "Plus de serviteurs : la compagnie marche enfin sur {hand} !"
+      ],
+      "announce-rumour-cold": [
+        "Le récit promettait des merveilles, et la route ne donne que le vent et le silence !",
+        "Le destin se rit des histoires de taverne : il n'y a rien ici, rien du tout !"
       ]
     },
     "sarcastic": {
@@ -18358,6 +18366,10 @@
       "announce-hand-final": [
         "Enfin, la personne vraiment aux commandes. Allons rencontrer {hand}.",
         "Fini les intermédiaires. La route mène à {hand}, et sans doute à beaucoup d'ennuis."
+      ],
+      "announce-rumour-cold": [
+        "Nouvelle stupéfiante : une histoire racontée devant une bière bon marché n'était pas tout à fait vraie.",
+        "Tout ce chemin pour une rumeur. Le tavernier doit bien rire, à l'heure qu'il est."
       ]
     }
   },
@@ -18606,7 +18618,29 @@
       "rumour-buried-library": "On dit qu'une bibliothèque dort sous les vieilles ruines, ses livres encore au sec.",
       "rumour-champion": "On dit qu'un champion errant défie les voyageurs sur la route, et paie ceux qui le battent."
     },
-    "walked": "La compagnie traverse la ville à pied, par des rues qui n’en finissent pas. Prochaine étape : {district}."
+    "walked": "La compagnie traverse la ville à pied, par des rues qui n’en finissent pas. Prochaine étape : {district}.",
+    "adversaryRumours": {
+      "weakness": [
+        "Un bouvier jure avoir vu {villain} reculer, une fois, devant une chose que personne d'autre n'a remarquée. On cherche encore laquelle.",
+        "On dit que même {villain} craint quelque chose, et que les anciens de la région savent quoi."
+      ],
+      "wayIn": [
+        "Un contrebandier laisse entendre que le repaire de l'ennemi a une entrée que personne ne surveille, pour qui sait où chercher.",
+        "Des ouvriers qui ont bâti les murs de l'ennemi viennent boire ici parfois. Ils disent avoir laissé une porte dont ils n'ont jamais parlé."
+      ],
+      "insideAlly": [
+        "Le mois dernier, quelqu'un qui sert {villain} a bu seul ici, et a parlé de partir.",
+        "On dit que ceux qui entourent {villain} ne servent pas tous de bon cœur, et que l'un d'eux écrit à sa famille."
+      ],
+      "lieutenant": [
+        "Un nom revient deux fois dans la soirée : celui qui exécute les ordres pour {villain}. On baisse la voix pour le dire.",
+        "On dit qu'en vérité {villain} n'agit jamais seul, et qu'un bras droit a été vu sur les routes du coin."
+      ],
+      "truePlan": [
+        "Un greffier affirme que les ordres donnés par {villain} n'ont aucun sens, sauf si le but est tout autre.",
+        "On dit que ce que semble vouloir {villain} n'est qu'un masque, et que quelqu'un a vu derrière."
+      ]
+    }
   },
   "openings": {
     "prologue": [
@@ -20658,7 +20692,7 @@
         "Le soir venu, le récit a grossi de bouche en bouche, et la compagnie y fait piètre figure."
       ],
       "heavy": [
-        "Le récit court devant la compagnie : désormais, les portes se fermeront à son arrivée.",
+        "Le récit court devant la compagnie : les portes pourraient bien s'ouvrir moins volontiers désormais.",
         "C’est le genre d’histoire qui suit une compagnie pendant des années. On s’en souviendra.",
         "Le nom de la compagnie est traîné dans la boue, et toutes les tavernes de la route l’entendront."
       ]

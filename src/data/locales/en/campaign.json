@@ -17517,6 +17517,10 @@
       "announce-hand-final": [
         "No more servants, no more traces: this time the road leads to {hand}.",
         "Everything the company learned points one way. The last road begins, towards {hand}."
+      ],
+      "announce-rumour-cold": [
+        "The rumour led nowhere: whoever told it had it wrong, or someone else came first.",
+        "Nothing here matches what the tavern said. The rumour fades like the others."
       ]
     },
     "epic": {
@@ -17838,6 +17842,10 @@
       "announce-hand-final": [
         "The last road opens! At its end waits {hand}, and the fate of all!",
         "No more servants: the company marches on {hand} at last!"
+      ],
+      "announce-rumour-cold": [
+        "The tale promised wonders, and the road gives only wind and silence!",
+        "Fate laughs at tavern stories: there is nothing here, nothing at all!"
       ]
     },
     "sarcastic": {
@@ -18147,6 +18155,10 @@
       "announce-hand-final": [
         "Finally, the one actually in charge. Let us go and meet {hand}.",
         "No more middlemen. The road leads to {hand}, and probably to a lot of trouble."
+      ],
+      "announce-rumour-cold": [
+        "Shocking news: a story told over cheap ale was not entirely true.",
+        "All this way for a rumour. The tavern keeper must be laughing by now."
       ]
     }
   },
@@ -18395,7 +18407,29 @@
       "rumour-buried-library": "They say a library lies buried under the old ruins, its books still dry.",
       "rumour-champion": "They say a wandering champion challenges travellers on the road, and pays those who win."
     },
-    "walked": "The company crosses the town on foot, through streets that do not end. Next stop: {district}."
+    "walked": "The company crosses the town on foot, through streets that do not end. Next stop: {district}.",
+    "adversaryRumours": {
+      "weakness": [
+        "A drover swears {villain} flinched once, at something nobody else noticed. People are trying to remember what.",
+        "They say even {villain} fears something, and that the old folk of the region know what."
+      ],
+      "wayIn": [
+        "A smuggler hints that the enemy's refuge has a way in nobody watches, if one knows where to look.",
+        "Workers who built the enemy's walls drink here sometimes. They say they left a door they never spoke of."
+      ],
+      "insideAlly": [
+        "Someone who serves {villain} came here last month, drank alone, and spoke of leaving.",
+        "They say not everyone around {villain} serves gladly, and that one of them writes home."
+      ],
+      "lieutenant": [
+        "A name comes up twice in one evening: whoever carries out the orders of {villain}. People lower their voices to say it.",
+        "They say {villain} never acts alone, and that the right hand has been seen on the roads around here."
+      ],
+      "truePlan": [
+        "A clerk says the orders {villain} gives make no sense, unless the aim is something else entirely.",
+        "They say what {villain} seems to want is only a mask, and that someone has seen behind it."
+      ]
+    }
   },
   "openings": {
     "prologue": [
@@ -20443,7 +20477,7 @@
         "By evening, the tale has grown in the telling, and the company looks worse in every version."
       ],
       "heavy": [
-        "The tale runs ahead of the company: from now on, doors will close when it arrives.",
+        "The tale runs ahead of the company: doors may well open more grudgingly now.",
         "This is the kind of story that follows a company for years. People will remember.",
         "The company’s name is mud, and every tavern along the road will hear it."
       ]

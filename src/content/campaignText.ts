@@ -877,7 +877,7 @@ export const renderEntry = (
     );
   }
   if (entry.kind === 'town' || entry.kind === 'service') {
-    return townLine(entry, campaign, locale);
+    return townLine(entry, campaign, locale, arc);
   }
   if (entry.kind === 'announcement' && entry.announce) {
     return narratorLine(
@@ -1207,7 +1207,12 @@ export const vigilLine = (
 };
 
 /** A town visit in words: a building entered, a service bought, the town left (stage 3). */
-const townLine = (entry: Entry, campaign: Campaign, locale: Locale) => {
+const townLine = (
+  entry: Entry,
+  campaign: Campaign,
+  locale: Locale,
+  arc: number,
+) => {
   const towns = CAMPAIGN_TEXTS[locale].towns;
   if (entry.kind === 'town') {
     if (entry.building) return towns.went[entry.building] ?? '';
@@ -1230,6 +1235,15 @@ const townLine = (entry: Entry, campaign: Campaign, locale: Locale) => {
     .replaceAll('{member}', member ? member.firstName : '')
     .replaceAll('{item}', item ? itemName(item, locale) : '')
     .replaceAll('{theItem}', item ? itemThe(item, locale) : '');
+  // Rules ≥ 26: talk of the adversary, a lead on a clue still unknown.
+  if (entry.rumour?.startsWith('adversary:')) {
+    const lines = towns.adversaryRumours?.[entry.rumour.slice(10)] ?? [];
+    if (!lines.length) return told;
+    const line = createRandom(
+      `${campaign.seed}:rumour:words:${entry.index}`,
+    ).pick(lines);
+    return `${told} ${fill(line, [], villainOf(campaign, arc, locale))}`;
+  }
   return entry.rumour ? `${told} ${towns.rumours[entry.rumour] ?? ''}` : told;
 };
 

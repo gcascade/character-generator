@@ -73,6 +73,8 @@ const useDetail = () => {
         tags: [
           t(`place.${place}`),
           ...(o.destination?.known ? [t('campaign.known')] : []),
+          // Rules ≥ 26: the road a rumour heard leads to (the company knows it: no hidden help).
+          ...(o.rumour ? [t('campaign.card.rumour')] : []),
         ],
         text: [days, danger].filter(Boolean).join(' · '),
       };

@@ -617,7 +617,16 @@
         "from": 1,
         "step": 0.15,
         "ceiling": 0.8
+      },
+      "named": {
+        "from": 2,
+        "step": 0.2,
+        "ceiling": 0.85
       }
+    },
+    "rumours": {
+      "adversary": 0.35,
+      "follow": 0.85
     }
   },
   "situations": [
@@ -38962,7 +38971,8 @@
                 "failure": {
                   "effects": [
                     {
-                      "gold": -10
+                      "gold": -10,
+                      "until": 26
                     }
                   ]
                 },
