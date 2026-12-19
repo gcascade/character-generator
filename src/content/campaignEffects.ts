@@ -153,6 +153,11 @@ export const effectText = (
     }
     case 'death':
       return { label: t('effect.death', { name }), hint: '' };
+    case 'thread':
+      return {
+        label: t(`effect.thread.${effect.change}`, { name }),
+        hint: t(`campaign.thread.kind.${effect.thread}`),
+      };
     case 'captured':
     case 'rescued':
       return { label: t(`effect.${effect.kind}`, { name }), hint: '' };

@@ -90,6 +90,9 @@ import type {
   BuildingKind,
   Announcement,
   CampaignContent,
+  ThreadChange,
+  ThreadEnd,
+  ThreadKind,
   DireId,
   Fate,
   Outcome,
@@ -448,7 +451,23 @@ export type NarratorLine =
   | 'retired'
   | `announce-${Announcement}`;
 
+/** Spec 023 stage 1: personal quests' words (motifs' figures and titles, each member's own aim, past, weakness). */
+export type ThreadTexts = {
+  figures: Record<string, string[]>;
+  titles: Record<string, string[]>;
+  aims: Record<string, string>;
+  pasts: Record<string, string>;
+  flaws: Record<string, string>;
+  generic: Record<string, string>;
+  sentences: Record<ThreadKind, Record<string, string>>;
+  notes: Record<ThreadChange, Record<ThreadKind, string[]>>;
+  epilogue: Record<ThreadKind, Record<ThreadEnd, string[]>>;
+  /** The title a quest seen through gives (`resolved:<kind>`). */
+  honours: Record<ThreadKind, string>;
+};
+
 export type CampaignTexts = {
+  threads?: ThreadTexts;
   /** Maintainer feedback: names for a company (same count in every locale, one drawn per campaign). */
   companyNames: string[];
   situations: Record<

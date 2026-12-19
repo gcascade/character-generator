@@ -24,7 +24,10 @@ import {
   MOVES,
   INJURIES,
   AFFLICTION_TAGS,
+  THREAD_KINDS,
+  type ThreadKind,
 } from '../types/campaign';
+import fragments from './content/fragments.json';
 
 const { situations } = CAMPAIGN;
 const en = CAMPAIGN_TEXTS.en;
@@ -263,6 +266,8 @@ describe('campaign content (spec 018)', () => {
         // Spec 021 stage 5: street scenes name the town's ruler and the faction they are about.
         ...(CAMPAIGN.streets.includes(s.id) ? ['ruler', 'Ruler'] : []),
         ...(s.when?.townFaction ? ['faction', 'Faction'] : []),
+        // Spec 023 stage 1: personal quest scenes name the quest's figure and the member's own aim, past or flaw.
+        ...(s.when?.thread ? ['figure', 'Figure', 'aim', 'past', 'flaw'] : []),
       ]);
       for (const [path, text] of strings(en.situations[s.id])) {
         for (const p of params(text))
@@ -323,7 +328,7 @@ describe('campaign content (spec 018)', () => {
       expect(text, path).not.toMatch(/\biels?\b|·|\w\.e\b|\(e\)/i);
       // Place names carry their own article ("la forêt de Brumeval"): never after à, de, le…
       expect(text, path).not.toMatch(
-        /(?<!\p{L})(à|de|du|des|le|la|les|au|aux)\s\{(place|rival|Rival|person|Person)\}/iu,
+        /(?<!\p{L})(à|de|du|des|le|la|les|au|aux)\s\{(place|rival|Rival|person|Person|figure|Figure|aim|past|flaw)\}/iu,
       );
     }
   });
@@ -332,7 +337,7 @@ describe('campaign content (spec 018)', () => {
     // "{actor} est allé", "{villain} n'est pas resté", "{actor} revient fatigué": the name's gender varies, so such
     // texts say it otherwise (or use a {{actor:m|f|n}} selection). Spec 022: more verbs and placeholders.
     const agreeing =
-      /\{(actor|other|villain|npc|name|lieutenant|creditor|foe|ruler|member|first|Actor|Other|Villain|Npc|Name|Lieutenant|Creditor|Foe|Ruler)\} (?:n[’']|ne )?(?:est|était|sera|a été|reste|restera|resta|semble|semblait|paraît|devient|revient|reviendra|repart|rentre|ressort|sort|arrive|demeure|part|tombe|finit|s[’']endort|se retrouve|se sent)(?: pas| plus| déjà| bien| trop| tout| enfin| encore| presque| à peine)* (?!jamais|parmi|aussi|ainsi|depuis|puis|lui|sous|aucun|chacun)(?:\p{L}+(?:é|ée|és|ées)|\p{L}{3,}(?:i|ie|is|ies|u|ue)|assis|pris|mis|seul|seule|prêt|prête|fort|forte|sûr|sûre|las|lasse|épuisé|heureux|heureuse|soulagé|ravi|furieux|furieuse|content|contente|blessé|vivant|vivante|mort|morte)(?!\p{L})/u;
+      /\{(actor|other|villain|npc|name|lieutenant|creditor|foe|ruler|member|first|Actor|Other|Villain|Npc|Name|Lieutenant|Creditor|Foe|Ruler|figure|Figure)\} (?:n[’']|ne )?(?:est|était|sera|a été|reste|restera|resta|semble|semblait|paraît|devient|revient|reviendra|repart|rentre|ressort|sort|arrive|demeure|part|tombe|finit|s[’']endort|se retrouve|se sent)(?: pas| plus| déjà| bien| trop| tout| enfin| encore| presque| à peine)* (?!jamais|parmi|aussi|ainsi|depuis|puis|lui|sous|aucun|chacun)(?:\p{L}+(?:é|ée|és|ées)|\p{L}{3,}(?:i|ie|is|ies|u|ue)|assis|pris|mis|seul|seule|prêt|prête|fort|forte|sûr|sûre|las|lasse|épuisé|heureux|heureuse|soulagé|ravi|furieux|furieuse|content|contente|blessé|vivant|vivante|mort|morte)(?!\p{L})/u;
     for (const [path, text] of strings(fr)) {
       expect(text, path).not.toMatch(agreeing);
     }
@@ -1630,6 +1635,85 @@ describe('campaign content, spec 021 stage 4: afflictions', () => {
       const night = texts.vigil.nights.nightmare;
       for (const outcome of ROLLED_OUTCOMES)
         expect(night[outcome]?.length, outcome).toBe(2);
+    }
+  });
+});
+
+describe('campaign content, spec 023 stage 1: personal quests', () => {
+  const threads = CAMPAIGN.threads!;
+  const scenes = CAMPAIGN.situations.filter((s) => s.when?.thread);
+
+  it('maps every secret, weakness and goal to a motif of its kind, and every motif back to a fragment', () => {
+    const kindOf = { secret: 'past', weakness: 'weakness', goal: 'goal' };
+    for (const f of fragments.filter((x) => x.category in kindOf)) {
+      const motif = threads.byFragment[f.id];
+      expect(motif, f.id).toBeTruthy();
+      expect(
+        threads.motifs[kindOf[f.category as keyof typeof kindOf] as ThreadKind],
+        f.id,
+      ).toContain(motif);
+    }
+    for (const kind of THREAD_KINDS)
+      for (const motif of threads.motifs[kind])
+        expect(Object.values(threads.byFragment), motif).toContain(motif);
+  });
+
+  it('has every family of scenes for every kind, all from rules 22, personal', () => {
+    for (const kind of THREAD_KINDS) {
+      const families = new Set(
+        scenes
+          .filter((s) => s.when!.thread!.kind === kind)
+          .map((s) => s.when!.thread!.family),
+      );
+      expect([...families].sort(), kind).toEqual([
+        'meet',
+        'resolve',
+        'setback',
+        'step',
+      ]);
+    }
+    for (const s of scenes) {
+      expect(s.since, s.id).toBe(22);
+      expect(s.scope, s.id).toBe('personal');
+    }
+  });
+
+  it('ends every last scene three ways, with the same cards: see it through (rolled), betray, let go', () => {
+    for (const s of scenes.filter(
+      (x) => x.when!.thread!.family === 'resolve',
+    )) {
+      const options = s.nodes[s.start].options;
+      expect(options.map((o) => o.thread).sort(), s.id).toEqual([
+        'abandon',
+        'betray',
+        'resolve',
+      ]);
+      const resolve = options.find((o) => o.thread === 'resolve')!;
+      expect(resolve.skill, s.id).toBeTruthy();
+      for (const o of options.filter((x) => x.thread !== 'resolve'))
+        expect(Object.keys(o.outcomes), s.id).toEqual(['auto']);
+    }
+  });
+
+  it('keeps the same figures, titles, phrases and lines in both languages, with no digit', () => {
+    const [english, french] = [en.threads!, fr.threads!];
+    for (const [motif, count] of Object.entries(threads.figures)) {
+      expect(english.figures[motif], motif).toHaveLength(count);
+      expect(french.figures[motif], motif).toHaveLength(count);
+    }
+    for (const [motif, count] of Object.entries(threads.titles)) {
+      expect(english.titles[motif], motif).toHaveLength(count);
+      expect(french.titles[motif], motif).toHaveLength(count);
+    }
+    for (const part of ['aims', 'pasts', 'flaws', 'generic'] as const)
+      expect(Object.keys(french[part]).sort()).toEqual(
+        Object.keys(english[part]).sort(),
+      );
+    const [a, b] = [strings(english), strings(french)];
+    expect(b.map(([p]) => p)).toEqual(a.map(([p]) => p));
+    for (const [i, [path, text]] of a.entries()) {
+      expect(params(b[i][1]).sort(), path).toEqual(params(text).sort());
+      expect(text, path).not.toMatch(/\d/);
     }
   });
 });

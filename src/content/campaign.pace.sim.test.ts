@@ -57,7 +57,11 @@ const arcsOf = (campaign: Campaign, state: CampaignState): Arc[] => {
     const scenes = entries.filter((e) => {
       if (e.kind !== 'situation' || e.node !== 'start' || e.inTown)
         return false;
-      return situationById(e.situationId!)!.kind !== 'errand';
+      // Rules 20: a duel exchange can come back to the climax's first node; it does not begin a scene.
+      if (e.duel?.text === 'exchange') return false;
+      // Errands and personal quest scenes (spec 023) are told outside the arc's pace.
+      const situation = situationById(e.situationId!)!;
+      return situation.kind !== 'errand' && !situation.when?.thread;
     }).length;
     const how = entries.some((e) => e.announce === 'trail-cold')
       ? 'cold'

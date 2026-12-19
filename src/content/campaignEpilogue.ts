@@ -6,6 +6,7 @@ import type {
   CampaignTitle,
   Epilogue,
   Fate,
+  ThreadKind,
 } from '../types/campaign';
 import { arcOf, bondOf, characterOf, partsOf } from './campaign';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
@@ -16,8 +17,9 @@ import {
   openDebts,
   openFavours,
 } from './campaignMarks';
-import { withMarkPeople } from './campaignText';
+import { questText, withMarkPeople } from './campaignText';
 import { everyAffliction } from './campaignAfflictions';
+import { threadEnd } from './campaignThreads';
 
 /** Arcs a member must live through to be called a veteran. */
 export const VETERAN_ARCS = 5;
@@ -60,6 +62,9 @@ export const titlesIn = (
     )
       titles.push(`overcame:${a.kind}`);
   }
+  // Spec 023 stage 1: a personal quest seen through.
+  const thread = state.threads?.[id];
+  if (thread?.state === 'resolved') titles.push(`resolved:${thread.kind}`);
   return titles;
 };
 
@@ -75,7 +80,40 @@ export const titleText = (title: string, locale: Locale) => {
     const kind = title.slice('overcame:'.length);
     return CAMPAIGN_TEXTS[locale].afflictions[kind]?.title ?? kind;
   }
+  if (title.startsWith('resolved:')) {
+    const kind = title.slice('resolved:'.length) as ThreadKind;
+    return CAMPAIGN_TEXTS[locale].threads?.honours[kind] ?? kind;
+  }
   return texts[title as 'veteran' | 'lastStanding'] ?? title;
+};
+
+/** Spec 023 stage 1: the epilogue's line for a member's personal quest, drawn on `${seed}:epilogue:thread:${id}`. */
+const threadLine = (
+  campaign: Campaign,
+  state: CampaignState,
+  id: string,
+  name: string,
+  locale: Locale,
+) => {
+  const thread = state.threads?.[id];
+  const texts = CAMPAIGN_TEXTS[locale].threads;
+  if (!thread || thread.state === 'dormant' || !texts) return undefined;
+  const end = threadEnd(thread, state.members[id]?.status, true)!;
+  const lines = texts.epilogue[thread.kind][end];
+  if (!lines?.length) return undefined;
+  const random = createRandom(`${campaign.seed}:epilogue:thread:${id}`);
+  return questText(
+    random.pick(lines),
+    {
+      member: id,
+      kind: thread.kind,
+      motif: thread.motif,
+      ...(thread.ref && { ref: thread.ref }),
+      figure: thread.figure,
+    },
+    name,
+    locale,
+  );
 };
 
 /** The member a member was closest to, if any bond is warm. */
@@ -133,6 +171,9 @@ export const epilogueOf = (
       if (lines?.length)
         result.push(random.pick(lines).replaceAll('{name}', name));
     }
+    // Spec 023 stage 1: how their own quest ended, if it ever surfaced (own stream, so the rest never changes).
+    const line = threadLine(campaign, state, id, name, locale);
+    if (line) result.push(line);
     const titles = titlesIn(campaign, state, id);
     if (titles.length) {
       const title = titles[random.int(titles.length)];

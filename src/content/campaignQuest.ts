@@ -9,7 +9,12 @@ import type {
   CampaignState,
   ClueKind,
   Pace,
+  QuestRef,
+  ThreadEnd,
+  ThreadKind,
 } from '../types/campaign';
+import { renderCharacter } from './character';
+import { threadEnd } from './campaignThreads';
 import { arcOf, castOf, characterOf, isFriendly } from './campaign';
 import { captivesOf } from './campaignDefeat';
 import { cluesFor } from './campaignClues';
@@ -23,6 +28,7 @@ import {
   itemThe,
   lieutenantName,
   placeTitle,
+  questText,
   renderEntry,
   villainOf,
   withMarkPeople,
@@ -62,6 +68,22 @@ export type QuestView = {
   /** Spec 020 stage 5: what outlives a scene and is still open (debts, favours, rivals, omens, towns), in words. */
   /** `arc`: where the mark was made (none for a town's standing, which belongs to the whole road). */
   sideQuests: { kind: SideQuestKind; text: string; arc?: number }[];
+  /** Spec 023 stage 1: the members' personal quests met so far, open ones first (none before rules 22). */
+  personal: PersonalQuestView[];
+};
+
+/** Spec 023 stage 1: a member's personal quest as the journal shows it, in words (the notebook's days aside). */
+export type PersonalQuestView = {
+  member: string;
+  name: string;
+  title: string;
+  kind: ThreadKind;
+  sentence: string;
+  /** How it ended, once it has (an unfinished quest ends when its member can no longer walk it). */
+  ending?: ThreadEnd;
+  /** What the company knows: the figure met, the secret in full once it is out. */
+  known: string[];
+  notebook: { day: number; text: string }[];
 };
 
 export type SideQuestKind =
@@ -76,6 +98,98 @@ export type SideQuestKind =
   | 'rescue';
 
 /** Spec 020 stage 5: the open marks, one line each (an omen never says which scene it foretells). */
+const sentenceOf = (
+  texts: NonNullable<(typeof CAMPAIGN_TEXTS)[Locale]['threads']>,
+  kind: ThreadKind,
+  motif: string,
+  own: boolean,
+) => {
+  const sentence = texts.sentences[kind][motif] ?? '';
+  return own
+    ? sentence
+    : sentence.replace(/[\s\u202f]*:[\s\u202f]*\{(aim|past|flaw)\}/, '');
+};
+
+/**
+ * Spec 023 stage 1: every personal quest that has surfaced, open ones first in company order, then ended ones in the
+ * order they ended. Its notebook tells each step by day; nothing says how far it has gone.
+ */
+export const personalQuestsOf = (
+  campaign: Campaign,
+  state: CampaignState,
+  locale: Locale,
+): PersonalQuestView[] => {
+  const texts = CAMPAIGN_TEXTS[locale].threads;
+  if (!texts || !state.threads) return [];
+  const views: (PersonalQuestView & { order: number })[] = [];
+  for (const [member, thread] of Object.entries(state.threads)) {
+    if (thread.state === 'dormant') continue;
+    const character = characterOf(campaign, member);
+    const name = character?.firstName ?? '';
+    const quest: QuestRef = {
+      member,
+      kind: thread.kind,
+      motif: thread.motif,
+      ...(thread.ref && { ref: thread.ref }),
+      figure: thread.figure,
+    };
+    const say = (text: string) => questText(text, quest, name, locale);
+    // A character without that part of their depth has no phrase of their own: the sentence stops before it.
+    const own = !!thread.ref;
+    const notebook = state.history.flatMap((e, index) =>
+      e.effects.flatMap((x) => {
+        if (x.kind !== 'thread' || x.member !== member) return [];
+        const notes = texts.notes[x.change][x.thread];
+        return [
+          { day: e.day ?? state.day, text: say(notes[index % notes.length]) },
+        ];
+      }),
+    );
+    const figure = texts.figures[thread.motif]?.[thread.figure];
+    const secret =
+      thread.kind === 'past' &&
+      state.revealed.includes(member) &&
+      character?.content
+        ? renderCharacter(character, locale).depth.secret
+        : undefined;
+    const ending = threadEnd(
+      thread,
+      state.members[member]?.status,
+      !!state.ending || !!campaign.retired,
+    );
+    const order = state.order.indexOf(member);
+    views.push({
+      member,
+      name,
+      title: texts.titles[thread.motif]?.[thread.title] ?? '',
+      kind: thread.kind,
+      sentence: say(sentenceOf(texts, thread.kind, thread.motif, own)),
+      ...(ending && { ending }),
+      known: [
+        ...(figure
+          ? [
+              translate(locale, 'campaign.quest.personal.figure', {
+                figure,
+              }),
+            ]
+          : []),
+        ...(secret ? [secret] : []),
+      ],
+      notebook,
+      order: ending
+        ? 1000 + (thread.ended ?? state.arc) * 10 + Math.max(0, order)
+        : Math.max(0, order),
+    });
+  }
+  return views
+    .sort((a, b) => a.order - b.order)
+    .map((view) => {
+      const { order, ...rest } = view;
+      void order;
+      return rest;
+    });
+};
+
 const sideQuestsOf = (
   campaign: Campaign,
   state: CampaignState,
@@ -310,6 +424,7 @@ export const questOf = (
       ? knowledgeOf(campaign, state, locale, villain.name)
       : [],
     sideQuests: sideQuestsOf(campaign, state, locale),
+    personal: personalQuestsOf(campaign, state, locale),
   };
   if (!act) {
     return { ...base, sentence: goal.text, progress: 0, notebook };

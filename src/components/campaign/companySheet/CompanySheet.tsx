@@ -47,6 +47,7 @@ import { label } from '../../../content/labels';
 import { useLocale, useT, type MessageKey } from '../../../i18n';
 import type { Campaign, CampaignState } from '../../../types/campaign';
 import PortraitStack from '../../arena/portraitStack/PortraitStack';
+import ThreadChip from '../threadChip/ThreadChip';
 import HintChip from '../../common/hintChip/HintChip';
 import CastList from '../castList/CastList';
 import SkillGrid from '../../arena/skillGrid/SkillGrid';
@@ -373,6 +374,7 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state, plain }) => {
                     );
                   })}
                   <AfflictionChips state={state} member={id} />
+                  <ThreadChip campaign={campaign} state={state} member={id} />
                   {(state.marks?.injuries[id] ?? []).map((injury) => (
                     <HintChip
                       key={injury.id}

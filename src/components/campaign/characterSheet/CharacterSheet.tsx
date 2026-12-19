@@ -20,6 +20,7 @@ import { useLocale, useT } from '../../../i18n';
 import { DISPLAY_FONT } from '../../../themes/themes';
 import type { Campaign, CampaignState } from '../../../types/campaign';
 import SkillGrid from '../../arena/skillGrid/SkillGrid';
+import ThreadChip from '../threadChip/ThreadChip';
 import HintChip from '../../common/hintChip/HintChip';
 import {
   AfflictionChips,
@@ -201,6 +202,7 @@ const CharacterSheet: FC<CharacterSheetProps> = ({
             )}
             <LostChips state={state} member={member} />
             <AfflictionChips state={state} member={member} />
+            <ThreadChip campaign={campaign} state={state} member={member} />
             {injuries.map((injury) => (
               <HintChip
                 key={injury.id}
