@@ -864,6 +864,21 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   epilogues in the Journal and the chronicles. Locale `hand` (`signs`, `hints`, `epilogue`; `{sign}`, `{Sign}`,
   `{hand}`). Stub `handCampaign(named?)` (state only); tests `campaign.hand.test.ts`, `campaign.hand.sim.test.ts`.
 
+## Campaign rumours that lead somewhere (maintainer feedback, rules 26)
+
+- `PLOT_RULES = 26`; rules-25 arcs are recorded in `src/content/__fixtures__/campaigns-023-rules25.json` and replayed
+  exactly. `hasLeadingRumours` = rules ≥ 26.
+- A rumour heard (service or `{ rumour }` effect) gets a place (`placeRumour`, `state.rumourPlaces`, a known place of the
+  scene's kinds or a new one, `${seed}:rumour:place:<rumour>:<index>`); the next crossroads offers that road (tag
+  `campaign.card.rumour`, `OptionView.rumour`), and taking it plays the scene (chance `tuning.rumours.follow`, else
+  `announce-rumour-cold`, `${seed}:rumour:follow:<index>`). Placed rumours are side leads (`quest.side.rumour`).
+- The tavern may instead give a lead on the adversary (`tuning.rumours.adversary`, `${seed}:rumour:adversary:<index>`):
+  a council-style `state.leads` entry, told by `towns.adversaryRumours[kind]` (`effect.hint.lead.heard`).
+- The name cost in a town moves standing by one (a heavy one also costs reputation); an effect's `until` skips it from
+  that rules version (the audience's `serve` failure no longer takes gold twice).
+- The hidden hand is named on `tuning.hand.named` over traces plus arcs played (never at the first arc's end on two
+  traces). Tests in `campaign.rumours.test.ts`.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

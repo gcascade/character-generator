@@ -103,7 +103,9 @@ export type SideQuestKind =
   /** Spec 021 stage 3: an item lost after a failure, still to win back. */
   | 'recover'
   /** Spec 022 stage 4: a member taken captive after a defeat, still to free. */
-  | 'rescue';
+  | 'rescue'
+  /** Rules ≥ 26: a rumour heard that leads to a place. */
+  | 'rumour';
 
 /** Spec 020 stage 5: the open marks, one line each (an omen never says which scene it foretells). */
 const sentenceOf = (
@@ -223,6 +225,24 @@ const sideQuestsOf = (
     arc: state.members[id].captiveSince,
   }));
   recover.unshift(...rescue);
+  // Rules ≥ 26: rumours that lead somewhere, and where.
+  recover.push(
+    ...state.rumours.flatMap((id) => {
+      const place = state.rumourPlaces?.[id];
+      const rumour = CAMPAIGN_TEXTS[locale].towns.rumours[id];
+      return place && rumour
+        ? [
+            {
+              kind: 'rumour' as const,
+              text: translate(locale, 'quest.side.rumour', {
+                Place: placeTitle(place, locale),
+                rumour,
+              }),
+            },
+          ]
+        : [];
+    }),
+  );
   const marks = state.marks;
   const texts = CAMPAIGN_TEXTS[locale].marks;
   if (!marks || !texts) return recover;
@@ -311,7 +331,9 @@ const knowledgeOf = (
   const studied = state.studied.map((id) =>
     clueText(campaign, arc, id, 'study', locale),
   );
+  // Rumours that lead to a place are side leads (rules ≥ 26).
   const rumours = state.rumours
+    .filter((id) => !state.rumourPlaces?.[id])
     .map((id) => texts.towns.rumours[id])
     .filter(Boolean);
   // Friendly allies and informants give a word of advice, the same one each time.

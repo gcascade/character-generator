@@ -640,7 +640,8 @@ export type ArcEnding =
   | 'escape';
 
 export type Effect =
-  | { gold: number }
+  /** `until`: only in arcs with older rules (a content fix kept off newer arcs). */
+  | { gold: number; until?: number }
   | { supplies: number }
   | { days: number }
   | { reputation: number }
@@ -1274,9 +1275,16 @@ export type Tuning = {
     sources: Record<HandSource, number>;
     fade: number;
     name: Rising;
+    /** Rules ≥ 26: naming, more slowly (maintainer feedback). */
+    named?: Rising;
     move: number;
     final: Rising;
   };
+  /**
+   * Rules ≥ 26: a rumour heard at the tavern speaks of the adversary with chance `adversary` (a lead on a clue still
+   * unknown); reaching a rumour's place plays its scene with chance `follow`.
+   */
+  rumours?: { adversary: number; follow: number };
   defeat?: {
     severity: {
       base: number;
@@ -1580,6 +1588,8 @@ export type Modifier = { source: string; value: number };
 export type OptionView = {
   index: number;
   id: string;
+  /** Rules ≥ 26: a crossroads destination a rumour heard leads to. */
+  rumour?: string;
   approach?: Approach;
   skill?: Skill;
   actor?: string;
@@ -1695,6 +1705,8 @@ export type Announcement =
   | 'hand-named'
   | `hand-${HandMove}`
   | 'hand-final'
+  /** Rules ≥ 26: a rumour followed led nowhere. */
+  | 'rumour-cold'
   | 'scheme'
   | 'returning'
   | 'sworn'
@@ -1978,6 +1990,8 @@ export type CampaignState = {
   campAt?: number;
   /** Rules ≥ 24: clue kinds a council pointed at (their scenes weigh more); this arc's. */
   leads?: ClueKind[];
+  /** Rules ≥ 26: where each rumour heard leads (replayed, never stored). */
+  rumourPlaces?: Record<string, Place>;
   /** Spec 023 stage 3: the hidden hand's traces found, when it was named, its moves (campaign-wide, replayed). */
   hand?: {
     hints: { kind: HandHint; arc: number; index: number; variant: number }[];

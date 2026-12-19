@@ -176,7 +176,10 @@ export const effectText = (
     case 'hint':
       return effect.hint === 'lead'
         ? {
-            label: t('effect.hint.lead', { name }),
+            // Rules ≥ 26: a lead heard at the tavern has nobody's name on it.
+            label: effect.member
+              ? t('effect.hint.lead', { name })
+              : t('effect.hint.lead.heard'),
             hint: t(`effect.hint.about.${effect.clue}`),
           }
         : {

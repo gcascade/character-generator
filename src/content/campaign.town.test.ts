@@ -325,7 +325,13 @@ describe('campaign towns (spec 018 US1e)', () => {
   });
 
   it('hears a rumour that leads somewhere, once', () => {
-    const { campaign, state } = setup(3);
+    // Rules 25: the tavern always tells a side rumour (rules 26 may tell of the adversary: campaign.rumours.test.ts).
+    const { campaign: started } = setup(3);
+    const campaign = {
+      ...started,
+      arcs: started.arcs.map((a) => ({ ...a, rules: 25 })),
+    };
+    const state = startState(campaign);
     const tavern = enter(inTown(state, 0, { gold: 100 }), campaign, 'tavern');
     const heard = buy(tavern, campaign, optionOf(tavern.pending, 'rumour'));
     const [rumour] = heard.rumours;

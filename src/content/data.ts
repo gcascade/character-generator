@@ -646,6 +646,8 @@ export type CampaignTexts = {
     walked: string;
     went: Record<BuildingKind, string>;
     rumours: Record<string, string>;
+    /** Rules ≥ 26: what the tavern says of the adversary, per clue kind (`{villain}`). */
+    adversaryRumours?: Record<string, string[]>;
   };
   /** Stage 4 (maintainer feedback): the company introduced at a campaign's start, and who is left at an arc's. */
   openings: {
