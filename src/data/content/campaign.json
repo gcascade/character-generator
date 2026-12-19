@@ -567,6 +567,30 @@
         "reputation": 1,
         "affliction": 0.5
       }
+    },
+    "camp": {
+      "chance": {
+        "from": 0,
+        "step": 0.25,
+        "power": 1,
+        "ceiling": 0.85
+      },
+      "events": {
+        "offence": 2,
+        "rescue": 2,
+        "grief": 1.75,
+        "quarrel": 1.75,
+        "silence": 0.3
+      },
+      "kinds": {
+        "base": 0.5,
+        "event": 1.5,
+        "bond": 0.5,
+        "secret": 0.75,
+        "opposed": 0.75,
+        "shared": 0.3,
+        "sameClass": 0.75
+      }
     }
   },
   "situations": [
@@ -48960,6 +48984,2504 @@
                       "thread": "abandoned"
                     }
                   ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "camp-disagreement-choice",
+      "kind": "rest",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "start",
+      "weight": 1,
+      "since": 23,
+      "talk": true,
+      "camp": "disagreement",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "talk",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "next": "open"
+                }
+              }
+            },
+            {
+              "id": "rest",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "open": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "o-ask",
+              "reply": "ask",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "guarded",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "o-warm",
+              "reply": "promise",
+              "approach": "charm",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "tells",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "o-press",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ],
+                  "next": "guarded"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "o-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "guarded": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "g-promise",
+              "reply": "promise",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "nextBy": {
+                    "wary": "tells",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "g-press",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "g-silent",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "nextBy": {
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "g-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "tells": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "x-listen",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "discontent": -2,
+                      "who": "other"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-share",
+              "reply": "promise",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "discontent": -1,
+                      "who": "actor"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-probe",
+              "reply": "ask",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "discontent": -3,
+                      "who": "other"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "discontent": -2,
+                      "who": "other"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "camp-disagreement-road",
+      "kind": "rest",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "start",
+      "weight": 1,
+      "since": 23,
+      "talk": true,
+      "camp": "disagreement",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "talk",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "next": "open"
+                }
+              }
+            },
+            {
+              "id": "rest",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "open": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "o-ask",
+              "reply": "ask",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "guarded",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "o-warm",
+              "reply": "promise",
+              "approach": "charm",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "tells",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "o-press",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ],
+                  "next": "guarded"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "o-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "guarded": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "g-promise",
+              "reply": "promise",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "nextBy": {
+                    "wary": "tells",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "g-press",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "g-silent",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "nextBy": {
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "g-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "tells": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "x-listen",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "discontent": -2,
+                      "who": "other"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-share",
+              "reply": "promise",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "discontent": -1,
+                      "who": "actor"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-probe",
+              "reply": "ask",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "discontent": -3,
+                      "who": "other"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "discontent": -2,
+                      "who": "other"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "camp-confidence-embers",
+      "kind": "rest",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "start",
+      "weight": 1,
+      "since": 23,
+      "talk": true,
+      "camp": "confidence",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "talk",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "next": "open"
+                }
+              }
+            },
+            {
+              "id": "rest",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "open": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "o-ask",
+              "reply": "ask",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "guarded",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "o-warm",
+              "reply": "promise",
+              "approach": "charm",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "tells",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "o-press",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ],
+                  "next": "guarded"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "o-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "guarded": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "g-promise",
+              "reply": "promise",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "nextBy": {
+                    "wary": "tells",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "g-press",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "g-silent",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "nextBy": {
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "g-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "tells": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "x-listen",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "reveal": "other"
+                    },
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-share",
+              "reply": "promise",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "reveal": "actor"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-probe",
+              "reply": "ask",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "healing",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reveal": "other"
+                    },
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "discontent": -2,
+                      "who": "other"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reveal": "other"
+                    },
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "camp-confidence-dream",
+      "kind": "rest",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "start",
+      "weight": 1,
+      "since": 23,
+      "talk": true,
+      "camp": "confidence",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "talk",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "next": "open"
+                }
+              }
+            },
+            {
+              "id": "rest",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "open": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "o-ask",
+              "reply": "ask",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "guarded",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "o-warm",
+              "reply": "promise",
+              "approach": "charm",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "tells",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "o-press",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ],
+                  "next": "guarded"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "o-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "guarded": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "g-promise",
+              "reply": "promise",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "nextBy": {
+                    "wary": "tells",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "g-press",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "g-silent",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "nextBy": {
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "g-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "tells": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "x-listen",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "reveal": "other"
+                    },
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-share",
+              "reply": "promise",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "reveal": "actor"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-probe",
+              "reply": "ask",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "healing",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reveal": "other"
+                    },
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "discontent": -2,
+                      "who": "other"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reveal": "other"
+                    },
+                    {
+                      "overcome": true
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "camp-reconciliation-tea",
+      "kind": "rest",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "start",
+      "weight": 1,
+      "since": 23,
+      "talk": true,
+      "camp": "reconciliation",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "talk",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "next": "open"
+                }
+              }
+            },
+            {
+              "id": "rest",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "open": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "o-ask",
+              "reply": "ask",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "guarded",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "o-warm",
+              "reply": "promise",
+              "approach": "charm",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "tells",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "o-press",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ],
+                  "next": "guarded"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "o-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "guarded": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "g-promise",
+              "reply": "promise",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "nextBy": {
+                    "wary": "tells",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "g-press",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "g-silent",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "nextBy": {
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "g-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "tells": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "x-listen",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "discontent": -2,
+                      "who": "other"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-share",
+              "reply": "promise",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "discontent": -2,
+                      "who": "actor"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-probe",
+              "reply": "ask",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "discontent": -2,
+                      "who": "other"
+                    },
+                    {
+                      "discontent": -1,
+                      "who": "actor"
+                    },
+                    {
+                      "mood": 2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "discontent": -2,
+                      "who": "other"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "camp-reconciliation-cloak",
+      "kind": "rest",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "start",
+      "weight": 1,
+      "since": 23,
+      "talk": true,
+      "camp": "reconciliation",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "talk",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "next": "open"
+                }
+              }
+            },
+            {
+              "id": "rest",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "open": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "o-ask",
+              "reply": "ask",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "guarded",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "o-warm",
+              "reply": "promise",
+              "approach": "charm",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "tells",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "o-press",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ],
+                  "next": "guarded"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "o-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "guarded": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "g-promise",
+              "reply": "promise",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "nextBy": {
+                    "wary": "tells",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "g-press",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "g-silent",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "nextBy": {
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "g-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "tells": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "x-listen",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "discontent": -2,
+                      "who": "other"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-share",
+              "reply": "promise",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "discontent": -2,
+                      "who": "actor"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-probe",
+              "reply": "ask",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "discontent": -2,
+                      "who": "other"
+                    },
+                    {
+                      "discontent": -1,
+                      "who": "actor"
+                    },
+                    {
+                      "mood": 2
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "discontent": -2,
+                      "who": "other"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "camp-rivalry-boast",
+      "kind": "rest",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "start",
+      "weight": 1,
+      "since": 23,
+      "talk": true,
+      "camp": "rivalry",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "talk",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "next": "open"
+                }
+              }
+            },
+            {
+              "id": "rest",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "open": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "o-ask",
+              "reply": "ask",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "guarded",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "o-warm",
+              "reply": "flatter",
+              "approach": "charm",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "tells",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "o-press",
+              "reply": "press",
+              "approach": "body",
+              "difficulty": 0,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ],
+                  "next": "guarded"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "o-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "guarded": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "g-promise",
+              "reply": "promise",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "nextBy": {
+                    "wary": "tells",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "g-press",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "g-silent",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "nextBy": {
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "g-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "tells": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "x-listen",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "discontent": -1,
+                      "who": "other"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-share",
+              "reply": "promise",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "discontent": -1,
+                      "who": "actor"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-probe",
+              "reply": "ask",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "discontent": -2,
+                      "who": "other"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "discontent": -1,
+                      "who": "other"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "camp-rivalry-wager",
+      "kind": "rest",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "start",
+      "weight": 1,
+      "since": 23,
+      "talk": true,
+      "camp": "rivalry",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "talk",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "next": "open"
+                }
+              }
+            },
+            {
+              "id": "rest",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "open": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "o-ask",
+              "reply": "ask",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "guarded",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "o-warm",
+              "reply": "flatter",
+              "approach": "charm",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "tells",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "o-press",
+              "reply": "press",
+              "approach": "body",
+              "difficulty": 0,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ],
+                  "next": "guarded"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "o-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "guarded": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "g-promise",
+              "reply": "promise",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "nextBy": {
+                    "wary": "tells",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "g-press",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "g-silent",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "nextBy": {
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "g-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "tells": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "x-listen",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "discontent": -1,
+                      "who": "other"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-share",
+              "reply": "promise",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "discontent": -1,
+                      "who": "actor"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-probe",
+              "reply": "ask",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "discontent": -2,
+                      "who": "other"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "discontent": -1,
+                      "who": "other"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
                 }
               }
             }

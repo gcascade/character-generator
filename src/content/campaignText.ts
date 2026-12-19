@@ -377,6 +377,8 @@ export type DialogueLine = {
   member?: string;
   /** The side character speaking (npc). */
   cast?: string;
+  /** Spec 023 stage 2: by the fire, the member spoken to sits across, on the left. */
+  side?: 'left';
 };
 
 /** The decision waiting for the player, in words (FR-006, no chapter number). */
@@ -610,6 +612,8 @@ export const renderDecision = (
       ...(member && { member }),
       ...((speaker === 'npc' || speaker === 'person') &&
         state.situation?.cast && { cast: state.situation.cast }),
+      ...(speaker === 'other' &&
+        state.situation?.camp && { side: 'left' as const }),
     };
   });
   // Spec 021 stage 2: once the fight is joined at the adversary's feet, each exchange opens on how it goes.
@@ -1105,13 +1109,15 @@ export const vigilLine = (
   let other = entry.other;
   if (entry.kind === 'vigil') {
     const bond = entry.effects.find((e) => e.kind === 'bond');
-    lines = !other
-      ? vigil.alone
-      : entry.effects.some((e) => e.kind === 'reveal')
-        ? vigil.secret
-        : bond && bond.kind === 'bond' && bond.value < 0
-          ? vigil.apart
-          : vigil.closer;
+    lines = entry.campTalk
+      ? (vigil.fire ?? vigil.closer)
+      : !other
+        ? vigil.alone
+        : entry.effects.some((e) => e.kind === 'reveal')
+          ? vigil.secret
+          : bond && bond.kind === 'bond' && bond.value < 0
+            ? vigil.apart
+            : vigil.closer;
   } else if (entry.kind === 'watch') {
     lines = vigil.watch[entry.outcome as RolledOutcome] ?? vigil.watch.success;
   } else if (entry.option === 'mend') {

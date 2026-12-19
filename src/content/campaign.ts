@@ -87,6 +87,7 @@ import {
   hasHarshDefeats,
   hasVariedDuel,
   hasThreads,
+  hasCamp,
   PLOT_RULES,
   rulesOf,
 } from './campaignPlot';
@@ -100,6 +101,13 @@ import {
   questDrawn,
 } from './campaignThreads';
 import { captivesOf, defeatPlan, INJURIES } from './campaignDefeat';
+import {
+  campDrawn,
+  campKind,
+  campMood,
+  campPair,
+  sinceCamp,
+} from './campaignCamp';
 import {
   clampMood,
   isTownTalk,
@@ -120,6 +128,7 @@ import { skyModifiers, skyOf } from './campaignSky';
 import {
   anyAfflicted,
   afflictionsOf,
+  afflictionKind,
   breakVow,
   easeAffliction,
   fearsOf,
@@ -1585,7 +1594,8 @@ const weightedPick = <T>(
 const STAGES: Stage[] = ['opening', 'middle', 'twist', 'climax'];
 
 /** Situations the arc draws by itself. */
-const drawable = (s: Situation) => s.kind !== 'town' && s.kind !== 'errand';
+const drawable = (s: Situation) =>
+  s.kind !== 'town' && s.kind !== 'errand' && !s.camp;
 
 /** Situations per stage, climaxes apart, in content order. */
 const BY_STAGE = Object.fromEntries(
@@ -2120,6 +2130,12 @@ const beginArc = (state: CampaignState, campaign: Campaign, arc: number) => {
     announce(state, 'returning', [], undefined, undefined, {
       ...(where && { place: where }),
     });
+  }
+  // Spec 023 stage 2: between two arcs, two members may talk by the fire before the road begins.
+  const camp = arc > 0 ? campFor(state, campaign, 'arc') : undefined;
+  if (camp) {
+    startCamp(state, campaign, camp, {});
+    return;
   }
   drawSituation(state, campaign);
 };
@@ -2679,6 +2695,26 @@ const applyEffect = (ctx: Context, effect: Effect) => {
     if (!hasAfflictions(ctx.campaign, state.arc)) return;
     const member = effect.who === 'other' ? ctx.other : ctx.actor;
     if (member) afflict(ctx, member, effect.affliction, 'effect');
+  } else if ('discontent' in effect) {
+    // Spec 023 stage 2: hidden, never told.
+    for (const id of targets(ctx, effect.who ?? 'actor')) {
+      const m = state.members[id];
+      if (m) m.discontent = Math.max(0, m.discontent + effect.discontent);
+    }
+  } else if ('overcome' in effect && state.situation?.camp) {
+    // Spec 023 stage 2: a talk by the fire eases what one of the pair carries (the one confiding first).
+    if (!hasAfflictions(ctx.campaign, state.arc)) return;
+    for (const member of [ctx.other, ctx.actor]) {
+      const kind =
+        member &&
+        afflictionsOf(state, member).find(
+          (a) => afflictionKind(a.kind)?.overcome,
+        )?.kind;
+      if (!member || !kind) continue;
+      const done = easeAffliction(state, member, kind, state.index);
+      if (done) ctx.applied.push(done);
+      break;
+    }
   } else if ('overcome' in effect) {
     // The scene's affliction eases, or lets go of its bearer.
     const wanted = state.situation
@@ -2795,6 +2831,13 @@ const applyEffect = (ctx: Context, effect: Effect) => {
       if (state.revealed.includes(id)) continue;
       state.revealed.push(id);
       ctx.applied.push({ kind: 'reveal', member: id });
+      // Spec 023 stage 2: a secret told by the fire wakes or moves the quest of that past.
+      const thread = state.situation?.camp ? threadOf(state, id) : undefined;
+      if (thread?.kind === 'past' && hasCamp(ctx.campaign, state.arc)) {
+        if (thread.state === 'dormant') moveQuest({ ...ctx, actor: id }, 'met');
+        else if (thread.state === 'open')
+          moveQuest({ ...ctx, actor: id }, 'advanced');
+      }
     }
   } else if ('death' in effect) {
     for (const id of targets(ctx, effect.death)) kill(ctx, id);
@@ -3622,6 +3665,10 @@ const resolveSituation = (
   ) {
     changeAttitude(ctx, Math.sign(current.mood - current.moodFrom));
   }
+  // Spec 023 stage 2: a talk by the fire leaves the pair closer or further apart.
+  if (current.camp && !(talkNext && situation.nodes[talkNext])) {
+    endCampTalk(ctx, current);
+  }
   // Spec 022 stage 3: a town conversation that ends warmer or colder may move how the town sees the company.
   if (
     !cast &&
@@ -3886,6 +3933,14 @@ const proceedAfter = (
       state.situation.actor = freeMembers(state)[0];
     }
     state.pending = situationDecision(state, campaign);
+    return true;
+  }
+  // Spec 023 stage 2: the talk by the fire is over: the night goes on to the watch, or the arc begins.
+  if (current.camp) {
+    state.situation = undefined;
+    if (current.camp.act)
+      state.pending = watchDecision(state, current.camp.act);
+    else drawSituation(state, campaign);
     return true;
   }
   // The newcomer waits for the company's answer (stage 4).
@@ -4355,6 +4410,26 @@ const beginVigil = (state: CampaignState, campaign: Campaign, act: Act) => {
   passDays(ctx, 1);
   const random = createRandom(`${campaign.seed}:vigil:${state.arc}:${act}`);
   const free = freeMembers(state);
+  // Spec 023 stage 2: two members may talk it out by the fire instead (a conversation of its own).
+  const camp = campFor(state, campaign, act);
+  if (camp) {
+    pushEntry(state, {
+      kind: 'vigil',
+      act,
+      actor: camp.actor,
+      other: camp.other,
+      campTalk: camp.kind,
+      chosen: -1,
+      outcome: 'auto',
+      effects: ctx.applied,
+      index: state.index,
+      day: state.day,
+    });
+    flush(ctx);
+    if (overIfNobody(state)) return;
+    startCamp(state, campaign, camp, { act });
+    return;
+  }
   let actor: string | undefined;
   let other: string | undefined;
   if (free.length >= 2) {
@@ -4407,6 +4482,106 @@ const beginVigil = (state: CampaignState, campaign: Campaign, act: Act) => {
   state.pending = watchDecision(state, act);
   // Alone, the watch is theirs: nobody to choose.
   if (free.length === 1) resolveWatch(state, campaign, 0, true);
+};
+
+/**
+ * Spec 023 stage 2: whether two members talk by the fire, who and about what. Counted from the last camp; drawn on
+ * its own streams, so an older vigil's talk is untouched. Nothing before rules 23.
+ */
+const campFor = (state: CampaignState, campaign: Campaign, at: string) => {
+  if (!hasCamp(campaign, state.arc)) return undefined;
+  const free = freeMembers(state);
+  const entries = sinceCamp(state);
+  state.campAt = state.index;
+  const key = `${campaign.seed}:camp:${state.arc}:${at}`;
+  const found = campPair(
+    free,
+    entries,
+    (a, b) => bondOf(state, a, b),
+    (id) => state.members[id].lastFeatured,
+    createRandom(`${key}:pair`),
+  );
+  if (!found || !campDrawn(key, found.events)) return undefined;
+  const [actor, other] = found.pair;
+  const person = (id: string) => {
+    const character = characterOf(campaign, id);
+    return {
+      cls: character?.characterClass,
+      parts: partsOf(character?.alignment ?? ''),
+    };
+  };
+  const hidden = [actor, other].some((id) => {
+    const character = characterOf(campaign, id);
+    return (
+      !!character &&
+      !!depthOf(character)?.secretId &&
+      !state.revealed.includes(id)
+    );
+  });
+  const kind = campKind(
+    found.events,
+    bondOf(state, actor, other),
+    person(actor),
+    person(other),
+    hidden,
+    createRandom(`${key}:kind`),
+  );
+  return { actor, other, kind, key };
+};
+
+const CAMP_SCENES = CAMPAIGN.situations.filter((s) => s.camp);
+
+/** Starts a camp conversation between the pair; when it ends, the night goes on to the watch (or the arc begins). */
+const startCamp = (
+  state: CampaignState,
+  campaign: Campaign,
+  camp: NonNullable<ReturnType<typeof campFor>>,
+  after: { act?: Act },
+) => {
+  const rules = rulesOf(campaign, state.arc);
+  const scenes = CAMP_SCENES.filter(
+    (s) => s.camp === camp.kind && inRules(s, rules),
+  );
+  const random = createRandom(`${camp.key}:scene`);
+  const situation = weightedPick(
+    random,
+    scenes,
+    (s) => (s.weight ?? 1) * (state.told[s.id] !== undefined ? 0.3 : 1),
+  );
+  startSituation(state, campaign, situation, random, false, camp.actor);
+  const mood = campMood(bondOf(state, camp.actor, camp.other), random);
+  state.situation = {
+    ...state.situation!,
+    other: camp.other,
+    camp: after,
+    mood,
+    moodFrom: mood,
+  };
+  state.pending = situationDecision(state, campaign);
+};
+
+/**
+ * Spec 023 stage 2: a camp conversation is over. The pair's bond moves the way the talk went (warmer, colder, or as
+ * their ideals lean when it went nowhere), unless an outcome moved it already.
+ */
+const endCampTalk = (
+  ctx: Context,
+  current: NonNullable<CampaignState['situation']>,
+) => {
+  const { state, campaign } = ctx;
+  const actor = current.actor;
+  const other = current.other;
+  if (!actor || !other || ctx.applied.some((e) => e.kind === 'bond')) return;
+  const moved = Math.sign((current.mood ?? 0) - (current.moodFrom ?? 0));
+  const by =
+    moved ||
+    Math.sign(current.mood ?? 0) ||
+    (createRandom(`${campaign.seed}:camp:bond:${state.index}`).next() <
+    closerChance(state, campaign, actor, other)
+      ? 1
+      : -1);
+  const value = addBond(state, actor, other, by);
+  if (value) ctx.applied.push({ kind: 'bond', member: actor, other, value });
 };
 
 /** One option per free member: who keeps watch (a perception roll). */

@@ -65,7 +65,9 @@ const DialogueView: FC<DialogueViewProps> = ({ lines, shown, onClick }) => {
       {lines.map((line, i) => {
         const typed = line.text.slice(0, Math.max(0, limit - starts[i]));
         if (!typed && i > 0) return null;
-        const ours = line.speaker === 'actor' || line.speaker === 'other';
+        const ours =
+          line.side !== 'left' &&
+          (line.speaker === 'actor' || line.speaker === 'other');
         return (
           <Box
             component="li"

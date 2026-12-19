@@ -1,6 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import React from 'react';
-import { eiraKragnir } from '../../../../test/stubs/Character.stubs';
+import {
+  eiraKragnir,
+  korvusBlackiron,
+} from '../../../../test/stubs/Character.stubs';
 import { brennaThistledown } from '../../../../test/stubs/Npc.stubs';
 import DialogueView, { type SpokenLine } from './DialogueView';
 
@@ -40,6 +43,24 @@ describe('DialogueView (spec 020 stage 4)', () => {
   it('shows an initial for a speaker without a portrait or an emblem', () => {
     render(<DialogueView lines={lines} />);
     expect(screen.getByText('P')).toBeInTheDocument();
+  });
+
+  it('puts the member spoken to by the fire on the left (spec 023 stage 2)', () => {
+    render(
+      <DialogueView
+        lines={[
+          {
+            speaker: 'other',
+            name: 'Korvus',
+            text: '“Back there, you did not even ask.”',
+            member: 'm2',
+            character: korvusBlackiron,
+            side: 'left',
+          },
+        ]}
+      />,
+    );
+    expect(screen.getByRole('listitem')).toHaveAttribute('data-side', 'left');
   });
 
   it('types the lines in order', () => {

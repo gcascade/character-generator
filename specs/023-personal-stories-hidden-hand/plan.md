@@ -92,7 +92,9 @@ which follow the same pattern (replayed map plus effect plus `when` key).
 ## Stages
 
 1. **Rules 22: personal quests** (this plan).
-2. **Rules 23: camp conversations**: planned after stage 1 merges.
+2. **Rules 23: camp conversations**: at a vigil or between two arcs, two free members may talk by the fire
+   (`src/content/campaignCamp.ts`, eight `camp-<kind>-<n>` conversations on the spec 022 talk engine, research R8–R10,
+   contract `contracts/camp-content.md`). Compat fixture `src/content/__fixtures__/campaigns-023-rules22.json`.
 3. **Rules 24: the hidden hand**: planned after stage 2 merges.
 
 ## Complexity Tracking

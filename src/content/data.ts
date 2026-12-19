@@ -644,6 +644,8 @@ export type CampaignTexts = {
     apart: string[];
     secret: string[];
     alone: string[];
+    /** Spec 023 stage 2: the camp is made and two members turn to each other (the talk tells the rest). */
+    fire?: string[];
     watchPrompt: string[];
     campPrompt: string[];
     watch: Record<RolledOutcome, string[]>;

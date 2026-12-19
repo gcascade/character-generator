@@ -19,6 +19,7 @@ import type {
   MoveId,
   OptionView,
   ThreadFamily,
+  CampKind,
   VillainFate,
   Weather,
 } from '../../src/types/campaign';
@@ -792,3 +793,29 @@ export const personalCampaign = () =>
       !s.situation?.quest,
     'threads',
   );
+
+/** Spec 023 stage 2: two members talking by the fire (a camp conversation waiting for a reply), of a kind if given. */
+export const campCampaign = (kind?: CampKind) =>
+  playUntil(
+    (s) =>
+      s.pending?.kind === 'situation' &&
+      !!s.situation?.camp &&
+      (!kind || situationById(s.situation.id)?.camp === kind),
+    'camp',
+  );
+
+/** Spec 023 stage 2: a camp conversation told, back at the next decision (for the journal and page tests). */
+export const campPlayed = () =>
+  playUntil(
+    (s) =>
+      !s.situation?.camp &&
+      s.history.some((e) => e.situationId?.startsWith('camp-')),
+    'camp',
+  );
+
+/** Spec 023 stage 2: a camp conversation at its first exchange (the member spoken to has answered). */
+export const campTalking = () => {
+  const { campaign, state } = campCampaign();
+  const talk = state.pending!.options.find((o) => o.id === 'talk')!;
+  return choose(campaign, state, talk.index);
+};

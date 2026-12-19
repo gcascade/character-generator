@@ -7,12 +7,7 @@ Nothing here is stored. Every value below is replayed from the campaign's seed a
 ```ts
 type ThreadKind = 'past' | 'weakness' | 'goal';
 type ThreadState =
-  | 'dormant'
-  | 'open'
-  | 'resolved'
-  | 'betrayed'
-  | 'abandoned'
-  | 'unfinished';
+  'dormant' | 'open' | 'resolved' | 'betrayed' | 'abandoned' | 'unfinished';
 type ThreadChange =
   | 'met'
   | 'advanced'
@@ -25,19 +20,19 @@ type ThreadChange =
 
 ## Thread (`CampaignState.threads[memberId]`)
 
-| Field      | Type          | Notes                                                                                    |
-| ---------- | ------------- | ---------------------------------------------------------------------------------------- |
-| `kind`     | ThreadKind    | Drawn on `${seed}:thread:${member}` among the kinds the depth supports.                  |
-| `motif`    | string        | Motif id (`CAMPAIGN.threads.motifs`); from `byFragment`, else drawn.                     |
-| `ref`      | string?       | The fragment id (secret, weakness or goal) when the character has `content`.             |
-| `figure`   | number        | Index into `threads.figures.<motif>` (locale), drawn on the same stream.                 |
-| `state`    | ThreadState   | Starts `dormant`.                                                                        |
-| `progress` | number        | Hidden. Starts at 0; each step adds −1 to +2. Never rendered.                            |
-| `due`      | boolean?      | Hidden. Set by the resolution draw, cleared by a `resolve` scene.                        |
-| `last`     | number?       | `state.situations` count at the member's last thread scene (sleep = now − last).         |
-| `skills`   | Record<string, number> | Skills used in thread scenes (gift on resolution).                              |
-| `arc`      | number        | Arc in which the thread started, or the member joined.                                   |
-| `ended`    | number?       | Arc in which it ended.                                                                   |
+| Field      | Type                   | Notes                                                                            |
+| ---------- | ---------------------- | -------------------------------------------------------------------------------- |
+| `kind`     | ThreadKind             | Drawn on `${seed}:thread:${member}` among the kinds the depth supports.          |
+| `motif`    | string                 | Motif id (`CAMPAIGN.threads.motifs`); from `byFragment`, else drawn.             |
+| `ref`      | string?                | The fragment id (secret, weakness or goal) when the character has `content`.     |
+| `figure`   | number                 | Index into `threads.figures.<motif>` (locale), drawn on the same stream.         |
+| `state`    | ThreadState            | Starts `dormant`.                                                                |
+| `progress` | number                 | Hidden. Starts at 0; each step adds −1 to +2. Never rendered.                    |
+| `due`      | boolean?               | Hidden. Set by the resolution draw, cleared by a `resolve` scene.                |
+| `last`     | number?                | `state.situations` count at the member's last thread scene (sleep = now − last). |
+| `skills`   | Record<string, number> | Skills used in thread scenes (gift on resolution).                               |
+| `arc`      | number                 | Arc in which the thread started, or the member joined.                           |
+| `ended`    | number?                | Arc in which it ended.                                                           |
 
 Transitions:
 
@@ -82,15 +77,15 @@ tuning.threads: {
 
 ## PersonalQuestView (`questOf(...).personal`, rendering only)
 
-| Field     | Type                             | Notes                                                        |
-| --------- | -------------------------------- | ------------------------------------------------------------ |
-| `member`  | string                           | Member id (name and portrait come from the company).         |
-| `title`   | string                           | `threads.titles.<motif>[n]`, `n` drawn on the thread stream. |
-| `kind`    | ThreadKind                       | Shown as a word (`campaign.quest.personal.kind.<kind>`).     |
-| `sentence`| string                           | `threads.sentences.<kind>.<motif>`.                          |
-| `ending`  | string?                          | The ending word, once ended (`threads.chip.<end>`).          |
-| `known`   | string[]                         | The revealed secret in full, the figure met.                 |
-| `notebook`| { day: number; text: string }[]  | One note per thread entry (`threads.notes.<change>.<kind>`). |
+| Field      | Type                            | Notes                                                        |
+| ---------- | ------------------------------- | ------------------------------------------------------------ |
+| `member`   | string                          | Member id (name and portrait come from the company).         |
+| `title`    | string                          | `threads.titles.<motif>[n]`, `n` drawn on the thread stream. |
+| `kind`     | ThreadKind                      | Shown as a word (`campaign.quest.personal.kind.<kind>`).     |
+| `sentence` | string                          | `threads.sentences.<kind>.<motif>`.                          |
+| `ending`   | string?                         | The ending word, once ended (`threads.chip.<end>`).          |
+| `known`    | string[]                        | The revealed secret in full, the figure met.                 |
+| `notebook` | { day: number; text: string }[] | One note per thread entry (`threads.notes.<change>.<kind>`). |
 
 Open quests come first, in company order; ended ones follow, in the order they ended.
 
@@ -101,3 +96,16 @@ Open quests come first, in company order; ended ones follow, in the order they e
 - `{past}`: the secret's phrase.
 
 None of them is ever put after à/de/du/des/le/la/les/au/aux, nor after de/que/le… (test).
+
+## Camp conversations (stage 2, rules 23)
+
+- `CampKind` = disagreement | confidence | reconciliation | rivalry (`CAMP_KINDS`).
+- `Situation.camp?: CampKind` (with `talk: true`, `since: 23`, scope `personal`; never drawn among ordinary scenes).
+- `CampaignState.situation.camp?: { act?: Act }`: where the night goes after the talk (the act's watch, or the arc's
+  first scene). `CampaignState.campAt?: number`: the index events are counted from. Replayed, never stored.
+- `Entry.campTalk?: CampKind` on a vigil entry whose night opened a talk (`vigil.fire` lines).
+- `Effect` `{ discontent: number; who?: Who }` (hidden); `{ overcome: true }` in a camp talk eases the pair's carried
+  affliction.
+- `DialogueLine.side?: 'left'`: the member spoken to sits across the fire.
+- `tuning.camp` = `{ chance: Rising, events: { offence, rescue, grief, quarrel, silence }, kinds: { base, event, bond,
+secret, opposed, shared, sameClass } }`.

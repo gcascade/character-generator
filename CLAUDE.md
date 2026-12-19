@@ -812,6 +812,25 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   Tests `campaignThreads.test.ts`, simulation `campaign.threads.sim.test.ts` (97% surface, 32% end in four arcs, a
   fifth of scenes, clues unchanged).
 
+## Campaign spec 023, stage 2: camp conversations (rules 23)
+
+- `PLOT_RULES = 23`; rules-22 arcs are recorded in `src/content/__fixtures__/campaigns-023-rules22.json` and replayed
+  exactly. `hasCamp` = rules ≥ 23.
+- `src/content/campaignCamp.ts` (research R8–R10): at each vigil and each arc start after the first, `campEvents`
+  counts what happened between two free members since `state.campAt` (offence, rescue, grief, quarrel, silence;
+  weights `tuning.camp.events`); `campPair` takes the pair with most to say (else the least heard and someone drawn);
+  `campDrawn` = `happens(${seed}:camp:${arc}:${act | 'arc'}, 1 + weight, tuning.camp.chance)`; `campKind`
+  (disagreement, confidence, reconciliation, rivalry) by events, bond, class and alignment. Own streams: an older
+  vigil's talk is untouched.
+- A talk is a `talk: true` situation with `camp: <kind>` (`camp-<kind>-<name>`, `since: 23`, never drawn: `drawable`
+  skips it), started by `startCamp` with the pair as `actor` (the player's voice) and `other` (answers on the left:
+  `DialogueLine.side`), mood from their bond. The vigil entry gets `campTalk` (`vigil.fire` lines) instead of the short
+  talk. When it ends, `endCampTalk` moves the pair's bond by the mood's change (else the mood, else `closerChance`),
+  then the watch (or the arc's first scene). Effects `{ discontent, who }` (hidden), `{ overcome }` (the pair's carried
+  affliction), `{ reveal }` (wakes or moves that member's past quest).
+- Stubs `campCampaign(kind?)`, `campPlayed()`, `campTalking()`; tests `campaign.camp.test.ts`,
+  `campaign.camp.sim.test.ts` (71% after an event, 33% without), `Campaign.camp.test.tsx`.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array
