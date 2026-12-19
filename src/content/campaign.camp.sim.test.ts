@@ -19,7 +19,12 @@ import { createRandom, withSeededRandom } from './random';
 const ARCS = 4;
 const CAMPAIGNS = 120;
 
-type Vigil = { notable: boolean; offered: boolean };
+type Vigil = {
+  notable: boolean;
+  offered: boolean;
+  stale: number;
+  council: boolean;
+};
 
 const play = (i: number) => {
   const random = createRandom(`camp:${i}`);
@@ -30,6 +35,7 @@ const play = (i: number) => {
   let state: CampaignState = startState(campaign);
   const vigils: Vigil[] = [];
   let reveals = 0;
+
   for (let guard = 0; guard < 1500 && !state.ending && state.pending; guard++) {
     if (state.pending.kind === 'arcEnd') {
       if (state.arc + 1 >= ARCS) break;
@@ -64,6 +70,8 @@ const play = (i: number) => {
         vigils.push({
           notable: notable(found.events),
           offered: !!vigil.campTalk,
+          stale: before.pace?.stale ?? 0,
+          council: vigil.campTalk === 'council',
         });
     }
     reveals += state.history
@@ -74,7 +82,10 @@ const play = (i: number) => {
           e.effects.some((x) => x.kind === 'reveal'),
       ).length;
   }
-  return { campaign, state, vigils, reveals };
+  const hints = state.history.filter((e) =>
+    e.effects.some((x) => x.kind === 'hint'),
+  ).length;
+  return { campaign, state, vigils, reveals, hints };
 };
 
 const runs = Array.from({ length: CAMPAIGNS }, (_, i) => play(i));
@@ -85,8 +96,10 @@ describe('camp conversation simulations (spec 023 stage 2)', () => {
     const all = runs.flatMap((r) => r.vigils);
     const after = all.filter((v) => v.notable);
     const quiet = all.filter((v) => !v.notable);
+    // Rules 24: a council answers a stalled hunt, not what happened between two members (measured below).
+    // Measured: personal talks 68% after an event, 36% without; councils 27% of talks on a stalled hunt, 11% fresh.
     const rate = (list: Vigil[]) =>
-      list.filter((v) => v.offered).length / list.length;
+      list.filter((v) => v.offered && !v.council).length / list.length;
     expect(after.length).toBeGreaterThanOrEqual(50);
     expect(quiet.length).toBeGreaterThanOrEqual(50);
     expect(rate(after)).toBeGreaterThanOrEqual(0.6);
@@ -104,7 +117,20 @@ describe('camp conversation simulations (spec 023 stage 2)', () => {
           .map((e) => e.campTalk),
       ),
     );
-    expect(kinds.size).toBe(4);
+    expect(kinds.size).toBe(5);
     expect(runs.reduce((n, r) => n + r.reveals, 0)).toBeGreaterThan(0);
+  });
+
+  it('holds councils more often as the hunt stalls, and they give ideas (rules 24)', () => {
+    const all = runs.flatMap((r) => r.vigils).filter((v) => v.offered);
+    const share = (list: Vigil[]) =>
+      list.filter((v) => v.council).length / list.length;
+    const stalled = all.filter((v) => v.stale >= 2);
+    const fresh = all.filter((v) => v.stale === 0);
+    expect(stalled.length).toBeGreaterThanOrEqual(30);
+    expect(fresh.length).toBeGreaterThanOrEqual(30);
+    expect(share(stalled)).toBeGreaterThan(share(fresh));
+    expect(share(stalled)).toBeLessThan(1);
+    expect(runs.reduce((n, r) => n + r.hints, 0)).toBeGreaterThan(0);
   });
 });

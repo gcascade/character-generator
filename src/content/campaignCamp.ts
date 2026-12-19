@@ -126,9 +126,26 @@ export const campPair = (
   };
 };
 
+/**
+ * How much the hunt asks for a council (rules 24): a base, more for each scene without progress and for each of
+ * the weakness and the way in still unknown. Zero before rules 24, so older draws are unchanged.
+ */
+export const councilWeight = (stale: number, missing: number) => {
+  const c = T().council;
+  return c ? c.base + c.stale * stale + c.missing * missing : 0;
+};
+
 /** Whether the pair talk tonight: more likely the more happened between them, never certain. */
-export const campDrawn = (key: string, events: readonly CampEvent[]) =>
-  happens(key, 1 + campWeight(events), T().chance);
+export const campDrawn = (
+  key: string,
+  events: readonly CampEvent[],
+  council = 0,
+) =>
+  happens(
+    key,
+    1 + campWeight(events) + (T().council?.draw ?? 0) * council,
+    T().chance,
+  );
 
 /**
  * What the talk is about: a grievance (disagreement), something to tell (confidence), a bond to mend
@@ -141,6 +158,7 @@ export const campKind = (
   b: CampPerson,
   hiddenSecret: boolean,
   random: Random,
+  council = 0,
 ): CampKind => {
   const count = (event: CampEvent) => events.filter((e) => e === event).length;
   const k = T().kinds;
@@ -163,6 +181,7 @@ export const campKind = (
       (a.cls && a.cls === b.cls ? k.sameClass : 0) +
       k.shared * shared +
       k.event * count('silence'),
+    council,
   };
   const total = CAMP_KINDS.reduce((sum, kind) => sum + weights[kind], 0);
   let roll = random.next() * total;

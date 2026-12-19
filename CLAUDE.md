@@ -831,6 +831,20 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
 - Stubs `campCampaign(kind?)`, `campPlayed()`, `campTalking()`; tests `campaign.camp.test.ts`,
   `campaign.camp.sim.test.ts` (71% after an event, 33% without), `Campaign.camp.test.tsx`.
 
+## Campaign councils and remarks (maintainer feedback, rules 24)
+
+- `PLOT_RULES = 24`; rules-23 arcs are recorded in `src/content/__fixtures__/campaigns-023-rules23.json` and replayed
+  exactly. `hasCouncil` = rules ≥ 24.
+- Remarks (rendering only, every rules version): in a camp talk's `tells` (a council's `open`), the member spoken to
+  adds a line about the arc (`campRemark`, `${seed}:remark:<index>`, sources from the arc's entries before it: last
+  move, clue found, weakness or way in missing, lieutenant, adversary; locale `camp.remarks`). `remarkAt` puts it in
+  `renderDecision` (a left bubble and "Name: “…”" in the text) and in `renderEntryScene`.
+- Council (`camp: 'council'`, appended to `CAMP_KINDS`): at a vigil, `councilWeight(pace.stale, missing)` is its kind
+  weight and adds `draw ×` to the talk's chance (0 before rules 24). `{ hint: 'lead' | 'timing' }` effects
+  (`giveHint`): a lead on an unknown clue kind (`state.leads`, clue scenes ×`leadWeight`, reset each arc) or an opinion
+  (strike, hurry, search); `hintLine` tells it by the member's class flavour (lore, tracks, people; locale
+  `camp.hints`). Stub `councilTalking()`; tests `campaign.council.test.ts`, simulation in `campaign.camp.sim.test.ts`.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

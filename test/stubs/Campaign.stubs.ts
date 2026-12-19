@@ -819,3 +819,10 @@ export const campTalking = () => {
   const talk = state.pending!.options.find((o) => o.id === 'talk')!;
   return choose(campaign, state, talk.index);
 };
+
+/** Rules 24: a council by the fire as it opens (the member spoken to says what they make of the arc). */
+export const councilTalking = () => {
+  const { campaign, state } = campCampaign('council');
+  const talk = state.pending!.options.find((o) => o.id === 'talk')!;
+  return choose(campaign, state, talk.index);
+};

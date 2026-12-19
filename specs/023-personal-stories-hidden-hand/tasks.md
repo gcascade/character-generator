@@ -51,3 +51,13 @@
 ## Phase 7: Polish (stage 2)
 
 - [x] T028 CLAUDE.md section; full test run, typecheck, lint, build, Storybook build; PR, CI, merge
+
+## Phase 8: Councils and remarks (maintainer feedback, rules 24)
+
+- [x] T029 Record `src/content/__fixtures__/campaigns-023-rules23.json`; `PLOT_RULES = 24`, `hasCouncil`
+- [x] T030 Types: `council` kind, `{ hint }` effect, `CampAdvice`, `state.leads`, `tuning.camp.council`, applied `hint`
+- [x] T031 Engine: `councilWeight`, `campKind(..., council)`, `campDrawn(..., council)`, `giveHint`, leads in `weightOf`
+- [x] T032 Rendering: `campRemark` / `remarkAt` (decision and journal), `hintLine`, `effectText` for `hint`
+- [x] T033 Content: two council scenes (`since: 24`), `camp.remarks`, `camp.hints` (en, fr), tuning
+- [x] T034 Tests `campaign.council.test.ts`, simulation (five kinds, councils on stalled hunts), page test
+- [x] T035 CLAUDE.md; full checks; PR, CI, merge

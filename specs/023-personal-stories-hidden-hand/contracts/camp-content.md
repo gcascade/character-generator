@@ -12,3 +12,13 @@
 - Placeholders `{actor}`, `{other}` only; same in en and fr; no digits. French: never `{actor}`/`{other}` after
   de/que/le/la/ne/se/du…, no participle or adjective agreeing with them, nor in a speaker's first person ("je suis
   fatigué"); « » with narrow no-break spaces.
+
+## Councils and remarks (rules 24)
+
+- Council scenes: `camp-council-<name>`, `camp: 'council'`, `since: 24`, the same nodes as other camp talks. In `tells`:
+  `x-listen` gives `{ hint: 'lead' }`, `x-share` `{ hint: 'timing' }`, `x-probe` (lore) `{ clue: 'any' }` on a critical
+  success, `{ hint: 'lead' }` on a success, `{ days: 1 }` on a critical failure.
+- Locale `camp.remarks`: `move.<MoveId>`, `found.<ClueKind>`, `missing.weakness|wayIn`, `lieutenant` (`{lieutenant}`,
+  `{Lieutenant}`), `villain` (`{villain}`); quoted spoken lines, two per source.
+- Locale `camp.hints`: `lead.<ClueKind>.lore|tracks|people`, `timing.strike|hurry|search`; told lines with `{other}`
+  (and `{villain}`), never digits. French: never `{villain}` or `{lieutenant}` after de/que/le…, no agreement.

@@ -168,6 +168,16 @@ export const effectText = (
       };
     case 'reveal':
       return { label: t('effect.reveal', { name }), hint: '' };
+    case 'hint':
+      return effect.hint === 'lead'
+        ? {
+            label: t('effect.hint.lead', { name }),
+            hint: t(`effect.hint.about.${effect.clue}`),
+          }
+        : {
+            label: t(`effect.hint.timing.${effect.advice}`, { name }),
+            hint: '',
+          };
     case 'bought':
     case 'sold':
     case 'forged':

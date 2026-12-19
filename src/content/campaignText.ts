@@ -39,7 +39,7 @@ import { factionName, rulerNameOf } from './campaignTowns';
 import { renderCharacter } from './character';
 import { label } from './labels';
 import { createRandom } from './random';
-import { foundOfKind, shownOptions } from './campaignClues';
+import { cluesFor, foundOfKind, shownOptions } from './campaignClues';
 import { skyModifiers } from './campaignSky';
 import { schemeStage } from './campaignAdversary';
 import { standingOf } from './campaignMarks';
@@ -616,6 +616,17 @@ export const renderDecision = (
         state.situation?.camp && { side: 'left' as const }),
     };
   });
+  const remark = remarkAt(
+    campaign,
+    state.log,
+    state.index,
+    state.arc,
+    locale,
+    pending.situationId,
+    pending.node,
+    state.situation?.other,
+  );
+  if (remark && dialogue) dialogue.push(remark.line);
   // Spec 021 stage 2: once the fight is joined at the adversary's feet, each exchange opens on how it goes.
   const fight = duelPrompt(state, campaign, locale, pending);
   return {
@@ -623,7 +634,9 @@ export const renderDecision = (
     text: fight
       ? fill(fight, names, villain, extras, people)
       : texts
-        ? fill(texts.text, names, villain, extras, people)
+        ? [fill(texts.text, names, villain, extras, people), remark?.said]
+            .filter(Boolean)
+            .join(' ')
         : '',
     // A dialogue whose every speaker has a name; otherwise the text alone.
     ...(!fight &&
@@ -786,6 +799,44 @@ export const talkReply = (
       peopleFor(campaign, locale, entry),
     ),
     ...(member && { member }),
+  };
+};
+
+/**
+ * Rules 24 (rendering only): by the fire, the other member says what they make of the arc: in a talk's last
+ * exchange, or as a council opens. The line is spoken by `other` and told "Name: “…”" in the text.
+ */
+const remarkAt = (
+  campaign: Campaign,
+  entries: readonly Entry[],
+  index: number,
+  arc: number,
+  locale: Locale,
+  situationId: string | undefined,
+  node: string | undefined,
+  other: string | undefined,
+) => {
+  const camp = situationId && situationById(situationId)?.camp;
+  if (!camp || !other) return undefined;
+  if (node !== (camp === 'council' ? 'open' : 'tells')) return undefined;
+  const remark = campRemark(campaign, entries, index, arc, locale);
+  const name = characterOf(campaign, other)?.firstName;
+  if (!remark || !name) return undefined;
+  const text = withPeople(
+    remark.text.replaceAll('{villain}', villainOf(campaign, arc, locale).name),
+    peopleFor(campaign, locale, { lieutenant: remark.lieutenant }),
+  );
+  return {
+    line: {
+      speaker: 'other',
+      name,
+      text,
+      member: other,
+      side: 'left' as const,
+    } satisfies DialogueLine,
+    said: CAMPAIGN_TEXTS[locale].talk.said
+      .replace('{actor}', name)
+      .replace('{line}', text),
   };
 };
 
@@ -974,6 +1025,7 @@ export const renderEntry = (
     // Spec 022 stage 1: what was found, and what was learned, in full.
     lootLine(entry, campaign, locale),
     ...clueLines(entry, campaign, locale),
+    hintLine(entry, campaign, locale, arc),
     costLine(entry, state, campaign, locale, arc),
     afflictionLine(entry, state, campaign, locale),
   ]
@@ -1192,6 +1244,101 @@ export const lootLine = (entry: Entry, campaign: Campaign, locale: Locale) => {
     .replaceAll('{theItem}', itemThe(loot.item, locale));
 };
 
+/** The entries of the arc that holds `index`, before it (back to the last arc end). */
+const arcBefore = (entries: readonly Entry[], index: number) => {
+  const before = entries.filter((e) => e.index < index);
+  const start = before.findLastIndex((e) => e.kind === 'arcEnd');
+  return before.slice(start + 1);
+};
+
+/**
+ * Rules 24 (rendering only, every camp talk): what the other member says about the arc by the fire. One source is
+ * drawn among those the arc's entries give (the adversary's last move, a clue found, the weakness or the way in still
+ * missing, a lieutenant met, the adversary), on its own stream: nothing replays differently.
+ */
+export const campRemark = (
+  campaign: Campaign,
+  entries: readonly Entry[],
+  index: number,
+  arc: number,
+  locale: Locale,
+): { text: string; lieutenant?: string } | undefined => {
+  const texts = CAMPAIGN_TEXTS[locale].camp?.remarks;
+  if (!texts) return undefined;
+  const before = arcBefore(entries, index);
+  const clues = cluesFor(campaign, arc);
+  const found = before.flatMap((e) =>
+    e.effects.flatMap((x) =>
+      x.kind === 'clue' && !x.studied
+        ? (clues.find((c) => c.id === x.clue)?.kind ?? [])
+        : [],
+    ),
+  );
+  const move = before.findLast((e) => e.move)?.move;
+  const lieutenant = before.findLast((e) => e.lieutenant)?.lieutenant;
+  const missing = (['weakness', 'wayIn'] as const).filter(
+    (kind) => clues.some((c) => c.kind === kind) && !found.includes(kind),
+  );
+  const sources: { weight: number; lines?: string[]; lieutenant?: string }[] = [
+    { weight: 3, lines: move && texts.move[move] },
+    { weight: 2, lines: found.length ? texts.found[found.at(-1)!] : [] },
+    ...missing.map((kind) => ({ weight: 1, lines: texts.missing[kind] })),
+    {
+      weight: 2,
+      lines: lieutenant ? texts.lieutenant : [],
+      ...(lieutenant && { lieutenant }),
+    },
+    { weight: 1, lines: texts.villain },
+  ].filter((x) => x.lines?.length);
+  const random = createRandom(`${campaign.seed}:remark:${index}`);
+  const total = sources.reduce((sum, x) => sum + x.weight, 0);
+  let roll = random.next() * total;
+  const source = sources.find((x) => (roll -= x.weight) < 0) ?? sources.at(-1);
+  if (!source?.lines) return undefined;
+  return {
+    text: random.pick(source.lines),
+    ...(source.lieutenant && { lieutenant: source.lieutenant }),
+  };
+};
+
+/** The flavour of a member's idea, by class: what they read, what they track, whom they talk to. */
+const HINT_FLAVOUR: Record<string, 'lore' | 'tracks' | 'people'> = {
+  Mage: 'lore',
+  Cleric: 'lore',
+  Druid: 'lore',
+  Ranger: 'tracks',
+  Barbarian: 'tracks',
+  Warrior: 'tracks',
+  Rogue: 'people',
+  Bard: 'people',
+  Paladin: 'people',
+};
+
+/** Rules 24: a council's idea, in words (a lead flavoured by the member's class, or an opinion on timing). */
+export const hintLine = (
+  entry: Entry,
+  campaign: Campaign,
+  locale: Locale,
+  arc: number,
+) => {
+  const hint = entry.effects.find((e) => e.kind === 'hint');
+  const texts = CAMPAIGN_TEXTS[locale].camp?.hints;
+  if (!hint || hint.kind !== 'hint' || !texts) return '';
+  const member = hint.member ? characterOf(campaign, hint.member) : undefined;
+  const random = createRandom(`${campaign.seed}:hint:told:${entry.index}`);
+  const lines =
+    hint.hint === 'lead'
+      ? texts.lead[hint.clue]?.[
+          HINT_FLAVOUR[member?.characterClass ?? ''] ?? 'lore'
+        ]
+      : texts.timing[hint.advice];
+  if (!lines?.length) return '';
+  return random
+    .pick(lines)
+    .replaceAll('{other}', member?.firstName ?? '')
+    .replaceAll('{villain}', villainOf(campaign, arc, locale).name);
+};
+
 /** Spec 022 stage 1: a clue found in a scene is told in full at once (every rules version: rendering only). */
 export const clueLines = (entry: Entry, campaign: Campaign, locale: Locale) =>
   entry.effects.flatMap((e) =>
@@ -1231,13 +1378,28 @@ export const renderEntryScene = (
   const texts =
     CAMPAIGN_TEXTS[locale].situations[entry.situationId]?.nodes[entry.node];
   if (!texts) return '';
-  return fill(
-    texts.text,
-    namesFor(state, campaign, { actor: entry.actor, other: entry.other }),
-    villainOf(campaign, arc, locale),
-    castExtras(campaign, entry.cast, locale),
-    peopleFor(campaign, locale, entry),
+  const remark = remarkAt(
+    campaign,
+    state.history,
+    entry.index,
+    arc,
+    locale,
+    entry.situationId,
+    entry.node,
+    entry.other,
   );
+  return [
+    fill(
+      texts.text,
+      namesFor(state, campaign, { actor: entry.actor, other: entry.other }),
+      villainOf(campaign, arc, locale),
+      castExtras(campaign, entry.cast, locale),
+      peopleFor(campaign, locale, entry),
+    ),
+    remark?.said,
+  ]
+    .filter(Boolean)
+    .join(' ');
 };
 
 /** The label of the option an entry chose (a side character's name filled in). */
