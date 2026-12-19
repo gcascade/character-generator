@@ -361,6 +361,34 @@ describe('Campaign page (spec 018)', () => {
     }
   });
 
+  it('keeps the bar, the frames and the header as they were until the dice have spoken', async () => {
+    // Maintainer feedback: a town's standing changed on the header before the roll was shown.
+    const { campaign, state } = storedWhere((s) =>
+      s.pending!.options.some((o) => o.available && o.chance !== undefined),
+    );
+    const index = state.pending!.options.findIndex(
+      (o) => o.available && o.chance !== undefined,
+    );
+    saveCampaigns({ campaigns: [campaign], npcUse: {} });
+    renderPage(`/campaign/${campaign.id}`);
+    const spy = forceRoll(100);
+    // The game bar and the scene's painted header (banners), and the side column with the frames.
+    const surroundings = () =>
+      [
+        ...screen.getAllByRole('banner'),
+        ...screen.getAllByRole('complementary'),
+      ].map((e) => e.textContent ?? '');
+    const choices = await options();
+    const shown = surroundings();
+    expect(shown.length).toBeGreaterThanOrEqual(3);
+    await userEvent.click(choices[index]);
+    expect(screen.getByRole('status')).toHaveTextContent(/rolls the dice/);
+    expect(surroundings()).toEqual(shown);
+    await skipDice();
+    expect(screen.queryByText(/rolls the dice/)).not.toBeInTheDocument();
+    spy.mockRestore();
+  });
+
   it('follows a result to its follow-up decision', async () => {
     const fits = (s: CampaignState, i: number) =>
       !!firstNode(s).options[i].outcomes.success?.next &&

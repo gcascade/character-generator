@@ -23,23 +23,28 @@ const show = (
 
 describe('QuestJournal (spec 020 stage 6)', () => {
   it('opens on the quests: what is known, what is in shadow, the notebook', () => {
-    show(clueCampaign(1));
+    const { unmount } = show(clueCampaign(1));
     const known = screen.getByRole('region', {
       name: 'What the company knows',
     });
     expect(
       within(known).getAllByRole('listitem').length,
     ).toBeGreaterThanOrEqual(1);
-    const shadow = screen.getByRole('region', { name: 'Still in shadow' });
-    expect(
-      within(shadow).getAllByRole('listitem').length,
-    ).toBeGreaterThanOrEqual(2);
     const notebook = screen.getByRole('region', { name: 'The quest notebook' });
     expect(within(notebook).getAllByRole('listitem')[0]).toHaveTextContent(
       /^Day \d+\. /,
     );
     // Only the notebook carries numbers.
     expect(known.textContent).not.toMatch(/\d/);
+    unmount();
+    // With nothing found, only the fear and the way in are named as unknown: never a right hand or someone who
+    // might turn.
+    show(clueCampaign('none'));
+    const shadow = screen.getByRole('region', { name: 'Still in shadow' });
+    expect(
+      within(shadow).getAllByRole('listitem').length,
+    ).toBeGreaterThanOrEqual(1);
+    expect(shadow).not.toHaveTextContent(/right hand|turn/i);
     expect(shadow.textContent).not.toMatch(/\d/);
   });
 

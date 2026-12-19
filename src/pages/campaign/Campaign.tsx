@@ -255,6 +255,9 @@ const Play: FC<{ id: string }> = ({ id }) => {
   // The dice are rolled with suspense after a choice made here, not when a campaign is opened again.
   const [choseAt, setChoseAt] = useState<number>();
   const [rolledAt, setRolledAt] = useState(-1);
+  // The state as it was before the last choice: what surrounds the scene shows it while the dice roll, so that
+  // nothing (gold, standing, frames, seals) tells the outcome before the dice do.
+  const [before, setBefore] = useState<CampaignState>();
   const panels = usePanels();
 
   useEffect(() => {
@@ -263,15 +266,6 @@ const Play: FC<{ id: string }> = ({ id }) => {
 
   const playing = current?.campaign.id === id ? current : undefined;
   const voice = voiceFor(playback.voice, playing?.campaign.seed ?? '');
-  const news = useNews(playing?.state, choseAt !== undefined);
-  const { tell } = panels;
-  useEffect(() => {
-    // Stage 6, phone: a red dot on the tabs that hold something new.
-    tell([
-      ...(news.clues.length || news.leads ? (['journal'] as const) : []),
-      ...(news.hurt.length || news.members ? (['company'] as const) : []),
-    ]);
-  }, [news, tell]);
   const view = useMemo(() => {
     if (!playing) return undefined;
     const { campaign, state } = playing;
@@ -317,9 +311,21 @@ const Play: FC<{ id: string }> = ({ id }) => {
     rolledAt !== state.index &&
     view?.outcome?.entry.roll !== undefined &&
     !reducedMotion();
+  /** What surrounds the scene: the state before the choice while the dice roll, else the current one. */
+  const around = rolling && before ? before : state;
+  const news = useNews(around, choseAt !== undefined);
+  const { tell } = panels;
+  useEffect(() => {
+    // Stage 6, phone: a red dot on the tabs that hold something new.
+    tell([
+      ...(news.clues.length || news.leads ? (['journal'] as const) : []),
+      ...(news.hurt.length || news.members ? (['company'] as const) : []),
+    ]);
+  }, [news, tell]);
   const decide = (index: number) => {
     if (!state) return;
     setChoseAt(state.index);
+    setBefore(state);
     choose(index);
   };
   const firstMember = state?.order.find(
@@ -340,7 +346,7 @@ const Play: FC<{ id: string }> = ({ id }) => {
     panelOpen: !!panels.panel,
   });
 
-  if (!playing || !view || !state) {
+  if (!playing || !view || !state || !around) {
     const known = campaigns.some((c) => c.id === id);
     return known ? null : (
       <Box sx={{ display: 'grid', gap: 2, justifyItems: 'start' }}>
@@ -355,7 +361,7 @@ const Play: FC<{ id: string }> = ({ id }) => {
   const { campaign } = playing;
   const goal = goalOf(campaign, state.arc, locale);
   const villain = villainOf(campaign, state.arc, locale);
-  const quest = questOf(campaign, state, locale);
+  const quest = questOf(campaign, around, locale);
   const pendingActor =
     state.pending?.kind === 'situation' ? state.pending.actor : undefined;
   const sceneCharacters = [pendingActor]
@@ -382,7 +388,7 @@ const Play: FC<{ id: string }> = ({ id }) => {
       <Box sx={hidden}>{t('campaign.keys.hint')}</Box>
       <GameBar
         campaign={campaign}
-        state={state}
+        state={around}
         active={panel?.kind}
         news={news}
         onJournal={() => panels.open({ kind: 'journal' })}
@@ -435,7 +441,7 @@ const Play: FC<{ id: string }> = ({ id }) => {
             phone && (
               <MiniMap
                 campaign={campaign}
-                state={state}
+                state={around}
                 medallion
                 onExpand={() => panels.open({ kind: 'map' })}
               />
@@ -471,7 +477,7 @@ const Play: FC<{ id: string }> = ({ id }) => {
         }}
       >
         <Box data-region="main" sx={{ minWidth: 0 }}>
-          <ScenePage campaign={campaign} state={state}>
+          <ScenePage campaign={campaign} state={around}>
             {rolling && view.outcome ? (
               <DiceRoll
                 key={state.index}
@@ -545,12 +551,12 @@ const Play: FC<{ id: string }> = ({ id }) => {
           >
             <MiniMap
               campaign={campaign}
-              state={state}
+              state={around}
               onExpand={() => panels.open({ kind: 'map' })}
             />
             <PartyFrames
               campaign={campaign}
-              state={state}
+              state={around}
               onOpen={openCompany}
               shaking={news.hurt}
             />
@@ -568,20 +574,20 @@ const Play: FC<{ id: string }> = ({ id }) => {
       )}
       <QuestJournal
         campaign={campaign}
-        state={state}
+        state={around}
         voice={voice}
         open={panel?.kind === 'journal'}
         onClose={panels.close}
       />
       <MapDialog
         campaign={campaign}
-        state={state}
+        state={around}
         open={panel?.kind === 'map'}
         onClose={panels.close}
       />
       <CharacterSheet
         campaign={campaign}
-        state={state}
+        state={around}
         member={panel?.kind === 'company' ? panel.member : undefined}
         onClose={panels.close}
         onSwitch={(member) => panels.open({ kind: 'company', member })}

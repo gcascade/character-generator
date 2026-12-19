@@ -437,7 +437,7 @@ const QuestJournal: FC<QuestJournalProps> = ({
         />
         <QuestList
           title={t('campaign.quest.shadow')}
-          lines={quest.clues.filter((c) => !c.found).map((c) => c.text)}
+          lines={quest.shadow}
           icon={ShadowIcon}
           muted
         />
