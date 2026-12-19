@@ -134,3 +134,26 @@ tuning.threads.resolve)` (`rising`, hidden ceiling < 1) may set `due`. Only then
   (advanced). Then the night goes on to the watch, or the arc begins.
 - **Measured** (`campaign.camp.sim.test.ts`, 120 campaigns of four arcs): after a notable event, 71% of vigils with two
   members or more open a talk; without one, 33%. Every kind is played; some secrets come out by the fire.
+
+## R11. Councils and remarks on the arc (maintainer feedback, rules 24)
+
+The maintainer asked whether camp talks could also speak of the arc: describe it, recall what happens, perhaps give an
+idea or a clue.
+
+- **Decision (remarks)**: rendering only, in every camp talk (every rules version). In a talk's last exchange (`tells`),
+  or as a council opens, the member spoken to adds one line about the arc, drawn on `${seed}:remark:<index>` among the
+  sources the arc's entries give before that index: the adversary's last move (weight 3), the latest clue found (2),
+  the weakness or the way in still missing (1 each), a lieutenant met (2), the adversary (1). Two lines per source in
+  `camp.remarks`. Same words on the page (a bubble on the left, and "Name: “…”" in the text) and in the journal.
+- **Decision (council)**: a fifth camp kind, `council` (appended to `CAMP_KINDS`, so rules-23 draws keep their order).
+  At a vigil (not at an arc's start), `councilWeight(stale, missing)` = `base + stale × pace.stale + missing × (weakness
+and way in still unknown)`: it is the council's kind weight and, times `draw`, adds to the talk's chance (both 0
+  before rules 24). Its last exchange gives ideas through the other member: `{ hint: 'lead' }` (a clue kind still
+  unknown, drawn on `${seed}:hint:<index>`, kept in `state.leads`; its clue scenes weigh ×`leadWeight` for the rest of
+  the arc), `{ hint: 'timing' }` (strike when the weakness or way in is known, hurry when the scheme is advanced, with a
+  draw, else search), or working it through (`lore`): a clue on a critical success, a lead on a success, a day lost on a
+  critical failure. Ideas are told in words flavoured by the member's class (lore, tracks, people).
+- **Measured** (`campaign.camp.sim.test.ts`, 120 campaigns): personal talks 68% after an event between two members, 36%
+  without (was 71% / 33%); councils are 27% of talks when the hunt has stalled for two scenes or more, 11% otherwise.
+- **Alternatives**: a fixed "stalled after N scenes" trigger (a threshold the player can feel); hints as numbers or
+  chances (never shown).

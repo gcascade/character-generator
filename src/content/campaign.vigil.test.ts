@@ -40,10 +40,18 @@ describe('the vigil (spec 020)', () => {
     for (const id of [talk.actor!, talk.other!]) {
       expect(freeMembers(state)).toContain(id);
     }
-    // A bond grows or sours, or a secret comes out: never a hidden gauge.
-    expect(
-      talk.effects.some((e) => e.kind === 'bond' || e.kind === 'reveal'),
-    ).toBe(true);
+    // A bond grows or sours, or a secret comes out: never a hidden gauge. Spec 023: or a talk by the fire is told
+    // instead, and the watch follows it.
+    if (talk.campTalk)
+      expect(
+        state.history.some(
+          (e) => e.index >= talk.index && e.situationId?.startsWith('camp-'),
+        ),
+      ).toBe(true);
+    else
+      expect(
+        talk.effects.some((e) => e.kind === 'bond' || e.kind === 'reveal'),
+      ).toBe(true);
     expect(JSON.stringify(talk)).not.toMatch(/discontent|tolerance/);
     // One watch option per free member.
     expect(state.pending!.options.map((o) => o.actor)).toEqual(

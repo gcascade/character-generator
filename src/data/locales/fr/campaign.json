@@ -16082,7 +16082,7 @@
           "text": "Tard dans la nuit, il ne reste que deux personnes éveillées près du feu. {other} fait tourner quelque chose entre ses mains depuis une heure : un petit objet usé, gardé tout près. {actor} l'a déjà remarqué sans jamais poser de question. Les braises rougeoient et les bois sont immobiles. C'est le genre de nuit où l'on se confie.",
           "options": {
             "talk": "Poser une question sur l'objet",
-            "rest": "Laisser {other} à ses pensées"
+            "rest": "Laisser les pensées en paix"
           },
           "outcomes": {
             "talk": {
@@ -16179,7 +16179,7 @@
               "critical-success": "La question ouvre tout. {other} parle jusqu'à l'aube, et respire plus librement ensuite.",
               "success": "{other} hoche lentement la tête. Oui, c'en est une part.",
               "failure": "{other} ne répond pas. La question reste en suspens.",
-              "critical-failure": "{other} recule comme piqué au vif. Trop près, trop vite."
+              "critical-failure": "{other} a un mouvement de recul, comme sous une piqûre. Trop près, trop vite."
             },
             "x-leave": {
               "auto": "{actor} laisse le secret dormir pour l'instant. Un regard de gratitude lui répond."
@@ -16305,7 +16305,7 @@
               "critical-success": "La question ouvre tout. {other} parle jusqu'à l'aube, et respire plus librement ensuite.",
               "success": "{other} hoche lentement la tête. Oui, c'en est une part.",
               "failure": "{other} ne répond pas. La question reste en suspens.",
-              "critical-failure": "{other} recule comme piqué au vif. Trop près, trop vite."
+              "critical-failure": "{other} a un mouvement de recul, comme sous une piqûre. Trop près, trop vite."
             },
             "x-leave": {
               "auto": "{actor} laisse le secret dormir pour l'instant. Un regard de gratitude lui répond."
@@ -16822,6 +16822,258 @@
             },
             "x-leave": {
               "auto": "{actor} lève la main en signe de trêve. {other} lui rend le geste."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Le feu baisse, et la conversation avec lui.",
+        "critical-success": "Près du feu, quelque chose s'est apaisé pour de bon.",
+        "success": "La conversation finit mieux qu'elle n'a commencé.",
+        "failure": "La conversation s'arrête là où elle a commencé, ou un peu plus mal.",
+        "critical-failure": "La conversation finit plus froide que la nuit."
+      },
+      "leave": [
+        "Les braises retombent, et la nuit continue.",
+        "Quelqu'un nourrit le feu une dernière fois. L'obscurité est de nouveau calme."
+      ]
+    },
+    "camp-council-map": {
+      "nodes": {
+        "start": {
+          "text": "La compagnie a établi son camp, et {other} a déplié une vieille carte près du feu. Des cailloux marquent les lieux déjà vus, et une brindille l'endroit où l'ennemi pourrait se trouver. {other} la fixe depuis le souper. Les autres dorment, ou font semblant. {actor} veille encore, de l'autre côté du feu.",
+          "options": {
+            "talk": "S'asseoir près de la carte",
+            "rest": "Laisser la carte pour demain"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} s'assoit près de la carte. {other} écarte un caillou pour faire de la place."
+            },
+            "rest": {
+              "auto": "{actor} s'enroule dans une couverture. La carte reste dépliée près du feu toute la nuit."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} tapote la carte avec la brindille. La question attend visiblement depuis le début de la soirée.",
+          "dialogue": [
+            [
+              "other",
+              "« Je repasse tout ce que nous savons. Quelque chose ne colle pas. »"
+            ],
+            ["other", "« Regarde ça avec moi un instant. »"]
+          ],
+          "options": {
+            "o-ask": "« Dis-moi ce que tu vois. »",
+            "o-warm": "« Tu vois des choses qui nous échappent. Continue. »",
+            "o-press": "« Nous n'avons pas le temps pour les devinettes. Dis-le franchement. »",
+            "o-leave": "« Pas ce soir. Il faut dormir. »"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} réfléchit avant de répondre. L'idée prend forme à voix haute."
+            },
+            "o-warm": {
+              "auto": "{other} sourit, avec un peu de gêne. Une oreille attentive, cela fait du bien."
+            },
+            "o-press": {
+              "critical-success": "{other} rit et cède. Franchement, alors, et en entier.",
+              "success": "{other} acquiesce. D'accord : pas de devinettes.",
+              "failure": "{other} fronce les sourcils et se tait. C'était trop sec.",
+              "critical-failure": "{other} roule la carte et va se coucher. L'idée reste inexprimée."
+            },
+            "o-leave": {
+              "auto": "{actor} met fin à la soirée. {other} continue de réfléchir un moment, en silence."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} plie et déplie un coin de la carte. L'idée est là, mais à moitié formée.",
+          "dialogue": [
+            [
+              "other",
+              "« Ce n'est peut-être rien. Il est tard, et les cartes mentent. »"
+            ],
+            [
+              "other",
+              "« Je m'en voudrais de nous envoyer dans la mauvaise direction. »"
+            ]
+          ],
+          "options": {
+            "g-promise": "« Quoi que ce soit, je le prendrai au sérieux. Promis. »",
+            "g-press": "« Une demi-idée vaut mieux que rien. Vas-y. »",
+            "g-silent": "« Prends ton temps. La nuit est longue. »",
+            "g-leave": "« Dors là-dessus. Ce sera plus clair à l'aube. »"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} pèse la promesse, puis hoche la tête. Bon, d'accord."
+            },
+            "g-press": {
+              "critical-success": "{other} sourit. Une demi-idée en devient une entière, dite à voix haute.",
+              "success": "{other} soupire et se lance. Cela sonne mieux que prévu.",
+              "failure": "{other} secoue la tête. Pas encore le moment de le dire.",
+              "critical-failure": "{other} se retourne vers l'obscurité. Le moment des idées est passé."
+            },
+            "g-silent": {
+              "auto": "{actor} attend près du feu. Dans le silence, l'idée trouve son chemin."
+            },
+            "g-leave": {
+              "auto": "{actor} va dormir. L'idée attendra une autre nuit."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} pose la brindille sur un coin vide de la carte. La voix baisse, comme si l'ennemi pouvait entendre.",
+          "dialogue": [
+            ["other", "« Voilà ce à quoi je reviens sans cesse. »"],
+            ["other", "« Écoute jusqu'au bout avant de répondre. »"]
+          ],
+          "options": {
+            "x-listen": "« Continue. Où chercherais-tu ? »",
+            "x-share": "« Et quand faudrait-il frapper, selon toi ? »",
+            "x-probe": "« Reprenons tout ensemble, depuis le début. »",
+            "x-leave": "« Assez pour ce soir. Nous regarderons demain. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{other} déroule l'idée, lentement, et {actor} écoute jusqu'au bout. Une piste se dessine entre les deux."
+            },
+            "x-share": {
+              "auto": "{other} réfléchit longuement à la question. La réponse vient, franche et simple."
+            },
+            "x-probe": {
+              "critical-success": "Pièce par pièce, tout s'assemble. À l'aube, il y a du neuf, que le crépuscule cachait encore.",
+              "success": "Tout reprendre aide. Une piste se détache du reste.",
+              "failure": "La discussion tourne en rond. La nuit finit sans rien de neuf.",
+              "critical-failure": "Ils discutent chaque détail jusqu'à l'aube. La compagnie part en retard, à court de sommeil et sans rien de plus."
+            },
+            "x-leave": {
+              "auto": "{actor} en reste là. {other} range la pensée pour plus tard."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Le feu baisse, et la conversation avec lui.",
+        "critical-success": "Près du feu, quelque chose s'est apaisé pour de bon.",
+        "success": "La conversation finit mieux qu'elle n'a commencé.",
+        "failure": "La conversation s'arrête là où elle a commencé, ou un peu plus mal.",
+        "critical-failure": "La conversation finit plus froide que la nuit."
+      },
+      "leave": [
+        "Les braises retombent, et la nuit continue.",
+        "Quelqu'un nourrit le feu une dernière fois. L'obscurité est de nouveau calme."
+      ]
+    },
+    "camp-council-watch": {
+      "nodes": {
+        "start": {
+          "text": "Le feu est bas, et le camp dort tout autour. {other} n'a pas rejoint sa couverture et regarde l'obscurité, là où la route continue. De temps à autre, une branche rejoint le feu, et la réflexion reprend. Des jours de traque ont laissé plus de questions que de réponses. {actor} le remarque, et ne détourne pas le regard.",
+          "options": {
+            "talk": "Demander ce qui empêche de dormir",
+            "rest": "Laisser réfléchir en paix"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} vient s'asseoir tout près. {other} hoche la tête, comme si c'était prévu."
+            },
+            "rest": {
+              "auto": "{actor} se retourne et s'endort. Au matin, le feu s'est éteint, et la réflexion avec lui."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} observe encore l'obscurité un moment. Puis les mots viennent, calmes et prudents.",
+          "dialogue": [
+            [
+              "other",
+              "« Nous traquons depuis des jours. Je me demande si nous nous y prenons comme il faut. »"
+            ],
+            ["other", "« Toi non plus, le sommeil ne vient pas ? »"]
+          ],
+          "options": {
+            "o-ask": "« Qu'est-ce qui te travaille ? »",
+            "o-warm": "« Tu as la tête pour ce genre de choses. Je veux l'entendre. »",
+            "o-press": "« Si tu as des doutes, toute la compagnie doit les entendre. »",
+            "o-leave": "« Repose-toi. Réfléchir peut attendre. »"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} réfléchit avant de répondre. L'idée prend forme à voix haute."
+            },
+            "o-warm": {
+              "auto": "{other} sourit, avec un peu de gêne. Une oreille attentive, cela fait du bien."
+            },
+            "o-press": {
+              "critical-success": "{other} rit et cède. Franchement, alors, et en entier.",
+              "success": "{other} acquiesce. D'accord : pas de devinettes.",
+              "failure": "{other} fronce les sourcils et se tait. C'était trop sec.",
+              "critical-failure": "{other} roule la carte et va se coucher. L'idée reste inexprimée."
+            },
+            "o-leave": {
+              "auto": "{actor} met fin à la soirée. {other} continue de réfléchir un moment, en silence."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} hausse les épaules et remue les braises. Le doute est là, mais il se cache derrière un visage las.",
+          "dialogue": [
+            ["other", "« Je peux me tromper. Je préfère ne pas nous égarer. »"],
+            ["other", "« Ce n'est qu'une impression, pour l'instant. »"]
+          ],
+          "options": {
+            "g-promise": "« Personne ne te reprochera une idée. Tu as ma parole. »",
+            "g-press": "« Un doute gardé pour soi est pire qu'une erreur. »",
+            "g-silent": "« Je n'ai pas sommeil non plus. »",
+            "g-leave": "« Nous en parlerons demain, en chemin. »"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} pèse la promesse, puis hoche la tête. Bon, d'accord."
+            },
+            "g-press": {
+              "critical-success": "{other} sourit. Une demi-idée en devient une entière, dite à voix haute.",
+              "success": "{other} soupire et se lance. Cela sonne mieux que prévu.",
+              "failure": "{other} secoue la tête. Pas encore le moment de le dire.",
+              "critical-failure": "{other} se retourne vers l'obscurité. Le moment des idées est passé."
+            },
+            "g-silent": {
+              "auto": "{actor} attend près du feu. Dans le silence, l'idée trouve son chemin."
+            },
+            "g-leave": {
+              "auto": "{actor} va dormir. L'idée attendra une autre nuit."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} se détourne enfin de l'obscurité et fait face au feu. Ce qui mûrissait est prêt à être dit.",
+          "dialogue": [
+            ["other", "« Bon. Voilà ce que je pense. »"],
+            ["other", "« Nous prenons tout ça par le mauvais bout. »"]
+          ],
+          "options": {
+            "x-listen": "« Dis-moi où tu chercherais d'abord. »",
+            "x-share": "« Est-ce le moment de frapper, selon toi ? »",
+            "x-probe": "« Reprenons tout ce que nous savons, point par point. »",
+            "x-leave": "« Il y a de quoi y réfléchir en dormant. Merci. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{other} déroule l'idée, lentement, et {actor} écoute jusqu'au bout. Une piste se dessine entre les deux."
+            },
+            "x-share": {
+              "auto": "{other} réfléchit longuement à la question. La réponse vient, franche et simple."
+            },
+            "x-probe": {
+              "critical-success": "Pièce par pièce, tout s'assemble. À l'aube, il y a du neuf, que le crépuscule cachait encore.",
+              "success": "Tout reprendre aide. Une piste se détache du reste.",
+              "failure": "La discussion tourne en rond. La nuit finit sans rien de neuf.",
+              "critical-failure": "Ils discutent chaque détail jusqu'à l'aube. La compagnie part en retard, à court de sommeil et sans rien de plus."
+            },
+            "x-leave": {
+              "auto": "{actor} en reste là. {other} range la pensée pour plus tard."
             }
           }
         }
@@ -21230,6 +21482,149 @@
         ],
         "unfinished": [
           "Le vieux rêve que portait {name} attendait encore plus loin sur la route quand le récit s’est achevé."
+        ]
+      }
+    }
+  },
+  "camp": {
+    "remarks": {
+      "move": {
+        "lieutenant": [
+          "« Et maintenant, d'autres nous traquent pour le compte de l'ennemi. Nous devons approcher. »",
+          "« Tu as vu qui nous a pris en chasse ? L'ennemi n'envoie pas de renfort sans raison. »"
+        ],
+        "closeTown": [
+          "« On nous a fermé une ville. Quelqu'un avait peur de ce que nous pourrions y apprendre. »",
+          "« Des portes closes, des gardes à chaque entrée. C'est l'œuvre de l'ennemi, j'en mettrais ma main au feu. »"
+        ],
+        "hostage": [
+          "« Ils retiennent quelqu'un que nous connaissons. Je me demande sans cesse où. »",
+          "« Un otage. C'est un coup de lâche, et un signe de peur. »"
+        ],
+        "bounty": [
+          "« Nos têtes sont mises à prix, maintenant. Je regarde chaque inconnu à deux fois. »",
+          "« Une prime sur nos têtes. Au moins, cela veut dire que nous comptons. »"
+        ],
+        "ward": [
+          "« Quelque chose protège l'ennemi, maintenant, une vieille garde magique. La force seule n'y suffira pas. »",
+          "« Cette protection m'inquiète. Il doit bien y avoir un moyen de la contourner, ou de la briser. »"
+        ],
+        "ally": [
+          "« Quelqu'un qui nous souriait a changé de camp. Je ne l'ai pas vu venir. »",
+          "« Une amitié est passée dans l'autre camp. Je me demande ce qu'on a offert en échange. »"
+        ]
+      },
+      "found": {
+        "weakness": [
+          "« Au moins, nous savons où l'ennemi est vulnérable. Cela change tout. »",
+          "« Nous connaissons le point faible. Il ne reste qu'à trouver le courage de s'en servir. »"
+        ],
+        "wayIn": [
+          "« Nous connaissons un moyen d'entrer, maintenant. Je ne cesse d'y repenser. »",
+          "« Un moyen d'entrer. Cela ressemble moins à un mur, et plus à une porte. »"
+        ],
+        "insideAlly": [
+          "« Quelqu'un, à l'intérieur, pourrait nous aider. J'espère qu'on peut s'y fier. »",
+          "« De l'aide à l'intérieur. Étrange, comme même la maison de l'ennemi a ses fissures. »"
+        ],
+        "lieutenant": [
+          "« Nous en savons plus sur le bras droit de l'ennemi. Il ne nous surprendra pas deux fois. »",
+          "« Le bras droit a un visage, maintenant, et des habitudes. Les habitudes, ça se retourne. »"
+        ],
+        "truePlan": [
+          "« Maintenant, nous savons ce que l'ennemi veut vraiment. C'est pire que je ne le pensais. »",
+          "« Le vrai plan. Tout ce que nous avons vu en chemin prend un sens, maintenant. »"
+        ]
+      },
+      "missing": {
+        "weakness": [
+          "« Nous ne savons toujours pas où l'ennemi est vulnérable. Je n'aime pas avancer à l'aveugle. »",
+          "« Tout le monde a un point faible. Nous n'avons pas encore trouvé celui-là. »"
+        ],
+        "wayIn": [
+          "« Nous n'avons toujours pas de moyen d'entrer. Frapper à la grande porte n'est pas un plan. »",
+          "« Il doit y avoir une autre entrée. Il y en a toujours une. »"
+        ]
+      },
+      "lieutenant": [
+        "« {Lieutenant} rôde toujours. Nous n'en avons pas fini. »",
+        "« Je repense sans cesse à {lieutenant}. L'ennemi a bien choisi. »"
+      ],
+      "villain": [
+        "« Je repense sans cesse à {villain}. Que peut bien vouloir une telle personne, au fond ? »",
+        "« Quelque part, {villain} veille près d'un feu comme le nôtre. Cette pensée ne me quitte pas. »"
+      ]
+    },
+    "hints": {
+      "lead": {
+        "weakness": {
+          "lore": [
+            "{other} pense que les vieux écrits pourraient dire où {villain} est vulnérable, et compte s'y pencher."
+          ],
+          "tracks": [
+            "{other} a remarqué les endroits où les gens de l'ennemi ne vont jamais : il y a peut-être là un point faible."
+          ],
+          "people": [
+            "Pour {other}, quiconque a servi {villain} autrefois connaîtrait son point faible, et ces gens-là se trouvent."
+          ]
+        },
+        "wayIn": {
+          "lore": [
+            "{other} rappelle que les vieux lieux ont toujours des accès plus anciens encore : des plans, des caves, des portes oubliées."
+          ],
+          "tracks": [
+            "{other} a vu des sentiers usés là où ne passe aucune route : l'un d'eux doit mener à l'intérieur."
+          ],
+          "people": [
+            "{other} pense que ceux qui ravitaillent l'ennemi connaissent un moyen d'entrer, et pourraient parler."
+          ]
+        },
+        "insideAlly": {
+          "lore": [
+            "{other} se demande si tous ceux qui entourent {villain} partagent vraiment sa cause : les vieilles rancunes sont tenaces."
+          ],
+          "tracks": [
+            "{other} a vu quelqu'un du camp ennemi laisser des signes qui ressemblaient presque à un avertissement."
+          ],
+          "people": [
+            "{other} a entendu des grognements chez les gens mêmes de l'ennemi : quelqu'un, là-dedans, pourrait changer de camp."
+          ]
+        },
+        "lieutenant": {
+          "lore": [
+            "{other} pense que le bras droit de l'ennemi a un passé qui vaut d'être fouillé, et un nom dans quelque registre."
+          ],
+          "tracks": [
+            "{other} a remarqué les mêmes traces de bottes, les mêmes habitudes, partout où le bras droit de l'ennemi est passé."
+          ],
+          "people": [
+            "{other} pense que le bras droit de l'ennemi boit, se vante ou joue quelque part, et que les langues s'y délient."
+          ]
+        },
+        "truePlan": {
+          "lore": [
+            "{other} soupçonne que le but dont tout le monde parle n'est qu'une façade, et que de vieux textes montreraient ce que cherche vraiment {villain}."
+          ],
+          "tracks": [
+            "{other} a remarqué que les gens de l'ennemi transportent des choses qui n'ont aucun sens pour le plan auquel tout le monde croit."
+          ],
+          "people": [
+            "{other} pense que quelqu'un, dans l'entourage même de l'ennemi, en a dit plus qu'il ne fallait, et compte découvrir qui."
+          ]
+        }
+      },
+      "timing": {
+        "strike": [
+          "{other} pense que la compagnie en sait assez désormais : attendre ne ferait que donner du temps à {villain}.",
+          "{other} le dit franchement : l'ennemi ne sera jamais plus faible qu'aujourd'hui."
+        ],
+        "hurry": [
+          "{other} a peur : l'ennemi touche presque au but, et le temps presse.",
+          "{other} a compté les jours et n'aime pas le résultat : l'œuvre de l'ennemi est presque achevée."
+        ],
+        "search": [
+          "{other} pense que frapper maintenant serait agir à l'aveugle : la compagnie en sait encore trop peu.",
+          "{other} préfère chercher encore : il reste quelque chose à trouver avant la fin."
         ]
       }
     }

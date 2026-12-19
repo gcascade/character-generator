@@ -711,7 +711,9 @@ export type Effect =
   /** Spec 023 stage 1: the actor's personal quest moves (an advance is worth more on a critical success). */
   | { thread: ThreadChange }
   /** Spec 023 stage 2: hidden discontent eased (negative) or fed (positive); never told. */
-  | { discontent: number; who?: Who };
+  | { discontent: number; who?: Who }
+  /** Rules ≥ 24: the other member of a council has an idea: a lead to an unknown clue, or when to strike. */
+  | { hint: 'lead' | 'timing' };
 
 export type EffectKey = Effect extends infer E
   ? E extends Record<infer K, unknown>
@@ -835,13 +837,22 @@ export const LOOT_SIZES: readonly LootSize[] = ['small', 'good', 'rich'];
 
 /** Spec 023 stage 2: what two members talk about by the fire. */
 export type CampKind =
-  'disagreement' | 'confidence' | 'reconciliation' | 'rivalry';
+  | 'disagreement'
+  | 'confidence'
+  | 'reconciliation'
+  | 'rivalry'
+  /** Rules ≥ 24: two members take stock of the hunt (append only: draws keep the order). */
+  | 'council';
 export const CAMP_KINDS: readonly CampKind[] = [
   'disagreement',
   'confidence',
   'reconciliation',
   'rivalry',
+  'council',
 ];
+
+/** Rules ≥ 24: a member's opinion on when to face the adversary, in words. */
+export type CampAdvice = 'strike' | 'hurry' | 'search';
 
 /** Spec 023 stage 1: a member's personal quest comes from their past (secret), weakness or goal. */
 export type ThreadKind = 'past' | 'weakness' | 'goal';
@@ -1221,6 +1232,18 @@ export type Tuning = {
       opposed: number;
       shared: number;
       sameClass: number;
+    };
+    /**
+     * Rules ≥ 24: a council is wanted as the hunt stalls (`base` + `stale` per scene without progress + `missing` when
+     * the weakness or the way in is unknown); that weight is its kind weight and, times `draw`, adds to the talk's
+     * chance. A lead weighs its clue scenes ×`leadWeight`.
+     */
+    council?: {
+      base: number;
+      stale: number;
+      missing: number;
+      draw: number;
+      leadWeight: number;
     };
   };
   defeat?: {
@@ -1768,6 +1791,9 @@ export type Entry = {
 
 /** What an effect did, for chips and the journal. */
 export type AppliedEffect =
+  /** Rules ≥ 24: a council's idea: a lead to an unknown clue, or an opinion on when to strike (who had it). */
+  | { kind: 'hint'; hint: 'lead'; clue: ClueKind; member?: string }
+  | { kind: 'hint'; hint: 'timing'; advice: CampAdvice; member?: string }
   /** Spec 022 stage 1: what a chest, a cache or a search gave (an item kept or sold on the spot, or gold). */
   | {
       kind: 'loot';
@@ -1913,6 +1939,8 @@ export type CampaignState = {
   };
   /** Spec 023 stage 2: the history index of the last camp (events between members are counted from it). */
   campAt?: number;
+  /** Rules ≥ 24: clue kinds a council pointed at (their scenes weigh more); this arc's. */
+  leads?: ClueKind[];
   /** Stage 5: side characters' attitudes (−3..+3) and the index they were last seen at. */
   attitudes: Record<string, number>;
   lastSeen: Record<string, number>;

@@ -23,7 +23,8 @@
  * (`RECORD_FIXTURES=rules19`); `campaigns-022-rules20.json` on varied duel grounds, before clues that match what an
  * option does (`RECORD_FIXTURES=rules20`); `campaigns-022-rules21.json` on clues that make sense, before personal quests
  * (`RECORD_FIXTURES=rules21`); `campaigns-023-rules22.json` on personal quests, before camp conversations
- * (`RECORD_FIXTURES=rules22`).
+ * (`RECORD_FIXTURES=rules22`); `campaigns-023-rules23.json` on camp conversations, before the council
+ * (`RECORD_FIXTURES=rules23`).
  * Record again only if that engine itself is meant to change:
  * `RECORD_FIXTURES=<set> npx vitest run src/content/campaign.compat.test.ts`.
  */
@@ -68,6 +69,7 @@ import rules19 from './__fixtures__/campaigns-022-rules19.json';
 import rules20 from './__fixtures__/campaigns-022-rules20.json';
 import rules21 from './__fixtures__/campaigns-022-rules21.json';
 import rules22 from './__fixtures__/campaigns-023-rules22.json';
+import rules23 from './__fixtures__/campaigns-023-rules23.json';
 import drawnStage4 from './__fixtures__/drawArc-stage4.json';
 
 type Fixture = { campaign: Campaign; arcs: string[] };
@@ -187,6 +189,11 @@ const FIXTURES = {
     file: 'src/content/__fixtures__/campaigns-023-rules22.json',
     prefix: 'rules22',
     data: rules22,
+  },
+  rules23: {
+    file: 'src/content/__fixtures__/campaigns-023-rules23.json',
+    prefix: 'rules23',
+    data: rules23,
   },
 } as const;
 

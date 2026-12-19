@@ -51,7 +51,7 @@ describe('camp conversations (spec 023 stage 2)', () => {
       ).toBeGreaterThanOrEqual(2);
     }
     for (const s of CAMPS) {
-      expect(s.since, s.id).toBe(23);
+      expect(s.since, s.id).toBe(s.camp === 'council' ? 24 : 23);
       expect(s.talk, s.id).toBe(true);
       expect(s.scope, s.id).toBe('personal');
       // Every exchange has a way out, every reply is a reply.

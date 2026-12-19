@@ -2,7 +2,7 @@
  * Spec 023 stage 2: a talk by the fire on the page. The member spoken to answers from across the fire (on the left);
  * the replies are cards with their kind and no odds.
  */
-import { campTalking } from '@Test/stubs/Campaign.stubs';
+import { campTalking, councilTalking } from '@Test/stubs/Campaign.stubs';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
@@ -67,5 +67,22 @@ describe('Campaign page, talks by the fire (spec 023 stage 2)', () => {
       });
       expect(card.textContent).not.toMatch(/\d+ ?%/);
     }
+  });
+
+  it('opens a council on what the member makes of the arc, across the fire', async () => {
+    const { campaign, state } = councilTalking();
+    renderPage(campaign);
+    const decision = renderDecision(state, campaign, 'en')!;
+    const remark = decision.dialogue!.at(-1)!;
+    const showAll = screen.queryByRole('button', {
+      name: 'Show the whole text',
+    });
+    if (showAll) await userEvent.click(showAll);
+    const tale = within(screen.getByRole('region', { name: 'The tale' }));
+    const bubbles = tale.getAllByRole('listitem', { hidden: true });
+    expect(bubbles.length).toBe(decision.dialogue!.length);
+    const last = bubbles.at(-1)!;
+    expect(last).toHaveTextContent(remark.text);
+    expect(last).toHaveAttribute('data-side', 'left');
   });
 });

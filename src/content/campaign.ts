@@ -88,6 +88,7 @@ import {
   hasVariedDuel,
   hasThreads,
   hasCamp,
+  hasCouncil,
   PLOT_RULES,
   rulesOf,
 } from './campaignPlot';
@@ -106,6 +107,7 @@ import {
   campKind,
   campMood,
   campPair,
+  councilWeight,
   sinceCamp,
 } from './campaignCamp';
 import {
@@ -1549,6 +1551,9 @@ const weightOf = (
   if (when.rumour) weight *= 3;
   // Stage 2: the trail leads to what is still unknown.
   if (when.clue) weight *= T.clueWeight;
+  // Rules ≥ 24: a council pointed the way.
+  if (when.clue && when.clue !== 'any' && state.leads?.includes(when.clue))
+    weight *= CAMPAIGN.tuning.camp?.council?.leadWeight ?? 1;
   // The place shows (R8): its own situations come first, and dangerous roads bring encounters.
   if (situation.places) weight *= 1.5;
   if (situation.kind === 'encounter') {
@@ -2085,6 +2090,7 @@ const beginArc = (state: CampaignState, campaign: Campaign, arc: number) => {
   state.vigil = undefined;
   // Stage 2: a new arc, new clues to find.
   state.clues = [];
+  state.leads = undefined;
   state.prepared = 0;
   // Spec 021 stage 1: no drawn length: the arc's pace decides when it ends.
   // Graded rules (rules ≥ 12): no threshold the player can feel.
@@ -2826,6 +2832,8 @@ const applyEffect = (ctx: Context, effect: Effect) => {
   } else if ('rumour' in effect) {
     if (!state.rumours.includes(effect.rumour))
       state.rumours.push(effect.rumour);
+  } else if ('hint' in effect) {
+    giveHint(ctx, effect.hint);
   } else if ('reveal' in effect) {
     for (const id of targets(ctx, effect.reveal)) {
       if (state.revealed.includes(id)) continue;
@@ -4501,7 +4509,19 @@ const campFor = (state: CampaignState, campaign: Campaign, at: string) => {
     (id) => state.members[id].lastFeatured,
     createRandom(`${key}:pair`),
   );
-  if (!found || !campDrawn(key, found.events)) return undefined;
+  // Rules ≥ 24: at a vigil, a stalled hunt calls for a council.
+  const council =
+    at !== 'arc' && hasCouncil(campaign, state.arc)
+      ? councilWeight(
+          state.pace?.stale ?? 0,
+          (['weakness', 'wayIn'] as const).filter(
+            (kind) =>
+              cluesFor(campaign, state.arc).some((c) => c.kind === kind) &&
+              !foundOfKind(campaign, state, kind),
+          ).length,
+        )
+      : 0;
+  if (!found || !campDrawn(key, found.events, council)) return undefined;
   const [actor, other] = found.pair;
   const person = (id: string) => {
     const character = characterOf(campaign, id);
@@ -4525,11 +4545,41 @@ const campFor = (state: CampaignState, campaign: Campaign, at: string) => {
     person(other),
     hidden,
     createRandom(`${key}:kind`),
+    council,
   );
   return { actor, other, kind, key };
 };
 
 const CAMP_SCENES = CAMPAIGN.situations.filter((s) => s.camp);
+
+/**
+ * Rules ≥ 24: the other member of a council has an idea. A lead points at a clue still unknown (its scenes weigh
+ * more for the rest of the arc); without one, or for a timing idea, an opinion on when to strike.
+ */
+const giveHint = (ctx: Context, hint: 'lead' | 'timing') => {
+  const { state, campaign } = ctx;
+  const member = ctx.other ?? ctx.actor;
+  const key = `${campaign.seed}:hint:${state.index}`;
+  if (hint === 'lead') {
+    const unknown = cluesFor(campaign, state.arc).filter(
+      (c) => !state.clues.includes(c.id) && !state.leads?.includes(c.kind),
+    );
+    if (unknown.length > 0) {
+      const clue = createRandom(key).pick(unknown).kind;
+      (state.leads ??= []).push(clue);
+      ctx.applied.push({ kind: 'hint', hint: 'lead', clue, member });
+      return;
+    }
+  }
+  const known = (['weakness', 'wayIn'] as const).some(
+    (kind) => !!foundOfKind(campaign, state, kind),
+  );
+  const scheme = state.pace?.scheme ?? 0;
+  const random = createRandom(`${key}:timing`);
+  const advice =
+    scheme >= 2 && random.next() < 0.7 ? 'hurry' : known ? 'strike' : 'search';
+  ctx.applied.push({ kind: 'hint', hint: 'timing', advice, member });
+};
 
 /** Starts a camp conversation between the pair; when it ends, the night goes on to the watch (or the arc begins). */
 const startCamp = (

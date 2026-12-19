@@ -590,6 +590,13 @@
         "opposed": 0.75,
         "shared": 0.3,
         "sameClass": 0.75
+      },
+      "council": {
+        "base": 0.25,
+        "stale": 0.35,
+        "missing": 0.5,
+        "draw": 0.5,
+        "leadWeight": 3
       }
     }
   },
@@ -51469,6 +51476,622 @@
                   "effects": [
                     {
                       "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "camp-council-map",
+      "kind": "rest",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "start",
+      "weight": 1,
+      "since": 24,
+      "talk": true,
+      "camp": "council",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "talk",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "next": "open"
+                }
+              }
+            },
+            {
+              "id": "rest",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "open": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "o-ask",
+              "reply": "ask",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "guarded",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "o-warm",
+              "reply": "promise",
+              "approach": "charm",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "tells",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "o-press",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ],
+                  "next": "guarded"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "o-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "guarded": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "g-promise",
+              "reply": "promise",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "nextBy": {
+                    "wary": "tells",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "g-press",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "g-silent",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "nextBy": {
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "g-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "tells": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "x-listen",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "hint": "lead"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-share",
+              "reply": "promise",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "hint": "timing"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-probe",
+              "reply": "ask",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "hint": "lead"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "camp-council-watch",
+      "kind": "rest",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "start",
+      "weight": 1,
+      "since": 24,
+      "talk": true,
+      "camp": "council",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "talk",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "next": "open"
+                }
+              }
+            },
+            {
+              "id": "rest",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "open": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "o-ask",
+              "reply": "ask",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "guarded",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "o-warm",
+              "reply": "promise",
+              "approach": "charm",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "nextBy": {
+                    "hostile": "guarded",
+                    "wary": "tells",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "o-press",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ],
+                  "next": "guarded"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "o-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "guarded": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "g-promise",
+              "reply": "promise",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "nextBy": {
+                    "wary": "tells",
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "g-press",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "tells"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "tells"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "g-silent",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "nextBy": {
+                    "friendly": "tells"
+                  }
+                }
+              }
+            },
+            {
+              "id": "g-leave",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "tells": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "x-listen",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "hint": "lead"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-share",
+              "reply": "promise",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "hint": "timing"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-probe",
+              "reply": "ask",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "hint": "lead"
+                    },
+                    {
+                      "mood": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "mood": -2
+                    },
+                    {
+                      "days": 1
                     }
                   ]
                 }

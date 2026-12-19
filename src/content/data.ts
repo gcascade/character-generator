@@ -466,8 +466,28 @@ export type ThreadTexts = {
   honours: Record<ThreadKind, string>;
 };
 
+/**
+ * Rules 24 (camp talks): what the other member says about the arc (rendering only: the last move, a clue found or
+ * still missing, a lieutenant met, the adversary) and a council's ideas (a lead by flavour, an opinion on timing).
+ * `{other}` is the speaker, `{villain}` the adversary, `{lieutenant}` the lieutenant met.
+ */
+export type CampTexts = {
+  remarks: {
+    move: Record<string, string[]>;
+    found: Record<string, string[]>;
+    missing: Record<string, string[]>;
+    lieutenant: string[];
+    villain: string[];
+  };
+  hints: {
+    lead: Record<string, Record<'lore' | 'tracks' | 'people', string[]>>;
+    timing: Record<'strike' | 'hurry' | 'search', string[]>;
+  };
+};
+
 export type CampaignTexts = {
   threads?: ThreadTexts;
+  camp?: CampTexts;
   /** Maintainer feedback: names for a company (same count in every locale, one drawn per campaign). */
   companyNames: string[];
   situations: Record<
