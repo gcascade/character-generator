@@ -485,9 +485,17 @@ export type CampTexts = {
   };
 };
 
+/** Spec 023 stage 3: the hidden hand's sign per mastermind, its traces per kind (`{sign}`), its epilogue (`{hand}`). */
+export type HandTexts = {
+  signs: Record<string, string>;
+  hints: Record<string, string[]>;
+  epilogue: Record<string, string[]>;
+};
+
 export type CampaignTexts = {
   threads?: ThreadTexts;
   camp?: CampTexts;
+  hand?: HandTexts;
   /** Maintainer feedback: names for a company (same count in every locale, one drawn per campaign). */
   companyNames: string[];
   situations: Record<

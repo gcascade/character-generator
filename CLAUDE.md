@@ -845,6 +845,25 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   (strike, hurry, search); `hintLine` tells it by the member's class flavour (lore, tracks, people; locale
   `camp.hints`). Stub `councilTalking()`; tests `campaign.council.test.ts`, simulation in `campaign.camp.sim.test.ts`.
 
+## Campaign spec 023, stage 3: the hidden hand (rules 25)
+
+- `PLOT_RULES = 25`; rules-24 arcs are recorded in `src/content/__fixtures__/campaigns-023-rules24.json` and replayed
+  exactly. `hasHand` = rules ≥ 25.
+- `src/content/campaignHand.ts` (research R12): three masterminds (`Villain.hand`, `since: 25`, each with a last goal
+  `Goal.hand`), one per campaign (`handOf`, `${seed}:hand`), never drawn by `drawArc`. `state.hand` (hints, named,
+  moves) is replayed, never stored. Traces (`hintDrawn`, `${seed}:hand:hint:<index>:<source>`, fading with what is
+  known): beaten or spared lieutenants, clues found, warm conversations (not camp talks), arcs won. Each trace may name
+  the hand (`${seed}:hand:name:<index>`, `announce-hand-named`).
+- Once named, after each adversary move, `handMove` may act (`tuning.hand.move`): buyAlly, turnTown (a known town's
+  standing −1), freeFoe (a beaten lieutenant escapes), agent (villain +1); `announce-hand-<move>` (turnTown lines may
+  make `{Place}` a subject: always a town). Each next arc may be the last (`finalDrawn`, `${seed}:hand:final:<n>`):
+  its villain is the mastermind (`isFinalArc`, nothing new stored), opened by `announce-hand-final`; its arc end offers
+  only `end`, which ends the campaign.
+- Words only: `handLines` after the outcome, `QuestJournal` section ("Someone behind them", then "The hidden hand:
+  name"), `handEpilogue` (fate by `handFateOf`: overthrown, escaped, triumphant, atLarge, unknown) before the member
+  epilogues in the Journal and the chronicles. Locale `hand` (`signs`, `hints`, `epilogue`; `{sign}`, `{Sign}`,
+  `{hand}`). Stub `handCampaign(named?)` (state only); tests `campaign.hand.test.ts`, `campaign.hand.sim.test.ts`.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

@@ -40,6 +40,7 @@ import { renderCharacter } from './character';
 import { label } from './labels';
 import { createRandom } from './random';
 import { cluesFor, foundOfKind, shownOptions } from './campaignClues';
+import { handName, handSign, hintText } from './campaignHand';
 import { skyModifiers } from './campaignSky';
 import { schemeStage } from './campaignAdversary';
 import { standingOf } from './campaignMarks';
@@ -906,6 +907,7 @@ export const renderEntry = (
     return [
       told,
       ...clueLines(entry, campaign, locale),
+      ...handLines(entry, campaign, locale),
       costLine(entry, state, campaign, locale, arc),
       afflictionLine(entry, state, campaign, locale),
     ]
@@ -1025,6 +1027,7 @@ export const renderEntry = (
     // Spec 022 stage 1: what was found, and what was learned, in full.
     lootLine(entry, campaign, locale),
     ...clueLines(entry, campaign, locale),
+    ...handLines(entry, campaign, locale),
     hintLine(entry, campaign, locale, arc),
     costLine(entry, state, campaign, locale, arc),
     afflictionLine(entry, state, campaign, locale),
@@ -1339,6 +1342,12 @@ export const hintLine = (
     .replaceAll('{villain}', villainOf(campaign, arc, locale).name);
 };
 
+/** Spec 023 stage 3: a trace of the hidden hand, told in words right after what revealed it. */
+export const handLines = (entry: Entry, campaign: Campaign, locale: Locale) =>
+  entry.effects.flatMap((e) =>
+    e.kind === 'hand' ? [hintText(campaign, e.hint, e.variant, locale)] : [],
+  );
+
 /** Spec 022 stage 1: a clue found in a scene is told in full at once (every rules version: rendering only). */
 export const clueLines = (entry: Entry, campaign: Campaign, locale: Locale) =>
   entry.effects.flatMap((e) =>
@@ -1478,6 +1487,11 @@ export const narratorLine = (
     villain,
     {
       goal: goal.title,
+      // Spec 023 stage 3: the hidden hand's name and sign (its own lines only).
+      ...(line.startsWith('announce-hand-') && {
+        hand: handName(campaign, locale),
+        sign: handSign(campaign, locale),
+      }),
       ...castExtras(campaign, cast, locale),
       ...(told.place && {
         place: placeName(told.place, locale),

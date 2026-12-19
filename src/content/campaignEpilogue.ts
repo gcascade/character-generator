@@ -9,6 +9,7 @@ import type {
   ThreadKind,
 } from '../types/campaign';
 import { arcOf, bondOf, characterOf, partsOf } from './campaign';
+import { handFateOf, handName, handSign } from './campaignHand';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
 import { createRandom } from './random';
 import {
@@ -239,4 +240,23 @@ export const marksEpilogue = (
     );
   }
   return lines;
+};
+
+/**
+ * Spec 023 stage 3: how the hidden hand's story ended, told before the members' epilogues: overthrown, escaped or
+ * triumphant after the last arc against it, at large when named but never faced, unknown when only its traces were
+ * found. Empty otherwise.
+ */
+export const handEpilogue = (
+  campaign: Campaign,
+  state: CampaignState,
+  locale: Locale,
+): string => {
+  const fate = handFateOf(campaign, state);
+  const lines = fate && CAMPAIGN_TEXTS[locale].hand?.epilogue[fate];
+  if (!lines?.length) return '';
+  return createRandom(`${campaign.seed}:epilogue:hand`)
+    .pick(lines)
+    .replaceAll('{hand}', handName(campaign, locale))
+    .replaceAll('{sign}', handSign(campaign, locale));
 };

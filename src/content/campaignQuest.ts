@@ -19,6 +19,7 @@ import { arcOf, castOf, characterOf, isFriendly } from './campaign';
 import { captivesOf } from './campaignDefeat';
 import { cluesFor } from './campaignClues';
 import { rulesOf } from './campaignPlot';
+import { handName, hintText } from './campaignHand';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
 import { knowledgeOf as paceKnowledge } from './campaignPace';
 import {
@@ -70,6 +71,8 @@ export type QuestView = {
   sideQuests: { kind: SideQuestKind; text: string; arc?: number }[];
   /** Spec 023 stage 1: the members' personal quests met so far, open ones first (none before rules 22). */
   personal: PersonalQuestView[];
+  /** Spec 023 stage 3: the hidden hand, once a trace of it is found: its name once named, the traces in words. */
+  hand?: { name?: string; traces: string[] };
 };
 
 /** Spec 023 stage 1: a member's personal quest as the journal shows it, in words (the notebook's days aside). */
@@ -425,6 +428,14 @@ export const questOf = (
       : [],
     sideQuests: sideQuestsOf(campaign, state, locale),
     personal: personalQuestsOf(campaign, state, locale),
+    ...(state.hand?.hints.length && {
+      hand: {
+        ...(state.hand.named && { name: handName(campaign, locale) }),
+        traces: state.hand.hints.map((h) =>
+          hintText(campaign, h.kind, h.variant, locale),
+        ),
+      },
+    }),
   };
   if (!act) {
     return { ...base, sentence: goal.text, progress: 0, notebook };

@@ -61,3 +61,13 @@
 - [x] T033 Content: two council scenes (`since: 24`), `camp.remarks`, `camp.hints` (en, fr), tuning
 - [x] T034 Tests `campaign.council.test.ts`, simulation (five kinds, councils on stalled hunts), page test
 - [x] T035 CLAUDE.md; full checks; PR, CI, merge
+
+## Phase 9: The hidden hand (stage 3, rules 25)
+
+- [x] T036 Fixture `campaigns-023-rules24.json` recorded; `PLOT_RULES = 25`, `hasHand`
+- [x] T037 Types: `Villain.hand`, `Goal.hand`, hints, sources, moves, fates, `state.hand`, `tuning.hand`, applied `hand`
+- [x] T038 Engine `campaignHand.ts` and hooks in `campaign.ts` (traces, naming, moves, the last arc, `arcEnd` `end`)
+- [x] T039 Rendering: `handLines`, narrator extras, effect text, `questOf(...).hand`, `handEpilogue`, journal, chronicle
+- [x] T040 Content: three masterminds (clues, lieutenants, goals), signs, traces, epilogues, narrator lines (en, fr)
+- [x] T041 Tests `campaign.hand.test.ts`, simulation `campaign.hand.sim.test.ts` (SC-003), data and journal tests
+- [x] T042 CLAUDE.md; full checks; PR, CI, merge

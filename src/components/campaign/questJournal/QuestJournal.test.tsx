@@ -1,6 +1,7 @@
 import {
   clueCampaign,
   endedArcCampaign,
+  handCampaign,
   marksCampaign,
   personalCampaign,
   playedCampaign,
@@ -152,5 +153,17 @@ describe('QuestJournal: personal quests (spec 023 stage 1)', () => {
     show({ campaign: played.campaign, state });
     const done = screen.getByRole('region', { name: 'Accomplished' });
     expect(within(done).getByText('Betrayed')).toBeInTheDocument();
+  });
+
+  it('lists the traces of the hidden hand, and its name once known, without numbers', () => {
+    const { unmount } = show(handCampaign());
+    const traces = screen.getByRole('region', { name: 'Someone behind them' });
+    expect(within(traces).getAllByRole('listitem')).toHaveLength(2);
+    expect(traces).not.toHaveTextContent(/\d/);
+    unmount();
+    show(handCampaign(true));
+    expect(
+      screen.getByRole('region', { name: /^The hidden hand: / }),
+    ).toBeInTheDocument();
   });
 });

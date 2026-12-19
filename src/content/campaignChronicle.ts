@@ -5,7 +5,7 @@ import { CAMPAIGN_TEXTS } from './data';
 import type { Voice } from './storedPlayback';
 import { characterOf, startState } from './campaign';
 import { effectText, shownEffects } from './campaignEffects';
-import { epilogueOf, marksEpilogue } from './campaignEpilogue';
+import { epilogueOf, handEpilogue, marksEpilogue } from './campaignEpilogue';
 import {
   companyNameOf,
   entryOption,
@@ -264,8 +264,11 @@ export const chronicleOf = (
     t('campaign.chronicle.bosses', { count: bosses.size }),
   ];
   const marks = marksEpilogue(campaign, state, locale);
+  const hand = handEpilogue(campaign, state, locale);
   const epilogue = state.ending
     ? [
+        // Spec 023 stage 3: the hidden hand's story comes first.
+        ...(hand ? [{ name: t('campaign.quest.hand'), text: hand }] : []),
         ...epilogueOf(campaign, state, locale).map((e) => ({
           name: nameOf(e.member),
           text: e.parts.join(' '),

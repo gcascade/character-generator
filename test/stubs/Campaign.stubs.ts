@@ -795,14 +795,18 @@ export const personalCampaign = () =>
   );
 
 /** Spec 023 stage 2: two members talking by the fire (a camp conversation waiting for a reply), of a kind if given. */
-export const campCampaign = (kind?: CampKind) =>
-  playUntil(
-    (s) =>
-      s.pending?.kind === 'situation' &&
-      !!s.situation?.camp &&
-      (!kind || situationById(s.situation.id)?.camp === kind),
-    'camp',
-  );
+export const campCampaign = (kind?: CampKind) => {
+  const until = (s: CampaignState) =>
+    s.pending?.kind === 'situation' &&
+    !!s.situation?.camp &&
+    (!kind || situationById(s.situation.id)?.camp === kind);
+  // The first seed whose random play reaches such a talk (later rules may change where a seed leads).
+  for (const seed of ['camp', 'camp:2', 'camp:3', 'camp:4', 'camp:5']) {
+    const found = playUntil(until, seed);
+    if (until(found.state)) return found;
+  }
+  return playUntil(until, 'camp');
+};
 
 /** Spec 023 stage 2: a camp conversation told, back at the next decision (for the journal and page tests). */
 export const campPlayed = () =>
@@ -825,4 +829,19 @@ export const councilTalking = () => {
   const { campaign, state } = campCampaign('council');
   const talk = state.pending!.options.find((o) => o.id === 'talk')!;
   return choose(campaign, state, talk.index);
+};
+
+/** Spec 023 stage 3 (state only): traces of the hidden hand found, and the hand named when asked. */
+export const handCampaign = (named = false) => {
+  const { campaign, state } = playedCampaign();
+  const copy = structuredClone(state);
+  copy.hand = {
+    hints: [
+      { kind: 'seal', arc: 0, index: 1, variant: 0 },
+      { kind: 'rumour', arc: 0, index: 2, variant: 1 },
+    ],
+    ...(named && { named: { arc: 0, index: 2 } }),
+    moves: 0,
+  };
+  return { campaign, state: copy };
 };

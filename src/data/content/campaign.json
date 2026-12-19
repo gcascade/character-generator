@@ -598,6 +598,26 @@
         "draw": 0.5,
         "leadWeight": 3
       }
+    },
+    "hand": {
+      "sources": {
+        "villain": 0.6,
+        "lieutenant": 0.5,
+        "clue": 0.25,
+        "talk": 0.2
+      },
+      "fade": 0.85,
+      "name": {
+        "from": 0,
+        "step": 0.2,
+        "ceiling": 0.85
+      },
+      "move": 0.5,
+      "final": {
+        "from": 1,
+        "step": 0.15,
+        "ceiling": 0.8
+      }
     }
   },
   "situations": [
@@ -52701,6 +52721,102 @@
         "mark": "vow"
       },
       "lair": "town"
+    },
+    {
+      "id": "villain-hand-grey-chancellor",
+      "gender": "m",
+      "since": 25,
+      "hand": true,
+      "clues": [
+        {
+          "id": "clue-hand-grey-chancellor-weakness",
+          "kind": "weakness"
+        },
+        {
+          "id": "clue-hand-grey-chancellor-wayIn",
+          "kind": "wayIn"
+        },
+        {
+          "id": "clue-hand-grey-chancellor-insideAlly",
+          "kind": "insideAlly"
+        },
+        {
+          "id": "clue-hand-grey-chancellor-truePlan",
+          "kind": "truePlan"
+        }
+      ],
+      "lieutenants": ["lt-hand-grey-chancellor-1", "lt-hand-grey-chancellor-2"],
+      "places": ["town", "road"],
+      "moves": ["lieutenant", "closeTown", "bounty", "ally", "ward"],
+      "fates": ["taken", "broken", "banished"],
+      "bargain": {
+        "mark": "debt"
+      }
+    },
+    {
+      "id": "villain-hand-thorn-mother",
+      "gender": "f",
+      "since": 25,
+      "hand": true,
+      "clues": [
+        {
+          "id": "clue-hand-thorn-mother-weakness",
+          "kind": "weakness"
+        },
+        {
+          "id": "clue-hand-thorn-mother-wayIn",
+          "kind": "wayIn"
+        },
+        {
+          "id": "clue-hand-thorn-mother-insideAlly",
+          "kind": "insideAlly"
+        },
+        {
+          "id": "clue-hand-thorn-mother-truePlan",
+          "kind": "truePlan"
+        }
+      ],
+      "lieutenants": ["lt-hand-thorn-mother-1", "lt-hand-thorn-mother-2"],
+      "places": ["forest", "marsh"],
+      "moves": ["lieutenant", "hostage", "ward", "ally", "bounty"],
+      "fates": ["banished", "broken", "slain"],
+      "bargain": {
+        "mark": "vow"
+      }
+    },
+    {
+      "id": "villain-hand-pale-cartographer",
+      "gender": "n",
+      "since": 25,
+      "hand": true,
+      "clues": [
+        {
+          "id": "clue-hand-pale-cartographer-weakness",
+          "kind": "weakness"
+        },
+        {
+          "id": "clue-hand-pale-cartographer-wayIn",
+          "kind": "wayIn"
+        },
+        {
+          "id": "clue-hand-pale-cartographer-insideAlly",
+          "kind": "insideAlly"
+        },
+        {
+          "id": "clue-hand-pale-cartographer-truePlan",
+          "kind": "truePlan"
+        }
+      ],
+      "lieutenants": [
+        "lt-hand-pale-cartographer-1",
+        "lt-hand-pale-cartographer-2"
+      ],
+      "places": ["mountain", "ruins"],
+      "moves": ["lieutenant", "closeTown", "ward", "hostage", "ally"],
+      "fates": ["taken", "banished", "broken"],
+      "bargain": {
+        "mark": "curse"
+      }
     }
   ],
   "goals": [
@@ -52763,6 +52879,21 @@
     {
       "id": "goal-missing-envoys",
       "since": 4
+    },
+    {
+      "id": "goal-grey-chancellor",
+      "since": 25,
+      "hand": "villain-hand-grey-chancellor"
+    },
+    {
+      "id": "goal-thorn-mother",
+      "since": 25,
+      "hand": "villain-hand-thorn-mother"
+    },
+    {
+      "id": "goal-pale-cartographer",
+      "since": 25,
+      "hand": "villain-hand-pale-cartographer"
     }
   ],
   "kits": {

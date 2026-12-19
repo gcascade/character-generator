@@ -17253,6 +17253,33 @@
         "Les cols restent fermés, les greniers se vident, et les villes de montagne lui vendent leurs réserves pour manger.",
         "Si le registre est clos à la fin de l’année, l’hiver ne finira jamais, et chaque ville sera à elle."
       ]
+    },
+    "villain-hand-grey-chancellor": {
+      "name": "Maudrel Quill",
+      "epithet": "le Chancelier gris",
+      "scheme": [
+        "{villain} ne se cache plus : chaque conseil qui obéissait en secret obéit désormais au grand jour.",
+        "Les routes ferment par décret, l'une après l'autre, et tous les décrets portent le même sceau.",
+        "Avant que la saison tourne, {villain} fera signer à la couronne elle-même tout ce qui lui plaira."
+      ]
+    },
+    "villain-hand-thorn-mother": {
+      "name": "Ysolde Brack",
+      "epithet": "la Mère des ronces",
+      "scheme": [
+        "{villain} n'attend plus : les ronces ferment chaque route qui sort de la vieille forêt.",
+        "Des villages se réveillent cernés d'épines, et ceux qui se taillent un passage ne reviennent pas.",
+        "Quand les ronces atteindront la mer, toutes les terres entre les deux appartiendront à {villain}."
+      ]
+    },
+    "villain-hand-pale-cartographer": {
+      "name": "Corvane Hesk",
+      "epithet": "le Cartographe blême",
+      "scheme": [
+        "{villain} redessine les cartes : des villes en disparaissent, et les voyageurs ne les trouvent plus.",
+        "Des vallées entières sont perdues, des routes ne mènent nulle part, des rivières remontent les pentes sur les nouvelles cartes.",
+        "Quand la dernière carte vraie aura brûlé, {villain} dessinera le pays à sa guise."
+      ]
     }
   },
   "goals": {
@@ -17327,6 +17354,18 @@
     "goal-missing-envoys": {
       "title": "Les Émissaires disparus",
       "text": "Trois émissaires sont partis signer une paix et ne sont jamais arrivés. Leur dernière lettre nomme {villain}. Si la paix échoue, la frontière s’embrasera."
+    },
+    "goal-grey-chancellor": {
+      "title": "La Chancellerie grise",
+      "text": "Toutes les traces mènent désormais à un seul nom : {villain}. Derrière chaque adversaire affronté par la compagnie se tenait le même sceau gris, et le royaume est presque à lui."
+    },
+    "goal-thorn-mother": {
+      "title": "La Halle des ronces",
+      "text": "Chaque trace désignait le même anneau d'épines, et le nom est connu à présent : {villain}. Les ronces se referment sur les dernières routes, et la halle en leur cœur attend."
+    },
+    "goal-pale-cartographer": {
+      "title": "L'Observatoire blême",
+      "text": "Derrière chaque adversaire, la même carte déchirée ; et maintenant, le nom : {villain}. Le pays est redessiné depuis un observatoire perché, et bientôt il n'y aura plus rien à trouver."
     }
   },
   "dire": {
@@ -17659,6 +17698,30 @@
       "announce-lair-town-lost": [
         "{Place} a vu la compagnie échouer, et ne l’oubliera pas.",
         "Dans les rues, {place} ferme ses portes sans bruit sur le passage de la compagnie."
+      ],
+      "announce-hand-named": [
+        "Les traces se rejoignent enfin. Derrière chaque adversaire se tenait un seul nom : {hand}.",
+        "Le signe a un nom à présent, et la compagnie le connaît : {hand}."
+      ],
+      "announce-hand-buyAlly": [
+        "De l'or venu de loin a trouvé {npc}. La compagnie a un ami de moins.",
+        "{hand} a acheté un ami de la compagnie : {npc} détourne le regard désormais."
+      ],
+      "announce-hand-turnTown": [
+        "Une lettre scellée de cette marque, {sign}, est arrivée chez les notables, et {Place} ne veut plus de la compagnie.",
+        "{hand} a parlé aux notables, et ils ont écouté. {Place} ferme ses portes à la compagnie."
+      ],
+      "announce-hand-freeFoe": [
+        "Une porte est restée ouverte cette nuit : {lieutenant} marche de nouveau en liberté.",
+        "{hand} n'oublie pas ses serviteurs : {lieutenant} est libre, et a une dette."
+      ],
+      "announce-hand-agent": [
+        "Un agent de la main rejoint {villain} avec des ordres neufs. Le plan s'accélère.",
+        "Des cavaliers vont et viennent la nuit. Quelqu'un aide {villain} de loin."
+      ],
+      "announce-hand-final": [
+        "Plus de serviteurs, plus de traces : cette fois, la route mène à {hand}.",
+        "Tout ce que la compagnie a appris montre la même direction. La dernière route commence, vers {hand}."
       ]
     },
     "epic": {
@@ -17956,6 +18019,30 @@
       ],
       "announce-lair-town-lost": [
         "Une ombre tombe sur les toits, et {place} détourne le visage de la compagnie."
+      ],
+      "announce-hand-named": [
+        "Écoutez, et souvenez-vous : derrière chaque ombre combattue par la compagnie se dressait {hand} !",
+        "Le voile se déchire enfin, et un nom tonne à travers le pays : {hand} !"
+      ],
+      "announce-hand-buyAlly": [
+        "L'or froid a fait son œuvre : {npc} change de camp. Un ami est perdu pour les ténèbres !",
+        "{npc} ploie à son tour devant la main cachée ! La compagnie est un peu plus seule."
+      ],
+      "announce-hand-turnTown": [
+        "{Place} détourne le regard, sur un mot de la main cachée !",
+        "Une lettre scellée, une menace murmurée, et les portes se ferment ! {Place} rejette la compagnie."
+      ],
+      "announce-hand-freeFoe": [
+        "Les chaînes tombent dans le noir : {lieutenant} se relève !",
+        "Aucune prison ne retient les serviteurs de la main ! {lieutenant} marche libre."
+      ],
+      "announce-hand-agent": [
+        "Depuis l'ombre, la main envoie son aide, et {villain} s'enhardit !",
+        "De sombres cavaliers galopent dans la nuit avec des ordres pour {villain} !"
+      ],
+      "announce-hand-final": [
+        "La dernière route s'ouvre ! À son terme attend {hand}, et le sort de tous !",
+        "Plus de serviteurs : la compagnie marche enfin sur {hand} !"
       ]
     },
     "sarcastic": {
@@ -18247,6 +18334,30 @@
       ],
       "announce-lair-town-lost": [
         "{Place} a tout vu. Depuis ses fenêtres. Avec des avis sur la question."
+      ],
+      "announce-hand-named": [
+        "Surprise : il y avait un chef derrière les chefs. Faites connaissance avec {hand}.",
+        "Tous ces adversaires, et une seule signature en bas de page : {hand}. Charmant."
+      ],
+      "announce-hand-buyAlly": [
+        "{npc} a trouvé une meilleure offre. La loyauté coûte si cher, de nos jours.",
+        "La main a payé {npc} plus que la compagnie ne l'a jamais fait. La barre n'était pas haute."
+      ],
+      "announce-hand-turnTown": [
+        "{Place} a décidé de ne jamais avoir aimé la compagnie. Une lettre a aidé.",
+        "Une lettre scellée, et tous les services rendus sont oubliés. {Place} est comme ça."
+      ],
+      "announce-hand-freeFoe": [
+        "{lieutenant} est de retour. Ici, les prisons sont plutôt des suggestions.",
+        "Bonne nouvelle pour {lieutenant} : quelqu'un d'important a payé la caution."
+      ],
+      "announce-hand-agent": [
+        "{villain} a reçu des renforts. Quelqu'un croit visiblement au projet.",
+        "Un agent serviable de la main passe par là. Le travail de la compagnie se complique, évidemment."
+      ],
+      "announce-hand-final": [
+        "Enfin, la personne vraiment aux commandes. Allons rencontrer {hand}.",
+        "Fini les intermédiaires. La route mène à {hand}, et sans doute à beaucoup d'ennuis."
       ]
     }
   },
@@ -19596,6 +19707,78 @@
       "unknown": "Le nom du bras droit de l'ennemi reste inconnu.",
       "option": "Voler le sceau du gardien du gel",
       "study": "Garrick Sleet porte le sceau à un cordon, sous ses fourrures."
+    },
+    "clue-hand-grey-chancellor-weakness": {
+      "found": "Aim at the registers, not the man",
+      "unknown": "Ce que craint {villain} reste dans l'ombre.",
+      "option": "Viser les registres, pas l'homme",
+      "study": "Un vieux greffier raconte que l'encre du caveau a été coupée d'huile de lampe : les registres brûlent au moindre contact."
+    },
+    "clue-hand-grey-chancellor-wayIn": {
+      "found": "Come in through the petitioners' door",
+      "unknown": "Le chemin jusqu'au repaire de l'ennemi reste inconnu.",
+      "option": "Entrer par la porte des suppliques",
+      "study": "Les jours de fête, les cloches de la chancellerie sonnent un peu plus tôt : la porte reste ouverte plus longtemps."
+    },
+    "clue-hand-grey-chancellor-insideAlly": {
+      "found": "Ask the frightened secretary for the copies",
+      "unknown": "On ignore encore si un proche de l'ennemi pourrait changer de camp.",
+      "option": "Demander les doubles au secrétaire apeuré",
+      "study": "La sœur du secrétaire vit dans la ville basse : un mot de sa part suffirait."
+    },
+    "clue-hand-grey-chancellor-truePlan": {
+      "found": "Show the council who paid for its troubles",
+      "unknown": "Ce que veut vraiment {villain} reste dans l'ombre.",
+      "option": "Montrer au conseil qui a payé ses malheurs",
+      "study": "Les paiements passaient par un seul comptoir, et ses livres existent encore."
+    },
+    "clue-hand-thorn-mother-weakness": {
+      "found": "Cut the root beneath the hall",
+      "unknown": "Ce que craint {villain} reste dans l'ombre.",
+      "option": "Trancher la racine sous la halle",
+      "study": "Un bûcheron jure que la racine saigne une sève qui brûle comme un acide : des gants de cuir huilé protègent les mains."
+    },
+    "clue-hand-thorn-mother-wayIn": {
+      "found": "Follow the dry streambed under the wall",
+      "unknown": "Le chemin jusqu'au repaire de l'ennemi reste inconnu.",
+      "option": "Suivre le ruisseau à sec sous le mur",
+      "study": "Le lit du ruisseau se remplit à la première pluie d'automne : il faut passer avant."
+    },
+    "clue-hand-thorn-mother-insideAlly": {
+      "found": "Remind the stolen ward of home",
+      "unknown": "On ignore encore si un proche de l'ennemi pourrait changer de camp.",
+      "option": "Rappeler au pupille volé où est sa maison",
+      "study": "Le pupille fredonne encore une berceuse de ce village : qui la chantera en retour sera écouté."
+    },
+    "clue-hand-thorn-mother-truePlan": {
+      "found": "Tell her servants what was really promised",
+      "unknown": "Ce que veut vraiment {villain} reste dans l'ombre.",
+      "option": "Dire à ses serviteurs ce qui était vraiment promis",
+      "study": "Les promesses étaient gravées sur des jetons de bois : la compagnie en a déjà vu un, sans le savoir."
+    },
+    "clue-hand-pale-cartographer-weakness": {
+      "found": "Tear the master chart",
+      "unknown": "Ce que craint {villain} reste dans l'ombre.",
+      "option": "Déchirer la carte mère",
+      "study": "La carte mère est tracée sur du vélin et craint l'eau bien plus que les lames."
+    },
+    "clue-hand-pale-cartographer-wayIn": {
+      "found": "Take the old survey path",
+      "unknown": "Le chemin jusqu'au repaire de l'ennemi reste inconnu.",
+      "option": "Prendre l'ancien sentier d'arpenteur",
+      "study": "Le sentier d'arpenteur est marqué par des cairns tous les cent pas, et les cairns sont toujours là."
+    },
+    "clue-hand-pale-cartographer-insideAlly": {
+      "found": "Find the apprentice who leaves true lines",
+      "unknown": "On ignore encore si un proche de l'ennemi pourrait changer de camp.",
+      "option": "Trouver l'apprenti qui laisse des lignes vraies",
+      "study": "Les lignes vraies désignent toutes la même auberge, où l'apprenti boit seul."
+    },
+    "clue-hand-pale-cartographer-truePlan": {
+      "found": "Show the servants their maps are lies",
+      "unknown": "Ce que veut vraiment {villain} reste dans l'ombre.",
+      "option": "Montrer aux serviteurs que leurs cartes mentent",
+      "study": "Chaque carte distribuée porte un bord déchiré : rassemblées, elles montrent le même mensonge."
     }
   },
   "noReturn": {
@@ -19978,6 +20161,36 @@
     "lt-winter-clerk-2": {
       "name": "Edda Pale",
       "epithet": "la porteuse de tampons",
+      "gender": "f"
+    },
+    "lt-hand-grey-chancellor-1": {
+      "name": "Ressa Vane",
+      "epithet": "la porteuse du sceau",
+      "gender": "f"
+    },
+    "lt-hand-grey-chancellor-2": {
+      "name": "Capitaine Orme",
+      "epithet": "de la garde grise",
+      "gender": "m"
+    },
+    "lt-hand-thorn-mother-1": {
+      "name": "Haskel",
+      "epithet": "le gardien des ronces",
+      "gender": "m"
+    },
+    "lt-hand-thorn-mother-2": {
+      "name": "La vieille Wenna",
+      "epithet": "qui parle pour les racines",
+      "gender": "f"
+    },
+    "lt-hand-pale-cartographer-1": {
+      "name": "Ilan Dusk",
+      "epithet": "l'arpenteur",
+      "gender": "m"
+    },
+    "lt-hand-pale-cartographer-2": {
+      "name": "Sabeth",
+      "epithet": "gardienne des routes effacées",
       "gender": "f"
     }
   },
@@ -21627,6 +21840,57 @@
           "{other} préfère chercher encore : il reste quelque chose à trouver avant la fin."
         ]
       }
+    }
+  },
+  "hand": {
+    "signs": {
+      "villain-hand-grey-chancellor": "un sceau gris à l'œil clos",
+      "villain-hand-thorn-mother": "une ronce nouée en anneau",
+      "villain-hand-pale-cartographer": "une carte déchirée sur un bord"
+    },
+    "hints": {
+      "seal": [
+        "Sur les ordres trouvés par la compagnie, la même marque encore : {sign}.",
+        "{Sign}, dans la cire : quelqu'un signe pour plus d'un adversaire."
+      ],
+      "whisper": [
+        "Avant la fin, l'adversaire a soufflé n'avoir jamais fait que servir ; le nom est resté tu.",
+        "Un dernier mot, la moitié d'un nom, et un regard vers quelqu'un qui n'était pas là."
+      ],
+      "double": [
+        "Le lieutenant avoue servir deux maîtres, et craindre le second bien plus que le premier.",
+        "Sous les questions, le lieutenant ennemi montre une marque cousue dans une manche, {sign}, et n'en dit pas plus."
+      ],
+      "ledger": [
+        "Un registre montre des paiements venus de loin, chacun marqué par {sign}.",
+        "Quelqu'un paie pour tout cela depuis le début : les reçus portent tous la même marque."
+      ],
+      "rumour": [
+        "On parle à voix basse de quelqu'un placé plus haut, dont le signe est {sign}.",
+        "Dans les auberges, on dit que les adversaires passent, mais que celui qui les paie reste."
+      ]
+    },
+    "epilogue": {
+      "overthrown": [
+        "{hand} a fini par tomber, et avec cette chute les fils tendus derrière chaque adversaire se sont défaits. Le pays a respiré plus librement pendant une génération.",
+        "La main cachée a été traînée en pleine lumière : {hand} ne tirerait plus aucune ficelle."
+      ],
+      "escaped": [
+        "{hand} a fini par s'échapper, sans que la compagnie apprenne jamais où. Certaines nuits, l'ancien signe réapparaît encore sur une lettre.",
+        "La main a lâché ses plans et disparu : la compagnie l'avait arrêtée, sans jamais tout à fait la saisir."
+      ],
+      "triumphant": [
+        "{hand} l'a emporté. Le pays a été refait à son goût, et l'histoire de la compagnie est devenue un avertissement murmuré.",
+        "La main s'est refermée sur tout. Ceux qui se souviennent de la compagnie disent qu'elle s'en est approchée plus que quiconque."
+      ],
+      "unknown": [
+        "Quelqu'un se tenait derrière les adversaires affrontés par la compagnie, sans jamais être nommé. Le signe réapparaît encore, de temps en temps.",
+        "Les traces menaient quelque part où la compagnie n'est jamais allée. Celui qui payait pour tout cela court toujours."
+      ],
+      "atLarge": [
+        "On a su le nom, {hand}, sans jamais pouvoir l'affronter. Quelque part, les ficelles sont toujours tirées.",
+        "La compagnie connaissait le nom, {hand}, et l'a laissé en liberté. D'autres devront finir ce qu'elle a commencé."
+      ]
     }
   }
 }

@@ -1032,12 +1032,32 @@ export type Villain = {
   bargain?: { mark: 'debt' | 'vow' | 'curse' };
   /** Spec 021 stage 6 (rules ≥ 14): the lair may be in a town; the confrontation is played in one of its districts. */
   lair?: 'town';
+  /** Spec 023 stage 3: a mastermind (the hidden hand), never drawn for an ordinary arc; faced in a last arc. */
+  hand?: true;
 };
 export type Goal = {
   id: string;
   /** Spec 020 stage 4: goals added later are drawn for new arcs only. */
   since?: number;
+  /** Spec 023 stage 3: the last arc's goal against this mastermind (never drawn for an ordinary arc). */
+  hand?: string;
 };
+
+/** Spec 023 stage 3: what a hint of the hidden hand is, where it came from, and what the hand does once named. */
+export const HAND_HINTS = [
+  'seal',
+  'whisper',
+  'double',
+  'ledger',
+  'rumour',
+] as const;
+export type HandHint = (typeof HAND_HINTS)[number];
+export type HandSource = 'villain' | 'lieutenant' | 'clue' | 'talk';
+export const HAND_MOVES = ['buyAlly', 'turnTown', 'freeFoe', 'agent'] as const;
+export type HandMove = (typeof HAND_MOVES)[number];
+/** How the hand's story ends: faced in a last arc, or never faced. */
+export type HandFate =
+  'overthrown' | 'escaped' | 'triumphant' | 'unknown' | 'atLarge';
 
 export type Tuning = {
   startGold: number;
@@ -1245,6 +1265,17 @@ export type Tuning = {
       draw: number;
       leadWeight: number;
     };
+  };
+  /**
+   * Spec 023 stage 3: a hint's chance per source, fading by `fade` per hint already found; naming and the last arc
+   * rise with what is known; once named, a move with chance `move` where the adversary moves.
+   */
+  hand?: {
+    sources: Record<HandSource, number>;
+    fade: number;
+    name: Rising;
+    move: number;
+    final: Rising;
   };
   defeat?: {
     severity: {
@@ -1660,6 +1691,10 @@ export type Announcement =
   | 'clue'
   /** Spec 020 stage 4: the adversary's move, the scheme's new stage, a returning adversary, a sworn enemy. */
   | `move-${MoveId}`
+  /** Spec 023 stage 3: the hidden hand named, its moves, the last arc against it. */
+  | 'hand-named'
+  | `hand-${HandMove}`
+  | 'hand-final'
   | 'scheme'
   | 'returning'
   | 'sworn'
@@ -1794,6 +1829,8 @@ export type AppliedEffect =
   /** Rules ≥ 24: a council's idea: a lead to an unknown clue, or an opinion on when to strike (who had it). */
   | { kind: 'hint'; hint: 'lead'; clue: ClueKind; member?: string }
   | { kind: 'hint'; hint: 'timing'; advice: CampAdvice; member?: string }
+  /** Spec 023 stage 3: a trace of the hidden hand (told in words by its kind and variant). */
+  | { kind: 'hand'; hint: HandHint; variant: number }
   /** Spec 022 stage 1: what a chest, a cache or a search gave (an item kept or sold on the spot, or gold). */
   | {
       kind: 'loot';
@@ -1941,6 +1978,12 @@ export type CampaignState = {
   campAt?: number;
   /** Rules ≥ 24: clue kinds a council pointed at (their scenes weigh more); this arc's. */
   leads?: ClueKind[];
+  /** Spec 023 stage 3: the hidden hand's traces found, when it was named, its moves (campaign-wide, replayed). */
+  hand?: {
+    hints: { kind: HandHint; arc: number; index: number; variant: number }[];
+    named?: { arc: number; index: number };
+    moves: number;
+  };
   /** Stage 5: side characters' attitudes (−3..+3) and the index they were last seen at. */
   attitudes: Record<string, number>;
   lastSeen: Record<string, number>;
