@@ -59,8 +59,13 @@ describe('SharedArc (spec 018 stage 5)', () => {
     // Spec 020 stage 5: and the side leads still open.
     const side = screen.queryByRole('region', { name: 'Side leads' });
     const leads = side ? within(side).getAllByRole('listitem').length : 0;
+    // Spec 023 stage 1: and the personal quests met.
+    const personal = screen.queryByRole('region', { name: 'Personal quests' });
+    const quests = personal
+      ? within(personal).getAllByRole('listitem').length
+      : 0;
     expect(screen.getAllByRole('listitem')).toHaveLength(
-      state.trail.length + facts + met + leads,
+      state.trail.length + facts + met + leads + quests,
     );
   });
 
