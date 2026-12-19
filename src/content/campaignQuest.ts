@@ -64,6 +64,11 @@ export type QuestView = {
   notebook: { day: number; text: string }[];
   /** Stage 2: the arc's clues in order, as facts once found and as shadows until then. */
   clues: { kind: ClueKind; found: boolean; text: string }[];
+  /**
+   * What is still in shadow, in words: only what every hunt implies (the adversary's fear, the way to its lair).
+   * A right hand or someone who might turn is never hinted at before it is found (maintainer feedback).
+   */
+  shadow: string[];
   /** Stage 2: what else the company knows: studies, open rumours, friendly advice, what the watch saw. */
   knowledge: string[];
   /** Spec 020 stage 5: what outlives a scene and is still open (debts, favours, rivals, omens, towns), in words. */
@@ -334,6 +339,9 @@ const knowledgeOf = (
 };
 
 /** The quest of the current arc as it stands. */
+/** The clue kinds the journal may list as still unknown (rendering only). */
+export const SHADOWED: readonly ClueKind[] = ['weakness', 'wayIn'];
+
 export const questOf = (
   campaign: Campaign,
   state: CampaignState,
@@ -423,6 +431,9 @@ export const questOf = (
     ...(lastMove && { lastMove }),
     done,
     clues,
+    shadow: clues
+      .filter((c) => !c.found && SHADOWED.includes(c.kind))
+      .map((c) => c.text),
     knowledge: plotted
       ? knowledgeOf(campaign, state, locale, villain.name)
       : [],

@@ -149,4 +149,19 @@ describe('the banner of a paced arc (spec 021 stage 1)', () => {
       }),
     ).toBeGreaterThan(base);
   });
+
+  it('lists as still in shadow only the fear and the way in, never a right hand or someone who might turn', () => {
+    const { campaign, state } = clueCampaign('none');
+    for (const locale of ['en', 'fr'] as const) {
+      const quest = questOf(campaign, state, locale);
+      const expected = quest.clues
+        .filter((c) => c.kind === 'weakness' || c.kind === 'wayIn')
+        .map((c) => c.text);
+      expect(quest.shadow).toEqual(expected);
+      const hidden = quest.clues.filter(
+        (c) => c.kind !== 'weakness' && c.kind !== 'wayIn',
+      );
+      for (const c of hidden) expect(quest.shadow).not.toContain(c.text);
+    }
+  });
 });
