@@ -10,6 +10,7 @@
 
   Weights come from `tuning.threads.kinds`. A character without `content` (legacy text) draws a kind and a motif
   directly, and its texts use the motif's generic phrase.
+
 - **Rationale**: depth is already seeded for every character (`withDepth`), so the same company always gets the same
   threads. One thread per member keeps the journal readable.
 - **Alternatives**: several threads per member (too much noise); threads chosen by the player at start (adds a setup
@@ -28,6 +29,7 @@
   creditor for `debt`). Each motif has 3–4 figures, role nouns drawn on the thread's seed ("an old comrade-in-arms",
   "un ancien compagnon d'armes"). Each goal and each secret has a short phrase (`aims.<goalId>`, `pasts.<secretId>`)
   so that scenes name the member's own aim.
+
 - **Rationale**: 114 fragments cannot each get four scenes. Motifs give themed scenes, and the phrases keep each
   member's own story visible.
 - **Alternatives**: generic scenes with `{aim}` only (too flat); per-fragment scenes (too much content to keep in two
@@ -41,7 +43,7 @@
   - **Progress** (hidden): success +1, critical success +2, failure +0, critical failure −1 (a setback, and the
     thread may sleep).
   - **When resolution comes**: after each advance, `happens(${seed}:thread:${member}:${index}, progress,
-    tuning.threads.resolve)` (`rising`, hidden ceiling < 1) may set `due`. Only then can a `resolve` scene be drawn.
+tuning.threads.resolve)` (`rising`, hidden ceiling < 1) may set `due`. Only then can a `resolve` scene be drawn.
   - **Weight**: personal scenes weigh `threadWeight × rising(sleep)`, where sleep counts the member's finished
     scenes since their last thread scene. They weigh little right after one.
 - **Rationale**: the project's graded rule: no step count, no fixed turn, no certainty.
@@ -98,3 +100,37 @@
   read like the main one.
 - **Alternatives**: a line among the side leads (first draft; too thin for a story that spans arcs); a separate journal
   tab (hides them from the main quest).
+
+## R8. When the company talks by the fire (stage 2)
+
+- **Decision**: at each vigil (and at each arc start after the first), the engine looks at what happened between every
+  pair of free members since the last camp (`state.campAt`): an offence (one offended by the other's choice), a rescue
+  (one freed by the other), a friend lost (a member either was bonded to died), a quarrel (their bond fell), a silence
+  (no scene together). Each weighs (`tuning.camp.events`); the pair with most to say talks, with chance
+  `rising(1 + weight, tuning.camp.chance)` on `${seed}:camp:${arc}:${act | 'arc'}`. Without any event, the member least
+  heard from and someone drawn.
+- **Rationale**: graded (no count the player can feel), never certain, and drawn on its own streams so an older
+  vigil's talk is untouched. A silence is weak on purpose: it is not a "notable event" for SC-002.
+- **Alternatives**: a talk at every vigil (too many, and the vigil's short line would disappear); a fixed trigger
+  ("after two offences"), refused by the graded rule.
+
+## R9. Who speaks and what about
+
+- **Decision**: the player speaks as the first of the pair (`actor`); the other answers in bubbles on the left (the
+  dialogue line's `side`). The kind is drawn by weights: disagreement (offences, quarrels, opposed alignment parts),
+  confidence (rescues, grief, a warm bond, a secret still kept), reconciliation (a bond below zero, quarrels), rivalry
+  (same class, shared ideals, silence). The opening mood is the bond's sign, drifting by one either way.
+- **Rationale**: the talk engine of spec 022 is reused unchanged (exchanges `open`, `guarded`, `tells`, replies by
+  kind, few rolls, a way out at every exchange); only who sits where changes. Texts vary with alignment, class and bond
+  through the kind drawn, the mood and the route the talk takes.
+- **Alternatives**: a third member speaking for the company (a mediator): unnatural when only two are awake.
+
+## R10. What a talk leaves
+
+- **Decision**: when the talk ends (any way), the pair's bond moves by the sign of the mood's change, else of the mood,
+  else as their ideals lean (`closerChance`). Outcomes may reveal a secret (`{ reveal: 'other' | 'actor' }`), ease a
+  carried affliction (`{ overcome: true }`: the other's first, then the actor's), or ease hidden discontent
+  (`{ discontent: n, who }`, never told). A secret revealed by the fire wakes that member's past quest (met) or moves it
+  (advanced). Then the night goes on to the watch, or the arc begins.
+- **Measured** (`campaign.camp.sim.test.ts`, 120 campaigns of four arcs): after a notable event, 71% of vigils with two
+  members or more open a talk; without one, 33%. Every kind is played; some secrets come out by the fire.

@@ -21,7 +21,8 @@ import type { Campaign, CampaignState } from '../types/campaign';
 /** A French spoken line: « … » with narrow no-break spaces. */
 const FR_QUOTED = new RegExp('^«\\u202f.*\\u202f»$');
 
-const TALKS = CAMPAIGN.situations.filter((s) => s.talk);
+/** Conversations with people met (camp talks between members are spec 023's, tested apart). */
+const TALKS = CAMPAIGN.situations.filter((s) => s.talk && !s.camp);
 
 const pick = (campaign: Campaign, state: CampaignState, id: string) => {
   const view = state.pending?.options.find((o) => o.id === id);

@@ -709,7 +709,9 @@ export type Effect =
   /** Spec 022 stage 2: the other person in a conversation warms up or cools down (never shown as such). */
   | { mood: number }
   /** Spec 023 stage 1: the actor's personal quest moves (an advance is worth more on a critical success). */
-  | { thread: ThreadChange };
+  | { thread: ThreadChange }
+  /** Spec 023 stage 2: hidden discontent eased (negative) or fed (positive); never told. */
+  | { discontent: number; who?: Who };
 
 export type EffectKey = Effect extends infer E
   ? E extends Record<infer K, unknown>
@@ -830,6 +832,16 @@ export type SceneOption = {
 export type LootSize = 'small' | 'good' | 'rich';
 
 export const LOOT_SIZES: readonly LootSize[] = ['small', 'good', 'rich'];
+
+/** Spec 023 stage 2: what two members talk about by the fire. */
+export type CampKind =
+  'disagreement' | 'confidence' | 'reconciliation' | 'rivalry';
+export const CAMP_KINDS: readonly CampKind[] = [
+  'disagreement',
+  'confidence',
+  'reconciliation',
+  'rivalry',
+];
 
 /** Spec 023 stage 1: a member's personal quest comes from their past (secret), weakness or goal. */
 export type ThreadKind = 'past' | 'weakness' | 'goal';
@@ -977,6 +989,8 @@ export type Situation = {
   until?: number;
   /** Spec 022 stage 2: a conversation: its nodes with `dialogue` are exchanges, its replies route by mood. */
   talk?: true;
+  /** Spec 023 stage 2: a conversation between two members by the fire (never drawn among ordinary scenes). */
+  camp?: CampKind;
   /** Spec 020: the acts it may be drawn in (default: from its stages). */
   acts?: Act[];
   /** Spec 020 stage 4: who swears the company's ruin when this scene gives `swornEnemy` (a `foes` id). */
@@ -1188,6 +1202,26 @@ export type Tuning = {
     resolve: Rising;
     gift: { progress: number; discontent: number };
     mark: { discontent: number; reputation: number; affliction: number };
+  };
+  /**
+   * Spec 023 stage 2: camp conversations. Each event between two members weighs (`events`); the talk comes with
+   * `chance` on 1 + their weight; kinds by `kinds` weights. Nothing certain, nothing shown.
+   */
+  camp?: {
+    chance: Rising;
+    events: Record<
+      'offence' | 'rescue' | 'grief' | 'quarrel' | 'silence',
+      number
+    >;
+    kinds: {
+      base: number;
+      event: number;
+      bond: number;
+      secret: number;
+      opposed: number;
+      shared: number;
+      sameClass: number;
+    };
   };
   defeat?: {
     severity: {
@@ -1646,6 +1680,8 @@ export type Entry = {
     /** Spec 021 stage 3: a toll paid or yielded, a night's choice. */
     | 'toll'
     | 'night';
+  /** Spec 023 stage 2: a vigil whose night opens a talk between two members (told by the talk itself). */
+  campTalk?: CampKind;
   /** Spec 021 stage 3: what the failure cost (told after the roll), whether gold paid it instead. */
   cost?: {
     kind: CostKind;
@@ -1872,7 +1908,11 @@ export type CampaignState = {
     moodFrom?: number;
     /** Spec 023 stage 1: the personal quest the scene belongs to. */
     quest?: QuestRef;
+    /** Spec 023 stage 2: a camp conversation, and where the night goes after it (the watch of an act, or the arc). */
+    camp?: { act?: Act };
   };
+  /** Spec 023 stage 2: the history index of the last camp (events between members are counted from it). */
+  campAt?: number;
   /** Stage 5: side characters' attitudes (−3..+3) and the index they were last seen at. */
   attitudes: Record<string, number>;
   lastSeen: Record<string, number>;

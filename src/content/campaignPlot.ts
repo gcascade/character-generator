@@ -10,7 +10,7 @@ import { createRandom } from './random';
  * The plot rules new arcs begin with. Each delivery stage of spec 020 raises it; an arc keeps the rules it began with,
  * so arcs begun earlier replay exactly as they were told (research R1).
  */
-export const PLOT_RULES = 22;
+export const PLOT_RULES = 23;
 
 /** The plot rules of an arc (0: begun before spec 020). */
 export const rulesOf = (campaign: Campaign, arc: number) =>
@@ -143,3 +143,7 @@ export const hasSensibleClues = (campaign: Campaign, arc: number) =>
 /** Spec 023 stage 1: each member has a personal quest from their past, weakness or goal. */
 export const hasThreads = (campaign: Campaign, arc: number) =>
   rulesOf(campaign, arc) >= 22;
+
+/** Spec 023 stage 2: two members may talk by the fire at a vigil or between two arcs. */
+export const hasCamp = (campaign: Campaign, arc: number) =>
+  rulesOf(campaign, arc) >= 23;
