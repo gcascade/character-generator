@@ -15,6 +15,12 @@ const words = (quest: QuestView) =>
     notebook: quest.notebook.map((n) => n.text),
     // The arc a side lead began in is an index, never shown.
     sideQuests: quest.sideQuests.map((q) => ({ ...q, arc: undefined })),
+    // Spec 023: a personal quest's notebook is dated like the quest's; its member is an id, never shown.
+    personal: quest.personal.map((p) => ({
+      ...p,
+      member: undefined,
+      notebook: p.notebook.map((n) => n.text),
+    })),
   });
 
 describe('the quest in words (spec 020)', () => {

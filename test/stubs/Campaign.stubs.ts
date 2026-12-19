@@ -7,6 +7,7 @@ import {
   startState,
   townDecision,
   freeMembers,
+  situationById,
 } from '../../src/content/campaign';
 import type {
   Act,
@@ -17,6 +18,7 @@ import type {
   LieutenantFate,
   MoveId,
   OptionView,
+  ThreadFamily,
   VillainFate,
   Weather,
 } from '../../src/types/campaign';
@@ -263,7 +265,11 @@ const playUntil = (
 
 /** An arc in the given act (spec 020), at a scene's decision. */
 export const actCampaign = (act: Act = 'hunt') =>
-  playUntil((s) => s.act === act && s.pending?.kind === 'situation');
+  // Spec 023: a scene of the act itself, not a member's personal quest (an aside outside the act's pace).
+  playUntil(
+    (s) =>
+      s.act === act && s.pending?.kind === 'situation' && !s.situation?.quest,
+  );
 
 /** The vigil before the hunt (spec 020): waiting for the watch, or for the camp action. */
 export const vigilCampaign = (step: 'watch' | 'camp' = 'watch') =>
@@ -761,3 +767,28 @@ export const talkPlayed = () =>
 
 const situationOfStub = (id: string | undefined) =>
   CAMPAIGN.situations.find((s) => s.id === id);
+
+/**
+ * Spec 023 stage 1: a scene of a member's personal quest at its decision (of that family: meet, step, setback or
+ * resolve), played from the seed.
+ */
+export const threadCampaign = (family?: ThreadFamily) =>
+  playUntil(
+    (s) =>
+      s.pending?.kind === 'situation' &&
+      !!s.situation?.quest &&
+      (!family ||
+        situationById(s.situation.id)?.when?.thread?.family === family),
+    'threads',
+  );
+
+/** Spec 023 stage 1: some personal quests met and moved, back at an ordinary scene (for the journal's pages). */
+export const personalCampaign = () =>
+  playUntil(
+    (s) =>
+      Object.values(s.threads ?? {}).filter((t) => t.state !== 'dormant')
+        .length >= 2 &&
+      s.pending?.kind === 'situation' &&
+      !s.situation?.quest,
+    'threads',
+  );

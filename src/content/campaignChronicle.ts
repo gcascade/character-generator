@@ -45,6 +45,9 @@ export type CampaignChronicle = {
     learned: string;
     /** Spec 020 stage 5: the side leads still open. */
     side: string;
+    /** Spec 023 stage 1: the members' personal quests. */
+    personal: string;
+    notebook: string;
   };
   /** The map of the travels (spec 019) as a standalone SVG, line glyphs only (prints in black and white). */
   map: string;
@@ -66,6 +69,8 @@ export type CampaignChronicle = {
     side?: string[];
   }[];
   ending?: string;
+  /** Spec 023 stage 1: each personal quest met, its sentence and its notebook (dated lines). */
+  personal: { title: string; text: string; notebook: string[] }[];
   epilogue: { name: string; text: string }[];
   facts: string[];
 };
@@ -99,7 +104,20 @@ export const chronicleOf = (
   ) => narratorLine(line, voice, locale, campaign, arc, key);
   const at = new Map(state.history.map((entry, i) => [entry, i]));
   // Spec 020 stage 5: the marks still open, under the arc that made them.
-  const side = questOf(campaign, state, locale).sideQuests;
+  const quest = questOf(campaign, state, locale);
+  const side = quest.sideQuests;
+  const personal = quest.personal.map((p) => ({
+    title: [
+      p.title,
+      p.name,
+      t(`campaign.thread.word.${p.kind}`),
+      ...(p.ending ? [t(`campaign.thread.end.${p.ending}`)] : []),
+    ].join(' · '),
+    text: p.sentence,
+    notebook: p.notebook.map(
+      (n) => `${t('campaign.quest.day', { day: n.day })}. ${n.text}`,
+    ),
+  }));
   const sideLeads = (arc: number) =>
     side.filter((q) => (q.arc ?? state.arc) === arc).map((q) => q.text);
   const arcs = byArc(state).map((entries, arc) => {
@@ -287,6 +305,8 @@ export const chronicleOf = (
       itinerary: t('campaign.map.itinerary'),
       learned: t('campaign.quest.known'),
       side: t('campaign.quest.side'),
+      personal: t('campaign.quest.personal'),
+      notebook: t('campaign.quest.notebook'),
     },
     map,
     itinerary,
@@ -302,6 +322,7 @@ export const chronicleOf = (
     ...(state.ending && {
       ending: say(state.ending, state.arc, `${state.arc}:${state.ending}`),
     }),
+    personal,
     epilogue,
     facts,
   };
@@ -346,6 +367,18 @@ export const chronicleText = (c: CampaignChronicle): string => {
     out.pop();
   }
   if (c.ending) out.push('', `> ${c.ending}`);
+  if (c.personal.length) {
+    out.push('', `## ${c.labels.personal}`);
+    for (const p of c.personal)
+      out.push(
+        '',
+        `### ${p.title}`,
+        '',
+        p.text,
+        '',
+        ...p.notebook.map((l) => `- ${l}`),
+      );
+  }
   if (c.epilogue.length) {
     out.push('', `## ${c.labels.epilogue}`, '');
     for (const e of c.epilogue) out.push(`**${e.name}.** ${e.text}`, '');
@@ -398,6 +431,18 @@ export const chronicleHtml = (
         }${arc.ending ? `<p class="ending">${e(arc.ending)}</p>` : ''}</section>`,
     )
     .join('');
+  const personal = c.personal.length
+    ? `<section><h2>${e(c.labels.personal)}</h2>${c.personal
+        .map(
+          (p) =>
+            `<h3 class="act">${e(p.title)}</h3><p>${e(p.text)}</p>${
+              p.notebook.length
+                ? `<ul>${p.notebook.map((l) => `<li>${e(l)}</li>`).join('')}</ul>`
+                : ''
+            }`,
+        )
+        .join('')}</section>`
+    : '';
   const epilogue = c.epilogue.length
     ? `<section><h2>${e(c.labels.epilogue)}</h2>${c.epilogue
         .map((x) => `<p><strong>${e(x.name)}.</strong> ${e(x.text)}</p>`)
@@ -433,6 +478,7 @@ h2 { border-bottom: 1px solid #b9a882; padding-bottom: 0.2rem; margin-top: 2rem;
 ${c.itinerary.length ? `<section class="map"><h2>${e(c.labels.map)}</h2>${c.map}</section>` : ''}
 ${arcs}
 ${c.ending ? `<p class="narrator">${e(c.ending)}</p>` : ''}
+${personal}
 ${epilogue}
 <section>
 <h2>${e(c.labels.numbers)}</h2>

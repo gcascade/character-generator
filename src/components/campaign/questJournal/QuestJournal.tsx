@@ -5,6 +5,8 @@ import {
 } from '@mui/icons-material';
 import {
   Box,
+  Button,
+  ButtonBase,
   Dialog,
   IconButton,
   Tab,
@@ -14,7 +16,10 @@ import {
   useTheme,
 } from '@mui/material';
 import React, { FC, ReactNode, useState } from 'react';
-import { questOf } from '../../../content/campaignQuest';
+import {
+  questOf,
+  type PersonalQuestView,
+} from '../../../content/campaignQuest';
 import type { Voice } from '../../../content/storedPlayback';
 import { useLocale, useT } from '../../../i18n';
 import { DISPLAY_FONT } from '../../../themes/themes';
@@ -100,6 +105,78 @@ const QuestList: FC<{
     </Box>
   ) : null;
 
+/** A small word in a rounded frame (how a quest ended). */
+const Tag: FC<{ children: string }> = ({ children }) => (
+  <Box
+    component="span"
+    sx={{
+      display: 'inline-block',
+      px: 1,
+      border: 1,
+      borderRadius: 4,
+      fontSize: '0.7rem',
+      letterSpacing: '0.08em',
+      textTransform: 'uppercase',
+      color: 'text.secondary',
+    }}
+  >
+    {children}
+  </Box>
+);
+
+/** Spec 023 stage 1: a personal quest in the left column; opens its page on the right. */
+const PersonalRow: FC<{
+  quest: PersonalQuestView;
+  selected: boolean;
+  onOpen: VoidFunction;
+}> = ({ quest, selected, onOpen }) => {
+  const t = useT();
+  return (
+    <Box component="li">
+      <ButtonBase
+        onClick={onOpen}
+        aria-pressed={selected}
+        aria-label={t('campaign.quest.personal.open', {
+          title: quest.title,
+          name: quest.name,
+        })}
+        sx={{
+          display: 'block',
+          width: '100%',
+          textAlign: 'left',
+          px: 1.5,
+          py: 0.75,
+          borderRadius: 1,
+          borderLeft: 3,
+          borderColor: selected ? 'primary.main' : 'transparent',
+          bgcolor: selected ? 'background.default' : undefined,
+          '&:hover, &.Mui-focusVisible': { bgcolor: 'background.default' },
+        }}
+      >
+        <Typography
+          component="span"
+          sx={{
+            fontFamily: DISPLAY_FONT,
+            fontVariant: 'small-caps',
+            fontWeight: 700,
+            mr: 1,
+          }}
+        >
+          {quest.title}
+        </Typography>
+        {quest.ending && <Tag>{t(`campaign.thread.end.${quest.ending}`)}</Tag>}
+        <Typography
+          component="span"
+          variant="caption"
+          sx={{ display: 'block', color: 'text.secondary' }}
+        >
+          {[quest.name, t(`campaign.thread.word.${quest.kind}`)].join(' · ')}
+        </Typography>
+      </ButtonBase>
+    </Box>
+  );
+};
+
 const Label: FC<{ children: string }> = ({ children }) => (
   <Typography
     component="h3"
@@ -110,9 +187,86 @@ const Label: FC<{ children: string }> = ({ children }) => (
   </Typography>
 );
 
+const notebookLines = (
+  notebook: { day: number; text: string }[],
+  t: ReturnType<typeof useT>,
+) =>
+  notebook.map((n) => (
+    <>
+      <strong>{t('campaign.quest.day', { day: n.day })}.</strong> {n.text}
+    </>
+  ));
+
 /**
- * Spec 020 stage 6: the journal as an open book (full screen on phone). Quests: the quest in progress, those
- * accomplished and side leads on the left; on the right what is known, what is still in shadow, the adversary's
+ * Spec 023 stage 1: a member's personal quest on the right page: its title, whose it is, its sentence, what is known
+ * and its notebook by day. Never how far it has gone.
+ */
+const PersonalQuestPage: FC<{
+  quest: PersonalQuestView;
+  onBack: VoidFunction;
+}> = ({ quest, onBack }) => {
+  const t = useT();
+  return (
+    <Box
+      component="section"
+      aria-label={t('campaign.quest.personal.of', { name: quest.name })}
+      sx={{ display: 'grid', gap: 2.5, alignContent: 'start' }}
+    >
+      <Box>
+        <Button
+          size="small"
+          onClick={onBack}
+          sx={{ mb: 1, textTransform: 'none' }}
+        >
+          {t('campaign.quest.personal.back')}
+        </Button>
+        <Typography
+          component="h2"
+          sx={{
+            fontFamily: DISPLAY_FONT,
+            fontVariant: 'small-caps',
+            fontSize: '1.75rem',
+            color: 'primary.main',
+            lineHeight: 1.2,
+          }}
+        >
+          {quest.title}
+        </Typography>
+        <Typography variant="caption" color="text.secondary">
+          {[
+            t('campaign.quest.personal.of', { name: quest.name }),
+            t(`campaign.thread.word.${quest.kind}`),
+            quest.ending && t(`campaign.thread.end.${quest.ending}`),
+          ]
+            .filter(Boolean)
+            .join(' · ')}
+        </Typography>
+        <Typography variant="story" sx={{ fontStyle: 'italic', mt: 1 }}>
+          {t('campaign.quote', { text: quest.sentence })}
+        </Typography>
+        {quest.ending && (
+          <Typography variant="story" sx={{ mt: 1 }}>
+            {t(`campaign.thread.hint.${quest.ending}`)}
+          </Typography>
+        )}
+      </Box>
+      <QuestList
+        title={t('campaign.quest.known')}
+        lines={quest.known}
+        icon={KnownIcon}
+      />
+      <QuestList
+        title={t('campaign.quest.notebook')}
+        lines={notebookLines(quest.notebook, t)}
+      />
+    </Box>
+  );
+};
+
+/**
+ * Spec 020 stage 6: the journal as an open book (full screen on phone). Quests: the quest in progress, the
+ * members' personal quests (spec 023, each opens its own page on the right), those accomplished and side leads on the
+ * left; on the right what is known, what is still in shadow, the adversary's
  * people and the notebook by day (its only numbers). Tale: the arc so far. Encounters: the people met. Company:
  * each member's state.
  */
@@ -128,8 +282,21 @@ const QuestJournal: FC<QuestJournalProps> = ({
   const theme = useTheme();
   const phone = useMediaQuery(theme.breakpoints.down('md'));
   const [tab, setTab] = useState<JournalTab>('quests');
+  const [selected, setSelected] = useState<string>();
   if (!open) return null;
   const quest = questOf(campaign, state, locale);
+  const personal = quest.personal.find((p) => p.member === selected);
+  const openPersonal = quest.personal.filter((p) => !p.ending);
+  const endedPersonal = quest.personal.filter((p) => p.ending);
+  const personalRows = (list: PersonalQuestView[]) =>
+    list.map((p) => (
+      <PersonalRow
+        key={p.member}
+        quest={p}
+        selected={p.member === selected}
+        onOpen={() => setSelected(p.member)}
+      />
+    ));
 
   const left =
     tab === 'quests' ? (
@@ -163,7 +330,18 @@ const QuestJournal: FC<QuestJournalProps> = ({
             </Typography>
           </Box>
         </Box>
-        {quest.done.length > 0 && (
+        {openPersonal.length > 0 && (
+          <Box component="section" aria-label={t('campaign.quest.personal')}>
+            <Label>{t('campaign.quest.personal')}</Label>
+            <Box
+              component="ul"
+              sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: 0.5 }}
+            >
+              {personalRows(openPersonal)}
+            </Box>
+          </Box>
+        )}
+        {quest.done.length + endedPersonal.length > 0 && (
           <Box component="section" aria-label={t('campaign.quest.done')}>
             <Label>{t('campaign.quest.done')}</Label>
             <Box
@@ -183,23 +361,10 @@ const QuestJournal: FC<QuestJournalProps> = ({
                   >
                     {done.title}
                   </Typography>
-                  <Box
-                    component="span"
-                    sx={{
-                      display: 'inline-block',
-                      px: 1,
-                      border: 1,
-                      borderRadius: 4,
-                      fontSize: '0.7rem',
-                      letterSpacing: '0.08em',
-                      textTransform: 'uppercase',
-                      color: 'text.secondary',
-                    }}
-                  >
-                    {done.ending}
-                  </Box>
+                  <Tag>{done.ending}</Tag>
                 </Box>
               ))}
+              {personalRows(endedPersonal)}
             </Box>
           </Box>
         )}
@@ -217,61 +382,64 @@ const QuestJournal: FC<QuestJournalProps> = ({
       <CompanySheet campaign={campaign} state={state} plain />
     );
 
-  const right = tab === 'quests' && (
-    <>
-      <Box>
-        <Typography
-          component="h2"
-          sx={{
-            fontFamily: DISPLAY_FONT,
-            fontVariant: 'small-caps',
-            fontSize: '1.75rem',
-            color: 'primary.main',
-            lineHeight: 1.2,
-          }}
-        >
-          {quest.title}
-        </Typography>
-        <Typography variant="story" sx={{ fontStyle: 'italic' }}>
-          {t('campaign.quote', { text: quest.sentence })}
-        </Typography>
-      </Box>
-      <QuestList
-        title={t('campaign.quest.adversary')}
-        lines={[
-          quest.adversary.fate,
-          quest.adversary.scheme,
-          quest.lastMove,
-        ].filter((line): line is string => !!line)}
+  const right =
+    tab === 'quests' &&
+    (personal ? (
+      <PersonalQuestPage
+        quest={personal}
+        onBack={() => setSelected(undefined)}
       />
-      <QuestList
-        title={t('campaign.quest.known')}
-        lines={[
-          ...quest.clues.filter((c) => c.found).map((c) => c.text),
-          ...quest.knowledge,
-        ]}
-        icon={KnownIcon}
-      />
-      <QuestList
-        title={t('campaign.quest.shadow')}
-        lines={quest.clues.filter((c) => !c.found).map((c) => c.text)}
-        icon={ShadowIcon}
-        muted
-      />
-      <QuestList
-        title={t('campaign.quest.people')}
-        lines={quest.people.map((p) => `${p.name} — ${p.fate}`)}
-      />
-      <QuestList
-        title={t('campaign.quest.notebook')}
-        lines={quest.notebook.map((n) => (
-          <>
-            <strong>{t('campaign.quest.day', { day: n.day })}.</strong> {n.text}
-          </>
-        ))}
-      />
-    </>
-  );
+    ) : (
+      <>
+        <Box>
+          <Typography
+            component="h2"
+            sx={{
+              fontFamily: DISPLAY_FONT,
+              fontVariant: 'small-caps',
+              fontSize: '1.75rem',
+              color: 'primary.main',
+              lineHeight: 1.2,
+            }}
+          >
+            {quest.title}
+          </Typography>
+          <Typography variant="story" sx={{ fontStyle: 'italic' }}>
+            {t('campaign.quote', { text: quest.sentence })}
+          </Typography>
+        </Box>
+        <QuestList
+          title={t('campaign.quest.adversary')}
+          lines={[
+            quest.adversary.fate,
+            quest.adversary.scheme,
+            quest.lastMove,
+          ].filter((line): line is string => !!line)}
+        />
+        <QuestList
+          title={t('campaign.quest.known')}
+          lines={[
+            ...quest.clues.filter((c) => c.found).map((c) => c.text),
+            ...quest.knowledge,
+          ]}
+          icon={KnownIcon}
+        />
+        <QuestList
+          title={t('campaign.quest.shadow')}
+          lines={quest.clues.filter((c) => !c.found).map((c) => c.text)}
+          icon={ShadowIcon}
+          muted
+        />
+        <QuestList
+          title={t('campaign.quest.people')}
+          lines={quest.people.map((p) => `${p.name} — ${p.fate}`)}
+        />
+        <QuestList
+          title={t('campaign.quest.notebook')}
+          lines={notebookLines(quest.notebook, t)}
+        />
+      </>
+    ));
 
   return (
     <Dialog

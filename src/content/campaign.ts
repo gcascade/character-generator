@@ -8,6 +8,8 @@ import type { Character } from '../types/character';
 import { Occupations, type Npc, type Occupation } from '../types/npc';
 import {
   type Danger,
+  type ThreadChange,
+  type QuestRef,
   COMPANY_DIRE,
   DIRE_FAMILY,
   type AlignmentPart,
@@ -84,9 +86,19 @@ import {
   hasTownTalk,
   hasHarshDefeats,
   hasVariedDuel,
+  hasThreads,
   PLOT_RULES,
   rulesOf,
 } from './campaignPlot';
+import {
+  longestAsleep,
+  moveThread,
+  startThreads,
+  threadFits,
+  threadOf,
+  threadSkill,
+  questDrawn,
+} from './campaignThreads';
 import { captivesOf, defeatPlan, INJURIES } from './campaignDefeat';
 import {
   clampMood,
@@ -107,6 +119,7 @@ import {
 import { skyModifiers, skyOf } from './campaignSky';
 import {
   anyAfflicted,
+  afflictionsOf,
   breakVow,
   easeAffliction,
   fearsOf,
@@ -1285,6 +1298,8 @@ const memberFits = (
   }
   // Spec 021 stage 5: a scene about kin or distrust names a member of that people.
   if (!townMemberFits(state, when, character.race)) return false;
+  // Spec 023 stage 1: a scene of a personal quest names the member it belongs to, where their quest stands.
+  if (when.thread && !threadFits(state, id, when.thread)) return false;
   return true;
 };
 
@@ -1331,6 +1346,7 @@ const WHEN_KEYS = [
   'kin',
   'distrusted',
   'townFaction',
+  'thread',
 ] as const satisfies readonly (keyof SituationWhen)[];
 const WHENS = new WeakMap<Situation, SituationWhen>();
 /**
@@ -1362,6 +1378,7 @@ const MEMBER_KEYS = [
   'affliction',
   'kin',
   'distrusted',
+  'thread',
 ] as const;
 const NAMES_MEMBER = new Map<Situation, boolean>();
 const namesMember = (situation: Situation) => {
@@ -1648,11 +1665,49 @@ export const villainBossOf = (campaign: Campaign, arc: number) => {
 };
 
 /** The next situation of the arc, by weight among those whose stage and conditions hold. */
+/** Spec 023 stage 1: the personal quest scenes, drawn apart from the others. */
+const QUEST_SCENES = CAMPAIGN.situations.filter((s) => s.when?.thread);
+
+/**
+ * Spec 023 stage 1 (research R2): before an ordinary scene, a member's quest may take the evening, more likely the
+ * longer it has slept (graded, own streams `${seed}:quest:${arc}:${situations}`); the hunt's own draws stay as they
+ * were. The member whose quest slept longest gets it; a scene they already lived weighs less.
+ */
+const drawQuest = (state: CampaignState, campaign: Campaign) => {
+  if (!hasThreads(campaign, state.arc)) return false;
+  const rules = rulesOf(campaign, state.arc);
+  const free = freeMembers(state).length;
+  const scenes = QUEST_SCENES.filter(
+    (s) => inRules(s, rules) && fits(state, campaign, s, free),
+  );
+  if (!scenes.length) return false;
+  const members = [
+    ...new Set(scenes.flatMap((s) => fittingMembers(state, campaign, s))),
+  ];
+  const key = `${campaign.seed}:quest:${state.arc}:${state.situations}`;
+  if (!questDrawn(state, members, key)) return false;
+  const member = longestAsleep(state, members)[0];
+  const told = threadOf(state, member)?.told ?? [];
+  const mine = scenes.filter((s) =>
+    fittingMembers(state, campaign, s).includes(member),
+  );
+  const random = createRandom(`${key}:scene`);
+  const situation = weightedPick(
+    random,
+    mine,
+    (s) => (s.weight ?? 1) * (told.includes(s.id) ? 0.3 : 1),
+  );
+  startSituation(state, campaign, situation, random, false, member);
+  return true;
+};
+
 const drawSituation = (state: CampaignState, campaign: Campaign) => {
   const random = createRandom(
     `${campaign.seed}:draw:${state.arc}:${state.turn}`,
   );
   const stage = stageAt(state, campaign.seed);
+  if (stage !== 'climax' && state.turn > 0 && drawQuest(state, campaign))
+    return;
   // The twist is drawn once.
   if (stage === 'twist' && state.pace) state.twistDue = false;
   const climax = stage === 'climax';
@@ -1672,6 +1727,8 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
     const fitting: Situation[] = [];
     for (let i = 0; i < situations.length; i++) {
       if (state.told[ids[i]] === state.arc) continue;
+      // Spec 023: personal quest scenes have a draw of their own (`drawQuest`).
+      if (situations[i].when?.thread) continue;
       if (plain[i] ? free > 0 : fits(state, campaign, situations[i], free)) {
         fitting.push(situations[i]);
       }
@@ -1690,6 +1747,7 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
         known(s) &&
         s.kind !== 'boss' &&
         (s.kind === 'climax') === climax &&
+        !s.when?.thread &&
         fits(state, campaign, s),
     );
   }
@@ -1825,6 +1883,17 @@ const startSituation = (
   const rumour = situation.when?.rumour;
   if (rumour) state.rumours = state.rumours.filter((r) => r !== rumour);
   const sky = skyFor(state, campaign, situation, inTown);
+  // Spec 023 stage 1: a scene of a personal quest names its figure and its member's own aim, past or weakness.
+  const thread =
+    actor && situation.when?.thread ? threadOf(state, actor) : undefined;
+  if (thread) thread.told = [...(thread.told ?? []), situation.id];
+  const quest: QuestRef | undefined = thread && {
+    member: actor!,
+    kind: thread.kind,
+    motif: thread.motif,
+    ...(thread.ref && { ref: thread.ref }),
+    figure: thread.figure,
+  };
   state.situation = {
     id: situation.id,
     node: situation.start,
@@ -1835,6 +1904,7 @@ const startSituation = (
     ...(lieutenant && { lieutenant }),
     ...(situation.kind === 'boss' && { pressure: 0, out: [] }),
     ...(sky && { sky }),
+    ...(quest && { quest }),
     ...marked,
     ...townNames(state, campaign, situation, random),
   };
@@ -2013,6 +2083,9 @@ const beginArc = (state: CampaignState, campaign: Campaign, arc: number) => {
   else delete state.graded;
   if (rulesOf(campaign, arc) >= 13) state.rules = rulesOf(campaign, arc);
   else delete state.rules;
+  // Spec 023 stage 1: every member has a personal quest from now on.
+  if (hasThreads(campaign, arc))
+    startThreads(state, campaign, (id) => characterOf(campaign, id));
   if (hasPace(campaign, arc)) {
     state.pace = startPace(
       graded
@@ -2094,6 +2167,9 @@ type Context = {
   cast?: string;
   /** Spec 020 stage 4: the lieutenant a scene names. */
   lieutenant?: string;
+  /** Spec 023 stage 1: how the roll went and what it tested (a personal quest's step counts them). */
+  outcome?: Outcome;
+  skill?: Skill;
   random: Random;
   applied: AppliedEffect[];
   /** Narrator announcements raised while applying (told after the entry), with the member they name. */
@@ -2102,6 +2178,61 @@ type Context = {
     | [Announcement, string]
     | [Announcement, string | undefined, Partial<Entry>]
   )[];
+};
+
+/**
+ * Spec 023 stage 1 (research R3–R4): the actor's personal quest moves. Seen through, it leaves a gift (the skill it
+ * used most grows, discontent eases, a weakness's fear lets go); betrayed, a mark (discontent, the company's name, the
+ * weakness may take hold as an affliction). Nothing in older arcs.
+ */
+const moveQuest = (ctx: Context, change: ThreadChange) => {
+  const { state, campaign, actor } = ctx;
+  if (!actor || !hasThreads(campaign, state.arc)) return;
+  const done = moveThread(
+    state,
+    campaign.seed,
+    actor,
+    change,
+    ctx.outcome === 'critical-success',
+    ctx.skill,
+  );
+  const thread = threadOf(state, actor);
+  if (!done || !thread) return;
+  ctx.applied.push({
+    kind: 'thread',
+    member: actor,
+    thread: thread.kind,
+    change: done,
+  });
+  const tuning = T.threads!;
+  const m = state.members[actor];
+  if (done === 'resolved') {
+    const skill = threadSkill(thread);
+    if (skill && m.status === 'free')
+      grow(ctx, actor, skill, tuning.gift.progress);
+    m.discontent = Math.max(0, m.discontent - tuning.gift.discontent);
+    if (thread.kind === 'weakness' && hasAfflictions(campaign, state.arc)) {
+      const carried = afflictionsOf(state, actor).find(
+        (a) =>
+          a.overcome === undefined &&
+          a.broken === undefined &&
+          (a.kind === 'nightmares' || a.kind.startsWith('phobia-')),
+      );
+      const eased =
+        carried && easeAffliction(state, actor, carried.kind, state.index);
+      if (eased) ctx.applied.push(eased);
+    }
+  } else if (done === 'betrayed') {
+    m.discontent += tuning.mark.discontent;
+    if (thread.kind !== 'weakness')
+      applyEffect(ctx, { reputation: -tuning.mark.reputation });
+    else if (
+      hasAfflictions(campaign, state.arc) &&
+      createRandom(`${campaign.seed}:thread:mark:${state.index}`).next() <
+        tuning.mark.affliction
+    )
+      afflict(ctx, actor, 'nightmares', 'thread');
+  }
 };
 
 /** Spec 021 stage 4: gives a free member an affliction (a kind or a family), drawn from its own stream. */
@@ -2558,6 +2689,8 @@ const applyEffect = (ctx: Context, effect: Effect) => {
     if (!kind || !hasAfflictions(ctx.campaign, state.arc)) return;
     const done = easeAffliction(state, member, kind, state.index);
     if (done) ctx.applied.push(done);
+  } else if ('thread' in effect) {
+    moveQuest(ctx, effect.thread);
   } else if ('clue' in effect) {
     // Stage 2: something learned about the adversary (nothing in arcs without clues).
     const clue = revealClue(ctx.campaign, state, effect.clue);
@@ -3161,8 +3294,8 @@ const finishSituation = (
   end?: DuelEnd,
 ) => {
   state.situation = undefined;
-  // Errands are told on the way out of a town, outside the arc's count (stage 4).
-  if (situation.kind !== 'errand') state.turn += 1;
+  // Errands are told on the way out of a town, outside the arc's count (stage 4); so are personal quest scenes.
+  if (situation.kind !== 'errand' && !situation.when?.thread) state.turn += 1;
   state.situations += 1;
   // The betrayer's scene is over, whatever happened.
   if (situation.when?.betrayer) state.betrayer = undefined;
@@ -3185,9 +3318,15 @@ const finishSituation = (
   }
   flush(ctx);
   if (overIfNobody(state)) return;
-  // Spec 021 stage 1: the scene counts for the arc's pace (errands are told outside it).
+  // Spec 021 stage 1: the scene counts for the arc's pace (errands are told outside it). Spec 023: so are personal
+  // quest scenes, which never take the hunt's place.
   const pace = state.pace;
-  if (pace && situation.kind !== 'errand' && !isClimax(situation)) {
+  if (
+    pace &&
+    situation.kind !== 'errand' &&
+    !isClimax(situation) &&
+    !situation.when?.thread
+  ) {
     const entry = state.log.findLast((e) => e.kind === 'situation');
     if (entry) notePace(pace, campaign, state, entry);
     tellScheme(state, campaign);
@@ -3210,7 +3349,8 @@ const finishSituation = (
     return;
   }
   if (pace) {
-    if (pacedTurn(state, campaign)) return;
+    // Spec 023: a personal quest's scene leaves the hunt where it was.
+    if (!situation.when?.thread && pacedTurn(state, campaign)) return;
   } else if (state.act) {
     // Spec 020: the act is over: a night's vigil, then the next act.
     const act = actAt(
@@ -3228,7 +3368,8 @@ const finishSituation = (
       return;
     }
   }
-  if (crossroadsNow(state, campaign)) {
+  // Spec 023: a personal quest's scene does not count as a turn, so it leaves the road's draw to the next scene.
+  if (!situation.when?.thread && crossroadsNow(state, campaign)) {
     state.pending = crossroadsFor(state, campaign);
     return;
   }
@@ -3457,6 +3598,8 @@ const resolveSituation = (
     other,
     ...(cast && { cast }),
     ...(current.lieutenant && { lieutenant: current.lieutenant }),
+    outcome,
+    ...(option.skill && roll !== undefined && { skill: option.skill }),
     random,
     applied: [],
     announced: [],
@@ -3659,6 +3802,7 @@ const resolveSituation = (
     ...(current.rival && { rival: current.rival }),
     ...(current.faction && { faction: current.faction }),
     ...(current.ruler && { ruler: current.ruler }),
+    ...(current.quest && { quest: current.quest }),
     ...(roll !== undefined &&
       view.modifiers.some((m) => m.source === 'move') && { warded: true }),
     ...(fight && { duel: fight }),
@@ -4128,6 +4272,8 @@ const resolveRecruit = (
     state.members[member.id] = joinState(campaign.seed, member);
     state.order.push(member.id);
     state.recruitedArc = state.arc;
+    if (hasThreads(campaign, state.arc))
+      startThreads(state, campaign, (id) => characterOf(campaign, id));
     effects.push({ kind: 'joined', member: member.id });
   }
   const entry: Entry = {

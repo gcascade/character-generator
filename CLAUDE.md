@@ -781,6 +781,37 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   instead of its older slot-based `clues`. Every climax and boss option with `clues` has `relies` (data test), except
   clue openers (`needs.clue`) and `boss-lieutenant`.
 
+## Campaign spec 023, stage 1: personal quests (rules 22)
+
+- Specs in `specs/023-personal-stories-hidden-hand/` (later stages: camp conversations, the hidden mastermind).
+- `PLOT_RULES = 22`; rules-21 arcs are recorded in `src/content/__fixtures__/campaigns-022-rules21.json` and replayed
+  exactly. `hasThreads` = rules ≥ 22.
+- `src/content/campaignThreads.ts`: each member gets a `Thread` at the arc start or on joining (`threadFor`, stream
+  `${seed}:thread:${member}`): kind past / weakness / goal from their depth (a revealed secret never), motif from
+  `CAMPAIGN.threads.byFragment` (generic motif without depth), figure and title indexes. `state.threads`, replayed,
+  never stored. States dormant → open → resolved / betrayed / abandoned; `threadEnd` adds unfinished (member dead or
+  gone, campaign over; a captive's waits).
+- Scenes `thread-<kind>-<family>` (meet, step ×2, setback, resolve; `when.thread`, `since: 22`, personal) are drawn
+  apart: before each ordinary draw, `drawQuest` (`questDrawn`: `happens(${seed}:quest:${arc}:${situations}`, longest
+  sleep, `tuning.threads.chance`)) may give the evening to the member whose quest slept longest (scenes they lived
+  weigh ×0.3, `Thread.told`). Quest scenes are asides: no `turn`, no pace (`notePace`, `pacedTurn`), no crossroads
+  after them; the ordinary pools skip them. `{ thread }` effects: met (progress 1), advanced (+1, +2 on a critical
+  success), stalled, setback (−1, clears `due`); after met/advanced a graded draw (`tuning.threads.resolve`) sets
+  `due`, which the resolve scene needs. Its options carry `thread`: resolve (rolled), betray, abandon (auto). Seen
+  through: the most used skill grows, discontent eases, a weakness eases a carried nightmare or phobia; betrayed:
+  discontent, reputation (or a chance of nightmares for a weakness).
+- Texts: `{figure}` / `{Figure}`, `{aim}`, `{past}`, `{flaw}` (`questPeople`, `QuestRef` on the situation and entry;
+  never after à/de/le… nor de/que/le…, test); locale `threads` (figures, titles, aims, pasts, flaws, generic,
+  sentences, notes per change and kind, epilogue per kind and end, honours). `questText` fills `{name}` too.
+- Journal: `questOf(...).personal` (`personalQuestsOf`: title, member, kind, sentence without a phrase when the
+  character has none, ending, known, dated notebook; open first, ended in Accomplished); `QuestJournal` lists them and
+  swaps the right page for `PersonalQuestPage` (back button). `ThreadChip` on `CompanySheet` and `CharacterSheet`;
+  chronicles (`personal` section), `SharedArc`, epilogue line (`${seed}:epilogue:thread:${id}`) and title
+  `resolved:<kind>`. Progress, `due` and sleep are never rendered.
+- Stubs `threadCampaign(family?)`, `personalCampaign()`; `actCampaign` stops on a scene of the act, not a quest's.
+  Tests `campaignThreads.test.ts`, simulation `campaign.threads.sim.test.ts` (97% surface, 32% end in four arcs, a
+  fifth of scenes, clues unchanged).
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

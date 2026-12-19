@@ -539,6 +539,34 @@
       "ally": 0.35,
       "rescueWeight": 4,
       "rescueInjury": 0.3
+    },
+    "threads": {
+      "kinds": {
+        "past": 1,
+        "weakness": 0.8,
+        "goal": 1.2
+      },
+      "chance": {
+        "from": 0,
+        "step": 0.05,
+        "power": 1,
+        "ceiling": 0.4
+      },
+      "resolve": {
+        "from": 0,
+        "step": 0.35,
+        "power": 1.2,
+        "ceiling": 0.85
+      },
+      "gift": {
+        "progress": 2,
+        "discontent": 2
+      },
+      "mark": {
+        "discontent": 2,
+        "reputation": 1,
+        "affliction": 0.5
+      }
     }
   },
   "situations": [
@@ -47361,6 +47389,1583 @@
         }
       },
       "talk": true
+    },
+    {
+      "id": "thread-past-meet",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 22,
+      "when": {
+        "thread": {
+          "family": "meet",
+          "kind": "past"
+        }
+      },
+      "weight": 1.5,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "truth",
+              "approach": "care",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "met"
+                    },
+                    {
+                      "reveal": "actor"
+                    },
+                    {
+                      "bond": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "met"
+                    },
+                    {
+                      "reveal": "actor"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "met"
+                    },
+                    {
+                      "reveal": "actor"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "met"
+                    },
+                    {
+                      "reveal": "actor"
+                    },
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "aside",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "met"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "met"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "met"
+                    },
+                    {
+                      "reveal": "actor"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "met"
+                    },
+                    {
+                      "reveal": "actor"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "thread-past-step-1",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 22,
+      "when": {
+        "thread": {
+          "family": "step",
+          "kind": "past"
+        }
+      },
+      "weight": 1,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "meet",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "stalled"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "watch",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "stalled"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "thread-past-step-2",
+      "kind": "investigation",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 22,
+      "when": {
+        "thread": {
+          "family": "step",
+          "kind": "past"
+        }
+      },
+      "weight": 1,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "read",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    },
+                    {
+                      "item": "item-map"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "stalled"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "clerk",
+              "approach": "charm",
+              "difficulty": 5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "stalled"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "thread-past-setback",
+      "kind": "twist",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 22,
+      "when": {
+        "thread": {
+          "family": "setback",
+          "kind": "past"
+        }
+      },
+      "weight": 0.5,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "face",
+              "approach": "force",
+              "difficulty": 5,
+              "skill": "intimidation",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "stalled"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    },
+                    {
+                      "wound": "arm",
+                      "who": "actor"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "around",
+              "approach": "stealth",
+              "difficulty": 0,
+              "skill": "stealth",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "stalled"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "thread-past-resolve",
+      "kind": "twist",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 22,
+      "when": {
+        "thread": {
+          "family": "resolve",
+          "kind": "past"
+        }
+      },
+      "weight": 3,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "settle",
+              "approach": "care",
+              "difficulty": 5,
+              "skill": "persuasion",
+              "thread": "resolve",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "resolved"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "resolved"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "stalled"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "purse",
+              "approach": "give",
+              "difficulty": 0,
+              "thread": "betray",
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "thread": "betrayed"
+                    },
+                    {
+                      "gold": 30
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "walk",
+              "approach": "wait",
+              "difficulty": 0,
+              "thread": "abandon",
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "thread": "abandoned"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "thread-weakness-meet",
+      "kind": "rest",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 22,
+      "when": {
+        "thread": {
+          "family": "meet",
+          "kind": "weakness"
+        }
+      },
+      "weight": 1.5,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "listen",
+              "approach": "care",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "met"
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "met"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "met"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "met"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "laugh",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "met"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "met"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "met"
+                    },
+                    {
+                      "gold": -5
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "met"
+                    },
+                    {
+                      "gold": -10
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "thread-weakness-step-1",
+      "kind": "rest",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 22,
+      "when": {
+        "thread": {
+          "family": "step",
+          "kind": "weakness"
+        }
+      },
+      "weight": 1,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "test",
+              "approach": "body",
+              "difficulty": 0,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "stalled"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "talk",
+              "approach": "care",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    },
+                    {
+                      "bond": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "stalled"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "thread-weakness-step-2",
+      "kind": "journey",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 22,
+      "when": {
+        "thread": {
+          "family": "step",
+          "kind": "weakness"
+        }
+      },
+      "weight": 1,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "through",
+              "approach": "force",
+              "difficulty": 5,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "stalled"
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    },
+                    {
+                      "wound": "leg",
+                      "who": "actor"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "together",
+              "approach": "care",
+              "difficulty": 0,
+              "skill": "healing",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    },
+                    {
+                      "bond": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "stalled"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    },
+                    {
+                      "bond": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "thread-weakness-setback",
+      "kind": "rest",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 22,
+      "when": {
+        "thread": {
+          "family": "setback",
+          "kind": "weakness"
+        }
+      },
+      "weight": 0.5,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "hold",
+              "approach": "body",
+              "difficulty": 5,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "stalled"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    },
+                    {
+                      "gold": -10
+                    },
+                    {
+                      "bond": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "ask",
+              "approach": "care",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    },
+                    {
+                      "bond": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "stalled"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    },
+                    {
+                      "bond": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "thread-weakness-resolve",
+      "kind": "rest",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 22,
+      "when": {
+        "thread": {
+          "family": "resolve",
+          "kind": "weakness"
+        }
+      },
+      "weight": 3,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "face",
+              "approach": "force",
+              "difficulty": 5,
+              "skill": "endurance",
+              "thread": "resolve",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "resolved"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "resolved"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "stalled"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "give-in",
+              "approach": "give",
+              "difficulty": 0,
+              "thread": "betray",
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "thread": "betrayed"
+                    },
+                    {
+                      "gold": 20
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "road",
+              "approach": "wait",
+              "difficulty": 0,
+              "thread": "abandon",
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "thread": "abandoned"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "thread-goal-meet",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 22,
+      "when": {
+        "thread": {
+          "family": "meet",
+          "kind": "goal"
+        }
+      },
+      "weight": 1.5,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "ask",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "met"
+                    },
+                    {
+                      "bond": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "met"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "met"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "met"
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "listen",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "met"
+                    },
+                    {
+                      "bond": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "met"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "met"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "met"
+                    },
+                    {
+                      "gold": -5
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "thread-goal-step-1",
+      "kind": "investigation",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 22,
+      "when": {
+        "thread": {
+          "family": "step",
+          "kind": "goal"
+        }
+      },
+      "weight": 1,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "search",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "stalled"
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "keeper",
+              "approach": "charm",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "stalled"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "thread-goal-step-2",
+      "kind": "journey",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 22,
+      "when": {
+        "thread": {
+          "family": "step",
+          "kind": "goal"
+        }
+      },
+      "weight": 1,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "ridge",
+              "approach": "body",
+              "difficulty": 5,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "stalled"
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    },
+                    {
+                      "wound": "leg",
+                      "who": "actor"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "stream",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "survival",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    },
+                    {
+                      "supplies": 4
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "stalled"
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    },
+                    {
+                      "supplies": -4
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "thread-goal-setback",
+      "kind": "twist",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 22,
+      "when": {
+        "thread": {
+          "family": "setback",
+          "kind": "goal"
+        }
+      },
+      "weight": 0.5,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "hurry",
+              "approach": "body",
+              "difficulty": 5,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "stalled"
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    },
+                    {
+                      "wound": "arm",
+                      "who": "actor"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "learn",
+              "approach": "wits",
+              "difficulty": 0,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "advanced"
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "stalled"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "thread-goal-resolve",
+      "kind": "discovery",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "start": "start",
+      "since": 22,
+      "when": {
+        "thread": {
+          "family": "resolve",
+          "kind": "goal"
+        }
+      },
+      "weight": 3,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "reach",
+              "approach": "force",
+              "difficulty": 5,
+              "skill": "athletics",
+              "thread": "resolve",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "thread": "resolved"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "thread": "resolved"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "thread": "stalled"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "thread": "setback"
+                    },
+                    {
+                      "wound": "arm",
+                      "who": "actor"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "sell",
+              "approach": "give",
+              "difficulty": 0,
+              "thread": "betray",
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "thread": "betrayed"
+                    },
+                    {
+                      "gold": 40
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "home",
+              "approach": "wait",
+              "difficulty": 0,
+              "thread": "abandon",
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "thread": "abandoned"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "villains": [
@@ -48882,5 +50487,162 @@
     "inc-raid",
     "inc-execution",
     "inc-agents"
-  ]
+  ],
+  "threads": {
+    "motifs": {
+      "past": ["hunted", "crime", "bond", "dark", "debt"],
+      "weakness": ["appetite", "fear", "temper", "trust", "body"],
+      "goal": ["seek", "justice", "kin", "build", "glory"]
+    },
+    "byFragment": {
+      "goal-archive": "seek",
+      "goal-bell": "seek",
+      "goal-book": "seek",
+      "goal-champion": "glory",
+      "goal-company": "build",
+      "goal-crown": "glory",
+      "goal-cure": "glory",
+      "goal-curse-lift": "justice",
+      "goal-debt": "kin",
+      "goal-dragon": "justice",
+      "goal-forgotten": "seek",
+      "goal-garden": "build",
+      "goal-guild": "build",
+      "goal-heir": "kin",
+      "goal-home": "kin",
+      "goal-home-again": "kin",
+      "goal-island": "build",
+      "goal-legend": "glory",
+      "goal-letter": "seek",
+      "goal-lighthouse": "build",
+      "goal-map": "seek",
+      "goal-map-edge": "seek",
+      "goal-monster": "justice",
+      "goal-oath-broken": "justice",
+      "goal-peace": "glory",
+      "goal-redemption": "justice",
+      "goal-relic": "seek",
+      "goal-revenge": "justice",
+      "goal-school": "build",
+      "goal-ship": "build",
+      "goal-sibling": "kin",
+      "goal-song": "seek",
+      "goal-star": "seek",
+      "goal-tavern": "build",
+      "goal-teacher": "kin",
+      "goal-tower": "build",
+      "goal-true-name": "seek",
+      "goal-twin": "kin",
+      "goal-wager": "glory",
+      "goal-witness": "justice",
+      "secret-anonymous-benefactor": "bond",
+      "secret-assassin-target": "hunted",
+      "secret-burned-village": "crime",
+      "secret-crown-jewel": "hunted",
+      "secret-cult": "dark",
+      "secret-cursed": "dark",
+      "secret-debt": "debt",
+      "secret-deserter": "hunted",
+      "secret-dragon-egg": "dark",
+      "secret-dying": "dark",
+      "secret-fallen-paladin": "dark",
+      "secret-false-name": "hunted",
+      "secret-forbidden-spell": "dark",
+      "secret-forged-papers": "hunted",
+      "secret-freed-slaves": "bond",
+      "secret-guild-thief": "crime",
+      "secret-heir-killer": "hunted",
+      "secret-hidden-faith": "dark",
+      "secret-illiterate": "debt",
+      "secret-imposter-healer": "crime",
+      "secret-informer": "crime",
+      "secret-lost-child": "bond",
+      "secret-master-plan": "debt",
+      "secret-monster-friend": "bond",
+      "secret-noble-blood": "hunted",
+      "secret-pact": "dark",
+      "secret-poisoned-blade": "crime",
+      "secret-poisoner": "crime",
+      "secret-prophecy": "hunted",
+      "secret-rescue-promise": "bond",
+      "secret-royal-letter": "hunted",
+      "secret-saved-enemy": "bond",
+      "secret-secret-love": "bond",
+      "secret-secret-wealth": "debt",
+      "secret-shapechanger": "dark",
+      "secret-spy": "crime",
+      "secret-stolen-identity": "hunted",
+      "secret-stolen-relic": "crime",
+      "secret-treasure-map": "debt",
+      "secret-twin": "bond",
+      "secret-vampire-bite": "dark",
+      "secret-witness": "bond",
+      "weakness-animals": "fear",
+      "weakness-bad-luck": "body",
+      "weakness-clumsy": "body",
+      "weakness-cowardice": "fear",
+      "weakness-crowds": "fear",
+      "weakness-cruelty": "temper",
+      "weakness-dark": "fear",
+      "weakness-doubt": "trust",
+      "weakness-drink": "appetite",
+      "weakness-fire": "fear",
+      "weakness-forgetful": "body",
+      "weakness-frail": "body",
+      "weakness-gambling": "appetite",
+      "weakness-gluttony": "appetite",
+      "weakness-greed": "appetite",
+      "weakness-gullible": "trust",
+      "weakness-heavy-sleeper": "body",
+      "weakness-heights": "fear",
+      "weakness-honesty": "trust",
+      "weakness-impatience": "temper",
+      "weakness-jealousy": "temper",
+      "weakness-loud": "body",
+      "weakness-magic-fear": "fear",
+      "weakness-nightmares": "fear",
+      "weakness-pride": "temper",
+      "weakness-soft-heart": "trust",
+      "weakness-spell-hunger": "appetite",
+      "weakness-stubborn": "temper",
+      "weakness-temper": "temper",
+      "weakness-trust": "trust",
+      "weakness-vanity": "appetite",
+      "weakness-water": "fear"
+    },
+    "figures": {
+      "hunted": 3,
+      "crime": 3,
+      "bond": 3,
+      "dark": 3,
+      "debt": 3,
+      "appetite": 3,
+      "fear": 3,
+      "temper": 3,
+      "trust": 3,
+      "body": 3,
+      "seek": 3,
+      "justice": 3,
+      "kin": 3,
+      "build": 3,
+      "glory": 3
+    },
+    "titles": {
+      "hunted": 2,
+      "crime": 2,
+      "bond": 2,
+      "dark": 2,
+      "debt": 2,
+      "appetite": 2,
+      "fear": 2,
+      "temper": 2,
+      "trust": 2,
+      "body": 2,
+      "seek": 2,
+      "justice": 2,
+      "kin": 2,
+      "build": 2,
+      "glory": 2
+    }
+  }
 }

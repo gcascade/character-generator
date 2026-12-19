@@ -2,6 +2,7 @@ import {
   clueCampaign,
   endedArcCampaign,
   marksCampaign,
+  personalCampaign,
   playedCampaign,
 } from '@Test/stubs/Campaign.stubs';
 import { render, screen, within } from '@testing-library/react';
@@ -59,7 +60,11 @@ describe('QuestJournal (spec 020 stage 6)', () => {
     const next = choose(ended.campaign, ended.state, 0);
     show(next);
     const done = screen.getByRole('region', { name: 'Accomplished' });
-    expect(within(done).getAllByRole('listitem')).toHaveLength(1);
+    // The arc's quest; personal quests ended meanwhile (spec 023) are rows of their own.
+    const arcs = within(done)
+      .getAllByRole('listitem')
+      .filter((li) => !within(li).queryByRole('button'));
+    expect(arcs).toHaveLength(1);
     expect(done.textContent).not.toMatch(/\d/);
   });
 
@@ -97,5 +102,55 @@ describe('QuestJournal (spec 020 stage 6)', () => {
       />,
     );
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+});
+
+describe('QuestJournal: personal quests (spec 023 stage 1)', () => {
+  it('lists the personal quests met and opens one on the right page, then goes back', async () => {
+    const user = userEvent.setup();
+    const played = personalCampaign();
+    show(played);
+    const section = screen.getByRole('region', { name: 'Personal quests' });
+    const rows = within(section).getAllByRole('button', {
+      name: /^Open .*, the personal quest of /,
+    });
+    expect(rows.length).toBeGreaterThanOrEqual(1);
+    await user.click(rows[0]);
+    expect(rows[0]).toHaveAttribute('aria-pressed', 'true');
+    const page = screen.getByRole('region', {
+      name: /’s personal quest$/,
+    });
+    expect(within(page).getByRole('heading', { level: 2 })).toBeInTheDocument();
+    const notebook = within(page).getByRole('region', {
+      name: 'The quest notebook',
+    });
+    expect(within(notebook).getAllByRole('listitem')[0]).toHaveTextContent(
+      /^Day \d+\. /,
+    );
+    // Nothing tells how far the quest has gone: only the notebook's days are numbers.
+    const known = within(page).getByRole('region', {
+      name: 'What the company knows',
+    });
+    expect(known.textContent).not.toMatch(/\d/);
+    await user.click(
+      within(page).getByRole('button', {
+        name: 'Back to the quest in progress',
+      }),
+    );
+    expect(
+      screen.queryByRole('region', { name: /’s personal quest$/ }),
+    ).not.toBeInTheDocument();
+  });
+
+  it('puts an ended personal quest with the quests accomplished, with how it ended', () => {
+    const played = personalCampaign();
+    const state = structuredClone(played.state);
+    const thread = Object.values(state.threads!).find(
+      (t) => t.state !== 'dormant',
+    )!;
+    thread.state = 'betrayed';
+    show({ campaign: played.campaign, state });
+    const done = screen.getByRole('region', { name: 'Accomplished' });
+    expect(within(done).getByText('Betrayed')).toBeInTheDocument();
   });
 });

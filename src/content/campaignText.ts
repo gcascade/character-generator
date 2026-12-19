@@ -14,6 +14,7 @@ import type {
   OptionView,
   Outcome,
   Place,
+  QuestRef,
   RolledOutcome,
   Sky,
 } from '../types/campaign';
@@ -187,6 +188,40 @@ export const personOf = (
 };
 
 /** Spec 020 stage 4: the people a scene or a line names: the lieutenant, the sworn enemy, the side character. */
+/**
+ * Spec 023 stage 1: what a personal quest's texts name: `{figure}` (someone from the motif, with an article), `{aim}`
+ * (the member's goal), `{past}` (their secret) and `{flaw}` (their weakness), each with its article; a character
+ * without depth gets the motif's own words.
+ */
+export const questPeople = (
+  quest: QuestRef,
+  locale: Locale,
+): Record<string, Person> => {
+  const texts = CAMPAIGN_TEXTS[locale].threads;
+  if (!texts) return {};
+  const own = (list: Record<string, string>) =>
+    (quest.ref && list[quest.ref]) || texts.generic[quest.motif] || '';
+  const person = (name: string): Person => ({ name, gender: 'Non-binary' });
+  return {
+    figure: person(texts.figures[quest.motif]?.[quest.figure] ?? ''),
+    aim: person(own(texts.aims)),
+    past: person(own(texts.pasts)),
+    flaw: person(own(texts.flaws)),
+  };
+};
+
+/** Spec 023 stage 1: a personal quest's own line (journal, notebook, epilogue), with its member named `{name}`. */
+export const questText = (
+  text: string,
+  quest: QuestRef,
+  name: string,
+  locale: Locale,
+) =>
+  withPeople(text, {
+    ...questPeople(quest, locale),
+    name: { name, gender: 'Non-binary' },
+  });
+
 export const peopleFor = (
   campaign: Campaign,
   locale: Locale,
@@ -203,9 +238,12 @@ export const peopleFor = (
     ruler?: string;
     /** Spec 022 stage 2: a conversation's scene names its other person (`{person}`). */
     situationId?: string;
+    /** Spec 023 stage 1: a personal quest's scene names its figure, aim, past and weakness. */
+    quest?: QuestRef;
   },
 ): Record<string, Person> => {
   const people: Record<string, Person> = {};
+  if (named.quest) Object.assign(people, questPeople(named.quest, locale));
   const talking = named.situationId && situationById(named.situationId)?.talk;
   if (named.faction) {
     people.faction = {
@@ -546,6 +584,7 @@ export const renderDecision = (
     rival: state.situation?.rival,
     faction: state.situation?.faction,
     ruler: state.situation?.ruler,
+    quest: state.situation?.quest,
     situationId: pending.situationId,
     item: situationById(pending.situationId)?.when?.lost
       ? state.lost.filter((l) => !l.recovered).at(-1)?.item

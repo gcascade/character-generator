@@ -104,8 +104,10 @@ describe('campaign simulations (spec 018)', () => {
           continue;
         }
         if (e.kind !== 'situation' || inTown(e)) continue;
-        // Errands are told on the way out of a town, outside the arc's count (stage 4).
-        if (situationById(e.situationId!)?.kind === 'errand') continue;
+        // Errands are told on the way out of a town, outside the arc's count (stage 4); so are personal quest scenes
+        // (spec 023).
+        const situation = situationById(e.situationId!);
+        if (situation?.kind === 'errand' || situation?.when?.thread) continue;
         if (!arcs.has(arc)) arcs.set(arc, new Set());
         arcs.get(arc)!.add(`${e.situationId}`);
       }
@@ -152,8 +154,10 @@ describe('campaign simulations (spec 018)', () => {
       for (const e of begun)
         counts.set(e.situationId!, (counts.get(e.situationId!) ?? 0) + 1);
     }
+    // Spec 023: a personal quest's scenes come back for each member, by design.
     for (const [id, count] of counts)
-      expect(count / arcs, id).toBeLessThanOrEqual(0.3);
+      if (!situationById(id)?.when?.thread)
+        expect(count / arcs, id).toBeLessThanOrEqual(0.3);
   });
 
   it('leaves no placeholder in either language', () => {

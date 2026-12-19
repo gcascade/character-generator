@@ -707,7 +707,9 @@ export type Effect =
   | { sneak: 'in' | 'out' | 'caught'; heat?: number }
   | { arrest: 'free' | 'prison' | 'driven' }
   /** Spec 022 stage 2: the other person in a conversation warms up or cools down (never shown as such). */
-  | { mood: number };
+  | { mood: number }
+  /** Spec 023 stage 1: the actor's personal quest moves (an advance is worth more on a critical success). */
+  | { thread: ThreadChange };
 
 export type EffectKey = Effect extends infer E
   ? E extends Record<infer K, unknown>
@@ -819,6 +821,8 @@ export type SceneOption = {
   lootSince?: number;
   /** Spec 022 stage 2: a reply in a conversation (its words may come from `talk.replies` when the scene has none). */
   reply?: ReplyKind;
+  /** Spec 023 stage 1: the three ways a personal quest's last scene can go (same cards, no mark). */
+  thread?: 'resolve' | 'betray' | 'abandon';
   outcomes: Partial<Record<Outcome, Result>>;
 };
 
@@ -826,6 +830,64 @@ export type SceneOption = {
 export type LootSize = 'small' | 'good' | 'rich';
 
 export const LOOT_SIZES: readonly LootSize[] = ['small', 'good', 'rich'];
+
+/** Spec 023 stage 1: a member's personal quest comes from their past (secret), weakness or goal. */
+export type ThreadKind = 'past' | 'weakness' | 'goal';
+export const THREAD_KINDS: readonly ThreadKind[] = ['past', 'weakness', 'goal'];
+export type ThreadState =
+  'dormant' | 'open' | 'resolved' | 'betrayed' | 'abandoned' | 'unfinished';
+/** How a scene moved a personal quest. */
+export type ThreadChange =
+  | 'met'
+  | 'advanced'
+  | 'stalled'
+  | 'setback'
+  | 'resolved'
+  | 'betrayed'
+  | 'abandoned';
+/** Scenes of a personal quest: the first meeting, steps, setbacks, its end. */
+export type ThreadFamily = 'meet' | 'step' | 'setback' | 'resolve';
+/** The endings a personal quest can have. */
+export type ThreadEnd = Extract<
+  ThreadState,
+  'resolved' | 'betrayed' | 'abandoned' | 'unfinished'
+>;
+
+/** Spec 023 stage 1: what a scene of a personal quest names (its member, figure and own aim, past or weakness). */
+export type QuestRef = {
+  member: string;
+  kind: ThreadKind;
+  motif: string;
+  ref?: string;
+  figure: number;
+};
+
+/**
+ * Spec 023 stage 1: a member's personal quest (replayed, never stored). `progress`, `due` and `last` are hidden: never
+ * rendered.
+ */
+export type Thread = {
+  kind: ThreadKind;
+  motif: string;
+  /** The fragment it comes from (secret, weakness or goal), when the character has one. */
+  ref?: string;
+  /** Indexes into the locale's figures and titles of the motif. */
+  figure: number;
+  title: number;
+  state: ThreadState;
+  progress: number;
+  /** Its end may come (a graded draw after each step forward). */
+  due?: true;
+  /** `state.situations` at its last scene. */
+  last?: number;
+  /** The arc it began in (the member's first arc under these rules) and the one it ended in. */
+  arc: number;
+  ended?: number;
+  /** Skills used in its scenes (what grows when it is seen through). */
+  skills: Partial<Record<Skill, number>>;
+  /** The quest's scenes this member already lived (a scene lived weighs less next time). */
+  told?: string[];
+};
 
 export type SceneNode = {
   options: SceneOption[];
@@ -892,6 +954,8 @@ export type SituationWhen = {
   kin?: true;
   distrusted?: true;
   townFaction?: FactionKind;
+  /** Spec 023 stage 1: a scene of the actor's personal quest (of this kind, or this motif), at this point of it. */
+  thread?: { family: ThreadFamily; kind?: ThreadKind; motif?: string };
 };
 
 export type Situation = {
@@ -1112,6 +1176,19 @@ export type Tuning = {
    * `injury`; the company may also lose an item (`loss`) or an ally (`ally`). Rescue scenes weigh ×`rescueWeight`; a
    * rescued member comes back injured with chance `rescueInjury`. All chances, none certain.
    */
+  /**
+   * Spec 023 stage 1: personal quests. Kinds' weights; a quest scene's weight rises with the scenes its member has
+   * played since the last one (`sleep`); its end may come after each step, more likely the further it went
+   * (`resolve`); what an end leaves.
+   */
+  threads?: {
+    kinds: Record<ThreadKind, number>;
+    /** Whether a quest takes the next evening, by how long it has slept. */
+    chance: Rising;
+    resolve: Rising;
+    gift: { progress: number; discontent: number };
+    mark: { discontent: number; reputation: number; affliction: number };
+  };
   defeat?: {
     severity: {
       base: number;
@@ -1369,6 +1446,16 @@ export type CampaignContent = {
   streets: string[];
   /** Spec 021 stage 6: the scenes that may break out in a town or a district. */
   incidents: string[];
+  /**
+   * Spec 023 stage 1: personal quests. Motifs per kind; every secret, weakness and goal fragment → its motif; how many
+   * figures and titles each motif has in the locale texts.
+   */
+  threads?: {
+    motifs: Record<ThreadKind, string[]>;
+    byFragment: Record<string, string>;
+    figures: Record<string, number>;
+    titles: Record<string, number>;
+  };
 };
 
 // --- Engine state (recomputed, never stored) -----------------------------------
@@ -1615,6 +1702,8 @@ export type Entry = {
   /** Spec 021 stage 5: the faction (`{faction}`) and the ruler (`{ruler}`, a ruler key) a town scene names. */
   faction?: string;
   ruler?: string;
+  /** Spec 023 stage 1: the personal quest a scene belonged to. */
+  quest?: QuestRef;
   /** Crossroads entries: where the company went (camping keeps the place). */
   place?: Place;
   /** Spec 021 stage 6: the district the company walked to. */
@@ -1672,6 +1761,8 @@ export type AppliedEffect =
   /** Spec 022 stage 4: taken captive after a defeat; freed by a rescue. */
   | { kind: 'captured'; member: string }
   | { kind: 'rescued'; member: string }
+  /** Spec 023 stage 1: a personal quest moved. */
+  | { kind: 'thread'; member: string; thread: ThreadKind; change: ThreadChange }
   | { kind: 'saved'; member: string; item: string }
   | { kind: 'reveal'; member: string }
   | { kind: 'bought' | 'sold'; item: string; member: string }
@@ -1779,6 +1870,8 @@ export type CampaignState = {
     /** Spec 022 stage 2: the other person's mood in a conversation (−2..+2), and where it started. */
     mood?: number;
     moodFrom?: number;
+    /** Spec 023 stage 1: the personal quest the scene belongs to. */
+    quest?: QuestRef;
   };
   /** Stage 5: side characters' attitudes (−3..+3) and the index they were last seen at. */
   attitudes: Record<string, number>;
@@ -1860,6 +1953,8 @@ export type CampaignState = {
   pace?: Pace;
   /** Graded rules (rules ≥ 12, set at each arc's start): no threshold the player can feel. */
   graded?: true;
+  /** Spec 023 stage 1: each member's personal quest (rules ≥ 22; replayed, never stored). */
+  threads?: Record<string, Thread>;
   /** The arc's plot rules from 13 on (set at each arc's start), for code that has no campaign at hand. */
   rules?: number;
   twistDue?: boolean;
@@ -1889,7 +1984,12 @@ export type Fate = 'free' | 'away' | 'captured' | 'gone' | 'betrayed' | 'dead';
 
 /** Titles a member may earn (records and epilogues). */
 export type CampaignTitle =
-  `bane:${string}` | `overcame:${string}` | 'veteran' | 'lastStanding';
+  | `bane:${string}`
+  | `overcame:${string}`
+  /** Spec 023 stage 1: a personal quest seen through. */
+  | `resolved:${ThreadKind}`
+  | 'veteran'
+  | 'lastStanding';
 
 export type Epilogue = {
   member: string;

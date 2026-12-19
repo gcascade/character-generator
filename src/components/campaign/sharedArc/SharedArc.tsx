@@ -130,6 +130,30 @@ const SharedArc: FC<SharedArcProps> = ({
           </Box>
         </Box>
       )}
+      {quest.personal.length > 0 && (
+        // Spec 023 stage 1: the members' personal quests met by then, in words.
+        <Box component="section" aria-label={t('campaign.quest.personal')}>
+          <Typography variant="h6" component="h3" sx={{ mb: 1 }}>
+            {t('campaign.quest.personal')}
+          </Typography>
+          <Box component="ul" sx={{ m: 0, pl: 3, display: 'grid', gap: 0.5 }}>
+            {quest.personal.map((p) => (
+              <li key={p.member}>
+                <Typography variant="body2">
+                  <strong>{p.title}</strong>
+                  {' · '}
+                  {[
+                    p.name,
+                    ...(p.ending ? [t(`campaign.thread.end.${p.ending}`)] : []),
+                  ].join(' · ')}
+                  {' — '}
+                  {p.sentence}
+                </Typography>
+              </li>
+            ))}
+          </Box>
+        </Box>
+      )}
       {told && (
         <Paper
           variant="outlined"
