@@ -70,3 +70,30 @@ and occupation (`${seed}:intro:<person>`); saved side characters use their own l
 
 Beats (`setting`, `reaction` by trait/weakness/class family, `stake`) drawn on `${seed}:beat:<entry index>` at render
 time; `renderDecision` and `renderEntryScene` join them into paragraphs. No engine change.
+
+## Stage 1b: endings of rivals (rules 28, maintainer feedback)
+
+### R9. The rival company at the confrontation
+
+- **Decision**: when the company reaches the confrontation while a rival company is ahead (never in the hand's final
+  arc), a draw on `${seed}:rival:lair:${arc}` (weights by how far ahead it is, the villain's clock and the villain's
+  resolve; never certain) picks one of:
+  1. **Beaten by the villain** (most likely): their remains are found; the company may be wiped out (it dies), some
+     may be held (rescue → grateful, allies in a later arc), a clue may be found on them (often the weakness), the
+     villain starts the duel a little worn.
+  2. **Standoff**: the villain is weakened, the rivals fall back, still in the race, diminished.
+  3. **They beat the villain** (rare): the last fight is against the rival company, who holds the prize (relic,
+     captive, throne). Winning is a bittersweet victory (the villain did not fall by the company's hand); losing ends
+     the arc `forestalled`. Variant: the villain flees wounded (fate `escaped`, may return).
+  4. **Too late** (rare, more likely when the company dawdled: several "prepare", a late villain clock): the rivals
+     have already won and left. No confrontation: ending `late`, reputation down, the rival company's fame grows
+     (it comes back ahead), and towns and the narrator sing its praises (town lines, `announce-rival-hailed`).
+- Told on entering the lair (narrator), never hinted before; the only visible sign is the rival company's standing in
+  words.
+
+### R10. Rival and traitor deaths
+
+- **Decision**: a showdown scene with a rival or an unmasked traitor ends on a choice (strike, spare, let go): struck
+  → dead (reputation, good members offended, town regard if local); spared or fled → may come back in a later arc
+  (like escaped lieutenants); an unmasked traitor may be turned (double agent) on a draw. A beaten rival company may
+  be slain, spared or scattered by the same choice.
