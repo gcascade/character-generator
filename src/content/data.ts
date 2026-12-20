@@ -494,7 +494,20 @@ export type HandTexts = {
   epilogue: Record<string, string[]>;
 };
 
+/** Spec 024 stage 2: introduction cards (looks, manners, what is known and rumoured). */
+export type IntroTexts = {
+  villains: Record<string, string>;
+  faces: Record<string, string>;
+  manner: Record<'villain' | 'lieutenant' | 'hand', string[]>;
+  known: Record<
+    'villain' | 'lieutenant' | 'ally' | 'rival' | 'traitor' | 'cast' | 'hand',
+    string
+  >;
+  rumoured: Record<'villain' | 'lieutenant' | 'hand', string[]>;
+};
+
 export type CampaignTexts = {
+  intros?: IntroTexts;
   threads?: ThreadTexts;
   camp?: CampTexts;
   hand?: HandTexts;

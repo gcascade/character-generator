@@ -923,6 +923,20 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   the fate in words. Stub `rivalLairCampaign(outcome)` (seeded search), `castFatesCampaign()`; tests
   `campaign.rivalEnds.test.ts`.
 
+## Campaign spec 024, stage 2: introduction cards
+
+- Rendering only (no rules bump). `src/content/campaignIntros.ts`: `meetingsOf(campaign, state)` lists first meetings
+  from the history (`at` = history index, `history.length` for the scene on the table): the adversary at its first
+  arc's start, lieutenants (`entry.lieutenant`), side characters (`entry.cast`), the mastermind only at
+  `announce: 'hand-named'` (or its own arc), one per person (`villain:<id>`, `lt:<id>`, `cast:<id>`, `hand`).
+  `introOf` gives words only: look (locale `intros.villains`, `intros.faces[lieutenantFace(id)]`, a side character's
+  own `look`), manner, known (`intros.known.<kind | role>`), rumoured (seeded `${seed}:intro:<key>:…`, a side
+  character's own rumour); `castRoleShown`: a traitor passes for an ally until unmasked, hidden rivals for strangers.
+- `IntroCard` (portrait: painted villain or lieutenant, `NpcPortrait`, else an icon; decorative) and `IntroCards`.
+  Shown on the page once the tale is told for people not met before the last choice (`newlyMet`), in the Journal
+  under the entry that first names them, in the Encounters tab, in `SharedArc` and under each arc of the chronicles
+  (`met`). Never put `{name}` after de/que/le… in `intros` (test).
+
 ## Campaign playtest fixes (maintainer feedback, rules 29)
 
 - `PLOT_RULES = 29`; rules-28 arcs are recorded in `src/content/__fixtures__/campaigns-024-rules28.json` and replayed

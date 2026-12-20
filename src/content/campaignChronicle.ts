@@ -29,6 +29,7 @@ import { escapeHtml } from './arenaChronicle';
 import { label } from './labels';
 import { itineraryOf, mapOf, mapSvg } from './campaignMap';
 import { questOf } from './campaignQuest';
+import { introOf, meetingsOf } from './campaignIntros';
 
 /** A campaign told from its start to now (spec 018 FR-017, research R16): text or a page to print. */
 export type CampaignChronicle = {
@@ -45,6 +46,8 @@ export type CampaignChronicle = {
     learned: string;
     /** Spec 020 stage 5: the side leads still open. */
     side: string;
+    /** Spec 024 stage 2: the people met in an arc. */
+    met: string;
     /** Spec 023 stage 1: the members' personal quests. */
     personal: string;
     notebook: string;
@@ -67,6 +70,8 @@ export type CampaignChronicle = {
     learned?: string[];
     /** Spec 020 stage 5: the marks made in this arc and still open (a town's standing goes with the last arc). */
     side?: string[];
+    /** Spec 024 stage 2: who the company met in the arc (name, title, look). */
+    met?: string[];
   }[];
   ending?: string;
   /** Spec 023 stage 1: each personal quest met, its sentence and its notebook (dated lines). */
@@ -118,6 +123,14 @@ export const chronicleOf = (
       (n) => `${t('campaign.quest.day', { day: n.day })}. ${n.text}`,
     ),
   }));
+  // Spec 024 stage 2: each person met, under the arc of the first meeting.
+  const meetings = meetingsOf(campaign, state);
+  const metIn = (arc: number) =>
+    meetings
+      .filter((m) => m.arc === arc)
+      .map((m) => introOf(campaign, state, m, locale))
+      .filter((i) => !!i)
+      .map((i) => `${i.name}, ${i.title}. ${i.look}`);
   const sideLeads = (arc: number) =>
     side.filter((q) => (q.arc ?? state.arc) === arc).map((q) => q.text);
   const arcs = byArc(state).map((entries, arc) => {
@@ -235,6 +248,7 @@ export const chronicleOf = (
         ),
       }),
       ...(sideLeads(arc).length && { side: sideLeads(arc) }),
+      ...(metIn(arc).length && { met: metIn(arc) }),
     };
   });
   const count = (ending: string) =>
@@ -308,6 +322,7 @@ export const chronicleOf = (
       itinerary: t('campaign.map.itinerary'),
       learned: t('campaign.quest.known'),
       side: t('campaign.quest.side'),
+      met: t('campaign.intro.title'),
       personal: t('campaign.quest.personal'),
       notebook: t('campaign.quest.notebook'),
     },
@@ -365,6 +380,9 @@ export const chronicleText = (c: CampaignChronicle): string => {
         ...arc.side.map((l) => `- ${l}`),
         '',
       );
+    }
+    if (arc.met) {
+      out.push(`### ${c.labels.met}`, '', ...arc.met.map((l) => `- ${l}`), '');
     }
     if (arc.ending) out.push(`**${arc.ending}**`, '');
     out.pop();
@@ -430,6 +448,10 @@ export const chronicleHtml = (
         }${
           arc.side
             ? `<h3 class="act">${e(c.labels.side)}</h3><ul>${arc.side.map((l) => `<li>${e(l)}</li>`).join('')}</ul>`
+            : ''
+        }${
+          arc.met
+            ? `<h3 class="act">${e(c.labels.met)}</h3><ul>${arc.met.map((l) => `<li>${e(l)}</li>`).join('')}</ul>`
             : ''
         }${arc.ending ? `<p class="ending">${e(arc.ending)}</p>` : ''}</section>`,
     )

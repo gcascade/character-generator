@@ -67,11 +67,12 @@ export const LIEUTENANT_FACES = [
   'brute',
 ] as const;
 
+/** The face a lieutenant wears, the same in every campaign. */
+export const lieutenantFace = (lieutenantId: string) =>
+  LIEUTENANT_FACES[
+    createRandom(`art:${lieutenantId}`).int(LIEUTENANT_FACES.length)
+  ];
+
 /** A lieutenant's portrait, the same for that lieutenant in every campaign. */
 export const lieutenantArt = (lieutenantId: string) =>
-  art(
-    'lieutenants',
-    LIEUTENANT_FACES[
-      createRandom(`art:${lieutenantId}`).int(LIEUTENANT_FACES.length)
-    ],
-  );
+  art('lieutenants', lieutenantFace(lieutenantId));

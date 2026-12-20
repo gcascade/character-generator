@@ -1,6 +1,8 @@
 import { Box, Typography } from '@mui/material';
-import React, { FC } from 'react';
-import { characterOf } from '../../../content/campaign';
+import React, { FC, useMemo } from 'react';
+import { castMember, characterOf } from '../../../content/campaign';
+import { introOf, meetingsOf } from '../../../content/campaignIntros';
+import IntroCard from '../introCard/IntroCard';
 import {
   epilogueOf,
   handEpilogue,
@@ -33,6 +35,36 @@ const Journal: FC<JournalProps> = ({ campaign, state, voice = 'classic' }) => {
   const entries = state.log.filter(
     (e) => e.kind !== 'arcEnd' && !(e.kind === 'recruit' && e.accepted),
   );
+  // Spec 024 stage 2: each person's card where the tale first names them.
+  const meetings = useMemo(
+    () => meetingsOf(campaign, state),
+    [campaign, state],
+  );
+  const cardsAt = (index: number) => {
+    const here = meetings.filter((m) => m.at === index);
+    if (!here.length) return null;
+    return (
+      <Box sx={{ display: 'grid', gap: 1, mt: 1 }}>
+        {here.map((m) => {
+          const intro = introOf(campaign, state, m, locale);
+          return (
+            intro && (
+              <IntroCard
+                key={m.key}
+                intro={intro}
+                npc={
+                  m.kind === 'cast'
+                    ? castMember(campaign, m.id)?.npc
+                    : undefined
+                }
+                dense
+              />
+            )
+          );
+        })}
+      </Box>
+    );
+  };
   const tale = (
     <>
       {entries.length === 0 ? (
@@ -67,6 +99,7 @@ const Journal: FC<JournalProps> = ({ campaign, state, voice = 'classic' }) => {
                       voice,
                     )}
                   </Typography>
+                  {cardsAt(state.history.indexOf(entry))}
                 </li>
               );
             }
@@ -119,6 +152,7 @@ const Journal: FC<JournalProps> = ({ campaign, state, voice = 'classic' }) => {
                     {leaving}
                   </Typography>
                 )}
+                {cardsAt(index)}
               </li>
             );
           })}

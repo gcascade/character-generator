@@ -4,6 +4,7 @@ import { questOf } from '../../../content/campaignQuest';
 import Trail from '../trail/Trail';
 import React, { FC, useMemo } from 'react';
 import { characterOf, replay } from '../../../content/campaign';
+import IntroCards from '../introCards/IntroCards';
 import { chronicleOf } from '../../../content/campaignChronicle';
 import { itineraryOf, mapOf } from '../../../content/campaignMap';
 import CampaignMap from '../campaignMap/CampaignMap';
@@ -31,7 +32,7 @@ const SharedArc: FC<SharedArcProps> = ({
 }) => {
   const t = useT();
   const { locale } = useLocale();
-  const { chronicle, company, map, itinerary, quest } = useMemo(() => {
+  const { chronicle, company, map, itinerary, quest, state } = useMemo(() => {
     const state = replay(campaign);
     const members = state.order
       .map((id) => characterOf(campaign, id))
@@ -43,6 +44,7 @@ const SharedArc: FC<SharedArcProps> = ({
       map: mapOf(campaign, state),
       itinerary: itineraryOf(state),
       quest: questOf(campaign, state, locale),
+      state,
     };
   }, [campaign, locale, voice]);
   const told = chronicle.arcs[arc] ?? chronicle.arcs.at(-1);
@@ -98,6 +100,13 @@ const SharedArc: FC<SharedArcProps> = ({
           </Box>
         </Box>
       )}
+      {/* Spec 024 stage 2: who the company had met by then. */}
+      <Box component="section" aria-label={t('campaign.intro.encounters')}>
+        <Typography variant="h6" component="h3" sx={{ mb: 1 }}>
+          {t('campaign.intro.encounters')}
+        </Typography>
+        <IntroCards campaign={campaign} state={state} dense />
+      </Box>
       {quest.people.length > 0 && (
         // Spec 020 stage 4: the adversary's people met in the shared arc, and what became of them.
         <Box component="section" aria-label={t('campaign.quest.people')}>
