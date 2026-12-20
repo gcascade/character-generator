@@ -3,6 +3,7 @@ import { Box, Button, Chip, Typography } from '@mui/material';
 import React, { FC, useContext, useState } from 'react';
 import { attitudeWord, castOf, isRevealed } from '../../../content/campaign';
 import { lieutenantsOf } from '../../../content/campaignAdversary';
+import { lieutenantArt } from '../../../content/campaignArt';
 import {
   castFateOf,
   outOfRace,
@@ -258,7 +259,14 @@ const CastList: FC<CastListProps> = ({ campaign, state }) => {
                         ? 'success'
                         : 'default'
                   }
-                  label={t(`campaign.mark.rival.${r.fortune}`)}
+                  label={t(
+                    // Rules ≥ 30: rivals freed from a lair owe the company; those left there stay in chains.
+                    r.lost
+                      ? 'campaign.mark.rival.chained'
+                      : r.freed !== undefined && !r.repaid
+                        ? 'campaign.mark.rival.grateful'
+                        : `campaign.mark.rival.${r.fortune}`,
+                  )}
                 />
               </Box>
             ))}
@@ -287,6 +295,21 @@ const CastList: FC<CastListProps> = ({ campaign, state }) => {
                   py: 0.5,
                 }}
               >
+                {lieutenantArt(person.id) && (
+                  // Decorative: the name says who it is.
+                  <Box
+                    component="img"
+                    src={lieutenantArt(person.id)}
+                    alt=""
+                    data-lieutenant-art
+                    sx={{
+                      width: 32,
+                      height: 32,
+                      borderRadius: '50%',
+                      objectFit: 'cover',
+                    }}
+                  />
+                )}
                 <Typography variant="body2" sx={{ fontWeight: 600 }}>
                   {lieutenantName(person.id, locale, true)}
                 </Typography>

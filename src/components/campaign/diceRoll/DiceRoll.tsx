@@ -1,6 +1,7 @@
 import { Box, Button, Typography } from '@mui/material';
 import { keyframes } from '@mui/material/styles';
 import React, { FC, useEffect, useRef, useState } from 'react';
+import { sealArt } from '../../../content/campaignArt';
 import { percentileDice, tensFace } from '../../../content/dice';
 import { useT } from '../../../i18n';
 import { outcomeToken } from '../../../themes/palette';
@@ -287,6 +288,7 @@ const DiceRoll: FC<DiceRollProps> = ({
   }, [end]);
 
   const settled = elapsed >= stops.units;
+  const painted = sealArt(outcome);
   const { tens } = percentileDice(roll);
   const kept = rolls && (rolls[0] === roll ? 0 : 1);
   const skip = () => {
@@ -416,10 +418,31 @@ const DiceRoll: FC<DiceRollProps> = ({
                   animation: `${shake} 500ms ease-in-out`,
                   filter: 'drop-shadow(0 0 10px currentColor)',
                 }),
+                // Painted seals, once all four exist: the word moves beside the seal.
+                ...(painted && {
+                  backgroundImage: `url(${painted})`,
+                  backgroundSize: '125%',
+                  backgroundPosition: 'center',
+                  color: 'transparent',
+                }),
               }}
             >
               {t(`campaign.outcome.${outcome}`)}
             </Box>
+            {painted && (
+              <Box
+                component="span"
+                aria-hidden
+                data-seal-word
+                sx={{
+                  fontFamily: DISPLAY_FONT,
+                  fontWeight: 700,
+                  color: outcomeToken(outcome),
+                }}
+              >
+                {t(`campaign.outcome.${outcome}`)}
+              </Box>
+            )}
           </>
         )}
       </Box>

@@ -1019,6 +1019,8 @@
   "campaign.mark.rival.beaten": "Beaten",
   "campaign.mark.rival.glimpsed": "Glimpsed from afar",
   "campaign.mark.rival.fallen": "Broken",
+  "campaign.mark.rival.grateful": "Owe the company",
+  "campaign.mark.rival.chained": "In chains",
   "campaign.quest.side": "Side leads",
   "campaign.quest.hand": "Someone behind them",
   "campaign.quest.hand.named": "Behind them: {name}",

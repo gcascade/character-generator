@@ -101,6 +101,24 @@ describe('CastList (spec 018 stage 5)', () => {
     expect(within(section).queryByText(/\d/)).toBeNull();
   });
 
+  it('says when rivals owe the company their lives, or were left in chains (rules 30)', () => {
+    for (const [mark, word] of [
+      [{ freed: 0 }, 'Owe the company'],
+      [{ freed: 0, repaid: true as const }, 'Broken'],
+      [{ lost: true as const }, 'In chains'],
+    ] as const) {
+      const { campaign, state } = marksCampaign('all');
+      state.marks.rivals = [
+        { id: 'lantern-wolves', fortune: 'fallen', arc: 0, ...mark },
+      ];
+      const { unmount } = render(
+        <CastList campaign={campaign} state={state} />,
+      );
+      expect(screen.getByText(word)).toBeInTheDocument();
+      unmount();
+    }
+  });
+
   it('shows no marks section without debts, favours or rivals', () => {
     const { campaign, state } = marksCampaign('injury');
     render(<CastList campaign={campaign} state={state} />);

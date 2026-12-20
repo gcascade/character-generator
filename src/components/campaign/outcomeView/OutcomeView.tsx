@@ -8,6 +8,7 @@ import {
 import { Box, Chip, Typography } from '@mui/material';
 import React, { FC } from 'react';
 import { characterOf } from '../../../content/campaign';
+import { sealArt } from '../../../content/campaignArt';
 import {
   clueArc,
   effectText,
@@ -69,6 +70,8 @@ const OutcomeView: FC<OutcomeViewProps> = ({
   const t = useT();
   const { locale } = useLocale();
   const Icon = ICONS[entry.outcome];
+  // Painted seals, once all four exist; the word then stands beside it.
+  const painted = sealArt(entry.outcome);
   const name =
     (entry.actor && characterOf(campaign, entry.actor)?.firstName) || '';
   // A road taken or a town visited: no roll, the journey is the outcome.
@@ -135,6 +138,12 @@ const OutcomeView: FC<OutcomeViewProps> = ({
               'inset 0 -4px 8px color-mix(in srgb, currentColor 25%, transparent), 0 2px 4px color-mix(in srgb, var(--mui-palette-text-primary) 35%, transparent)',
             transform: 'rotate(-8deg)',
             p: 0.5,
+            ...(painted && {
+              backgroundImage: `url(${painted})`,
+              backgroundSize: '125%',
+              backgroundPosition: 'center',
+              '& > *': { visibility: 'hidden' },
+            }),
           }}
         >
           <Icon sx={{ fontSize: 18 }} aria-hidden />
@@ -153,6 +162,16 @@ const OutcomeView: FC<OutcomeViewProps> = ({
             {t(`campaign.outcome.${entry.outcome}`)}
           </Box>
         </Box>
+        {painted && (
+          <Box
+            component="span"
+            aria-hidden
+            data-seal-word
+            sx={{ fontFamily: DISPLAY_FONT, fontWeight: 700 }}
+          >
+            {t(`campaign.outcome.${entry.outcome}`)}
+          </Box>
+        )}
         <Typography variant="body2" color="text.secondary">
           {roll}
         </Typography>
