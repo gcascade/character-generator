@@ -1,4 +1,8 @@
-import { castCampaign, marksCampaign } from '@Test/stubs/Campaign.stubs';
+import {
+  castCampaign,
+  marksCampaign,
+  rivalsCampaign,
+} from '@Test/stubs/Campaign.stubs';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
@@ -44,6 +48,24 @@ describe('CastList (spec 018 stage 5)', () => {
     expect(screen.getByText('Saved to My collection')).toBeInTheDocument();
     // Re-rendered and saved by the provider's effect.
     expect(localStorage.getItem(NPCS_KEY)).toContain(npc.firstName);
+  });
+
+  it('shows nobody as a rival before the story makes one (spec 024)', async () => {
+    const { campaign, state } = rivalsCampaign();
+    render(<CastList campaign={campaign} state={state} />);
+    const [stranger, hidden, turned, informant] =
+      screen.getAllByRole('listitem');
+    expect(within(stranger).getByText('Stranger')).toBeInTheDocument();
+    expect(within(hidden).getByText('Stranger')).toBeInTheDocument();
+    expect(within(hidden).queryByText('Rival')).not.toBeInTheDocument();
+    expect(within(informant).getByText('Informant')).toBeInTheDocument();
+    // Turned rival over an affront: the hint says why, in words.
+    const chip = within(turned).getByText('Rival');
+    await userEvent.hover(chip);
+    expect(
+      await screen.findByText('They have not forgotten an affront.'),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/\d/)).toBeNull();
   });
 
   it('says when nobody has been met', () => {

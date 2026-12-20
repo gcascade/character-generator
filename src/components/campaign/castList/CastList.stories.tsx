@@ -1,4 +1,8 @@
-import { castCampaign, marksCampaign } from '@Test/stubs/Campaign.stubs';
+import {
+  castCampaign,
+  marksCampaign,
+  rivalsCampaign,
+} from '@Test/stubs/Campaign.stubs';
 import { Meta, StoryObj } from '@storybook/react-vite';
 import CastList from './CastList';
 
@@ -17,3 +21,5 @@ export const NobodyYet: Story = {
   args: { state: { ...castCampaign().state, lastSeen: {} } },
 };
 export const WithRivals: Story = { args: marksCampaign('all') };
+/** Spec 024: a stranger, a hidden rival and a merchant turned rival over an affront. */
+export const StoryRivals: Story = { args: rivalsCampaign() };

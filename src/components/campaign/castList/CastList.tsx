@@ -3,6 +3,7 @@ import { Box, Button, Chip, Typography } from '@mui/material';
 import React, { FC, useContext, useState } from 'react';
 import { attitudeWord, castOf, isRevealed } from '../../../content/campaign';
 import { lieutenantsOf } from '../../../content/campaignAdversary';
+import { rivalryOf, roleOf } from '../../../content/campaignRivals';
 import { lieutenantName, personOf } from '../../../content/campaignText';
 import { CAMPAIGN_TEXTS } from '../../../content/data';
 import { label } from '../../../content/labels';
@@ -46,11 +47,11 @@ const ROW = {
 const capitalized = (text: string) =>
   text.charAt(0).toLocaleUpperCase() + text.slice(1);
 
-/** A traitor looks like an ally until revealed. */
+/** A traitor looks like an ally until revealed; spec 024: a hidden rival like a stranger, a grudge makes a rival. */
 const shownRole = (state: CampaignState, member: CastMember) =>
   member.role === 'traitor' && !isRevealed(state, member.id)
     ? 'ally'
-    : member.role;
+    : roleOf(state, member);
 
 /**
  * The people the company met in this arc (spec 018 stage 5): how they feel about it, their role once met, and a way
@@ -116,6 +117,8 @@ const CastList: FC<CastListProps> = ({ campaign, state }) => {
           const { npc } = member;
           const word = attitudeWord(state.attitudes[member.id] ?? 0);
           const role = shownRole(state, member);
+          const rivalry =
+            role === 'rival' ? rivalryOf(state, member.id) : undefined;
           const name = `${npc.firstName} ${npc.lastName}`;
           return (
             <Box
@@ -135,12 +138,20 @@ const CastList: FC<CastListProps> = ({ campaign, state }) => {
               <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                 {label('occupation', npc.occupation, npc.gender, locale)}
               </Typography>
-              <Chip
-                size="small"
-                variant="outlined"
-                color={role === 'traitor' ? 'error' : 'default'}
-                label={t(`campaign.cast.role.${role}`)}
-              />
+              {rivalry ? (
+                // Spec 024: why they turned, in words.
+                <HintChip
+                  label={t('campaign.cast.role.rival')}
+                  hint={t(`campaign.rivalry.${rivalry.why}`)}
+                />
+              ) : (
+                <Chip
+                  size="small"
+                  variant="outlined"
+                  color={role === 'traitor' ? 'error' : 'default'}
+                  label={t(`campaign.cast.role.${role}`)}
+                />
+              )}
               <HintChip
                 label={t(`campaign.attitude.${word}`)}
                 hint={t(`campaign.attitude.hint.${word}`)}

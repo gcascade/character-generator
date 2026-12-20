@@ -19,7 +19,9 @@ export type Member = {
   origin?: 'collection' | 'generated';
 };
 
-export type CastRole = 'ally' | 'merchant' | 'informant' | 'rival' | 'traitor';
+/** `stranger` (rules ≥ 27): someone met who is nothing to the company yet (a rival slot shown as such). */
+export type CastRole =
+  'ally' | 'merchant' | 'informant' | 'rival' | 'traitor' | 'stranger';
 
 /** Roles in link order (stage 5 arc links store their index): append only. */
 export const CAST_ROLES: readonly CastRole[] = [
@@ -28,6 +30,7 @@ export const CAST_ROLES: readonly CastRole[] = [
   'informant',
   'rival',
   'traitor',
+  'stranger',
 ];
 
 /** How a side character feels about the company, from its attitude (−3..+3). */
@@ -339,7 +342,13 @@ export type DebtSize = 'small' | 'heavy';
 export type DebtState = 'open' | 'paid' | 'broken';
 /** `owed`: someone owes the company a favour; `owing`: the company owes one. */
 export type FavourWay = 'owed' | 'owing';
-export type RivalFortune = 'met' | 'ahead' | 'behind' | 'beaten';
+/** `glimpsed` (rules ≥ 27): seen from afar, not met yet. */
+export type RivalFortune = 'met' | 'ahead' | 'behind' | 'beaten' | 'glimpsed';
+/** Spec 024: why a side character turned against the company. */
+export type RivalryWhy =
+  'hostile' | 'debt' | 'affront' | 'race' | 'promise' | 'hidden';
+/** Spec 024: a side character turned rival (replayed, never stored). */
+export type Rivalry = { why: RivalryWhy; since: number; ended?: number };
 /** A town's feeling for the company, in words (−2 barred … ≥ 1 welcome). */
 export type StandingWord = 'welcome' | 'neutral' | 'cold' | 'barred';
 
@@ -681,6 +690,8 @@ export type Effect =
   | { standing: number }
   | { rival: RivalFortune }
   | { omen: string }
+  /** Spec 024: the scene's side character has a grievance against the company (hidden). */
+  | { grievance: number; why: 'affront' | 'race' | 'promise' }
   /** Spec 021 stage 3: the most recent lost item comes back. */
   | { recover: true }
   /** Spec 022 stage 4: the captive a rescue scene names (`{other}`) is freed. */
@@ -955,8 +966,13 @@ export type SituationWhen = {
   favour?: FavourWay;
   /** The current town's standing (town scenes). */
   standing?: 'cold' | 'welcome';
-  /** A rival company met and not beaten (`ahead`: only once it got ahead). */
-  rival?: true | 'ahead';
+  /**
+   * A rival company met and not beaten (`ahead`: only once it got ahead). Rules ≥ 27: `glimpsed` (seen from afar, not
+   * met), `none` (no rival company in the race: its entrance).
+   */
+  rival?: true | 'ahead' | 'glimpsed' | 'none';
+  /** Spec 024: the scene's side character is a hidden rival not yet revealed (its reveal). */
+  hidden?: true;
   /** The scene an omen foretold (drawn only after it). */
   omen?: true;
   /** A free member with a lasting injury (personal scenes name them). */
@@ -1011,6 +1027,8 @@ export type Situation = {
   costs?: CostKind[];
   /** Spec 021 stage 6: the districts an incident may break out in (any when absent). */
   districts?: DistrictId[];
+  /** Spec 024: a scene beside the hunt (strangers, glimpses): it counts for the pace but never lets the trail go cold. */
+  aside?: true;
   start: string;
   nodes: Record<string, SceneNode>;
 };
@@ -1285,6 +1303,15 @@ export type Tuning = {
    * unknown); reaching a rumour's place plays its scene with chance `follow`.
    */
   rumours?: { adversary: number; follow: number };
+  /** Spec 024 (rules ≥ 27): rivals that grow out of the story. */
+  rivals?: {
+    hidden: number;
+    become: Rising;
+    allyFactor: number;
+    ease: Rising;
+    race: number;
+    grievance: Record<'hostile' | 'debt', number>;
+  };
   defeat?: {
     severity: {
       base: number;
@@ -1707,6 +1734,11 @@ export type Announcement =
   | 'hand-final'
   /** Rules ≥ 26: a rumour followed led nowhere. */
   | 'rumour-cold'
+  /** Spec 024: a side character turned rival, a hidden rival unmasked, a rival won back, the rival company behind. */
+  | 'rivalry'
+  | 'rival-revealed'
+  | 'rival-won'
+  | 'rival-behind'
   | 'scheme'
   | 'returning'
   | 'sworn'
@@ -1901,6 +1933,9 @@ export type AppliedEffect =
   | { kind: 'favour'; who: string; way: FavourWay; used?: true }
   | { kind: 'standing'; town: string; value: number; by: number }
   | { kind: 'rival'; rival: string; fortune: RivalFortune }
+  /** Spec 024: a side character turned rival, was unmasked as one, or was won back. */
+  | { kind: 'rivalry'; cast: string; why: RivalryWhy }
+  | { kind: 'rivalWon'; cast: string }
   | { kind: 'omen'; omen: string; fulfilled?: true }
   /** Spec 021 stage 3: an item lost to a failure, or recovered. */
   | { kind: 'lost'; item: string; member: string; how: LossHow }
@@ -1992,6 +2027,11 @@ export type CampaignState = {
   leads?: ClueKind[];
   /** Rules ≥ 26: where each rumour heard leads (replayed, never stored). */
   rumourPlaces?: Record<string, Place>;
+  /** Spec 024 (rules ≥ 27): hidden grievances and rivalries of side characters (replayed, never stored). */
+  rivals?: {
+    grievances: Record<string, number>;
+    rivalries: Record<string, Rivalry>;
+  };
   /** Spec 023 stage 3: the hidden hand's traces found, when it was named, its moves (campaign-wide, replayed). */
   hand?: {
     hints: { kind: HandHint; arc: number; index: number; variant: number }[];

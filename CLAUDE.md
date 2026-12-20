@@ -879,6 +879,29 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
 - The hidden hand is named on `tuning.hand.named` over traces plus arcs played (never at the first arc's end on two
   traces). Tests in `campaign.rumours.test.ts`.
 
+## Campaign spec 024, stage 1: rivals that grow out of the story (rules 27)
+
+- Specs in `specs/024-people-and-story/` (later stages: rival endings in rules 28, introduction cards, longer narration).
+- `PLOT_RULES = 27`; rules-26 arcs are recorded in `src/content/__fixtures__/campaigns-024-rules26.json` and replayed
+  exactly. `hasStoryRivals(state)` = `state.rules` ≥ 27 (`src/content/campaignRivals.ts`).
+- Cast: `castFor(..., rules)` draws the same people; for rules ≥ 27 each rival slot is a hidden rival (stored `rival`,
+  chance `tuning.rivals.hidden`, `${seed}:cast:${arc}:hidden:${i}`) or a `stranger` (appended to `CAST_ROLES`).
+  `roleOf(state, c)` is the role played now (hidden rival → stranger until unmasked, a grudge → rival); `castFit`,
+  `CastList`, advice and the adversary's candidates read it. Hidden rivals start neutral (`startAttitudeOf`).
+- Grievances (`state.rivals`, replayed, never shown): attitude drops, broken debts to a side character, and
+  `{ grievance, why: affront | race | promise }` effects; after each outcome `noteRivals` draws
+  `happens(${seed}:rivalry:<index>:<cast>, grievance, tuning.rivals.become)` (allies × `allyFactor`, traitors never),
+  then `announce-rivalry`; a rival warmed up may let go (`ease`, `announce-rival-won`). Reveal scenes
+  `cast-rival-unmask-*` (`when.hidden`) unmask hidden rivals (`announce-rival-revealed`). Stranger scenes
+  `cast-stranger-*` (`when.cast: ['stranger']`) hold the grievance choices.
+- Rival company: `RivalFortune` `glimpsed`; entrances `rv-glimpse-*` (`when.rival: 'none'`) come before `rv-meet-27`
+  (`when.rival: 'glimpsed'`; `rv-meet` has `until: 27`); competing scenes need one met. `raceRival` moves its lead after
+  rolled journey/discovery/investigation scenes (`tuning.rivals.race`, `announce-rival-ahead` / `-behind`).
+- Stranger and glimpse scenes carry `aside: true`: they count for the pace, but `notePace(..., aside)` never makes the
+  trail colder (`stale`) for them; their good outcomes may find a clue.
+- UI: role "Stranger" / "Inconnu", a turned rival's chip says why (`campaign.rivalry.<why>`). Stub `rivalsCampaign()`;
+  tests `campaign.rivals.test.ts` (simulation: a rival grows in about half of four-arc campaigns).
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

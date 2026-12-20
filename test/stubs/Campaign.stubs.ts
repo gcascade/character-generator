@@ -204,6 +204,29 @@ export const castCampaign = () => {
   return { campaign, state };
 };
 
+/**
+ * Spec 024 (rules 27): side characters met: a stranger, a hidden rival (shown as a stranger), a merchant turned rival
+ * over an affront, and an informant.
+ */
+export const rivalsCampaign = () => {
+  const played = playedCampaign(0);
+  const campaign = structuredClone(played.campaign);
+  const state = structuredClone(played.state);
+  const cast = campaign.arcs[0].cast!;
+  const roles = ['stranger', 'rival', 'merchant', 'informant'] as const;
+  roles.forEach((role, i) => (cast[i].role = role));
+  cast.slice(0, 4).forEach((c, i) => {
+    state.attitudes[c.id] = i === 2 ? -2 : 0;
+    state.lastSeen[c.id] = i;
+  });
+  for (const c of cast.slice(4)) delete state.lastSeen[c.id];
+  state.rivals = {
+    grievances: { [cast[2].id]: 3 },
+    rivalries: { [cast[2].id]: { why: 'affront', since: 1 } },
+  };
+  return { campaign, state };
+};
+
 /** A campaign played to the end of its first arc, choices drawn from a seed (stage 5 links). */
 export const endedArcCampaign = (seed = 'ended') => {
   let { campaign, state } = playedCampaign(0);
@@ -290,11 +313,13 @@ export const knowing = (campaign: Campaign, state: CampaignState) => {
 /** Spec 020 stage 2: the point of no return, after `prepared` preparations (strike chosen never, until then). */
 export const noReturnCampaign = (prepared = 0, rules?: number) => {
   // At least two free members: one keeps the watch while the others sleep (alone, the watch passes by itself).
-  let played = playUntil(
-    (s) => s.pending?.kind === 'noReturn' && freeMembers(s).length > 1,
-    'plot',
-    playedCampaign(0, rules),
-  );
+  const ready = (s: CampaignState) =>
+    s.pending?.kind === 'noReturn' && freeMembers(s).length > 1;
+  // Seeded play may miss the point of no return (a game over first): try the next seed of choices.
+  let played = playUntil(ready, 'plot', playedCampaign(0, rules));
+  for (let n = 1; n < 20 && !ready(played.state); n++) {
+    played = playUntil(ready, `plot:${n}`, playedCampaign(0, rules));
+  }
   for (let i = 0; i < prepared; i++) {
     const prepare = played.state.pending!.options.findIndex(
       (o) => o.id === 'prepare',
@@ -761,7 +786,9 @@ export const talkPlayed = () =>
     (s) =>
       s.pending?.kind === 'situation' &&
       !!situationOfStub(s.situation?.id)?.talk &&
-      s.situation?.node === 'open',
+      s.situation?.node === 'open' &&
+      // A flattering reply among the cards (the page test clicks it).
+      s.pending.options.some((o) => o.id === 't-flatter'),
     'talk',
     200,
   );

@@ -6506,7 +6506,7 @@
           "text": "A messenger brings a folded note: {lieutenant} wants to talk, alone, at the old milestone. When the company arrives, {lieutenant} is sitting there, unarmed, looking tired. \"I did not choose this master. Maybe we can help each other.\"",
           "options": {
             "listen": "Listen and offer a way out",
-            "seize": "Seize the chance and take a prisoner",
+            "seize": "Seize the moment and take a prisoner",
             "decline": "Refuse to meet"
           },
           "outcomes": {
@@ -16892,6 +16892,439 @@
         "The embers settle, and the night goes on.",
         "Someone feeds the fire one last time. The dark is quiet again."
       ]
+    },
+    "rv-meet-27": {
+      "nodes": {
+        "start": {
+          "text": "The company seen from afar these last days is camped at the crossroads now, around a fire much bigger than it needs to be. Their banner snaps in the wind above the tents. Their captain greets the company with a grin that does not reach the eyes. They are after the same prize, and want everyone to know it.",
+          "options": {
+            "share": "Share the fire and listen",
+            "warn": "Warn them off"
+          },
+          "outcomes": {
+            "share": {
+              "critical-success": "{actor} lets {rival} boast all evening, and hears more than they meant to say. Rivals now, but useful ones.",
+              "success": "Stories are traded, and lies too. {Rival} leave at dawn, ahead by an hour.",
+              "failure": "{Rival} listen more than they talk. By morning they are gone, with the company’s best guess at the road.",
+              "critical-failure": "A friendly game of dice empties the company’s purse. {Rival} ride off laughing, well ahead."
+            },
+            "warn": {
+              "critical-success": "{actor} speaks quietly and the captain stops grinning. {Rival} take the long road.",
+              "success": "The warning is heard, and laughed at, and remembered. {Rival} will be back.",
+              "failure": "{Rival} take the warning as a challenge. They ride off first.",
+              "critical-failure": "Blades come out. {actor} is cut, and {rival} leave with a lead and a grudge."
+            }
+          },
+          "dialogue": [
+            [
+              "rival",
+              "\"Same road, same prize, same fire. Sit, sit. We do not bite before breakfast.\""
+            ],
+            ["actor", "\"And after breakfast?\""],
+            ["rival", "\"After breakfast, may the fastest win.\""]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "The company knows its rivals, and a little of their plans.",
+        "success": "The company knows it has rivals on the road.",
+        "failure": "The rivals are ahead on the road.",
+        "critical-failure": "The rivals are ahead, and they took something with them."
+      }
+    },
+    "rv-glimpse-dust": {
+      "nodes": {
+        "start": {
+          "text": "Far ahead on the road, a cloud of dust rises and does not settle: riders, many of them, going the same way as the company and going faster. {actor} shades their eyes against the light. Nobody on this road travels in such numbers for pleasure. Whoever they are, they know where they are going.",
+          "options": {
+            "watch": "Watch them until they are gone",
+            "push": "Shrug and push on"
+          },
+          "outcomes": {
+            "watch": {
+              "critical-success": "{actor} counts the horses, reads the banner and marks where they leave the road. Another company, and it knows something the company does not.",
+              "success": "{actor} makes out a banner and a dozen riders. Another company, on the same road.",
+              "failure": "The dust hides everything but the speed. Someone else is on this road, and in a hurry.",
+              "critical-failure": "{actor} watches too long and the company loses the light. Whoever they were, they are a day ahead now."
+            },
+            "push": {
+              "auto": "The dust drifts out of sight. It will not be the last of it."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company knows someone else is after the same prize.",
+        "success": "The company knows someone else is on the road.",
+        "failure": "Someone is ahead, and the company does not know who.",
+        "critical-failure": "Someone is ahead, and the company lost a day watching them.",
+        "auto": "Someone is ahead on the road."
+      }
+    },
+    "rv-glimpse-ashes": {
+      "nodes": {
+        "start": {
+          "text": "In a hollow off the path, {actor} finds a fire pit still warm, a dozen bedrolls pressed into the grass and the hoofprints of shod horses. Whoever camped here left at dawn, and left in good order. Not bandits: bandits do not bury their scraps. Someone is a day ahead, and organised.",
+          "options": {
+            "watch": "Read the camp for who they were",
+            "push": "Leave the ashes and go on"
+          },
+          "outcomes": {
+            "watch": {
+              "critical-success": "A torn pennant, a broken buckle, a map scrap pinned under a stone: {actor} knows their colours now, and where they are headed. The same place.",
+              "success": "Soldiers, or something like them, well fed and well armed. Another company, ahead.",
+              "failure": "The traces say little but that they were many and in no doubt about their road. Ahead, then, and sure of themselves.",
+              "critical-failure": "{actor} follows a false trail out of the hollow and the company loses the day. The ashes are cold by the time the company is back."
+            },
+            "push": {
+              "auto": "The ashes are left to cool. Someone else is out here."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company knows its rivals’ colours, and their road.",
+        "success": "The company knows there is another company ahead.",
+        "failure": "Someone camped here, many of them, and they are ahead.",
+        "critical-failure": "A day lost on a false trail, and someone ahead.",
+        "auto": "Someone is out here, ahead of the company."
+      }
+    },
+    "rv-glimpse-inn": {
+      "nodes": {
+        "start": {
+          "text": "At a roadside inn, the talk is all of another band that passed through yesterday: they paid in gold, asked about the same road and laughed at anyone who warned them off it. {actor} listens from a corner. The innkeeper is still counting their coins. Nobody else at the tables seems to like them much.",
+          "options": {
+            "watch": "Ask the innkeeper about them",
+            "push": "Finish the meal and leave"
+          },
+          "outcomes": {
+            "watch": {
+              "critical-success": "The innkeeper talks freely: their captain’s name, their numbers, and the very question they asked. {actor} knows what they are after. The same prize.",
+              "success": "A band of hard faces and good boots, the innkeeper says, after the same thing as everyone. He spits after saying it.",
+              "failure": "The innkeeper has been paid to forget them, and does a fair job of it. Gold buys silence on this road.",
+              "critical-failure": "The questions are noticed. By nightfall, the whole road knows a second band is asking after the first, and the company is slow to get away."
+            },
+            "push": {
+              "auto": "The company eats and goes. The talk follows it out of the door."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company knows who its rivals are, and what they seek.",
+        "success": "The company knows another band is after the same thing.",
+        "failure": "Another band passed through, and nobody will say more.",
+        "critical-failure": "Another band is ahead, and the road knows the company is following.",
+        "auto": "Another band passed through the day before."
+      }
+    },
+    "cast-stranger-ford": {
+      "nodes": {
+        "start": {
+          "text": "The river is high and the ford is lost under brown water. {npc}, {npcRole}, sits on a rock by the bank and offers to lead the company across, for six silver. Without a guide, the next bridge is a day away. The water looks cold and fast. Nobody else is offering.",
+          "options": {
+            "pay": "Pay the asking price",
+            "haggle": "Talk the price down",
+            "promise": "Promise to pay on the way back"
+          },
+          "outcomes": {
+            "pay": {
+              "auto": "{npc} counts the coins twice, smiles and leads the company across without a slip. Money well spent."
+            },
+            "haggle": {
+              "critical-success": "{actor} talks so well that {npc} laughs, takes two coins and tells the company about the road ahead for nothing. A good bargain all round.",
+              "success": "{npc} gives way, but the smile goes thin. The crossing is quiet.",
+              "failure": "{npc} will not move on the price, and in the end {actor} pays it. The river does not care either way.",
+              "critical-failure": "Words get hot. {npc} walks off, and the company finds its own way, slowly."
+            },
+            "promise": {
+              "auto": "{npc} takes the company at its word and leads it across. The company does not mean to come back this way."
+            }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "“Six silver, and you keep your boots dry. The river does not bargain, and neither do I.”"
+            ],
+            ["actor", "“And if we pay you on the way back?”"],
+            ["npc", "“People always say they will come back.”"]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "The river is crossed, and {npc} parts on good terms.",
+        "success": "The river is crossed, at a price {npc} did not like.",
+        "failure": "The river is crossed, at full price.",
+        "critical-failure": "The river is crossed the long way, and {npc} is left sour.",
+        "auto": "The river is crossed.",
+        "promise": {
+          "auto": "The river is crossed on a promise the company will not keep."
+        }
+      }
+    },
+    "cast-stranger-race": {
+      "nodes": {
+        "start": {
+          "text": "{npc}, {npcRole}, is on the same path and in the same hurry: there is a spring at the top of the pass, and only one dry season’s worth of water in it. {npc} grins at the company and starts to walk faster. The path is narrow and steep. Whoever gets there first drinks first, and maybe alone.",
+          "options": {
+            "race": "Race for the spring",
+            "share": "Offer to share the water"
+          },
+          "outcomes": {
+            "race": {
+              "critical-success": "{actor} reaches the spring with breath to spare and fills every flask. {npc} arrives to find it muddy, and says nothing at all.",
+              "success": "{actor} gets there first. {npc} arrives second and drinks what is left, slowly.",
+              "failure": "{npc} wins easily and, to everyone’s surprise, leaves the company plenty. There was enough after all.",
+              "critical-failure": "{actor} slips on the scree and limps the rest of the way. {npc} waits at the top, worried."
+            },
+            "share": {
+              "critical-success": "{npc} is touched, and talks all the way up about what lies beyond the pass. The climb feels shorter for it.",
+              "success": "They walk up together, and drink together. It is a pleasant hour.",
+              "failure": "{npc} does not trust the offer, and keeps to the other side of the path. The water is shared all the same.",
+              "critical-failure": "{npc} takes the offer for a trick and hurries off alone. The spring is half empty when the company gets there."
+            }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "“There is water for one at the top. Maybe two, if they are thin.”"
+            ],
+            ["actor", "“Then we had better be quick.”"]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "The pass is crossed, and the spring was the company’s.",
+        "success": "The pass is crossed.",
+        "failure": "The pass is crossed, behind a faster walker.",
+        "critical-failure": "The pass is crossed, painfully.",
+        "share": {
+          "critical-success": "The pass is crossed with a new friend.",
+          "success": "The pass is crossed in company.",
+          "failure": "The pass is crossed, side by side and apart.",
+          "critical-failure": "The pass is crossed, and someone thinks less of the company."
+        }
+      }
+    },
+    "cast-stranger-boast": {
+      "nodes": {
+        "start": {
+          "text": "At a waystation fire, {npc}, {npcRole}, tells the room a long and loud tale of courage in which {npc} is always the hero. The room is tired of it. Someone looks at {actor}, hoping for a reply. The fire crackles. Everyone is waiting.",
+          "options": {
+            "mock": "Make the room laugh at the story",
+            "drink": "Buy a drink and listen",
+            "ignore": "Let it pass"
+          },
+          "outcomes": {
+            "mock": {
+              "critical-success": "{actor} retells the tale with every hole in it showing. The room roars. {npc} laughs too, too late, and does not forget.",
+              "success": "A dry word from {actor}, and the room laughs. {npc} goes red and falls silent.",
+              "failure": "The joke falls flat, and {npc} glares across the fire. Nobody laughs.",
+              "critical-failure": "The room takes {npc}’s side. The company looks petty, and everyone saw it."
+            },
+            "drink": {
+              "auto": "A cup of something warm, and the tale gets better. {npc} is grateful for an audience."
+            },
+            "ignore": {
+              "auto": "The tale goes on, and on. The company sleeps through the end of it."
+            }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "“And that is when I said to the bear: not today, friend. Not today.”"
+            ],
+            ["actor", "“And what did the bear say?”"]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "The evening ends in laughter, most of it at someone’s expense.",
+        "success": "The evening ends with one voice fewer.",
+        "failure": "The evening ends with a cold stare across the fire.",
+        "critical-failure": "The evening ends badly for the company’s name.",
+        "auto": "The evening ends."
+      }
+    },
+    "cast-stranger-plea": {
+      "nodes": {
+        "start": {
+          "text": "{npc}, {npcRole}, flags the company down: a cart is stuck in a ditch a little way off the road, and the load will spoil by nightfall. It would cost the company most of a day. The ditch is deep and the mud is deeper. The sky is already turning grey.",
+          "options": {
+            "help": "Put a shoulder to the cart",
+            "later": "Promise to send help from the next village",
+            "refuse": "Say no and walk on"
+          },
+          "outcomes": {
+            "help": {
+              "critical-success": "The cart comes free on the first heave. {npc} insists on sharing bread, and news of the road.",
+              "success": "It takes hours, but the cart rolls again. {npc} will not forget it.",
+              "failure": "The cart will not move. The day is gone, and so is the load.",
+              "critical-failure": "The axle snaps and {actor} is caught by it. The day is lost, and a bruise with it."
+            },
+            "later": {
+              "auto": "{npc} thanks the company and sits down to wait. Nobody will come."
+            },
+            "refuse": {
+              "auto": "{npc} watches the company go without a word. The road feels longer afterwards."
+            }
+          },
+          "dialogue": [
+            ["npc", "“Please. An hour, two at most. I will lose everything.”"],
+            ["actor", "“And if we cannot spare the hour?”"]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "The cart is free, and the road is friendlier for it.",
+        "success": "The cart is free, and the day spent.",
+        "failure": "The day is spent, and nothing saved.",
+        "critical-failure": "The day is spent, and someone hurt.",
+        "auto": "The company goes on.",
+        "later": {
+          "auto": "The company goes on, leaving a promise behind."
+        }
+      }
+    },
+    "cast-rival-unmask-road": {
+      "nodes": {
+        "start": {
+          "text": "At a bend in the road, {actor} comes upon {npc} in close talk with two riders, and catches the end of it: the company’s road, the company’s numbers, the company’s next stop. Coins change hands. {npc} turns and sees {actor}. Nobody moves for a long moment.",
+          "options": {
+            "confront": "Demand to know who is paying",
+            "turn": "Feed them false news to sell",
+            "let": "Let them go"
+          },
+          "outcomes": {
+            "confront": {
+              "critical-success": "{npc} breaks and tells everything: who pays, how much, and what they wanted to know. It is more than the company hoped for.",
+              "success": "{npc} gives up a name and a little more, then slips away. It will have to do.",
+              "failure": "{npc} says nothing and leaves, with a look that promises trouble. The company will see that face again.",
+              "critical-failure": "A knife comes out of nowhere. {actor} is cut, and {npc} is gone."
+            },
+            "turn": {
+              "critical-success": "{actor} lets slip a false road, carefully. Somewhere, someone will pay for it and ride the wrong way.",
+              "success": "A false word, planted. It may buy the company a little time.",
+              "failure": "{npc} sees through it, and sells the truth instead. The trap closes on nobody.",
+              "critical-failure": "The trick is spotted, and the story of it gets around. By evening, the whole road is laughing."
+            },
+            "let": {
+              "auto": "{npc} goes, and takes what they know with them. The road is a little more dangerous now."
+            }
+          },
+          "dialogue": [
+            ["npc", "“It is not what it looks like.”"],
+            ["actor", "“It looks like our road, sold.”"]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "The company knows who was selling it, and to whom.",
+        "success": "The company knows who was selling it.",
+        "failure": "The company knows who was selling it, too late.",
+        "critical-failure": "The company knows who was selling it, and bleeds for it.",
+        "auto": "The company knows who was selling it.",
+        "turn": {
+          "critical-success": "A false road is on its way to the company’s rivals.",
+          "success": "A false word is on its way.",
+          "failure": "The truth is on its way to the company’s rivals.",
+          "critical-failure": "The truth is out, and so is the trick."
+        }
+      }
+    },
+    "cast-rival-unmask-camp": {
+      "nodes": {
+        "start": {
+          "text": "In the grey before dawn, {actor} wakes to a soft sound: {npc} is going through the company’s packs, reading the maps by a shuttered lantern. Nobody asked for help with the maps. The lantern trembles. The others are still asleep.",
+          "options": {
+            "confront": "Demand to know who is paying",
+            "turn": "Feed them false news to sell",
+            "let": "Let them go"
+          },
+          "outcomes": {
+            "confront": {
+              "critical-success": "{npc} breaks and tells everything: who pays, how much, and what they wanted to know. It is more than the company hoped for.",
+              "success": "{npc} gives up a name and a little more, then slips away. It will have to do.",
+              "failure": "{npc} says nothing and leaves, with a look that promises trouble. The company will see that face again.",
+              "critical-failure": "A knife comes out of nowhere. {actor} is cut, and {npc} is gone."
+            },
+            "turn": {
+              "critical-success": "{actor} lets slip a false road, carefully. Somewhere, someone will pay for it and ride the wrong way.",
+              "success": "A false word, planted. It may buy the company a little time.",
+              "failure": "{npc} sees through it, and sells the truth instead. The trap closes on nobody.",
+              "critical-failure": "The trick is spotted, and the story of it gets around. By evening, the whole road is laughing."
+            },
+            "let": {
+              "auto": "{npc} goes, and takes what they know with them. The road is a little more dangerous now."
+            }
+          },
+          "dialogue": [
+            ["actor", "“Looking for something?”"],
+            ["npc", "“Only the way. Same as you.”"]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "The company knows who was selling it, and to whom.",
+        "success": "The company knows who was selling it.",
+        "failure": "The company knows who was selling it, too late.",
+        "critical-failure": "The company knows who was selling it, and bleeds for it.",
+        "auto": "The company knows who was selling it.",
+        "turn": {
+          "critical-success": "A false road is on its way to the company’s rivals.",
+          "success": "A false word is on its way.",
+          "failure": "The truth is on its way to the company’s rivals.",
+          "critical-failure": "The truth is out, and so is the trick."
+        }
+      }
+    },
+    "cast-rival-unmask-paymaster": {
+      "nodes": {
+        "start": {
+          "text": "A drunk paymaster from another band boasts at a fire about how cheap the company’s secrets come, and names the seller: {npc}. When {actor} finds {npc} the next morning, the smile is already gone. The camp is still waking. There is nowhere to run.",
+          "options": {
+            "confront": "Demand to know who is paying",
+            "turn": "Feed them false news to sell",
+            "let": "Let them go"
+          },
+          "outcomes": {
+            "confront": {
+              "critical-success": "{npc} breaks and tells everything: who pays, how much, and what they wanted to know. It is more than the company hoped for.",
+              "success": "{npc} gives up a name and a little more, then slips away. It will have to do.",
+              "failure": "{npc} says nothing and leaves, with a look that promises trouble. The company will see that face again.",
+              "critical-failure": "A knife comes out of nowhere. {actor} is cut, and {npc} is gone."
+            },
+            "turn": {
+              "critical-success": "{actor} lets slip a false road, carefully. Somewhere, someone will pay for it and ride the wrong way.",
+              "success": "A false word, planted. It may buy the company a little time.",
+              "failure": "{npc} sees through it, and sells the truth instead. The trap closes on nobody.",
+              "critical-failure": "The trick is spotted, and the story of it gets around. By evening, the whole road is laughing."
+            },
+            "let": {
+              "auto": "{npc} goes, and takes what they know with them. The road is a little more dangerous now."
+            }
+          },
+          "dialogue": [
+            ["npc", "“Everyone sells something. I sold you.”"],
+            ["actor", "“For how much?”"],
+            ["npc", "“Not enough, it turns out.”"]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "The company knows who was selling it, and to whom.",
+        "success": "The company knows who was selling it.",
+        "failure": "The company knows who was selling it, too late.",
+        "critical-failure": "The company knows who was selling it, and bleeds for it.",
+        "auto": "The company knows who was selling it.",
+        "turn": {
+          "critical-success": "A false road is on its way to the company’s rivals.",
+          "success": "A false word is on its way.",
+          "failure": "The truth is on its way to the company’s rivals.",
+          "critical-failure": "The truth is out, and so is the trick."
+        }
+      }
     }
   },
   "villains": {
@@ -17521,7 +17954,19 @@
       "announce-rumour-cold": [
         "The rumour led nowhere: whoever told it had it wrong, or someone else came first.",
         "Nothing here matches what the tavern said. The rumour fades like the others."
-      ]
+      ],
+      "announce-rivalry": [
+        "{npc} has not forgotten what the company did, and means to make it pay.",
+        "Somewhere behind, {npc} has chosen a side, and it is not the company’s."
+      ],
+      "announce-rival-revealed": [
+        "So {npc} was never a stranger on the road: every meeting was a sale.",
+        "The mask slips: {npc} has been working for the company’s rivals all along."
+      ],
+      "announce-rival-won": [
+        "{npc} lets the old grudge go. Not friends, perhaps, but no longer enemies."
+      ],
+      "announce-rival-behind": ["{Rival} had fallen behind on the trail."]
     },
     "epic": {
       "opening": [
@@ -17846,6 +18291,16 @@
       "announce-rumour-cold": [
         "The tale promised wonders, and the road gives only wind and silence!",
         "Fate laughs at tavern stories: there is nothing here, nothing at all!"
+      ],
+      "announce-rivalry": [
+        "A wrong remembered becomes a vow: {npc} turns against the company!"
+      ],
+      "announce-rival-revealed": [
+        "Behold the face behind the face! {npc} was the rivals’ eye all along!"
+      ],
+      "announce-rival-won": ["The feud is mended! {npc} lays down the grudge!"],
+      "announce-rival-behind": [
+        "Behind on the road, {rival} cursed the dust of the company’s heels!"
       ]
     },
     "sarcastic": {
@@ -18159,7 +18614,18 @@
       "announce-rumour-cold": [
         "Shocking news: a story told over cheap ale was not entirely true.",
         "All this way for a rumour. The tavern keeper must be laughing by now."
-      ]
+      ],
+      "announce-rivalry": [
+        "Congratulations: {npc} now hates the company. Well earned.",
+        "And {npc} joins the long list of people the company has annoyed."
+      ],
+      "announce-rival-revealed": [
+        "{npc} was spying for the rivals. Who could have guessed. Everyone, really."
+      ],
+      "announce-rival-won": [
+        "{npc} forgives the company. Someone had to be the bigger person."
+      ],
+      "announce-rival-behind": ["{Rival} fell behind. Enjoy it while it lasts."]
     }
   },
   "items": {
@@ -20233,7 +20699,8 @@
     "rival": {
       "met": "{Rival} are after the same prize.",
       "ahead": "{Rival} are ahead on the trail.",
-      "behind": "{Rival} have fallen behind, for now."
+      "behind": "{Rival} have fallen behind, for now.",
+      "glimpsed": "Someone else is on the road, after the same prize."
     },
     "omen": "A sign not yet come true.",
     "standing": {
@@ -20261,6 +20728,9 @@
         ],
         "beaten": [
           "{Rival} disbanded after their last defeat. One of them still buys the company a drink when their roads cross."
+        ],
+        "glimpsed": [
+          "The company glimpsed by the road was never met. Some say it reached the prize first; nobody knows."
         ]
       }
     }

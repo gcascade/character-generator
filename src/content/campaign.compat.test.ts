@@ -26,7 +26,8 @@
  * (`RECORD_FIXTURES=rules22`); `campaigns-023-rules23.json` on camp conversations, before the council
  * (`RECORD_FIXTURES=rules23`); `campaigns-023-rules24.json` on councils, before the hidden hand
  * (`RECORD_FIXTURES=rules24`); `campaigns-023-rules25.json` on the hidden hand, before rumours that lead somewhere
- * (`RECORD_FIXTURES=rules25`).
+ * (`RECORD_FIXTURES=rules25`); `campaigns-024-rules26.json` on rumours that lead somewhere, before story rivals
+ * (`RECORD_FIXTURES=rules26`).
  * Record again only if that engine itself is meant to change:
  * `RECORD_FIXTURES=<set> npx vitest run src/content/campaign.compat.test.ts`.
  */
@@ -74,6 +75,7 @@ import rules22 from './__fixtures__/campaigns-023-rules22.json';
 import rules23 from './__fixtures__/campaigns-023-rules23.json';
 import rules24 from './__fixtures__/campaigns-023-rules24.json';
 import rules25 from './__fixtures__/campaigns-023-rules25.json';
+import rules26 from './__fixtures__/campaigns-024-rules26.json';
 import drawnStage4 from './__fixtures__/drawArc-stage4.json';
 
 type Fixture = { campaign: Campaign; arcs: string[] };
@@ -198,6 +200,11 @@ const FIXTURES = {
     file: 'src/content/__fixtures__/campaigns-023-rules23.json',
     prefix: 'rules23',
     data: rules23,
+  },
+  rules26: {
+    file: 'src/content/__fixtures__/campaigns-024-rules26.json',
+    prefix: 'rules26',
+    data: rules26,
   },
   rules25: {
     file: 'src/content/__fixtures__/campaigns-023-rules25.json',

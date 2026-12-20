@@ -105,6 +105,8 @@ export const notePace = (
   campaign: Campaign,
   state: CampaignState,
   entry: Entry,
+  // Spec 024: a scene beside the hunt neither cools the trail nor warms it.
+  aside = false,
 ) => {
   const T = P();
   pace.scenes += 1;
@@ -115,7 +117,8 @@ export const notePace = (
   } else if (succeeded(entry.outcome)) {
     pace.run = 0;
   }
-  pace.stale = progressed(entry) ? 0 : pace.stale + 1;
+  if (progressed(entry)) pace.stale = 0;
+  else if (!aside) pace.stale += 1;
   pace.knowledge = knowledgeOf(campaign, state);
   // Graded rules: each failure in a row makes it likelier that danger rises; a success ends it.
   if (state.graded) {

@@ -841,6 +841,7 @@
   "campaign.cast.role.informant": "Informateur",
   "campaign.cast.role.rival": "Rival",
   "campaign.cast.role.traitor": "Traître",
+  "campaign.cast.role.stranger": "Inconnu",
   "campaign.cast.fromCollection": "De Ma collection",
   "campaign.cast.save": "Enregistrer dans Ma collection",
   "campaign.cast.saved": "Enregistré dans Ma collection",
@@ -986,6 +987,9 @@
   "effect.rival.ahead": "Rivaux en tête : {name}",
   "effect.rival.behind": "Rivaux distancés : {name}",
   "effect.rival.beaten": "Rivaux vaincus : {name}",
+  "effect.rival.glimpsed": "Rivaux aperçus : {name}",
+  "effect.rivalry": "{name} se retourne contre la compagnie",
+  "effect.rivalWon": "{name} renonce à sa rancune",
   "campaign.hint.rival": "Une autre compagnie vise le même trophée.",
   "effect.omen": "Un présage",
   "effect.omen.fulfilled": "Un présage s’accomplit",
@@ -1002,6 +1006,7 @@
   "campaign.mark.rival.ahead": "En tête",
   "campaign.mark.rival.behind": "Distancés",
   "campaign.mark.rival.beaten": "Vaincus",
+  "campaign.mark.rival.glimpsed": "Aperçus de loin",
   "campaign.quest.side": "Pistes secondaires",
   "campaign.quest.hand": "Quelqu’un derrière eux",
   "campaign.quest.hand.named": "La main cachée : {name}",
@@ -1183,5 +1188,11 @@
   "campaign.quest.personal.open": "Ouvrir {title}, quête personnelle que porte {name}",
   "campaign.quest.personal.of": "Quête personnelle que porte {name}",
   "campaign.quest.personal.figure": "Une rencontre sur la route : {figure}.",
-  "campaign.thread.chip": "Quête personnelle : {title}"
+  "campaign.thread.chip": "Quête personnelle : {title}",
+  "campaign.rivalry.hostile": "La compagnie s’en est fait un ennemi.",
+  "campaign.rivalry.debt": "Une dette envers cette personne n’a jamais été payée.",
+  "campaign.rivalry.affront": "Un affront n’a pas été oublié.",
+  "campaign.rivalry.race": "Une course perdue contre la compagnie.",
+  "campaign.rivalry.promise": "La compagnie n’a pas tenu parole.",
+  "campaign.rivalry.hidden": "Cette personne œuvrait contre la compagnie depuis le début."
 }

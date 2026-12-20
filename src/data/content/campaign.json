@@ -627,6 +627,26 @@
     "rumours": {
       "adversary": 0.35,
       "follow": 0.85
+    },
+    "rivals": {
+      "hidden": 0.45,
+      "become": {
+        "from": 0,
+        "step": 0.2,
+        "power": 1.2,
+        "ceiling": 0.8
+      },
+      "allyFactor": 0.6,
+      "ease": {
+        "from": 0,
+        "step": 0.15,
+        "ceiling": 0.7
+      },
+      "race": 0.25,
+      "grievance": {
+        "hostile": 1,
+        "debt": 2
+      }
     }
   },
   "situations": [
@@ -27366,7 +27386,8 @@
           ],
           "dialogue": true
         }
-      }
+      },
+      "until": 27
     },
     {
       "id": "rv-race",
@@ -52139,6 +52160,1129 @@
               }
             }
           ]
+        }
+      }
+    },
+    {
+      "id": "rv-meet-27",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["opening", "middle", "twist"],
+      "start": "start",
+      "family": "standing",
+      "since": 27,
+      "acts": ["lead", "hunt"],
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "share",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rival": "met"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rival": "met"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "rival": "ahead"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "rival": "ahead"
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "warn",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "intimidation",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rival": "behind"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rival": "met"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "rival": "ahead"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "rival": "ahead"
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "dialogue": true
+        }
+      },
+      "when": {
+        "rival": "glimpsed"
+      }
+    },
+    {
+      "id": "rv-glimpse-dust",
+      "kind": "discovery",
+      "scope": "personal",
+      "stages": ["opening", "middle"],
+      "acts": ["lead", "hunt"],
+      "since": 27,
+      "start": "start",
+      "places": ["road", "river", "forest", "mountain"],
+      "when": {
+        "rival": "none"
+      },
+      "weight": 1.5,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "watch",
+              "approach": "finesse",
+              "difficulty": 0,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rival": "glimpsed"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rival": "glimpsed"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "rival": "glimpsed"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "rival": "glimpsed"
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "push",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "rival": "glimpsed"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rv-glimpse-ashes",
+      "kind": "discovery",
+      "scope": "personal",
+      "stages": ["opening", "middle"],
+      "acts": ["lead", "hunt"],
+      "since": 27,
+      "start": "start",
+      "places": ["forest", "mountain", "marsh", "river"],
+      "when": {
+        "rival": "none"
+      },
+      "weight": 1.5,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "watch",
+              "approach": "finesse",
+              "difficulty": 0,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rival": "glimpsed"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rival": "glimpsed"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "rival": "glimpsed"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "rival": "glimpsed"
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "push",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "rival": "glimpsed"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rv-glimpse-inn",
+      "kind": "discovery",
+      "scope": "personal",
+      "stages": ["opening", "middle"],
+      "acts": ["lead", "hunt"],
+      "since": 27,
+      "start": "start",
+      "places": ["road", "town"],
+      "when": {
+        "rival": "none"
+      },
+      "weight": 1.5,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "watch",
+              "approach": "finesse",
+              "difficulty": 0,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rival": "glimpsed"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rival": "glimpsed"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "rival": "glimpsed"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "rival": "glimpsed"
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "push",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "rival": "glimpsed"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cast-stranger-ford",
+      "kind": "journey",
+      "scope": "personal",
+      "stages": ["opening", "middle"],
+      "acts": ["lead", "hunt"],
+      "since": 27,
+      "start": "start",
+      "when": {
+        "cast": ["stranger"]
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "pay",
+              "approach": "words",
+              "difficulty": 0,
+              "needs": {
+                "gold": 6
+              },
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "gold": -6
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "haggle",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": -2
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": -3
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "grievance": 1,
+                      "why": "affront"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -6
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "promise",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "grievance": 2,
+                      "why": "promise"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "dialogue": true
+        }
+      }
+    },
+    {
+      "id": "cast-stranger-race",
+      "kind": "journey",
+      "scope": "personal",
+      "stages": ["opening", "middle"],
+      "acts": ["lead", "hunt"],
+      "since": 27,
+      "start": "start",
+      "when": {
+        "cast": ["stranger"]
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "race",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "athletics",
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "grievance": 2,
+                      "why": "race"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "grievance": 1,
+                      "why": "race"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "share",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "attitude": 2
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "dialogue": true
+        }
+      }
+    },
+    {
+      "id": "cast-stranger-boast",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["opening", "middle"],
+      "acts": ["lead", "hunt"],
+      "since": 27,
+      "start": "start",
+      "when": {
+        "cast": ["stranger"]
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "mock",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "deception",
+              "clashes": ["good"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "grievance": 2,
+                      "why": "affront"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "grievance": 1,
+                      "why": "affront"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "drink",
+              "approach": "words",
+              "difficulty": 0,
+              "needs": {
+                "gold": 2
+              },
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "gold": -2
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "ignore",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ],
+          "dialogue": true
+        }
+      }
+    },
+    {
+      "id": "cast-stranger-plea",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["opening", "middle"],
+      "acts": ["lead", "hunt"],
+      "since": 27,
+      "start": "start",
+      "when": {
+        "cast": ["stranger"]
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "help",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "attitude": 2
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "later",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "grievance": 2,
+                      "why": "promise"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "refuse",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "grievance": 1,
+                      "why": "affront"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "dialogue": true
+        }
+      }
+    },
+    {
+      "id": "cast-rival-unmask-road",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "acts": ["hunt"],
+      "since": 27,
+      "start": "start",
+      "when": {
+        "cast": ["rival"],
+        "hidden": true
+      },
+      "weight": 0.8,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "confront",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "intimidation",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "turn",
+              "approach": "finesse",
+              "difficulty": 0,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "let",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "dialogue": true
+        }
+      }
+    },
+    {
+      "id": "cast-rival-unmask-camp",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "acts": ["hunt"],
+      "since": 27,
+      "start": "start",
+      "when": {
+        "cast": ["rival"],
+        "hidden": true
+      },
+      "weight": 0.8,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "confront",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "intimidation",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "turn",
+              "approach": "finesse",
+              "difficulty": 0,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "let",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "dialogue": true
+        }
+      }
+    },
+    {
+      "id": "cast-rival-unmask-paymaster",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "acts": ["hunt"],
+      "since": 27,
+      "start": "start",
+      "when": {
+        "cast": ["rival"],
+        "hidden": true
+      },
+      "weight": 0.8,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "confront",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "intimidation",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "turn",
+              "approach": "finesse",
+              "difficulty": 0,
+              "skill": "deception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "let",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "dialogue": true
         }
       }
     }

@@ -386,6 +386,20 @@ export const effectText = (
         label: t(effect.fulfilled ? 'effect.omen.fulfilled' : 'effect.omen'),
         hint: t('campaign.hint.omen'),
       };
+    case 'rivalry':
+      return {
+        label: t('effect.rivalry', {
+          name: castMember(campaign, effect.cast)?.npc.firstName ?? '',
+        }),
+        hint: t(`campaign.rivalry.${effect.why}`),
+      };
+    case 'rivalWon':
+      return {
+        label: t('effect.rivalWon', {
+          name: castMember(campaign, effect.cast)?.npc.firstName ?? '',
+        }),
+        hint: t('campaign.hint.attitude'),
+      };
   }
 };
 
@@ -453,6 +467,8 @@ export const isBad = (effect: AppliedEffect) => {
       return true;
     case 'rival':
       return effect.fortune === 'ahead';
+    case 'rivalry':
+      return true;
     default:
       return false;
   }
