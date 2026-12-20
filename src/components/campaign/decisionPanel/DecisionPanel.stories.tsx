@@ -114,6 +114,10 @@ export const Town: Story = { args: { decision: decisionOf(townCampaign()) } };
 export const Village: Story = {
   args: { decision: decisionOf(townCampaign(3)) },
 };
+/** Maintainer feedback: a "!" on a building where something waits. */
+export const VillageWithStory: Story = {
+  args: { decision: decisionOf(townCampaign(3)), waiting: new Set(['shrine']) },
+};
 export const Merchant: Story = {
   args: { decision: decisionOf(shopCampaign('merchant')) },
 };

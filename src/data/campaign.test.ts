@@ -337,6 +337,17 @@ describe('campaign content (spec 018)', () => {
     }
   });
 
+  it('leaves no English in the French texts (maintainer feedback: an untranslated clue)', () => {
+    for (const [path, text] of strings(fr)) {
+      expect(text, path).not.toMatch(
+        /\b(the|and|with|what|their|your|you|was)\b/,
+      );
+    }
+    for (const [path, text] of strings(en)) {
+      expect(text, path).not.toMatch(/\b(les|une|est|vous|dans|avec)\b/);
+    }
+  });
+
   it('never makes a participle or adjective agree with a name whose gender it cannot know', () => {
     // "{actor} est allé", "{villain} n'est pas resté", "{actor} revient fatigué": the name's gender varies, so such
     // texts say it otherwise (or use a {{actor:m|f|n}} selection). Spec 022: more verbs and placeholders.

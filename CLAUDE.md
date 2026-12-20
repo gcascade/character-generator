@@ -923,6 +923,22 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   the fate in words. Stub `rivalLairCampaign(outcome)` (seeded search), `castFatesCampaign()`; tests
   `campaign.rivalEnds.test.ts`.
 
+## Campaign playtest fixes (maintainer feedback, rules 29)
+
+- `PLOT_RULES = 29`; rules-28 arcs are recorded in `src/content/__fixtures__/campaigns-024-rules28.json` and replayed
+  exactly. `hasSpentClues` = rules ≥ 29: a clue's option played once in a scene (a duel's later ground comes back to its
+  node) gives its slot back to the ordinary option (`withClueSlots`).
+- Rendering only: a duel exchange that wounds one member says where (`duel.wound.<part>`); an adversary who is not
+  losing bargains from strength (`duel.bargain.strong`); the hand's traces never repeat a text (`traceTexts`, four
+  texts per kind) and its naming line tells how the name came out; the journal names it without its epithet
+  ("Behind them: …"); the sworn enemy's hints no longer tell how to end it nor give a number. Side leads, traces and
+  shadows have their own bullets (no "?").
+- Town: `storiesWaiting(state, campaign)` gives the buildings whose entry starts a scene (the same draw as entering);
+  `DecisionPanel` marks them with "!" (`waiting`). The page only rolls the dice for an entry the choice made
+  (leaving a shop after a rolled scene does not roll again).
+- French texts never keep English words (data test). Settings shows the build date, commit (Vite `define`
+  `__APP_BUILD__`, `src/version.ts`) and the campaign rules version.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

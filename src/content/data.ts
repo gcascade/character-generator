@@ -761,8 +761,12 @@ export type CampaignTexts = {
     exchange: Record<RolledOutcome, string[]>;
     /** A blow that wounds the whole company, by the part hurt (no placeholder). */
     everyone: Record<'leg' | 'arm' | 'head', string>;
+    /** Maintainer feedback: one member wounded by an exchange, told (`{actor}` = the wounded). */
+    wound?: Record<'leg' | 'arm' | 'head', string>;
     bargain: {
       offer: Record<'debt' | 'vow' | 'curse', string[]>;
+      /** Maintainer feedback: the same offers from an adversary who is not losing. */
+      strong?: Record<'debt' | 'vow' | 'curse', string[]>;
       options: { accept: string; refuse: string };
       told: { accept: string[]; refuse: string[] };
     };

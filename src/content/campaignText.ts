@@ -40,7 +40,8 @@ import { renderCharacter } from './character';
 import { label } from './labels';
 import { createRandom } from './random';
 import { cluesFor, foundOfKind, shownOptions } from './campaignClues';
-import { handName, handSign, hintText } from './campaignHand';
+import { fightBalance } from './campaignDuel';
+import { handName, handSign, hintText, traceTexts } from './campaignHand';
 import { skyModifiers } from './campaignSky';
 import { schemeStage } from './campaignAdversary';
 import { standingOf } from './campaignMarks';
@@ -466,7 +467,13 @@ export const renderDecision = (
     const random = createRandom(`${campaign.seed}:duel:offer:${state.index}`);
     const prompt =
       pending.kind === 'bargain'
-        ? random.pick(duel.bargain.offer[bargainMark(campaign, state.arc)])
+        ? random.pick(
+            // Maintainer feedback: an adversary who is not losing bargains from strength, never begs.
+            (state.duel &&
+              fightBalance(state.duel) !== 'losing' &&
+              duel.bargain.strong?.[bargainMark(campaign, state.arc)]) ||
+              duel.bargain.offer[bargainMark(campaign, state.arc)],
+          )
         : random.pick(duel.surrender.offer);
     const labels: Record<string, string> =
       pending.kind === 'bargain'
@@ -684,11 +691,27 @@ export const renderDecision = (
  * Maintainer feedback: a duel's words name one fighter, so a blow that wounds the whole company says so (the scene's
  * own outcome, which told it, is not shown during an exchange).
  */
-const everyoneHurt = (entry: Entry, locale: Locale) => {
+const everyoneHurt = (
+  entry: Entry,
+  locale: Locale,
+  state: CampaignState,
+  campaign: Campaign,
+  arc: number,
+) => {
   const wounds = entry.effects.filter((e) => e.kind === 'wound');
-  if (new Set(wounds.map((e) => e.member)).size < 2) return '';
-  const part = wounds[0].kind === 'wound' ? wounds[0].wound : undefined;
-  return (part && CAMPAIGN_TEXTS[locale].duel.everyone[part]) ?? '';
+  if (!wounds.length || wounds[0].kind !== 'wound') return '';
+  const part = wounds[0].wound;
+  if (new Set(wounds.map((e) => e.member)).size >= 2)
+    return CAMPAIGN_TEXTS[locale].duel.everyone[part] ?? '';
+  // Maintainer feedback: a single wound says where the blow landed, so the chip that follows has a reason.
+  const line = CAMPAIGN_TEXTS[locale].duel.wound?.[part];
+  return line
+    ? fill(
+        line,
+        namesFor(state, campaign, { actor: wounds[0].member }),
+        villainOf(campaign, arc, locale),
+      )
+    : '';
 };
 
 /**
@@ -907,7 +930,7 @@ export const renderEntry = (
     return [
       told,
       ...clueLines(entry, campaign, locale),
-      ...handLines(entry, campaign, locale),
+      ...handLines(entry, campaign, locale, state),
       costLine(entry, state, campaign, locale, arc),
       afflictionLine(entry, state, campaign, locale),
     ]
@@ -993,7 +1016,7 @@ export const renderEntry = (
           createRandom(`${campaign.seed}:duel:text:${entry.index}`).pick(
             CAMPAIGN_TEXTS[locale].duel[told][entry.outcome] ?? [''],
           ),
-          everyoneHurt(entry, locale),
+          everyoneHurt(entry, locale, state, campaign, arc),
         ]
           .filter(Boolean)
           .join(' ')
@@ -1027,7 +1050,7 @@ export const renderEntry = (
     // Spec 022 stage 1: what was found, and what was learned, in full.
     lootLine(entry, campaign, locale),
     ...clueLines(entry, campaign, locale),
-    ...handLines(entry, campaign, locale),
+    ...handLines(entry, campaign, locale, state),
     hintLine(entry, campaign, locale, arc),
     costLine(entry, state, campaign, locale, arc),
     afflictionLine(entry, state, campaign, locale),
@@ -1357,10 +1380,22 @@ export const hintLine = (
 };
 
 /** Spec 023 stage 3: a trace of the hidden hand, told in words right after what revealed it. */
-export const handLines = (entry: Entry, campaign: Campaign, locale: Locale) =>
-  entry.effects.flatMap((e) =>
-    e.kind === 'hand' ? [hintText(campaign, e.hint, e.variant, locale)] : [],
+export const handLines = (
+  entry: Entry,
+  campaign: Campaign,
+  locale: Locale,
+  state?: CampaignState,
+) => {
+  const drawn = entry.effects.flatMap((e) => (e.kind === 'hand' ? [e] : []));
+  if (!drawn.length) return [];
+  // Never the same words twice: the traces found up to this one, told as the journal tells them.
+  const hints = state?.hand?.hints.filter((h) => h.index <= entry.index) ?? [];
+  if (hints.filter((h) => h.index === entry.index).length !== drawn.length)
+    return drawn.map((e) => hintText(campaign, e.hint, e.variant, locale));
+  return traceTexts(campaign, hints, locale).filter(
+    (_, i) => hints[i].index === entry.index,
   );
+};
 
 /** Spec 022 stage 1: a clue found in a scene is told in full at once (every rules version: rendering only). */
 export const clueLines = (entry: Entry, campaign: Campaign, locale: Locale) =>

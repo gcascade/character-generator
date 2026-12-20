@@ -81,6 +81,35 @@ export const hintText = (
     .replaceAll('{Sign}', capitalised(handSign(campaign, locale)));
 };
 
+/**
+ * Every trace in words, none told twice: a trace whose text was already told takes the next of its kind's texts
+ * (rendering only; the variant drawn stays what it was).
+ */
+export const traceTexts = (
+  campaign: Campaign,
+  hints: { kind: HandHint; variant: number }[],
+  locale: Locale,
+) => {
+  const used = new Map<HandHint, Set<number>>();
+  return hints.map((h) => {
+    const count = Math.max(
+      1,
+      CAMPAIGN_TEXTS[locale].hand?.hints[h.kind]?.length ?? 0,
+    );
+    const taken = used.get(h.kind) ?? new Set<number>();
+    used.set(h.kind, taken);
+    let variant = h.variant % count;
+    for (let step = 0; step < count && taken.has(variant); step++)
+      variant = (variant + 1) % count;
+    taken.add(variant);
+    return hintText(campaign, h.kind, variant, locale);
+  });
+};
+
+/** The mastermind's name alone, without the epithet (the journal's heading). */
+export const handShortName = (campaign: Campaign, locale: Locale) =>
+  CAMPAIGN_TEXTS[locale].villains[handOf(campaign).id]?.name ?? '';
+
 const capitalised = (text: string) =>
   text ? text[0].toUpperCase() + text.slice(1) : text;
 

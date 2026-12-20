@@ -1,3 +1,4 @@
+import { PLOT_RULES } from '../../content/campaignPlot';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
@@ -36,6 +37,13 @@ describe('Settings', () => {
     sessionStorage.clear();
   });
   afterEach(() => vi.unstubAllGlobals());
+
+  it('shows the version: build date, commit and campaign rules', () => {
+    renderSettings();
+    const section = screen.getByRole('region', { name: 'Version' });
+    expect(section).toHaveTextContent(/Built on \d{4}-\d{2}-\d{2} from commit/);
+    expect(section).toHaveTextContent(`Campaign rules: version ${PLOT_RULES}`);
+  });
 
   it('defaults to "No AI" with no provider fields', () => {
     renderSettings();

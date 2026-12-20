@@ -216,6 +216,23 @@ describe('DecisionPanel (spec 018)', () => {
     expect(onChoose).toHaveBeenCalledWith(state.pending!.options.length - 1);
   });
 
+  it('marks a building where something waits with a "!" (maintainer feedback)', () => {
+    const { campaign, state } = townCampaign(3);
+    render(
+      <DecisionPanel
+        decision={renderDecision(state, campaign, 'en')!}
+        onChoose={vi.fn()}
+        waiting={new Set(['shrine'])}
+      />,
+    );
+    expect(screen.getByRole('button', { name: /Shrine/ })).toHaveTextContent(
+      /!\s*Something is happening here/,
+    );
+    expect(
+      screen.getByRole('button', { name: /Tavern/ }),
+    ).not.toHaveTextContent('Something is happening here');
+  });
+
   it('asks a capital’s visitors which district to walk to, then lists its buildings (spec 021 stage 6)', async () => {
     const { campaign, state } = townCampaign(17, true);
     const onChoose = vi.fn();

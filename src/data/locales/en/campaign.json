@@ -18021,7 +18021,7 @@
       ],
       "announce-duel-bargain": [
         "{villain} calls a halt and offers terms.",
-        "The enemy lowers the blade, and speaks of a bargain.",
+        "The fighting stops for a breath: {villain} wants to talk.",
         "\"Wait,\" says {villain}. \"Let us talk.\""
       ],
       "announce-duel-surrender": [
@@ -18120,8 +18120,8 @@
         "Doors close quietly in {place} as the company passes."
       ],
       "announce-hand-named": [
-        "The traces meet at last. Behind every adversary stood one name: {hand}.",
-        "The sign has a name now, and the company knows it: {hand}."
+        "Pieced together, the traces finally give something up: a seal-maker remembers the buyer, a ledger is signed in full. Behind every adversary stood one name: {hand}.",
+        "One trace too many: the mark leads to a house, the house to a name. The sign belongs to {hand}."
       ],
       "announce-hand-buyAlly": [
         "Gold from far away has found {npc}. The company has one friend fewer.",
@@ -18389,8 +18389,8 @@
       ],
       "announce-duel-bargain": [
         "Hear the serpent’s voice! {villain} offers a bargain!",
-        "The enemy, fearing the end, would trade for life!",
-        "{villain} lowers the blade and speaks of terms!"
+        "The blades stop, and the enemy names a price!",
+        "{villain} speaks of terms over the clash of steel!"
       ],
       "announce-duel-surrender": [
         "Behold! {villain} kneels before the heroes!",
@@ -18485,8 +18485,8 @@
         "A shadow falls on {place}, and its people turn their faces from the company."
       ],
       "announce-hand-named": [
-        "Hear it, and remember: behind every shadow the company fought stood {hand}!",
-        "The veil tears at last, and a name thunders across the land: {hand}!"
+        "Mark by mark, the trail climbs to its source, and a name thunders across the land: {hand}!",
+        "The seals, the ledgers, the whispers all point one way at last: behind every shadow stood {hand}!"
       ],
       "announce-hand-buyAlly": [
         "Gold, cold gold, has bought {npc}. A friend is lost to the darkness!",
@@ -18833,8 +18833,8 @@
         "{Place} watched the whole thing. From the windows. With opinions."
       ],
       "announce-hand-named": [
-        "Surprise: there was a boss behind the bosses. Meet {hand}.",
-        "All those villains, and one signature at the bottom: {hand}. Charming."
+        "Turns out the mysterious sign has a shop that sold it, and the shop kept receipts. Meet {hand}.",
+        "All those villains, one signature, and one careless clerk who wrote the full name down: {hand}. Charming."
       ],
       "announce-hand-buyAlly": [
         "{npc} found a better offer. Loyalty is so expensive these days.",
@@ -20270,73 +20270,73 @@
     "clue-hand-grey-chancellor-weakness": {
       "found": "Maudrel Quill's power is paper: burn the registers in the chancery vault and half the realm forgets it owes him anything.",
       "unknown": "What {villain} fears remains in shadow.",
-      "option": "Le pouvoir de Maudrel Quill est fait de papier : brûlez les registres du caveau de la chancellerie, et la moitié du royaume oublie ce qu'elle lui doit.",
+      "option": "Aim at the registers, not the man",
       "study": "An old clerk says the vault's ink was mixed with lamp oil, so that the registers burn at a touch."
     },
     "clue-hand-grey-chancellor-wayIn": {
       "found": "The chancery has a door for petitioners that nobody guards: it opens at the hour of the bells.",
       "unknown": "The way into the enemy's refuge is still unknown.",
-      "option": "La chancellerie a une porte des suppliques que personne ne garde : elle s'ouvre à l'heure des cloches.",
+      "option": "Come in through the petitioners' door",
       "study": "The bells of the chancery ring a little early on feast days: the door is open longer."
     },
     "clue-hand-grey-chancellor-insideAlly": {
       "found": "A secretary who copies the Chancellor's letters has kept a copy of each, and is afraid.",
       "unknown": "Whether anyone close to the enemy would turn is still unknown.",
-      "option": "Un secrétaire qui recopie les lettres du Chancelier en a gardé un double de chacune, et il a peur.",
+      "option": "Ask the frightened secretary for the copies",
       "study": "The secretary's sister lives in the lower town; a word from her would be enough."
     },
     "clue-hand-grey-chancellor-truePlan": {
       "found": "Every villain the company faced was paid to weaken the crown, so that a chancellor could save it.",
       "unknown": "What {villain} truly intends remains in shadow.",
-      "option": "Chaque adversaire affronté par la compagnie était payé pour affaiblir la couronne, afin qu'un chancelier puisse la sauver.",
+      "option": "Show the council who paid for its troubles",
       "study": "The payments went through a single counting house, and its books are still kept."
     },
     "clue-hand-thorn-mother-weakness": {
       "found": "Ysolde Brack's briars drink from a single root under her hall: cut it, and every thorn in the land withers.",
       "unknown": "What {villain} fears remains in shadow.",
-      "option": "Les ronces d'Ysolde Brack boivent à une seule racine sous sa halle : tranchez-la, et chaque épine du pays se fane.",
+      "option": "Cut the root beneath the hall",
       "study": "A woodcutter swears the root bleeds sap that burns like acid: gloves of oiled leather keep the hands whole."
     },
     "clue-hand-thorn-mother-wayIn": {
       "found": "A dry streambed runs under the thorn wall; the briars never grow where water once ran.",
       "unknown": "The way into the enemy's refuge is still unknown.",
-      "option": "Un lit de ruisseau à sec passe sous le mur d'épines : les ronces ne poussent jamais là où l'eau a coulé.",
+      "option": "Follow the dry streambed under the wall",
       "study": "The streambed floods with the first autumn rain: it has to be taken before."
     },
     "clue-hand-thorn-mother-insideAlly": {
       "found": "One of the Thorn Mother's wards was a child stolen from a village, and still remembers the way home.",
       "unknown": "Whether anyone close to the enemy would turn is still unknown.",
-      "option": "L'un des pupilles de la Mère des ronces est un enfant volé à un village, qui se souvient encore du chemin du retour.",
+      "option": "Remind the stolen ward of home",
       "study": "The ward still hums a lullaby from that village; whoever sings it back will be listened to."
     },
     "clue-hand-thorn-mother-truePlan": {
       "found": "The villains the company faced were all promised a forest of their own, once the briars had taken everything.",
       "unknown": "What {villain} truly intends remains in shadow.",
-      "option": "Les adversaires affrontés par la compagnie s'étaient tous vu promettre une forêt à eux, une fois que les ronces auraient tout pris.",
+      "option": "Tell her servants what was really promised",
       "study": "The promises were carved on wooden tokens; the company has seen one already, without knowing it."
     },
     "clue-hand-pale-cartographer-weakness": {
       "found": "Corvane Hesk's maps only hold while the master chart is whole: a single tear in it undoes the rest.",
       "unknown": "What {villain} fears remains in shadow.",
-      "option": "Les cartes de Corvane Hesk ne tiennent que tant que la carte mère est intacte : une seule déchirure défait toutes les autres.",
+      "option": "Tear the master chart",
       "study": "The master chart is drawn on calfskin and fears water more than blades."
     },
     "clue-hand-pale-cartographer-wayIn": {
       "found": "The observatory can be reached by an old survey path that no new map shows.",
       "unknown": "The way into the enemy's refuge is still unknown.",
-      "option": "On peut atteindre l'observatoire par un ancien sentier d'arpenteur qu'aucune nouvelle carte ne montre.",
+      "option": "Take the old survey path",
       "study": "The survey path is marked by cairns every hundred steps, and the cairns are still there."
     },
     "clue-hand-pale-cartographer-insideAlly": {
       "found": "An apprentice copies the new maps by night and leaves one true line in each, out of shame.",
       "unknown": "Whether anyone close to the enemy would turn is still unknown.",
-      "option": "Un apprenti recopie les nouvelles cartes la nuit et y laisse une ligne vraie dans chacune, par honte.",
+      "option": "Find the apprentice who leaves true lines",
       "study": "The true lines all point to the same inn, where the apprentice drinks alone."
     },
     "clue-hand-pale-cartographer-truePlan": {
       "found": "The villains the company faced were each given a map: a land redrawn for them alone, once the old one was erased.",
       "unknown": "What {villain} truly intends remains in shadow.",
-      "option": "Les adversaires affrontés par la compagnie avaient chacun reçu une carte : un pays redessiné pour eux seuls, une fois l'ancien effacé.",
+      "option": "Show the servants their maps are lies",
       "study": "Every map given out bears a torn edge; pressed together, they show the same lie."
     }
   },
@@ -21097,6 +21097,20 @@
           "The company answers with steel. {villain} curses, and the fight goes on.",
           "No bargains. {villain} has heard the answer, and raises the blade again."
         ]
+      },
+      "strong": {
+        "debt": [
+          "{villain} holds the company at blade's length. \"You are beaten, and you know it. Walk away, take this purse for your silence, and one day you will repay me.\"",
+          "\"I could finish this,\" says {villain}, \"but the dead pay no debts. Take my gold, go, and remember who let you live.\""
+        ],
+        "vow": [
+          "{villain} lowers the blade only a little. \"Swear never to hunt me again, and you leave here alive. Refuse, and nobody leaves.\"",
+          "\"Your word,\" says {villain}, standing over the company, \"that you will never cross my road again. That is the price of your lives.\""
+        ],
+        "curse": [
+          "{villain} smiles over the fallen. \"I could end you now. Instead, go, and carry something of mine with you for ever.\"",
+          "\"Yield,\" says {villain}, \"and you live, marked. Fight on, and the mark will be the least of it.\""
+        ]
       }
     },
     "surrender": {
@@ -21123,6 +21137,11 @@
       "leg": "The blow lands on everyone: the whole company limps away from it.",
       "arm": "The blow lands on everyone: every arm in the company is bruised.",
       "head": "The blow lands on everyone: the whole company reels from it."
+    },
+    "wound": {
+      "leg": "The riposte catches {actor} in the leg, and every step now costs.",
+      "arm": "The riposte bites into the arm of {actor}, and the next blow will come slower.",
+      "head": "The riposte strikes {actor} on the head, and the world swims for a moment."
     }
   },
   "costs": {
@@ -22372,23 +22391,33 @@
     "hints": {
       "seal": [
         "On the orders the company found, the same mark again: {sign}.",
-        "{Sign}, pressed into wax: someone signs for more than one villain."
+        "{Sign}, pressed into wax: someone signs for more than one villain.",
+        "The wax again shows {sign}, pressed by a hand used to giving orders.",
+        "Even the seal on a sack of coin bears {sign}: someone pays and signs."
       ],
       "whisper": [
         "Before the end, the adversary whispered that it had only ever served; the name stayed unsaid.",
-        "A last word, half a name, and a look towards someone who was not there."
+        "A last word, half a name, and a look towards someone who was not there.",
+        "The adversary's last breath carried a plea to someone far away, not to the company.",
+        "In the end the adversary laughed: the company had only beaten the servant."
       ],
       "double": [
         "The lieutenant admits serving two masters, and fears the second far more than the first.",
-        "Questioned, the lieutenant shows {sign} sewn inside a sleeve, and says nothing more."
+        "Questioned, the lieutenant shows {sign} sewn inside a sleeve, and says nothing more.",
+        "The lieutenant swears the orders came from further off, under {sign}.",
+        "Pressed hard, the lieutenant only says that the real master never shows a face."
       ],
       "ledger": [
         "A ledger shows payments from far away, each marked with {sign}.",
-        "Someone has been paying for all of this; the receipts all bear the same mark."
+        "Someone has been paying for all of this; the receipts all bear the same mark.",
+        "The accounts balance only with gold from elsewhere, each sum marked {sign}.",
+        "Someone settled the adversary's debts in advance, and signed the receipt with {sign}."
       ],
       "rumour": [
         "People speak low of someone higher up, whose sign is {sign}.",
-        "In the inns they say the villains come and go, but the one who pays them stays."
+        "In the inns they say the villains come and go, but the one who pays them stays.",
+        "A carter swears he carried letters sealed with {sign} to more than one master.",
+        "Old folk say this has happened before: villains rise, and the same hand pays them."
       ]
     },
     "epilogue": {

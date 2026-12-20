@@ -2,6 +2,7 @@ import {
   applyEffects,
   beginSituation,
   choose,
+  storiesWaiting,
   serviceDecision,
   startCampaign,
   startState,
@@ -935,4 +936,42 @@ export const rivalLairCampaign = (
     }
   }
   throw new Error(`no lair ${outcome}`);
+};
+
+/**
+ * Maintainer feedback, played for real: the company entered a building where a scene waited, played it with rolls,
+ * and is back among the building's services (or the town's buildings).
+ */
+export const shopAfterRoll = () => {
+  for (let n = 0; n < 40; n++) {
+    let played = searchPlay((s) => s.pending?.kind === 'town', `town-${n}`, 40);
+    // In a town of several districts, walk into one first.
+    const walk = played.state.pending!.options.find(
+      (o) => o.service === 'district',
+    );
+    if (walk && !played.state.pending!.options.some((o) => o.building))
+      played = choose(played.campaign, played.state, walk.index);
+    if (played.state.pending?.kind !== 'town') continue;
+    const building = [...storiesWaiting(played.state, played.campaign)][0];
+    if (!building) continue;
+    const at = played.state.pending!.options.findIndex(
+      (o) => o.building === building && !o.service,
+    );
+    played = choose(played.campaign, played.state, at);
+    for (let step = 0; step < 8; step++) {
+      const pending = played.state.pending;
+      if (!pending || pending.kind === 'service' || pending.kind === 'town')
+        break;
+      const option =
+        pending.options.find((o) => o.available && o.chance !== undefined) ??
+        pending.options.find((o) => o.available)!;
+      played = choose(played.campaign, played.state, option.index);
+    }
+    const last = played.state.history.findLast(
+      (e) => e.kind !== 'announcement',
+    );
+    if (played.state.pending?.kind === 'service' && last?.roll !== undefined)
+      return played;
+  }
+  throw new Error('no shop after a roll found');
 };

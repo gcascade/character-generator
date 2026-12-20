@@ -972,9 +972,9 @@
   "effect.lieutenant.unmet": "{name}",
   "campaign.hint.lieutenant": "One of the adversary's people. Beaten, they never come back; spared or escaped, they may cross the company's road again.",
   "effect.sworn": "{name} swears the company's ruin",
-  "campaign.hint.sworn": "Someone now wants revenge: expect them to come back, on the road or in town, until amends are made.",
+  "campaign.hint.sworn": "Someone now wants revenge: expect them to come back, on the road or in town.",
   "campaign.sworn.label": "Sworn enemy: {name}",
-  "campaign.sworn.hint": "{name} has sworn the company’s ruin and will come back to strike, on the road or in town: −5 to social skills. Making amends ends it.",
+  "campaign.sworn.hint": "{name} has sworn the company’s ruin and will come back to strike, on the road or in town. The bad word spread about the company makes every talk harder.",
   "effect.amends": "{name} lets the grudge go",
   "effect.injury": "{name}: {injury}, for good",
   "campaign.hint.injury": "A lasting injury: it never heals, and some rolls feel it.",
@@ -1021,7 +1021,7 @@
   "campaign.mark.rival.fallen": "Broken",
   "campaign.quest.side": "Side leads",
   "campaign.quest.hand": "Someone behind them",
-  "campaign.quest.hand.named": "The hidden hand: {name}",
+  "campaign.quest.hand.named": "Behind them: {name}",
   "campaign.bar.label": "The company's state",
   "campaign.bar.journal": "Journal",
   "campaign.bar.map": "Map",
@@ -1207,5 +1207,10 @@
   "campaign.rivalry.race": "They lost a race to the company.",
   "campaign.rivalry.promise": "The company broke its word to them.",
   "campaign.rivalry.hidden": "They were working against the company all along.",
-  "arcEnd.title.bittersweet.rivals": "A bitter victory: the prize taken from the rivals"
+  "arcEnd.title.bittersweet.rivals": "A bitter victory: the prize taken from the rivals",
+  "campaign.town.waiting": "Something is happening here",
+  "settings.version.title": "Version",
+  "settings.version.build": "Built on {date} from commit",
+  "settings.version.dev": "(local build)",
+  "settings.version.rules": "Campaign rules: version {rules}"
 }

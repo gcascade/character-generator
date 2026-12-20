@@ -6516,6 +6516,24 @@ const resolveTown = (
   const first = !town.entered.includes(building);
   if (first) town.entered.push(building);
   // Sometimes the building has a story of its own (once per visit).
+  const story = first && buildingStory(state, campaign, building);
+  if (story) {
+    startSituation(state, campaign, story.situation, story.random, true);
+    return true;
+  }
+  state.pending = serviceDecision(state, campaign, building);
+  return true;
+};
+
+/**
+ * The story a building tells on entering it, if any (drawn on `${seed}:visit:<index>:<building>`; `state` as it is
+ * once the company stepped in). Returns the random stream so the scene goes on with it.
+ */
+const buildingStory = (
+  state: CampaignState,
+  campaign: Campaign,
+  building: BuildingKind,
+) => {
   const random = createRandom(
     `${campaign.seed}:visit:${state.index}:${building}`,
   );
@@ -6532,12 +6550,34 @@ const resolveTown = (
         state.told[s.id] !== state.arc &&
         fits(state, campaign, s),
     );
-  if (first && own.length && random.next() < T.buildingSituationChance) {
-    startSituation(state, campaign, random.pick(own), random, true);
-    return true;
+  if (!own.length || random.next() >= T.buildingSituationChance)
+    return undefined;
+  return { situation: random.pick(own), random };
+};
+
+/**
+ * Maintainer feedback: the buildings of a town decision where something waits on entering (a "!" on the row). The
+ * same draw as entering (the step it takes counted), so the mark never lies.
+ */
+export const storiesWaiting = (
+  state: CampaignState,
+  campaign: Campaign,
+): Set<string> => {
+  const waiting = new Set<string>();
+  const town = state.town;
+  if (state.pending?.kind !== 'town' || !town) return waiting;
+  for (const view of state.pending.options) {
+    const building = view.building;
+    if (!building || view.service || !view.available) continue;
+    if (town.entered.includes(building)) continue;
+    const stepped: CampaignState = {
+      ...state,
+      index: state.index + 1,
+      town: { ...town, building, entered: [...town.entered, building] },
+    };
+    if (buildingStory(stepped, campaign, building)) waiting.add(building);
   }
-  state.pending = serviceDecision(state, campaign, building);
-  return true;
+  return waiting;
 };
 
 const takeItem = (state: CampaignState, itemId: string, except?: string) => {

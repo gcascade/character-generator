@@ -17,7 +17,7 @@ import type {
   SceneOption,
 } from '../types/campaign';
 import { arcOf } from './campaign';
-import { hasSensibleClues, rulesOf } from './campaignPlot';
+import { hasSensibleClues, hasSpentClues, rulesOf } from './campaignPlot';
 import { CAMPAIGN } from './data';
 import { createRandom } from './random';
 
@@ -175,6 +175,24 @@ export const clueOpens = (
 ) => !option.needs?.clue || !!foundOfKind(campaign, state, option.needs.clue);
 
 /**
+ * Rules ≥ 29 (maintainer feedback): a trick a clue opened is done once played in this scene (a duel's later grounds
+ * come back to its node); its slot goes back to the ordinary option.
+ */
+const spent = (campaign: Campaign, state: CampaignState, option: SceneOption) =>
+  hasSpentClues(campaign, state.arc) &&
+  !!state.situation &&
+  state.log.some(
+    (e) => e.situationId === state.situation!.id && e.option === option.id,
+  );
+
+/** Whether a clue's option stands in its partner's place now. */
+const clueStands = (
+  campaign: Campaign,
+  state: CampaignState,
+  option: SceneOption,
+) => clueOpens(campaign, state, option) && !spent(campaign, state, option);
+
+/**
  * Which options of a node are shown: an option opened by a clue stands in its partner's place (`replaces`) once the
  * clue is found; otherwise the partner is shown and the opener is hidden. Views keep their indexes.
  */
@@ -189,12 +207,12 @@ export const withClueSlots = (
     const option = options[i];
     if (option.needs?.clue) {
       const partner = options.findIndex((o) => o.id === option.replaces);
-      return clueOpens(campaign, state, option) && partner >= 0
+      return clueStands(campaign, state, option) && partner >= 0
         ? { ...view, slot: partner }
         : { ...view, hidden: true, available: false, reason: 'hidden' };
     }
     const opener = options.find((o) => o.replaces === option.id);
-    return opener && clueOpens(campaign, state, opener)
+    return opener && clueStands(campaign, state, opener)
       ? { ...view, hidden: true, available: false, reason: 'hidden' }
       : view;
   });
