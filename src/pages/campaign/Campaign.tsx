@@ -8,7 +8,7 @@ import {
   useMediaQuery,
   useTheme,
 } from '@mui/material';
-import React, { FC, useEffect, useMemo, useState } from 'react';
+import React, { FC, useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router';
 import NarratorPicker from '../../components/arena/narratorPicker/NarratorPicker';
 import CampaignList from '../../components/campaign/campaignList/CampaignList';
@@ -26,6 +26,7 @@ import SharedArc from '../../components/campaign/sharedArc/SharedArc';
 import TabBar, {
   TAB_BAR_HEIGHT,
 } from '../../components/campaign/tabBar/TabBar';
+import IntroCards from '../../components/campaign/introCards/IntroCards';
 import TaleView, {
   type TaleLine,
 } from '../../components/campaign/taleView/TaleView';
@@ -63,6 +64,7 @@ import {
 } from '../../content/campaignText';
 import type { SpokenLine } from '../../components/campaign/dialogueView/DialogueView';
 import { keyedOptions, newsOf, type News } from '../../content/campaignView';
+import { meetingsOf, type Meeting } from '../../content/campaignIntros';
 import { renderParty } from '../../content/party';
 import {
   CAMPAIGN_PREFIX,
@@ -320,6 +322,19 @@ const Play: FC<{ id: string }> = ({ id }) => {
   /** What surrounds the scene: the state before the choice while the dice roll, else the current one. */
   const around = rolling && before ? before : state;
   const news = useNews(around, choseAt !== undefined);
+  // Spec 024 stage 2: the cards of people met since the last choice (on opening: those of the scene on the table).
+  const playingCampaign = playing?.campaign;
+  const metBefore = useMemo(
+    () =>
+      before && playingCampaign
+        ? new Set(meetingsOf(playingCampaign, before).map((m) => m.key))
+        : undefined,
+    [before, playingCampaign],
+  );
+  const newlyMet = useCallback(
+    (m: Meeting) => !metBefore?.has(m.key),
+    [metBefore],
+  );
   const { tell } = panels;
   useEffect(() => {
     // Stage 6, phone: a red dot on the tabs that hold something new.
@@ -516,6 +531,15 @@ const Play: FC<{ id: string }> = ({ id }) => {
                   step={SPEED_STEPS[playback.speed].chars}
                   onDone={() => setReadyAt(state.index)}
                 />
+                {ready && (
+                  // Spec 024 stage 2: who the company met since the last choice.
+                  <IntroCards
+                    campaign={campaign}
+                    state={state}
+                    from={metBefore ? 0 : state.history.length}
+                    only={newlyMet}
+                  />
+                )}
                 {state.pending?.kind === 'arcEnd' && (
                   <Typography variant="h5" component="p">
                     {t(endTitleKey(state, state.arc, state.pending.ending))}

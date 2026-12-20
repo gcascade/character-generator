@@ -29,6 +29,7 @@ import { DISPLAY_FONT } from '../../../themes/themes';
 import type { Campaign, CampaignState } from '../../../types/campaign';
 import CastList from '../castList/CastList';
 import CompanySheet from '../companySheet/CompanySheet';
+import IntroCards from '../introCards/IntroCards';
 import Journal from '../journal/Journal';
 
 type QuestJournalProps = {
@@ -393,7 +394,10 @@ const QuestJournal: FC<QuestJournalProps> = ({
     ) : tab === 'tale' ? (
       <Journal campaign={campaign} state={state} voice={voice} />
     ) : tab === 'encounters' ? (
-      <CastList campaign={campaign} state={state} />
+      <Box sx={{ display: 'grid', gap: 2 }}>
+        <IntroCards campaign={campaign} state={state} dense />
+        <CastList campaign={campaign} state={state} />
+      </Box>
     ) : (
       <CompanySheet campaign={campaign} state={state} plain />
     );

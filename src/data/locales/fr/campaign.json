@@ -22712,5 +22712,83 @@
         "La compagnie connaissait le nom, {hand}, et l'a laissé en liberté. D'autres devront finir ce qu'elle a commencé."
       ]
     }
+  },
+  "intros": {
+    "villains": {
+      "villain-lantern-widow": "Voilée de noir, une lanterne levée où dérivent des visages pâles derrière le verre.",
+      "villain-saltless-king": "Une silhouette décharnée et couronnée, la peau croûtée de sel blanc, des cristaux pour couronne.",
+      "villain-grey-ledger": "Un vieux commis en robe grise, maigre, les doigts tachés d'encre serrés sur un énorme registre gris.",
+      "villain-bog-abbess": "Une vieille abbesse en habit taché de boue, des roseaux mêlés à ses cheveux gris.",
+      "villain-smiling-knife": "Une silhouette mince sous une capuche, un sourire beaucoup trop large, une main jamais loin d'une lame.",
+      "villain-hundred-voices": "Un vieil homme dans une cape couverte de masques, la bouche toujours à demi cachée.",
+      "villain-ash-cartographer": "Une peau grise comme la cendre, une plume derrière l'oreille, une carte roussie toujours à la main.",
+      "villain-tithe-taker": "Un homme grand en manteau de collecteur, une lourde bourse à la ceinture et une petite balance de cuivre.",
+      "villain-glass-child": "Une petite silhouette de verre clair, une lueur chaude qui bat à l'intérieur comme un cœur.",
+      "villain-thorn-margrave": "Un seigneur en armure envahie de ronces qui semblent pousser à vue d'œil.",
+      "villain-drowned-choir": "Une femme pâle aux cheveux toujours mouillés, une baguette de chef à la main ; des visages noyés oscillent derrière elle.",
+      "villain-rust-prophet": "Un prêcheur en robe de fer rouillé, des écailles de rouille tombant à chaque geste.",
+      "villain-ember-saint": "Une femme auréolée de braises, les yeux brûlants comme des charbons.",
+      "villain-hollow-reeve": "Un magistrat aux joues creuses, un lourd sceau pendu à une chaîne sur la poitrine.",
+      "villain-moth-sovereign": "Une silhouette couronnée de phalènes, des ailes grises autour d'un visage difficile à retenir.",
+      "villain-tide-broker": "Une marchande de la mer en atours tachés de sel, une roue de cuivre pendue au cou.",
+      "villain-barrow-fiddler": "Un violoneux décharné dont l'archet ne s'arrête jamais, une lueur pâle dansant sur les cordes.",
+      "villain-winter-clerk": "Une greffière au regard froid, le givre se formant sur sa plume et sur les pages qu'elle écrit.",
+      "villain-hand-grey-chancellor": "Une silhouette élégante en robe d'apparat, une lettre scellée toujours entre deux doigts.",
+      "villain-hand-thorn-mother": "Une vieille femme couronnée de ronces, les yeux luisants comme des épines mouillées.",
+      "villain-hand-pale-cartographer": "Une silhouette pâle tenant une carte mère déchirée, une boussole qui n'indique jamais le nord."
+    },
+    "faces": {
+      "captain": "Un visage d'officier balafré, une cuirasse cabossée et une voix faite pour les ordres.",
+      "spy": "Une capuche profonde qui garde le visage dans l'ombre, et des bottes très silencieuses.",
+      "knight": "Une armure de plaques noircie par le feu, la visière toujours baissée.",
+      "courtier": "Des soies fines, des bagues à chaque doigt, et un sourire qui n'atteint jamais les yeux.",
+      "cultist": "Un masque d'os sculpté, et une robe qui sent la vieille fumée.",
+      "brute": "Une carrure de porte, des phalanges bandées de chiffons, et une lourde massue sur l'épaule."
+    },
+    "manner": {
+      "villain": [
+        "Parle doucement, et toute la salle se tait pour écouter.",
+        "Ne se presse jamais : tout semble arriver à point nommé.",
+        "Sourit aux menaces comme à des compliments.",
+        "Retient chaque nom, et chaque dette qui va avec."
+      ],
+      "lieutenant": [
+        "Regarde chaque issue avant de regarder les visages.",
+        "Suit les ordres à la lettre, et y ajoute un peu de cruauté personnelle.",
+        "Parle peu, et ne dit jamais deux fois la même chose.",
+        "Rit trop fort, et s'arrête de rire d'un coup."
+      ],
+      "hand": [
+        "N'élève jamais la voix : d'autres crient à sa place.",
+        "Écrit plus qu'à parler, et chaque lettre est un ordre.",
+        "Patiente depuis des années, et peut patienter encore un peu."
+      ]
+    },
+    "known": {
+      "villain": "On surnomme {name} {epithet}.",
+      "lieutenant": "Au service de l'adversaire : {name}, {epithet}.",
+      "ally": "{Occupation}, avec l'envie d'aider la compagnie.",
+      "rival": "{Occupation}, et pas du côté de la compagnie.",
+      "traitor": "{Occupation}, qui a vendu la compagnie.",
+      "cast": "{Occupation}, sur la route de la compagnie.",
+      "hand": "{name} signe avec {sign}."
+    },
+    "rumoured": {
+      "villain": [
+        "On dit qu'aucune serrure n'a jamais arrêté {name} bien longtemps.",
+        "Dans les auberges, on baisse la voix avant de prononcer ce nom : {name}.",
+        "Certains jurent qu'autrefois, {name} comptait parmi les amis de ce pays.",
+        "Chaque histoire sur {name} finit par une disparition."
+      ],
+      "lieutenant": [
+        "On dit que jamais personne n'a vu {name} perdre un combat qui comptait.",
+        "Certains disent qu'au bon prix, {name} changerait de camp.",
+        "On murmure qu'autrefois, l'adversaire gardait {name} en captivité."
+      ],
+      "hand": [
+        "Personne ne se souvient avoir vu {name} en personne : seulement les lettres.",
+        "On dit qu'avec les années, {name} a survécu à tous ses ennemis."
+      ]
+    }
   }
 }

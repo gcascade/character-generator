@@ -22442,5 +22442,83 @@
         "The company knew the name, {hand}, and left it at large. Others will have to finish what it began."
       ]
     }
+  },
+  "intros": {
+    "villains": {
+      "villain-lantern-widow": "Veiled in black, holding up a lantern where pale faces drift behind the glass.",
+      "villain-saltless-king": "A gaunt crowned figure, skin crusted white with salt, crystals for a crown.",
+      "villain-grey-ledger": "A grey-robed clerk, old and thin, ink-stained fingers clamped on a huge grey ledger.",
+      "villain-bog-abbess": "An old abbess in a mud-stained habit, reeds tangled in grey hair.",
+      "villain-smiling-knife": "Slender, hooded, with a smile far too wide and a hand never far from a blade.",
+      "villain-hundred-voices": "An old man in a cloak hung with masks, his own mouth always half hidden.",
+      "villain-ash-cartographer": "Ash-grey skin, a quill behind the ear, a scorched map always in hand.",
+      "villain-tithe-taker": "A tall man in a collector's coat, a heavy purse at his belt and small brass scales.",
+      "villain-glass-child": "A small figure of clear glass, a warm light moving inside it like a heartbeat.",
+      "villain-thorn-margrave": "A lord in armour overgrown with thorny vines that seem to grow as you watch.",
+      "villain-drowned-choir": "Pale, hair always wet, a conductor's baton in one hand; drowned faces sway behind her.",
+      "villain-rust-prophet": "A preacher in robes of rusted iron, flakes of rust drifting off every gesture.",
+      "villain-ember-saint": "A woman with a halo of embers and eyes that burn like coals.",
+      "villain-hollow-reeve": "A hollow-cheeked magistrate, a heavy seal hanging from a chain on his chest.",
+      "villain-moth-sovereign": "A figure crowned with moths, grey wings stirring around a face hard to remember.",
+      "villain-tide-broker": "A sea trader in salt-stained finery, a brass wheel hanging at her throat.",
+      "villain-barrow-fiddler": "A gaunt fiddler whose bow never stops, a pale light dancing on the strings.",
+      "villain-winter-clerk": "A cold-eyed clerk, frost forming on her quill and on the pages she writes.",
+      "villain-hand-grey-chancellor": "An elegant figure in robes of state, a sealed letter always between two fingers.",
+      "villain-hand-thorn-mother": "An old woman crowned with brambles, eyes glinting like wet thorns.",
+      "villain-hand-pale-cartographer": "A pale figure holding a torn master map, a compass that never points north."
+    },
+    "faces": {
+      "captain": "A scarred officer's face, a battered breastplate and a voice made for orders.",
+      "spy": "A deep hood that keeps the face in shadow, and very quiet boots.",
+      "knight": "Plate armour blackened by fire, the visor always down.",
+      "courtier": "Fine silks, rings on every finger, and a smile that never reaches the eyes.",
+      "cultist": "A carved bone mask, and robes that smell of old smoke.",
+      "brute": "Broad as a door, knuckles wrapped in rags, and a heavy club over one shoulder."
+    },
+    "manner": {
+      "villain": [
+        "Speaks softly, and the whole room falls silent to listen.",
+        "Never hurries: everything seems to arrive just in time.",
+        "Smiles at threats as if they were compliments.",
+        "Remembers every name, and every debt that goes with it."
+      ],
+      "lieutenant": [
+        "Watches every exit before watching faces.",
+        "Follows orders to the letter, and adds a little cruelty of their own.",
+        "Says little, and never the same thing twice.",
+        "Laughs too loudly, and stops laughing all at once."
+      ],
+      "hand": [
+        "Never raises a voice: others do the shouting.",
+        "Writes more than speaks, and every letter is an order.",
+        "Has been patient for years, and can be patient a little longer."
+      ]
+    },
+    "known": {
+      "villain": "Folk call {name} {epithet}.",
+      "lieutenant": "In the adversary's service: {name}, {epithet}.",
+      "ally": "{Occupation}, and willing to help the company.",
+      "rival": "{Occupation}, and no friend of the company.",
+      "traitor": "{Occupation}, who sold the company out.",
+      "cast": "{Occupation}, crossing the company's road.",
+      "hand": "{name} signs with {sign}."
+    },
+    "rumoured": {
+      "villain": [
+        "They say no lock has ever kept {name} out for long.",
+        "In the inns, people lower their voices before saying the name {name}.",
+        "Some swear {name} was once a friend to these lands.",
+        "Every story about {name} ends with someone disappearing."
+      ],
+      "lieutenant": [
+        "It is said {name} has never lost a fight that mattered.",
+        "Some say {name} would change sides for the right price.",
+        "They whisper that {name} was once a prisoner of the adversary."
+      ],
+      "hand": [
+        "Nobody remembers seeing {name} in person, only the letters.",
+        "They say {name} has outlived every enemy, one patient year at a time."
+      ]
+    }
   }
 }

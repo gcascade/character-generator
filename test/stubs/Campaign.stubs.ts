@@ -25,6 +25,8 @@ import type {
   Weather,
 } from '../../src/types/campaign';
 import { cluesFor, revealClue } from '../../src/content/campaignClues';
+import { introOf, type MeetingKind } from '../../src/content/campaignIntros';
+import { handOf } from '../../src/content/campaignHand';
 import { createRandom, withSeededRandom } from '../../src/content/random';
 import { generateRandomCharacter } from '../../src/content/generate';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from '../../src/content/data';
@@ -974,4 +976,24 @@ export const shopAfterRoll = () => {
       return played;
   }
   throw new Error('no shop after a roll found');
+};
+
+/** Spec 024 stage 2: introduction cards for the adversary, a lieutenant and a side character (English). */
+export const introStubs = () => {
+  const { campaign, state } = castCampaign();
+  const cast = campaign.arcs[0].cast!.find((c) => c.role === 'merchant')!;
+  const villainId = campaign.arcs[0].villainId;
+  const lieutenant = Object.keys(CAMPAIGN_TEXTS.en.lieutenants ?? {}).find(
+    (id) => id.startsWith(`lt-${villainId.replace(/^villain-/, '')}-`),
+  )!;
+  const at = { arc: 0, at: 0 };
+  const of = (kind: MeetingKind, id: string, key: string) =>
+    introOf(campaign, state, { kind, id, key, ...at }, 'en')!;
+  return {
+    villain: of('villain', villainId, `villain:${villainId}`),
+    lieutenant: of('lieutenant', lieutenant, `lt:${lieutenant}`),
+    cast: of('cast', cast.id, `cast:${cast.id}`),
+    npc: cast.npc,
+    hand: of('hand', handOf(campaign).id, 'hand'),
+  };
 };

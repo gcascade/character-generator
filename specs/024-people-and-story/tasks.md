@@ -25,7 +25,19 @@
 
 ## Stage 2: introductions
 
-- [ ] T020 Plan from research R7
+- [x] T020 Plan from research R7: first meetings are derived from the replayed history (entries' `cast`,
+  `lieutenant`, `announce`, arc boundaries at `arcEnd`) and the pending scene, so no rules bump; rendering only
+- [X] T021 [US2] `src/content/campaignIntros.ts`: `meetingsOf(campaign, state)` (villain at its first arc's start,
+  lieutenants, allies and traitors still hidden as allies at their first naming, rivals at first naming or when they
+  turn / are unmasked, the mastermind when named; one per person per campaign), `introOf` (look, manner, known,
+  rumoured from seeded fragments `${seed}:intro:<key>`; side characters use their own look and rumour), `introsAt`
+- [X] T022 [US2] Content (builder outside the repo): locale `intros` (villain looks, lieutenant faces, manners, known
+  and rumoured lines per kind), en and fr, French rules
+- [X] T023 [US2] `IntroCard` (image slot: painted portrait when it exists, else the race emblem), test and story
+- [X] T024 [US2] Page: cards under the tale for people met now; Journal: cards at their first meeting; Encounters tab:
+  every card with what was learned since; chronicles: who was met, per arc; `SharedArc`
+- [X] T025 [US2] Tests: once per person, never a hidden role or the mastermind before it is named, data tests
+- [X] T026 Docs: CLAUDE.md
 
 ## Stage 3: narration
 

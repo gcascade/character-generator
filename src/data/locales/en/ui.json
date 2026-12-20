@@ -1212,5 +1212,13 @@
   "settings.version.title": "Version",
   "settings.version.build": "Built on {date} from commit",
   "settings.version.dev": "(local build)",
-  "settings.version.rules": "Campaign rules: version {rules}"
+  "settings.version.rules": "Campaign rules: version {rules}",
+  "campaign.intro.kind.villain": "The adversary",
+  "campaign.intro.kind.lieutenant": "In the adversary's service",
+  "campaign.intro.kind.cast": "Met on the road",
+  "campaign.intro.kind.hand": "In the shadows, behind them",
+  "campaign.intro.rumoured": "Word has it: {text}",
+  "campaign.intro.title": "Met in this arc",
+  "campaign.intro.encounters": "People met",
+  "campaign.intro.none": "Nobody met yet."
 }

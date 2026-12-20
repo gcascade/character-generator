@@ -1212,5 +1212,13 @@
   "settings.version.title": "Version",
   "settings.version.build": "Construite le {date} à partir du commit",
   "settings.version.dev": "(version locale)",
-  "settings.version.rules": "Règles de campagne : version {rules}"
+  "settings.version.rules": "Règles de campagne : version {rules}",
+  "campaign.intro.kind.villain": "L'adversaire",
+  "campaign.intro.kind.lieutenant": "Au service de l'adversaire",
+  "campaign.intro.kind.cast": "Rencontre en chemin",
+  "campaign.intro.kind.hand": "Dans l’ombre, derrière eux",
+  "campaign.intro.rumoured": "On raconte : {text}",
+  "campaign.intro.title": "Rencontres de cet arc",
+  "campaign.intro.encounters": "Les gens rencontrés",
+  "campaign.intro.none": "Personne n'a encore été rencontré."
 }
