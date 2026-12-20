@@ -17723,6 +17723,83 @@
           "critical-failure": "Tout ce qui s’est dit dans la cabane appartient à l’adversaire désormais."
         }
       }
+    },
+    "rv-grateful-warning": {
+      "nodes": {
+        "start": {
+          "text": "Un cavalier rattrape la compagnie au galop et tire sur les rênes : ce sont {rival} qui l’envoient. Il salue depuis la selle : la compagnie a brisé leurs chaînes, et {Rival} ne l’ont pas oublié. Ils ont appris quelque chose sur l’adversaire, et veulent que la compagnie le sache. Le cheval écume : le cavalier cherche la compagnie depuis des jours.",
+          "options": {
+            "listen": "Écouter ce qu’ils ont appris",
+            "send": "Leur dire qu’ils ne doivent rien"
+          },
+          "outcomes": {
+            "listen": {
+              "auto": "Le cavalier parle vite et clair, et ce qu’il dit vaut la halte. Puis un signe de tête, et les couleurs disparaissent au bout de la route."
+            },
+            "send": {
+              "auto": "Le cavalier reste interdit, puis rit et repart. Le soir même, l’histoire a gagné l’auberge suivante : une compagnie qui libère ses rivaux et ne demande rien."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "La dette est payée.",
+        "listen": "La compagnie en sait davantage, et {Rival} ne lui doivent plus rien.",
+        "send": "La compagnie n’a rien demandé, et la route l’a su."
+      }
+    },
+    "rv-grateful-stores": {
+      "nodes": {
+        "start": {
+          "text": "Au crépuscule, la compagnie trouve un camp déjà dressé au bord de la route, sous une bannière familière. {Rival} lui font signe d’approcher : il y a un feu, une marmite dessus, et de quoi nourrir tout le monde. Ce qui séparait les deux compagnies, une chaîne brisée dans un antre l’a réglé. Quelqu’un coupe déjà le pain.",
+          "options": {
+            "share": "Accepter une part de leurs vivres",
+            "rest": "Simplement passer la nuit à leur feu"
+          },
+          "outcomes": {
+            "share": {
+              "auto": "Au matin, des sacs de farine et des lanières de viande séchée passent d’un cheval de bât à l’autre. Personne ne compte."
+            },
+            "rest": {
+              "auto": "La nuit est longue, bruyante et sûre, et pour une fois personne ne monte la garde. Au matin, tout le monde est reposé, et la dette est dite réglée."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "La dette est payée.",
+        "share": "La compagnie repart les sacs pleins.",
+        "rest": "La compagnie repart reposée, et la dette est réglée."
+      }
+    },
+    "rv-grateful-ambush": {
+      "nodes": {
+        "start": {
+          "text": "Des flèches depuis les arbres, des silhouettes sur la route devant et derrière : une embuscade, bien tendue. Puis un cor sonne sur la crête, et des cavaliers en descendent. Ce sont {rival}, qui suivent la compagnie depuis des jours, guettant l’occasion de payer leur dette. Les assaillants hésitent.",
+          "options": {
+            "stand": "Faire face et combattre à leurs côtés",
+            "slip": "Les laisser tenir la route et s’éclipser"
+          },
+          "outcomes": {
+            "stand": {
+              "critical-success": "Prise entre deux compagnies, l’embuscade se rompt en un instant. {actor} baisse sa lame en dernier, et les cavaliers acclament le nom de la compagnie.",
+              "success": "C’est bref et rude. Quand tout est fini, les assaillants sont dispersés et les deux compagnies partagent ce qu’ils ont laissé.",
+              "failure": "Le combat est gagné, mais pas à bon compte : {actor} prend une entaille au bras en tenant la ligne jusqu’à l’arrivée des cavaliers. Les cavaliers bandent la plaie, et disent la dette payée.",
+              "critical-failure": "Un coup de massue jette {actor} à terre avant que les cavaliers n’atteignent la route. Le combat se gagne autour, et il faut une épaule amie pour repartir."
+            },
+            "slip": {
+              "auto": "La compagnie file entre les arbres ; derrière elle, {Rival} tiennent la route. Le cor sonne encore une fois, puis un long silence."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "L’embuscade est rompue, et la dette est payée.",
+        "success": "L’embuscade est rompue, et la dette est payée.",
+        "failure": "L’embuscade est rompue, à un prix, et la dette est payée.",
+        "critical-failure": "L’embuscade est rompue, à un prix, et la dette est payée.",
+        "auto": "La compagnie est loin, et la dette est payée."
+      }
     }
   },
   "villains": {
@@ -18400,6 +18477,21 @@
       ],
       "end-rivals-bittersweet": [
         "Le prix est à la compagnie, arraché à ceux qui l’avaient gagné. Personne ne chantera comment."
+      ],
+      "announce-rival-lair-held": [
+        "{Rival} ont atteint l’antre les premiers, et s’y sont brisés. Certains vivent encore, plus loin, enchaînés, et l’adversaire est usé par le combat."
+      ],
+      "announce-rival-freed": [
+        "Au fond de l’antre, la compagnie brise les chaînes des survivants. {Rival} lui doivent la vie, et le savent."
+      ],
+      "announce-rival-captives-lost": [
+        "Quelque part dans l’antre, {rival} restent enchaînés. Personne ne viendra plus les chercher."
+      ],
+      "announce-rival-back-ahead": [
+        "On le dit sur la route : {rival} ont repris la piste, et ont déjà de l’avance."
+      ],
+      "announce-rival-returns": [
+        "{npc} croise de nouveau la route de la compagnie. Certaines querelles ne finissent pas avec la clémence."
       ]
     },
     "epic": {
@@ -18762,6 +18854,21 @@
       ],
       "end-rivals-bittersweet": [
         "Le prix est arraché à ceux qui l’avaient gagné ! Une victoire, mais pas celle qu’attendaient les chansons !"
+      ],
+      "announce-rival-lair-held": [
+        "{Rival} ont bravé l’antre avant tous les autres, et sont tombés ! Mais certains respirent encore, enchaînés, dans les ténèbres !"
+      ],
+      "announce-rival-freed": [
+        "Les chaînes tombent dans les profondeurs ! {Rival} marchent libres, et leur vie appartient à la compagnie !"
+      ],
+      "announce-rival-captives-lost": [
+        "Dans les ténèbres, les chaînes restent closes, et nul chant ne dira jamais comment {rival} ont fini !"
+      ],
+      "announce-rival-back-ahead": [
+        "Entendez les sabots ! {Rival} chevauchent de nouveau, et en tête !"
+      ],
+      "announce-rival-returns": [
+        "La clémence a la mémoire longue ! {npc} revient sur la route, rancune comprise !"
       ]
     },
     "sarcastic": {
@@ -19119,6 +19226,21 @@
       ],
       "end-rivals-bittersweet": [
         "La compagnie a volé le prix aux héros. Très héroïque."
+      ],
+      "announce-rival-lair-held": [
+        "{Rival} sont entrés les premiers. Certains y sont encore, enchaînés. Charmant."
+      ],
+      "announce-rival-freed": [
+        "La compagnie a libéré {rival}. Maintenant, tout le monde est gêné."
+      ],
+      "announce-rival-captives-lost": [
+        "Personne n’est retourné chercher {rival}. Ils comprendront sans doute."
+      ],
+      "announce-rival-back-ahead": [
+        "{Rival} mènent encore. La gloire, ça donne des jambes."
+      ],
+      "announce-rival-returns": [
+        "Vous vous souvenez d’avoir épargné {npc} ? La rancune, elle, s’en souvient."
       ]
     }
   },
@@ -21234,8 +21356,18 @@
         "fallen": [
           "{Rival} ne se sont jamais remis de l’antre. Leur bannière pend aujourd’hui dans une taverne, et plus personne ne sait pourquoi."
         ]
-      }
-    }
+      },
+      "freed": [
+        "{Rival} n’ont jamais oublié qui a brisé leurs chaînes. Partout où l’on parle de la compagnie, ils lèvent leur coupe."
+      ],
+      "repaid": [
+        "{Rival} ont payé leur dette, et les deux compagnies se sont quittées d’égal à égal, ce qui est plus rare que l’amitié."
+      ],
+      "lost": [
+        "{Rival}, laissés enchaînés dans l’antre, n’ont jamais reparu. Certains soirs, la compagnie y pense encore."
+      ]
+    },
+    "grateful": "{Rival} doivent la vie à la compagnie."
   },
   "duel": {
     "chase": [

@@ -385,7 +385,17 @@ export type Marks = {
   favours: { who: string; way: FavourWay; arc: number; used?: boolean }[];
   standing: Record<string, number>;
   /** `fame` (rules ≥ 28): how often the rival company beat the company to the prize. */
-  rivals: { id: string; fortune: RivalFortune; arc: number; fame?: number }[];
+  rivals: {
+    id: string;
+    fortune: RivalFortune;
+    arc: number;
+    fame?: number;
+    /** Rules ≥ 30: some of them held at the lair (that arc), freed by a victory (that arc), lost, or the debt repaid. */
+    held?: number;
+    freed?: number;
+    lost?: true;
+    repaid?: true;
+  }[];
   /** `at`: the decision index it was told at (its scene comes later). */
   omens: {
     id: string;
@@ -704,7 +714,8 @@ export type Effect =
   | { debt: DebtSize | 'paid' | 'broken' }
   | { favour: FavourWay | 'called' | 'repaid' }
   | { standing: number }
-  | { rival: RivalFortune }
+  /** `repaid` (rules ≥ 30): the grateful rival company has paid its debt. */
+  | { rival: RivalFortune | 'repaid' }
   | { omen: string }
   /** Spec 024: the scene's side character has a grievance against the company (hidden). */
   | { grievance: number; why: 'affront' | 'race' | 'promise' }
@@ -988,7 +999,8 @@ export type SituationWhen = {
    * A rival company met and not beaten (`ahead`: only once it got ahead). Rules ≥ 27: `glimpsed` (seen from afar, not
    * met), `none` (no rival company in the race: its entrance).
    */
-  rival?: true | 'ahead' | 'glimpsed' | 'none';
+  /** `grateful` (rules ≥ 30): a rival company the company freed, in a later arc, its debt unpaid. */
+  rival?: true | 'ahead' | 'glimpsed' | 'none' | 'grateful';
   /** Spec 024: the scene's side character is a hidden rival not yet revealed (its reveal). */
   hidden?: true;
   /** Spec 024 (rules ≥ 28): the scene's traitor has been unmasked (a showdown). */
@@ -1352,6 +1364,19 @@ export type Tuning = {
       wear: number;
       /** A traitor offered to turn agrees. */
       turn: number;
+    };
+    /** Rules ≥ 30: what comes after (research R11). */
+    sequel?: {
+      /** Some of the rivals broken at the lair are held alive. */
+      held: number;
+      /** Each point of fame makes the rivals likelier to pull ahead on the road, and to win or be gone at the lair. */
+      fameRace: number;
+      fameLair: number;
+      /** At an arc's start, a famous rival company behind may take the lead again (by fame). */
+      back: Rising;
+      /** A spared rival crosses the company's road in a later arc; fades with each return. */
+      returns: number;
+      returnFade: number;
     };
   };
   defeat?: {
@@ -1785,6 +1810,12 @@ export type Announcement =
   | `rival-lair-${RivalLairOutcome}`
   | 'rival-lair-fled'
   | 'rival-hailed'
+  /** Rules ≥ 30: rival captives at the lair, freed or lost; a famous rival company back in front; a spared rival back. */
+  | 'rival-lair-held'
+  | 'rival-freed'
+  | 'rival-captives-lost'
+  | 'rival-back-ahead'
+  | 'rival-returns'
   | 'scheme'
   | 'returning'
   | 'sworn'

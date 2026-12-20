@@ -966,6 +966,23 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
 - French texts never keep English words (data test). Settings shows the build date, commit (Vite `define`
   `__APP_BUILD__`, `src/version.ts`) and the campaign rules version.
 
+## Campaign rival follow-ups (maintainer feedback, rules 30)
+
+- `PLOT_RULES = 30`; rules-29 arcs are recorded in `src/content/__fixtures__/campaigns-024-rules29.json` and replayed
+  exactly. `hasRivalSequels(state)` = `state.rules` ≥ 30 (`src/content/campaignRivals.ts`, `tuning.rivals.sequel`).
+- Captives: a rival company broken at the lair may be held alive (`heldAtLair`, `${seed}:rival:lair:${arc}:held`; mark
+  `held`, told by `announce-rival-lair-held`); the arc's end frees them on a victory or bitter victory (`freed`,
+  `announce-rival-freed`), else they stay in chains (`lost`, `announce-rival-captives-lost`). From the next arc a freed
+  company is grateful (`gratefulRival`, `when.rival: 'grateful'`): aside scenes `rv-grateful-*` (warning, stores,
+  ambush) end on `{ rival: 'repaid' }`; the journal shows the debt (`marks.grateful`), the epilogue `freed`, `repaid`
+  or `lost`.
+- Fame: each point makes a rival company likelier to pull ahead on the road (`fameRace`) and to win or be gone at the
+  lair (`fameLair`); at an arc's start a famous company met or behind may be in front again (`rivalBack`, graded on
+  fame, `${seed}:rival:back:${arc}`, `announce-rival-back-ahead`).
+- Spared rivals: when a new arc is drawn, a rival spared earlier may join its cast with the same id, grudge and attitude
+  (`returningCast`, `${seed}:cast:${arc}:return`, fading with each return); the arc opens on `announce-rival-returns`
+  (any cast id not `c<arc>-…`). Stub `rivalLairCampaign('held')`; tests `campaign.rivalSequels.test.ts`.
+
 ## Campaign art (maintainer feedback)
 
 - Painted once with Cloudflare Workers AI (FLUX.2 klein, prompts kept outside the repo), WebP under `public/images/`:

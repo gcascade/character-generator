@@ -115,6 +115,20 @@ time; `renderDecision` and `renderEntryScene` join them into paragraphs. No engi
 - Showdowns are asides (weight 0.4, like the rivals' other scenes they never let the trail go cold), and a broken or
   bloodied rival company may give a clue: arcs with a clue stay at 80.2% in `campaign.clues.sim.test.ts` (80.1% on
   rules 27); replaying is as fast per decision as on rules 27.
-- Not done from R9–R10: a beaten rival company leaves no captives to rescue and does not return ahead after "too
-  late" (its fame grows and towns hail it); side characters belong to one arc, so a spared rival comes back only within
-  that arc.
+- Not done from R9–R10 (done in R11, rules 30): a beaten rival company leaves no captives to rescue and does not return
+  ahead after "too late" (its fame grows and towns hail it); side characters belong to one arc, so a spared rival comes
+  back only within that arc.
+
+## R11. Rival follow-ups (rules 30, maintainer feedback)
+
+- **Captives**: a rival company broken at the lair is sometimes held alive (`held`, about three times in five). A
+  victory or a bitter victory frees them; they owe the company their lives and pay it back in a later arc (a warning
+  and a clue, their stores, riders against an ambush), the company choosing how. Any other ending leaves them in chains.
+- **Fame**: fame weighs on the race (pulling ahead), on the lair ("won" and "too late") and, at an arc's start, lets a
+  famous company that is not in front take the lead again (graded on fame, never certain).
+- **Spared rivals**: a rival spared in a showdown may join a later arc's cast with the same id (grudge, attitude and
+  fate kept), less often each time; told when the arc opens.
+- **Measures**: 200 campaigns of three random characters, four arcs, random choices (768 arcs): the rivals broke at
+  the lair 43 times and were held 28 times; 16 were freed, 12 left in chains; 9 grateful scenes were played; a famous
+  company took the lead again twice. Random play almost never spares a rival (showdowns end in "let go"), so returns
+  are reached by deterministic tests.

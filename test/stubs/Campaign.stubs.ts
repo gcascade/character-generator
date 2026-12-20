@@ -902,7 +902,7 @@ const lairFound = new Map<
  * the climax's first decision, or the arc's end when the company was too late.
  */
 export const rivalLairCampaign = (
-  outcome: 'beaten' | 'standoff' | 'won' | 'late' | 'fled',
+  outcome: 'beaten' | 'standoff' | 'won' | 'late' | 'fled' | 'held',
 ): { campaign: Campaign; state: CampaignState } => {
   const found = lairFound.get(outcome);
   if (found) return structuredClone(found);

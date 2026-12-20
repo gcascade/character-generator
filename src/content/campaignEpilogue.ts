@@ -239,6 +239,20 @@ export const marksEpilogue = (
       ),
     );
   }
+  // Rules ≥ 30: rivals the company freed from a lair, or left there.
+  for (const r of state.marks.rivals) {
+    const said = r.lost
+      ? texts.lost
+      : r.freed !== undefined
+        ? r.repaid
+          ? texts.repaid
+          : texts.freed
+        : undefined;
+    if (said?.length)
+      lines.push(
+        withMarkPeople(random.pick(said), campaign, locale, { rival: r.id }),
+      );
+  }
   return lines;
 };
 
