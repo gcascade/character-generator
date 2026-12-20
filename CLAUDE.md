@@ -983,6 +983,22 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   (`returningCast`, `${seed}:cast:${arc}:return`, fading with each return); the arc opens on `announce-rival-returns`
   (any cast id not `c<arc>-…`). Stub `rivalLairCampaign('held')`; tests `campaign.rivalSequels.test.ts`.
 
+## Campaign playtest fixes (rules 31)
+
+- `PLOT_RULES = 31`; rules-30 arcs are recorded in `src/content/__fixtures__/campaigns-024-rules30.json` and replayed
+  exactly. `hasPlaytestFixes` = rules ≥ 31.
+- Personal quests: `state.questAt` (replayed) marks the last quest scene; right after one, another comes only on a draw
+  (`${key}:after` < `tuning.threads.afterQuest`), and `spacedChance` replaces `chance` so as many are told; a scene
+  someone else lived in this arc weighs ×0.3. Measured over 150 campaigns: chained quests 33% → 10%, same count.
+- Failure costs follow the option's approach (`tuning.costs.byApproach`, crossed with `byKind` when they share a kind;
+  an option's or scene's own `costs` still win; a side character in the scene adds `ally`): no "left behind in the
+  flight" while pushing a cart. A broken item is gone for good (`unrecovered(state, true)`: no recovery scene, no lead),
+  and recovery scenes are detours (`aside` for the pace: the trail does not grow colder).
+- Rendering only, every rules version: a lost or taken item is never the subject of a verb (`{theItem}`, `{theLost}`
+  may be plural; data test), quest figures are `{theFigure}` / `{TheFigure}` once met (`threads.theFigures`), duel
+  prompts of one band take turns (`${seed}:duel:prompt:${arc}`), and ally costs never claim a friendship.
+- Playtests: `campaign.playtest.test.ts`; the playtest report lives outside the repo.
+
 ## Campaign art (maintainer feedback)
 
 - Painted once with Cloudflare Workers AI (FLUX.2 klein, prompts kept outside the repo), WebP under `public/images/`:

@@ -18,7 +18,7 @@ import { threadEnd } from './campaignThreads';
 import { arcOf, castOf, characterOf, isFriendly } from './campaign';
 import { captivesOf } from './campaignDefeat';
 import { cluesFor } from './campaignClues';
-import { rulesOf } from './campaignPlot';
+import { hasPlaytestFixes, rulesOf } from './campaignPlot';
 import { handShortName, traceTexts } from './campaignHand';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
 import { knowledgeOf as paceKnowledge } from './campaignPace';
@@ -207,8 +207,10 @@ const sideQuestsOf = (
   locale: Locale,
 ): QuestView['sideQuests'] => {
   // Spec 021 stage 3: items lost after a failure, most recent first.
+  // Rules 31: a broken item is no lead (older arcs could still go looking for it).
+  const whole = hasPlaytestFixes(campaign, state.arc);
   const recover: QuestView['sideQuests'] = (state.lost ?? [])
-    .filter((l) => !l.recovered)
+    .filter((l) => !l.recovered && !(whole && l.how === 'broken'))
     .reverse()
     .map((l) => ({
       kind: 'recover' as const,

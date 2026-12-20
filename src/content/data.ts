@@ -456,6 +456,8 @@ export type NarratorLine =
 /** Spec 023 stage 1: personal quests' words (motifs' figures and titles, each member's own aim, past, weakness). */
 export type ThreadTexts = {
   figures: Record<string, string[]>;
+  /** The same figures with a definite article, once met (`{theFigure}`; rendering only). */
+  theFigures?: Record<string, string[]>;
   titles: Record<string, string[]>;
   aims: Record<string, string>;
   pasts: Record<string, string>;

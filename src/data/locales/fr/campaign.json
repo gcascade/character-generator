@@ -5431,7 +5431,7 @@
     "cast-merchant-wagon": {
       "nodes": {
         "start": {
-          "text": "Une charrette chargée est enfoncée dans la boue jusqu'aux essieux, et {npc}, {npcRole}, la pousse en jurant. Les mules ont renoncé. La cargaison : du drap, du sel et une caisse qui cliquette. {npc} lève vers la compagnie le visage de quelqu'un à bout de patience. {actor} retrousse ses manches, ou pas.",
+          "text": "Une charrette chargée est enfoncée dans la boue jusqu'aux essieux, et {npc}, {npcRole}, la pousse en jurant. Les mules ont renoncé. La cargaison : du drap, du sel et une caisse qui cliquette. {npc} lève vers la compagnie le visage de quelqu'un à bout de patience. {actor} regarde déjà les roues.",
           "options": {
             "push": "Mettre l'épaule à la roue",
             "lever": "Couper des branches et dégager les roues au levier",
@@ -8437,8 +8437,8 @@
           },
           "outcomes": {
             "buy": {
-              "critical-success": "{actor} marchande si bien que le prêteur ajoute quelques pièces pour se débarrasser de la compagnie. {TheLost} retrouve sa place.",
-              "success": "{actor} paie sans un mot. {TheLost} revient à la compagnie, et le prêteur sourit en comptant.",
+              "critical-success": "{actor} marchande si bien que le prêteur ajoute quelques pièces pour se débarrasser de la compagnie. La compagnie retrouve {theLost}, à sa place.",
+              "success": "{actor} paie sans un mot et reprend {theLost}. Le prêteur sourit en comptant.",
               "failure": "Le prix monte à chaque question. Les pièces viennent à manquer, et {actor} ne peut rien racheter.",
               "critical-failure": "Le prêteur prend les pièces, puis appelle la garde. On accuse la compagnie de receler."
             },
@@ -8469,13 +8469,13 @@
           "outcomes": {
             "raid": {
               "critical-success": "La compagnie s’abat sur le camp comme un orage. Les brigands s’enfuient dans le noir en abandonnant {theLost} et une bourse.",
-              "success": "Un combat bref et rude, et {theLost} revient. Cela coûte une entaille à {actor}.",
+              "success": "Un combat bref et rude, et la compagnie retrouve {theLost}. Cela coûte une entaille à {actor}.",
               "failure": "Les brigands rendent coup pour coup. {actor} doit reculer en saignant, sans le butin.",
               "critical-failure": "La charge tourne mal. {actor} prend un coup à la tête, et la compagnie s’éloigne à bout de forces."
             },
             "sneak": {
               "critical-success": "Pas une brindille ne craque. {actor} dégage {theLost} sous le bras d’un brigand endormi, et la compagnie dort tranquille ensuite.",
-              "success": "{actor} entre et ressort au cœur de la nuit. {TheLost} est de retour.",
+              "success": "{actor} entre et ressort au cœur de la nuit. La compagnie retrouve {theLost}.",
               "failure": "Un chien aboie bien avant le feu, et {actor} doit rebrousser chemin. Il faut courir toute la nuit, pour rien.",
               "critical-failure": "{actor} se prend les pieds dans une corde de tente et réveille tout le camp. La fuite coûte une jambe tordue."
             }
@@ -8505,8 +8505,8 @@
               "critical-failure": "Le courant est mauvais et charrie de la pourriture. {actor} ne trouve rien, et ressort grelottant de fièvre."
             },
             "track": {
-              "critical-success": "{actor} lit le courant comme une page. {TheLost} attend sur un banc de sable.",
-              "success": "Après une longue journée le long de la berge, {actor} aperçoit enfin quelque chose au milieu des racines. {TheLost} est de retour.",
+              "critical-success": "{actor} lit le courant comme une page. La compagnie retrouve {theLost} sur un banc de sable.",
+              "success": "Il faut une longue journée le long de la berge. Enfin, au milieu des racines, {actor} aperçoit {theLost}.",
               "failure": "Une journée entière perdue à longer la rivière. On ne trouve rien.",
               "critical-failure": "Une journée perdue le long de la berge. Puis {actor} glisse sur les pierres mouillées et se fait mal à la jambe."
             }
@@ -8523,7 +8523,7 @@
     "recover-market": {
       "nodes": {
         "start": {
-          "text": "À un étal du marché, une marchande montre {theLost} aux clients comme si l’objet lui avait toujours appartenu. Elle ne l’a pas obtenu honnêtement, mais elle l’a payé, et elle le dira bien fort. Une foule se forme pour regarder la marchandise. Deux grands gaillards s’appuient au fond de l’étal. Ce sont sans doute ses frères.",
+          "text": "À un étal du marché, une marchande montre {theLost} aux clients comme s’il s’agissait de son bien depuis toujours. Rien de tout cela n’a été obtenu honnêtement, mais elle a payé, et elle le dira bien fort. Une foule se forme pour regarder la marchandise. Deux grands gaillards s’appuient au fond de l’étal. Ce sont sans doute ses frères.",
           "options": {
             "ask": "Expliquer, et demander à récupérer l’objet",
             "threaten": "Exiger qu’elle rende l’objet"
@@ -8536,7 +8536,7 @@
               "critical-failure": "La foule prend le parti de la marchande. La compagnie quitte le marché sous les huées."
             },
             "threaten": {
-              "critical-success": "{actor} lance un seul long regard à la marchande. {TheLost} est sur le comptoir un instant plus tard.",
+              "critical-success": "{actor} lance un seul long regard à la marchande. Un instant plus tard, la compagnie retrouve {theLost} sur le comptoir.",
               "success": "La marchande cède, livide. Le marché en parle toute la journée.",
               "failure": "La marchande crie à l’aide. La compagnie s’en va avant les ennuis, sans le butin.",
               "critical-failure": "Les frères de la marchande sortent de derrière l’étal. {actor} repart avec un bras douloureux, et rien d’autre."
@@ -13795,7 +13795,7 @@
     "talk-recover-market": {
       "nodes": {
         "start": {
-          "text": "À un étal du marché, une marchande montre {theLost} aux clients comme si l’objet lui avait toujours appartenu. Elle ne l’a pas obtenu honnêtement, mais elle l’a payé, et elle le dira bien fort. Une foule se forme pour regarder la marchandise. Deux grands gaillards s’appuient au fond de l’étal. Ce sont sans doute ses frères.",
+          "text": "À un étal du marché, une marchande montre {theLost} aux clients comme s’il s’agissait de son bien depuis toujours. Rien de tout cela n’a été obtenu honnêtement, mais elle a payé, et elle le dira bien fort. Une foule se forme pour regarder la marchandise. Deux grands gaillards s’appuient au fond de l’étal. Ce sont sans doute ses frères.",
           "options": {
             "ask": "Expliquer, et demander à récupérer l’objet",
             "threaten": "Exiger qu’elle rende l’objet"
@@ -13805,7 +13805,7 @@
               "auto": "La compagnie attend que la foule se disperse, puis s’approche de l’étal. La marchande voit le regard de chacun et pose une main sur sa marchandise."
             },
             "threaten": {
-              "critical-success": "{actor} lance un seul long regard à la marchande. {TheLost} est sur le comptoir un instant plus tard.",
+              "critical-success": "{actor} lance un seul long regard à la marchande. Un instant plus tard, la compagnie retrouve {theLost} sur le comptoir.",
               "success": "La marchande cède, livide. Le marché en parle toute la journée.",
               "failure": "La marchande crie à l’aide. La compagnie s’en va avant les ennuis, sans le butin.",
               "critical-failure": "Les frères de la marchande sortent de derrière l’étal. {actor} repart avec un bras douloureux, et rien d’autre."
@@ -15305,23 +15305,23 @@
     "thread-past-meet": {
       "nodes": {
         "start": {
-          "text": "Près d’un puits au bord de la route, {figure} pose un seau et dévisage {actor} longuement. Puis vient un nom que la compagnie n’a jamais entendu, un nom ancien. {Figure} cherche {actor} depuis des années, à cause d’une chose qu’on croyait enterrée : {past}. Les autres se taisent et attendent. Quoi qu’il se dise maintenant, cette histoire a retrouvé la route.",
+          "text": "Près d’un puits au bord de la route, {figure} pose un seau et dévisage {actor} longuement. Puis vient un nom que la compagnie n’a jamais entendu, un nom ancien. {TheFigure} cherche {actor} depuis des années, à cause d’une chose qu’on croyait enterrée : {past}. Les autres se taisent et attendent. Quoi qu’il se dise maintenant, cette histoire a retrouvé la route.",
           "options": {
             "truth": "Tout raconter à la compagnie",
             "aside": "Prendre l’inconnu à part"
           },
           "outcomes": {
             "truth": {
-              "critical-success": "{actor} raconte tout, sans cacher le pire, et {figure} écoute jusqu’au bout. La compagnie fait bloc autour des siens. Rien n’est encore réparé, mais plus rien n’est caché.",
-              "success": "L’histoire sort par morceaux, mais elle sort. {Figure} laisse un moyen d’être retrouvé et s’en va par la route.",
+              "critical-success": "{actor} raconte tout, sans cacher le pire, et {theFigure} écoute jusqu’au bout. La compagnie fait bloc autour des siens. Rien n’est encore réparé, mais plus rien n’est caché.",
+              "success": "L’histoire sort par morceaux, mais elle sort. {TheFigure} laisse un moyen d’être retrouvé et s’en va par la route.",
               "failure": "La vérité sort mal, et les voyageurs autour du puits en entendent le pire. Le soir même, l’histoire court devant la compagnie sur la route.",
               "critical-failure": "L’aveu tourne à la dispute, et le gardien du puits veut voir partir la compagnie. Elle paie pour qu’on la laisse aller et s’éloigne sous des regards durs."
             },
             "aside": {
-              "critical-success": "À l’écart, {actor} et {figure} parlent à voix basse. La compagnie n’entend rien, et {figure} repart avec la promesse de se revoir.",
-              "success": "Quelques mots à voix basse, un signe de tête, et {figure} s’en va. La compagnie ne demande rien, mais {actor} ne cache pas son trouble.",
-              "failure": "{Figure} refuse de s’écarter et dit tout à voix haute. La compagnie l’apprend de la pire façon.",
-              "critical-failure": "Ces chuchotements ressemblent à une menace, et {figure} prend les passants à témoin. Le secret est révélé, et avec lui l’idée que la compagnie malmène les inconnus."
+              "critical-success": "À l’écart, {actor} et {theFigure} parlent à voix basse. La compagnie n’entend rien, et {theFigure} repart avec la promesse de se revoir.",
+              "success": "Quelques mots à voix basse, un signe de tête, et {theFigure} s’en va. La compagnie ne demande rien, mais {actor} ne cache pas son trouble.",
+              "failure": "{TheFigure} refuse de s’écarter et dit tout à voix haute. La compagnie l’apprend de la pire façon.",
+              "critical-failure": "Ces chuchotements ressemblent à une menace, et {theFigure} prend les passants à témoin. Le secret est révélé, et avec lui l’idée que la compagnie malmène les inconnus."
             }
           }
         }
@@ -15337,7 +15337,7 @@
     "thread-past-step-1": {
       "nodes": {
         "start": {
-          "text": "Un message attend {actor} dans un relais, laissé par {figure}. Il nomme un lieu, un jour, et quelqu’un qui se souvient d’une vieille affaire : {past}. La compagnie pourrait s’y rendre, ou {actor} pourrait s’y rendre sans personne. D’une façon comme d’une autre, le passé n’attendra pas longtemps. Le tenancier du relais fait mine de n’avoir rien lu.",
+          "text": "Un message attend {actor} dans un relais, laissé par {theFigure}. Il nomme un lieu, un jour, et quelqu’un qui se souvient d’une vieille affaire : {past}. La compagnie pourrait s’y rendre, ou {actor} pourrait s’y rendre sans personne. D’une façon comme d’une autre, le passé n’attendra pas longtemps. Le tenancier du relais fait mine de n’avoir rien lu.",
           "options": {
             "meet": "Se rendre au rendez-vous",
             "watch": "Observer les lieux d’abord"
@@ -15369,7 +15369,7 @@
     "thread-past-step-2": {
       "nodes": {
         "start": {
-          "text": "Dans une salle d’archives poussiéreuse, un commis retrouve un registre qui parle d’une vieille affaire : {past}. Des pages ont été arrachées avec soin. {Figure} a parlé un jour d’une copie gardée ailleurs. {actor} tourne lentement les pages pendant que la compagnie monte la garde. Le commis voudrait fermer pour la nuit.",
+          "text": "Dans une salle d’archives poussiéreuse, un commis retrouve un registre qui parle d’une vieille affaire : {past}. Des pages ont été arrachées avec soin. {TheFigure} a parlé un jour d’une copie gardée ailleurs. {actor} tourne lentement les pages pendant que la compagnie monte la garde. Le commis voudrait fermer pour la nuit.",
           "options": {
             "read": "Lire ce qui reste",
             "clerk": "Demander au commis qui les a arrachées"
@@ -15401,7 +15401,7 @@
     "thread-past-setback": {
       "nodes": {
         "start": {
-          "text": "Quelqu’un pose des questions sur {actor} dans chaque village de cette route. Ce soir, {figure} fait passer un avertissement : le passé se rapproche. Des hommes chargés de questions attendent au prochain gué. La compagnie pourrait faire un détour ou aller à leur rencontre. {actor} ne dit rien et vérifie deux fois une lame.",
+          "text": "Quelqu’un pose des questions sur {actor} dans chaque village de cette route. Ce soir, {theFigure} fait passer un avertissement : le passé se rapproche. Des hommes chargés de questions attendent au prochain gué. La compagnie pourrait faire un détour ou aller à leur rencontre. {actor} ne dit rien et vérifie deux fois une lame.",
           "options": {
             "face": "Les attendre au gué",
             "around": "Passer par les collines"
@@ -15433,7 +15433,7 @@
     "thread-past-resolve": {
       "nodes": {
         "start": {
-          "text": "La piste s’achève devant une maison tranquille où {figure} attend. Tout ce qui touche à cette vieille affaire peut se régler ici, d’une façon ou d’une autre : {past}. Il y a une porte où frapper, une bourse posée sur la table par quelqu’un qui veut le silence, et la route dehors. {actor} reste longtemps devant le portail. La compagnie attend derrière, prête à tout.",
+          "text": "La piste s’achève devant une maison tranquille où {theFigure} attend. Tout ce qui touche à cette vieille affaire peut se régler ici, d’une façon ou d’une autre : {past}. Il y a une porte où frapper, une bourse posée sur la table par quelqu’un qui veut le silence, et la route dehors. {actor} reste longtemps devant le portail. La compagnie attend derrière, prête à tout.",
           "options": {
             "settle": "Frapper et en finir",
             "purse": "Prendre la bourse et se taire",
@@ -15443,7 +15443,7 @@
             "settle": {
               "critical-success": "Derrière la porte, le passé est affronté mot à mot, et il lâche prise. {actor} ressort, et la compagnie ne lui a jamais vu ce pas tranquille.",
               "success": "Il faut la nuit, et certaines choses sont dures à entendre. Au matin, ce qui était dû est payé et ce qui était caché est déposé.",
-              "failure": "La porte s’ouvre, mais les mots ne viennent pas. {Figure} demande à {actor} de revenir quand le cœur sera prêt.",
+              "failure": "La porte s’ouvre, mais les mots ne viennent pas. {TheFigure} demande à {actor} de revenir quand le cœur sera prêt.",
               "critical-failure": "La vieille colère rencontre la vieille colère, et la maison chasse la compagnie à grands cris. Ce qui aurait pu se régler s’éloigne."
             },
             "purse": {
@@ -15472,21 +15472,21 @@
     "thread-weakness-meet": {
       "nodes": {
         "start": {
-          "text": "Dans une auberge bondée, {figure} s’assoit face à {actor} comme une vieille connaissance. Un seul regard suffit pour le nommer : {flaw}. {Figure} l’a déjà vu, chez d’autres, et une fois dans un miroir. La compagnie fait semblant de manger et écoute. Ce que va répondre {actor} pourrait changer la route à venir.",
+          "text": "Dans une auberge bondée, {figure} s’assoit face à {actor} comme une vieille connaissance. Un seul regard suffit pour le nommer : {flaw}. {TheFigure} l’a déjà vu, chez d’autres, et une fois dans un miroir. La compagnie fait semblant de manger et écoute. Ce que va répondre {actor} pourrait changer la route à venir.",
           "options": {
             "listen": "Écouter l’inconnu jusqu’au bout",
             "laugh": "En rire"
           },
           "outcomes": {
             "listen": {
-              "critical-success": "{Figure} raconte comment on l’a dompté autrefois, et {actor} écoute sans un mot. Cette nuit-là, pour une fois, le sommeil vient sans peine.",
-              "success": "C’est dur à entendre, mais {actor} l’entend. Avant de partir, {figure} dit où se retrouver le jour venu.",
-              "failure": "{actor} écoute le visage fermé et répond d’un haussement d’épaules. {Figure} s’en va, mais les mots restent sur la table.",
+              "critical-success": "{TheFigure} raconte comment on l’a dompté autrefois, et {actor} écoute sans un mot. Cette nuit-là, pour une fois, le sommeil vient sans peine.",
+              "success": "C’est dur à entendre, mais {actor} l’entend. Avant de partir, {theFigure} dit où se retrouver le jour venu.",
+              "failure": "{actor} écoute le visage fermé et répond d’un haussement d’épaules. {TheFigure} s’en va, mais les mots restent sur la table.",
               "critical-failure": "La conversation tourne mal, et toute l’auberge voit {actor} perdre une bataille contre ce mal ancien. La compagnie paie et sort avant la prochaine vague de murmures."
             },
             "laugh": {
-              "critical-success": "{actor} rit, et {figure} rit aussi, mais laisse une carte sur la table. La compagnie voit {actor} la garder.",
-              "success": "Le rire est réussi, et {figure} n’insiste pas. Pourtant, une chose a été nommée qu’on ne peut plus taire.",
+              "critical-success": "{actor} rit, et {theFigure} rit aussi, mais laisse une carte sur la table. La compagnie voit {actor} la garder.",
+              "success": "Le rire est réussi, et {theFigure} n’insiste pas. Pourtant, une chose a été nommée qu’on ne peut plus taire.",
               "failure": "Le rire sonne faux, et {actor} boit ou dépense pour le couvrir. La compagnie remarque que la bourse s’est allégée.",
               "critical-failure": "Le rire tourne au scandale, et le scandale devient une histoire racontée à chaque table. L’aubergiste ajoute des coupes brisées à la note."
             }
@@ -15504,21 +15504,21 @@
     "thread-weakness-step-1": {
       "nodes": {
         "start": {
-          "text": "Dans une chapelle de carrefour, {figure} entretient un petit feu et propose de le partager. On parle de ce mal ancien, {flaw}, et de ceux qui ont appris à vivre à ses côtés. {Figure} propose une épreuve, petite et rude, avant l’aube. La compagnie pourrait se reposer ou monter la garde. {actor} contemple le feu longuement.",
+          "text": "Dans une chapelle de carrefour, {theFigure} entretient un petit feu et propose de le partager. On parle de ce mal ancien, {flaw}, et de ceux qui ont appris à vivre à ses côtés. {TheFigure} propose une épreuve, petite et rude, avant l’aube. La compagnie pourrait se reposer ou monter la garde. {actor} contemple le feu longuement.",
           "options": {
             "test": "Tenter l’épreuve",
             "talk": "En parler au coin du feu"
           },
           "outcomes": {
             "test": {
-              "critical-success": "Avant l’aube, {actor} fait ce qui semblait impossible la veille. {Figure} hoche la tête une fois, et ce signe vaut plus qu’un éloge.",
+              "critical-success": "Avant l’aube, {actor} fait ce qui semblait impossible la veille. {TheFigure} hoche la tête une fois, et ce signe vaut plus qu’un éloge.",
               "success": "Ce n’est pas beau à voir, mais c’est fait. {actor} rejoint la compagnie au point du jour avec une lueur nouvelle dans le regard.",
-              "failure": "L’épreuve est trop dure, cette fois. {Figure} dit qu’il y aura d’autres nuits.",
+              "failure": "L’épreuve est trop dure, cette fois. {TheFigure} dit qu’il y aura d’autres nuits.",
               "critical-failure": "L’épreuve tourne très mal, et {actor} passe la matinée à trembler. Ce mal ancien semble plus fort qu’avant."
             },
             "talk": {
               "critical-success": "{actor} parle pour la première fois, et un membre de la compagnie vient s’asseoir pour écouter aussi. Le feu baisse sur un cœur plus léger.",
-              "success": "Les mots viennent lentement, mais sincèrement. {Figure} donne un conseil, et {actor} le retiendra.",
+              "success": "Les mots viennent lentement, mais sincèrement. {TheFigure} donne un conseil, et {actor} le retiendra.",
               "failure": "{actor} ne dit rien de vrai de toute la nuit. Le feu s’éteint et rien n’a bougé.",
               "critical-failure": "La conversation rouvre une vieille blessure, et {actor} sort dans la nuit. Personne ne dort beaucoup."
             }
@@ -15536,7 +15536,7 @@
     "thread-weakness-step-2": {
       "nodes": {
         "start": {
-          "text": "La route passe devant la chose que redoute ou désire le plus {actor}. C’est là, bien visible, comme si le monde voulait mettre ce mal à l’épreuve : {flaw}. {Figure} a dit un jour que le seul chemin passe au travers. La compagnie pourrait faire le grand détour. {actor} ne marche déjà plus.",
+          "text": "La route passe devant l’épreuve la plus rude pour {actor} : {flaw}, bien visible, comme si le monde l’avait posée là exprès. {TheFigure} a dit un jour que le seul chemin passe au travers. La compagnie pourrait faire le grand détour. Personne n’en dirait un mot. {actor} ne marche déjà plus.",
           "options": {
             "through": "Passer droit au travers",
             "together": "Passer avec une main amie"
@@ -15568,7 +15568,7 @@
     "thread-weakness-setback": {
       "nodes": {
         "start": {
-          "text": "Cela revient au pire moment, comme toujours : {flaw}. {Figure} est loin, et la compagnie est lasse et à bout de patience. {actor} sent la chose monter et sait où elle mène. Il faut décider quoi faire de cette nuit. Le feu crépite et personne ne parle.",
+          "text": "Cela revient au pire moment, comme toujours : {flaw}. {TheFigure} est loin, et la compagnie est lasse et à bout de patience. {actor} sent la chose monter et sait où elle mène. Il faut décider quoi faire de cette nuit. Le feu crépite et personne ne parle.",
           "options": {
             "hold": "Tenir jusqu’à l’aube",
             "ask": "Demander l’aide de la compagnie"
@@ -15600,7 +15600,7 @@
     "thread-weakness-resolve": {
       "nodes": {
         "start": {
-          "text": "{Figure} attend à l’entrée du village suivant, comme promis il y a longtemps. Voici la dernière épreuve, celle qui tranche : {flaw}, affronté une fois pour toutes. Il y a aussi une voie plus facile, offerte avec le sourire par quelqu’un qui en tirerait profit. Et il y a la route, qui ne demande rien. {actor} inspire et choisit.",
+          "text": "{TheFigure} attend à l’entrée du village suivant, comme promis il y a longtemps. Voici la dernière épreuve, celle qui tranche : {flaw}, affronté une fois pour toutes. Il y a aussi une voie plus facile, offerte avec le sourire par quelqu’un qui en tirerait profit. Et il y a la route, qui ne demande rien. {actor} inspire et choisit.",
           "options": {
             "face": "L’affronter une fois pour toutes",
             "give-in": "Prendre la voie facile",
@@ -15608,16 +15608,16 @@
           },
           "outcomes": {
             "face": {
-              "critical-success": "{actor} l’affronte et l’emporte, nettement, devant tout le village. {Figure} serre {actor} dans ses bras comme un vieil ami.",
+              "critical-success": "{actor} l’affronte et l’emporte, nettement, devant tout le village. {TheFigure} serre {actor} dans ses bras comme un vieil ami.",
               "success": "C’est dur jusqu’au bout, mais c’est gagné. Ce qui retenait {actor} depuis des années a perdu sa prise.",
-              "failure": "Pas aujourd’hui. {Figure} dit que l’épreuve attendra le temps qu’il faudra.",
+              "failure": "Pas aujourd’hui. {TheFigure} dit que l’épreuve attendra le temps qu’il faudra.",
               "critical-failure": "L’épreuve brise {actor} pour un temps. La compagnie porte {actor} jusqu’à une auberge et attend."
             },
             "give-in": {
-              "auto": "{actor} prend la voie facile, et l’inconnu souriant paie bien pour cela. {Figure} se détourne sans un mot. La faiblesse a gagné, et elle le sait."
+              "auto": "{actor} prend la voie facile, et l’inconnu souriant paie bien pour cela. {TheFigure} se détourne sans un mot. La faiblesse a gagné, et elle le sait."
             },
             "road": {
-              "auto": "{actor} salue {figure} une dernière fois et retourne vers la route. Certains combats ne sont pas pour cette vie. La compagnie ne pose pas de questions."
+              "auto": "{actor} salue {theFigure} une dernière fois et retourne vers la route. Certains combats ne sont pas pour cette vie. La compagnie ne pose pas de questions."
             }
           }
         }
@@ -15639,16 +15639,16 @@
     "thread-goal-meet": {
       "nodes": {
         "start": {
-          "text": "Sur une place de marché, {figure} raconte une histoire à qui veut l’entendre. Il y est question d’un rêve bien précis, {aim}, et {actor} s’arrête net dans la foule. Personne d’autre ne le sait, mais c’est ce rêve qui a jeté {actor} sur la route, il y a des années. {Figure} lève les yeux et semble s’en apercevoir. La compagnie attend de voir ce qui va suivre.",
+          "text": "Sur une place de marché, {figure} raconte une histoire à qui veut l’entendre. Il y est question d’un rêve bien précis, {aim}, et {actor} s’arrête net dans la foule. Personne d’autre ne le sait, mais c’est ce rêve qui a jeté {actor} sur la route, il y a des années. {TheFigure} lève les yeux et semble s’en apercevoir. La compagnie attend de voir ce qui va suivre.",
           "options": {
             "ask": "Demander ce qui est vrai dans le récit",
             "listen": "Écouter depuis le fond de la foule"
           },
           "outcomes": {
             "ask": {
-              "critical-success": "{Figure} répond à chaque question et trace une esquisse dans la poussière. Ce soir-là, {actor} parle pour la première fois de ce vieux rêve à la compagnie.",
+              "critical-success": "{TheFigure} répond à chaque question et trace une esquisse dans la poussière. Ce soir-là, {actor} parle pour la première fois de ce vieux rêve à la compagnie.",
               "success": "La moitié du récit est inventée, mais pas l’autre. {actor} quitte la place avec une direction.",
-              "failure": "{Figure} se méfie de tant de questions et en dit peu. Pourtant, {actor} en a assez entendu pour espérer de nouveau.",
+              "failure": "{TheFigure} se méfie de tant de questions et en dit peu. Pourtant, {actor} en a assez entendu pour espérer de nouveau.",
               "critical-failure": "Le conteur se fait payer chaque mot, et les mots ne valent pas grand-chose. La bourse s’allège, l’espoir pèse un peu plus."
             },
             "listen": {
@@ -15671,7 +15671,7 @@
     "thread-goal-step-1": {
       "nodes": {
         "start": {
-          "text": "Une petite archive garde des registres que personne n’a lus depuis des décennies. {Figure} a dit qu’on y trouverait peut-être une piste vers un but longtemps poursuivi : {aim}. Le gardien est vieux, lent et se méfie des visiteurs armés. Les rayonnages s’enfoncent plus loin que la lumière. {actor} lit déjà les étiquettes.",
+          "text": "Une petite archive garde des registres que personne n’a lus depuis des décennies. {TheFigure} a dit qu’on y trouverait peut-être une piste vers un but longtemps poursuivi : {aim}. Le gardien est vieux, lent et se méfie des visiteurs armés. Les rayonnages s’enfoncent plus loin que la lumière. {actor} lit déjà les étiquettes.",
           "options": {
             "search": "Fouiller les rayonnages",
             "keeper": "Gagner la confiance du gardien"
@@ -15703,7 +15703,7 @@
     "thread-goal-step-2": {
       "nodes": {
         "start": {
-          "text": "La piste qui mène vers ce but longtemps rêvé, {aim}, quitte la route et grimpe dans un pays sauvage. {Figure} a dessiné le chemin, mais le dessin est ancien et le pays a changé. Il y a un raccourci par la crête et un sentier plus long le long du ruisseau. La compagnie porte ce qu’elle peut. Pour une fois, {actor} ouvre la marche, une lueur étrange dans le regard.",
+          "text": "La piste qui mène vers ce but longtemps rêvé, {aim}, quitte la route et grimpe dans un pays sauvage. {TheFigure} a dessiné le chemin, mais le dessin est ancien et le pays a changé. Il y a un raccourci par la crête et un sentier plus long le long du ruisseau. La compagnie porte ce qu’elle peut. Pour une fois, {actor} ouvre la marche, une lueur étrange dans le regard.",
           "options": {
             "ridge": "Passer par la crête",
             "stream": "Suivre le ruisseau"
@@ -15735,7 +15735,7 @@
     "thread-goal-setback": {
       "nodes": {
         "start": {
-          "text": "Quelqu’un d’autre poursuit le même but, {aim}, et a pris de l’avance. {Figure} fait passer un message : une bande rivale est passée il y a deux jours, bien payée et bien armée. La piste suivie si longtemps par {actor} est peut-être déjà gâchée. La compagnie pourrait presser le pas ou découvrir qui sont ces gens. {actor} relit le message deux fois.",
+          "text": "Quelqu’un d’autre poursuit le même but, {aim}, et a pris de l’avance. {TheFigure} fait passer un message : une bande rivale est passée il y a deux jours, bien payée et bien armée. La piste suivie si longtemps par {actor} est peut-être déjà gâchée. La compagnie pourrait presser le pas ou découvrir qui sont ces gens. {actor} relit le message deux fois.",
           "options": {
             "hurry": "Presser le pas pour les rattraper",
             "learn": "Découvrir qui ils sont"
@@ -15767,7 +15767,7 @@
     "thread-goal-resolve": {
       "nodes": {
         "start": {
-          "text": "Enfin, le bout du chemin : le but tant cherché, {aim}, est à portée de main. {Figure} a fait le dernier bout de route avec la compagnie et se tient maintenant en retrait, comme si cela n’appartenait qu’à {actor}. Un dernier effort est nécessaire, le plus dur de tous. Un riche acheteur a aussi fait une offre pour ce qui se trouve ici, de quoi bien vivre pendant des années. Et la route du retour est ouverte, elle aussi.",
+          "text": "Enfin, le bout du chemin : le but tant cherché, {aim}, est à portée de main. {TheFigure} a fait le dernier bout de route avec la compagnie et se tient maintenant en retrait, comme si cela n’appartenait qu’à {actor}. Un dernier effort est nécessaire, le plus dur de tous. Un riche acheteur a aussi fait une offre pour ce qui se trouve ici, de quoi bien vivre pendant des années. Et la route du retour est ouverte, elle aussi.",
           "options": {
             "reach": "Faire le dernier effort",
             "sell": "Prendre l’or de l’acheteur",
@@ -15777,11 +15777,11 @@
             "reach": {
               "critical-success": "{actor} y parvient, et l’instant vaut mieux que tous les rêves. L’histoire sera racontée dans chaque auberge de la route.",
               "success": "C’est fait, après toutes ces années. {actor} se tait longtemps, et personne n’a besoin de mots.",
-              "failure": "Si près, et pourtant pas aujourd’hui. {Figure} dit que le but sera encore là demain.",
+              "failure": "Si près, et pourtant pas aujourd’hui. {TheFigure} dit que le but sera encore là demain.",
               "critical-failure": "Le dernier effort tourne mal, et {actor} en garde une blessure. Le but s’éloigne de nouveau."
             },
             "sell": {
-              "auto": "{actor} prend l’or et ne se retourne pas. {Figure} crache par terre et s’en va. Le rêve est vendu, et la bourse est lourde."
+              "auto": "{actor} prend l’or et ne se retourne pas. {TheFigure} crache par terre et s’en va. Le rêve est vendu, et la bourse est lourde."
             },
             "home": {
               "auto": "{actor} le contemple une dernière fois, puis fait demi-tour. Certains rêves gagnent à rester des rêves. La compagnie suit sans un mot."
@@ -16373,7 +16373,7 @@
           }
         },
         "guarded": {
-          "text": "{other} repose la tasse sur la pierre. Le silence des derniers jours est revenu.",
+          "text": "{other} repose la tasse sur la pierre et cherche la suite. Les mots ne viennent pas facilement.",
           "dialogue": [
             ["other", "« Tu as dit des choses. Je ne les ai pas oubliées. »"],
             ["other", "« Le thé ne répare pas ça. »"]
@@ -21507,13 +21507,13 @@
   "costs": {
     "theft": {
       "light": [
-        "Dans la confusion, une main leste se glisse dans les affaires portées par {actor} : {theItem} disparaît avant que quiconque s’en aperçoive.",
-        "Quand la compagnie fait le compte de son équipement, {theItem} manque. Quelqu’un s’est servi.",
+        "Dans la confusion, une main leste se glisse dans les affaires portées par {actor} et emporte {theItem} avant que quiconque s’en aperçoive.",
+        "Quand la compagnie fait le compte de son équipement, impossible de retrouver {theItem}. Quelqu’un s’est servi.",
         "Un enfant bouscule {actor} et file en riant, avec {theItem}."
       ],
       "heavy": [
         "Le pire vient ensuite : on a volé {theItem}, le bien le plus précieux de la compagnie.",
-        "Quelqu’un guettait justement ce moment. {theItem} s’en va avec lui, sans laisser de trace.",
+        "Quelqu’un guettait justement ce moment, et emporte {theItem} sans laisser de trace.",
         "Quand {actor} cherche {theItem}, la sangle a été tranchée net. Plus rien."
       ],
       "purse": [
@@ -21523,14 +21523,14 @@
     },
     "fall": {
       "light": [
-        "Dans la bousculade, {theItem} échappe à {actor} et se brise sur les rochers.",
-        "La chute est rude pour {actor}, et {theItem} n’y survit pas.",
-        "{theItem} heurte une pierre et ne sert plus à rien."
+        "Dans la bousculade, {actor} lâche prise sur {theItem}, et les rochers font le reste.",
+        "La chute est rude pour {actor}, et plus rien ne réparera {theItem}.",
+        "Une pierre a raison de {theItem} : il n’en reste rien d’utile."
       ],
       "heavy": [
         "Un craquement qui serre le cœur : rien n’aurait dû briser {theItem}, et pourtant tout est en morceaux.",
-        "{actor} amortit la chute, mais {theItem} y reste. Une chose rare s’est perdue pour de bon.",
-        "Le pire bruit de la journée n’est pas un cri, mais {theItem} qui se rompt en deux."
+        "{actor} amortit la chute, mais rien ne sauve {theItem}. Une chose rare s’est perdue pour de bon.",
+        "Le pire bruit de la journée n’est pas un cri, mais le craquement qui met fin à {theItem}."
       ],
       "purse": [
         "La bourse se déchire dans la chute, et les pièces roulent dans le noir.",
@@ -21539,13 +21539,13 @@
     },
     "flight": {
       "light": [
-        "Dans la hâte de fuir, {theItem} reste derrière. Personne ne fait demi-tour.",
+        "Dans la hâte de fuir, la compagnie laisse {theItem} derrière elle. Personne ne fait demi-tour.",
         "Pour courir plus vite, {actor} lâche {theItem} sans se retourner.",
-        "La compagnie s’échappe, mais {theItem} reste en arrière."
+        "La compagnie s’échappe, mais en laissant {theItem} en arrière."
       ],
       "heavy": [
         "Pour sauver sa peau, la compagnie abandonne {theItem}. Cela fait plus mal qu’une blessure.",
-        "{theItem} reste sur le terrain de la fuite. Quelqu’un d’autre en profitera.",
+        "La compagnie abandonne {theItem} sur le terrain de la fuite. Quelqu’un d’autre en profitera.",
         "Pas le temps de choisir : {actor} lâche {theItem}, et le trésor est perdu."
       ],
       "purse": [
@@ -21576,7 +21576,7 @@
         "Quelque part, {npc} secoue la tête en apprenant la nouvelle."
       ],
       "heavy": [
-        "C’en est trop pour {npc}. La confiance s’est envolée ; la compagnie a perdu un ami.",
+        "La nouvelle parvient à {npc}, et c’en est trop : toute bienveillance s’est envolée.",
         "C’est la goutte de trop pour {npc}, qui ne veut plus rien avoir à faire avec la compagnie.",
         "{npc} fait savoir qu’il n’y aura plus d’aide, plus de faveurs, plus d’accueil."
       ]
@@ -22639,6 +22639,83 @@
           "Le vieux rêve que portait {name} attendait encore plus loin sur la route quand le récit s’est achevé."
         ]
       }
+    },
+    "theFigures": {
+      "hunted": [
+        "le chasseur de primes",
+        "l’ancien officier de la garde",
+        "le héraut porteur du mandat scellé"
+      ],
+      "crime": [
+        "l’ancien complice",
+        "le témoin de cette nuit-là",
+        "le magistrat qui n’a jamais classé l’affaire"
+      ],
+      "bond": [
+        "le messager du temps passé",
+        "l’ami d’enfance",
+        "le visage étrangement familier"
+      ],
+      "dark": [
+        "l’émissaire encapuchonné",
+        "la diseuse de bonne aventure",
+        "le prêtre d’un sanctuaire interdit"
+      ],
+      "debt": [
+        "le créancier patient",
+        "l’agent du prêteur",
+        "l’ancien associé"
+      ],
+      "appetite": [
+        "l’aubergiste souriant",
+        "le joueur aux dés pipés",
+        "le colporteur de plaisirs faciles"
+      ],
+      "fear": [
+        "l’ermite qui connaît cette peur",
+        "le vétéran des guerres",
+        "la guérisseuse des chemins"
+      ],
+      "temper": [
+        "le fanfaron à la langue trop longue",
+        "le rival d’autrefois",
+        "le moine qui enseigne le calme"
+      ],
+      "trust": [
+        "l’escroc charmant",
+        "le mendiant à l’histoire triste",
+        "le courtier à la langue de miel"
+      ],
+      "body": [
+        "le vieux maître d’armes",
+        "le guérisseur itinérant",
+        "l’inconnu moqueur"
+      ],
+      "seek": [
+        "l’érudit qui en a vu une trace",
+        "le marchand de cartes",
+        "le pèlerin mourant"
+      ],
+      "justice": [
+        "le survivant du même tort",
+        "le chasseur de la même proie",
+        "le juge qui se souvient encore"
+      ],
+      "kin": [
+        "le voyageur porteur de nouvelles",
+        "l’ancien voisin",
+        "le porteur de lettres"
+      ],
+      "build": [
+        "le maître d’œuvre",
+        "le mécène bien disposé",
+        "le clerc de guilde"
+      ],
+      "glory": [
+        "le barde célèbre",
+        "le champion en titre",
+        "le seigneur en quête de héros"
+      ]
     }
   },
   "camp": {

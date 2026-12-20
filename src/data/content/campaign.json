@@ -306,6 +306,21 @@
         "heavyStep": 0.22,
         "heavyCritical": 0.2,
         "ceiling": 0.95
+      },
+      "byApproach": {
+        "force": ["fall"],
+        "body": ["fall"],
+        "finesse": ["fall", "theft"],
+        "flee": ["flight"],
+        "stealth": ["flight", "seizure"],
+        "wits": ["theft", "name"],
+        "magic": ["fall", "name"],
+        "care": ["theft"],
+        "words": ["ally", "name", "debt"],
+        "charm": ["ally", "name", "debt"],
+        "trick": ["ally", "name", "debt"],
+        "give": ["ally", "name", "debt"],
+        "wait": ["theft", "name"]
       }
     },
     "nights": {
@@ -566,6 +581,13 @@
         "discontent": 2,
         "reputation": 1,
         "affliction": 0.5
+      },
+      "afterQuest": 0.25,
+      "spacedChance": {
+        "from": 0,
+        "step": 0.07,
+        "power": 1,
+        "ceiling": 0.5
       }
     },
     "camp": {

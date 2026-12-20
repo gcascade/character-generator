@@ -191,7 +191,8 @@ export const personOf = (
 
 /** Spec 020 stage 4: the people a scene or a line names: the lieutenant, the sworn enemy, the side character. */
 /**
- * Spec 023 stage 1: what a personal quest's texts name: `{figure}` (someone from the motif, with an article), `{aim}`
+ * Spec 023 stage 1: what a personal quest's texts name: `{figure}` (someone from the motif, with an article; once met,
+ * `{theFigure}`), `{aim}`
  * (the member's goal), `{past}` (their secret) and `{flaw}` (their weakness), each with its article; a character
  * without depth gets the motif's own words.
  */
@@ -206,6 +207,11 @@ export const questPeople = (
   const person = (name: string): Person => ({ name, gender: 'Non-binary' });
   return {
     figure: person(texts.figures[quest.motif]?.[quest.figure] ?? ''),
+    theFigure: person(
+      texts.theFigures?.[quest.motif]?.[quest.figure] ??
+        texts.figures[quest.motif]?.[quest.figure] ??
+        '',
+    ),
     aim: person(own(texts.aims)),
     past: person(own(texts.pasts)),
     flaw: person(own(texts.flaws)),
@@ -735,7 +741,14 @@ const duelPrompt = (
       e.situationId === pending.situationId &&
       e.node === pending.node,
   );
-  return again ? random.pick(duel.prompt[pending.duel.words.foe]) : undefined;
+  if (!again) return undefined;
+  // Playtest fix: the lines of a band take turns through the fight, so two exchanges in a row never open alike.
+  const lines = duel.prompt[pending.duel.words.foe];
+  const start = createRandom(`${campaign.seed}:duel:prompt:${state.arc}`).int(
+    lines.length,
+  );
+  const told = state.log.filter((e) => e.kind === 'situation' && e.duel);
+  return lines[(start + told.length) % lines.length];
 };
 
 /** The clue kind an option needs to be shown (spec 020 stage 2), if any. */

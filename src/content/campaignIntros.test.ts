@@ -29,10 +29,13 @@ const play = (seed: string, decisions: number) => {
   const snapshots: { campaign: Campaign; state: CampaignState }[] = [];
   for (let i = 0; i < decisions && state.pending && !state.ending; i++) {
     const open = state.pending.options.filter((o) => o.available);
+    // The story goes on at an arc's end (retiring would end it before anyone is met).
     const option =
       state.pending.kind === 'town' || state.pending.kind === 'service'
         ? onward(state.pending.options)
-        : open[random.int(open.length)];
+        : state.pending.kind === 'arcEnd'
+          ? open[0]
+          : open[random.int(open.length)];
     ({ campaign, state } = choose(campaign, state, option.index));
     snapshots.push({ campaign, state });
   }

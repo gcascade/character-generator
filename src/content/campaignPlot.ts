@@ -10,7 +10,7 @@ import { createRandom } from './random';
  * The plot rules new arcs begin with. Each delivery stage of spec 020 raises it; an arc keeps the rules it began with,
  * so arcs begun earlier replay exactly as they were told (research R1).
  */
-export const PLOT_RULES = 30;
+export const PLOT_RULES = 31;
 
 /** The plot rules of an arc (0: begun before spec 020). */
 export const rulesOf = (campaign: Campaign, arc: number) =>
@@ -143,6 +143,13 @@ export const hasSensibleClues = (campaign: Campaign, arc: number) =>
 /** Maintainer feedback: a trick a clue opened is played once per scene; later grounds offer the ordinary option. */
 export const hasSpentClues = (campaign: Campaign, arc: number) =>
   rulesOf(campaign, arc) >= 29;
+
+/**
+ * Playtest fixes (rules 31): personal quests seldom follow one another, a scene another member just lived weighs less,
+ * and a failure's cost follows what the company tried (the option's approach).
+ */
+export const hasPlaytestFixes = (campaign: Campaign, arc: number) =>
+  rulesOf(campaign, arc) >= 31;
 
 /** Spec 023 stage 1: each member has a personal quest from their past, weakness or goal. */
 export const hasThreads = (campaign: Campaign, arc: number) =>

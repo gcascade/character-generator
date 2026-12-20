@@ -271,7 +271,17 @@ describe('campaign content (spec 018)', () => {
         ...(CAMPAIGN.streets.includes(s.id) ? ['ruler', 'Ruler'] : []),
         ...(s.when?.townFaction ? ['faction', 'Faction'] : []),
         // Spec 023 stage 1: personal quest scenes name the quest's figure and the member's own aim, past or flaw.
-        ...(s.when?.thread ? ['figure', 'Figure', 'aim', 'past', 'flaw'] : []),
+        ...(s.when?.thread
+          ? [
+              'figure',
+              'Figure',
+              'theFigure',
+              'TheFigure',
+              'aim',
+              'past',
+              'flaw',
+            ]
+          : []),
       ]);
       for (const [path, text] of strings(en.situations[s.id])) {
         for (const p of params(text))
@@ -332,7 +342,7 @@ describe('campaign content (spec 018)', () => {
       expect(text, path).not.toMatch(/\biels?\b|·|\w\.e\b|\(e\)/i);
       // Place names carry their own article ("la forêt de Brumeval"): never after à, de, le…
       expect(text, path).not.toMatch(
-        /(?<!\p{L})(à|de|du|des|le|la|les|au|aux)\s\{(place|rival|Rival|person|Person|figure|Figure|aim|past|flaw)\}/iu,
+        /(?<!\p{L})(à|de|du|des|le|la|les|au|aux)\s\{(place|rival|Rival|person|Person|figure|Figure|theFigure|TheFigure|aim|past|flaw)\}/iu,
       );
     }
   });
@@ -352,7 +362,7 @@ describe('campaign content (spec 018)', () => {
     // "{actor} est allé", "{villain} n'est pas resté", "{actor} revient fatigué": the name's gender varies, so such
     // texts say it otherwise (or use a {{actor:m|f|n}} selection). Spec 022: more verbs and placeholders.
     const agreeing =
-      /\{(actor|other|villain|npc|name|lieutenant|creditor|foe|ruler|member|first|Actor|Other|Villain|Npc|Name|Lieutenant|Creditor|Foe|Ruler|figure|Figure)\} (?:n[’']|ne )?(?:est|était|sera|a été|reste|restera|resta|semble|semblait|paraît|devient|revient|reviendra|repart|rentre|ressort|sort|arrive|demeure|part|tombe|finit|s[’']endort|se retrouve|se sent)(?: pas| plus| déjà| bien| trop| tout| enfin| encore| presque| à peine)* (?!jamais|parmi|aussi|ainsi|depuis|puis|lui|sous|aucun|chacun)(?:\p{L}+(?:é|ée|és|ées)|\p{L}{3,}(?:i|ie|is|ies|u|ue)|assis|pris|mis|seul|seule|prêt|prête|fort|forte|sûr|sûre|las|lasse|épuisé|heureux|heureuse|soulagé|ravi|furieux|furieuse|content|contente|blessé|vivant|vivante|mort|morte)(?!\p{L})/u;
+      /\{(actor|other|villain|npc|name|lieutenant|creditor|foe|ruler|member|first|Actor|Other|Villain|Npc|Name|Lieutenant|Creditor|Foe|Ruler|figure|Figure|theFigure|TheFigure)\} (?:n[’']|ne )?(?:est|était|sera|a été|reste|restera|resta|semble|semblait|paraît|devient|revient|reviendra|repart|rentre|ressort|sort|arrive|demeure|part|tombe|finit|s[’']endort|se retrouve|se sent)(?: pas| plus| déjà| bien| trop| tout| enfin| encore| presque| à peine)* (?!jamais|parmi|aussi|ainsi|depuis|puis|lui|sous|aucun|chacun)(?:\p{L}+(?:é|ée|és|ées)|\p{L}{3,}(?:i|ie|is|ies|u|ue)|assis|pris|mis|seul|seule|prêt|prête|fort|forte|sûr|sûre|las|lasse|épuisé|heureux|heureuse|soulagé|ravi|furieux|furieuse|content|contente|blessé|vivant|vivante|mort|morte)(?!\p{L})/u;
     for (const [path, text] of strings(fr)) {
       expect(text, path).not.toMatch(agreeing);
     }
@@ -1503,6 +1513,25 @@ describe('campaign content, spec 021 stage 3: harsher failures', () => {
     }
   };
 
+  it('never makes a lost or taken item the subject of a verb (items may be plural)', () => {
+    const after: Record<'en' | 'fr', RegExp> = {
+      en: /^(to|from|and|back|in|on|with|behind|where|at|before|without|away|again|now|“until)$/,
+      fr: /^(à|aux|et|avant|sous|dans|en|sans|sur|derrière|au|«)$/,
+    };
+    for (const [locale, texts] of [
+      ['en', en],
+      ['fr', fr],
+    ] as const)
+      for (const [path, text] of strings({
+        costs: texts.costs,
+        situations: texts.situations,
+      }))
+        for (const m of text.matchAll(
+          /\{(?:theItem|TheItem|theLost|TheLost)\} ([^\s,.;:!?»”\u202f]+)/g,
+        ))
+          expect(m[1], `${locale} ${path}`).toMatch(after[locale]);
+  });
+
   it('tells every cost, light and heavy, and an empty purse for item costs', () => {
     for (const texts of [en, fr]) {
       for (const kind of COSTS) {
@@ -1732,6 +1761,13 @@ describe('campaign content, spec 023 stage 1: personal quests', () => {
     for (const [motif, count] of Object.entries(threads.figures)) {
       expect(english.figures[motif], motif).toHaveLength(count);
       expect(french.figures[motif], motif).toHaveLength(count);
+      // Playtest fix: once met, a figure is named with a definite article.
+      expect(english.theFigures?.[motif], motif).toHaveLength(count);
+      expect(french.theFigures?.[motif], motif).toHaveLength(count);
+      for (const name of english.theFigures![motif])
+        expect(name, motif).toMatch(/^the /);
+      for (const name of french.theFigures![motif])
+        expect(name, motif).toMatch(/^(le |la |l’)/);
     }
     for (const [motif, count] of Object.entries(threads.titles)) {
       expect(english.titles[motif], motif).toHaveLength(count);

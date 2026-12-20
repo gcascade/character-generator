@@ -1285,6 +1285,10 @@ export type Tuning = {
     kinds: Record<ThreadKind, number>;
     /** Whether a quest takes the next evening, by how long it has slept. */
     chance: Rising;
+    /** Rules 31: the chance a quest scene comes right after another one. */
+    afterQuest?: number;
+    /** Rules 31: `chance`, a little higher since fewer quests follow one another. */
+    spacedChance?: Rising;
     resolve: Rising;
     gift: { progress: number; discontent: number };
     mark: { discontent: number; reputation: number; affliction: number };
@@ -1446,6 +1450,8 @@ export type CostsTuning = {
   costRun: number;
   /** Cost kinds by situation kind, when neither the option nor the situation names any. */
   byKind: Partial<Record<SituationKind, CostKind[]>>;
+  /** Rules 31: what a failure costs by what the company tried; crossed with `byKind` when they share a kind. */
+  byApproach?: Partial<Record<Approach, CostKind[]>>;
   /** Gold that pays a toll instead (light, heavy); the gold an empty bag costs instead of an item. */
   tollPrice: { light: number; heavy: number };
   goldLoss: { light: number; heavy: number };
@@ -2154,6 +2160,8 @@ export type CampaignState = {
   errand?: string;
   /** Situations told in the campaign (members away count them). */
   situations: number;
+  /** Rules 31: `situations` when the company's last personal quest scene began (replayed, never stored). */
+  questAt?: number;
   /** Skills used in this arc by member (victory progress). */
   used: Record<string, Partial<Record<Skill, number>>>;
   /** Stage 3: the town the company is visiting, and the building it is in. */

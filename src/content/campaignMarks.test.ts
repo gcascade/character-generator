@@ -187,8 +187,10 @@ describe('marks (spec 020 stage 5)', () => {
     const { campaign, state } = marksCampaign('all');
     for (const locale of ['en', 'fr'] as const) {
       const quest = questOf(campaign, state, locale);
+      // Items lost on the way (spec 021 stage 3) are side leads too.
+      const lost = state.lost.some((l) => !l.recovered) ? ['recover'] : [];
       expect(new Set(quest.sideQuests.map((s) => s.kind))).toEqual(
-        new Set(['debt', 'favour', 'rival', 'omen', 'standing']),
+        new Set(['debt', 'favour', 'rival', 'omen', 'standing', ...lost]),
       );
       for (const side of quest.sideQuests) {
         expect(side.text).not.toMatch(/\d|\{/);

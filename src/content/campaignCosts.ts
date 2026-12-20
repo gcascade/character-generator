@@ -105,11 +105,29 @@ export const leftAMark = (applied: readonly AppliedEffect[]) =>
   );
 
 /** The cost kinds a failure here may bring: the option's, else the situation's, else by kind. */
-export const costKindsOf = (situation: Situation, option: SceneOption) =>
-  option.costs ??
-  situation.costs ??
-  C().byKind[situation.kind] ??
-  (['name'] as CostKind[]);
+export const costKindsOf = (
+  situation: Situation,
+  option: SceneOption,
+  byApproach = false,
+  /** Rules 31: a side character is part of the scene. */
+  witness = false,
+): CostKind[] => {
+  const scene = option.costs ?? situation.costs;
+  if (scene) return scene;
+  const byKind = C().byKind[situation.kind];
+  // Rules 31: a cost follows what the company tried (no flight while pushing a cart), and the scene where it can.
+  const tried =
+    byApproach && option.approach
+      ? C().byApproach?.[option.approach]
+      : undefined;
+  if (tried) {
+    const both = tried.filter((k) => byKind?.includes(k));
+    const kinds = both.length ? both : tried;
+    // Someone met in the scene saw the failure: they may think less of the company, whatever it tried.
+    return witness && !kinds.includes('ally') ? [...kinds, 'ally'] : kinds;
+  }
+  return byKind ?? ['name'];
+};
 
 /**
  * Whether this outcome costs something, and how heavy: a failure that left nothing lasting with `failureChance`, a
@@ -205,8 +223,12 @@ export const itemToLose = (
 };
 
 /** Items lost and not recovered yet, most recent last. */
-export const unrecovered = (state: CampaignState): Loss[] =>
-  state.lost.filter((l) => !l.recovered);
+export const unrecovered = (
+  state: CampaignState,
+  /** Rules 31: a broken item is gone for good; recovery scenes only look for what someone took or found. */
+  whole = false,
+): Loss[] =>
+  state.lost.filter((l) => !l.recovered && !(whole && l.how === 'broken'));
 
 /** The person who took the most recent unrecovered item, if known. */
 export const thiefOf = (state: CampaignState) => unrecovered(state).at(-1)?.by;

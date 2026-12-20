@@ -137,9 +137,18 @@ export const questDrawn = (
   state: CampaignState,
   members: string[],
   key: string,
+  spaced = false,
 ) => {
   const sleep = Math.max(0, ...members.map((id) => sleepOf(state, id)));
-  return happens(key, sleep, T().chance);
+  // Rules 31: quests come a little more often, since fewer of them follow one another.
+  const chance = (spaced && T().spacedChance) || T().chance;
+  if (!happens(key, sleep, chance)) return false;
+  // Rules 31: right after another quest scene, a second one is seldom told (a draw of its own, never certain).
+  const after =
+    spaced &&
+    state.questAt !== undefined &&
+    state.situations - state.questAt <= 1;
+  return !after || createRandom(`${key}:after`).next() < (T().afterQuest ?? 1);
 };
 
 /** Among members a quest scene fits, the one whose quest has slept longest (ties stay with the caller's draw). */

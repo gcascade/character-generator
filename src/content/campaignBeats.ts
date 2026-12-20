@@ -48,6 +48,11 @@ export const presentAt = (
       for (const id of away) present.add(id);
       away.clear();
     }
+    // A member sent away comes back with the narrator's line (`announce-rejoin` names them, with no effect).
+    if (entry.announce === 'rejoin' && entry.member) {
+      present.add(entry.member);
+      away.delete(entry.member);
+    }
     for (const effect of entry.effects) {
       if (!('member' in effect) || !effect.member) continue;
       const id = effect.member;
