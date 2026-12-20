@@ -131,7 +131,11 @@ describe('campaign plot simulations (spec 020)', () => {
         const ended =
           entries.some((e) => e.kind === 'arcEnd') ||
           (arc === state.arc && state.pending?.kind === 'arcEnd');
-        const cold = entries.some((e) => e.announce === 'trail-cold');
+        // Spec 024 (rules 28): a company too late at the lair has no confrontation either.
+        const cold = entries.some(
+          (e) =>
+            e.announce === 'trail-cold' || e.announce === 'rival-lair-late',
+        );
         if (ended && !cold) {
           finished++;
           expect(vigils).toBe(2);
@@ -146,7 +150,7 @@ describe('campaign plot simulations (spec 020)', () => {
             T.pace.paceCeiling,
           );
         } else if (ended) {
-          // A cold trail ends the arc before any confrontation.
+          // A cold trail (or the rivals' victory before the company came) ends the arc before any confrontation.
           finished++;
           expect(counts.confrontation).toBe(0);
         }

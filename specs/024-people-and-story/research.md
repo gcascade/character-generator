@@ -105,3 +105,16 @@ time; `renderDecision` and `renderEntryScene` join them into paragraphs. No engi
   → dead (reputation, good members offended, town regard if local); spared or fled → may come back in a later arc
   (like escaped lieutenants); an unmasked traitor may be turned (double agent) on a draw. A beaten rival company may
   be slain, spared or scattered by the same choice.
+
+### Measures (rules 28)
+
+- 120 campaigns of three random characters, four arcs, choices at random (555 arcs): the rival company was ahead at
+  the confrontation in 70 arcs (13%): broken by the adversary 30, standoff 19, too late 15, rivals' victory 6 (one
+  with the adversary fled). The prize fight is two rolls at about 45–65% each (a critical success on the first ends
+  it); the deterministic tests reach both ends. Famous rivals were hailed 5 times.
+- Showdowns are asides (weight 0.4, like the rivals' other scenes they never let the trail go cold), and a broken or
+  bloodied rival company may give a clue: arcs with a clue stay at 80.2% in `campaign.clues.sim.test.ts` (80.1% on
+  rules 27); replaying is as fast per decision as on rules 27.
+- Not done from R9–R10: a beaten rival company leaves no captives to rescue and does not return ahead after "too
+  late" (its fame grows and towns hail it); side characters belong to one arc, so a spared rival comes back only within
+  that arc.

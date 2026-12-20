@@ -9,8 +9,12 @@ import type {
   AppliedEffect,
   Campaign,
   CampaignState,
+  CastFate,
   CastMember,
   CastRole,
+  RivalFortune,
+  RivalLair,
+  RivalLairOutcome,
   Rivalry,
   RivalryWhy,
   Situation,
@@ -69,7 +73,10 @@ export const isHiddenRival = (state: CampaignState, c: CastMember) =>
  * stranger until unmasked, and anyone (but a traitor) who turned rival plays the rival while it lasts.
  */
 export const roleOf = (state: CampaignState, c: CastMember): CastRole => {
-  if (!hasStoryRivals(state) || c.role === 'traitor') return c.role;
+  if (!hasStoryRivals(state)) return c.role;
+  // Rules ≥ 28: a traitor turned works for the company.
+  if (c.role === 'traitor')
+    return castFateOf(state, c.id) === 'turned' ? 'ally' : 'traitor';
   if (c.role === 'rival') return unmasked(state, c.id) ? 'rival' : 'stranger';
   return rivalryOf(state, c.id) ? 'rival' : c.role;
 };
@@ -210,7 +217,7 @@ export const raceRival = (
 ): 'ahead' | 'behind' | undefined => {
   if (!hasStoryRivals(state) || !RACE_KINDS.has(situation.kind)) return;
   const rival = state.marks.rivals.at(-1);
-  if (!rival || rival.fortune === 'beaten' || rival.fortune === 'glimpsed')
+  if (!rival || outOfRace(rival.fortune) || rival.fortune === 'glimpsed')
     return;
   if (applied.some((e) => e.kind === 'rival')) return;
   const good = outcome.endsWith('success');
@@ -224,4 +231,88 @@ export const raceRival = (
     return;
   rival.fortune = target;
   return target;
+};
+
+// --- Rules ≥ 28: the rival company at the lair, showdowns (research R9, R10) ---------------------------------------
+
+/** Rules ≥ 28: whether this state's arc plays the rivals' endings. */
+export const hasRivalEndings = (state: Pick<CampaignState, 'rules'>) =>
+  (state.rules ?? 0) >= 28;
+
+/** A rival company out of the race: beaten by the company, or broken by an adversary. */
+export const outOfRace = (fortune: RivalFortune) =>
+  fortune === 'beaten' || fortune === 'fallen';
+
+/** What a showdown left of a side character, if anything. */
+export const castFateOf = (state: CampaignState, id: string) =>
+  state.rivals?.fates?.[id];
+
+/** A side character the story is done with (dead, or gone from the company's road). */
+export const castGone = (state: CampaignState, id: string) => {
+  const fate = castFateOf(state, id);
+  return fate === 'dead' || fate === 'gone';
+};
+
+/**
+ * A showdown's end for its side character: dead, spared (they may cross the company's road again), gone, or turned (a
+ * traitor offered to turn agrees on a draw, else slips away). A dead or turned rival's grudge ends with them.
+ */
+export const settleCast = (
+  state: CampaignState,
+  campaign: Campaign,
+  id: string,
+  wanted: CastFate,
+): CastFate => {
+  const fate =
+    wanted === 'turned' &&
+    createRandom(`${campaign.seed}:rival:turn:${state.index}:${id}`).next() >=
+      T().lair!.turn
+      ? 'gone'
+      : wanted;
+  const rivals = rivalsOf(state);
+  (rivals.fates ??= {})[id] = fate;
+  const rivalry = rivalryOf(state, id);
+  if (rivalry && fate !== 'spared') rivalry.ended = state.index;
+  return fate;
+};
+
+const LAIR_OUTCOMES: RivalLairOutcome[] = ['beaten', 'standoff', 'won', 'late'];
+
+/**
+ * When the confrontation begins while the rival company is ahead (`${seed}:rival:lair:${arc}`): broken by the
+ * adversary (more often against a boss), a standoff, the rivals' victory (the adversary may have fled wounded) or the
+ * company too late (likelier the more it dawdled: each "prepare", each stage of the villain's clock). Never certain.
+ */
+export const drawLair = (
+  campaign: Campaign,
+  state: CampaignState,
+  boss: boolean,
+): RivalLair | undefined => {
+  const rival = state.marks.rivals.at(-1);
+  if (!rival || rival.fortune !== 'ahead') return undefined;
+  const t = T().lair!;
+  const dawdled = state.prepared + state.villainStage;
+  const weights = LAIR_OUTCOMES.map(
+    (o) =>
+      t.weights[o] *
+      (o === 'late' ? 1 + t.dawdle * dawdled : 1) *
+      (o === 'beaten' && boss ? t.boss : 1),
+  );
+  const random = createRandom(`${campaign.seed}:rival:lair:${state.arc}`);
+  let at = random.next() * weights.reduce((a, b) => a + b, 0);
+  let outcome = LAIR_OUTCOMES.at(-1)!;
+  for (let i = 0; i < LAIR_OUTCOMES.length; i++) {
+    at -= weights[i];
+    if (at < 0) {
+      outcome = LAIR_OUTCOMES[i];
+      break;
+    }
+  }
+  const fled = random.next() < t.fled;
+  return {
+    outcome,
+    rival: rival.id,
+    ...(outcome === 'won' && { fate: fled ? 'escaped' : 'fallen' }),
+    ...(outcome === 'late' && { fate: 'fallen' }),
+  };
 };

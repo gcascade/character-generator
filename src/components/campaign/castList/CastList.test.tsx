@@ -1,5 +1,6 @@
 import {
   castCampaign,
+  castFatesCampaign,
   marksCampaign,
   rivalsCampaign,
 } from '@Test/stubs/Campaign.stubs';
@@ -66,6 +67,16 @@ describe('CastList (spec 018 stage 5)', () => {
       await screen.findByText('They have not forgotten an affront.'),
     ).toBeInTheDocument();
     expect(screen.queryByText(/\d/)).toBeNull();
+  });
+
+  it('says how a showdown ended: a turned traitor is an ally and a double agent (spec 024)', () => {
+    const { campaign, state } = castFatesCampaign();
+    render(<CastList campaign={campaign} state={state} />);
+    const [turned, , dead] = screen.getAllByRole('listitem');
+    expect(within(turned).getByText('Ally')).toBeInTheDocument();
+    expect(within(turned).getByText('Double agent')).toBeInTheDocument();
+    expect(within(turned).queryByText('Traitor')).not.toBeInTheDocument();
+    expect(within(dead).getByText('Dead')).toBeInTheDocument();
   });
 
   it('says when nobody has been met', () => {

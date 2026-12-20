@@ -37,7 +37,7 @@ import {
 import { lieutenantsOf, schemeStage } from './campaignAdversary';
 import { createRandom } from './random';
 import { activeRival, openDebts, openFavours } from './campaignMarks';
-import { roleOf } from './campaignRivals';
+import { outOfRace, roleOf } from './campaignRivals';
 
 export type QuestView = {
   /** Undefined for arcs begun before the plot: the trail shows the goal only. */
@@ -262,7 +262,7 @@ const sideQuestsOf = (
       text: named(texts.favour[f.way], { creditor: f.who }),
       arc: f.arc,
     })),
-    ...(rival && rival.fortune !== 'beaten'
+    ...(rival && !outOfRace(rival.fortune)
       ? [
           {
             kind: 'rival' as const,

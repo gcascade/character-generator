@@ -265,6 +265,8 @@ describe('campaign content (spec 018)', () => {
           ? ['creditor', 'Creditor']
           : []),
         ...(usesMark(s, 'rival') ? ['rival', 'Rival'] : []),
+        // Spec 024 (rules 28): the fight against the rival company names it.
+        ...(s.rivalFight ? ['rival', 'Rival'] : []),
         // Spec 021 stage 5: street scenes name the town's ruler and the faction they are about.
         ...(CAMPAIGN.streets.includes(s.id) ? ['ruler', 'Ruler'] : []),
         ...(s.when?.townFaction ? ['faction', 'Faction'] : []),
@@ -675,7 +677,11 @@ describe('campaign content (spec 018)', () => {
         expect(byRole(role).length, role).toBeGreaterThanOrEqual(3);
       }
       const reveals = castScenes.filter(
-        (s) => s.when!.cast!.length === 1 && s.when!.cast![0] === 'traitor',
+        (s) =>
+          s.when!.cast!.length === 1 &&
+          s.when!.cast![0] === 'traitor' &&
+          // Spec 024 (rules 28): a showdown comes once the traitor is unmasked.
+          !s.when!.unmasked,
       );
       expect(reveals.length).toBeGreaterThanOrEqual(2);
       for (const s of reveals) expect(s.stages).toEqual(['twist']);
@@ -879,7 +885,10 @@ describe('campaign content (spec 018)', () => {
         }
       }
       expect(openers).toBeGreaterThanOrEqual(12);
-      for (const s of situations.filter((x) => x.kind === 'climax')) {
+      // Spec 024 (rules 28): the fight against the rival company is not the adversary's: no clue opens it.
+      for (const s of situations.filter(
+        (x) => x.kind === 'climax' && !x.rivalFight,
+      )) {
         const start = s.nodes[s.start].options;
         expect(start.filter((o) => o.needs?.clue).length, s.id).toBe(2);
       }
@@ -1147,7 +1156,10 @@ describe('campaign content, stage 4 (spec 020): the adversary', () => {
   });
 
   it('says what became of the adversary at every ending that is not a victory', () => {
-    for (const s of situations.filter(isClimaxOrBoss)) {
+    // Spec 024 (rules 28): after the fight against the rival company, the adversary's fate was drawn before it.
+    for (const s of situations.filter(
+      (x) => isClimaxOrBoss(x) && !x.rivalFight,
+    )) {
       for (const node of Object.values(s.nodes)) {
         for (const option of node.options) {
           for (const [outcome, result] of Object.entries(option.outcomes)) {

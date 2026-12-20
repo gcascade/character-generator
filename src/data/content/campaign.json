@@ -646,6 +646,21 @@
       "grievance": {
         "hostile": 1,
         "debt": 2
+      },
+      "lair": {
+        "weights": {
+          "beaten": 5,
+          "standoff": 3,
+          "won": 1,
+          "late": 1
+        },
+        "dawdle": 0.6,
+        "boss": 1.5,
+        "fled": 0.35,
+        "clue": 0.75,
+        "hailed": 0.5,
+        "wear": 1,
+        "turn": 0.5
       }
     }
   },
@@ -53276,6 +53291,658 @@
                   "effects": [
                     {
                       "villain": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "dialogue": true
+        }
+      }
+    },
+    {
+      "id": "rv-prize",
+      "kind": "climax",
+      "scope": "party",
+      "stages": ["climax"],
+      "acts": ["confrontation"],
+      "since": 28,
+      "start": "start",
+      "family": "body",
+      "when": {
+        "lairWon": true
+      },
+      "rivalFight": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "charge",
+              "approach": "force",
+              "difficulty": 5,
+              "skill": "melee",
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "last"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "next": "last"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    }
+                  ],
+                  "next": "last"
+                }
+              }
+            },
+            {
+              "id": "slip",
+              "approach": "finesse",
+              "difficulty": 5,
+              "skill": "stealth",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "last"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "last"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "next": "last"
+                }
+              }
+            },
+            {
+              "id": "claim",
+              "approach": "words",
+              "difficulty": 5,
+              "skill": "intimidation",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "last"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ],
+                  "next": "last"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "next": "last"
+                }
+              }
+            }
+          ]
+        },
+        "last": {
+          "options": [
+            {
+              "id": "duel",
+              "approach": "force",
+              "difficulty": 5,
+              "skill": "melee",
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "ending": "defeat"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ],
+                  "ending": "defeat"
+                }
+              }
+            },
+            {
+              "id": "grab",
+              "approach": "finesse",
+              "difficulty": 5,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ],
+                  "ending": "defeat"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "ending": "defeat"
+                }
+              }
+            },
+            {
+              "id": "shame",
+              "approach": "words",
+              "difficulty": 5,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ],
+                  "ending": "defeat"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -2
+                    }
+                  ],
+                  "ending": "defeat"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cast-rival-showdown-ford",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "acts": ["hunt"],
+      "since": 28,
+      "start": "start",
+      "when": {
+        "cast": ["rival"]
+      },
+      "weight": 0.4,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "strike",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "melee",
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "castFate": "dead"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "castFate": "dead"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "wound": "head"
+                    }
+                  ]
+                }
+              },
+              "clashes": ["good"]
+            },
+            {
+              "id": "spare",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "intimidation",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "castFate": "spared"
+                    },
+                    {
+                      "attitude": 2
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "castFate": "spared"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "let",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "castFate": "gone"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "dialogue": true
+        }
+      }
+    },
+    {
+      "id": "cast-rival-showdown-camp",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "acts": ["hunt"],
+      "since": 28,
+      "start": "start",
+      "when": {
+        "cast": ["rival"]
+      },
+      "weight": 0.4,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "strike",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "melee",
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "castFate": "dead"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "castFate": "dead"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "wound": "head"
+                    }
+                  ]
+                }
+              },
+              "clashes": ["good"]
+            },
+            {
+              "id": "spare",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "castFate": "spared"
+                    },
+                    {
+                      "attitude": 2
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "castFate": "spared"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "let",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "castFate": "gone"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "dialogue": true
+        }
+      }
+    },
+    {
+      "id": "cast-traitor-showdown",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": ["middle", "twist"],
+      "acts": ["hunt"],
+      "since": 28,
+      "start": "start",
+      "when": {
+        "cast": ["traitor"],
+        "unmasked": true
+      },
+      "weight": 0.4,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "strike",
+              "approach": "force",
+              "difficulty": 0,
+              "skill": "melee",
+              "notable": true,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "castFate": "dead"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "castFate": "dead"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "wound": "head"
+                    }
+                  ]
+                }
+              },
+              "clashes": ["good"]
+            },
+            {
+              "id": "turn",
+              "approach": "words",
+              "difficulty": 0,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "castFate": "turned"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "castFate": "turned"
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "let",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "castFate": "gone"
                     }
                   ]
                 }

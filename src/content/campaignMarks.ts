@@ -26,6 +26,7 @@ import { rulesOf } from './campaignPlot';
 import { CAMPAIGN } from './data';
 import { G, happens } from './campaignGrades';
 import { createRandom } from './random';
+import { outOfRace } from './campaignRivals';
 
 const T = CAMPAIGN.tuning;
 
@@ -59,7 +60,7 @@ const free = (state: CampaignState) =>
 /** The rival company still in the race (met and not beaten), if any. */
 export const activeRival = (state: CampaignState) => {
   const last = state.marks.rivals.at(-1);
-  return last && last.fortune !== 'beaten' ? last : undefined;
+  return last && !outOfRace(last.fortune) ? last : undefined;
 };
 
 export const openDebts = (state: CampaignState) =>
@@ -105,6 +106,8 @@ export const sceneMarks = (
   cast: string | undefined,
 ): { creditor?: string; rival?: string; omen?: string } => {
   if (!hasMarks(campaign, state.arc)) return {};
+  // Spec 024 (rules 28): the fight against the rival company names the company that won the lair.
+  if (situation.rivalFight) return { rival: state.rivalLair?.rival };
   const when = situation.when ?? {};
   const uses = usesOf(situation);
   if (
@@ -321,7 +324,7 @@ export const applyMark = (
       if (known) return { applied: [] };
       marks.rivals.push({ id: rival, fortune: 'glimpsed', arc: state.arc });
     } else if (known) {
-      if (known.fortune === 'beaten' || known.fortune === effect.rival) {
+      if (outOfRace(known.fortune) || known.fortune === effect.rival) {
         return { applied: [] };
       }
       known.fortune = effect.rival;

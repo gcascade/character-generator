@@ -3,7 +3,12 @@ import { Box, Button, Chip, Typography } from '@mui/material';
 import React, { FC, useContext, useState } from 'react';
 import { attitudeWord, castOf, isRevealed } from '../../../content/campaign';
 import { lieutenantsOf } from '../../../content/campaignAdversary';
-import { rivalryOf, roleOf } from '../../../content/campaignRivals';
+import {
+  castFateOf,
+  outOfRace,
+  rivalryOf,
+  roleOf,
+} from '../../../content/campaignRivals';
 import { lieutenantName, personOf } from '../../../content/campaignText';
 import { CAMPAIGN_TEXTS } from '../../../content/data';
 import { label } from '../../../content/labels';
@@ -119,6 +124,7 @@ const CastList: FC<CastListProps> = ({ campaign, state }) => {
           const role = shownRole(state, member);
           const rivalry =
             role === 'rival' ? rivalryOf(state, member.id) : undefined;
+          const fate = castFateOf(state, member.id);
           const name = `${npc.firstName} ${npc.lastName}`;
           return (
             <Box
@@ -163,6 +169,15 @@ const CastList: FC<CastListProps> = ({ campaign, state }) => {
                   label={t('campaign.cast.held')}
                   hint={t('campaign.cast.hint.held')}
                   color="error"
+                />
+              )}
+              {fate && (
+                // Spec 024 (rules 28): how a showdown ended for them.
+                <Chip
+                  size="small"
+                  variant="outlined"
+                  color={fate === 'dead' ? 'error' : 'default'}
+                  label={t(`campaign.cast.fate.${fate}`)}
                 />
               )}
               {member.sourceId ? (
@@ -239,7 +254,7 @@ const CastList: FC<CastListProps> = ({ campaign, state }) => {
                   color={
                     r.fortune === 'ahead'
                       ? 'error'
-                      : r.fortune === 'beaten'
+                      : outOfRace(r.fortune)
                         ? 'success'
                         : 'default'
                   }
