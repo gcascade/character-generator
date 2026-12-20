@@ -625,10 +625,16 @@ export type CampaignTexts = {
     rival: Record<Exclude<RivalFortune, 'beaten'>, string>;
     omen: string;
     standing: Record<'welcome' | 'cold' | 'barred', string>;
+    /** Rules ≥ 30: a rival company freed by the company owes it their lives. */
+    grateful?: string;
     epilogue: {
       debt: string[];
       favour: string[];
       rival: Record<RivalFortune, string[]>;
+      /** Rules ≥ 30: rivals freed from the lair (debt paid or not), rivals left in chains. */
+      freed?: string[];
+      repaid?: string[];
+      lost?: string[];
     };
   };
   goals: Record<string, { title: string; text: string }>;

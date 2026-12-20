@@ -37,7 +37,7 @@ import {
 import { lieutenantsOf, schemeStage } from './campaignAdversary';
 import { createRandom } from './random';
 import { activeRival, openDebts, openFavours } from './campaignMarks';
-import { outOfRace, roleOf } from './campaignRivals';
+import { gratefulRival, outOfRace, roleOf } from './campaignRivals';
 
 export type QuestView = {
   /** Undefined for arcs begun before the plot: the trail shows the goal only. */
@@ -250,6 +250,7 @@ const sideQuestsOf = (
   const named = (text: string, who: { creditor?: string; rival?: string }) =>
     withMarkPeople(text, campaign, locale, who);
   const rival = activeRival(state);
+  const grateful = gratefulRival(state);
   return [
     ...recover,
     ...openDebts(state).map((d) => ({
@@ -268,6 +269,16 @@ const sideQuestsOf = (
             kind: 'rival' as const,
             text: named(texts.rival[rival.fortune], { rival: rival.id }),
             arc: rival.arc,
+          },
+        ]
+      : []),
+    // Rules ≥ 30: rivals the company freed owe it their lives.
+    ...(grateful && texts.grateful
+      ? [
+          {
+            kind: 'rival' as const,
+            text: named(texts.grateful, { rival: grateful.id }),
+            arc: grateful.freed,
           },
         ]
       : []),

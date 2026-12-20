@@ -661,6 +661,18 @@
         "hailed": 0.5,
         "wear": 1,
         "turn": 0.5
+      },
+      "sequel": {
+        "held": 0.6,
+        "fameRace": 0.5,
+        "fameLair": 0.5,
+        "back": {
+          "from": 0,
+          "step": 0.35,
+          "ceiling": 0.8
+        },
+        "returns": 0.5,
+        "returnFade": 0.5
       }
     }
   },
@@ -53950,6 +53962,200 @@
             }
           ],
           "dialogue": true
+        }
+      }
+    },
+    {
+      "id": "rv-grateful-warning",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "acts": ["lead", "hunt"],
+      "since": 30,
+      "start": "start",
+      "places": ["road", "river", "forest", "mountain", "marsh"],
+      "when": {
+        "rival": "grateful"
+      },
+      "weight": 1.2,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "listen",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "rival": "repaid"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "send",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "rival": "repaid"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rv-grateful-stores",
+      "kind": "rest",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "acts": ["lead", "hunt"],
+      "since": 30,
+      "start": "start",
+      "places": ["road", "forest", "river", "mountain"],
+      "when": {
+        "rival": "grateful"
+      },
+      "weight": 1.2,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "share",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "supplies": 6
+                    },
+                    {
+                      "rival": "repaid"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "rest",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "rest": true
+                    },
+                    {
+                      "rival": "repaid"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rv-grateful-ambush",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": ["opening", "middle"],
+      "acts": ["lead", "hunt"],
+      "since": 30,
+      "start": "start",
+      "places": ["road", "forest", "mountain", "ruins"],
+      "when": {
+        "rival": "grateful"
+      },
+      "weight": 1.2,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "stand",
+              "approach": "force",
+              "difficulty": -10,
+              "skill": "melee",
+              "loot": "good",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "rival": "repaid"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "rival": "repaid"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "rival": "repaid"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "rival": "repaid"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "slip",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "rival": "repaid"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
         }
       }
     }

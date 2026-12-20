@@ -26,7 +26,7 @@ import { rulesOf } from './campaignPlot';
 import { CAMPAIGN } from './data';
 import { G, happens } from './campaignGrades';
 import { createRandom } from './random';
-import { outOfRace } from './campaignRivals';
+import { gratefulRival, outOfRace } from './campaignRivals';
 
 const T = CAMPAIGN.tuning;
 
@@ -137,7 +137,8 @@ export const sceneMarks = (
     }
   }
   let rival: string | undefined;
-  if (when.rival || uses.rival) {
+  if (when.rival === 'grateful') rival = gratefulRival(state)?.id;
+  else if (when.rival || uses.rival) {
     rival = activeRival(state)?.id;
     if (!rival && uses.rival && (!when.rival || when.rival === 'none')) {
       const met = new Set(state.marks.rivals.map((r) => r.id));
@@ -312,6 +313,12 @@ export const applyMark = (
   if ('rival' in effect) {
     const rival = scene.rival;
     if (!rival) return { applied: [] };
+    // Rules ≥ 30: the grateful rival company has paid what it owed (the scene tells it).
+    if (effect.rival === 'repaid') {
+      const grateful = gratefulRival(state);
+      if (grateful) grateful.repaid = true;
+      return { applied: [] };
+    }
     const known = marks.rivals.find((r) => r.id === rival);
     if (effect.rival === 'met') {
       // Rules ≥ 27: a company glimpsed from afar is met at last.
@@ -389,7 +396,9 @@ export const markFits = (
   if (when.rival) {
     const rival = activeRival(state);
     // Rules ≥ 27: an entrance needs no company in the race; a first meeting needs one glimpsed; the rest one met.
-    if (when.rival === 'none') {
+    if (when.rival === 'grateful') {
+      if (!gratefulRival(state)) return false;
+    } else if (when.rival === 'none') {
       if (rival) return false;
     } else if (when.rival === 'glimpsed') {
       if (rival?.fortune !== 'glimpsed') return false;

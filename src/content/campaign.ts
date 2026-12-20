@@ -104,6 +104,10 @@ import {
   castGone,
   castRulesRivals,
   drawLair,
+  heldAtLair,
+  returningCast,
+  rivalBack,
+  hasRivalSequels,
   hasRivalEndings,
   hasStoryRivals,
   settleCast,
@@ -1885,6 +1889,9 @@ const rivalAtLair = (state: CampaignState, campaign: Campaign) => {
   state.rivalLair = lair;
   const rival = state.marks.rivals.at(-1)!;
   const ctx = contextFor(state, campaign, 'rival');
+  // Rules ≥ 30: some of the broken rivals may be held alive in the lair.
+  const held = lair.outcome === 'beaten' && heldAtLair(campaign, state);
+  if (held) rival.held = state.arc;
   if (lair.outcome === 'beaten' || lair.outcome === 'standoff') {
     rival.fortune = lair.outcome === 'beaten' ? 'fallen' : 'behind';
     ctx.applied.push({
@@ -1906,8 +1913,9 @@ const rivalAtLair = (state: CampaignState, campaign: Campaign) => {
     rival.fame = (rival.fame ?? 0) + 1;
     applyEffect(ctx, { reputation: -1 });
   }
-  const line =
-    lair.outcome === 'won' && lair.fate === 'escaped'
+  const line = held
+    ? 'rival-lair-held'
+    : lair.outcome === 'won' && lair.fate === 'escaped'
       ? 'rival-lair-fled'
       : (`rival-lair-${lair.outcome}` as const);
   announce(state, line, ctx.applied, undefined, undefined, { rival: rival.id });
@@ -1955,6 +1963,25 @@ const prizeSettled = (ctx: Context, ending: ArcEnding) => {
     rival.fortune = 'beaten';
     ctx.applied.push({ kind: 'rival', rival: rival.id, fortune: 'beaten' });
   }
+};
+
+/**
+ * Rules ≥ 30: rivals held at the lair go free when the company wins (they owe it their lives), and stay in chains when
+ * it does not.
+ */
+const captivesSettled = (ctx: Context, ending: ArcEnding) => {
+  const { state } = ctx;
+  const rival = state.marks.rivals.find((r) => r.held === state.arc);
+  if (!rival) return;
+  delete rival.held;
+  const won = ending === 'victory' || ending === 'bittersweet';
+  if (won) rival.freed = state.arc;
+  else rival.lost = true;
+  ctx.announced.push([
+    won ? 'rival-freed' : 'rival-captives-lost',
+    undefined,
+    { rival: rival.id },
+  ]);
 };
 
 /**
@@ -2378,6 +2405,22 @@ const beginArc = (state: CampaignState, campaign: Campaign, arc: number) => {
   // Spec 023 stage 3: the last arc, against the hand itself.
   if (hasHand(campaign, arc) && isFinalArc(campaign, arc)) {
     announce(state, 'hand-final');
+  }
+  // Rules ≥ 30: a spared rival is back on the road; a famous rival company may be in front again.
+  if (hasRivalSequels(state)) {
+    for (const c of castOf(campaign, arc))
+      if (!c.id.startsWith(`c${arc}-`))
+        announce(state, 'rival-returns', [], undefined, c.id);
+    const back = rivalBack(state, campaign);
+    if (back)
+      announce(
+        state,
+        'rival-back-ahead',
+        [{ kind: 'rival', rival: back.id, fortune: 'ahead' }],
+        undefined,
+        undefined,
+        { rival: back.id },
+      );
   }
   // Spec 023 stage 2: between two arcs, two members may talk by the fire before the road begins.
   const camp = arc > 0 ? campFor(state, campaign, 'arc') : undefined;
@@ -3829,6 +3872,7 @@ const closeArc = (
   lairTownReacts(ctx, ending);
   // Spec 024 (rules ≥ 28): the last fight against the rival company decides its fortune.
   prizeSettled(ctx, ending);
+  captivesSettled(ctx, ending);
   // Spec 023 stage 3: a beaten villain may leave a trace of whoever stood behind it.
   if (ending === 'victory' || (fate && foeFateOf(fate) === 'beaten')) {
     handHint(ctx, 'villain');
@@ -6898,7 +6942,11 @@ export const choose = (
           drawArc(campaign.seed, n, arcs, state.foes)),
         rules: PLOT_RULES,
         recruits: recruitsFor(campaign.seed, n, campaign.company, arcs, pool),
-        cast: castFor(campaign.seed, n, npcs, npcUse, PLOT_RULES),
+        cast: [
+          ...castFor(campaign.seed, n, npcs, npcUse, PLOT_RULES),
+          // Rules ≥ 30: a rival spared earlier may cross the company's road again.
+          ...(PLOT_RULES >= 30 ? returningCast(campaign, state, n) : []),
+        ],
       },
     ];
   }

@@ -17517,6 +17517,83 @@
           "critical-failure": "Whatever was said in the hut is the adversary’s now."
         }
       }
+    },
+    "rv-grateful-warning": {
+      "nodes": {
+        "start": {
+          "text": "A rider overtakes the company at a gallop and reins in hard, wearing the colours of {rival}. The rider bows from the saddle: the company broke their chains once, and {Rival} have not forgotten. They have learned something about the adversary, and they want the company to have it. The horse is lathered: the rider has been looking for the company for days.",
+          "options": {
+            "listen": "Hear what they learned",
+            "send": "Tell them they owe nothing"
+          },
+          "outcomes": {
+            "listen": {
+              "auto": "The rider talks fast and plainly, and what the rider says is worth the stop. Then a nod, and the colours are gone down the road."
+            },
+            "send": {
+              "auto": "The rider stares, then laughs and rides off. By evening the story has reached the next inn: a company that frees its rivals and asks nothing back."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The debt is paid.",
+        "listen": "The company knows more, and {Rival} owe it nothing now.",
+        "send": "The company asked nothing, and the road heard about it."
+      }
+    },
+    "rv-grateful-stores": {
+      "nodes": {
+        "start": {
+          "text": "At dusk the company finds a camp already pitched by the road, and a familiar banner over it. {Rival} wave it in: there is a fire, a pot on it and more than enough for everyone. Whatever stood between the two companies once, a chain broken in a lair has settled it. Someone is already cutting bread.",
+          "options": {
+            "share": "Take a share of their stores",
+            "rest": "Just sit by their fire for the night"
+          },
+          "outcomes": {
+            "share": {
+              "auto": "In the morning, sacks of flour and strips of dried meat go from one pack horse to another. Nobody counts."
+            },
+            "rest": {
+              "auto": "The night is long and loud and safe, and for once nobody keeps watch. In the morning everyone is rested, and the debt is called settled."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The debt is paid.",
+        "share": "The company leaves with full packs.",
+        "rest": "The company leaves rested, and the debt is settled."
+      }
+    },
+    "rv-grateful-ambush": {
+      "nodes": {
+        "start": {
+          "text": "Arrows from the trees, and shapes on the road ahead and behind: an ambush, well laid. Then a horn sounds from the ridge, and riders come down it in the colours of {rival}. They have been shadowing the company for days, waiting for a chance to pay what they owe. The ambushers falter.",
+          "options": {
+            "stand": "Turn and fight beside them",
+            "slip": "Let them hold the road and slip away"
+          },
+          "outcomes": {
+            "stand": {
+              "critical-success": "Caught between two companies, the ambush breaks in moments. {actor} is the last to lower a blade, and the riders cheer the company’s name.",
+              "success": "It is short and hard. When it is over, the ambushers are scattered and the two companies share what they left behind.",
+              "failure": "The fight is won, but not cheaply: {actor} takes a cut on the arm holding the line until the riders arrive. The riders bind it, and call the debt paid.",
+              "critical-failure": "{actor} goes down under a club before the riders reach the road. The fight is won around the fallen, and {actor} limps away from it on a friend’s shoulder."
+            },
+            "slip": {
+              "auto": "The company slips through the trees while {Rival} hold the road. Behind them, the horn sounds once more, and then a long silence."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The ambush is broken, and the debt is paid.",
+        "success": "The ambush is broken, and the debt is paid.",
+        "failure": "The ambush is broken, at a price, and the debt is paid.",
+        "critical-failure": "The ambush is broken, at a price, and the debt is paid.",
+        "auto": "The company is away, and the debt is paid."
+      }
     }
   },
   "villains": {
@@ -18186,6 +18263,21 @@
       ],
       "end-rivals-bittersweet": [
         "The prize is the company’s, taken from those who won it. Nobody will sing of how."
+      ],
+      "announce-rival-lair-held": [
+        "{Rival} reached the lair first, and broke against it. Some of them still live, deeper in, in chains, and the adversary is worn from the fight."
+      ],
+      "announce-rival-freed": [
+        "Deep in the lair, the company breaks the survivors’ chains. {Rival} owe it their lives now, and they know it."
+      ],
+      "announce-rival-captives-lost": [
+        "Somewhere in the lair, what is left of {rival} is still in chains. Nobody is coming for them now."
+      ],
+      "announce-rival-back-ahead": [
+        "Word on the road: {rival} are back on the trail, and already ahead."
+      ],
+      "announce-rival-returns": [
+        "{npc} is on the company’s road again. Some quarrels do not end with mercy."
       ]
     },
     "epic": {
@@ -18546,6 +18638,21 @@
       ],
       "end-rivals-bittersweet": [
         "The prize is won from those who won it! A victory, if not the one the songs expected!"
+      ],
+      "announce-rival-lair-held": [
+        "{Rival} dared the lair before all others, and fell! Yet some still breathe, in chains, in the dark below!"
+      ],
+      "announce-rival-freed": [
+        "Chains fall in the deep places! {Rival} walk free, and their lives belong to the company!"
+      ],
+      "announce-rival-captives-lost": [
+        "In the dark below, the chains of {rival} stay shut, and no song will ever tell their end!"
+      ],
+      "announce-rival-back-ahead": [
+        "Hear the hoofbeats! {Rival} ride again, and they ride in front!"
+      ],
+      "announce-rival-returns": [
+        "Mercy has a long memory! {npc} returns to the road, grudge and all!"
       ]
     },
     "sarcastic": {
@@ -18895,7 +19002,20 @@
       "end-forestalled": ["The rivals win. The company gets to watch. Lovely."],
       "end-rivals-bittersweet": [
         "The company stole the prize from the heroes. Very heroic."
-      ]
+      ],
+      "announce-rival-lair-held": [
+        "{Rival} went in first. Some of them are still in there, in chains. Lovely."
+      ],
+      "announce-rival-freed": [
+        "The company freed {rival}. Now everyone gets to feel awkward about it."
+      ],
+      "announce-rival-captives-lost": [
+        "Nobody went back for {rival}. They will probably understand."
+      ],
+      "announce-rival-back-ahead": [
+        "{Rival} are in front again. Fame does wonders for the legs."
+      ],
+      "announce-rival-returns": ["Remember sparing {npc}? {npc} remembers too."]
     }
   },
   "items": {
@@ -21006,8 +21126,18 @@
         "fallen": [
           "{Rival} never recovered from the lair. Their banner hangs in a tavern now, and nobody remembers why."
         ]
-      }
-    }
+      },
+      "freed": [
+        "{Rival} never forgot who broke their chains. Wherever the company is spoken of, they raise a cup."
+      ],
+      "repaid": [
+        "{Rival} paid what they owed, and the two companies parted as equals, which is rarer than friendship."
+      ],
+      "lost": [
+        "{Rival}, left in chains at the lair, were never seen again. Some nights the company still wonders."
+      ]
+    },
+    "grateful": "{Rival} owe the company their lives."
   },
   "duel": {
     "chase": [

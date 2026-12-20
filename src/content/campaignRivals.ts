@@ -223,7 +223,10 @@ export const raceRival = (
   const good = outcome.endsWith('success');
   const target = good ? 'behind' : 'ahead';
   if (rival.fortune === target) return;
-  const weight = outcome.startsWith('critical') ? 2 : 1;
+  // Rules ≥ 30: a famous rival company pulls ahead more easily.
+  const weight =
+    (outcome.startsWith('critical') ? 2 : 1) *
+    (target === 'ahead' ? fameFactor(state, rival.fame, 'fameRace') : 1);
   if (
     createRandom(`${campaign.seed}:rival:race:${state.index}`).next() >=
     Math.min(0.95, T().race * weight)
@@ -231,6 +234,96 @@ export const raceRival = (
     return;
   rival.fortune = target;
   return target;
+};
+
+// --- Rules ≥ 30: what comes after (research R11) --------------------------------------------------------------------
+
+/** Rules ≥ 30: whether this state's arc plays what comes after the rivals' endings. */
+export const hasRivalSequels = (state: Pick<CampaignState, 'rules'>) =>
+  (state.rules ?? 0) >= 30;
+
+const sequel = () => T().sequel!;
+
+/** How much a rival company's fame weighs (1 under older rules or without fame). */
+const fameFactor = (
+  state: CampaignState,
+  fame = 0,
+  key: 'fameRace' | 'fameLair',
+) => (hasRivalSequels(state) && fame ? 1 + sequel()[key] * fame : 1);
+
+/** A rival company the company freed in an earlier arc and has not repaid it yet. */
+export const gratefulRival = (state: CampaignState) =>
+  hasRivalSequels(state)
+    ? state.marks.rivals.findLast(
+        (r) => r.freed !== undefined && r.freed < state.arc && !r.repaid,
+      )
+    : undefined;
+
+/**
+ * Rules ≥ 30: at the lair, some of the rivals the adversary broke may be held alive (`${seed}:rival:lair:${arc}:held`).
+ */
+export const heldAtLair = (campaign: Campaign, state: CampaignState) =>
+  hasRivalSequels(state) &&
+  createRandom(`${campaign.seed}:rival:lair:${state.arc}:held`).next() <
+    sequel().held;
+
+/**
+ * Rules ≥ 30: at an arc's start, a famous rival company that is not in front may take the lead again (a graded draw on its
+ * fame, `${seed}:rival:back:${arc}`). Returns it when it did.
+ */
+export const rivalBack = (state: CampaignState, campaign: Campaign) => {
+  if (!hasRivalSequels(state)) return undefined;
+  const rival = state.marks.rivals.at(-1);
+  if (
+    !rival ||
+    !rival.fame ||
+    rival.arc >= state.arc ||
+    // Only a company met and still in the race, not already in front.
+    (rival.fortune !== 'behind' && rival.fortune !== 'met')
+  )
+    return undefined;
+  if (
+    !happens(
+      `${campaign.seed}:rival:back:${state.arc}`,
+      rival.fame,
+      sequel().back,
+    )
+  )
+    return undefined;
+  rival.fortune = 'ahead';
+  return rival;
+};
+
+/**
+ * Rules ≥ 30, when a new arc is drawn: a rival spared in an earlier arc may cross the company's road again
+ * (`${seed}:cast:${arc}:return`), less often each time they came back. They keep their id, their grudge and how they
+ * feel about the company. Returns the side characters to add to the arc's cast (none or one).
+ */
+export const returningCast = (
+  campaign: Campaign,
+  state: CampaignState,
+  arc: number,
+): CastMember[] => {
+  if ((state.rules ?? 0) < 28) return [];
+  const seen = new Map<string, { member: CastMember; arcs: number }>();
+  for (const a of campaign.arcs.slice(0, arc))
+    for (const c of a.cast ?? []) {
+      const known = seen.get(c.id);
+      seen.set(c.id, {
+        member: known?.member ?? c,
+        arcs: (known?.arcs ?? 0) + 1,
+      });
+    }
+  const spared = [...seen.values()].filter(
+    ({ member }) =>
+      castFateOf(state, member.id) === 'spared' &&
+      roleOf(state, member) === 'rival',
+  );
+  if (!spared.length) return [];
+  const random = createRandom(`${campaign.seed}:cast:${arc}:return`);
+  const { member, arcs } = spared[random.int(spared.length)];
+  const t = sequel();
+  return random.next() < t.returns * t.returnFade ** (arcs - 1) ? [member] : [];
 };
 
 // --- Rules ≥ 28: the rival company at the lair, showdowns (research R9, R10) ---------------------------------------
@@ -296,7 +389,10 @@ export const drawLair = (
     (o) =>
       t.weights[o] *
       (o === 'late' ? 1 + t.dawdle * dawdled : 1) *
-      (o === 'beaten' && boss ? t.boss : 1),
+      (o === 'beaten' && boss ? t.boss : 1) *
+      (o === 'won' || o === 'late'
+        ? fameFactor(state, rival.fame, 'fameLair')
+        : 1),
   );
   const random = createRandom(`${campaign.seed}:rival:lair:${state.arc}`);
   let at = random.next() * weights.reduce((a, b) => a + b, 0);
