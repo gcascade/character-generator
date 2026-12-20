@@ -17,6 +17,7 @@ import {
   useTheme,
 } from '@mui/material';
 import React, { FC, ReactNode, useState } from 'react';
+import { villainArt } from '../../../content/campaignArt';
 import TraceIcon from '../../common/sealIcon/SealIcon';
 import {
   questOf,
@@ -288,6 +289,8 @@ const QuestJournal: FC<QuestJournalProps> = ({
   if (!open) return null;
   const quest = questOf(campaign, state, locale);
   const personal = quest.personal.find((p) => p.member === selected);
+  // Maintainer feedback: the arc's adversary, painted.
+  const portrait = villainArt(campaign.arcs[state.arc]?.villainId ?? '');
   const openPersonal = quest.personal.filter((p) => !p.ending);
   const endedPersonal = quest.personal.filter((p) => p.ending);
   const personalRows = (list: PersonalQuestView[]) =>
@@ -405,6 +408,26 @@ const QuestJournal: FC<QuestJournalProps> = ({
     ) : (
       <>
         <Box>
+          {portrait && (
+            <Box
+              component="img"
+              src={portrait}
+              alt=""
+              aria-hidden
+              data-art="adversary"
+              sx={{
+                float: 'right',
+                width: 96,
+                height: 96,
+                ml: 2,
+                mb: 1,
+                borderRadius: '50%',
+                objectFit: 'cover',
+                border: 2,
+                borderColor: 'divider',
+              }}
+            />
+          )}
           <Typography
             component="h2"
             sx={{

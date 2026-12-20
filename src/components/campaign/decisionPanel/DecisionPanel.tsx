@@ -15,6 +15,7 @@ import {
   type RenderedOption,
 } from '../../../content/campaignText';
 import { useLocale, useT, type Locale, type MessageKey } from '../../../i18n';
+import { buildingArt } from '../../../content/campaignArt';
 import HintChip from '../../common/hintChip/HintChip';
 import DuelPanel from '../duelPanel/DuelPanel';
 import RecruitCard from '../recruitCard/RecruitCard';
@@ -127,7 +128,25 @@ const BuildingRow: FC<{
         aria-keyshortcuts={shortcut}
         // A shut building (closed by the adversary, or a town that barred the company) says why.
         disabled={disabled || !option.available}
-        startIcon={<Icon />}
+        startIcon={
+          building && buildingArt(building) ? (
+            <Box
+              component="img"
+              src={buildingArt(building)}
+              alt=""
+              aria-hidden
+              data-art="building"
+              sx={{
+                width: 36,
+                height: 36,
+                borderRadius: 1,
+                objectFit: 'cover',
+              }}
+            />
+          ) : (
+            <Icon />
+          )
+        }
         sx={{
           justifyContent: 'flex-start',
           textAlign: 'left',
