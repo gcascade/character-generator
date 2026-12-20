@@ -33,7 +33,11 @@ import Trail from '../../components/campaign/trail/Trail';
 import ExportMenu from '../../components/common/exportMenu/ExportMenu';
 import PageTitle from '../../components/common/pageTitle/PageTitle';
 import ShareDialog from '../../components/common/share/ShareDialog';
-import { castMember, characterOf } from '../../content/campaign';
+import {
+  castMember,
+  characterOf,
+  storiesWaiting,
+} from '../../content/campaign';
 import {
   chronicleHtml,
   chronicleOf,
@@ -310,6 +314,8 @@ const Play: FC<{ id: string }> = ({ id }) => {
     choseAt !== state.index &&
     rolledAt !== state.index &&
     view?.outcome?.entry.roll !== undefined &&
+    // Only a roll this choice made: leaving a shop shows the scene before it again, without its dice.
+    view.outcome.entry.index >= choseAt &&
     !reducedMotion();
   /** What surrounds the scene: the state before the choice while the dice roll, else the current one. */
   const around = rolling && before ? before : state;
@@ -521,6 +527,7 @@ const Play: FC<{ id: string }> = ({ id }) => {
                     onChoose={decide}
                     disabled={!ready}
                     characterOf={(m) => characterOf(campaign, m)}
+                    waiting={storiesWaiting(state, campaign)}
                   />
                 )}
               </>

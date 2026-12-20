@@ -1,7 +1,8 @@
 import {
   CheckCircle as KnownIcon,
   Close as CloseIcon,
-  HelpOutlined as ShadowIcon,
+  ExploreOutlined as LeadIcon,
+  VisibilityOffOutlined as ShadowIcon,
 } from '@mui/icons-material';
 import {
   Box,
@@ -16,6 +17,7 @@ import {
   useTheme,
 } from '@mui/material';
 import React, { FC, ReactNode, useState } from 'react';
+import TraceIcon from '../../common/sealIcon/SealIcon';
 import {
   questOf,
   type PersonalQuestView,
@@ -371,7 +373,7 @@ const QuestJournal: FC<QuestJournalProps> = ({
         <QuestList
           title={t('campaign.quest.side')}
           lines={quest.sideQuests.map((q) => q.text)}
-          icon={ShadowIcon}
+          icon={LeadIcon}
         />
         {quest.hand && (
           <QuestList
@@ -381,7 +383,7 @@ const QuestJournal: FC<QuestJournalProps> = ({
                 : t('campaign.quest.hand')
             }
             lines={quest.hand.traces}
-            icon={ShadowIcon}
+            icon={TraceIcon}
           />
         )}
       </>

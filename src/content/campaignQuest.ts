@@ -19,7 +19,7 @@ import { arcOf, castOf, characterOf, isFriendly } from './campaign';
 import { captivesOf } from './campaignDefeat';
 import { cluesFor } from './campaignClues';
 import { rulesOf } from './campaignPlot';
-import { handName, hintText } from './campaignHand';
+import { handShortName, traceTexts } from './campaignHand';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
 import { knowledgeOf as paceKnowledge } from './campaignPace';
 import {
@@ -464,10 +464,8 @@ export const questOf = (
     personal: personalQuestsOf(campaign, state, locale),
     ...(state.hand?.hints.length && {
       hand: {
-        ...(state.hand.named && { name: handName(campaign, locale) }),
-        traces: state.hand.hints.map((h) =>
-          hintText(campaign, h.kind, h.variant, locale),
-        ),
+        ...(state.hand.named && { name: handShortName(campaign, locale) }),
+        traces: traceTexts(campaign, state.hand.hints, locale),
       },
     }),
   };

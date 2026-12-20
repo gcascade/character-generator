@@ -18235,7 +18235,7 @@
       ],
       "announce-duel-bargain": [
         "{villain} demande une trêve et propose un marché.",
-        "L’ennemi baisse la lame et parle d’un accord.",
+        "Le combat s'arrête le temps d'un souffle : {villain} veut parler.",
         "« Attendez, dit {villain}. Parlons. »"
       ],
       "announce-duel-surrender": [
@@ -18334,8 +18334,8 @@
         "Dans les rues, {place} ferme ses portes sans bruit sur le passage de la compagnie."
       ],
       "announce-hand-named": [
-        "Les traces se rejoignent enfin. Derrière chaque adversaire se tenait un seul nom : {hand}.",
-        "Le signe a un nom à présent, et la compagnie le connaît : {hand}."
+        "Mises bout à bout, les traces finissent par parler : un graveur de sceaux se souvient de l'acheteur, un registre est signé en entier. Derrière chaque adversaire se tenait un seul nom : {hand}.",
+        "Une trace de trop : la marque mène à une maison, la maison à un nom. Le signe appartient à {hand}."
       ],
       "announce-hand-buyAlly": [
         "De l'or venu de loin a trouvé {npc}. La compagnie a un ami de moins.",
@@ -18350,7 +18350,7 @@
         "{hand} n'oublie pas ses serviteurs : {lieutenant} est libre, et a une dette."
       ],
       "announce-hand-agent": [
-        "Un agent de la main rejoint {villain} avec des ordres neufs. Le plan s'accélère.",
+        "Un agent marqué par {sign} rejoint {villain} avec des ordres neufs. Le plan s'accélère.",
         "Des cavaliers vont et viennent la nuit. Quelqu'un aide {villain} de loin."
       ],
       "announce-hand-final": [
@@ -18603,8 +18603,8 @@
       ],
       "announce-duel-bargain": [
         "Écoutez la voix du serpent ! {villain} propose un marché !",
-        "L’ennemi, craignant la fin, voudrait marchander sa vie !",
-        "{villain} baisse la lame et parle de conditions !"
+        "Les lames s'arrêtent, et l'ennemi annonce son prix !",
+        "{villain} parle de conditions par-dessus le fracas du fer !"
       ],
       "announce-duel-surrender": [
         "Voyez ! {villain} s’agenouille devant les héros !",
@@ -18699,23 +18699,23 @@
         "Une ombre tombe sur les toits, et {place} détourne le visage de la compagnie."
       ],
       "announce-hand-named": [
-        "Écoutez, et souvenez-vous : derrière chaque ombre combattue par la compagnie se dressait {hand} !",
-        "Le voile se déchire enfin, et un nom tonne à travers le pays : {hand} !"
+        "Marque après marque, la piste remonte jusqu'à sa source, et un nom tonne à travers le pays : {hand} !",
+        "Les sceaux, les registres, les murmures désignent enfin la même direction : derrière chaque ombre se dressait {hand} !"
       ],
       "announce-hand-buyAlly": [
         "L'or froid a fait son œuvre : {npc} change de camp. Un ami est perdu pour les ténèbres !",
-        "{npc} ploie à son tour devant la main cachée ! La compagnie est un peu plus seule."
+        "{npc} ploie à son tour devant qui signe avec {sign} ! La compagnie est un peu plus seule."
       ],
       "announce-hand-turnTown": [
-        "{Place} détourne le regard, sur un mot de la main cachée !",
+        "{Place} détourne le regard, sur un mot scellé par {sign} !",
         "Une lettre scellée, une menace murmurée, et les portes se ferment ! {Place} rejette la compagnie."
       ],
       "announce-hand-freeFoe": [
         "Les chaînes tombent dans le noir : {lieutenant} se relève !",
-        "Aucune prison ne retient les serviteurs de la main ! {lieutenant} marche libre."
+        "Aucune prison ne retient ceux qui servent sous {sign} ! {lieutenant} marche libre."
       ],
       "announce-hand-agent": [
-        "Depuis l'ombre, la main envoie son aide, et {villain} s'enhardit !",
+        "Depuis l'ombre, une aide arrive sous {sign}, et {villain} s'enhardit !",
         "De sombres cavaliers galopent dans la nuit avec des ordres pour {villain} !"
       ],
       "announce-hand-final": [
@@ -19055,12 +19055,12 @@
         "{Place} a tout vu. Depuis ses fenêtres. Avec des avis sur la question."
       ],
       "announce-hand-named": [
-        "Surprise : il y avait un chef derrière les chefs. Faites connaissance avec {hand}.",
-        "Tous ces adversaires, et une seule signature en bas de page : {hand}. Charmant."
+        "Le signe mystérieux sortait d'une boutique, et la boutique gardait ses reçus. Faites connaissance avec {hand}.",
+        "Tous ces adversaires, une seule signature, et un commis distrait qui a écrit le nom en entier : {hand}. Charmant."
       ],
       "announce-hand-buyAlly": [
         "{npc} a trouvé une meilleure offre. La loyauté coûte si cher, de nos jours.",
-        "La main a payé {npc} plus que la compagnie ne l'a jamais fait. La barre n'était pas haute."
+        "Quelqu'un a payé {npc} plus que la compagnie ne l'a jamais fait, et a signé avec {sign}. La barre n'était pas haute."
       ],
       "announce-hand-turnTown": [
         "{Place} a décidé de ne jamais avoir aimé la compagnie. Une lettre a aidé.",
@@ -19072,7 +19072,7 @@
       ],
       "announce-hand-agent": [
         "{villain} a reçu des renforts. Quelqu'un croit visiblement au projet.",
-        "Un agent serviable de la main passe par là. Le travail de la compagnie se complique, évidemment."
+        "Un agent serviable passe par là, {sign} au col. Le travail de la compagnie se complique, évidemment."
       ],
       "announce-hand-final": [
         "Enfin, la personne vraiment aux commandes. Allons rencontrer {hand}.",
@@ -20492,73 +20492,73 @@
       "study": "Garrick Sleet porte le sceau à un cordon, sous ses fourrures."
     },
     "clue-hand-grey-chancellor-weakness": {
-      "found": "Aim at the registers, not the man",
+      "found": "Le pouvoir de Maudrel Quill est fait de papier : brûlez les registres du caveau de la chancellerie, et la moitié du royaume oublie ce qu'elle lui doit.",
       "unknown": "Ce que craint {villain} reste dans l'ombre.",
       "option": "Viser les registres, pas l'homme",
       "study": "Un vieux greffier raconte que l'encre du caveau a été coupée d'huile de lampe : les registres brûlent au moindre contact."
     },
     "clue-hand-grey-chancellor-wayIn": {
-      "found": "Come in through the petitioners' door",
+      "found": "La chancellerie a une porte des suppliques que personne ne garde : elle s'ouvre à l'heure des cloches.",
       "unknown": "Le chemin jusqu'au repaire de l'ennemi reste inconnu.",
       "option": "Entrer par la porte des suppliques",
       "study": "Les jours de fête, les cloches de la chancellerie sonnent un peu plus tôt : la porte reste ouverte plus longtemps."
     },
     "clue-hand-grey-chancellor-insideAlly": {
-      "found": "Ask the frightened secretary for the copies",
+      "found": "Un secrétaire qui recopie les lettres du Chancelier en a gardé un double de chacune, et il a peur.",
       "unknown": "On ignore encore si un proche de l'ennemi pourrait changer de camp.",
       "option": "Demander les doubles au secrétaire apeuré",
       "study": "La sœur du secrétaire vit dans la ville basse : un mot de sa part suffirait."
     },
     "clue-hand-grey-chancellor-truePlan": {
-      "found": "Show the council who paid for its troubles",
+      "found": "Chaque adversaire affronté par la compagnie était payé pour affaiblir la couronne, afin qu'un chancelier puisse la sauver.",
       "unknown": "Ce que veut vraiment {villain} reste dans l'ombre.",
       "option": "Montrer au conseil qui a payé ses malheurs",
       "study": "Les paiements passaient par un seul comptoir, et ses livres existent encore."
     },
     "clue-hand-thorn-mother-weakness": {
-      "found": "Cut the root beneath the hall",
+      "found": "Les ronces d'Ysolde Brack boivent à une seule racine sous sa halle : tranchez-la, et chaque épine du pays se fane.",
       "unknown": "Ce que craint {villain} reste dans l'ombre.",
       "option": "Trancher la racine sous la halle",
       "study": "Un bûcheron jure que la racine saigne une sève qui brûle comme un acide : des gants de cuir huilé protègent les mains."
     },
     "clue-hand-thorn-mother-wayIn": {
-      "found": "Follow the dry streambed under the wall",
+      "found": "Un lit de ruisseau à sec passe sous le mur d'épines : les ronces ne poussent jamais là où l'eau a coulé.",
       "unknown": "Le chemin jusqu'au repaire de l'ennemi reste inconnu.",
       "option": "Suivre le ruisseau à sec sous le mur",
       "study": "Le lit du ruisseau se remplit à la première pluie d'automne : il faut passer avant."
     },
     "clue-hand-thorn-mother-insideAlly": {
-      "found": "Remind the stolen ward of home",
+      "found": "L'un des pupilles de la Mère des ronces est un enfant volé à un village, qui se souvient encore du chemin du retour.",
       "unknown": "On ignore encore si un proche de l'ennemi pourrait changer de camp.",
       "option": "Rappeler au pupille volé où est sa maison",
       "study": "Le pupille fredonne encore une berceuse de ce village : qui la chantera en retour sera écouté."
     },
     "clue-hand-thorn-mother-truePlan": {
-      "found": "Tell her servants what was really promised",
+      "found": "Les adversaires affrontés par la compagnie s'étaient tous vu promettre une forêt à eux, une fois que les ronces auraient tout pris.",
       "unknown": "Ce que veut vraiment {villain} reste dans l'ombre.",
       "option": "Dire à ses serviteurs ce qui était vraiment promis",
       "study": "Les promesses étaient gravées sur des jetons de bois : la compagnie en a déjà vu un, sans le savoir."
     },
     "clue-hand-pale-cartographer-weakness": {
-      "found": "Tear the master chart",
+      "found": "Les cartes de Corvane Hesk ne tiennent que tant que la carte mère est intacte : une seule déchirure défait toutes les autres.",
       "unknown": "Ce que craint {villain} reste dans l'ombre.",
       "option": "Déchirer la carte mère",
       "study": "La carte mère est tracée sur du vélin et craint l'eau bien plus que les lames."
     },
     "clue-hand-pale-cartographer-wayIn": {
-      "found": "Take the old survey path",
+      "found": "On peut atteindre l'observatoire par un ancien sentier d'arpenteur qu'aucune nouvelle carte ne montre.",
       "unknown": "Le chemin jusqu'au repaire de l'ennemi reste inconnu.",
       "option": "Prendre l'ancien sentier d'arpenteur",
       "study": "Le sentier d'arpenteur est marqué par des cairns tous les cent pas, et les cairns sont toujours là."
     },
     "clue-hand-pale-cartographer-insideAlly": {
-      "found": "Find the apprentice who leaves true lines",
+      "found": "Un apprenti recopie les nouvelles cartes la nuit et y laisse une ligne vraie dans chacune, par honte.",
       "unknown": "On ignore encore si un proche de l'ennemi pourrait changer de camp.",
       "option": "Trouver l'apprenti qui laisse des lignes vraies",
       "study": "Les lignes vraies désignent toutes la même auberge, où l'apprenti boit seul."
     },
     "clue-hand-pale-cartographer-truePlan": {
-      "found": "Show the servants their maps are lies",
+      "found": "Les adversaires affrontés par la compagnie avaient chacun reçu une carte : un pays redessiné pour eux seuls, une fois l'ancien effacé.",
       "unknown": "Ce que veut vraiment {villain} reste dans l'ombre.",
       "option": "Montrer aux serviteurs que leurs cartes mentent",
       "study": "Chaque carte distribuée porte un bord déchiré : rassemblées, elles montrent le même mensonge."
@@ -21325,6 +21325,20 @@
           "La compagnie répond par le fer. {villain} jure entre ses dents, et le combat reprend.",
           "Pas de marché. {villain} a entendu la réponse et relève la lame."
         ]
+      },
+      "strong": {
+        "debt": [
+          "{villain} tient la compagnie à distance de lame. « Ce combat est perdu pour vous, et vous le savez. Partez, prenez cette bourse pour votre silence, et un jour vous me rembourserez. »",
+          "« Je pourrais en finir, dit {villain}, mais les morts ne paient pas leurs dettes. Prenez mon or, partez, et souvenez-vous qui vous a laissé la vie. »"
+        ],
+        "vow": [
+          "{villain} abaisse à peine la lame. « Jurez de ne plus jamais me traquer, et vous sortirez d'ici en vie. Refusez, et personne ne sortira. »",
+          "« Votre parole, dit {villain}, debout face à la compagnie, que vous ne croiserez plus jamais ma route. C'est le prix de vos vies. »"
+        ],
+        "curse": [
+          "{villain} sourit, dominant la compagnie. « Je pourrais vous achever. À la place, partez, et emportez pour toujours quelque chose de moi. »",
+          "« Rendez-vous, dit {villain}, et vous vivrez, avec ma marque. Continuez, et la marque sera le moindre de vos soucis. »"
+        ]
       }
     },
     "surrender": {
@@ -21351,6 +21365,11 @@
       "leg": "Le contrecoup n’épargne personne, et toute la compagnie en repart en boitant.",
       "arm": "Le contrecoup n’épargne personne, et chacun en garde le bras meurtri.",
       "head": "Le contrecoup n’épargne personne, et toute la compagnie en garde la tête qui tourne."
+    },
+    "wound": {
+      "leg": "La riposte atteint {actor} à la jambe, et chaque pas coûte désormais.",
+      "arm": "{actor} prend la riposte sur le bras, et le prochain coup viendra moins vite.",
+      "head": "{actor} prend la riposte en pleine tête, et le monde tangue un instant."
     }
   },
   "costs": {
@@ -22642,37 +22661,47 @@
     "hints": {
       "seal": [
         "Sur les ordres trouvés par la compagnie, la même marque encore : {sign}.",
-        "{Sign}, dans la cire : quelqu'un signe pour plus d'un adversaire."
+        "{Sign}, dans la cire : quelqu'un signe pour plus d'un adversaire.",
+        "La cire montre encore {sign}, pressée par une main habituée à donner des ordres.",
+        "Même le cachet d'une bourse porte {sign} : quelqu'un paie, et signe."
       ],
       "whisper": [
         "Avant la fin, l'adversaire a soufflé n'avoir jamais fait que servir ; le nom est resté tu.",
-        "Un dernier mot, la moitié d'un nom, et un regard vers quelqu'un qui n'était pas là."
+        "Un dernier mot, la moitié d'un nom, et un regard vers quelqu'un qui n'était pas là.",
+        "Le dernier souffle de l'adversaire était une prière adressée à quelqu'un de lointain, pas à la compagnie.",
+        "À la fin, l'adversaire a ri : la compagnie n'avait battu que le serviteur."
       ],
       "double": [
         "Le lieutenant avoue servir deux maîtres, et craindre le second bien plus que le premier.",
-        "Sous les questions, le lieutenant ennemi montre une marque cousue dans une manche, {sign}, et n'en dit pas plus."
+        "Sous les questions, le lieutenant ennemi montre une marque cousue dans une manche, {sign}, et n'en dit pas plus.",
+        "Le lieutenant jure que les ordres venaient de plus loin, sous {sign}.",
+        "Pressé de questions, le lieutenant dit seulement que le vrai maître ne montre jamais son visage."
       ],
       "ledger": [
         "Un registre montre des paiements venus de loin, chacun marqué par {sign}.",
-        "Quelqu'un paie pour tout cela depuis le début : les reçus portent tous la même marque."
+        "Quelqu'un paie pour tout cela depuis le début : les reçus portent tous la même marque.",
+        "Les comptes ne tombent juste qu'avec de l'or venu d'ailleurs, chaque somme marquée par {sign}.",
+        "Quelqu'un a payé d'avance les dettes de l'adversaire, et signé le reçu avec {sign}."
       ],
       "rumour": [
         "On parle à voix basse de quelqu'un placé plus haut, dont le signe est {sign}.",
-        "Dans les auberges, on dit que les adversaires passent, mais que celui qui les paie reste."
+        "Dans les auberges, on dit que les adversaires passent, mais que celui qui les paie reste.",
+        "Un charretier jure avoir porté des lettres scellées par {sign} à plus d'un maître.",
+        "Les anciens disent que cela s'est déjà vu : les adversaires se lèvent, et la même main les paie."
       ]
     },
     "epilogue": {
       "overthrown": [
         "{hand} a fini par tomber, et avec cette chute les fils tendus derrière chaque adversaire se sont défaits. Le pays a respiré plus librement pendant une génération.",
-        "La main cachée a été traînée en pleine lumière : {hand} ne tirerait plus aucune ficelle."
+        "On a fini par traîner {hand} en pleine lumière, et plus personne ne tirerait les ficelles."
       ],
       "escaped": [
         "{hand} a fini par s'échapper, sans que la compagnie apprenne jamais où. Certaines nuits, l'ancien signe réapparaît encore sur une lettre.",
-        "La main a lâché ses plans et disparu : la compagnie l'avait arrêtée, sans jamais tout à fait la saisir."
+        "{hand} a lâché tous ses plans et disparu : la compagnie avait arrêté ces manœuvres, sans jamais tout à fait en saisir l'auteur."
       ],
       "triumphant": [
         "{hand} l'a emporté. Le pays a été refait à son goût, et l'histoire de la compagnie est devenue un avertissement murmuré.",
-        "La main s'est refermée sur tout. Ceux qui se souviennent de la compagnie disent qu'elle s'en est approchée plus que quiconque."
+        "{hand} a refermé le poing sur tout. Ceux qui se souviennent de la compagnie disent qu'elle s'en est approchée plus que quiconque."
       ],
       "unknown": [
         "Quelqu'un se tenait derrière les adversaires affrontés par la compagnie, sans jamais être nommé. Le signe réapparaît encore, de temps en temps.",

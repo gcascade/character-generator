@@ -5,6 +5,7 @@ import {
   Container,
   FormControl,
   InputLabel,
+  Link,
   MenuItem,
   Paper,
   Select,
@@ -13,6 +14,8 @@ import {
 } from '@mui/material';
 import React, { FC, useMemo, useState } from 'react';
 import { testConnection } from '../../ai/generate';
+import { PLOT_RULES } from '../../content/campaignPlot';
+import { BUILD, commitUrl } from '../../version';
 import { providerContext } from '../../ai/messages';
 import { createProvider } from '../../ai/providers';
 import { modelSchema, urlSchema } from '../../ai/schemas';
@@ -322,6 +325,36 @@ const Settings: FC = () => {
             <Button variant="contained" color="primary" type="submit">
               {t('settings.save')}
             </Button>
+          </Box>
+
+          <Box component="section" aria-labelledby="settings-version">
+            <Typography
+              variant="h5"
+              component="h2"
+              id="settings-version"
+              gutterBottom
+            >
+              {t('settings.version.title')}
+            </Typography>
+            <Typography variant="body2" color="text.secondary">
+              {t('settings.version.build', {
+                date: BUILD.date || '—',
+              })}{' '}
+              {BUILD.commit ? (
+                <Link
+                  href={commitUrl(BUILD.commit)}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {BUILD.commit}
+                </Link>
+              ) : (
+                t('settings.version.dev')
+              )}
+            </Typography>
+            <Typography variant="body2" color="text.secondary">
+              {t('settings.version.rules', { rules: String(PLOT_RULES) })}
+            </Typography>
           </Box>
         </Box>
       </Paper>

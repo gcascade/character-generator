@@ -84,6 +84,8 @@ type DecisionPanelProps = {
   disabled?: boolean;
   /** Stage 6: the member leading an option, for the card's portrait. */
   characterOf?: (member: string) => Character | undefined;
+  /** Maintainer feedback: buildings where something waits on entering (a "!" on their row). */
+  waiting?: ReadonlySet<string>;
 };
 
 /** A building of the town: its icon, name and what it offers; or the way out. */
@@ -93,7 +95,9 @@ const BuildingRow: FC<{
   disabled?: boolean;
   /** Stage 6: the key that chooses it. */
   shortcut?: string;
-}> = ({ option, onChoose, disabled, shortcut }) => {
+  /** Something waits inside: a "!" after the name. */
+  waiting?: boolean;
+}> = ({ option, onChoose, disabled, shortcut, waiting }) => {
   const t = useT();
   const { locale } = useLocale();
   const sneak = option.service === 'sneak';
@@ -143,6 +147,34 @@ const BuildingRow: FC<{
                   : errand
                     ? t('campaign.errand', { name: option.memberName ?? '' })
                     : t('campaign.town.leave')}
+            {waiting && (
+              <Box
+                component="span"
+                title={t('campaign.town.waiting')}
+                sx={{
+                  ml: 1,
+                  px: 0.75,
+                  borderRadius: 1,
+                  fontWeight: 800,
+                  bgcolor: 'primary.main',
+                  color: 'primary.contrastText',
+                }}
+              >
+                !
+                <Box
+                  component="span"
+                  sx={{
+                    position: 'absolute',
+                    width: '1px',
+                    height: '1px',
+                    overflow: 'hidden',
+                    clip: 'rect(0 0 0 0)',
+                  }}
+                >
+                  {` ${t('campaign.town.waiting')}`}
+                </Box>
+              </Box>
+            )}
           </Typography>
           {(building || errand || sneak) && (
             <Typography component="span" variant="body2" color="text.secondary">
@@ -252,6 +284,7 @@ const DecisionPanel: FC<DecisionPanelProps> = ({
   onChoose,
   disabled,
   characterOf,
+  waiting,
 }) => {
   const t = useT();
   const { locale } = useLocale();
@@ -381,6 +414,9 @@ const DecisionPanel: FC<DecisionPanelProps> = ({
                   shortcut={keyOf(decision.options, o)}
                   onChoose={onChoose}
                   disabled={disabled}
+                  waiting={
+                    !o.service && !!o.building && !!waiting?.has(o.building)
+                  }
                 />
               </React.Fragment>
             ) : (

@@ -167,8 +167,11 @@ describe('QuestJournal: personal quests (spec 023 stage 1)', () => {
     expect(traces).not.toHaveTextContent(/\d/);
     unmount();
     show(handCampaign(true));
-    expect(
-      screen.getByRole('region', { name: /^The hidden hand: / }),
-    ).toBeInTheDocument();
+    // The name only, never the epithet the company was not told (maintainer feedback).
+    const named = screen.getByRole('region', { name: /^Behind them: / });
+    expect(named).toBeInTheDocument();
+    expect(named.getAttribute('aria-label') ?? named.textContent).not.toMatch(
+      /^Behind them: [^,]+,/,
+    );
   });
 });
