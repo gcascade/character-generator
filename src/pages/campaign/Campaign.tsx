@@ -65,6 +65,7 @@ import {
 import type { SpokenLine } from '../../components/campaign/dialogueView/DialogueView';
 import { keyedOptions, newsOf, type News } from '../../content/campaignView';
 import { meetingsOf, type Meeting } from '../../content/campaignIntros';
+import { pendingBeats } from '../../content/campaignBeats';
 import { renderParty } from '../../content/party';
 import {
   CAMPAIGN_PREFIX,
@@ -195,7 +196,10 @@ const taleLines = (
   if (scene && !told) {
     // Spec 020 stage 3: a new scene opens on its sky and its place.
     const setting = pendingSetting(campaign, state, locale);
-    if (setting) lines.push({ text: setting });
+    // Spec 024 stage 3: a member reacts in character; what is at stake is said after the scene.
+    const beats = pendingBeats(campaign, state, locale);
+    const opening = [setting, beats.reaction].filter(Boolean).join(' ');
+    if (opening) lines.push({ text: opening });
     if (dialogue) {
       // The scene's first sentence sets the stage; then the people speak. Screen readers keep the whole text.
       const stage = scene.split(/(?<=[.!?])\s+/)[0];
@@ -209,6 +213,7 @@ const taleLines = (
         })),
       });
     } else lines.push({ text: scene });
+    if (beats.stake) lines.push({ text: beats.stake });
   }
   return lines;
 };

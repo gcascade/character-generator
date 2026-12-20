@@ -506,7 +506,16 @@ export type IntroTexts = {
   rumoured: Record<'villain' | 'lieutenant' | 'hand', string[]>;
 };
 
+/** Spec 024 stage 3: narration beats (a member's reaction by trait, weakness or class; the stake by scene kind). */
+export type BeatTexts = {
+  trait: Record<string, string[]>;
+  weakness: Record<string, string[]>;
+  class: Record<string, string[]>;
+  stakes: Record<string, string[]>;
+};
+
 export type CampaignTexts = {
+  beats?: BeatTexts;
   intros?: IntroTexts;
   threads?: ThreadTexts;
   camp?: CampTexts;

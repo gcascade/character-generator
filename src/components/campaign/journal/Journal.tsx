@@ -2,6 +2,7 @@ import { Box, Typography } from '@mui/material';
 import React, { FC, useMemo } from 'react';
 import { castMember, characterOf } from '../../../content/campaign';
 import { introOf, meetingsOf } from '../../../content/campaignIntros';
+import { beatsAt } from '../../../content/campaignBeats';
 import IntroCard from '../introCard/IntroCard';
 import {
   epilogueOf,
@@ -104,7 +105,15 @@ const Journal: FC<JournalProps> = ({ campaign, state, voice = 'classic' }) => {
               );
             }
             const index = state.history.indexOf(entry);
-            const setting = settingOf(campaign, state, index, locale);
+            // Spec 024 stage 3: the scene's opening, as the page told it (setting, reaction, stake).
+            const beats = beatsAt(campaign, state, index, locale);
+            const setting = [
+              settingOf(campaign, state, index, locale),
+              beats.reaction,
+              beats.stake,
+            ]
+              .filter(Boolean)
+              .join(' ');
             const exit = exitOf(state, campaign, index, locale);
             const leaving = leavingLine(campaign, state, index, locale);
             const name =

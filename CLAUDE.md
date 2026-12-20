@@ -937,6 +937,19 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   under the entry that first names them, in the Encounters tab, in `SharedArc` and under each arc of the chronicles
   (`met`). Never put `{name}` after de/que/le… in `intros` (test).
 
+## Campaign spec 024, stage 3: narration beats
+
+- Rendering only (no rules bump, every rules version). `src/content/campaignBeats.ts` (research R8): when a scene opens
+  (the previous decision belongs to another scene), `beatsAt(campaign, state, at, locale)` / `pendingBeats` draw on
+  `${seed}:beat:<decision index>` a member's reaction (`presentAt`: the company at that history position, from
+  `joined`, `away`, `rejoined`, `death`, `captured`, `left`, `betrayed`, `rescued` effects and arc ends; source trait,
+  weakness, else class) and a stake by scene kind; at least one of the two. None in climaxes, bosses, errands or camp
+  talks; no stake in conversations or towns.
+- Locale `beats` (`trait`, `weakness`, `class` with `{name}`, `stakes` per kind). The page joins setting and reaction
+  in one paragraph, then the scene, then the stake; the Journal joins all three above the choice; the chronicles (and
+  `SharedArc`) put the reaction after the setting and the stake after the scene. English reactions avoid pronouns for
+  the member; French ones never agree with `{name}` (the data tests read every string).
+
 ## Campaign playtest fixes (maintainer feedback, rules 29)
 
 - `PLOT_RULES = 29`; rules-28 arcs are recorded in `src/content/__fixtures__/campaigns-024-rules28.json` and replayed

@@ -6,6 +6,7 @@ import { characterOf, replay } from '../../../content/campaign';
 import { chronicleOf } from '../../../content/campaignChronicle';
 import { questOf } from '../../../content/campaignQuest';
 import { placeTitle, settingOf } from '../../../content/campaignText';
+import { beatsAt } from '../../../content/campaignBeats';
 import { decodeCampaignArc, encodeCampaignArc } from '../../../content/share';
 import SharedArc from './SharedArc';
 
@@ -104,9 +105,20 @@ describe('SharedArc (spec 018 stage 5)', () => {
       .filter((line): line is string => !!line);
     expect(settings.length).toBeGreaterThan(0);
     render(<SharedArc campaign={campaign} arc={0} onStart={() => {}} />);
+    // Spec 024 stage 3: a member's reaction may follow the setting in the same paragraph.
     for (const line of settings) {
-      expect(screen.getAllByText(line).length).toBeGreaterThan(0);
+      expect(
+        screen.getAllByText(line, { exact: false }).length,
+      ).toBeGreaterThan(0);
     }
+    const reactions = state.history
+      .map((_, i) => beatsAt(campaign, state, i, 'en').reaction)
+      .filter((line): line is string => !!line);
+    expect(reactions.length).toBeGreaterThan(0);
+    for (const line of reactions)
+      expect(
+        screen.getAllByText(line, { exact: false }).length,
+      ).toBeGreaterThan(0);
   });
 
   it('lists the side leads of an arc (spec 020 stage 5)', () => {

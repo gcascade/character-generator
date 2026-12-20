@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { villainOf } from '../../content/campaignText';
+import { pendingBeats } from '../../content/campaignBeats';
 import { saveCampaigns } from '../../content/storedCampaigns';
 import { AlertManagerProvider } from '../../contexts/AlertManagerContext';
 import { ArenaProvider } from '../../contexts/ArenaContext';
@@ -40,6 +41,23 @@ const renderPage = (campaign: CampaignData) => {
 
 describe('Campaign page, introductions (spec 024 stage 2)', () => {
   afterEach(() => localStorage.clear());
+
+  it('tells the scene with a member’s reaction or its stake (spec 024 stage 3)', async () => {
+    const { campaign, state } = playedCampaign(0);
+    const beats = pendingBeats(campaign, state, 'en');
+    const lines = [beats.reaction, beats.stake].filter(
+      (line): line is string => !!line,
+    );
+    expect(lines.length).toBeGreaterThan(0);
+    renderPage(campaign);
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Show the whole text' }),
+    );
+    for (const line of lines)
+      expect(
+        screen.getAllByText(line, { exact: false }).length,
+      ).toBeGreaterThan(0);
+  });
 
   it('introduces the adversary at the start, once the tale is told, and not again after a choice', async () => {
     const { campaign } = playedCampaign(0);

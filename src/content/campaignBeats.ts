@@ -1,0 +1,183 @@
+import type { Locale } from '../i18n';
+import type { Campaign, CampaignState, Entry } from '../types/campaign';
+import { characterOf, situationById } from './campaign';
+import { CAMPAIGN_TEXTS } from './data';
+import { withDepth } from './depth';
+import { createRandom } from './random';
+
+/**
+ * Spec 024 stage 3 (research R8): narration beats. When a scene opens, a member present may react in character (from
+ * their trait, weakness or class) and what is at stake may be said. Rendering only: drawn on `${seed}:beat:<index>`
+ * (the decision's index, the same when the scene waits and when the journal tells it), never stored, no rule changed.
+ */
+export type Beats = { reaction?: string; stake?: string };
+
+/** Kinds with a stake line; climaxes, bosses, town errands and duels tell their own. */
+const STAKE_KINDS = new Set([
+  'social',
+  'encounter',
+  'discovery',
+  'investigation',
+  'rest',
+  'journey',
+  'twist',
+  'recruit',
+]);
+
+/** Kinds no beat is told in. */
+const SILENT_KINDS = new Set(['climax', 'boss', 'errand']);
+
+const REACTION_CHANCE = 0.75;
+const STAKE_CHANCE = 0.6;
+/** Where the reaction comes from: trait, weakness, else class. */
+const SOURCE_WEIGHTS = { trait: 0.45, weakness: 0.3 };
+
+/**
+ * The members with the company before history position `at`: the starting company and recruits, less the dead,
+ * captives, those who left or are away (back at an arc's start, or when they rejoin).
+ */
+export const presentAt = (
+  campaign: Campaign,
+  state: CampaignState,
+  at: number,
+): string[] => {
+  const present = new Set(campaign.company.map((m) => m.id));
+  const away = new Set<string>();
+  for (const entry of state.history.slice(0, at)) {
+    if (entry.kind === 'arcEnd') {
+      for (const id of away) present.add(id);
+      away.clear();
+    }
+    for (const effect of entry.effects) {
+      if (!('member' in effect) || !effect.member) continue;
+      const id = effect.member;
+      switch (effect.kind) {
+        case 'joined':
+        case 'rescued':
+        case 'rejoined':
+          present.add(id);
+          away.delete(id);
+          break;
+        case 'away':
+          present.delete(id);
+          away.add(id);
+          break;
+        case 'death':
+        case 'captured':
+        case 'left':
+        case 'betrayed':
+          present.delete(id);
+          away.delete(id);
+          break;
+      }
+    }
+  }
+  return state.order.filter((id) => present.has(id));
+};
+
+/** Whether history position `at` opens a scene of `situationId` (the previous decision belongs to another one). */
+const opensScene = (history: Entry[], at: number, situationId: string) => {
+  for (let j = at - 1; j >= 0; j--) {
+    const before = history[j];
+    if (before.kind === 'announcement') continue;
+    return !(before.kind === 'situation' && before.situationId === situationId);
+  }
+  return true;
+};
+
+const reactionOf = (
+  campaign: Campaign,
+  member: string,
+  locale: Locale,
+  random: ReturnType<typeof createRandom>,
+): string | undefined => {
+  const beats = CAMPAIGN_TEXTS[locale].beats;
+  const character = characterOf(campaign, member);
+  if (!beats || !character) return undefined;
+  const depth = character.content
+    ? withDepth(character, character.content)
+    : undefined;
+  const draw = random.next();
+  const lines =
+    (draw < SOURCE_WEIGHTS.trait && depth?.traitId
+      ? beats.trait[depth.traitId]
+      : undefined) ??
+    (draw < SOURCE_WEIGHTS.trait + SOURCE_WEIGHTS.weakness && depth?.weaknessId
+      ? beats.weakness[depth.weaknessId]
+      : undefined) ??
+    beats.class[character.characterClass];
+  if (!lines?.length) return undefined;
+  return random.pick(lines).replace(/\{name\}/g, character.firstName);
+};
+
+const beatsFor = (
+  campaign: Campaign,
+  state: CampaignState,
+  situationId: string,
+  index: number,
+  at: number,
+  locale: Locale,
+): Beats => {
+  const situation = situationById(situationId);
+  if (!situation || SILENT_KINDS.has(situation.kind) || situation.camp)
+    return {};
+  const beats = CAMPAIGN_TEXTS[locale].beats;
+  if (!beats) return {};
+  const random = createRandom(`${campaign.seed}:beat:${index}`);
+  const present = presentAt(campaign, state, at);
+  const stakes =
+    STAKE_KINDS.has(situation.kind) && !situation.talk
+      ? beats.stakes[situation.kind]
+      : undefined;
+  let reacts = present.length > 0 && random.next() < REACTION_CHANCE;
+  const says = !!stakes?.length && random.next() < STAKE_CHANCE;
+  // Every scene gets one beat at least: a reaction when nobody says what is at stake.
+  if (!says && present.length) reacts = true;
+  const member = reacts ? random.pick(present) : undefined;
+  return {
+    ...(member && {
+      reaction: reactionOf(campaign, member, locale, random),
+    }),
+    ...(says && { stake: random.pick(stakes!) }),
+  };
+};
+
+/** The beats of the scene opened by the history entry at `at` (nothing when it continues a scene). */
+export const beatsAt = (
+  campaign: Campaign,
+  state: CampaignState,
+  at: number,
+  locale: Locale,
+): Beats => {
+  const entry = state.history[at];
+  if (
+    entry?.kind !== 'situation' ||
+    !entry.situationId ||
+    !opensScene(state.history, at, entry.situationId)
+  )
+    return {};
+  return beatsFor(campaign, state, entry.situationId, entry.index, at, locale);
+};
+
+/** The beats of the scene now waiting, when it has just begun (the same words `beatsAt` tells later). */
+export const pendingBeats = (
+  campaign: Campaign,
+  state: CampaignState,
+  locale: Locale,
+): Beats => {
+  const id = state.situation?.id;
+  if (
+    state.pending?.kind !== 'situation' ||
+    !id ||
+    !opensScene(state.history, state.history.length, id)
+  )
+    return {};
+  return beatsFor(
+    campaign,
+    state,
+    id,
+    state.index,
+    state.history.length,
+    locale,
+  );
+};

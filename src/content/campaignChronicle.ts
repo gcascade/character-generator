@@ -30,6 +30,7 @@ import { label } from './labels';
 import { itineraryOf, mapOf, mapSvg } from './campaignMap';
 import { questOf } from './campaignQuest';
 import { introOf, meetingsOf } from './campaignIntros';
+import { beatsAt } from './campaignBeats';
 
 /** A campaign told from its start to now (spec 018 FR-017, research R16): text or a page to print. */
 export type CampaignChronicle = {
@@ -171,11 +172,19 @@ export const chronicleOf = (
       const index = at.get(entry) ?? -1;
       if (entry.kind === 'situation') {
         // Spec 020 stage 3: a scene opens on its sky and its place.
-        const setting = settingOf(campaign, state, index, locale);
+        // Spec 024 stage 3: a member's reaction joins the setting; the stake follows the scene.
+        const beats = beatsAt(campaign, state, index, locale);
+        const setting = [
+          settingOf(campaign, state, index, locale),
+          beats.reaction,
+        ]
+          .filter(Boolean)
+          .join(' ');
         if (setting) lines.push({ text: setting, kind: 'plain' });
         const text = renderEntryScene(entry, state, campaign, locale, arc);
         const key = `${entry.situationId}:${entry.node}`;
         if (text && key !== scene) lines.push({ text, kind: 'scene' });
+        if (beats.stake) lines.push({ text: beats.stake, kind: 'plain' });
         scene = key;
         const actor = entry.actor ? nameOf(entry.actor) : '';
         const roll =
