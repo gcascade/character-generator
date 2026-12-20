@@ -41,4 +41,13 @@
 
 ## Stage 3: narration
 
-- [ ] T030 Plan from research R8
+- [X] T030 Plan from research R8: rendering only, no rules bump; beats drawn on `${seed}:beat:<decision index>`
+- [X] T031 [US3] `src/content/campaignBeats.ts`: `presentAt` (members with the company at a history position),
+  `beatsAt` / `pendingBeats` (reaction by trait, weakness or class; stake by scene kind; at least one beat per opening
+  scene; none while a scene goes on, in climaxes, bosses, errands or camp talks; no stake in conversations or towns)
+- [X] T032 [US3] Content (builder outside the repo): locale `beats` (two reactions per trait and weakness, three per
+  class, four stakes per kind), en and fr, French rules
+- [X] T033 [US3] Page (setting and reaction in one paragraph, the scene, then the stake), Journal, chronicles,
+  `SharedArc` through the chronicle
+- [X] T034 [US3] Tests: same members as the engine, same words waiting and told later, coverage, page test
+- [X] T035 Docs: CLAUDE.md

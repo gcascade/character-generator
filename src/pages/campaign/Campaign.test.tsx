@@ -713,8 +713,10 @@ describe('Campaign page (spec 018)', () => {
     expect(screen.getByText(/, fog$/)).toBeInTheDocument();
     const setting = pendingSetting(campaign, state, 'en')!;
     expect(
+      // Spec 024 stage 3: a member's reaction may follow it in the same paragraph.
       within(screen.getByRole('region', { name: 'The tale' })).getAllByText(
         setting,
+        { exact: false },
       ).length,
     ).toBeGreaterThan(0);
   });

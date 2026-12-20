@@ -22790,5 +22790,364 @@
         "On dit qu'avec les années, {name} a survécu à tous ses ennemis."
       ]
     }
+  },
+  "beats": {
+    "trait": {
+      "trait-animal-kindness": [
+        "{name} s'accroupit pour laisser un chien errant flairer sa main avant d'aller plus loin.",
+        "{name} remarque que les oiseaux se sont tus, et écoute avec eux."
+      ],
+      "trait-dry-humour": [
+        "{name} jette un œil alentour et marmonne que l'endroit pourrait difficilement paraître moins accueillant.",
+        "« Charmant », lâche {name}, d'un ton qui veut dire le contraire."
+      ],
+      "trait-fearless": [
+        "{name} a déjà trois pas d'avance pendant que les autres regardent encore autour d'eux.",
+        "{name} fait face à ce qui attend ici comme à une vieille connaissance."
+      ],
+      "trait-patient": [
+        "{name} s'assoit sur une pierre et attend, comme si le temps jouait pour la compagnie.",
+        "{name} laisse les autres parler d'abord, et observe."
+      ],
+      "trait-curious": [
+        "{name} a déjà ramassé quelque chose par terre et le tourne vers la lumière.",
+        "{name} veut savoir ce qu'il y a derrière chaque porte, et le dit."
+      ],
+      "trait-generous": [
+        "{name} partage le reste du pain sans qu'on le demande.",
+        "{name} glisse une pièce à un mendiant au bord du chemin, puis rattrape les autres."
+      ],
+      "trait-blunt": [
+        "{name} dit tout haut ce que chacun pensait, et personne n'en remercie qui que ce soit.",
+        "« C'est une mauvaise idée », dit {name}. Personne ne proteste."
+      ],
+      "trait-charming": [
+        "{name} a déjà un sourire prêt pour la première personne croisée ici.",
+        "{name} redresse un col et lisse quelques mèches, au cas où."
+      ],
+      "trait-meticulous": [
+        "{name} vérifie deux fois chaque sangle et chaque boucle avant de faire un pas de plus.",
+        "{name} compte les issues, puis les recompte."
+      ],
+      "trait-storyteller": [
+        "{name} transforme déjà tout cela en histoire pour une taverne à venir.",
+        "{name} murmure que l'endroit rappelle un vieux conte, et que le conte finissait mal."
+      ],
+      "trait-protective": [
+        "{name} se place devant les autres sans un mot.",
+        "{name} garde un œil sur le plus fragile de la compagnie, comme toujours."
+      ],
+      "trait-cold": [
+        "{name} examine les lieux sans qu'un trait de son visage ne bouge.",
+        "{name} ne dit rien, et cela suffit."
+      ],
+      "trait-cheerful": [
+        "{name} fredonne un air, comme si la journée ne pouvait que s'améliorer.",
+        "{name} trouve de quoi rire, même ici."
+      ],
+      "trait-honourable": [
+        "{name} rappelle aux autres, à voix basse, que quoi qu'il arrive ici, on tient parole.",
+        "{name} refuse tout raccourci qu'un autre paierait, et le dit."
+      ],
+      "trait-scheming": [
+        "{name} pèse déjà qui, ici, pourrait servir, et à quel prix.",
+        "{name} sourit à une pensée gardée pour soi."
+      ],
+      "trait-superstitious": [
+        "{name} touche une amulette au cou et crache par-dessus l'épaule.",
+        "{name} refuse de marcher sur les fentes entre les pierres, et demande aux autres d'en faire autant."
+      ],
+      "trait-quiet": [
+        "{name} ne dit rien, mais ne manque rien non plus.",
+        "{name} écoute le silence des lieux comme une voix."
+      ],
+      "trait-competitive": [
+        "{name} parie déjà avec quelqu'un sur qui arrivera le premier.",
+        "{name} regarde la tâche à venir comme une épreuve à gagner."
+      ],
+      "trait-pious": [
+        "{name} murmure une courte prière avant d'aller plus loin.",
+        "{name} trace un signe de bénédiction sur la compagnie."
+      ],
+      "trait-scholarly": [
+        "{name} reconnaît le style des pierres taillées et ne peut s'empêcher de l'expliquer.",
+        "{name} griffonne une note dans un petit carnet fatigué."
+      ],
+      "trait-restless": [
+        "{name} ne tient pas en place et fait les cent pas pendant que les autres regardent autour d'eux.",
+        "{name} demande déjà quand on repart."
+      ],
+      "trait-loyal": [
+        "{name} jette un regard à chaque membre de la compagnie, comme pour les compter.",
+        "{name} reste près des autres, quoi qu'il arrive."
+      ],
+      "trait-vain": [
+        "{name} redresse un col et vérifie son reflet dans une flaque.",
+        "{name} s'inquiète tout haut de la boue sur de bonnes bottes."
+      ],
+      "trait-cautious": [
+        "{name} cherche des traces au sol avant de laisser quiconque aller plus loin.",
+        "{name} suggère, une fois de plus, qu'on pourrait faire le tour."
+      ],
+      "trait-merciful": [
+        "{name} espère tout haut que personne n'aura à souffrir aujourd'hui.",
+        "{name} garde la main loin de toute arme, pour l'instant."
+      ],
+      "trait-ruthless": [
+        "{name} a déjà décidé quoi faire si les choses tournent mal, et ce n'est pas joli.",
+        "{name} regarde l'endroit comme un boucher regarde une carcasse."
+      ],
+      "trait-collector": [
+        "{name} lorgne un curieux bibelot à moitié enfoui dans la poussière.",
+        "{name} empoche un drôle de petit caillou, au cas où il compterait."
+      ],
+      "trait-night-owl": [
+        "{name} semble avoir plus d'énergie qu'à toute autre heure.",
+        "{name} bâille, et dit que le vrai travail commence à la nuit tombée."
+      ],
+      "trait-frugal": [
+        "{name} recompte les rations en fronçant les sourcils.",
+        "{name} raccommode une sangle déchirée plutôt que d'en acheter une neuve, comme toujours."
+      ],
+      "trait-gambler": [
+        "{name} lance une pièce pour choisir où regarder d'abord.",
+        "{name} propose une cote à quiconque veut parier sur la fin de l'affaire."
+      ],
+      "trait-arcane-awe": [
+        "{name} sent quelque chose d'ancien dans l'air, et ne bouge plus.",
+        "{name} trace une rune oubliée dans la poussière, les yeux brillants."
+      ],
+      "trait-leader": [
+        "{name} assigne leur place aux autres en quelques mots calmes.",
+        "{name} prend la tête sans demander, et personne ne s'en plaint."
+      ]
+    },
+    "weakness": {
+      "weakness-gluttony": [
+        "{name} hume l'air dans l'espoir d'une cuisine quelque part.",
+        "Un gargouillement trahit {name} au pire moment."
+      ],
+      "weakness-cowardice": [
+        "{name} traîne à l'arrière, un œil sur la sortie.",
+        "{name} préférerait de loin être ailleurs, et ne le cache pas."
+      ],
+      "weakness-temper": [
+        "{name} serre déjà le poing pour un rien.",
+        "{name} rabroue quelqu'un qui ne le méritait pas."
+      ],
+      "weakness-clumsy": [
+        "{name} trébuche sur une racine, et le bruit porte loin.",
+        "{name} laisse tomber quelque chose avec un fracas qui fait grimacer tout le monde."
+      ],
+      "weakness-gullible": [
+        "{name} croit la première chose qu'on raconte ici, et le dit.",
+        "{name} acquiesce à une histoire que personne d'autre ne croit."
+      ],
+      "weakness-animals": [
+        "{name} se tient bien à l'écart d'un chien galeux qui suit la compagnie.",
+        "{name} sursaute au moindre froissement dans les buissons."
+      ],
+      "weakness-loud": [
+        "{name} annonce l'arrivée de la compagnie bien plus fort qu'il ne faudrait.",
+        "{name} rit, et l'écho répond de très loin."
+      ],
+      "weakness-frail": [
+        "{name} reprend son souffle contre un mur pendant que les autres regardent autour d'eux.",
+        "{name} serre sa cape contre le froid."
+      ],
+      "weakness-greed": [
+        "{name} se demande déjà ce qui, ici, pourrait valoir quelque chose.",
+        "{name} fixe un éclat dans la terre un peu trop longtemps."
+      ],
+      "weakness-bad-luck": [
+        "Un oiseau se soulage juste au-dessus : la tache est pour {name}, évidemment.",
+        "{name} met le pied dans la seule flaque à une lieue à la ronde."
+      ],
+      "weakness-heavy-sleeper": [
+        "{name} bâille si fort que les autres s'y mettent aussi.",
+        "{name} donnerait beaucoup pour une heure de sommeil, ici même."
+      ],
+      "weakness-pride": [
+        "{name} refuse d'admettre qu'on s'est égaré, même maintenant.",
+        "{name} tient à passer devant, comme si le reste était une insulte."
+      ],
+      "weakness-drink": [
+        "{name} tapote une gourde vide en soupirant.",
+        "{name} se demande tout haut s'il y a une auberge dans les parages."
+      ],
+      "weakness-heights": [
+        "{name} garde les yeux rivés au sol et ne regarde surtout pas en bas.",
+        "{name} pâlit devant la première pente raide."
+      ],
+      "weakness-dark": [
+        "{name} reste près de la torche, et plus près encore quand elle vacille.",
+        "{name} fixe chaque ombre un instant de trop."
+      ],
+      "weakness-water": [
+        "{name} surveille l'eau la plus proche comme si elle pouvait tendre la main.",
+        "{name} se tient bien loin du bord de l'eau."
+      ],
+      "weakness-jealousy": [
+        "{name} regarde un autre recevoir les compliments, et ne dit rien.",
+        "{name} marmonne que ce sont toujours les mêmes qu'on remarque."
+      ],
+      "weakness-trust": [
+        "{name} observe chacun ici comme si tout le monde mentait déjà.",
+        "{name} garde une main sur sa bourse et les deux yeux sur les inconnus."
+      ],
+      "weakness-soft-heart": [
+        "{name} a déjà pitié de quiconque attend ici.",
+        "{name} ne peut passer devant un visage triste sans s'arrêter."
+      ],
+      "weakness-impatience": [
+        "{name} tape du pied et demande pourquoi on reste là sans bouger.",
+        "{name} veut en finir tout de suite, quoi que ce soit."
+      ],
+      "weakness-nightmares": [
+        "{name} a les yeux cernés, et ne veut pas parler de la nuit dernière.",
+        "{name} sursaute à un bruit qui n'était que le vent."
+      ],
+      "weakness-magic-fear": [
+        "{name} fixe une marque étrange sur une pierre et la contourne.",
+        "{name} marmonne que cet endroit a quelque chose de contre nature."
+      ],
+      "weakness-spell-hunger": [
+        "{name} sent quelque part l'attrait d'un pouvoir, et le désire.",
+        "Une envie démange {name} : jeter un sort que personne n'a demandé."
+      ],
+      "weakness-doubt": [
+        "{name} se demande tout haut si l'on devrait seulement être ici.",
+        "{name} hésite sur le seuil, comme souvent."
+      ],
+      "weakness-cruelty": [
+        "{name} sourit à l'idée de la peur d'un autre.",
+        "{name} lance un caillou vers un chat qui passe, et rit."
+      ],
+      "weakness-vanity": [
+        "{name} se soucie plus d'avoir belle allure que de ce qui attend ici.",
+        "{name} ajuste une cape pour qu'elle tombe parfaitement."
+      ],
+      "weakness-gambling": [
+        "{name} fait tinter des dés dans une poche, avec l'envie d'une partie.",
+        "{name} parie sur tout, même ici, même maintenant."
+      ],
+      "weakness-fire": [
+        "{name} se tient aussi loin du feu que la compagnie le permet.",
+        "{name} tressaille à l'odeur de la fumée."
+      ],
+      "weakness-crowds": [
+        "{name} fuit la foule et cherche un coin tranquille.",
+        "{name} respire mieux avec moins de visages autour."
+      ],
+      "weakness-honesty": [
+        "{name} prévient les autres de ne compter sur aucun mensonge de sa part.",
+        "{name} n'a jamais réussi un mensonge convaincant, et le sait."
+      ],
+      "weakness-forgetful": [
+        "{name} fouille chaque poche à la recherche de quelque chose qui n'y est pas.",
+        "{name} demande, encore, où va la compagnie."
+      ],
+      "weakness-stubborn": [
+        "{name} a décidé comment s'y prendre, et n'écoutera aucune autre idée.",
+        "{name} se braque à la première suggestion."
+      ]
+    },
+    "class": {
+      "Warrior": [
+        "{name} dégage son épée du fourreau, par habitude.",
+        "{name} lit le terrain comme un champ de bataille : où se tenir, où se replier.",
+        "{name} fait rouler une épaule raide et attend les ennuis."
+      ],
+      "Mage": [
+        "{name} sent la trame de la magie ici, mince et effilochée.",
+        "{name} murmure un mot, et une faible lueur répond.",
+        "{name} tourne une page de son grimoire, en quête de quelque chose d'utile."
+      ],
+      "Rogue": [
+        "{name} a déjà repéré deux sorties et une entrée.",
+        "{name} se glisse dans l'ombre sans que personne ne le remarque.",
+        "{name} soupèse du regard chaque bourse en vue, par habitude."
+      ],
+      "Cleric": [
+        "{name} bénit la compagnie à voix basse.",
+        "{name} sent que les dieux surveillent l'endroit, et pas avec bienveillance.",
+        "{name} vérifie les bandages de sa besace, au cas où."
+      ],
+      "Ranger": [
+        "{name} s'agenouille pour lire les traces dans la boue.",
+        "{name} goûte le vent et fronce les sourcils.",
+        "{name} bande son arc sans un mot."
+      ],
+      "Paladin": [
+        "{name} redresse les épaules, comme si l'endroit était une épreuve.",
+        "{name} touche le symbole sacré de sa cuirasse.",
+        "{name} rappelle à chacun, doucement, pourquoi la compagnie est là."
+      ],
+      "Barbarian": [
+        "{name} inspire profondément, comme une bête flairant sa proie.",
+        "{name} sourit et soupèse une arme lourde.",
+        "{name} grogne quelque chose à propos de bavardages inutiles."
+      ],
+      "Bard": [
+        "{name} fredonne quelques mesures qui vont un peu trop bien à l'endroit.",
+        "{name} cherche déjà quelqu'un à qui parler.",
+        "{name} accorde une corde de luth, et écoute l'écho."
+      ],
+      "Druid": [
+        "{name} pose la paume sur un arbre et écoute ce qu'il raconte.",
+        "{name} remarque quelles plantes poussent ici, et lesquelles ne poussent pas.",
+        "{name} sent venir la pluie avant tout le monde."
+      ]
+    },
+    "stakes": {
+      "social": [
+        "Un mot de travers ici pourrait fermer une porte pour de bon.",
+        "Ce qui se dit ici ira plus loin que la compagnie.",
+        "Quelqu'un ici en sait plus que ce qui se dit ; reste à savoir ce que coûtera de l'apprendre.",
+        "Une amitié nouée ici pourrait compter plus tard. Une inimitié aussi."
+      ],
+      "encounter": [
+        "Si cela tourne mal, il n'y aura pas de retour facile.",
+        "Le sang pourrait couler ici, et pas seulement celui de l'ennemi.",
+        "Quoi qu'il arrive, la route qui suit en dépend.",
+        "L'acier ou les mots : la compagnie doit choisir, et vite."
+      ],
+      "discovery": [
+        "Ce que la compagnie découvrira ici pourrait changer la route à venir.",
+        "Quelque chose ici mérite d'être su ; reste à savoir ce que cela coûtera.",
+        "Un pas maladroit ici gâcherait ce que la patience révélerait.",
+        "Il y a ici plus qu'il n'y paraît."
+      ],
+      "investigation": [
+        "La vérité est là, quelque part, sous les mensonges et la poussière.",
+        "Qu'un détail échappe ici, et la piste pourrait refroidir.",
+        "Chaque réponse trouvée ici mènera à une question plus dure.",
+        "Quelqu'un s'est donné beaucoup de mal pour cacher ce qui s'est passé ici."
+      ],
+      "rest": [
+        "Une halte ici pourrait réparer ce que la route a brisé, si la nuit le permet.",
+        "Même une heure tranquille se mérite sur cette route.",
+        "Ce que la compagnie fera de cette pause pourrait compter plus qu'il n'y paraît.",
+        "Les mains fatiguées font des erreurs ; c'est le moment de les éviter."
+      ],
+      "journey": [
+        "La route qui s'ouvre ne pardonne pas un mauvais tournant.",
+        "Chaque heure perdue ici est une heure gagnée pour l'adversaire.",
+        "Le passage est là, pour qui le trouvera en premier.",
+        "Perdre le chemin ici coûterait à la compagnie plus que du temps."
+      ],
+      "twist": [
+        "Rien ici n'est ce que la compagnie attendait.",
+        "Ce que la compagnie croyait ce matin pourrait ne pas tenir jusqu'au soir.",
+        "Le sol a bougé sous les pieds de la compagnie ; sa réponse comptera.",
+        "Quelqu'un mène une partie plus longue que la compagnie ne le savait."
+      ],
+      "recruit": [
+        "Le sort d'une personne inconnue pourrait se lier à celui de la compagnie, si la compagnie le permet.",
+        "Un nouveau visage pourrait être une lame de plus aux côtés de la compagnie, ou un souci de plus.",
+        "La confiance donnée ici pourrait être rendue, ou trahie.",
+        "La compagnie n'est plus aussi nombreuse qu'avant ; quelqu'un ici pourrait y remédier."
+      ]
+    }
   }
 }
