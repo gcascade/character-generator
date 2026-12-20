@@ -974,8 +974,8 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   `held`, told by `announce-rival-lair-held`); the arc's end frees them on a victory or bitter victory (`freed`,
   `announce-rival-freed`), else they stay in chains (`lost`, `announce-rival-captives-lost`). From the next arc a freed
   company is grateful (`gratefulRival`, `when.rival: 'grateful'`): aside scenes `rv-grateful-*` (warning, stores,
-  ambush) end on `{ rival: 'repaid' }`; the journal shows the debt (`marks.grateful`), the epilogue `freed`, `repaid`
-  or `lost`.
+  ambush) end on `{ rival: 'repaid' }`; the journal shows the debt (`marks.grateful`), `CastList` says "Owe the
+  company" / "In chains", the epilogue `freed`, `repaid` or `lost`.
 - Fame: each point makes a rival company likelier to pull ahead on the road (`fameRace`) and to win or be gone at the
   lair (`fameLair`); at an arc's start a famous company met or behind may be in front again (`rivalBack`, graded on
   fame, `${seed}:rival:back:${arc}`, `announce-rival-back-ahead`).
@@ -992,7 +992,8 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   `campArt`, `buildingArt`, `sealArt` only once all four exist, `villainArt`, `lieutenantArt` one face per id).
 - Shown: the scene header's banner (a camp's at night), the building's vignette or the adversary's portrait at the
   confrontation on the right, item pictures in item chips, building vignettes on town rows, the adversary in the
-  journal. Every picture is decorative (`alt=""`): the words say the same. The mastermind is never painted before
+  journal, painted seals on the outcome and under the dice (the word then stands beside it: `data-seal-word`), and
+  lieutenant faces in `CastList`. Every picture is decorative (`alt=""`): the words say the same. The mastermind is never painted before
   its own arc. "The hidden hand" is never written in the game: its lines use its sign or its name.
 
 ## Share links (spec 007)
