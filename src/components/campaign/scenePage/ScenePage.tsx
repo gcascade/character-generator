@@ -4,7 +4,19 @@ import {
 } from '@mui/icons-material';
 import { Box, ButtonBase, Typography } from '@mui/material';
 import React, { FC, ReactNode, useState } from 'react';
-import { dangerHere, seasonOf, townOf } from '../../../content/campaign';
+import {
+  dangerHere,
+  isClimax,
+  seasonOf,
+  situationById,
+  townOf,
+} from '../../../content/campaign';
+import {
+  buildingArt,
+  campArt,
+  sceneArt,
+  villainArt,
+} from '../../../content/campaignArt';
 import { iconOf } from '../../../content/campaignMap';
 import { standingOf } from '../../../content/campaignMarks';
 import { placeTitle } from '../../../content/campaignText';
@@ -87,6 +99,20 @@ const ScenePage: FC<ScenePageProps> = ({ campaign, state, children }) => {
   const danger = dangerHere(state);
   const sky =
     state.pending?.kind === 'situation' ? state.situation?.sky : undefined;
+  // Maintainer feedback: painted art. The place's banner (a camp's at night), and on the right the building, the
+  // adversary at the confrontation, else the map's icon.
+  const night = ['watch', 'camp', 'night'].includes(state.pending?.kind ?? '');
+  const banner =
+    (night && campArt(campaign.seed, state.arc, state.act)) ||
+    sceneArt(campaign.seed, place);
+  const scene = state.situation && situationById(state.situation.id);
+  const adversary =
+    state.pending?.kind === 'situation' && scene && isClimax(scene)
+      ? villainArt(campaign.arcs[state.arc]?.villainId ?? '')
+      : undefined;
+  const vignette = (building && buildingArt(building)) || adversary;
+  const page = (mix: number) =>
+    `color-mix(in srgb, var(--mui-palette-campaign-page) ${mix}%, transparent)`;
   const previous = previousScene(campaign, state, locale);
   const season = seasonOf(campaign, state.day);
 
@@ -105,7 +131,7 @@ const ScenePage: FC<ScenePageProps> = ({ campaign, state, children }) => {
         component="header"
         sx={(theme) => ({
           position: 'relative',
-          minHeight: { xs: 88, sm: 132 },
+          minHeight: { xs: 104, sm: 168 },
           px: { xs: 2, sm: 3 },
           py: 1.5,
           display: 'flex',
@@ -113,11 +139,20 @@ const ScenePage: FC<ScenePageProps> = ({ campaign, state, children }) => {
           gap: 2,
           borderBottom: 1,
           borderColor: 'divider',
-          backgroundImage: `url(${import.meta.env.BASE_URL}images/map/parchment.webp)`,
-          backgroundSize: '512px',
-          ...theme.applyStyles('dark', {
-            backgroundImage: `linear-gradient(color-mix(in srgb, var(--mui-palette-campaign-page) 80%, transparent), color-mix(in srgb, var(--mui-palette-campaign-page) 80%, transparent)), url(${import.meta.env.BASE_URL}images/map/parchment.webp)`,
-          }),
+          ...(banner
+            ? {
+                // The words stay on the page's colour; the painting shows on the right.
+                backgroundImage: `linear-gradient(90deg, ${page(94)} 0%, ${page(80)} 40%, ${page(10)} 100%), url(${banner})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+              }
+            : {
+                backgroundImage: `url(${import.meta.env.BASE_URL}images/map/parchment.webp)`,
+                backgroundSize: '512px',
+                ...theme.applyStyles('dark', {
+                  backgroundImage: `linear-gradient(${page(80)}, ${page(80)}), url(${import.meta.env.BASE_URL}images/map/parchment.webp)`,
+                }),
+              }),
         })}
       >
         <Box sx={{ flexGrow: 1, minWidth: 0, zIndex: 1 }}>
@@ -188,20 +223,40 @@ const ScenePage: FC<ScenePageProps> = ({ campaign, state, children }) => {
             )}
           </Box>
         </Box>
-        <Box
-          component="img"
-          src={`${import.meta.env.BASE_URL}images/map/${iconOf(campaign.seed, place)}.webp`}
-          alt=""
-          aria-hidden
-          sx={{
-            width: { xs: 72, sm: 112 },
-            height: { xs: 72, sm: 112 },
-            objectFit: 'contain',
-            flexShrink: 0,
-            filter:
-              'drop-shadow(0 2px 3px color-mix(in srgb, currentColor 30%, transparent))',
-          }}
-        />
+        {vignette ? (
+          <Box
+            component="img"
+            src={vignette}
+            alt=""
+            aria-hidden
+            data-art={adversary && !building ? 'adversary' : 'building'}
+            sx={{
+              width: { xs: 72, sm: 112 },
+              height: { xs: 72, sm: 112 },
+              objectFit: 'cover',
+              flexShrink: 0,
+              borderRadius: adversary && !building ? '50%' : 1,
+              border: 2,
+              borderColor: 'campaign.page',
+              boxShadow: 3,
+            }}
+          />
+        ) : (
+          <Box
+            component="img"
+            src={`${import.meta.env.BASE_URL}images/map/${iconOf(campaign.seed, place)}.webp`}
+            alt=""
+            aria-hidden
+            sx={{
+              width: { xs: 72, sm: 112 },
+              height: { xs: 72, sm: 112 },
+              objectFit: 'contain',
+              flexShrink: 0,
+              filter:
+                'drop-shadow(0 2px 3px color-mix(in srgb, currentColor 30%, transparent))',
+            }}
+          />
+        )}
       </Box>
       <Box
         sx={{

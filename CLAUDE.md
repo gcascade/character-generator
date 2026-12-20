@@ -939,6 +939,18 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
 - French texts never keep English words (data test). Settings shows the build date, commit (Vite `define`
   `__APP_BUILD__`, `src/version.ts`) and the campaign rules version.
 
+## Campaign art (maintainer feedback)
+
+- Painted once with Cloudflare Workers AI (FLUX.2 klein, prompts kept outside the repo), WebP under `public/images/`:
+  `items/<item without item->`, `scenes/<place kind>-<n>`, `buildings/<building>`, `seals/<outcome>`,
+  `villains/<villain without villain->`, `lieutenants/<face>`, `camp/camp-<n>`. `src/data/content/artFiles.json` lists
+  what exists; `src/content/campaignArt.ts` gives paths or undefined (`itemArt`, `sceneArt` drawn per place,
+  `campArt`, `buildingArt`, `sealArt` only once all four exist, `villainArt`, `lieutenantArt` one face per id).
+- Shown: the scene header's banner (a camp's at night), the building's vignette or the adversary's portrait at the
+  confrontation on the right, item pictures in item chips, building vignettes on town rows, the adversary in the
+  journal. Every picture is decorative (`alt=""`): the words say the same. The mastermind is never painted before
+  its own arc. "The hidden hand" is never written in the game: its lines use its sign or its name.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array

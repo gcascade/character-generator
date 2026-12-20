@@ -48,6 +48,7 @@ import { useLocale, useT, type MessageKey } from '../../../i18n';
 import type { Campaign, CampaignState } from '../../../types/campaign';
 import PortraitStack from '../../arena/portraitStack/PortraitStack';
 import ThreadChip from '../threadChip/ThreadChip';
+import { itemArt } from '../../../content/campaignArt';
 import HintChip from '../../common/hintChip/HintChip';
 import CastList from '../castList/CastList';
 import SkillGrid from '../../arena/skillGrid/SkillGrid';
@@ -198,11 +199,29 @@ export const ItemChip: FC<{ item: string; member: MemberState }> = ({
   ]
     .filter(Boolean)
     .join(' ');
+  const art = itemArt(item);
   return (
     <HintChip
       label={level ? t('campaign.level', { item: name, level }) : name}
       hint={hint}
       variant="outlined"
+      {...(art && {
+        icon: (
+          <Box
+            component="img"
+            src={art}
+            alt=""
+            aria-hidden
+            data-art="item"
+            sx={{
+              width: 22,
+              height: 22,
+              borderRadius: '50%',
+              objectFit: 'cover',
+            }}
+          />
+        ),
+      })}
     />
   );
 };
