@@ -18136,7 +18136,7 @@
         "{hand} does not forget servants: {lieutenant} is free, and owes a debt."
       ],
       "announce-hand-agent": [
-        "An agent of the hand reaches {villain} with fresh orders. The scheme hurries.",
+        "An agent bearing {sign} reaches {villain} with fresh orders. The scheme hurries.",
         "Riders come and go by night. Someone is helping {villain} from afar."
       ],
       "announce-hand-final": [
@@ -18490,18 +18490,18 @@
       ],
       "announce-hand-buyAlly": [
         "Gold, cold gold, has bought {npc}. A friend is lost to the darkness!",
-        "Even {npc} bends the knee to the hidden hand! The company stands more alone."
+        "Even {npc} bends the knee to whoever signs with {sign}! The company stands more alone."
       ],
       "announce-hand-turnTown": [
-        "{Place} has turned its face away, at a word from the hidden hand!",
+        "{Place} has turned its face away, at a word sealed with {sign}!",
         "A sealed letter, a whispered threat, and the gates close! {Place} turns the company away."
       ],
       "announce-hand-freeFoe": [
         "Chains fall in the dark: {lieutenant} rises again!",
-        "No prison holds the servants of the hand! {lieutenant} walks free."
+        "No prison holds those who serve under {sign}! {lieutenant} walks free."
       ],
       "announce-hand-agent": [
-        "From the shadows, the hand sends aid, and {villain} grows bolder!",
+        "From the shadows, aid comes under {sign}, and {villain} grows bolder!",
         "Dark riders gallop through the night with orders for {villain}!"
       ],
       "announce-hand-final": [
@@ -18838,7 +18838,7 @@
       ],
       "announce-hand-buyAlly": [
         "{npc} found a better offer. Loyalty is so expensive these days.",
-        "The hand paid {npc} more than the company ever did. Hardly a high bar."
+        "Someone paid {npc} more than the company ever did, and signed it with {sign}. Hardly a high bar."
       ],
       "announce-hand-turnTown": [
         "{Place} has decided it never liked the company anyway. A letter helped.",
@@ -18850,7 +18850,7 @@
       ],
       "announce-hand-agent": [
         "{villain} got reinforcements. Someone clearly believes in the project.",
-        "A helpful agent of the hand drops by. The company's job just got harder, naturally."
+        "A helpful agent drops by, {sign} on the collar. The company's job just got harder, naturally."
       ],
       "announce-hand-final": [
         "Finally, the one actually in charge. Let us go and meet {hand}.",
@@ -22423,15 +22423,15 @@
     "epilogue": {
       "overthrown": [
         "{hand} fell at last, and with that fall the threads behind every villain came loose. The land breathed easier for a generation.",
-        "The hidden hand was dragged into the light: {hand} would pull no more strings."
+        "{hand} was dragged into the light at last, and would pull no more strings."
       ],
       "escaped": [
         "{hand} slipped away in the end, and the company never learned where. Some nights, the old sign still turns up on a letter.",
-        "The hand let go of its plans and vanished; the company had stopped it, without ever quite catching it."
+        "{hand} let go of every plan and vanished; the company had stopped those schemes, without ever quite catching their author."
       ],
       "triumphant": [
         "{hand} won. The land was redrawn to its liking, and the company's story became a warning told in whispers.",
-        "The hand closed over everything. Those who remember the company say it came closer than anyone."
+        "{hand} closed a fist over everything. Those who remember the company say it came closer than anyone."
       ],
       "unknown": [
         "Someone stood behind the villains the company faced, and was never named. The sign still turns up, now and then.",

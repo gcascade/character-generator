@@ -2,7 +2,6 @@ import {
   CheckCircle as KnownIcon,
   Close as CloseIcon,
   ExploreOutlined as LeadIcon,
-  Fingerprint as TraceIcon,
   VisibilityOffOutlined as ShadowIcon,
 } from '@mui/icons-material';
 import {
@@ -18,6 +17,7 @@ import {
   useTheme,
 } from '@mui/material';
 import React, { FC, ReactNode, useState } from 'react';
+import TraceIcon from '../../common/sealIcon/SealIcon';
 import {
   questOf,
   type PersonalQuestView,
