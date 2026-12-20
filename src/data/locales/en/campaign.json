@@ -5414,7 +5414,7 @@
     "cast-merchant-wagon": {
       "nodes": {
         "start": {
-          "text": "A loaded wagon sits axle-deep in the mud, and {npc}, {npcRole}, is pushing it alone and swearing. The mules have given up. The cargo is cloth, salt and a crate that rattles. {npc} looks up at the company with the face of someone who has run out of patience. {actor} rolls up their sleeves, or does not.",
+          "text": "A loaded wagon sits axle-deep in the mud, and {npc}, {npcRole}, is pushing it alone and swearing. The mules have given up. The cargo is cloth, salt and a crate that rattles. {npc} looks up at the company with the face of someone who has run out of patience. {actor} is already eyeing the wheels.",
           "options": {
             "push": "Put a shoulder to the wheel",
             "lever": "Cut branches and lever the wheels out",
@@ -8373,8 +8373,8 @@
           },
           "outcomes": {
             "buy": {
-              "critical-success": "{actor} haggles so well that the pawnbroker throws in a few coins just to be rid of the company. {TheLost} is back where it belongs.",
-              "success": "{actor} pays without a word. {TheLost} comes home, and the pawnbroker smiles at the coins.",
+              "critical-success": "{actor} haggles so well that the pawnbroker throws in a few coins just to be rid of the company. Back comes {theLost}, where it belongs.",
+              "success": "{actor} pays without a word and takes back {theLost}. The pawnbroker smiles at the coins.",
               "failure": "The price keeps climbing with every question. The coins run out before {actor} can buy anything back.",
               "critical-failure": "The pawnbroker takes the coins, then calls the watch. The company is accused of trying to fence stolen goods."
             },
@@ -8405,13 +8405,13 @@
           "outcomes": {
             "raid": {
               "critical-success": "The company falls on the camp like a storm. The robbers flee into the dark, leaving {theLost} and a purse behind.",
-              "success": "A short, hard fight, and {theLost} is back. {actor} takes a cut for it.",
+              "success": "A short, hard fight, and the company has {theLost} again. {actor} takes a cut for it.",
               "failure": "The robbers fight back hard. {actor} is driven off bleeding, without the prize.",
               "critical-failure": "The charge goes badly wrong. {actor} takes a blow to the head, and the company limps away exhausted."
             },
             "sneak": {
               "critical-success": "Not a twig snaps. {actor} lifts {theLost} from under a sleeping robber’s arm, and the company rests easy afterwards.",
-              "success": "{actor} creeps in and out again in the dead of night. {TheLost} is back.",
+              "success": "{actor} creeps in and out again in the dead of night. The company has {theLost} back.",
               "failure": "A dog barks before {actor} even reaches the fire. The company runs all night with nothing to show for it.",
               "critical-failure": "{actor} trips over a guy rope and wakes the whole camp. The escape costs a twisted leg."
             }
@@ -8441,8 +8441,8 @@
               "critical-failure": "The current is foul and full of rot. {actor} finds nothing, and comes out shivering with fever."
             },
             "track": {
-              "critical-success": "{actor} reads the current like a page. {TheLost} lies on a sandbar, waiting.",
-              "success": "After a long day along the bank, {actor} spots it among the roots. {TheLost} is back.",
+              "critical-success": "{actor} reads the current like a page. There on a sandbar waits {theLost}.",
+              "success": "It takes a long day along the bank. At last, among the roots, {actor} spots {theLost}.",
               "failure": "A whole day is lost walking the river. Nothing is found.",
               "critical-failure": "A day is lost along the bank. Then {actor} slips on the wet stones and hurts a leg."
             }
@@ -8459,7 +8459,7 @@
     "recover-market": {
       "nodes": {
         "start": {
-          "text": "At a stall in the market, a trader is showing {theLost} to customers as if it had always been hers. She did not come by it honestly, but she paid for it, and she will say so loudly. A crowd is gathering to look at the goods. Two large men lean against the back of the stall. They look like her brothers.",
+          "text": "At a stall in the market, a trader is showing {theLost} to customers as if the goods had always been hers. She did not come by any of it honestly, but she paid for it, and she will say so loudly. A crowd is gathering to look at the goods. Two large men lean against the back of the stall. They look like her brothers.",
           "options": {
             "ask": "Explain, and ask for it back",
             "threaten": "Demand it back"
@@ -8472,7 +8472,7 @@
               "critical-failure": "The crowd takes the trader’s side. The company is booed out of the market."
             },
             "threaten": {
-              "critical-success": "{actor} gives the trader one long look. {TheLost} is on the counter a moment later.",
+              "critical-success": "{actor} gives the trader one long look. A moment later, the company finds {theLost} on the counter.",
               "success": "The trader gives it up, white-faced. The market talks about it all day.",
               "failure": "The trader shouts for help. The company leaves before trouble comes, without the prize.",
               "critical-failure": "The trader’s brothers step out from behind the stall. {actor} leaves with a sore arm and nothing else."
@@ -13670,7 +13670,7 @@
     "talk-recover-market": {
       "nodes": {
         "start": {
-          "text": "At a stall in the market, a trader is showing {theLost} to customers as if it had always been hers. She did not come by it honestly, but she paid for it, and she will say so loudly. A crowd is gathering to look at the goods. Two large men lean against the back of the stall. They look like her brothers.",
+          "text": "At a stall in the market, a trader is showing {theLost} to customers as if the goods had always been hers. She did not come by any of it honestly, but she paid for it, and she will say so loudly. A crowd is gathering to look at the goods. Two large men lean against the back of the stall. They look like her brothers.",
           "options": {
             "ask": "Explain, and ask for it back",
             "threaten": "Demand it back"
@@ -13680,7 +13680,7 @@
               "auto": "The company waits for the crowd to thin, then steps up to the stall. The trader sees the look in everyone’s eyes and puts a hand on her goods."
             },
             "threaten": {
-              "critical-success": "{actor} gives the trader one long look. {TheLost} is on the counter a moment later.",
+              "critical-success": "{actor} gives the trader one long look. A moment later, the company finds {theLost} on the counter.",
               "success": "The trader gives it up, white-faced. The market talks about it all day.",
               "failure": "The trader shouts for help. The company leaves before trouble comes, without the prize.",
               "critical-failure": "The trader’s brothers step out from behind the stall. {actor} leaves with a sore arm and nothing else."
@@ -15153,23 +15153,23 @@
     "thread-past-meet": {
       "nodes": {
         "start": {
-          "text": "At a roadside well, {figure} sets down a bucket and looks at {actor} for a long moment. Then comes a name the company has never heard, an old name. {Figure} has been looking for {actor} for years, because of {past}. The others go quiet and wait. Whatever is said now, this story has found the road.",
+          "text": "At a roadside well, {figure} sets down a bucket and looks at {actor} for a long moment. Then comes a name the company has never heard, an old name. {TheFigure} has been looking for {actor} for years, because of {past}. The others go quiet and wait. Whatever is said now, this story has found the road.",
           "options": {
             "truth": "Tell the company everything",
             "aside": "Take the stranger aside"
           },
           "outcomes": {
             "truth": {
-              "critical-success": "{actor} tells it plainly, without hiding the worst, and {figure} listens to the end. The company closes ranks around its own. Nothing is mended yet, but nothing is hidden any more.",
-              "success": "The story comes out in pieces, but it comes out. {Figure} leaves a way to be found again and walks off down the road.",
+              "critical-success": "{actor} tells it plainly, without hiding the worst, and {theFigure} listens to the end. The company closes ranks around its own. Nothing is mended yet, but nothing is hidden any more.",
+              "success": "The story comes out in pieces, but it comes out. {TheFigure} leaves a way to be found again and walks off down the road.",
               "failure": "The truth comes out badly, and travellers at the well hear the worst of it. By evening, the story is ahead of the company on the road.",
               "critical-failure": "The confession turns into a shouting match, and the well’s keeper wants the company gone. It pays to be let go and leaves under hard stares."
             },
             "aside": {
-              "critical-success": "Away from the others, {actor} and {figure} talk in low voices. The company hears nothing, and {figure} leaves with a promise to meet again.",
-              "success": "A few quiet words, a nod, and {figure} goes. The company asks nothing, but it has seen the look on {actor}’s face.",
-              "failure": "{Figure} will not be taken aside and says it all out loud. The company learns it the hard way.",
-              "critical-failure": "The whispering looks like a threat, and {figure} calls for witnesses. The secret is out, and so is a tale that the company bullies strangers."
+              "critical-success": "Away from the others, {actor} and {theFigure} talk in low voices. The company hears nothing, and {theFigure} leaves with a promise to meet again.",
+              "success": "A few quiet words, a nod, and {theFigure} goes. The company asks nothing, but it has seen the look on {actor}’s face.",
+              "failure": "{TheFigure} will not be taken aside and says it all out loud. The company learns it the hard way.",
+              "critical-failure": "The whispering looks like a threat, and {theFigure} calls for witnesses. The secret is out, and so is a tale that the company bullies strangers."
             }
           }
         }
@@ -15185,7 +15185,7 @@
     "thread-past-step-1": {
       "nodes": {
         "start": {
-          "text": "A message waits for {actor} at a waystation, left by {figure}. It names a place, a day, and someone who remembers {past}. The company could go, or {actor} could go alone. Either way, the past will not wait long. The waystation keeper pretends to read nothing.",
+          "text": "A message waits for {actor} at a waystation, left by {theFigure}. It names a place, a day, and someone who remembers {past}. The company could go, or {actor} could go alone. Either way, the past will not wait long. The waystation keeper pretends to read nothing.",
           "options": {
             "meet": "Go to the meeting",
             "watch": "Watch the place first"
@@ -15217,7 +15217,7 @@
     "thread-past-step-2": {
       "nodes": {
         "start": {
-          "text": "In a dusty records hall, a clerk finds a ledger that mentions {past}. Some pages have been torn out with care. {Figure} once spoke of a copy kept elsewhere. {actor} turns the pages slowly while the company keeps watch. The clerk wants to close for the night.",
+          "text": "In a dusty records hall, a clerk finds a ledger that mentions {past}. Some pages have been torn out with care. {TheFigure} once spoke of a copy kept elsewhere. {actor} turns the pages slowly while the company keeps watch. The clerk wants to close for the night.",
           "options": {
             "read": "Read what is left",
             "clerk": "Ask the clerk who tore them"
@@ -15249,7 +15249,7 @@
     "thread-past-setback": {
       "nodes": {
         "start": {
-          "text": "Someone has been asking about {actor} in every village on this road. Tonight, {figure} sends a warning: the past is closer than it was. Men with questions are waiting at the next ford. The company could turn aside or meet them. {actor} says nothing and checks a blade twice.",
+          "text": "Someone has been asking about {actor} in every village on this road. Tonight, {theFigure} sends a warning: the past is closer than it was. Men with questions are waiting at the next ford. The company could turn aside or meet them. {actor} says nothing and checks a blade twice.",
           "options": {
             "face": "Meet them at the ford",
             "around": "Slip past by the hills"
@@ -15281,7 +15281,7 @@
     "thread-past-resolve": {
       "nodes": {
         "start": {
-          "text": "The trail ends at a quiet house where {figure} is waiting. Everything about {past} can be settled here, one way or another. There is a door to knock on, a purse on the table from someone who wants silence, and the road outside. {actor} stands a long time at the gate. The company waits behind, ready for whatever comes.",
+          "text": "The trail ends at a quiet house where {theFigure} is waiting. Everything about {past} can be settled here, one way or another. There is a door to knock on, a purse on the table from someone who wants silence, and the road outside. {actor} stands a long time at the gate. The company waits behind, ready for whatever comes.",
           "options": {
             "settle": "Knock and settle it",
             "purse": "Take the purse and keep quiet",
@@ -15291,7 +15291,7 @@
             "settle": {
               "critical-success": "Behind the door, the past is faced word by word, and it lets go. {actor} comes out lighter than anyone in the company has ever seen.",
               "success": "It takes the night, and some of it is hard to hear. By morning, what was owed is paid and what was hidden is laid down.",
-              "failure": "The door opens, but the words do not come. {Figure} asks {actor} to come back when the heart is ready.",
+              "failure": "The door opens, but the words do not come. {TheFigure} asks {actor} to come back when the heart is ready.",
               "critical-failure": "Old anger meets old anger, and the house shouts the company out. Whatever could have been settled is further off now."
             },
             "purse": {
@@ -15320,21 +15320,21 @@
     "thread-weakness-meet": {
       "nodes": {
         "start": {
-          "text": "At a crowded inn, {figure} sits down across from {actor} as if they had always known each other. It takes one look to name it: {flaw}. {Figure} has seen it before, in others, and in a mirror once. The company pretends to eat and listens. What {actor} says next may change the road ahead.",
+          "text": "At a crowded inn, {figure} sits down across from {actor} as if they had always known each other. It takes one look to name it: {flaw}. {TheFigure} has seen it before, in others, and in a mirror once. The company pretends to eat and listens. What {actor} says next may change the road ahead.",
           "options": {
             "listen": "Hear the stranger out",
             "laugh": "Laugh it off"
           },
           "outcomes": {
             "listen": {
-              "critical-success": "{Figure} talks of how it was mastered once, and {actor} listens without a word. That night, for once, sleep comes easily.",
-              "success": "It is hard to hear, but {actor} hears it. Before leaving, {figure} says where to be found if the day comes.",
-              "failure": "{actor} listens with a closed face and answers with a shrug. {Figure} leaves, but the words stay at the table.",
+              "critical-success": "{TheFigure} talks of how it was mastered once, and {actor} listens without a word. That night, for once, sleep comes easily.",
+              "success": "It is hard to hear, but {actor} hears it. Before leaving, {theFigure} says where to be found if the day comes.",
+              "failure": "{actor} listens with a closed face and answers with a shrug. {TheFigure} leaves, but the words stay at the table.",
               "critical-failure": "The talk turns sour, and the whole inn watches {actor} lose a battle with the old trouble. The company pays and leaves before the next round of whispers."
             },
             "laugh": {
-              "critical-success": "{actor} laughs, and {figure} laughs too, but leaves a card on the table. The company sees {actor} keep it.",
-              "success": "The laugh is a good one, and {figure} lets it go. Still, something has been named that cannot be unnamed.",
+              "critical-success": "{actor} laughs, and {theFigure} laughs too, but leaves a card on the table. The company sees {actor} keep it.",
+              "success": "The laugh is a good one, and {theFigure} lets it go. Still, something has been named that cannot be unnamed.",
               "failure": "The laugh rings false, and {actor} drinks or spends to cover it. The company notices the purse is lighter.",
               "critical-failure": "The laugh becomes a scene, and the scene becomes a story told at every table. The innkeeper adds broken cups to the bill."
             }
@@ -15352,21 +15352,21 @@
     "thread-weakness-step-1": {
       "nodes": {
         "start": {
-          "text": "At a crossroads chapel, {figure} keeps a small fire and offers to share it. There is talk of {flaw}, and of how others learned to live beside it. {Figure} proposes a test, small and hard, before dawn. The company could rest or keep watch. {actor} looks at the fire for a long time.",
+          "text": "At a crossroads chapel, {theFigure} keeps a small fire and offers to share it. There is talk of {flaw}, and of how others learned to live beside it. {TheFigure} proposes a test, small and hard, before dawn. The company could rest or keep watch. {actor} looks at the fire for a long time.",
           "options": {
             "test": "Take the test",
             "talk": "Talk it through by the fire"
           },
           "outcomes": {
             "test": {
-              "critical-success": "Before dawn, {actor} does what seemed impossible the night before. {Figure} nods once, and that nod is worth more than praise.",
+              "critical-success": "Before dawn, {actor} does what seemed impossible the night before. {TheFigure} nods once, and that nod is worth more than praise.",
               "success": "It is not pretty, but it is done. {actor} rejoins the company at first light with something new in the eyes.",
-              "failure": "The test is too much, this time. {Figure} says there will be other nights.",
+              "failure": "The test is too much, this time. {TheFigure} says there will be other nights.",
               "critical-failure": "The test goes badly wrong, and {actor} spends the morning shaking. The old trouble feels stronger than before."
             },
             "talk": {
               "critical-success": "{actor} talks for the first time, and someone from the company sits down to listen too. The fire burns low on a lighter heart.",
-              "success": "The words come slowly but honestly. {Figure} gives a piece of advice that {actor} will remember.",
+              "success": "The words come slowly but honestly. {TheFigure} gives a piece of advice that {actor} will remember.",
               "failure": "{actor} says nothing true all night. The fire goes out and nothing has moved.",
               "critical-failure": "The talk opens an old wound, and {actor} walks out into the dark. Nobody sleeps much."
             }
@@ -15384,7 +15384,7 @@
     "thread-weakness-step-2": {
       "nodes": {
         "start": {
-          "text": "The road passes the very thing that {actor} fears or craves the most. There it is, plain to see, as if the world wanted a test of {flaw}. {Figure} once said the only way out is through. The company could take the long way around. {actor} has already stopped walking.",
+          "text": "The road passes the hardest test there is for {actor}: {flaw}, plain to see, as if the world had set it there on purpose. {TheFigure} once said the only way out is through. The company could take the long way around. Nobody would say a word about it. {actor} has already stopped walking.",
           "options": {
             "through": "Go straight through",
             "together": "Go through with a friend’s hand"
@@ -15416,7 +15416,7 @@
     "thread-weakness-setback": {
       "nodes": {
         "start": {
-          "text": "It comes back at the worst time, as it always does: {flaw}. {Figure} is far away, and the company is tired and short of patience. {actor} can feel it rising and knows where it leads. Someone has to decide what to do with this night. The fire crackles and nobody speaks.",
+          "text": "It comes back at the worst time, as it always does: {flaw}. {TheFigure} is far away, and the company is tired and short of patience. {actor} can feel it rising and knows where it leads. Someone has to decide what to do with this night. The fire crackles and nobody speaks.",
           "options": {
             "hold": "Hold on until dawn",
             "ask": "Ask the company for help"
@@ -15448,7 +15448,7 @@
     "thread-weakness-resolve": {
       "nodes": {
         "start": {
-          "text": "{Figure} is waiting at the edge of the next village, as promised long ago. This is the last test, the one that settles it: {flaw}, faced once and for all. There is also an easier way, offered with a smile by someone who would profit from it. And there is the road, which asks nothing. {actor} breathes in and chooses.",
+          "text": "{TheFigure} is waiting at the edge of the next village, as promised long ago. This is the last test, the one that settles it: {flaw}, faced once and for all. There is also an easier way, offered with a smile by someone who would profit from it. And there is the road, which asks nothing. {actor} breathes in and chooses.",
           "options": {
             "face": "Face it once and for all",
             "give-in": "Take the easy way",
@@ -15456,16 +15456,16 @@
           },
           "outcomes": {
             "face": {
-              "critical-success": "{actor} faces it and wins, cleanly, in front of the whole village. {Figure} embraces {actor} like an old friend.",
+              "critical-success": "{actor} faces it and wins, cleanly, in front of the whole village. {TheFigure} embraces {actor} like an old friend.",
               "success": "It is hard to the very end, but it is won. What held {actor} back for years has lost its grip.",
-              "failure": "Not today. {Figure} says the test will wait as long as it must.",
+              "failure": "Not today. {TheFigure} says the test will wait as long as it must.",
               "critical-failure": "The test breaks {actor} for a while. The company carries {actor} to an inn and waits."
             },
             "give-in": {
-              "auto": "{actor} takes the easy way, and the smiling stranger pays well for it. {Figure} turns away without a word. The weakness has won, and it knows it."
+              "auto": "{actor} takes the easy way, and the smiling stranger pays well for it. {TheFigure} turns away without a word. The weakness has won, and it knows it."
             },
             "road": {
-              "auto": "{actor} bids {figure} farewell and walks back to the road. Some battles are not for this life. The company asks no questions."
+              "auto": "{actor} bids {theFigure} farewell and walks back to the road. Some battles are not for this life. The company asks no questions."
             }
           }
         }
@@ -15487,16 +15487,16 @@
     "thread-goal-meet": {
       "nodes": {
         "start": {
-          "text": "In a market square, {figure} is telling a story to anyone who will listen. It is about {aim}, and {actor} stops dead in the crowd. Nobody else knows it, but this is the very thing {actor} set out for, years ago. {Figure} looks up and seems to notice. The company waits to see what happens.",
+          "text": "In a market square, {figure} is telling a story to anyone who will listen. It is about {aim}, and {actor} stops dead in the crowd. Nobody else knows it, but this is the very thing {actor} set out for, years ago. {TheFigure} looks up and seems to notice. The company waits to see what happens.",
           "options": {
             "ask": "Ask the storyteller what is true",
             "listen": "Listen from the back of the crowd"
           },
           "outcomes": {
             "ask": {
-              "critical-success": "{Figure} answers every question and draws a rough sketch in the dust. That night, {actor} tells the company about the old dream for the first time.",
+              "critical-success": "{TheFigure} answers every question and draws a rough sketch in the dust. That night, {actor} tells the company about the old dream for the first time.",
               "success": "Half of the story is made up, but the other half is not. {actor} leaves the square with a direction.",
-              "failure": "{Figure} is wary of so many questions and says little. Still, {actor} has heard enough to hope again.",
+              "failure": "{TheFigure} is wary of so many questions and says little. Still, {actor} has heard enough to hope again.",
               "critical-failure": "The storyteller asks to be paid for every word, and the words are not worth much. The purse is lighter, the hope a little heavier."
             },
             "listen": {
@@ -15519,7 +15519,7 @@
     "thread-goal-step-1": {
       "nodes": {
         "start": {
-          "text": "A small archive keeps records nobody has read in decades. {Figure} said that something about {aim} might be found here. The keeper is old, slow and suspicious of armed visitors. The shelves go back further than the light. {actor} is already reading the labels.",
+          "text": "A small archive keeps records nobody has read in decades. {TheFigure} said that something about {aim} might be found here. The keeper is old, slow and suspicious of armed visitors. The shelves go back further than the light. {actor} is already reading the labels.",
           "options": {
             "search": "Search the shelves",
             "keeper": "Win over the keeper"
@@ -15551,7 +15551,7 @@
     "thread-goal-step-2": {
       "nodes": {
         "start": {
-          "text": "The trail toward {aim} leaves the road and climbs into wild country. {Figure} drew the way, but the drawing is old and the land has changed. There is a shortcut over the ridge and a longer path along the stream. The company carries what it can. {actor} leads, for once, with a strange light in the eyes.",
+          "text": "The trail toward {aim} leaves the road and climbs into wild country. {TheFigure} drew the way, but the drawing is old and the land has changed. There is a shortcut over the ridge and a longer path along the stream. The company carries what it can. {actor} leads, for once, with a strange light in the eyes.",
           "options": {
             "ridge": "Take the ridge",
             "stream": "Follow the stream"
@@ -15583,7 +15583,7 @@
     "thread-goal-setback": {
       "nodes": {
         "start": {
-          "text": "Someone else is after {aim}, and they are ahead. {Figure} sends word: a rival party passed through two days ago, well paid and well armed. The trail {actor} followed so long may already be spoiled. The company could hurry or find out who they are. {actor} reads the message twice.",
+          "text": "Someone else is after {aim}, and they are ahead. {TheFigure} sends word: a rival party passed through two days ago, well paid and well armed. The trail {actor} followed so long may already be spoiled. The company could hurry or find out who they are. {actor} reads the message twice.",
           "options": {
             "hurry": "Hurry to catch up",
             "learn": "Find out who they are"
@@ -15615,7 +15615,7 @@
     "thread-goal-resolve": {
       "nodes": {
         "start": {
-          "text": "At last, the end of the road: {aim}, within reach. {Figure} came along for the last stretch and stands back now, as if this belonged to {actor} alone. A last effort is needed, the hardest of all. A rich buyer has also made an offer for what lies here, enough to live well for years. And the road home is open too.",
+          "text": "At last, the end of the road: {aim}, within reach. {TheFigure} came along for the last stretch and stands back now, as if this belonged to {actor} alone. A last effort is needed, the hardest of all. A rich buyer has also made an offer for what lies here, enough to live well for years. And the road home is open too.",
           "options": {
             "reach": "Make the last effort",
             "sell": "Take the buyer’s gold",
@@ -15625,11 +15625,11 @@
             "reach": {
               "critical-success": "{actor} reaches it, and the moment is better than all the dreams. The story will be told in every inn along the road.",
               "success": "It is done, after all these years. {actor} says nothing for a long time, and nobody needs words.",
-              "failure": "So close, and yet not today. {Figure} says the goal will still be here tomorrow.",
+              "failure": "So close, and yet not today. {TheFigure} says the goal will still be here tomorrow.",
               "critical-failure": "The last effort goes wrong, and {actor} comes away hurt. The goal recedes again."
             },
             "sell": {
-              "auto": "{actor} takes the gold and does not look back. {Figure} spits on the ground and leaves. The dream is sold, and the purse is heavy."
+              "auto": "{actor} takes the gold and does not look back. {TheFigure} spits on the ground and leaves. The dream is sold, and the purse is heavy."
             },
             "home": {
               "auto": "{actor} looks at it one last time, then turns back. Some dreams are better kept as dreams. The company follows without a word."
@@ -16200,7 +16200,7 @@
           }
         },
         "guarded": {
-          "text": "{other} sets the cup down on the rock. The silence of the last days is back between them.",
+          "text": "{other} sets the cup down on the rock and looks for the next words. They do not come easily.",
           "dialogue": [
             ["other", "“You said things. I have not forgotten them.”"],
             ["other", "“Tea does not mend that.”"]
@@ -21277,13 +21277,13 @@
   "costs": {
     "theft": {
       "light": [
-        "In the confusion, a quick hand finds {actor}’s pack: {theItem} is gone before anyone notices.",
-        "When the company counts its gear, {theItem} is missing. Someone helped themselves.",
+        "In the confusion, a quick hand finds {actor}’s pack and takes {theItem} before anyone notices.",
+        "When the company counts its gear, nobody can find {theItem}. Someone helped themselves.",
         "A child bumps into {actor} and runs off laughing, with {theItem}."
       ],
       "heavy": [
         "The worst of it comes after: {theItem}, the most precious thing the company carried, has been stolen.",
-        "Someone was watching for exactly this moment. {theItem} vanishes with them, and no trail is left.",
+        "Someone was watching for exactly this moment, and takes {theItem} away without leaving a trail.",
         "By the time {actor} reaches for {theItem}, the strap has been cut clean through. It is gone."
       ],
       "purse": [
@@ -21293,14 +21293,14 @@
     },
     "fall": {
       "light": [
-        "In the scramble, {theItem} slips from {actor}’s grip and shatters on the rocks.",
-        "{actor} falls hard, and {theItem} breaks beyond any mending.",
-        "{theItem} cracks against a stone and is no longer good for anything."
+        "In the scramble, {actor} loses hold of {theItem}, and the rocks do the rest.",
+        "{actor} falls hard, and nothing will mend {theItem} now.",
+        "A stone does for {theItem}: nothing left of it is good for anything."
       ],
       "heavy": [
         "A sickening crack: {theItem}, which nothing should have broken, lies in pieces.",
-        "{actor} catches the fall, but {theItem} does not survive it. Something rare has been lost for good.",
-        "The worst sound of the day is not a scream but {theItem} breaking in two."
+        "{actor} catches the fall, but there is no saving {theItem}. Something rare has been lost for good.",
+        "The worst sound of the day is not a scream but the crack of {theItem}, broken in two."
       ],
       "purse": [
         "The purse tears open in the fall, and coins roll away into the dark.",
@@ -21309,13 +21309,13 @@
     },
     "flight": {
       "light": [
-        "In the rush to get away, {theItem} is left behind. Nobody goes back for it.",
+        "In the rush to get away, the company leaves {theItem} behind. Nobody goes back for it.",
         "{actor} drops {theItem} to run faster, and does not look back.",
         "The company escapes, lighter by {theItem}."
       ],
       "heavy": [
         "To save their skins, the company abandons {theItem}. It hurts more than any wound.",
-        "{theItem} stays behind on the ground they fled. Someone else will pick it up now.",
+        "The company leaves {theItem} on the ground it fled. Someone else will pick it up now.",
         "There was no time to choose: {actor} lets go of {theItem}, and the treasure is lost."
       ],
       "purse": [
@@ -21325,9 +21325,9 @@
     },
     "seizure": {
       "light": [
-        "Before anyone can argue, {theItem} is taken “until this is settled”. It will not be settled.",
+        "Before anyone can argue, someone takes {theItem} “until this is settled”. It will not be settled.",
         "Stern hands take {theItem} from {actor}, as a fine.",
-        "{theItem} is confiscated, and the company is told to be grateful that is all."
+        "They confiscate {theItem}, and tell the company to be grateful that is all."
       ],
       "heavy": [
         "{theItem}, the finest thing the company owned, is seized by those who have the right to take it.",
@@ -21346,7 +21346,7 @@
         "Somewhere, {npc} shakes {{npc:his|her|their}} head at the news."
       ],
       "heavy": [
-        "{npc} has heard enough. Whatever trust there was is gone; the company has lost a friend.",
+        "Word reaches {npc}, and it is the last straw: whatever goodwill there was is gone.",
         "This is the last straw for {npc}, who wants nothing more to do with the company.",
         "{npc} sends word: no more help, no more favours, no more welcome."
       ]
@@ -22367,6 +22367,79 @@
           "The old dream of {name} was still ahead on the road when the tale ended."
         ]
       }
+    },
+    "theFigures": {
+      "hunted": [
+        "the bounty hunter",
+        "the old officer of the guard",
+        "the herald with a sealed warrant"
+      ],
+      "crime": [
+        "the old accomplice",
+        "the witness from that night",
+        "the magistrate who never closed the case"
+      ],
+      "bond": [
+        "the messenger from the old days",
+        "the childhood friend",
+        "the stranger with a familiar face"
+      ],
+      "dark": [
+        "the hooded envoy",
+        "the fortune teller",
+        "the priest of a forbidden shrine"
+      ],
+      "debt": [
+        "the patient creditor",
+        "the moneylender’s agent",
+        "the old partner"
+      ],
+      "appetite": [
+        "the smiling tavern keeper",
+        "the gambler with loaded dice",
+        "the peddler of easy pleasures"
+      ],
+      "fear": [
+        "the hermit who knows that fear",
+        "the veteran of the wars",
+        "the wise woman of the roads"
+      ],
+      "temper": [
+        "the loud-mouthed braggart",
+        "the rival from the old days",
+        "the monk who teaches calm"
+      ],
+      "trust": [
+        "the charming swindler",
+        "the beggar with a sad story",
+        "the smooth-tongued broker"
+      ],
+      "body": [
+        "the old master-at-arms",
+        "the travelling healer",
+        "the mocking stranger"
+      ],
+      "seek": [
+        "the scholar who has seen a trace of it",
+        "the map seller",
+        "the dying pilgrim"
+      ],
+      "justice": [
+        "the survivor of the same wrong",
+        "the hunter of the same quarry",
+        "the judge who still remembers"
+      ],
+      "kin": [
+        "the traveller with news",
+        "the old neighbour",
+        "the letter carrier"
+      ],
+      "build": ["the master builder", "the willing patron", "the guild clerk"],
+      "glory": [
+        "the famous bard",
+        "the reigning champion",
+        "the lord looking for heroes"
+      ]
     }
   },
   "camp": {

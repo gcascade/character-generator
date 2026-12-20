@@ -95,6 +95,7 @@ import {
   hasCouncil,
   hasHand,
   hasLeadingRumours,
+  hasPlaytestFixes,
   PLOT_RULES,
   rulesOf,
 } from './campaignPlot';
@@ -1487,7 +1488,11 @@ const fits = (
   // Spec 020 stage 5: debts, favours, standing, rivals, omens and injuries come back.
   if (!markFits(state, situation, when, campaign.seed)) return false;
   // Spec 021 stage 3: a recovery scene needs something lost.
-  if (when.lost && !unrecovered(state).length) return false;
+  if (
+    when.lost &&
+    !unrecovered(state, hasPlaytestFixes(campaign, state.arc)).length
+  )
+    return false;
   // Spec 022 stage 4: a rescue needs someone held.
   if (when.captive && !captivesOf(state).length) return false;
   // Spec 021 stage 5: a street scene answers the town's ruler, regard and factions.
@@ -1748,16 +1753,21 @@ const drawQuest = (state: CampaignState, campaign: Campaign) => {
   const fitting = scenes.map((s) => fittingMembers(state, campaign, s));
   const members = [...new Set(fitting.flat())];
   const key = `${campaign.seed}:quest:${state.arc}:${state.situations}`;
-  if (!questDrawn(state, members, key)) return false;
+  const spaced = hasPlaytestFixes(campaign, state.arc);
+  if (!questDrawn(state, members, key, spaced)) return false;
   const member = longestAsleep(state, members)[0];
   const told = threadOf(state, member)?.told ?? [];
   const mine = scenes.filter((_, i) => fitting[i].includes(member));
   const random = createRandom(`${key}:scene`);
+  // Rules 31: a scene someone else lived in this arc weighs less too.
+  const heard = (s: Situation) => spaced && state.told[s.id] === state.arc;
   const situation = weightedPick(
     random,
     mine,
-    (s) => (s.weight ?? 1) * (told.includes(s.id) ? 0.3 : 1),
+    (s) =>
+      (s.weight ?? 1) * (told.includes(s.id) ? 0.3 : 1) * (heard(s) ? 0.3 : 1),
   );
+  if (spaced) state.questAt = state.situations;
   startSituation(state, campaign, situation, random, false, member);
   return true;
 };
@@ -3288,7 +3298,14 @@ const planCost = (
   )(random, outcome, leftAMark(ctx.applied), failureRun(state, outcome));
   if (!wanted) return undefined;
   const { heavy } = wanted;
-  let kind = random.pick(costKindsOf(situation, option));
+  let kind = random.pick(
+    costKindsOf(
+      situation,
+      option,
+      hasPlaytestFixes(campaign, state.arc),
+      !!ctx.cast,
+    ),
+  );
   if (ITEM_COSTS[kind]) {
     const item = itemToLose(state, random, ctx.actor, heavy);
     if (item) return { kind, heavy, item };
@@ -3378,7 +3395,9 @@ const applyCost = (
 /** A lost item comes back (the most recent one), to its owner or whoever has room. */
 const recover = (ctx: Context) => {
   const { state } = ctx;
-  const loss = unrecovered(state).at(-1);
+  const loss = unrecovered(state, hasPlaytestFixes(ctx.campaign, state.arc)).at(
+    -1,
+  );
   if (!loss) return;
   loss.recovered = true;
   const free = freeMembers(state);
@@ -3702,7 +3721,16 @@ const finishSituation = (
     !situation.when?.thread
   ) {
     const entry = state.log.findLast((e) => e.kind === 'situation');
-    if (entry) notePace(pace, campaign, state, entry, situation.aside);
+    if (entry)
+      notePace(
+        pace,
+        campaign,
+        state,
+        entry,
+        // Rules 31: going after a lost item is a detour too; the adversary's trail does not grow colder for it.
+        situation.aside ||
+          (!!situation.when?.lost && hasPlaytestFixes(campaign, state.arc)),
+      );
     tellScheme(state, campaign);
   }
   if (isClimax(situation)) {
@@ -3967,7 +3995,7 @@ const resolveSituation = (
   const day = state.day;
   // Spec 021 stage 3: a recovery scene is about the most recent lost item.
   const lostItem = situation.when?.lost
-    ? unrecovered(state).at(-1)?.item
+    ? unrecovered(state, hasPlaytestFixes(campaign, state.arc)).at(-1)?.item
     : undefined;
   // Spec 020 stage 4: a sworn enemy's scene keeps who swore, even if amends are made in it.
   const foe = situation.when?.sworn ? state.sworn?.by : undefined;
@@ -6914,6 +6942,26 @@ export const retire = (
 };
 
 /** Records a choice and steps the state; a new arc gets its villain and goal stored. */
+/**
+ * A new arc's side characters. Rules ≥ 30: a rival spared earlier may cross the company's road again; rules ≥ 31: in
+ * the place of the last one drawn when the arc already has its full cast.
+ */
+const arcCast = (
+  campaign: Campaign,
+  state: CampaignState,
+  n: number,
+  npcs: Npc[],
+  npcUse: Record<string, number>,
+): CastMember[] => {
+  const drawn = castFor(campaign.seed, n, npcs, npcUse, PLOT_RULES);
+  const back = PLOT_RULES >= 30 ? returningCast(campaign, state, n) : [];
+  const room =
+    PLOT_RULES >= 31
+      ? Math.min(drawn.length, T.castMax - back.length)
+      : drawn.length;
+  return [...drawn.slice(0, room), ...back];
+};
+
 export const choose = (
   campaign: Campaign,
   state: CampaignState,
@@ -6942,11 +6990,7 @@ export const choose = (
           drawArc(campaign.seed, n, arcs, state.foes)),
         rules: PLOT_RULES,
         recruits: recruitsFor(campaign.seed, n, campaign.company, arcs, pool),
-        cast: [
-          ...castFor(campaign.seed, n, npcs, npcUse, PLOT_RULES),
-          // Rules ≥ 30: a rival spared earlier may cross the company's road again.
-          ...(PLOT_RULES >= 30 ? returningCast(campaign, state, n) : []),
-        ],
+        cast: arcCast(campaign, state, n, npcs, npcUse),
       },
     ];
   }

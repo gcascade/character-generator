@@ -148,7 +148,9 @@ describe('rumours over whole campaigns (rules 26)', () => {
     let side = 0;
     let reached = 0;
     let leads = 0;
-    for (let i = 0; i < 40; i++) {
+    // Rumours heard late in an arc can never be followed: enough campaigns to measure the share, not the luck of a few
+    // seeds (measured on rules 31: 45% over 80 campaigns, 52% over 160, 61% over 300).
+    for (let i = 0; i < 160; i++) {
       const { state } = listener(i);
       for (const e of state.history) {
         if (e.kind !== 'service' || !e.rumour) continue;
