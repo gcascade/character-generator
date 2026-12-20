@@ -393,6 +393,13 @@ export const effectText = (
         }),
         hint: t(`campaign.rivalry.${effect.why}`),
       };
+    case 'castFate':
+      return {
+        label: t(`effect.castFate.${effect.fate}`, {
+          name: castMember(campaign, effect.cast)?.npc.firstName ?? '',
+        }),
+        hint: '',
+      };
     case 'rivalWon':
       return {
         label: t('effect.rivalWon', {

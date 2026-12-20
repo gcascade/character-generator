@@ -343,7 +343,19 @@ export type DebtState = 'open' | 'paid' | 'broken';
 /** `owed`: someone owes the company a favour; `owing`: the company owes one. */
 export type FavourWay = 'owed' | 'owing';
 /** `glimpsed` (rules ≥ 27): seen from afar, not met yet. */
-export type RivalFortune = 'met' | 'ahead' | 'behind' | 'beaten' | 'glimpsed';
+/** `fallen` (rules ≥ 28): broken by the adversary at its lair, out of the race. */
+export type RivalFortune =
+  'met' | 'ahead' | 'behind' | 'beaten' | 'glimpsed' | 'fallen';
+/** Spec 024 (rules ≥ 28): what the company finds at the lair when the rival company got there first. */
+export type RivalLairOutcome = 'beaten' | 'standoff' | 'won' | 'late';
+/** Replayed, never stored: the outcome, the rival company, and the adversary's fate when the rivals won. */
+export type RivalLair = {
+  outcome: RivalLairOutcome;
+  rival: string;
+  fate?: 'fallen' | 'escaped';
+};
+/** Spec 024 (rules ≥ 28): what a showdown left of a side character (replayed, never stored). */
+export type CastFate = 'dead' | 'spared' | 'gone' | 'turned';
 /** Spec 024: why a side character turned against the company. */
 export type RivalryWhy =
   'hostile' | 'debt' | 'affront' | 'race' | 'promise' | 'hidden';
@@ -372,7 +384,8 @@ export type Marks = {
   }[];
   favours: { who: string; way: FavourWay; arc: number; used?: boolean }[];
   standing: Record<string, number>;
-  rivals: { id: string; fortune: RivalFortune; arc: number }[];
+  /** `fame` (rules ≥ 28): how often the rival company beat the company to the prize. */
+  rivals: { id: string; fortune: RivalFortune; arc: number; fame?: number }[];
   /** `at`: the decision index it was told at (its scene comes later). */
   omens: {
     id: string;
@@ -646,7 +659,10 @@ export type ArcEnding =
   | 'defeat'
   | 'cold'
   /** Spec 021 stage 2: the adversary fled the confrontation (never a victory). */
-  | 'escape';
+  | 'escape'
+  /** Spec 024 (rules ≥ 28): the rival company won the last fight, or had already won and left. */
+  | 'forestalled'
+  | 'late';
 
 export type Effect =
   /** `until`: only in arcs with older rules (a content fix kept off newer arcs). */
@@ -692,6 +708,8 @@ export type Effect =
   | { omen: string }
   /** Spec 024: the scene's side character has a grievance against the company (hidden). */
   | { grievance: number; why: 'affront' | 'race' | 'promise' }
+  /** Spec 024 (rules ≥ 28): what a showdown leaves of the scene's side character (`turned` is drawn). */
+  | { castFate: CastFate }
   /** Spec 021 stage 3: the most recent lost item comes back. */
   | { recover: true }
   /** Spec 022 stage 4: the captive a rescue scene names (`{other}`) is freed. */
@@ -973,6 +991,10 @@ export type SituationWhen = {
   rival?: true | 'ahead' | 'glimpsed' | 'none';
   /** Spec 024: the scene's side character is a hidden rival not yet revealed (its reveal). */
   hidden?: true;
+  /** Spec 024 (rules ≥ 28): the scene's traitor has been unmasked (a showdown). */
+  unmasked?: true;
+  /** Spec 024 (rules ≥ 28): the last fight against the rival company that beat the adversary (never drawn). */
+  lairWon?: true;
   /** The scene an omen foretold (drawn only after it). */
   omen?: true;
   /** A free member with a lasting injury (personal scenes name them). */
@@ -1029,6 +1051,8 @@ export type Situation = {
   districts?: DistrictId[];
   /** Spec 024: a scene beside the hunt (strangers, glimpses): it counts for the pace but never lets the trail go cold. */
   aside?: true;
+  /** Spec 024 (rules 28): the fight against the rival company that beat the adversary: no duel, no adversary's odds. */
+  rivalFight?: true;
   start: string;
   nodes: Record<string, SceneNode>;
 };
@@ -1311,6 +1335,24 @@ export type Tuning = {
     ease: Rising;
     race: number;
     grievance: Record<'hostile' | 'debt', number>;
+    /** Rules ≥ 28: the rival company at the lair (weights never zero), the showdowns. */
+    lair?: {
+      weights: Record<RivalLairOutcome, number>;
+      /** Each "prepare" and each stage of the villain's clock makes "too late" likelier. */
+      dawdle: number;
+      /** A boss adversary breaks the rivals more often. */
+      boss: number;
+      /** When the rivals won, the adversary may have fled wounded. */
+      fled: number;
+      /** A clue on the fallen rivals (half as often after a standoff). */
+      clue: number;
+      /** Towns hail a famous rival company: each point of fame multiplies the chance of silence by this. */
+      hailed: number;
+      /** How much the adversary is worn by the rivals' fight. */
+      wear: number;
+      /** A traitor offered to turn agrees. */
+      turn: number;
+    };
   };
   defeat?: {
     severity: {
@@ -1739,6 +1781,10 @@ export type Announcement =
   | 'rival-revealed'
   | 'rival-won'
   | 'rival-behind'
+  /** Spec 024 (rules ≥ 28): the rival company at the lair, too late, praised in town; a showdown's end. */
+  | `rival-lair-${RivalLairOutcome}`
+  | 'rival-lair-fled'
+  | 'rival-hailed'
   | 'scheme'
   | 'returning'
   | 'sworn'
@@ -1936,6 +1982,7 @@ export type AppliedEffect =
   /** Spec 024: a side character turned rival, was unmasked as one, or was won back. */
   | { kind: 'rivalry'; cast: string; why: RivalryWhy }
   | { kind: 'rivalWon'; cast: string }
+  | { kind: 'castFate'; cast: string; fate: CastFate }
   | { kind: 'omen'; omen: string; fulfilled?: true }
   /** Spec 021 stage 3: an item lost to a failure, or recovered. */
   | { kind: 'lost'; item: string; member: string; how: LossHow }
@@ -2031,7 +2078,11 @@ export type CampaignState = {
   rivals?: {
     grievances: Record<string, number>;
     rivalries: Record<string, Rivalry>;
+    /** Rules ≥ 28: what showdowns left of side characters. */
+    fates?: Record<string, CastFate>;
   };
+  /** Spec 024 (rules ≥ 28): this arc's rival company at the lair, drawn when the confrontation begins. */
+  rivalLair?: RivalLair;
   /** Spec 023 stage 3: the hidden hand's traces found, when it was named, its moves (campaign-wide, replayed). */
   hand?: {
     hints: { kind: HandHint; arc: number; index: number; variant: number }[];
@@ -2049,6 +2100,8 @@ export type CampaignState = {
     ending: ArcEnding;
     /** Spec 020 stage 4: what became of the adversary (rules ≥ 4). */
     fate?: VillainFate | 'beaten';
+    /** Spec 024 (rules 28): the last fight was against the rival company, not the adversary. */
+    rivals?: true;
     free: string[];
     present: string[];
     wounds: Record<string, Wound[]>;

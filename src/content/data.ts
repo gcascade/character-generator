@@ -444,6 +444,8 @@ export type NarratorLine =
   | `end-${ArcEnding}`
   /** Spec 020 stage 4: an ending told with what became of the adversary. */
   | `end-${ArcEnding}-${VillainFate}`
+  /** Spec 024 (rules 28): an arc whose last fight was against the rival company. */
+  | `end-rivals-${ArcEnding}`
   | 'dire'
   | 'escalation'
   | 'death'

@@ -534,8 +534,8 @@ const Play: FC<{ id: string }> = ({ id }) => {
                   {t('campaign.endings', {
                     victories: counts('victory'),
                     bitter: counts('bittersweet'),
-                    defeats: counts('defeat'),
-                    cold: counts('cold'),
+                    defeats: counts('defeat') + counts('forestalled'),
+                    cold: counts('cold') + counts('late'),
                     escape: counts('escape'),
                   })}
                 </Typography>

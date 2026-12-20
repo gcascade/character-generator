@@ -99,8 +99,14 @@ import {
   rulesOf,
 } from './campaignPlot';
 import {
+  castFateOf,
+  outOfRace,
+  castGone,
   castRulesRivals,
+  drawLair,
+  hasRivalEndings,
   hasStoryRivals,
+  settleCast,
   isHiddenRival,
   noteRivals,
   raceRival,
@@ -593,8 +599,15 @@ const castFit = (
         : !when.cast!.includes(roleOf(state, c))
     )
       return false;
-    // A traitor plays the ally until the twist unmasks them, once.
-    if (c.role === 'traitor' && isRevealed(state, c.id)) return false;
+    // A traitor plays the ally until the twist unmasks them, once; a showdown (rules ≥ 28) wants one unmasked.
+    if (
+      c.role === 'traitor' &&
+      castFateOf(state, c.id) !== 'turned' &&
+      isRevealed(state, c.id) !== !!when.unmasked
+    )
+      return false;
+    // Rules ≥ 28: the dead and the gone are not met again.
+    if (castGone(state, c.id)) return false;
     // Spec 020 stage 4: a hostage is not met on the road.
     if (c.id === state.hostage) return false;
     const attitude = state.attitudes[c.id] ?? 0;
@@ -885,7 +898,7 @@ const sharedModifiers = (
   if (
     state.moves.includes('ward') &&
     state.situation &&
-    isClimax(situationOf(state.situation.id)!) &&
+    facesAdversary(situationOf(state.situation.id)!) &&
     !foundOfKind(campaign, state, 'weakness')
   ) {
     modifiers.push({ source: 'move', value: T.wardPenalty });
@@ -1187,7 +1200,7 @@ export const optionView = (
     ...optionModifiers(state, campaign, actor, option),
   ];
   // The villain's plan has advanced: the climax is harder (research R7).
-  if (isClimax(situation) && state.villainStage > 0) {
+  if (facesAdversary(situation) && state.villainStage > 0) {
     modifiers.push({
       source: 'villain',
       value: -T.villainPenalty * state.villainStage,
@@ -1196,7 +1209,7 @@ export const optionView = (
   // Stage 2: what the company knows (never shown before the roll).
   if (isClimax(situation) || situation.kind === 'boss') {
     modifiers.push(
-      ...clueModifiers(campaign, state, option, isClimax(situation)),
+      ...clueModifiers(campaign, state, option, facesAdversary(situation)),
     );
   }
   return {
@@ -1228,7 +1241,7 @@ const situationDecision = (
       situation.nodes[current.node]?.dialogue &&
       current.mood !== undefined && { talk: true as const }),
     ...(situation.kind === 'boss' &&
-      !(hasDuel(campaign, state.arc) && isClimax(situation)) && {
+      !isDuel(campaign, state, situation) && {
         pressure: pressureLevel(
           current.pressure ?? 0,
           situation.threshold ?? 1,
@@ -1383,6 +1396,8 @@ const WHEN_KEYS = [
   'townFaction',
   'thread',
   'hidden',
+  'unmasked',
+  'lairWon',
 ] as const satisfies readonly (keyof SituationWhen)[];
 const WHENS = new WeakMap<Situation, SituationWhen>();
 /**
@@ -1456,6 +1471,8 @@ const fits = (
   }
   if (when.recruit && !recruitFor(state, campaign, when.recruit)) return false;
   if (when.cast && !castFit(state, campaign, situation)) return false;
+  // Spec 024: the last fight against the rival company is only ever played when it beat the adversary.
+  if (when.lairWon && state.rivalLair?.outcome !== 'won') return false;
   // Stage 2: a clue scene only while such a clue is still to be found.
   if (when.clue && !clueWanted(campaign, state, when.clue)) return false;
   // Spec 020 stage 4: the adversary's people, moves and sworn enemies.
@@ -1752,6 +1769,8 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
   if (stage === 'twist' && state.pace) state.twistDue = false;
   const climax = stage === 'climax';
   const free = freeMembers(state).length;
+  // Spec 024 (rules ≥ 28): the rival company may have reached the lair first; too late, there is no confrontation.
+  if (climax && rivalAtLair(state, campaign)) return;
   // Spec 020: newer scenes never reach older arcs; with acts, a scene keeps to its acts.
   const rules = rulesOf(campaign, state.arc);
   const known = (s: Situation) => inRules(s, rules);
@@ -1802,6 +1821,7 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
     );
   }
   const situation =
+    (climax && state.rivalLair?.outcome === 'won' && RIVAL_PRIZE) ||
     (climax && villainBossOf(campaign, state.arc)) ||
     weightedPick(random, pool, (s) => weightOf(state, campaign, s));
   // Spec 021 stage 6: an adversary with a lair in a town waits for the company there, in one of its districts.
@@ -1840,6 +1860,126 @@ const goToLair = (state: CampaignState, campaign: Campaign) => {
 };
 
 /** Spec 021 stage 6: the lair's town takes the confrontation's outcome to heart. */
+/** Spec 024 (rules ≥ 28): the last fight when the rival company beat the adversary (never drawn otherwise). */
+const RIVAL_PRIZE = CAMPAIGN.situations.find((s) => s.id === 'rv-prize');
+
+/**
+ * Spec 024 (rules ≥ 28, research R9): when the confrontation begins with the rival company ahead (never in the hidden
+ * hand's last arc), what the company finds: the rivals broken by the adversary (who is worn; a clue on them, maybe), a
+ * standoff (worn, the rivals behind), the rivals' victory (the last fight is against them) or nothing left to do: too
+ * late, the arc ends. Returns whether the arc ended.
+ */
+const rivalAtLair = (state: CampaignState, campaign: Campaign) => {
+  if (
+    !hasRivalEndings(state) ||
+    state.rivalLair ||
+    isFinalArc(campaign, state.arc)
+  )
+    return false;
+  const lair = drawLair(
+    campaign,
+    state,
+    !!villainAt(campaign, state.arc)?.bossId,
+  );
+  if (!lair) return false;
+  state.rivalLair = lair;
+  const rival = state.marks.rivals.at(-1)!;
+  const ctx = contextFor(state, campaign, 'rival');
+  if (lair.outcome === 'beaten' || lair.outcome === 'standoff') {
+    rival.fortune = lair.outcome === 'beaten' ? 'fallen' : 'behind';
+    ctx.applied.push({
+      kind: 'rival',
+      rival: rival.id,
+      fortune: rival.fortune,
+    });
+  }
+  // On the broken rivals, or from those who fell back bloodied (half as often), something learned about the adversary.
+  if (
+    (lair.outcome === 'beaten' || lair.outcome === 'standoff') &&
+    createRandom(`${campaign.seed}:rival:lair:${state.arc}:clue`).next() <
+      T.rivals!.lair!.clue * (lair.outcome === 'beaten' ? 1 : 0.5)
+  ) {
+    const clue = revealClue(campaign, state, 'weakness');
+    if (clue) ctx.applied.push({ kind: 'clue', clue });
+  }
+  if (lair.outcome === 'late') {
+    rival.fame = (rival.fame ?? 0) + 1;
+    applyEffect(ctx, { reputation: -1 });
+  }
+  const line =
+    lair.outcome === 'won' && lair.fate === 'escaped'
+      ? 'rival-lair-fled'
+      : (`rival-lair-${lair.outcome}` as const);
+  announce(state, line, ctx.applied, undefined, undefined, { rival: rival.id });
+  if (lair.outcome !== 'late') return false;
+  state.situation = undefined;
+  state.endings[state.arc] = 'late';
+  closeArc(state, campaign, 'late', lair.fate);
+  state.pending = arcEndDecision('late');
+  return true;
+};
+
+/** The fight against the rival company: won, a bitter victory (the adversary fell to others); lost, forestalled. */
+const prizeEnd = (
+  ending: ArcEnding,
+  fate: VillainFate = 'fallen',
+): { ending: ArcEnding; fate: VillainFate } =>
+  ending === 'victory' || ending === 'bittersweet'
+    ? { ending: 'bittersweet', fate }
+    : { ending: 'forestalled', fate };
+
+/** Spec 024: a confrontation with the adversary (not the fight against the rival company that beat it). */
+const facesAdversary = (situation: Situation) =>
+  isClimax(situation) && !situation.rivalFight;
+
+/**
+ * Spec 021 stage 2: a confrontation is fought as a duel from rules 7; spec 024: never the fight against the rival
+ * company (a scene of its own, whose foes are many).
+ */
+const isDuel = (
+  campaign: Campaign,
+  state: CampaignState,
+  situation: Situation,
+) =>
+  hasDuel(campaign, state.arc) && isClimax(situation) && !situation.rivalFight;
+
+/** After the fight against the rival company: beaten, or richer in fame. */
+const prizeSettled = (ctx: Context, ending: ArcEnding) => {
+  const { state } = ctx;
+  const lair = state.rivalLair;
+  if (lair?.outcome !== 'won') return;
+  const rival = state.marks.rivals.findLast((r) => r.id === lair.rival);
+  if (!rival) return;
+  if (ending === 'forestalled') rival.fame = (rival.fame ?? 0) + 1;
+  else {
+    rival.fortune = 'beaten';
+    ctx.applied.push({ kind: 'rival', rival: rival.id, fortune: 'beaten' });
+  }
+};
+
+/**
+ * Spec 024 (rules ≥ 28): a rival company that got there first, or took the prize, is praised in the towns of later
+ * arcs: told at most once an arc, more likely the more fame it has (never certain).
+ */
+const hailRivals = (state: CampaignState, campaign: Campaign) => {
+  if (!hasRivalEndings(state) || state.told['rival-hailed'] === state.arc)
+    return;
+  const rival = state.marks.rivals.findLast(
+    (r) => (r.fame ?? 0) > 0 && !outOfRace(r.fortune) && r.arc < state.arc,
+  );
+  if (!rival) return;
+  const chance = 1 - T.rivals!.lair!.hailed ** (rival.fame ?? 0);
+  if (
+    createRandom(`${campaign.seed}:rival:hailed:${state.index}`).next() >=
+    chance
+  )
+    return;
+  state.told['rival-hailed'] = state.arc;
+  announce(state, 'rival-hailed', [], undefined, undefined, {
+    rival: rival.id,
+  });
+};
+
 const lairTownReacts = (ctx: Context, ending: ArcEnding) => {
   const { state } = ctx;
   const lair = state.lairTown;
@@ -2218,6 +2358,7 @@ const beginArc = (state: CampaignState, campaign: Campaign, arc: number) => {
   delete state.hostage;
   delete state.closedTown;
   delete state.lairTown;
+  delete state.rivalLair;
   const random = createRandom(`${campaign.seed}:place:${arc}`);
   const hooked = arc === 0 ? arcOf(campaign, 0).placeId : undefined;
   const kind =
@@ -2767,6 +2908,12 @@ const applyEffect = (ctx: Context, effect: Effect) => {
   if (until !== undefined && rulesOf(ctx.campaign, state.arc) >= until) return;
   if (isMarkEffect(effect)) {
     applyMarkEffect(ctx, effect);
+  } else if ('castFate' in effect) {
+    // Spec 024 (rules ≥ 28): what a showdown leaves of its side character.
+    if (ctx.cast && hasRivalEndings(state)) {
+      const fate = settleCast(state, ctx.campaign, ctx.cast, effect.castFate);
+      ctx.applied.push({ kind: 'castFate', cast: ctx.cast, fate });
+    }
   } else if ('grievance' in effect) {
     // Spec 024: a wrong the scene's side character will remember (rules ≥ 27; read after the outcome).
     if (ctx.cast && hasStoryRivals(state))
@@ -3329,7 +3476,7 @@ export const applyEffects = (
   state: CampaignState,
   campaign: Campaign,
   effects: Effect[],
-  named: { actor?: string; other?: string } = {},
+  named: { actor?: string; other?: string; cast?: string } = {},
 ): AppliedEffect[] => {
   const ctx: Context = {
     ...contextFor(state, campaign, 'effects'),
@@ -3516,7 +3663,7 @@ const finishSituation = (
     tellScheme(state, campaign);
   }
   if (isClimax(situation)) {
-    const ending = end
+    let ending = end
       ? duelEnding(state, campaign, end, outcome)
       : endingWithClues(
           endingOf(state, result, outcome),
@@ -3524,8 +3671,13 @@ const finishSituation = (
           campaign,
           state,
         );
+    let fate = end?.fate;
+    // Spec 024 (rules ≥ 28): against the rival company, the adversary's fate was already sealed.
+    if (state.rivalLair?.outcome === 'won') {
+      ({ ending, fate } = prizeEnd(ending, state.rivalLair.fate));
+    }
     state.endings[state.arc] = ending;
-    closeArc(state, campaign, ending, end?.fate);
+    closeArc(state, campaign, ending, fate);
     state.duel = undefined;
     // Spec 022 stage 4: a defeat may have left nobody standing.
     if (overIfNobody(state)) return;
@@ -3643,6 +3795,7 @@ const closeArc = (
     arc: state.arc,
     ending,
     ...(fate && { fate }),
+    ...(state.rivalLair?.outcome === 'won' && { rivals: true as const }),
     free: freeMembers(state),
     present,
     wounds: Object.fromEntries(
@@ -3674,6 +3827,8 @@ const closeArc = (
     );
   }
   lairTownReacts(ctx, ending);
+  // Spec 024 (rules ≥ 28): the last fight against the rival company decides its fortune.
+  prizeSettled(ctx, ending);
   // Spec 023 stage 3: a beaten villain may leave a trace of whoever stood behind it.
   if (ending === 'victory' || (fate && foeFateOf(fate) === 'beaten')) {
     handHint(ctx, 'villain');
@@ -3749,7 +3904,7 @@ const resolveSituation = (
   const view = state.pending?.options[choice];
   if (!situation || !option || !view?.available) return false;
   // Spec 021 stage 2: the confrontation is a duel; its first roll is the first exchange.
-  const duelMode = hasDuel(campaign, state.arc) && isClimax(situation);
+  const duelMode = isDuel(campaign, state, situation);
   if (duelMode) state.duel ??= startDuel(campaign, state);
   const random = campaignDice.stream(`${campaign.seed}:roll:${state.index}`);
   const actor = view.actor;
@@ -3970,6 +4125,8 @@ const resolveSituation = (
   if (
     hasCosts(campaign, state.arc) &&
     !duelMode &&
+    // Spec 024 (rules 28): the fight against the rival company is a confrontation too: its stakes are the arc's.
+    !situation.rivalFight &&
     situation.kind !== 'errand' &&
     !isInfiltration(situation.id) &&
     // Spec 022 stage 2: a reply that lands badly costs goodwill, not gear.
@@ -5940,6 +6097,7 @@ const enterTown = (state: CampaignState, campaign: Campaign) => {
   if (hasLivingTowns(campaign, state.arc)) greet(state, campaign);
   // Spec 020 stage 4: a town the adversary bought turns the company away (the next one reached, if none yet).
   if (state.closedTown === '*') state.closedTown = placeKey(state.place);
+  hailRivals(state, campaign);
   const random = createRandom(`${campaign.seed}:guards:${state.index}`);
   const guards = situationOf(CAMPAIGN.guards);
   if (

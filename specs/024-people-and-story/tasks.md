@@ -14,7 +14,14 @@
 
 ## Stage 1b: rival endings (rules 28)
 
-- [ ] T010 Plan from research R9–R10 (the rival company at the confrontation, too late, deaths and returns)
+- [x] T010 Plan from research R9–R10 (the rival company at the confrontation, too late, deaths and returns)
+- [x] T011 Record rules-27 campaigns in `src/content/__fixtures__/campaigns-024-rules27.json` (recorded on master)
+- [x] T012 Types: `RivalFortune` `fallen`, `RivalLair`, `CastFate`, `ArcEnding` `late` / `forestalled`, `{ castFate }`, `when.unmasked` / `lairWon`, `Situation.rivalFight`, `tuning.rivals.lair`
+- [x] T013 [US1] Engine: `drawLair`, `rivalAtLair`, the prize fight (`rv-prize`, no duel), `prizeEnd`, `hailRivals`, worn duel foe, `settleCast`; `PLOT_RULES = 28`
+- [x] T014 [US1] Content (builder outside the repo): `rv-prize`, three showdowns, narrator lines in every voice, en and fr
+- [x] T015 [US1] UI: fate chips in `CastList`, endings counted, titles
+- [x] T016 [US1] Tests: `campaign.rivalEnds.test.ts`, `CastList` test and story, data tests
+- [x] T017 Docs: CLAUDE.md, research measures
 
 ## Stage 2: introductions
 

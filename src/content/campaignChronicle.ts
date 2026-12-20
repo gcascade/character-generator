@@ -254,8 +254,8 @@ export const chronicleOf = (
     t('campaign.endings', {
       victories: count('victory'),
       bitter: count('bittersweet'),
-      defeats: count('defeat'),
-      cold: count('cold'),
+      defeats: count('defeat') + count('forestalled'),
+      cold: count('cold') + count('late'),
       escape: count('escape'),
     }),
     t('campaign.chronicle.days', { count: state.day }),

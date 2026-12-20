@@ -24,7 +24,8 @@ import type {
   Weather,
 } from '../../src/types/campaign';
 import { cluesFor, revealClue } from '../../src/content/campaignClues';
-import { createRandom } from '../../src/content/random';
+import { createRandom, withSeededRandom } from '../../src/content/random';
+import { generateRandomCharacter } from '../../src/content/generate';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from '../../src/content/data';
 import { eiraKragnir, eryndorThorne, korvusBlackiron } from './Character.stubs';
 
@@ -201,6 +202,18 @@ export const castCampaign = () => {
   });
   state.revealed = [...state.revealed, `cast:${cast[0].id}`];
   for (const c of cast.slice(4)) delete state.lastSeen[c.id];
+  return { campaign, state };
+};
+
+/** Spec 024 (rules 28): the revealed traitor turned into the company's agent, the merchant struck down. */
+export const castFatesCampaign = () => {
+  const { campaign, state } = castCampaign();
+  const cast = campaign.arcs[0].cast!;
+  state.rivals = {
+    grievances: {},
+    rivalries: {},
+    fates: { [cast[0].id]: 'turned', [cast[2].id]: 'dead' },
+  };
   return { campaign, state };
 };
 
@@ -473,6 +486,8 @@ export const fateCampaign = (fate: VillainFate = 'escaped') =>
       s.pending?.kind === 'arcEnd' &&
       s.pending.ending !== 'victory' &&
       s.pending.ending !== 'cold' &&
+      // Spec 024: not after a fight against the rival company (its own titles).
+      !s.arcEnds.at(-1)?.rivals &&
       s.arcEnds.at(-1)?.fate === fate,
     `fate-${fate}`,
     120,
@@ -871,4 +886,53 @@ export const handCampaign = (named = false) => {
     moves: 0,
   };
   return { campaign, state: copy };
+};
+
+const lairFound = new Map<
+  string,
+  { campaign: Campaign; state: CampaignState }
+>();
+
+/**
+ * Spec 024 (rules 28): a campaign played at random until the confrontation finds the rival company ahead with this
+ * outcome (`fled` is a won lair whose adversary got away). The state is the one right after the narrator tells it:
+ * the climax's first decision, or the arc's end when the company was too late.
+ */
+export const rivalLairCampaign = (
+  outcome: 'beaten' | 'standoff' | 'won' | 'late' | 'fled',
+): { campaign: Campaign; state: CampaignState } => {
+  const found = lairFound.get(outcome);
+  if (found) return structuredClone(found);
+  const line = `rival-lair-${outcome}`;
+  for (let n = 0; n < 400; n++) {
+    const random = createRandom(`lair:${n}`);
+    const company = withSeededRandom(`lair:company:${n}`, () =>
+      Array.from({ length: 3 }, () => generateRandomCharacter()),
+    );
+    let campaign = startCampaign(company, `lair:seed:${n}`);
+    let state = startState(campaign);
+    for (
+      let guard = 0;
+      guard < 4000 && !state.ending && state.pending;
+      guard++
+    ) {
+      if (state.pending.kind === 'arcEnd') {
+        if (state.arc >= 4) break;
+        ({ campaign, state } = choose(campaign, state, 0));
+      } else {
+        const open = state.pending.options.filter((o) => o.available);
+        if (!open.length) break;
+        ({ campaign, state } = choose(
+          campaign,
+          state,
+          random.pick(open).index,
+        ));
+      }
+      if (state.history.some((e) => e.announce === line)) {
+        lairFound.set(outcome, { campaign, state });
+        return structuredClone({ campaign, state });
+      }
+    }
+  }
+  throw new Error(`no lair ${outcome}`);
 };

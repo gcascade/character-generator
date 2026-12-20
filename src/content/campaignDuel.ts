@@ -64,6 +64,12 @@ export const unbeatenLieutenants = (campaign: Campaign, state: CampaignState) =>
 export const startDuel = (campaign: Campaign, state: CampaignState): Duel => {
   const t = D();
   const villain = villainAt(campaign, state.arc);
+  // Spec 024 (rules ≥ 28): a rival company that fought the adversary first wore it down.
+  const lair = state.rivalLair;
+  const worn =
+    lair?.outcome === 'beaten' || lair?.outcome === 'standoff'
+      ? (CAMPAIGN.tuning.rivals?.lair?.wear ?? 0)
+      : 0;
   const foe =
     t.foe +
     (villain?.bossId ? t.bossResolve : 0) +
@@ -87,7 +93,10 @@ export const startDuel = (campaign: Campaign, state: CampaignState): Duel => {
   const random = createRandom(`${campaign.seed}:duel:${state.arc}:resolve`);
   const by = ([low, high]: [number, number]) =>
     low + random.int(high - low + 1);
-  const foeAt = spread ? Math.max(1, foe + by(spread.foe)) : foe;
+  const foeAt = Math.max(
+    1,
+    (spread ? Math.max(1, foe + by(spread.foe)) : foe) - worn,
+  );
   const companyAt = spread
     ? Math.max(1, company + by(spread.company))
     : company;

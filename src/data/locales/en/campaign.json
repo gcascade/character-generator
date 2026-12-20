@@ -17325,6 +17325,198 @@
           "critical-failure": "The truth is out, and so is the trick."
         }
       }
+    },
+    "rv-prize": {
+      "nodes": {
+        "start": {
+          "text": "The lair is quiet when the company reaches it, and the quiet is wrong. Broken doors, spent arrows and the marks of a hard fight run all the way to the inner hall. {Rival} got here first, and they won. Now they stand around what the company came for, weapons out, in no mood to share. Their captain raises a hand, and the whole band turns to face the company.",
+          "options": {
+            "charge": "Charge before they close ranks",
+            "slip": "Slip round to the prize while they watch the door",
+            "claim": "Tell them the prize is not theirs to keep"
+          },
+          "outcomes": {
+            "charge": {
+              "critical-success": "{actor} is among them before the captain can shout an order. The band breaks and scatters, and the prize is the company’s.",
+              "success": "{actor} drives a wedge into their line. They give ground, but they do not run.",
+              "failure": "They were ready. {actor} takes a cut on the arm and falls back to the others.",
+              "critical-failure": "A shield rim catches {actor} on the temple. The company drags its own back and faces a line that has not moved."
+            },
+            "slip": {
+              "critical-success": "While the company holds their eyes, {actor} lifts the prize from under their noses. By the time they notice, it is gone.",
+              "success": "{actor} gets within reach of the prize before a shout goes up. Now everyone is moving.",
+              "failure": "A sentry was watching the wrong door, and then the right one. {actor} is pushed back.",
+              "critical-failure": "{actor} slips on loose stones and turns an ankle in plain sight. The band laughs, and closes in."
+            },
+            "claim": {
+              "critical-success": "{actor} speaks of who paid in blood to get here, and some of them lower their weapons. Their captain is left alone with a choice, and makes the wise one.",
+              "success": "{actor} makes them hesitate. Not enough to give anything up, but enough to talk.",
+              "failure": "They laugh. The prize is theirs, they say, and so is the glory.",
+              "critical-failure": "The words land badly. The laughter turns into a blow, and {actor} is down on one knee."
+            }
+          }
+        },
+        "last": {
+          "text": "Their captain steps out alone between the two bands and draws, because this has to end one way or the other. Behind, {rival} hold the prize and watch. Nobody else moves. The hall smells of smoke and old blood.",
+          "options": {
+            "duel": "Cross blades with their captain",
+            "grab": "Rush the prize while all eyes are on the captain",
+            "shame": "Shame them in front of their own"
+          },
+          "outcomes": {
+            "duel": {
+              "critical-success": "{actor} disarms their captain in three passes and lets the blade lie. The band hands over the prize without another word.",
+              "success": "It is long and ugly, but {actor} is the one still standing. The prize changes hands.",
+              "failure": "{actor} is cut and driven back. The captain does not finish it: no need. The prize stays where it is.",
+              "critical-failure": "The captain’s blow sends {actor} to the floor. When the company looks up, the band is already leaving with everything."
+            },
+            "grab": {
+              "critical-success": "{actor} has the prize and is out of the hall before the captain turns round. The band can only curse.",
+              "success": "{actor} snatches the prize from under their hands. The band gives chase, then thinks better of it.",
+              "failure": "Too slow. The band closes ranks round the prize and backs out of the hall, and the company has nothing left to try.",
+              "critical-failure": "{actor} falls hard on the stones, and the band walks out over the company’s feet with the prize. Nobody stops them."
+            },
+            "shame": {
+              "critical-success": "By the time {actor} is done, half the band will not look at their captain. They leave the prize and walk away.",
+              "success": "{actor} reminds them what the prize is for. Grudgingly, they let the company take it.",
+              "failure": "They shrug. Shame is cheap, and the prize is not. They leave with it.",
+              "critical-failure": "The band jeers {actor} out of the hall, and the story will go round every tavern before the company reaches the next one. The prize goes with them."
+            }
+          }
+        }
+      }
+    },
+    "cast-rival-showdown-ford": {
+      "nodes": {
+        "start": {
+          "text": "At a ford in the grey of morning, {npc} waits on the far bank, alone, blade drawn. There are no more tricks to play and no more roads to race on: this ends here, one way or another. {actor} wades out to meet {npc} in the shallows. The water is cold and loud.",
+          "options": {
+            "strike": "Fight to the end",
+            "spare": "Beat {npc} and let them live",
+            "let": "Lower the blade and let {npc} go"
+          },
+          "outcomes": {
+            "strike": {
+              "critical-success": "{actor} ends it in two strokes, and the river carries the rest away. In the dead rival’s pack, a page of notes on the adversary.",
+              "success": "It is hard and it is ugly, and then it is over. {npc} will not rise again.",
+              "failure": "{npc} fights like someone with nothing left to lose and breaks away across the stones. {actor} comes back with a gash on the arm.",
+              "critical-failure": "A blow to the head, and {actor} is in the water. When the others pull their comrade out, {npc} is gone."
+            },
+            "spare": {
+              "critical-success": "{actor} puts {npc} in the water and holds the blade there long enough to be understood. {npc} climbs out, alive, and talks: what they know, all of it.",
+              "success": "{actor} wins, and walks away. {npc} stays in the shallows a long time, alive, thinking.",
+              "failure": "{npc} will not yield, and the fight goes nowhere. They part soaked and hating each other more.",
+              "critical-failure": "{npc} takes the mercy for weakness and strikes. {actor} comes away cut."
+            },
+            "let": {
+              "auto": "{actor} sheathes the blade and turns back. Behind, {npc} stands in the river and does not follow. They will not cross the company’s road again."
+            }
+          },
+          "dialogue": [
+            ["npc", "“No more racing. One of us goes home.”"],
+            ["actor", "“Then let it be quick.”"]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "The ford is quiet again, and the company knows more than it did.",
+        "success": "The ford is quiet again.",
+        "failure": "The quarrel at the ford is not settled.",
+        "critical-failure": "The company leaves the ford with a hurt comrade and the quarrel unsettled.",
+        "auto": "The company leaves the ford alone.",
+        "spare": {
+          "critical-success": "The ford is quiet, and {npc} owes the company a life.",
+          "success": "The ford is quiet, and {npc} owes the company a life."
+        }
+      }
+    },
+    "cast-rival-showdown-camp": {
+      "nodes": {
+        "start": {
+          "text": "{npc} walks into the company’s camp after dark, alone, and sits down across the fire without asking. The knife on the hip is loose in its sheath. Everyone knows how this has gone so far, and that it cannot go on. {actor} puts down the bowl and waits.",
+          "options": {
+            "strike": "Settle it with steel",
+            "spare": "Talk {npc} into walking away for good",
+            "let": "Say nothing and let {npc} leave"
+          },
+          "outcomes": {
+            "strike": {
+              "critical-success": "{actor} is faster. It is over before the fire has time to crackle, and in the dead rival’s coat is a letter that speaks of the adversary.",
+              "success": "The knife comes out, and so does {actor}’s. When it is done, {npc} lies still by the fire.",
+              "failure": "{npc} slashes and runs into the dark. {actor} takes a cut on the arm.",
+              "critical-failure": "A pommel to the head, and {actor} goes down. {npc} is gone before anyone reaches the fire."
+            },
+            "spare": {
+              "critical-success": "{actor} talks long and plainly, and in the end {npc} laughs, tired, and shares what they know of the road ahead. They leave as something other than an enemy.",
+              "success": "{actor} offers a way out, and {npc} takes it. They go, alive, and the camp breathes again.",
+              "failure": "{npc} hears nothing worth hearing and leaves angrier than before. The quarrel goes on.",
+              "critical-failure": "The talk turns into an argument the whole camp hears, and by morning the whole road has heard it too. The company looks petty, and knows it."
+            },
+            "let": {
+              "auto": "Nobody speaks. After a while {npc} stands up, nods once and walks off into the dark. The company will not see them again."
+            }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "“We both know where this goes. I would rather choose the night.”"
+            ],
+            ["actor", "“Then choose.”"]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "The fire burns low, and the company knows more about the road ahead.",
+        "success": "The fire burns low, and the quarrel is over.",
+        "failure": "The quarrel walks off into the dark, unsettled.",
+        "critical-failure": "The company sleeps badly, with a hurt comrade and the quarrel unsettled.",
+        "auto": "The fire burns low, and the company is alone with it."
+      }
+    },
+    "cast-traitor-showdown": {
+      "nodes": {
+        "start": {
+          "text": "The company finds {npc} at last in a woodcutter’s hut, packing in a hurry. There is no story left to tell: the company knows who sold its road. {npc} looks from one face to the next, looking for a friendly one. {actor} closes the door.",
+          "options": {
+            "strike": "Make an end of the traitor",
+            "turn": "Offer {npc} a way back, as the company’s spy",
+            "let": "Throw {npc} out and be done"
+          },
+          "outcomes": {
+            "strike": {
+              "critical-success": "It is quick. In the half-packed bag, the company finds what the adversary was paying for, and what it was told.",
+              "success": "It is quick, and nobody speaks of it after. {npc} sold the company once, and never will again.",
+              "failure": "{npc} goes through the back window and into the trees. {actor} comes back cut.",
+              "critical-failure": "A hidden blade, a blow to the head, and {npc} is out of the door. {actor} is still on the floor."
+            },
+            "turn": {
+              "critical-success": "{actor} lays out the choice plainly, and {npc} takes it with both hands. A name, a meeting place, a habit of the adversary: the first payment is made at once.",
+              "success": "{actor} offers the only way out there is. {npc} listens, and says yes, or seems to.",
+              "failure": "{npc} does not believe a word, and slips away at the first chance. The woods swallow the traitor whole.",
+              "critical-failure": "{npc} pretends to agree, and runs straight to the adversary with everything said in that hut. The company learns it too late."
+            },
+            "let": {
+              "auto": "{actor} opens the door again. {npc} goes without a word, and the company never hears of them again."
+            }
+          },
+          "dialogue": [
+            ["npc", "“They had my family. What would you have done?”"],
+            ["actor", "“Not sold my friends.”"]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "The traitor’s account is settled, and the company knows more than it did.",
+        "success": "The traitor’s account is settled.",
+        "failure": "The traitor is loose in the woods.",
+        "critical-failure": "The traitor is loose, and the company has a hurt comrade.",
+        "auto": "The hut is empty, and the company goes on.",
+        "turn": {
+          "critical-success": "The company has an ear in the enemy’s camp now, perhaps.",
+          "success": "The company has an ear in the enemy’s camp now, perhaps.",
+          "critical-failure": "Whatever was said in the hut is the adversary’s now."
+        }
+      }
     }
   },
   "villains": {
@@ -17966,7 +18158,35 @@
       "announce-rival-won": [
         "{npc} lets the old grudge go. Not friends, perhaps, but no longer enemies."
       ],
-      "announce-rival-behind": ["{Rival} had fallen behind on the trail."]
+      "announce-rival-behind": ["{Rival} had fallen behind on the trail."],
+      "announce-rival-lair-beaten": [
+        "{Rival} reached the lair first, and broke against it. What is left of them lies in the gate, and the adversary is worn from the fight."
+      ],
+      "announce-rival-lair-standoff": [
+        "{Rival} fought the adversary before the company came, and fell back bloodied. The adversary is bloodied too."
+      ],
+      "announce-rival-lair-won": [
+        "{Rival} got there first, and did what the company came to do. {villain} lies broken, and the prize is in their hands."
+      ],
+      "announce-rival-lair-fled": [
+        "{Rival} got there first and drove {villain} out, wounded, into the wild. The prize is in their hands."
+      ],
+      "announce-rival-lair-late": [
+        "The lair is empty. {Rival} came and went, and {villain} with them, beaten. The company is too late."
+      ],
+      "announce-rival-hailed": [
+        "At the gate, a bard is singing of {rival}. Nobody sings of the company.",
+        "Here, {rival} are on every tongue, and the company on none."
+      ],
+      "end-late": [
+        "Someone else finished the company’s work, and someone else will be sung for it."
+      ],
+      "end-forestalled": [
+        "The prize leaves with the rivals. The company leaves with its bruises."
+      ],
+      "end-rivals-bittersweet": [
+        "The prize is the company’s, taken from those who won it. Nobody will sing of how."
+      ]
     },
     "epic": {
       "opening": [
@@ -18301,6 +18521,31 @@
       "announce-rival-won": ["The feud is mended! {npc} lays down the grudge!"],
       "announce-rival-behind": [
         "Behind on the road, {rival} cursed the dust of the company’s heels!"
+      ],
+      "announce-rival-lair-beaten": [
+        "Behold the fate of the bold! {Rival} lie broken at the gate, and the adversary bleeds from their last stand!"
+      ],
+      "announce-rival-lair-standoff": [
+        "Steel rang before the company came! {Rival} reel back, and the adversary bears their wounds!"
+      ],
+      "announce-rival-lair-won": [
+        "Another band has written this ending! {Rival} have struck {villain} down, and now they guard the prize!"
+      ],
+      "announce-rival-lair-fled": [
+        "{Rival} have driven {villain} into the wilds, bleeding, and they hold the prize!"
+      ],
+      "announce-rival-lair-late": [
+        "Too late! {Rival} have come, fought and gone, and {villain} is beaten by other hands!"
+      ],
+      "announce-rival-hailed": [
+        "Hear how this town sings of {rival}! Their glory fills every street!"
+      ],
+      "end-late": ["The songs are written, and other names are in them!"],
+      "end-forestalled": [
+        "The rivals march away with the prize held high, and the company is left in their dust!"
+      ],
+      "end-rivals-bittersweet": [
+        "The prize is won from those who won it! A victory, if not the one the songs expected!"
       ]
     },
     "sarcastic": {
@@ -18625,7 +18870,32 @@
       "announce-rival-won": [
         "{npc} forgives the company. Someone had to be the bigger person."
       ],
-      "announce-rival-behind": ["{Rival} fell behind. Enjoy it while it lasts."]
+      "announce-rival-behind": [
+        "{Rival} fell behind. Enjoy it while it lasts."
+      ],
+      "announce-rival-lair-beaten": [
+        "Good news: {rival} went in first. Bad news for them, anyway."
+      ],
+      "announce-rival-lair-standoff": [
+        "{Rival} softened the adversary up for the company. Kind of them."
+      ],
+      "announce-rival-lair-won": [
+        "{Rival} did the hard part. Now the company only has to take it off them."
+      ],
+      "announce-rival-lair-fled": [
+        "{Rival} chased {villain} off and kept the prize. Efficient, in a smug way."
+      ],
+      "announce-rival-lair-late": [
+        "Nobody home. {Rival} already saved the day. Do try to keep up."
+      ],
+      "announce-rival-hailed": [
+        "A bard sings of {rival}. Again. The company could try being famous for once."
+      ],
+      "end-late": ["Second place. There is no song for second place."],
+      "end-forestalled": ["The rivals win. The company gets to watch. Lovely."],
+      "end-rivals-bittersweet": [
+        "The company stole the prize from the heroes. Very heroic."
+      ]
     }
   },
   "items": {
@@ -20700,7 +20970,8 @@
       "met": "{Rival} are after the same prize.",
       "ahead": "{Rival} are ahead on the trail.",
       "behind": "{Rival} have fallen behind, for now.",
-      "glimpsed": "Someone else is on the road, after the same prize."
+      "glimpsed": "Someone else is on the road, after the same prize.",
+      "fallen": "{Rival} were broken by the adversary."
     },
     "omen": "A sign not yet come true.",
     "standing": {
@@ -20731,6 +21002,9 @@
         ],
         "glimpsed": [
           "The company glimpsed by the road was never met. Some say it reached the prize first; nobody knows."
+        ],
+        "fallen": [
+          "{Rival} never recovered from the lair. Their banner hangs in a tavern now, and nobody remembers why."
         ]
       }
     }

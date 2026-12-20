@@ -1535,9 +1535,13 @@ export const endLine = (
   ending: ArcEnding,
   locale: Locale,
 ): NarratorLine => {
-  const fate = state.arcEnds.find((e) => e.arc === arc)?.fate;
-  const own =
-    fate && fate !== 'beaten' ? (`end-${ending}-${fate}` as const) : undefined;
+  const end = state.arcEnds.find((e) => e.arc === arc);
+  const fate = end?.fate;
+  const own = end?.rivals
+    ? (`end-rivals-${ending}` as const)
+    : fate && fate !== 'beaten'
+      ? (`end-${ending}-${fate}` as const)
+      : undefined;
   return own && CAMPAIGN_TEXTS[locale].narrator.classic[own]
     ? own
     : `end-${ending}`;
@@ -1554,7 +1558,10 @@ export const endTitleKey = (
   arc: number,
   ending: ArcEnding,
 ) => {
-  const fate = state.arcEnds.find((e) => e.arc === arc)?.fate;
+  const end = state.arcEnds.find((e) => e.arc === arc);
+  const fate = end?.fate;
+  const rivals = `arcEnd.title.${ending}.rivals`;
+  if (end?.rivals && isMessageKey(rivals)) return rivals;
   const own = `arcEnd.title.${ending}.${fate}`;
   // Spec 021 stage 2: a title of its own for each fate that has one (a duel's victories name the fate too).
   return ending !== 'cold' && fate && fate !== 'beaten' && isMessageKey(own)

@@ -902,6 +902,27 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
 - UI: role "Stranger" / "Inconnu", a turned rival's chip says why (`campaign.rivalry.<why>`). Stub `rivalsCampaign()`;
   tests `campaign.rivals.test.ts` (simulation: a rival grows in about half of four-arc campaigns).
 
+## Campaign spec 024, stage 1b: rival endings (rules 28)
+
+- `PLOT_RULES = 28`; rules-27 arcs are recorded in `src/content/__fixtures__/campaigns-024-rules27.json` and replayed
+  exactly. `hasRivalEndings(state)` = `state.rules` ≥ 28 (`src/content/campaignRivals.ts`); new scenes carry `since: 28`.
+- At the lair (research R9): when the climax is drawn with the rival company `ahead` (never in the hand's final arc),
+  `drawLair` (`${seed}:rival:lair:${arc}`, `tuning.rivals.lair`; "too late" weighs more with each "prepare" and villain
+  stage, `beaten` more against a boss) sets `state.rivalLair`: `beaten` (fortune `fallen`, out of the race with
+  `outOfRace`, maybe a weakness clue), `standoff` (fortune `behind`) — both wear the duel's foe by `wear` —, `won`
+  (the climax is `rv-prize`, `rivalFight: true`: no duel, no costs, no villain or clue odds (`facesAdversary`); won →
+  `bittersweet`, lost → `forestalled`, fate from the draw: `fallen` or `escaped` (`rival-lair-fled`)) or `late` (no
+  confrontation: ending `late`, reputation −1, `fame` +1). Told by `announce-rival-lair-<outcome>`.
+- `ArcEnding` gains `late` and `forestalled` (counted with cold trails and defeats in `campaign.endings`);
+  `arcEnds[].rivals` marks a fight against the rivals: `end-rivals-<ending>` lines and `arcEnd.title.<ending>.rivals`.
+  Famous rivals (`fame`) may be hailed on entering a town of a later arc (`announce-rival-hailed`, once an arc, chance
+  `1 − hailed^fame`).
+- Showdowns (R10): `cast-rival-showdown-*` (rivals) and `cast-traitor-showdown` (`when.unmasked`); `{ castFate }`
+  effects (`settleCast`): `dead` and `gone` leave the story (`castGone`, never drawn again), `spared` stays, `turned`
+  (a traitor, chance `turn`, else `gone`) plays an ally (`roleOf`). `state.rivals.fates`, replayed; `CastList` shows
+  the fate in words. Stub `rivalLairCampaign(outcome)` (seeded search), `castFatesCampaign()`; tests
+  `campaign.rivalEnds.test.ts`.
+
 ## Share links (spec 007)
 
 - `<app>/share#c1.<data>` (character) or `#p2.<data>` (party with ties, roles and hook; `#p1.` still read); `data` is base64url JSON of a positional array
