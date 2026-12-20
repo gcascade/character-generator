@@ -79,7 +79,9 @@
           "auto": "La compagnie est à l'abri derrière la clôture, mais quelque chose perdu dans la course reste dans le pré du taureau."
         }
       },
-      "leave": ["Le pré du taureau s'éloigne, et les mugissements faiblissent."]
+      "leave": [
+        "Le pré du taureau s'éloigne, et les mugissements faiblissent."
+      ]
     },
     "ferryman": {
       "nodes": {
@@ -241,7 +243,9 @@
           "auto": "Le péage est payé, et la barrière se lève devant la compagnie."
         }
       },
-      "leave": ["La barrière peinte retombe derrière la compagnie."]
+      "leave": [
+        "La barrière peinte retombe derrière la compagnie."
+      ]
     },
     "wagon": {
       "nodes": {
@@ -444,7 +448,9 @@
           "auto": "Les cartes restent dans les mains de l'inconnu, et les pièces dans la bourse de la compagnie."
         }
       },
-      "leave": ["Le relais et son inconnu en velours restent derrière."]
+      "leave": [
+        "Le relais et son inconnu en velours restent derrière."
+      ]
     },
     "bitter-well": {
       "nodes": {
@@ -668,7 +674,9 @@
         "failure": "L'enfant est sorti de l'eau, mais la rivière ne l'a pas lâché sans se payer.",
         "critical-failure": "La rivière a failli prendre une seconde vie : un membre de la compagnie est gravement malade de l'eau froide."
       },
-      "leave": ["La compagnie quitte la berge, trempée jusqu'aux os."]
+      "leave": [
+        "La compagnie quitte la berge, trempée jusqu'aux os."
+      ]
     },
     "old-face": {
       "nodes": {
@@ -789,7 +797,9 @@
           "auto": "Le livre n'est plus que cendres, et ce qu'il contenait est perdu pour tous."
         }
       },
-      "leave": ["L'ermitage brûlé est laissé à ses cendres."]
+      "leave": [
+        "L'ermitage brûlé est laissé à ses cendres."
+      ]
     },
     "avalanche": {
       "nodes": {
@@ -989,7 +999,9 @@
         "failure": "La ferme est perdue, ou à moitié, et la compagnie repart avec une odeur de fumée et d'échec.",
         "critical-failure": "Le feu est éteint, mais on accuse désormais la compagnie, la famille ou la loi."
       },
-      "leave": ["La compagnie laisse derrière elle la ferme qui fume encore."]
+      "leave": [
+        "La compagnie laisse derrière elle la ferme qui fume encore."
+      ]
     },
     "lords-hunt": {
       "nodes": {
@@ -1144,7 +1156,9 @@
           "auto": "La bourse est perdue, mais un enfant affamé mange ce soir, et le marché l'a vu."
         }
       },
-      "leave": ["La compagnie se fraie un chemin hors du marché bondé."]
+      "leave": [
+        "La compagnie se fraie un chemin hors du marché bondé."
+      ]
     },
     "fever-camp": {
       "nodes": {
@@ -1217,7 +1231,9 @@
         "failure": "La ferme garde son secret, et la piste du village empoisonné se refroidit.",
         "critical-failure": "L'inconnu attendait : la compagnie repart plus pauvre, blessée ou recherchée."
       },
-      "leave": ["La ferme isolée et ses volets clos restent derrière."]
+      "leave": [
+        "La ferme isolée et ses volets clos restent derrière."
+      ]
     },
     "wandering-healer": {
       "nodes": {
@@ -1407,7 +1423,9 @@
           "auto": "L'ermite prend l'argent et lève la malédiction, sans un mot."
         }
       },
-      "leave": ["La compagnie redescend de la colline de l'ermite."]
+      "leave": [
+        "La compagnie redescend de la colline de l'ermite."
+      ]
     },
     "wayside-shrine": {
       "nodes": {
@@ -1954,7 +1972,9 @@
           "auto": "Le silence de l'espion est racheté contre ses secrets, pour un prix."
         }
       },
-      "leave": ["La compagnie quitte le camp où s'asseyait le faux rétameur."]
+      "leave": [
+        "La compagnie quitte le camp où s'asseyait le faux rétameur."
+      ]
     },
     "razed-village": {
       "nodes": {
@@ -1993,7 +2013,9 @@
         "failure": "Le village reste cendres, et la compagnie y a perdu des jours ou du sang pour rien.",
         "critical-failure": "Les cendres n'étaient pas froides : quelqu'un est grièvement blessé, et le nom de la compagnie est sali."
       },
-      "leave": ["La compagnie laisse derrière elle les cendres du village."]
+      "leave": [
+        "La compagnie laisse derrière elle les cendres du village."
+      ]
     },
     "envoy": {
       "nodes": {
@@ -2149,7 +2171,9 @@
           "auto": "Les grottes sont laissées à la marée, et la compagnie au chemin sec."
         }
       },
-      "leave": ["La compagnie remonte des grottes avant le retour de la mer."]
+      "leave": [
+        "La compagnie remonte des grottes avant le retour de la mer."
+      ]
     },
     "market-day": {
       "nodes": {
@@ -2270,7 +2294,9 @@
           "auto": "Une nuit dans le foin ne coûte rien et fait du bien à la compagnie."
         }
       },
-      "leave": ["L'auberge basse et son odeur de ragoût s'éloignent."]
+      "leave": [
+        "L'auberge basse et son odeur de ragoût s'éloignent."
+      ]
     },
     "pilgrims": {
       "nodes": {
@@ -2309,7 +2335,9 @@
           "auto": "Les pèlerins repartent affamés, et la réputation de la compagnie avec eux."
         }
       },
-      "leave": ["Les pèlerins s'en vont d'un côté, et la compagnie de l'autre."]
+      "leave": [
+        "Les pèlerins s'en vont d'un côté, et la compagnie de l'autre."
+      ]
     },
     "hunt": {
       "nodes": {
@@ -2462,7 +2490,9 @@
           "auto": "Trois jours à attendre le dégel : la compagnie est reposée, et en retard."
         }
       },
-      "leave": ["La compagnie laisse derrière elle le col enneigé."]
+      "leave": [
+        "La compagnie laisse derrière elle le col enneigé."
+      ]
     },
     "shepherd-hut": {
       "nodes": {
@@ -2501,7 +2531,9 @@
           "auto": "La cabane est laissée à sa fumée, et la compagnie poursuit sa route."
         }
       },
-      "leave": ["La cabane de pierre et sa fumée restent sur la pente."]
+      "leave": [
+        "La cabane de pierre et sa fumée restent sur la pente."
+      ]
     },
     "eel-traps": {
       "nodes": {
@@ -2853,7 +2885,9 @@
           "auto": "Deux jours pour contourner le lac, mais un sol ferme tout du long."
         }
       },
-      "leave": ["Le lac gelé reste derrière, blanc et silencieux."]
+      "leave": [
+        "Le lac gelé reste derrière, blanc et silencieux."
+      ]
     },
     "nesting-season": {
       "nodes": {
@@ -3406,7 +3440,9 @@
         "failure": "Le coffre reste au fond, et l'eau froide a laissé sa marque.",
         "critical-failure": "La rivière a failli garder un membre de la compagnie avec son coffre."
       },
-      "leave": ["La compagnie quitte le méandre lent et sombre de la rivière."]
+      "leave": [
+        "La compagnie quitte le méandre lent et sombre de la rivière."
+      ]
     },
     "smugglers-cave": {
       "nodes": {
@@ -3479,7 +3515,9 @@
           "critical-failure": "Le bourreau raconte à tous ce que cherchait la compagnie."
         }
       },
-      "leave": ["Le gibet reste seul à son carrefour."]
+      "leave": [
+        "Le gibet reste seul à son carrefour."
+      ]
     },
     "dragon-bones": {
       "nodes": {
@@ -3511,7 +3549,9 @@
         "failure": "Les os gardent leurs secrets, et la montée fut pour rien.",
         "critical-failure": "Les vieux os ont coûté à quelqu'un une jambe ou la santé."
       },
-      "leave": ["Les grands os sont laissés aux éboulis et au vent."]
+      "leave": [
+        "Les grands os sont laissés aux éboulis et au vent."
+      ]
     },
     "bog-witch": {
       "nodes": {
@@ -5210,8 +5250,14 @@
               "npc",
               "« Mangez d’abord. Ensuite, écoutez : des cavaliers en gris posent des questions sur vous, et ils paient en argent. »"
             ],
-            ["actor", "« Ils demandent où nous dormons ? »"],
-            ["npc", "« Ils demandent tout. Je n’ai rien dit. Pas encore. »"]
+            [
+              "actor",
+              "« Ils demandent où nous dormons ? »"
+            ],
+            [
+              "npc",
+              "« Ils demandent tout. Je n’ai rien dit. Pas encore. »"
+            ]
           ]
         }
       },
@@ -5254,7 +5300,10 @@
               "npc",
               "« Deux chèvres cette semaine. Cette nuit, ils prendront le reste, et après, on mange quoi ? »"
             ],
-            ["actor", "« Combien sont-ils ? »"],
+            [
+              "actor",
+              "« Combien sont-ils ? »"
+            ],
             [
               "npc",
               "« Assez. Tout ce qu’il y a dans le cellier est à vous si le troupeau survit. »"
@@ -5308,7 +5357,10 @@
               "other",
               "« J’ai un compte à régler avec votre ennemi. Laissez-moi marcher avec vous un moment. »"
             ],
-            ["actor", "« Et si nous refusons ? »"],
+            [
+              "actor",
+              "« Et si nous refusons ? »"
+            ],
             [
               "other",
               "« Alors je suivrai la même route en solitaire, un peu derrière vous. »"
@@ -5355,7 +5407,10 @@
               "npc",
               "« Une demi-journée de marche. Les cavaliers gris sont sur la vieille route. »"
             ],
-            ["actor", "« Il y a un autre chemin ? »"],
+            [
+              "actor",
+              "« Il y a un autre chemin ? »"
+            ],
             [
               "npc",
               "« Ma cousine tient un bac que personne n’emprunte. Prenez ceci, et allez-y. »"
@@ -5405,7 +5460,10 @@
               "npc",
               "« Ils sont venus après votre départ. Quelqu’un a payé pour vous. »"
             ],
-            ["actor", "« Que veux-tu ? »"],
+            [
+              "actor",
+              "« Que veux-tu ? »"
+            ],
             [
               "npc",
               "« Quelque chose en retour. Sinon, les cavaliers sauront où vous dormez ce soir. »"
@@ -5459,8 +5517,14 @@
               "npc",
               "« Ne restez pas plantés là. Ces mules ont abandonné, et moi presque. »"
             ],
-            ["actor", "« Qu’y a-t-il dans la caisse qui cliquette ? »"],
-            ["npc", "« Rien qui vous regarde. Poussez, et vous serez payés. »"]
+            [
+              "actor",
+              "« Qu’y a-t-il dans la caisse qui cliquette ? »"
+            ],
+            [
+              "npc",
+              "« Rien qui vous regarde. Poussez, et vous serez payés. »"
+            ]
           ]
         }
       },
@@ -5506,8 +5570,14 @@
               "npc",
               "« Huit pièces d’argent, pas un sou de moins. C’est le meilleur remède de la route. »"
             ],
-            ["actor", "« Cinq, et nous n’avons jamais vu ton étal. »"],
-            ["npc", "« Cinq ! Ah, tu me blesses. Convaincs-moi. »"]
+            [
+              "actor",
+              "« Cinq, et nous n’avons jamais vu ton étal. »"
+            ],
+            [
+              "npc",
+              "« Cinq ! Ah, tu me blesses. Convaincs-moi. »"
+            ]
           ]
         }
       },
@@ -5588,9 +5658,18 @@
             }
           },
           "dialogue": [
-            ["npc", "« Et les voilà, les voleurs dont je vous parlais ! »"],
-            ["actor", "« Répète-le, et en face. »"],
-            ["npc", "« Toutes les auberges de la route le savent déjà. »"]
+            [
+              "npc",
+              "« Et les voilà, les voleurs dont je vous parlais ! »"
+            ],
+            [
+              "actor",
+              "« Répète-le, et en face. »"
+            ],
+            [
+              "npc",
+              "« Toutes les auberges de la route le savent déjà. »"
+            ]
           ]
         }
       },
@@ -5636,7 +5715,10 @@
               "npc",
               "« Approche. On dit que vous en voulez à quelqu’un de dangereux. J’entends des choses. »"
             ],
-            ["actor", "« Quelles choses ? »"],
+            [
+              "actor",
+              "« Quelles choses ? »"
+            ],
             [
               "npc",
               "« Qui vient, qui part, où file l’argent. Rien n’est gratuit, l’ami. »"
@@ -5729,7 +5811,10 @@
               "npc",
               "« Ça ne pouvait pas attendre. J’ai copié ce que j’ai pu des vieux registres. »"
             ],
-            ["actor", "« Qu’est-ce que ça dit ? »"],
+            [
+              "actor",
+              "« Qu’est-ce que ça dit ? »"
+            ],
             [
               "npc",
               "« Lis toi-même, près du feu. Je préfère ne pas le dire tout haut. »"
@@ -5857,8 +5942,14 @@
               "npc",
               "« Il n’y a de place que pour une troupe sur cette chasse. Premier sang, et le perdant rentre chez lui. »"
             ],
-            ["actor", "« Et si je refuse ? »"],
-            ["npc", "« Alors tout le monde ici saura pourquoi. »"]
+            [
+              "actor",
+              "« Et si je refuse ? »"
+            ],
+            [
+              "npc",
+              "« Alors tout le monde ici saura pourquoi. »"
+            ]
           ]
         }
       },
@@ -5981,8 +6072,14 @@
             }
           },
           "dialogue": [
-            ["npc", "« Range ça. Je viens sans lame. »"],
-            ["actor", "« Pourquoi es-tu là ? »"],
+            [
+              "npc",
+              "« Range ça. Je viens sans lame. »"
+            ],
+            [
+              "actor",
+              "« Pourquoi es-tu là ? »"
+            ],
             [
               "npc",
               "« Parce qu’aucun de nous ne gagnera seul. Une trêve, jusqu’à la fin. »"
@@ -6071,8 +6168,14 @@
               "npc",
               "« Je m’arrête ici. Pardon. Non, en fait, je ne regrette rien. »"
             ],
-            ["actor", "« Tu nous as menés ici. »"],
-            ["npc", "« À chaque pas. »"]
+            [
+              "actor",
+              "« Tu nous as menés ici. »"
+            ],
+            [
+              "npc",
+              "« À chaque pas. »"
+            ]
           ]
         }
       },
@@ -6526,7 +6629,9 @@
         "critical-failure": "La compagnie repart en boitant, et le serviteur de l’ennemi court toujours.",
         "auto": "La compagnie laisse le pont derrière elle et prend le long chemin."
       },
-      "leave": ["La rivière gronde encore derrière la compagnie."]
+      "leave": [
+        "La rivière gronde encore derrière la compagnie."
+      ]
     },
     "lt-parley": {
       "nodes": {
@@ -6573,7 +6678,9 @@
         "critical-failure": "La compagnie quitte la borne avec un ennemi qui s’en souviendra.",
         "auto": "La compagnie garde ses distances, et ses doutes."
       },
-      "leave": ["La vieille borne disparaît derrière la compagnie."]
+      "leave": [
+        "La vieille borne disparaît derrière la compagnie."
+      ]
     },
     "lt-ambush": {
       "nodes": {
@@ -6610,7 +6717,9 @@
         "critical-failure": "La compagnie a survécu à l’embuscade, de justesse.",
         "auto": "La compagnie s’en est sortie, allégée de quelques sacs."
       },
-      "leave": ["La compagnie laisse derrière elle la pente et ses morts."]
+      "leave": [
+        "La compagnie laisse derrière elle la pente et ses morts."
+      ]
     },
     "lt-ledger": {
       "nodes": {
@@ -6696,7 +6805,9 @@
         "critical-failure": "Les chaînes poursuivent leur route, et la compagnie saigne d’avoir essayé.",
         "auto": "La route est de nouveau vide, et le silence pèse."
       },
-      "leave": ["La compagnie reprend la route où sont passées les chaînes."]
+      "leave": [
+        "La compagnie reprend la route où sont passées les chaînes."
+      ]
     },
     "lt-feast": {
       "nodes": {
@@ -6777,7 +6888,9 @@
         "critical-failure": "La rivière est franchie, et l’ennemi le sait.",
         "auto": "Le long détour est derrière la compagnie."
       },
-      "leave": ["La corde du bac grince derrière la compagnie."]
+      "leave": [
+        "La corde du bac grince derrière la compagnie."
+      ]
     },
     "move-hostage-cellar": {
       "nodes": {
@@ -6843,7 +6956,9 @@
         "failure": "Le gué est de nouveau désert, et {npc} est toujours {{npc:retenu|retenue|retenu}}.",
         "critical-failure": "Le gué est rouge, et {npc} est toujours {{npc:retenu|retenue|retenu}}."
       },
-      "leave": ["L’eau du gué efface les traces des sabots."]
+      "leave": [
+        "L’eau du gué efface les traces des sabots."
+      ]
     },
     "move-ward-stones": {
       "nodes": {
@@ -6948,7 +7063,9 @@
         "critical-failure": "La ville reste fermée, et hostile.",
         "auto": "Les remparts sont laissés derrière."
       },
-      "leave": ["Les portes closes regardent la compagnie s’éloigner."]
+      "leave": [
+        "Les portes closes regardent la compagnie s’éloigner."
+      ]
     },
     "move-closed-camp": {
       "nodes": {
@@ -7019,7 +7136,9 @@
         "critical-failure": "Les chasseurs rôdent toujours, et en savent davantage.",
         "auto": "Le carrefour est derrière la compagnie, et les chasseurs aussi, pour l’instant."
       },
-      "leave": ["L’affiche claque sur son clou derrière la compagnie."]
+      "leave": [
+        "L’affiche claque sur son clou derrière la compagnie."
+      ]
     },
     "sworn-ambush": {
       "nodes": {
@@ -7051,7 +7170,9 @@
         "failure": "La compagnie passe, mais la rancune demeure.",
         "critical-failure": "La rancune a fait couler le sang."
       },
-      "leave": ["L’arbre abattu barre la route derrière la compagnie."]
+      "leave": [
+        "L’arbre abattu barre la route derrière la compagnie."
+      ]
     },
     "sworn-slander": {
       "nodes": {
@@ -7083,7 +7204,9 @@
         "failure": "La calomnie suit la compagnie hors de la ville.",
         "critical-failure": "La calomnie est devenue la réputation de la compagnie."
       },
-      "leave": ["Les murmures suivent la compagnie jusqu’à la porte."]
+      "leave": [
+        "Les murmures suivent la compagnie jusqu’à la porte."
+      ]
     },
     "sworn-sabotage": {
       "nodes": {
@@ -7115,7 +7238,9 @@
         "failure": "La compagnie repart, plus affamée.",
         "critical-failure": "La compagnie repart affamée et blessée."
       },
-      "leave": ["La pierre gravée reste derrière, promesse d’autres visites."]
+      "leave": [
+        "La pierre gravée reste derrière, promesse d’autres visites."
+      ]
     },
     "sworn-blades": {
       "nodes": {
@@ -7152,7 +7277,9 @@
         "critical-failure": "Les lames louées ont fait ce pour quoi on les payait.",
         "auto": "L’auberge est laissée derrière dans le noir."
       },
-      "leave": ["La lanterne de l’auberge se balance derrière la compagnie."]
+      "leave": [
+        "La lanterne de l’auberge se balance derrière la compagnie."
+      ]
     },
     "sworn-challenge": {
       "nodes": {
@@ -7184,7 +7311,9 @@
         "failure": "Le carrefour est derrière la compagnie, son nom dans la poussière.",
         "critical-failure": "Le carrefour a envenimé la rancune."
       },
-      "leave": ["Les voix de la foule s’estompent derrière la compagnie."]
+      "leave": [
+        "Les voix de la foule s’estompent derrière la compagnie."
+      ]
     },
     "sworn-door": {
       "nodes": {
@@ -7216,7 +7345,9 @@
         "failure": "Une porte amie s’est fermée.",
         "critical-failure": "La rancune a coûté une amitié."
       },
-      "leave": ["Un volet se ferme derrière la compagnie."]
+      "leave": [
+        "Un volet se ferme derrière la compagnie."
+      ]
     },
     "inj-rockfall": {
       "nodes": {
@@ -7460,7 +7591,10 @@
               "creditor",
               "« Votre nom est sur cette page. Votre nom n’est pas encore rayé. »"
             ],
-            ["actor", "« La route a été rude. »"],
+            [
+              "actor",
+              "« La route a été rude. »"
+            ],
             [
               "creditor",
               "« Toutes les routes sont rudes. Toutes les dettes sont dues. »"
@@ -7604,7 +7738,10 @@
               "creditor",
               "« Vous vous souvenez de la nuit dans les ravines ? Moi, oui. »"
             ],
-            ["actor", "« On s’en souvient. Que voulez-vous ? »"],
+            [
+              "actor",
+              "« On s’en souvient. Que voulez-vous ? »"
+            ],
             [
               "creditor",
               "« Seulement qu’on porte un paquet. Ne l’ouvrez pas. Ne le laissez pas tomber. »"
@@ -7982,8 +8119,14 @@
               "rival",
               "« Même route, même trophée, même feu. Asseyez-vous donc. Nous ne mordons pas avant le petit-déjeuner. »"
             ],
-            ["actor", "« Et après le petit-déjeuner ? »"],
-            ["rival", "« Après le petit-déjeuner, que le plus rapide gagne. »"]
+            [
+              "actor",
+              "« Et après le petit-déjeuner ? »"
+            ],
+            [
+              "rival",
+              "« Après le petit-déjeuner, que le plus rapide gagne. »"
+            ]
           ]
         }
       },
@@ -8083,7 +8226,10 @@
               "rival",
               "« On pourrait s’entretuer jusqu’à l’antre. Ou régler ça ici. »"
             ],
-            ["actor", "« Et si votre champion perd ? »"],
+            [
+              "actor",
+              "« Et si votre champion perd ? »"
+            ],
             [
               "rival",
               "« Alors on rentre, et on boit à votre santé. Je tiens parole. »"
@@ -10626,7 +10772,10 @@
               "person",
               "« Il y a une sergente de la garde de nuit. Dites-lui que les hirondelles sont revenues tôt. »"
             ],
-            ["person", "« C’est le signe. Ne me demandez rien de plus. »"]
+            [
+              "person",
+              "« C’est le signe. Ne me demandez rien de plus. »"
+            ]
           ],
           "options": {
             "x-listen": "« Les hirondelles sont revenues tôt. Nous nous en souviendrons. »",
@@ -10707,7 +10856,10 @@
               "person",
               "« Les voyageurs qui trouvent cette crique regrettent souvent de l’avoir trouvée. »"
             ],
-            ["person", "« Mais vous n’avez ni fui ni crié. Alors parlez. »"]
+            [
+              "person",
+              "« Mais vous n’avez ni fui ni crié. Alors parlez. »"
+            ]
           ],
           "options": {
             "t-ask": "« On dit que vous connaissez toutes les portes dérobées du pays. Il nous en faut une. »",
@@ -10859,7 +11011,10 @@
         "open": {
           "text": "La bergère s’appuie sur sa houlette et examine la compagnie, des bottes jusqu’aux têtes. Son chien renifle chaque main. Au-dessus des sommets, les nuages s’assombrissent.",
           "dialogue": [
-            ["person", "« Il y aura de l’orage avant la nuit. Ça se sent. »"],
+            [
+              "person",
+              "« Il y aura de l’orage avant la nuit. Ça se sent. »"
+            ],
             [
               "person",
               "« J’ai un toit et un feu. Qu’est-ce que vous leur voulez ? »"
@@ -10896,7 +11051,10 @@
               "person",
               "« Les derniers voyageurs que j’ai fait entrer sont partis avec deux agneaux et mon bon couteau. »"
             ],
-            ["person", "« Pourquoi est-ce que vous seriez différents ? »"]
+            [
+              "person",
+              "« Pourquoi est-ce que vous seriez différents ? »"
+            ]
           ],
           "options": {
             "g-offer": "« Nous paierons le toit, et le bois. »",
@@ -10928,7 +11086,10 @@
         "tells": {
           "text": "La bergère ouvre grand sa porte et écarte doucement le chien du pied. Dedans, la cabane est chaude et sent la laine et la fumée. Elle montre l’âtre.",
           "dialogue": [
-            ["person", "« Asseyez-vous. Les bottes près du feu, pas dedans. »"],
+            [
+              "person",
+              "« Asseyez-vous. Les bottes près du feu, pas dedans. »"
+            ],
             [
               "person",
               "« Il y a de la soupe, et il y aura du tonnerre. Vous aurez les deux. »"
@@ -10982,7 +11143,9 @@
           "auto": "La compagnie retourne de son plein gré sous le mauvais temps."
         }
       },
-      "leave": ["La cabane de pierre et sa fumée restent sur la pente."],
+      "leave": [
+        "La cabane de pierre et sa fumée restent sur la pente."
+      ],
       "person": "la bergère"
     },
     "talk-informant": {
@@ -11013,7 +11176,10 @@
               "npc",
               "« Approche. On dit que vous en voulez à quelqu’un de dangereux. J’entends des choses. »"
             ],
-            ["actor", "« Quelles choses ? »"],
+            [
+              "actor",
+              "« Quelles choses ? »"
+            ],
             [
               "npc",
               "« Qui vient, qui part, où file l’argent. Rien n’est gratuit, ici. »"
@@ -11023,8 +11189,14 @@
         "open": {
           "text": "{npc} garde un œil sur la foule au-delà des tapis. Chaque passant est jaugé, puis oublié. {actor} attend.",
           "dialogue": [
-            ["npc", "« Pas ici. Enfin, ici, mais vite. »"],
-            ["actor", "« Vite nous va. Qu’as-tu entendu ? »"],
+            [
+              "npc",
+              "« Pas ici. Enfin, ici, mais vite. »"
+            ],
+            [
+              "actor",
+              "« Vite nous va. Qu’as-tu entendu ? »"
+            ],
             [
               "npc",
               "« Ça dépend. Que veux-tu savoir, et combien ça vaut pour toi ? »"
@@ -11061,7 +11233,10 @@
               "npc",
               "« J’ai entendu des choses. Des choses dangereuses, de celles pour lesquelles on se fait blesser. »"
             ],
-            ["actor", "« Et alors ? »"],
+            [
+              "actor",
+              "« Et alors ? »"
+            ],
             [
               "npc",
               "« Et alors, je tiens à mon cou. Donne-moi une raison de le risquer. »"
@@ -11101,7 +11276,10 @@
               "npc",
               "« Des cavaliers gris sortent une nuit sur trois par la route du nord. Quelqu’un à la maison des taxes les renseigne. »"
             ],
-            ["actor", "« Qui ? »"],
+            [
+              "actor",
+              "« Qui ? »"
+            ],
             [
               "npc",
               "« C’est tout ce que je sais de sûr. Le reste, ce sont des suppositions. »"
@@ -11189,7 +11367,10 @@
               "npc",
               "« Ils sont venus après votre départ. Quelqu’un a payé pour vous. »"
             ],
-            ["actor", "« Que veux-tu ? »"],
+            [
+              "actor",
+              "« Que veux-tu ? »"
+            ],
             [
               "npc",
               "« Quelque chose en retour. Sinon, les cavaliers sauront où vous dormez ce soir. »"
@@ -11203,7 +11384,10 @@
               "npc",
               "« Ils sont venus le lendemain de votre départ. Ils ont posé des questions sur vous. »"
             ],
-            ["actor", "« Nous ne savions pas qu’ils nous suivaient. »"],
+            [
+              "actor",
+              "« Nous ne savions pas qu’ils nous suivaient. »"
+            ],
             [
               "npc",
               "« Mon frère le sait, maintenant. Il a une main brisée pour s’en souvenir. »"
@@ -11240,7 +11424,10 @@
               "npc",
               "« Vous les avez attirés sur nous. Les mots ne remettent pas un os en place. »"
             ],
-            ["actor", "« Alors dis-nous ce qui le fera. »"]
+            [
+              "actor",
+              "« Alors dis-nous ce qui le fera. »"
+            ]
           ],
           "options": {
             "g-offer": "« Pour le guérisseur, et pour ton frère. C’est le moins que nous devions. »",
@@ -11276,7 +11463,10 @@
               "npc",
               "« Les cavaliers ont dit où ils allaient ensuite. Ils ne parlaient pas bas. »"
             ],
-            ["actor", "« Où ? »"],
+            [
+              "actor",
+              "« Où ? »"
+            ],
             [
               "npc",
               "« Ils allaient retrouver votre ennemi, avec des ordres scellés. J’ai vu le sceau. »"
@@ -11363,7 +11553,10 @@
               "person",
               "« Les maîtres sont occupés. Je parle pour eux, et je suis occupée aussi. »"
             ],
-            ["person", "« Alors, étrangers. Que veut la route à la guilde ? »"]
+            [
+              "person",
+              "« Alors, étrangers. Que veut la route à la guilde ? »"
+            ]
           ],
           "options": {
             "t-ask": "« Du travail, et un mot honnête sur qui paie quoi dans cette ville. »",
@@ -11514,7 +11707,10 @@
               "person",
               "« Les voyageurs viennent ici pour deux choses. Un abri, ou le pardon. »"
             ],
-            ["person", "« Lequel des deux cherchez-vous ? »"]
+            [
+              "person",
+              "« Lequel des deux cherchez-vous ? »"
+            ]
           ],
           "options": {
             "t-ask": "« Un abri pour la nuit, et ce que le temple entend dire de la route. »",
@@ -11547,7 +11743,10 @@
               "person",
               "« Beaucoup entrent avec des mots doux et repartent avec l’argenterie. »"
             ],
-            ["person", "« Que donnerez-vous au temple, en plus des mots ? »"]
+            [
+              "person",
+              "« Que donnerez-vous au temple, en plus des mots ? »"
+            ]
           ],
           "options": {
             "g-offer": "« Une offrande pour les pauvres qui dorment sur vos marches. »",
@@ -11698,7 +11897,10 @@
               "person",
               "« Tout le monde à cette table a quelque chose à vendre. Que vendez-vous ? »"
             ],
-            ["person", "« Amusez-moi, et je pourrais vous être utile. »"]
+            [
+              "person",
+              "« Amusez-moi, et je pourrais vous être utile. »"
+            ]
           ],
           "options": {
             "g-offer": "« Un présent pour la maison, venu de la route, avec nos respects. »",
@@ -11845,7 +12047,10 @@
         "guarded": {
           "text": "Le chambellan plante son bâton et barre la porte de son corps. Il a entendu toutes les histoires jamais racontées dans cette antichambre. Son visage le dit assez.",
           "dialogue": [
-            ["person", "« Des nouvelles de l’ennemi. Comme c’est original. »"],
+            [
+              "person",
+              "« Des nouvelles de l’ennemi. Comme c’est original. »"
+            ],
             [
               "person",
               "« Le temps de la cour est précieux. Qu’est-ce qui rend le vôtre digne de lui ? »"
@@ -12257,8 +12462,14 @@
         "guarded": {
           "text": "Le passeur croise les bras. Les étrangers qui posent des questions sont mauvais pour les affaires. La rivière garde ses secrets, et lui aussi.",
           "dialogue": [
-            ["person", "« Je fais traverser les gens. Je ne les compte pas. »"],
-            ["person", "« Pourquoi retiendrais-je des visages pour vous ? »"]
+            [
+              "person",
+              "« Je fais traverser les gens. Je ne les compte pas. »"
+            ],
+            [
+              "person",
+              "« Pourquoi retiendrais-je des visages pour vous ? »"
+            ]
           ],
           "options": {
             "g-offer": "« Voici le prix entier, et un peu plus pour votre mémoire. »",
@@ -12419,7 +12630,10 @@
               "person",
               "« Tous ceux qui louent mon oiseau veulent quelque chose de moi. »"
             ],
-            ["person", "« Eh bien ? Dites-le, ou passez votre chemin. »"]
+            [
+              "person",
+              "« Eh bien ? Dites-le, ou passez votre chemin. »"
+            ]
           ],
           "options": {
             "g-offer": "« Un présent pour le festin de la chasse, monseigneur, de la part d’hôtes reconnaissants. »",
@@ -12583,7 +12797,10 @@
               "person",
               "« Il m’a fallu quarante ans pour apprendre mes remèdes. Pourquoi les donnerais-je ? »"
             ],
-            ["person", "« Montrez-moi que vous en valez la peine. »"]
+            [
+              "person",
+              "« Montrez-moi que vous en valez la peine. »"
+            ]
           ],
           "options": {
             "g-offer": "« De l’argent pour votre peine, et nos remerciements en plus. »",
@@ -12741,7 +12958,10 @@
               "person",
               "« Attendez. Pourquoi toutes ces questions sur mon officier ? »"
             ],
-            ["person", "« Qui êtes-vous, d’abord ? »"]
+            [
+              "person",
+              "« Qui êtes-vous, d’abord ? »"
+            ]
           ],
           "options": {
             "g-offer": "« Des voyageurs qui paient leur tournée. Patron, la même chose ! »",
@@ -12897,7 +13117,10 @@
               "person",
               "« Nous avons donné des lits à des voyageurs, une fois. Ils sont partis avec notre meilleure barque. »"
             ],
-            ["person", "« Pourquoi vous ferions-nous plus confiance ? »"]
+            [
+              "person",
+              "« Pourquoi vous ferions-nous plus confiance ? »"
+            ]
           ],
           "options": {
             "g-offer": "« Nous paierons le lit, et le poisson. »",
@@ -13050,7 +13273,10 @@
         "guarded": {
           "text": "Le commis dessoûle un peu et serre sa coupe. Quelque chose dans les questions lui fait peur. Il regarde vers la porte.",
           "dialogue": [
-            ["person", "« Je n’ai rien dit. Je n’ai jamais donné de noms. »"],
+            [
+              "person",
+              "« Je n’ai rien dit. Je n’ai jamais donné de noms. »"
+            ],
             [
               "person",
               "« Ceux qui parlent de cette affaire finissent dans la rivière. »"
@@ -13170,7 +13396,10 @@
               "npc",
               "« Ça ne pouvait pas attendre. J’ai copié ce que j’ai pu des vieux registres. »"
             ],
-            ["actor", "« Qu’est-ce que ça dit ? »"],
+            [
+              "actor",
+              "« Qu’est-ce que ça dit ? »"
+            ],
             [
               "npc",
               "« Lis toi-même, près du feu. Je préfère ne pas le dire tout haut. »"
@@ -13338,8 +13567,14 @@
             }
           },
           "dialogue": [
-            ["npc", "« Range ça. Je viens sans lame. »"],
-            ["actor", "« Pourquoi es-tu là ? »"],
+            [
+              "npc",
+              "« Range ça. Je viens sans lame. »"
+            ],
+            [
+              "actor",
+              "« Pourquoi es-tu là ? »"
+            ],
             [
               "npc",
               "« Parce qu’aucun de nous ne gagnera seul. Une trêve, jusqu’à la fin. »"
@@ -13353,7 +13588,10 @@
               "person",
               "« Je ne viens pas pour qu’on s’aime. Je viens parce qu’on est en train de perdre, tous les deux. »"
             ],
-            ["person", "« Alors. Les conditions. À vous. »"]
+            [
+              "person",
+              "« Alors. Les conditions. À vous. »"
+            ]
           ],
           "options": {
             "t-ask": "« Que savez-vous que nous ignorons ? »",
@@ -13386,7 +13624,10 @@
               "person",
               "« La dernière fois qu’on a travaillé ensemble, vous m’avez laissé porter le chapeau. »"
             ],
-            ["person", "« Pourquoi cette fois serait-elle différente ? »"]
+            [
+              "person",
+              "« Pourquoi cette fois serait-elle différente ? »"
+            ]
           ],
           "options": {
             "g-offer": "« Un gage de bonne foi. Prenez. »",
@@ -13665,7 +13906,10 @@
               "person",
               "« Une histoire, donc. Mais pas une jolie. Les jolies histoires ne dénouent rien. »"
             ],
-            ["person", "« Racontez-moi comment le nœud a été noué. »"]
+            [
+              "person",
+              "« Racontez-moi comment le nœud a été noué. »"
+            ]
           ],
           "options": {
             "t-ask": "« Par où commencer une histoire pareille ? »",
@@ -13855,7 +14099,10 @@
               "person",
               "« Tout le monde prétend avoir perdu quelque chose. Personne n’a de preuve. »"
             ],
-            ["person", "« Je l’ai payé. Je ne me ferai pas voler deux fois. »"]
+            [
+              "person",
+              "« Je l’ai payé. Je ne me ferai pas voler deux fois. »"
+            ]
           ],
           "options": {
             "g-offer": "« Nous paierons ce que vous avez payé. C’est juste. »",
@@ -14010,7 +14257,10 @@
               "person",
               "« Ces hommes ont pris la moitié de mon grain. Mais leur argent vaut celui de tout le monde. »"
             ],
-            ["person", "« Pourquoi vous aiderais-je plutôt qu’eux ? »"]
+            [
+              "person",
+              "« Pourquoi vous aiderais-je plutôt qu’eux ? »"
+            ]
           ],
           "options": {
             "g-offer": "« Parce que nous payons maintenant, et qu’eux ne paient jamais. »",
@@ -14126,7 +14376,10 @@
               "person",
               "« La bibliothèque est ouverte à tous. La grille, non. »"
             ],
-            ["person", "« Que voulez-vous, les rayonnages ou la grille ? »"]
+            [
+              "person",
+              "« Que voulez-vous, les rayonnages ou la grille ? »"
+            ]
           ],
           "options": {
             "t-ask": "« Pourquoi cette étagère est-elle sous clé ? »",
@@ -14159,7 +14412,10 @@
               "person",
               "« Cette étagère a été scellée par une famille qui ne vient plus. Elle a bien payé. »"
             ],
-            ["person", "« Donnez-moi une raison de rompre une promesse. »"]
+            [
+              "person",
+              "« Donnez-moi une raison de rompre une promesse. »"
+            ]
           ],
           "options": {
             "g-offer": "« Un don à la bibliothèque, pour son entretien. »",
@@ -14306,8 +14562,14 @@
         "guarded": {
           "text": "La pèlerine resserre sa cape et regarde le sanctuaire, pas {actor}. Certaines routes se font pour des raisons que personne d’autre ne doit connaître. Le gardien cesse de balayer.",
           "dialogue": [
-            ["person", "« Mes raisons sont à moi, et aux dieux. »"],
-            ["person", "« Pourquoi un étranger les voudrait-il ? »"]
+            [
+              "person",
+              "« Mes raisons sont à moi, et aux dieux. »"
+            ],
+            [
+              "person",
+              "« Pourquoi un étranger les voudrait-il ? »"
+            ]
           ],
           "options": {
             "g-offer": "« Pour la route du retour. Elle est longue. »",
@@ -14418,7 +14680,10 @@
         "open": {
           "text": "La sergente humecte son crayon et passe la compagnie en revue, visage après visage. Derrière elle, deux gardes s’appuient sur leurs lances. La rue continue autour d’eux en faisant semblant de ne pas écouter.",
           "dialogue": [
-            ["person", "« D’où, vers où, et qu’avez-vous vu sur la route ? »"],
+            [
+              "person",
+              "« D’où, vers où, et qu’avez-vous vu sur la route ? »"
+            ],
             [
               "person",
               "« Prenez votre temps. J’ai toute la journée, et mes gars aussi. »"
@@ -14455,7 +14720,10 @@
               "person",
               "« Drôle. Tous ceux qui viennent de cette route n’ont rien à dire. »"
             ],
-            ["person", "« Alors pourquoi vous croirais-je ? »"]
+            [
+              "person",
+              "« Alors pourquoi vous croirais-je ? »"
+            ]
           ],
           "options": {
             "g-offer": "« Une contribution à la caisse de la taverne de la garde, sergente. »",
@@ -14570,7 +14838,10 @@
               "person",
               "« Tout le monde dans cette ville nous doit quelque chose. Bientôt, vous aussi. »"
             ],
-            ["person", "« Mais d’abord, dites-moi ce que vous voulez savoir. »"]
+            [
+              "person",
+              "« Mais d’abord, dites-moi ce que vous voulez savoir. »"
+            ]
           ],
           "options": {
             "t-ask": "« Qu’entendez-vous dire sur notre adversaire ? »",
@@ -14603,7 +14874,10 @@
               "person",
               "« Les renseignements ne sont pas gratuits. Ni ici, ni ailleurs. »"
             ],
-            ["person", "« Qu’avez-vous à échanger ? »"]
+            [
+              "person",
+              "« Qu’avez-vous à échanger ? »"
+            ]
           ],
           "options": {
             "g-offer": "« De l’argent. Le plus vieux commerce qui soit. »",
@@ -14718,7 +14992,10 @@
               "person",
               "« Parler. Vous aviez beaucoup de choses à dire, la dernière fois. »"
             ],
-            ["person", "« Allez-y, alors. La salle écoute. »"]
+            [
+              "person",
+              "« Allez-y, alors. La salle écoute. »"
+            ]
           ],
           "options": {
             "t-ask": "« Que nous reproche la ville, exactement ? »",
@@ -14751,7 +15028,10 @@
               "person",
               "« Les excuses ne réparent pas un toit. Les excuses ne nourrissent pas une famille. »"
             ],
-            ["person", "« Que comptez-vous faire, concrètement ? »"]
+            [
+              "person",
+              "« Que comptez-vous faire, concrètement ? »"
+            ]
           ],
           "options": {
             "g-offer": "« Ceci est pour votre cousin, pour qu’il reparte. »",
@@ -14902,7 +15182,10 @@
               "person",
               "« Les derniers étrangers à parler ici sont partis avec la fille du meunier. »"
             ],
-            ["person", "« Pourquoi l’assemblée vous écouterait-elle ? »"]
+            [
+              "person",
+              "« Pourquoi l’assemblée vous écouterait-elle ? »"
+            ]
           ],
           "options": {
             "g-offer": "« Un tonneau pour le souper de l’assemblée, de la part d’hôtes reconnaissants. »",
@@ -15211,7 +15494,10 @@
               "person",
               "« Nous courons après le même trophée, vous et moi. Pourquoi vous faciliterais-je la route ? »"
             ],
-            ["person", "« Donnez-moi une raison, et qu’elle soit bonne. »"]
+            [
+              "person",
+              "« Donnez-moi une raison, et qu’elle soit bonne. »"
+            ]
           ],
           "options": {
             "g-offer": "« Tenez, pour votre peine. Maintenant, rendez-nous nos sacs. »",
@@ -15332,7 +15618,9 @@
         "failure": "La compagnie quitte le puits avec un secret désormais au grand jour.",
         "critical-failure": "La compagnie quitte vite le puits, et la rumeur la devance."
       },
-      "leave": ["Le puits au bord de la route et son inconnu restent derrière."]
+      "leave": [
+        "Le puits au bord de la route et son inconnu restent derrière."
+      ]
     },
     "thread-past-step-1": {
       "nodes": {
@@ -15364,7 +15652,9 @@
         "failure": "La compagnie quitte le relais sans en savoir davantage.",
         "critical-failure": "La compagnie quitte le relais, le passé plus lointain qu’avant."
       },
-      "leave": ["Le relais et son message restent derrière."]
+      "leave": [
+        "Le relais et son message restent derrière."
+      ]
     },
     "thread-past-step-2": {
       "nodes": {
@@ -15396,7 +15686,9 @@
         "failure": "La compagnie quitte les archives les mains poussiéreuses, sans rien de plus.",
         "critical-failure": "On met la compagnie à la porte des archives, et la piste file sans elle."
       },
-      "leave": ["La salle d’archives et son registre déchiré restent derrière."]
+      "leave": [
+        "La salle d’archives et son registre déchiré restent derrière."
+      ]
     },
     "thread-past-setback": {
       "nodes": {
@@ -15428,7 +15720,9 @@
         "failure": "La compagnie repart, et les questions vont plus vite qu’elle.",
         "critical-failure": "La compagnie repart avec le passé sur les talons."
       },
-      "leave": ["Le gué et ses guetteurs restent derrière."]
+      "leave": [
+        "Le gué et ses guetteurs restent derrière."
+      ]
     },
     "thread-past-resolve": {
       "nodes": {
@@ -15467,7 +15761,9 @@
           "auto": "La maison tranquille reste derrière pour de bon."
         }
       },
-      "leave": ["La maison tranquille au bout de la piste reste derrière."]
+      "leave": [
+        "La maison tranquille au bout de la piste reste derrière."
+      ]
     },
     "thread-weakness-meet": {
       "nodes": {
@@ -15499,7 +15795,9 @@
         "failure": "L’auberge reste derrière, et un vieux tourment suit la compagnie.",
         "critical-failure": "La compagnie quitte l’auberge sous les murmures."
       },
-      "leave": ["L’auberge bondée reste derrière."]
+      "leave": [
+        "L’auberge bondée reste derrière."
+      ]
     },
     "thread-weakness-step-1": {
       "nodes": {
@@ -15531,7 +15829,9 @@
         "failure": "La compagnie quitte la chapelle, le feu froid derrière elle.",
         "critical-failure": "La compagnie quitte la chapelle plus lasse qu’à son arrivée."
       },
-      "leave": ["La chapelle du carrefour et son feu restent derrière."]
+      "leave": [
+        "La chapelle du carrefour et son feu restent derrière."
+      ]
     },
     "thread-weakness-step-2": {
       "nodes": {
@@ -15563,7 +15863,9 @@
         "failure": "La route continue par le grand détour.",
         "critical-failure": "La route continue, plus lourde qu’avant."
       },
-      "leave": ["Le lieu de l’épreuve reste derrière."]
+      "leave": [
+        "Le lieu de l’épreuve reste derrière."
+      ]
     },
     "thread-weakness-setback": {
       "nodes": {
@@ -15595,7 +15897,9 @@
         "failure": "Le matin vient, et le vieux tourment est plus fort.",
         "critical-failure": "Le matin se lève gris, et la compagnie quitte le camp en silence."
       },
-      "leave": ["Le camp de cette longue nuit reste derrière."]
+      "leave": [
+        "Le camp de cette longue nuit reste derrière."
+      ]
     },
     "thread-weakness-resolve": {
       "nodes": {
@@ -15634,7 +15938,9 @@
           "auto": "Le village reste derrière, et l’épreuve avec lui."
         }
       },
-      "leave": ["Le village de la dernière épreuve reste derrière."]
+      "leave": [
+        "Le village de la dernière épreuve reste derrière."
+      ]
     },
     "thread-goal-meet": {
       "nodes": {
@@ -15666,7 +15972,9 @@
         "failure": "La place reste derrière, et un peu d’espoir avec elle.",
         "critical-failure": "La compagnie quitte la place, plus pauvre et pas plus avancée."
       },
-      "leave": ["La place du marché reste derrière."]
+      "leave": [
+        "La place du marché reste derrière."
+      ]
     },
     "thread-goal-step-1": {
       "nodes": {
@@ -15698,7 +16006,9 @@
         "failure": "L’archive reste derrière avec ses secrets.",
         "critical-failure": "La compagnie quitte l’archive en hâte."
       },
-      "leave": ["La vieille archive reste derrière."]
+      "leave": [
+        "La vieille archive reste derrière."
+      ]
     },
     "thread-goal-step-2": {
       "nodes": {
@@ -15730,7 +16040,9 @@
         "failure": "Le pays sauvage reste derrière, le chemin toujours flou.",
         "critical-failure": "La compagnie quitte le pays sauvage, la piste perdue."
       },
-      "leave": ["La piste sauvage reste derrière."]
+      "leave": [
+        "La piste sauvage reste derrière."
+      ]
     },
     "thread-goal-setback": {
       "nodes": {
@@ -15762,7 +16074,9 @@
         "failure": "La course continue, et la compagnie est à la traîne.",
         "critical-failure": "La course continue, et elle a mal tourné."
       },
-      "leave": ["La piste des rivaux reste derrière, pour l’instant."]
+      "leave": [
+        "La piste des rivaux reste derrière, pour l’instant."
+      ]
     },
     "thread-goal-resolve": {
       "nodes": {
@@ -15801,7 +16115,9 @@
           "auto": "Le bout du chemin reste derrière, intact."
         }
       },
-      "leave": ["Le bout du chemin reste derrière."]
+      "leave": [
+        "Le bout du chemin reste derrière."
+      ]
     },
     "camp-disagreement-choice": {
       "nodes": {
@@ -15827,7 +16143,10 @@
               "other",
               "« Tu sais très bien de quoi il s'agit. Là-bas, tu n'as même pas demandé. »"
             ],
-            ["other", "« J'ai suivi. Je doute encore d'avoir bien fait. »"]
+            [
+              "other",
+              "« J'ai suivi. Je doute encore d'avoir bien fait. »"
+            ]
           ],
           "options": {
             "o-ask": "« Alors dis-moi. Qu'aurais-tu fait, toi ? »",
@@ -16096,8 +16415,14 @@
         "open": {
           "text": "{other} lève l'objet vers la lumière, comme pour le voir enfin. La voix est prudente.",
           "dialogue": [
-            ["other", "« Ça ? Ce n'est rien. Un vieux souvenir d'avant. »"],
-            ["other", "« D'avant tout ça. D'avant la route. »"]
+            [
+              "other",
+              "« Ça ? Ce n'est rien. Un vieux souvenir d'avant. »"
+            ],
+            [
+              "other",
+              "« D'avant tout ça. D'avant la route. »"
+            ]
           ],
           "options": {
             "o-ask": "« D'avant la route ? Tu n'en parles jamais. »",
@@ -16130,7 +16455,10 @@
               "other",
               "« Il y a des choses qu'il vaut mieux laisser où elles sont. »"
             ],
-            ["other", "« Tu me regarderais autrement. Tout le monde le fait. »"]
+            [
+              "other",
+              "« Tu me regarderais autrement. Tout le monde le fait. »"
+            ]
           ],
           "options": {
             "g-promise": "« Rien de ce que tu diras ce soir ne changera la route que nous partageons. »",
@@ -16159,8 +16487,14 @@
         "tells": {
           "text": "{other} regarde l'objet, puis {actor}. Quand les mots viennent, ils viennent tous d'un coup.",
           "dialogue": [
-            ["other", "« Je n'ai jamais raconté ça à personne sur la route. »"],
-            ["other", "« Mais tu l'as bien mérité. Alors écoute. »"]
+            [
+              "other",
+              "« Je n'ai jamais raconté ça à personne sur la route. »"
+            ],
+            [
+              "other",
+              "« Mais tu l'as bien mérité. Alors écoute. »"
+            ]
           ],
           "options": {
             "x-listen": "« Je suis là. Raconte. »",
@@ -16219,7 +16553,10 @@
         "open": {
           "text": "{other} fixe les arbres sombres. Le rêve est encore tout proche, à le voir.",
           "dialogue": [
-            ["other", "« Toujours le même. Toujours la même porte. »"],
+            [
+              "other",
+              "« Toujours le même. Toujours la même porte. »"
+            ],
             [
               "other",
               "« Je l'ouvre, je sais ce qu'il y a derrière, et je l'ouvre quand même. »"
@@ -16252,8 +16589,14 @@
         "guarded": {
           "text": "{other} secoue la tête et serre la couverture. Le tremblement ne s'est pas tout à fait arrêté.",
           "dialogue": [
-            ["other", "« Le dire à voix haute, c'est le rendre réel. »"],
-            ["other", "« Je ne veux pas qu'il me suive aussi le jour. »"]
+            [
+              "other",
+              "« Le dire à voix haute, c'est le rendre réel. »"
+            ],
+            [
+              "other",
+              "« Je ne veux pas qu'il me suive aussi le jour. »"
+            ]
           ],
           "options": {
             "g-promise": "« Quoi que ce soit, tu ne l'affronteras pas sans nous. »",
@@ -16282,7 +16625,10 @@
         "tells": {
           "text": "{other} ramène ses genoux contre soi et parle au feu, pas à {actor}. La voix est très basse.",
           "dialogue": [
-            ["other", "« Ce n'est pas un rêve, pas vraiment. C'est arrivé. »"],
+            [
+              "other",
+              "« Ce n'est pas un rêve, pas vraiment. C'est arrivé. »"
+            ],
             [
               "other",
               "« Et je n'ai jamais dit à âme qui vive ce que j'ai trouvé là. »"
@@ -16345,8 +16691,14 @@
         "open": {
           "text": "{other} serre la tasse dans ses deux mains et regarde le thé, pas {actor}. Les premiers mots sont raides.",
           "dialogue": [
-            ["other", "« Merci. Pour le thé. »"],
-            ["other", "« Ces derniers jours ont été longs. »"]
+            [
+              "other",
+              "« Merci. Pour le thé. »"
+            ],
+            [
+              "other",
+              "« Ces derniers jours ont été longs. »"
+            ]
           ],
           "options": {
             "o-ask": "« Est-ce que je t'ai fait quelque chose ? »",
@@ -16375,8 +16727,14 @@
         "guarded": {
           "text": "{other} repose la tasse sur la pierre. Le silence des derniers jours est revenu.",
           "dialogue": [
-            ["other", "« Tu as dit des choses. Je ne les ai pas oubliées. »"],
-            ["other", "« Le thé ne répare pas ça. »"]
+            [
+              "other",
+              "« Tu as dit des choses. Je ne les ai pas oubliées. »"
+            ],
+            [
+              "other",
+              "« Le thé ne répare pas ça. »"
+            ]
           ],
           "options": {
             "g-promise": "« J'ai eu tort de les dire. Je les retire. »",
@@ -16405,8 +16763,14 @@
         "tells": {
           "text": "{other} reprend la tasse et sourit presque. Le thé est tiède, et cela ne gêne personne.",
           "dialogue": [
-            ["other", "« J'étais en colère. Pas seulement contre toi. »"],
-            ["other", "« Tu étais juste la personne la plus proche. »"]
+            [
+              "other",
+              "« J'étais en colère. Pas seulement contre toi. »"
+            ],
+            [
+              "other",
+              "« Tu étais juste la personne la plus proche. »"
+            ]
           ],
           "options": {
             "x-listen": "« Contre qui d'autre étais-tu en colère ? »",
@@ -16465,8 +16829,14 @@
         "open": {
           "text": "{other} regarde la cape, puis {actor}. La fierté et le froid se disputent, et le froid l'emporte.",
           "dialogue": [
-            ["other", "« Je n'ai rien demandé. »"],
-            ["other", "« Mais elle est chaude. Je te l'accorde. »"]
+            [
+              "other",
+              "« Je n'ai rien demandé. »"
+            ],
+            [
+              "other",
+              "« Mais elle est chaude. Je te l'accorde. »"
+            ]
           ],
           "options": {
             "o-ask": "« On en parle, ou on gèle ? »",
@@ -16495,7 +16865,10 @@
         "guarded": {
           "text": "{other} serre la cape mais se détourne à moitié. La dispute est encore à vif.",
           "dialogue": [
-            ["other", "« Stupide pour toi, peut-être. »"],
+            [
+              "other",
+              "« Stupide pour toi, peut-être. »"
+            ],
             [
               "other",
               "« Tu n'as pas entendu ce que ça donnait de là où j'étais. »"
@@ -16528,8 +16901,14 @@
         "tells": {
           "text": "{other} se rapproche et partage un pan de la cape. Les mots viennent lentement, puis plus facilement.",
           "dialogue": [
-            ["other", "« Je croyais que tu n'avais plus confiance en moi. »"],
-            ["other", "« C'est ça qui m'a fait mal. Pas les mots. »"]
+            [
+              "other",
+              "« Je croyais que tu n'avais plus confiance en moi. »"
+            ],
+            [
+              "other",
+              "« C'est ça qui m'a fait mal. Pas les mots. »"
+            ]
           ],
           "options": {
             "x-listen": "« J'ai confiance en toi. Depuis toujours. »",
@@ -16664,7 +17043,10 @@
               "other",
               "« Tu sais pourquoi je compte les points ? Parce que c'est toi qu'il vaut la peine de battre. »"
             ],
-            ["other", "« Personne d'autre ici ne me pousse autant. »"]
+            [
+              "other",
+              "« Personne d'autre ici ne me pousse autant. »"
+            ]
           ],
           "options": {
             "x-listen": "« Alors continue d'essayer. Je continuerai de gagner. »",
@@ -16799,7 +17181,10 @@
               "other",
               "« Si je fais la course avec toi, personne ne voit ma fatigue. »"
             ],
-            ["other", "« Tu es la seule personne à qui je peux le dire. »"]
+            [
+              "other",
+              "« Tu es la seule personne à qui je peux le dire. »"
+            ]
           ],
           "options": {
             "x-listen": "« Alors fais la course avec moi tous les jours. Je ne dirai rien. »",
@@ -16862,7 +17247,10 @@
               "other",
               "« Je repasse tout ce que nous savons. Quelque chose ne colle pas. »"
             ],
-            ["other", "« Regarde ça avec moi un instant. »"]
+            [
+              "other",
+              "« Regarde ça avec moi un instant. »"
+            ]
           ],
           "options": {
             "o-ask": "« Dis-moi ce que tu vois. »",
@@ -16927,8 +17315,14 @@
         "tells": {
           "text": "{other} pose la brindille sur un coin vide de la carte. La voix baisse, comme si l'ennemi pouvait entendre.",
           "dialogue": [
-            ["other", "« Voilà ce à quoi je reviens sans cesse. »"],
-            ["other", "« Écoute jusqu'au bout avant de répondre. »"]
+            [
+              "other",
+              "« Voilà ce à quoi je reviens sans cesse. »"
+            ],
+            [
+              "other",
+              "« Écoute jusqu'au bout avant de répondre. »"
+            ]
           ],
           "options": {
             "x-listen": "« Continue. Où chercherais-tu ? »",
@@ -16991,7 +17385,10 @@
               "other",
               "« Nous traquons depuis des jours. Je me demande si nous nous y prenons comme il faut. »"
             ],
-            ["other", "« Toi non plus, le sommeil ne vient pas ? »"]
+            [
+              "other",
+              "« Toi non plus, le sommeil ne vient pas ? »"
+            ]
           ],
           "options": {
             "o-ask": "« Qu'est-ce qui te travaille ? »",
@@ -17020,8 +17417,14 @@
         "guarded": {
           "text": "{other} hausse les épaules et remue les braises. Le doute est là, mais il se cache derrière un visage las.",
           "dialogue": [
-            ["other", "« Je peux me tromper. Je préfère ne pas nous égarer. »"],
-            ["other", "« Ce n'est qu'une impression, pour l'instant. »"]
+            [
+              "other",
+              "« Je peux me tromper. Je préfère ne pas nous égarer. »"
+            ],
+            [
+              "other",
+              "« Ce n'est qu'une impression, pour l'instant. »"
+            ]
           ],
           "options": {
             "g-promise": "« Personne ne te reprochera une idée. Tu as ma parole. »",
@@ -17050,8 +17453,14 @@
         "tells": {
           "text": "{other} se détourne enfin de l'obscurité et fait face au feu. Ce qui mûrissait est prêt à être dit.",
           "dialogue": [
-            ["other", "« Bon. Voilà ce que je pense. »"],
-            ["other", "« Nous prenons tout ça par le mauvais bout. »"]
+            [
+              "other",
+              "« Bon. Voilà ce que je pense. »"
+            ],
+            [
+              "other",
+              "« Nous prenons tout ça par le mauvais bout. »"
+            ]
           ],
           "options": {
             "x-listen": "« Dis-moi où tu chercherais d'abord. »",
@@ -17089,6 +17498,484 @@
         "Les braises retombent, et la nuit continue.",
         "Quelqu'un nourrit le feu une dernière fois. L'obscurité est de nouveau calme."
       ]
+    },
+    "rv-meet-27": {
+      "nodes": {
+        "start": {
+          "text": "La compagnie aperçue de loin ces derniers jours campe maintenant au carrefour, autour d’un feu bien plus grand que nécessaire. Sa bannière claque au vent au-dessus des tentes. Son capitaine accueille la compagnie d’un sourire qui ne monte pas jusqu’aux yeux. Ils visent le même prix, et tiennent à ce que tout le monde le sache.",
+          "options": {
+            "share": "Partager le feu et écouter",
+            "warn": "Les avertir de passer leur chemin"
+          },
+          "outcomes": {
+            "share": {
+              "critical-success": "{actor} laisse {rival} se vanter toute la soirée, et entend plus qu’ils ne voulaient en dire. Des rivaux désormais, mais utiles.",
+              "success": "On échange des histoires, et des mensonges aussi. {Rival} partent à l’aube, avec une heure d’avance.",
+              "failure": "{Rival} écoutent plus qu’ils ne parlent. Au matin, ils sont partis, avec la meilleure piste de la compagnie.",
+              "critical-failure": "Une amicale partie de dés vide la bourse de la compagnie. {Rival} s’en vont en riant, loin devant."
+            },
+            "warn": {
+              "critical-success": "{actor} parle doucement et le capitaine cesse de sourire. {Rival} prennent le chemin le plus long.",
+              "success": "L’avertissement est entendu, moqué, et retenu. {Rival} reviendront.",
+              "failure": "{Rival} prennent l’avertissement pour un défi. Ils partent les premiers.",
+              "critical-failure": "Les lames sortent. {actor} prend une entaille, et {rival} partent avec de l’avance et une rancune."
+            }
+          },
+          "dialogue": [
+            [
+              "rival",
+              "« Même route, même trophée, même feu. Asseyez-vous donc. Nous ne mordons pas avant le petit-déjeuner. »"
+            ],
+            [
+              "actor",
+              "« Et après le petit-déjeuner ? »"
+            ],
+            [
+              "rival",
+              "« Après le petit-déjeuner, que le plus rapide gagne. »"
+            ]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie connaît ses rivaux, et un peu de leurs plans.",
+        "success": "La compagnie sait qu’elle a des rivaux sur la route.",
+        "failure": "Les rivaux ont de l’avance sur la route.",
+        "critical-failure": "Les rivaux ont de l’avance, et ils ont emporté quelque chose."
+      }
+    },
+    "rv-glimpse-dust": {
+      "nodes": {
+        "start": {
+          "text": "Loin devant sur la route, un nuage de poussière s’élève et ne retombe pas : des cavaliers, nombreux, qui vont du même côté que la compagnie, et plus vite. {actor} plisse les yeux contre la lumière. Personne ne voyage en si grand nombre sur cette route pour le plaisir. Qui que ce soit, ces gens savent où ils vont.",
+          "options": {
+            "watch": "Les observer jusqu’à ce qu’ils disparaissent",
+            "push": "Hausser les épaules et avancer"
+          },
+          "outcomes": {
+            "watch": {
+              "critical-success": "{actor} compte les chevaux, lit la bannière et repère où ils quittent la route. Une autre compagnie, qui sait quelque chose que la compagnie ignore.",
+              "success": "{actor} distingue une bannière et une douzaine de cavaliers. Une autre compagnie, sur la même route.",
+              "failure": "La poussière cache tout, sauf la vitesse. Quelqu’un d’autre est sur cette route, et pressé.",
+              "critical-failure": "{actor} observe trop longtemps et la compagnie perd le jour. Qui que ce soit, ils ont une journée d’avance maintenant."
+            },
+            "push": {
+              "auto": "La poussière s’éloigne et disparaît. Ce ne sera pas la dernière fois."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie sait que quelqu’un d’autre vise le même prix.",
+        "success": "La compagnie sait que quelqu’un d’autre est sur la route.",
+        "failure": "Quelqu’un est devant, et la compagnie ignore qui.",
+        "critical-failure": "Quelqu’un est devant, et la compagnie a perdu une journée à le regarder.",
+        "auto": "Quelqu’un est devant sur la route."
+      }
+    },
+    "rv-glimpse-ashes": {
+      "nodes": {
+        "start": {
+          "text": "Dans un creux à l’écart du sentier, {actor} trouve un foyer encore tiède, une douzaine de couches marquées dans l’herbe et des empreintes de chevaux ferrés. Ceux qui ont campé ici sont partis à l’aube, et en bon ordre. Pas des brigands : les brigands n’enterrent pas leurs restes. Quelqu’un a une journée d’avance, et de l’organisation.",
+          "options": {
+            "watch": "Lire le camp pour savoir qui ils sont",
+            "push": "Laisser les cendres et continuer"
+          },
+          "outcomes": {
+            "watch": {
+              "critical-success": "Un fanion déchiré, une boucle cassée, un bout de carte coincé sous une pierre : {actor} connaît maintenant leurs couleurs, et leur destination. La même.",
+              "success": "Des soldats, ou quelque chose d’approchant, bien nourris et bien armés. Une autre compagnie, devant.",
+              "failure": "Les traces ne disent pas grand-chose, sinon qu’ils étaient nombreux et sûrs de leur route. Devant, donc, et sûrs d’eux.",
+              "critical-failure": "Une fausse piste entraîne {actor} hors du creux, et la journée est perdue. Les cendres sont froides quand la compagnie revient."
+            },
+            "push": {
+              "auto": "Les cendres refroidissent derrière la compagnie. Quelqu’un d’autre rôde par ici."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie connaît les couleurs de ses rivaux, et leur route.",
+        "success": "La compagnie sait qu’une autre compagnie la précède.",
+        "failure": "Quelqu’un a campé ici, en nombre, et il est devant.",
+        "critical-failure": "Une journée perdue sur une fausse piste, et quelqu’un devant.",
+        "auto": "Quelqu’un rôde par ici, devant la compagnie."
+      }
+    },
+    "rv-glimpse-inn": {
+      "nodes": {
+        "start": {
+          "text": "Dans une auberge au bord de la route, on ne parle que d’une autre bande passée la veille : elle a payé en or, demandé la même route et ri de quiconque voulait l’en dissuader. {actor} écoute depuis un coin. L’aubergiste compte encore leur or. Personne d’autre dans la salle ne semble les apprécier.",
+          "options": {
+            "watch": "Interroger l’aubergiste à leur sujet",
+            "push": "Finir le repas et repartir"
+          },
+          "outcomes": {
+            "watch": {
+              "critical-success": "L’aubergiste parle volontiers : le nom de leur capitaine, leur nombre, et la question même qu’ils ont posée. {actor} sait ce qu’ils cherchent. Le même prix.",
+              "success": "Une bande de mines dures et de bonnes bottes, dit l’aubergiste, qui cherche la même chose que tout le monde. Il crache par terre après l’avoir dit.",
+              "failure": "L’aubergiste a été payé pour les oublier, et s’en acquitte plutôt bien. L’or achète le silence sur cette route.",
+              "critical-failure": "Les questions sont remarquées. À la nuit, toute la route sait qu’une deuxième bande s’enquiert de la première, et la compagnie tarde à repartir."
+            },
+            "push": {
+              "auto": "La compagnie mange et s’en va. Les bavardages la suivent jusqu’à la porte."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie sait qui sont ses rivaux, et ce qu’ils cherchent.",
+        "success": "La compagnie sait qu’une autre bande cherche la même chose.",
+        "failure": "Une autre bande est passée, et personne n’en dira plus.",
+        "critical-failure": "Une autre bande est devant, et la route sait que la compagnie la suit.",
+        "auto": "Une autre bande est passée la veille."
+      }
+    },
+    "cast-stranger-ford": {
+      "nodes": {
+        "start": {
+          "text": "La rivière est haute et le gué a disparu sous l’eau brune. {npc}, {npcRole}, attend sur un rocher au bord de l’eau et propose de faire traverser la compagnie pour six pièces d’argent. Sans guide, le prochain pont est à une journée. L’eau semble froide et rapide. Personne d’autre ne propose ses services.",
+          "options": {
+            "pay": "Payer le prix demandé",
+            "haggle": "Faire baisser le prix",
+            "promise": "Promettre de payer au retour"
+          },
+          "outcomes": {
+            "pay": {
+              "auto": "{npc} compte les pièces deux fois, sourit et fait traverser la compagnie sans un faux pas. De l’argent bien dépensé."
+            },
+            "haggle": {
+              "critical-success": "{actor} parle si bien que la négociation tourne au rire : {npc} prend deux pièces et décrit la route à venir pour rien. Une bonne affaire pour tout le monde.",
+              "success": "{npc} cède, mais le sourire se fait mince. La traversée est silencieuse.",
+              "failure": "{npc} ne bouge pas d’un sou, et {actor} finit par payer. La rivière, elle, s’en moque.",
+              "critical-failure": "Le ton monte. {npc} s’en va, et la compagnie cherche son chemin seule, lentement."
+            },
+            "promise": {
+              "auto": "{npc} croit la compagnie sur parole et la fait traverser. La compagnie n’a aucune intention de repasser par ici."
+            }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "« Six pièces d’argent, et vous gardez les bottes sèches. La rivière ne marchande pas, et moi non plus. »"
+            ],
+            [
+              "actor",
+              "« Et si on vous paie au retour ? »"
+            ],
+            [
+              "npc",
+              "« Tout le monde dit qu’il reviendra. »"
+            ]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "La rivière est franchie, et {npc} se sépare de la compagnie en bons termes.",
+        "success": "La rivière est franchie, et {npc} n’a pas aimé le prix.",
+        "failure": "La rivière est franchie, au prix fort.",
+        "critical-failure": "La rivière est franchie par le long chemin, et {npc} en garde de l’amertume.",
+        "auto": "La rivière est franchie.",
+        "promise": {
+          "auto": "La rivière est franchie sur une promesse que la compagnie ne tiendra pas."
+        }
+      }
+    },
+    "cast-stranger-race": {
+      "nodes": {
+        "start": {
+          "text": "{npc}, {npcRole}, suit le même chemin, avec la même hâte : il y a une source au sommet du col, et une seule saison sèche d’eau dedans. {npc} adresse un sourire à la compagnie et presse le pas. Le chemin est étroit et raide. Qui arrive le premier boit le premier, et peut-être seul.",
+          "options": {
+            "race": "Courir jusqu’à la source",
+            "share": "Proposer de partager l’eau"
+          },
+          "outcomes": {
+            "race": {
+              "critical-success": "{actor} atteint la source avec du souffle à revendre et remplit toutes les gourdes. {npc} arrive devant une eau boueuse, sans un mot.",
+              "success": "{actor} arrive en premier. {npc} suit et boit ce qui reste, lentement.",
+              "failure": "{npc} gagne sans peine et, à la surprise de tous, laisse largement de quoi boire. Il y avait assez d’eau, finalement.",
+              "critical-failure": "{actor} glisse dans les éboulis et finit en boitant. Au sommet, {npc} attend avec inquiétude."
+            },
+            "share": {
+              "critical-success": "L’offre touche {npc}, qui parle pendant toute la montée de ce qui attend au-delà du col. La montée en paraît plus courte.",
+              "success": "La montée se fait ensemble, et l’eau se boit ensemble. C’est une heure agréable.",
+              "failure": "L’offre n’inspire pas confiance, et {npc} garde l’autre bord du chemin. L’eau est partagée quand même.",
+              "critical-failure": "L’offre passe pour une ruse, et {npc} file en tête sans attendre. La source est à moitié vide à l’arrivée de la compagnie."
+            }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "« Il y a de l’eau pour une personne là-haut. Deux, si elles sont minces. »"
+            ],
+            [
+              "actor",
+              "« Alors il faudra faire vite. »"
+            ]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "Le col est franchi, et la source était pour la compagnie.",
+        "success": "Le col est franchi.",
+        "failure": "Le col est franchi, derrière un marcheur plus rapide.",
+        "critical-failure": "Le col est franchi, douloureusement.",
+        "share": {
+          "critical-success": "Le col est franchi avec une nouvelle amitié.",
+          "success": "Le col est franchi de concert.",
+          "failure": "Le col est franchi côte à côte, mais chacun pour soi.",
+          "critical-failure": "Le col est franchi, et quelqu’un pense moins de bien de la compagnie."
+        }
+      }
+    },
+    "cast-stranger-boast": {
+      "nodes": {
+        "start": {
+          "text": "Au feu d’un relais, {npc}, {npcRole}, raconte à toute la salle une longue et bruyante histoire de bravoure où {npc} tient toujours le beau rôle. La salle en a assez. Quelqu’un regarde {actor}, en espérant une réplique. Le feu crépite. Tout le monde attend.",
+          "options": {
+            "mock": "Faire rire la salle de l’histoire",
+            "drink": "Offrir à boire et écouter",
+            "ignore": "Laisser passer"
+          },
+          "outcomes": {
+            "mock": {
+              "critical-success": "{actor} reprend l’histoire en en montrant tous les trous. La salle hurle de rire. {npc} rit aussi, trop tard, et n’oublie pas.",
+              "success": "{actor} glisse un mot sec, et la salle rit. {npc} rougit et se tait.",
+              "failure": "La plaisanterie tombe à plat, et {npc} lance un regard noir par-dessus le feu. Personne ne rit.",
+              "critical-failure": "Toute la salle prend le parti du récit, et {npc} savoure. La compagnie paraît mesquine, et tout le monde l’a vu."
+            },
+            "drink": {
+              "auto": "Une coupe de quelque chose de chaud, et l’histoire s’améliore. {npc} apprécie d’avoir un public."
+            },
+            "ignore": {
+              "auto": "L’histoire continue, encore et encore. La compagnie s’endort avant la fin."
+            }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "« Et c’est là que j’ai dit à l’ours : pas aujourd’hui, l’ami. Pas aujourd’hui. »"
+            ],
+            [
+              "actor",
+              "« Et qu’a répondu l’ours ? »"
+            ]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "La soirée finit dans les rires, surtout aux dépens de quelqu’un.",
+        "success": "La soirée finit avec une voix de moins.",
+        "failure": "La soirée finit sur un regard froid par-dessus le feu.",
+        "critical-failure": "La soirée finit mal pour le nom de la compagnie.",
+        "auto": "La soirée s’achève."
+      }
+    },
+    "cast-stranger-plea": {
+      "nodes": {
+        "start": {
+          "text": "{npc}, {npcRole}, fait signe à la compagnie de s’arrêter : une charrette est embourbée dans un fossé un peu à l’écart de la route, et le chargement sera perdu à la nuit. Cela coûterait à la compagnie presque une journée. Le fossé est profond, la boue plus encore. Le ciel tourne déjà au gris.",
+          "options": {
+            "help": "Pousser la charrette",
+            "later": "Promettre d’envoyer de l’aide depuis le prochain village",
+            "refuse": "Refuser et passer son chemin"
+          },
+          "outcomes": {
+            "help": {
+              "critical-success": "La charrette se dégage au premier effort. {npc} tient à partager son pain, et des nouvelles de la route.",
+              "success": "Il faut des heures, mais la charrette roule de nouveau. {npc} ne l’oubliera pas.",
+              "failure": "La charrette ne bouge pas. La journée est perdue, et le chargement aussi.",
+              "critical-failure": "L’essieu casse et coince {actor}. La journée est perdue, avec un bleu en prime."
+            },
+            "later": {
+              "auto": "{npc} remercie la compagnie et s’assoit pour attendre. Personne ne viendra."
+            },
+            "refuse": {
+              "auto": "{npc} regarde la compagnie s’éloigner sans un mot. La route paraît plus longue ensuite."
+            }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "« Je vous en prie. Une heure, deux au plus. Je vais tout perdre. »"
+            ],
+            [
+              "actor",
+              "« Et si nous n’avons pas cette heure ? »"
+            ]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "La charrette est dégagée, et la route s’en trouve plus amicale.",
+        "success": "La charrette est dégagée, et la journée passée.",
+        "failure": "La journée est passée, et rien n’est sauvé.",
+        "critical-failure": "La journée est passée, et quelqu’un est blessé.",
+        "auto": "La compagnie poursuit sa route.",
+        "later": {
+          "auto": "La compagnie poursuit sa route, en laissant une promesse derrière elle."
+        }
+      }
+    },
+    "cast-rival-unmask-road": {
+      "nodes": {
+        "start": {
+          "text": "Dans un tournant, {actor} surprend {npc} en grande conversation avec deux cavaliers, et en saisit la fin : la route de la compagnie, son nombre, sa prochaine étape. Des pièces changent de main. {npc} se retourne et aperçoit {actor}. Personne ne bouge pendant un long moment.",
+          "options": {
+            "confront": "Exiger de savoir qui paie",
+            "turn": "Lui donner de fausses nouvelles à vendre",
+            "let": "Laisser partir"
+          },
+          "outcomes": {
+            "confront": {
+              "critical-success": "{npc} craque et dit tout : qui paie, combien, et ce qu’on voulait savoir. C’est plus que la compagnie n’espérait.",
+              "success": "{npc} lâche un nom et un peu plus, puis s’éclipse. Il faudra s’en contenter.",
+              "failure": "{npc} ne dit rien et s’en va, avec un regard qui promet des ennuis. La compagnie reverra ce visage.",
+              "critical-failure": "Un couteau sort de nulle part et entaille {actor}. {npc} a disparu."
+            },
+            "turn": {
+              "critical-success": "{actor} laisse échapper une fausse route, avec soin. Quelque part, quelqu’un la paiera et partira dans la mauvaise direction.",
+              "success": "Un faux renseignement, semé. Il fera peut-être gagner un peu de temps à la compagnie.",
+              "failure": "{npc} perce la ruse à jour, et c’est la vérité qui sera vendue. Le piège ne se referme sur personne.",
+              "critical-failure": "La ruse est repérée, et l’histoire fait le tour de la route. Le soir venu, toute la route en rit."
+            },
+            "let": {
+              "auto": "{npc} s’en va, avec tout ce qu’il y avait à savoir. La route est un peu plus dangereuse désormais."
+            }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "« Ce n’est pas ce que vous croyez. »"
+            ],
+            [
+              "actor",
+              "« On dirait pourtant notre route, vendue. »"
+            ]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie sait qui la vendait, et à qui.",
+        "success": "La compagnie sait qui la vendait.",
+        "failure": "La compagnie sait qui la vendait, trop tard.",
+        "critical-failure": "La compagnie sait qui la vendait, et en saigne.",
+        "auto": "La compagnie sait qui la vendait.",
+        "turn": {
+          "critical-success": "Une fausse route file vers les rivaux de la compagnie.",
+          "success": "Un faux renseignement est en route.",
+          "failure": "La vérité file vers les rivaux de la compagnie.",
+          "critical-failure": "La vérité est connue, et la ruse aussi."
+        }
+      }
+    },
+    "cast-rival-unmask-camp": {
+      "nodes": {
+        "start": {
+          "text": "Dans le gris de l’aube, un bruit léger réveille {actor} : {npc} fouille les sacs de la compagnie et lit les cartes à la lueur d’une lanterne voilée. Personne n’a demandé d’aide pour les cartes. La lanterne tremble. Les autres dorment encore.",
+          "options": {
+            "confront": "Exiger de savoir qui paie",
+            "turn": "Lui donner de fausses nouvelles à vendre",
+            "let": "Laisser partir"
+          },
+          "outcomes": {
+            "confront": {
+              "critical-success": "{npc} craque et dit tout : qui paie, combien, et ce qu’on voulait savoir. C’est plus que la compagnie n’espérait.",
+              "success": "{npc} lâche un nom et un peu plus, puis s’éclipse. Il faudra s’en contenter.",
+              "failure": "{npc} ne dit rien et s’en va, avec un regard qui promet des ennuis. La compagnie reverra ce visage.",
+              "critical-failure": "Un couteau sort de nulle part et entaille {actor}. {npc} a disparu."
+            },
+            "turn": {
+              "critical-success": "{actor} laisse échapper une fausse route, avec soin. Quelque part, quelqu’un la paiera et partira dans la mauvaise direction.",
+              "success": "Un faux renseignement, semé. Il fera peut-être gagner un peu de temps à la compagnie.",
+              "failure": "{npc} perce la ruse à jour, et c’est la vérité qui sera vendue. Le piège ne se referme sur personne.",
+              "critical-failure": "La ruse est repérée, et l’histoire fait le tour de la route. Le soir venu, toute la route en rit."
+            },
+            "let": {
+              "auto": "{npc} s’en va, avec tout ce qu’il y avait à savoir. La route est un peu plus dangereuse désormais."
+            }
+          },
+          "dialogue": [
+            [
+              "actor",
+              "« On cherche quelque chose ? »"
+            ],
+            [
+              "npc",
+              "« Juste le chemin. Comme vous. »"
+            ]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie sait qui la vendait, et à qui.",
+        "success": "La compagnie sait qui la vendait.",
+        "failure": "La compagnie sait qui la vendait, trop tard.",
+        "critical-failure": "La compagnie sait qui la vendait, et en saigne.",
+        "auto": "La compagnie sait qui la vendait.",
+        "turn": {
+          "critical-success": "Une fausse route file vers les rivaux de la compagnie.",
+          "success": "Un faux renseignement est en route.",
+          "failure": "La vérité file vers les rivaux de la compagnie.",
+          "critical-failure": "La vérité est connue, et la ruse aussi."
+        }
+      }
+    },
+    "cast-rival-unmask-paymaster": {
+      "nodes": {
+        "start": {
+          "text": "Le trésorier ivre d’une autre bande se vante près d’un feu du prix dérisoire des secrets de la compagnie, et nomme qui les vend : {npc}. Le lendemain matin, quand {actor} retrouve cette personne, le sourire a déjà disparu. Le camp s’éveille à peine. Il n’y a nulle part où fuir.",
+          "options": {
+            "confront": "Exiger de savoir qui paie",
+            "turn": "Lui donner de fausses nouvelles à vendre",
+            "let": "Laisser partir"
+          },
+          "outcomes": {
+            "confront": {
+              "critical-success": "{npc} craque et dit tout : qui paie, combien, et ce qu’on voulait savoir. C’est plus que la compagnie n’espérait.",
+              "success": "{npc} lâche un nom et un peu plus, puis s’éclipse. Il faudra s’en contenter.",
+              "failure": "{npc} ne dit rien et s’en va, avec un regard qui promet des ennuis. La compagnie reverra ce visage.",
+              "critical-failure": "Un couteau sort de nulle part et entaille {actor}. {npc} a disparu."
+            },
+            "turn": {
+              "critical-success": "{actor} laisse échapper une fausse route, avec soin. Quelque part, quelqu’un la paiera et partira dans la mauvaise direction.",
+              "success": "Un faux renseignement, semé. Il fera peut-être gagner un peu de temps à la compagnie.",
+              "failure": "{npc} perce la ruse à jour, et c’est la vérité qui sera vendue. Le piège ne se referme sur personne.",
+              "critical-failure": "La ruse est repérée, et l’histoire fait le tour de la route. Le soir venu, toute la route en rit."
+            },
+            "let": {
+              "auto": "{npc} s’en va, avec tout ce qu’il y avait à savoir. La route est un peu plus dangereuse désormais."
+            }
+          },
+          "dialogue": [
+            [
+              "npc",
+              "« Tout le monde vend quelque chose. Moi, je vous ai vendus. »"
+            ],
+            [
+              "actor",
+              "« Pour combien ? »"
+            ],
+            [
+              "npc",
+              "« Pas assez, apparemment. »"
+            ]
+          ]
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie sait qui la vendait, et à qui.",
+        "success": "La compagnie sait qui la vendait.",
+        "failure": "La compagnie sait qui la vendait, trop tard.",
+        "critical-failure": "La compagnie sait qui la vendait, et en saigne.",
+        "auto": "La compagnie sait qui la vendait.",
+        "turn": {
+          "critical-success": "Une fausse route file vers les rivaux de la compagnie.",
+          "success": "Un faux renseignement est en route.",
+          "failure": "La vérité file vers les rivaux de la compagnie.",
+          "critical-failure": "La vérité est connue, et la ruse aussi."
+        }
+      }
     }
   },
   "villains": {
@@ -17415,7 +18302,9 @@
       "dire": [
         "Un tournant grave. Ce qui s'est passé ici suivra la compagnie."
       ],
-      "escalation": ["Le malheur s'ajoute au malheur, et le pire arrive."],
+      "escalation": [
+        "Le malheur s'ajoute au malheur, et le pire arrive."
+      ],
       "death": [
         "La compagnie vient de perdre {actor}. Elle enterre un ami et repart, parce qu'il le faut."
       ],
@@ -17559,11 +18448,15 @@
       "announce-omen": [
         "Un signe fut donné, et la compagnie s’en souviendrait."
       ],
-      "announce-omen-fulfilled": ["Ce qui avait été annoncé arriva."],
+      "announce-omen-fulfilled": [
+        "Ce qui avait été annoncé arriva."
+      ],
       "announce-rival-ahead": [
         "{Rival} avaient désormais de l’avance sur la piste."
       ],
-      "announce-debt-due": ["{Creditor} n’avait pas oublié la dette."],
+      "announce-debt-due": [
+        "{Creditor} n’avait pas oublié la dette."
+      ],
       "announce-scheme-complete": [
         "Fini le temps de la patience : {villain} a achevé ce qui était commencé, et attend la compagnie.",
         "Le plan de l’ennemi est accompli. Plus rien à apprendre, seulement {villain} à affronter.",
@@ -17726,6 +18619,20 @@
       "announce-rumour-cold": [
         "La rumeur ne menait nulle part : celui qui l'a racontée se trompait, ou quelqu'un est passé avant.",
         "Rien ici ne ressemble à ce qu'on racontait à la taverne. La rumeur s'éteint comme les autres."
+      ],
+      "announce-rivalry": [
+        "{npc} n’a pas oublié ce qu’a fait la compagnie, et compte bien le lui faire payer.",
+        "Quelque part derrière, {npc} a choisi son camp, et ce n’est pas celui de la compagnie."
+      ],
+      "announce-rival-revealed": [
+        "Ainsi {npc} n’était pas une rencontre de hasard : chaque croisement était une vente.",
+        "Le masque glisse : {npc} travaillait pour les rivaux de la compagnie depuis le début."
+      ],
+      "announce-rival-won": [
+        "{npc} renonce à sa rancune. Pas une amitié, peut-être, mais plus une inimitié."
+      ],
+      "announce-rival-behind": [
+        "{Rival} avaient pris du retard sur la piste."
       ]
     },
     "epic": {
@@ -17748,7 +18655,9 @@
       "dire": [
         "Le destin lui-même se retourne contre la compagnie ! Résistera-t-elle à cette épreuve ?"
       ],
-      "escalation": ["Le malheur annoncé frappe enfin, implacable et absolu !"],
+      "escalation": [
+        "Le malheur annoncé frappe enfin, implacable et absolu !"
+      ],
       "death": [
         "La compagnie perd {actor} ! Que les bardes gravent ce nom dans la pierre des légendes !"
       ],
@@ -17852,7 +18761,9 @@
       "announce-move-ally": [
         "La trahison s’étend comme l’encre dans l’eau : {npc} sert désormais {villain} !"
       ],
-      "announce-scheme": ["Écoutez comme les ténèbres grandissent !"],
+      "announce-scheme": [
+        "Écoutez comme les ténèbres grandissent !"
+      ],
       "announce-returning": [
         "Des cendres de la défaite, {villain} revient, la vengeance au cœur !"
       ],
@@ -18051,6 +18962,18 @@
       "announce-rumour-cold": [
         "Le récit promettait des merveilles, et la route ne donne que le vent et le silence !",
         "Le destin se rit des histoires de taverne : il n'y a rien ici, rien du tout !"
+      ],
+      "announce-rivalry": [
+        "Un tort qu’on n’oublie pas devient un serment : {npc} se dresse contre la compagnie !"
+      ],
+      "announce-rival-revealed": [
+        "Voyez le visage sous le visage ! {npc} était l’œil des rivaux depuis le début !"
+      ],
+      "announce-rival-won": [
+        "La querelle est apaisée ! {npc} dépose sa rancune !"
+      ],
+      "announce-rival-behind": [
+        "Loin derrière, {rival} maudissaient la poussière soulevée par la compagnie !"
       ]
     },
     "sarcastic": {
@@ -18070,7 +18993,9 @@
         "Bon, ça s'est passé exactement aussi mal que prévu.",
         "Défaite. Côté positif, les attentes sont désormais très basses."
       ],
-      "dire": ["Ce n'était pas fameux. Que quelqu'un le note, pour l'enquête."],
+      "dire": [
+        "Ce n'était pas fameux. Que quelqu'un le note, pour l'enquête."
+      ],
       "escalation": [
         "Et quand on croyait que ça ne pouvait pas être pire. Si, ça pouvait."
       ],
@@ -18177,7 +19102,9 @@
       "announce-move-ally": [
         "{npc} a changé de camp. Pour être honnête, {villain} paie mieux."
       ],
-      "announce-scheme": ["Pendant que la compagnie traînait, {villain}, non."],
+      "announce-scheme": [
+        "Pendant que la compagnie traînait, {villain}, non."
+      ],
       "announce-returning": [
         "{villain}, vous vous souvenez ? L’ennemi que la compagnie a laissé filer ? Eh bien."
       ],
@@ -18205,12 +19132,18 @@
       "end-defeat-holds": [
         "{villain} possède les lieux. La compagnie possède quelques bleus."
       ],
-      "announce-omen": ["Et puis, bien sûr, un présage. Personne ne l’a noté."],
+      "announce-omen": [
+        "Et puis, bien sûr, un présage. Personne ne l’a noté."
+      ],
       "announce-omen-fulfilled": [
         "Vous vous rappelez ce truc de mauvais augure ? Eh bien."
       ],
-      "announce-rival-ahead": ["{Rival} menaient la course. Évidemment."],
-      "announce-debt-due": ["Devinez qui s’est souvenu du prêt."],
+      "announce-rival-ahead": [
+        "{Rival} menaient la course. Évidemment."
+      ],
+      "announce-debt-due": [
+        "Devinez qui s’est souvenu du prêt."
+      ],
       "announce-scheme-complete": [
         "Pendant que la compagnie prenait son temps, {villain} a terminé le travail. Prête ou non, ça arrive.",
         "Bonne nouvelle : plus d’indices à chercher. Mauvaise nouvelle : {villain} a fini de comploter.",
@@ -18370,6 +19303,19 @@
       "announce-rumour-cold": [
         "Nouvelle stupéfiante : une histoire racontée devant une bière bon marché n'était pas tout à fait vraie.",
         "Tout ce chemin pour une rumeur. Le tavernier doit bien rire, à l'heure qu'il est."
+      ],
+      "announce-rivalry": [
+        "Bravo : {npc} déteste désormais la compagnie. C’était mérité.",
+        "Et {npc} rejoint la longue liste des gens agacés par la compagnie."
+      ],
+      "announce-rival-revealed": [
+        "{npc} espionnait pour les rivaux. Qui l’eût cru ? Tout le monde, en fait."
+      ],
+      "announce-rival-won": [
+        "{npc} pardonne à la compagnie. Il fallait bien que quelqu’un soit raisonnable."
+      ],
+      "announce-rival-behind": [
+        "{Rival} ont pris du retard. Profitez-en tant que ça dure."
       ]
     }
   },
@@ -18649,7 +19595,9 @@
       "Ils se sont rencontrés par hasard, ou par quelque chose qui y ressemble. Demain, ils prendront la même route."
     ],
     "members": {
-      "one": ["Une seule personne prend la route :"],
+      "one": [
+        "Une seule personne prend la route :"
+      ],
       "many": [
         "Autour du feu, {count} compagnons :",
         "La compagnie compte {count} âmes :"
@@ -18992,7 +19940,9 @@
       "critical-success": [
         "{actor} monte une garde parfaite : la nuit passe sans un bruit, et tout le monde se réveille reposé."
       ],
-      "success": ["{actor} monte la garde. La nuit passe tranquillement."],
+      "success": [
+        "{actor} monte la garde. La nuit passe tranquillement."
+      ],
       "failure": [
         "{actor} somnole une heure. Au réveil, un renard a visité les provisions : quelques rations ont disparu."
       ],
@@ -19080,7 +20030,9 @@
             "share": [
               "L’inconnu mange, parle, et repart à l’aube avec une bénédiction. La route entendra du bien de la compagnie."
             ],
-            "send": ["L’inconnu hausse les épaules et repart dans la nuit."]
+            "send": [
+              "L’inconnu hausse les épaules et repart dans la nuit."
+            ]
           }
         }
       },
@@ -19922,7 +20874,9 @@
       "La porte se referme derrière la compagnie, et le bruit de la ville revient.",
       "La compagnie quitte le bâtiment, et la foule l'avale de nouveau."
     ],
-    "climax": ["La compagnie quitte {place}, et l'histoire continue."],
+    "climax": [
+      "La compagnie quitte {place}, et l'histoire continue."
+    ],
     "person": [
       "{npc} regarde partir la compagnie jusqu'au tournant de la route.",
       "{npc} lève la main en signe d'adieu, et la compagnie se remet en route.",
@@ -19954,7 +20908,9 @@
         "La journée est lumineuse sur {place}.",
         "Le soleil est haut, et l'air est immobile."
       ],
-      "rain": ["Il pleut sans relâche, et tout est mouillé."],
+      "rain": [
+        "Il pleut sans relâche, et tout est mouillé."
+      ],
       "fog": [
         "Même à midi, la brume est épaisse : difficile de voir à plus de quelques pas."
       ],
@@ -20448,7 +21404,8 @@
     "rival": {
       "met": "{Rival} convoitent le même trophée.",
       "ahead": "{Rival} ont pris de l’avance sur la piste.",
-      "behind": "{Rival} sont distancés, pour l’instant."
+      "behind": "{Rival} sont distancés, pour l’instant.",
+      "glimpsed": "Quelqu’un d’autre est sur la route, en quête du même prix."
     },
     "omen": "Un présage qui ne s’est pas encore accompli.",
     "standing": {
@@ -20476,6 +21433,9 @@
         ],
         "beaten": [
           "{Rival} se sont dispersés après leur dernière défaite. L’un d’eux offre encore à boire à la compagnie quand leurs routes se croisent."
+        ],
+        "glimpsed": [
+          "La compagnie aperçue sur la route ne fut jamais rencontrée. Certains disent qu’elle a atteint le prix la première ; personne n’en sait rien."
         ]
       }
     }
@@ -20768,8 +21728,12 @@
       "gained": [
         "Depuis ce jour, {actor} ne peut plus regarder un feu sans tressaillir."
       ],
-      "deepened": ["La peur du feu s’enracine plus profond chez {actor}."],
-      "eased": ["Les flammes effraient un peu moins {actor} désormais."],
+      "deepened": [
+        "La peur du feu s’enracine plus profond chez {actor}."
+      ],
+      "eased": [
+        "Les flammes effraient un peu moins {actor} désormais."
+      ],
       "overcome": [
         "{actor} peut de nouveau s’asseoir près d’un feu sans crainte."
       ],
@@ -20794,9 +21758,15 @@
       "gained": [
         "Depuis ce jour, {actor} ne peut plus regarder une eau profonde sans pâlir."
       ],
-      "deepened": ["La peur de l’eau profonde serre {actor} plus fort."],
-      "eased": ["L’eau profonde effraie un peu moins {actor} désormais."],
-      "overcome": ["{actor} peut de nouveau nager, et le fait en riant."],
+      "deepened": [
+        "La peur de l’eau profonde serre {actor} plus fort."
+      ],
+      "eased": [
+        "L’eau profonde effraie un peu moins {actor} désormais."
+      ],
+      "overcome": [
+        "{actor} peut de nouveau nager, et le fait en riant."
+      ],
       "epilogue": {
         "carried": [
           "{name} a choisi une maison loin de toute rivière, sans jamais dire pourquoi."
@@ -20821,12 +21791,16 @@
       "deepened": [
         "Les morts reviennent hanter {actor}, plus souvent qu’avant."
       ],
-      "eased": ["Les morts pèsent un peu moins sur {actor} désormais."],
+      "eased": [
+        "Les morts pèsent un peu moins sur {actor} désormais."
+      ],
       "overcome": [
         "{actor} peut regarder les morts en face, à présent, et leur souhaiter la paix."
       ],
       "epilogue": {
-        "carried": ["{name} a toujours dormi avec une lampe allumée."],
+        "carried": [
+          "{name} a toujours dormi avec une lampe allumée."
+        ],
         "overcome": [
           "{name} entretient un cimetière aujourd’hui, et parle à ceux qui y dorment."
         ]
@@ -20844,8 +21818,12 @@
       "gained": [
         "Depuis ce jour, {actor} ne peut plus regarder en bas, d’où que ce soit."
       ],
-      "deepened": ["La peur du vide resserre son emprise sur {actor}."],
-      "eased": ["Le vide effraie un peu moins {actor} désormais."],
+      "deepened": [
+        "La peur du vide resserre son emprise sur {actor}."
+      ],
+      "eased": [
+        "Le vide effraie un peu moins {actor} désormais."
+      ],
       "overcome": [
         "{actor} peut de nouveau se tenir au bord d’une corniche et profiter de la vue."
       ],
@@ -20867,9 +21845,15 @@
         "Trop de monde, trop près : {actor} respire à peine.",
         "{actor} garde un œil sur la sortie la plus proche."
       ],
-      "gained": ["Depuis ce jour, {actor} ne supporte plus la foule."],
-      "deepened": ["La foule pèse sur {actor} plus que jamais."],
-      "eased": ["La foule effraie un peu moins {actor} désormais."],
+      "gained": [
+        "Depuis ce jour, {actor} ne supporte plus la foule."
+      ],
+      "deepened": [
+        "La foule pèse sur {actor} plus que jamais."
+      ],
+      "eased": [
+        "La foule effraie un peu moins {actor} désormais."
+      ],
       "overcome": [
         "{actor} peut de nouveau traverser un marché sans que son cœur s’emballe."
       ],
@@ -20894,13 +21878,19 @@
       "gained": [
         "Depuis ce jour, {actor} ne supporte plus une porte fermée la nuit."
       ],
-      "deepened": ["Les lieux clos effraient {actor} plus que jamais."],
-      "eased": ["Les lieux clos effraient un peu moins {actor} désormais."],
+      "deepened": [
+        "Les lieux clos effraient {actor} plus que jamais."
+      ],
+      "eased": [
+        "Les lieux clos effraient un peu moins {actor} désormais."
+      ],
       "overcome": [
         "{actor} peut de nouveau ramper dans un tunnel sans paniquer."
       ],
       "epilogue": {
-        "carried": ["{name} a toujours dormi à la belle étoile, même l’hiver."],
+        "carried": [
+          "{name} a toujours dormi à la belle étoile, même l’hiver."
+        ],
         "overcome": [
           "{name} guide les voyageurs dans les vieilles mines aujourd’hui, lampe à la main."
         ]
@@ -20915,7 +21905,9 @@
         "{actor} s’en sort d’une seule main, mais de justesse.",
         "{actor} s’aide des dents, du genou et du moignon, et cela ne suffit pas."
       ],
-      "gained": ["Le coup coûte une main à {actor}. Elle ne repoussera pas."],
+      "gained": [
+        "Le coup coûte une main à {actor}. Elle ne repoussera pas."
+      ],
       "deepened": [
         "Le moignon fait souffrir {actor} à chaque changement de temps."
       ],
@@ -20936,7 +21928,9 @@
       "gained": [
         "Le coup laisse à {actor} un œil qui ne voit plus que des ombres."
       ],
-      "deepened": ["{actor} sent son mauvais œil se voiler un peu plus."],
+      "deepened": [
+        "{actor} sent son mauvais œil se voiler un peu plus."
+      ],
       "epilogue": {
         "carried": [
           "{name} porte un bandeau orné d’un œil peint, et trouve cela très drôle."
@@ -20954,7 +21948,9 @@
       "gained": [
         "Le coup prive {actor} de sa voix. Seul un souffle sort encore."
       ],
-      "deepened": ["{actor} renonce même à chuchoter."],
+      "deepened": [
+        "{actor} renonce même à chuchoter."
+      ],
       "epilogue": {
         "carried": [
           "{name} parle avec les mains, et les enfants du village ont tous appris à répondre."
@@ -20965,11 +21961,15 @@
       "label": "Vœu de vérité",
       "hint": "Serment de ne jamais mentir : mentir romprait le vœu.",
       "blocked": "{actor} a juré de ne jamais mentir.",
-      "burden": ["{actor} pèse chaque mot."],
+      "burden": [
+        "{actor} pèse chaque mot."
+      ],
       "broke": [
         "{actor} ment, et le vœu se brise. Personne d’autre ne l’a entendu craquer, mais {actor}, si."
       ],
-      "gained": ["{actor} jure de ne plus jamais mentir, quoi qu’il en coûte."],
+      "gained": [
+        "{actor} jure de ne plus jamais mentir, quoi qu’il en coûte."
+      ],
       "deepened": [
         "{actor} renouvelle son vœu de vérité, plus solennellement qu’avant."
       ],
@@ -20993,8 +21993,12 @@
       "label": "Vœu de clémence",
       "hint": "Serment de ne jamais prendre une vie qui peut être épargnée : frapper pour tuer romprait le vœu.",
       "blocked": "{actor} a juré d’épargner toute vie qui peut l’être.",
-      "burden": ["{actor} retient chacun de ses coups."],
-      "broke": ["{actor} frappe pour tuer, et le vœu se brise avec le coup."],
+      "burden": [
+        "{actor} retient chacun de ses coups."
+      ],
+      "broke": [
+        "{actor} frappe pour tuer, et le vœu se brise avec le coup."
+      ],
       "gained": [
         "{actor} jure de ne plus jamais prendre une vie qui peut être épargnée."
       ],
@@ -21021,12 +22025,18 @@
       "label": "Vœu de pauvreté",
       "hint": "Serment de ne rien posséder au-delà de ce que la route exige : prendre de l’or romprait le vœu.",
       "blocked": "{actor} a juré de ne rien posséder.",
-      "burden": ["{actor} touche l’or comme s’il brûlait."],
-      "broke": ["{actor} prend l’or, et le vœu se brise."],
+      "burden": [
+        "{actor} touche l’or comme s’il brûlait."
+      ],
+      "broke": [
+        "{actor} prend l’or, et le vœu se brise."
+      ],
       "gained": [
         "{actor} jure de ne rien posséder au-delà de ce que la route exige."
       ],
-      "deepened": ["{actor} donne le peu qui reste, et jure de nouveau."],
+      "deepened": [
+        "{actor} donne le peu qui reste, et jure de nouveau."
+      ],
       "overcome": [
         "Le vœu a été tenu assez longtemps : il rend sa liberté à {actor}, avec honneur."
       ],
@@ -21057,8 +22067,12 @@
       "deepened": [
         "{actor} sent la malédiction s’enfoncer plus profond dans son sang."
       ],
-      "eased": ["La malédiction desserre son emprise sur {actor}."],
-      "overcome": ["{actor} sent son sang couler de nouveau, pur."],
+      "eased": [
+        "La malédiction desserre son emprise sur {actor}."
+      ],
+      "overcome": [
+        "{actor} sent son sang couler de nouveau, pur."
+      ],
       "epilogue": {
         "carried": [
           "{name} a porté la malédiction jusqu’au bout, et l’a maudite en retour chaque matin."
@@ -21077,10 +22091,18 @@
         "Le rêve de la nuit dernière colle encore à {actor}.",
         "{actor} revoit le rêve, les yeux grands ouverts."
       ],
-      "gained": ["Depuis, le même rêve vient chaque nuit visiter {actor}."],
-      "deepened": ["Les cauchemars empirent, et {actor} redoute le noir."],
-      "eased": ["Les cauchemars visitent {actor} moins souvent désormais."],
-      "overcome": ["{actor} dort de nouveau d’une traite."],
+      "gained": [
+        "Depuis, le même rêve vient chaque nuit visiter {actor}."
+      ],
+      "deepened": [
+        "Les cauchemars empirent, et {actor} redoute le noir."
+      ],
+      "eased": [
+        "Les cauchemars visitent {actor} moins souvent désormais."
+      ],
+      "overcome": [
+        "{actor} dort de nouveau d’une traite."
+      ],
       "epilogue": {
         "carried": [
           "{name} se réveille encore avant l’aube, chaque nuit, et écoute le noir."
@@ -21219,7 +22241,9 @@
       "small": [
         "Il y a aussi quelques pièces, de quoi payer un repas ou deux."
       ],
-      "good": ["Il y a aussi une bourse, et elle valait la peine."],
+      "good": [
+        "Il y a aussi une bourse, et elle valait la peine."
+      ],
       "rich": [
         "Il y a aussi une bourse bien lourde : la compagnie ne manquera de rien pendant un moment."
       ]
@@ -21228,15 +22252,34 @@
   "talk": {
     "said": "{actor} : {line}",
     "labels": {
-      "ask": ["« Dites-nous ce que vous savez. »", "« Qu’avez-vous vu ? »"],
-      "flatter": ["« Personne ne connaît ce pays mieux que vous. »"],
-      "press": ["« Il nous faut une réponse, et maintenant. »"],
-      "lie": ["« Nous ne sommes que des voyageurs, rien de plus. »"],
-      "promise": ["« Aidez-nous, et vous ne le regretterez pas. »"],
-      "threaten": ["« Il vaudrait mieux pour vous de parler. »"],
-      "offer": ["« Prenez ceci, pour votre peine. »"],
-      "silent": ["« Continuez. Nous écoutons. »"],
-      "leave": ["« Nous ne vous retenons pas plus longtemps. »"]
+      "ask": [
+        "« Dites-nous ce que vous savez. »",
+        "« Qu’avez-vous vu ? »"
+      ],
+      "flatter": [
+        "« Personne ne connaît ce pays mieux que vous. »"
+      ],
+      "press": [
+        "« Il nous faut une réponse, et maintenant. »"
+      ],
+      "lie": [
+        "« Nous ne sommes que des voyageurs, rien de plus. »"
+      ],
+      "promise": [
+        "« Aidez-nous, et vous ne le regretterez pas. »"
+      ],
+      "threaten": [
+        "« Il vaudrait mieux pour vous de parler. »"
+      ],
+      "offer": [
+        "« Prenez ceci, pour votre peine. »"
+      ],
+      "silent": [
+        "« Continuez. Nous écoutons. »"
+      ],
+      "leave": [
+        "« Nous ne vous retenons pas plus longtemps. »"
+      ]
     },
     "replies": {
       "ask": {
@@ -21246,7 +22289,9 @@
         "critical-success": [
           "{Person} répond aussitôt, et plus librement que prévu. La discussion prend un bon tour."
         ],
-        "success": ["{Person} réfléchit, puis répond. Les mots ont porté."],
+        "success": [
+          "{Person} réfléchit, puis répond. Les mots ont porté."
+        ],
         "failure": [
           "{Person} ne répond pas à cela. Les mots sont tombés à plat."
         ],
@@ -21261,7 +22306,9 @@
         "critical-success": [
           "{Person} répond aussitôt, et plus librement que prévu. La discussion prend un bon tour."
         ],
-        "success": ["{Person} réfléchit, puis répond. Les mots ont porté."],
+        "success": [
+          "{Person} réfléchit, puis répond. Les mots ont porté."
+        ],
         "failure": [
           "{Person} ne répond pas à cela. Les mots sont tombés à plat."
         ],
@@ -21276,7 +22323,9 @@
         "critical-success": [
           "{Person} répond aussitôt, et plus librement que prévu. La discussion prend un bon tour."
         ],
-        "success": ["{Person} réfléchit, puis répond. Les mots ont porté."],
+        "success": [
+          "{Person} réfléchit, puis répond. Les mots ont porté."
+        ],
         "failure": [
           "{Person} ne répond pas à cela. Les mots sont tombés à plat."
         ],
@@ -21291,7 +22340,9 @@
         "critical-success": [
           "{Person} répond aussitôt, et plus librement que prévu. La discussion prend un bon tour."
         ],
-        "success": ["{Person} réfléchit, puis répond. Les mots ont porté."],
+        "success": [
+          "{Person} réfléchit, puis répond. Les mots ont porté."
+        ],
         "failure": [
           "{Person} ne répond pas à cela. Les mots sont tombés à plat."
         ],
@@ -21306,7 +22357,9 @@
         "critical-success": [
           "{Person} répond aussitôt, et plus librement que prévu. La discussion prend un bon tour."
         ],
-        "success": ["{Person} réfléchit, puis répond. Les mots ont porté."],
+        "success": [
+          "{Person} réfléchit, puis répond. Les mots ont porté."
+        ],
         "failure": [
           "{Person} ne répond pas à cela. Les mots sont tombés à plat."
         ],
@@ -21321,7 +22374,9 @@
         "critical-success": [
           "{Person} répond aussitôt, et plus librement que prévu. La discussion prend un bon tour."
         ],
-        "success": ["{Person} réfléchit, puis répond. Les mots ont porté."],
+        "success": [
+          "{Person} réfléchit, puis répond. Les mots ont porté."
+        ],
         "failure": [
           "{Person} ne répond pas à cela. Les mots sont tombés à plat."
         ],
@@ -21336,7 +22391,9 @@
         "critical-success": [
           "{Person} répond aussitôt, et plus librement que prévu. La discussion prend un bon tour."
         ],
-        "success": ["{Person} réfléchit, puis répond. Les mots ont porté."],
+        "success": [
+          "{Person} réfléchit, puis répond. Les mots ont porté."
+        ],
         "failure": [
           "{Person} ne répond pas à cela. Les mots sont tombés à plat."
         ],
@@ -21351,7 +22408,9 @@
         "critical-success": [
           "{Person} répond aussitôt, et plus librement que prévu. La discussion prend un bon tour."
         ],
-        "success": ["{Person} réfléchit, puis répond. Les mots ont porté."],
+        "success": [
+          "{Person} réfléchit, puis répond. Les mots ont porté."
+        ],
         "failure": [
           "{Person} ne répond pas à cela. Les mots sont tombés à plat."
         ],
@@ -21366,7 +22425,9 @@
         "critical-success": [
           "{Person} répond aussitôt, et plus librement que prévu. La discussion prend un bon tour."
         ],
-        "success": ["{Person} réfléchit, puis répond. Les mots ont porté."],
+        "success": [
+          "{Person} réfléchit, puis répond. Les mots ont porté."
+        ],
         "failure": [
           "{Person} ne répond pas à cela. Les mots sont tombés à plat."
         ],
@@ -21455,21 +22516,66 @@
       ]
     },
     "titles": {
-      "hunted": ["Le Nom derrière le nom", "Un mandat jamais retiré"],
-      "crime": ["Ce qui fut fait cette nuit-là", "Une faute impayée"],
-      "bond": ["Le visage qu’on a laissé derrière", "Une promesse tenue tard"],
-      "dark": ["Le Prix du pacte", "Ce qui dort au-dedans"],
-      "debt": ["Ce qui est dû", "Le Dernier Paiement"],
-      "appetite": ["Encore une coupe", "La Route affamée"],
-      "fear": ["Face à la vieille peur", "L’Ombre dans l’esprit"],
-      "temper": ["Garder la tête froide", "L’Étincelle et l’amadou"],
-      "trust": ["Facile à croire", "Une dure leçon"],
-      "body": ["Ce que le corps permet", "Plus de force qu’avant"],
-      "seek": ["La Longue Recherche", "Une trace sur la route"],
-      "justice": ["Un tort réparé", "L’Heure des comptes"],
-      "kin": ["Le Chemin du retour", "Des nouvelles du pays"],
-      "build": ["Pierre après pierre", "Un lieu à soi"],
-      "glory": ["Un nom dans les chansons", "La Couronne des exploits"]
+      "hunted": [
+        "Le Nom derrière le nom",
+        "Un mandat jamais retiré"
+      ],
+      "crime": [
+        "Ce qui fut fait cette nuit-là",
+        "Une faute impayée"
+      ],
+      "bond": [
+        "Le visage qu’on a laissé derrière",
+        "Une promesse tenue tard"
+      ],
+      "dark": [
+        "Le Prix du pacte",
+        "Ce qui dort au-dedans"
+      ],
+      "debt": [
+        "Ce qui est dû",
+        "Le Dernier Paiement"
+      ],
+      "appetite": [
+        "Encore une coupe",
+        "La Route affamée"
+      ],
+      "fear": [
+        "Face à la vieille peur",
+        "L’Ombre dans l’esprit"
+      ],
+      "temper": [
+        "Garder la tête froide",
+        "L’Étincelle et l’amadou"
+      ],
+      "trust": [
+        "Facile à croire",
+        "Une dure leçon"
+      ],
+      "body": [
+        "Ce que le corps permet",
+        "Plus de force qu’avant"
+      ],
+      "seek": [
+        "La Longue Recherche",
+        "Une trace sur la route"
+      ],
+      "justice": [
+        "Un tort réparé",
+        "L’Heure des comptes"
+      ],
+      "kin": [
+        "Le Chemin du retour",
+        "Des nouvelles du pays"
+      ],
+      "build": [
+        "Pierre après pierre",
+        "Un lieu à soi"
+      ],
+      "glory": [
+        "Un nom dans les chansons",
+        "La Couronne des exploits"
+      ]
     },
     "aims": {
       "goal-relic": "la relique qui répare ce qui fut brisé",
@@ -21639,7 +22745,9 @@
         "weakness": [
           "{Figure} a nommé le tourment que porte {name}, et on ne peut plus l’ignorer."
         ],
-        "goal": ["{Figure} a parlé du vieux rêve, et {name} a repris la piste."]
+        "goal": [
+          "{Figure} a parlé du vieux rêve, et {name} a repris la piste."
+        ]
       },
       "advanced": {
         "past": [
@@ -21656,31 +22764,59 @@
         ]
       },
       "stalled": {
-        "past": ["Rien n’a bougé, mais rien n’est perdu."],
-        "weakness": ["Une longue journée, tenue sans rien gagner."],
-        "goal": ["La piste a attendu, inchangée."]
+        "past": [
+          "Rien n’a bougé, mais rien n’est perdu."
+        ],
+        "weakness": [
+          "Une longue journée, tenue sans rien gagner."
+        ],
+        "goal": [
+          "La piste a attendu, inchangée."
+        ]
       },
       "setback": {
-        "past": ["Le passé a frappé en retour, et du terrain a été perdu."],
-        "weakness": ["Le vieux tourment a gagné une manche."],
-        "goal": ["Le but s’est éloigné."]
+        "past": [
+          "Le passé a frappé en retour, et du terrain a été perdu."
+        ],
+        "weakness": [
+          "Le vieux tourment a gagné une manche."
+        ],
+        "goal": [
+          "Le but s’est éloigné."
+        ]
       },
       "resolved": {
-        "past": ["Le passé est enfin réglé, et {name} marche le cœur allégé."],
-        "weakness": ["{name} a dompté le vieux tourment."],
-        "goal": ["{name} a atteint le but d’une vie."]
+        "past": [
+          "Le passé est enfin réglé, et {name} marche le cœur allégé."
+        ],
+        "weakness": [
+          "{name} a dompté le vieux tourment."
+        ],
+        "goal": [
+          "{name} a atteint le but d’une vie."
+        ]
       },
       "betrayed": {
         "past": [
           "{name} a acheté le silence, et le passé a été vendu pour de l’or."
         ],
-        "weakness": ["{name} a cédé, et la faiblesse l’a emporté."],
-        "goal": ["{name} a vendu le rêve pour de l’or."]
+        "weakness": [
+          "{name} a cédé, et la faiblesse l’a emporté."
+        ],
+        "goal": [
+          "{name} a vendu le rêve pour de l’or."
+        ]
       },
       "abandoned": {
-        "past": ["{name} a tourné le dos au passé et l’a laissé dormir."],
-        "weakness": ["{name} a laissé ce combat pour une autre vie."],
-        "goal": ["{name} a fait demi-tour sur le dernier bout de route."]
+        "past": [
+          "{name} a tourné le dos au passé et l’a laissé dormir."
+        ],
+        "weakness": [
+          "{name} a laissé ce combat pour une autre vie."
+        ],
+        "goal": [
+          "{name} a fait demi-tour sur le dernier bout de route."
+        ]
       }
     },
     "honours": {

@@ -37,6 +37,7 @@ import {
 import { lieutenantsOf, schemeStage } from './campaignAdversary';
 import { createRandom } from './random';
 import { activeRival, openDebts, openFavours } from './campaignMarks';
+import { roleOf } from './campaignRivals';
 
 export type QuestView = {
   /** Undefined for arcs begun before the plot: the trail shows the goal only. */
@@ -338,7 +339,7 @@ const knowledgeOf = (
     .filter(Boolean);
   // Friendly allies and informants give a word of advice, the same one each time.
   const advice = castOf(campaign, arc).flatMap((member) => {
-    const lines = texts.advice[member.role];
+    const lines = texts.advice[roleOf(state, member)];
     if (!lines?.length || !isFriendly(state.attitudes[member.id] ?? 0))
       return [];
     return [

@@ -10,6 +10,7 @@ import {
   type Danger,
   type HandMove,
   type HandSource,
+  type RivalryWhy,
   type ThreadChange,
   type QuestRef,
   COMPANY_DIRE,
@@ -97,6 +98,17 @@ import {
   PLOT_RULES,
   rulesOf,
 } from './campaignPlot';
+import {
+  castRulesRivals,
+  hasStoryRivals,
+  isHiddenRival,
+  noteRivals,
+  raceRival,
+  roleOf,
+  startAttitudeOf,
+  storyCast,
+  unmask,
+} from './campaignRivals';
 import {
   longestAsleep,
   moveThread,
@@ -386,7 +398,7 @@ export const startCampaign = (
       {
         ...first,
         recruits: recruitsFor(seed, 0, members, [], pool),
-        cast: castFor(seed, 0, npcs, npcUse),
+        cast: castFor(seed, 0, npcs, npcUse, PLOT_RULES),
       },
     ],
     choices: [[]],
@@ -472,8 +484,11 @@ const ROLE_OCCUPATIONS: Record<CastRole, Occupation[]> = {
     Occupations.Sailor,
   ],
   traitor: [],
+  stranger: [],
 };
 ROLE_OCCUPATIONS.traitor = ROLE_OCCUPATIONS.ally;
+// Rules ≥ 27: a rival slot turned stranger keeps the trade drawn for it.
+ROLE_OCCUPATIONS.stranger = ROLE_OCCUPATIONS.rival;
 
 const BASE_ROLES: CastRole[] = ['ally', 'merchant', 'informant', 'rival'];
 
@@ -487,6 +502,8 @@ export const castFor = (
   arc: number,
   npcs: Npc[] = [],
   npcUse: Record<string, number> = {},
+  /** The arc's rules: from 27 on, rival slots are strangers or hidden rivals (spec 024). */
+  rules = 0,
 ): CastMember[] => {
   const random = createRandom(`${seed}:cast:${arc}`);
   const size = T.castMin + random.int(T.castMax - T.castMin + 1);
@@ -511,7 +528,7 @@ export const castFor = (
     left.splice(left.indexOf(npc), 1);
     fromSaved.set(place, npc);
   }
-  return roles.map((role, i) => {
+  const cast = roles.map((role, i): CastMember => {
     const id = `c${arc}-${i + 1}`;
     const saved = fromSaved.get(i);
     if (saved) {
@@ -526,11 +543,8 @@ export const castFor = (
     );
     return { id, npc, role };
   });
+  return castRulesRivals(rules) ? storyCast(seed, arc, cast) : cast;
 };
-
-/** A side character's attitude when the arc begins: allies (and hidden traitors) like the company, rivals do not. */
-const startAttitude = (role: CastRole) =>
-  role === 'ally' || role === 'traitor' ? 1 : role === 'rival' ? -1 : 0;
 
 /** An attitude in words (−3..+3). */
 export const attitudeWord = (value: number): AttitudeWord =>
@@ -572,7 +586,13 @@ const castFit = (
   const when = situation.when;
   if (!when?.cast) return undefined;
   const fitting = castOf(campaign, state.arc).filter((c) => {
-    if (!when.cast!.includes(c.role)) return false;
+    // Spec 024: the role played now (a hidden rival passes for a stranger); a reveal scene wants a hidden rival.
+    if (
+      when.hidden
+        ? !isHiddenRival(state, c)
+        : !when.cast!.includes(roleOf(state, c))
+    )
+      return false;
     // A traitor plays the ally until the twist unmasks them, once.
     if (c.role === 'traitor' && isRevealed(state, c.id)) return false;
     // Spec 020 stage 4: a hostage is not met on the road.
@@ -1362,6 +1382,7 @@ const WHEN_KEYS = [
   'distrusted',
   'townFaction',
   'thread',
+  'hidden',
 ] as const satisfies readonly (keyof SituationWhen)[];
 const WHENS = new WeakMap<Situation, SituationWhen>();
 /**
@@ -1652,6 +1673,8 @@ const poolFor = (
   if (!pool) {
     const situations = BY_STAGE[stage][climax ? 'climax' : 'other'].filter(
       (s) =>
+        // Spec 023: personal quest scenes have a draw of their own (`drawQuest`).
+        !s.when?.thread &&
         (!place || !s.places || s.places.includes(place as PlaceKind)) &&
         inRules(s, rules) &&
         (!act || actsOf(s).includes(act as Act)),
@@ -1700,16 +1723,14 @@ const drawQuest = (state: CampaignState, campaign: Campaign) => {
     (s) => inRules(s, rules) && fits(state, campaign, s, free),
   );
   if (!scenes.length) return false;
-  const members = [
-    ...new Set(scenes.flatMap((s) => fittingMembers(state, campaign, s))),
-  ];
+  // Who each scene could name, worked out once (replays draw here before every scene).
+  const fitting = scenes.map((s) => fittingMembers(state, campaign, s));
+  const members = [...new Set(fitting.flat())];
   const key = `${campaign.seed}:quest:${state.arc}:${state.situations}`;
   if (!questDrawn(state, members, key)) return false;
   const member = longestAsleep(state, members)[0];
   const told = threadOf(state, member)?.told ?? [];
-  const mine = scenes.filter((s) =>
-    fittingMembers(state, campaign, s).includes(member),
-  );
+  const mine = scenes.filter((_, i) => fitting[i].includes(member));
   const random = createRandom(`${key}:scene`);
   const situation = weightedPick(
     random,
@@ -1746,8 +1767,6 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
     const fitting: Situation[] = [];
     for (let i = 0; i < situations.length; i++) {
       if (state.told[ids[i]] === state.arc) continue;
-      // Spec 023: personal quest scenes have a draw of their own (`drawQuest`).
-      if (situations[i].when?.thread) continue;
       if (plain[i] ? free > 0 : fits(state, campaign, situations[i], free)) {
         fitting.push(situations[i]);
       }
@@ -2153,7 +2172,7 @@ const beginArc = (state: CampaignState, campaign: Campaign, arc: number) => {
   state.errand = undefined;
   // The arc's side characters (stage 5).
   for (const c of castOf(campaign, arc)) {
-    state.attitudes[c.id] ??= startAttitude(c.role);
+    state.attitudes[c.id] ??= startAttitudeOf(c.role, rulesOf(campaign, arc));
   }
   state.supplies = Math.max(
     state.supplies,
@@ -2282,6 +2301,8 @@ type Context = {
     | [Announcement, string]
     | [Announcement, string | undefined, Partial<Entry>]
   )[];
+  /** Spec 024: grievances the scene gave its side character (hidden). */
+  grievances?: { why: RivalryWhy; by: number }[];
 };
 
 /**
@@ -2746,6 +2767,10 @@ const applyEffect = (ctx: Context, effect: Effect) => {
   if (until !== undefined && rulesOf(ctx.campaign, state.arc) >= until) return;
   if (isMarkEffect(effect)) {
     applyMarkEffect(ctx, effect);
+  } else if ('grievance' in effect) {
+    // Spec 024: a wrong the scene's side character will remember (rules ≥ 27; read after the outcome).
+    if (ctx.cast && hasStoryRivals(state))
+      (ctx.grievances ??= []).push({ why: effect.why, by: effect.grievance });
   } else if ('regard' in effect) {
     // Spec 021 stage 5: a people, faction or ruler sees the company differently.
     ctx.applied.push(
@@ -3487,7 +3512,7 @@ const finishSituation = (
     !situation.when?.thread
   ) {
     const entry = state.log.findLast((e) => e.kind === 'situation');
-    if (entry) notePace(pace, campaign, state, entry);
+    if (entry) notePace(pace, campaign, state, entry, situation.aside);
     tellScheme(state, campaign);
   }
   if (isClimax(situation)) {
@@ -4028,6 +4053,7 @@ const resolveSituation = (
     state.revealed.push(`cast:${cast}`);
     announce(state, 'traitor', [], undefined, cast);
   }
+  storyRivals(state, campaign, situation, outcome, ctx, cast);
   expire(state);
   if (overIfNobody(state)) return true;
   if (duelMode) {
@@ -4044,6 +4070,52 @@ const resolveSituation = (
   }
   proceedAfter(state, campaign, situation, current, result, outcome);
   return true;
+};
+
+/**
+ * Spec 024 (rules ≥ 27): after an outcome, a hidden rival its scene unmasks is told; wrongs turn side characters into
+ * rivals and kindness may win them back (graded draws); the rival company's lead moves with the road's luck.
+ */
+const storyRivals = (
+  state: CampaignState,
+  campaign: Campaign,
+  situation: Situation,
+  outcome: Outcome,
+  ctx: Context,
+  cast: string | undefined,
+) => {
+  if (!hasStoryRivals(state)) return;
+  if (cast && situation.when?.hidden && unmask(state, cast)) {
+    announce(state, 'rival-revealed', [], undefined, cast);
+  }
+  const { turned, won } = noteRivals(
+    state,
+    campaign,
+    castOf(campaign, state.arc),
+    ctx.applied,
+    { cast, grievances: ctx.grievances ?? [] },
+  );
+  for (const t of turned)
+    announce(state, 'rivalry', [{ kind: 'rivalry', ...t }], undefined, t.cast);
+  for (const id of won)
+    announce(
+      state,
+      'rival-won',
+      [{ kind: 'rivalWon', cast: id }],
+      undefined,
+      id,
+    );
+  const raced = raceRival(state, campaign, situation, outcome, ctx.applied);
+  const rival = state.marks.rivals.at(-1);
+  if (raced && rival)
+    announce(
+      state,
+      raced === 'ahead' ? 'rival-ahead' : 'rival-behind',
+      [{ kind: 'rival', rival: rival.id, fortune: raced }],
+      undefined,
+      undefined,
+      { rival: rival.id },
+    );
 };
 
 /** Where the story goes once a scene's outcome is told: the next node, a newcomer, the town, or the scene's end. */
@@ -6628,7 +6700,7 @@ export const choose = (
           drawArc(campaign.seed, n, arcs, state.foes)),
         rules: PLOT_RULES,
         recruits: recruitsFor(campaign.seed, n, campaign.company, arcs, pool),
-        cast: castFor(campaign.seed, n, npcs, npcUse),
+        cast: castFor(campaign.seed, n, npcs, npcUse, PLOT_RULES),
       },
     ];
   }

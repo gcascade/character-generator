@@ -135,14 +135,22 @@ describe('campaign cast (spec 018 US3)', () => {
 
   it('starts allies (and hidden traitors) friendly, rivals wary', () => {
     const { campaign, state } = started(traitorSeed());
+    // From rules 27 (spec 024) a stored rival is hidden and starts neutral.
     for (const c of castOf(campaign, 0)) {
       const expected =
         c.role === 'rival'
-          ? -1
+          ? 0
           : c.role === 'ally' || c.role === 'traitor'
             ? 1
             : 0;
       expect(state.attitudes[c.id]).toBe(expected);
+    }
+    const older = structuredClone(campaign);
+    older.arcs[0].rules = 26;
+    older.arcs[0].cast = castFor(older.seed, 0);
+    const before = startState(older);
+    for (const c of castOf(older, 0)) {
+      if (c.role === 'rival') expect(before.attitudes[c.id]).toBe(-1);
     }
     expect(attitudeWord(-3)).toBe('hostile');
     expect(attitudeWord(-1)).toBe('wary');
@@ -178,6 +186,8 @@ describe('campaign cast (spec 018 US3)', () => {
     const { campaign, state } = started();
     const merchant = castIn(campaign, state, 'merchant');
     const copy = structuredClone(state);
+    // Older rules: a merchant offended this far never turns rival (spec 024).
+    copy.rules = 26;
     beginSituation(copy, campaign, 'cast-merchant-bargain');
     forceRoll(99);
     const next = choose(campaign, copy, optionIndex(copy, 'haggle')).state;

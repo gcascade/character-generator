@@ -27,7 +27,7 @@
   the company (`+1` per step), a debt to that person broken, an outcome effect `{ grievance: n, why }` tagged in
   content (`affront`, `race`, `promise`). After each finished scene (not errands, duels or camp talks) every cast
   member met in the arc with a grievance draws `happens(${seed}:rivalry:${index}:${cast}, grievance,
-  tuning.rivals.become)` (`rising`, hidden ceiling < 1); allies weigh a little less, traitors never. On a hit:
+tuning.rivals.become)` (`rising`, hidden ceiling < 1); allies weigh a little less, traitors never. On a hit:
   `state.rivals.rivalries[cast] = { why, since }` (why = the largest source), `announce-rivalry` names them once.
   A friendly attitude change on a rival draws `tuning.rivals.ease`: on a hit the rivalry ends (`announce-rival-won`).
 - **Rationale**: graded rule (no count felt), the reason comes from what the player did.
@@ -53,10 +53,18 @@
   success may put it behind and a failure ahead (`happens(${seed}:rival:race:${index}, 1, tuning.rivals.race)`, a
   critical counts double); told by `announce-rival-ahead` / `-behind` (words only). Scene effects keep working.
 
-### Measures (to fill after implementation)
+### Measures
 
-Simulation `campaign.rivals.sim.test.ts` over four-arc campaigns: rivals at first meeting (expected 0), rivals grown
-out of the story per campaign, ratio wronged / well-treated, entrance before every first meeting.
+Measured in `campaign.rivals.test.ts` (30 random four-arc campaigns, three members): rivals grown 24, in 18 of 30
+campaigns; hidden rivals unmasked 15; rival company met 12 times, always after a glimpse (13 under rules 26, so the
+entrance does not make it rarer). Nobody shown as a rival at first meeting by construction; a side character never
+wronged cannot turn (grievance 0).
+
+Clues (`campaign.clues.sim.test.ts`, about 975 arcs): strangers and glimpses first cost the trail its share (arcs with
+some clue 80.8% → 77.9%, through more arcs going cold: 135 → 177). Two fixes: stranger and glimpse options that go
+well may find a clue, as the older rival scenes did; and these scenes are asides for the pace (`Situation.aside`: they
+count as scenes but never make the trail colder). Measured after: 80.1% of arcs with some clue, 11.8% with all, 126
+arcs gone cold.
 
 ## Stages 2 and 3 (outline, planned later)
 

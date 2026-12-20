@@ -20,6 +20,7 @@ import type {
 import { MOVES } from '../types/campaign';
 import { arcOf, castOf, isHostile, situationById } from './campaign';
 import { rulesOf } from './campaignPlot';
+import { roleOf } from './campaignRivals';
 import { CAMPAIGN } from './data';
 import { createRandom } from './random';
 
@@ -112,7 +113,7 @@ export const hostageCandidates = (
 ): CastMember[] =>
   castOf(campaign, state.arc).filter(
     (c) =>
-      (c.role === 'ally' || c.role === 'informant') &&
+      (roleOf(state, c) === 'ally' || roleOf(state, c) === 'informant') &&
       !isHostile(state.attitudes[c.id] ?? 0),
   );
 
@@ -129,8 +130,8 @@ export const allyCandidates = (
       !isHostile(state.attitudes[c.id] ?? 0),
   );
   return [
-    ...unmet.filter((c) => c.role === 'rival'),
-    ...unmet.filter((c) => c.role !== 'rival'),
+    ...unmet.filter((c) => roleOf(state, c) === 'rival'),
+    ...unmet.filter((c) => roleOf(state, c) !== 'rival'),
   ];
 };
 

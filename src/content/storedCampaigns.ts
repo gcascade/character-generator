@@ -1,10 +1,12 @@
 import { z } from 'zod';
 import {
+  CAST_ROLES,
   MAX_COMPANY,
   MIN_COMPANY,
   type Arc,
   type Campaign,
   type CastMember,
+  type CastRole,
   type Member,
 } from '../types/campaign';
 import { castFor, drawArc, recruitsFor } from './campaign';
@@ -35,7 +37,7 @@ const castSchema = z
     id,
     npc: z.unknown(),
     sourceId: z.string().max(220).optional(),
-    role: z.enum(['ally', 'merchant', 'informant', 'rival', 'traitor']),
+    role: z.enum(CAST_ROLES as [CastRole, ...CastRole[]]),
   })
   .transform((cast): CastMember | undefined => {
     const npc = parseNpc(cast.npc);

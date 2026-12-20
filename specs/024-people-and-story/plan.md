@@ -27,14 +27,14 @@ seeded beats (rendering only).
 
 ## Constitution Check
 
-| Principle | Stage 1 |
-|-----------|---------|
-| I. Works without AI | All content from `src/data/`; no AI path. ✅ |
-| II. Content is data | Scenes, grievance weights and texts in campaign JSON (built by the Python builder). ✅ |
-| III. Everything tested | Engine unit tests, simulation, compat fixture, data and French tests, component tests. ✅ |
-| IV. Validate external inputs | `CastRole` append-only; links and storage accept the new role index (zod enum). ✅ |
-| V. Client side only | No backend. ✅ |
-| VI. Keep it simple | Reuses attitudes, `revealed`, marks' rival company, `happens`/`rising`. ✅ |
+| Principle                    | Stage 1                                                                                   |
+| ---------------------------- | ----------------------------------------------------------------------------------------- |
+| I. Works without AI          | All content from `src/data/`; no AI path. ✅                                              |
+| II. Content is data          | Scenes, grievance weights and texts in campaign JSON (built by the Python builder). ✅    |
+| III. Everything tested       | Engine unit tests, simulation, compat fixture, data and French tests, component tests. ✅ |
+| IV. Validate external inputs | `CastRole` append-only; links and storage accept the new role index (zod enum). ✅        |
+| V. Client side only          | No backend. ✅                                                                            |
+| VI. Keep it simple           | Reuses attitudes, `revealed`, marks' rival company, `happens`/`rising`. ✅                |
 
 No violation; post-design check unchanged.
 

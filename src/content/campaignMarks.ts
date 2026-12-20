@@ -136,7 +136,7 @@ export const sceneMarks = (
   let rival: string | undefined;
   if (when.rival || uses.rival) {
     rival = activeRival(state)?.id;
-    if (!rival && uses.rival && !when.rival) {
+    if (!rival && uses.rival && (!when.rival || when.rival === 'none')) {
       const met = new Set(state.marks.rivals.map((r) => r.id));
       const fresh = CAMPAIGN.rivals.filter((id) => !met.has(id));
       rival = random.pick(fresh.length ? fresh : CAMPAIGN.rivals);
@@ -311,8 +311,15 @@ export const applyMark = (
     if (!rival) return { applied: [] };
     const known = marks.rivals.find((r) => r.id === rival);
     if (effect.rival === 'met') {
+      // Rules ≥ 27: a company glimpsed from afar is met at last.
+      if (known?.fortune === 'glimpsed') known.fortune = 'met';
+      else if (known) return { applied: [] };
+      else marks.rivals.push({ id: rival, fortune: 'met', arc: state.arc });
+      return { applied: [{ kind: 'rival', rival, fortune: 'met' }] };
+    }
+    if (effect.rival === 'glimpsed') {
       if (known) return { applied: [] };
-      marks.rivals.push({ id: rival, fortune: 'met', arc: state.arc });
+      marks.rivals.push({ id: rival, fortune: 'glimpsed', arc: state.arc });
     } else if (known) {
       if (known.fortune === 'beaten' || known.fortune === effect.rival) {
         return { applied: [] };
@@ -378,7 +385,16 @@ export const markFits = (
   }
   if (when.rival) {
     const rival = activeRival(state);
-    if (!rival || (when.rival === 'ahead' && rival.fortune !== 'ahead')) {
+    // Rules ≥ 27: an entrance needs no company in the race; a first meeting needs one glimpsed; the rest one met.
+    if (when.rival === 'none') {
+      if (rival) return false;
+    } else if (when.rival === 'glimpsed') {
+      if (rival?.fortune !== 'glimpsed') return false;
+    } else if (
+      !rival ||
+      rival.fortune === 'glimpsed' ||
+      (when.rival === 'ahead' && rival.fortune !== 'ahead')
+    ) {
       return false;
     }
   }
@@ -412,7 +428,7 @@ export const markWeight = (situation: Situation) => {
   return when.debt ||
     when.favour ||
     when.standing ||
-    when.rival ||
+    (when.rival && when.rival !== 'none') ||
     when.omen ||
     when.injury ||
     when.sworn

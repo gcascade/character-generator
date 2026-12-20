@@ -841,6 +841,7 @@
   "campaign.cast.role.informant": "Informant",
   "campaign.cast.role.rival": "Rival",
   "campaign.cast.role.traitor": "Traitor",
+  "campaign.cast.role.stranger": "Stranger",
   "campaign.cast.fromCollection": "From My collection",
   "campaign.cast.save": "Save to My collection",
   "campaign.cast.saved": "Saved to My collection",
@@ -986,6 +987,9 @@
   "effect.rival.ahead": "Rivals ahead: {name}",
   "effect.rival.behind": "Rivals behind: {name}",
   "effect.rival.beaten": "Rivals beaten: {name}",
+  "effect.rival.glimpsed": "Rivals glimpsed: {name}",
+  "effect.rivalry": "{name} turns against the company",
+  "effect.rivalWon": "{name} lets the grudge go",
   "campaign.hint.rival": "Another company is after the same prize.",
   "effect.omen": "An omen",
   "effect.omen.fulfilled": "An omen comes true",
@@ -1002,6 +1006,7 @@
   "campaign.mark.rival.ahead": "Ahead",
   "campaign.mark.rival.behind": "Behind",
   "campaign.mark.rival.beaten": "Beaten",
+  "campaign.mark.rival.glimpsed": "Glimpsed from afar",
   "campaign.quest.side": "Side leads",
   "campaign.quest.hand": "Someone behind them",
   "campaign.quest.hand.named": "The hidden hand: {name}",
@@ -1183,5 +1188,11 @@
   "campaign.quest.personal.open": "Open {title}, the personal quest of {name}",
   "campaign.quest.personal.of": "{name}’s personal quest",
   "campaign.quest.personal.figure": "A meeting on the road: {figure}.",
-  "campaign.thread.chip": "Personal quest: {title}"
+  "campaign.thread.chip": "Personal quest: {title}",
+  "campaign.rivalry.hostile": "The company made an enemy of them.",
+  "campaign.rivalry.debt": "A debt owed to them was never paid.",
+  "campaign.rivalry.affront": "They have not forgotten an affront.",
+  "campaign.rivalry.race": "They lost a race to the company.",
+  "campaign.rivalry.promise": "The company broke its word to them.",
+  "campaign.rivalry.hidden": "They were working against the company all along."
 }
