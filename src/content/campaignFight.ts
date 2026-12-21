@@ -30,17 +30,19 @@ import { CAMPAIGN } from './data';
 import { createRandom } from './random';
 import type { Context } from './campaign';
 import {
-  T,
   afflict,
   announce,
+  arcOf,
   clash,
   finishSituation,
   flush,
+  freeMembers,
   overIfNobody,
   setDire,
+  situationDecision,
+  situationOf,
+  T,
 } from './campaign';
-import { freeMembers, situationDecision, situationOf } from './campaignMembers';
-import { arcOf } from './campaignDraw';
 
 // --- The duel (spec 021 stage 2, research R3) -------------------------------------
 

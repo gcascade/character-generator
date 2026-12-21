@@ -57,35 +57,31 @@ import { ARENA, CAMPAIGN, STARTING_ITEMS } from './data';
 import { createRandom } from './random';
 import type { Context } from './campaign';
 import {
-  HUB,
-  ITEMS,
-  T,
   announce,
   applyCost,
   applyEffect,
   castOf,
+  characterOf,
   contextFor,
-  flush,
-  isFriendly,
-  isHostile,
-  passDays,
-} from './campaign';
-import {
   drawSituation,
   fits,
+  flush,
+  freeMembers,
   hailRivals,
+  hasDire,
+  HUB,
   inRules,
+  isFriendly,
+  isHostile,
+  ITEMS,
+  passDays,
   placeRumour,
   samePlace,
-  startSituation,
-  weightedPick,
-} from './campaignDraw';
-import {
-  characterOf,
-  freeMembers,
-  hasDire,
   situationOf,
-} from './campaignMembers';
+  startSituation,
+  T,
+  weightedPick,
+} from './campaign';
 
 // --- Towns (stage 3, research R9) -------------------------------------------------
 
