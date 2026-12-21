@@ -311,7 +311,7 @@ describe('Arena page — match (spec 012 US2)', () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(lines);
   });
 
-  it('replays the same story, plays again with a new one, and goes back to the roster', async () => {
+  it('replays the same story', async () => {
     await start();
     await userEvent.click(
       screen.getByRole('button', { name: 'Skip to the end' }),
@@ -323,6 +323,13 @@ describe('Arena page — match (spec 012 US2)', () => {
     );
     expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual(
       story,
+    );
+  });
+
+  it('plays again with a new story and goes back to the roster', async () => {
+    await start();
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Skip to the end' }),
     );
     await userEvent.click(screen.getByRole('button', { name: 'Play again' }));
     expect(screen.getByRole('region', { name: 'Day 1' })).toBeInTheDocument();
