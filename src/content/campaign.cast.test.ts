@@ -225,6 +225,9 @@ describe('campaign cast (spec 018 US3)', () => {
     const seed = traitorSeed();
     const { campaign, state } = started(seed);
     const traitor = castIn(campaign, state, 'traitor');
+    // Spec 025 (rules 32): only a traitor the company has met can be unmasked.
+    expect(situationFits(state, campaign, 'cast-traitor-letter')).toBe(false);
+    state.acquainted = { [traitor.id]: 1 };
     expect(situationFits(state, campaign, 'cast-traitor-letter')).toBe(true);
     const copy = structuredClone(state);
     beginSituation(copy, campaign, 'cast-traitor-letter');

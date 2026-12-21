@@ -17800,6 +17800,3204 @@
         "critical-failure": "L’embuscade est rompue, à un prix, et la dette est payée.",
         "auto": "La compagnie est loin, et la dette est payée."
       }
+    },
+    "thread-past-meet-2": {
+      "nodes": {
+        "start": {
+          "text": "Dans une maison de passeur bondée, {figure} se fraie un chemin entre les bancs et s’arrête devant {actor}. Un doigt tapote une vieille pièce, de celles qu’on ne frappe plus depuis des années. C’est un souvenir d’une affaire ancienne : {past}. Et {theFigure} l’a gardée tout ce temps. Le passeur appelle pour la traversée, mais personne dans la compagnie ne bouge.",
+          "options": {
+            "own": "Assumer ce passé devant tout le monde",
+            "cover": "En rire comme d’une erreur"
+          },
+          "outcomes": {
+            "own": {
+              "critical-success": "{actor} prend la pièce et raconte toute l’histoire, simplement. {TheFigure} écoute jusqu’au bout et hoche la tête. Sur le bac, la compagnie se serre autour des siens.",
+              "success": "L’histoire sort, lentement, entre les bancs. {TheFigure} laisse un moyen d’être retrouvé et descend avant la traversée.",
+              "failure": "La vérité sort, et la moitié de la salle l’entend. Sur l’autre rive, des inconnus chuchotent déjà sur la compagnie.",
+              "critical-failure": "L’aveu tourne à la querelle, et le passeur ne veut pas d’histoires à bord. La compagnie paie pour traverser seule, sous des regards durs."
+            },
+            "cover": {
+              "critical-success": "{actor} rit, hausse les épaules et paie une tournée pour {theFigure}. Dans le bruit, seule une promesse de se reparler plus tard passe inaperçue.",
+              "success": "Le rire suffit à la salle. {TheFigure} empoche la pièce et dit seulement qu’on se reverra.",
+              "failure": "{TheFigure} refuse qu’on en rie et raconte tout à la salle. La compagnie l’apprend avec tout le monde.",
+              "critical-failure": "Le mensonge est maladroit, et la salle s’en empare. L’histoire est connue, et avec elle le bruit que la compagnie ment à ses vieux amis."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le bac traverse, et une histoire traverse avec la compagnie.",
+        "success": "Le bac traverse, et le passé sait désormais où chercher.",
+        "failure": "Le bac traverse avec un secret étalé au grand jour.",
+        "critical-failure": "Le bac traverse dans un silence glacé."
+      },
+      "leave": [
+        "La maison du passeur et ses bancs bondés restent sur l’autre rive."
+      ]
+    },
+    "thread-past-meet-3": {
+      "nodes": {
+        "start": {
+          "text": "Au marché, un voleur est pris avec une bourse, et la bourse contient une lettre. La lettre nomme {actor} et parle d’une vieille affaire : {past}. Le voleur montre l’étal où il l’a achetée, et {figure} y vend de vieux papiers en sachant bien trop de choses. {TheFigure} sourit en voyant approcher la compagnie. {actor} sent de vieilles habitudes revenir au bout des doigts.",
+          "options": {
+            "trade": "Marchander le reste des papiers",
+            "lift": "Subtiliser les papiers pendant qu’on parle"
+          },
+          "outcomes": {
+            "trade": {
+              "critical-success": "{actor} propose un prix honnête et une histoire qui vaut davantage. {TheFigure} rit et tend la liasse avec un nom à demander plus tard.",
+              "success": "Le marché est conclu. {TheFigure} garde une page, pour la prochaine fois, et le dit.",
+              "failure": "Le prix grimpe à chaque question. La compagnie paie une moitié d’histoire et la promesse du reste.",
+              "critical-failure": "Le marchandage attire la foule, et la foule entend le nom. À midi, tout le marché parle de la compagnie."
+            },
+            "lift": {
+              "critical-success": "Des doigts vifs, une bousculade, une excuse : les papiers changent de mains. {TheFigure} ne s’en aperçoit que plus tard, et en sourit presque.",
+              "success": "La liasse est subtilisée proprement. {TheFigure} envoie un gamin derrière la compagnie avec un seul mot : ce soir.",
+              "failure": "{TheFigure} attrape la main et lit la lettre à voix haute, avec délice. La compagnie entend la vieille histoire au milieu du marché.",
+              "critical-failure": "Le vol est vu, on appelle la garde, et la lettre est lue à toute la place. {actor} s’en va avec son passé étalé et une mauvaise réputation en prime."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le marché reste derrière, et une liasse de vieux papiers suit la compagnie.",
+        "success": "Le marché reste derrière, avec un nom à demander plus tard.",
+        "failure": "La compagnie quitte le marché avec la moitié de l’histoire.",
+        "critical-failure": "La compagnie quitte le marché en hâte, suivie par les rumeurs."
+      },
+      "leave": ["Les étals du marché et leurs vieux papiers restent derrière."]
+    },
+    "thread-past-meet-4": {
+      "nodes": {
+        "start": {
+          "text": "La compagnie trouve un voyageur endormi près d’un feu mort, à moitié gelé. C’est {figure}, et au réveil, le premier mot est un nom : {actor}. Dans la fièvre, {theFigure} parle de cette vieille histoire comme si c’était hier : {past}. Les autres regardent {actor} et attendent. Il y a un feu à rallumer et un sac à fouiller.",
+          "options": {
+            "wake": "Rallumer le feu et soigner l’inconnu",
+            "search": "Fouiller le sac de l’inconnu"
+          },
+          "outcomes": {
+            "wake": {
+              "critical-success": "À l’aube, {theFigure} a chaud, les yeux clairs, et de la gratitude. La compagnie partage son pain, et quelque chose d’ancien se partage aussi.",
+              "success": "{TheFigure} se remet assez pour parler, et parle d’un rendez-vous à venir. {actor} écoute sans un mot.",
+              "failure": "La fièvre tombe, et la patience de l’inconnu aussi. {TheFigure} part avant l’aube en promettant de revenir.",
+              "critical-failure": "Le feu attire une patrouille qui réclame un droit sur le bois. La compagnie paie, et {theFigure} s’éclipse pendant la dispute."
+            },
+            "search": {
+              "critical-success": "Dans le sac, un dessin représentant {actor}, bien plus jeune, et une liste de noms. Au réveil, {theFigure} comprend que la compagnie sait déjà ce qui les relie.",
+              "success": "Le sac contient de vieilles lettres sur la même histoire. Au réveil, {theFigure} ne s’étonne de rien.",
+              "failure": "{TheFigure} se réveille avec une main dans son sac et exige réparation pour l’affront. La compagnie paie, et entend l’histoire quand même.",
+              "critical-failure": "{TheFigure} se réveille en criant au voleur, et un charretier de passage l’entend. À la prochaine auberge, on traitera la compagnie de pire que de voleurs."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le feu mort reste chaud, et une histoire suit la compagnie.",
+        "success": "Le feu reste derrière, et un rendez-vous attend plus loin.",
+        "failure": "Le feu reste derrière, et le passé s’est réveillé.",
+        "critical-failure": "Le feu reste derrière, et la bonne réputation de la compagnie aussi."
+      },
+      "leave": ["Le campement froid au bord de la route reste derrière."]
+    },
+    "thread-past-step-3": {
+      "nodes": {
+        "start": {
+          "text": "{TheFigure} a trouvé la maison où l’on garde les vieux registres. Derrière un comptoir, un greffier veille sur des livres qui remontent à l’époque de cette vieille affaire : {past}. Quelque part dans ces pages se trouve le nom qui a tout commencé. Le greffier veut une raison, ou une pièce, avant d’ouvrir quoi que ce soit. {actor} sait ce que la bonne page pourrait changer.",
+          "options": {
+            "ledger": "Lire les registres dans l’arrière-salle",
+            "bribe": "Gagner le greffier à sa cause"
+          },
+          "outcomes": {
+            "ledger": {
+              "critical-success": "Page après page, l’histoire se met en place, et le nom est là. {actor} le recopie d’une main sûre.",
+              "success": "Il faut l’après-midi, mais une ligne répond à une vieille question. {TheFigure} la lit deux fois et dit que c’est un début.",
+              "failure": "Les pages sont tachées d’eau là où cela compte. La piste attendra un autre jour.",
+              "critical-failure": "Le greffier surprend la compagnie à fouiller des registres interdits. La porte se ferme, et les archives avec."
+            },
+            "bribe": {
+              "critical-success": "Le greffier est charmé, puis touché, et ouvre aussitôt le bon tiroir. La courtoisie de la compagnie fait le tour de la rue.",
+              "success": "Le greffier ouvre un registre, un seul, et cela suffit pour avancer. {TheFigure} hoche la tête.",
+              "failure": "Le greffier écoute poliment et n’ouvre rien. Le règlement est le règlement, et la piste attend.",
+              "critical-failure": "Le greffier prend la pièce et appelle quand même le gardien. La compagnie paie une amende pour sortir et n’apprend rien."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La maison des registres reste derrière, un nom en poche.",
+        "success": "La maison des registres reste derrière, une page plus loin.",
+        "failure": "La maison des registres reste derrière, ses pages fermées.",
+        "critical-failure": "La maison des registres ferme sa porte sur la compagnie."
+      },
+      "leave": [
+        "La maison des registres et ses livres poussiéreux restent derrière."
+      ]
+    },
+    "thread-past-step-4": {
+      "nodes": {
+        "start": {
+          "text": "Un ancien associé, du temps de cette vieille affaire, tient un tripot au bord de la route : {past}, il s’en souvient sûrement. {TheFigure} dit que l’homme doit une réponse à {actor}, et peut-être davantage. À l’intérieur, les dés s’arrêtent quand la compagnie entre. L’associé sourit trop largement et offre une chaise. {actor} se rappelle comment on fait parler ce genre d’homme.",
+          "options": {
+            "lean": "Le presser jusqu’à ce qu’il parle",
+            "deal": "Le battre à son propre jeu"
+          },
+          "outcomes": {
+            "lean": {
+              "critical-success": "L’associé parle vite et règle une vieille dette au passage. Le tripot se souviendra de qui est venu encaisser.",
+              "success": "Quelques mots durs, et la réponse sort. {TheFigure} la note avant que les dés ne reprennent.",
+              "failure": "L’associé a des amis aux tables. La compagnie part avant que le sang ne coule, et sans réponse.",
+              "critical-failure": "Les amis aux tables ont le dernier mot. La compagnie paie les chaises cassées et repart les mains vides."
+            },
+            "deal": {
+              "critical-success": "{actor} joue trois mains, perd la bonne, et gagne la réponse. L’associé ne voit rien venir.",
+              "success": "La partie dure, mais la réponse glisse entre deux lancers. {TheFigure} hoche la tête depuis la porte.",
+              "failure": "L’associé joue mieux que prévu et ne lâche rien. La piste attendra une autre nuit.",
+              "critical-failure": "La partie tourne, et l’associé se moque de cette vieille histoire devant tout le monde. La piste refroidit dans une salle pleine de témoins."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le tripot reste derrière, sa dette payée.",
+        "success": "Le tripot reste derrière, une réponse en poche.",
+        "failure": "Le tripot reste derrière, et ses dés roulent de nouveau.",
+        "critical-failure": "Le tripot reste derrière, et la piste est plus froide."
+      },
+      "leave": ["Le tripot du bord de la route reste derrière."]
+    },
+    "thread-past-step-5": {
+      "nodes": {
+        "start": {
+          "text": "L’endroit où tout s’est passé se trouve en haut d’un sentier de chèvres, au-dessus de la route. {TheFigure} n’a jamais osé y retourner sans escorte. Ce que cette vieille histoire a laissé derrière elle est peut-être encore là, sous les pierres : {past}. Le sentier est raide, et un chemin plus long contourne par les bois. {actor} regarde longuement la crête.",
+          "options": {
+            "climb": "Monter tout droit par le sentier",
+            "guide": "Faire le grand tour par les bois"
+          },
+          "outcomes": {
+            "climb": {
+              "critical-success": "{actor} atteint la crête en tête et trouve la vieille borne encore debout. Tout revient, et c’est supportable.",
+              "success": "La montée est rude, mais l’endroit est là, et les réponses aussi. {TheFigure} s’assoit et pleure un peu.",
+              "failure": "Le sentier s’effondre à mi-pente. {actor} redescend, le souffle court, avec pour tout butin des mains écorchées.",
+              "critical-failure": "Une pierre roule, puis une jambe se tord. La crête attendra, et le passé aussi."
+            },
+            "guide": {
+              "critical-success": "Les bois cachent une source et un lièvre bien gras, et le vieil endroit au bout. La compagnie mange bien et se souvient.",
+              "success": "Le grand tour est le bon, et l’endroit est trouvé avant la nuit. {TheFigure} ne dit rien, et cela suffit.",
+              "failure": "Les bois font tourner la compagnie en rond deux fois. Une journée est perdue, et la crête n’est pas plus proche.",
+              "critical-failure": "Les bois avalent le chemin, et les vivres avec, dans un gué qui tourne mal. Le passé reste hors d’atteinte."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La crête reste derrière, et quelque chose d’ancien y repose enfin.",
+        "success": "La crête reste derrière avec ses réponses.",
+        "failure": "La crête reste derrière, encore invaincue.",
+        "critical-failure": "La compagnie redescend de la crête en boitant."
+      },
+      "leave": ["Le sentier de chèvres et la vieille crête restent derrière."]
+    },
+    "thread-past-step-6": {
+      "nodes": {
+        "start": {
+          "text": "{TheFigure} apporte un miroir enveloppé d’un drap noir, sauvé d’une maison incendiée. Il a vu ce qui s’est passé à l’époque de cette vieille affaire, dit-on : {past}. Un sort pourrait lui faire montrer le passé, ou bien un vieux rite du souvenir, plus lent et plus doux. La compagnie se rassemble, mal à l’aise. {actor} pose le miroir sur une pierre.",
+          "options": {
+            "scry": "Réveiller le miroir par un sort",
+            "rite": "Tenir le vieux rite du souvenir"
+          },
+          "outcomes": {
+            "scry": {
+              "critical-success": "La glace s’éclaircit, et la nuit d’autrefois s’y rejoue en silence. {actor} voit ce qui s’est vraiment passé, et tout change.",
+              "success": "Des formes bougent dans la glace, assez pour distinguer l’ami de l’ennemi. {TheFigure} pousse un long soupir.",
+              "failure": "La glace reste grise, quoi qu’on tente. Le miroir garde son secret pour l’instant.",
+              "critical-failure": "Le sort se retourne, et la glace se fend d’un bord à l’autre. Ce qu’elle savait est plus difficile à atteindre."
+            },
+            "rite": {
+              "critical-success": "Le rite dure toute la nuit, et toute la compagnie y prend part. De vieux visages reviennent, et personne ne les affronte seul.",
+              "success": "Lentement, le rite ramène un détail oublié depuis longtemps. {TheFigure} dit que c’est celui qui compte.",
+              "failure": "Le rite est long, et les souvenirs ne viennent pas. L’aube trouve tout le monde fatigué et pas plus avancé.",
+              "critical-failure": "Le rite réveille le chagrin, et un membre de la compagnie dit une chose cruelle. Le cercle se rompt avant la fin."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le miroir est de nouveau enveloppé, son histoire racontée.",
+        "success": "Le miroir est de nouveau enveloppé, et le passé est un peu plus clair.",
+        "failure": "Le miroir est de nouveau enveloppé, toujours muet.",
+        "critical-failure": "Le miroir fendu reste derrière dans son drap noir."
+      },
+      "leave": ["La pierre où se tenait le miroir reste derrière."]
+    },
+    "thread-past-setback-2": {
+      "nodes": {
+        "start": {
+          "text": "Sur la place, un crieur lit un avis, et l’avis parle de cette vieille affaire : {past}. Quelqu’un a payé pour que la vieille histoire soit racontée dans chaque ville de la route. {TheFigure} fait passer un message : celui qui a payé sait déjà que la compagnie cherche. Sur la place, on se retourne déjà pour dévisager la compagnie. La compagnie pourrait répondre au crieur ou s’éclipser.",
+          "options": {
+            "outtalk": "Répondre au crieur devant la foule",
+            "hide": "S’éclipser avant qu’on regarde de plus près"
+          },
+          "outcomes": {
+            "outtalk": {
+              "critical-success": "{actor} raconte à la foule l’autre moitié de l’histoire, et la foule la préfère. Un marchand paie même pour le récit.",
+              "success": "La foule entend les deux versions et hausse les épaules. Rien n’est gagné, mais rien de plus n’est perdu.",
+              "failure": "La foule préfère la version du crieur. Celui qui l’a payée garde une longueur d’avance.",
+              "critical-failure": "La foule hue, et les huées suivent la compagnie hors de la ville. La vieille histoire a une nouvelle vie."
+            },
+            "hide": {
+              "critical-success": "La compagnie s’éclipse et, depuis une porte, voit qui a payé le crieur. Les ennuis ont désormais un visage.",
+              "success": "La compagnie s’éloigne sans être remarquée. L’avis reste au mur derrière elle.",
+              "failure": "La compagnie s’éloigne, mais l’avis voyage plus vite. Celui qui a payé a pris de l’avance.",
+              "critical-failure": "Toutes les routes sont surveillées, et il faut une journée pour en trouver une libre. L’avis arrive dans la ville suivante avant la compagnie."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La place reste derrière, et l’histoire du crieur avec elle.",
+        "success": "La place reste derrière, l’avis toujours au mur.",
+        "failure": "La place reste derrière, et l’histoire court devant.",
+        "critical-failure": "La ville reste derrière, et les huées suivent."
+      },
+      "leave": ["La place du crieur reste derrière."]
+    },
+    "thread-past-setback-3": {
+      "nodes": {
+        "start": {
+          "text": "Trois cavaliers barrent la route, aux couleurs d’une vieille maison. Ils viennent pour cette vieille affaire, {past}, et veulent voir {actor} à genoux. {TheFigure} chevauche avec eux, les yeux baissés, comme sous la contrainte. La compagnie compte les cavaliers et la distance jusqu’aux arbres. {actor} serre une arme et attend.",
+          "options": {
+            "stand": "Tenir bon et se battre",
+            "yield": "S’agenouiller et parler"
+          },
+          "outcomes": {
+            "stand": {
+              "critical-success": "Les cavaliers sont désarçonnés l’un après l’autre, et {theFigure} s’échappe pour rejoindre la compagnie. La piste est rouverte.",
+              "success": "Le combat finit sans mort, et les cavaliers s’en vont. La piste n’est pas perdue, mais pas gagnée non plus.",
+              "failure": "Les cavaliers reculent en emmenant {theFigure}. La piste part avec eux.",
+              "critical-failure": "Un coup d’épée en travers du bras met fin au combat. Les cavaliers s’en vont avec {theFigure}, en riant."
+            },
+            "yield": {
+              "critical-success": "{actor} s’agenouille, parle, et les cavaliers écoutent, puis mettent pied à terre. On laisse partir {theFigure}, et la compagnie se resserre autour des siens.",
+              "success": "Le genou à terre fait gagner du temps, rien de plus. Les cavaliers repartent avec un avertissement.",
+              "failure": "Les cavaliers y voient de la faiblesse et repartent avec {theFigure}. La piste s’en va avec eux.",
+              "critical-failure": "Les cavaliers rient, et un membre de la compagnie ne supporte pas ce spectacle et le dit. La route est silencieuse et amère ensuite."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La route est libre, et {theFigure} chevauche avec la compagnie.",
+        "success": "La route est libre, et les cavaliers sont partis.",
+        "failure": "La route est libre, mais la piste est partie avec les cavaliers.",
+        "critical-failure": "La route est libre, et la compagnie saigne."
+      },
+      "leave": ["L’endroit où les cavaliers barraient la route reste derrière."]
+    },
+    "thread-past-setback-4": {
+      "nodes": {
+        "start": {
+          "text": "À l’auberge, une lettre attend, d’une écriture oubliée depuis des années, et pourtant {actor} la reconnaît. Elle parle d’une dette toujours ouverte, née de cette vieille affaire : {past}. Elle menace aussi la compagnie. {TheFigure} la lit par-dessus une épaule et pâlit. Les autres veulent savoir ce qu’elle dit.",
+          "options": {
+            "read": "Étudier la lettre pour un sens caché",
+            "burn": "La brûler et tout dire à la compagnie"
+          },
+          "outcomes": {
+            "read": {
+              "critical-success": "Entre les lignes se cache un second message, et une bourse est cousue dans le sceau. {actor} change la menace en piste.",
+              "success": "La lettre dit ce qu’elle dit, rien de plus. Au moins la menace est comprise.",
+              "failure": "La lettre ne cache rien, et la menace demeure. La piste est plus sombre qu’avant.",
+              "critical-failure": "Les questions sur l’écriture remontent jusqu’à son auteur. Le bruit court que la compagnie a des ennuis."
+            },
+            "burn": {
+              "critical-success": "La lettre brûle, et {actor} raconte tout. La compagnie se fâche, puis se resserre, et la menace paraît plus petite.",
+              "success": "La compagnie écoute et demande peu. La menace est partagée, à défaut d’être plus légère.",
+              "failure": "{actor} brûle la lettre mais ne trouve pas les mots. La compagnie reste à deviner.",
+              "critical-failure": "{actor} brûle la lettre et en dit trop d’un coup. Un membre de la compagnie se sent trompé, et le dit."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "L’auberge reste derrière, une piste en main.",
+        "success": "L’auberge reste derrière, la menace comprise.",
+        "failure": "L’auberge reste derrière, et la menace suit.",
+        "critical-failure": "L’auberge reste derrière, dans une humeur aigre."
+      },
+      "leave": ["L’auberge et sa lettre restent derrière."]
+    },
+    "thread-past-resolve-2": {
+      "nodes": {
+        "start": {
+          "text": "Une salle pleine de monde attend {actor}, et c’est {theFigure} qui l’a réunie. Tous ceux que cette vieille affaire a touchés sont là, et veulent l’entendre dire : {past}. Au fond, un homme riche propose une bourse pour que tout reste tu. La porte derrière la compagnie est encore ouverte. {actor} s’avance vers la table.",
+          "options": {
+            "speak": "Parler à la salle",
+            "purse": "Prendre la bourse de l’homme riche",
+            "door": "Sortir par la porte ouverte"
+          },
+          "outcomes": {
+            "speak": {
+              "critical-success": "{actor} parle, et la salle écoute jusqu’au bout, puis se lève. Ce qui était dû est pardonné, et ce qui était caché est déposé pour de bon.",
+              "success": "Les mots sont durs, et certains partent avant la fin. Ceux qui restent tendent la main, {actor} la serre, et c’est fini.",
+              "failure": "Les mots ne viennent pas devant tant de monde. {TheFigure} demande à la salle d’attendre un autre jour.",
+              "critical-failure": "La salle devient hostile, et la compagnie sort sous les insultes. Le passé s’éloigne encore."
+            },
+            "purse": {
+              "auto": "{actor} prend la bourse, et on renvoie la salle sans un mot. L’homme riche sourit. L’or est lourd, et personne dans la compagnie ne demande d’où il vient."
+            },
+            "door": {
+              "auto": "{actor} se détourne et sort, et la porte se ferme sur la salle. Certaines choses valent mieux tues. La compagnie suit, en silence."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La salle reste derrière, et le passé repose pour de bon.",
+        "success": "La salle reste derrière, et un vieux poids avec elle.",
+        "failure": "La salle reste derrière, toujours dans l’attente.",
+        "critical-failure": "La salle reste derrière, dans la colère.",
+        "purse": {
+          "auto": "La salle reste derrière, et une bourse plus lourde suit."
+        },
+        "door": {
+          "auto": "La salle reste derrière pour de bon."
+        }
+      },
+      "leave": ["La salle bondée reste derrière."]
+    },
+    "thread-past-resolve-3": {
+      "nodes": {
+        "start": {
+          "text": "Au bout de la piste, il y a un lit de malade, et une personne blessée autrefois par cette vieille affaire : {past}. {TheFigure} veille et dit qu’il est encore temps de réparer. Un travail de guérisseur, une nuit entière, pourrait réparer ce que les mots n’ont jamais pu. Sur la table, un papier scellé offre de l’argent pour laisser dormir la vieille blessure. {actor} approche un tabouret.",
+          "options": {
+            "mend": "Soigner toute la nuit",
+            "sign": "Signer le papier et prendre l’argent",
+            "leave": "Partir sans bruit"
+          },
+          "outcomes": {
+            "mend": {
+              "critical-success": "À l’aube, la fièvre est tombée, et une main se tend, et {actor} la prend. Il n’y a plus rien à dire, et plus rien n’est dû.",
+              "success": "La nuit est longue et le travail rude, mais cela suffit. Ce qui était brisé est réparé, autant qu’il se peut.",
+              "failure": "La fièvre tient bon, et la nuit ne suffit pas. {TheFigure} demande à {actor} de revenir avec plus de forces.",
+              "critical-failure": "La nuit tourne mal, et {actor} travaille jusqu’à n’avoir plus de forces. Le malade ne va pas mieux, et le passé pèse davantage."
+            },
+            "sign": {
+              "auto": "{actor} signe, et l’argent est compté sur la table. La personne alitée se tourne vers le mur. La compagnie part avec une bourse plus lourde et peu de mots pour le dire."
+            },
+            "leave": {
+              "auto": "{actor} remet le tabouret en place et sort avant que quiconque s’éveille. Certaines blessures ne se réparent pas. La compagnie suit dans le matin."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La chambre reste derrière, et la vieille blessure est guérie.",
+        "success": "La chambre reste derrière, et un poids avec elle.",
+        "failure": "La chambre reste derrière, sa fièvre toujours brûlante.",
+        "critical-failure": "La compagnie quitte la chambre épuisée.",
+        "sign": {
+          "auto": "La chambre reste derrière, avec l’argent."
+        },
+        "leave": {
+          "auto": "La chambre reste derrière pour de bon."
+        }
+      },
+      "leave": ["La chambre silencieuse au bout de la piste reste derrière."]
+    },
+    "thread-past-resolve-4": {
+      "nodes": {
+        "start": {
+          "text": "La personne qui a fait du tort à {actor} autrefois attend en bordure d’un champ, à cause d’une vieille affaire : {past}. {TheFigure} a apporté le message : un combat loyal, à l’aube, et l’affaire est close. Derrière l’adversaire, un serviteur tient un coffre de pièces pour qui voudra partir et oublier. La compagnie se tient à distance, comme le veut la coutume. {actor} prend une longue inspiration.",
+          "options": {
+            "duel": "Accepter le duel",
+            "chest": "Prendre le coffre et oublier",
+            "road": "Retourner à la route"
+          },
+          "outcomes": {
+            "duel": {
+              "critical-success": "Le combat est bref et loyal, et l’adversaire s’avoue vaincu. La vieille affaire finit sur une poignée de main, devant tout le champ.",
+              "success": "Le combat est long, mais l’adversaire finit un genou à terre. Ce qui était dû est payé, et personne n’a besoin d’en mourir.",
+              "failure": "Aucun ne peut l’emporter, et l’épuisement gagne les deux. {TheFigure} arrête tout jusqu’à une autre aube.",
+              "critical-failure": "Une entaille au bras y met fin, et l’adversaire s’en va en riant. Le passé se dresse plus haut qu’avant."
+            },
+            "chest": {
+              "auto": "{actor} prend le coffre, et l’adversaire s’incline avec un mince sourire. L’affaire est close, d’une certaine façon. Les pièces sont lourdes, et personne dans la compagnie ne les regarde."
+            },
+            "road": {
+              "auto": "{actor} se détourne du champ sans un mot. Certains combats valent mieux jamais livrés. La compagnie suit, et l’aube se lève derrière elle."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le champ reste derrière, l’affaire réglée.",
+        "success": "Le champ reste derrière, et un vieux poids avec lui.",
+        "failure": "Le champ reste derrière, le duel inachevé.",
+        "critical-failure": "La compagnie quitte le champ en saignant.",
+        "chest": {
+          "auto": "Le champ reste derrière, et un coffre suit."
+        },
+        "road": {
+          "auto": "Le champ reste derrière pour de bon."
+        }
+      },
+      "leave": ["Le champ de l’aube reste derrière."]
+    },
+    "thread-weakness-meet-2": {
+      "nodes": {
+        "start": {
+          "text": "À une noce de village, {figure} observe {actor} par-dessus les tables. Plus tard, autour d’une coupe, vient une remarque à voix basse : le même mal se voit chez tous les deux, {flaw}. {TheFigure} l’a porté aussi, autrefois, et a appris à le déposer. La musique continue, et personne d’autre ne semble rien remarquer. {actor} pourrait demander comment, ou faire mine de ne pas comprendre.",
+          "options": {
+            "ask": "Demander comment",
+            "dodge": "Faire mine de ne pas comprendre"
+          },
+          "outcomes": {
+            "ask": {
+              "critical-success": "{TheFigure} parle jusqu’à ce que les lanternes baissent, et un membre de la compagnie écoute aussi. À la fin, le mal a un nom et un chemin.",
+              "success": "Quelques mots sincères, et la promesse de se revoir sur la route. {actor} danse une fois avant la fin de la nuit.",
+              "failure": "{TheFigure} répond par énigmes, par méfiance. Mais la porte est ouverte.",
+              "critical-failure": "La question sort de travers, assez fort pour que le père de la mariée l’entende. La compagnie paie une cruche cassée et quitte la noce avant l’heure."
+            },
+            "dodge": {
+              "critical-success": "{actor} hausse les épaules, et {theFigure} sourit comme si c’était aussi une réponse. Un lieu et un jour sont nommés avant que la musique avale le reste.",
+              "success": "La feinte ne trompe personne, et {theFigure} moins que quiconque. Un moyen de se revoir reste pourtant sur la table.",
+              "failure": "La feinte coûte une tournée et un peu de fierté. {TheFigure} laisse quand même un message.",
+              "critical-failure": "La feinte tourne au mépris, et les invités s’en offusquent. Le bruit court que la compagnie n’a aucune manière."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La noce reste derrière, et le mal a désormais un nom.",
+        "success": "La noce reste derrière, sa musique s’éteint.",
+        "failure": "La noce reste derrière, ses énigmes sans réponse.",
+        "critical-failure": "La noce reste derrière, quittée trop tôt et mal."
+      },
+      "leave": ["La noce du village et ses lanternes restent derrière."]
+    },
+    "thread-weakness-meet-3": {
+      "nodes": {
+        "start": {
+          "text": "Dans une cour d’exercice boueuse, {figure} entraîne des recrues et s’interrompt pour regarder {actor} passer. Un mot, un regard sur la posture, et le vieux mal est nommé à voix haute : {flaw}. {TheFigure} dit qu’il se voit chez tous les combattants qui le portent, tôt ou tard. Les recrues s’appuient sur leurs lances et attendent une réponse. Une lame d’exercice attend sur le râtelier.",
+          "options": {
+            "spar": "Prendre la lame d’exercice",
+            "drill": "Demander à suivre l’entraînement du matin"
+          },
+          "outcomes": {
+            "spar": {
+              "critical-success": "L’assaut est bref, et {theFigure} rit à la fin. Il y a beaucoup à apprendre, et quelqu’un pour l’enseigner.",
+              "success": "L’assaut ne mène nulle part, mais {theFigure} en a assez vu. Une heure et un lieu sont fixés pour la suite.",
+              "failure": "L’assaut tourne mal, et un pari est perdu contre une recrue. {TheFigure} dit tout de même de revenir.",
+              "critical-failure": "L’assaut finit avec {actor} dans la boue et toute la cour qui rit. L’histoire descend la route plus vite que la compagnie."
+            },
+            "drill": {
+              "critical-success": "L’entraînement dure jusqu’à midi, et la compagnie s’y joint pour le plaisir. {TheFigure} observe tout le monde et promet de se revoir.",
+              "success": "L’entraînement est rude, et {actor} tient jusqu’au bout. {TheFigure} hoche la tête une fois et fixe le prochain rendez-vous.",
+              "failure": "L’entraînement est trop dur aujourd’hui. {TheFigure} hausse les épaules : la cour sera encore là.",
+              "critical-failure": "L’entraînement finit par une chute, et le maître de la cour veut être payé pour le râtelier brisé. {TheFigure} ne paie rien, mais s’en souvient."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La cour d’exercice reste derrière, et un maître est trouvé.",
+        "success": "La cour d’exercice reste derrière, un rendez-vous fixé.",
+        "failure": "La cour d’exercice reste derrière, sa boue sur les bottes de la compagnie.",
+        "critical-failure": "La cour d’exercice reste derrière, et les rires avec elle."
+      },
+      "leave": ["La cour d’exercice boueuse reste derrière."]
+    },
+    "thread-weakness-meet-4": {
+      "nodes": {
+        "start": {
+          "text": "Une charrette a versé dans un fossé, et {figure} attend à côté, les mains tremblantes. Ce n’est pas la chute : c’est le vieux mal, {flaw}, venu au pire moment. {actor} connaît ce regard, et la compagnie le voit bien. {TheFigure} lève les yeux et semble comprendre aussi. Il y a une charrette à redresser, et un inconnu qui aurait peut-être quelque chose à enseigner.",
+          "options": {
+            "help": "Aider et parler en travaillant",
+            "watch": "Observer comment l’inconnu fait face"
+          },
+          "outcomes": {
+            "help": {
+              "critical-success": "La charrette est redressée, le cheval calmé, et la conversation va loin. {TheFigure} raconte comment ce mal a été vaincu une fois, et la compagnie écoute de près.",
+              "success": "Le travail va bien et les mots viennent facilement. Un rendez-vous est fixé plus loin sur la route.",
+              "failure": "La charrette est redressée, mais {theFigure} refuse d’en parler pour l’instant. Il reste au moins un nom.",
+              "critical-failure": "La charrette retombe dans le fossé et emporte une bourse avec elle. {TheFigure} promet de rembourser un jour."
+            },
+            "watch": {
+              "critical-success": "{TheFigure} respire lentement, compte, et se relève. {actor} le voit faire et demande à apprendre.",
+              "success": "Il y a un truc, et {actor} en voit la moitié. {TheFigure} propose de montrer le reste plus tard.",
+              "failure": "{TheFigure} remarque qu’on l’observe et réclame une pièce pour le spectacle. La compagnie paie, et l’inconnu nomme un lieu de rendez-vous.",
+              "critical-failure": "{TheFigure} prend ces regards pour de la moquerie et le dit à chaque passant. La route entend une triste histoire sur la compagnie."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le fossé reste derrière, et un maître chemine devant.",
+        "success": "Le fossé reste derrière, un rendez-vous fixé.",
+        "failure": "Le fossé reste derrière, un nom en poche.",
+        "critical-failure": "Le fossé reste derrière, et une vilaine histoire avec lui."
+      },
+      "leave": ["La charrette versée et son fossé restent derrière."]
+    },
+    "thread-weakness-step-3": {
+      "nodes": {
+        "start": {
+          "text": "{TheFigure} propose une nuit sans feu ni repas, à simplement regarder l’obscurité. C’est ainsi que ce mal a été affronté autrefois : {flaw}, en restant avec lui jusqu’à ce qu’il se lasse. La compagnie propose de monter la garde, ou de veiller aussi. Les étoiles apparaissent une à une. {actor} s’enroule dans une cape et choisit comment passer la nuit.",
+          "options": {
+            "fast": "Veiller sans personne toute la nuit",
+            "share": "Demander à un compagnon de veiller aussi"
+          },
+          "outcomes": {
+            "fast": {
+              "critical-success": "À l’aube, ce mal s’est usé contre la patience de {{actor:celui|celle|la personne}} qui veillait. {TheFigure} apporte du pain chaud sans rien dire, et c’est bien ainsi.",
+              "success": "La nuit est longue, mais elle passe. {actor} se lève à l’aube d’un pas un peu plus sûr.",
+              "failure": "Le mal l’emporte cette nuit, et {actor} va chercher le feu avant minuit. Le froid a fait son œuvre.",
+              "critical-failure": "La nuit tourne mal, et une chute dans le noir laisse {actor} boiter. Le mal semble plus fort à cause de cela."
+            },
+            "share": {
+              "critical-success": "Un compagnon s’assoit, et tous deux parlent jusqu’à ce que les étoiles tournent. La compagnie est plus soudée au matin.",
+              "success": "Avec quelqu’un à côté, la nuit est plus facile. {TheFigure} dit que cela fait partie de la leçon.",
+              "failure": "Le compagnon s’endort, et la nuit est solitaire malgré tout. Rien n’a vraiment changé.",
+              "critical-failure": "Les deux se disputent dans le noir pour un rien, et la nuit finit dans un silence froid. Seul le mal y trouve son compte."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La veille est finie, et quelque chose a été gagné.",
+        "success": "La veille est finie, un pas de fait.",
+        "failure": "La veille est finie, et le mal est toujours là.",
+        "critical-failure": "La veille finit mal."
+      },
+      "leave": ["La colline sombre où la nuit fut veillée reste derrière."]
+    },
+    "thread-weakness-step-4": {
+      "nodes": {
+        "start": {
+          "text": "{TheFigure} emmène {actor} à un sanctuaire des serments, à l’entrée d’un bourg. Ici, on jure devant témoins de renoncer à un vice, et un gardien l’inscrit dans un livre. Un serment contre ce mal, prononcé à voix haute, lierait {actor} à toute la route : {flaw}. Le gardien attend, la plume à la main. Une partie de la compagnie trouve l’idée excellente, l’autre non.",
+          "options": {
+            "vow": "Prononcer le serment à voix haute",
+            "witness": "Regarder les autres jurer d’abord"
+          },
+          "outcomes": {
+            "vow": {
+              "critical-success": "Le serment est prononcé d’une voix claire, et les gens du bourg l’acclament. Le nom de la compagnie est dans le livre, en bonne compagnie.",
+              "success": "Le serment est prononcé, d’une voix un peu tremblante. Le gardien l’inscrit, et cela devient réel.",
+              "failure": "Les mots restent coincés dans la gorge. Le gardien referme doucement le livre et dit : un autre jour.",
+              "critical-failure": "Un ivrogne se moque du serment, et {actor} répond du poing. Le gardien met la compagnie à l’amende et arrache la page."
+            },
+            "witness": {
+              "critical-success": "En regardant les autres, {actor} apprend comment on fait et ce que cela coûte. Le serment, quand il vient, est discret.",
+              "success": "Les serments des autres donnent du courage. {actor} fait une promesse plus modeste, et la tient pour l’instant.",
+              "failure": "Les serments des autres paraissent trop faciles, ou trop durs. {actor} part sans un mot.",
+              "critical-failure": "Un des jureurs rompt son serment devant tout le monde, et ce spectacle ébranle {actor}. Le mal semble plus fort."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le sanctuaire des serments reste derrière, un vœu dans son livre.",
+        "success": "Le sanctuaire des serments reste derrière, une promesse tenue.",
+        "failure": "Le sanctuaire des serments reste derrière, son livre fermé.",
+        "critical-failure": "Le sanctuaire des serments reste derrière, son gardien renfrogné."
+      },
+      "leave": ["Le sanctuaire des serments et son gardien restent derrière."]
+    },
+    "thread-weakness-step-5": {
+      "nodes": {
+        "start": {
+          "text": "{TheFigure} a entendu parler d’un vieux traité sur les maux de l’esprit, gardé dans la bibliothèque d’une chapelle en ruine. Un chapitre, dit-on, traite de ce mal : {flaw}. Il décrit aussi un charme qui l’apaise. Les rayonnages sont pourris et les pages cassantes. Un sort pourrait les lire sans les toucher, ou des yeux patients s’en chargeraient à la main.",
+          "options": {
+            "study": "Lire le traité page à page",
+            "ward": "Tisser un charme avec ce qui reste"
+          },
+          "outcomes": {
+            "study": {
+              "critical-success": "Le chapitre est intact, et ses conseils sont simples et sages. {actor} le recopie et le garde sur soi.",
+              "success": "La moitié du chapitre a survécu, la moitié qui compte. {TheFigure} lit par-dessus une épaule et hoche la tête.",
+              "failure": "Les pages s’effritent au premier contact. Le traité garde son secret.",
+              "critical-failure": "Une étagère cède et ensevelit la lampe. La chapelle s’emplit de fumée, et le chapitre n’est plus que cendre."
+            },
+            "ward": {
+              "critical-success": "Le charme prend, doux et stable, et le mal s’apaise. Le savoir de la compagnie arrive au bourg suivant avant elle.",
+              "success": "Le charme est faible mais réel, une petite lumière dans un coin sombre. {TheFigure} dit qu’il grandira avec l’usage.",
+              "failure": "Le charme s’éteint, et les pages restent muettes. Un autre jour, peut-être.",
+              "critical-failure": "Le charme tourne mal et coûte le prix d’une lampe neuve et de quelques ingrédients. Le mal semble plus fort après cet échec."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La bibliothèque de la chapelle reste derrière, un chapitre appris.",
+        "success": "La bibliothèque de la chapelle reste derrière, un demi-chapitre en poche.",
+        "failure": "La bibliothèque de la chapelle reste derrière, ses pages muettes.",
+        "critical-failure": "La bibliothèque de la chapelle reste derrière, dans la fumée."
+      },
+      "leave": ["La bibliothèque de la chapelle en ruine reste derrière."]
+    },
+    "thread-weakness-step-6": {
+      "nodes": {
+        "start": {
+          "text": "{TheFigure} envoie {actor} en avant de la compagnie pour toute une journée, sans personne, sur la route. C’est la leçon suivante : porter ce mal sans personne sur qui s’appuyer, et revenir. Ce mal, c’est {flaw}. Les autres suivront à distance. La route grimpe vers un col puis redescend en pays sauvage.",
+          "options": {
+            "lead": "Forcer l’allure et ouvrir la voie",
+            "forage": "Vivre de la terre et aller lentement"
+          },
+          "outcomes": {
+            "lead": {
+              "critical-success": "{actor} atteint le lieu du camp à midi et a déjà allumé le feu quand la compagnie arrive. Personne ne dit grand-chose, mais tout le monde le voit.",
+              "success": "La journée est longue et solitaire, mais {actor} est au rendez-vous. {TheFigure} sourit.",
+              "failure": "L’allure est trop dure, et la compagnie rattrape tout le monde avant le col. La leçon attendra.",
+              "critical-failure": "Un faux pas dans les éboulis met fin à la journée. La compagnie trouve {actor} au bord de la route, la jambe en sang et la colère aux lèvres."
+            },
+            "forage": {
+              "critical-success": "{actor} revient les sacs pleins et le visage calme. La compagnie mange bien ce soir-là et ne pose pas de questions.",
+              "success": "La lenteur paie, et la journée finit où elle devait. {TheFigure} dit que c’était cela, la leçon.",
+              "failure": "La lenteur est trop grande, et une journée se perd à attendre. Le mal a eu le temps de parler.",
+              "critical-failure": "Un gué emporte la moitié des vivres, et la journée finit le ventre vide. Le mal paraît proche."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le col est derrière, et quelque chose a été gagné en solitaire.",
+        "success": "Le col est derrière, la leçon apprise.",
+        "failure": "Le col est derrière, la leçon en attente.",
+        "critical-failure": "Le col est derrière, et la compagnie boite."
+      },
+      "leave": ["Le col solitaire reste derrière."]
+    },
+    "thread-weakness-setback-2": {
+      "nodes": {
+        "start": {
+          "text": "Le vieux mal revient sans prévenir, au milieu d’une route encombrée. Il est aussi fort qu’autrefois : {flaw}. La compagnie voit tout. {TheFigure} est à deux jours de là et ne peut pas aider. Le garde d’un marchand observe {actor}, la main sur l’épée, sans savoir ce qui se passe.",
+          "options": {
+            "resist": "Le dompter par la force de la volonté",
+            "confide": "Dire à un compagnon ce qui se passe"
+          },
+          "outcomes": {
+            "resist": {
+              "critical-success": "Les dents serrées, {actor} le maîtrise sur place, et la route reprend son cours. La compagnie a vu quelque chose qu’elle n’oubliera pas.",
+              "success": "Cela passe, lentement, et {actor} en tremble encore. Rien n’est gagné, mais rien n’est perdu.",
+              "failure": "Cela ne passe pas, et les leçons des derniers jours semblent s’effacer. Le chemin du retour est plus long.",
+              "critical-failure": "Le mal l’emporte, et dans la lutte {actor} heurte durement une charrette. Le bras mettra du temps à guérir."
+            },
+            "confide": {
+              "critical-success": "Un compagnon écoute et reste près, et le mal relâche son emprise. La compagnie en sort plus soudée.",
+              "success": "Les mots aident un peu. La crise passe, et on n’en dit pas plus.",
+              "failure": "Les mots viennent trop tard, et la crise suit son cours. Les leçons paraissent loin.",
+              "critical-failure": "Le compagnon ne comprend pas et dit une chose maladroite. Le mal et la peine pèsent plus lourd ensemble."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La route reprend, et le mal est dompté.",
+        "success": "La route reprend, et la crise est passée.",
+        "failure": "La route reprend, et le mal est revenu plus fort.",
+        "critical-failure": "La route reprend, et la compagnie porte une blessure."
+      },
+      "leave": ["La route encombrée où le mal a frappé reste derrière."]
+    },
+    "thread-weakness-setback-3": {
+      "nodes": {
+        "start": {
+          "text": "Dans une taverne, quelqu’un a deviné le mal qui ronge {actor}, {flaw}, et compte s’en servir. Un inconnu affable tend un piège : un pari, un défi, une tentation posée sur la table. {TheFigure} avait mis en garde contre ce genre de personne. La taverne regarde, curieuse de la suite. Il y a une porte de derrière, et il y a le jeu de l’inconnu.",
+          "options": {
+            "cheat": "Retourner le piège contre l’inconnu",
+            "slip": "Filer par la porte de derrière"
+          },
+          "outcomes": {
+            "cheat": {
+              "critical-success": "{actor} joue le jeu, puis retourne le piège et repart avec la bourse de l’inconnu. La taverne éclate de rire.",
+              "success": "Le piège est vu pour ce qu’il est. {actor} s’éloigne sans dommage, mais sans rien apprendre.",
+              "failure": "L’inconnu est plus rapide, et le piège se referme. Le vieux mal a gagné une manche.",
+              "critical-failure": "Le piège se referme devant tout le monde, et la taverne ne parle plus que de cela. La compagnie sort sous les rires."
+            },
+            "slip": {
+              "critical-success": "Par derrière, {actor} repère le complice qui attend et fait contourner la compagnie. Le piège reste vide, et la leçon est apprise.",
+              "success": "La porte de derrière est tranquille, et la compagnie s’en va sans encombre. Le piège attendra quelqu’un d’autre.",
+              "failure": "La porte de derrière mène droit au complice. Le mal gagne cette fois.",
+              "critical-failure": "La ruelle est un labyrinthe, et il faut une journée pour retrouver la route. Le rire de l’inconnu semble suivre la compagnie."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La taverne reste derrière, et le piège avec elle.",
+        "success": "La taverne reste derrière, sans dommage.",
+        "failure": "La taverne reste derrière, et une manche est perdue.",
+        "critical-failure": "La taverne reste derrière, sous les rires."
+      },
+      "leave": ["La taverne et son inconnu affable restent derrière."]
+    },
+    "thread-weakness-setback-4": {
+      "nodes": {
+        "start": {
+          "text": "Une fièvre vient dans la nuit, et avec elle le vieux mal, plus fort que jamais : {flaw}. {TheFigure} avait envoyé un remède autrefois, mais la fiole est vide. La compagnie se relaie au chevet de {{actor:celui|celle|la personne}} qui souffre. Dehors, la pluie ne cesse pas. Il faut choisir : tenir sans aide ou demander de l’aide aux autres.",
+          "options": {
+            "hold": "Tenir sans aide jusqu’au bout",
+            "ask": "Laisser les autres aider"
+          },
+          "outcomes": {
+            "hold": {
+              "critical-success": "Au matin, la fièvre est tombée, et le mal avec elle, pour l’instant. {actor} mange comme un loup et rit pour la première fois depuis des jours.",
+              "success": "La nuit passe, lentement et mal. Rien n’est perdu, rien n’est gagné.",
+              "failure": "La fièvre passe, mais le mal reste, plus fort qu’avant. Les leçons paraissent loin.",
+              "critical-failure": "La fièvre dure un jour de plus, et la compagnie attend sous la pluie. Le mal semble grandir à chaque heure."
+            },
+            "ask": {
+              "critical-success": "Une main sur le front, une voix dans le noir : la compagnie veille sur {actor} toute la nuit. Quelque chose se répare en chacun.",
+              "success": "L’aide est maladroite, mais c’est de l’aide. La nuit passe.",
+              "failure": "L’aide ne suffit pas. La fièvre et le mal gagnent la nuit.",
+              "critical-failure": "Dans le noir, un mot maladroit est mal pris. La fièvre passe, mais une blessure reste."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La fièvre est passée, et quelque chose est gagné.",
+        "success": "La fièvre est passée.",
+        "failure": "La fièvre est passée, mais pas le mal.",
+        "critical-failure": "La fièvre est passée, et une blessure demeure."
+      },
+      "leave": ["Le camp détrempé de la nuit de fièvre reste derrière."]
+    },
+    "thread-weakness-resolve-2": {
+      "nodes": {
+        "start": {
+          "text": "{TheFigure} a organisé une dernière épreuve sur une place, devant tout le monde. Ce qui fait le plus peur à {actor}, le cœur même du mal, y sera exposé au grand jour : {flaw}. Affronté ici, il n’aura plus jamais le même pouvoir. Un riche mécène offre de l’or pour en faire plutôt un spectacle, une démonstration de faiblesse pour la foule. La route qui sort de la ville est là, elle aussi.",
+          "options": {
+            "stand": "L’affronter devant tout le monde",
+            "show": "Vendre le spectacle",
+            "road": "Prendre la route"
+          },
+          "outcomes": {
+            "stand": {
+              "critical-success": "{actor} se tient sur la place et affronte ce mal, et la foule se tait, puis acclame. Le vieux mal n’est plus qu’une histoire.",
+              "success": "C’est dur à regarder et plus dur à faire, mais c’est fait. {TheFigure} applaudit le premier.",
+              "failure": "À mi-chemin, le courage s’épuise. {TheFigure} dit que la place attendra.",
+              "critical-failure": "La foule rit au mauvais moment, et l’épreuve s’effondre. Le mal semble plus fort que jamais."
+            },
+            "show": {
+              "auto": "{actor} prend l’or et joue les bouffons pour la foule. Le mal est plus bruyant qu’avant, et mieux payé. La compagnie compte les pièces sans un mot."
+            },
+            "road": {
+              "auto": "{actor} se détourne de la place et prend la route. Certaines épreuves ne valent pas la foule. La compagnie suit."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La place reste derrière, et le mal est vaincu.",
+        "success": "La place reste derrière, l’épreuve réussie.",
+        "failure": "La place reste derrière, toujours dans l’attente.",
+        "critical-failure": "La place reste derrière, sous les rires.",
+        "show": {
+          "auto": "La place reste derrière, avec l’or du mécène."
+        },
+        "road": {
+          "auto": "La place reste derrière pour de bon."
+        }
+      },
+      "leave": ["La place de la dernière épreuve reste derrière."]
+    },
+    "thread-weakness-resolve-3": {
+      "nodes": {
+        "start": {
+          "text": "La dernière leçon est un pont de cordes au-dessus d’une gorge, et {theFigure} attend sur l’autre rive. Le traverser, c’est porter ce mal au-dessus du vide et l’y laisser : {flaw}. Un guide, de ce côté, vend un passage sûr autour de la gorge, une semaine de marche, et rachète les bonnes bottes de ceux qui renoncent. Le vent chante dans les cordes. {actor} pose un pied sur la première planche.",
+          "options": {
+            "cross": "Traverser le pont",
+            "boots": "Vendre les bottes et faire demi-tour",
+            "around": "Faire le tour"
+          },
+          "outcomes": {
+            "cross": {
+              "critical-success": "{actor} traverse sans s’arrêter, et sur l’autre rive, le mal a tout simplement disparu. {TheFigure} ouvre grand les bras.",
+              "success": "La traversée est lente et effrayante, mais elle finit sur la terre ferme. Ce qui était porté reste dans la gorge.",
+              "failure": "À mi-chemin, le courage manque, et {actor} revient sur ses pas. {TheFigure} crie depuis l’autre rive : un autre jour.",
+              "critical-failure": "La traversée est une longue lutte, et {actor} doit rebrousser chemin à bout de forces. Le mal semble plus solide que les cordes."
+            },
+            "boots": {
+              "auto": "{actor} vend les bottes au guide et redescend la route. Le mal rentre avec la compagnie, et la bourse est un peu plus pleine. Personne ne se retourne vers le pont."
+            },
+            "around": {
+              "auto": "{actor} se détourne du pont et prend le long chemin. Certaines leçons ne sont pas pour tout le monde. La compagnie suit sans un mot."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La gorge est derrière, et le mal y reste.",
+        "success": "La gorge est derrière, franchie.",
+        "failure": "La gorge est derrière, toujours infranchie.",
+        "critical-failure": "La gorge est derrière, et la compagnie est épuisée.",
+        "boots": {
+          "auto": "La gorge est derrière, et les bottes sont vendues."
+        },
+        "around": {
+          "auto": "La gorge est derrière pour de bon."
+        }
+      },
+      "leave": ["Le pont de cordes au-dessus de la gorge reste derrière."]
+    },
+    "thread-weakness-resolve-4": {
+      "nodes": {
+        "start": {
+          "text": "{TheFigure} dresse un grand feu au sommet d’une colline et demande à {actor} d’apporter quelque chose à brûler. Ce qui représente ce mal, un objet, une habitude, un nom, ira aux flammes ce soir : {flaw}. En bas de la colline, un colporteur propose de racheter ce même objet à bon prix. La compagnie s’est rassemblée, mi-solennelle, mi-curieuse. Les flammes montent plus haut.",
+          "options": {
+            "burn": "Le jeter au feu",
+            "peddler": "Le vendre au colporteur",
+            "down": "Redescendre la colline"
+          },
+          "outcomes": {
+            "burn": {
+              "critical-success": "L’objet brûle, et {actor} le regarde partir en cendres le cœur léger. La compagnie chante jusqu’à l’aube, assez fort pour qu’on l’entende dans la vallée.",
+              "success": "Il brûle, et quelque chose lâche prise. {TheFigure} pose une main sur une épaule.",
+              "failure": "Au dernier moment, {actor} ne peut pas s’en séparer. Le feu s’éteint, l’objet toujours en main.",
+              "critical-failure": "L’objet est jeté, puis retiré des flammes en se brûlant les doigts. La compagnie se tait, et le mal semble plus fort."
+            },
+            "peddler": {
+              "auto": "{actor} descend la colline et vend l’objet au colporteur. Le mal reste du voyage, et quelques pièces aussi. Derrière, le feu brûle pour rien."
+            },
+            "down": {
+              "auto": "{actor} redescend la colline sans un mot, l’objet toujours sur soi. Certains feux valent mieux laissés aux autres. La compagnie suit."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le feu de la colline reste derrière, et le mal y a brûlé.",
+        "success": "Le feu de la colline reste derrière, quelque chose lâché.",
+        "failure": "Le feu de la colline reste derrière, toujours dans l’attente.",
+        "critical-failure": "Le feu de la colline reste derrière, dans le silence.",
+        "peddler": {
+          "auto": "Le feu de la colline reste derrière, et quelques pièces suivent."
+        },
+        "down": {
+          "auto": "Le feu de la colline reste derrière pour de bon."
+        }
+      },
+      "leave": ["La colline et son grand feu restent derrière."]
+    },
+    "thread-goal-meet-2": {
+      "nodes": {
+        "start": {
+          "text": "Sur un tronçon de route désert, {figure} marche devant, un étui à cartes sur l’épaule. L’étui porte une marque familière, et {actor} la reconnaît : le signe du but poursuivi, {aim}. Personne ne porte cette marque par hasard. {TheFigure} n’a pas encore vu la compagnie. Il est temps d’appeler, ou de suivre pour en apprendre davantage.",
+          "options": {
+            "hail": "Appeler et faire route ensemble",
+            "follow": "Suivre à distance"
+          },
+          "outcomes": {
+            "hail": {
+              "critical-success": "{TheFigure} se retourne, sur ses gardes, puis rit : la quête est la même, et la route est longue. Tous partagent pain et cartes jusqu’à la nuit.",
+              "success": "L’inconnu se méfie, mais quelques mots sincères lui valent une place au feu. Un rendez-vous est fixé plus loin.",
+              "failure": "{TheFigure} garde la main sur l’étui et parle peu. Un nom et une ville sont tout de même donnés.",
+              "critical-failure": "{TheFigure} prend la compagnie pour des brigands et s’enfuit, en ne laissant que des jurons. Une bourse se perd dans la poursuite, et il ne reste qu’un nom."
+            },
+            "follow": {
+              "critical-success": "En suivant sans bruit, {actor} voit où {theFigure} cache l’étui chaque nuit. Quand la compagnie se montre enfin, l’inconnu en est impressionné et parle.",
+              "success": "La piste mène à une auberge, où {theFigure} attend à une table. Une chaise est offerte, et un rendez-vous fixé.",
+              "failure": "{TheFigure} remarque les ombres et réclame un péage pour continuer à parler. La compagnie paie, et apprend un peu.",
+              "critical-failure": "{TheFigure} s’en aperçoit, crie à l’aide, et un fermier accourt avec une fourche. Le soir même, le village voisin raconte que la compagnie traque les voyageurs."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La route déserte continue, partagée désormais.",
+        "success": "La route déserte continue, un rendez-vous fixé.",
+        "failure": "La route déserte continue, un nom en poche.",
+        "critical-failure": "La route déserte continue, et une vilaine histoire court devant."
+      },
+      "leave": ["Le tronçon de route désert reste derrière."]
+    },
+    "thread-goal-meet-3": {
+      "nodes": {
+        "start": {
+          "text": "Dans une tour de cartes célestes, {figure} lit le ciel en marmonnant sur le même but : {aim}. Les cartes, semble-t-il, désignent l’endroit même que la compagnie cherche depuis si longtemps. {TheFigure} lève les yeux, d’abord avec agacement, puis avec curiosité. Des livres sont ouverts sur chaque table. On pourrait interroger l’érudit, ou lui offrir de l’aide.",
+          "options": {
+            "consult": "Comparer les notes sur les cartes",
+            "offer": "Proposer d’aider au travail"
+          },
+          "outcomes": {
+            "consult": {
+              "critical-success": "Les notes s’assemblent comme les deux moitiés d’une assiette brisée. {TheFigure} nomme le prochain endroit où chercher et demande à être tenu au courant.",
+              "success": "Une partie des notes concorde, assez pour mériter un second rendez-vous. {TheFigure} note où envoyer des nouvelles.",
+              "failure": "L’érudit garde jalousement ses cartes et n’en vend qu’une page. La compagnie paie et obtient un nom de lieu.",
+              "critical-failure": "La comparaison tourne à la dispute, assez fort pour faire venir le maître de la tour. On raccompagne la compagnie dehors, et l’histoire la suit."
+            },
+            "offer": {
+              "critical-success": "La compagnie travaille toute la nuit, à copier et mesurer. À l’aube, {theFigure} compte parmi les amis, et la compagnie aussi est plus soudée.",
+              "success": "L’aide est bienvenue, et l’érudit parle librement en travaillant. Un rendez-vous est fixé pour plus tard.",
+              "failure": "L’aide est maladroite, mais {theFigure} la tolère. Il n’en sort qu’un nom.",
+              "critical-failure": "Un encrier se renverse sur une carte rare, et le maître de la tour exige réparation. {TheFigure} dit malgré tout d’écrire."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La tour céleste reste derrière, deux moitiés de plan réunies.",
+        "success": "La tour céleste reste derrière, un rendez-vous fixé.",
+        "failure": "La tour céleste reste derrière, une page en poche.",
+        "critical-failure": "La tour céleste reste derrière, sa porte close."
+      },
+      "leave": ["La tour des cartes célestes reste derrière."]
+    },
+    "thread-goal-meet-4": {
+      "nodes": {
+        "start": {
+          "text": "À une foire, {figure} tient un étal de curiosités, et l’une d’elles est le fragment brisé d’une chose ancienne. Elle appartient, sans aucun doute, à l’histoire du but poursuivi : {aim}. {actor} s’arrête si net qu’un membre de la compagnie heurte un poteau. {TheFigure} le remarque, et le prix du fragment monte aussitôt. La foire est bruyante, et personne d’autre ne s’en soucie.",
+          "options": {
+            "buy": "Dire la vérité et demander de l’aide",
+            "haggle": "Marchander comme si de rien n’était"
+          },
+          "outcomes": {
+            "buy": {
+              "critical-success": "La vérité gagne entièrement {theFigure} : le fragment est offert, avec la promesse d’aider. La compagnie fête cela avec des gâteaux de foire.",
+              "success": "L’honnêteté est récompensée par un prix juste et une histoire sur l’origine du fragment. Un rendez-vous est fixé.",
+              "failure": "{TheFigure} écoute, sourit, et ne touche pas au prix. La compagnie repart avec un nom et une bourse plus légère.",
+              "critical-failure": "Un collectionneur rival surprend la vérité, et les enchères tournent mal. La compagnie paie trop cher pour un seul nom."
+            },
+            "haggle": {
+              "critical-success": "Le marchandage est un plaisir à voir, et {theFigure} s’en amuse aussi. Le fragment change de mains, et une promesse de se revoir aussi.",
+              "success": "Le prix baisse, et {theFigure} ajoute un indice en prime. Un rendez-vous est fixé.",
+              "failure": "{TheFigure} voit clair dans le jeu et le fait payer. Un nom est donné en plus.",
+              "critical-failure": "Le jeu ne trompe personne, et {theFigure} raconte à toute la foire l’histoire de ces menteurs maladroits. La compagnie s’en va sous les rires."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La foire reste derrière, avec un fragment de la vieille histoire.",
+        "success": "La foire reste derrière, un rendez-vous fixé.",
+        "failure": "La foire reste derrière, la bourse plus légère.",
+        "critical-failure": "La foire reste derrière, toujours hilare."
+      },
+      "leave": ["La foire et son étal de curiosités restent derrière."]
+    },
+    "thread-goal-step-3": {
+      "nodes": {
+        "start": {
+          "text": "{TheFigure} fait savoir qu’un vieux fort, sur une colline, garde la suite du chemin vers le but : {aim}. Le gardien, un vieux soldat, ne laisse monter personne sans une épreuve de force. Le chemin est raide et surveillé. Il y a une autre voie : apprendre les rondes du gardien et se glisser entre elles. {actor} regarde la colline et fait jouer une main.",
+          "options": {
+            "storm": "Passer l’épreuve de force",
+            "guard": "Apprendre les rondes du gardien"
+          },
+          "outcomes": {
+            "storm": {
+              "critical-success": "{actor} porte la pierre jusqu’en haut sans s’arrêter, et le vieux soldat salue. Le fragment est remis avec respect.",
+              "success": "L’épreuve est réussie, de justesse, et le gardien grogne son approbation. Le chemin continue.",
+              "failure": "La pierre gagne, et {actor} s’assoit sur le chemin, à bout de souffle. Le gardien dit de revenir plus fort.",
+              "critical-failure": "La pierre glisse, et une jambe avec elle. Le gardien aide à redescendre, mais ne donne rien."
+            },
+            "guard": {
+              "critical-success": "Les rondes sont réglées comme une cloche, et {actor} monte le chemin entre deux d’entre elles. Le fragment est pris, et le gardien n’en sait rien.",
+              "success": "Il faut la journée pour apprendre les rondes, mais cela marche. Le chemin continue.",
+              "failure": "Les rondes changent sans prévenir, et le chemin reste fermé. La route attend.",
+              "critical-failure": "Le gardien attend en haut, l’épée tirée, et la compagnie recule, honteuse. Le chemin est fermé pour l’instant."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le vieux fort reste derrière, un fragment du chemin en poche.",
+        "success": "Le vieux fort reste derrière, la voie ouverte.",
+        "failure": "Le vieux fort reste derrière, son gardien invaincu.",
+        "critical-failure": "Le vieux fort reste derrière, et la compagnie boite."
+      },
+      "leave": ["Le vieux fort sur la colline reste derrière."]
+    },
+    "thread-goal-step-4": {
+      "nodes": {
+        "start": {
+          "text": "Le signe suivant sur le chemin du but est enfoui sous un village noyé, à moitié dans un marais : {aim}, toujours plus près. {TheFigure} en a tracé une carte grossière, mais le marais a bougé depuis. Le dernier villageois encore là est assis sur un perron au-dessus de l’eau. La compagnie pourrait creuser et fouiller, ou s’asseoir près du vieil homme et écouter. {actor} s’agenouille et touche la boue.",
+          "options": {
+            "dig": "Fouiller le village noyé",
+            "ask": "S’asseoir près du dernier villageois"
+          },
+          "outcomes": {
+            "dig": {
+              "critical-success": "Sous un clocher effondré, le signe est trouvé, et une nasse pleine d’anguilles en prime. La compagnie mange bien et repart.",
+              "success": "Il faut la journée, de l’eau jusqu’à la taille, mais le signe est là. Le chemin continue.",
+              "failure": "Le marais cache tout, et une journée s’y perd. La recherche attendra.",
+              "critical-failure": "La boue avale bottes et vivres. La compagnie quitte le marais avec moins qu’en arrivant."
+            },
+            "ask": {
+              "critical-success": "Le vieux villageois se souvient de tout, le raconte magnifiquement, et vante au village voisin ces étrangers si aimables. Le signe est trouvé avant le coucher du soleil.",
+              "success": "Les histoires vagabondent, mais l’une d’elles désigne le bon toit. Le chemin continue.",
+              "failure": "Le vieux villageois parle de tout, sauf du signe. La recherche attendra.",
+              "critical-failure": "Le vieux villageois veut être payé pour chaque histoire, et aucune n’aide. La compagnie repart plus pauvre et pas plus avancée."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le village noyé reste derrière, son signe trouvé.",
+        "success": "Le village noyé reste derrière, et le chemin continue.",
+        "failure": "Le village noyé reste derrière, gardant son secret.",
+        "critical-failure": "Le village noyé reste derrière, et la compagnie est crottée et plus pauvre."
+      },
+      "leave": ["Le village noyé dans le marais reste derrière."]
+    },
+    "thread-goal-step-5": {
+      "nodes": {
+        "start": {
+          "text": "Un notaire avide détient un acte qui ouvre la voie vers le but, {aim}, et refuse de le vendre à n’importe quel prix. {TheFigure} assure que ce notaire a fait bien pire que refuser une vente. La maison n’est gardée que par un portier somnolent. Il existe des moyens de faire changer d’avis un tel homme, et des moyens de prendre ce qu’il refuse de donner. {actor} sourit un peu trop largement.",
+          "options": {
+            "scare": "Effrayer le notaire pour qu’il cède",
+            "steal": "Voler l’acte de nuit"
+          },
+          "outcomes": {
+            "scare": {
+              "critical-success": "Le notaire remet l’acte d’une main tremblante, et une bourse pour acheter le silence en prime. L’histoire inspire le respect à toute la rue.",
+              "success": "Quelques menaces à voix basse, et l’acte change de mains. {TheFigure} détourne le regard sans rien dire.",
+              "failure": "Le notaire appelle le portier, et le portier appelle ses amis. La compagnie repart sans l’acte.",
+              "critical-failure": "Le notaire appelle la garde, et la compagnie paie une lourde amende pour éviter la cellule. L’acte reste sous clé."
+            },
+            "steal": {
+              "critical-success": "Le portier dort, la serrure cède, et l’acte est dans un manteau avant le coup de minuit. Le notaire ne saura jamais qui.",
+              "success": "Il faut deux nuits, mais l’acte est pris. Le chemin continue.",
+              "failure": "La serrure est trop bonne, et le portier se réveille trop tôt. L’acte attendra.",
+              "critical-failure": "Le portier se réveille et crie, et l’acte part dans un coffre qui ne s’ouvrira plus. Le chemin est plus dur."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La maison du notaire reste derrière, l’acte en main.",
+        "success": "La maison du notaire reste derrière, l’acte pris.",
+        "failure": "La maison du notaire reste derrière, sa porte toujours close.",
+        "critical-failure": "La maison du notaire reste derrière, et le chemin est plus dur."
+      },
+      "leave": [
+        "La maison du notaire et son portier somnolent restent derrière."
+      ]
+    },
+    "thread-goal-step-6": {
+      "nodes": {
+        "start": {
+          "text": "Au camp, dans une vallée tranquille, {actor} étale tout ce qui a été réuni sur le chemin du but : {aim}. Des cartes, des notes, un fragment brisé, quelques noms donnés par {theFigure}. Quelque part dans ce fouillis se cache la prochaine étape. La compagnie est fatiguée et préférerait dormir. Une nuit de travail, ou une nuit de repos et des yeux neufs au matin ?",
+          "options": {
+            "chart": "Travailler toute la nuit",
+            "rest": "Se reposer et partager l’énigme au matin"
+          },
+          "outcomes": {
+            "chart": {
+              "critical-success": "À la lueur de la lampe, les pièces s’assemblent, et la prochaine étape est claire. {actor} réveille la compagnie pour la montrer.",
+              "success": "Le travail de la nuit paie : une note en explique une autre. Le chemin continue.",
+              "failure": "Les pièces refusent de s’assembler, quoi qu’on tente. Le chemin attend.",
+              "critical-failure": "La lampe se renverse, et la moitié des notes brûle. Le chemin est plus obscur."
+            },
+            "rest": {
+              "critical-success": "Au petit déjeuner, chacun regarde l’énigme, et un compagnon voit ce qui avait échappé à {actor}. La compagnie en sort plus soudée.",
+              "success": "Des yeux neufs aident, et la prochaine étape est trouvée avant midi. Le chemin continue.",
+              "failure": "Chacun a une idée différente, et aucune ne marche. Le chemin attend.",
+              "critical-failure": "L’énigme tourne à la querelle sur qui en a fait le plus. Les notes sont rangées en silence."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La vallée tranquille reste derrière, la prochaine étape claire.",
+        "success": "La vallée tranquille reste derrière, et le chemin continue.",
+        "failure": "La vallée tranquille reste derrière, l’énigme non résolue.",
+        "critical-failure": "La vallée tranquille reste derrière, l’humeur aigrie."
+      },
+      "leave": ["Le camp de la vallée tranquille reste derrière."]
+    },
+    "thread-goal-setback-2": {
+      "nodes": {
+        "start": {
+          "text": "Dans la nuit, un voleur fend un sac et emporte les notes sur le but poursuivi : {aim}. {TheFigure} avait prévenu que d’autres convoitent la même chose. Les traces s’éloignent dans l’obscurité, encore fraîches. La compagnie est à moitié réveillée et grogne. Il faut agir avant l’aube, et {actor} est déjà debout.",
+          "options": {
+            "chase": "Rattraper le voleur à la course",
+            "track": "Pister le voleur avec soin"
+          },
+          "outcomes": {
+            "chase": {
+              "critical-success": "Le voleur est rattrapé à l’orée du bois, et les notes reviennent, avec d’autres qu’il avait prises ailleurs. Le chemin est plus clair qu’avant.",
+              "success": "Le voleur lâche les notes pour courir plus vite. Elles reviennent boueuses, mais entières.",
+              "failure": "Le voleur est plus rapide et connaît le bois. Les notes sont perdues.",
+              "critical-failure": "Le voleur se retourne, un couteau à la main, et {actor} reçoit une entaille au bras. Les notes sont perdues aussi."
+            },
+            "track": {
+              "critical-success": "Les traces mènent au camp du voleur, et à toute une liasse de papiers volés. Le chemin est plus clair qu’avant.",
+              "success": "Les traces s’effacent, mais les notes sont retrouvées dans un fossé. Rien n’est perdu.",
+              "failure": "Les traces se perdent dans un ruisseau. Les notes sont perdues.",
+              "critical-failure": "Les traces tournent en rond toute la nuit et la moitié du jour suivant. Les notes sont perdues, et le temps aussi."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La nuit du voleur est finie, et le chemin est plus clair.",
+        "success": "La nuit du voleur est finie, les notes retrouvées.",
+        "failure": "La nuit du voleur est finie, et les notes sont perdues.",
+        "critical-failure": "La nuit du voleur est finie, et elle a coûté cher."
+      },
+      "leave": ["Le camp où le voleur a frappé reste derrière."]
+    },
+    "thread-goal-setback-3": {
+      "nodes": {
+        "start": {
+          "text": "{TheFigure} est sous les verrous dans un bourg, accusé d’avoir volé les cartes mêmes qui mènent au but : {aim}. Sans cette aide, le chemin est perdu. Un magistrat entend l’affaire à midi, et l’accusateur est un homme bien vêtu, au sourire facile. La compagnie pourrait plaider pour l’accusé, ou prouver que l’accusateur ment. {actor} se fraie un chemin dans la foule.",
+          "options": {
+            "plead": "Plaider pour l’accusé",
+            "expose": "Prouver que l’accusateur ment"
+          },
+          "outcomes": {
+            "plead": {
+              "critical-success": "{actor} parle si bien que la foule reprend le cri, et {theFigure} sort libre. La compagnie porte {theFigure} en triomphe hors du tribunal.",
+              "success": "Le magistrat est ému, un peu. {TheFigure} reste en cellule, mais le procès est reporté.",
+              "failure": "La plaidoirie tombe à plat, et {theFigure} reste sous clé. Les cartes sont saisies.",
+              "critical-failure": "La plaidoirie fâche le magistrat, et un compagnon est humilié devant tout le monde. {TheFigure} reste sous clé, et une blessure reste à la compagnie."
+            },
+            "expose": {
+              "critical-success": "Un examen attentif des papiers de l’accusateur révèle le faux, et le tribunal récompense la compagnie. {TheFigure} sort libre.",
+              "success": "L’histoire de l’accusateur a des trous, assez pour gagner du temps. Le chemin attend.",
+              "failure": "L’accusateur a effacé toutes ses traces. {TheFigure} reste sous clé, et les cartes sont saisies.",
+              "critical-failure": "L’accusation se retourne contre la compagnie, et le bourg apprend que des étrangers ont voulu tromper le tribunal. Le chemin est plus sombre."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le tribunal reste derrière, et {theFigure} marche avec la compagnie.",
+        "success": "Le tribunal reste derrière, le procès reporté.",
+        "failure": "Le tribunal reste derrière, et {theFigure} aussi.",
+        "critical-failure": "Le tribunal reste derrière, dans la honte."
+      },
+      "leave": ["Le tribunal du bourg reste derrière."]
+    },
+    "thread-goal-setback-4": {
+      "nodes": {
+        "start": {
+          "text": "Les crues ont emporté le seul pont sur le chemin du but : {aim}. {TheFigure} est sur l’autre rive et fait de grands signes, et l’eau monte toujours. Le gué, en amont, est profond et rapide. Attendre que la rivière baisse pourrait prendre des jours, et d’autres suivent la même route. {actor} contemple l’eau brune.",
+          "options": {
+            "wade": "Traverser à gué tout de suite",
+            "wait": "Attendre et chercher un autre passage"
+          },
+          "outcomes": {
+            "wade": {
+              "critical-success": "{actor} traverse avec une corde et fait passer la compagnie un par un. Sur l’autre rive, {theFigure} a des nouvelles qui valent bien d’être trempé.",
+              "success": "La traversée est froide et dangereuse, mais elle réussit. Le chemin tient, sans plus.",
+              "failure": "La rivière gagne, et on tire {actor} sur la berge, toussant et crachant. Le chemin s’éloigne.",
+              "critical-failure": "Le courant jette {actor} contre un rocher, et le bras prend le choc. Le chemin s’éloigne."
+            },
+            "wait": {
+              "critical-success": "La patience paie : la barque d’un pêcheur apparaît, et la traversée est facile. {TheFigure} remercie avec générosité.",
+              "success": "La rivière baisse au soir, et la traversée se fait au crépuscule. Le chemin tient, sans plus.",
+              "failure": "La rivière reste haute, et les autres voyageurs passent devant. Le chemin s’éloigne.",
+              "critical-failure": "La rivière reste haute un jour de plus, et le camp est inondé dans la nuit. Le chemin s’éloigne."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La rivière en crue est derrière, franchie avec panache.",
+        "success": "La rivière en crue est derrière, franchie.",
+        "failure": "La rivière en crue est derrière, infranchie.",
+        "critical-failure": "La rivière en crue est derrière, et la compagnie est meurtrie."
+      },
+      "leave": ["La rivière en crue et son pont emporté restent derrière."]
+    },
+    "thread-goal-resolve-2": {
+      "nodes": {
+        "start": {
+          "text": "Au bout de la route, dans une crypte scellée, repose l’objet de la longue quête : {aim}. {TheFigure} se tient à la porte et tend à {actor} la dernière clé. Les sceaux sont anciens et retors, et un faux mouvement pourrait tout gâcher. Dehors, l’agent d’un acheteur attend avec une bourse bien garnie pour qui sortira le trésor sans l’ouvrir. La route du retour est là, elle aussi.",
+          "options": {
+            "open": "Ouvrir la crypte",
+            "key": "Vendre la clé à l’agent",
+            "home": "Rentrer"
+          },
+          "outcomes": {
+            "open": {
+              "critical-success": "Les sceaux cèdent un à un, et la crypte s’ouvre sur tout ce que la quête promettait. {TheFigure} pleure sans s’en cacher, et quelques membres de la compagnie aussi.",
+              "success": "Il faut la journée, mais le dernier sceau cède. Ce qui était cherché est trouvé, et la longue route s’achève ici.",
+              "failure": "Les sceaux tiennent bon, et {actor} recule avant de briser quoi que ce soit. {TheFigure} dit que la crypte a bien attendu jusqu’ici.",
+              "critical-failure": "Un sceau casse de travers, et la crypte se referme plus fort. Le récit de cet échec maladroit fait le tour du pays."
+            },
+            "key": {
+              "auto": "{actor} remet la clé à l’agent et prend la bourse. Quelqu’un d’autre ouvrira la crypte. Les pièces sont lourdes, et le silence sur la route aussi."
+            },
+            "home": {
+              "auto": "{actor} pose la clé sur le seuil et prend le chemin du retour. Certaines choses valent mieux scellées. La compagnie suit."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La crypte reste derrière, son trésor trouvé.",
+        "success": "La crypte reste derrière, la longue route achevée.",
+        "failure": "La crypte reste derrière, toujours scellée.",
+        "critical-failure": "La crypte reste derrière, plus close que jamais.",
+        "key": {
+          "auto": "La crypte reste derrière, vendue."
+        },
+        "home": {
+          "auto": "La crypte reste derrière pour de bon."
+        }
+      },
+      "leave": ["La crypte scellée au bout de la route reste derrière."]
+    },
+    "thread-goal-resolve-3": {
+      "nodes": {
+        "start": {
+          "text": "La dernière étape vers le but se trouve dans la salle du trésor d’un baron, gardée jour et nuit : {aim}. {TheFigure} a les plans de la maison et l’heure de la relève. Une bande rivale propose de l’or pour ces plans, sans poser de questions. La nuit est sans lune, faite pour ce genre de travail. {actor} vérifie une dernière fois la corde et les crochets.",
+          "options": {
+            "heist": "Entrer cette nuit",
+            "sell": "Vendre les plans à la bande rivale",
+            "burn": "Brûler les plans et partir"
+          },
+          "outcomes": {
+            "heist": {
+              "critical-success": "Entrée et sortie sans un bruit, et le trésor est entre les mains de {{actor:celui|celle|la personne}} qui l’a tant cherché avant la relève. On racontera cette histoire dans les tavernes pendant des années.",
+              "success": "Une alerte dans l’escalier, mais le trésor sort. La longue route s’achève ici.",
+              "failure": "Un chien aboie au mauvais moment, et {actor} doit repartir les mains vides. {TheFigure} dit qu’il y aura d’autres nuits sans lune.",
+              "critical-failure": "La lame d’un garde atteint {actor} à la sortie, et le trésor reste derrière. Le baron double la garde."
+            },
+            "sell": {
+              "auto": "{actor} vend les plans à la bande rivale et compte l’or. Quelqu’un d’autre sortira avec le trésor. La compagnie ne demande rien, et {actor} ne dit rien."
+            },
+            "burn": {
+              "auto": "{actor} brûle les plans dans la cheminée de l’auberge et va se coucher. Certains trésors ne valent pas le risque. La compagnie dort bien, pour une fois."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La maison du baron reste derrière, son trésor allégé.",
+        "success": "La maison du baron reste derrière, le trésor emporté.",
+        "failure": "La maison du baron reste derrière, toujours gardée.",
+        "critical-failure": "La maison du baron reste derrière, et la compagnie saigne.",
+        "sell": {
+          "auto": "La maison du baron reste derrière, laissée à la bande rivale."
+        },
+        "burn": {
+          "auto": "La maison du baron reste derrière pour de bon."
+        }
+      },
+      "leave": ["La maison gardée du baron reste derrière."]
+    },
+    "thread-goal-resolve-4": {
+      "nodes": {
+        "start": {
+          "text": "Au sommet d’une montagne isolée, au bout de la longue route, attend le but de toute une vie : {aim}. {TheFigure} ne peut aller plus loin et attend au dernier refuge. L’ascension demande une journée entière de glace et de vent. Un marchand du refuge propose de racheter tout ce qui a été appris en chemin, pour le revendre au prochain grimpeur. La route de la vallée ramène chez soi d’ici.",
+          "options": {
+            "climb": "Faire l’ascension",
+            "trader": "Vendre ce qui a été appris au marchand",
+            "valley": "Prendre la route de la vallée"
+          },
+          "outcomes": {
+            "climb": {
+              "critical-success": "{actor} atteint le sommet au coucher du soleil, et la longue quête s’achève dans la lumière. Le récit de l’ascension arrive dans la vallée avant la compagnie.",
+              "success": "L’ascension est cruelle, mais le sommet est atteint. La longue route s’achève ici.",
+              "failure": "Le vent fait reculer {actor} sous le sommet. {TheFigure} dit que la montagne sera encore là demain.",
+              "critical-failure": "La glace l’emporte, et {actor} redescend de nuit, le froid jusqu’aux os et sans plus de forces. La montagne semble plus haute qu’avant."
+            },
+            "trader": {
+              "auto": "{actor} vend les notes et les cartes au marchand, qui compte l’or. Quelqu’un d’autre grimpera. La compagnie regarde le sommet une fois et se détourne."
+            },
+            "valley": {
+              "auto": "{actor} contemple longuement le sommet, puis prend la route de la vallée. Certains sommets sont faits pour être regardés. La compagnie suit sans un mot."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La montagne est derrière, son sommet atteint.",
+        "success": "La montagne est derrière, la longue route achevée.",
+        "failure": "La montagne est derrière, son sommet toujours en attente.",
+        "critical-failure": "La montagne est derrière, et la compagnie est épuisée.",
+        "trader": {
+          "auto": "La montagne est derrière, ses secrets vendus."
+        },
+        "valley": {
+          "auto": "La montagne est derrière pour de bon."
+        }
+      },
+      "leave": ["La montagne isolée et son dernier refuge restent derrière."]
+    },
+    "camp-disagreement-orders": {
+      "nodes": {
+        "start": {
+          "text": "La compagnie a établi son camp à l’abri d’un rocher. {other} n’a rien dit depuis la dernière ville, et pose maintenant une pierre à aiguiser avec grand soin. Une règle a été enfreinte là-bas, ou tordue, et {other} ne l’a pas oubliée. C’est {actor} qui l’a tordue. Les autres s’occupent des chevaux.",
+          "options": {
+            "talk": "S’asseoir et vider l’affaire",
+            "rest": "Laisser la pierre parler"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} s’assoit face à la pierre à aiguiser. {other} continue d’affûter, mais plus lentement."
+            },
+            "rest": {
+              "auto": "{actor} va voir les chevaux. Le bruit de la pierre suit dans la nuit."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} éprouve le fil du pouce. Les mots sortent aussi égaux que la pierre.",
+          "dialogue": [
+            [
+              "other",
+              "« Les règles existent pour une raison. Tu les as ignorées sans même regarder. »"
+            ],
+            ["other", "« Si on fait nos propres règles, que sommes-nous ? »"]
+          ],
+          "options": {
+            "o-ask": "« Quelle règle crois-tu que j’ai enfreinte ? »",
+            "o-warm": "« Tu nous gardes honnêtes. Je le sais. »",
+            "o-press": "« La règle était mauvaise. Tu l’as vu aussi. »",
+            "o-leave": "« Laisse tomber. Ça a marché. »"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} réfléchit avant de répondre. La réponse sera prudente."
+            },
+            "o-warm": {
+              "auto": "{other} lève les yeux, la voix plus douce. Être entendu compte pour quelque chose."
+            },
+            "o-press": {
+              "critical-success": "{other} ouvre la bouche pour protester et s’arrête. L’argument était juste, et tous deux le savent.",
+              "success": "{other} fronce les sourcils mais acquiesce. La règle n’était peut-être pas parfaite.",
+              "failure": "{other} secoue la tête. C’est exactement ce genre de discours qui inquiète.",
+              "critical-failure": "{other} repose durement la pierre et s’éloigne. Il n’y a plus rien à dire ce soir."
+            },
+            "o-leave": {
+              "auto": "{actor} se détourne. {other} retourne à la pierre, sans personne d’autre."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} se remet à la lame, trait après trait. C’est plus facile que de lever les yeux.",
+          "dialogue": [
+            [
+              "other",
+              "« Ça a marché cette fois. La prochaine fois, peut-être pas. »"
+            ],
+            ["other", "« J’ai besoin de savoir où est la limite, avec toi. »"]
+          ],
+          "options": {
+            "g-promise": "« La prochaine fois, je te préviendrai d’abord. »",
+            "g-press": "« Dis-moi où est la limite, alors. »",
+            "g-silent": "« Je reste un moment avec toi. »",
+            "g-leave": "« Nous en parlerons une fois reposés. »"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} pèse la promesse, puis hoche la tête. Une promesse est aussi une sorte de règle."
+            },
+            "g-press": {
+              "critical-success": "{other} rit, malgré tout. D’accord : voilà la limite.",
+              "success": "{other} pose la pierre. Des mots simples, alors.",
+              "failure": "{other} continue d’affûter. Pas ce soir.",
+              "critical-failure": "{other} rengaine la lame et se détourne. La limite paraît plus lointaine."
+            },
+            "g-silent": {
+              "auto": "{actor} s’assoit et attend. La pierre ralentit, puis s’arrête."
+            },
+            "g-leave": {
+              "auto": "{actor} va se coucher. Derrière, la pierre continue."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} pose la lame en travers des genoux. La voix est plus basse maintenant.",
+          "dialogue": [
+            [
+              "other",
+              "« J’ai grandi dans un endroit où seules les règles protégeaient les gens. »"
+            ],
+            [
+              "other",
+              "« Quand tu les tords, je me rappelle pourquoi j’en avais besoin. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Parle-moi de cet endroit. »",
+            "x-share": "« J’ai eu besoin de règles, moi aussi, autrefois. »",
+            "x-probe": "« Est-ce seulement une affaire de règles ? »",
+            "x-leave": "« Repose-toi. Nous arrangerons ça. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} écoute, et la vieille peur derrière les règles sort enfin. Elle pèse moins, une fois dite."
+            },
+            "x-share": {
+              "auto": "{other} sourit, d’abord avec surprise, puis avec joie. Ils ne sont pas si éloignés, au fond."
+            },
+            "x-probe": {
+              "critical-success": "{other} parle longtemps, et plus d’un vieux nœud se défait. La lame reste au fourreau.",
+              "success": "{other} admet qu’il y a autre chose. Le dire aide.",
+              "failure": "{other} écarte la question d’un haussement d’épaules. Certaines choses restent où elles sont.",
+              "critical-failure": "{other} se hérisse : c’était trop loin. La conversation finit plus froide qu’elle n’a commencé."
+            },
+            "x-leave": {
+              "auto": "{actor} en reste là. C’est assez pour une nuit."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Le feu baisse, et la conversation avec lui.",
+        "critical-success": "Près du feu, quelque chose s'est apaisé pour de bon.",
+        "success": "La conversation finit mieux qu'elle n'a commencé.",
+        "failure": "La conversation s'arrête là où elle a commencé, ou un peu plus mal.",
+        "critical-failure": "La conversation finit plus froide que la nuit."
+      },
+      "leave": [
+        "Les braises retombent, et la nuit continue.",
+        "Quelqu'un nourrit le feu une dernière fois. L'obscurité est de nouveau calme."
+      ]
+    },
+    "camp-disagreement-insult": {
+      "nodes": {
+        "start": {
+          "text": "La nuit est tombée sur le camp, et le souper s’est passé en silence. Plus tôt dans la journée, {actor} a fait une chose que personne n’a pu avaler, et {other} l’a dit devant tout le monde. Les mots flottent encore dans l’air froid. {other} se tient à l’écart, enroulé dans une cape, le regard perdu. Le feu a besoin de bois, et {actor} se tient près du tas.",
+          "options": {
+            "talk": "Apporter du bois et parler",
+            "rest": "Nourrir le feu sans rien dire"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} apporte une brassée de bois et s’assoit tout près. {other} ne s’éloigne pas."
+            },
+            "rest": {
+              "auto": "{actor} nourrit le feu et va se coucher. Le silence reste avec {other}."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} regarde le bois neuf s’embraser. Les mots viennent lentement, puis d’un coup.",
+          "dialogue": [
+            [
+              "other",
+              "« Je n’arrivais pas à croire ce que j’ai vu aujourd’hui. »"
+            ],
+            ["other", "« C’est donc ça, ce que nous sommes devenus ? »"]
+          ],
+          "options": {
+            "o-ask": "« Dis-moi ce que tu as vu. »",
+            "o-warm": "« Tu as eu raison de parler. »",
+            "o-press": "« Tu ne sais pas tout. »",
+            "o-leave": "« Je ne m’excuserai pas. »"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} prend une inspiration et commence par le début. Cela prendra un moment."
+            },
+            "o-warm": {
+              "auto": "{other} cligne des yeux, sans s’y attendre. La cape se desserre un peu."
+            },
+            "o-press": {
+              "critical-success": "{other} hésite. Il manquait quelque chose, et cela se voit.",
+              "success": "{other} écoute, sans y croire encore, mais écoute. C’est déjà quelque chose.",
+              "failure": "{other} rit sans joie. C’est ce que tout le monde dit.",
+              "critical-failure": "{other} se lève et va à l’autre bout du camp. Les mots ont aggravé les choses."
+            },
+            "o-leave": {
+              "auto": "{actor} n’en dit pas plus. {other} se retourne vers la nuit."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} resserre la cape. La voix est plate.",
+          "dialogue": [
+            ["other", "« J’en ai peut-être trop dit. Peut-être pas assez. »"],
+            ["other", "« Je ne sais pas si je peux simplement oublier. »"]
+          ],
+          "options": {
+            "g-promise": "« Je ne recommencerai pas. Tu as ma parole. »",
+            "g-press": "« Alors n’oublie pas. Dis-moi pourquoi ça comptait. »",
+            "g-silent": "« Je reste ici quand même. »",
+            "g-leave": "« Dors. Nous verrons demain. »"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} regarde longuement {actor}, puis hoche la tête une fois. Une parole, ça se tient."
+            },
+            "g-press": {
+              "critical-success": "{other} se redresse. Très bien : voici pourquoi.",
+              "success": "{other} soupire et commence à expliquer. Les mots sortent par à-coups.",
+              "failure": "{other} secoue la tête. Pas ce soir.",
+              "critical-failure": "{other} se détourne pour de bon. La blessure est plus profonde."
+            },
+            "g-silent": {
+              "auto": "{actor} reste. Au bout d’un moment, {other} cesse de faire semblant de dormir."
+            },
+            "g-leave": {
+              "auto": "{actor} va se coucher. Le froid s’installe entre eux."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} laisse la cape s’ouvrir. À la lueur du feu, la colère ressemble plutôt à de la peine.",
+          "dialogue": [
+            [
+              "other",
+              "« Ça m’a rappelé quelqu’un. Quelqu’un que j’ai juré de ne plus jamais suivre. »"
+            ],
+            ["other", "« C’est pour ça que j’ai crié. »"]
+          ],
+          "options": {
+            "x-listen": "« Parle-moi de cette personne. »",
+            "x-share": "« Moi aussi, j’ai été quelqu’un que je n’aimais pas. »",
+            "x-probe": "« Est-ce la seule raison ? »",
+            "x-leave": "« Merci de me l’avoir dit. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} écoute toute l’histoire sans un mot. La colère n’a plus où se cacher."
+            },
+            "x-share": {
+              "auto": "{other} lève les yeux d’un coup, puis sourit presque. Deux personnes qui connaissent la même honte."
+            },
+            "x-probe": {
+              "critical-success": "{other} parle jusqu’à ce que le feu baisse, et lâche la vieille colère avec la nouvelle. Le camp est calme et chaud.",
+              "success": "{other} admet qu’il y avait autre chose, et cela soulage. Les épaules s’abaissent un peu.",
+              "failure": "{other} hausse les épaules. C’est assez pour ce soir.",
+              "critical-failure": "{other} se raidit : c’était trop demander. La nuit finit plus froide."
+            },
+            "x-leave": {
+              "auto": "{actor} laisse le moment reposer. C’est assez."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Le feu baisse, et la conversation avec lui.",
+        "critical-success": "Près du feu, quelque chose s'est apaisé pour de bon.",
+        "success": "La conversation finit mieux qu'elle n'a commencé.",
+        "failure": "La conversation s'arrête là où elle a commencé, ou un peu plus mal.",
+        "critical-failure": "La conversation finit plus froide que la nuit."
+      },
+      "leave": [
+        "Les braises retombent, et la nuit continue.",
+        "Quelqu'un nourrit le feu une dernière fois. L'obscurité est de nouveau calme."
+      ]
+    },
+    "camp-disagreement-share": {
+      "nodes": {
+        "start": {
+          "text": "La compagnie campe au bord d’un ruisseau, et le butin du jour est étalé sur une couverture. {other} le compte et le recompte, le visage fermé comme une porte. Le partage, c’est {actor} qui l’a voulu, et il n’était pas égal. Personne d’autre ne veut s’en mêler. Les pièces brillent à la lueur du feu.",
+          "options": {
+            "talk": "S’asseoir près de la couverture et parler",
+            "rest": "Laisser les pièces où elles sont"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} s’agenouille près de la couverture. {other} arrête de compter."
+            },
+            "rest": {
+              "auto": "{actor} s’enroule dans une couverture pour la nuit. Les pièces restent étalées jusqu’à l’aube."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} pousse un petit tas en avant du bout du doigt. Ce n’est pas un cadeau.",
+          "dialogue": [
+            ["other", "« Voilà ma part. Regarde-la. »"],
+            ["other", "« J’ai pris les mêmes risques que tout le monde. »"]
+          ],
+          "options": {
+            "o-ask": "« Qu’est-ce qui serait juste, pour toi ? »",
+            "o-warm": "« Tu as raison. Ce n’était pas égal. »",
+            "o-press": "« Certains ont porté plus que d’autres aujourd’hui. »",
+            "o-leave": "« C’est à prendre ou à laisser. »"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} regarde les pièces, puis {actor}. La réponse arrive."
+            },
+            "o-warm": {
+              "auto": "{other} se recule, avec surprise. La porte s’entrouvre."
+            },
+            "o-press": {
+              "critical-success": "{other} commence à protester, puis s’arrête. Il y a du vrai là-dedans.",
+              "success": "{other} hausse les épaules. Peut-être. Peut-être pas.",
+              "failure": "{other} renifle. C’est ce que disent ceux qui prennent plus.",
+              "critical-failure": "{other} ramasse les pièces dans une bourse et s’en va. Le ruisseau fait plus de bruit que le camp."
+            },
+            "o-leave": {
+              "auto": "{actor} se détourne. {other} recompte les pièces une fois de plus, sans personne."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} empile les pièces en petites tours bien droites. Chacune est un reproche.",
+          "dialogue": [
+            ["other", "« Ce n’est pas l’argent. Pas seulement. »"],
+            ["other", "« C’est que personne ne m’a demandé. »"]
+          ],
+          "options": {
+            "g-promise": "« La prochaine fois, nous partagerons ensemble. »",
+            "g-press": "« Alors dis-moi ce que c’est. »",
+            "g-silent": "« J’attendrai le temps qu’il faudra. »",
+            "g-leave": "« Dormons là-dessus. »"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} hoche lentement la tête. Ensemble, alors."
+            },
+            "g-press": {
+              "critical-success": "{other} renverse une tour et rit. Bon : voilà.",
+              "success": "{other} soupire. D’accord.",
+              "failure": "{other} secoue la tête. Pas ce soir.",
+              "critical-failure": "{other} empoche tout et se détourne. Il s’agit de bien plus que d’argent, maintenant."
+            },
+            "g-silent": {
+              "auto": "{actor} attend. Les tours restent debout, et le silence s’adoucit."
+            },
+            "g-leave": {
+              "auto": "{actor} va se coucher. Les pièces tintent derrière."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} laisse les pièces glisser en tas. Un moment, personne ne dit rien.",
+          "dialogue": [
+            [
+              "other",
+              "« Chez moi, celui qui partageait était celui qui commandait. »"
+            ],
+            ["other", "« J’ai juré qu’on ne me commanderait plus. »"]
+          ],
+          "options": {
+            "x-listen": "« Raconte-moi. »",
+            "x-share": "« Je ne veux commander personne. »",
+            "x-probe": "« Y a-t-il autre chose ? »",
+            "x-leave": "« Restons-en là. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} écoute jusqu’au bout. La vieille colère a un nom maintenant, et ce nom n’est pas celui de la compagnie."
+            },
+            "x-share": {
+              "auto": "{other} regarde longuement {actor}, puis sourit. C’est bon à entendre."
+            },
+            "x-probe": {
+              "critical-success": "{other} parle longtemps, et le tas de pièces est oublié. À la fin, ce ne sont plus que des pièces.",
+              "success": "{other} admet qu’il y avait autre chose. Le dire aide.",
+              "failure": "{other} hausse les épaules. Certaines choses restent.",
+              "critical-failure": "{other} se raidit. La question allait trop loin."
+            },
+            "x-leave": {
+              "auto": "{actor} en reste là. C’est assez pour ce soir."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Le feu baisse, et la conversation avec lui.",
+        "critical-success": "Près du feu, quelque chose s'est apaisé pour de bon.",
+        "success": "La conversation finit mieux qu'elle n'a commencé.",
+        "failure": "La conversation s'arrête là où elle a commencé, ou un peu plus mal.",
+        "critical-failure": "La conversation finit plus froide que la nuit."
+      },
+      "leave": [
+        "Les braises retombent, et la nuit continue.",
+        "Quelqu'un nourrit le feu une dernière fois. L'obscurité est de nouveau calme."
+      ]
+    },
+    "camp-confidence-oath": {
+      "nodes": {
+        "start": {
+          "text": "Le camp est calme, et seules deux personnes veillent encore. {other} fait tourner une bague à son doigt depuis le début de la soirée, comme on le fait avec une chose lourde. Ces derniers jours, {other} et {actor} se sont rapprochés, plus qu’aucun des deux ne l’aurait cru. Ce soir, la bague est ôtée et posée sur une pierre entre eux. C’est une invitation, ou un avertissement.",
+          "options": {
+            "talk": "Demander ce qu’est cette bague",
+            "rest": "Laisser la bague tranquille"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} regarde la bague, puis {other}. La question n’a pas besoin d’être posée."
+            },
+            "rest": {
+              "auto": "{actor} s’allonge et regarde les étoiles. Au bout d’un moment, la bague retrouve son doigt."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} reprend la bague et la fait tourner à la lueur du feu. Les mots tardent à venir.",
+          "dialogue": [
+            [
+              "other",
+              "« J’ai fait une promesse, un jour, avec ceci à la main. »"
+            ],
+            ["other", "« Je n’ai jamais dit à personne ce que c’était. »"]
+          ],
+          "options": {
+            "o-ask": "« Me le diras-tu ? »",
+            "o-warm": "« Quoi que ce soit, c’est bon que tu sois là. »",
+            "o-press": "« Les promesses pèsent. Pose-la. »",
+            "o-leave": "« Rien ne t’oblige à le dire. »"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} hoche lentement la tête. Oui, peut-être."
+            },
+            "o-warm": {
+              "auto": "{other} sourit, et la bague cesse de tourner. Quelque chose a été entendu."
+            },
+            "o-press": {
+              "critical-success": "{other} rit doucement. Lourde, oui, et enfin posée.",
+              "success": "{other} y réfléchit. On peut peut-être la poser.",
+              "failure": "{other} referme la main sur la bague. Pas si facilement.",
+              "critical-failure": "{other} remet la bague et se détourne. Le moment est passé."
+            },
+            "o-leave": {
+              "auto": "{actor} n’insiste pas. {other} garde la bague un moment encore."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} soupèse la bague dans le creux de la main. Le feu craque.",
+          "dialogue": [
+            ["other", "« Si je te le dis, tu me regarderas autrement. »"],
+            ["other", "« J’aime la façon dont tu me regardes maintenant. »"]
+          ],
+          "options": {
+            "g-promise": "« Rien de ce que tu diras n’y changera rien. Promis. »",
+            "g-press": "« Essaie toujours. »",
+            "g-silent": "« Je peux attendre. »",
+            "g-leave": "« Un autre soir, alors. »"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} regarde longuement {actor}, puis hoche la tête. Une promesse suffira."
+            },
+            "g-press": {
+              "critical-success": "{other} rit. Bon, d’accord.",
+              "success": "{other} prend une inspiration. Voilà.",
+              "failure": "{other} secoue la tête. Pas encore.",
+              "critical-failure": "{other} empoche la bague. Cette porte est close ce soir."
+            },
+            "g-silent": {
+              "auto": "{actor} attend. Dans le calme, les mots trouvent leur chemin."
+            },
+            "g-leave": {
+              "auto": "{actor} s’allonge. La bague accroche la lumière une dernière fois."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} repose la bague sur la pierre, et cette fois l’y laisse. Le feu est le seul témoin.",
+          "dialogue": [
+            [
+              "other",
+              "« J’avais promis de revenir chercher quelqu’un. Je ne l’ai jamais fait. »"
+            ],
+            ["other", "« C’est tout. Voilà ce que je porte. »"]
+          ],
+          "options": {
+            "x-listen": "« Merci de me l’avoir dit. »",
+            "x-share": "« Moi aussi, j’ai laissé quelqu’un derrière moi. »",
+            "x-probe": "« Pourrais-tu encore y retourner ? »",
+            "x-leave": "« Dors. Je suis là. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} écoute tout, et ne dit rien qui le rendrait plus petit. La bague reste sur la pierre."
+            },
+            "x-share": {
+              "auto": "{other} lève les yeux, et quelque chose passe entre eux. Deux personnes qui portent le même genre de poids."
+            },
+            "x-probe": {
+              "critical-success": "{other} y réfléchit longtemps, et la réponse est oui. Une chose lourde a trouvé où se poser.",
+              "success": "{other} répond peut-être, et cela ressemble à de l’espoir. C’est nouveau.",
+              "failure": "{other} secoue la tête. Il est trop tard pour ça.",
+              "critical-failure": "{other} tressaille. La question a rouvert la blessure."
+            },
+            "x-leave": {
+              "auto": "{actor} reste tout près. Cela suffit."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Le feu baisse, et la conversation avec lui.",
+        "critical-success": "Près du feu, quelque chose s'est apaisé pour de bon.",
+        "success": "La conversation finit mieux qu'elle n'a commencé.",
+        "failure": "La conversation s'arrête là où elle a commencé, ou un peu plus mal.",
+        "critical-failure": "La conversation finit plus froide que la nuit."
+      },
+      "leave": [
+        "Les braises retombent, et la nuit continue.",
+        "Quelqu'un nourrit le feu une dernière fois. L'obscurité est de nouveau calme."
+      ]
+    },
+    "camp-confidence-mourning": {
+      "nodes": {
+        "start": {
+          "text": "Une personne que la compagnie a perdue n’est pas là ce soir, et le feu paraît trop grand. Par habitude, {other} a sorti une coupe de trop, et n’arrive plus à la ranger. {actor} voit la coupe, et voit {other} la voir. Les autres sont allés se coucher tôt, comme d’un commun accord. Le vent fait bouger un peu la coupe vide sur sa pierre.",
+          "options": {
+            "talk": "Verser quelque chose dans la coupe de trop",
+            "rest": "Laisser la coupe et aller dormir"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} remplit la coupe de trop et la repose. {other} pousse un souffle qui ressemble presque à un rire."
+            },
+            "rest": {
+              "auto": "{actor} va se coucher. La coupe reste dehors toute la nuit."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} regarde longuement la coupe pleine. La voix est rauque.",
+          "dialogue": [
+            [
+              "other",
+              "« Je n’arrête pas de croire que je vais entendre ce rire à nouveau. »"
+            ],
+            ["other", "« C’est bête, hein ? »"]
+          ],
+          "options": {
+            "o-ask": "« De quoi te souviens-tu le plus ? »",
+            "o-warm": "« Ce n’est pas bête. Moi aussi, je tends l’oreille. »",
+            "o-press": "« Il faut avancer. C’est ce qu’on aurait voulu. »",
+            "o-leave": "« N’en parlons pas ce soir. »"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} réfléchit, et l’ombre d’un sourire paraît. Il y a beaucoup de souvenirs."
+            },
+            "o-warm": {
+              "auto": "{other} hoche la tête, les yeux brillants. Alors ce n’est pas que moi."
+            },
+            "o-press": {
+              "critical-success": "{other} rit, vraiment. Oui, c’est exactement ce qui aurait été dit.",
+              "success": "{other} hoche lentement la tête. Peut-être.",
+              "failure": "{other} se détourne. Trop tôt pour ça.",
+              "critical-failure": "{other} se lève et part dans le noir. La coupe est renversée au passage."
+            },
+            "o-leave": {
+              "auto": "{actor} se tait. {other} continue de regarder la coupe."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} fait tourner la coupe sur sa pierre, encore et encore. Le silence est épais.",
+          "dialogue": [
+            ["other", "« J’aurais dû être plus près quand c’est arrivé. »"],
+            ["other", "« Je n’arrête pas d’y repenser. »"]
+          ],
+          "options": {
+            "g-promise": "« Personne n’aurait pu faire plus. J’en ai la certitude. »",
+            "g-press": "« Dis-moi à quoi tu repenses. »",
+            "g-silent": "« Je reste ici avec toi. »",
+            "g-leave": "« Dors un peu. Ce sera encore là demain. »"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} lève les yeux, avec l’envie d’y croire. Presque."
+            },
+            "g-press": {
+              "critical-success": "{other} parle, et l’histoire sort entière pour la première fois. C’est terrible, et c’est un soulagement.",
+              "success": "{other} en raconte une partie. C’est un début.",
+              "failure": "{other} secoue la tête. Pas encore.",
+              "critical-failure": "{other} repousse la coupe. Ça a fait plus de mal que de bien."
+            },
+            "g-silent": {
+              "auto": "{actor} reste. Au bout d’un moment, {other} se rapproche un peu."
+            },
+            "g-leave": {
+              "auto": "{actor} va se coucher. La coupe continue de tourner."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} lève la coupe et en boit une gorgée, un petit toast à personne. Puis la voix baisse.",
+          "dialogue": [
+            [
+              "other",
+              "« Il y a une chose que je n’ai jamais dite. Une chose sur moi. »"
+            ],
+            ["other", "« Je pourrais peut-être te la dire, à toi. »"]
+          ],
+          "options": {
+            "x-listen": "« J’écoute. »",
+            "x-share": "« J’en ai une aussi. On échange ? »",
+            "x-probe": "« Qu’aurais-tu dit ? »",
+            "x-leave": "« Rien ne t’y oblige. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} écoute, et {other} dit la chose jamais dite. Elle est plus légère au grand jour."
+            },
+            "x-share": {
+              "auto": "{other} rit, les yeux humides. Un échange, alors, au coin du feu."
+            },
+            "x-probe": {
+              "critical-success": "{other} dit tout, et le chagrin change de forme. Il est toujours là, mais il se porte.",
+              "success": "{other} le dit, par morceaux. Ça aide.",
+              "failure": "{other} secoue la tête. Pas ce soir.",
+              "critical-failure": "{other} se referme. La question a touché au mauvais endroit."
+            },
+            "x-leave": {
+              "auto": "{actor} laisse reposer. La coupe reste pleine."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Le feu baisse, et la conversation avec lui.",
+        "critical-success": "Près du feu, quelque chose s'est apaisé pour de bon.",
+        "success": "La conversation finit mieux qu'elle n'a commencé.",
+        "failure": "La conversation s'arrête là où elle a commencé, ou un peu plus mal.",
+        "critical-failure": "La conversation finit plus froide que la nuit."
+      },
+      "leave": [
+        "Les braises retombent, et la nuit continue.",
+        "Quelqu'un nourrit le feu une dernière fois. L'obscurité est de nouveau calme."
+      ]
+    },
+    "camp-confidence-letter": {
+      "nodes": {
+        "start": {
+          "text": "Près du feu, {other} écrit une lettre, et cela dure depuis une heure. Toutes les quelques lignes, la page est arrachée et donnée aux flammes. {actor} en a compté cinq jusqu’ici. Personne d’autre n’est éveillé pour le voir. L’encre est presque épuisée.",
+          "options": {
+            "talk": "Demander à qui est destinée la lettre",
+            "rest": "Laisser la lettre brûler en paix"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} s’assoit tout près. {other} cache la page, puis la découvre lentement."
+            },
+            "rest": {
+              "auto": "{actor} se retourne pour dormir. Une autre page crépite dans le feu."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} regarde la page à moitié écrite. Difficile de dire si le visage rougit à cause du feu.",
+          "dialogue": [
+            [
+              "other",
+              "« C’est pour quelqu’un qui ne sait pas que je suis en vie. »"
+            ],
+            ["other", "« Je n’arrive pas à trouver la première ligne. »"]
+          ],
+          "options": {
+            "o-ask": "« Qui est-ce ? »",
+            "o-warm": "« Je peux peut-être t’aider pour la première ligne. »",
+            "o-press": "« Alors envoie-la vierge. On comprendra. »",
+            "o-leave": "« Ça peut attendre. »"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} réfléchit un instant. Oui, ça peut peut-être se dire."
+            },
+            "o-warm": {
+              "auto": "{other} sourit, sans trop savoir quoi dire. L’aide est la bienvenue."
+            },
+            "o-press": {
+              "critical-success": "{other} rit : une lettre vierge, pourquoi pas ? C’est un début.",
+              "success": "{other} y réfléchit. Peut-être.",
+              "failure": "{other} fronce les sourcils. Ça ne marche pas comme ça.",
+              "critical-failure": "{other} froisse la page et la jette au feu. Ça n’a pas aidé."
+            },
+            "o-leave": {
+              "auto": "{actor} n’en dit pas plus. {other} commence une autre page."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} tient la plume au-dessus de la page, sans écrire. Une goutte d’encre tombe et s’étale.",
+          "dialogue": [
+            [
+              "other",
+              "« Si on savait ce que j’ai fait depuis, on ne voudrait pas de lettre. »"
+            ],
+            ["other", "« C’est peut-être mieux ainsi. »"]
+          ],
+          "options": {
+            "g-promise": "« Je n’en dirai rien à personne. Écris-la. »",
+            "g-press": "« Qu’as-tu fait ? Dis-le-moi d’abord. »",
+            "g-silent": "« J’entretiens le feu. »",
+            "g-leave": "« Finis-la demain. »"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} hoche la tête. Entre eux deux, alors."
+            },
+            "g-press": {
+              "critical-success": "{other} pose la plume. Bon : voilà.",
+              "success": "{other} en dit un peu. Assez pour continuer.",
+              "failure": "{other} secoue la tête. Pas encore.",
+              "critical-failure": "{other} plie la lettre pour de bon. Cette porte est close."
+            },
+            "g-silent": {
+              "auto": "{actor} nourrit le feu. La plume se remet à gratter."
+            },
+            "g-leave": {
+              "auto": "{actor} va dormir. L’encre s’épuise avant la lettre."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} tend la page par-dessus le feu. Il n’y a qu’une ligne, et un nom.",
+          "dialogue": [
+            ["other", "« C’est celui que j’étais. Avant. »"],
+            ["other", "« Personne ici ne connaît ce nom. »"]
+          ],
+          "options": {
+            "x-listen": "« Je le garderai précieusement. »",
+            "x-share": "« Alors voici le mien, d’avant. »",
+            "x-probe": "« Pourquoi l’avoir quitté ? »",
+            "x-leave": "« Merci. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} lit le nom et rend la page. {other} respire mieux, comme si le plus lourd était de le porter sans personne."
+            },
+            "x-share": {
+              "auto": "{other} entend l’autre nom et rit de surprise. Deux vieux noms, échangés au coin du feu."
+            },
+            "x-probe": {
+              "critical-success": "{other} raconte toute l’histoire de ce nom, et à la fin, la lettre s’écrit d’elle-même. L’encre dure juste assez.",
+              "success": "{other} en raconte une partie, et cela suffit pour finir la lettre. La plume se remet en marche.",
+              "failure": "{other} hausse les épaules. Certaines raisons restent.",
+              "critical-failure": "{other} reprend vite la page. C’était la mauvaise question."
+            },
+            "x-leave": {
+              "auto": "{actor} n’insiste pas. La lettre reste inachevée, mais elle n’est plus secrète."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Le feu baisse, et la conversation avec lui.",
+        "critical-success": "Près du feu, quelque chose s'est apaisé pour de bon.",
+        "success": "La conversation finit mieux qu'elle n'a commencé.",
+        "failure": "La conversation s'arrête là où elle a commencé, ou un peu plus mal.",
+        "critical-failure": "La conversation finit plus froide que la nuit."
+      },
+      "leave": [
+        "Les braises retombent, et la nuit continue.",
+        "Quelqu'un nourrit le feu une dernière fois. L'obscurité est de nouveau calme."
+      ]
+    },
+    "camp-reconciliation-bread": {
+      "nodes": {
+        "start": {
+          "text": "La compagnie a campé tôt, épuisée par une longue journée. Les derniers mots échangés entre {actor} et {other} étaient tranchants, dits sur la route et jamais repris. Maintenant, {other} se tient à l’écart, à rompre un pain en morceaux trop petits pour être mangés. La moitié du pain est clairement destinée à quelqu’un. Les autres font semblant de s’occuper des tentes.",
+          "options": {
+            "talk": "Prendre l’autre moitié du pain",
+            "rest": "Laisser le pain et la dispute pour l’instant"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} s’assoit et prend la moitié du pain. {other} ne dit rien, mais ne la reprend pas non plus."
+            },
+            "rest": {
+              "auto": "{actor} mange à l’écart, près des tentes. La moitié du pain rassit sur sa pierre."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} continue d’émietter la croûte. Les mots s’adressent au pain plus qu’à {actor}.",
+          "dialogue": [
+            ["other", "« J’ai dit des choses sur la route. Toi aussi. »"],
+            ["other", "« Je ne me rappelle même plus comment ça a commencé. »"]
+          ],
+          "options": {
+            "o-ask": "« Moi non plus. Est-ce que ça compte ? »",
+            "o-warm": "« J’ai eu tort de dire ce que j’ai dit. »",
+            "o-press": "« C’est toi qui as commencé, tu sais. »",
+            "o-leave": "« Mangeons, simplement. »"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} y réfléchit, et sourit presque. Peut-être pas."
+            },
+            "o-warm": {
+              "auto": "{other} lève vite les yeux. Ce n’était pas ce qui était attendu, et ça aide."
+            },
+            "o-press": {
+              "critical-success": "{other} rit malgré tout. D’accord, peut-être, et peut-être pas.",
+              "success": "{other} hausse les épaules. Peut-être. Ça n’a plus guère d’importance.",
+              "failure": "{other} lâche le pain. Ce n’est pas ainsi que ça devait se passer.",
+              "critical-failure": "{other} se lève et s’éloigne. Le pain reste dans la poussière."
+            },
+            "o-leave": {
+              "auto": "{actor} mange en silence. {other} regarde, sans savoir quoi faire."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} tend une miette, puis la reprend. Difficile de savoir par où commencer.",
+          "dialogue": [
+            ["other", "« Je n’aime pas t’en vouloir. »"],
+            [
+              "other",
+              "« Mais je ne peux pas encore dire que ce n’était rien. »"
+            ]
+          ],
+          "options": {
+            "g-promise": "« Alors disons que c’était quelque chose, et que c’est fini. »",
+            "g-press": "« Dis-moi ce qui a blessé. »",
+            "g-silent": "« Je peux rester ici aussi longtemps que tu veux. »",
+            "g-leave": "« Demain, alors. »"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} y réfléchit, puis hoche la tête. Quelque chose, et fini : ça ira."
+            },
+            "g-press": {
+              "critical-success": "{other} pousse un soupir et le dit simplement. C’est plus court que prévu.",
+              "success": "{other} en dit quelques mots. Cela suffit.",
+              "failure": "{other} secoue la tête. Pas ce soir.",
+              "critical-failure": "{other} se détourne. La blessure n’est pas prête à être nommée."
+            },
+            "g-silent": {
+              "auto": "{actor} attend. Les miettes cessent de tomber."
+            },
+            "g-leave": {
+              "auto": "{actor} laisse le pain. La dispute reste pour un autre jour."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} tend le plus gros morceau sans un mot. Puis les mots viennent quand même.",
+          "dialogue": [
+            [
+              "other",
+              "« C’est toi que je voudrais à mes côtés dans un mauvais pas. »"
+            ],
+            ["other", "« C’est pour ça que ça m’a piqué. »"]
+          ],
+          "options": {
+            "x-listen": "« Pareil pour moi. C’est pour ça que j’ai mordu. »",
+            "x-share": "« J’essaierai de m’en souvenir, la prochaine fois. »",
+            "x-probe": "« Y a-t-il autre chose là-dessous ? »",
+            "x-leave": "« Mange. Tu en auras besoin. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} écoute et acquiesce, et le pain est mangé ensemble. La dispute est presque oubliée."
+            },
+            "x-share": {
+              "auto": "{other} sourit par-dessus le pain. Une promesse se partage bien au souper."
+            },
+            "x-probe": {
+              "critical-success": "{other} parle de bien plus que de la dispute, et à la fin, tous deux rient. Les tentes sont calmes et chaudes.",
+              "success": "{other} en avoue un peu plus. Le dire aide.",
+              "failure": "{other} secoue la tête. Il n’y a rien d’autre.",
+              "critical-failure": "{other} se raidit. La question a creusé trop loin, et la chaleur s’en va."
+            },
+            "x-leave": {
+              "auto": "{actor} mange. Cela dit assez."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Le feu baisse, et la conversation avec lui.",
+        "critical-success": "Près du feu, quelque chose s'est apaisé pour de bon.",
+        "success": "La conversation finit mieux qu'elle n'a commencé.",
+        "failure": "La conversation s'arrête là où elle a commencé, ou un peu plus mal.",
+        "critical-failure": "La conversation finit plus froide que la nuit."
+      },
+      "leave": [
+        "Les braises retombent, et la nuit continue.",
+        "Quelqu'un nourrit le feu une dernière fois. L'obscurité est de nouveau calme."
+      ]
+    },
+    "camp-reconciliation-debt": {
+      "nodes": {
+        "start": {
+          "text": "La compagnie a établi son camp après une rude journée, et {other} porte encore un bandage là où {actor} a tenu la blessure fermée. Aucun des deux n’en a parlé. La gratitude peut être plus lourde qu’une rancune, et {other} est d’humeur épineuse depuis le soir tombé. Maintenant, {other} apporte deux bols de ragoût et en pose un sans un mot. Ce geste veut clairement dire quelque chose.",
+          "options": {
+            "talk": "Remercier pour le ragoût",
+            "rest": "Manger sans rien dire"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} dit merci, et {other} grogne. Mais aucun des deux ne s’en va."
+            },
+            "rest": {
+              "auto": "{actor} mange en silence et va se coucher. Le bol revient propre, et c’est déjà quelque chose."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} remue le ragoût sans manger. Puis tout sort d’un coup.",
+          "dialogue": [
+            ["other", "« Tu n’aurais pas dû revenir me chercher. »"],
+            ["other", "« Je n’aime pas devoir quelque chose à quelqu’un. »"]
+          ],
+          "options": {
+            "o-ask": "« Pourquoi ça te gêne autant ? »",
+            "o-warm": "« Tu aurais fait pareil pour moi. »",
+            "o-press": "« Alors rembourse-moi en restant en vie. »",
+            "o-leave": "« Mange ton ragoût. »"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} fronce les sourcils, pensif. C’est une bonne question."
+            },
+            "o-warm": {
+              "auto": "{other} baisse les yeux vers le bol. Oui, c’est vrai, et ça change les choses."
+            },
+            "o-press": {
+              "critical-success": "{other} rit, vraiment. Voilà une dette qui se rembourse.",
+              "success": "{other} hoche lentement la tête. C’est une façon de voir.",
+              "failure": "{other} fait la moue. Ce n’est pas si simple.",
+              "critical-failure": "{other} pose le bol et s’éloigne. Les mots sont mal tombés."
+            },
+            "o-leave": {
+              "auto": "{actor} mange. {other} finit par manger aussi."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} tripote le bandage. Chaque mot coûte quelque chose.",
+          "dialogue": [
+            [
+              "other",
+              "« La dernière personne à qui je devais quelque chose m’a tout pris. »"
+            ],
+            ["other", "« J’ai juré de ne plus jamais rien devoir à personne. »"]
+          ],
+          "options": {
+            "g-promise": "« Je ne te demanderai jamais rien. Promis. »",
+            "g-press": "« Parle-moi de cette personne. »",
+            "g-silent": "« Je ne bouge pas d’ici. »",
+            "g-leave": "« Ça peut attendre. »"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} lève les yeux, cherche un mensonge, et n’en trouve pas. Les épaules se détendent."
+            },
+            "g-press": {
+              "critical-success": "{other} raconte tout, et c’est plus court que prévu. Le bandage est oublié.",
+              "success": "{other} en raconte une partie. C’est assez pour l’instant.",
+              "failure": "{other} secoue la tête. Pas encore.",
+              "critical-failure": "{other} se lève et va se coucher. La vieille blessure est trop vive."
+            },
+            "g-silent": {
+              "auto": "{actor} reste. Dans le calme, {other} finit le ragoût."
+            },
+            "g-leave": {
+              "auto": "{actor} va se coucher. Le ragoût refroidit."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} pose le bol et tend la main. C’est maladroit, et c’est sincère.",
+          "dialogue": [
+            ["other", "« Merci. Voilà. Je l’ai dit. »"],
+            ["other", "« Ce n’était pas si dur, finalement. »"]
+          ],
+          "options": {
+            "x-listen": "« Avec plaisir. Vraiment. »",
+            "x-share": "« La prochaine fois, ce sera peut-être toi qui me tireras de là. »",
+            "x-probe": "« Était-ce vraiment une histoire de dette ? »",
+            "x-leave": "« Va dormir. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} prend la main et la garde un instant. L’humeur épineuse a disparu."
+            },
+            "x-share": {
+              "auto": "{other} sourit largement. Voilà un marché qui vaut la peine."
+            },
+            "x-probe": {
+              "critical-success": "{other} réfléchit, et avoue que c’était une affaire de confiance, pas de dette. Le dire réchauffe tout le camp.",
+              "success": "{other} hausse les épaules et sourit. Peut-être pas, au fond.",
+              "failure": "{other} secoue la tête. Si, et ça l’est encore.",
+              "critical-failure": "{other} retire la main. La question a tout gâché."
+            },
+            "x-leave": {
+              "auto": "{actor} n’insiste pas. Le bandage guérira."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Le feu baisse, et la conversation avec lui.",
+        "critical-success": "Près du feu, quelque chose s'est apaisé pour de bon.",
+        "success": "La conversation finit mieux qu'elle n'a commencé.",
+        "failure": "La conversation s'arrête là où elle a commencé, ou un peu plus mal.",
+        "critical-failure": "La conversation finit plus froide que la nuit."
+      },
+      "leave": [
+        "Les braises retombent, et la nuit continue.",
+        "Quelqu'un nourrit le feu une dernière fois. L'obscurité est de nouveau calme."
+      ]
+    },
+    "camp-reconciliation-stars": {
+      "nodes": {
+        "start": {
+          "text": "La nuit est claire, et la compagnie a campé au sommet d’une colline. Sur une couverture, {other} compte les étoiles, ou fait semblant. Depuis des jours, {other} et {actor} ne parlent plus que de la route. Il n’y a pas eu de dispute, juste un refroidissement, comme un feu que personne ne nourrit. Il reste de la place sur la couverture.",
+          "options": {
+            "talk": "S’allonger et compter les étoiles aussi",
+            "rest": "Laisser les étoiles pour un autre soir"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} s’allonge sur l’autre moitié de la couverture. {other} se décale un peu pour faire de la place."
+            },
+            "rest": {
+              "auto": "{actor} rentre sous la tente. Derrière, {other} continue de compter."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} montre un amas d’étoiles. La voix est prudente.",
+          "dialogue": [
+            [
+              "other",
+              "« Ma grand-mère avait un nom pour celles-là. Je l’ai oublié. »"
+            ],
+            ["other", "« Nous parlions davantage, toi et moi. »"]
+          ],
+          "options": {
+            "o-ask": "« Que s’est-il passé, à ton avis ? »",
+            "o-warm": "« Ça m’a manqué. »",
+            "o-press": "« La route prend tout. Tu le sais. »",
+            "o-leave": "« Il est tard. »"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} réfléchit, les yeux au ciel. La réponse tarde."
+            },
+            "o-warm": {
+              "auto": "{other} se tourne, avec surprise et plaisir. C’est bon à entendre."
+            },
+            "o-press": {
+              "critical-success": "{other} rit. Oui, la route, et maintenant la route peut attendre.",
+              "success": "{other} soupire. Ce n’était peut-être que ça.",
+              "failure": "{other} se retourne vers les étoiles. Ce n’est pas une réponse.",
+              "critical-failure": "{other} roule la couverture et va se coucher. La colline est froide."
+            },
+            "o-leave": {
+              "auto": "{actor} se tait. Les étoiles tournent au-dessus d’eux."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} continue de regarder le ciel. Le silence n’est pas hostile, juste long.",
+          "dialogue": [
+            ["other", "« J’ai cru que tu en avais assez de moi. »"],
+            ["other", "« Ça arrive. »"]
+          ],
+          "options": {
+            "g-promise": "« Jamais. Je te le promets. »",
+            "g-press": "« Pourquoi penser ça ? »",
+            "g-silent": "« Je reste un moment. »",
+            "g-leave": "« Parlons demain. »"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} se tourne, et sourit dans le noir. C’était nécessaire."
+            },
+            "g-press": {
+              "critical-success": "{other} rit de la question. D’accord, c’était une idée bête.",
+              "success": "{other} explique, un peu. Ça se comprend.",
+              "failure": "{other} hausse les épaules. Pas ce soir.",
+              "critical-failure": "{other} se retourne. La question a fait plus de mal que de bien."
+            },
+            "g-silent": {
+              "auto": "{actor} reste. Les étoiles parlent à leur place."
+            },
+            "g-leave": {
+              "auto": "{actor} va se coucher. La colline est silencieuse."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} tend la main et désigne une étoile. La voix prudente a disparu.",
+          "dialogue": [
+            ["other", "« Celle-là. C’est la nôtre, désormais. »"],
+            ["other", "« Pour qu’on se souvienne de cette nuit. »"]
+          ],
+          "options": {
+            "x-listen": "« La nôtre, alors. »",
+            "x-share": "« Et celle-là, c’est la route par où nous sommes venus. »",
+            "x-probe": "« De quoi d’autre devrions-nous nous souvenir ? »",
+            "x-leave": "« Bonne nuit. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} regarde l’étoile et hoche la tête. Ce qui avait refroidi est de nouveau chaud."
+            },
+            "x-share": {
+              "auto": "{other} rit et en choisit une autre. Le ciel se remplit de noms."
+            },
+            "x-probe": {
+              "critical-success": "{other} nomme étoile après étoile, chacune un jour de route. À la fin, le refroidissement est oublié.",
+              "success": "{other} en nomme quelques-unes. C’est assez.",
+              "failure": "{other} hausse les épaules. Juste celle-là.",
+              "critical-failure": "{other} se tait. Ça a un peu tout gâché."
+            },
+            "x-leave": {
+              "auto": "{actor} ferme les yeux. L’étoile reste où elle est."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Le feu baisse, et la conversation avec lui.",
+        "critical-success": "Près du feu, quelque chose s'est apaisé pour de bon.",
+        "success": "La conversation finit mieux qu'elle n'a commencé.",
+        "failure": "La conversation s'arrête là où elle a commencé, ou un peu plus mal.",
+        "critical-failure": "La conversation finit plus froide que la nuit."
+      },
+      "leave": [
+        "Les braises retombent, et la nuit continue.",
+        "Quelqu'un nourrit le feu une dernière fois. L'obscurité est de nouveau calme."
+      ]
+    },
+    "camp-rivalry-arms": {
+      "nodes": {
+        "start": {
+          "text": "Autour du feu, la conversation est revenue au dernier combat, comme toujours. {other} le raconte bruyamment, et dans ce récit, l’essentiel du travail revient à {other}. {actor} s’en souvient autrement, et tout le monde le voit. Un poteau d’entraînement se dresse au bord du camp, marqué par de vieilles lames. {other} y jette un coup d’œil, puis regarde {actor} avec un large sourire.",
+          "options": {
+            "talk": "Rétablir la vérité",
+            "rest": "Laisser l’histoire sans réponse"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} se racle bruyamment la gorge. Le sourire en face s’élargit encore."
+            },
+            "rest": {
+              "auto": "{actor} laisse l’histoire suivre son cours. {other} en ressent presque de la déception."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} écarte les mains, l’innocence même. Les autres s’installent pour regarder.",
+          "dialogue": [
+            [
+              "other",
+              "« Vas-y, alors. Raconte-leur comment ça s’est vraiment passé. »"
+            ],
+            ["other", "« Ta version doit être bien différente. »"]
+          ],
+          "options": {
+            "o-ask": "« Pourquoi faut-il que tu gagnes chaque histoire ? »",
+            "o-warm": "« Tu as bien combattu. Je te l’accorde. »",
+            "o-press": "« Laissons le poteau trancher. Trois coups chacun. »",
+            "o-leave": "« Je n’ai rien à prouver. »"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} marque une pause, le sourire un peu moins large. C’est une vraie question."
+            },
+            "o-warm": {
+              "auto": "{other} cligne des yeux, puis s’incline avec emphase. La flatterie désarme plus vite que l’acier."
+            },
+            "o-press": {
+              "critical-success": "Les coups portent, trois sur trois. {other} rit et lève les deux mains en signe de défaite.",
+              "success": "Les coups sont égaux, à peu près. {other} donne une tape sur une épaule.",
+              "failure": "{other} gagne au poteau, et s’assure que tout le monde le voit. Ça pique.",
+              "critical-failure": "Un coup part de travers et manque d’abattre un mât de tente. {other} cesse de rire, et tout le monde avec."
+            },
+            "o-leave": {
+              "auto": "{actor} hausse les épaules. {other} reprend l’histoire, un peu moins fort."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} ramasse un bâton et le fait tourner comme une lame. Le sourire est plus mince.",
+          "dialogue": [
+            [
+              "other",
+              "« Il faut bien que quelqu’un soit le meilleur. Pourquoi pas moi ? »"
+            ],
+            ["other", "« Ou tu veux la place ? »"]
+          ],
+          "options": {
+            "g-promise": "« On peut être bons tous les deux. Au prochain combat, côte à côte. »",
+            "g-press": "« Dis ce qui te gêne vraiment. »",
+            "g-silent": "« Je reste assis là. »",
+            "g-leave": "« Un autre soir. »"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} y réfléchit, puis hoche la tête. Côte à côte, alors."
+            },
+            "g-press": {
+              "critical-success": "{other} rit et jette le bâton. Bon, voilà la vérité.",
+              "success": "{other} soupire. D’accord.",
+              "failure": "{other} secoue la tête. Pas ce soir.",
+              "critical-failure": "{other} casse le bâton en deux. La rivalité brûle plus fort."
+            },
+            "g-silent": {
+              "auto": "{actor} attend. Le bâton s’immobilise."
+            },
+            "g-leave": {
+              "auto": "{actor} va se coucher. L’histoire continue sans eux."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} s’assoit lourdement, sans plus de fanfaronnade. Le feu crépite.",
+          "dialogue": [
+            ["other", "« Là où j’ai appris, le deuxième n’avait rien. »"],
+            ["other", "« Je crois que je n’ai jamais arrêté de compter. »"]
+          ],
+          "options": {
+            "x-listen": "« Personne ne compte, ici. »",
+            "x-share": "« On m’a formé de la même façon. »",
+            "x-probe": "« Est-ce la seule raison ? »",
+            "x-leave": "« Repose-toi. Tu l’as mérité. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} le dit simplement, et {other} l’entend. Les comptes s’arrêtent, au moins pour ce soir."
+            },
+            "x-share": {
+              "auto": "{other} lève les yeux d’un coup, puis rit. Deux anciens élèves de la même dure école."
+            },
+            "x-probe": {
+              "critical-success": "{other} parle longtemps de la cour d’entraînement, et quelques vieux bleus s’effacent. La rivalité redevient un jeu.",
+              "success": "{other} admet qu’il y avait autre chose. Ça aide.",
+              "failure": "{other} hausse les épaules. C’est tout.",
+              "critical-failure": "{other} se hérisse. C’était une question de trop."
+            },
+            "x-leave": {
+              "auto": "{actor} en reste là. Le feu baisse."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Le feu baisse, et la conversation avec lui.",
+        "critical-success": "Près du feu, quelque chose s'est apaisé pour de bon.",
+        "success": "La conversation finit mieux qu'elle n'a commencé.",
+        "failure": "La conversation s'arrête là où elle a commencé, ou un peu plus mal.",
+        "critical-failure": "La conversation finit plus froide que la nuit."
+      },
+      "leave": [
+        "Les braises retombent, et la nuit continue.",
+        "Quelqu'un nourrit le feu une dernière fois. L'obscurité est de nouveau calme."
+      ]
+    },
+    "camp-rivalry-sparks": {
+      "nodes": {
+        "start": {
+          "text": "La compagnie a campé dans une ruine, et {other} fait son numéro. De petites lumières dansent au-dessus du feu, don ou sortilège, et les autres applaudissent. {other} se tourne vers {actor}, un sourcil levé, comme pour dire : à ton tour. Un défi flotte dans l’air, et une vieille compétition derrière lui. Les lumières tournent plus vite.",
+          "options": {
+            "talk": "Relever le défi",
+            "rest": "Applaudir et aller dormir"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} s’approche du feu. {other} sourit, le défi accepté."
+            },
+            "rest": {
+              "auto": "{actor} applaudit poliment et s’allonge. Les lumières s’éteignent une à une."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} laisse les lumières se poser sur les pierres. Le sourire a quelque chose de tranchant.",
+          "dialogue": [
+            ["other", "« Alors ? Ou tu as oublié comment on fait ? »"],
+            ["other", "« J’ai travaillé, tu sais. »"]
+          ],
+          "options": {
+            "o-ask": "« Pourquoi est-ce si important de savoir qui est le meilleur ? »",
+            "o-warm": "« Elles sont belles. Vraiment. »",
+            "o-press": "« Regarde ça, alors. »",
+            "o-leave": "« Pas ce soir. »"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} marque une pause, sans s’y attendre. C’est une bonne question."
+            },
+            "o-warm": {
+              "auto": "{other} cligne des yeux, puis rougit à la lueur du feu. C’était inattendu."
+            },
+            "o-press": {
+              "critical-success": "La réponse illumine toute la ruine, et les autres en restent bouche bée. {other} rit et s’incline.",
+              "success": "Les deux numéros sont réussis, et les autres acclament les deux. Personne ne gagne, et personne ne s’en soucie.",
+              "failure": "Le numéro tourne court, et {other} fait bonne figure. À peine.",
+              "critical-failure": "Le numéro tourne mal et roussit une manche. La fête est finie."
+            },
+            "o-leave": {
+              "auto": "{actor} secoue la tête. {other} hausse les épaules et laisse les lumières pâlir."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} rassemble les lumières dans une paume. Le tranchant est toujours là.",
+          "dialogue": [
+            ["other", "« Tu as toujours voulu avoir le dernier mot. »"],
+            ["other", "« J’avais peut-être envie de te prouver le contraire. »"]
+          ],
+          "options": {
+            "g-promise": "« Tu n’as rien à me prouver. »",
+            "g-press": "« Qu’y a-t-il d’autre entre nous ? »",
+            "g-silent": "« Je regarde tes lumières un moment. »",
+            "g-leave": "« Demain. »"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} regarde longuement, puis laisse les lumières s’envoler. Quelque chose se détend."
+            },
+            "g-press": {
+              "critical-success": "{other} rit, vraiment. Bon, tout, alors.",
+              "success": "{other} soupire. Voilà, alors.",
+              "failure": "{other} secoue la tête. Pas ce soir.",
+              "critical-failure": "{other} éteint les lumières. La ruine devient sombre et froide."
+            },
+            "g-silent": {
+              "auto": "{actor} regarde. Les lumières se calment."
+            },
+            "g-leave": {
+              "auto": "{actor} va dormir. Les lumières restent allumées un moment."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} pose une petite lumière entre eux et l’y laisse. Le tranchant a disparu.",
+          "dialogue": [
+            ["other", "« Mon maître te citait toujours en exemple. »"],
+            [
+              "other",
+              "« Je t’en ai voulu pendant des années avant même de te rencontrer. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Ça a dû être difficile. »",
+            "x-share": "« Mon maître faisait pareil avec quelqu’un d’autre. »",
+            "x-probe": "« Et maintenant ? »",
+            "x-leave": "« Dormons. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} écoute, et rit doucement à la fin. La vieille jalousie paraît petite dans la lumière."
+            },
+            "x-share": {
+              "auto": "{other} éclate de rire. Deux élèves, tous deux mesurés à quelqu’un d’autre."
+            },
+            "x-probe": {
+              "critical-success": "{other} réfléchit, et avoue que c’est de l’admiration maintenant. Le dire fait briller la lumière plus fort.",
+              "success": "{other} sourit. Maintenant, c’est mieux.",
+              "failure": "{other} hausse les épaules. Maintenant, c’est maintenant.",
+              "critical-failure": "{other} détourne les yeux. Certaines choses font encore mal."
+            },
+            "x-leave": {
+              "auto": "{actor} s’allonge. La petite lumière monte la garde."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Le feu baisse, et la conversation avec lui.",
+        "critical-success": "Près du feu, quelque chose s'est apaisé pour de bon.",
+        "success": "La conversation finit mieux qu'elle n'a commencé.",
+        "failure": "La conversation s'arrête là où elle a commencé, ou un peu plus mal.",
+        "critical-failure": "La conversation finit plus froide que la nuit."
+      },
+      "leave": [
+        "Les braises retombent, et la nuit continue.",
+        "Quelqu'un nourrit le feu une dernière fois. L'obscurité est de nouveau calme."
+      ]
+    },
+    "camp-rivalry-tale": {
+      "nodes": {
+        "start": {
+          "text": "La compagnie a campé à un carrefour, et des voyageurs se sont joints au feu. {other} raconte une histoire aux inconnus, et la raconte bien. À mi-chemin, {other} se tourne vers {actor} et lance : à toi la fin, si tu peux. Les inconnus se retournent. C’est un piège amical, pour l’essentiel.",
+          "options": {
+            "talk": "Reprendre l’histoire",
+            "rest": "Laisser le conte finir sans un mot"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} se racle la gorge et se penche en avant. {other} se cale en arrière, souriant."
+            },
+            "rest": {
+              "auto": "{actor} décline d’un geste. {other} finit l’histoire, sous des applaudissements polis."
+            }
+          }
+        },
+        "open": {
+          "text": "Les inconnus attendent, la coupe à la main. {other} lève un sourcil.",
+          "dialogue": [
+            ["other", "« Alors ? Ils attendent. »"],
+            ["other", "« À moins que tu ne connaisses pas la fin. »"]
+          ],
+          "options": {
+            "o-ask": "« Pourquoi fais-tu toujours ça ? »",
+            "o-warm": "« Tu la racontes mieux que je ne le ferai jamais. »",
+            "o-press": "« D’accord. Écoutez ça. »",
+            "o-leave": "« Pas ce soir. »"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} marque une pause, à court de mots. Les inconnus rient sous cape."
+            },
+            "o-warm": {
+              "auto": "{other} a l’air content malgré soi. La flatterie marche."
+            },
+            "o-press": {
+              "critical-success": "{actor} raconte une fin si belle que les inconnus se lèvent pour applaudir. {other} rit le plus fort.",
+              "success": "La fin tient debout, et les inconnus hochent la tête. {other} lève sa coupe en salut.",
+              "failure": "La fin tombe à plat, et {other} la sauve d’une plaisanterie. Ça pique.",
+              "critical-failure": "La fin s’embrouille, et les inconnus s’éloignent. Le feu est plus calme."
+            },
+            "o-leave": {
+              "auto": "{actor} décline. {other} finit, avec une pointe de déception."
+            }
+          }
+        },
+        "guarded": {
+          "text": "Les inconnus sont allés se coucher. {other} tisonne le feu.",
+          "dialogue": [
+            ["other", "« Je voulais juste voir si tu relèverais le défi. »"],
+            ["other", "« Avant, tu le faisais toujours. »"]
+          ],
+          "options": {
+            "g-promise": "« Je le ferai encore. La prochaine fois, promis. »",
+            "g-press": "« De quoi s’agit-il vraiment ? »",
+            "g-silent": "« Je veille avec toi. »",
+            "g-leave": "« Repose-toi. »"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} sourit largement. La prochaine fois, alors."
+            },
+            "g-press": {
+              "critical-success": "{other} rit et avoue tout. Ce n’était jamais une affaire d’histoire.",
+              "success": "{other} hausse les épaules et explique. Ça se comprend.",
+              "failure": "{other} secoue la tête. Pas ce soir.",
+              "critical-failure": "{other} se détourne. Le jeu a tourné à l’aigre."
+            },
+            "g-silent": {
+              "auto": "{actor} reste. Le feu parle pour eux deux."
+            },
+            "g-leave": {
+              "auto": "{actor} va se coucher. {other} veille sans personne."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} pose la coupe. L’air espiègle a disparu.",
+          "dialogue": [
+            [
+              "other",
+              "« Mon frère et moi faisions ça. Raconter des histoires l’un contre l’autre. »"
+            ],
+            ["other", "« Ça me manque. Il me manque. »"]
+          ],
+          "options": {
+            "x-listen": "« Parle-moi de lui. »",
+            "x-share": "« Je peux faire un piètre remplaçant. »",
+            "x-probe": "« Où est-il maintenant ? »",
+            "x-leave": "« Dors bien. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} écoute les histoires du frère, et rit aux bons moments. La rivalité était autre chose depuis le début, de plus chaud."
+            },
+            "x-share": {
+              "auto": "{other} rit, les yeux humides. Pas piètre du tout."
+            },
+            "x-probe": {
+              "critical-success": "{other} parle du frère tard dans la nuit, et laisse partir un peu du manque. La rivalité ressemble à de l’amitié maintenant.",
+              "success": "{other} en dit un peu. Ça aide.",
+              "failure": "{other} secoue la tête. Quelque part, loin.",
+              "critical-failure": "{other} se referme. Cette question allait trop loin."
+            },
+            "x-leave": {
+              "auto": "{actor} n’insiste pas. Le carrefour est calme."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Le feu baisse, et la conversation avec lui.",
+        "critical-success": "Près du feu, quelque chose s'est apaisé pour de bon.",
+        "success": "La conversation finit mieux qu'elle n'a commencé.",
+        "failure": "La conversation s'arrête là où elle a commencé, ou un peu plus mal.",
+        "critical-failure": "La conversation finit plus froide que la nuit."
+      },
+      "leave": [
+        "Les braises retombent, et la nuit continue.",
+        "Quelqu'un nourrit le feu une dernière fois. L'obscurité est de nouveau calme."
+      ]
+    },
+    "camp-council-tracks": {
+      "nodes": {
+        "start": {
+          "text": "La compagnie a établi son camp, mais {other} est encore au bord de la lumière du feu, à genoux, à étudier le sol. Des brindilles et des pierres y forment un motif que seul un chasseur saurait lire. {other} y travaille depuis le crépuscule, en marmonnant sur les déplacements de l’ennemi. Les autres sont allés dormir. Hormis {actor}, personne ne veille.",
+          "options": {
+            "talk": "S’accroupir près du motif",
+            "rest": "Laisser le pisteur à son travail"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} s’accroupit près du motif. {other} déplace une pierre pour rendre l’image plus claire."
+            },
+            "rest": {
+              "auto": "{actor} s’enroule dans une couverture. Le motif reste au sol jusqu’au matin."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} désigne un groupe de brindilles. La voix est basse, comme si l’ennemi pouvait entendre.",
+          "dialogue": [
+            [
+              "other",
+              "« Ils se déplacent comme des bêtes traquées. Toujours le même chemin de retour. »"
+            ],
+            ["other", "« Je crois voir où, mais je n’en ai pas la certitude. »"]
+          ],
+          "options": {
+            "o-ask": "« Montre-moi ce que tu vois. »",
+            "o-warm": "« Si quelqu’un peut le lire, c’est toi. »",
+            "o-press": "« Dis-moi simplement où ils sont. »",
+            "o-leave": "« Ça peut attendre demain. »"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} hoche la tête et commence à tracer une ligne. L’idée prend forme à mesure que le doigt avance."
+            },
+            "o-warm": {
+              "auto": "{other} sourit, avec plaisir. C’est bon d’avoir la confiance des autres."
+            },
+            "o-press": {
+              "critical-success": "{other} rit et tapote une pierre. Là, exactement là.",
+              "success": "{other} hausse les épaules. Quelque part par là, alors.",
+              "failure": "{other} fronce les sourcils. Ça ne marche pas comme ça.",
+              "critical-failure": "{other} balaie le motif. Le travail de la nuit est perdu."
+            },
+            "o-leave": {
+              "auto": "{actor} va se coucher. {other} continue de lire le sol, sans personne."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} ramasse une brindille et la fait tourner. L’assurance s’effrite.",
+          "dialogue": [
+            ["other", "« Si je me trompe, nous tombons dans un piège. »"],
+            ["other", "« Ça m’est déjà arrivé de me tromper. »"]
+          ],
+          "options": {
+            "g-promise": "« Quoi que tu dises, nous déciderons ensemble. »",
+            "g-press": "« Dis-le quand même. À moitié sûr vaut mieux que rien. »",
+            "g-silent": "« Prends ton temps. »",
+            "g-leave": "« Dors là-dessus. »"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} hoche lentement la tête. Ensemble, alors."
+            },
+            "g-press": {
+              "critical-success": "{other} pose fermement la brindille. Bon : ici.",
+              "success": "{other} soupire et montre un point. Sans doute ici.",
+              "failure": "{other} secoue la tête. Pas encore.",
+              "critical-failure": "{other} jette la brindille. La piste paraît plus froide."
+            },
+            "g-silent": {
+              "auto": "{actor} attend. {other} recommence à disposer les brindilles."
+            },
+            "g-leave": {
+              "auto": "{actor} va dormir. Le motif attend."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} pose la dernière pierre et s’assoit sur les talons. Il y a maintenant une carte sur le sol.",
+          "dialogue": [
+            ["other", "« Voilà où je chercherais, si ça ne tenait qu’à moi. »"],
+            [
+              "other",
+              "« Et voilà combien de temps je crois qu’il nous reste. »"
+            ]
+          ],
+          "options": {
+            "x-listen": "« Dis-moi où. »",
+            "x-share": "« Et quand devrions-nous agir ? »",
+            "x-probe": "« Reprenons tout depuis le début. »",
+            "x-leave": "« Assez pour ce soir. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{other} trace un chemin et {actor} le suit. Une piste prend forme sur le sol, entre eux."
+            },
+            "x-share": {
+              "auto": "{other} réfléchit soigneusement à la question. La réponse vient, simple et sûre."
+            },
+            "x-probe": {
+              "critical-success": "Pierre après pierre, l’image se complète. À l’aube, ils savent une chose qu’ils ignoraient au crépuscule.",
+              "success": "Tout reprendre aide. Une piste se détache.",
+              "failure": "Le motif tourne en rond. Rien de nouveau.",
+              "critical-failure": "La dispute sur les pierres dure jusqu’à l’aube. La compagnie part tard et fatiguée."
+            },
+            "x-leave": {
+              "auto": "{actor} en reste là. La carte reste au sol pour demain."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Le feu baisse, et la conversation avec lui.",
+        "critical-success": "Près du feu, quelque chose s'est apaisé pour de bon.",
+        "success": "La conversation finit mieux qu'elle n'a commencé.",
+        "failure": "La conversation s'arrête là où elle a commencé, ou un peu plus mal.",
+        "critical-failure": "La conversation finit plus froide que la nuit."
+      },
+      "leave": [
+        "Les braises retombent, et la nuit continue.",
+        "Quelqu'un nourrit le feu une dernière fois. L'obscurité est de nouveau calme."
+      ]
+    },
+    "camp-council-omens": {
+      "nodes": {
+        "start": {
+          "text": "La compagnie a campé sous un ciel plein d’étoiles filantes. {other} ne l’a pas quitté des yeux depuis le coucher du soleil, et a rempli la moitié d’un carnet de signes. Quelque part dans ces signes, selon {other}, se cache le prochain mouvement de l’ennemi. Les autres trouvent cela absurde, et sont allés dormir. {actor}, en revanche, hésite à en rire.",
+          "options": {
+            "talk": "S’asseoir et regarder le carnet",
+            "rest": "Laisser le ciel tranquille"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} s’assoit et prend le carnet tendu. {other} montre une page."
+            },
+            "rest": {
+              "auto": "{actor} va se coucher. La plume continue de gratter sous les étoiles."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} tapote le dessin de trois étoiles alignées. Les yeux brillent.",
+          "dialogue": [
+            [
+              "other",
+              "« Les vieux livres disent qu’un signe comme celui-ci précède un mouvement. »"
+            ],
+            ["other", "« Je crois savoir ce qu’ils préparent. »"]
+          ],
+          "options": {
+            "o-ask": "« Qu’y lis-tu ? »",
+            "o-warm": "« Tu as toujours vu plus loin que nous. »",
+            "o-press": "« Les signes restent des signes. Donne-moi du solide. »",
+            "o-leave": "« Dormons là-dessus. »"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} tourne une page et commence à expliquer. C’est plus sensé que prévu."
+            },
+            "o-warm": {
+              "auto": "{other} sourit, avec un peu de timidité. C’est bon d’être cru."
+            },
+            "o-press": {
+              "critical-success": "{other} rit et passe à une page neuve. Du solide, alors, tout entier.",
+              "success": "{other} hoche la tête. D’accord : la partie solide.",
+              "failure": "{other} ferme le carnet. Ce n’était pas gentil.",
+              "critical-failure": "{other} va se coucher sans un mot. Les signes restent illisibles."
+            },
+            "o-leave": {
+              "auto": "{actor} s’allonge. {other} continue de veiller, sans personne."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} feuillette le carnet d’avant en arrière. La certitude s’efface.",
+          "dialogue": [
+            [
+              "other",
+              "« Ça ne veut peut-être rien dire. Les autres le pensent. »"
+            ],
+            [
+              "other",
+              "« Je m’en voudrais de nous envoyer dans la mauvaise direction. »"
+            ]
+          ],
+          "options": {
+            "g-promise": "« Je le prendrai au sérieux. Promis. »",
+            "g-press": "« Dis-le quand même. Je veux l’entendre. »",
+            "g-silent": "« La nuit est longue. »",
+            "g-leave": "« Dors. Les étoiles seront encore là demain. »"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} pèse la promesse et hoche la tête. Bon, d’accord."
+            },
+            "g-press": {
+              "critical-success": "{other} sourit largement et ouvre grand le carnet. Voilà.",
+              "success": "{other} soupire et lit une ligne. Ça sonne mieux à voix haute.",
+              "failure": "{other} secoue la tête. Pas encore.",
+              "critical-failure": "{other} ferme le carnet. Le moment est passé."
+            },
+            "g-silent": {
+              "auto": "{actor} attend. Dans le calme, {other} retrouve la page."
+            },
+            "g-leave": {
+              "auto": "{actor} va dormir. Le carnet reste fermé."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} pose le carnet ouvert entre eux. La voix baisse.",
+          "dialogue": [
+            ["other", "« Si j’ai raison, voilà où ils seront. »"],
+            ["other", "« Et voilà quand. »"]
+          ],
+          "options": {
+            "x-listen": "« Montre-moi où. »",
+            "x-share": "« Et quand devrions-nous frapper ? »",
+            "x-probe": "« Relisons tout, depuis le premier signe. »",
+            "x-leave": "« Assez pour ce soir. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{other} lit les signes à voix haute, et {actor} écoute jusqu’au bout. Une piste prend forme entre eux."
+            },
+            "x-share": {
+              "auto": "{other} réfléchit sérieusement à la question. La réponse vient, franche et simple."
+            },
+            "x-probe": {
+              "critical-success": "Signe après signe, tout s’assemble. À l’aube, ils savent quelque chose de réel.",
+              "success": "Tout relire aide. Une piste se détache.",
+              "failure": "Les signes se contredisent. Rien de nouveau.",
+              "critical-failure": "Ils se disputent sur le sens jusqu’à l’aube. La compagnie part tard, en manque de sommeil."
+            },
+            "x-leave": {
+              "auto": "{actor} en reste là. {other} marque la page pour plus tard."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Le feu baisse, et la conversation avec lui.",
+        "critical-success": "Près du feu, quelque chose s'est apaisé pour de bon.",
+        "success": "La conversation finit mieux qu'elle n'a commencé.",
+        "failure": "La conversation s'arrête là où elle a commencé, ou un peu plus mal.",
+        "critical-failure": "La conversation finit plus froide que la nuit."
+      },
+      "leave": [
+        "Les braises retombent, et la nuit continue.",
+        "Quelqu'un nourrit le feu une dernière fois. L'obscurité est de nouveau calme."
+      ]
+    },
+    "camp-council-names": {
+      "nodes": {
+        "start": {
+          "text": "La compagnie a campé dans une grange, à l’abri de la pluie. {other} a écrit une liste au dos d’une vieille facture, celle de tous les noms entendus depuis le début des ennuis. Certains noms sont barrés, d’autres entourés deux fois. {other} la fixe à la lueur d’une lanterne depuis une heure. Hormis {actor}, personne ne veille pour poser la question.",
+          "options": {
+            "talk": "Demander ce qu’est cette liste",
+            "rest": "Laisser la liste pour demain"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} s’assoit sur une botte de foin près de la lanterne. {other} tourne la liste pour la montrer."
+            },
+            "rest": {
+              "auto": "{actor} s’enfouit dans le foin. La lanterne brûle tard."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} fait courir un doigt le long des noms. L’un d’eux est entouré trois fois.",
+          "dialogue": [
+            [
+              "other",
+              "« Tous les noms que nous avons entendus. Quelqu’un revient sans cesse. »"
+            ],
+            ["other", "« Je n’arrive pas à comprendre pourquoi. »"]
+          ],
+          "options": {
+            "o-ask": "« Lequel ? »",
+            "o-warm": "« Tu as une bonne mémoire pour ça. Continue. »",
+            "o-press": "« Va droit au but. Qui est-ce ? »",
+            "o-leave": "« Il est tard. »"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} désigne le nom entouré. Son histoire sort lentement."
+            },
+            "o-warm": {
+              "auto": "{other} sourit, avec un peu de gêne. La liste s’allonge à mesure que la conversation avance."
+            },
+            "o-press": {
+              "critical-success": "{other} rit et laisse tomber la liste sur la botte. Droit au but, alors.",
+              "success": "{other} hoche la tête. D’accord : celui-ci.",
+              "failure": "{other} fronce les sourcils. Ce n’est pas si simple.",
+              "critical-failure": "{other} range la liste et souffle la lanterne. La grange plonge dans le noir."
+            },
+            "o-leave": {
+              "auto": "{actor} s’allonge. {other} continue de lire les noms."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} plie la liste en deux, puis la déplie. La pluie tambourine sur le toit.",
+          "dialogue": [
+            ["other", "« C’est peut-être une coïncidence. »"],
+            ["other", "« Je m’en voudrais de courir après une ombre. »"]
+          ],
+          "options": {
+            "g-promise": "« Je courrai après avec toi. Promis. »",
+            "g-press": "« Dis-le quand même. »",
+            "g-silent": "« Prends ton temps. »",
+            "g-leave": "« Dors là-dessus. »"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} hoche lentement la tête. D’accord, alors."
+            },
+            "g-press": {
+              "critical-success": "{other} étale la liste à plat. Voilà, alors.",
+              "success": "{other} soupire et désigne un nom. Sans doute celui-ci.",
+              "failure": "{other} secoue la tête. Pas encore.",
+              "critical-failure": "{other} fourre la liste dans une poche. Le moment est passé."
+            },
+            "g-silent": {
+              "auto": "{actor} attend. La pluie remplit le silence."
+            },
+            "g-leave": {
+              "auto": "{actor} va dormir. La liste attend."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} pose la liste sur la botte entre eux et monte la mèche de la lanterne. La pluie s’est calmée.",
+          "dialogue": [
+            ["other", "« Voilà ce que je crois que ça veut dire. »"],
+            ["other", "« Et voilà pourquoi il ne faut pas trop attendre. »"]
+          ],
+          "options": {
+            "x-listen": "« Où est-ce que ça mène ? »",
+            "x-share": "« Quand devrions-nous agir ? »",
+            "x-probe": "« Reprenons chaque nom. »",
+            "x-leave": "« Assez pour ce soir. »"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{other} déroule tout, nom après nom. Une piste prend forme à la lueur de la lanterne."
+            },
+            "x-share": {
+              "auto": "{other} y réfléchit. La réponse vient, simple et franche."
+            },
+            "x-probe": {
+              "critical-success": "Nom après nom, tout s’assemble. À l’aube, ils savent quelque chose qu’ils ignoraient.",
+              "success": "Reprendre les noms aide. Une piste se détache.",
+              "failure": "Les noms tournent en rond. Rien de nouveau.",
+              "critical-failure": "Ils se disputent sur chaque nom jusqu’à l’aube. La compagnie part tard et fatiguée."
+            },
+            "x-leave": {
+              "auto": "{actor} en reste là. La liste retourne dans une poche."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Le feu baisse, et la conversation avec lui.",
+        "critical-success": "Près du feu, quelque chose s'est apaisé pour de bon.",
+        "success": "La conversation finit mieux qu'elle n'a commencé.",
+        "failure": "La conversation s'arrête là où elle a commencé, ou un peu plus mal.",
+        "critical-failure": "La conversation finit plus froide que la nuit."
+      },
+      "leave": [
+        "Les braises retombent, et la nuit continue.",
+        "Quelqu'un nourrit le feu une dernière fois. L'obscurité est de nouveau calme."
+      ]
     }
   },
   "villains": {

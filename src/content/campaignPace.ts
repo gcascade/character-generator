@@ -14,6 +14,7 @@ import type {
 import { cluesFor } from './campaignClues';
 import { CAMPAIGN } from './data';
 import { G, happens, rising } from './campaignGrades';
+import { hasVariety } from './campaignPlot';
 import { createRandom } from './random';
 
 const P = () => CAMPAIGN.tuning.pace;
@@ -158,6 +159,17 @@ export type PaceStep = 'go' | 'hunt' | 'strikeOffer' | 'forced' | 'cold';
  * What happens after a finished scene of a paced arc: the scheme (or the hidden ceiling) forces the confrontation,
  * the lead gives way to the hunt, the company may strike, the trail goes cold, or the story goes on.
  */
+/**
+ * Spec 025 (rules 32): in the first arc, the trail grows cold less readily while the company knows little; the
+ * easing fades as knowledge grows (never a threshold: a factor between the base and one).
+ */
+export const firstArcEase = (campaign: Campaign, state: CampaignState) => {
+  if (state.arc !== 0 || !state.pace || !hasVariety(campaign, state.arc))
+    return 1;
+  const v = CAMPAIGN.tuning.variety!.firstArc;
+  return Math.min(1, v.base + v.step * state.pace.knowledge);
+};
+
 export const paceStep = (
   campaign: Campaign,
   state: CampaignState,
@@ -191,7 +203,11 @@ export const paceStep = (
     return 'strikeOffer';
   }
   if (state.graded) {
-    if (pace.stale > 0 && draw('cold') < rising(pace.stale, G().cold)) {
+    if (
+      pace.stale > 0 &&
+      draw('cold') <
+        rising(pace.stale, G().cold) * firstArcEase(campaign, state)
+    ) {
       return 'cold';
     }
   } else if (pace.stale >= T.coldAfter) {

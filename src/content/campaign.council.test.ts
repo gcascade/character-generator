@@ -58,7 +58,8 @@ describe('councils by the fire (rules 24)', () => {
   it('has council talks for new arcs only, with ideas behind their cards', () => {
     expect(COUNCILS.length).toBeGreaterThanOrEqual(2);
     for (const s of COUNCILS) {
-      expect(s.since, s.id).toBe(24);
+      // Spec 025: more talks from rules 32.
+      expect([24, 32], s.id).toContain(s.since);
       const tells = s.nodes.tells.options;
       const effects = (id: string) =>
         JSON.stringify(tells.find((o) => o.id === id)!.outcomes);

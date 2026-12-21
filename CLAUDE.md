@@ -1005,6 +1005,29 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   prompts of one band take turns (`${seed}:duel:prompt:${arc}`), and ally costs never claim a friendship.
 - Playtests: `campaign.playtest.test.ts`; the playtest report lives outside the repo.
 
+## Campaign spec 025: varied quests and camp talks (rules 32)
+
+- Specs in `specs/025-varied-quests-camp/`. `PLOT_RULES = 32`; rules-31 arcs are recorded in
+  `src/content/__fixtures__/campaigns-025-rules31.json` and replayed exactly. `hasVariety` = rules ≥ 32 (`varietyOn`
+  reads `state.rules`). Tuning `tuning.variety`.
+- Personal quests: 39 more scenes (`thread-<kind>-<family>-<n>`, `since: 32`), about a third reserved by `when.classes`,
+  `alignments`, `trait` or `weakness`; `drawQuest` weighs fitting ones ×`fitWeight` and scenes already lived in the
+  campaign ×`livedWeight` (rules ≥ 32 only), worked out member by member (`questScenesFor`, `QUEST_INDEX` by
+  `family|kind`).
+- Camp talks: 15 more (`since: 32`), some with `Situation.pair` (classes, alignments, bond close/strained, event);
+  `pairFits(pair, actor, other, bond, events)` (`campaignCamp.ts`) filters them in `startCamp`, which weighs a fitting
+  pair ×`pairWeight` and a talk already held ×`livedWeight`.
+- First arc: `firstArcEase(campaign, state)` (`campaignPace.ts`) softens the cold draw of the first arc while the
+  company knows little (`firstArc.base + step × knowledge`, at most 1).
+- Traitors: `state.acquainted` (per side character, replayed, `acquaint` wherever `lastSeen` is set). Under rules 32 a
+  traitor not yet unmasked passes for an ally in every ally scene, seeks the company out (preferred in `findCast`, its
+  scenes ×`traitorMeet`), and an unmasking scene (`unmasks`) needs them met, weighing `rising(acquainted, unmask)`.
+- Replay speed: draws read `told` once per draw (`toldNow`, `recent` in `weigher`: looking up `state.told` per scene was
+  the hottest line), affliction scenes are refused at once while nobody carries one.
+- Tests `campaign.variety.test.ts`; simulation `campaign.variety.sim.test.ts` (rules 31 → 32 over 150 campaigns of four
+  arcs: shared quest scenes 93% → 11%, repeated talks 50% → 9%, first arcs cold without a clue 14 → 2, traitors
+  unmasked unmet 9 of 15 → none).
+
 ## Campaign art (maintainer feedback)
 
 - Painted once with Cloudflare Workers AI (FLUX.2 klein, prompts kept outside the repo), WebP under `public/images/`:

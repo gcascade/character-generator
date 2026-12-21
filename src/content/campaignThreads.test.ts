@@ -210,6 +210,7 @@ describe('personal quests in play', () => {
     const state = startState(campaign);
     expect(state.threads).toBeUndefined();
     for (const s of CAMPAIGN.situations.filter((x) => x.when?.thread))
-      expect(situationById(s.id)!.since).toBe(22);
+      // Spec 025: more quest scenes from rules 32.
+      expect([22, 32]).toContain(situationById(s.id)!.since);
   });
 });

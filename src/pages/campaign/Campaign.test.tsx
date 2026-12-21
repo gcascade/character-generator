@@ -161,7 +161,7 @@ const storedInTown = () => {
     const merchant =
       state.pending?.kind === 'town' &&
       state.pending.options.find((o) => o.building === 'merchant');
-    if (!merchant) continue;
+    if (!merchant || !merchant.available) continue;
     const inside = choose(campaign, state, merchant.index);
     if (inside.state.pending?.kind !== 'service') continue;
     saveCampaigns({ campaigns: [campaign], npcUse: {} });
