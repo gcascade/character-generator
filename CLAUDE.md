@@ -1022,6 +1022,8 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
 - Traitors: `state.acquainted` (per side character, replayed, `acquaint` wherever `lastSeen` is set). Under rules 32 a
   traitor not yet unmasked passes for an ally in every ally scene, seeks the company out (preferred in `findCast`, its
   scenes ×`traitorMeet`), and an unmasking scene (`unmasks`) needs them met, weighing `rising(acquainted, unmask)`.
+- Replay speed: draws read `told` once per draw (`toldNow`, `recent` in `weigher`: looking up `state.told` per scene was
+  the hottest line), affliction scenes are refused at once while nobody carries one.
 - Tests `campaign.variety.test.ts`; simulation `campaign.variety.sim.test.ts` (rules 31 → 32 over 150 campaigns of four
   arcs: shared quest scenes 93% → 11%, repeated talks 50% → 9%, first arcs cold without a clue 14 → 2, traitors
   unmasked unmet 9 of 15 → none).

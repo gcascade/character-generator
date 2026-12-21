@@ -1582,6 +1582,8 @@ export const fits = (
   }
   // Without conditions, any free member fits; nor do conditions about the company, not about who acts.
   if (!situation.when || !namesMember(situation)) return free > 0;
+  // A scene about an affliction while nobody carries one: no member could fit (the same answer, sooner).
+  if (when.affliction && !anyAfflicted(state)) return false;
   return state.order.some(
     (id) =>
       state.members[id].status === 'free' &&
@@ -1655,8 +1657,21 @@ const weigher = (state: CampaignState, campaign: Campaign) => {
     : undefined;
   const marks = hasMarks(campaign, state.arc);
   const danger = T.dangerWeight[dangerHere(state)];
+  // Scenes told in the last arcs, once per draw (looking each one up in `told` costs more).
+  const recent = new Set<string>();
+  for (const id in state.told)
+    if (state.told[id] >= state.arc - 2) recent.add(id);
   return (situation: Situation) =>
-    weightOf(state, campaign, situation, adversary, haunted, marks, danger);
+    weightOf(
+      state,
+      campaign,
+      situation,
+      adversary,
+      haunted,
+      marks,
+      danger,
+      recent,
+    );
 };
 
 const weightOf = (
@@ -1667,6 +1682,7 @@ const weightOf = (
   haunted: readonly PlaceKind[] | undefined,
   marks: boolean,
   danger: number,
+  recent: ReadonlySet<string>,
 ) => {
   const when = whenOf(situation);
   let weight = situation.weight ?? 1;
@@ -1689,8 +1705,7 @@ const weightOf = (
   // Small companies meet more newcomers (R12); the betrayer's hour comes fast.
   if (when.recruit) weight *= T.recruitWeights[companySize(state)];
   if (when.betrayer) weight *= T.betrayalWeight;
-  const last = state.told[situation.id];
-  if (last !== undefined && last >= state.arc - 2) weight *= 0.3;
+  if (recent.has(situation.id)) weight *= 0.3;
   // A dire state calls its remedies and its hunters (R5), hunger its food.
   if (when.dire) weight *= 3;
   if (when.noSupplies) weight *= 3;
@@ -1839,32 +1854,43 @@ const QUEST_INDEX = (() => {
   }
   return index;
 })();
+const QUEST_ORDER = new Map(QUEST_SCENES.map((s, i) => [s, i]));
+const NO_SCENES: Situation[] = [];
 
-/** The quest scenes some free member's quest could take now (motifs and the rest are checked by `fits`). */
+/** The families a member's quest could take a scene of now (motifs and the rest are checked by `fits`). */
+const familiesOf = (state: CampaignState, member: string) => {
+  const thread = threadOf(state, member);
+  if (!thread) return undefined;
+  if (thread.state === 'dormant')
+    return { kind: thread.kind, families: ['meet'] };
+  if (thread.state !== 'open') return undefined;
+  return {
+    kind: thread.kind,
+    families: thread.due ? ['step', 'setback', 'resolve'] : ['step', 'setback'],
+  };
+};
+
+/** The quest scenes some free member's quest could take now. */
 const questCandidates = (state: CampaignState, members: string[]) => {
   const found = new Set<Situation>();
-  const add = (family: string, kind: string) => {
-    for (const s of QUEST_INDEX.get(`${family}|${kind}`) ?? []) found.add(s);
-    for (const s of QUEST_INDEX.get(`${family}|`) ?? []) found.add(s);
-  };
-  for (const m of members) {
-    const thread = threadOf(state, m);
-    if (!thread) continue;
-    if (thread.state === 'dormant') add('meet', thread.kind);
-    else if (thread.state === 'open') {
-      add('step', thread.kind);
-      add('setback', thread.kind);
-      if (thread.due) add('resolve', thread.kind);
-    }
-  }
+  for (const m of members)
+    for (const s of questScenesOf(state, m)) found.add(s);
   return found;
 };
 
-/**
- * Spec 023 stage 1 (research R2): before an ordinary scene, a member's quest may take the evening, more likely the
- * longer it has slept (graded, own streams `${seed}:quest:${arc}:${situations}`); the hunt's own draws stay as they
- * were. The member whose quest slept longest gets it; a scene they already lived weighs less.
- */
+/** The quest scenes a member's quest could take now, in content order. */
+const questScenesOf = (state: CampaignState, member: string) => {
+  const wanted = familiesOf(state, member);
+  if (!wanted) return NO_SCENES;
+  const scenes: Situation[] = [];
+  for (const family of wanted.families) {
+    for (const s of QUEST_INDEX.get(`${family}|${wanted.kind}`) ?? NO_SCENES)
+      scenes.push(s);
+    for (const s of QUEST_INDEX.get(`${family}|`) ?? NO_SCENES) scenes.push(s);
+  }
+  return scenes.sort((a, b) => QUEST_ORDER.get(a)! - QUEST_ORDER.get(b)!);
+};
+
 /** Spec 025: whether a quest scene is reserved to some members (class, alignment, trait, weakness). */
 const personalFit = (s: Situation) =>
   !!(
@@ -1922,23 +1948,16 @@ const questScenesFor = (
     }
     return ok;
   };
-  const candidates = new Map(
-    everyone.map((m) => [m, questCandidates(state, [m])] as const),
-  );
+  const candidates = new Map(everyone.map((m) => [m, questScenesOf(state, m)]));
   // Each member's first fitting scene, in content order: the members come in that order, as they always did.
   const first = new Map(
     everyone.map((m) => {
-      const mine = candidates.get(m)!;
+      const index = candidates
+        .get(m)!
+        .findIndex((s) => sceneFits(s) && memberFits(state, campaign, s, m));
       return [
         m,
-        mine.size
-          ? QUEST_SCENES.findIndex(
-              (s) =>
-                mine.has(s) &&
-                sceneFits(s) &&
-                memberFits(state, campaign, s, m),
-            )
-          : -1,
+        index < 0 ? -1 : QUEST_ORDER.get(candidates.get(m)![index])!,
       ] as const;
     }),
   );
@@ -1948,16 +1967,19 @@ const questScenesFor = (
   if (!members.length || !questDrawn(state, members, key, spaced))
     return undefined;
   const member = longestAsleep(state, members)[0];
-  const mine = candidates.get(member)!;
   return {
     member,
-    mine: QUEST_SCENES.filter(
-      (s) =>
-        mine.has(s) && sceneFits(s) && memberFits(state, campaign, s, member),
-    ),
+    mine: candidates
+      .get(member)!
+      .filter((s) => sceneFits(s) && memberFits(state, campaign, s, member)),
   };
 };
 
+/**
+ * Spec 023 stage 1 (research R2): before an ordinary scene, a member's quest may take the evening, more likely the
+ * longer it has slept (graded, own streams `${seed}:quest:${arc}:${situations}`); the hunt's own draws stay as they
+ * were. The member whose quest slept longest gets it; a scene they already lived weighs less.
+ */
 const drawQuest = (state: CampaignState, campaign: Campaign) => {
   if (!hasThreads(campaign, state.arc)) return false;
   const key = `${campaign.seed}:quest:${state.arc}:${state.situations}`;
@@ -2008,6 +2030,10 @@ export const drawSituation = (state: CampaignState, campaign: Campaign) => {
   // Spec 020: newer scenes never reach older arcs; with acts, a scene keeps to its acts.
   const rules = rulesOf(campaign, state.arc);
   const known = (s: Situation) => inRules(s, rules);
+  // Scenes already told in this arc, once per draw (looking each one up in `told` costs more).
+  const toldNow = new Set<string>();
+  for (const id in state.told)
+    if (state.told[id] === state.arc) toldNow.add(id);
   // Place, rules and act come from a cached pool; only what changes with the state is checked here.
   const byStage = (wanted: Stage, placed: boolean) => {
     const { situations, ids, plain } = poolFor(
@@ -2019,7 +2045,7 @@ export const drawSituation = (state: CampaignState, campaign: Campaign) => {
     );
     const fitting: Situation[] = [];
     for (let i = 0; i < situations.length; i++) {
-      if (state.told[ids[i]] === state.arc) continue;
+      if (toldNow.has(ids[i])) continue;
       if (plain[i] ? free > 0 : fits(state, campaign, situations[i], free)) {
         fitting.push(situations[i]);
       }
