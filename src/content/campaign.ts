@@ -8,8 +8,6 @@ import type { Character } from '../types/character';
 import { Occupations, type Npc, type Occupation } from '../types/npc';
 import {
   type Danger,
-  type HandMove,
-  type HandSource,
   type RivalryWhy,
   type ThreadChange,
   type QuestRef,
@@ -22,9 +20,7 @@ import {
   type Campaign,
   type CampaignState,
   type Decision,
-  type DuelAction,
   type CostKind,
-  type NightKind,
   type Toll,
   type VillainFate,
   type DireFamily,
@@ -49,25 +45,15 @@ import {
   type Who,
   type Act,
   type Announcement,
-  type BuildingKind,
-  type CompanyFlag,
-  type DistrictId,
-  type LootSize,
-  type CureTarget,
-  type ServiceKind,
   type Passive,
-  CAMP_ACTIONS,
   type CastMember,
   type CastRole,
   type AttitudeWord,
-  BUILDINGS,
   PASSIVES,
   PLACE_KINDS,
   SEASONS,
-  type ClueKind,
 } from '../types/campaign';
-import { ARENA, CAMPAIGN, CAMPAIGN_TEXTS, STARTING_ITEMS } from './data';
-import { lootOf } from './campaignLoot';
+import { ARENA, CAMPAIGN, CAMPAIGN_TEXTS } from './data';
 import { withDepth } from './depth';
 import { generateRandomCharacter } from './generate';
 import { generateNpc } from './npc';
@@ -84,15 +70,12 @@ import {
   hasGradedRules,
   hasHubs,
   hasLoot,
-  hasInfiltration,
   hasPace,
   hasTalk,
   hasTownTalk,
   hasHarshDefeats,
-  hasVariedDuel,
   hasThreads,
   hasCamp,
-  hasCouncil,
   hasHand,
   hasLeadingRumours,
   hasPlaytestFixes,
@@ -130,15 +113,7 @@ import {
   questDrawn,
 } from './campaignThreads';
 import { captivesOf, defeatPlan, INJURIES } from './campaignDefeat';
-import { handGoalOf, handOf, hintDrawn, isFinalArc } from './campaignHand';
-import {
-  campDrawn,
-  campKind,
-  campMood,
-  campPair,
-  councilWeight,
-  sinceCamp,
-} from './campaignCamp';
+import { isFinalArc } from './campaignHand';
 import {
   clampMood,
   isTownTalk,
@@ -149,7 +124,6 @@ import {
 import { drawOf, G, happens, jittered, rising } from './campaignGrades';
 import {
   notePace,
-  noteMove,
   paceStep,
   raiseScheme,
   runRaisesDanger,
@@ -175,33 +149,16 @@ import {
   echoStanding,
   factionIn,
   fallRuler,
-  gradedRefusal,
-  greetingsOf,
   hasLivingTowns,
-  refusalOf,
   factionKey,
   regardValue,
-  regardWord,
-  rulerHere,
   rulerKeyHere,
-  streetChance,
   townData,
   townFits,
   townMemberFits,
   townRegard,
-  townPriceFactor,
-  townWeight,
 } from './campaignTowns';
-import {
-  adversaryAction,
-  duelEnd,
-  fightWords,
-  startDuel,
-  turnable,
-  unbeatenLieutenants,
-  wear,
-  type DuelEnd,
-} from './campaignDuel';
+import { fightWords, startDuel, wear, type DuelEnd } from './campaignDuel';
 import {
   ITEM_COSTS,
   TOLL_KINDS,
@@ -213,8 +170,6 @@ import {
   goldLoss,
   itemToLose,
   leftAMark,
-  nightAsks,
-  nightFor,
   tollPrice,
   unrecovered,
 } from './campaignCosts';
@@ -223,22 +178,15 @@ import {
   cluesFor,
   clueWanted,
   endingWithClues,
-  foundClues,
   foundOfKind,
   revealClue,
   withClueSlots,
 } from './campaignClues';
 import {
-  allyCandidates,
   fateOfEntry,
   foeFateOf,
   freeLieutenant,
   hasAdversary,
-  hostageCandidates,
-  isClosed,
-  moveFor,
-  placeKey,
-  townToClose,
   villainAt,
 } from './campaignAdversary';
 import {
@@ -255,18 +203,63 @@ import {
   markMemberFits,
   markWeight,
   townKey,
-  openDebts,
   sceneMarks,
-  standingFactor,
-  standingOf,
   withFavourSlots,
   type MarkEffect,
 } from './campaignMarks';
+import {
+  applyArrest,
+  applySneak,
+  enterTown,
+  findLoot,
+  forgetUpgrade,
+  isInfiltration,
+  leaveTown,
+  resolveService,
+  resolveTown,
+  serviceDecision,
+  startArrest,
+  townDecision,
+} from './campaignVisit';
+// Towns live in their own module; these stay part of the campaign's API.
+export {
+  informantFree,
+  merchantMood,
+  priceOf,
+  receiverOf,
+  serviceDecision,
+  stockOf,
+  storiesWaiting,
+  townDecision,
+  townOf,
+} from './campaignVisit';
+import {
+  beginVigil,
+  campFor,
+  endCampTalk,
+  finalDrawn,
+  giveHint,
+  handHint,
+  noReturnDecision,
+  pushEntry,
+  resolveCamp,
+  resolveNight,
+  resolveNoReturn,
+  resolveWatch,
+  startCamp,
+  watchDecision,
+} from './campaignVigil';
+import {
+  continueDuel,
+  duelEnding,
+  onGround,
+  resolveDuelChoice,
+} from './campaignFight';
 
 // --- Tuning ---------------------------------------------------------------------
 
-const T = CAMPAIGN.tuning;
-const HUB = () => T.hubs;
+export const T = CAMPAIGN.tuning;
+export const HUB = () => T.hubs;
 
 /** Skills each wound hampers, as in the arena (spec 014). */
 export const WOUNDED_SKILLS: Record<Wound, Skill[]> = {
@@ -301,7 +294,7 @@ const STANDING_PENALTY: Partial<Record<DireId, number>> = {
 };
 const SAVING_ITEM = 'item-healing-potion';
 const MAX_HUNGER_PENALTY = 20;
-const ITEMS = new Map(ARENA.items.map((i) => [i.id, i]));
+export const ITEMS = new Map(ARENA.items.map((i) => [i.id, i]));
 
 // --- Starting a campaign --------------------------------------------------------
 
@@ -589,6 +582,31 @@ export const isRevealed = (state: CampaignState, id: string) =>
   state.revealed.includes(`cast:${id}`);
 
 /** The side character a cast scene would name now: fitting role and attitude, least recently seen. */
+/** The cast conditions of a situation, as one key (scenes that ask the same share an answer within a draw). */
+const CAST_KEYS = new WeakMap<Situation, string>();
+const castKeyOf = (situation: Situation, when: SituationWhen) => {
+  let key = CAST_KEYS.get(situation);
+  if (key === undefined) {
+    key = `${when.cast!.join(',')}|${!!when.hidden}|${!!when.unmasked}|${when.attitude ?? ''}`;
+    CAST_KEYS.set(situation, key);
+  }
+  return key;
+};
+
+/** Answers of `castFit` while one draw runs (the state does not change between its checks and its weights). */
+let castMemo: Map<string, CastMember | undefined> | undefined;
+
+/** Runs a draw's checks and weights with `castFit` remembered for the draw. */
+const withCastMemo = <R>(fn: () => R): R => {
+  if (castMemo) return fn();
+  castMemo = new Map();
+  try {
+    return fn();
+  } finally {
+    castMemo = undefined;
+  }
+};
+
 const castFit = (
   state: CampaignState,
   campaign: Campaign,
@@ -596,6 +614,19 @@ const castFit = (
 ) => {
   const when = situation.when;
   if (!when?.cast) return undefined;
+  if (!castMemo) return findCast(state, campaign, when);
+  const key = castKeyOf(situation, when);
+  if (castMemo.has(key)) return castMemo.get(key);
+  const found = findCast(state, campaign, when);
+  castMemo.set(key, found);
+  return found;
+};
+
+const findCast = (
+  state: CampaignState,
+  campaign: Campaign,
+  when: SituationWhen,
+) => {
   const fitting = castOf(campaign, state.arc).filter((c) => {
     // Spec 024: the role played now (a hidden rival passes for a stranger); a reveal scene wants a hidden rival.
     if (
@@ -742,7 +773,7 @@ const depths = new WeakMap<
 >();
 
 /** Trait, weakness and secret ids (cached: asked for every option and member). */
-const depthOf = (character: Character) => {
+export const depthOf = (character: Character) => {
   if (!depths.has(character)) {
     depths.set(
       character,
@@ -797,9 +828,10 @@ const tagsOf = (state: CampaignState, campaign: Campaign, id: string) => {
   ].filter((tag): tag is string => !!tag);
 };
 
-const hasDire = (m: MemberState, id: DireId) => m.dire.some((d) => d.id === id);
+export const hasDire = (m: MemberState, id: DireId) =>
+  m.dire.some((d) => d.id === id);
 
-const isCursed = (m: MemberState) => hasDire(m, 'cursed');
+export const isCursed = (m: MemberState) => hasDire(m, 'cursed');
 
 /** The member's own value for a skill and what changes it (no option modifiers). */
 export const skillBreakdown = (
@@ -863,7 +895,7 @@ export const itemBonus = (m: MemberState, itemId: string, skill: Skill) => {
   return own + level * T.forgeStep;
 };
 
-const sum = (modifiers: Modifier[]) =>
+export const sum = (modifiers: Modifier[]) =>
   modifiers.reduce((total, m) => total + m.value, 0);
 
 /** The chance shown and rolled against: success or better, 10–90 (research R4). */
@@ -994,7 +1026,12 @@ const bondKey = (a: string, b: string) => [a, b].sort().join('|');
 export const bondOf = (state: CampaignState, a: string, b: string) =>
   state.bonds[bondKey(a, b)] ?? 0;
 
-const addBond = (state: CampaignState, a: string, b: string, by: number) => {
+export const addBond = (
+  state: CampaignState,
+  a: string,
+  b: string,
+  by: number,
+) => {
   const key = bondKey(a, b);
   const next = Math.max(
     -T.bondLimit,
@@ -1132,7 +1169,7 @@ const SITUATIONS = new Map<string, Situation>();
 for (const s of CAMPAIGN.situations) {
   if (!SITUATIONS.has(s.id)) SITUATIONS.set(s.id, s);
 }
-const situationOf = (id: string) => SITUATIONS.get(id);
+export const situationOf = (id: string) => SITUATIONS.get(id);
 
 const hasItem = (state: CampaignState, itemId: string) =>
   freeMembers(state).some((id) => state.members[id].items.includes(itemId));
@@ -1227,7 +1264,7 @@ export const optionView = (
   };
 };
 
-const situationDecision = (
+export const situationDecision = (
   state: CampaignState,
   campaign: Campaign,
 ): Decision | undefined => {
@@ -1451,7 +1488,7 @@ const namesMember = (situation: Situation) => {
 const isPlain = (situation: Situation) =>
   !situation.when && !situation.seasons && situation.kind !== 'boss';
 
-const fits = (
+export const fits = (
   state: CampaignState,
   campaign: Campaign,
   situation: Situation,
@@ -1577,10 +1614,26 @@ const roamingFits = (state: CampaignState) => {
   return !last || (last.kind !== 'boss' && last.kind !== 'encounter');
 };
 
+/** How much each situation weighs in this draw; what holds for the whole draw is worked out once. */
+const weigher = (state: CampaignState, campaign: Campaign) => {
+  const adversary = hasAdversary(campaign, state.arc);
+  const haunted = adversary
+    ? villainAt(campaign, state.arc)?.places
+    : undefined;
+  const marks = hasMarks(campaign, state.arc);
+  const danger = T.dangerWeight[dangerHere(state)];
+  return (situation: Situation) =>
+    weightOf(state, campaign, situation, adversary, haunted, marks, danger);
+};
+
 const weightOf = (
   state: CampaignState,
   campaign: Campaign,
   situation: Situation,
+  adversary: boolean,
+  haunted: readonly PlaceKind[] | undefined,
+  marks: boolean,
+  danger: number,
 ) => {
   const when = whenOf(situation);
   let weight = situation.weight ?? 1;
@@ -1608,15 +1661,15 @@ const weightOf = (
   // The place shows (R8): its own situations come first, and dangerous roads bring encounters.
   if (situation.places) weight *= 1.5;
   if (situation.kind === 'encounter') {
-    weight *= T.dangerWeight[dangerHere(state)];
+    weight *= danger;
   }
   // Spec 020 stage 4: the adversary's people come after a move, sworn enemies come back, favourite haunts.
-  if (hasAdversary(campaign, state.arc)) {
+  if (adversary) {
     if (when.lieutenant && state.moves.includes('lieutenant'))
       weight *= T.moveWeight;
     if (when.move) weight *= T.moveWeight;
     if (when.sworn) weight *= T.swornWeight;
-    const haunts = situation.places && villainAt(campaign, state.arc)?.places;
+    const haunts = situation.places && haunted;
     if (haunts && situation.places!.some((p) => haunts.includes(p)))
       weight *= T.placeWeight;
   }
@@ -1626,12 +1679,10 @@ const weightOf = (
   // Spec 021 stage 4: an affliction brings its own scenes.
   if (when.affliction) weight *= T.markWeight;
   // Spec 020 stage 5: what the company left behind comes back first.
-  return hasMarks(campaign, state.arc)
-    ? weight * markWeight(situation)
-    : weight;
+  return marks ? weight * markWeight(situation) : weight;
 };
 
-const weightedPick = <T>(
+export const weightedPick = <T>(
   random: Random,
   items: readonly T[],
   weight: (item: T) => number,
@@ -1676,7 +1727,7 @@ const BY_STAGE = Object.fromEntries(
  * `place` undefined keeps every place.
  */
 /** A situation drawn in arcs of these rules: not before its `since`, not from its `until` (spec 022 stage 2). */
-const inRules = (s: Situation, rules: number) =>
+export const inRules = (s: Situation, rules: number) =>
   (s.since ?? 0) <= rules && (s.until === undefined || rules < s.until);
 
 type Pool = {
@@ -1743,17 +1794,21 @@ const QUEST_SCENES = CAMPAIGN.situations.filter((s) => s.when?.thread);
  */
 const drawQuest = (state: CampaignState, campaign: Campaign) => {
   if (!hasThreads(campaign, state.arc)) return false;
+  const key = `${campaign.seed}:quest:${state.arc}:${state.situations}`;
+  const spaced = hasPlaytestFixes(campaign, state.arc);
+  const everyone = freeMembers(state);
+  // The draw's chance only grows with the longest sleep, and the members a scene fits are free members: when the same
+  // draw over everyone free says no, it says no for them too (replays draw here before every scene).
+  if (!questDrawn(state, everyone, key, spaced)) return false;
   const rules = rulesOf(campaign, state.arc);
-  const free = freeMembers(state).length;
+  const free = everyone.length;
   const scenes = QUEST_SCENES.filter(
     (s) => inRules(s, rules) && fits(state, campaign, s, free),
   );
   if (!scenes.length) return false;
-  // Who each scene could name, worked out once (replays draw here before every scene).
+  // Who each scene could name, worked out once.
   const fitting = scenes.map((s) => fittingMembers(state, campaign, s));
   const members = [...new Set(fitting.flat())];
-  const key = `${campaign.seed}:quest:${state.arc}:${state.situations}`;
-  const spaced = hasPlaytestFixes(campaign, state.arc);
   if (!questDrawn(state, members, key, spaced)) return false;
   const member = longestAsleep(state, members)[0];
   const told = threadOf(state, member)?.told ?? [];
@@ -1772,7 +1827,7 @@ const drawQuest = (state: CampaignState, campaign: Campaign) => {
   return true;
 };
 
-const drawSituation = (state: CampaignState, campaign: Campaign) => {
+export const drawSituation = (state: CampaignState, campaign: Campaign) => {
   const random = createRandom(
     `${campaign.seed}:draw:${state.arc}:${state.turn}`,
   );
@@ -1806,38 +1861,43 @@ const drawSituation = (state: CampaignState, campaign: Campaign) => {
     }
     return fitting;
   };
-  // The place first (R8), then any place: the arc never gets stuck.
-  let pool = byStage(stage, true);
-  if (!pool.length && !climax) pool = byStage('middle', true);
-  if (!pool.length) pool = byStage(stage, false);
-  if (!pool.length && !climax) pool = byStage('middle', false);
-  if (!pool.length) {
-    pool = CAMPAIGN.situations.filter(
-      (s) =>
-        drawable(s) &&
-        known(s) &&
-        s.kind !== 'boss' &&
-        (s.kind === 'climax') === climax &&
-        !s.when?.thread &&
-        fits(state, campaign, s),
+  const pick = () => {
+    // The place first (R8), then any place: the arc never gets stuck.
+    let pool = byStage(stage, true);
+    if (!pool.length && !climax) pool = byStage('middle', true);
+    if (!pool.length) pool = byStage(stage, false);
+    if (!pool.length && !climax) pool = byStage('middle', false);
+    if (!pool.length) {
+      pool = CAMPAIGN.situations.filter(
+        (s) =>
+          drawable(s) &&
+          known(s) &&
+          s.kind !== 'boss' &&
+          (s.kind === 'climax') === climax &&
+          !s.when?.thread &&
+          fits(state, campaign, s),
+      );
+    }
+    // Never stuck: a party situation without conditions always fits.
+    if (!pool.length) {
+      pool = CAMPAIGN.situations.filter(
+        (s) =>
+          drawable(s) &&
+          s.kind !== 'boss' &&
+          known(s) &&
+          (s.kind === 'climax') === climax &&
+          s.scope === 'party' &&
+          !s.when,
+      );
+    }
+    return (
+      (climax && state.rivalLair?.outcome === 'won' && RIVAL_PRIZE) ||
+      (climax && villainBossOf(campaign, state.arc)) ||
+      weightedPick(random, pool, weigher(state, campaign))
     );
-  }
-  // Never stuck: a party situation without conditions always fits.
-  if (!pool.length) {
-    pool = CAMPAIGN.situations.filter(
-      (s) =>
-        drawable(s) &&
-        s.kind !== 'boss' &&
-        known(s) &&
-        (s.kind === 'climax') === climax &&
-        s.scope === 'party' &&
-        !s.when,
-    );
-  }
-  const situation =
-    (climax && state.rivalLair?.outcome === 'won' && RIVAL_PRIZE) ||
-    (climax && villainBossOf(campaign, state.arc)) ||
-    weightedPick(random, pool, (s) => weightOf(state, campaign, s));
+  };
+  // `castFit` answers once per set of conditions while the pool is checked and weighed.
+  const situation = withCastMemo(pick);
   // Spec 021 stage 6: an adversary with a lair in a town waits for the company there, in one of its districts.
   if (climax) goToLair(state, campaign);
   // Reaching the climax before the villain's plan has moved is rewarded (R7).
@@ -1998,7 +2058,7 @@ const captivesSettled = (ctx: Context, ending: ArcEnding) => {
  * Spec 024 (rules ≥ 28): a rival company that got there first, or took the prize, is praised in the towns of later
  * arcs: told at most once an arc, more likely the more fame it has (never certain).
  */
-const hailRivals = (state: CampaignState, campaign: Campaign) => {
+export const hailRivals = (state: CampaignState, campaign: Campaign) => {
   if (!hasRivalEndings(state) || state.told['rival-hailed'] === state.arc)
     return;
   const rival = state.marks.rivals.findLast(
@@ -2048,7 +2108,7 @@ const skyFor = (
     : skyOf(campaign, state.arc, state.turn, seasonOf(campaign, state.day));
 
 /** A situation begins: who it names, and its first decision. */
-const startSituation = (
+export const startSituation = (
   state: CampaignState,
   campaign: Campaign,
   situation: Situation,
@@ -2247,7 +2307,7 @@ const newPlace = (
 export const samePlace = (a: Place, b: Place) =>
   a.kind === b.kind && a.name === b.name;
 
-const visit = (state: CampaignState, place: Place) => {
+export const visit = (state: CampaignState, place: Place) => {
   state.place = place;
   state.trail.push({ place, arc: state.arc });
   if (!state.places.some((p) => samePlace(p, place))) state.places.push(place);
@@ -2264,7 +2324,7 @@ const rumourScenes = (rumour: string, rules: number) =>
  * kind its scene is found in, or a new one (`${seed}:rumour:place:<rumour>:<index>`). Rumours found anywhere lead
  * nowhere in particular.
  */
-const placeRumour = (
+export const placeRumour = (
   state: CampaignState,
   campaign: Campaign,
   rumour: string,
@@ -2475,7 +2535,7 @@ const resultFor = (option: SceneOption, outcome: Outcome): Result =>
     effects: [],
   };
 
-type Context = {
+export type Context = {
   state: CampaignState;
   campaign: Campaign;
   actor?: string;
@@ -2555,7 +2615,7 @@ const moveQuest = (ctx: Context, change: ThreadChange) => {
 };
 
 /** Spec 021 stage 4: gives a free member an affliction (a kind or a family), drawn from its own stream. */
-const afflict = (
+export const afflict = (
   ctx: Context,
   member: string,
   kindOrFamily: string,
@@ -2617,13 +2677,13 @@ const afflictionsAfter = (
 };
 
 /** A death or a lost confrontation may leave someone nightmares (a draw, never certain). */
-const nightmares = (ctx: Context, random: Random) => {
+export const nightmares = (ctx: Context, random: Random) => {
   const free = freeMembers(ctx.state);
   if (!free.length || random.next() >= T.afflictions.nightmareChance) return;
   afflict(ctx, random.pick(free), 'nightmares', 'dread');
 };
 
-const contextFor = (
+export const contextFor = (
   state: CampaignState,
   campaign: Campaign,
   key: string,
@@ -2636,7 +2696,7 @@ const contextFor = (
 });
 
 /** A narrator announcement in the journal (no decision). */
-const announce = (
+export const announce = (
   state: CampaignState,
   line: Announcement,
   effects: AppliedEffect[] = [],
@@ -2661,7 +2721,7 @@ const announce = (
   state.history.push(entry);
 };
 
-const flush = (ctx: Context) => {
+export const flush = (ctx: Context) => {
   for (const line of ctx.announced) {
     if (typeof line === 'string') announce(ctx.state, line);
     else announce(ctx.state, line[0], [], line[1], undefined, line[2]);
@@ -2717,7 +2777,7 @@ const eat = (ctx: Context) => {
 };
 
 /** Days pass (R7): food runs down, hunger bites, seasons turn, the villain moves. */
-const passDays = (ctx: Context, days: number, fed = false) => {
+export const passDays = (ctx: Context, days: number, fed = false) => {
   const { state, campaign } = ctx;
   let worst = 0;
   for (let d = 0; d < days; d++) {
@@ -2836,7 +2896,7 @@ const holdsFamily = (ctx: Context, family: DireFamily, member?: string) =>
     : !!member &&
       ctx.state.members[member].dire.some((d) => d.family === family);
 
-const setDire = (ctx: Context, id: DireId, member?: string) => {
+export const setDire = (ctx: Context, id: DireId, member?: string) => {
   const family = DIRE_FAMILY[id];
   if (holdsFamily(ctx, family, member)) {
     escalate(ctx, family, member);
@@ -2849,7 +2909,7 @@ const setDire = (ctx: Context, id: DireId, member?: string) => {
   ctx.applied.push({ kind: 'dire', dire: id, ...(member && { member }) });
 };
 
-const cure = (
+export const cure = (
   ctx: Context,
   what: DireId | 'body' | 'wounds' | 'ailments' | 'all',
   ids: string[],
@@ -2954,7 +3014,7 @@ const knewOf = (
   return knew.length ? { knew } : {};
 };
 
-const applyEffect = (ctx: Context, effect: Effect) => {
+export const applyEffect = (ctx: Context, effect: Effect) => {
   const { state } = ctx;
   // A content fix kept off newer arcs: the effect only holds under older rules.
   const until = (effect as { until?: number }).until;
@@ -3329,7 +3389,7 @@ const planCost = (
 };
 
 /** Applies a cost; returns what the entry tells of it. */
-const applyCost = (
+export const applyCost = (
   ctx: Context,
   plan: CostPlan,
 ): NonNullable<Entry['cost']> => {
@@ -3492,7 +3552,7 @@ const grow = (ctx: Context, id: string, skill: Skill, by: number) => {
  * fills by a hidden 1–3; once past their hidden tolerance, a clash may break them: the evil plan a betrayal, the
  * others leave. Nothing of it is shown, only the protest.
  */
-const clash = (ctx: Context, option: SceneOption) => {
+export const clash = (ctx: Context, option: SceneOption) => {
   const { state, campaign, actor } = ctx;
   if (!option.clashes?.length || !actor) return;
   const seed = campaign.seed;
@@ -3524,7 +3584,7 @@ const clash = (ctx: Context, option: SceneOption) => {
   }
 };
 
-const tire = (ctx: Context, id: string, by: number) => {
+export const tire = (ctx: Context, id: string, by: number) => {
   const m = ctx.state.members[id];
   const next = Math.max(0, Math.min(5, m.fatigue + by));
   if (next !== m.fatigue) {
@@ -3550,7 +3610,7 @@ export const applyEffects = (
 };
 
 /** Ailments pass with time. */
-const expire = (state: CampaignState) => {
+export const expire = (state: CampaignState) => {
   for (const id of state.order) {
     const m = state.members[id];
     m.ailments = m.ailments.filter((a) => a.until > state.clock);
@@ -3583,7 +3643,7 @@ const endingOf = (state: CampaignState, result: Result, outcome: Outcome) => {
 };
 
 /** Nobody is left free: the campaign is over. */
-const overIfNobody = (state: CampaignState) => {
+export const overIfNobody = (state: CampaignState) => {
   if (freeMembers(state).length) return false;
   state.ending = 'gameover';
   state.situation = undefined;
@@ -3677,7 +3737,7 @@ export const crossroadsFor = (
   return { kind: 'crossroads', options };
 };
 
-const finishSituation = (
+export const finishSituation = (
   state: CampaignState,
   campaign: Campaign,
   situation: Situation,
@@ -4479,264 +4539,6 @@ const resolveToll = (
   return true;
 };
 
-// --- The duel (spec 021 stage 2, research R3) -------------------------------------
-
-/** A climax node whose options lead nowhere further: the adversary's own ground (a boss's `beaten` node aside). */
-const isTerminal = (situation: Situation, node: string) =>
-  node !== 'beaten' &&
-  !!situation.nodes[node]?.options.every((o) =>
-    Object.values(o.outcomes).every((r) => !r?.next),
-  );
-
-const terminalNode = (situation: Situation) =>
-  Object.keys(situation.nodes).find((n) => isTerminal(situation, n)) ?? 'start';
-
-/**
- * Whether an exchange is fought at the adversary's feet: on the climax's last node, or (rules 20) anywhere once the
- * fight has reached it, since later exchanges move between the climax's grounds.
- */
-const onGround = (
-  campaign: Campaign,
-  state: CampaignState,
-  situation: Situation,
-  node: string,
-) =>
-  isTerminal(situation, node) ||
-  (hasVariedDuel(campaign, state.arc) && !!state.duel?.ground);
-
-/**
- * Maintainer feedback (rules 20): the next exchange is drawn among the climax's grounds (every node with choices but
- * `beaten`), never the one just fought on, so the same two choices do not come back again and again.
- */
-const groundFor = (
-  campaign: Campaign,
-  state: CampaignState,
-  situation: Situation,
-  current: string,
-) => {
-  const grounds = Object.keys(situation.nodes).filter(
-    (n) =>
-      n !== 'beaten' && n !== current && situation.nodes[n].options.length > 0,
-  );
-  if (!grounds.length) return current;
-  return createRandom(
-    `${campaign.seed}:duel:${state.arc}:${state.duel?.exchanges ?? 0}:ground`,
-  ).pick(grounds);
-};
-
-/** A duel's ending: a victory paid with a life is bittersweet, and spec 020's clues still weigh on a victory. */
-const duelEnding = (
-  state: CampaignState,
-  campaign: Campaign,
-  end: DuelEnd,
-  outcome: Outcome,
-): ArcEnding => {
-  if (end.ending !== 'victory') return end.ending;
-  const lost = state.log.some((e) => e.effects.some((x) => x.kind === 'death'));
-  return endingWithClues(
-    lost ? 'bittersweet' : 'victory',
-    outcome,
-    campaign,
-    state,
-  );
-};
-
-const duelChoice = (
-  kind: 'bargain' | 'surrender',
-  ids: string[],
-): Decision => ({
-  kind,
-  options: ids.map((id, index) => ({
-    index,
-    id,
-    modifiers: [],
-    available: true,
-  })),
-});
-
-/**
- * After an exchange: the fight may be over; else the adversary may act (told by the narrator), and the next exchange
- * is offered on the climax's next node, or on the adversary's own ground once the approach is over.
- */
-const continueDuel = (
-  state: CampaignState,
-  campaign: Campaign,
-  situation: Situation,
-  current: NonNullable<CampaignState['situation']>,
-  option: SceneOption,
-  result: Result,
-  outcome: Outcome,
-  { chaseLost, early }: { chaseLost: boolean; early: boolean },
-) => {
-  const duel = state.duel!;
-  const over = duelEnd(campaign, state, duel, option.approach, chaseLost);
-  if (over) {
-    finishSituation(state, campaign, situation, result, outcome, over);
-    return;
-  }
-  const varied =
-    hasVariedDuel(campaign, state.arc) &&
-    (early || onGround(campaign, state, situation, current.node));
-  if (varied) duel.ground = true;
-  const node = varied
-    ? groundFor(campaign, state, situation, current.node)
-    : result.next && situation.nodes[result.next]
-      ? result.next
-      : early
-        ? terminalNode(situation)
-        : current.node;
-  state.situation = { ...current, node };
-  if (current.actor && state.members[current.actor].status !== 'free') {
-    state.situation.actor = freeMembers(state)[0];
-  }
-  const action = adversaryAction(campaign, state, duel);
-  if (action) {
-    const after = takeAction(state, campaign, action);
-    if (after === 'decision') return;
-    if (after) {
-      finishSituation(state, campaign, situation, result, outcome, after);
-      return;
-    }
-  }
-  state.pending = situationDecision(state, campaign);
-};
-
-/** The adversary acts between two exchanges; returns how the fight ended, or `'decision'` for a bargain or surrender. */
-const takeAction = (
-  state: CampaignState,
-  campaign: Campaign,
-  action: DuelAction,
-): DuelEnd | 'decision' | undefined => {
-  const duel = state.duel!;
-  duel.actions.push(action);
-  duel.last = action;
-  const effects: AppliedEffect[] = [];
-  const extra: Partial<Entry> = {};
-  let cast: string | undefined;
-  if (action === 'press') duel.company = Math.max(0, duel.company - 1);
-  if (action === 'reinforce') duel.reinforced += T.duel.reinforceWear;
-  if (action === 'flee') duel.fleeing = true;
-  if (action === 'sacrifice') {
-    const lieutenant = unbeatenLieutenants(campaign, state)[0];
-    if (lieutenant) {
-      state.lieutenants[lieutenant] = 'beaten';
-      extra.lieutenant = lieutenant;
-      duel.foe += 1;
-    }
-  }
-  if (action === 'turn') {
-    cast = turnable(campaign, state);
-    if (cast) {
-      const before = state.attitudes[cast] ?? 0;
-      const value = Math.min(before, -2);
-      state.attitudes[cast] = value;
-      if (value !== before)
-        effects.push({ kind: 'attitude', cast, value, by: value - before });
-    }
-    duel.company = Math.max(0, duel.company - 1);
-  }
-  announce(state, `duel-${action}`, effects, undefined, cast, extra);
-  if (action === 'bargain') {
-    state.pending = duelChoice('bargain', ['refuse', 'accept']);
-    return 'decision';
-  }
-  if (action === 'surrender') {
-    state.pending = duelChoice('surrender', ['spare', 'strike']);
-    return 'decision';
-  }
-  return duelEnd(campaign, state, duel);
-};
-
-/**
- * The company's answer to a bargain (accept: a bitter end and the adversary's mark; refuse: the fight goes on) or a
- * surrender (spare: the adversary is taken alive; strike: slain, and good members disapprove).
- */
-const resolveDuelChoice = (
-  state: CampaignState,
-  campaign: Campaign,
-  choice: number,
-) => {
-  const pending = state.pending;
-  const current = state.situation;
-  const situation = current && situationOf(current.id);
-  if (
-    !pending ||
-    (pending.kind !== 'bargain' && pending.kind !== 'surrender') ||
-    !situation
-  ) {
-    return false;
-  }
-  const view = pending.options[choice];
-  if (!view) return false;
-  const leader = current.actor ?? freeMembers(state)[0];
-  const ctx: Context = {
-    state,
-    campaign,
-    actor: leader,
-    random: createRandom(
-      `${campaign.seed}:duel:${state.arc}:${pending.kind}:${state.index}`,
-    ),
-    applied: [],
-    announced: [],
-  };
-  let end: DuelEnd | undefined;
-  if (pending.kind === 'bargain' && view.id === 'accept') {
-    const villain = arcOf(campaign, state.arc).villainId;
-    const mark =
-      CAMPAIGN.villains.find((v) => v.id === villain)?.bargain?.mark ?? 'debt';
-    if (mark === 'curse') {
-      if (leader) setDire(ctx, 'cursed', leader);
-    } else {
-      const { applied } = applyMark(
-        state,
-        campaign,
-        mark === 'debt' ? { debt: 'heavy' } : { favour: 'owing' },
-        { actor: leader, creditor: `villain:${villain}` },
-      );
-      ctx.applied.push(...applied);
-    }
-    // Spec 021 stage 4: a dark bargain may bind its leader with a vow, or the blood curse.
-    if (leader && hasAfflictions(campaign, state.arc)) {
-      const bound = createRandom(`${campaign.seed}:affliction:${state.index}`);
-      if (bound.next() < T.afflictions.bargainChance) {
-        const curse = mark !== 'curse' && bound.next() < 0.5;
-        afflict(ctx, leader, curse ? 'curse-blood' : 'vow', 'bargain');
-      }
-    }
-    end = { ending: 'bittersweet', fate: 'bargained' };
-  }
-  if (pending.kind === 'surrender') {
-    if (view.id === 'strike') {
-      clash(ctx, { clashes: ['good'] } as SceneOption);
-      end = { ending: 'victory', fate: 'slain' };
-    } else {
-      end = { ending: 'victory', fate: 'surrendered' };
-    }
-  }
-  const entry: Entry = {
-    kind: pending.kind,
-    option: view.id,
-    chosen: choice,
-    ...(leader && { actor: leader }),
-    outcome: 'auto',
-    effects: ctx.applied,
-    index: state.index,
-    day: state.day,
-  };
-  state.log.push(entry);
-  state.history.push(entry);
-  state.index += 1;
-  state.clock += 1;
-  flush(ctx);
-  if (overIfNobody(state)) return true;
-  if (end) {
-    finishSituation(state, campaign, situation, { effects: [] }, 'auto', end);
-    return true;
-  }
-  state.pending = situationDecision(state, campaign);
-  return true;
-};
-
 // --- Recruits (stage 4, research R12) ---------------------------------------------
 
 const recruitDecision = (recruit: string): Decision => ({
@@ -4795,2049 +4597,6 @@ const resolveRecruit = (
   // Recruit scenes are never a climax: their outcome no longer matters.
   const situation = situationOf(offer.situationId)!;
   finishSituation(state, campaign, situation, { effects: [] }, 'auto');
-  return true;
-};
-
-// --- Vigils and acts (spec 020, research R3) ----------------------------------------
-
-/** How likely a talk by the fire brings two members closer: shared ideals help, opposed ones hurt. */
-const closerChance = (
-  state: CampaignState,
-  campaign: Campaign,
-  a: string,
-  b: string,
-) => {
-  const pa = partsOf(characterOf(campaign, a)?.alignment ?? '');
-  const pb = partsOf(characterOf(campaign, b)?.alignment ?? '');
-  const shared = pa.filter((p) => pb.includes(p)).length;
-  const opposed = pa.filter((p) => pb.includes(OPPOSED_PART[p])).length;
-  const bond = bondOf(state, a, b);
-  const leaning = state.graded
-    ? Math.max(-0.15, Math.min(0.15, (0.1 * bond) / T.bondAt))
-    : bond >= T.bondAt
-      ? 0.1
-      : bond <= -T.bondAt
-        ? -0.1
-        : 0;
-  return Math.max(
-    0.15,
-    Math.min(0.85, 0.55 + 0.15 * shared - 0.2 * opposed + leaning),
-  );
-};
-
-const OPPOSED_PART: Record<AlignmentPart, AlignmentPart> = {
-  lawful: 'chaotic',
-  chaotic: 'lawful',
-  good: 'evil',
-  evil: 'good',
-};
-
-/** A secret kept until a vigil, now and then told by the fire. */
-const VIGIL_SECRET_CHANCE = 0.35;
-
-const pushEntry = (state: CampaignState, entry: Entry) => {
-  state.log.push(entry);
-  state.history.push(entry);
-};
-
-/** The act is over: the company makes camp. A talk by the fire, then who keeps watch. */
-const beginVigil = (state: CampaignState, campaign: Campaign, act: Act) => {
-  state.vigil = { act };
-  const ctx = contextFor(state, campaign, 'vigil');
-  // A night passes.
-  passDays(ctx, 1);
-  const random = createRandom(`${campaign.seed}:vigil:${state.arc}:${act}`);
-  const free = freeMembers(state);
-  // Spec 023 stage 2: two members may talk it out by the fire instead (a conversation of its own).
-  const camp = campFor(state, campaign, act);
-  if (camp) {
-    pushEntry(state, {
-      kind: 'vigil',
-      act,
-      actor: camp.actor,
-      other: camp.other,
-      campTalk: camp.kind,
-      chosen: -1,
-      outcome: 'auto',
-      effects: ctx.applied,
-      index: state.index,
-      day: state.day,
-    });
-    flush(ctx);
-    if (overIfNobody(state)) return;
-    startCamp(state, campaign, camp, { act });
-    return;
-  }
-  let actor: string | undefined;
-  let other: string | undefined;
-  if (free.length >= 2) {
-    // The one least heard from speaks first.
-    actor = [...free].sort(
-      (a, b) => state.members[a].lastFeatured - state.members[b].lastFeatured,
-    )[0];
-    other = random.pick(free.filter((id) => id !== actor));
-    const hidden = [actor, other].filter((id) => {
-      const character = characterOf(campaign, id);
-      return (
-        !!character &&
-        !!depthOf(character)?.secretId &&
-        !state.revealed.includes(id)
-      );
-    });
-    if (hidden.length && random.next() < VIGIL_SECRET_CHANCE) {
-      const id = hidden[0];
-      state.revealed.push(id);
-      ctx.applied.push({ kind: 'reveal', member: id });
-      // The secret is told to the other: they speak in that order.
-      if (id !== actor) [actor, other] = [id, actor];
-    } else {
-      const closer =
-        random.next() < closerChance(state, campaign, actor, other);
-      const value = addBond(state, actor, other, closer ? 1 : -1);
-      ctx.applied.push({
-        kind: 'bond',
-        member: actor,
-        other,
-        value: value || (closer ? 1 : -1),
-      });
-    }
-  } else {
-    actor = free[0];
-  }
-  pushEntry(state, {
-    kind: 'vigil',
-    act,
-    ...(actor && { actor }),
-    ...(other && { other }),
-    chosen: -1,
-    outcome: 'auto',
-    effects: ctx.applied,
-    index: state.index,
-    day: state.day,
-  });
-  flush(ctx);
-  if (overIfNobody(state)) return;
-  state.pending = watchDecision(state, act);
-  // Alone, the watch is theirs: nobody to choose.
-  if (free.length === 1) resolveWatch(state, campaign, 0, true);
-};
-
-/**
- * Spec 023 stage 2: whether two members talk by the fire, who and about what. Counted from the last camp; drawn on
- * its own streams, so an older vigil's talk is untouched. Nothing before rules 23.
- */
-const campFor = (state: CampaignState, campaign: Campaign, at: string) => {
-  if (!hasCamp(campaign, state.arc)) return undefined;
-  const free = freeMembers(state);
-  const entries = sinceCamp(state);
-  state.campAt = state.index;
-  const key = `${campaign.seed}:camp:${state.arc}:${at}`;
-  const found = campPair(
-    free,
-    entries,
-    (a, b) => bondOf(state, a, b),
-    (id) => state.members[id].lastFeatured,
-    createRandom(`${key}:pair`),
-  );
-  // Rules ≥ 24: at a vigil, a stalled hunt calls for a council.
-  const council =
-    at !== 'arc' && hasCouncil(campaign, state.arc)
-      ? councilWeight(
-          state.pace?.stale ?? 0,
-          (['weakness', 'wayIn'] as const).filter(
-            (kind) =>
-              cluesFor(campaign, state.arc).some((c) => c.kind === kind) &&
-              !foundOfKind(campaign, state, kind),
-          ).length,
-        )
-      : 0;
-  if (!found || !campDrawn(key, found.events, council)) return undefined;
-  const [actor, other] = found.pair;
-  const person = (id: string) => {
-    const character = characterOf(campaign, id);
-    return {
-      cls: character?.characterClass,
-      parts: partsOf(character?.alignment ?? ''),
-    };
-  };
-  const hidden = [actor, other].some((id) => {
-    const character = characterOf(campaign, id);
-    return (
-      !!character &&
-      !!depthOf(character)?.secretId &&
-      !state.revealed.includes(id)
-    );
-  });
-  const kind = campKind(
-    found.events,
-    bondOf(state, actor, other),
-    person(actor),
-    person(other),
-    hidden,
-    createRandom(`${key}:kind`),
-    council,
-  );
-  return { actor, other, kind, key };
-};
-
-const CAMP_SCENES = CAMPAIGN.situations.filter((s) => s.camp);
-
-/**
- * Rules ≥ 24: the other member of a council has an idea. A lead points at a clue still unknown (its scenes weigh
- * more for the rest of the arc); without one, or for a timing idea, an opinion on when to strike.
- */
-const giveHint = (ctx: Context, hint: 'lead' | 'timing') => {
-  const { state, campaign } = ctx;
-  const member = ctx.other ?? ctx.actor;
-  const key = `${campaign.seed}:hint:${state.index}`;
-  if (hint === 'lead') {
-    const unknown = cluesFor(campaign, state.arc).filter(
-      (c) => !state.clues.includes(c.id) && !state.leads?.includes(c.kind),
-    );
-    if (unknown.length > 0) {
-      const clue = createRandom(key).pick(unknown).kind;
-      (state.leads ??= []).push(clue);
-      ctx.applied.push({ kind: 'hint', hint: 'lead', clue, member });
-      return;
-    }
-  }
-  const known = (['weakness', 'wayIn'] as const).some(
-    (kind) => !!foundOfKind(campaign, state, kind),
-  );
-  const scheme = state.pace?.scheme ?? 0;
-  const random = createRandom(`${key}:timing`);
-  const advice =
-    scheme >= 2 && random.next() < 0.7 ? 'hurry' : known ? 'strike' : 'search';
-  ctx.applied.push({ kind: 'hint', hint: 'timing', advice, member });
-};
-
-/** Starts a camp conversation between the pair; when it ends, the night goes on to the watch (or the arc begins). */
-const startCamp = (
-  state: CampaignState,
-  campaign: Campaign,
-  camp: NonNullable<ReturnType<typeof campFor>>,
-  after: { act?: Act },
-) => {
-  const rules = rulesOf(campaign, state.arc);
-  const scenes = CAMP_SCENES.filter(
-    (s) => s.camp === camp.kind && inRules(s, rules),
-  );
-  const random = createRandom(`${camp.key}:scene`);
-  const situation = weightedPick(
-    random,
-    scenes,
-    (s) => (s.weight ?? 1) * (state.told[s.id] !== undefined ? 0.3 : 1),
-  );
-  startSituation(state, campaign, situation, random, false, camp.actor);
-  const mood = campMood(bondOf(state, camp.actor, camp.other), random);
-  state.situation = {
-    ...state.situation!,
-    other: camp.other,
-    camp: after,
-    mood,
-    moodFrom: mood,
-  };
-  state.pending = situationDecision(state, campaign);
-};
-
-/**
- * Spec 023 stage 2: a camp conversation is over. The pair's bond moves the way the talk went (warmer, colder, or as
- * their ideals lean when it went nowhere), unless an outcome moved it already.
- */
-const endCampTalk = (
-  ctx: Context,
-  current: NonNullable<CampaignState['situation']>,
-) => {
-  const { state, campaign } = ctx;
-  const actor = current.actor;
-  const other = current.other;
-  if (!actor || !other || ctx.applied.some((e) => e.kind === 'bond')) return;
-  const moved = Math.sign((current.mood ?? 0) - (current.moodFrom ?? 0));
-  const by =
-    moved ||
-    Math.sign(current.mood ?? 0) ||
-    (createRandom(`${campaign.seed}:camp:bond:${state.index}`).next() <
-    closerChance(state, campaign, actor, other)
-      ? 1
-      : -1);
-  const value = addBond(state, actor, other, by);
-  if (value) ctx.applied.push({ kind: 'bond', member: actor, other, value });
-};
-
-/** One option per free member: who keeps watch (a perception roll). */
-const watchDecision = (state: CampaignState, act: Act): Decision => ({
-  kind: 'watch',
-  act,
-  options: freeMembers(state).map((id, index) => {
-    const { base, modifiers } = skillBreakdown(state, id, 'perception');
-    return {
-      index,
-      id,
-      actor: id,
-      skill: 'perception' as const,
-      chance: shownChance(base + sum(modifiers)),
-      base,
-      modifiers,
-      ...(isCursed(state.members[id]) && { worseOfTwo: true }),
-      available: true,
-    };
-  }),
-});
-
-const WATCH_WOUNDS = ['arm', 'leg', 'head'] as const;
-
-const resolveWatch = (
-  state: CampaignState,
-  campaign: Campaign,
-  choice: number,
-  alone = false,
-) => {
-  const pending = state.pending;
-  const view = pending?.kind === 'watch' ? pending.options[choice] : undefined;
-  if (!pending || pending.kind !== 'watch' || !view?.available || !view.actor) {
-    return false;
-  }
-  const act = pending.act;
-  const actor = view.actor;
-  const random = campaignDice.stream(`${campaign.seed}:roll:${state.index}`);
-  const first = random.roll();
-  let roll = first;
-  let rolls: number[] | undefined;
-  if (view.worseOfTwo) {
-    const second = random.roll();
-    rolls = [first, second];
-    roll = Math.max(first, second);
-  }
-  const outcome = outcomeOf(roll, view.chance!);
-  const ctx: Context = {
-    state,
-    campaign,
-    actor,
-    random,
-    applied: [],
-    announced: [],
-  };
-  const free = freeMembers(state);
-  // Spec 021 stage 3 (FR-067): the night brings something of its own.
-  let night: Entry['night'] = hasCosts(campaign, state.arc)
-    ? nightFor(
-        campaign,
-        state,
-        createRandom(`${campaign.seed}:night:${state.arc}:${act}`),
-      )
-    : undefined;
-  // Spec 021 stage 4: a watcher with nightmares may spend the night with them instead.
-  if (
-    hasAfflictions(campaign, state.arc) &&
-    sceneAffliction(state, actor, 'nightmares')
-  ) {
-    const dream = createRandom(
-      `${campaign.seed}:nightmare:${state.arc}:${act}`,
-    );
-    if (dream.next() < T.afflictions.nightmareNight) {
-      night = { kind: 'nightmare', variant: dream.int(2) };
-    }
-  }
-  const thief =
-    night?.kind === 'thief' &&
-    (outcome === 'failure' || outcome === 'critical-failure');
-  if (night?.kind === 'sleepless') {
-    ctx.other = createRandom(`${campaign.seed}:night:who:${state.index}`).pick(
-      free.filter((id) => id !== actor),
-    );
-  }
-  let stolen: Entry['cost'];
-  if (thief) {
-    // Someone crept into the camp: a light purse or bag, a relic on a critical failure.
-    const heavy = outcome === 'critical-failure';
-    const item = itemToLose(
-      state,
-      createRandom(`${campaign.seed}:night:thief:${state.index}`),
-      undefined,
-      heavy,
-    );
-    stolen = applyCost(ctx, { kind: 'theft', heavy, ...(item && { item }) });
-  } else if (outcome === 'critical-success') {
-    // A quiet night, well kept: everyone wakes rested.
-    for (const id of free) tire(ctx, id, -state.members[id].fatigue);
-    // Stage 2: the watch saw something: a clue, or something worth knowing.
-    if (rulesOf(campaign, state.arc) >= 2) {
-      const look = createRandom(`${campaign.seed}:watch:clue:${state.index}`);
-      if (
-        clueWanted(campaign, state, 'any') &&
-        look.next() < T.watchClueChance
-      ) {
-        applyEffect(ctx, { clue: 'any' });
-      } else {
-        const seen = look.pick(CAMPAIGN_TEXTS.en.vigil.seen.map((_, i) => i));
-        state.seen.push(`${state.arc}:${seen}`);
-      }
-    }
-  } else if (outcome === 'failure') {
-    applyEffect(ctx, { supplies: -T.watchLoss * free.length });
-  } else if (outcome === 'critical-failure') {
-    ctx.other = random.pick(free);
-    applyEffect(ctx, { wound: random.pick(WATCH_WOUNDS), who: 'other' });
-  }
-  // A night spent with nightmares leaves the watcher worn.
-  if (
-    night?.kind === 'nightmare' &&
-    (outcome === 'failure' || outcome === 'critical-failure')
-  ) {
-    tire(ctx, actor, 1);
-  }
-  pushEntry(state, {
-    kind: 'watch',
-    act,
-    actor,
-    ...(ctx.other && { other: ctx.other }),
-    ...(night && { night }),
-    ...(stolen && { cost: stolen }),
-    chosen: alone ? -1 : choice,
-    roll,
-    ...(rolls && { rolls }),
-    chance: view.chance,
-    outcome,
-    effects: ctx.applied,
-    index: state.index,
-    day: state.day,
-  });
-  state.index += 1;
-  state.clock += 1;
-  flush(ctx);
-  expire(state);
-  if (overIfNobody(state)) return true;
-  state.pending =
-    night && nightAsks(night.kind) && state.members[actor].status === 'free'
-      ? nightDecision(night.kind, act)
-      : campDecision(state, campaign, act);
-  return true;
-};
-
-/** Spec 021 stage 3: what a night asks of the watcher (two options, no roll). */
-const NIGHT_OPTIONS: Partial<Record<NightKind, [string, string]>> = {
-  visitor: ['share', 'send'],
-  sleepless: ['sit', 'rest'],
-  sign: ['follow', 'ignore'],
-};
-
-const nightDecision = (night: NightKind, act: Act): Decision => ({
-  kind: 'night',
-  night,
-  act,
-  options: (NIGHT_OPTIONS[night] ?? ['rest', 'rest']).map((id, index) => ({
-    index,
-    id,
-    modifiers: [],
-    available: true,
-  })),
-});
-
-const resolveNight = (
-  state: CampaignState,
-  campaign: Campaign,
-  choice: number,
-) => {
-  const pending = state.pending;
-  const view = pending?.kind === 'night' ? pending.options[choice] : undefined;
-  const watch = state.log.findLast((e) => e.kind === 'watch');
-  if (pending?.kind !== 'night' || !view || !watch?.night || !watch.actor) {
-    return false;
-  }
-  const ctx = contextFor(state, campaign, 'night');
-  ctx.actor = watch.actor;
-  if (watch.other) ctx.other = watch.other;
-  const watcher = watch.actor;
-  if (view.id === 'share') {
-    // A stranger fed and warmed: the road talks kindly of the company, the stores a little less full.
-    applyEffect(ctx, { supplies: -1 });
-    applyEffect(ctx, { reputation: 1 });
-  } else if (view.id === 'sit' && watch.other) {
-    const value = addBond(state, watcher, watch.other, 1);
-    ctx.applied.push({
-      kind: 'bond',
-      member: watcher,
-      other: watch.other,
-      value: value || 1,
-    });
-  } else if (view.id === 'rest') {
-    tire(ctx, watcher, -state.members[watcher].fatigue);
-  } else if (view.id === 'follow') {
-    const look = createRandom(`${campaign.seed}:night:sign:${state.index}`);
-    if (
-      clueWanted(campaign, state, 'any') &&
-      look.next() < T.nights.signClueChance
-    ) {
-      applyEffect(ctx, { clue: 'any' });
-    } else {
-      applyEffect(ctx, { wound: 'leg', who: 'actor' });
-    }
-  }
-  pushEntry(state, {
-    kind: 'night',
-    act: pending.act,
-    actor: watcher,
-    ...(watch.other && { other: watch.other }),
-    night: { ...watch.night, choice: view.id },
-    chosen: choice,
-    option: view.id,
-    outcome: 'auto',
-    effects: ctx.applied,
-    index: state.index,
-    day: state.day,
-  });
-  state.index += 1;
-  state.clock += 1;
-  flush(ctx);
-  if (overIfNobody(state)) return true;
-  state.pending = campDecision(state, campaign, pending.act);
-  return true;
-};
-
-/** A clue found and not studied yet (stage 2): the vigil may look into it. */
-const toStudy = (state: CampaignState, campaign: Campaign) =>
-  rulesOf(campaign, state.arc) >= 2
-    ? foundClues(campaign, state).find((id) => !state.studied.includes(id))
-    : undefined;
-
-const campDecision = (
-  state: CampaignState,
-  campaign: Campaign,
-  act: Act,
-): Decision => ({
-  kind: 'camp',
-  act,
-  options: CAMP_ACTIONS.filter(
-    (id) => id !== 'study' || !!toStudy(state, campaign),
-  ).map((id, index) => ({
-    index,
-    id,
-    modifiers: [],
-    available: true,
-  })),
-});
-
-const resolveCamp = (
-  state: CampaignState,
-  campaign: Campaign,
-  choice: number,
-) => {
-  const pending = state.pending;
-  const view = pending?.kind === 'camp' ? pending.options[choice] : undefined;
-  if (!pending || pending.kind !== 'camp' || !view) return false;
-  const act = pending.act;
-  const ctx = contextFor(state, campaign, 'camp');
-  const free = freeMembers(state);
-  if (view.id === 'tend') {
-    // The most hurt is tended: one wound or ailment; with nobody hurt, everyone rests.
-    const hurt = (id: string) =>
-      state.members[id].wounds.length + state.members[id].ailments.length;
-    const patient = [...free].sort((a, b) => hurt(b) - hurt(a))[0];
-    const m = patient ? state.members[patient] : undefined;
-    if (m && m.wounds.length) {
-      const wound = m.wounds.shift()!;
-      ctx.applied.push({ kind: 'cure', wound, member: patient });
-    } else if (m && m.ailments.length) {
-      const ailment = m.ailments.shift()!;
-      ctx.applied.push({ kind: 'cure', ailment: ailment.id, member: patient });
-    } else {
-      for (const id of free) tire(ctx, id, -state.members[id].fatigue);
-    }
-  } else if (view.id === 'study') {
-    // Stage 2: the company goes over what it learned: one more fact, a firmer grip on it.
-    const clue = toStudy(state, campaign);
-    if (clue) {
-      state.studied.push(clue);
-      ctx.applied.push({ kind: 'clue', clue, studied: true });
-    }
-  } else {
-    // Gear mended, boots dried, food gathered around the camp.
-    for (const id of free) tire(ctx, id, -state.members[id].fatigue);
-    applyEffect(ctx, { supplies: free.length });
-  }
-  pushEntry(state, {
-    kind: 'camp',
-    act,
-    option: view.id,
-    chosen: choice,
-    outcome: 'auto',
-    effects: ctx.applied,
-    index: state.index,
-    day: state.day,
-  });
-  state.index += 1;
-  flush(ctx);
-  state.vigil = undefined;
-  startAct(state, campaign, act);
-  return true;
-};
-
-// --- The point of no return (spec 020 stage 2, research R5) ---------------------------
-
-const noReturnDecision = (state: CampaignState): Decision => ({
-  kind: 'noReturn',
-  options: [
-    { index: 0, id: 'strike', modifiers: [], available: true },
-    {
-      index: 1,
-      id: 'prepare',
-      modifiers: [],
-      // Spec 021 stage 1: in a paced arc, the scheme bounds the waiting, not a count.
-      available: state.pace
-        ? state.pace.scheme < 3
-        : state.prepared < T.prepareMax,
-      ...(!state.pace &&
-        state.prepared >= T.prepareMax && { reason: 'noReturn' }),
-    },
-  ],
-});
-
-/** Strike now (the vigil, then the confrontation), or prepare a little more while the adversary moves. */
-const resolveNoReturn = (
-  state: CampaignState,
-  campaign: Campaign,
-  choice: number,
-) => {
-  const view = state.pending?.options[choice];
-  if (state.pending?.kind !== 'noReturn' || !view?.available) return false;
-  const ctx = contextFor(state, campaign, 'noReturn');
-  const day = state.day;
-  if (view.id === 'prepare') {
-    passDays(ctx, T.prepareDays);
-    applyEffect(ctx, { villain: T.prepareVillain });
-    ctx.announced.push('prepare');
-  }
-  const preparing = view.id === 'prepare' && hasAdversary(campaign, state.arc);
-  pushEntry(state, {
-    kind: 'noReturn',
-    option: view.id,
-    chosen: choice,
-    outcome: 'auto',
-    effects: ctx.applied,
-    index: state.index,
-    day,
-  });
-  state.index += 1;
-  state.clock += 1;
-  flush(ctx);
-  expire(state);
-  if (overIfNobody(state)) return true;
-  if (view.id === 'strike') {
-    beginVigil(state, campaign, 'confrontation');
-    return true;
-  }
-  state.prepared += 1;
-  if (preparing) {
-    makeMove(state, campaign);
-    handMove(state, campaign);
-  }
-  drawSituation(state, campaign);
-  return true;
-};
-
-/** A new act: the narrator says it, then its first situation. */
-const startAct = (state: CampaignState, campaign: Campaign, act: Act) => {
-  state.act = act;
-  state.actStart = state.index;
-  // Spec 020 stage 4: while the company camped, the adversary moved; the scheme goes on.
-  if (act !== 'lead' && hasAdversary(campaign, state.arc)) {
-    makeMove(state, campaign);
-    handMove(state, campaign);
-    // Spec 021 stage 1: in a paced arc, the scheme is told when its clock says so, not at each act.
-    if (!state.pace) {
-      announce(state, 'scheme', [], undefined, undefined, { act });
-    }
-  }
-  if (act !== 'lead') announce(state, `act-${act}`);
-  drawSituation(state, campaign);
-};
-
-/** Whether the arc has named one of the adversary's people yet (a scene or a move). */
-const lieutenantNamed = (state: CampaignState) =>
-  state.log.some((e) => e.lieutenant);
-
-/** Spec 020 stage 4: the adversary's next move, told and applied (between acts, and on each "prepare more"). */
-/**
- * Spec 023 stage 3: a source may leave a trace of the hidden hand (graded, fading with what is known); each new trace
- * may get the hand named (graded on the traces known, never certain). Never in the last arc against it.
- */
-const handHint = (ctx: Context, source: HandSource) => {
-  const { state, campaign } = ctx;
-  if (!hasHand(campaign, state.arc) || isFinalArc(campaign, state.arc)) return;
-  const hand = (state.hand ??= { hints: [], moves: 0 });
-  const drawn = hintDrawn(
-    campaign.seed,
-    state.index,
-    source,
-    hand.hints.length,
-  );
-  if (!drawn) return;
-  hand.hints.push({ ...drawn, arc: state.arc, index: state.index });
-  const slowHand = hasLeadingRumours(campaign, state.arc);
-  ctx.applied.push({ kind: 'hand', hint: drawn.kind, variant: drawn.variant });
-  if (
-    !hand.named &&
-    happens(
-      `${campaign.seed}:hand:name:${state.index}`,
-      // Rules ≥ 26 (maintainer feedback: named at the first arc's end): the traces and the arcs already played.
-      slowHand ? hand.hints.length + state.arc : hand.hints.length,
-      (slowHand && CAMPAIGN.tuning.hand!.named) || CAMPAIGN.tuning.hand!.name,
-    )
-  ) {
-    hand.named = { arc: state.arc, index: state.index };
-    ctx.announced.push('hand-named');
-  }
-};
-
-/** Spec 023 stage 3: once named, the next arc may be the last, against the hand (graded on what is known and time). */
-const finalDrawn = (
-  campaign: Campaign,
-  state: CampaignState,
-  n: number,
-): Arc | undefined => {
-  const named = state.hand?.named;
-  if (!named || PLOT_RULES < 25) return undefined;
-  const known = state.hand!.hints.length + (n - 1 - named.arc);
-  if (
-    !happens(
-      `${campaign.seed}:hand:final:${n}`,
-      known,
-      CAMPAIGN.tuning.hand!.final,
-    )
-  )
-    return undefined;
-  const hand = handOf(campaign);
-  return { villainId: hand.id, goalId: handGoalOf(hand.id) };
-};
-
-/**
- * Spec 023 stage 3: where the adversary moves, a named hand may move too (a draw below certainty, so never more
- * often): it buys an ally, turns a town, frees a beaten lieutenant, or sends an agent (the scheme hurries).
- */
-const handMove = (state: CampaignState, campaign: Campaign) => {
-  if (!hasHand(campaign, state.arc) || isFinalArc(campaign, state.arc)) return;
-  if (!state.hand?.named) return;
-  const key = `${campaign.seed}:hand:move:${state.index}`;
-  const random = createRandom(key);
-  if (random.next() >= CAMPAIGN.tuning.hand!.move) return;
-  const ally = allyCandidates(campaign, state)[0];
-  const towns = [
-    ...new Map(
-      state.trail
-        .filter((s) => s.place.kind === 'town')
-        .map((s) => [placeKey(s.place), s.place] as const),
-    ).values(),
-  ].filter((p) => (state.marks.standing[placeKey(p)] ?? 0) > -2);
-  const freed = Object.entries(state.lieutenants)
-    .filter(([, fate]) => fate === 'beaten')
-    .map(([id]) => id);
-  const moves: HandMove[] = [
-    ...(ally ? (['buyAlly'] as const) : []),
-    ...(towns.length ? (['turnTown'] as const) : []),
-    ...(freed.length ? (['freeFoe'] as const) : []),
-    'agent',
-  ];
-  const move = random.pick(moves);
-  const ctx = contextFor(state, campaign, `hand:${state.hand.moves}`);
-  const extra: Partial<Entry> = {};
-  let cast: string | undefined;
-  if (move === 'buyAlly') {
-    cast = ally.id;
-    const was = state.attitudes[cast] ?? 0;
-    state.attitudes[cast] = -2;
-    ctx.applied.push({ kind: 'attitude', cast, value: -2, by: -2 - was });
-  } else if (move === 'turnTown') {
-    const place = random.pick(towns);
-    const town = placeKey(place);
-    const before = state.marks.standing[town] ?? 0;
-    state.marks.standing[town] = before - 1;
-    ctx.applied.push({ kind: 'standing', town, value: before - 1, by: -1 });
-    extra.place = place;
-  } else if (move === 'freeFoe') {
-    const id = random.pick(freed);
-    state.lieutenants[id] = 'escaped';
-    extra.lieutenant = id;
-  } else {
-    applyEffect(ctx, { villain: 1 });
-  }
-  state.hand.moves += 1;
-  announce(state, `hand-${move}`, ctx.applied, undefined, cast, extra);
-  flush(ctx);
-};
-
-const makeMove = (state: CampaignState, campaign: Campaign) => {
-  let move = moveFor(campaign, state, state.moves.length);
-  // Before the confrontation, the company has at least heard of one of the adversary's people.
-  if (
-    state.act === 'confrontation' &&
-    !lieutenantNamed(state) &&
-    freeLieutenant(campaign, state)
-  ) {
-    move = 'lieutenant';
-  }
-  if (!move) return;
-  if (!state.moves.includes(move)) state.moves.push(move);
-  if (state.pace) noteMove(state.pace);
-  const ctx = contextFor(state, campaign, `move:${state.moves.length}`);
-  const extra: Partial<Entry> = { move };
-  let cast: string | undefined;
-  switch (move) {
-    case 'lieutenant':
-      extra.lieutenant = freeLieutenant(campaign, state);
-      break;
-    case 'closeTown':
-      state.closedTown = townToClose(state);
-      break;
-    case 'hostage':
-      cast = ctx.random.pick(hostageCandidates(campaign, state)).id;
-      state.hostage = cast;
-      break;
-    case 'bounty':
-      if (!state.companyStates.some((d) => d.id === 'hunted'))
-        setDire(ctx, 'hunted');
-      else applyEffect(ctx, { villain: 1 });
-      break;
-    case 'ally': {
-      cast = allyCandidates(campaign, state)[0].id;
-      const was = state.attitudes[cast] ?? 0;
-      state.attitudes[cast] = -2;
-      ctx.applied.push({ kind: 'attitude', cast, value: -2, by: -2 - was });
-      break;
-    }
-    case 'ward':
-      break;
-  }
-  announce(state, `move-${move}`, ctx.applied, undefined, cast, extra);
-  flush(ctx);
-};
-
-// --- Towns (stage 3, research R9) -------------------------------------------------
-
-const ERRANDS = CAMPAIGN.situations.filter((s) => s.kind === 'errand');
-
-const RECIPES = ARENA.events.flatMap((k) => (k.craft ? [k.craft] : []));
-
-/** A town's size and buildings: fixed per name, so a town that comes back is the same. */
-export const townOf = (place: Place) =>
-  CAMPAIGN.towns[place.name] ?? CAMPAIGN.towns[0];
-
-const forgetUpgrade = (m: MemberState, itemId: string) => {
-  if (!m.items.includes(itemId) && m.upgrades?.[itemId]) {
-    delete m.upgrades[itemId];
-  }
-};
-
-const wanted = (state: CampaignState) =>
-  state.companyStates.some((d) => d.id === 'outlawed' || d.id === 'hunted');
-
-/** What a service or an item costs now: reputation lowers it, a price on the company's head raises it. */
-export const priceOf = (state: CampaignState, base: number) => {
-  const price = Math.round(base * (1 - T.priceStep * state.reputation));
-  // Spec 020 stage 5: a town that welcomes the company sells cheaper, a cold one dearer.
-  const standing = state.town ? standingFactor(state, state.town.place) : 1;
-  // Spec 021 stage 5: the town's people, kin and ruler (rules ≥ 11).
-  const town = state.town?.factor ?? 1;
-  return Math.max(
-    1,
-    Math.round(price * (wanted(state) ? T.wantedFactor : 1) * standing * town),
-  );
-};
-
-const basePrice = (id: string) => CAMPAIGN.prices[id] ?? 10;
-
-const servicePrice = (state: CampaignState, id: string) =>
-  priceOf(state, basePrice(`service.${id}`));
-
-/** The skill an item serves: the blacksmith's, else its first bonus. */
-const itemSkill = (itemId: string): Skill | undefined =>
-  CAMPAIGN.forge[itemId] ??
-  (Object.keys(ITEMS.get(itemId)?.bonuses ?? {})[0] as Skill | undefined);
-
-/** Who takes a bought item: the free member who gains most, with room to carry it. */
-export const receiverOf = (state: CampaignState, itemId: string) => {
-  const room = freeMembers(state).filter(
-    (id) => state.members[id].items.length < T.maxItems,
-  );
-  const skill = itemSkill(itemId);
-  let best: string | undefined;
-  for (const id of room) {
-    if (!best) {
-      best = id;
-      continue;
-    }
-    const a = state.members[id];
-    const b = state.members[best];
-    const better = skill
-      ? a.skills.values[skill] > b.skills.values[skill]
-      : a.items.length < b.items.length;
-    if (better) best = id;
-  }
-  return best;
-};
-
-/** The merchant's stock: the same during an arc (`${seed}:stock:${arc}:${name}`). */
-export const stockOf = (
-  state: CampaignState,
-  campaign: Campaign,
-  building: BuildingKind,
-) => {
-  const place = state.town?.place ?? state.place;
-  const data = CAMPAIGN.buildings[building];
-  const random = createRandom(
-    `${campaign.seed}:stock:${state.arc}:${place.name}:${building}`,
-  );
-  if (building === 'merchant') {
-    const size = townOf(place).size;
-    const items = random
-      .shuffle(STARTING_ITEMS.map((i) => i.id))
-      .slice(0, T.stock[size]);
-    if (size === 'city') {
-      const rare = ARENA.items.filter((i) => i.rarity === 'rare');
-      items.push(random.pick(rare).id);
-    }
-    return items;
-  }
-  const sells = data.sells ?? [];
-  return data.stock ? random.shuffle([...sells]).slice(0, data.stock) : sells;
-};
-
-/**
- * Spec 022 stage 1: the find goes to whoever found it, else to a free member with room; with every bag full it is sold
- * on the spot for what a buyer would pay. Gold is gold.
- */
-const findLoot = (
-  ctx: Context,
-  size: LootSize,
-  outcome: 'success' | 'critical-success',
-) => {
-  const { state, campaign } = ctx;
-  const loot = lootOf(campaign.seed, state.index, size, outcome);
-  if (loot.item) {
-    const room = (id: string) => state.members[id].items.length < T.maxItems;
-    const free = freeMembers(state);
-    const member =
-      ctx.actor && free.includes(ctx.actor) && room(ctx.actor)
-        ? ctx.actor
-        : free.find(room);
-    if (member) {
-      state.members[member].items.push(loot.item);
-      ctx.applied.push({
-        kind: 'loot',
-        size: loot.size,
-        item: loot.item,
-        member,
-      });
-      return;
-    }
-    const gold = Math.max(1, Math.floor(basePrice(loot.item) * T.sellRate));
-    state.gold += gold;
-    ctx.applied.push({
-      kind: 'loot',
-      size: loot.size,
-      item: loot.item,
-      sold: true,
-      gold,
-    });
-    return;
-  }
-  state.gold += loot.gold!;
-  ctx.applied.push({ kind: 'loot', size: loot.size, gold: loot.gold });
-};
-
-/** The town's buildings, in their order, then "Leave". */
-export const townDecision = (
-  state: CampaignState,
-  campaign?: Campaign,
-): Decision => {
-  const place = state.town?.place ?? state.place;
-  const own = townOf(place).buildings;
-  // Spec 021 stage 5: districts, and doors shut by the townsfolk or a faction (rules ≥ 11).
-  const living = !!campaign && hasLivingTowns(campaign, state.arc);
-  const districts = living ? townData(place).districts : undefined;
-  // Spec 020 stage 4: a town the adversary bought keeps its doors shut.
-  const closed = isClosed(state, place);
-  // Spec 020 stage 5: a town that barred the company keeps its buildings shut too (graded rules: door by door).
-  const graded = !!campaign && !!state.graded;
-  const barred = !graded && !closed && standingOf(state, place) === 'barred';
-  const listed = BUILDINGS.filter((b) => own.includes(b));
-  // Spec 021 stage 6: in a town of several districts, the company is in one of them at a time (rules ≥ 14).
-  const walks =
-    !!districts && districts.length > 1 && hasHubs(campaign!, state.arc);
-  const here = walks ? state.town?.district : undefined;
-  const buildings = walks
-    ? here
-      ? listed.filter((b) =>
-          districts!.find((d) => d.id === here)?.buildings.includes(b),
-        )
-      : []
-    : districts
-      ? districts.flatMap((d) => listed.filter((b) => d.buildings.includes(b)))
-      : listed;
-  // Stage 4: one member may go about their own business while the others visit.
-  const free = freeMembers(state);
-  const errands =
-    free.length >= 2 && !state.errand && !closed
-      ? free.map((member) => ({
-          id: `errand:${member}`,
-          service: 'errand' as const,
-          member,
-        }))
-      : [];
-  // Rules ≥ 13: a door that refused the company can be slipped through (a row of its own, after the building).
-  const sneaky = !!campaign && hasInfiltration(campaign, state.arc);
-  const rows: Omit<OptionView, 'index'>[] = [];
-  for (const building of buildings) {
-    const refused = closed
-      ? undefined
-      : graded
-        ? gradedRefusal(campaign!, state, place, building)
-        : living && !barred
-          ? refusalOf(campaign!, state, place, building)
-          : undefined;
-    const district = districts?.find((d) => d.buildings.includes(building))?.id;
-    const shut = closed || barred || !!refused;
-    rows.push({
-      id: building,
-      building,
-      modifiers: [],
-      available: !shut,
-      ...(closed && { reason: 'closed' }),
-      ...(barred && { reason: 'barred' }),
-      ...(refused && { reason: refused }),
-      ...(district && { district }),
-    });
-    if (shut && sneaky) {
-      rows.push({
-        id: `sneak:${building}`,
-        service: 'sneak',
-        building,
-        modifiers: [],
-        available: true,
-        ...(district && { district }),
-      });
-    }
-  }
-  if (walks) {
-    for (const d of districts!) {
-      if (d.id === here) continue;
-      rows.push({
-        id: `district:${d.id}`,
-        service: 'district',
-        district: d.id,
-        modifiers: [],
-        available: true,
-      });
-    }
-  }
-  for (const errand of errands) {
-    rows.push({ ...errand, modifiers: [], available: true });
-  }
-  rows.push({
-    id: 'leave',
-    service: 'leave',
-    modifiers: [],
-    available: true,
-  });
-  return {
-    kind: 'town',
-    place,
-    options: rows.map((row, index) => ({ ...row, index })),
-  };
-};
-
-type Offer = Omit<OptionView, 'index' | 'modifiers' | 'available'> & {
-  available?: boolean;
-  reason?: string;
-};
-
-const cureOffers = (state: CampaignState, building: BuildingKind): Offer[] => {
-  const offers: Offer[] = [];
-  const lifts = building === 'temple' || building === 'mageTower';
-  for (const member of freeMembers(state)) {
-    const m = state.members[member];
-    const add = (cure: CureTarget, price: string) =>
-      offers.push({
-        id: `cure:${member}:${cure.wound ?? cure.ailment ?? cure.dire}`,
-        service: 'cure',
-        member,
-        cure,
-        price: servicePrice(state, price),
-      });
-    if (building !== 'mageTower') {
-      for (const wound of m.wounds) add({ wound }, 'cure.wound');
-      for (const a of m.ailments) add({ ailment: a.id }, 'cure.ailment');
-      for (const d of m.dire) {
-        if (d.family === 'body') add({ dire: d.id }, 'cure.body');
-      }
-    }
-    if (lifts && hasDire(m, 'cursed')) {
-      add(
-        { dire: 'cursed' },
-        building === 'temple' ? 'cure.cursed' : 'cure.cursed.tower',
-      );
-    }
-  }
-  return offers;
-};
-
-const sellOffers = (state: CampaignState, full: boolean): Offer[] => {
-  const seen = new Set<string>();
-  const offers: Offer[] = [];
-  for (const member of freeMembers(state)) {
-    for (const item of state.members[member].items) {
-      if (seen.has(item)) continue;
-      seen.add(item);
-      const base = basePrice(item);
-      offers.push({
-        id: `sell:${item}`,
-        service: 'sell',
-        item,
-        member,
-        price: Math.max(1, full ? base : Math.floor(base * T.sellRate)),
-      });
-    }
-  }
-  return offers;
-};
-
-/** The arc's merchants (stage 5): a friendly one lowers the prices, a hostile one turns the company away. */
-export const merchantMood = (state: CampaignState, campaign: Campaign) => {
-  const moods = castOf(campaign, state.arc)
-    .filter((c) => c.role === 'merchant')
-    .map((c) => state.attitudes[c.id] ?? 0);
-  if (state.graded) {
-    // Graded rules: per visit, warmth may lower prices and coldness may shut the stall, never for certain.
-    const key = `${campaign.seed}:merchant:${state.town?.visit ?? state.index}`;
-    const best = Math.max(0, ...moods);
-    const worst = Math.min(0, ...moods);
-    if (happens(`${key}:friendly`, best, G().friendly))
-      return 'friendly' as const;
-    if (happens(`${key}:hostile`, -worst, G().merchant))
-      return 'hostile' as const;
-    return undefined;
-  }
-  if (moods.some(isFriendly)) return 'friendly' as const;
-  if (moods.some(isHostile)) return 'hostile' as const;
-  return undefined;
-};
-
-const merchantPrice = (
-  state: CampaignState,
-  campaign: Campaign,
-  base: number,
-) =>
-  merchantMood(state, campaign) === 'friendly'
-    ? Math.max(1, Math.round(priceOf(state, base) * (1 - T.friendlyDiscount)))
-    : priceOf(state, base);
-
-const buyOffers = (
-  state: CampaignState,
-  campaign: Campaign,
-  building: BuildingKind,
-): Offer[] => {
-  const merchant = building === 'merchant';
-  const refused = merchant && merchantMood(state, campaign) === 'hostile';
-  return stockOf(state, campaign, building).map((item) => {
-    const member = receiverOf(state, item);
-    return {
-      id: `buy:${item}`,
-      service: 'buy',
-      item,
-      ...(member && { member }),
-      price: merchant
-        ? merchantPrice(state, campaign, basePrice(item))
-        : priceOf(state, basePrice(item)),
-      ...(!member && { available: false, reason: 'full' }),
-      ...(refused && { available: false, reason: 'hostile' }),
-    };
-  });
-};
-
-/**
- * Rules ≥ 26: whether the tavern talks of the adversary (`tuning.rumours.adversary`, always once every other rumour
- * is heard): a clue kind still unknown and not yet pointed to, else nothing.
- */
-const adversaryRumour = (
-  state: CampaignState,
-  campaign: Campaign,
-  noneLeft: boolean,
-): ClueKind | undefined => {
-  if (!hasLeadingRumours(campaign, state.arc)) return undefined;
-  const unknown = cluesFor(campaign, state.arc).filter(
-    (c) => !state.clues.includes(c.id) && !state.leads?.includes(c.kind),
-  );
-  if (!unknown.length) return undefined;
-  const random = createRandom(
-    `${campaign.seed}:rumour:adversary:${state.index}`,
-  );
-  if (!noneLeft && random.next() >= (CAMPAIGN.tuning.rumours?.adversary ?? 0))
-    return undefined;
-  return random.pick(unknown).kind;
-};
-
-/** A friendly informant tells one rumour per arc for nothing (stage 5). */
-export const informantFree = (state: CampaignState, campaign: Campaign) =>
-  !state.informed.includes(state.arc) &&
-  castOf(campaign, state.arc).some((c) => {
-    const attitude = state.attitudes[c.id] ?? 0;
-    if (c.role !== 'informant') return false;
-    // Graded rules: a warm informant may share for nothing, drawn per visit.
-    return state.graded
-      ? happens(
-          `${campaign.seed}:informant:${state.town?.visit ?? state.index}:${c.id}`,
-          attitude,
-          G().friendly,
-        )
-      : isFriendly(attitude);
-  });
-
-const smithOffers = (state: CampaignState): Offer[] => {
-  const offers: Offer[] = [];
-  for (const member of freeMembers(state)) {
-    const m = state.members[member];
-    for (const item of new Set(m.items)) {
-      if (!CAMPAIGN.forge[item]) continue;
-      const level = (m.upgrades?.[item] ?? 0) + 1;
-      if (level > T.forgeMax) continue;
-      offers.push({
-        id: `upgrade:${member}:${item}`,
-        service: 'upgrade',
-        member,
-        item,
-        level,
-        price: priceOf(state, T.forgePrice * level),
-      });
-    }
-  }
-  for (const recipe of RECIPES) {
-    const [first, second] = recipe.from;
-    const holder = freeMembers(state).find((id) =>
-      state.members[id].items.includes(first),
-    );
-    const other = freeMembers(state).find((id) => {
-      const items = state.members[id].items;
-      return first === second
-        ? items.filter((i) => i === second).length > (id === holder ? 1 : 0)
-        : items.includes(second);
-    });
-    if (!holder || !other) continue;
-    offers.push({
-      id: `forge:${recipe.to}`,
-      service: 'forge',
-      member: holder,
-      item: first,
-      to: recipe.to,
-      price: priceOf(state, T.craftPrice),
-    });
-  }
-  return offers;
-};
-
-const flagOffer = (
-  state: CampaignState,
-  service: 'study' | 'cart' | 'bless',
-  flag: CompanyFlag,
-): Offer => ({
-  id: service,
-  service,
-  price: servicePrice(state, service),
-  ...(state.flags.includes(flag) && { available: false, reason: 'flag' }),
-});
-
-const rumourOffer = (
-  state: CampaignState,
-  campaign: Campaign,
-  price: string,
-): Offer => ({
-  id: 'rumour',
-  service: 'rumour',
-  price: informantFree(state, campaign) ? 0 : servicePrice(state, price),
-  ...(CAMPAIGN.rumours.every((r) => state.heard.includes(r)) && {
-    available: false,
-    reason: 'rumours',
-  }),
-});
-
-/** A building's services, each with its price (research R9), then "Back to the town". */
-export const serviceDecision = (
-  state: CampaignState,
-  campaign: Campaign,
-  building: BuildingKind,
-): Decision => {
-  refreshTownFactor(state, campaign);
-  const offers: Offer[] = [];
-  switch (building) {
-    case 'merchant':
-      offers.push(...buyOffers(state, campaign, building), {
-        id: 'supplies',
-        service: 'supplies',
-        price: merchantPrice(state, campaign, basePrice('service.supplies')),
-        ...(merchantMood(state, campaign) === 'hostile' && {
-          available: false,
-          reason: 'hostile',
-        }),
-      });
-      offers.push(...sellOffers(state, false));
-      break;
-    case 'blacksmith':
-      offers.push(...smithOffers(state));
-      break;
-    case 'healer':
-      offers.push(...cureOffers(state, building));
-      break;
-    case 'temple': {
-      const refused = state.companyStates.some((d) => d.id === 'outlawed');
-      offers.push(
-        ...cureOffers(state, building).map((o) =>
-          refused ? { ...o, available: false, reason: 'outlawed' } : o,
-        ),
-      );
-      break;
-    }
-    case 'tavern':
-      offers.push(
-        {
-          id: 'inn',
-          service: 'inn',
-          price: priceOf(
-            state,
-            basePrice('service.inn') * freeMembers(state).length,
-          ),
-        },
-        rumourOffer(state, campaign, 'rumour'),
-      );
-      break;
-    case 'library':
-      offers.push(rumourOffer(state, campaign, 'rumour.library'));
-      offers.push(flagOffer(state, 'study', 'studied'));
-      break;
-    case 'mageTower':
-      offers.push(...cureOffers(state, building));
-      offers.push(...buyOffers(state, campaign, building));
-      break;
-    case 'guildHall':
-      offers.push(...buyOffers(state, campaign, building));
-      offers.push(...sellOffers(state, true));
-      break;
-    case 'stables':
-      offers.push(flagOffer(state, 'cart', 'cart'));
-      break;
-    case 'arena': {
-      const fight = CAMPAIGN.buildings.arena.situations[0];
-      const told = state.told[fight] === state.arc;
-      offers.push({
-        id: 'fight',
-        service: 'fight',
-        price: servicePrice(state, 'fight'),
-        ...(told && { available: false, reason: 'told' }),
-      });
-      break;
-    }
-    case 'shrine':
-      offers.push(flagOffer(state, 'bless', 'blessed'));
-      break;
-  }
-  offers.push({ id: 'back', service: 'back' });
-  const place = state.town?.place ?? state.place;
-  return {
-    kind: 'service',
-    place,
-    building,
-    options: offers.map(({ available, reason, ...offer }, index) => {
-      const short =
-        available !== false &&
-        offer.service !== 'sell' &&
-        (offer.price ?? 0) > state.gold;
-      return {
-        ...offer,
-        index,
-        modifiers: [],
-        available: available !== false && !short,
-        ...((reason || short) && { reason: reason ?? 'gold' }),
-      };
-    }),
-  };
-};
-
-/** The company reaches a town: guards at the gate if it is hunted, else its streets. */
-const enterTown = (state: CampaignState, campaign: Campaign) => {
-  state.town = {
-    place: state.place,
-    entered: [],
-    ...(state.graded && { visit: state.index }),
-  };
-  if (hasLivingTowns(campaign, state.arc)) greet(state, campaign);
-  // Spec 020 stage 4: a town the adversary bought turns the company away (the next one reached, if none yet).
-  if (state.closedTown === '*') state.closedTown = placeKey(state.place);
-  hailRivals(state, campaign);
-  const random = createRandom(`${campaign.seed}:guards:${state.index}`);
-  const guards = situationOf(CAMPAIGN.guards);
-  if (
-    guards &&
-    state.companyStates.some((d) => d.id === 'hunted') &&
-    random.next() < T.guardChance &&
-    fits(state, campaign, guards)
-  ) {
-    startSituation(state, campaign, guards, random, true);
-    return;
-  }
-  // Spec 020 stage 5: a debt from an earlier arc may wait at the gate.
-  const collector = situationOf(DEBT_COLLECTOR);
-  const due = openDebts(state).find((d) =>
-    state.graded
-      ? happens(
-          `${campaign.seed}:debt:${state.index}:${d.creditor}`,
-          state.arc - d.arc + 1,
-          G().debt,
-        )
-      : d.arc + T.debtDue <= state.arc,
-  );
-  if (
-    collector &&
-    due &&
-    hasMarks(campaign, state.arc) &&
-    state.told[collector.id] !== state.arc &&
-    createRandom(`${campaign.seed}:marks:${state.index}:due`).next() <
-      T.debtCallChance &&
-    fits(state, campaign, collector)
-  ) {
-    announce(state, 'debt-due', [], undefined, undefined, {
-      creditor: due.creditor,
-    });
-    startSituation(state, campaign, collector, random, true);
-    return;
-  }
-  // Spec 021 stage 5: sometimes the streets have a story of their own.
-  const street = streetFor(state, campaign);
-  if (street) {
-    startSituation(
-      state,
-      campaign,
-      street,
-      createRandom(`${campaign.seed}:streets:${state.index}:who`),
-      true,
-    );
-    return;
-  }
-  // Spec 021 stage 6: incidents break out on arrival in a town walked as one (else in each district).
-  const districts = townData(state.place).districts ?? [];
-  if (districts.length <= 1 && startIncident(state, campaign)) return;
-  state.pending = townDecision(state, campaign);
-};
-
-/** Spec 021 stage 5: what the town does to prices, as the company stands now. */
-const refreshTownFactor = (state: CampaignState, campaign: Campaign) => {
-  if (!state.town || !hasLivingTowns(campaign, state.arc)) return;
-  state.town.factor = townPriceFactor(
-    campaign,
-    state,
-    freeMembers(state).map((id) => characterOf(campaign, id)?.race),
-  );
-};
-
-/** Spec 021 stage 5: the first time the company reaches a town in an arc, kin are greeted and distrust shows. */
-const greet = (state: CampaignState, campaign: Campaign) => {
-  const place = state.place;
-  const stops = state.trail.filter(
-    (s) => s.arc === state.arc && samePlace(s.place, place),
-  ).length;
-  if (stops > 1) return;
-  const random = createRandom(`${campaign.seed}:greet:${state.index}`);
-  const { kin, distrusted } = greetingsOf(
-    place,
-    freeMembers(state).map((id) => ({
-      id,
-      race: characterOf(campaign, id)?.race,
-    })),
-  );
-  if (kin.length) announce(state, 'town-kin', [], random.pick(kin));
-  if (distrusted.length)
-    announce(state, 'town-distrust', [], random.pick(distrusted));
-};
-
-/** Spec 021 stage 5: a street scene on entering a town (`${seed}:streets:${index}`), or none. */
-const streetFor = (state: CampaignState, campaign: Campaign) => {
-  if (!hasLivingTowns(campaign, state.arc)) return undefined;
-  const random = createRandom(`${campaign.seed}:streets:${state.index}`);
-  if (random.next() >= streetChance(campaign, state)) return undefined;
-  const rules = rulesOf(campaign, state.arc);
-  const free = freeMembers(state).length;
-  const pool = CAMPAIGN.streets
-    .map(situationOf)
-    .filter(
-      (s): s is Situation =>
-        !!s &&
-        inRules(s, rules) &&
-        state.told[s.id] !== state.arc &&
-        fits(state, campaign, s, free),
-    );
-  return pool.length
-    ? weightedPick(random, pool, (s) => (s.weight ?? 1) * townWeight(s.when))
-    : undefined;
-};
-
-const DEBT_COLLECTOR = 'debt-collector';
-
-const logTown = (state: CampaignState, entry: Omit<Entry, 'index' | 'day'>) => {
-  const full: Entry = { ...entry, index: state.index, day: state.day };
-  state.log.push(full);
-  state.history.push(full);
-  state.index += 1;
-};
-
-// --- Infiltration (rules ≥ 13) ------------------------------------------------------------------------------
-
-const SNEAK_SCENE = 'town-sneak';
-
-/** Slipping in and arrests carry their own price (heat, prison, a seized item): no ordinary failure cost on top. */
-const isInfiltration = (id: string) =>
-  id === SNEAK_SCENE ||
-  id.startsWith('town-arrest-') ||
-  id.startsWith('town-chase-');
-
-/** How a slip into a refused building went. */
-const applySneak = (
-  ctx: Context,
-  effect: { sneak: 'in' | 'out' | 'caught'; heat?: number },
-) => {
-  const town = ctx.state.town;
-  if (!town?.sneaking) return;
-  town.heat = (town.heat ?? 0) + (effect.heat ?? 0);
-  if (effect.sneak === 'in') {
-    town.building = town.sneaking;
-    if (!town.entered.includes(town.sneaking)) town.entered.push(town.sneaking);
-    ctx.applied.push({ kind: 'sneaked', building: town.sneaking });
-  } else if (effect.sneak === 'out') {
-    ctx.applied.push({ kind: 'turnedBack' });
-  } else {
-    town.after = 'arrest';
-    ctx.applied.push({ kind: 'caught' });
-  }
-  delete town.sneaking;
-};
-
-/** How an arrest ends: free (fled or talked out), in prison (a city), or driven out; the town is left after. */
-const applyArrest = (ctx: Context, how: 'free' | 'prison' | 'driven') => {
-  const { state, campaign } = ctx;
-  const town = state.town;
-  if (!town) return;
-  town.after = 'leave';
-  if (how === 'free') {
-    ctx.applied.push({ kind: 'slipped' });
-    return;
-  }
-  if (how === 'driven') {
-    ctx.applied.push({ kind: 'driven' });
-    applyEffect(ctx, { standing: -1 });
-    return;
-  }
-  // Prison: days behind bars (fed, if poorly), a fine, and something seized.
-  const random = createRandom(`${campaign.seed}:prison:${state.index}`);
-  const [d0, d1] = G().prisonDays;
-  const days = d0 + random.int(d1 - d0 + 1);
-  const [f0, f1] = G().prisonFine;
-  const fine = Math.round(state.gold * (f0 + random.next() * (f1 - f0)));
-  ctx.applied.push({ kind: 'jailed', days });
-  passDays(ctx, days, true);
-  if (fine > 0) applyEffect(ctx, { gold: -fine });
-  const item = itemToLose(state, random, undefined, false);
-  if (item) applyCost(ctx, { kind: 'seizure', heavy: false, item });
-  applyEffect(ctx, { standing: -1 });
-};
-
-/** The arrest's scene: a city threatens prison, a smaller town only wants the company gone; fight, talk, or both. */
-const arrestScene = (state: CampaignState, campaign: Campaign) => {
-  const place = state.town?.place ?? state.place;
-  const prefix = townOf(place).size === 'city' ? 'town-arrest' : 'town-chase';
-  const ruler = rulerHere(campaign, state);
-  const harsh =
-    ruler?.temper === 'hostile' ||
-    ruler?.rule === 'persecuting' ||
-    regardWord(townRegard(state, place)) === 'hated';
-  const mild = ruler?.temper === 'welcoming' || ruler?.rule === 'loved';
-  const w = G().arrestWeights;
-  const weights = {
-    both: w.both,
-    fight: w.fight * (harsh ? G().arrestHarsh : 1),
-    talk: w.talk * (mild ? G().arrestMild : 1),
-  };
-  const random = createRandom(`${campaign.seed}:arrest:${state.index}`);
-  const variant = weightedPick(
-    random,
-    ['both', 'fight', 'talk'] as const,
-    (id) => weights[id],
-  );
-  return situationOf(`${prefix}-${variant}`);
-};
-
-/** The town's watch closes in: the arrest scene starts, in town. */
-const startArrest = (state: CampaignState, campaign: Campaign) => {
-  const scene = arrestScene(state, campaign);
-  if (!scene || !state.town) return false;
-  state.town.building = undefined;
-  startSituation(
-    state,
-    campaign,
-    scene,
-    createRandom(`${campaign.seed}:arrest:${state.index}:start`),
-    true,
-  );
-  return true;
-};
-
-/** After slipping in somewhere, each step in town may get the company spotted (`${seed}:spotted:${index}`). */
-const spotted = (state: CampaignState, campaign: Campaign) =>
-  (state.town?.heat ?? 0) > 0 &&
-  happens(
-    `${campaign.seed}:spotted:${state.index}`,
-    state.town!.heat!,
-    G().spotted,
-  );
-
-/** The company leaves the town; a member sent on an errand comes back with a story of their own (stage 4). */
-const leaveTown = (state: CampaignState, campaign: Campaign) => {
-  state.town = undefined;
-  const errand = state.errand;
-  if (errand) {
-    // The member sent away comes back with a story of their own (stage 4).
-    state.errand = undefined;
-    const m = state.members[errand];
-    if (m.status === 'away') m.status = 'free';
-    const random = createRandom(`${campaign.seed}:errand:${state.index}`);
-    const rules = rulesOf(campaign, state.arc);
-    const pool = ERRANDS.filter(
-      (s) => state.told[s.id] !== state.arc && inRules(s, rules),
-    );
-    if (m.status === 'free' && pool.length) {
-      startSituation(state, campaign, random.pick(pool), random, false, errand);
-      return;
-    }
-  }
-  drawSituation(state, campaign);
-};
-
-// --- Hubs (spec 021 stage 6, rules ≥ 14) -----------------------------------------------------------------
-
-/** A walk to another district: hours pass (a full day of them passes a day), then maybe an incident. */
-const walkTo = (
-  state: CampaignState,
-  campaign: Campaign,
-  option: string,
-  choice: number,
-  district: DistrictId,
-) => {
-  const town = state.town!;
-  const ctx = contextFor(state, campaign, 'walk');
-  const hours = (town.hours ?? 0) + HUB().districtHours;
-  town.hours = hours % 24;
-  if (hours >= 24) {
-    ctx.applied.push({ kind: 'days', value: 1 });
-    passDays(ctx, 1);
-  }
-  town.district = district;
-  town.building = undefined;
-  logTown(state, {
-    kind: 'town',
-    option,
-    service: 'district',
-    district,
-    chosen: choice,
-    place: town.place,
-    outcome: 'auto',
-    effects: ctx.applied,
-  });
-  if (startIncident(state, campaign)) return;
-  state.pending = townDecision(state, campaign);
-};
-
-/** An incident breaking out where the company is (`${seed}:incident:${index}`), by the town's size; or none. */
-const incidentFor = (state: CampaignState, campaign: Campaign) => {
-  if (!hasHubs(campaign, state.arc) || !state.town) return undefined;
-  const place = state.town.place;
-  const random = createRandom(`${campaign.seed}:incident:${state.index}`);
-  if (random.next() >= HUB().incidentChance[townOf(place).size]) {
-    return undefined;
-  }
-  const rules = rulesOf(campaign, state.arc);
-  const free = freeMembers(state).length;
-  const district = state.town.district;
-  const pool = CAMPAIGN.incidents
-    .map(situationOf)
-    .filter(
-      (s): s is Situation =>
-        !!s &&
-        inRules(s, rules) &&
-        (!s.acts || !state.act || s.acts.includes(state.act)) &&
-        state.told[s.id] !== state.arc &&
-        (!district || !s.districts || s.districts.includes(district)) &&
-        fits(state, campaign, s, free),
-    );
-  return pool.length
-    ? weightedPick(
-        random,
-        pool,
-        (s) =>
-          (s.weight ?? 1) *
-          townWeight(s.when) *
-          (s.acts?.length === 1 && s.acts[0] === 'hunt' ? HUB().huntAgents : 1),
-      )
-    : undefined;
-};
-
-const startIncident = (state: CampaignState, campaign: Campaign) => {
-  const incident = incidentFor(state, campaign);
-  if (!incident) return false;
-  state.town!.building = undefined;
-  startSituation(
-    state,
-    campaign,
-    incident,
-    createRandom(`${campaign.seed}:incident:${state.index}:who`),
-    true,
-  );
-  return true;
-};
-
-/** A building chosen, or the town left (stage 3). */
-const resolveTown = (
-  state: CampaignState,
-  campaign: Campaign,
-  choice: number,
-) => {
-  const view = state.pending?.options[choice];
-  const town = state.town;
-  if (!view || !town) return false;
-  // Rules ≥ 13: whoever slipped in somewhere may be spotted on the next step (even at the gate).
-  if (view.service !== 'errand' && spotted(state, campaign)) {
-    logTown(state, {
-      kind: 'town',
-      option: view.id,
-      chosen: choice,
-      place: town.place,
-      outcome: 'auto',
-      effects: [{ kind: 'caught' }],
-    });
-    return startArrest(state, campaign);
-  }
-  if (view.service === 'sneak' && view.building) {
-    logTown(state, {
-      kind: 'town',
-      option: view.id,
-      service: 'sneak',
-      building: view.building,
-      chosen: choice,
-      place: town.place,
-      outcome: 'auto',
-      effects: [],
-    });
-    const scene = situationOf(SNEAK_SCENE);
-    if (!scene) return false;
-    town.sneaking = view.building;
-    startSituation(
-      state,
-      campaign,
-      scene,
-      createRandom(`${campaign.seed}:sneak:${state.index}`),
-      true,
-    );
-    return true;
-  }
-  if (view.service === 'district' && view.district) {
-    walkTo(state, campaign, view.id, choice, view.district);
-    return true;
-  }
-  if (view.service === 'leave') {
-    logTown(state, {
-      kind: 'town',
-      option: 'leave',
-      chosen: choice,
-      place: town.place,
-      outcome: 'auto',
-      effects: [],
-    });
-    leaveTown(state, campaign);
-    return true;
-  }
-  if (view.service === 'errand' && view.member) {
-    state.members[view.member].status = 'away';
-    state.errand = view.member;
-    logTown(state, {
-      kind: 'town',
-      option: 'errand',
-      service: 'errand',
-      member: view.member,
-      chosen: choice,
-      place: town.place,
-      outcome: 'auto',
-      effects: [{ kind: 'away', member: view.member }],
-    });
-    state.pending = townDecision(state, campaign);
-    return true;
-  }
-  const building = view.building!;
-  logTown(state, {
-    kind: 'town',
-    option: building,
-    building,
-    chosen: choice,
-    place: town.place,
-    outcome: 'auto',
-    effects: [],
-  });
-  town.building = building;
-  const first = !town.entered.includes(building);
-  if (first) town.entered.push(building);
-  // Sometimes the building has a story of its own (once per visit).
-  const story = first && buildingStory(state, campaign, building);
-  if (story) {
-    startSituation(state, campaign, story.situation, story.random, true);
-    return true;
-  }
-  state.pending = serviceDecision(state, campaign, building);
-  return true;
-};
-
-/**
- * The story a building tells on entering it, if any (drawn on `${seed}:visit:<index>:<building>`; `state` as it is
- * once the company stepped in). Returns the random stream so the scene goes on with it.
- */
-const buildingStory = (
-  state: CampaignState,
-  campaign: Campaign,
-  building: BuildingKind,
-) => {
-  const random = createRandom(
-    `${campaign.seed}:visit:${state.index}:${building}`,
-  );
-  const own = CAMPAIGN.buildings[building].situations
-    .filter(
-      (id) =>
-        building !== 'arena' || id !== CAMPAIGN.buildings.arena.situations[0],
-    )
-    .map(situationOf)
-    .filter(
-      (s): s is Situation =>
-        !!s &&
-        inRules(s, rulesOf(campaign, state.arc)) &&
-        state.told[s.id] !== state.arc &&
-        fits(state, campaign, s),
-    );
-  if (!own.length || random.next() >= T.buildingSituationChance)
-    return undefined;
-  return { situation: random.pick(own), random };
-};
-
-/**
- * Maintainer feedback: the buildings of a town decision where something waits on entering (a "!" on the row). The
- * same draw as entering (the step it takes counted), so the mark never lies.
- */
-export const storiesWaiting = (
-  state: CampaignState,
-  campaign: Campaign,
-): Set<string> => {
-  const waiting = new Set<string>();
-  const town = state.town;
-  if (state.pending?.kind !== 'town' || !town) return waiting;
-  for (const view of state.pending.options) {
-    const building = view.building;
-    if (!building || view.service || !view.available) continue;
-    if (town.entered.includes(building)) continue;
-    const stepped: CampaignState = {
-      ...state,
-      index: state.index + 1,
-      town: { ...town, building, entered: [...town.entered, building] },
-    };
-    if (buildingStory(stepped, campaign, building)) waiting.add(building);
-  }
-  return waiting;
-};
-
-const takeItem = (state: CampaignState, itemId: string, except?: string) => {
-  const holder =
-    freeMembers(state).find(
-      (id) => id !== except && state.members[id].items.includes(itemId),
-    ) ??
-    freeMembers(state).find((id) => state.members[id].items.includes(itemId));
-  if (!holder) return;
-  const m = state.members[holder];
-  m.items.splice(m.items.indexOf(itemId), 1);
-  forgetUpgrade(m, itemId);
-};
-
-/** A service bought (or an item sold): applied at once, then back to the building. */
-const resolveService = (
-  state: CampaignState,
-  campaign: Campaign,
-  choice: number,
-) => {
-  const pending = state.pending;
-  const view = pending?.options[choice];
-  const town = state.town;
-  if (!view || !view.available || !town || pending?.kind !== 'service') {
-    return false;
-  }
-  const building = pending.building;
-  // Rules ≥ 13: whoever slipped in somewhere may be spotted while busy inside.
-  if (spotted(state, campaign)) {
-    logTown(state, {
-      kind: 'service',
-      option: view.id,
-      building,
-      chosen: choice,
-      place: town.place,
-      outcome: 'auto',
-      effects: [{ kind: 'caught' }],
-    });
-    return startArrest(state, campaign);
-  }
-  if (view.service === 'back') {
-    state.index += 1;
-    town.building = undefined;
-    state.pending = townDecision(state, campaign);
-    return true;
-  }
-  const ctx = contextFor(state, campaign, 'service');
-  const service = view.service as ServiceKind;
-  let rumour: string | undefined;
-  if (service === 'sell') {
-    takeItem(state, view.item!);
-    ctx.applied.push({ kind: 'sold', item: view.item!, member: view.member! });
-    applyEffect(ctx, { gold: view.price ?? 0 });
-  } else {
-    applyEffect(ctx, { gold: -(view.price ?? 0) });
-  }
-  const member = view.member;
-  const m = member ? state.members[member] : undefined;
-  switch (service) {
-    case 'buy':
-      m!.items.push(view.item!);
-      ctx.applied.push({ kind: 'bought', item: view.item!, member: member! });
-      break;
-    case 'supplies':
-      applyEffect(ctx, { supplies: T.supplyPack });
-      break;
-    case 'upgrade':
-      m!.upgrades = { ...m!.upgrades, [view.item!]: view.level! };
-      ctx.applied.push({
-        kind: 'upgraded',
-        item: view.item!,
-        member: member!,
-        level: view.level!,
-      });
-      break;
-    case 'forge': {
-      const recipe = RECIPES.find((r) => r.to === view.to)!;
-      takeItem(state, recipe.from[0]);
-      takeItem(state, recipe.from[1]);
-      m!.items.push(recipe.to);
-      ctx.applied.push({ kind: 'forged', item: recipe.to, member: member! });
-      break;
-    }
-    case 'cure': {
-      const cure = view.cure!;
-      if (cure.wound) {
-        m!.wounds = m!.wounds.filter((w) => w !== cure.wound);
-        ctx.applied.push({ kind: 'cure', wound: cure.wound, member: member! });
-      } else if (cure.ailment) {
-        m!.ailments = m!.ailments.filter((a) => a.id !== cure.ailment);
-        ctx.applied.push({
-          kind: 'cure',
-          ailment: cure.ailment,
-          member: member!,
-        });
-      } else if (cure.dire) {
-        m!.dire = m!.dire.filter((d) => d.id !== cure.dire);
-        ctx.applied.push({ kind: 'cure', dire: cure.dire, member: member! });
-      }
-      break;
-    }
-    case 'inn':
-      ctx.applied.push({ kind: 'days', value: 1 });
-      passDays(ctx, 1, true);
-      applyEffect(ctx, { rest: true });
-      break;
-    case 'rumour': {
-      const left = CAMPAIGN.rumours.filter((r) => !state.heard.includes(r));
-      // Rules ≥ 26: some talk is of the adversary, a lead on a clue still unknown.
-      const lead = adversaryRumour(state, campaign, !left.length);
-      if (lead) {
-        (state.leads ??= []).push(lead);
-        ctx.applied.push({ kind: 'hint', hint: 'lead', clue: lead });
-        rumour = `adversary:${lead}`;
-        if (view.price === 0) state.informed.push(state.arc);
-        break;
-      }
-      rumour = createRandom(
-        `${campaign.seed}:rumour:${state.heard.length}`,
-      ).pick(left);
-      state.heard.push(rumour);
-      state.rumours.push(rumour);
-      placeRumour(state, campaign, rumour);
-      ctx.applied.push({ kind: 'rumour', rumour });
-      if (view.price === 0) state.informed.push(state.arc);
-      break;
-    }
-    case 'study':
-    case 'cart':
-    case 'bless': {
-      const flag: CompanyFlag =
-        service === 'study'
-          ? 'studied'
-          : service === 'cart'
-            ? 'cart'
-            : 'blessed';
-      state.flags.push(flag);
-      ctx.applied.push({ kind: 'flag', flag });
-      if (service === 'bless') {
-        for (const id of freeMembers(state)) {
-          const before = state.members[id].ailments.length;
-          state.members[id].ailments = state.members[id].ailments.filter(
-            (a) => a.id !== 'exhausted',
-          );
-          if (state.members[id].ailments.length < before) {
-            ctx.applied.push({
-              kind: 'cure',
-              ailment: 'exhausted',
-              member: id,
-            });
-          }
-        }
-      }
-      break;
-    }
-    default:
-      break;
-  }
-  logTown(state, {
-    kind: 'service',
-    building,
-    service,
-    option: view.id,
-    chosen: choice,
-    place: town.place,
-    ...(view.item && { item: view.to ?? view.item }),
-    ...(member && { member }),
-    ...(view.price !== undefined && { price: view.price }),
-    ...(view.cure && { cure: view.cure }),
-    ...(rumour && { rumour }),
-    outcome: 'auto',
-    effects: ctx.applied,
-  });
-  flush(ctx);
-  if (service === 'fight') {
-    const fight = situationOf(CAMPAIGN.buildings.arena.situations[0]);
-    if (fight) {
-      startSituation(
-        state,
-        campaign,
-        fight,
-        createRandom(`${campaign.seed}:fight:${state.index}`),
-        true,
-      );
-      return true;
-    }
-  }
-  state.pending = serviceDecision(state, campaign, building);
   return true;
 };
 
