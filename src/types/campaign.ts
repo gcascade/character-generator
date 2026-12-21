@@ -1053,6 +1053,16 @@ export type Situation = {
   talk?: true;
   /** Spec 023 stage 2: a conversation between two members by the fire (never drawn among ordinary scenes). */
   camp?: CampKind;
+  /**
+   * Spec 025: what a camp talk asks of its pair (one of them of these classes or alignment parts, a close or strained
+   * bond, an event between them since the last camp). Read only by `startCamp`.
+   */
+  pair?: {
+    classes?: CharacterClass[];
+    alignments?: AlignmentPart[];
+    bond?: 'close' | 'strained';
+    event?: 'offence' | 'rescue' | 'grief' | 'quarrel' | 'silence';
+  };
   /** Spec 020: the acts it may be drawn in (default: from its stages). */
   acts?: Act[];
   /** Spec 020 stage 4: who swears the company's ruin when this scene gives `swornEnemy` (a `foes` id). */
@@ -1292,6 +1302,20 @@ export type Tuning = {
     resolve: Rising;
     gift: { progress: number; discontent: number };
     mark: { discontent: number; reputation: number; affliction: number };
+  };
+  /**
+   * Spec 025 (rules ≥ 32): quest scenes and camp talks that fit weigh more (`fitWeight`, `pairWeight`), those already
+   * lived in the campaign much less (`livedWeight`); the first arc's trail goes cold more gently while the company knows
+   * little (`firstArc`); a traitor not yet met makes an ally scene likelier (`traitorMeet`) and the unmasking grows
+   * with acquaintance (`unmask`).
+   */
+  variety?: {
+    fitWeight: number;
+    pairWeight: number;
+    livedWeight: number;
+    firstArc: { base: number; step: number };
+    traitorMeet: number;
+    unmask: Rising;
   };
   /**
    * Spec 023 stage 2: camp conversations. Each event between two members weighs (`events`); the talk comes with
@@ -2162,6 +2186,8 @@ export type CampaignState = {
   situations: number;
   /** Rules 31: `situations` when the company's last personal quest scene began (replayed, never stored). */
   questAt?: number;
+  /** Spec 025: scenes in which the company met each side character (replayed, never stored). */
+  acquainted?: Record<string, number>;
   /** Skills used in this arc by member (victory progress). */
   used: Record<string, Partial<Record<Skill, number>>>;
   /** Stage 3: the town the company is visiting, and the building it is in. */

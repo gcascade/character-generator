@@ -9,6 +9,7 @@ import type {
   CampKind,
   Entry,
   AlignmentPart,
+  Situation,
 } from '../types/campaign';
 import { CAMP_KINDS } from '../types/campaign';
 import { happens } from './campaignGrades';
@@ -92,6 +93,33 @@ export const campWeight = (events: readonly CampEvent[]) =>
   events.reduce((sum, event) => sum + T().events[event], 0);
 
 /** Whether an event worth a talk happened (a silence alone is not one). */
+/**
+ * Spec 025 (rules 32): whether a camp talk suits the pair. Classes and alignments: one of the two matches; a close
+ * bond is above zero, a strained one below; an event must be among those counted between them. No `pair`: anyone.
+ */
+export const pairFits = (
+  pair: Situation['pair'],
+  actor: CampPerson,
+  other: CampPerson,
+  bond: number,
+  events: readonly CampEvent[],
+) => {
+  if (!pair) return true;
+  const people = [actor, other];
+  const classes: readonly string[] | undefined = pair.classes;
+  if (classes && !people.some((p) => !!p.cls && classes.includes(p.cls)))
+    return false;
+  if (
+    pair.alignments &&
+    !people.some((p) => p.parts.some((part) => pair.alignments!.includes(part)))
+  )
+    return false;
+  if (pair.bond === 'close' && bond <= 0) return false;
+  if (pair.bond === 'strained' && bond >= 0) return false;
+  if (pair.event && !events.includes(pair.event)) return false;
+  return true;
+};
+
 export const notable = (events: readonly CampEvent[]) =>
   events.some((e) => e !== 'silence');
 

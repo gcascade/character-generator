@@ -79,6 +79,7 @@ import {
   hasHand,
   hasLeadingRumours,
   hasPlaytestFixes,
+  hasVariety,
   PLOT_RULES,
   rulesOf,
 } from './campaignPlot';
@@ -622,17 +623,40 @@ const castFit = (
   return found;
 };
 
+/** Spec 025 (rules 32): read from `state.rules`, set at each arc start, for functions without the campaign. */
+const varietyOn = (state: CampaignState) => (state.rules ?? 0) >= 32;
+
+/** Spec 025 (rules 32): the company has met this side character once more (replayed, never stored). */
+const acquaint = (state: CampaignState, cast: string) => {
+  if (!varietyOn(state)) return;
+  const known = (state.acquainted ??= {});
+  known[cast] = (known[cast] ?? 0) + 1;
+};
+
+/** A scene that unmasks a traitor: it names a traitor and nobody else, before the unmasking. */
+const unmasks = (when: SituationWhen) =>
+  when.cast?.length === 1 && when.cast[0] === 'traitor' && !when.unmasked;
+
 const findCast = (
   state: CampaignState,
   campaign: Campaign,
   when: SituationWhen,
 ) => {
+  // Spec 025 (rules 32): a traitor the company has never met cannot be unmasked.
+  const strangers = unmasks(when) && varietyOn(state);
   const fitting = castOf(campaign, state.arc).filter((c) => {
     // Spec 024: the role played now (a hidden rival passes for a stranger); a reveal scene wants a hidden rival.
+    const role = roleOf(state, c);
+    // Spec 025 (rules 32): a traitor not yet unmasked passes for an ally in every ally scene.
+    const passes =
+      varietyOn(state) &&
+      role === 'traitor' &&
+      !isRevealed(state, c.id) &&
+      when.cast!.includes('ally');
     if (
       when.hidden
         ? !isHiddenRival(state, c)
-        : !when.cast!.includes(roleOf(state, c))
+        : !when.cast!.includes(role) && !passes
     )
       return false;
     // A traitor plays the ally until the twist unmasks them, once; a showdown (rules ≥ 28) wants one unmasked.
@@ -641,6 +665,8 @@ const findCast = (
       castFateOf(state, c.id) !== 'turned' &&
       isRevealed(state, c.id) !== !!when.unmasked
     )
+      return false;
+    if (strangers && c.role === 'traitor' && !state.acquainted?.[c.id])
       return false;
     // Rules ≥ 28: the dead and the gone are not met again.
     if (castGone(state, c.id)) return false;
@@ -652,6 +678,13 @@ const findCast = (
     return true;
   });
   if (!fitting.length) return undefined;
+  // Spec 025 (rules 32): a traitor seeks the company out before the twist.
+  if (varietyOn(state) && !when.unmasked) {
+    const sly = fitting.find(
+      (c) => c.role === 'traitor' && !state.acquainted?.[c.id],
+    );
+    if (sly) return sly;
+  }
   const seen = (c: CastMember) => state.lastSeen[c.id] ?? -1;
   return fitting.reduce((a, b) => (seen(b) < seen(a) ? b : a));
 };
@@ -1642,6 +1675,16 @@ const weightOf = (
     const cast = castFit(state, campaign, situation);
     if (cast && state.lastSeen[cast.id] === undefined) weight *= T.castWeight;
     if (when.attitude) weight *= T.attitudeWeight;
+    // Spec 025: a traitor seeks the company out; the better it knows them, the likelier the unmasking.
+    if (cast?.role === 'traitor' && varietyOn(state)) {
+      // A traitor met is no newcomer, yet the twist still looks for them as it did for one never met.
+      if (unmasks(when))
+        weight *=
+          rising(state.acquainted?.[cast.id] ?? 0, T.variety!.unmask) *
+          (state.lastSeen[cast.id] === undefined ? 1 : T.castWeight);
+      else if (!when.unmasked && !state.acquainted?.[cast.id])
+        weight *= T.variety!.traitorMeet;
+    }
   }
   // Small companies meet more newcomers (R12); the betrayer's hour comes fast.
   if (when.recruit) weight *= T.recruitWeights[companySize(state)];
@@ -1787,11 +1830,134 @@ export const villainBossOf = (campaign: Campaign, arc: number) => {
 /** Spec 023 stage 1: the personal quest scenes, drawn apart from the others. */
 const QUEST_SCENES = CAMPAIGN.situations.filter((s) => s.when?.thread);
 
+/** Quest scenes by `family|kind` (`family|` when any kind fits), to skip those no member's quest could take. */
+const QUEST_INDEX = (() => {
+  const index = new Map<string, Situation[]>();
+  for (const s of QUEST_SCENES) {
+    const key = `${s.when!.thread!.family}|${s.when!.thread!.kind ?? ''}`;
+    index.set(key, [...(index.get(key) ?? []), s]);
+  }
+  return index;
+})();
+
+/** The quest scenes some free member's quest could take now (motifs and the rest are checked by `fits`). */
+const questCandidates = (state: CampaignState, members: string[]) => {
+  const found = new Set<Situation>();
+  const add = (family: string, kind: string) => {
+    for (const s of QUEST_INDEX.get(`${family}|${kind}`) ?? []) found.add(s);
+    for (const s of QUEST_INDEX.get(`${family}|`) ?? []) found.add(s);
+  };
+  for (const m of members) {
+    const thread = threadOf(state, m);
+    if (!thread) continue;
+    if (thread.state === 'dormant') add('meet', thread.kind);
+    else if (thread.state === 'open') {
+      add('step', thread.kind);
+      add('setback', thread.kind);
+      if (thread.due) add('resolve', thread.kind);
+    }
+  }
+  return found;
+};
+
 /**
  * Spec 023 stage 1 (research R2): before an ordinary scene, a member's quest may take the evening, more likely the
  * longer it has slept (graded, own streams `${seed}:quest:${arc}:${situations}`); the hunt's own draws stay as they
  * were. The member whose quest slept longest gets it; a scene they already lived weighs less.
  */
+/** Spec 025: whether a quest scene is reserved to some members (class, alignment, trait, weakness). */
+const personalFit = (s: Situation) =>
+  !!(
+    s.when?.classes ||
+    s.when?.alignments ||
+    s.when?.trait ||
+    s.when?.weakness
+  );
+
+/** Before rules 32: every scene that fits, then who each could name (the members in the scenes' order). */
+const olderQuestScenes = (
+  state: CampaignState,
+  campaign: Campaign,
+  everyone: string[],
+  rules: number,
+  key: string,
+  spaced: boolean,
+) => {
+  // A cheap look at the members' threads first: a scene no free member's quest could take never fits.
+  const candidates = questCandidates(state, everyone);
+  if (!candidates.size) return undefined;
+  const free = everyone.length;
+  const scenes = QUEST_SCENES.filter(
+    (s) =>
+      candidates.has(s) && inRules(s, rules) && fits(state, campaign, s, free),
+  );
+  if (!scenes.length) return undefined;
+  // Who each scene could name, worked out once.
+  const fitting = scenes.map((s) => fittingMembers(state, campaign, s));
+  const members = [...new Set(fitting.flat())];
+  if (!questDrawn(state, members, key, spaced)) return undefined;
+  const member = longestAsleep(state, members)[0];
+  return { member, mine: scenes.filter((_, i) => fitting[i].includes(member)) };
+};
+
+/**
+ * Spec 025 (rules 32): the same members and scenes, worked out member by member (more scenes since then): a member is
+ * in when one of their quest's scenes fits them, in the order of their first fitting scene.
+ */
+const questScenesFor = (
+  state: CampaignState,
+  campaign: Campaign,
+  everyone: string[],
+  rules: number,
+  key: string,
+  spaced: boolean,
+) => {
+  const free = everyone.length;
+  const known = new Map<Situation, boolean>();
+  const sceneFits = (s: Situation) => {
+    let ok = known.get(s);
+    if (ok === undefined) {
+      ok = inRules(s, rules) && fits(state, campaign, s, free);
+      known.set(s, ok);
+    }
+    return ok;
+  };
+  const candidates = new Map(
+    everyone.map((m) => [m, questCandidates(state, [m])] as const),
+  );
+  // Each member's first fitting scene, in content order: the members come in that order, as they always did.
+  const first = new Map(
+    everyone.map((m) => {
+      const mine = candidates.get(m)!;
+      return [
+        m,
+        mine.size
+          ? QUEST_SCENES.findIndex(
+              (s) =>
+                mine.has(s) &&
+                sceneFits(s) &&
+                memberFits(state, campaign, s, m),
+            )
+          : -1,
+      ] as const;
+    }),
+  );
+  const members = everyone
+    .filter((m) => first.get(m)! >= 0)
+    .sort((a, b) => first.get(a)! - first.get(b)!);
+  if (!members.length || !questDrawn(state, members, key, spaced))
+    return undefined;
+  const member = longestAsleep(state, members)[0];
+  const mine = candidates.get(member)!;
+  return {
+    member,
+    mine: QUEST_SCENES.filter(
+      (s) =>
+        mine.has(s) && sceneFits(s) && memberFits(state, campaign, s, member),
+    ),
+  };
+};
+
 const drawQuest = (state: CampaignState, campaign: Campaign) => {
   if (!hasThreads(campaign, state.arc)) return false;
   const key = `${campaign.seed}:quest:${state.arc}:${state.situations}`;
@@ -1801,26 +1967,25 @@ const drawQuest = (state: CampaignState, campaign: Campaign) => {
   // draw over everyone free says no, it says no for them too (replays draw here before every scene).
   if (!questDrawn(state, everyone, key, spaced)) return false;
   const rules = rulesOf(campaign, state.arc);
-  const free = everyone.length;
-  const scenes = QUEST_SCENES.filter(
-    (s) => inRules(s, rules) && fits(state, campaign, s, free),
-  );
-  if (!scenes.length) return false;
-  // Who each scene could name, worked out once.
-  const fitting = scenes.map((s) => fittingMembers(state, campaign, s));
-  const members = [...new Set(fitting.flat())];
-  if (!questDrawn(state, members, key, spaced)) return false;
-  const member = longestAsleep(state, members)[0];
+  // Spec 025 (rules 32): a scene made for this member weighs more, one anybody lived already much less.
+  const variety = hasVariety(campaign, state.arc) ? T.variety! : undefined;
+  const picked = variety
+    ? questScenesFor(state, campaign, everyone, rules, key, spaced)
+    : olderQuestScenes(state, campaign, everyone, rules, key, spaced);
+  if (!picked) return false;
+  const { member, mine } = picked;
   const told = threadOf(state, member)?.told ?? [];
-  const mine = scenes.filter((_, i) => fitting[i].includes(member));
   const random = createRandom(`${key}:scene`);
   // Rules 31: a scene someone else lived in this arc weighs less too.
   const heard = (s: Situation) => spaced && state.told[s.id] === state.arc;
-  const situation = weightedPick(
-    random,
-    mine,
-    (s) =>
-      (s.weight ?? 1) * (told.includes(s.id) ? 0.3 : 1) * (heard(s) ? 0.3 : 1),
+  const situation = weightedPick(random, mine, (s) =>
+    variety
+      ? (s.weight ?? 1) *
+        (personalFit(s) ? variety.fitWeight : 1) *
+        (state.told[s.id] !== undefined ? variety.livedWeight : 1)
+      : (s.weight ?? 1) *
+        (told.includes(s.id) ? 0.3 : 1) *
+        (heard(s) ? 0.3 : 1),
   );
   if (spaced) state.questAt = state.situations;
   startSituation(state, campaign, situation, random, false, member);
@@ -2144,7 +2309,10 @@ export const startSituation = (
     situation.when?.move === 'hostage'
       ? state.hostage
       : castFit(state, campaign, situation)?.id;
-  if (cast) state.lastSeen[cast] = state.index;
+  if (cast) {
+    state.lastSeen[cast] = state.index;
+    acquaint(state, cast);
+  }
   const lieutenant = situation.when?.lieutenant
     ? freeLieutenant(campaign, state)
     : undefined;
@@ -2244,7 +2412,10 @@ export const beginSituation = (
   const captive = situation.when?.captive ? captivesOf(state)[0] : undefined;
   const other = recruit ?? captive ?? others[0];
   const cast = castFit(state, campaign, situation)?.id;
-  if (cast) state.lastSeen[cast] = state.index;
+  if (cast) {
+    state.lastSeen[cast] = state.index;
+    acquaint(state, cast);
+  }
   const marked = sceneMarks(state, campaign, situation, cast);
   if (marked.omen) foretold(state, marked.omen);
   const sky = skyFor(state, campaign, situation);

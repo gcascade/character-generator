@@ -33,6 +33,7 @@ import {
   campMood,
   campPair,
   councilWeight,
+  pairFits,
   sinceCamp,
 } from './campaignCamp';
 import { clueWanted, cluesFor, foundClues, foundOfKind } from './campaignClues';
@@ -48,6 +49,7 @@ import {
   hasCouncil,
   hasHand,
   hasLeadingRumours,
+  hasVariety,
   rulesOf,
 } from './campaignPlot';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
@@ -271,7 +273,14 @@ export const campFor = (
     createRandom(`${key}:kind`),
     council,
   );
-  return { actor, other, kind, key };
+  return {
+    actor,
+    other,
+    kind,
+    key,
+    events: found.events,
+    people: [person(actor), person(other)] as const,
+  };
 };
 
 const CAMP_SCENES = CAMPAIGN.situations.filter((s) => s.camp);
@@ -317,11 +326,27 @@ export const startCamp = (
     (s) => s.camp === camp.kind && inRules(s, rules),
   );
   const random = createRandom(`${camp.key}:scene`);
-  const situation = weightedPick(
-    random,
-    scenes,
-    (s) => (s.weight ?? 1) * (state.told[s.id] !== undefined ? 0.3 : 1),
-  );
+  // Spec 025 (rules 32): a talk made for this pair weighs more, one already had much less; others never fit them.
+  const variety = hasVariety(campaign, state.arc)
+    ? CAMPAIGN.tuning.variety!
+    : undefined;
+  const bond = bondOf(state, camp.actor, camp.other);
+  const situation = variety
+    ? weightedPick(
+        random,
+        scenes.filter((s) =>
+          pairFits(s.pair, camp.people[0], camp.people[1], bond, camp.events),
+        ),
+        (s) =>
+          (s.weight ?? 1) *
+          (s.pair ? variety.pairWeight : 1) *
+          (state.told[s.id] !== undefined ? variety.livedWeight : 1),
+      )
+    : weightedPick(
+        random,
+        scenes,
+        (s) => (s.weight ?? 1) * (state.told[s.id] !== undefined ? 0.3 : 1),
+      );
   startSituation(state, campaign, situation, random, false, camp.actor);
   const mood = campMood(bondOf(state, camp.actor, camp.other), random);
   state.situation = {

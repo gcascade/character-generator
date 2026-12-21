@@ -17594,6 +17594,3149 @@
         "critical-failure": "The ambush is broken, at a price, and the debt is paid.",
         "auto": "The company is away, and the debt is paid."
       }
+    },
+    "thread-past-meet-2": {
+      "nodes": {
+        "start": {
+          "text": "In a crowded ferry house, {figure} pushes through the benches and stops in front of {actor}. A finger taps an old coin, the kind nobody has minted for years. It is a token from the days of {past}, and {theFigure} kept it all this time. The ferryman calls the crossing, but nobody in the company moves. {actor} has to answer, here, with everyone listening.",
+          "options": {
+            "own": "Own the past in front of everyone",
+            "cover": "Laugh it off as a mistake"
+          },
+          "outcomes": {
+            "own": {
+              "critical-success": "{actor} takes the coin and tells the whole story, plainly. {TheFigure} listens to the end and nods. On the ferry, the company stands a little closer to its own.",
+              "success": "The story comes out, slowly, between the benches. {TheFigure} leaves word of where to be found and steps off before the crossing.",
+              "failure": "The truth comes out, and half the ferry house hears it. By the far bank, strangers are already whispering about the company.",
+              "critical-failure": "The confession turns into a quarrel, and the ferryman wants no trouble aboard. The company pays to cross alone, under hard looks."
+            },
+            "cover": {
+              "critical-success": "{actor} laughs, shrugs and buys {theFigure} a drink. In the noise, a quiet promise to talk later is all anyone notices.",
+              "success": "The laugh is good enough for the room. {TheFigure} pockets the coin and says only that they will meet again.",
+              "failure": "{TheFigure} will not be laughed off and tells the story to the whole room. The company learns it with everyone else.",
+              "critical-failure": "The lie is clumsy, and the room turns on it. The story is out, and so is a tale that the company lies to old friends."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The ferry crosses, and a story crosses with the company.",
+        "success": "The ferry crosses, and the past knows where to look now.",
+        "failure": "The ferry crosses with a secret out in the open.",
+        "critical-failure": "The ferry crosses in a cold silence."
+      },
+      "leave": [
+        "The ferry house and its crowded benches are left on the far bank."
+      ]
+    },
+    "thread-past-meet-3": {
+      "nodes": {
+        "start": {
+          "text": "A market thief is caught with a purse, and the purse holds a letter. The letter names {actor}, and speaks of {past}. The thief points at the stall where it was bought: {figure} sells old papers there, and seems to know far too much. {TheFigure} smiles as the company comes closer. Old habits stir in {actor}’s hands.",
+          "options": {
+            "trade": "Bargain for the rest of the papers",
+            "lift": "Lift the papers while the others talk"
+          },
+          "outcomes": {
+            "trade": {
+              "critical-success": "{actor} names a fair price and adds a story worth more. {TheFigure} laughs and hands over the bundle with a name to ask for later.",
+              "success": "The bargain is struck. {TheFigure} keeps one page back, for next time, and says so.",
+              "failure": "The price climbs with every question. The company pays for half a story and a promise of the rest.",
+              "critical-failure": "The haggling draws a crowd, and the crowd hears the name. By noon, the market is talking about the company."
+            },
+            "lift": {
+              "critical-success": "Quick fingers, a bump, an apology: the papers change hands. {TheFigure} notices only later, and seems almost pleased.",
+              "success": "The bundle is lifted cleanly. {TheFigure} sends a boy after the company with a single word: tonight.",
+              "failure": "{TheFigure} catches the hand and reads the letter out loud, with relish. The company hears the old story in the middle of the market.",
+              "critical-failure": "The theft is seen, the watch is called, and the letter is read to the whole square. {actor} walks off with the past in the open and a bad name besides."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The market is left behind, and a bundle of old papers comes along.",
+        "success": "The market is left behind, and a name to ask for later.",
+        "failure": "The company leaves the market with only half the story.",
+        "critical-failure": "The company leaves the market quickly, followed by talk."
+      },
+      "leave": ["The market stalls and their old papers are left behind."]
+    },
+    "thread-past-meet-4": {
+      "nodes": {
+        "start": {
+          "text": "The company finds a traveller asleep by a dead fire, half frozen. It is {figure}, and the first word at waking is {actor}’s name. In a fever, {theFigure} talks about {past} as if it were yesterday. The others look at {actor} and wait. There is a fire to light and a bag to go through.",
+          "options": {
+            "wake": "Light the fire and tend the stranger",
+            "search": "Go through the stranger’s bag"
+          },
+          "outcomes": {
+            "wake": {
+              "critical-success": "By dawn, {theFigure} is warm and clear-eyed, and grateful. The company shares its bread, and something old is shared too.",
+              "success": "{TheFigure} recovers enough to talk, and talks of a meeting to come. {actor} listens without a word.",
+              "failure": "The fever breaks, and so does the stranger’s patience. {TheFigure} leaves before dawn, with a word about meeting again.",
+              "critical-failure": "The fire draws a patrol that wants a fee for the wood. The company pays, and {theFigure} slips away in the argument."
+            },
+            "search": {
+              "critical-success": "Inside the bag, a drawing of {actor}, years younger, and a list of names. When {theFigure} wakes, the company already knows why the road brought them together.",
+              "success": "The bag holds old letters about the same story. When {theFigure} wakes, nothing about it seems a surprise.",
+              "failure": "{TheFigure} wakes with a hand in the bag and demands payment for the insult. The company pays and listens to the story anyway.",
+              "critical-failure": "{TheFigure} wakes shouting thief, and a passing carter hears it. The company will be called worse than thieves at the next inn."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The dead fire is left warm, and a story comes along.",
+        "success": "The fire is left behind, and a meeting waits somewhere ahead.",
+        "failure": "The fire is left behind, with the past awake again.",
+        "critical-failure": "The fire is left behind, and so is the company’s good name."
+      },
+      "leave": ["The cold camp by the road is left behind."]
+    },
+    "thread-past-step-3": {
+      "nodes": {
+        "start": {
+          "text": "{TheFigure} has found the house where the old records are kept. Behind a counter, a clerk guards ledgers that go back to the days of {past}. Somewhere in those pages is the name that started it all. The clerk wants a reason, or a coin, before opening anything. {actor} knows what the right page could change.",
+          "options": {
+            "ledger": "Read the ledgers in the back room",
+            "bribe": "Win the clerk over"
+          },
+          "outcomes": {
+            "ledger": {
+              "critical-success": "Page after page, the story falls into place, and the name is there. {actor} copies it out with a steady hand.",
+              "success": "It takes the afternoon, but one entry answers an old question. {TheFigure} reads it twice and says it is a start.",
+              "failure": "The pages are water-stained where it matters most. The trail waits for another day.",
+              "critical-failure": "The clerk finds the company tearing through records it had no right to see. The door is shut, and so is the archive."
+            },
+            "bribe": {
+              "critical-success": "The clerk is charmed, then moved, and opens the right drawer at once. Word of the company’s courtesy goes around the street.",
+              "success": "The clerk opens one ledger, just one, and it is enough for a step forward. {TheFigure} looks pleased.",
+              "failure": "The clerk listens politely and opens nothing. Rules are rules, and the trail waits.",
+              "critical-failure": "The clerk takes the coin and calls the warden anyway. The company pays a fine to leave and learns nothing."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The record house is left behind with a name in hand.",
+        "success": "The record house is left behind, a page closer.",
+        "failure": "The record house is left behind with its pages unread.",
+        "critical-failure": "The record house shuts its door on the company."
+      },
+      "leave": ["The record house and its dusty ledgers are left behind."]
+    },
+    "thread-past-step-4": {
+      "nodes": {
+        "start": {
+          "text": "An old associate from the days of {past} keeps a gambling den near the road. {TheFigure} says the man owes {actor} an answer, and maybe more. Inside, the dice stop when the company walks in. The associate smiles too wide and offers a seat. {actor} remembers how such men are made to talk.",
+          "options": {
+            "lean": "Lean on him until he talks",
+            "deal": "Play him at his own game"
+          },
+          "outcomes": {
+            "lean": {
+              "critical-success": "The associate talks fast and pays an old debt besides. The den will remember who came to collect.",
+              "success": "A few hard words, and the answer comes out. {TheFigure} writes it down before the dice start again.",
+              "failure": "The associate has friends at the tables. The company leaves before anyone has to bleed, and without an answer.",
+              "critical-failure": "The friends at the tables win the argument. The company pays for broken chairs and walks out with nothing."
+            },
+            "deal": {
+              "critical-success": "{actor} plays three hands, loses the right one, and wins the answer. The associate never sees it coming.",
+              "success": "The game goes long, but the answer slips out between two throws. {TheFigure} nods from the door.",
+              "failure": "The associate plays better than expected and gives away nothing. The trail waits for another night.",
+              "critical-failure": "The game turns, and the associate laughs about the old story in front of everyone. The trail goes cold in a room full of witnesses."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The den is left behind with its debt paid.",
+        "success": "The den is left behind with an answer.",
+        "failure": "The den is left behind, its dice rolling again.",
+        "critical-failure": "The den is left behind, and the trail is colder."
+      },
+      "leave": ["The gambling den by the road is left behind."]
+    },
+    "thread-past-step-5": {
+      "nodes": {
+        "start": {
+          "text": "The place where it all happened lies up a goat track, above the road. {TheFigure} has never dared go back alone. Whatever {past} left behind may still be there, under the stones. The track is steep, and there is a longer way around through the woods. {actor} looks up at the ridge for a long time.",
+          "options": {
+            "climb": "Climb straight up the track",
+            "guide": "Take the long way through the woods"
+          },
+          "outcomes": {
+            "climb": {
+              "critical-success": "{actor} reaches the ridge first and finds the old marker still standing. Everything comes back, and it is bearable.",
+              "success": "It is a hard climb, but the place is there, and so are the answers. {TheFigure} sits down and weeps a little.",
+              "failure": "The track gives way halfway up. {actor} comes back down, winded, with nothing but scraped hands.",
+              "critical-failure": "A stone rolls, then a leg twists. The ridge will have to wait, and so will the past."
+            },
+            "guide": {
+              "critical-success": "The woods hide a spring and a fat hare, and the old place at the end of it. The company eats well and remembers.",
+              "success": "The long way is the right way, and the place is found before dark. {TheFigure} says nothing, and that says enough.",
+              "failure": "The woods turn the company around twice. A day is lost, and the ridge is no closer.",
+              "critical-failure": "The woods swallow the path and the supplies with it, in a stream crossing gone wrong. The past stays out of reach."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The ridge is left behind, and something old is laid to rest there.",
+        "success": "The ridge is left behind with its answers.",
+        "failure": "The ridge is left behind, still unclimbed.",
+        "critical-failure": "The company comes down from the ridge limping."
+      },
+      "leave": ["The goat track and the old ridge are left behind."]
+    },
+    "thread-past-step-6": {
+      "nodes": {
+        "start": {
+          "text": "{TheFigure} brings a mirror wrapped in black cloth, taken from a house that burned. It saw what happened in the days of {past}, so the story goes. A spell could make it show the past again, or an old rite of remembering, slower and kinder. The company gathers round, uneasy. {actor} sets the mirror on a stone.",
+          "options": {
+            "scry": "Wake the mirror with a spell",
+            "rite": "Hold the old rite of remembering"
+          },
+          "outcomes": {
+            "scry": {
+              "critical-success": "The glass clears, and the night of long ago plays out in silence. {actor} sees what really happened, and it changes everything.",
+              "success": "Shapes move in the glass, enough to tell friend from foe. {TheFigure} lets out a long breath.",
+              "failure": "The glass stays grey, whatever is tried. The mirror keeps its secret for now.",
+              "critical-failure": "The spell turns back on itself, and the glass cracks across. What it knew is harder to reach now."
+            },
+            "rite": {
+              "critical-success": "The rite runs through the night, and the whole company sits in. Old faces come back, and nobody sleeps alone with them.",
+              "success": "Slowly, the rite brings back a detail long forgotten. {TheFigure} says it is the one that matters.",
+              "failure": "The rite is long, and the memories will not come. The dawn finds everyone tired and no wiser.",
+              "critical-failure": "The rite stirs up grief, and someone in the company says a cruel thing. The circle breaks before it is done."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The mirror is wrapped again, its story told.",
+        "success": "The mirror is wrapped again, and the past is a little clearer.",
+        "failure": "The mirror is wrapped again, still silent.",
+        "critical-failure": "The cracked mirror is left behind in its black cloth."
+      },
+      "leave": ["The stone where the mirror stood is left behind."]
+    },
+    "thread-past-setback-2": {
+      "nodes": {
+        "start": {
+          "text": "A crier in the square reads out a notice, and the notice is about {past}. Someone has paid to have the old story told in every town on the road. {TheFigure} sends word: whoever paid already knows the company is looking. People in the square are already turning to stare. The company could answer the crier or slip away.",
+          "options": {
+            "outtalk": "Answer the crier in front of the crowd",
+            "hide": "Slip away before anyone looks closer"
+          },
+          "outcomes": {
+            "outtalk": {
+              "critical-success": "{actor} tells the crowd the other half of the story, and the crowd likes it better. A merchant even pays for the telling.",
+              "success": "The crowd hears both sides and shrugs. Nothing is won, but nothing more is lost.",
+              "failure": "The crowd prefers the crier’s version. Whoever paid for it is one step ahead.",
+              "critical-failure": "The crowd jeers, and the jeering follows the company out of town. The old story has a new life now."
+            },
+            "hide": {
+              "critical-success": "The company slips away and, from a doorway, sees who paid the crier. Now there is a face to go with the trouble.",
+              "success": "The company gets clear without being noticed. The notice stays on the wall behind it.",
+              "failure": "The company gets clear, but the notice travels faster. Whoever paid is ahead now.",
+              "critical-failure": "Every road out is watched, and it takes a day to find one that is not. The notice is in the next town before the company."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The square is left behind, and the crier’s story with it.",
+        "success": "The square is left behind, the notice still on the wall.",
+        "failure": "The square is left behind, and the story runs ahead.",
+        "critical-failure": "The town is left behind, and the jeers follow."
+      },
+      "leave": ["The crier’s square is left behind."]
+    },
+    "thread-past-setback-3": {
+      "nodes": {
+        "start": {
+          "text": "Three riders block the road, wearing the colours of an old house. They have come about {past}, and they want {actor} to kneel. {TheFigure} rides with them, eyes down, as if forced to. The company counts the riders and the distance to the trees. {actor} grips a weapon and waits.",
+          "options": {
+            "stand": "Stand and fight for it",
+            "yield": "Kneel and talk"
+          },
+          "outcomes": {
+            "stand": {
+              "critical-success": "The riders are unhorsed one after the other, and {theFigure} breaks away to join the company. The trail is open again.",
+              "success": "The fight ends with the riders gone and nobody dead. The trail is not lost, but not won either.",
+              "failure": "The riders fall back with {theFigure} in tow. The trail goes with them.",
+              "critical-failure": "A sword cut across the arm ends the fight. The riders leave with {theFigure}, laughing."
+            },
+            "yield": {
+              "critical-success": "{actor} kneels, talks, and the riders listen, then dismount. They let {theFigure} go, and the company closes around its own.",
+              "success": "The kneeling buys time and nothing else. The riders leave with a warning.",
+              "failure": "The riders take the kneeling for weakness and ride off with {theFigure}. The trail rides with them.",
+              "critical-failure": "The riders laugh, and someone in the company cannot bear to watch and says so. The road is quiet and bitter afterwards."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The road is clear, and {theFigure} rides with the company.",
+        "success": "The road is clear, and the riders are gone.",
+        "failure": "The road is clear, but the trail went with the riders.",
+        "critical-failure": "The road is clear, and the company is bleeding."
+      },
+      "leave": ["The place where the riders blocked the road is left behind."]
+    },
+    "thread-past-setback-4": {
+      "nodes": {
+        "start": {
+          "text": "A letter waits at the inn, in a hand {actor} has not seen for years. It speaks of {past} and of a debt still open, and it threatens the company too. {TheFigure} reads it over a shoulder and goes pale. The others want to know what it says. {actor} could study it closely or burn it and tell them everything.",
+          "options": {
+            "read": "Study the letter for a hidden meaning",
+            "burn": "Burn it and tell the company"
+          },
+          "outcomes": {
+            "read": {
+              "critical-success": "Between the lines is a second message, and a purse sewn into the seal. {actor} turns the threat into a lead.",
+              "success": "The letter says what it says, no more. At least the threat is understood.",
+              "failure": "The letter hides nothing, and the threat stands. The trail is darker than it was.",
+              "critical-failure": "Asking around about the hand gets back to the writer. Word spreads that the company is in trouble."
+            },
+            "burn": {
+              "critical-success": "The letter burns, and {actor} tells everything. The company is angry, then close, and the threat seems smaller.",
+              "success": "The company listens and asks little. The threat is shared now, if not lighter.",
+              "failure": "{actor} burns the letter but cannot find the words. The company is left guessing.",
+              "critical-failure": "{actor} burns the letter and says too much at once. Someone in the company feels lied to, and says so."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The inn is left behind with a lead in hand.",
+        "success": "The inn is left behind, the threat understood.",
+        "failure": "The inn is left behind, and the threat comes along.",
+        "critical-failure": "The inn is left behind in a sour mood."
+      },
+      "leave": ["The inn and its waiting letter are left behind."]
+    },
+    "thread-past-resolve-2": {
+      "nodes": {
+        "start": {
+          "text": "A hall full of people waits for {actor}, and {theFigure} has gathered them. Everyone touched by {past} is here, and they want to hear it said. A rich man at the back offers a purse to keep it all quiet. The door behind the company is still open. {actor} steps up to the table.",
+          "options": {
+            "speak": "Speak to the hall",
+            "purse": "Take the rich man’s purse",
+            "door": "Walk out the open door"
+          },
+          "outcomes": {
+            "speak": {
+              "critical-success": "{actor} speaks, and the hall listens to the end, then rises. What was owed is forgiven, and what was hidden is set down for good.",
+              "success": "The words are hard, and some leave before the end. Those who stay shake {actor}’s hand, and it is done.",
+              "failure": "The words will not come in front of so many. {TheFigure} asks the hall to wait for another day.",
+              "critical-failure": "The hall turns ugly, and the company leaves under insults. The past is further off than before."
+            },
+            "purse": {
+              "auto": "{actor} takes the purse, and the hall is sent home without a word. The rich man smiles. The gold is heavy, and nobody in the company asks where it came from."
+            },
+            "door": {
+              "auto": "{actor} turns and walks out, and the door closes on the hall. Some things are better left unsaid. The company follows, quiet."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The hall is left behind, and the past is laid down for good.",
+        "success": "The hall is left behind, and an old weight with it.",
+        "failure": "The hall is left behind, still waiting.",
+        "critical-failure": "The hall is left behind in anger.",
+        "purse": {
+          "auto": "The hall is left behind, and a heavier purse comes along."
+        },
+        "door": {
+          "auto": "The hall is left behind for good."
+        }
+      },
+      "leave": ["The crowded hall is left behind."]
+    },
+    "thread-past-resolve-3": {
+      "nodes": {
+        "start": {
+          "text": "At the end of the trail is a sickbed, and in it lies someone hurt long ago by {past}. {TheFigure} keeps watch and says there is still time to make it right. A healer’s work, a night of it, might mend what words never could. On the table, a sealed paper offers money to let the old wound be. {actor} pulls up a stool.",
+          "options": {
+            "mend": "Tend the sick through the night",
+            "sign": "Sign the paper and take the money",
+            "leave": "Leave quietly"
+          },
+          "outcomes": {
+            "mend": {
+              "critical-success": "By dawn, the fever has broken, and a hand reaches for {actor}’s. Nothing more needs saying, and nothing more is owed.",
+              "success": "The night is long and the work is hard, but it is enough. What was broken is mended, as far as it can be.",
+              "failure": "The fever holds, and the night is not enough. {TheFigure} asks {actor} to come back when there is more to give.",
+              "critical-failure": "The night goes badly, and {actor} works until there is no strength left. The sickbed is no better, and the past weighs more."
+            },
+            "sign": {
+              "auto": "{actor} signs, and the money is counted out on the table. The sick one turns to the wall. The company leaves with a heavier purse and a lighter word for it."
+            },
+            "leave": {
+              "auto": "{actor} sets the stool back and walks out before anyone wakes. Some wounds are not for mending. The company follows into the morning."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The sickroom is left behind, and the old wound is healed.",
+        "success": "The sickroom is left behind, and a weight with it.",
+        "failure": "The sickroom is left behind, its fever still burning.",
+        "critical-failure": "The company leaves the sickroom exhausted.",
+        "sign": {
+          "auto": "The sickroom is left behind with the money."
+        },
+        "leave": {
+          "auto": "The sickroom is left behind for good."
+        }
+      },
+      "leave": ["The quiet sickroom at the end of the trail is left behind."]
+    },
+    "thread-past-resolve-4": {
+      "nodes": {
+        "start": {
+          "text": "The one who wronged {actor} long ago, in the days of {past}, waits at the edge of a field. {TheFigure} brought the message: a fair fight, at dawn, and the matter ends. Behind the challenger, a servant holds a chest of coin for anyone who will walk away and forget. The company stands at a distance, as is the custom. {actor} draws a long breath.",
+          "options": {
+            "duel": "Accept the duel",
+            "chest": "Take the chest and forget",
+            "road": "Turn back to the road"
+          },
+          "outcomes": {
+            "duel": {
+              "critical-success": "The fight is short and clean, and the challenger yields. The old matter ends in a handshake, and the field hears it end.",
+              "success": "The fight is long, but it ends with the challenger on one knee. What was owed is paid, and nobody needs to die for it.",
+              "failure": "Neither can win, and both are too tired to go on. {TheFigure} calls it off until another dawn.",
+              "critical-failure": "A cut to the arm ends it, and the challenger walks off laughing. The past stands taller than before."
+            },
+            "chest": {
+              "auto": "{actor} takes the chest, and the challenger bows with a thin smile. The matter is ended, in a way. The coin is heavy, and nobody in the company looks at it."
+            },
+            "road": {
+              "auto": "{actor} turns away from the field without a word. Some fights are better never fought. The company follows, and the dawn comes up behind it."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The field is left behind with the matter settled.",
+        "success": "The field is left behind, and an old weight with it.",
+        "failure": "The field is left behind, the duel unfinished.",
+        "critical-failure": "The company leaves the field bleeding.",
+        "chest": {
+          "auto": "The field is left behind, and a chest comes along."
+        },
+        "road": {
+          "auto": "The field is left behind for good."
+        }
+      },
+      "leave": ["The dawn field is left behind."]
+    },
+    "thread-weakness-meet-2": {
+      "nodes": {
+        "start": {
+          "text": "At a village wedding, {figure} watches {actor} from across the tables. Later, over a cup, comes a quiet remark: the same trouble shows in both of them, {flaw}. {TheFigure} once carried it too, and learned to set it down. The music goes on, and nobody else seems to notice. {actor} could ask how, or pretend not to understand.",
+          "options": {
+            "ask": "Ask how it was done",
+            "dodge": "Pretend not to understand"
+          },
+          "outcomes": {
+            "ask": {
+              "critical-success": "{TheFigure} talks until the lanterns burn low, and someone from the company listens too. By the end, the trouble has a name and a way through.",
+              "success": "A few honest words, and a promise to meet again on the road. {actor} dances once before the night is over.",
+              "failure": "{TheFigure} answers in riddles, too wary to say more. Still, the door is open.",
+              "critical-failure": "The question comes out wrong, loud enough for the bride’s father to hear. The company pays for a broken jug and leaves the wedding early."
+            },
+            "dodge": {
+              "critical-success": "{actor} shrugs it off, and {theFigure} smiles as if that were an answer too. A place and a day are named before the music swallows the rest.",
+              "success": "The pretence fools nobody, least of all {theFigure}. Still, a way to meet again is left on the table.",
+              "failure": "The pretence costs a round of drinks and some pride. {TheFigure} leaves word anyway.",
+              "critical-failure": "The pretence turns into a sneer, and the wedding guests take offence. Word goes round that the company has no manners."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The wedding is left behind, and the trouble has a name now.",
+        "success": "The wedding is left behind, its music fading.",
+        "failure": "The wedding is left behind, its riddles still unanswered.",
+        "critical-failure": "The wedding is left behind early, and not kindly."
+      },
+      "leave": ["The village wedding and its lanterns are left behind."]
+    },
+    "thread-weakness-meet-3": {
+      "nodes": {
+        "start": {
+          "text": "In a muddy training yard, {figure} is drilling recruits and stops to watch {actor} pass. A word, a look at the stance, and the old trouble is named aloud: {flaw}. {TheFigure} says it shows in every fighter who carries it, sooner or later. The recruits lean on their spears and wait for an answer. There is a practice blade on the rack.",
+          "options": {
+            "spar": "Take up the practice blade",
+            "drill": "Ask to join the morning drill"
+          },
+          "outcomes": {
+            "spar": {
+              "critical-success": "The bout is short, and {theFigure} laughs at the end of it. There is a lot to learn, and someone willing to teach it.",
+              "success": "The bout goes nowhere, but {theFigure} has seen enough. A time and a place are set for more.",
+              "failure": "The bout goes badly, and a wager is lost to a recruit. {TheFigure} still says to come back.",
+              "critical-failure": "The bout ends with {actor} in the mud and the whole yard laughing. Word of it travels down the road."
+            },
+            "drill": {
+              "critical-success": "The drill runs until noon, and the company joins in for the fun of it. {TheFigure} watches everyone and says they will meet again.",
+              "success": "The drill is hard, and {actor} sees it through. {TheFigure} nods once and names the next meeting.",
+              "failure": "The drill is too hard today. {TheFigure} shrugs and says the yard will still be here.",
+              "critical-failure": "The drill ends in a fall, and the yard’s master wants paying for the broken rack. {TheFigure} pays nothing, but remembers."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The training yard is left behind, and a teacher is found.",
+        "success": "The training yard is left behind, a meeting set.",
+        "failure": "The training yard is left behind, its mud on the company’s boots.",
+        "critical-failure": "The training yard is left behind, laughter behind it."
+      },
+      "leave": ["The muddy training yard is left behind."]
+    },
+    "thread-weakness-meet-4": {
+      "nodes": {
+        "start": {
+          "text": "A cart has tipped into a ditch, and {figure} sits beside it, shaking. It is not the fall: it is the old trouble, {flaw}, and it came at the worst moment. {actor} knows that look, and the company sees that {actor} knows it. {TheFigure} looks up and seems to understand too. There is a cart to right, and a stranger who might have something to teach.",
+          "options": {
+            "help": "Help and talk while working",
+            "watch": "Watch how the stranger copes"
+          },
+          "outcomes": {
+            "help": {
+              "critical-success": "The cart is righted, the horse calmed, and the talk goes deep. {TheFigure} tells how the trouble was beaten once, and the company listens close.",
+              "success": "The work goes well and the words come easily. A meeting is set further down the road.",
+              "failure": "The cart is righted, but {theFigure} will not talk of it yet. A name is left, at least.",
+              "critical-failure": "The cart slides back into the ditch and takes a purse with it. {TheFigure} promises to pay it back one day."
+            },
+            "watch": {
+              "critical-success": "{TheFigure} breathes slowly, counts, and stands up. {actor} sees it done and asks to learn it.",
+              "success": "There is a trick to it, and {actor} sees half of it. {TheFigure} offers to show the rest later.",
+              "failure": "{TheFigure} notices the staring and asks for a coin for the show. The company pays, and the stranger names a place to meet.",
+              "critical-failure": "{TheFigure} takes the staring for mockery and says so to every passer-by. The road hears a poor story about the company."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The ditch is left behind, and a teacher rides ahead.",
+        "success": "The ditch is left behind, a meeting set.",
+        "failure": "The ditch is left behind, a name in hand.",
+        "critical-failure": "The ditch is left behind, and an ugly story with it."
+      },
+      "leave": ["The tipped cart and its ditch are left behind."]
+    },
+    "thread-weakness-step-3": {
+      "nodes": {
+        "start": {
+          "text": "{TheFigure} proposes a night without fire or food, just watching the dark. It is how the trouble was faced once, {flaw}, by sitting with it until it tires. The company offers to keep watch, or to sit in too. The stars come out one by one. {actor} wraps up in a cloak and decides how to spend the night.",
+          "options": {
+            "fast": "Sit alone with it all night",
+            "share": "Ask a companion to sit in"
+          },
+          "outcomes": {
+            "fast": {
+              "critical-success": "By dawn, the trouble has worn itself out against such patience. {TheFigure} brings warm bread and says nothing, which is right.",
+              "success": "The night is long, but it passes. {actor} stands up at dawn a little steadier.",
+              "failure": "The trouble wins the night, and {actor} goes looking for the fire before midnight. The cold has done its work.",
+              "critical-failure": "The night goes badly, and a fall in the dark leaves {actor} limping. The trouble feels stronger for it."
+            },
+            "share": {
+              "critical-success": "A companion sits down, and the two talk until the stars turn. The company is closer by morning.",
+              "success": "With someone beside, the night is easier. {TheFigure} says that is part of the lesson.",
+              "failure": "The companion falls asleep, and the night is lonely after all. Nothing much has changed.",
+              "critical-failure": "The two quarrel in the dark over nothing, and the night ends in cold silence. The trouble is the only one pleased."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The night’s watch is over, and something has been won.",
+        "success": "The night’s watch is over, a step taken.",
+        "failure": "The night’s watch is over, and the trouble is still there.",
+        "critical-failure": "The night’s watch ends badly."
+      },
+      "leave": ["The dark hillside where the night was kept is left behind."]
+    },
+    "thread-weakness-step-4": {
+      "nodes": {
+        "start": {
+          "text": "{TheFigure} takes {actor} to a shrine of oaths at the edge of a market town. Here, people swear before witnesses to give up a vice, and a keeper writes it in a book. A vow against {flaw}, spoken aloud, would bind {actor} to the whole road. The keeper waits with the pen. Some in the company think it a fine idea, and some do not.",
+          "options": {
+            "vow": "Speak the vow aloud",
+            "witness": "Watch others swear first"
+          },
+          "outcomes": {
+            "vow": {
+              "critical-success": "The vow is spoken clearly, and the townsfolk cheer it. The company’s name is in the book, in good company.",
+              "success": "The vow is spoken, a little shakily. The keeper writes it down, and it feels real.",
+              "failure": "The words will not come. The keeper closes the book gently and says another day.",
+              "critical-failure": "The vow is mocked by a drunk, and {actor} answers with a fist. The keeper fines the company and tears out the page."
+            },
+            "witness": {
+              "critical-success": "Watching the others, {actor} learns how it is done and how much it costs. The vow, when it comes, is a quiet one.",
+              "success": "The others’ vows give {actor} courage. A smaller promise is made, and kept for now.",
+              "failure": "The others’ vows make it look too easy, or too hard. {actor} leaves without a word.",
+              "critical-failure": "One of the swearers breaks a vow in front of everyone, and the sight shakes {actor}. The trouble seems stronger."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The shrine of oaths is left behind with a vow in its book.",
+        "success": "The shrine of oaths is left behind, a promise kept.",
+        "failure": "The shrine of oaths is left behind, its book unopened.",
+        "critical-failure": "The shrine of oaths is left behind, its keeper frowning."
+      },
+      "leave": ["The shrine of oaths and its keeper are left behind."]
+    },
+    "thread-weakness-step-5": {
+      "nodes": {
+        "start": {
+          "text": "{TheFigure} has heard of an old treatise on the troubles of the mind, kept in a ruined chapel library. One chapter, they say, deals with {flaw}, and with a charm that eases it. The shelves are rotten and the pages brittle. A spell might read them without touching, or patient eyes might do it by hand. A lamp is lit.",
+          "options": {
+            "study": "Read the treatise page by page",
+            "ward": "Weave a charm from what is left"
+          },
+          "outcomes": {
+            "study": {
+              "critical-success": "The chapter is whole, and its advice is plain and wise. {actor} copies it out and keeps it close.",
+              "success": "Half the chapter survives, and the half that matters. {TheFigure} reads it over a shoulder and nods.",
+              "failure": "The pages crumble at the first touch. The treatise keeps its secret.",
+              "critical-failure": "A shelf gives way and buries the lamp. The chapel fills with smoke, and the chapter is ash."
+            },
+            "ward": {
+              "critical-success": "The charm takes hold, soft and steady, and the trouble quiets. Word of the company’s learning reaches the next town before it.",
+              "success": "The charm is weak but real, a small light in a dark corner. {TheFigure} says it will grow with use.",
+              "failure": "The charm fizzles, and the pages stay silent. Another day, perhaps.",
+              "critical-failure": "The charm turns wrong and costs the price of a new lamp and some reagents. The trouble feels stronger for the failure."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The chapel library is left behind, a chapter learned.",
+        "success": "The chapel library is left behind, half a chapter in hand.",
+        "failure": "The chapel library is left behind, its pages silent.",
+        "critical-failure": "The chapel library is left behind in smoke."
+      },
+      "leave": ["The ruined chapel library is left behind."]
+    },
+    "thread-weakness-step-6": {
+      "nodes": {
+        "start": {
+          "text": "{TheFigure} sends {actor} ahead of the company for a whole day, alone on the road. It is the next lesson: to carry {flaw} without anyone to lean on, and come back. The others will follow at a distance. The road climbs through a pass and down into wild country. {actor} shoulders a pack and sets off.",
+          "options": {
+            "lead": "Push hard and lead the way",
+            "forage": "Live off the land and go slowly"
+          },
+          "outcomes": {
+            "lead": {
+              "critical-success": "{actor} reaches the camp site by noon and has the fire ready when the company arrives. Nobody says much, but everybody sees it.",
+              "success": "The day is long and lonely, but {actor} is there at the meeting place. {TheFigure} smiles.",
+              "failure": "The pace is too much, and the company catches up before the pass. The lesson waits.",
+              "critical-failure": "A bad step on the scree ends the day early. The company finds {actor} sitting by the road, hurt and angry."
+            },
+            "forage": {
+              "critical-success": "{actor} comes back with full bags and a calm face. The company eats well that night and asks no questions.",
+              "success": "The slow way works, and the day ends where it should. {TheFigure} says that is the lesson.",
+              "failure": "The slow way is too slow, and a day is lost waiting. The trouble had time to talk.",
+              "critical-failure": "A stream crossing takes half the food, and the day ends hungry. The trouble feels close."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The pass is behind, and something has been won alone.",
+        "success": "The pass is behind, the lesson learned.",
+        "failure": "The pass is behind, the lesson still waiting.",
+        "critical-failure": "The pass is behind, and the company limps."
+      },
+      "leave": ["The lonely pass is left behind."]
+    },
+    "thread-weakness-setback-2": {
+      "nodes": {
+        "start": {
+          "text": "The old trouble comes back without warning, in the middle of a crowded road. It is {flaw}, as strong as it ever was, and the company sees it all. {TheFigure} is two days away and cannot help. A merchant’s guard watches {actor} with a hand on a sword, unsure what this is. Something has to be done now.",
+          "options": {
+            "resist": "Fight it down by force of will",
+            "confide": "Tell a companion what is happening"
+          },
+          "outcomes": {
+            "resist": {
+              "critical-success": "Teeth clenched, {actor} masters it on the spot, and the road moves on. The company has seen something it will not forget.",
+              "success": "It passes, slowly, and leaves {actor} shaking. Nothing gained, but nothing lost.",
+              "failure": "It does not pass, and the lessons of the last days seem to drain away. The way back is longer now.",
+              "critical-failure": "It wins, and in the struggle {actor} falls hard against a cart. The arm will take time to heal."
+            },
+            "confide": {
+              "critical-success": "A companion listens and stays close, and the trouble loses its grip. The company is closer for it.",
+              "success": "The words help a little. The fit passes, and nothing more is said.",
+              "failure": "The words come too late, and the fit runs its course. The lessons feel far away.",
+              "critical-failure": "The companion does not understand and says something careless. The trouble and the hurt feel worse together."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The road moves on, and the trouble is mastered.",
+        "success": "The road moves on, and the fit is over.",
+        "failure": "The road moves on, and the trouble came back stronger.",
+        "critical-failure": "The road moves on, and the company carries a hurt."
+      },
+      "leave": ["The crowded road where the trouble struck is left behind."]
+    },
+    "thread-weakness-setback-3": {
+      "nodes": {
+        "start": {
+          "text": "Someone in a tavern has guessed {actor}’s trouble, {flaw}, and means to use it. A smooth stranger sets a trap: a wager, a dare, a temptation laid out on the table. {TheFigure} warned of people like this. The tavern watches to see what {actor} will do. There is a back door, and there is the stranger’s own game.",
+          "options": {
+            "cheat": "Turn the trap on the stranger",
+            "slip": "Slip out the back"
+          },
+          "outcomes": {
+            "cheat": {
+              "critical-success": "{actor} plays along, then turns the trap around and walks off with the stranger’s purse. The tavern roars with laughter.",
+              "success": "The trap is seen for what it is. {actor} walks away untouched, if no wiser.",
+              "failure": "The stranger is quicker, and the trap closes. The old trouble has won a round.",
+              "critical-failure": "The trap closes in front of everyone, and the tavern talks of nothing else. The company leaves under laughter."
+            },
+            "slip": {
+              "critical-success": "Out the back, {actor} spots the stranger’s accomplice waiting and leads the company around them. The trap is empty, and a lesson is learned.",
+              "success": "The back door is quiet, and the company gets away clean. The trap waits for someone else.",
+              "failure": "The back door leads straight into the accomplice. The trouble wins this one.",
+              "critical-failure": "The back alley is a maze, and it takes a day to find the road. The stranger’s laughter seems to follow."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The tavern is left behind, and the trap with it.",
+        "success": "The tavern is left behind untouched.",
+        "failure": "The tavern is left behind, and a round is lost.",
+        "critical-failure": "The tavern is left behind under laughter."
+      },
+      "leave": ["The tavern and its smooth stranger are left behind."]
+    },
+    "thread-weakness-setback-4": {
+      "nodes": {
+        "start": {
+          "text": "A fever comes in the night, and with it the old trouble, {flaw}, louder than ever. {TheFigure} sent a remedy once, but the bottle is empty. The company takes turns at the sickbed. Outside, the rain will not stop. The choice is to ride it out or to ask the others for help.",
+          "options": {
+            "hold": "Ride it out alone",
+            "ask": "Let the others help"
+          },
+          "outcomes": {
+            "hold": {
+              "critical-success": "By morning, the fever has broken, and the trouble with it, for now. {actor} eats like a wolf and laughs for the first time in days.",
+              "success": "The night passes, slowly and badly. Nothing is lost, and nothing gained.",
+              "failure": "The fever passes, but the trouble stays, stronger than before. The lessons feel far away.",
+              "critical-failure": "The fever drags on another day, and the company waits in the rain. The trouble feels stronger for every hour."
+            },
+            "ask": {
+              "critical-success": "Hands on the forehead, a voice in the dark: the company keeps {actor} company all night. Something is mended in all of them.",
+              "success": "The help is clumsy, but it is help. The night passes.",
+              "failure": "The help is not enough. The fever and the trouble win the night.",
+              "critical-failure": "In the dark, a careless word is taken badly. The fever passes, but a hurt stays."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The fever is over, and something is won.",
+        "success": "The fever is over.",
+        "failure": "The fever is over, but the trouble is not.",
+        "critical-failure": "The fever is over, and a hurt remains."
+      },
+      "leave": ["The rain-soaked camp of the fever night is left behind."]
+    },
+    "thread-weakness-resolve-2": {
+      "nodes": {
+        "start": {
+          "text": "{TheFigure} has arranged one last trial in a town square, before everyone. The thing {actor} fears most, the very heart of {flaw}, will be set out in the open. If {actor} faces it here, it will never hold the same power again. A rich patron offers gold to make it a spectacle instead, a show of weakness for the crowd. The road out of town is right there too.",
+          "options": {
+            "stand": "Face it before everyone",
+            "show": "Sell the spectacle",
+            "road": "Take the road out"
+          },
+          "outcomes": {
+            "stand": {
+              "critical-success": "{actor} stands in the square and faces it, and the crowd falls silent, then cheers. The old trouble is a story now, nothing more.",
+              "success": "It is hard to watch and harder to do, but it is done. {TheFigure} is the first to clap.",
+              "failure": "Halfway through, the courage runs out. {TheFigure} says the square will wait.",
+              "critical-failure": "The crowd laughs at the wrong moment, and the trial falls apart. The trouble feels stronger than ever."
+            },
+            "show": {
+              "auto": "{actor} takes the gold and plays the fool for the crowd. The trouble is louder than before, and richer. The company counts the coins without a word."
+            },
+            "road": {
+              "auto": "{actor} turns away from the square and takes the road. Some trials are not worth the crowd. The company follows."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The square is left behind with the trouble beaten.",
+        "success": "The square is left behind, the trial passed.",
+        "failure": "The square is left behind, still waiting.",
+        "critical-failure": "The square is left behind under laughter.",
+        "show": {
+          "auto": "The square is left behind with a patron’s gold."
+        },
+        "road": {
+          "auto": "The square is left behind for good."
+        }
+      },
+      "leave": ["The town square of the last trial is left behind."]
+    },
+    "thread-weakness-resolve-3": {
+      "nodes": {
+        "start": {
+          "text": "The last lesson is a bridge of ropes over a gorge, and {theFigure} waits on the far side. Crossing it means carrying {flaw} over the drop and leaving it there. A guide on this side sells safe passage around the gorge, a week’s walk, and buys good boots from travellers who give up. The wind sings in the ropes. {actor} sets a foot on the first plank.",
+          "options": {
+            "cross": "Cross the bridge",
+            "boots": "Sell the boots and turn back",
+            "around": "Go around"
+          },
+          "outcomes": {
+            "cross": {
+              "critical-success": "{actor} crosses without stopping, and on the far side, the trouble is simply gone. {TheFigure} opens both arms.",
+              "success": "The crossing is slow and frightening, but it ends on solid ground. What was carried stays in the gorge.",
+              "failure": "Halfway over, the courage fails, and {actor} comes back. {TheFigure} calls across: another day.",
+              "critical-failure": "The crossing is a long struggle, and {actor} reaches the end exhausted and beaten back. The trouble feels stronger than the ropes."
+            },
+            "boots": {
+              "auto": "{actor} sells the boots to the guide and turns back down the road. The trouble walks home with the company, and the purse is a little fuller. Nobody looks back at the bridge."
+            },
+            "around": {
+              "auto": "{actor} turns away from the bridge and takes the long way around. Some lessons are not for everyone. The company follows without a word."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The gorge is behind, and the trouble stays in it.",
+        "success": "The gorge is behind, crossed.",
+        "failure": "The gorge is behind, still uncrossed.",
+        "critical-failure": "The gorge is behind, and the company is worn out.",
+        "boots": {
+          "auto": "The gorge is behind, and the boots are sold."
+        },
+        "around": {
+          "auto": "The gorge is behind for good."
+        }
+      },
+      "leave": ["The rope bridge over the gorge is left behind."]
+    },
+    "thread-weakness-resolve-4": {
+      "nodes": {
+        "start": {
+          "text": "{TheFigure} builds a great fire on a hilltop and asks {actor} to bring something to burn. Whatever stands for {flaw}, a token, a habit, a name, goes into the flames tonight. Down the hill, a peddler offers to buy that very token for a good price. The company has gathered round, half solemn, half curious. The flames climb higher.",
+          "options": {
+            "burn": "Throw it in the fire",
+            "peddler": "Sell it to the peddler",
+            "down": "Walk down the hill"
+          },
+          "outcomes": {
+            "burn": {
+              "critical-success": "The token burns, and {actor} watches it go to ash with a light heart. The company sings until dawn, loud enough to be heard in the valley.",
+              "success": "It burns, and something lets go. {TheFigure} lays a hand on a shoulder.",
+              "failure": "At the last moment, {actor} cannot let go of it. The fire burns down with the token still in hand.",
+              "critical-failure": "The token is thrown, then pulled back out, burning fingers. The company goes quiet, and the trouble feels stronger."
+            },
+            "peddler": {
+              "auto": "{actor} walks down the hill and sells the token to the peddler. The trouble comes along, and so do a few coins. Behind, the fire burns for nothing."
+            },
+            "down": {
+              "auto": "{actor} walks down the hill without a word, token and all. Some fires are better left to others. The company follows."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The hilltop fire is left behind, and the trouble burned in it.",
+        "success": "The hilltop fire is left behind, something let go.",
+        "failure": "The hilltop fire is left behind, still waiting.",
+        "critical-failure": "The hilltop fire is left behind in silence.",
+        "peddler": {
+          "auto": "The hilltop fire is left behind, and a few coins come along."
+        },
+        "down": {
+          "auto": "The hilltop fire is left behind for good."
+        }
+      },
+      "leave": ["The hilltop and its great fire are left behind."]
+    },
+    "thread-goal-meet-2": {
+      "nodes": {
+        "start": {
+          "text": "On a lonely stretch of road, {figure} walks ahead with a map case on one shoulder. The case bears a mark {actor} knows well: it is the sign of {aim}. Nobody carries that mark by chance. {TheFigure} has not seen the company yet. There is time to call out, or to follow and learn more first.",
+          "options": {
+            "hail": "Call out and walk together",
+            "follow": "Follow at a distance"
+          },
+          "outcomes": {
+            "hail": {
+              "critical-success": "{TheFigure} turns, wary, then laughs: the search is the same, and the road is long. The two share bread and maps until nightfall.",
+              "success": "The stranger is cautious, but a few honest words win a seat by the fire. A meeting is set further on.",
+              "failure": "{TheFigure} keeps a hand on the map case and says little. Still, a name and a town are given.",
+              "critical-failure": "{TheFigure} takes the company for robbers and runs, dropping nothing but a few curses. A purse is lost in the chase, and only a name is left."
+            },
+            "follow": {
+              "critical-success": "Following quietly, {actor} sees where {theFigure} hides the case each night. When the company finally steps out, the stranger is impressed and talks.",
+              "success": "The trail leads to an inn, and to {theFigure} waiting at a table. A seat is offered, and a meeting is set.",
+              "failure": "{TheFigure} notices the shadows and demands a toll to keep talking. The company pays, and learns a little.",
+              "critical-failure": "{TheFigure} notices, shouts for help, and a farmer comes running with a fork. The tale of the company stalking travellers is in the next village by dusk."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The lonely road goes on, shared now.",
+        "success": "The lonely road goes on, a meeting set.",
+        "failure": "The lonely road goes on, a name in hand.",
+        "critical-failure": "The lonely road goes on, and a bad tale runs ahead."
+      },
+      "leave": ["The lonely stretch of road is left behind."]
+    },
+    "thread-goal-meet-3": {
+      "nodes": {
+        "start": {
+          "text": "In a tower of star charts, {figure} is reading the sky and muttering about {aim}. The charts, it seems, point to the same place the company has been seeking. {TheFigure} looks up, annoyed at the interruption, then curious. Books lie open on every table. The scholar could be questioned, or offered help with the work.",
+          "options": {
+            "consult": "Compare notes on the charts",
+            "offer": "Offer to help with the work"
+          },
+          "outcomes": {
+            "consult": {
+              "critical-success": "The notes fit together like two halves of a broken plate. {TheFigure} names the next place to look and asks to be kept informed.",
+              "success": "Some of the notes agree, enough to be worth a second meeting. {TheFigure} writes down where to send word.",
+              "failure": "The scholar guards the charts jealously and sells only a page. The company pays and gets a place name.",
+              "critical-failure": "The comparison turns into an argument, loud enough to bring the tower’s master. The company is shown out, and the tale follows it."
+            },
+            "offer": {
+              "critical-success": "The company works through the night, copying and measuring. By dawn, {theFigure} is a friend, and the company is closer too.",
+              "success": "The help is welcome, and the scholar talks freely while working. A meeting is set for later.",
+              "failure": "The help is clumsy, but {theFigure} tolerates it. A name is all that comes of it.",
+              "critical-failure": "An ink pot goes over a rare chart, and the tower’s master demands payment. {TheFigure} still says to write."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The star tower is left behind, two halves of a plan joined.",
+        "success": "The star tower is left behind, a meeting set.",
+        "failure": "The star tower is left behind, a page in hand.",
+        "critical-failure": "The star tower is left behind, its door shut."
+      },
+      "leave": ["The tower of star charts is left behind."]
+    },
+    "thread-goal-meet-4": {
+      "nodes": {
+        "start": {
+          "text": "At a fair, {figure} runs a stall of curiosities, and one of them is a broken piece of something old. It belongs, unmistakably, to the story of {aim}. {actor} stops so suddenly that someone in the company walks into a post. {TheFigure} notices, and the price on the piece goes up at once. The fair is loud, and nobody else cares.",
+          "options": {
+            "buy": "Tell the truth and ask for help",
+            "haggle": "Haggle as if it meant nothing"
+          },
+          "outcomes": {
+            "buy": {
+              "critical-success": "The truth wins {theFigure} over completely: the piece is a gift, and with it a promise to help. The company celebrates with fair cakes.",
+              "success": "The honesty is rewarded with a fair price and a story about where the piece came from. A meeting is set.",
+              "failure": "{TheFigure} listens, smiles, and keeps the price where it is. The company leaves with a name and a lighter purse.",
+              "critical-failure": "The truth is overheard by a rival collector, and the bidding gets ugly. The company pays too much for a single name."
+            },
+            "haggle": {
+              "critical-success": "The haggling is a joy to watch, and {theFigure} enjoys it too. The piece changes hands, and so does a promise to meet again.",
+              "success": "The price comes down, and {theFigure} adds a hint as a bonus. A meeting is set.",
+              "failure": "{TheFigure} sees through the act and makes the company pay for it. A name is thrown in.",
+              "critical-failure": "The act fools nobody, and {theFigure} tells the whole fair about the clumsy liars. The company leaves under laughter."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The fair is left behind with a piece of the old story.",
+        "success": "The fair is left behind, a meeting set.",
+        "failure": "The fair is left behind, the purse lighter.",
+        "critical-failure": "The fair is left behind, still laughing."
+      },
+      "leave": ["The fair and its stall of curiosities are left behind."]
+    },
+    "thread-goal-step-3": {
+      "nodes": {
+        "start": {
+          "text": "{TheFigure} sends word of an old fort on a hill, where a guardian keeps the next piece of the way to {aim}. The guardian, an old soldier, lets nobody up the path without a test of strength. The path is steep and watched. There is another way, the guardian’s rounds to be learned and slipped past. {actor} looks at the hill and flexes a hand.",
+          "options": {
+            "storm": "Take the test of strength",
+            "guard": "Learn the guardian’s rounds"
+          },
+          "outcomes": {
+            "storm": {
+              "critical-success": "{actor} carries the stone to the top without stopping, and the old soldier salutes. The piece is handed over with respect.",
+              "success": "The test is passed, barely, and the guardian grunts approval. The way goes on.",
+              "failure": "The stone wins, and {actor} sits on the path, winded. The guardian says to come back stronger.",
+              "critical-failure": "The stone slips, and a leg goes with it. The guardian helps carry the hurt down, but gives nothing."
+            },
+            "guard": {
+              "critical-success": "The rounds are as regular as a bell, and {actor} walks up the path between two of them. The piece is taken, and the guardian never knows.",
+              "success": "It takes the day to learn the rounds, but it works. The way goes on.",
+              "failure": "The rounds change without warning, and the path stays shut. The way waits.",
+              "critical-failure": "The guardian is waiting at the top, sword drawn, and the company backs down in shame. The way is shut for now."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The old fort is left behind, a piece of the way in hand.",
+        "success": "The old fort is left behind, the way open.",
+        "failure": "The old fort is left behind, its guardian unbeaten.",
+        "critical-failure": "The old fort is left behind, and the company limps."
+      },
+      "leave": ["The old fort on the hill is left behind."]
+    },
+    "thread-goal-step-4": {
+      "nodes": {
+        "start": {
+          "text": "The next sign on the way to {aim} is buried somewhere under a drowned village, half in a marsh. {TheFigure} drew a rough map, but the marsh has moved since. The last villager still living there sits on a porch above the water. The company could dig and search, or sit with the old one and listen. {actor} kneels and touches the mud.",
+          "options": {
+            "dig": "Search the drowned village",
+            "ask": "Sit with the last villager"
+          },
+          "outcomes": {
+            "dig": {
+              "critical-success": "Under a fallen bell tower, the sign is found, and an eel trap full besides. The company eats well and moves on.",
+              "success": "It takes the day, wet to the waist, but the sign is there. The way goes on.",
+              "failure": "The marsh hides everything, and a day is lost to it. The search waits.",
+              "critical-failure": "The mud swallows boots and supplies alike. The company leaves the marsh with less than it brought."
+            },
+            "ask": {
+              "critical-success": "The old villager remembers everything, and says it beautifully, and sends word to the next village about the kind strangers. The sign is found by sunset.",
+              "success": "The stories wander, but one of them points to the right roof. The way goes on.",
+              "failure": "The old villager talks of everything except the sign. The search waits.",
+              "critical-failure": "The old villager wants payment for every story, and none of them help. The company leaves poorer and no wiser."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The drowned village is left behind, its sign found.",
+        "success": "The drowned village is left behind, the way going on.",
+        "failure": "The drowned village is left behind, still keeping its secret.",
+        "critical-failure": "The drowned village is left behind, and the company is muddy and poorer."
+      },
+      "leave": ["The drowned village in the marsh is left behind."]
+    },
+    "thread-goal-step-5": {
+      "nodes": {
+        "start": {
+          "text": "A greedy notary holds a deed that opens the way to {aim}, and will not sell it at any price. {TheFigure} says the notary has done worse things than refuse a sale. The house is guarded by a single sleepy porter. There are ways to make a man like that change his mind, and ways to take what he will not give. {actor} smiles a little too widely.",
+          "options": {
+            "scare": "Frighten the notary into giving it up",
+            "steal": "Steal the deed by night"
+          },
+          "outcomes": {
+            "scare": {
+              "critical-success": "The notary hands over the deed with shaking hands, and a purse of hush money besides. The tale of it frightens the whole street into respect.",
+              "success": "A few quiet threats, and the deed changes hands. {TheFigure} looks away and says nothing.",
+              "failure": "The notary calls the porter and the porter calls his friends. The company leaves without the deed.",
+              "critical-failure": "The notary calls the watch, and the company pays a heavy fine to stay out of a cell. The deed stays locked away."
+            },
+            "steal": {
+              "critical-success": "The porter sleeps, the lock gives, and the deed is in a coat before the bell tolls midnight. The notary will never know who.",
+              "success": "It takes two nights, but the deed is taken. The way goes on.",
+              "failure": "The lock is too good, and the porter wakes too soon. The deed waits.",
+              "critical-failure": "The porter wakes and shouts, and the deed goes into a safe that will never open again. The way is harder now."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The notary’s house is left behind, the deed in hand.",
+        "success": "The notary’s house is left behind, the deed taken.",
+        "failure": "The notary’s house is left behind, its door still locked.",
+        "critical-failure": "The notary’s house is left behind, and the way is harder."
+      },
+      "leave": ["The notary’s house and its sleepy porter are left behind."]
+    },
+    "thread-goal-step-6": {
+      "nodes": {
+        "start": {
+          "text": "Camped in a quiet valley, {actor} spreads out everything gathered on the way to {aim}. Maps, notes, a broken piece, a few names from {theFigure}. Somewhere in this mess is the next step. The company is tired and would rather sleep. A night of work, or a night of rest and fresh eyes in the morning?",
+          "options": {
+            "chart": "Work through the night",
+            "rest": "Rest and share the puzzle in the morning"
+          },
+          "outcomes": {
+            "chart": {
+              "critical-success": "By lamplight, the pieces fall into place, and the next step is plain. {actor} wakes the company to show it.",
+              "success": "The night’s work pays: one note explains another. The way goes on.",
+              "failure": "The pieces will not fit, whatever is tried. The way waits.",
+              "critical-failure": "The lamp tips over, and half the notes burn. The way is darker now."
+            },
+            "rest": {
+              "critical-success": "Over breakfast, everyone looks at the puzzle, and a companion sees what {actor} missed. The company is closer for it.",
+              "success": "Fresh eyes help, and the next step is found by noon. The way goes on.",
+              "failure": "Everyone has a different idea, and none of them work. The way waits.",
+              "critical-failure": "The puzzle turns into a quarrel over who has done the most. The notes are packed away in silence."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The quiet valley is left behind, the next step plain.",
+        "success": "The quiet valley is left behind, the way going on.",
+        "failure": "The quiet valley is left behind, the puzzle unsolved.",
+        "critical-failure": "The quiet valley is left behind, the mood soured."
+      },
+      "leave": ["The quiet valley camp is left behind."]
+    },
+    "thread-goal-setback-2": {
+      "nodes": {
+        "start": {
+          "text": "In the night, a thief cuts open {actor}’s pack and takes the notes about {aim}. {TheFigure} warned that others want the same thing. The tracks lead away into the dark, still fresh. The company is half awake and grumbling. Something must be done before dawn.",
+          "options": {
+            "chase": "Run the thief down",
+            "track": "Track the thief carefully"
+          },
+          "outcomes": {
+            "chase": {
+              "critical-success": "The thief is caught at the edge of the woods, and the notes come back, with a few the thief had taken from others. The way is clearer than before.",
+              "success": "The thief drops the notes to run faster. They come back muddy, but whole.",
+              "failure": "The thief is faster and knows the woods. The notes are gone.",
+              "critical-failure": "The thief turns at bay with a knife, and {actor} takes a cut across the arm. The notes are gone too."
+            },
+            "track": {
+              "critical-success": "The tracks lead to the thief’s camp, and to a whole bundle of stolen papers. The way is clearer than before.",
+              "success": "The tracks fade, but the notes are found dropped in a ditch. Nothing is lost.",
+              "failure": "The tracks fade into a stream. The notes are gone.",
+              "critical-failure": "The tracks lead in circles all night and half the next day. The notes are gone, and so is the time."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The thief’s night is over, and the way is clearer.",
+        "success": "The thief’s night is over, the notes back.",
+        "failure": "The thief’s night is over, and the notes are gone.",
+        "critical-failure": "The thief’s night is over, and it cost dearly."
+      },
+      "leave": ["The camp where the thief struck is left behind."]
+    },
+    "thread-goal-setback-3": {
+      "nodes": {
+        "start": {
+          "text": "{TheFigure} has been arrested in a market town, accused of stealing the very maps that lead to {aim}. Without that help, the way is lost. A magistrate hears the case at noon, and the accuser is a well-dressed man with a smile. The company could speak for the accused, or try to prove the accuser lied. {actor} pushes through the crowd.",
+          "options": {
+            "plead": "Speak for the accused",
+            "expose": "Prove the accuser lied"
+          },
+          "outcomes": {
+            "plead": {
+              "critical-success": "{actor} speaks so well that the crowd takes up the cry, and {theFigure} walks free. The company carries {theFigure} out on its shoulders.",
+              "success": "The magistrate is moved, a little. {TheFigure} stays in a cell, but the trial is put off.",
+              "failure": "The plea falls flat, and {theFigure} is kept under lock. The maps are seized.",
+              "critical-failure": "The plea angers the magistrate, and a companion is shamed in front of everyone. {TheFigure} stays locked up, and a hurt stays with the company."
+            },
+            "expose": {
+              "critical-success": "A careful look at the accuser’s papers shows the forgery, and the court gives the company a reward. {TheFigure} walks free.",
+              "success": "The accuser’s story has holes, enough to delay things. The way waits.",
+              "failure": "The accuser has covered every track. {TheFigure} stays locked up, and the maps are seized.",
+              "critical-failure": "The accusation turns on the company, and the town hears that strangers tried to trick the court. The way is darker now."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The court is left behind, and {theFigure} walks with the company.",
+        "success": "The court is left behind, the trial put off.",
+        "failure": "The court is left behind, and {theFigure} with it.",
+        "critical-failure": "The court is left behind in disgrace."
+      },
+      "leave": ["The market town’s court is left behind."]
+    },
+    "thread-goal-setback-4": {
+      "nodes": {
+        "start": {
+          "text": "Floods have washed out the only bridge on the way to {aim}. {TheFigure} is on the far side, waving, and the water is still rising. The ford upstream is deep and fast. Waiting for the river to fall could take days, and others are on the same road. {actor} stares at the brown water.",
+          "options": {
+            "wade": "Wade across now",
+            "wait": "Wait and look for another way"
+          },
+          "outcomes": {
+            "wade": {
+              "critical-success": "{actor} crosses with a rope and brings the company over one by one. On the far side, {theFigure} has news that makes the soaking worth it.",
+              "success": "The crossing is cold and dangerous, but it works. The way is held, no more.",
+              "failure": "The river wins, and {actor} is pulled back to the bank half drowned. The way slips away.",
+              "critical-failure": "The current slams {actor} against a rock, and the arm takes the blow. The way slips away."
+            },
+            "wait": {
+              "critical-success": "Patience pays: a fisherman’s boat appears, and the crossing is easy. {TheFigure} is grateful and generous.",
+              "success": "The river falls by evening, and the crossing is made at dusk. The way is held, no more.",
+              "failure": "The river stays high, and the others on the road pass ahead. The way slips away.",
+              "critical-failure": "The river stays high for a day and more, and the camp floods in the night. The way slips away."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The flooded river is behind, crossed in style.",
+        "success": "The flooded river is behind, crossed.",
+        "failure": "The flooded river is behind, uncrossed.",
+        "critical-failure": "The flooded river is behind, and the company is battered."
+      },
+      "leave": ["The flooded river and its broken bridge are left behind."]
+    },
+    "thread-goal-resolve-2": {
+      "nodes": {
+        "start": {
+          "text": "At the end of the road, in a sealed vault, lies {aim}, or what the long search has been for. {TheFigure} stands at the door and hands {actor} the last key. The seals are old and tricky, and one wrong move could ruin everything. Outside, a buyer’s agent waits with a fat purse for whoever brings the prize out unopened. The road home is also right there.",
+          "options": {
+            "open": "Open the vault",
+            "key": "Sell the key to the agent",
+            "home": "Go home"
+          },
+          "outcomes": {
+            "open": {
+              "critical-success": "The seals give one by one, and the vault opens on everything the search promised. {TheFigure} weeps openly, and so do some in the company.",
+              "success": "It takes the day, but the last seal gives. What was sought is found, and the long road ends here.",
+              "failure": "The seals hold, and {actor} steps back before breaking anything. {TheFigure} says the vault has waited this long.",
+              "critical-failure": "A seal snaps wrong, and the vault locks itself tighter. Word of the clumsy failure gets around."
+            },
+            "key": {
+              "auto": "{actor} hands the key to the agent and takes the purse. The vault will be opened by someone else. The coins are heavy, and so is the silence on the road."
+            },
+            "home": {
+              "auto": "{actor} lays the key on the threshold and turns for home. Some things are better left sealed. The company follows."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The vault is left behind, its prize found.",
+        "success": "The vault is left behind, the long road ended.",
+        "failure": "The vault is left behind, still sealed.",
+        "critical-failure": "The vault is left behind, locked tighter.",
+        "key": {
+          "auto": "The vault is left behind, sold."
+        },
+        "home": {
+          "auto": "The vault is left behind for good."
+        }
+      },
+      "leave": ["The sealed vault at the end of the road is left behind."]
+    },
+    "thread-goal-resolve-3": {
+      "nodes": {
+        "start": {
+          "text": "The last step to {aim} is inside a baron’s treasure room, guarded day and night. {TheFigure} has the plans of the house and the hour when the guard changes. A rival crew has offered gold for the plans, no questions asked. The night is moonless, made for this kind of work. {actor} checks the rope and the picks one last time.",
+          "options": {
+            "heist": "Go in tonight",
+            "sell": "Sell the plans to the rival crew",
+            "burn": "Burn the plans and walk away"
+          },
+          "outcomes": {
+            "heist": {
+              "critical-success": "In and out without a sound, and the prize is in hand before the guard changes. The tale of it will be told in taverns for years.",
+              "success": "A close call on the stairs, but the prize comes out. The long road ends here.",
+              "failure": "A dog barks at the wrong moment, and {actor} has to leave empty-handed. {TheFigure} says there will be other moonless nights.",
+              "critical-failure": "A guard’s blade catches {actor} on the way out, and the prize stays behind. The baron doubles the watch."
+            },
+            "sell": {
+              "auto": "{actor} sells the plans to the rival crew and counts the gold. Someone else will walk out with the prize. The company does not ask, and {actor} does not say."
+            },
+            "burn": {
+              "auto": "{actor} burns the plans in the inn’s fireplace and goes to bed. Some prizes are not worth the risk. The company sleeps soundly for once."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The baron’s house is left behind, its treasure lighter.",
+        "success": "The baron’s house is left behind, the prize taken.",
+        "failure": "The baron’s house is left behind, still guarded.",
+        "critical-failure": "The baron’s house is left behind, and the company is bleeding.",
+        "sell": {
+          "auto": "The baron’s house is left behind to the rival crew."
+        },
+        "burn": {
+          "auto": "The baron’s house is left behind for good."
+        }
+      },
+      "leave": ["The baron’s guarded house is left behind."]
+    },
+    "thread-goal-resolve-4": {
+      "nodes": {
+        "start": {
+          "text": "At the summit of a lone mountain, at the end of the long road, waits {aim}. {TheFigure} can go no further and waits at the last hut. The climb is a full day of ice and wind. A trader at the hut offers to buy everything learned on the way, to sell to the next climber. The valley road leads home from here.",
+          "options": {
+            "climb": "Make the climb",
+            "trader": "Sell what was learned to the trader",
+            "valley": "Take the valley road home"
+          },
+          "outcomes": {
+            "climb": {
+              "critical-success": "{actor} reaches the summit at sunset, and the long search ends in light. The tale of the climb reaches the valley before the company does.",
+              "success": "The climb is cruel, but the summit is reached. The long road ends here.",
+              "failure": "The wind turns {actor} back below the summit. {TheFigure} says the mountain will be there tomorrow.",
+              "critical-failure": "The ice wins, and {actor} comes down at night, frozen and spent. The mountain seems taller than before."
+            },
+            "trader": {
+              "auto": "{actor} sells the notes and the maps to the trader, and the trader counts out the gold. Someone else will climb. The company looks at the summit once and turns away."
+            },
+            "valley": {
+              "auto": "{actor} looks up at the summit for a long time, then takes the valley road. Some summits are for looking at. The company follows without a word."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The mountain is behind, its summit reached.",
+        "success": "The mountain is behind, the long road ended.",
+        "failure": "The mountain is behind, its summit still waiting.",
+        "critical-failure": "The mountain is behind, and the company is spent.",
+        "trader": {
+          "auto": "The mountain is behind, its secrets sold."
+        },
+        "valley": {
+          "auto": "The mountain is behind for good."
+        }
+      },
+      "leave": ["The lone mountain and its last hut are left behind."]
+    },
+    "camp-disagreement-orders": {
+      "nodes": {
+        "start": {
+          "text": "The company has made camp in the lee of a rock. {other} has been silent since the last town, and now sets out a whetstone with great care. A rule was broken back there, or bent, and {other} has not forgotten it. {actor} was the one who bent it. The others busy themselves with the horses.",
+          "options": {
+            "talk": "Sit down and have it out",
+            "rest": "Let the stone do the talking"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} sits down across the whetstone. {other} keeps sharpening, but slower."
+            },
+            "rest": {
+              "auto": "{actor} goes to see to the horses. The sound of the stone follows into the dark."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} tests the edge with a thumb. The words come out as even as the stone.",
+          "dialogue": [
+            [
+              "other",
+              "“There are rules for a reason. You walked right past them.”"
+            ],
+            ["other", "“If we make our own rules, what are we?”"]
+          ],
+          "options": {
+            "o-ask": "“What rule do you think I broke?”",
+            "o-warm": "“You keep us honest. I know that.”",
+            "o-press": "“The rule was wrong. You saw it too.”",
+            "o-leave": "“Let it go. It worked.”"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} thinks before answering. The answer will be a careful one."
+            },
+            "o-warm": {
+              "auto": "{other} looks up, a little warmer. Being heard counts for something."
+            },
+            "o-press": {
+              "critical-success": "{other} opens the mouth to object and stops. It was a fair point, and both know it.",
+              "success": "{other} frowns but nods. Perhaps the rule was not perfect.",
+              "failure": "{other} shakes the head. That is exactly the kind of talk that worries.",
+              "critical-failure": "{other} sets the stone down hard and walks off. There is no more to say tonight."
+            },
+            "o-leave": {
+              "auto": "{actor} turns away. {other} goes back to the stone, alone with it."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} goes back to the blade, stroke after stroke. It is easier than looking up.",
+          "dialogue": [
+            ["other", "“It worked this time. Next time it might not.”"],
+            ["other", "“I need to know where the line is with you.”"]
+          ],
+          "options": {
+            "g-promise": "“Next time, I will tell you first.”",
+            "g-press": "“Say where the line is, then.”",
+            "g-silent": "“I will sit with you a while.”",
+            "g-leave": "“We will talk when we are both rested.”"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} weighs it, then nods. A promise is a kind of rule too."
+            },
+            "g-press": {
+              "critical-success": "{other} laughs, despite everything. All right: here is the line.",
+              "success": "{other} puts the stone down. Plain words, then.",
+              "failure": "{other} keeps sharpening. Not tonight.",
+              "critical-failure": "{other} sheathes the blade and turns away. The line feels further off."
+            },
+            "g-silent": {
+              "auto": "{actor} sits and waits. The stone slows, then stops."
+            },
+            "g-leave": {
+              "auto": "{actor} leaves for bed. Behind, the stone goes on."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} lays the blade across both knees. The voice is lower now.",
+          "dialogue": [
+            [
+              "other",
+              "“I grew up where rules were all that kept people safe.”"
+            ],
+            ["other", "“When you bend them, I remember why I needed them.”"]
+          ],
+          "options": {
+            "x-listen": "“Tell me about that place.”",
+            "x-share": "“I have needed rules too, once.”",
+            "x-probe": "“Is it only the rules?”",
+            "x-leave": "“Rest now. We will sort it out.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} listens, and the old fear behind the rules comes out. It weighs less, said aloud."
+            },
+            "x-share": {
+              "auto": "{other} looks surprised, then glad. They are not so far apart after all."
+            },
+            "x-probe": {
+              "critical-success": "{other} talks for a long time, and more than one old knot comes undone. The blade stays sheathed.",
+              "success": "{other} admits there is more to it. Saying so helps.",
+              "failure": "{other} shrugs the question off. Some things stay where they are.",
+              "critical-failure": "{other} bristles: that went too far. The talk ends colder than it began."
+            },
+            "x-leave": {
+              "auto": "{actor} lets it rest. It is enough for one night."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The fire burns down, and the talk with it.",
+        "critical-success": "By the fire, something has eased for good.",
+        "success": "The talk ends better than it began.",
+        "failure": "The talk ends where it started, or a little worse.",
+        "critical-failure": "The talk ends colder than the night."
+      },
+      "leave": [
+        "The embers settle, and the night goes on.",
+        "Someone feeds the fire one last time. The dark is quiet again."
+      ]
+    },
+    "camp-disagreement-insult": {
+      "nodes": {
+        "start": {
+          "text": "Night has fallen on the camp, and supper was eaten in silence. Earlier today, {actor} did something {other} could not stomach, and said so in front of everyone. The words still hang in the cold air. {other} sits apart, wrapped in a cloak, staring at nothing. The fire needs feeding, and only one of them is close to the wood.",
+          "options": {
+            "talk": "Bring wood and speak",
+            "rest": "Feed the fire and say nothing"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} brings an armful of wood and sits down nearby. {other} does not move away."
+            },
+            "rest": {
+              "auto": "{actor} feeds the fire and goes to bed. The silence stays with {other}."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} watches the new wood catch. The words come slowly, then all at once.",
+          "dialogue": [
+            ["other", "“I could not believe what I saw today.”"],
+            ["other", "“Is that who we are now?”"]
+          ],
+          "options": {
+            "o-ask": "“Tell me what you saw.”",
+            "o-warm": "“You were right to speak up.”",
+            "o-press": "“You do not know the whole of it.”",
+            "o-leave": "“I am not going to apologise.”"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} takes a breath and starts at the beginning. It will take a while."
+            },
+            "o-warm": {
+              "auto": "{other} blinks, caught off guard. The cloak loosens a little."
+            },
+            "o-press": {
+              "critical-success": "{other} hesitates. There was something missing, and it shows.",
+              "success": "{other} listens, not convinced, but listening. It is more than nothing.",
+              "failure": "{other} laughs without humour. That is what everyone says.",
+              "critical-failure": "{other} gets up and walks to the far side of the camp. The words have made it worse."
+            },
+            "o-leave": {
+              "auto": "{actor} says no more. {other} turns back to the dark."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} pulls the cloak tighter. The voice is flat.",
+          "dialogue": [
+            ["other", "“Maybe I said too much. Maybe not enough.”"],
+            ["other", "“I do not know if I can just forget it.”"]
+          ],
+          "options": {
+            "g-promise": "“I will not do it again. You have my word.”",
+            "g-press": "“Then do not forget. Tell me why it mattered.”",
+            "g-silent": "“I will stay here anyway.”",
+            "g-leave": "“Sleep. We will see in the morning.”"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} looks long at {actor}, then nods once. Words can be kept."
+            },
+            "g-press": {
+              "critical-success": "{other} sits up straighter. Very well: here is why.",
+              "success": "{other} sighs and starts to explain. It comes out haltingly.",
+              "failure": "{other} shakes the head. Not tonight.",
+              "critical-failure": "{other} turns away for good. The wound is deeper now."
+            },
+            "g-silent": {
+              "auto": "{actor} stays. After a while, {other} stops pretending to sleep."
+            },
+            "g-leave": {
+              "auto": "{actor} goes to bed. The cold settles between them."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} lets the cloak fall open. In the firelight, the anger looks more like hurt.",
+          "dialogue": [
+            [
+              "other",
+              "“It reminded me of someone. Someone I swore I would never follow again.”"
+            ],
+            ["other", "“That is why I shouted.”"]
+          ],
+          "options": {
+            "x-listen": "“Tell me about them.”",
+            "x-share": "“I have been someone I did not like, too.”",
+            "x-probe": "“Is that the only reason?”",
+            "x-leave": "“Thank you for telling me.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} listens to the whole story without a word. The anger has nowhere left to hide."
+            },
+            "x-share": {
+              "auto": "{other} looks up, startled, then almost smiles. Two people who know the same shame."
+            },
+            "x-probe": {
+              "critical-success": "{other} talks until the fire is low, and lets go of the old anger with the new. The camp is quiet and warm.",
+              "success": "{other} admits there was more, and feels lighter for it. The shoulders drop a little.",
+              "failure": "{other} shrugs. That is enough for tonight.",
+              "critical-failure": "{other} stiffens: that was too much to ask. The night ends colder."
+            },
+            "x-leave": {
+              "auto": "{actor} lets the moment rest. It is enough."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The fire burns down, and the talk with it.",
+        "critical-success": "By the fire, something has eased for good.",
+        "success": "The talk ends better than it began.",
+        "failure": "The talk ends where it started, or a little worse.",
+        "critical-failure": "The talk ends colder than the night."
+      },
+      "leave": [
+        "The embers settle, and the night goes on.",
+        "Someone feeds the fire one last time. The dark is quiet again."
+      ]
+    },
+    "camp-disagreement-share": {
+      "nodes": {
+        "start": {
+          "text": "The company is camped by a stream, and the day’s takings are spread on a blanket. {other} has been counting them, and recounting them, with a face like a closed door. The split was {actor}’s idea, and it was not an even one. Nobody else wants to be part of this. The coins glint in the firelight.",
+          "options": {
+            "talk": "Sit by the blanket and talk",
+            "rest": "Leave the coins where they are"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} kneels by the blanket. {other} stops counting."
+            },
+            "rest": {
+              "auto": "{actor} rolls into a blanket for the night. The coins stay spread out until dawn."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} pushes a small pile forward with one finger. It is not a gift.",
+          "dialogue": [
+            ["other", "“This is my share. Look at it.”"],
+            ["other", "“I took the same risks as anyone.”"]
+          ],
+          "options": {
+            "o-ask": "“What would be fair, to you?”",
+            "o-warm": "“You are right. It was not even.”",
+            "o-press": "“Some of us carried more today.”",
+            "o-leave": "“Take it or leave it.”"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} looks at the coins, then at {actor}. The answer is coming."
+            },
+            "o-warm": {
+              "auto": "{other} sits back, surprised. The door opens a crack."
+            },
+            "o-press": {
+              "critical-success": "{other} starts to argue, then stops. There is some truth in it.",
+              "success": "{other} shrugs. Maybe. Maybe not.",
+              "failure": "{other} snorts. That is what people say when they take more.",
+              "critical-failure": "{other} sweeps the coins into a purse and walks off. The stream is louder than the camp."
+            },
+            "o-leave": {
+              "auto": "{actor} turns away. {other} counts the coins one more time, alone."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} stacks the coins in neat little towers. Each one is a reproach.",
+          "dialogue": [
+            ["other", "“It is not the money. Not only.”"],
+            ["other", "“It is that nobody asked me.”"]
+          ],
+          "options": {
+            "g-promise": "“Next time, we split it together.”",
+            "g-press": "“Then tell me what it is.”",
+            "g-silent": "“I will wait as long as it takes.”",
+            "g-leave": "“Let us sleep on it.”"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} nods slowly. Together, then."
+            },
+            "g-press": {
+              "critical-success": "{other} knocks over a tower and laughs. Fine: here it is.",
+              "success": "{other} sighs. All right.",
+              "failure": "{other} shakes the head. Not tonight.",
+              "critical-failure": "{other} pockets everything and turns away. It is about more than money now."
+            },
+            "g-silent": {
+              "auto": "{actor} waits. The towers stay standing, and the silence softens."
+            },
+            "g-leave": {
+              "auto": "{actor} goes to bed. The coins clink behind."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} lets the coins slide back into a heap. For a moment, nobody says anything.",
+          "dialogue": [
+            [
+              "other",
+              "“Where I come from, the one who split was the one who ruled.”"
+            ],
+            ["other", "“I swore I would not be ruled again.”"]
+          ],
+          "options": {
+            "x-listen": "“Tell me about that.”",
+            "x-share": "“I do not want to rule anyone.”",
+            "x-probe": "“Is there something else?”",
+            "x-leave": "“Let us leave it there.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} listens to the end. The old anger has a name now, and it is not {actor}."
+            },
+            "x-share": {
+              "auto": "{other} looks long at {actor}, then smiles. That is good to hear."
+            },
+            "x-probe": {
+              "critical-success": "{other} talks for a long time, and the heap of coins is forgotten. By the end, they are only coins.",
+              "success": "{other} admits there was more to it. Saying it helps.",
+              "failure": "{other} shrugs. Some things stay.",
+              "critical-failure": "{other} stiffens. The question went too far."
+            },
+            "x-leave": {
+              "auto": "{actor} lets it rest. It is enough for tonight."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The fire burns down, and the talk with it.",
+        "critical-success": "By the fire, something has eased for good.",
+        "success": "The talk ends better than it began.",
+        "failure": "The talk ends where it started, or a little worse.",
+        "critical-failure": "The talk ends colder than the night."
+      },
+      "leave": [
+        "The embers settle, and the night goes on.",
+        "Someone feeds the fire one last time. The dark is quiet again."
+      ]
+    },
+    "camp-confidence-oath": {
+      "nodes": {
+        "start": {
+          "text": "The camp is quiet, and only two are still awake. {other} has been turning a ring on one finger all evening, the way people do with something heavy. Over the last days, {other} and {actor} have grown close, closer than either expected. Tonight the ring comes off and is set on a stone between them. It is an invitation, or a warning.",
+          "options": {
+            "talk": "Ask about the ring",
+            "rest": "Leave the ring be"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} looks at the ring, then at {other}. The question does not need saying."
+            },
+            "rest": {
+              "auto": "{actor} lies back and watches the stars. After a while, the ring goes back on."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} picks up the ring and turns it in the firelight. The words are a long time coming.",
+          "dialogue": [
+            ["other", "“I made a promise once, with this on my hand.”"],
+            ["other", "“I have never told anyone what it was.”"]
+          ],
+          "options": {
+            "o-ask": "“Will you tell me?”",
+            "o-warm": "“Whatever it was, I am glad you are here.”",
+            "o-press": "“Promises can be heavy. Put it down.”",
+            "o-leave": "“You do not have to say.”"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} nods slowly. Yes, perhaps."
+            },
+            "o-warm": {
+              "auto": "{other} smiles, and the ring stops turning. Something has been heard."
+            },
+            "o-press": {
+              "critical-success": "{other} laughs softly. Heavy, yes, and set down at last.",
+              "success": "{other} considers it. Maybe it can be put down.",
+              "failure": "{other} closes the hand around the ring. Not that easily.",
+              "critical-failure": "{other} puts the ring back on and turns away. The moment has passed."
+            },
+            "o-leave": {
+              "auto": "{actor} lets it be. {other} sits with the ring a while longer."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} weighs the ring in one palm. The fire pops.",
+          "dialogue": [
+            ["other", "“If I tell you, you will look at me differently.”"],
+            ["other", "“I like how you look at me now.”"]
+          ],
+          "options": {
+            "g-promise": "“Nothing you say will change that. I promise.”",
+            "g-press": "“Try me.”",
+            "g-silent": "“I can wait.”",
+            "g-leave": "“Another night, then.”"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} looks a long time at {actor}, then nods. A promise will do."
+            },
+            "g-press": {
+              "critical-success": "{other} laughs. All right, then.",
+              "success": "{other} takes a breath. Here it is.",
+              "failure": "{other} shakes the head. Not yet.",
+              "critical-failure": "{other} pockets the ring. That door is shut tonight."
+            },
+            "g-silent": {
+              "auto": "{actor} waits. In the quiet, the words find their way."
+            },
+            "g-leave": {
+              "auto": "{actor} lies down. The ring catches the light one last time."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} sets the ring on the stone again, and this time leaves it there. The fire is the only witness.",
+          "dialogue": [
+            ["other", "“I promised to come back for someone. I never did.”"],
+            ["other", "“That is the whole of it. That is what I carry.”"]
+          ],
+          "options": {
+            "x-listen": "“Thank you for telling me.”",
+            "x-share": "“I left someone behind too.”",
+            "x-probe": "“Could you still go back?”",
+            "x-leave": "“Sleep. I am here.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} listens to all of it, and says nothing that would make it smaller. The ring stays on the stone."
+            },
+            "x-share": {
+              "auto": "{other} looks up, and something passes between them. Two people carrying the same kind of weight."
+            },
+            "x-probe": {
+              "critical-success": "{other} thinks about it for a long time, and the answer is yes. Something heavy has a way to be set down.",
+              "success": "{other} says perhaps, and it sounds like hope. That is new.",
+              "failure": "{other} shakes the head. It is too late for that.",
+              "critical-failure": "{other} flinches. The question opened the wound instead."
+            },
+            "x-leave": {
+              "auto": "{actor} stays close. That is enough."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The fire burns down, and the talk with it.",
+        "critical-success": "By the fire, something has eased for good.",
+        "success": "The talk ends better than it began.",
+        "failure": "The talk ends where it started, or a little worse.",
+        "critical-failure": "The talk ends colder than the night."
+      },
+      "leave": [
+        "The embers settle, and the night goes on.",
+        "Someone feeds the fire one last time. The dark is quiet again."
+      ]
+    },
+    "camp-confidence-mourning": {
+      "nodes": {
+        "start": {
+          "text": "Someone the company lost is not here tonight, and the fire feels too big. {other} has set out an extra cup by habit, and now cannot bring themselves to put it away. {actor} sees the cup, and sees {other} see it. The others have gone to sleep early, as if by agreement. The wind moves the empty cup a little on its stone.",
+          "options": {
+            "talk": "Pour something into the extra cup",
+            "rest": "Leave the cup and go to sleep"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} fills the extra cup and sets it back down. {other} lets out a breath that sounds almost like a laugh."
+            },
+            "rest": {
+              "auto": "{actor} goes to bed. The cup stays out all night."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} looks at the full cup for a long moment. The voice is rough.",
+          "dialogue": [
+            ["other", "“I keep thinking I will hear that laugh again.”"],
+            ["other", "“Stupid, isn’t it?”"]
+          ],
+          "options": {
+            "o-ask": "“What do you remember most?”",
+            "o-warm": "“It is not stupid. I keep listening too.”",
+            "o-press": "“We have to keep moving. That is what they would want.”",
+            "o-leave": "“Let us not talk about it tonight.”"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} thinks, and the beginning of a smile shows. There is a lot to remember."
+            },
+            "o-warm": {
+              "auto": "{other} nods, eyes bright. So it is not only me."
+            },
+            "o-press": {
+              "critical-success": "{other} laughs, really laughs. Yes, that is exactly what they would say.",
+              "success": "{other} nods slowly. Perhaps.",
+              "failure": "{other} turns away. Too soon for that.",
+              "critical-failure": "{other} stands and walks into the dark. The cup is knocked over on the way."
+            },
+            "o-leave": {
+              "auto": "{actor} goes quiet. {other} keeps looking at the cup."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} turns the cup on its stone, around and around. The silence is thick.",
+          "dialogue": [
+            ["other", "“I should have been closer when it happened.”"],
+            ["other", "“I keep going over it.”"]
+          ],
+          "options": {
+            "g-promise": "“Nobody could have done more. I am sure of it.”",
+            "g-press": "“Tell me what you keep going over.”",
+            "g-silent": "“I will sit here with you.”",
+            "g-leave": "“Get some sleep. It will be there tomorrow.”"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} looks up, wanting to believe it. Almost."
+            },
+            "g-press": {
+              "critical-success": "{other} talks, and the story comes out whole for the first time. It is terrible and it is a relief.",
+              "success": "{other} tells some of it. It is a start.",
+              "failure": "{other} shakes the head. Not yet.",
+              "critical-failure": "{other} pushes the cup away. That hurt more than it helped."
+            },
+            "g-silent": {
+              "auto": "{actor} stays. After a while, {other} leans a little closer."
+            },
+            "g-leave": {
+              "auto": "{actor} goes to bed. The cup stays turning."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} lifts the cup and drinks from it, a small toast to no one. Then the voice drops.",
+          "dialogue": [
+            [
+              "other",
+              "“There is something I never told them. Something about me.”"
+            ],
+            ["other", "“I suppose I could tell you instead.”"]
+          ],
+          "options": {
+            "x-listen": "“I am listening.”",
+            "x-share": "“I have one of those too. Shall we trade?”",
+            "x-probe": "“What would you have said?”",
+            "x-leave": "“You do not have to.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} listens, and {other} says the thing that was never said. It is lighter in the open."
+            },
+            "x-share": {
+              "auto": "{other} laughs, wet-eyed. A trade, then, by the fire."
+            },
+            "x-probe": {
+              "critical-success": "{other} says it all, and the grief changes shape. It is still there, but it can be carried.",
+              "success": "{other} says it, haltingly. It helps.",
+              "failure": "{other} shakes the head. Not tonight.",
+              "critical-failure": "{other} closes up again. The question touched the wrong place."
+            },
+            "x-leave": {
+              "auto": "{actor} lets it rest. The cup stays full."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The fire burns down, and the talk with it.",
+        "critical-success": "By the fire, something has eased for good.",
+        "success": "The talk ends better than it began.",
+        "failure": "The talk ends where it started, or a little worse.",
+        "critical-failure": "The talk ends colder than the night."
+      },
+      "leave": [
+        "The embers settle, and the night goes on.",
+        "Someone feeds the fire one last time. The dark is quiet again."
+      ]
+    },
+    "camp-confidence-letter": {
+      "nodes": {
+        "start": {
+          "text": "By the fire, {other} is writing a letter, and has been for an hour. Every few lines the page is torn out and fed to the flames. {actor} has counted five pages so far. Nobody else is awake to see it. The ink is nearly gone.",
+          "options": {
+            "talk": "Ask who the letter is for",
+            "rest": "Let the letter burn in peace"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} sits down nearby. {other} covers the page, then slowly uncovers it."
+            },
+            "rest": {
+              "auto": "{actor} turns over to sleep. Another page crackles in the fire."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} looks at the half-written page. It is hard to tell if the face is red from the fire.",
+          "dialogue": [
+            ["other", "“It is for someone who does not know I am alive.”"],
+            ["other", "“I cannot find the first line.”"]
+          ],
+          "options": {
+            "o-ask": "“Who are they?”",
+            "o-warm": "“Maybe I can help with the first line.”",
+            "o-press": "“Then send it blank. They will understand.”",
+            "o-leave": "“It can wait.”"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} thinks a moment. Yes, perhaps it can be said."
+            },
+            "o-warm": {
+              "auto": "{other} smiles, a little lost. Help would be welcome."
+            },
+            "o-press": {
+              "critical-success": "{other} laughs: a blank letter, why not? It is a start.",
+              "success": "{other} considers it. Maybe.",
+              "failure": "{other} frowns. That is not how it works.",
+              "critical-failure": "{other} crumples the page and throws it in the fire. That did not help."
+            },
+            "o-leave": {
+              "auto": "{actor} says no more. {other} starts another page."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} holds the pen above the page, not writing. A drop of ink falls and spreads.",
+          "dialogue": [
+            [
+              "other",
+              "“If they knew what I have done since, they would not want a letter.”"
+            ],
+            ["other", "“Maybe it is better this way.”"]
+          ],
+          "options": {
+            "g-promise": "“I will not tell a soul. Write it.”",
+            "g-press": "“What have you done? Tell me first.”",
+            "g-silent": "“I will keep the fire going.”",
+            "g-leave": "“Finish it tomorrow.”"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} nods. Between the two of them, then."
+            },
+            "g-press": {
+              "critical-success": "{other} puts down the pen. All right: this.",
+              "success": "{other} tells a little. Enough to go on.",
+              "failure": "{other} shakes the head. Not yet.",
+              "critical-failure": "{other} folds up the letter for good. That door is closed."
+            },
+            "g-silent": {
+              "auto": "{actor} feeds the fire. The pen starts scratching again."
+            },
+            "g-leave": {
+              "auto": "{actor} goes to sleep. The ink runs out before the letter does."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} hands the page across the fire. On it is a single line, and a name.",
+          "dialogue": [
+            ["other", "“That is who I was. Before.”"],
+            ["other", "“Nobody here knows that name.”"]
+          ],
+          "options": {
+            "x-listen": "“I will keep it safe.”",
+            "x-share": "“Then here is mine, from before.”",
+            "x-probe": "“Why did you leave it?”",
+            "x-leave": "“Thank you.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} reads the name and gives the page back. {other} looks lighter, as if carrying it alone was the heavy part."
+            },
+            "x-share": {
+              "auto": "{other} hears the other name and laughs, surprised. Two old names, traded by the fire."
+            },
+            "x-probe": {
+              "critical-success": "{other} tells the whole story of that name, and by the end, the letter writes itself. The ink lasts just long enough.",
+              "success": "{other} tells part of it, and it is enough to finish the letter. The pen moves again.",
+              "failure": "{other} shrugs. Some reasons stay.",
+              "critical-failure": "{other} takes the page back quickly. That was the wrong question."
+            },
+            "x-leave": {
+              "auto": "{actor} lets it be. The letter stays unfinished, but no longer secret."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The fire burns down, and the talk with it.",
+        "critical-success": "By the fire, something has eased for good.",
+        "success": "The talk ends better than it began.",
+        "failure": "The talk ends where it started, or a little worse.",
+        "critical-failure": "The talk ends colder than the night."
+      },
+      "leave": [
+        "The embers settle, and the night goes on.",
+        "Someone feeds the fire one last time. The dark is quiet again."
+      ]
+    },
+    "camp-reconciliation-bread": {
+      "nodes": {
+        "start": {
+          "text": "The company has camped early, worn out by a long day. The last words between {actor} and {other} were sharp ones, said on the road and not taken back. Now {other} sits alone, breaking a loaf into pieces too small to eat. Half the loaf is clearly meant for someone. The others pretend to be busy with the tents.",
+          "options": {
+            "talk": "Take the other half of the bread",
+            "rest": "Leave the bread and the quarrel for now"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} sits down and takes the half loaf. {other} does not say anything, but does not take it back either."
+            },
+            "rest": {
+              "auto": "{actor} eats alone by the tents. The half loaf goes stale on its stone."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} keeps breaking crumbs off the crust. The words come out to the bread more than to {actor}.",
+          "dialogue": [
+            ["other", "“I said things on the road. So did you.”"],
+            ["other", "“I do not even remember how it started.”"]
+          ],
+          "options": {
+            "o-ask": "“Neither do I. Does it matter?”",
+            "o-warm": "“I was wrong to say what I said.”",
+            "o-press": "“You started it, you know.”",
+            "o-leave": "“Let us just eat.”"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} thinks about it, and almost smiles. Perhaps it does not."
+            },
+            "o-warm": {
+              "auto": "{other} looks up quickly. That was not what was expected, and it helps."
+            },
+            "o-press": {
+              "critical-success": "{other} laughs despite everything. All right, maybe so, and maybe not.",
+              "success": "{other} shrugs. Maybe. It hardly matters now.",
+              "failure": "{other} drops the bread. That is not how this was meant to go.",
+              "critical-failure": "{other} stands up and walks off. The bread is left in the dirt."
+            },
+            "o-leave": {
+              "auto": "{actor} eats in silence. {other} watches, unsure."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} holds out a crumb, then takes it back. It is hard to know where to start.",
+          "dialogue": [
+            ["other", "“I do not like being angry with you.”"],
+            ["other", "“But I am not ready to say it was nothing.”"]
+          ],
+          "options": {
+            "g-promise": "“Then let us say it was something, and it is over.”",
+            "g-press": "“Tell me what hurt.”",
+            "g-silent": "“I can sit here as long as you like.”",
+            "g-leave": "“Tomorrow, then.”"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} turns it over, then nods. Something, and over: that will do."
+            },
+            "g-press": {
+              "critical-success": "{other} lets out a breath and tells it plainly. It is shorter than expected.",
+              "success": "{other} says a few words about it. That is enough.",
+              "failure": "{other} shakes the head. Not tonight.",
+              "critical-failure": "{other} turns away. The hurt is not ready to be named."
+            },
+            "g-silent": {
+              "auto": "{actor} waits. The crumbs stop falling."
+            },
+            "g-leave": {
+              "auto": "{actor} leaves the bread. The quarrel stays for another day."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} hands over the bigger piece without a word. Then the words come anyway.",
+          "dialogue": [
+            [
+              "other",
+              "“You are the one I would want beside me in a bad spot.”"
+            ],
+            ["other", "“That is why it stung.”"]
+          ],
+          "options": {
+            "x-listen": "“Same for me. That is why I snapped.”",
+            "x-share": "“I will try to remember that, next time.”",
+            "x-probe": "“Is there anything else under it?”",
+            "x-leave": "“Eat. You will need it.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} listens and nods, and the bread is eaten together. The quarrel is as good as forgotten."
+            },
+            "x-share": {
+              "auto": "{other} smiles over the bread. A promise is a good thing to share with supper."
+            },
+            "x-probe": {
+              "critical-success": "{other} talks about more than the quarrel, and by the end, both are laughing. The tents are quiet and warm.",
+              "success": "{other} admits a little more. It helps to say it.",
+              "failure": "{other} shakes the head. That is all there is.",
+              "critical-failure": "{other} goes stiff. The question dug too deep, and the warmth goes."
+            },
+            "x-leave": {
+              "auto": "{actor} eats. That says enough."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The fire burns down, and the talk with it.",
+        "critical-success": "By the fire, something has eased for good.",
+        "success": "The talk ends better than it began.",
+        "failure": "The talk ends where it started, or a little worse.",
+        "critical-failure": "The talk ends colder than the night."
+      },
+      "leave": [
+        "The embers settle, and the night goes on.",
+        "Someone feeds the fire one last time. The dark is quiet again."
+      ]
+    },
+    "camp-reconciliation-debt": {
+      "nodes": {
+        "start": {
+          "text": "The company has made camp after a hard day, and {other} still has a bandage where {actor}’s hands held the wound closed. Neither has mentioned it. Gratitude can be harder to carry than a grudge, and {other} has been prickly all evening. Now {other} brings over two bowls of stew and sets one down without a word. It is clearly meant to say something.",
+          "options": {
+            "talk": "Thank them for the stew",
+            "rest": "Eat and say nothing"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} says thanks, and {other} grunts. But neither of them leaves."
+            },
+            "rest": {
+              "auto": "{actor} eats in silence and goes to bed. The bowl is returned clean, which is something."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} stirs the stew and does not eat. Then it comes out in a rush.",
+          "dialogue": [
+            ["other", "“You should not have come back for me.”"],
+            ["other", "“I do not like owing anyone.”"]
+          ],
+          "options": {
+            "o-ask": "“Why does it bother you so much?”",
+            "o-warm": "“You would have done the same for me.”",
+            "o-press": "“Then pay me back by staying alive.”",
+            "o-leave": "“Eat your stew.”"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} frowns, thinking. That is a fair question."
+            },
+            "o-warm": {
+              "auto": "{other} looks down at the bowl. Yes, that is true, and it changes things."
+            },
+            "o-press": {
+              "critical-success": "{other} laughs, really laughs. That is a debt that can be paid.",
+              "success": "{other} nods slowly. That is a way to see it.",
+              "failure": "{other} scowls. It is not that simple.",
+              "critical-failure": "{other} puts the bowl down and walks off. The words landed wrong."
+            },
+            "o-leave": {
+              "auto": "{actor} eats. {other} eats too, eventually."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} picks at the bandage. Each word costs something.",
+          "dialogue": [
+            ["other", "“The last person I owed took everything from me.”"],
+            ["other", "“I swore I would never owe anyone again.”"]
+          ],
+          "options": {
+            "g-promise": "“I will never ask you for anything. I promise.”",
+            "g-press": "“Tell me about that person.”",
+            "g-silent": "“I am not going anywhere.”",
+            "g-leave": "“It can wait.”"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} looks up, searching for a lie, and finds none. The shoulders ease."
+            },
+            "g-press": {
+              "critical-success": "{other} tells it, all of it, and it is shorter than expected. The bandage is forgotten.",
+              "success": "{other} tells some of it. That is enough for now.",
+              "failure": "{other} shakes the head. Not yet.",
+              "critical-failure": "{other} gets up and goes to bed. The old wound is too raw."
+            },
+            "g-silent": {
+              "auto": "{actor} stays. In the quiet, {other} finishes the stew."
+            },
+            "g-leave": {
+              "auto": "{actor} goes to bed. The stew goes cold."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} sets the bowl down and holds out a hand. It is awkward, and it is meant.",
+          "dialogue": [
+            ["other", "“Thank you. There. I said it.”"],
+            ["other", "“It was not so hard after all.”"]
+          ],
+          "options": {
+            "x-listen": "“You are welcome. Truly.”",
+            "x-share": "“Next time, it might be you pulling me out.”",
+            "x-probe": "“Was it ever really about owing?”",
+            "x-leave": "“Get some sleep.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} takes the hand and holds it a moment. The old prickliness is gone."
+            },
+            "x-share": {
+              "auto": "{other} grins. That is a deal worth making."
+            },
+            "x-probe": {
+              "critical-success": "{other} thinks, and admits it was about trust, not debt. Saying it makes the camp feel warmer.",
+              "success": "{other} shrugs and smiles. Maybe not, in the end.",
+              "failure": "{other} shakes the head. It was, and it is.",
+              "critical-failure": "{other} pulls the hand back. The question spoiled it."
+            },
+            "x-leave": {
+              "auto": "{actor} lets it be. The bandage will heal."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The fire burns down, and the talk with it.",
+        "critical-success": "By the fire, something has eased for good.",
+        "success": "The talk ends better than it began.",
+        "failure": "The talk ends where it started, or a little worse.",
+        "critical-failure": "The talk ends colder than the night."
+      },
+      "leave": [
+        "The embers settle, and the night goes on.",
+        "Someone feeds the fire one last time. The dark is quiet again."
+      ]
+    },
+    "camp-reconciliation-stars": {
+      "nodes": {
+        "start": {
+          "text": "The night is clear, and the company has camped on a hilltop. {other} lies on a blanket counting stars, or pretending to. For days now, {other} and {actor} have spoken only of the road. There was no quarrel, just a cooling, the way a fire cools when nobody feeds it. There is room on the blanket.",
+          "options": {
+            "talk": "Lie down and count stars too",
+            "rest": "Leave the stars for another night"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} lies down on the other half of the blanket. {other} shifts a little to make room."
+            },
+            "rest": {
+              "auto": "{actor} goes to the tent. Behind, {other} keeps counting alone."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} points at a cluster of stars. The voice is careful.",
+          "dialogue": [
+            ["other", "“My grandmother had a name for those. I forget it.”"],
+            ["other", "“We used to talk more, you and I.”"]
+          ],
+          "options": {
+            "o-ask": "“What happened, do you think?”",
+            "o-warm": "“I have missed it.”",
+            "o-press": "“The road takes everything. You know that.”",
+            "o-leave": "“It is late.”"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} thinks, eyes on the sky. The answer is a long time coming."
+            },
+            "o-warm": {
+              "auto": "{other} turns, surprised and pleased. That is good to hear."
+            },
+            "o-press": {
+              "critical-success": "{other} laughs. Yes, the road, and now the road can wait.",
+              "success": "{other} sighs. Maybe that is all it was.",
+              "failure": "{other} turns back to the stars. That is not an answer.",
+              "critical-failure": "{other} rolls up the blanket and goes to bed. The hilltop is cold."
+            },
+            "o-leave": {
+              "auto": "{actor} goes quiet. The stars wheel overhead."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} keeps looking up. The silence is not hostile, just long.",
+          "dialogue": [
+            ["other", "“I thought maybe you had tired of me.”"],
+            ["other", "“People do.”"]
+          ],
+          "options": {
+            "g-promise": "“Never. I promise you that.”",
+            "g-press": "“Why would you think so?”",
+            "g-silent": "“I will stay here a while.”",
+            "g-leave": "“Let us talk tomorrow.”"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} turns, and smiles in the dark. That was needed."
+            },
+            "g-press": {
+              "critical-success": "{other} laughs at the question. Fair enough, it was a silly thought.",
+              "success": "{other} explains, a little. It makes sense.",
+              "failure": "{other} shrugs. Not tonight.",
+              "critical-failure": "{other} rolls over. The question hurt more than it helped."
+            },
+            "g-silent": {
+              "auto": "{actor} stays. The stars do the talking."
+            },
+            "g-leave": {
+              "auto": "{actor} goes to bed. The hilltop is quiet."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} reaches over and taps a star. The careful voice is gone.",
+          "dialogue": [
+            ["other", "“That one. That is ours, from now on.”"],
+            ["other", "“So we remember this night.”"]
+          ],
+          "options": {
+            "x-listen": "“Ours, then.”",
+            "x-share": "“And that one is the road we came by.”",
+            "x-probe": "“What else should we remember?”",
+            "x-leave": "“Goodnight.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} looks at the star and nods. Something cooled is warm again."
+            },
+            "x-share": {
+              "auto": "{other} laughs and picks another. The sky fills with names."
+            },
+            "x-probe": {
+              "critical-success": "{other} names star after star, each one a day on the road. By the end, the cooling is forgotten.",
+              "success": "{other} names a few. It is enough.",
+              "failure": "{other} shrugs. Just this one.",
+              "critical-failure": "{other} goes quiet. That spoiled it a little."
+            },
+            "x-leave": {
+              "auto": "{actor} closes both eyes. The star stays where it is."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The fire burns down, and the talk with it.",
+        "critical-success": "By the fire, something has eased for good.",
+        "success": "The talk ends better than it began.",
+        "failure": "The talk ends where it started, or a little worse.",
+        "critical-failure": "The talk ends colder than the night."
+      },
+      "leave": [
+        "The embers settle, and the night goes on.",
+        "Someone feeds the fire one last time. The dark is quiet again."
+      ]
+    },
+    "camp-rivalry-arms": {
+      "nodes": {
+        "start": {
+          "text": "Around the fire, the talk has turned to the last fight, as it always does. {other} is telling it loudly, and in this telling, {other} did most of the work. {actor} remembers it differently, and everyone can see it. A practice post stands at the edge of the camp, scarred by old blades. {other} glances at it, then at {actor}, with a grin.",
+          "options": {
+            "talk": "Set the story straight",
+            "rest": "Let the story go unanswered"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} clears the throat loudly. The grin across the fire gets wider."
+            },
+            "rest": {
+              "auto": "{actor} lets the story run its course. {other} looks almost disappointed."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} spreads both hands, all innocence. The others settle in to watch.",
+          "dialogue": [
+            ["other", "“Go on, then. Tell them how it really went.”"],
+            ["other", "“I am sure your version is very different.”"]
+          ],
+          "options": {
+            "o-ask": "“Why do you need to win every story?”",
+            "o-warm": "“You fought well. I will give you that.”",
+            "o-press": "“Let the post decide. Three strikes each.”",
+            "o-leave": "“I have nothing to prove.”"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} pauses, the grin slipping a little. That is a real question."
+            },
+            "o-warm": {
+              "auto": "{other} blinks, then bows with a flourish. Flattery disarms faster than steel."
+            },
+            "o-press": {
+              "critical-success": "The strikes bite deep, three for three. {other} laughs and raises both hands in defeat.",
+              "success": "The strikes are even, more or less. {other} claps a hand on a shoulder.",
+              "failure": "{other} wins the strikes, and makes sure everyone sees. It stings.",
+              "critical-failure": "A strike goes wide and nearly takes a tent pole. {other} stops laughing, and so does everyone else."
+            },
+            "o-leave": {
+              "auto": "{actor} shrugs. {other} goes back to the story, a little quieter."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} picks up a stick and turns it like a blade. The grin is thinner now.",
+          "dialogue": [
+            ["other", "“Someone has to be the best. Why not me?”"],
+            ["other", "“Or do you want it?”"]
+          ],
+          "options": {
+            "g-promise": "“We can both be good. Next fight, side by side.”",
+            "g-press": "“Say what really bothers you.”",
+            "g-silent": "“I will just sit here.”",
+            "g-leave": "“Another night.”"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} thinks about it, then nods. Side by side, then."
+            },
+            "g-press": {
+              "critical-success": "{other} laughs and tosses the stick away. Fine, here is the truth.",
+              "success": "{other} sighs. All right.",
+              "failure": "{other} shakes the head. Not tonight.",
+              "critical-failure": "{other} snaps the stick in two. The rivalry burns hotter."
+            },
+            "g-silent": {
+              "auto": "{actor} waits. The stick goes still."
+            },
+            "g-leave": {
+              "auto": "{actor} goes to bed. The story goes on without them."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} sits down heavily, the bluster gone. The fire crackles.",
+          "dialogue": [
+            ["other", "“Where I trained, the second best got nothing.”"],
+            ["other", "“I suppose I never stopped counting.”"]
+          ],
+          "options": {
+            "x-listen": "“Nobody is counting here.”",
+            "x-share": "“I was trained the same way.”",
+            "x-probe": "“Is that the only reason?”",
+            "x-leave": "“Rest. You earned it.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} says it plainly, and {other} hears it. The counting stops, at least for tonight."
+            },
+            "x-share": {
+              "auto": "{other} looks up, startled, then laughs. Two old students of the same hard school."
+            },
+            "x-probe": {
+              "critical-success": "{other} talks about the training yard for a long time, and some old bruises fade. The rivalry is a game again.",
+              "success": "{other} admits there was more. It helps.",
+              "failure": "{other} shrugs. That is all.",
+              "critical-failure": "{other} bristles. That was one question too many."
+            },
+            "x-leave": {
+              "auto": "{actor} lets it rest. The fire burns low."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The fire burns down, and the talk with it.",
+        "critical-success": "By the fire, something has eased for good.",
+        "success": "The talk ends better than it began.",
+        "failure": "The talk ends where it started, or a little worse.",
+        "critical-failure": "The talk ends colder than the night."
+      },
+      "leave": [
+        "The embers settle, and the night goes on.",
+        "Someone feeds the fire one last time. The dark is quiet again."
+      ]
+    },
+    "camp-rivalry-sparks": {
+      "nodes": {
+        "start": {
+          "text": "The company has camped in a ruin, and {other} has been showing off. Small lights dance over the fire, a gift or a spell, and the others clap. {other} turns to {actor} with a raised eyebrow, as if to say: your turn. There is a dare in the air, and an old competition behind it. The lights spin faster.",
+          "options": {
+            "talk": "Answer the dare",
+            "rest": "Clap and go to sleep"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} steps closer to the fire. {other} smiles, the challenge accepted."
+            },
+            "rest": {
+              "auto": "{actor} claps politely and lies down. The lights go out one by one."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} lets the lights settle on the stones. The smile has an edge.",
+          "dialogue": [
+            ["other", "“Well? Or have you forgotten how?”"],
+            ["other", "“I have been practising, you know.”"]
+          ],
+          "options": {
+            "o-ask": "“Why does it matter who is better?”",
+            "o-warm": "“They are beautiful. Really.”",
+            "o-press": "“Watch this, then.”",
+            "o-leave": "“Not tonight.”"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} pauses, caught off guard. It is a good question."
+            },
+            "o-warm": {
+              "auto": "{other} blinks, then blushes in the firelight. That was unexpected."
+            },
+            "o-press": {
+              "critical-success": "The answer lights up the whole ruin, and the others gasp. {other} laughs and bows.",
+              "success": "Both displays are fine, and the others cheer both. Nobody wins, and nobody minds.",
+              "failure": "The display sputters out, and {other} is gracious about it. Barely.",
+              "critical-failure": "The display goes wrong and singes someone’s sleeve. The fun is over."
+            },
+            "o-leave": {
+              "auto": "{actor} shakes the head. {other} shrugs and lets the lights fade."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} gathers the lights back into one palm. The edge is still there.",
+          "dialogue": [
+            ["other", "“You always did think you were the clever one.”"],
+            ["other", "“Maybe I wanted to prove you wrong.”"]
+          ],
+          "options": {
+            "g-promise": "“You do not have to prove anything to me.”",
+            "g-press": "“What else is there between us?”",
+            "g-silent": "“I will watch your lights a while.”",
+            "g-leave": "“Tomorrow.”"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} looks long, then lets the lights go. Something relaxes."
+            },
+            "g-press": {
+              "critical-success": "{other} laughs, really laughs. Fine, the whole of it.",
+              "success": "{other} sighs. Here it is, then.",
+              "failure": "{other} shakes the head. Not tonight.",
+              "critical-failure": "{other} snuffs the lights. The ruin goes dark and cold."
+            },
+            "g-silent": {
+              "auto": "{actor} watches. The lights grow calm."
+            },
+            "g-leave": {
+              "auto": "{actor} goes to sleep. The lights stay on a while."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} sets one small light between them and leaves it there. The edge is gone.",
+          "dialogue": [
+            ["other", "“My teacher always held you up as the example.”"],
+            ["other", "“I hated you for years before we met.”"]
+          ],
+          "options": {
+            "x-listen": "“That must have been hard.”",
+            "x-share": "“My teacher did the same with someone else.”",
+            "x-probe": "“And now?”",
+            "x-leave": "“Let us sleep.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} listens, and laughs gently at the end. The old jealousy looks small in the light."
+            },
+            "x-share": {
+              "auto": "{other} laughs out loud. Two students, both measured against someone else."
+            },
+            "x-probe": {
+              "critical-success": "{other} thinks, and admits it is admiration now. Saying so makes the light glow brighter.",
+              "success": "{other} smiles. Now is better.",
+              "failure": "{other} shrugs. Now is now.",
+              "critical-failure": "{other} looks away. Some things are still sore."
+            },
+            "x-leave": {
+              "auto": "{actor} lies back. The little light keeps watch."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The fire burns down, and the talk with it.",
+        "critical-success": "By the fire, something has eased for good.",
+        "success": "The talk ends better than it began.",
+        "failure": "The talk ends where it started, or a little worse.",
+        "critical-failure": "The talk ends colder than the night."
+      },
+      "leave": [
+        "The embers settle, and the night goes on.",
+        "Someone feeds the fire one last time. The dark is quiet again."
+      ]
+    },
+    "camp-rivalry-tale": {
+      "nodes": {
+        "start": {
+          "text": "The company has made camp at a crossroads, and travellers have joined the fire. {other} is telling a tale to the strangers, and telling it well. Halfway through, {other} looks at {actor} and says: you tell the ending, if you can. The strangers turn to look. It is a friendly trap, mostly.",
+          "options": {
+            "talk": "Take up the tale",
+            "rest": "Let the tale end without a word"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} clears the throat and leans in. {other} sits back, grinning."
+            },
+            "rest": {
+              "auto": "{actor} waves the offer away. {other} finishes the tale, to polite applause."
+            }
+          }
+        },
+        "open": {
+          "text": "The strangers wait, cups in hand. {other} raises an eyebrow.",
+          "dialogue": [
+            ["other", "“Well? They are waiting.”"],
+            ["other", "“Unless you do not know how it ends.”"]
+          ],
+          "options": {
+            "o-ask": "“Why do you always do this?”",
+            "o-warm": "“You tell it better than I ever could.”",
+            "o-press": "“Fine. Listen to this.”",
+            "o-leave": "“Not tonight.”"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} pauses, caught out. The strangers chuckle."
+            },
+            "o-warm": {
+              "auto": "{other} looks pleased despite trying not to. Flattery works."
+            },
+            "o-press": {
+              "critical-success": "{actor} tells an ending so good the strangers stand and cheer. {other} laughs loudest.",
+              "success": "The ending is solid, and the strangers nod. {other} raises a cup in salute.",
+              "failure": "The ending falls flat, and {other} rescues it with a joke. It stings.",
+              "critical-failure": "The ending turns into a muddle, and the strangers drift away. The fire is quieter."
+            },
+            "o-leave": {
+              "auto": "{actor} declines. {other} finishes, a little disappointed."
+            }
+          }
+        },
+        "guarded": {
+          "text": "The strangers have gone to bed. {other} pokes at the fire.",
+          "dialogue": [
+            ["other", "“I only wanted to see if you would rise to it.”"],
+            ["other", "“You always used to.”"]
+          ],
+          "options": {
+            "g-promise": "“I still will. Next time, I promise.”",
+            "g-press": "“What is this really about?”",
+            "g-silent": "“I will stay up with you.”",
+            "g-leave": "“Get some rest.”"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} grins. Next time, then."
+            },
+            "g-press": {
+              "critical-success": "{other} laughs and admits it all. It was never about the tale.",
+              "success": "{other} shrugs and explains. It makes sense.",
+              "failure": "{other} shakes the head. Not tonight.",
+              "critical-failure": "{other} turns away. The fun has gone sour."
+            },
+            "g-silent": {
+              "auto": "{actor} stays. The fire talks for both of them."
+            },
+            "g-leave": {
+              "auto": "{actor} goes to bed. {other} stays up alone."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} sets down the cup. The playful look is gone.",
+          "dialogue": [
+            [
+              "other",
+              "“My brother and I used to do this. Tell tales against each other.”"
+            ],
+            ["other", "“I miss it. I miss him.”"]
+          ],
+          "options": {
+            "x-listen": "“Tell me about him.”",
+            "x-share": "“I can be a poor substitute.”",
+            "x-probe": "“Where is he now?”",
+            "x-leave": "“Sleep well.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{actor} listens to stories about the brother, and laughs in the right places. The rivalry was something warmer all along."
+            },
+            "x-share": {
+              "auto": "{other} laughs, eyes wet. Not poor at all."
+            },
+            "x-probe": {
+              "critical-success": "{other} talks about the brother late into the night, and lets some of the missing go. The rivalry feels like friendship now.",
+              "success": "{other} says a little. It helps.",
+              "failure": "{other} shakes the head. Somewhere far.",
+              "critical-failure": "{other} closes up. That question went too deep."
+            },
+            "x-leave": {
+              "auto": "{actor} lets it be. The crossroads is quiet."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The fire burns down, and the talk with it.",
+        "critical-success": "By the fire, something has eased for good.",
+        "success": "The talk ends better than it began.",
+        "failure": "The talk ends where it started, or a little worse.",
+        "critical-failure": "The talk ends colder than the night."
+      },
+      "leave": [
+        "The embers settle, and the night goes on.",
+        "Someone feeds the fire one last time. The dark is quiet again."
+      ]
+    },
+    "camp-council-tracks": {
+      "nodes": {
+        "start": {
+          "text": "The company has made camp, but {other} is still crouched at the edge of the firelight, studying the ground. Twigs and stones have been laid out in a pattern only a hunter would read. {other} has been at it since dusk, muttering about the enemy’s movements. The others have gone to sleep. {actor} is the only one still awake.",
+          "options": {
+            "talk": "Crouch down beside the pattern",
+            "rest": "Leave the hunter to it"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} crouches beside the pattern. {other} moves a stone to make the picture clearer."
+            },
+            "rest": {
+              "auto": "{actor} rolls into a blanket. The pattern stays on the ground until morning."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} points at a cluster of twigs. The voice is low, as if the enemy could hear.",
+          "dialogue": [
+            [
+              "other",
+              "“They move like hunted animals. Always the same way back.”"
+            ],
+            ["other", "“I think I see where, but I am not sure.”"]
+          ],
+          "options": {
+            "o-ask": "“Show me what you see.”",
+            "o-warm": "“If anyone can read it, it is you.”",
+            "o-press": "“Just tell me where they are.”",
+            "o-leave": "“It can wait for morning.”"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} nods and starts tracing a line. The idea takes shape as the finger moves."
+            },
+            "o-warm": {
+              "auto": "{other} grins, pleased. It is good to be trusted."
+            },
+            "o-press": {
+              "critical-success": "{other} laughs and taps a stone. There, exactly there.",
+              "success": "{other} shrugs. Somewhere around here, then.",
+              "failure": "{other} frowns. It does not work that way.",
+              "critical-failure": "{other} sweeps the pattern away. The night’s work is gone."
+            },
+            "o-leave": {
+              "auto": "{actor} turns in. {other} keeps reading the ground alone."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} picks up a twig and turns it. The confidence is slipping.",
+          "dialogue": [
+            ["other", "“If I am wrong, we walk into a trap.”"],
+            ["other", "“I have been wrong before.”"]
+          ],
+          "options": {
+            "g-promise": "“Whatever you say, we decide together.”",
+            "g-press": "“Say it anyway. Half sure is better than nothing.”",
+            "g-silent": "“Take your time.”",
+            "g-leave": "“Sleep on it.”"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} nods slowly. Together, then."
+            },
+            "g-press": {
+              "critical-success": "{other} sets the twig down firmly. All right: here.",
+              "success": "{other} sighs and points. Probably here.",
+              "failure": "{other} shakes the head. Not yet.",
+              "critical-failure": "{other} throws the twig away. The trail feels colder."
+            },
+            "g-silent": {
+              "auto": "{actor} waits. {other} starts laying the twigs again."
+            },
+            "g-leave": {
+              "auto": "{actor} goes to sleep. The pattern waits."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} lays the last stone and sits back on both heels. There is a map on the ground now.",
+          "dialogue": [
+            ["other", "“Here is where I would look, if it were up to me.”"],
+            ["other", "“And here is how long I think we have.”"]
+          ],
+          "options": {
+            "x-listen": "“Tell me where.”",
+            "x-share": "“And when should we move?”",
+            "x-probe": "“Let us go over it from the start.”",
+            "x-leave": "“Enough for tonight.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{other} traces a path and {actor} follows it. A lead takes shape on the ground between them."
+            },
+            "x-share": {
+              "auto": "{other} considers the question carefully. The answer comes, plain and certain."
+            },
+            "x-probe": {
+              "critical-success": "Stone by stone, the picture fills in. By dawn, they know something they did not know at dusk.",
+              "success": "Going over it helps. A lead stands out.",
+              "failure": "The pattern goes round in circles. Nothing new.",
+              "critical-failure": "The argument over the stones lasts until dawn. The company sets off late and tired."
+            },
+            "x-leave": {
+              "auto": "{actor} lets it rest. The map stays on the ground for tomorrow."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The fire burns down, and the talk with it.",
+        "critical-success": "By the fire, something has eased for good.",
+        "success": "The talk ends better than it began.",
+        "failure": "The talk ends where it started, or a little worse.",
+        "critical-failure": "The talk ends colder than the night."
+      },
+      "leave": [
+        "The embers settle, and the night goes on.",
+        "Someone feeds the fire one last time. The dark is quiet again."
+      ]
+    },
+    "camp-council-omens": {
+      "nodes": {
+        "start": {
+          "text": "The company has camped under a sky full of shooting stars. {other} has not taken both eyes off it since sunset, and has filled half a notebook with signs. Somewhere in those signs, {other} believes, is the enemy’s next move. The others think it is nonsense, and have gone to sleep. {actor} is not so sure.",
+          "options": {
+            "talk": "Sit down and look at the notebook",
+            "rest": "Leave the sky to itself"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} sits down and takes the offered notebook. {other} points at a page."
+            },
+            "rest": {
+              "auto": "{actor} turns in. The pen keeps scratching under the stars."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} taps a drawing of three stars in a row. The eyes are bright.",
+          "dialogue": [
+            [
+              "other",
+              "“The old books say a sign like this comes before a move.”"
+            ],
+            ["other", "“I think I know what they are planning.”"]
+          ],
+          "options": {
+            "o-ask": "“What do you read in it?”",
+            "o-warm": "“You have always seen further than us.”",
+            "o-press": "“Signs are signs. Give me something solid.”",
+            "o-leave": "“Let us sleep on it.”"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} turns a page and starts to explain. It makes more sense than expected."
+            },
+            "o-warm": {
+              "auto": "{other} smiles, a little shy. It is good to be believed."
+            },
+            "o-press": {
+              "critical-success": "{other} laughs and turns to a fresh page. Solid it is, then, all of it.",
+              "success": "{other} nods. Fair enough: the solid part.",
+              "failure": "{other} closes the notebook. That was not kind.",
+              "critical-failure": "{other} goes to bed without another word. The signs stay unread."
+            },
+            "o-leave": {
+              "auto": "{actor} lies down. {other} keeps watching alone."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} flips back and forth through the pages. The certainty is fading.",
+          "dialogue": [
+            ["other", "“Maybe it means nothing. The others think so.”"],
+            ["other", "“I would hate to send us the wrong way.”"]
+          ],
+          "options": {
+            "g-promise": "“I will take it seriously. I promise.”",
+            "g-press": "“Tell me anyway. I want to hear it.”",
+            "g-silent": "“The night is long.”",
+            "g-leave": "“Sleep. The stars will be there tomorrow.”"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} weighs the promise and nods. All right, then."
+            },
+            "g-press": {
+              "critical-success": "{other} grins and opens the book wide. Here it is.",
+              "success": "{other} sighs and reads a line. It sounds better aloud.",
+              "failure": "{other} shakes the head. Not yet.",
+              "critical-failure": "{other} shuts the notebook. The moment has passed."
+            },
+            "g-silent": {
+              "auto": "{actor} waits. In the quiet, {other} finds the page again."
+            },
+            "g-leave": {
+              "auto": "{actor} goes to sleep. The notebook stays closed."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} lays the notebook open between them. The voice drops.",
+          "dialogue": [
+            ["other", "“If I am right, here is where they will be.”"],
+            ["other", "“And here is when.”"]
+          ],
+          "options": {
+            "x-listen": "“Show me where.”",
+            "x-share": "“And when should we strike?”",
+            "x-probe": "“Let us read it all again, from the first sign.”",
+            "x-leave": "“Enough for tonight.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{other} reads the signs aloud, and {actor} listens to the end. A lead takes shape between them."
+            },
+            "x-share": {
+              "auto": "{other} thinks hard about the question. The answer comes, frank and plain."
+            },
+            "x-probe": {
+              "critical-success": "Sign by sign, it all fits together. By dawn, the two of them know something real.",
+              "success": "Reading it again helps. A lead stands out.",
+              "failure": "The signs contradict each other. Nothing new.",
+              "critical-failure": "They argue over the meaning until dawn. The company leaves late and short of sleep."
+            },
+            "x-leave": {
+              "auto": "{actor} lets it rest. {other} marks the page for later."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The fire burns down, and the talk with it.",
+        "critical-success": "By the fire, something has eased for good.",
+        "success": "The talk ends better than it began.",
+        "failure": "The talk ends where it started, or a little worse.",
+        "critical-failure": "The talk ends colder than the night."
+      },
+      "leave": [
+        "The embers settle, and the night goes on.",
+        "Someone feeds the fire one last time. The dark is quiet again."
+      ]
+    },
+    "camp-council-names": {
+      "nodes": {
+        "start": {
+          "text": "The company has camped in a barn, out of the rain. {other} has written a list on the back of an old bill, a list of every name heard since the trouble began. Some names are crossed out, some circled twice. {other} has been staring at it by lantern light for an hour. {actor} is the only one awake to ask.",
+          "options": {
+            "talk": "Ask about the list",
+            "rest": "Leave the list for tomorrow"
+          },
+          "outcomes": {
+            "talk": {
+              "auto": "{actor} sits down on a bale near the lantern. {other} turns the list around to show it."
+            },
+            "rest": {
+              "auto": "{actor} burrows into the hay. The lantern burns until late."
+            }
+          }
+        },
+        "open": {
+          "text": "{other} runs a finger down the names. One of them is circled three times.",
+          "dialogue": [
+            ["other", "“Every name we have heard. Someone keeps coming back.”"],
+            ["other", "“I cannot work out why.”"]
+          ],
+          "options": {
+            "o-ask": "“Which one?”",
+            "o-warm": "“You have a good memory for this. Go on.”",
+            "o-press": "“Get to the point. Who is it?”",
+            "o-leave": "“It is late.”"
+          },
+          "outcomes": {
+            "o-ask": {
+              "auto": "{other} points at the circled name. The story of it comes out slowly."
+            },
+            "o-warm": {
+              "auto": "{other} looks pleased, and a little embarrassed. The list gets longer as the talk goes."
+            },
+            "o-press": {
+              "critical-success": "{other} laughs and drops the list on the bale. Straight to the point, then.",
+              "success": "{other} nods. Fair: this one.",
+              "failure": "{other} frowns. It is not that simple.",
+              "critical-failure": "{other} folds the list away and blows out the lantern. The barn goes dark."
+            },
+            "o-leave": {
+              "auto": "{actor} lies down. {other} keeps reading the names."
+            }
+          }
+        },
+        "guarded": {
+          "text": "{other} folds the list in half, then unfolds it. The rain drums on the roof.",
+          "dialogue": [
+            ["other", "“Maybe it is a coincidence.”"],
+            ["other", "“I would hate to chase a shadow.”"]
+          ],
+          "options": {
+            "g-promise": "“I will chase it with you. Promise.”",
+            "g-press": "“Say it anyway.”",
+            "g-silent": "“Take your time.”",
+            "g-leave": "“Sleep on it.”"
+          },
+          "outcomes": {
+            "g-promise": {
+              "auto": "{other} nods slowly. All right, then."
+            },
+            "g-press": {
+              "critical-success": "{other} spreads the list flat. Here it is, then.",
+              "success": "{other} sighs and points. Probably this one.",
+              "failure": "{other} shakes the head. Not yet.",
+              "critical-failure": "{other} stuffs the list away. The moment has gone."
+            },
+            "g-silent": {
+              "auto": "{actor} waits. The rain fills the silence."
+            },
+            "g-leave": {
+              "auto": "{actor} goes to sleep. The list waits."
+            }
+          }
+        },
+        "tells": {
+          "text": "{other} sets the list on the bale between them and turns up the lantern. The rain has eased.",
+          "dialogue": [
+            ["other", "“Here is what I think it means.”"],
+            ["other", "“And here is why we should not wait too long.”"]
+          ],
+          "options": {
+            "x-listen": "“Where does it lead?”",
+            "x-share": "“When should we move?”",
+            "x-probe": "“Let us go through every name again.”",
+            "x-leave": "“Enough for tonight.”"
+          },
+          "outcomes": {
+            "x-listen": {
+              "auto": "{other} talks it through, name by name. A lead takes shape in the lantern light."
+            },
+            "x-share": {
+              "auto": "{other} thinks about it. The answer comes, plain and frank."
+            },
+            "x-probe": {
+              "critical-success": "Name by name, it fits together. By dawn, they know something they did not.",
+              "success": "Going over the names helps. One lead stands out.",
+              "failure": "The names go round in circles. Nothing new.",
+              "critical-failure": "They argue over every name until dawn. The company leaves late and tired."
+            },
+            "x-leave": {
+              "auto": "{actor} lets it rest. The list goes back into a pocket."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The fire burns down, and the talk with it.",
+        "critical-success": "By the fire, something has eased for good.",
+        "success": "The talk ends better than it began.",
+        "failure": "The talk ends where it started, or a little worse.",
+        "critical-failure": "The talk ends colder than the night."
+      },
+      "leave": [
+        "The embers settle, and the night goes on.",
+        "Someone feeds the fire one last time. The dark is quiet again."
+      ]
     }
   },
   "villains": {

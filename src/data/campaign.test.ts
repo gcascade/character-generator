@@ -25,11 +25,13 @@ import {
   INJURIES,
   AFFLICTION_TAGS,
   THREAD_KINDS,
+  CAMP_KINDS,
   HAND_HINTS,
   HAND_MOVES,
   type ThreadKind,
 } from '../types/campaign';
 import fragments from './content/fragments.json';
+import { CharacterClasses } from '../types/character';
 
 const { situations } = CAMPAIGN;
 const en = CAMPAIGN_TEXTS.en;
@@ -1734,8 +1736,36 @@ describe('campaign content, spec 023 stage 1: personal quests', () => {
       ]);
     }
     for (const s of scenes) {
-      expect(s.since, s.id).toBe(22);
+      expect([22, 32], s.id).toContain(s.since);
       expect(s.scope, s.id).toBe('personal');
+    }
+  });
+
+  it('has enough scenes per kind and family from rules 32, each with one open to anyone (spec 025)', () => {
+    const least = { meet: 4, step: 6, setback: 4, resolve: 4 };
+    const members = ['classes', 'alignments', 'trait', 'weakness'] as const;
+    const classes: string[] = Object.values(CharacterClasses);
+    const parts = ['lawful', 'chaotic', 'good', 'evil'];
+    const ids = new Set(fragments.map((f) => f.id));
+    for (const kind of THREAD_KINDS) {
+      for (const [family, count] of Object.entries(least)) {
+        const these = scenes.filter(
+          (s) =>
+            s.when!.thread!.kind === kind && s.when!.thread!.family === family,
+        );
+        expect(these.length, `${kind} ${family}`).toBeGreaterThanOrEqual(count);
+        expect(
+          these.some((s) => members.every((m) => !s.when![m])),
+          `${kind} ${family}`,
+        ).toBe(true);
+      }
+    }
+    for (const s of scenes) {
+      for (const c of s.when!.classes ?? []) expect(classes, s.id).toContain(c);
+      for (const p of s.when!.alignments ?? [])
+        expect(parts, s.id).toContain(p);
+      for (const t of [...(s.when!.trait ?? []), ...(s.when!.weakness ?? [])])
+        expect(ids.has(t), `${s.id} ${t}`).toBe(true);
     }
   });
 
@@ -1818,6 +1848,34 @@ describe('the hidden hand (spec 023 stage 3)', () => {
         ...Object.values(texts.hand!.signs),
       ])
         expect(text).not.toMatch(/\d/);
+    }
+  });
+});
+
+describe('campaign content, spec 025: camp talks', () => {
+  const talks = CAMPAIGN.situations.filter((s) => s.camp);
+  const classes: string[] = Object.values(CharacterClasses);
+
+  it('has five talks per kind, two of them open to any pair, and valid pair conditions', () => {
+    for (const kind of CAMP_KINDS) {
+      const these = talks.filter((s) => s.camp === kind);
+      expect(these.length, kind).toBeGreaterThanOrEqual(5);
+      expect(these.filter((s) => !s.pair).length, kind).toBeGreaterThanOrEqual(
+        2,
+      );
+    }
+    for (const s of talks.filter((x) => x.pair)) {
+      const pair = s.pair!;
+      expect(s.since, s.id).toBe(32);
+      for (const c of pair.classes ?? []) expect(classes, s.id).toContain(c);
+      for (const p of pair.alignments ?? [])
+        expect(['lawful', 'chaotic', 'good', 'evil'], s.id).toContain(p);
+      if (pair.bond) expect(['close', 'strained'], s.id).toContain(pair.bond);
+      if (pair.event)
+        expect(
+          ['offence', 'rescue', 'grief', 'quarrel', 'silence'],
+          s.id,
+        ).toContain(pair.event);
     }
   });
 });
