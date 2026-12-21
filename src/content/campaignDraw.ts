@@ -93,19 +93,22 @@ import {
   arcPlan,
   castFit,
   castOf,
-  characterOf,
+  withCastMemo,
   closeArc,
   contextFor,
+  drawArc,
+  seasonOf,
+} from './campaign';
+import {
+  characterOf,
   dangerHere,
   depthOf,
-  drawArc,
   freeMembers,
   isClimax,
   partsOf,
-  seasonOf,
   situationDecision,
   situationOf,
-} from './campaign';
+} from './campaignMembers';
 
 // --- Drawing situations -------------------------------------------------------------
 
@@ -398,10 +401,26 @@ const roamingFits = (state: CampaignState) => {
   return !last || (last.kind !== 'boss' && last.kind !== 'encounter');
 };
 
+/** How much each situation weighs in this draw; what holds for the whole draw is worked out once. */
+const weigher = (state: CampaignState, campaign: Campaign) => {
+  const adversary = hasAdversary(campaign, state.arc);
+  const haunted = adversary
+    ? villainAt(campaign, state.arc)?.places
+    : undefined;
+  const marks = hasMarks(campaign, state.arc);
+  const danger = T.dangerWeight[dangerHere(state)];
+  return (situation: Situation) =>
+    weightOf(state, campaign, situation, adversary, haunted, marks, danger);
+};
+
 const weightOf = (
   state: CampaignState,
   campaign: Campaign,
   situation: Situation,
+  adversary: boolean,
+  haunted: readonly PlaceKind[] | undefined,
+  marks: boolean,
+  danger: number,
 ) => {
   const when = whenOf(situation);
   let weight = situation.weight ?? 1;
@@ -429,15 +448,15 @@ const weightOf = (
   // The place shows (R8): its own situations come first, and dangerous roads bring encounters.
   if (situation.places) weight *= 1.5;
   if (situation.kind === 'encounter') {
-    weight *= T.dangerWeight[dangerHere(state)];
+    weight *= danger;
   }
   // Spec 020 stage 4: the adversary's people come after a move, sworn enemies come back, favourite haunts.
-  if (hasAdversary(campaign, state.arc)) {
+  if (adversary) {
     if (when.lieutenant && state.moves.includes('lieutenant'))
       weight *= T.moveWeight;
     if (when.move) weight *= T.moveWeight;
     if (when.sworn) weight *= T.swornWeight;
-    const haunts = situation.places && villainAt(campaign, state.arc)?.places;
+    const haunts = situation.places && haunted;
     if (haunts && situation.places!.some((p) => haunts.includes(p)))
       weight *= T.placeWeight;
   }
@@ -447,9 +466,7 @@ const weightOf = (
   // Spec 021 stage 4: an affliction brings its own scenes.
   if (when.affliction) weight *= T.markWeight;
   // Spec 020 stage 5: what the company left behind comes back first.
-  return hasMarks(campaign, state.arc)
-    ? weight * markWeight(situation)
-    : weight;
+  return marks ? weight * markWeight(situation) : weight;
 };
 
 export const weightedPick = <T>(
@@ -573,17 +590,21 @@ const QUEST_SCENES = CAMPAIGN.situations.filter((s) => s.when?.thread);
  */
 const drawQuest = (state: CampaignState, campaign: Campaign) => {
   if (!hasThreads(campaign, state.arc)) return false;
+  const key = `${campaign.seed}:quest:${state.arc}:${state.situations}`;
+  const spaced = hasPlaytestFixes(campaign, state.arc);
+  const everyone = freeMembers(state);
+  // The draw's chance only grows with the longest sleep, and the members a scene fits are free members: when the same
+  // draw over everyone free says no, it says no for them too (replays draw here before every scene).
+  if (!questDrawn(state, everyone, key, spaced)) return false;
   const rules = rulesOf(campaign, state.arc);
-  const free = freeMembers(state).length;
+  const free = everyone.length;
   const scenes = QUEST_SCENES.filter(
     (s) => inRules(s, rules) && fits(state, campaign, s, free),
   );
   if (!scenes.length) return false;
-  // Who each scene could name, worked out once (replays draw here before every scene).
+  // Who each scene could name, worked out once.
   const fitting = scenes.map((s) => fittingMembers(state, campaign, s));
   const members = [...new Set(fitting.flat())];
-  const key = `${campaign.seed}:quest:${state.arc}:${state.situations}`;
-  const spaced = hasPlaytestFixes(campaign, state.arc);
   if (!questDrawn(state, members, key, spaced)) return false;
   const member = longestAsleep(state, members)[0];
   const told = threadOf(state, member)?.told ?? [];
@@ -636,38 +657,43 @@ export const drawSituation = (state: CampaignState, campaign: Campaign) => {
     }
     return fitting;
   };
-  // The place first (R8), then any place: the arc never gets stuck.
-  let pool = byStage(stage, true);
-  if (!pool.length && !climax) pool = byStage('middle', true);
-  if (!pool.length) pool = byStage(stage, false);
-  if (!pool.length && !climax) pool = byStage('middle', false);
-  if (!pool.length) {
-    pool = CAMPAIGN.situations.filter(
-      (s) =>
-        drawable(s) &&
-        known(s) &&
-        s.kind !== 'boss' &&
-        (s.kind === 'climax') === climax &&
-        !s.when?.thread &&
-        fits(state, campaign, s),
+  const pick = () => {
+    // The place first (R8), then any place: the arc never gets stuck.
+    let pool = byStage(stage, true);
+    if (!pool.length && !climax) pool = byStage('middle', true);
+    if (!pool.length) pool = byStage(stage, false);
+    if (!pool.length && !climax) pool = byStage('middle', false);
+    if (!pool.length) {
+      pool = CAMPAIGN.situations.filter(
+        (s) =>
+          drawable(s) &&
+          known(s) &&
+          s.kind !== 'boss' &&
+          (s.kind === 'climax') === climax &&
+          !s.when?.thread &&
+          fits(state, campaign, s),
+      );
+    }
+    // Never stuck: a party situation without conditions always fits.
+    if (!pool.length) {
+      pool = CAMPAIGN.situations.filter(
+        (s) =>
+          drawable(s) &&
+          s.kind !== 'boss' &&
+          known(s) &&
+          (s.kind === 'climax') === climax &&
+          s.scope === 'party' &&
+          !s.when,
+      );
+    }
+    return (
+      (climax && state.rivalLair?.outcome === 'won' && RIVAL_PRIZE) ||
+      (climax && villainBossOf(campaign, state.arc)) ||
+      weightedPick(random, pool, weigher(state, campaign))
     );
-  }
-  // Never stuck: a party situation without conditions always fits.
-  if (!pool.length) {
-    pool = CAMPAIGN.situations.filter(
-      (s) =>
-        drawable(s) &&
-        s.kind !== 'boss' &&
-        known(s) &&
-        (s.kind === 'climax') === climax &&
-        s.scope === 'party' &&
-        !s.when,
-    );
-  }
-  const situation =
-    (climax && state.rivalLair?.outcome === 'won' && RIVAL_PRIZE) ||
-    (climax && villainBossOf(campaign, state.arc)) ||
-    weightedPick(random, pool, (s) => weightOf(state, campaign, s));
+  };
+  // `castFit` answers once per set of conditions while the pool is checked and weighed.
+  const situation = withCastMemo(pick);
   // Spec 021 stage 6: an adversary with a lair in a town waits for the company there, in one of its districts.
   if (climax) goToLair(state, campaign);
   // Reaching the climax before the villain's plan has moved is rewarded (R7).

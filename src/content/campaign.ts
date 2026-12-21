@@ -35,6 +35,7 @@ import {
   type Season,
   type SceneOption,
   type Situation,
+  type SituationWhen,
   type Who,
   type Announcement,
   type CastMember,
@@ -580,6 +581,31 @@ export const isRevealed = (state: CampaignState, id: string) =>
   state.revealed.includes(`cast:${id}`);
 
 /** The side character a cast scene would name now: fitting role and attitude, least recently seen. */
+/** The cast conditions of a situation, as one key (scenes that ask the same share an answer within a draw). */
+const CAST_KEYS = new WeakMap<Situation, string>();
+const castKeyOf = (situation: Situation, when: SituationWhen) => {
+  let key = CAST_KEYS.get(situation);
+  if (key === undefined) {
+    key = `${when.cast!.join(',')}|${!!when.hidden}|${!!when.unmasked}|${when.attitude ?? ''}`;
+    CAST_KEYS.set(situation, key);
+  }
+  return key;
+};
+
+/** Answers of `castFit` while one draw runs (the state does not change between its checks and its weights). */
+let castMemo: Map<string, CastMember | undefined> | undefined;
+
+/** Runs a draw's checks and weights with `castFit` remembered for the draw. */
+export const withCastMemo = <R>(fn: () => R): R => {
+  if (castMemo) return fn();
+  castMemo = new Map();
+  try {
+    return fn();
+  } finally {
+    castMemo = undefined;
+  }
+};
+
 export const castFit = (
   state: CampaignState,
   campaign: Campaign,
@@ -587,6 +613,19 @@ export const castFit = (
 ) => {
   const when = situation.when;
   if (!when?.cast) return undefined;
+  if (!castMemo) return findCast(state, campaign, when);
+  const key = castKeyOf(situation, when);
+  if (castMemo.has(key)) return castMemo.get(key);
+  const found = findCast(state, campaign, when);
+  castMemo.set(key, found);
+  return found;
+};
+
+const findCast = (
+  state: CampaignState,
+  campaign: Campaign,
+  when: SituationWhen,
+) => {
   const fitting = castOf(campaign, state.arc).filter((c) => {
     // Spec 024: the role played now (a hidden rival passes for a stranger); a reveal scene wants a hidden rival.
     if (

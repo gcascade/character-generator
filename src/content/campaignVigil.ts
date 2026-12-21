@@ -55,34 +55,38 @@ import { createRandom } from './random';
 import type { Context } from './campaign';
 import {
   T,
-  addBond,
   announce,
   applyCost,
   applyEffect,
-  bondOf,
   campaignDice,
-  characterOf,
   contextFor,
-  depthOf,
-  drawSituation,
   expire,
   flush,
-  freeMembers,
-  inRules,
-  isCursed,
   outcomeOf,
   overIfNobody,
-  partsOf,
   passDays,
   setDire,
+  tire,
+} from './campaign';
+import {
+  drawSituation,
+  inRules,
+  startSituation,
+  weightedPick,
+} from './campaignDraw';
+import {
+  addBond,
+  bondOf,
+  characterOf,
+  depthOf,
+  freeMembers,
+  isCursed,
+  partsOf,
   shownChance,
   situationDecision,
   skillBreakdown,
-  startSituation,
   sum,
-  tire,
-  weightedPick,
-} from './campaign';
+} from './campaignMembers';
 
 // --- Vigils and acts (spec 020, research R3) ----------------------------------------
 

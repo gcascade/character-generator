@@ -64,24 +64,28 @@ import {
   applyCost,
   applyEffect,
   castOf,
-  characterOf,
   contextFor,
-  drawSituation,
-  fits,
   flush,
-  freeMembers,
-  hailRivals,
-  hasDire,
-  inRules,
   isFriendly,
   isHostile,
   passDays,
+} from './campaign';
+import {
+  drawSituation,
+  fits,
+  hailRivals,
+  inRules,
   placeRumour,
   samePlace,
-  situationOf,
   startSituation,
   weightedPick,
-} from './campaign';
+} from './campaignDraw';
+import {
+  characterOf,
+  freeMembers,
+  hasDire,
+  situationOf,
+} from './campaignMembers';
 
 // --- Towns (stage 3, research R9) -------------------------------------------------
 

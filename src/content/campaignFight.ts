@@ -33,16 +33,14 @@ import {
   T,
   afflict,
   announce,
-  arcOf,
   clash,
   finishSituation,
   flush,
-  freeMembers,
   overIfNobody,
   setDire,
-  situationDecision,
-  situationOf,
 } from './campaign';
+import { freeMembers, situationDecision, situationOf } from './campaignMembers';
+import { arcOf } from './campaignDraw';
 
 // --- The duel (spec 021 stage 2, research R3) -------------------------------------
 
