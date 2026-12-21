@@ -3,10 +3,12 @@
     "antidote",
     "axe",
     "bird-call",
+    "blessed-blade",
     "bow",
     "chain-shirt",
     "climbing-kit",
     "cloak",
+    "crossbow",
     "dagger",
     "fire-bomb",
     "flint",
@@ -50,27 +52,31 @@
     "tavern",
     "temple"
   ],
-  "seals": [
-    "critical-failure",
-    "critical-success",
-    "success"
-  ],
+  "seals": ["critical-failure", "critical-success", "failure", "success"],
   "villains": [
     "ash-cartographer",
+    "barrow-fiddler",
     "bog-abbess",
     "drowned-choir",
     "ember-saint",
     "glass-child",
     "grey-ledger",
+    "hand-grey-chancellor",
+    "hand-pale-cartographer",
+    "hand-thorn-mother",
+    "hollow-reeve",
     "hundred-voices",
     "lantern-widow",
+    "moth-sovereign",
     "rust-prophet",
     "saltless-king",
     "smiling-knife",
     "thorn-margrave",
-    "tithe-taker"
+    "tide-broker",
+    "tithe-taker",
+    "winter-clerk"
   ],
-  "lieutenants": [],
+  "lieutenants": ["brute", "captain", "courtier", "cultist", "knight", "spy"],
   "scenes": [
     "coast-1",
     "coast-2",
@@ -89,5 +95,5 @@
     "town-1",
     "town-2"
   ],
-  "camp": []
+  "camp": ["camp-1", "camp-2"]
 }
