@@ -228,6 +228,11 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
   `m1`…, arcs with villain and goal, `choices` per arc, `retired`); `replay(campaign)` folds `step` over the choices
   (`advance` mutates one copy, so 1,000 decisions replay in well under 100 ms). `choose` records a choice and draws
   the next arc; `retire` works at an arc end or mid-arc. The state is never stored.
+- Engine modules (maintenance split): `campaign.ts` keeps the steps, effects and arc ends and re-exports the public
+  API of `campaignMembers.ts` (members, skills, option views), `campaignDraw.ts` (drawing and starting scenes, places,
+  quests), `campaignFight.ts` (the duel flow), `campaignVigil.ts` (vigils, acts, no return, adversary moves) and
+  `campaignVisit.ts` (towns, services, infiltration, districts); import from `@Content/campaign`. These modules import
+  each other: no module-level value may call into the cycle (pools like `byStageOf()` are built on first use).
 - Engine `src/content/campaign.ts`, pure and seeded per step: `${seed}:draw:${arc}:${turn}`, `${seed}:roll:${index}`
   (through `campaignDice.stream`, which tests mock), `${seed}:arc:${n}` (length 6–12 and twist, never shown),
   `${seed}:villain:${n}`, `${seed}:skills:${memberId}` (arena skills). Rolls: d100, 1–10 critical success, 91–100
