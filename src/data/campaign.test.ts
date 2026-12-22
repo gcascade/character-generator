@@ -241,8 +241,9 @@ describe('campaign content (spec 018)', () => {
         expect(t.text, `${s.id}.${id}`).toBeTruthy();
         for (const o of node.options) {
           expect(t.options[o.id], `${s.id}.${o.id}`).toBeTruthy();
-          // A duel's own grounds are told with the duel's words, never with texts of their own.
-          if (node.ground) expect(t.outcomes[o.id], o.id).toBeUndefined();
+          // A shared duel's grounds are told with the duel's words; an adversary's own have texts (spec 027).
+          if (node.ground && !s.villain)
+            expect(t.outcomes[o.id], o.id).toBeUndefined();
           else
             expect(Object.keys(t.outcomes[o.id]).sort()).toEqual(
               Object.keys(o.outcomes).sort(),
@@ -1440,6 +1441,7 @@ describe('campaign content, spec 021 stage 2: the duel', () => {
     'surrender',
     'sacrifice',
     'turn',
+    'lair',
   ];
   const ENDS = [
     'end-escape',

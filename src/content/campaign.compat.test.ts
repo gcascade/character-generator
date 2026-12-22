@@ -36,7 +36,8 @@
  * (`RECORD_FIXTURES=rules32`); `campaigns-026-rules33.json` on those fixes, before spec 026's last act
  * (`RECORD_FIXTURES=rules33`); `campaigns-026-rules34.json` on the last act, before the legacy of finished campaigns
  * (`RECORD_FIXTURES=rules34`); `campaigns-026-rules35.json` on that legacy, before the third playtest's fixes
- * (`RECORD_FIXTURES=rules35`).
+ * (`RECORD_FIXTURES=rules35`); `campaigns-027-rules36.json` on those fixes, before spec 027's confrontations
+ * (`RECORD_FIXTURES=rules36`).
  * Record again only if that engine itself is meant to change:
  * `RECORD_FIXTURES=<set> npx vitest run src/content/campaign.compat.test.ts`.
  */
@@ -94,6 +95,7 @@ import rules32 from './__fixtures__/campaigns-025-rules32.json';
 import rules33 from './__fixtures__/campaigns-026-rules33.json';
 import rules34 from './__fixtures__/campaigns-026-rules34.json';
 import rules35 from './__fixtures__/campaigns-026-rules35.json';
+import rules36 from './__fixtures__/campaigns-027-rules36.json';
 import drawnStage4 from './__fixtures__/drawArc-stage4.json';
 
 type Fixture = { campaign: Campaign; arcs: string[] };
@@ -268,6 +270,11 @@ const FIXTURES = {
     file: 'src/content/__fixtures__/campaigns-026-rules35.json',
     prefix: 'rules35',
     data: rules35,
+  },
+  rules36: {
+    file: 'src/content/__fixtures__/campaigns-027-rules36.json',
+    prefix: 'rules36',
+    data: rules36,
   },
   rules25: {
     file: 'src/content/__fixtures__/campaigns-023-rules25.json',

@@ -6,13 +6,14 @@ import type {
   ArcEnding,
   Campaign,
   CampaignState,
+  PlaceKind,
   Situation,
   VillainFate,
 } from '../types/campaign';
 import { villainAt } from './campaignAdversary';
 import { revealClue } from './campaignClues';
 import { isFinalArc } from './campaignHand';
-import { hasDuel, hasHubs, rulesOf } from './campaignPlot';
+import { hasDuel, hasHubs, hasOwnConfrontation, rulesOf } from './campaignPlot';
 import {
   drawLair,
   hasRivalEndings,
@@ -23,15 +24,86 @@ import { townData } from './campaignTowns';
 import { CAMPAIGN } from './data';
 import { createRandom } from './random';
 import type { Context } from './campaignOutcome';
-import { HUB, T, arcEndDecision, arcOf, closeArc, isClimax } from './campaign';
+import {
+  HUB,
+  T,
+  arcEndDecision,
+  arcOf,
+  closeArc,
+  isClimax,
+  situationById,
+} from './campaign';
 import { announce, applyEffect, contextFor } from './campaignOutcome';
 import { newPlace, samePlace, visit } from './campaignRoad';
+
+/** Spec 027: an earlier arc of this campaign ended in a confrontation with the same adversary. */
+export const facedBefore = (campaign: Campaign, state: CampaignState) => {
+  const villain = arcOf(campaign, state.arc).villainId;
+  return state.arcEnds.some(
+    (e) =>
+      e.arc < state.arc &&
+      !e.rivals &&
+      FACED.has(e.ending) &&
+      campaign.arcs[e.arc]?.villainId === villain,
+  );
+};
+
+/** The endings an adversary was faced for (not a cold trail, nor a prize the rivals took). */
+const FACED: ReadonlySet<ArcEnding> = new Set([
+  'victory',
+  'bittersweet',
+  'defeat',
+  'escape',
+]);
+
+/** Spec 027 (rules ≥ 37): the adversary's own confrontation, the first time it is faced. */
+export const confrontationOf = (
+  campaign: Campaign,
+  state: CampaignState,
+): Situation | undefined => {
+  if (!hasOwnConfrontation(campaign, state.arc) || facedBefore(campaign, state))
+    return undefined;
+  const { villainId } = arcOf(campaign, state.arc);
+  const boss = villainAt(campaign, state.arc)?.bossId;
+  return boss ? situationById(boss) : OWN.get(villainId);
+};
+
+const OWN = new Map(
+  CAMPAIGN.situations.filter((s) => s.villain).map((s) => [s.villain, s]),
+);
+
+/** Spec 027: the lair stands in another kind of place: the company goes there, a place it knows or a new one. */
+const goToWildLair = (
+  state: CampaignState,
+  campaign: Campaign,
+  kind: PlaceKind,
+) => {
+  if (state.place.kind === kind) return;
+  const random = createRandom(`${campaign.seed}:lair:${state.arc}`);
+  const known = state.places.filter((p) => p.kind === kind);
+  const place =
+    known.length && random.next() < 0.5
+      ? random.pick(known)
+      : newPlace(state, random, kind, rulesOf(campaign, state.arc));
+  state.town = undefined;
+  visit(state, place);
+  announce(state, 'lair-wild', [], undefined, undefined, { place });
+};
 
 /** Spec 021 stage 6: a town lair (rules ≥ 14), drawn at the confrontation: a town met before, or a new one. */
 export const goToLair = (state: CampaignState, campaign: Campaign) => {
   if (state.lairTown || !hasHubs(campaign, state.arc)) return;
   const villainId = arcOf(campaign, state.arc).villainId;
-  if (CAMPAIGN.villains.find((v) => v.id === villainId)?.lair !== 'town')
+  // Spec 027: a confrontation of its own says where the lair stands.
+  const kind = confrontationOf(campaign, state)?.places?.[0];
+  if (kind && kind !== 'town') {
+    goToWildLair(state, campaign, kind);
+    return;
+  }
+  if (
+    kind !== 'town' &&
+    CAMPAIGN.villains.find((v) => v.id === villainId)?.lair !== 'town'
+  )
     return;
   const random = createRandom(`${campaign.seed}:lair:${state.arc}`);
   const known = state.places.filter((p) => p.kind === 'town');

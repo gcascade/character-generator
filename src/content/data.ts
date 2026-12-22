@@ -46,6 +46,9 @@ import enSecrets from '../data/locales/en/secrets.json';
 import frTraits from '../data/locales/fr/traits.json';
 import frWeaknesses from '../data/locales/fr/weaknesses.json';
 import frSecrets from '../data/locales/fr/secrets.json';
+import confrontations from '../data/content/confrontations.json';
+import enConfrontations from '../data/locales/en/confrontations.json';
+import frConfrontations from '../data/locales/fr/confrontations.json';
 import type { Locale } from '../i18n';
 import type {
   CharacterAlignment,
@@ -418,7 +421,58 @@ export const ARENA_TEXTS = { en: enArena, fr: frArena } as unknown as Record<
 
 // --- Campaign (spec 018) ------------------------------------------------------
 
-export const CAMPAIGN = campaign as unknown as CampaignContent;
+type Loose = Record<string, unknown>;
+
+/** A maker of objects that all have the same fields in the same order, `undefined` where one is missing. */
+const shaper = (list: object[]) => {
+  const keys = [...new Set(list.flatMap((x) => Object.keys(x)))];
+  return (x: object): Loose =>
+    Object.fromEntries(keys.map((k) => [k, (x as Loose)[k]]));
+};
+
+/**
+ * The situations, their options and their outcomes, each kind with one shape: replays read them in their hottest
+ * loops, and reading a field is much faster when every object is laid out alike.
+ */
+const sameShape = (...files: object[][]) => {
+  type Node = { options: { outcomes?: Record<string, object> }[] };
+  type Scene = { nodes: Record<string, Node> };
+  const scenes = files.flat() as Scene[];
+  const options = scenes.flatMap((s) =>
+    Object.values(s.nodes).flatMap((n) => n.options),
+  );
+  const scene = shaper(scenes);
+  const option = shaper(options);
+  const result = shaper(
+    options.flatMap((o) => Object.values(o.outcomes ?? {})),
+  );
+  const each = <T, U>(record: Record<string, T>, fn: (x: T) => U) =>
+    Object.fromEntries(Object.entries(record).map(([k, x]) => [k, fn(x)]));
+  return scenes.map((s) =>
+    scene({
+      ...s,
+      nodes: each(s.nodes, (n) => ({
+        ...n,
+        options: n.options.map((o) =>
+          option({ ...o, outcomes: o.outcomes && each(o.outcomes, result) }),
+        ),
+      })),
+    }),
+  );
+};
+
+/**
+ * Spec 027: the confrontations that belong to one adversary live in a file of their own, with how each one fights
+ * (`manners`); they are merged with the rest of the campaign's content.
+ */
+export const CAMPAIGN = {
+  ...campaign,
+  situations: sameShape(campaign.situations, confrontations.situations),
+  villains: campaign.villains.map((v) => {
+    const manner = (confrontations.manners as Record<string, string>)[v.id];
+    return manner ? { ...v, manner } : v;
+  }),
+} as unknown as CampaignContent;
 
 export type CampaignNodeTexts = {
   text: string;
@@ -564,6 +618,16 @@ export type CampaignTexts = {
       /** Spec 020 stage 4: the scheme in three stages (`{villain}`), and the villain's own move lines. */
       scheme?: [string, string, string];
       moves?: Partial<Record<MoveId, string[]>>;
+      /** Spec 027: what it does between two exchanges, and what it offers, in words of its own (`{villain}`). */
+      duel?: {
+        press: string[];
+        reinforce: string[];
+        lair: string[];
+        bargain: string;
+        surrender: string;
+      };
+      /** Spec 027: what becomes of what it was doing, by fate (`{villain}`). */
+      fates?: Partial<Record<VillainFate, string>>;
     }
   >;
   /** Spec 020 stage 4: the adversaries' lieutenants. */
@@ -858,7 +922,26 @@ export type CampaignTexts = {
   };
 };
 
+/** Spec 027: an adversary's own words in a fight and at its end, next to its name. */
+type OwnTexts = {
+  situations: object;
+  villains: Record<string, object>;
+};
+const withConfrontations = (
+  texts: { situations: object; villains: Record<string, object> },
+  own: OwnTexts,
+) => ({
+  ...texts,
+  situations: { ...texts.situations, ...own.situations },
+  villains: Object.fromEntries(
+    Object.entries(texts.villains).map(([id, v]) => [
+      id,
+      { ...v, ...own.villains[id] },
+    ]),
+  ),
+});
+
 export const CAMPAIGN_TEXTS = {
-  en: enCampaign,
-  fr: frCampaign,
+  en: withConfrontations(enCampaign, enConfrontations),
+  fr: withConfrontations(frCampaign, frConfrontations),
 } as unknown as Record<Locale, CampaignTexts>;

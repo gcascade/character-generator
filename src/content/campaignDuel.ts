@@ -17,6 +17,7 @@ import type {
 } from '../types/campaign';
 import { lieutenantOrder, villainAt } from './campaignAdversary';
 import { foundOfKind } from './campaignClues';
+import { hasOwnConfrontation } from './campaignPlot';
 import { CAMPAIGN } from './data';
 import { G } from './campaignGrades';
 import { createRandom } from './random';
@@ -31,6 +32,7 @@ export const DUEL_ACTIONS: readonly DuelAction[] = [
   'surrender',
   'sacrifice',
   'turn',
+  'lair',
 ];
 
 /** The actions of an adversary who gives up the fight. */
@@ -189,6 +191,9 @@ export const actionPossible = (
       return unbeatenLieutenants(campaign, state).length > 0;
     case 'turn':
       return free(state).length > 1 && !!turnable(campaign, state);
+    case 'lair':
+      // Spec 027: only at home.
+      return ownScene(state)?.villain === campaign.arcs[state.arc]?.villainId;
     case 'reinforce':
       // The way in the company found is the way reinforcements would have come (FR-026).
       return !foundOfKind(campaign, state, 'wayIn');
@@ -196,6 +201,14 @@ export const actionPossible = (
       return true;
   }
 };
+
+/** Spec 027: the confrontation being fought, when it belongs to one adversary. */
+const ownScene = (state: CampaignState) =>
+  OWN_SCENES.get(state.situation?.id ?? '');
+
+const OWN_SCENES = new Map(
+  CAMPAIGN.situations.filter((s) => s.villain).map((s) => [s.id, s]),
+);
 
 /** The side character the adversary may turn against the company: one met in the arc who is not hostile yet. */
 export const turnable = (campaign: Campaign, state: CampaignState) =>
@@ -205,6 +218,14 @@ export const turnable = (campaign: Campaign, state: CampaignState) =>
       state.lastSeen[c.id] !== undefined &&
       c.id !== state.hostage,
   )?.id;
+
+const mapWeights = (
+  weights: Record<DuelAction, number>,
+  by: Partial<Record<DuelAction, number>>,
+) =>
+  Object.fromEntries(
+    DUEL_ACTIONS.map((a) => [a, weights[a] * (by[a] ?? 1)]),
+  ) as Record<DuelAction, number>;
 
 /**
  * What the adversary does after an exchange (`${seed}:duel:${arc}:${n}`), if anything: a losing adversary tends to
@@ -223,7 +244,14 @@ export const adversaryAction = (
   );
   if (random.next() >= t.actionChance) return undefined;
   const balance = fightBalance(duel);
-  const weights = t.actionWeights[balance];
+  // Spec 027: each adversary leans its own way, wherever it is fought.
+  const manner = hasOwnConfrontation(campaign, state.arc)
+    ? villainAt(campaign, state.arc)?.manner
+    : undefined;
+  const leaning = manner && t.manners?.[manner];
+  const weights = leaning
+    ? mapWeights(t.actionWeights[balance], leaning)
+    : t.actionWeights[balance];
   const missed =
     (state.rules ?? 0) >= 33 &&
     balance === 'losing' &&

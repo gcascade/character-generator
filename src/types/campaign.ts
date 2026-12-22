@@ -227,7 +227,20 @@ export type DuelAction =
   | 'bargain'
   | 'surrender'
   | 'sacrifice'
-  | 'turn';
+  | 'turn'
+  /** Spec 027: turns its own place against the company (only in its own confrontation). */
+  | 'lair';
+
+/** Spec 027: how an adversary fights: what it leans on between two exchanges. */
+export const MANNERS = [
+  'people',
+  'bargain',
+  'place',
+  'flight',
+  'fury',
+  'voices',
+] as const;
+export type Manner = (typeof MANNERS)[number];
 
 /** Spec 021 stage 2: the confrontation as a duel of wills. Replayed, never stored, never shown as numbers. */
 export type Duel = {
@@ -1014,6 +1027,8 @@ export type SceneNode = {
   dialogue?: true;
   /** Rules 33: a ground only a duel moves to, once at the adversary's feet (told with `duel.exchange`). */
   ground?: true;
+  /** Spec 027: the ground of an adversary who runs (its own confrontation only). */
+  chase?: true;
 };
 
 export type SituationWhen = {
@@ -1138,6 +1153,8 @@ export type Situation = {
   aside?: true;
   /** Spec 024 (rules 28): the fight against the rival company that beat the adversary: no duel, no adversary's odds. */
   rivalFight?: true;
+  /** Spec 027: the confrontation that belongs to this adversary alone; `places` is where its lair stands. */
+  villain?: string;
   start: string;
   nodes: Record<string, SceneNode>;
 };
@@ -1158,6 +1175,8 @@ export type Villain = {
   /** Spec 021 stage 2: how a beaten duel may end for this villain, and what its bargain leaves. */
   fates?: VillainFate[];
   bargain?: { mark: 'debt' | 'vow' | 'curse' };
+  /** Spec 027: how it fights (`tuning.duel.manners`). */
+  manner?: Manner;
   /** Spec 021 stage 6 (rules ≥ 14): the lair may be in a town; the confrontation is played in one of its districts. */
   lair?: 'town';
   /** Spec 023 stage 3: a mastermind (the hidden hand), never drawn for an ordinary arc; faced in a last arc. */
@@ -1546,6 +1565,8 @@ export type DuelTuning = {
     'losing' | 'even' | 'winning',
     Record<DuelAction, number>
   >;
+  /** Spec 027: what each manner multiplies those weights by (1 when absent). */
+  manners?: Record<Manner, Partial<Record<DuelAction, number>>>;
   /** Exchanges after which the adversary gets away. */
   duelCeiling: number;
 };
@@ -1955,6 +1976,9 @@ export type Announcement =
   | 'town-distrust'
   /** Spec 021 stage 6: the adversary's lair is in a town, and how the town takes the outcome. */
   | 'lair-town'
+  /** Spec 027: the way to a lair in the wild; an adversary met before is faced again, elsewhere. */
+  | 'lair-wild'
+  | 'face-again'
   | 'lair-town-won'
   | 'lair-town-lost'
   /** Spec 021 stage 2: the adversary acts during the confrontation. */

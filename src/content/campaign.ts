@@ -45,6 +45,7 @@ import {
   hasAfflictions,
   hasGradedRules,
   hasFreshScenes,
+  hasOwnConfrontation,
   hasSoundScenes,
   hasLoot,
   hasPace,
@@ -215,6 +216,8 @@ import {
   goToLair,
   isDuel,
   lairTownReacts,
+  confrontationOf,
+  facedBefore,
   prizeEnd,
   prizeSettled,
   rivalAtLair,
@@ -1534,7 +1537,11 @@ const STAGES: Stage[] = ['opening', 'middle', 'twist', 'climax'];
 
 /** Situations the arc draws by itself. */
 const drawable = (s: Situation) =>
-  s.kind !== 'town' && s.kind !== 'errand' && !s.camp && !s.when?.trace;
+  s.kind !== 'town' &&
+  s.kind !== 'errand' &&
+  !s.camp &&
+  !s.when?.trace &&
+  !s.villain;
 
 /** Told beside the hunt (personal quests, traces of earlier companies): no turn, no pace, no crossroads after it. */
 const isApart = (s: Situation) => !!s.when?.thread || !!s.when?.trace;
@@ -1896,16 +1903,33 @@ export const drawSituation = (state: CampaignState, campaign: Campaign) => {
       const near = pool.filter((s) => !s.wild);
       if (near.length) pool = near;
     }
+    // Spec 027: an adversary faced again is not faced in a confrontation this campaign already told.
+    const own = hasOwnConfrontation(campaign, state.arc);
+    if (climax && own) {
+      const fresh = pool.filter((s) => !(s.id in state.told));
+      if (fresh.length) pool = fresh;
+    }
     return (
       (climax && state.rivalLair?.outcome === 'won' && RIVAL_PRIZE) ||
-      (climax && villainBossOf(campaign, state.arc)) ||
+      (climax &&
+        (own
+          ? confrontationOf(campaign, state)
+          : villainBossOf(campaign, state.arc))) ||
       weightedPick(random, pool, weigher(state, campaign, recent))
     );
   };
   // `castFit` answers once per set of conditions while the pool is checked and weighed.
   const situation = withCastMemo(pick);
   // Spec 021 stage 6: an adversary with a lair in a town waits for the company there, in one of its districts.
-  if (climax) goToLair(state, campaign);
+  if (climax) {
+    goToLair(state, campaign);
+    if (
+      hasOwnConfrontation(campaign, state.arc) &&
+      !situation.rivalFight &&
+      facedBefore(campaign, state)
+    )
+      announce(state, 'face-again');
+  }
   // Reaching the climax before the villain's plan has moved is rewarded (R7).
   if (climax && state.villainStage === 0) {
     const ctx = contextFor(state, campaign, 'swift');
@@ -2809,6 +2833,9 @@ const resolveSituation = (
     );
     chaseLost =
       chase && (outcome === 'failure' || outcome === 'critical-failure');
+    // Spec 027: whoever runs from their own lair and is caught has nowhere left to fight.
+    if (chase && !chaseLost && situation.nodes[current.node].chase)
+      state.duel.foe = 0;
     fight = {
       words: fightWords(state.duel),
       ...(chase && { chase: true as const }),

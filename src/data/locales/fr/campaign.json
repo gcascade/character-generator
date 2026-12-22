@@ -22923,6 +22923,21 @@
       "announce-legacy-foe": [
         "Cette compagnie n'est pas la première sur ces traces. Une autre a essayé avant elle, {oldCompany}, et {villain} court toujours.",
         "Le nom est déjà connu : {villain}. Une autre compagnie n'a pas pu en finir, {oldCompany}, et l'ennemi n'a pas perdu son temps depuis."
+      ],
+      "announce-duel-lair": [
+        "Le lieu lui-même prend le parti de l’ennemi, et {villain} le savait.",
+        "{villain} connaît chaque pierre ici, et les pierres obéissent.",
+        "Quelque chose bouge tout autour, et {villain} s’y attendait."
+      ],
+      "announce-lair-wild": [
+        "La piste s’achève loin des routes, près d’un lieu qui a un nom : {place}. Inutile de demander qui y habite.",
+        "Plus de signes à lire : la compagnie sait où se terre l’ennemi. Direction : {place}.",
+        "Tous les fils mènent au même endroit : {place}. En chemin, on parle peu."
+      ],
+      "announce-face-again": [
+        "La compagnie et {villain} se sont déjà fait face. Personne n’a oublié.",
+        "{villain}, encore. Un autre lieu, le même regard.",
+        "On se connaît, maintenant, la compagnie et {villain}, et cela ne rend rien plus facile."
       ]
     },
     "epic": {
@@ -23326,6 +23341,21 @@
       ],
       "announce-legacy-foe": [
         "Écoutez ! Une compagnie a dû renoncer, {oldCompany}, et d'autres reprennent la route. {villain} tient toujours, et un vieux compte reste ouvert !"
+      ],
+      "announce-duel-lair": [
+        "Les murs eux-mêmes se dressent pour défendre {villain} !",
+        "{villain} appelle, et la terre elle-même répond !",
+        "La pierre et l’ombre se retournent contre les héros, sur un signe : {villain} commande !"
+      ],
+      "announce-lair-wild": [
+        "Là se dresse le repaire de l’ennemi, là tout se décidera : {place} !",
+        "La dernière route s’enfonce au loin, vers un nom que nul n’oubliera : {place} !",
+        "Nul rempart d’hommes ne garde le repaire, rien que la terre sauvage : {place} !"
+      ],
+      "announce-face-again": [
+        "Une fois encore les héros font face à {villain}, et cette fois il faudra une fin !",
+        "Les vieilles blessures brûlent : {villain} et la compagnie se retrouvent !",
+        "Le destin aime les vieilles querelles : {villain} se dresse de nouveau devant eux !"
       ]
     },
     "sarcastic": {
@@ -23724,6 +23754,21 @@
       ],
       "announce-legacy-foe": [
         "Encore {villain}. On connaît la compagnie qui a laissé le travail à moitié fait : {oldCompany}. Devinez à qui revient l'autre moitié."
+      ],
+      "announce-duel-lair": [
+        "L’avantage de jouer à domicile. {villain} s’en sert jusqu’au bout.",
+        "{villain} a fait des travaux. Cela se voit. Cela fait mal.",
+        "Règle simple : ne jamais se battre là où {villain} range ses meubles."
+      ],
+      "announce-lair-wild": [
+        "Le repaire se trouve ici : {place}. Ni voisins, ni témoins, ni auberge.",
+        "Isolé, humide, introuvable : {place}. On peut habiter n’importe où, et pourtant.",
+        "Destination : {place}. La compagnie aurait préféré un endroit avec une boulangerie."
+      ],
+      "announce-face-again": [
+        "{villain}. Encore. On pourrait au moins se serrer la main.",
+        "La compagnie et {villain} : il faudrait vraiment cesser de se voir ainsi.",
+        "{villain} se rappelle le nom de tout le monde. C’est presque touchant."
       ]
     }
   },

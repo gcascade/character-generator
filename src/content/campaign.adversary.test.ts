@@ -140,6 +140,10 @@ describe('the adversary over many arcs (spec 020 stage 4)', () => {
           );
           if (free) expect(before.some((e) => e.lieutenant)).toBe(true);
         }
+        // A lieutenant sacrificed in a duel is beaten too, told by the narrator only.
+        for (const e of entries)
+          if (e.announce === 'duel-sacrifice' && e.lieutenant)
+            beaten.add(e.lieutenant);
         for (const e of entries)
           for (const x of e.effects)
             if (x.kind === 'lieutenant' && x.fate === 'beaten')
@@ -193,7 +197,7 @@ describe('the adversary over many arcs (spec 020 stage 4)', () => {
     let sworn = 0;
     let revenged = 0;
     // Sworn enemies are rare: more campaigns than the shared runs give a fair share.
-    const more = Array.from({ length: 60 }, (_, n) =>
+    const more = Array.from({ length: 200 }, (_, n) =>
       travelledCampaign(4, `sworn-${n}`),
     );
     for (const { state } of [...runs, ...more]) {
@@ -215,8 +219,8 @@ describe('the adversary over many arcs (spec 020 stage 4)', () => {
     }
     expect(sworn).toBeGreaterThan(0);
     expect(revenged / sworn).toBeGreaterThanOrEqual(0.8);
-    // Sixty more campaigns of four arcs: a simulation, slower on CI runners.
-  }, 30_000);
+    // Two hundred more campaigns of four arcs: a simulation, slower on CI runners.
+  }, 90_000);
 
   it('tells everything without a placeholder left, and replays exactly', () => {
     for (const { campaign, state } of runs.slice(0, 15)) {

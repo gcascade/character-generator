@@ -146,8 +146,17 @@ describe('clues in the engine (spec 020 stage 2)', () => {
       ['none', 'bittersweet'],
     ] as const) {
       let { campaign, state } = clueCampaign(found);
-      for (let i = 0; i < 8 && state.pending?.kind === 'situation'; i++) {
-        const first = shownOptions(state.pending.options)[0];
+      for (
+        let i = 0;
+        i < 12 && state.pending && state.pending.kind !== 'arcEnd';
+        i++
+      ) {
+        // The adversary may offer a bargain, or their blade, on the way: the fight is won outright all the same.
+        const { kind, options } = state.pending;
+        const first =
+          kind === 'situation'
+            ? shownOptions(options)[0]
+            : options.find((o) => o.id === 'refuse' || o.id === 'strike')!;
         ({ campaign, state } = choose(campaign, state, first.index));
       }
       expect(state.endings[state.arc], found).toBe(ending);

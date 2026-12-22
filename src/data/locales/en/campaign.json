@@ -22630,6 +22630,21 @@
       "announce-legacy-foe": [
         "This is not the first company to hunt {villain}. {oldCompany} tried before them, and {villain} is still at large.",
         "The name is known already: {villain}. Another company could not finish the matter, {oldCompany}, and the enemy has not been idle since."
+      ],
+      "announce-duel-lair": [
+        "The place itself takes the side of {villain}.",
+        "{villain} knows every stone here, and the stones obey.",
+        "Something shifts all around, and {villain} is the only one who expected it."
+      ],
+      "announce-lair-wild": [
+        "The trail ends far from any road, near {place}. There is no need to ask who lives there.",
+        "No more signs to read: the enemy’s lair stands near {place}, and the company goes there.",
+        "All the threads lead to one spot, near {place}. Nobody says much on the way."
+      ],
+      "announce-face-again": [
+        "The company and {villain} have stood face to face before. Neither side has forgotten.",
+        "{villain} again. Another place, the same eyes.",
+        "They know each other now, the company and {villain}, and it makes nothing easier."
       ]
     },
     "epic": {
@@ -23031,6 +23046,21 @@
       ],
       "announce-legacy-foe": [
         "Listen! Where {oldCompany} could not finish, others now take up the road. {villain} still stands, and an old account is still open!"
+      ],
+      "announce-duel-lair": [
+        "The very walls rise to defend {villain}!",
+        "{villain} calls, and the ground itself answers!",
+        "Stone and shadow turn upon the heroes at a sign from {villain}!"
+      ],
+      "announce-lair-wild": [
+        "There, near {place}, stands the enemy’s lair, and there it shall be decided!",
+        "The last road leads to the wild, near {place}. Let the enemy tremble!",
+        "No wall of men guards the lair, only the wild itself, near {place}!"
+      ],
+      "announce-face-again": [
+        "Once more the heroes stand before {villain}, and this time there shall be an end!",
+        "Old wounds burn: {villain} and the company meet again!",
+        "Fate loves an old quarrel: {villain} stands before them once more!"
       ]
     },
     "sarcastic": {
@@ -23421,6 +23451,21 @@
       ],
       "announce-legacy-foe": [
         "{villain} again. {oldCompany} left the job half done, and guess who gets the other half."
+      ],
+      "announce-duel-lair": [
+        "Home advantage. {villain} uses all of it.",
+        "{villain} has done some work on the place. It shows. It hurts.",
+        "Never fight {villain} where {villain} keeps the furniture."
+      ],
+      "announce-lair-wild": [
+        "A lair near {place}. No neighbours, no witnesses, no inn.",
+        "Remote, damp, hard to find, near {place}. Villains could live anywhere, and yet.",
+        "The lair is near {place}. The company would have preferred somewhere with a bakery."
+      ],
+      "announce-face-again": [
+        "{villain}. Again. They could at least shake hands.",
+        "The company and {villain}: they really must stop meeting like this.",
+        "{villain} remembers everyone’s name. It is almost touching."
       ]
     }
   },

@@ -21,6 +21,7 @@ import {
 import {
   endLine,
   endTitleKey,
+  fateLine,
   narratorLine,
   openingLines,
 } from './campaignTextNarrator';
@@ -258,7 +259,12 @@ export const chronicleOf = (
     const ending = state.endings[arc];
     if (ending) {
       lines.push({
-        text: say(endLine(state, arc, ending, locale), arc, `${arc}:end`),
+        text: [
+          say(endLine(state, arc, ending, locale), arc, `${arc}:end`),
+          fateLine(state, campaign, arc, locale),
+        ]
+          .filter(Boolean)
+          .join(' '),
         kind: 'narrator',
       });
     }
