@@ -340,7 +340,17 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state, plain }) => {
                 size={48}
                 faded={[lost]}
               />
-              <Box sx={{ display: 'grid', gap: 0.5, minWidth: 0 }}>
+              <Box
+                sx={{
+                  display: 'grid',
+                  gridTemplateColumns: 'minmax(0, 1fr)',
+                  gap: 0.5,
+                  minWidth: 0,
+                  // A long chip (a quest and how it ended) wraps instead of running off a phone.
+                  '& .MuiChip-root': { height: 'auto', minHeight: 24 },
+                  '& .MuiChip-label': { whiteSpace: 'normal' },
+                }}
+              >
                 <Typography
                   sx={{
                     fontWeight: 600,

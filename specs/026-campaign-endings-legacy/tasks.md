@@ -52,3 +52,15 @@ trace of it, under one scene in ten is one, and nothing changes when the finishe
 - [x] T022 [US3] Show them: `src/components/campaign/traceChip/TraceChip.tsx`, `introCard/IntroCard.tsx`, `scenePage/ScenePage.tsx`, `journal/Journal.tsx`, `src/pages/campaign/Campaign.tsx`
 - [x] T023 [P] [US3] Tests: `src/content/campaign.legacy.test.ts`, `campaign.legacy.sim.test.ts` (SC-005), `src/data/campaign.test.ts`, component, context and page tests
 - [x] T024 Update `CLAUDE.md`, `data-model.md`, the contract and `research.md`, look at it on phone and desktop, then run every check
+
+## Phase 7: User Story 4 — A closed book (P4, stage 3)
+
+**Independent test**: open a finished campaign from the list, on a phone and on a computer, and reach the epilogue
+without scrolling through the tale.
+
+- [x] T025 [US4] Write `src/content/campaignBook.ts` (`endingWords`, `arcEndingKey`) and use it for the chronicle's subtitle in `src/content/campaignChronicle.ts`
+- [x] T026 [US4] Write `src/components/campaign/closedBook/ClosedBook.tsx` (cover, then Epilogue, Tale, Map, People, Company) and `src/components/campaign/chronicleLines/ChronicleLines.tsx`, shared with `SharedArc.tsx`
+- [x] T027 [US4] Open finished campaigns as a book, and offer "Close the book" after the epilogue, in `src/pages/campaign/Campaign.tsx`
+- [x] T028 [US4] Tell running and finished campaigns apart, with how they ended, in `src/components/campaign/campaignList/CampaignList.tsx`
+- [x] T029 [P] [US4] Tests and stories for the book, the lines, the list, the page and the words
+- [x] T030 Update `CLAUDE.md`, look at it on phone and desktop, light and dark, then run every check

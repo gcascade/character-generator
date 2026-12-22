@@ -1,4 +1,4 @@
-import { playedCampaign } from '@Test/stubs/Campaign.stubs';
+import { finishedCampaign, playedCampaign } from '@Test/stubs/Campaign.stubs';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
@@ -14,12 +14,18 @@ describe('CampaignList (spec 018)', () => {
     const onResume = vi.fn();
     render(
       <CampaignList
-        campaigns={[campaign, { ...campaign, id: 'old', retired: true }]}
+        campaigns={[{ ...finishedCampaign(8).campaign, id: 'old' }, campaign]}
         onResume={onResume}
         onDelete={vi.fn()}
       />,
     );
-    const [first, second] = screen.getAllByRole('article', { name: company });
+    // Spec 026 stage 3: those in progress first, the finished ones apart.
+    const first = within(
+      screen.getByRole('region', { name: 'Campaigns in progress' }),
+    ).getByRole('article', { name: company });
+    const second = within(
+      screen.getByRole('region', { name: 'Finished campaigns' }),
+    ).getByRole('article');
     expect(within(first).getByText(title)).toBeInTheDocument();
     expect(within(first).getByText('In progress')).toBeInTheDocument();
     expect(
@@ -28,11 +34,18 @@ describe('CampaignList (spec 018)', () => {
     expect(
       within(first).getByRole('img', { name: /Korvus/ }),
     ).toBeInTheDocument();
-    expect(within(second).getByText('Retired')).toBeInTheDocument();
+    expect(
+      within(second).getByText('The company parted with the quest unfinished.'),
+    ).toBeInTheDocument();
+    expect(within(second).queryByText('In progress')).not.toBeInTheDocument();
     await userEvent.click(
       within(first).getByRole('button', { name: 'Resume' }),
     );
     expect(onResume).toHaveBeenCalledWith(campaign.id);
+    await userEvent.click(
+      within(second).getByRole('button', { name: 'Open the book' }),
+    );
+    expect(onResume).toHaveBeenLastCalledWith('old');
   });
 
   it('asks before deleting', async () => {

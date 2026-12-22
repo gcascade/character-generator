@@ -1,5 +1,6 @@
 import {
   Delete as DeleteIcon,
+  MenuBook as BookIcon,
   PlayArrow as ResumeIcon,
 } from '@mui/icons-material';
 import {
@@ -12,7 +13,8 @@ import {
   Typography,
 } from '@mui/material';
 import React, { FC, useMemo, useState } from 'react';
-import { campaignStatus, replay } from '../../../content/campaign';
+import { replay } from '../../../content/campaign';
+import { endingWords } from '../../../content/campaignBook';
 import {
   companyNameOf,
   goalOf,
@@ -29,7 +31,7 @@ type CampaignListProps = {
   onDelete: (id: string) => void;
 };
 
-/** Campaigns kept in this browser (spec 018 US4). */
+/** Campaigns kept in this browser (spec 018 US4): those in progress, then the finished ones, books to open (spec 026). */
 const CampaignList: FC<CampaignListProps> = ({
   campaigns,
   onResume,
@@ -38,9 +40,8 @@ const CampaignList: FC<CampaignListProps> = ({
   const t = useT();
   const { locale } = useLocale();
   const [confirming, setConfirming] = useState<string>();
-  const statuses = useMemo(
-    () =>
-      new Map(campaigns.map((c) => [c.id, campaignStatus(replay(c))] as const)),
+  const states = useMemo(
+    () => new Map(campaigns.map((c) => [c.id, replay(c)] as const)),
     [campaigns],
   );
   const date = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
@@ -50,14 +51,13 @@ const CampaignList: FC<CampaignListProps> = ({
       <Typography color="text.secondary">{t('campaign.empty')}</Typography>
     );
   }
-  return (
-    <CardGrid label={t('campaign.list')}>
-      {campaigns.map((campaign) => {
+  const cards = (list: Campaign[], label: string) => (
+    <CardGrid label={label}>
+      {list.map((campaign) => {
         const arc = campaign.arcs.length - 1;
         const goal = goalOf(campaign, arc, locale);
         const villain = villainOf(campaign, arc, locale);
-        const status: ReturnType<typeof campaignStatus> =
-          statuses.get(campaign.id) ?? 'playing';
+        const state = states.get(campaign.id)!;
         return (
           <Card
             key={campaign.id}
@@ -85,12 +85,20 @@ const CampaignList: FC<CampaignListProps> = ({
                   characters={campaign.company.map((m) => m.character)}
                   size={40}
                 />
-                <Chip
-                  size="small"
-                  label={t(`campaign.status.${status}`)}
-                  color={status === 'playing' ? 'primary' : 'default'}
-                />
+                {!state.ending && (
+                  <Chip
+                    size="small"
+                    label={t('campaign.status.playing')}
+                    color="primary"
+                  />
+                )}
               </Box>
+              {state.ending && (
+                // Spec 026 stage 3: how it ended, in words.
+                <Typography variant="story" sx={{ fontStyle: 'italic' }}>
+                  {t(endingWords(campaign, state), { villain: villain.name })}
+                </Typography>
+              )}
               <Typography variant="body2" color="text.secondary">
                 {t('campaign.lastPlayed', {
                   date: date.format(
@@ -101,10 +109,10 @@ const CampaignList: FC<CampaignListProps> = ({
             </CardContent>
             <CardActions>
               <Button
-                startIcon={<ResumeIcon />}
+                startIcon={state.ending ? <BookIcon /> : <ResumeIcon />}
                 onClick={() => onResume(campaign.id)}
               >
-                {t('campaign.resume')}
+                {t(state.ending ? 'campaign.book.open' : 'campaign.resume')}
               </Button>
               <Button
                 color={confirming === campaign.id ? 'error' : 'inherit'}
@@ -126,6 +134,28 @@ const CampaignList: FC<CampaignListProps> = ({
         );
       })}
     </CardGrid>
+  );
+  const groups = [
+    {
+      title: t('campaign.list.running'),
+      list: campaigns.filter((c) => !states.get(c.id)?.ending),
+    },
+    {
+      title: t('campaign.list.finished'),
+      list: campaigns.filter((c) => states.get(c.id)?.ending),
+    },
+  ].filter((group) => group.list.length);
+  return (
+    <Box sx={{ display: 'grid', gap: 4 }}>
+      {groups.map(({ title, list }) => (
+        <Box component="section" key={title} aria-label={title}>
+          <Typography variant="h5" component="h2">
+            {title}
+          </Typography>
+          {cards(list, title)}
+        </Box>
+      ))}
+    </Box>
   );
 };
 

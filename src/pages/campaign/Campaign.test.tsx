@@ -586,18 +586,14 @@ describe('Campaign page (spec 018)', () => {
     const { campaign, state } = retireThrough(started, startState(started));
     saveCampaigns({ campaigns: [campaign], npcUse: {} });
     renderPage(`/campaign/${campaign.id}`);
-    const showAll = screen.queryByRole('button', {
-      name: 'Show the whole text',
-    });
-    if (showAll) await userEvent.click(showAll);
     for (const epilogue of epilogueOf(campaign, state, 'en')) {
       expect(
         screen.getAllByText(epilogue.parts.join(' ')).length,
       ).toBeGreaterThan(0);
     }
-    await userEvent.click(screen.getByRole('button', { name: 'More' }));
+    // Spec 026 stage 3: the closed book shares and exports from its cover.
     expect(
-      screen.getByRole('button', { name: 'Share this arc' }),
+      screen.getByRole('button', { name: 'Share the last arc' }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole('button', { name: 'Export the chronicle' }),

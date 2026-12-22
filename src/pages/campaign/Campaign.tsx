@@ -1,4 +1,8 @@
-import { Add as NewIcon, ArrowBack as BackIcon } from '@mui/icons-material';
+import {
+  Add as NewIcon,
+  ArrowBack as BackIcon,
+  MenuBook as BookIcon,
+} from '@mui/icons-material';
 import {
   Alert,
   Box,
@@ -12,6 +16,7 @@ import React, { FC, useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router';
 import NarratorPicker from '../../components/arena/narratorPicker/NarratorPicker';
 import CampaignList from '../../components/campaign/campaignList/CampaignList';
+import ClosedBook from '../../components/campaign/closedBook/ClosedBook';
 import CharacterSheet from '../../components/campaign/characterSheet/CharacterSheet';
 import DecisionPanel from '../../components/campaign/decisionPanel/DecisionPanel';
 import DiceRoll from '../../components/campaign/diceRoll/DiceRoll';
@@ -286,6 +291,8 @@ const Play: FC<{ id: string }> = ({ id }) => {
   // nothing (gold, standing, frames, seals) tells the outcome before the dice do.
   const [before, setBefore] = useState<CampaignState>();
   const panels = usePanels();
+  /** Spec 026 stage 3: the epilogue has been read here, and the book closed. */
+  const [closed, setClosed] = useState(false);
 
   useEffect(() => {
     if (current?.campaign.id !== id) open(id);
@@ -419,6 +426,47 @@ const Play: FC<{ id: string }> = ({ id }) => {
       member: member ?? firstMember ?? state.order[0],
     });
 
+  const shareArc = async () =>
+    share({
+      title: goal.title,
+      url: await campaignArcUrl(campaign, state.arc),
+      copied: 'campaign.share.copied',
+    });
+  const exportMenu = (
+    <ExportMenu
+      labels={{
+        button: t('campaign.export'),
+        page: t('campaign.exportPage'),
+        text: t('campaign.exportText'),
+      }}
+      file={`campaign-${campaign.seed.replace(/[^\w-]/g, '').slice(0, 24)}`}
+      text={() => chronicleText(chronicleOf(campaign, state, locale, voice))}
+      page={(portrait) =>
+        chronicleHtml(chronicleOf(campaign, state, locale, voice), (m) => {
+          const c = characterOf(campaign, m);
+          return c && portrait(c);
+        })
+      }
+    />
+  );
+  // Spec 026 stage 3: over since before this visit, or just closed here, the campaign is a book.
+  if (state.ending && (choseAt === undefined || closed))
+    return (
+      <>
+        <ClosedBook
+          campaign={campaign}
+          state={state}
+          voice={voice}
+          focused={closed}
+          onBack={() => navigate('/campaign')}
+          onRename={rename}
+          onShare={shareArc}
+          exportMenu={exportMenu}
+        />
+        <ShareDialog url={fallbackUrl} onClose={closeFallback} />
+      </>
+    );
+
   return (
     <Box
       sx={{
@@ -439,13 +487,7 @@ const Play: FC<{ id: string }> = ({ id }) => {
         onCompany={() => openCompany()}
         onBack={() => navigate('/campaign')}
         onRename={rename}
-        onShare={async () =>
-          share({
-            title: goal.title,
-            url: await campaignArcUrl(campaign, state.arc),
-            copied: 'campaign.share.copied',
-          })
-        }
+        onShare={shareArc}
         onRetire={
           state.ending || state.closing
             ? undefined
@@ -461,28 +503,7 @@ const Play: FC<{ id: string }> = ({ id }) => {
             onChange={(choice) => setPlayback({ ...playback, voice: choice })}
           />
         }
-        exportMenu={
-          <ExportMenu
-            labels={{
-              button: t('campaign.export'),
-              page: t('campaign.exportPage'),
-              text: t('campaign.exportText'),
-            }}
-            file={`campaign-${campaign.seed.replace(/[^\w-]/g, '').slice(0, 24)}`}
-            text={() =>
-              chronicleText(chronicleOf(campaign, state, locale, voice))
-            }
-            page={(portrait) =>
-              chronicleHtml(
-                chronicleOf(campaign, state, locale, voice),
-                (m) => {
-                  const c = characterOf(campaign, m);
-                  return c && portrait(c);
-                },
-              )
-            }
-          />
-        }
+        exportMenu={exportMenu}
       />
       {quest.act ? (
         <Trail
@@ -603,6 +624,17 @@ const Play: FC<{ id: string }> = ({ id }) => {
                     escape: counts('escape'),
                   })}
                 </Typography>
+                {ready && (
+                  <Box>
+                    <Button
+                      variant="contained"
+                      startIcon={<BookIcon />}
+                      onClick={() => setClosed(true)}
+                    >
+                      {t('campaign.book.close')}
+                    </Button>
+                  </Box>
+                )}
               </Box>
             )}
           </ScenePage>
@@ -740,7 +772,8 @@ const Campaign: FC = () => {
           }}
         />
       ) : id ? (
-        <Play id={id} />
+        // One campaign's page never keeps another's dice, panels or closed book.
+        <Play key={id} id={id} />
       ) : (
         <Box sx={{ '& > * + *': { mt: 2 } }}>
           <Typography>{t('campaign.intro')}</Typography>

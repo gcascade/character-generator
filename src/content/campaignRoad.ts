@@ -47,6 +47,24 @@ export const townNames = (
   return { ...(faction && { faction }), ...(ruler && { ruler }) };
 };
 
+const NAMES = new Map<string, number[]>();
+/** Every name a kind of place may have under these rules (cached: they never change). */
+const namesOf = (kind: PlaceKind, rules: number) => {
+  const key = `${kind}|${kind === 'town' ? rules : ''}`;
+  let names = NAMES.get(key);
+  if (!names) {
+    // Spec 021 stage 6: places added later (hamlets, the capital) only reach new arcs (research R9).
+    names = Array.from(
+      { length: CAMPAIGN.places[kind].names },
+      (_, i) => i,
+    ).filter(
+      (i) => kind !== 'town' || (CAMPAIGN.towns[i]?.since ?? 0) <= rules,
+    );
+    NAMES.set(key, names);
+  }
+  return names;
+};
+
 /** A new place of a kind, its name not yet used (research R8). */
 export const newPlace = (
   state: CampaignState,
@@ -54,14 +72,10 @@ export const newPlace = (
   kind: PlaceKind,
   rules: number,
 ): Place => {
-  const count = CAMPAIGN.places[kind].names;
   const used = new Set(
     state.places.filter((p) => p.kind === kind).map((p) => p.name),
   );
-  // Spec 021 stage 6: places added later (hamlets, the capital) only reach new arcs (research R9).
-  const names = Array.from({ length: count }, (_, i) => i).filter(
-    (i) => kind !== 'town' || (CAMPAIGN.towns[i]?.since ?? 0) <= rules,
-  );
+  const names = namesOf(kind, rules);
   const fresh = names.filter((n) => !used.has(n));
   return { kind, name: random.pick(fresh.length ? fresh : names) };
 };

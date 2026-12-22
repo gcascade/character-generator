@@ -537,7 +537,9 @@ const isPassive = (tag: string): tag is Passive =>
 /** A free member carries something that lends this passive. */
 export const companyHas = (state: CampaignState, passive: Passive) =>
   freeMembers(state).some((id) =>
-    passivesOf(state.members[id]).includes(passive),
+    state.members[id].items.some((item) =>
+      CAMPAIGN.passives[item]?.includes(passive),
+    ),
   );
 
 /** Ids that `bonusFor` can name: trait, weakness, items, passives. */
@@ -995,6 +997,20 @@ export const optionView = (
   };
 };
 
+/**
+ * While a replay runs, the option its next stored choice takes: the views of the others, never read, are left empty.
+ * Undefined everywhere else, and for the decision a replay ends on.
+ */
+let nextChoice: number | undefined;
+
+const unreadView = (option: SceneOption, index: number): OptionView => ({
+  index,
+  id: option.id,
+  approach: option.approach,
+  modifiers: [],
+  available: false,
+});
+
 export const situationDecision = (
   state: CampaignState,
   campaign: Campaign,
@@ -1036,7 +1052,9 @@ export const situationDecision = (
         state,
         node.options,
         node.options.map((o, i) =>
-          optionView(state, campaign, situation, o, i),
+          nextChoice === undefined || nextChoice === i
+            ? optionView(state, campaign, situation, o, i)
+            : unreadView(o, i),
         ),
       ),
     ),
@@ -1220,6 +1238,96 @@ const namesMember = (situation: Situation) => {
 const isPlain = (situation: Situation) =>
   !situation.when && !situation.seasons && situation.kind !== 'boss';
 
+type Check = (
+  state: CampaignState,
+  campaign: Campaign,
+  situation: Situation,
+  when: SituationWhen,
+  free: number,
+) => boolean;
+
+/** What each condition about the company asks (those about who acts are in `memberFits`). */
+const CHECKS: { [K in keyof SituationWhen]?: Check } = {
+  members: (_s, _c, _t, { members }, free) =>
+    !(members!.min && free < members!.min) &&
+    !(members!.max && free > members!.max),
+  minGold: (state, _c, _t, when) => state.gold >= when.minGold!,
+  rumour: (state, _c, _t, when) => state.rumours.includes(when.rumour!),
+  dire: (state, _c, _t, when) => companyHolds(state, when.dire!),
+  noSupplies: (state, _c, _t, _w, free) => state.supplies < 2 * free,
+  desperate: (_s, _c, _t, _w, free) => free === 1,
+  betrayer: (state) =>
+    !!state.betrayer && freeMembers(state).includes(state.betrayer),
+  recruit: (state, campaign, _t, when) =>
+    !!recruitFor(state, campaign, when.recruit!),
+  cast: (state, campaign, situation) => !!castFit(state, campaign, situation),
+  // Spec 024: the last fight against the rival company is only ever played when it beat the adversary.
+  lairWon: (state) => state.rivalLair?.outcome === 'won',
+  // Stage 2: a clue scene only while such a clue is still to be found.
+  clue: (state, campaign, _t, when) => clueWanted(campaign, state, when.clue!),
+  // Spec 020 stage 4: the adversary's people, moves and sworn enemies.
+  lieutenant: (state, campaign) => !!freeLieutenant(campaign, state),
+  move: (state, _c, _t, when) =>
+    state.moves.includes(when.move!) &&
+    (when.move !== 'hostage' || !!state.hostage),
+  sworn: (state) => !!state.sworn,
+  // Spec 021 stage 3: a recovery scene needs something lost.
+  lost: (state, campaign) =>
+    unrecovered(state, hasPlaytestFixes(campaign, state.arc)).length > 0,
+  // Spec 022 stage 4: a rescue needs someone held.
+  captive: (state) => captivesOf(state).length > 0,
+};
+
+/** Spec 020 stage 5: debts, favours, standing, rivals, omens and injuries come back. */
+const MARK_KEYS = [
+  'debt',
+  'favour',
+  'standing',
+  'rival',
+  'omen',
+  'injury',
+] as const;
+const checkMarks: Check = (state, campaign, situation, when) =>
+  markFits(state, situation, when, campaign.seed);
+
+/** Spec 021 stage 5: a street scene answers the town's ruler, regard and factions. */
+const TOWN_KEYS = ['ruler', 'rule', 'regard', 'townFaction'] as const;
+const checkTown: Check = (state, campaign, _t, when) =>
+  townFits(campaign, state, when);
+
+const checkRoaming: Check = (state) =>
+  roamingFits(state) && !(state.act && state.act !== 'hunt');
+
+const checkSeason: Check = (state, campaign, situation) =>
+  situation.seasons!.includes(seasonOf(campaign, state.day));
+
+const checkMembers: Check = (state, campaign, situation, when) =>
+  // A scene about an affliction while nobody carries one: no member could fit (the same answer, sooner).
+  !(when.affliction && !anyAfflicted(state)) &&
+  state.order.some(
+    (id) =>
+      state.members[id].status === 'free' &&
+      memberFits(state, campaign, situation, id),
+  );
+
+const CHECKS_OF = new WeakMap<Situation, Check[]>();
+/** Only the checks a situation asks for: most set one or two conditions (replays draw thousands of times). */
+const checksOf = (situation: Situation) => {
+  let checks = CHECKS_OF.get(situation);
+  if (!checks) {
+    const when = whenOf(situation);
+    checks = WHEN_KEYS.flatMap((key) => (when[key] && CHECKS[key]) || []);
+    if (MARK_KEYS.some((key) => when[key])) checks.push(checkMarks);
+    if (TOWN_KEYS.some((key) => when[key])) checks.push(checkTown);
+    if (situation.kind === 'boss' && !isClimax(situation))
+      checks.push(checkRoaming);
+    if (situation.seasons) checks.push(checkSeason);
+    if (namesMember(situation)) checks.push(checkMembers);
+    CHECKS_OF.set(situation, checks);
+  }
+  return checks;
+};
+
 export const fits = (
   state: CampaignState,
   campaign: Campaign,
@@ -1227,67 +1335,13 @@ export const fits = (
   // Counted once per draw by the caller (replays draw thousands of times).
   free = freeMembers(state).length,
 ) => {
-  // Most scenes set no condition: nothing below could refuse them (replays draw thousands of times).
-  if (isPlain(situation)) return free > 0;
+  // Whatever it asks, a scene needs a free member; most set no condition.
+  if (free <= 0) return false;
+  if (isPlain(situation)) return true;
   const when = whenOf(situation);
-  if (when.members?.min && free < when.members.min) return false;
-  if (when.members?.max && free > when.members.max) return false;
-  if (when.minGold && state.gold < when.minGold) return false;
-  if (when.rumour && !state.rumours.includes(when.rumour)) return false;
-  if (when.dire && !companyHolds(state, when.dire)) return false;
-  if (when.noSupplies && state.supplies >= 2 * free) return false;
-  if (when.desperate && free !== 1) return false;
-  if (
-    when.betrayer &&
-    !(state.betrayer && freeMembers(state).includes(state.betrayer))
-  ) {
-    return false;
-  }
-  if (when.recruit && !recruitFor(state, campaign, when.recruit)) return false;
-  if (when.cast && !castFit(state, campaign, situation)) return false;
-  // Spec 024: the last fight against the rival company is only ever played when it beat the adversary.
-  if (when.lairWon && state.rivalLair?.outcome !== 'won') return false;
-  // Stage 2: a clue scene only while such a clue is still to be found.
-  if (when.clue && !clueWanted(campaign, state, when.clue)) return false;
-  // Spec 020 stage 4: the adversary's people, moves and sworn enemies.
-  if (when.lieutenant && !freeLieutenant(campaign, state)) return false;
-  if (when.move && !state.moves.includes(when.move)) return false;
-  if (when.move === 'hostage' && !state.hostage) return false;
-  if (when.sworn && !state.sworn) return false;
-  // Spec 020 stage 5: debts, favours, standing, rivals, omens and injuries come back.
-  if (!markFits(state, situation, when, campaign.seed)) return false;
-  // Spec 021 stage 3: a recovery scene needs something lost.
-  if (
-    when.lost &&
-    !unrecovered(state, hasPlaytestFixes(campaign, state.arc)).length
-  )
-    return false;
-  // Spec 022 stage 4: a rescue needs someone held.
-  if (when.captive && !captivesOf(state).length) return false;
-  // Spec 021 stage 5: a street scene answers the town's ruler, regard and factions.
-  if (!townFits(campaign, state, when)) return false;
-  if (
-    situation.kind === 'boss' &&
-    !isClimax(situation) &&
-    (!roamingFits(state) || (state.act && state.act !== 'hunt'))
-  ) {
-    return false;
-  }
-  if (
-    situation.seasons &&
-    !situation.seasons.includes(seasonOf(campaign, state.day))
-  ) {
-    return false;
-  }
-  // Without conditions, any free member fits; nor do conditions about the company, not about who acts.
-  if (!situation.when || !namesMember(situation)) return free > 0;
-  // A scene about an affliction while nobody carries one: no member could fit (the same answer, sooner).
-  if (when.affliction && !anyAfflicted(state)) return false;
-  return state.order.some(
-    (id) =>
-      state.members[id].status === 'free' &&
-      memberFits(state, campaign, situation, id),
-  );
+  for (const check of checksOf(situation))
+    if (!check(state, campaign, situation, when, free)) return false;
+  return true;
 };
 
 /** Whether a situation could be drawn now (tests). */
@@ -1349,17 +1403,18 @@ const roamingFits = (state: CampaignState) => {
 };
 
 /** How much each situation weighs in this draw; what holds for the whole draw is worked out once. */
-const weigher = (state: CampaignState, campaign: Campaign) => {
+const weigher = (
+  state: CampaignState,
+  campaign: Campaign,
+  /** Scenes told in the last arcs (looking each one up in `told` costs more). */
+  recent: ReadonlySet<string>,
+) => {
   const adversary = hasAdversary(campaign, state.arc);
   const haunted = adversary
     ? villainAt(campaign, state.arc)?.places
     : undefined;
   const marks = hasMarks(campaign, state.arc);
   const danger = T.dangerWeight[dangerHere(state)];
-  // Scenes told in the last arcs, once per draw (looking each one up in `told` costs more).
-  const recent = new Set<string>();
-  for (const id in state.told)
-    if (state.told[id] >= state.arc - 2) recent.add(id);
   return (situation: Situation) =>
     weightOf(
       state,
@@ -1383,8 +1438,18 @@ const weightOf = (
   danger: number,
   recent: ReadonlySet<string>,
 ) => {
-  const when = whenOf(situation);
   let weight = situation.weight ?? 1;
+  // Without conditions, only the last factors below could count (the same ones, in the same order).
+  if (!situation.when) {
+    if (recent.has(situation.id)) weight *= 0.3;
+    const places = situation.places;
+    if (places) weight *= 1.5;
+    if (situation.kind === 'encounter') weight *= danger;
+    if (adversary && places && haunted?.some((p) => places.includes(p)))
+      weight *= T.placeWeight;
+    return weight;
+  }
+  const when = whenOf(situation);
   // Side characters come back (stage 5): first those not met yet, then the ones whose feelings have turned.
   if (when.cast) {
     const cast = castFit(state, campaign, situation);
@@ -1496,7 +1561,18 @@ type Pool = {
   ids: string[];
   /** Scenes without any condition: only a free member is needed. */
   plain: boolean[];
+  /** The scenes that ask exactly the same share a number: one answer of `fits` serves them all within a draw. */
+  asks: number[];
 };
+/** Everything `fits` reads of a scene, as one key (a foretold scene is looked up by its id). */
+const asksOf = (s: Situation) =>
+  JSON.stringify([
+    s.when,
+    s.seasons,
+    s.scope,
+    s.kind === 'boss' && (isClimax(s) ? 'climax' : 'roaming'),
+    s.when?.omen && s.id,
+  ]);
 const POOLS = new Map<string, Pool>();
 const poolFor = (
   stage: Stage,
@@ -1516,10 +1592,13 @@ const poolFor = (
         inRules(s, rules) &&
         (!act || actsOf(s).includes(act as Act)),
     );
+    const keys = situations.map(asksOf);
+    const distinct = [...new Set(keys)];
     pool = {
       situations,
       ids: situations.map((s) => s.id),
       plain: situations.map(isPlain),
+      asks: keys.map((k) => distinct.indexOf(k)),
     };
     POOLS.set(key, pool);
   }
@@ -1741,13 +1820,17 @@ export const drawSituation = (state: CampaignState, campaign: Campaign) => {
   // Spec 020: newer scenes never reach older arcs; with acts, a scene keeps to its acts.
   const rules = rulesOf(campaign, state.arc);
   const known = (s: Situation) => inRules(s, rules);
-  // Scenes already told in this arc, once per draw (looking each one up in `told` costs more).
+  // Scenes already told in this arc and in the last ones, once per draw (looking each one up in `told` costs more).
   const toldNow = new Set<string>();
-  for (const id in state.told)
-    if (state.told[id] === state.arc) toldNow.add(id);
+  const recent = new Set<string>();
+  for (const id in state.told) {
+    const arc = state.told[id];
+    if (arc === state.arc) toldNow.add(id);
+    if (arc >= state.arc - 2) recent.add(id);
+  }
   // Place, rules and act come from a cached pool; only what changes with the state is checked here.
   const byStage = (wanted: Stage, placed: boolean) => {
-    const { situations, ids, plain } = poolFor(
+    const { situations, ids, plain, asks } = poolFor(
       wanted,
       climax,
       placed ? state.place.kind : undefined,
@@ -1755,11 +1838,13 @@ export const drawSituation = (state: CampaignState, campaign: Campaign) => {
       state.act,
     );
     const fitting: Situation[] = [];
+    const answers: (boolean | undefined)[] = [];
     for (let i = 0; i < situations.length; i++) {
       if (toldNow.has(ids[i])) continue;
-      if (plain[i] ? free > 0 : fits(state, campaign, situations[i], free)) {
-        fitting.push(situations[i]);
-      }
+      const ok = plain[i]
+        ? free > 0
+        : (answers[asks[i]] ??= fits(state, campaign, situations[i], free));
+      if (ok) fitting.push(situations[i]);
     }
     return fitting;
   };
@@ -1795,7 +1880,7 @@ export const drawSituation = (state: CampaignState, campaign: Campaign) => {
     return (
       (climax && state.rivalLair?.outcome === 'won' && RIVAL_PRIZE) ||
       (climax && villainBossOf(campaign, state.arc)) ||
-      weightedPick(random, pool, weigher(state, campaign))
+      weightedPick(random, pool, weigher(state, campaign, recent))
     );
   };
   // `castFit` answers once per set of conditions while the pool is checked and weighed.
@@ -3149,11 +3234,23 @@ export const step = (
 /** Every stored choice folded from the start (R1); unknown choices are skipped. */
 export const replay = (campaign: Campaign): CampaignState => {
   const state = startState(campaign);
-  for (let arc = 0; arc < campaign.choices.length; arc++) {
-    for (const choice of campaign.choices[arc]) {
-      if (state.arc !== arc || state.ending) break;
-      advance(state, campaign, choice);
+  const { choices } = campaign;
+  try {
+    for (let arc = 0; arc < choices.length; arc++) {
+      for (let i = 0; i < choices[arc].length; i++) {
+        if (state.arc !== arc || state.ending) break;
+        // The last choice of an arc leaves a whole decision (the next arc's first choice reads it all the same).
+        nextChoice = choices[arc][i + 1];
+        const done = advance(state, campaign, choices[arc][i]);
+        // A choice that was not possible changed nothing: the same decision, whole, waits for the next one.
+        if (!done && state.pending?.kind === 'situation') {
+          nextChoice = undefined;
+          state.pending = situationDecision(state, campaign);
+        }
+      }
     }
+  } finally {
+    nextChoice = undefined;
   }
   // Retired between two decisions (the company stops where it stands).
   if (campaign.retired && !state.ending) retireNow(state);
