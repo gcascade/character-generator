@@ -57,6 +57,32 @@ describe('CampaignProvider (spec 018)', () => {
     expect(reloaded.current.current!.state).toEqual(state);
   });
 
+  it('lets new campaigns meet what finished ones left, even deleted since (spec 026 stage 2)', () => {
+    const { result } = renderHook(useCampaign, { wrapper });
+    let first = '';
+    act(() => {
+      first = result.current.start(company());
+    });
+    // Nothing is left by a campaign still played.
+    const legacyOf = () => {
+      act(() => {
+        result.current.start(
+          withSeededRandom('others', () => [generateRandomCharacter()]),
+        );
+      });
+      return result.current.current!.campaign.arcs[0].legacy ?? [];
+    };
+    for (let i = 0; i < 5; i++) expect(legacyOf()).toEqual([]);
+    act(() => result.current.open(first));
+    playOut(result);
+    let kept = legacyOf();
+    // Drawn by chance: some campaigns meet nothing.
+    for (let i = 0; i < 12 && !kept.length; i++) kept = legacyOf();
+    expect(kept[0].campaign).toBe(first);
+    act(() => result.current.remove(first));
+    expect(result.current.current!.campaign.arcs[0].legacy).toEqual(kept);
+  });
+
   it('renames the company and keeps the name (maintainer feedback)', () => {
     const { result, unmount } = renderHook(useCampaign, { wrapper });
     let id = '';

@@ -89,6 +89,9 @@ enters that town; `foe` traces are used when the arc's villain is drawn.
 opens on `announce-legacy-foe` after its opening. The new company does not know them; the player does.
 The villain id is stored on the arc as today, so nothing changes for replays.
 
+**Measured** (stage 2, 90 campaigns of three arcs after one to three finished ones): 84% meet at least one trace, 3.3% of
+scenes are one, about one campaign in five opens an arc on an adversary the player knows.
+
 ## R11. The closed book
 
 **Decision**: `ClosedBook` replaces the play layout when an ended campaign is opened (from the list or a link to it). When

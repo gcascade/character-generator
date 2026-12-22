@@ -182,7 +182,8 @@ export const leavingLine = (
   const situation = situationById(entry.situationId!)!;
   // Second playtest: one farewell is enough. A personal quest's and a camp talk's exit already leaves the scene, and
   // so does the exit of a scene the company only walked past.
-  if (situation.when?.thread || situation.camp) return undefined;
+  if (situation.when?.thread || situation.when?.trace || situation.camp)
+    return undefined;
   if (entry.outcome === 'auto') {
     const exit = exitLine(situation.id, entry.option, 'auto', locale);
     if (exit && !isCommonExit(exit, locale)) return undefined;

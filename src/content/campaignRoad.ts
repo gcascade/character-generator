@@ -27,6 +27,7 @@ import {
   inRules,
   stageAt,
 } from './campaign';
+import { rememberingTown } from './campaignLegacy';
 import { announce } from './campaignOutcome';
 
 /** Spec 021 stage 5: the faction and ruler a town scene names (rules ≥ 11). */
@@ -180,6 +181,15 @@ export const crossroadsFor = (
       known: false,
     });
   }
+  // Spec 026 stage 2: a road to a town may lead where an earlier company left its mark.
+  const remembering = rememberingTown(state, campaign);
+  const town = places.find((p) => p.place.kind === 'town' && !p.known);
+  if (
+    remembering &&
+    town &&
+    !state.places.some((p) => samePlace(p, remembering))
+  )
+    town.place = remembering;
   // Rules ≥ 26: a rumour heard points one road to where it leads (in place of the road of that kind, else the last).
   const rumour = leadingRumour(state, campaign);
   const rumoured = rumour ? state.rumourPlaces![rumour] : undefined;

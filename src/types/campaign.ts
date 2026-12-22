@@ -54,6 +54,34 @@ export type Arc = {
   recruits?: Member[];
   /** Spec 020: plot rules the arc began with. Absent = 0 (before spec 020). */
   rules?: number;
+  /** Spec 026 stage 2 (rules ≥ 35): traces of the player's finished campaigns this arc may meet. */
+  legacy?: Trace[];
+};
+
+/** Spec 026 stage 2: what a finished campaign leaves (append only: links share the index). */
+export const TRACE_KINDS = ['tale', 'veteran', 'grave', 'town', 'foe'] as const;
+export type TraceKind = (typeof TRACE_KINDS)[number];
+
+/** Traces an arc keeps at most. */
+export const MAX_TRACES = 2;
+
+/**
+ * A trace: a snapshot of a finished campaign, everything its scenes need. `tone`: a tale of victory or of defeat, a
+ * member who retired or who walked out, a town that sings or that shuts its doors.
+ */
+export type Trace = {
+  id: string;
+  kind: TraceKind;
+  tone: 'bright' | 'dark';
+  /** The finished campaign's id (never in a link). */
+  campaign?: string;
+  /** The company's own name, else the index of the drawn one. */
+  company: { name?: string; index: number };
+  villainId: string;
+  goalId: string;
+  place: Place;
+  /** `veteran` and `grave`: who. */
+  member?: Character;
 };
 
 /** A campaign is only its inputs: the engine replays its choices (research R1). */
@@ -1059,6 +1087,8 @@ export type SituationWhen = {
   townFaction?: FactionKind;
   /** Spec 023 stage 1: a scene of the actor's personal quest (of this kind, or this motif), at this point of it. */
   thread?: { family: ThreadFamily; kind?: ThreadKind; motif?: string };
+  /** Spec 026 stage 2: tells a trace of a finished campaign (drawn apart, like personal quests). */
+  trace?: { kind: TraceKind; tone: Trace['tone'] };
 };
 
 export type Situation = {
@@ -1405,6 +1435,19 @@ export type Tuning = {
    */
   rumours?: { adversary: number; follow: number };
   /** Spec 024 (rules ≥ 27): rivals that grow out of the story. */
+  /** Spec 026 stage 2: traces of finished campaigns. */
+  legacy?: {
+    /** The chance of an arc's first trace, of its second… */
+    perArc: number[];
+    kinds: Record<TraceKind, number>;
+    /** The chance to look for an earlier adversary, and how much they weigh in the arc's draw. */
+    foe: number;
+    foeWeight: number;
+    meet: Rising;
+    livedWeight: number;
+    townRoad: number;
+    townSpeaks: number;
+  };
   rivals?: {
     hidden: number;
     become: Rising;
@@ -1887,6 +1930,8 @@ export type Announcement =
   | 'rival-captives-lost'
   | 'rival-back-ahead'
   | 'rival-returns'
+  /** Spec 026 stage 2: the arc's adversary got away from an earlier company. */
+  | 'legacy-foe'
   | 'scheme'
   | 'returning'
   | 'sworn'
@@ -1998,6 +2043,8 @@ export type Entry = {
   ruler?: string;
   /** Spec 023 stage 1: the personal quest a scene belonged to. */
   quest?: QuestRef;
+  /** Spec 026 stage 2: the trace a scene or an announcement tells. */
+  trace?: string;
   /** Crossroads entries: where the company went (camping keeps the place). */
   place?: Place;
   /** Spec 021 stage 6: the district the company walked to. */
@@ -2175,10 +2222,14 @@ export type CampaignState = {
     moodFrom?: number;
     /** Spec 023 stage 1: the personal quest the scene belongs to. */
     quest?: QuestRef;
+    /** Spec 026 stage 2: the trace the scene tells. */
+    trace?: string;
     /** Spec 023 stage 2: a camp conversation, and where the night goes after it (the watch of an act, or the arc). */
     /** Spec 026: or the last evening, after its farewell. */
     camp?: { act?: Act; closing?: true };
   };
+  /** Spec 026 stage 2: the traces met, and when (replayed, never stored). */
+  traces?: Record<string, number>;
   /** Spec 023 stage 2: the history index of the last camp (events between members are counted from it). */
   campAt?: number;
   /** Rules ≥ 24: clue kinds a council pointed at (their scenes weigh more); this arc's. */

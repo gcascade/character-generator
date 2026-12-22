@@ -2,8 +2,10 @@ import { Box, Typography } from '@mui/material';
 import React, { FC, useMemo } from 'react';
 import { castMember, characterOf } from '../../../content/campaign';
 import { introOf, meetingsOf } from '../../../content/campaignIntros';
+import { tracesMet } from '../../../content/campaignLegacy';
 import { beatsAt } from '../../../content/campaignBeats';
 import IntroCard from '../introCard/IntroCard';
+import TraceChip from '../traceChip/TraceChip';
 import EpilogueView from '../epilogueView/EpilogueView';
 import {
   entryOption,
@@ -62,6 +64,18 @@ const Journal: FC<JournalProps> = ({ campaign, state, voice = 'classic' }) => {
       </Box>
     );
   };
+  // Spec 026 stage 2: whose trace a scene or a line told, once.
+  const traces = useMemo(() => tracesMet(campaign, state), [campaign, state]);
+  const traceAt = (index: number) => {
+    const met = traces.find((m) => m.at === index);
+    return (
+      met && (
+        <Box sx={{ mt: 0.5 }}>
+          <TraceChip trace={met.trace} />
+        </Box>
+      )
+    );
+  };
   const tale = (
     <>
       {entries.length === 0 ? (
@@ -96,6 +110,7 @@ const Journal: FC<JournalProps> = ({ campaign, state, voice = 'classic' }) => {
                       voice,
                     )}
                   </Typography>
+                  {traceAt(state.history.indexOf(entry))}
                   {cardsAt(state.history.indexOf(entry))}
                 </li>
               );
@@ -157,6 +172,7 @@ const Journal: FC<JournalProps> = ({ campaign, state, voice = 'classic' }) => {
                     {leaving}
                   </Typography>
                 )}
+                {traceAt(index)}
                 {cardsAt(index)}
               </li>
             );

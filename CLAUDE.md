@@ -1054,7 +1054,7 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
 
 ## Campaign spec 026, stage 1: the last act and the epilogue (rules 34)
 
-- Specs in `specs/026-campaign-endings-legacy/` (later stages: the legacy of finished campaigns, the closed book).
+- Specs in `specs/026-campaign-endings-legacy/` (later stage: the closed book).
   `PLOT_RULES = 34`; rules-33 arcs are recorded in `src/content/__fixtures__/campaigns-026-rules33.json` and replayed
   exactly. `hasLastAct` = rules ≥ 34.
 - Last act (`src/content/campaignClosing.ts`): `retire` (or the choice at an arc end, or `end` after the hand's arc) opens
@@ -1071,6 +1071,28 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
 - UI: `EpilogueView` (page, `Journal`, `SharedArc`); chronicles have `lastAct` and `epilogue` chapters. Stubs
   `closingCampaign(step)`, `finishedCampaign()`, `retireThrough`, `markLines`; tests `campaign.closing.test.ts`,
   `campaign.closing.sim.test.ts` (100 campaigns: under one line in ten shared by two epilogues in a row).
+
+## Campaign spec 026, stage 2: the legacy of finished campaigns (rules 35)
+
+- `PLOT_RULES = 35`; rules-34 arcs are recorded in `src/content/__fixtures__/campaigns-026-rules34.json` and replayed
+  exactly. `hasLegacy` = rules ≥ 35.
+- `src/content/campaignLegacy.ts`: `tracesOf(campaign, state)` gives what a finished campaign leaves (`Trace`: tale,
+  veteran, grave, town, foe; `tone` bright or dark; never a mastermind, never a captive). `Arc.legacy` (stored, at most
+  `MAX_TRACES`) keeps the few drawn for an arc (`tracesFor`, `${seed}:legacy:<n>`; never someone in the company or among
+  the recruits), so a finished campaign may be deleted. `CampaignContext` reads finished campaigns only when an arc is
+  drawn (`WeakMap` per campaign).
+- Trace scenes (`trace-<kind>-<name>`, `when.trace: { kind, tone }`, `since: 35`) are told apart like personal quests
+  (`isApart`: no turn, no pace, no crossroads after, no failure cost): `drawTrace` before an ordinary draw (graded,
+  `tuning.legacy.meet`), `townRemembers` on entering a marked town (which `rememberingTown` may put on the roads).
+  `state.traces` is replayed. `legacyFoe` makes an adversary at large likelier in `drawArc`; the arc then opens on
+  `announce-legacy-foe`.
+- Texts: `{veteran}`, `{fallen}`, `{oldVillain}` (like names), `{oldCompany}`, `{oldQuest}`, `{oldPlace}` (never after
+  à/de/le…); `{oldCompany}` may be singular or plural: never the subject of a French verb (test). A former member adds a
+  line of their own by alignment (`legacy.voices`, `veteranVoice`), speaker `veteran`.
+- UI: `TraceChip` (scene header, Journal, intro card) links to the finished campaign while it is kept; `meetingsOf` has
+  the kind `veteran` (portrait, race and class, trait). Links carry traces as a 7th arc element, without the finished
+  campaign's id. Stub `traceCampaign(kind)`; tests `campaign.legacy.test.ts`, `campaign.legacy.sim.test.ts` (84% of
+  three-arc campaigns meet one, 3% of scenes).
 
 ## Campaign art (maintainer feedback)
 

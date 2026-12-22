@@ -4,6 +4,8 @@ import React, { FC } from 'react';
 import type { Intro } from '../../../content/campaignIntros';
 import { useT } from '../../../i18n';
 import type { Npc } from '../../../types/npc';
+import CharacterImage from '../../character/characterImage/CharacterImage';
+import TraceChip from '../traceChip/TraceChip';
 import NpcPortrait from '../../npc/npcPortrait/NpcPortrait';
 
 type IntroCardProps = {
@@ -59,13 +61,34 @@ const IntroCard: FC<IntroCardProps> = ({ intro, npc, dense }) => {
             alt=""
             sx={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />
+        ) : intro.member ? (
+          <CharacterImage
+            race={intro.member.race}
+            characterClass={intro.member.characterClass}
+            gender={intro.member.gender}
+            firstName={intro.member.firstName}
+            lastName={intro.member.lastName}
+            portraitId={intro.member.portraitId}
+            age={intro.member.age}
+            height="100%"
+            width="100%"
+            crop
+            zoomable={false}
+          />
         ) : npc ? (
           <NpcPortrait npc={npc} height="100%" width="100%" crop />
         ) : (
           <UnknownIcon fontSize="large" />
         )}
       </Box>
-      <Box sx={{ display: 'grid', gap: 0.5, minWidth: 0 }}>
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: 'minmax(0, 1fr)',
+          gap: 0.5,
+          minWidth: 0,
+        }}
+      >
         <Box
           component="p"
           sx={{
@@ -104,7 +127,12 @@ const IntroCard: FC<IntroCardProps> = ({ intro, npc, dense }) => {
             />
           )}
         </Box>
-        <Typography variant="story">{intro.look}</Typography>
+        {intro.trace && (
+          <Box>
+            <TraceChip trace={intro.trace} />
+          </Box>
+        )}
+        {intro.look && <Typography variant="story">{intro.look}</Typography>}
         {intro.manner && (
           <Typography variant="body2">{intro.manner}</Typography>
         )}

@@ -45,6 +45,7 @@ export type Told = Partial<
     | 'creditor'
     | 'rival'
     | 'omen'
+    | 'trace'
   >
 >;
 

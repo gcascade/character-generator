@@ -1234,5 +1234,9 @@
   "campaign.intro.rumoured": "Word has it: {text}",
   "campaign.intro.title": "Met in this arc",
   "campaign.intro.encounters": "People met",
-  "campaign.intro.none": "Nobody met yet."
+  "campaign.intro.none": "Nobody met yet.",
+  "campaign.intro.kind.veteran": "From an earlier company",
+  "campaign.trace.from": "An earlier company: {name}",
+  "campaign.trace.open": "An earlier company: {name}. Read its story",
+  "campaign.trace.hint": "Another of your companies came this way before this one."
 }

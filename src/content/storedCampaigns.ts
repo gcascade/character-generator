@@ -2,12 +2,17 @@ import { z } from 'zod';
 import {
   CAST_ROLES,
   MAX_COMPANY,
+  MAX_TRACES,
   MIN_COMPANY,
+  PLACE_KINDS,
+  TRACE_KINDS,
   type Arc,
+  type PlaceKind,
   type Campaign,
   type CastMember,
   type CastRole,
   type Member,
+  type Trace,
 } from '../types/campaign';
 import { castFor, drawArc, recruitsFor } from './campaignStart';
 import { CAMPAIGN } from './data';
@@ -44,6 +49,39 @@ const castSchema = z
     return npc && { ...cast, npc };
   });
 
+/** Spec 026 stage 2: a trace of a finished campaign, dropped alone when unreadable. */
+const traceSchema = z
+  .object({
+    id,
+    kind: z.enum(TRACE_KINDS),
+    tone: z.enum(['bright', 'dark']),
+    campaign: id.optional().catch(undefined),
+    company: z.object({
+      name: z.string().trim().min(1).max(60).optional().catch(undefined),
+      index: z.number().int().min(0).max(999),
+    }),
+    villainId: z
+      .string()
+      .refine((v) => CAMPAIGN.villains.some((x) => x.id === v && !x.hand)),
+    goalId: z.string().refine((g) => CAMPAIGN.goals.some((x) => x.id === g)),
+    place: z.object({
+      kind: z.enum(PLACE_KINDS as [PlaceKind, ...PlaceKind[]]),
+      name: z.number().int().min(0),
+    }),
+    member: storedCharacterSchema.optional(),
+  })
+  .refine((t) => t.place.name < CAMPAIGN.places[t.place.kind].names)
+  .refine((t) => !['veteran', 'grave'].includes(t.kind) || !!t.member)
+  .transform((t): Trace => {
+    const trace = { ...t, company: { ...t.company } } as Trace;
+    if (!trace.campaign) delete trace.campaign;
+    if (!trace.company.name) delete trace.company.name;
+    if (!trace.member) delete trace.member;
+    return trace;
+  })
+  .nullable()
+  .catch(null);
+
 const arcSchema = z.object({
   villainId: z.string().max(80),
   goalId: z.string().max(80),
@@ -55,6 +93,16 @@ const arcSchema = z.object({
     .optional()
     .catch(undefined),
   recruits: z.array(memberSchema).max(6).optional().catch(undefined),
+  legacy: z
+    .array(traceSchema)
+    .transform((list) =>
+      list
+        .filter((t): t is Trace => !!t)
+        .filter((t, i, all) => all.findIndex((o) => o.id === t.id) === i)
+        .slice(0, MAX_TRACES),
+    )
+    .optional()
+    .catch(undefined),
   /** Spec 020: plot rules (integer, clamped to `0..PLOT_RULES`; anything else is dropped). */
   rules: z
     .number()
@@ -100,6 +148,7 @@ export const campaignSchema = z
       const repaired: Arc = { ...arc, villainId, goalId };
       if (!repaired.placeId) delete repaired.placeId;
       if (!repaired.rules) delete repaired.rules;
+      if (!repaired.legacy?.length) delete repaired.legacy;
       // Arcs from before stage 5 meet a generated cast (the same for a seed and an arc).
       repaired.cast =
         (arc.cast as CastMember[] | undefined) ?? castFor(campaign.seed, n);

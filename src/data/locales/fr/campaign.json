@@ -21481,6 +21481,679 @@
           }
         }
       }
+    },
+    "trace-tale-song": {
+      "nodes": {
+        "start": {
+          "text": "Des charretiers font halte pour la nuit, et invitent la compagnie à leur feu. L'un d'eux possède un violon à trois cordes et ne connaît qu'une chanson. Elle s'appelle « {oldQuest} », et raconte {oldCompany} face à {oldVillain}, sans un pas en arrière. Tout le monde reprend le refrain. La moitié des couplets ne peut pas être vraie.",
+          "options": {
+            "sing": "Reprendre le refrain",
+            "ask": "Demander ce qu'il y a de vrai"
+          },
+          "outcomes": {
+            "sing": {
+              "auto": "La compagnie se trompe dans les paroles, et personne ne s'en plaint. On entretient le feu tard, et l'on dort bien après avoir chanté."
+            },
+            "ask": {
+              "critical-success": "Le violoneux tient l'histoire de quelqu'un qui y était. Sous les rimes se cache une vraie leçon sur les gens de cette espèce, et elle convient très bien à la traque en cours.",
+              "success": "Un couplet est toujours chanté trop vite. {actor} le redemande, lentement, et il contient plus de bon sens que tout le reste.",
+              "failure": "Chaque charretier a sa version, et y tient. Au troisième dragon, {actor} cesse de compter.",
+              "critical-failure": "La dispute sur le dernier couplet dure jusqu'à l'aube. {actor} l'a provoquée, et doit l'écouter jusqu'au bout."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Au matin, le refrain est encore dans toutes les têtes, et il y reste des jours.",
+        "critical-success": "Les charretiers partent d'un côté, la compagnie de l'autre, et la même chanson suit tout le monde.",
+        "success": "Les charretiers partent d'un côté, la compagnie de l'autre, et la même chanson suit tout le monde.",
+        "failure": "Les charretiers se disputent encore quand la compagnie est déjà loin.",
+        "critical-failure": "Les charretiers se disputent encore quand la compagnie est déjà loin."
+      }
+    },
+    "trace-tale-puppets": {
+      "nodes": {
+        "start": {
+          "text": "Une charrette peinte est ouverte, et des enfants sont assis devant, dans l'herbe. La marionnette au grand manteau noir, c'est {oldVillain} : on la siffle aussitôt. Puis viennent les autres, maladroites, courageuses, prises dans les fils les unes des autres. Le montreur annonce leur nom : {oldCompany}. Dans cette pièce, personne n'est jamais blessé.",
+          "options": {
+            "watch": "S'asseoir avec les enfants",
+            "play": "Prêter sa voix à la pièce"
+          },
+          "outcomes": {
+            "watch": {
+              "auto": "La compagnie rit des chutes et des épées de bois. Ensuite, deux de ses membres marchent côte à côte en silence, en pensant à la même scène."
+            },
+            "play": {
+              "critical-success": "{actor} donne au méchant une voix si terrible qu'un petit garçon se cache sous la charrette. Le montreur partage la recette, et jure que la pièce n'a jamais été meilleure.",
+              "success": "{actor} joue trois rôles et n'en confond que deux. Le chapeau passe, et revient plus lourd que d'habitude.",
+              "failure": "{actor} oublie une réplique, et les enfants la lui soufflent. Ils connaissent la pièce bien mieux que tout le monde.",
+              "critical-failure": "{actor} tire le mauvais fil, et le héros perd la tête. Une petite fille éclate en sanglots, et les parents regardent la compagnie d'une certaine façon."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Le montreur plie le héros en deux et le range dans une boîte, à côté de son ennemi.",
+        "critical-success": "La charrette peinte repart, et les enfants courent derrière jusqu'au tournant.",
+        "success": "La charrette peinte repart, et les enfants courent derrière jusqu'au tournant.",
+        "failure": "Ce jour-là, le rideau tombe un peu tôt.",
+        "critical-failure": "Ce jour-là, le rideau tombe un peu tôt."
+      }
+    },
+    "trace-tale-milestone": {
+      "nodes": {
+        "start": {
+          "text": "Une haute pierre se dresse au bord du chemin, couverte de noms gravés par des voyageurs. Une ligne est plus profonde que les autres : {oldCompany}. Dessous, une autre main a ajouté « {oldQuest} ». Plus bas encore, une petite flèche montre les broussailles. C'est le genre de marque qu'on laisse pour ceux qui viendront après.",
+          "options": {
+            "follow": "Suivre la flèche",
+            "carve": "Graver le nom de la compagnie à côté"
+          },
+          "outcomes": {
+            "follow": {
+              "critical-success": "{actor} trouve la cache sous une pierre plate : des vivres secs, une bourse, et un mot qui souhaite bonne chance à qui le lira. Tout est encore bon.",
+              "success": "Il y a bien une cache, soigneusement emballée, et les vivres ont tenu. {actor} referme le trou avec soin, comme il était.",
+              "failure": "{actor} trouve le trou, et dedans un blaireau très gras. Le blaireau ne souhaite pas en discuter.",
+              "critical-failure": "Les broussailles cachent un fossé, et {actor} le trouve en premier. La cache, s'il y en a une, reste où elle est."
+            },
+            "carve": {
+              "auto": "Tout le monde veut tenir le couteau. Les lettres sont de travers, et les deux compagnies se tiennent désormais côte à côte sur la pierre."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Quelqu'un se retourne encore une fois, pour voir les deux noms ensemble.",
+        "critical-success": "Avant de partir, la compagnie remet quelque chose dans le trou pour les suivants.",
+        "success": "Avant de partir, la compagnie remet quelque chose dans le trou pour les suivants.",
+        "failure": "La pierre garde son secret, et sa flèche.",
+        "critical-failure": "La pierre garde son secret, et sa flèche."
+      }
+    },
+    "trace-tale-warning": {
+      "nodes": {
+        "start": {
+          "text": "Une vieille femme répare un filet, et parle sans lever les yeux. Elle en a vu passer d'autres avec le même regard : {oldCompany}, c'était leur nom. Ils partaient contre {oldVillain}. L'histoire a un titre par ici, « {oldQuest} », mais pas de fin qu'on aime raconter. Elle demande combien de repas il reste à la compagnie.",
+          "options": {
+            "ask": "Demander ce qui leur a manqué",
+            "promise": "Lui promettre une meilleure fin"
+          },
+          "outcomes": {
+            "ask": {
+              "critical-success": "Elle pose le filet. Ils étaient pressés, dit-elle, et ils n'écoutaient pas : elle leur avait dit ce qu'elle dit maintenant à {actor}. Elle ajoute un pain.",
+              "success": "Elle répond par morceaux, entre deux nœuds. Mis bout à bout, les morceaux apprennent quelque chose à {actor} : les autres l'ont su trop tard.",
+              "failure": "« Il leur a manqué la chance », dit-elle. Elle est déjà retournée à son filet, et {actor} n'obtient rien de plus.",
+              "critical-failure": "Elle regarde enfin {actor}, longtemps. « Ils ont posé la même question, dit-elle, avec la même voix. »"
+            },
+            "promise": {
+              "auto": "Elle hausse les épaules, mais demande le nom de la compagnie et le répète deux fois pour ne pas le perdre. Ce soir-là, tout le monde repense à la promesse."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Le filet est fini. Elle les regarde partir tout de même.",
+        "critical-success": "La compagnie repart, plus lentement qu'avant.",
+        "success": "La compagnie repart, plus lentement qu'avant.",
+        "failure": "L'aiguille entre et sort des mailles, et plus rien n'est dit.",
+        "critical-failure": "L'aiguille entre et sort des mailles, et plus rien n'est dit."
+      }
+    },
+    "trace-tale-mockery": {
+      "nodes": {
+        "start": {
+          "text": "Un colporteur a rassemblé un petit public, et fait toutes les voix. Ce soir, on rit d'une troupe connue, {oldCompany} : départ tambour battant contre {oldVillain}, retour la queue basse. Il tombe, il supplie, il court en rond. Il appelle cela « {oldQuest}, comédie ». Tout le monde ne rit pas.",
+          "options": {
+            "defend": "Défendre leur nom",
+            "listen": "Écouter jusqu'au bout"
+          },
+          "outcomes": {
+            "defend": {
+              "critical-success": "{actor} ne hausse pas le ton, et raconte ce qu'il faut pour marcher vers un tel ennemi. Le colporteur retire son chapeau. Le public part en silence, et se souviendra de qui a parlé.",
+              "success": "{actor} demande au colporteur quand il a affronté pour la dernière fois plus gros qu'une oie. Cette fois, le rire change de camp.",
+              "failure": "Le colporteur imite aussitôt {actor}, sourcils froncés compris. Il a, hélas, beaucoup de talent.",
+              "critical-failure": "{actor} perd patience, et le chapeau finit dans le fossé. Le lendemain, la comédie a un second acte."
+            },
+            "listen": {
+              "auto": "Sous les grimaces, le colporteur en sait long : il a suivi les mêmes routes et gardé les yeux ouverts. La compagnie repart avec plus qu'elle n'espérait, et un goût amer."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Derrière eux, il recommence la scène de la chute.",
+        "critical-success": "Il n'y aura pas de comédie ce soir.",
+        "success": "Il n'y aura pas de comédie ce soir.",
+        "failure": "Les rires suivent la compagnie un bon moment.",
+        "critical-failure": "Les rires suivent la compagnie un bon moment."
+      }
+    },
+    "trace-tale-camp": {
+      "nodes": {
+        "start": {
+          "text": "Sous les arbres, un camp que personne n'a utilisé depuis longtemps. Les pierres du foyer sont noires, et une perche tient encore un bout d'étoffe. En le tendant, on lit un nom : {oldCompany}. Quelqu'un en a gravé un autre sur la perche, {oldVillain}, puis l'a rayé. Ils sont partis vite.",
+          "options": {
+            "search": "Fouiller ce qu'ils ont laissé",
+            "fold": "Décrocher l'étoffe et la plier"
+          },
+          "outcomes": {
+            "search": {
+              "critical-success": "{actor} soulève la pierre du foyer. Dessous, quelques pièces et une page de notes, d'une petite écriture soigneuse. Ce qu'elle dit de la traque vaut encore la lecture.",
+              "success": "Un sac pend à une haute branche, hors de portée des bêtes. {actor} le décroche : ils ne sont jamais revenus le chercher.",
+              "failure": "{actor} trouve une cuillère, une moitié de botte, et l'impression d'être de trop. Il n'y a rien d'autre.",
+              "critical-failure": "Quelque chose vivait encore dans les vieilles provisions. {actor} passe une très mauvaise soirée, et personne ne rit, par bonté."
+            },
+            "fold": {
+              "auto": "L'étoffe finit au sec dans le creux d'un arbre, pliée en quatre. Personne n'a rien dit, et tout le monde a aidé."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "La perche reste nue. C'est mieux ainsi.",
+        "critical-success": "La compagnie n'allume pas son feu à cet endroit.",
+        "success": "La compagnie n'allume pas son feu à cet endroit.",
+        "failure": "Le camp retourne à son silence.",
+        "critical-failure": "Le camp retourne à son silence."
+      }
+    },
+    "trace-veteran-lamp": {
+      "nodes": {
+        "start": {
+          "text": "Une maison se dresse seule au bord du chemin, une lampe allumée à chaque fenêtre. La porte s'ouvre avant qu'on frappe : {veteran} a vu venir la compagnie de loin, et connaît cette démarche. C'était, il y a des années, celle d'une autre troupe : {oldCompany}. Il y a plus de chaises autour de la table que de gens dans la maison. La soupe est déjà chaude.",
+          "options": {
+            "stay": "Rester pour la soirée",
+            "story": "Demander la vraie fin de l'histoire"
+          },
+          "outcomes": {
+            "stay": {
+              "auto": "Il y a de vrais lits, et une main qui prend les manteaux sales sans rien demander. {veteran} monte la garde, par vieille habitude, pour que tous les autres puissent dormir."
+            },
+            "story": {
+              "critical-success": "{veteran} raconte tout, même ce qui n'est pas dans les chansons. Puis un doigt déplace le sel et les cuillères, et montre à {actor} comment cela pourrait se refaire.",
+              "success": "« On parle toujours du dernier coup, dit {veteran}. Ce qui compte, c'est ce qu'on savait la veille. » {actor} retient la suite.",
+              "failure": "{veteran} commence, s'arrête, et se lève pour s'occuper du feu. Certains soirs, cela ne vient toujours pas. {actor} n'insiste pas.",
+              "critical-failure": "Ce n'était pas la bonne question. {veteran} répond tout de même, et {actor} passe une bonne partie de la nuit les yeux ouverts, avec la réponse."
+            }
+          },
+          "dialogue": [
+            [
+              "veteran",
+              "« Je laisse les lampes allumées pour ceux qui sont encore dehors. »"
+            ],
+            ["actor", "« Qui attendez-vous ? »"],
+            ["veteran", "« Personne. Ce soir, c'est vous. »"]
+          ]
+        }
+      },
+      "exits": {
+        "auto": "Au matin, une lampe reste allumée, pour la compagnie cette fois.",
+        "critical-success": "« Revenez me raconter », dit {veteran} sur le pas de la porte.",
+        "success": "« Revenez me raconter », dit {veteran} sur le pas de la porte.",
+        "failure": "Au tournant, on voit encore les lampes, et une silhouette devant.",
+        "critical-failure": "Au tournant, on voit encore les lampes, et une silhouette devant."
+      }
+    },
+    "trace-veteran-road": {
+      "nodes": {
+        "start": {
+          "text": "Quelqu'un marche devant avec un âne qui décide de l'allure. C'est {veteran}, qui voyageait autrefois avec {oldCompany}, en route pour revoir des amis par-delà {oldPlace}. Les sacs sont pleins de cadeaux, et aucun n'est emballé. L'âne s'arrête devant la compagnie, et la conversation aussi. Elle repart toute seule.",
+          "options": {
+            "share": "Faire route ensemble et partager un repas",
+            "learn": "Demander ce qui serait à refaire autrement"
+          },
+          "outcomes": {
+            "share": {
+              "auto": "Pendant une heure, la route est courte. Au moment de se séparer, {veteran} décharge la moitié d'un sac de vivres et jure que l'âne l'a demandé."
+            },
+            "learn": {
+              "critical-success": "{veteran} y réfléchit le temps d'un champ. La réponse est courte et utile, et vient avec un vieux porte-bonheur prêté à {actor}, à rendre un jour.",
+              "success": "« Poser les questions plus tôt, dit {veteran}. Celle-ci, par exemple. » C'est la bonne, et {actor} a déjà une bonne partie de la réponse.",
+              "failure": "« Pas grand-chose, dit {veteran} après un silence. Les bottes, peut-être. » {actor} attend autre chose, qui ne vient pas.",
+              "critical-failure": "Les conseils sont très longs et l'âne très lent. {actor} se retrouve à porter un des sacs, sans trop savoir comment."
+            }
+          },
+          "dialogue": [
+            [
+              "veteran",
+              "« Regardez-vous. Nous avions exactement les mêmes bottes. »"
+            ],
+            ["actor", "« Et elles ont tenu ? »"],
+            ["veteran", "« Mieux que nos plans. »"]
+          ]
+        }
+      },
+      "exits": {
+        "auto": "L'âne prend l'autre route. {veteran} suit, en saluant sans se retourner.",
+        "critical-success": "« Bonne chasse », dit {veteran}, et cela ressemble un peu à de l'envie.",
+        "success": "« Bonne chasse », dit {veteran}, et cela ressemble un peu à de l'envie.",
+        "failure": "L'âne a le dernier mot.",
+        "critical-failure": "L'âne a le dernier mot."
+      }
+    },
+    "trace-veteran-healer": {
+      "nodes": {
+        "start": {
+          "text": "Sous un auvent, des voyageurs attendent, les manches retroussées. {veteran} passe de l'un à l'autre avec de l'eau chaude et du linge propre. Les mains vont vite : elles ont appris avec {oldCompany}, les soirs où il n'y avait personne d'autre pour le faire. Il reste une place sur le banc. La compagnie reçoit l'ordre de s'asseoir avant d'avoir pu s'expliquer.",
+          "options": {
+            "care": "Laisser {veteran} s'occuper des plaies",
+            "help": "Prêter main-forte sous l'auvent"
+          },
+          "outcomes": {
+            "care": {
+              "auto": "Cela pique, cela tire, puis cela ne fait plus mal. {veteran} serre le dernier nœud et refuse les pièces d'un regard."
+            },
+            "help": {
+              "critical-success": "{actor} travaille jusqu'au soir sans qu'on ait à répéter. Les voyageurs remercient tout le monde d'un même élan, et le dernier pot d'onguent est pour la compagnie.",
+              "success": "{actor} fait bouillir, coupe, tient, rassure. Les gens soignés laissent du pain et du fromage sur le banc, et {veteran} pousse le tout vers la compagnie.",
+              "failure": "{actor} fait un bandage qui se défait au premier pas. {veteran} le refait sans commentaire, ce qui est pire.",
+              "critical-failure": "{actor} affronte avec courage la première plaie profonde, et se réveille sur le banc. On a glissé un coussin sous cette tête courageuse."
+            }
+          },
+          "dialogue": [
+            [
+              "veteran",
+              "« Montrez-moi ça. Non, l'autre, celui que vous cachez. »"
+            ],
+            ["actor", "« Ce n'est rien. »"],
+            ["veteran", "« C'est ce que nous disions aussi. »"]
+          ]
+        }
+      },
+      "exits": {
+        "auto": "« Et changez le linge », lance {veteran}, quand la compagnie s'éloigne.",
+        "critical-success": "Il y a déjà d'autres gens sur le banc.",
+        "success": "Il y a déjà d'autres gens sur le banc.",
+        "failure": "{veteran} dit au revoir en agitant un bandage propre.",
+        "critical-failure": "{veteran} dit au revoir en agitant un bandage propre."
+      }
+    },
+    "trace-veteran-lesson": {
+      "nodes": {
+        "start": {
+          "text": "Dans un hameau, une bande d'enfants attaque un épouvantail à coups de bâton. Quelqu'un corrige leurs pieds, jamais leurs bras : {veteran}, qui se battait autrefois avec {oldCompany}. Sur la poitrine de l'épouvantail, un nom à la craie : {oldVillain}. Les enfants s'arrêtent en voyant de vraies armes. Tous les yeux réclament une démonstration.",
+          "options": {
+            "spar": "Croiser le bâton avec {veteran}",
+            "watch": "Regarder la leçon jusqu'au bout"
+          },
+          "outcomes": {
+            "spar": {
+              "critical-success": "Cela dure longtemps, et c'est beau. {actor} touche en premier, {veteran} s'incline, et les enfants n'auront plus d'autre sujet jusqu'à l'hiver.",
+              "success": "{veteran} gagne plus souvent qu'à son tour, puis explique à voix basse pourquoi. {actor} apprend une très vieille ruse, et elle marche toujours.",
+              "failure": "{actor} finit dans la poussière, un bâton sous le menton. « Les pieds ! » crient tous les enfants en chœur.",
+              "critical-failure": "Un vrai coup part par erreur, et {actor} le reçoit. {veteran} s'excuse longuement, les enfants sont ravis."
+            },
+            "watch": {
+              "auto": "La compagnie s'assoit sur le muret, au soleil. {veteran} fait tout recommencer, encore et encore, patiemment, et c'est étrangement reposant."
+            }
+          },
+          "dialogue": [
+            [
+              "veteran",
+              "« Ils croient que tout est dans les bras. Vous leur montrez ? »"
+            ],
+            ["actor", "« Contre l'épouvantail ? »"],
+            ["veteran", "« Contre moi. »"]
+          ]
+        }
+      },
+      "exits": {
+        "auto": "L'épouvantail perd sa paille, mais pas son sourire.",
+        "critical-success": "Les enfants escortent la compagnie jusqu'à la dernière maison, bâton sur l'épaule.",
+        "success": "Les enfants escortent la compagnie jusqu'à la dernière maison, bâton sur l'épaule.",
+        "failure": "« Demain, les pieds », dit {veteran}, sans qu'on sache à qui.",
+        "critical-failure": "« Demain, les pieds », dit {veteran}, sans qu'on sache à qui."
+      }
+    },
+    "trace-veteran-shadow": {
+      "nodes": {
+        "start": {
+          "text": "Quelqu'un se tient à la limite de la lumière du feu, assez près pour la chaleur, et pas plus. Le visage est connu par ici : {veteran}, qui a quitté {oldCompany} avant la fin. On ne dit pas pourquoi, ou on le dit trop vite. Une main tourne un gobelet vide depuis longtemps. Un regard passe sur chaque membre de la compagnie, comme pour compter.",
+          "options": {
+            "sit": "Venir s'asseoir de ce côté",
+            "ask": "Poser des questions : {oldVillain}, la traque, la fin"
+          },
+          "outcomes": {
+            "sit": {
+              "auto": "L'un après l'autre, tout le monde passe du côté sombre du feu. Personne ne donne de conseil. Cette nuit-là, la compagnie se dit des choses qui attendaient depuis longtemps."
+            },
+            "ask": {
+              "critical-success": "{veteran} répond à {actor} sans ménager personne, à commencer par soi-même. C'est précis, utile et triste. Puis le gobelet se remplit enfin.",
+              "success": "« J'ai quitté la route trop tôt, mais j'avais tout vu », dit {veteran}. {actor} écoute, et apprend plus de ce regret que d'une victoire.",
+              "failure": "« Demandez à ceux qui sont restés », dit {veteran}. Le gobelet tourne un peu plus vite, et {actor} comprend que c'est fini.",
+              "critical-failure": "{veteran} ne répond pas, mais pose à voix basse une question sur les autres. Elle est mauvaise, et {actor} y pense encore le lendemain."
+            }
+          },
+          "dialogue": [
+            [
+              "veteran",
+              "« Vous vous parlez encore. C'est bon signe. Cela ne dure pas. »"
+            ],
+            ["actor", "« Que vous est-il arrivé ? »"],
+            [
+              "veteran",
+              "« Rien. Pendant des mois, personne ne m'a posé cette question. »"
+            ]
+          ]
+        }
+      },
+      "exits": {
+        "auto": "À l'aube, la place est vide, et le gobelet est lavé.",
+        "critical-success": "« Ne vous comptez pas, dit {veteran}. Regardez-vous. »",
+        "success": "« Ne vous comptez pas, dit {veteran}. Regardez-vous. »",
+        "failure": "La silhouette recule encore un peu dans le noir.",
+        "critical-failure": "La silhouette recule encore un peu dans le noir."
+      }
+    },
+    "trace-veteran-hired": {
+      "nodes": {
+        "start": {
+          "text": "Le convoi d'un marchand fait halte, sous la garde de lames payées. Les ordres viennent d'une voix connue : {veteran}, qui marchait autrefois avec {oldCompany}, et a cessé de marcher avec. L'armure est meilleure à présent, et le sourire a disparu. Les compagnies n'approchent pas de ces chariots : c'est la règle. Une main gantée se lève déjà.",
+          "options": {
+            "talk": "Parler de la route, entre gens du métier",
+            "pass": "Faire le tour sans un mot"
+          },
+          "outcomes": {
+            "talk": {
+              "critical-success": "Au deuxième gobelet, {veteran} ne surveille plus les chariots. Un sac en tombe, tout à fait par hasard, avec des nouvelles pour {actor} griffonnées sur l'étiquette.",
+              "success": "On compare les cicatrices et les mauvaises auberges. Quand le convoi repart, {actor} trouve un paquet sur la borne. Le nœud, c'était celui qu'on faisait dans l'ancienne troupe : {oldCompany}.",
+              "failure": "« Bien essayé », dit {veteran}. La main ne s'est pas baissée, et derrière elle, plusieurs autres reposent sur leurs armes. {actor} recule.",
+              "critical-failure": "{actor} prononce le mauvais nom au mauvais moment. On raccompagne la compagnie loin en arrière, devant tout le monde."
+            },
+            "pass": {
+              "auto": "La compagnie fait un grand détour dans l'herbe. Tout le monde marche un peu plus près des autres, et personne ne le relève."
+            }
+          },
+          "dialogue": [
+            [
+              "veteran",
+              "« Pas plus loin. Je connais les compagnies. J'en ai eu une. »"
+            ],
+            ["actor", "« Et maintenant ? »"],
+            ["veteran", "« Maintenant, on me paie chaque semaine. »"]
+          ]
+        }
+      },
+      "exits": {
+        "auto": "{veteran} les suit des yeux jusqu'au bout. Ce n'est peut-être que le métier.",
+        "critical-success": "Le convoi s'en va, et {veteran} ne se retourne pas. La main, elle, salue une fois.",
+        "success": "Le convoi s'en va, et {veteran} ne se retourne pas. La main, elle, salue une fois.",
+        "failure": "Les chariots se resserrent derrière eux.",
+        "critical-failure": "Les chariots se resserrent derrière eux."
+      }
+    },
+    "trace-veteran-letter": {
+      "nodes": {
+        "start": {
+          "text": "À une table à l'écart, {veteran} écrit, raye, et recommence. La lettre a un destinataire, {oldCompany}, ou ceux d'entre eux qui ouvrent encore leur courrier. Cela dure depuis des semaines, d'après la servante. Le départ n'a pas été propre. Quand la compagnie s'installe à côté, la plume s'arrête.",
+          "options": {
+            "carry": "Prendre la lettre comme elle est",
+            "write": "Aider à trouver la suite"
+          },
+          "outcomes": {
+            "carry": {
+              "auto": "{veteran} plie les deux mots en quatre et les cachette. La compagnie les laisse au relais suivant, où quelqu'un promet de les porter, et tient parole."
+            },
+            "write": {
+              "critical-success": "{actor} pose une seule question, et la suite vient d'elle-même, des pages entières. {veteran} écrit, et pendant ce temps, dans la compagnie, certains se regardent autrement.",
+              "success": "On cherche les mots ensemble. À la fin, c'est court, et c'est vrai, et {actor} s'en souvient assez pour le redire à quelqu'un d'autre.",
+              "failure": "{actor} propose une belle phrase. {veteran} l'écrit, la relit, et la raye.",
+              "critical-failure": "L'encrier se renverse, et avec lui des semaines de travail. {actor} paie la table, l'encre, et une tournée générale."
+            }
+          },
+          "dialogue": [
+            ["veteran", "« Vous voyagez. Vous pourriez porter ceci. »"],
+            ["actor", "« Que dit la lettre ? »"],
+            ["veteran", "« Pour l'instant, “Chers amis”. Après, je bloque. »"]
+          ]
+        }
+      },
+      "exits": {
+        "auto": "{veteran} regarde un moment la table vide, puis demande à manger.",
+        "critical-success": "La lettre part le soir même, sans une rature.",
+        "success": "La lettre part le soir même, sans une rature.",
+        "failure": "Derrière eux, la plume se remet à gratter.",
+        "critical-failure": "Derrière eux, la plume se remet à gratter."
+      }
+    },
+    "trace-grave-cairn": {
+      "nodes": {
+        "start": {
+          "text": "Un cairn se dresse un peu à l'écart du sentier, là où la vue est la plus belle. Sur la plus grande pierre, quelqu'un a gravé un nom : {fallen}. Puis une autre ligne, {oldCompany}, et un lieu qui n'est pas celui-ci : {oldPlace}. C'est donc ici que les autres ont choisi de se souvenir. La pluie a emporté quelques pierres.",
+          "options": {
+            "mend": "Remettre les pierres en place",
+            "read": "Lire les petites marques"
+          },
+          "outcomes": {
+            "mend": {
+              "auto": "Cela prend plus longtemps que prévu, parce que tout le monde veut en trouver une belle. Une fois fini, le cairn est un peu plus haut qu'avant."
+            },
+            "read": {
+              "critical-success": "Autour du nom, des amis ont gravé de courtes phrases, toutes des conseils. {actor} les lit à voix haute, l'une après l'autre, et c'est comme une main tendue.",
+              "success": "L'une des marques est un avertissement, dans les signes des voyageurs. Il est vieux, mais le danger, lui, n'a pas changé. {actor} le recopie.",
+              "failure": "La mousse a mangé le reste. {actor} distingue une fleur, ou une épée. Peut-être les deux.",
+              "critical-failure": "{actor} reste là jusqu'au soir, la manche trempée, à gratter. Sous la mousse, il y avait de la mousse."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Quelqu'un dit le nom à voix haute en partant. C'est la coutume, ou ça l'est désormais.",
+        "critical-success": "La compagnie reprend le sentier, avec quelque chose à retenir.",
+        "success": "La compagnie reprend le sentier, avec quelque chose à retenir.",
+        "failure": "Le vent retrouve l'endroit pour lui seul.",
+        "critical-failure": "Le vent retrouve l'endroit pour lui seul."
+      }
+    },
+    "trace-grave-song": {
+      "nodes": {
+        "start": {
+          "text": "Un berger fredonne en comptant ses moutons, et se perd chaque fois au même endroit. C'est à cause de la chanson, dit-il. Elle parle d'un nom, {fallen}, et d'une compagnie, {oldCompany}, et d'une mort par-delà {oldPlace}. Sa sœur la chante mieux. Il ne sait pas pourquoi elle lui fait toujours regarder la route.",
+          "options": {
+            "learn": "Apprendre la chanson",
+            "ask": "Demander qui l'a écrite"
+          },
+          "outcomes": {
+            "learn": {
+              "auto": "Il la leur apprend, vers après vers, et les moutons se comptent tout seuls. La compagnie reste dans l'herbe jusqu'à la fraîcheur du soir."
+            },
+            "ask": {
+              "critical-success": "Qui l'a écrite a passé tout un hiver à la ferme, et parlait le soir. Le berger se souvient de tout, et donne en plus un fromage à {actor}.",
+              "success": "« Quelqu'un qui pleurait », dit-il, et sa voix change. Il emmène {actor} à la ferme, où l'on ne laisse pas repartir le sac vide qui pose cette question.",
+              "failure": "Il n'en sait rien. Il croyait que tout le monde la connaissait, et qu'elle existait depuis toujours. {actor} trouve que ce n'est pas une si mauvaise réponse.",
+              "critical-failure": "Pendant qu'il réfléchit, des moutons s'en vont. {actor} court après le dernier jusqu'à la nuit."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Il y aura désormais quelques voix de plus pour la chanter.",
+        "critical-success": "L'air les suit un moment, puis c'est la compagnie qui le fredonne.",
+        "success": "L'air les suit un moment, puis c'est la compagnie qui le fredonne.",
+        "failure": "Il recommence à compter depuis le début.",
+        "critical-failure": "Il recommence à compter depuis le début."
+      }
+    },
+    "trace-grave-lantern": {
+      "nodes": {
+        "start": {
+          "text": "Un abri se dresse au croisement de deux chemins, juste un toit et un banc. Une lanterne cabossée y est accrochée, et elle est allumée. Une plaque dit à qui elle appartenait : {fallen}, {oldCompany}. Une autre main a gravé le chemin parcouru : {oldPlace}, puis ici. Chaque passant ajoute un peu d'huile, et la jarre est presque vide.",
+          "options": {
+            "oil": "Remplir la jarre",
+            "look": "Regarder la lanterne de plus près",
+            "sit": "S'asseoir un moment dans sa lumière"
+          },
+          "outcomes": {
+            "oil": {
+              "auto": "La flamme se redresse aussitôt. Sous cette petite lumière, la compagnie a le sentiment que quelque chose, quelque part, est de son côté."
+            },
+            "look": {
+              "critical-success": "Le fond se dévisse. Dedans, {actor} trouve un petit rouleau de notes et quelques pièces, « pour qui garde la lumière ».",
+              "success": "Les bosses ne viennent pas de chutes : ce sont des marques, faites une à une, toute une traque racontée à petits coups. {actor} apprend à les lire.",
+              "failure": "C'est une lanterne ordinaire, qui en a vu beaucoup. {actor} la raccroche très doucement.",
+              "critical-failure": "La poignée est brûlante. {actor} ne la lâche pas, ce qui est tout à son honneur, et y laisse un peu de peau."
+            },
+            "sit": {
+              "auto": "Personne ne parle. Les papillons de nuit tournent, l'huile baisse, et l'on se relève moins lourd qu'on ne s'était assis."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "On la voit longtemps dans le noir, puis on la devine encore.",
+        "critical-success": "La lanterne se balance encore un peu, comme pour dire oui.",
+        "success": "La lanterne se balance encore un peu, comme pour dire oui.",
+        "failure": "La flamme n'a pas bougé.",
+        "critical-failure": "La flamme n'a pas bougé."
+      }
+    },
+    "trace-grave-plate": {
+      "nodes": {
+        "start": {
+          "text": "Une ferme offre sa grange et sa table. Il y a une assiette de trop, et personne dans la famille n'en parle. Un enfant explique, la bouche pleine : c'est pour {fallen}, qui a pris la route avec {oldCompany} et a du retard. La mère pose la cruche. Par-delà {oldPlace}, dit-elle, on ne revient pas de ce genre de retard.",
+          "options": {
+            "eat": "Faire honneur au repas",
+            "tell": "Leur dire ce qu'on raconte sur les routes"
+          },
+          "outcomes": {
+            "eat": {
+              "auto": "On mange beaucoup, et l'on rit plus que personne ne l'aurait cru. La mère remplit les sacs de la compagnie avec l'autorité de l'habitude."
+            },
+            "tell": {
+              "critical-success": "{actor} raconte les chansons, la pierre, le nom que l'on dit à voix haute. La mère écoute sans bouger. Puis elle remplit l'assiette de trop, et la tend à {actor}.",
+              "success": "{actor} cherche les mots justes et en trouve de simples. L'enfant redemande l'histoire depuis le début. Personne ne se couche tôt.",
+              "failure": "{actor} dit quelques mots, qui tombent sur la table et y restent. Le père remercie tout de même.",
+              "critical-failure": "{actor} donne un détail de trop, et la mère se lève. La grange est très silencieuse cette nuit-là, et {actor} ne dort guère."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Au matin, l'assiette est lavée et remise à sa place.",
+        "critical-success": "« Ne soyez pas en retard », dit la mère, à toute la compagnie.",
+        "success": "« Ne soyez pas en retard », dit la mère, à toute la compagnie.",
+        "failure": "L'enfant fait de grands signes. La porte se referme lentement.",
+        "critical-failure": "L'enfant fait de grands signes. La porte se referme lentement."
+      }
+    },
+    "trace-town-gate": {
+      "nodes": {
+        "start": {
+          "text": "À la porte, le garde se redresse, puis s'affaisse : ce n'est pas la compagnie qu'il espérait. Une autre est passée ici avant, {oldCompany}, et la ville sait ce qu'elle lui doit. Tout de même, dit-il, vous avez le même air. La nouvelle court déjà devant, dans les rues. Des portes s'ouvrent avant qu'on ait frappé.",
+          "options": {
+            "accept": "Accepter l'accueil",
+            "honest": "Dire qu'ils n'ont encore rien fait"
+          },
+          "outcomes": {
+            "accept": {
+              "auto": "On les nourrit, on les questionne, on les nourrit encore. Le soir venu, la ville a tranché : ce sont de bonnes gens aussi."
+            },
+            "honest": {
+              "critical-success": "{actor} le dit simplement, sur les marches de la fontaine. Un silence, puis des applaudissements. L'autre compagnie, paraît-il, avait dit exactement la même chose.",
+              "success": "La réponse plaît. Un vieil homme serre la main tendue par {actor} et dit que c'est une bonne façon de commencer.",
+              "failure": "« Alors que venez-vous faire ici ? » demande quelqu'un. La question est juste, et {actor} n'a pas de réponse prête.",
+              "critical-failure": "{actor} explique si bien que la compagnie ne vaut pas grand-chose que la ville finit par le croire. Les portes se referment, poliment."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Le temps d'une soirée, c'était bon d'être pris pour d'autres.",
+        "critical-success": "Le garde salue au passage. Cette fois, c'est bien pour la compagnie.",
+        "success": "Le garde salue au passage. Cette fois, c'est bien pour la compagnie.",
+        "failure": "Les rues retournent à leurs affaires.",
+        "critical-failure": "Les rues retournent à leurs affaires."
+      }
+    },
+    "trace-town-statue": {
+      "nodes": {
+        "start": {
+          "text": "Au milieu de la place se dresse une statue, payée par les habitants. Un nom est gravé sur le socle : {oldCompany}. Les héros sont très grands, avec des muscles que personne n'a. Le sculpteur ne les avait jamais vus, et a mis un cheval au fond pour économiser des visages. Quelqu'un a déposé des fleurs fraîches. Les pigeons occupent la meilleure place.",
+          "options": {
+            "listen": "Demander la vraie histoire à la fleuriste",
+            "clean": "Chasser les pigeons et nettoyer la plaque"
+          },
+          "outcomes": {
+            "listen": {
+              "critical-success": "Elle y était. Elle raconte tout à {actor} sans lâcher ses bouquets, et corrige la statue au passage. Il y a là une bonne leçon, et une rose pour chacun.",
+              "success": "« Il n'y avait pas de cheval », commence-t-elle. La suite est tout aussi précise, et {actor} y trouve de quoi servir les jours prochains.",
+              "failure": "Elle n'est ici que depuis le printemps, et elle vend des fleurs. {actor} en achète, par politesse.",
+              "critical-failure": "Elle envoie {actor} chez son cousin, qui vend de petites statues. Il est très difficile de quitter le cousin sans en prendre une."
+            },
+            "clean": {
+              "auto": "Il faut un seau, une échelle, et compter avec la mauvaise foi des pigeons. Des gens s'arrêtent pour regarder, puis pour aider."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Les pigeons sont déjà revenus.",
+        "critical-success": "De près, l'un des visages de pierre a presque l'air vrai.",
+        "success": "De près, l'un des visages de pierre a presque l'air vrai.",
+        "failure": "Le cheval de pierre semble rire.",
+        "critical-failure": "Le cheval de pierre semble rire."
+      }
+    },
+    "trace-town-debt": {
+      "nodes": {
+        "start": {
+          "text": "Un volet claque, puis un autre. Une commerçante est sortie sur le pas de sa porte, les bras croisés : une compagnie, c'était bien assez. Il en est passé une autre ici, {oldCompany}, et la ville paie encore les dégâts. Elle a la liste. Elle l'a tenue à jour.",
+          "options": {
+            "pay": "Payer une part de ce qu'ils devaient",
+            "argue": "Dire que ce n'était pas eux",
+            "pass": "Passer sans répondre"
+          },
+          "outcomes": {
+            "pay": {
+              "auto": "Elle compte les pièces deux fois, à la recherche du piège. Puis elle raye une ligne, lentement, et un volet s'ouvre de l'autre côté de la rue."
+            },
+            "argue": {
+              "critical-success": "{actor} lit la liste avec elle jusqu'au bout, et s'indigne aux bons endroits. À la dernière ligne, elle sourit presque.",
+              "success": "« Vous faites moins de bruit », admet-elle. Elle décroise les bras, ce qui est un début. {actor} n'insiste pas.",
+              "failure": "« C'est ce qu'ils disaient », répond-elle. {actor} cherche une chose qu'ils n'auraient pas dite, et n'en trouve pas.",
+              "critical-failure": "{actor} s'appuie sur un étal en s'expliquant, et l'étal cède. Elle sort sa plume et ajoute une ligne à la liste."
+            },
+            "pass": {
+              "auto": "La compagnie remonte la rue sous beaucoup de regards. Personne ne lance rien. C'est encore une forme d'accueil."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "La liste retourne dans le tablier.",
+        "critical-success": "Elle rentre, et laisse la porte entrouverte.",
+        "success": "Elle rentre, et laisse la porte entrouverte.",
+        "failure": "Le dernier volet se ferme, tout doucement.",
+        "critical-failure": "Le dernier volet se ferme, tout doucement."
+      }
+    },
+    "trace-town-bill": {
+      "nodes": {
+        "start": {
+          "text": "Un avis jauni est cloué à la porte de la halle : interdiction de laisser entrer une certaine troupe, {oldCompany}. Les portraits sont mauvais. Un garçon regarde l'affiche, puis la compagnie, puis encore l'affiche. Il prend son temps. Derrière lui, quelques passants commencent à ralentir.",
+          "options": {
+            "joke": "Tenir l'affiche à côté de son propre visage",
+            "ask": "Demander au garçon ce qu'ils ont fait"
+          },
+          "outcomes": {
+            "joke": {
+              "critical-success": "{actor} prend la pose du portrait, avec le même mauvais œil. Le garçon rit en premier, puis la rue. Quelqu'un décroche l'avis : il était temps.",
+              "success": "« Le nez ne va pas », tranche le garçon. Il le dit si sérieusement que les passants repartent, et {actor} avec eux.",
+              "failure": "La ressemblance est gênante. {actor} remet vite l'affiche en place, à l'envers. Le garçon n'est pas convaincu.",
+              "critical-failure": "L'affiche se déchire, et un employé sort à ce moment précis. Abîmer un avis public, cela s'inscrit dans un registre, au nom de la compagnie."
+            },
+            "ask": {
+              "auto": "Il connaît tout par cœur : l'histoire entière, avec les gestes. C'est injuste, très détaillé, et la compagnie en apprend plus qu'elle n'espérait sur la région."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Le garçon reprend son poste devant l'avis.",
+        "critical-success": "Le clou reste dans la porte, sans rien d'important dessus.",
+        "success": "Le clou reste dans la porte, sans rien d'important dessus.",
+        "failure": "Derrière eux, le garçon compare encore.",
+        "critical-failure": "Derrière eux, le garçon compare encore."
+      }
     }
   },
   "villains": {
@@ -22243,6 +22916,10 @@
         "Il n'y a personne de l'autre côté du feu ce soir. {actor} parle un peu quand même, à ceux qui ne sont pas là, et écoute ce qu'ils auraient répondu.",
         "{actor} prépare trop à manger, par habitude, et dîne devant les places vides. Puis le sac est défait, pour de bon.",
         "La compagnie, ce soir, c'est {actor} et un feu. C'est assez pour dire que ce fut une compagnie."
+      ],
+      "announce-legacy-foe": [
+        "Cette compagnie n'est pas la première sur ces traces. Une autre a essayé avant elle, {oldCompany}, et {villain} court toujours.",
+        "Le nom est déjà connu : {villain}. Une autre compagnie n'a pas pu en finir, {oldCompany}, et l'ennemi n'a pas perdu son temps depuis."
       ]
     },
     "epic": {
@@ -22642,6 +23319,9 @@
       ],
       "announce-evening-hand-lost": [
         "Ils se sont dressés devant {villain}, et n'ont pas plié le genou. Que cela au moins soit raconté, puisque le reste est perdu."
+      ],
+      "announce-legacy-foe": [
+        "Écoutez ! Une compagnie a dû renoncer, {oldCompany}, et d'autres reprennent la route. {villain} tient toujours, et un vieux compte reste ouvert !"
       ]
     },
     "sarcastic": {
@@ -23036,6 +23716,9 @@
       ],
       "announce-evening-hand-lost": [
         "Le grand ennemi a gagné la grande bataille. La compagnie se console avec une petite soupe, qu'elle perd aussi, contre un chien."
+      ],
+      "announce-legacy-foe": [
+        "Encore {villain}. On connaît la compagnie qui a laissé le travail à moitié fait : {oldCompany}. Devinez à qui revient l'autre moitié."
       ]
     }
   },
@@ -27017,7 +27700,9 @@
       "rival": "{Occupation}, et pas du côté de la compagnie.",
       "traitor": "{Occupation}, qui a vendu la compagnie.",
       "cast": "{Occupation}, sur la route de la compagnie.",
-      "hand": "{name} signe avec {sign}."
+      "hand": "{name} signe avec {sign}.",
+      "veteran-bright": "A voyagé avec {company}, du temps de l'autre adversaire : {villain}.",
+      "veteran-dark": "A quitté {company} en route, du temps de l'autre adversaire : {villain}."
     },
     "rumoured": {
       "villain": [
@@ -27932,6 +28617,35 @@
         "{Rival} ne furent jamais retrouvés. Les chaînes, si, et elles étaient vides. Cela ne prouve rien, et la compagnie s'y accroche.",
         "Il y avait dans l'antre une porte que la compagnie n'ouvrit pas. {Rival} étaient derrière.",
         "On garde une table libre pour {rival}, à l'auberge où ils se vantaient. L'aubergiste dit que c'est à cause des courants d'air."
+      ]
+    }
+  },
+  "legacy": {
+    "voices": {
+      "lawful": [
+        "« Une règle : on attend qui prend du retard. Nous l'avons tenue. »",
+        "« Nettoyez vos affaires avant de dormir. Je le dis à tout le monde. Personne n'écoute. »",
+        "« J'ai encore le registre de la compagnie. Chaque pièce y est. »"
+      ],
+      "chaotic": [
+        "« Nous avons eu un plan, une fois. Je l'ai perdu dans une rivière, et tout est allé beaucoup mieux. »",
+        "« Si l'on vous dit qu'il n'y a qu'une porte, regardez le toit. »",
+        "« Ne me demandez pas le chemin. Je n'ai jamais pris le bon, et me voilà. »"
+      ],
+      "neutral": [
+        "« Cela aurait pu tourner autrement. J'y pense quand il pleut. »",
+        "« On dit “des héros”. Nous étions surtout trempés. »",
+        "« Mangez quand il y a à manger. Dormez quand c'est calme. Le reste s'arrange. »"
+      ],
+      "good": [
+        "« On se souvient de ceux qu'on a sortis de là. Essayez de ne garder que ceux-là. »",
+        "« Si vous avez faim, dites-le. Nous avons mis trop de temps à oser. »",
+        "« Soyez bons entre vous. C'est la seule chose que je referais davantage. »"
+      ],
+      "evil": [
+        "« On m'a beaucoup pardonné. C'était une erreur, et j'en garde de la reconnaissance. »",
+        "« Ne payez jamais tout avant la fin. Cela vaut pour tout. »",
+        "« C'est moi qu'on envoyait quand il fallait faire vite. Il en faut toujours un. »"
       ]
     }
   }

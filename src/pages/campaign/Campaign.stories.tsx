@@ -12,6 +12,7 @@ import {
   duelCampaign,
   fateCampaign,
   finishedCampaign,
+  traceCampaign,
   fledCampaign,
   nightCampaign,
   playedCampaign,
@@ -39,7 +40,8 @@ type PageProps = {
     | 'night'
     | 'farewell'
     | 'holdings'
-    | 'finished';
+    | 'finished'
+    | 'trace';
 };
 
 const CAMPAIGNS: Record<PageProps['state'], () => { campaign: CampaignData }> =
@@ -57,6 +59,7 @@ const CAMPAIGNS: Record<PageProps['state'], () => { campaign: CampaignData }> =
     farewell: () => closingCampaign('farewell'),
     holdings: () => closingCampaign('holdings', 60),
     finished: () => finishedCampaign(90),
+    trace: () => traceCampaign('veteran'),
   };
 
 /**
@@ -136,6 +139,9 @@ export const Holdings: Story = { args: { state: 'holdings' } };
 
 /** Spec 026: the campaign is over, its epilogue told by chapters. */
 export const Finished: Story = { args: { state: 'finished' } };
+
+/** Spec 026 stage 2: a former member of an earlier company, met by chance. */
+export const EarlierCompany: Story = { args: { state: 'trace' } };
 
 /** The same scene on a phone: the tab bar holds the sections. */
 export const Phone: Story = {

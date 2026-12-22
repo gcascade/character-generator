@@ -24,6 +24,8 @@ import type {
   CampKind,
   VillainFate,
   Weather,
+  Trace,
+  TraceKind,
 } from '../../src/types/campaign';
 import { factText } from '../../src/content/campaignEpilogue';
 import { factsOf } from '../../src/content/campaignFacts';
@@ -1059,3 +1061,54 @@ export const markLines = (
   factsOf(campaign, state)
     .filter((f) => f.chapter === 'promises' || f.chapter === 'places')
     .map((f) => factText(f, campaign, state, locale));
+
+/** Spec 026 stage 2: the campaign the traces below come from. */
+export const earlierCampaign = () => {
+  const { campaign } = finishedCampaign(20);
+  return { ...campaign, id: 'earlier', name: 'The Amber Lanterns' };
+};
+
+/** Spec 026 stage 2: a trace of an earlier company (someone outside the company is the one met, or remembered). */
+export const legacyTrace = (
+  kind: TraceKind = 'veteran',
+  tone: Trace['tone'] = kind === 'grave' ? 'dark' : 'bright',
+): Trace => ({
+  id: 't0-1',
+  kind,
+  tone,
+  campaign: 'earlier',
+  company: { name: 'The Amber Lanterns', index: 0 },
+  villainId: 'villain-grey-ledger',
+  goalId: 'goal-barrows',
+  place: { kind: 'town', name: 2 },
+  ...((kind === 'veteran' || kind === 'grave') && {
+    member: withSeededRandom('earlier-member', () => generateRandomCharacter()),
+  }),
+});
+
+/** Spec 026 stage 2: the company in front of a trace of an earlier one (played with seeded choices until it comes). */
+export const traceCampaign = (
+  kind: 'tale' | 'veteran' | 'grave' = 'veteran',
+  tone?: Trace['tone'],
+) => {
+  const trace = legacyTrace(kind, tone);
+  for (let n = 0; n < 60; n++) {
+    const started = playedCampaign(0).campaign;
+    const [first] = started.arcs;
+    let campaign: Campaign = {
+      ...started,
+      seed: `trace-${n}`,
+      choices: [[]],
+      arcs: [{ ...first, villainId: 'villain-lantern-widow', legacy: [trace] }],
+    };
+    let state = startState(campaign);
+    const random = createRandom(`trace:${n}`);
+    for (let i = 0; i < 40 && state.pending?.kind !== 'arcEnd'; i++) {
+      if (!state.pending || state.situation?.trace) break;
+      const open = state.pending.options.filter((o) => o.available);
+      ({ campaign, state } = choose(campaign, state, random.pick(open).index));
+    }
+    if (state.situation?.trace) return { campaign, state };
+  }
+  throw new Error(`no ${kind} met`);
+};
