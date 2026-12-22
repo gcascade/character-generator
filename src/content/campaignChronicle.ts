@@ -6,6 +6,7 @@ import type { Voice } from './storedPlayback';
 import { characterOf } from './campaign';
 import { startState } from './campaignStart';
 import { effectText, shownEffects } from './campaignEffects';
+import { endingWords } from './campaignBook';
 import { closingAt } from './campaignClosing';
 import { epilogueChapters } from './campaignEpilogue';
 import { entryOption, renderEntry, renderEntryScene } from './campaignText';
@@ -331,7 +332,12 @@ export const chronicleOf = (
   );
   return {
     title: companyNameOf(campaign, locale),
-    subtitle: t(`campaign.status.${state.ending ?? 'playing'}`),
+    // Spec 026 stage 3: how it ended, as on the cover of the closed book.
+    subtitle: state.ending
+      ? t(endingWords(campaign, state), {
+          villain: villainOf(campaign, state.arc, locale).name,
+        })
+      : t('campaign.status.playing'),
     lang: locale,
     labels: {
       company: t('campaign.chronicle.company'),

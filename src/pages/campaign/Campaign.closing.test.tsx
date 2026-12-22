@@ -104,12 +104,27 @@ describe('the last act on the page (spec 026)', () => {
     expect(seen.at(-1)).toContain('Where does the road end?');
     expect(epilogue()).toBeInTheDocument();
     expect(screen.getByText('The company has retired')).toBeInTheDocument();
+    // Spec 026 stage 3: once the epilogue is read, the campaign becomes a book.
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Close the book' }),
+    );
+    expect(screen.getByText('A finished campaign')).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: 'Epilogue' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    expect(epilogue()).toBeInTheDocument();
   });
 
   it('opens a finished campaign on its epilogue, chapter by chapter', async () => {
     const { campaign, state } = finishedCampaign(20);
     renderPage(campaign);
-    await showAll();
+    // A book at once: no tale typed again, no game bar, nothing left to choose.
+    expect(await screen.findByText('A finished campaign')).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Close the book' }),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Journal/ })).toBeNull();
     for (const chapter of epilogueChapters(campaign, state, 'en'))
       for (const p of chapter.paragraphs)
         expect(within(epilogue()!).getByText(p.text)).toBeInTheDocument();

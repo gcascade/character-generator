@@ -1054,7 +1054,7 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
 
 ## Campaign spec 026, stage 1: the last act and the epilogue (rules 34)
 
-- Specs in `specs/026-campaign-endings-legacy/` (later stage: the closed book).
+- Specs in `specs/026-campaign-endings-legacy/`.
   `PLOT_RULES = 34`; rules-33 arcs are recorded in `src/content/__fixtures__/campaigns-026-rules33.json` and replayed
   exactly. `hasLastAct` = rules ≥ 34.
 - Last act (`src/content/campaignClosing.ts`): `retire` (or the choice at an arc end, or `end` after the hand's arc) opens
@@ -1093,6 +1093,19 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   the kind `veteran` (portrait, race and class, trait). Links carry traces as a 7th arc element, without the finished
   campaign's id. Stub `traceCampaign(kind)`; tests `campaign.legacy.test.ts`, `campaign.legacy.sim.test.ts` (84% of
   three-arc campaigns meet one, 3% of scenes).
+
+## Campaign spec 026, stage 3: the closed book
+
+- Rendering only (no rules bump). `src/content/campaignBook.ts`: `endingWords(campaign, state)` (a message key
+  `campaign.book.end.*`, given `{villain}`) says how a finished campaign ended (the mastermind only when faced, the
+  company lost, else how the last arc ended); `arcEndingKey` for each arc. Also the chronicle's subtitle.
+- `ClosedBook` replaces the play page when a campaign that is over is opened (`choseAt` undefined); when it ends while
+  played, the page tells the epilogue first, then "Close the book" shows it. Cover (company, ending, portraits, quests),
+  tabs Epilogue (first), Tale (every arc folded, last act, personal quests; `ChronicleLines`, shared with `SharedArc`),
+  Map, People, Company; share and export on the cover, at the foot on a phone. `<Play key={id}>`: nothing of one
+  campaign's page is kept for another's.
+- `CampaignList` has two headed groups (in progress, finished: ending in words, "Open the book"). Tests
+  `campaignBook.test.ts`, `ClosedBook.test.tsx`.
 
 ## Campaign art (maintainer feedback)
 

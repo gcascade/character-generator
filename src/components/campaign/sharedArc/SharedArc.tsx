@@ -5,10 +5,8 @@ import Trail from '../trail/Trail';
 import React, { FC, useMemo } from 'react';
 import { characterOf, replay } from '../../../content/campaign';
 import IntroCards from '../introCards/IntroCards';
-import {
-  chronicleOf,
-  type ChronicleLine,
-} from '../../../content/campaignChronicle';
+import { chronicleOf } from '../../../content/campaignChronicle';
+import ChronicleLines from '../chronicleLines/ChronicleLines';
 import EpilogueView from '../epilogueView/EpilogueView';
 import { itineraryOf, mapOf } from '../../../content/campaignMap';
 import CampaignMap from '../campaignMap/CampaignMap';
@@ -26,21 +24,6 @@ type SharedArcProps = {
   /** Starts a new campaign of one's own with this company. */
   onStart: (company: Character[]) => void;
 };
-
-const Lines: FC<{ lines: ChronicleLine[] }> = ({ lines }) =>
-  lines.map((line, i) => (
-    <Typography
-      key={i}
-      variant={line.kind === 'choice' ? 'body2' : 'body1'}
-      sx={{
-        fontWeight: line.kind === 'choice' || line.kind === 'act' ? 600 : 400,
-        fontStyle: line.kind === 'narrator' ? 'italic' : 'normal',
-        color: line.kind === 'narrator' ? 'text.secondary' : 'text.primary',
-      }}
-    >
-      {line.text}
-    </Typography>
-  ));
 
 /** An arc received through a `#g1.` link (spec 018 stage 5): replayed exactly, read-only. */
 const SharedArc: FC<SharedArcProps> = ({
@@ -187,7 +170,7 @@ const SharedArc: FC<SharedArcProps> = ({
           variant="outlined"
           sx={{ p: { xs: 1.5, sm: 2.5 }, display: 'grid', gap: 1 }}
         >
-          <Lines lines={told.lines} />
+          <ChronicleLines lines={told.lines} />
           <Typography variant="h5" component="p" sx={{ mt: 1 }}>
             {told.ending ?? t('campaign.share.unfinished')}
           </Typography>
@@ -204,7 +187,7 @@ const SharedArc: FC<SharedArcProps> = ({
           <Typography variant="h6" component="h3">
             {chronicle.lastAct.title}
           </Typography>
-          <Lines lines={chronicle.lastAct.lines} />
+          <ChronicleLines lines={chronicle.lastAct.lines} />
         </Paper>
       )}
       <EpilogueView campaign={campaign} state={state} />
