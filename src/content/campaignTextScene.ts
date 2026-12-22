@@ -72,6 +72,8 @@ export const exitOf = (
 ) => {
   const entry = state.history[index];
   if (!sceneEnded(state, index) || endsArc(entry)) return undefined;
+  // Spec 026: the last evening's farewell ends on its own words.
+  if (situationById(entry.situationId!)?.camp === 'farewell') return undefined;
   // Second playtest: every camp talk ended on the same words; they now have several ways to end.
   const line = situationById(entry.situationId!)?.camp
     ? createRandom(`${campaign.seed}:closing:${entry.index}`).pick(
@@ -116,6 +118,7 @@ export const placeAt = (state: CampaignState, index: number): Place => {
   for (let j = 0; j < index && j < state.history.length; j++) {
     const entry = state.history[j];
     if (entry.kind === 'arcEnd') {
+      if (arc === state.arc) break;
       arc += 1;
       roads = 0;
     } else if (entry.kind === 'crossroads' && entry.place) roads += 1;
@@ -201,8 +204,12 @@ export const leavingLine = (
   );
 };
 
+/** The last act (spec 026) follows its arc's end, and still belongs to it. */
 const arcOfIndex = (state: CampaignState, index: number) =>
-  state.history.slice(0, index).filter((e) => e.kind === 'arcEnd').length;
+  Math.min(
+    state.arc,
+    state.history.slice(0, index).filter((e) => e.kind === 'arcEnd').length,
+  );
 
 /** The scene's setting: its sky and its place (rules ≥ 3). */
 export const settingLine = (

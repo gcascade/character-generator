@@ -27,7 +27,8 @@ passed (nobody to speak with, nothing held).
 
 - `Decision.kind` gains `closing` (`step`, options without modifiers). `Entry.kind` gains `closing` (`step`, `choice`).
 - The farewell is a `situation` decision; `CAMP_KINDS` gains `farewell` (appended, never drawn at a vigil).
-- Announcements: `evening-<won|bitter|lost|unfinished|hand>`, `aftermath-<road|lair|chains>`.
+- Announcements: `evening-<won|bitter|lost|unfinished|hand-won|hand-lost|absent|alone|friend>`. The aftermath of a lost
+  company is rendering only (research R4).
 
 ### `Fact` (rendering only)
 

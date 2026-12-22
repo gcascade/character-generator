@@ -6,7 +6,7 @@ import {
   Signpost as WalkIcon,
 } from '@mui/icons-material';
 import { Box, Button, Typography } from '@mui/material';
-import React, { FC } from 'react';
+import React, { FC, useState } from 'react';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from '../../../content/data';
 import {
   direText,
@@ -292,10 +292,56 @@ const CARD_KINDS: readonly string[] = [
   'surrender',
   'toll',
   'night',
+  'closing',
 ] satisfies CardKind[];
 
 const isCards = (kind: RenderedDecision['kind']): kind is CardKind =>
   CARD_KINDS.includes(kind);
+
+/** An arc's end: go on, or end the campaign, which asks once more (spec 026: it cannot be undone). */
+const ArcEnd: FC<{
+  options: RenderedOption[];
+  onChoose: (index: number) => void;
+  disabled?: boolean;
+}> = ({ options, onChoose, disabled }) => {
+  const t = useT();
+  const [asking, setAsking] = useState(false);
+  const leave = options.find((o) => o.id === 'retire');
+  if (asking && leave)
+    return (
+      <Box sx={{ display: 'grid', gap: 1 }} role="group">
+        <Typography>{t('campaign.closing.confirm')}</Typography>
+        <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+          <Button
+            variant="contained"
+            onClick={() => onChoose(leave.index)}
+            disabled={disabled}
+          >
+            {t('campaign.retireConfirm')}
+          </Button>
+          <Button onClick={() => setAsking(false)} startIcon={<BackIcon />}>
+            {t('campaign.closing.back')}
+          </Button>
+        </Box>
+      </Box>
+    );
+  return (
+    <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+      {options.map((o) => (
+        <Button
+          key={o.id}
+          variant={o.index === 0 ? 'contained' : 'outlined'}
+          onClick={() =>
+            o.id === 'retire' ? setAsking(true) : onChoose(o.index)
+          }
+          disabled={disabled}
+        >
+          {t(`arcEnd.${o.id}` as MessageKey)}
+        </Button>
+      ))}
+    </Box>
+  );
+};
 
 /** The 2–3 options of a decision, with who acts and the chance (spec 018). */
 const DecisionPanel: FC<DecisionPanelProps> = ({
@@ -319,18 +365,11 @@ const DecisionPanel: FC<DecisionPanelProps> = ({
   }
   if (decision.kind === 'arcEnd') {
     return (
-      <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
-        {decision.options.map((o) => (
-          <Button
-            key={o.id}
-            variant={o.index === 0 ? 'contained' : 'outlined'}
-            onClick={() => onChoose(o.index)}
-            disabled={disabled}
-          >
-            {t(`arcEnd.${o.id}` as MessageKey)}
-          </Button>
-        ))}
-      </Box>
+      <ArcEnd
+        options={decision.options}
+        onChoose={onChoose}
+        disabled={disabled}
+      />
     );
   }
   return (
@@ -353,9 +392,11 @@ const DecisionPanel: FC<DecisionPanelProps> = ({
                   ? t('campaign.noReturn.title')
                   : decision.kind === 'bargain' || decision.kind === 'surrender'
                     ? t(`campaign.duel.${decision.kind}`)
-                    : decision.kind === 'toll' || decision.kind === 'night'
-                      ? t(`campaign.${decision.kind}.title`)
-                      : t('campaign.decision')}
+                    : decision.kind === 'closing' && decision.step
+                      ? t(`campaign.closing.${decision.step}`)
+                      : decision.kind === 'toll' || decision.kind === 'night'
+                        ? t(`campaign.${decision.kind}.title`)
+                        : t('campaign.decision')}
       </Typography>
       {decision.pressure !== undefined && (
         <Box sx={{ mb: 1.5 }}>

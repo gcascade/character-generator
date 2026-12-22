@@ -55,6 +55,8 @@ export const meetingsOf = (
   opening(0, 0);
   state.history.forEach((entry, at) => {
     if (entry.kind === 'arcEnd') {
+      // Spec 026: the last act follows the last arc's end, and opens no other.
+      if (arc === state.arc) return;
       arc += 1;
       opening(arc, at + 1);
       return;

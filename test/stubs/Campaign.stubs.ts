@@ -8,6 +8,7 @@ import {
   startState,
   townDecision,
   freeMembers,
+  retire,
   situationById,
 } from '../../src/content/campaign';
 import type {
@@ -24,6 +25,8 @@ import type {
   VillainFate,
   Weather,
 } from '../../src/types/campaign';
+import { factText } from '../../src/content/campaignEpilogue';
+import { factsOf } from '../../src/content/campaignFacts';
 import { cluesFor, revealClue } from '../../src/content/campaignClues';
 import { introOf, type MeetingKind } from '../../src/content/campaignIntros';
 import { handOf } from '../../src/content/campaignHand';
@@ -997,3 +1000,62 @@ export const introStubs = () => {
     hand: of('hand', handOf(campaign).id, 'hand'),
   };
 };
+
+/** Spec 026: ends a campaign and plays its last act through (`pick` chooses among the options, the first by default). */
+export const retireThrough = (
+  campaign: Campaign,
+  state: CampaignState,
+  pick: (options: OptionView[]) => OptionView = (options) => options[0],
+): { campaign: Campaign; state: CampaignState } => {
+  let played = retire(campaign, state);
+  while (played.state.pending && !played.state.ending)
+    played = choose(
+      played.campaign,
+      played.state,
+      pick(played.state.pending.options).index,
+    );
+  return played;
+};
+
+/** Spec 026: the stub's company, `decisions` choices further on whatever they are (roads, towns, vigils, later arcs). */
+const longCampaign = (decisions: number) => {
+  let { campaign, state } = playedCampaign(0);
+  const random = createRandom('long');
+  for (let i = 0; i < decisions && state.pending; i++) {
+    const open = state.pending.options.filter((o) => o.available);
+    const option =
+      state.pending.kind === 'arcEnd'
+        ? open[0]
+        : (open.find((o) => o.service === 'leave') ?? random.pick(open));
+    ({ campaign, state } = choose(campaign, state, option.index));
+  }
+  return { campaign, state };
+};
+
+/** Spec 026: a company on its last evening, at the farewell, or at one of the two choices after it. */
+export const closingCampaign = (
+  step: 'farewell' | 'holdings' | 'future' = 'farewell',
+  decisions = 8,
+) => {
+  const { campaign, state } = longCampaign(decisions);
+  let played = retire(campaign, state);
+  while (played.state.closing?.step !== step)
+    played = choose(played.campaign, played.state, 0);
+  return played;
+};
+
+/** Spec 026: a finished campaign, its last act played. */
+export const finishedCampaign = (decisions = 8) => {
+  const { campaign, state } = longCampaign(decisions);
+  return retireThrough(campaign, state);
+};
+
+/** The epilogue's lines about what was promised and the towns, whether the campaign is over or not. */
+export const markLines = (
+  campaign: Campaign,
+  state: CampaignState,
+  locale: 'en' | 'fr',
+) =>
+  factsOf(campaign, state)
+    .filter((f) => f.chapter === 'promises' || f.chapter === 'places')
+    .map((f) => factText(f, campaign, state, locale));

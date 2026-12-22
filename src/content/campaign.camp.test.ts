@@ -52,16 +52,26 @@ describe('camp conversations (spec 023 stage 2)', () => {
     }
     for (const s of CAMPS) {
       // Spec 025: more talks from rules 32.
-      expect([s.camp === 'council' ? 24 : 23, 32], s.id).toContain(s.since);
+      // Spec 026: the last evening's farewells, from rules 34.
+      expect(
+        s.camp === 'farewell' ? [34] : [s.camp === 'council' ? 24 : 23, 32],
+        s.id,
+      ).toContain(s.since);
       expect(s.talk, s.id).toBe(true);
       expect(s.scope, s.id).toBe('personal');
       // Every exchange has a way out, every reply is a reply.
-      for (const node of ['open', 'guarded', 'tells']) {
+      const nodes =
+        s.camp === 'farewell'
+          ? Object.keys(s.nodes)
+          : ['open', 'guarded', 'tells'];
+      for (const node of nodes) {
         const options = s.nodes[node].options;
-        expect(
-          options.some((o) => o.reply === 'leave'),
-          s.id,
-        ).toBe(true);
+        // A farewell is two exchanges at most, and ends by itself.
+        if (s.camp !== 'farewell')
+          expect(
+            options.some((o) => o.reply === 'leave'),
+            s.id,
+          ).toBe(true);
         expect(
           options.every((o) => o.reply),
           s.id,

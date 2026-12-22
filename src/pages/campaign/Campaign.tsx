@@ -44,7 +44,8 @@ import {
   chronicleOf,
   chronicleText,
 } from '../../content/campaignChronicle';
-import { epilogueOf } from '../../content/campaignEpilogue';
+import { closingAt } from '../../content/campaignClosing';
+import EpilogueView from '../../components/campaign/epilogueView/EpilogueView';
 import { questOf } from '../../content/campaignQuest';
 import {
   endLine,
@@ -101,6 +102,16 @@ const lastDecision = (state: CampaignState) => {
   return { entry: undefined, at: -1, announced: announced.reverse() };
 };
 
+/** Spec 026: the last evening opens on its own words: what was decided before it is not told again. */
+const sinceClosing = (
+  state: CampaignState,
+  last: ReturnType<typeof lastDecision>,
+): ReturnType<typeof lastDecision> => {
+  const from = closingAt(state);
+  if (!state.closing || last.at > from) return last;
+  return { entry: undefined, at: -1, announced: state.history.slice(from) };
+};
+
 /** The dice take longer when the tale is told slowly. */
 const DICE_PACE = { slow: 1.3, normal: 1, fast: 0.6 } as const;
 
@@ -146,7 +157,11 @@ const taleLines = (
     ),
   });
   const lines: TaleLine[] = [];
-  const { entry: last, at, announced } = lastDecision(state);
+  const {
+    entry: last,
+    at,
+    announced,
+  } = sinceClosing(state, lastDecision(state));
   if (last?.kind === 'situation' || last?.kind === 'crossroads') {
     const death = last.effects.find((e) => e.kind === 'death');
     if (death && 'member' in death) lines.push(say('death', death.member));
@@ -161,7 +176,7 @@ const taleLines = (
   if (leaving) lines.push({ text: leaving, leaving: true });
   // The campaign or the arc opens: the season, the place, the company (maintainer feedback); an adversary who comes
   // back is announced right after (spec 020 stage 4).
-  if (state.log.every((e) => e.kind === 'announcement')) {
+  if (!state.closing && state.log.every((e) => e.kind === 'announcement')) {
     for (const text of openingLines(campaign, state, locale))
       lines.push({ text });
     lines.push(say('opening'));
@@ -175,10 +190,7 @@ const taleLines = (
   }
   if (state.ending) {
     lines.push(say(state.ending));
-    // What became of everyone (stage 5), after the narrator's last word.
-    for (const epilogue of epilogueOf(campaign, state, locale)) {
-      lines.push({ text: epilogue.parts.join(' ') });
-    }
+    // What became of everyone comes after, as chapters (`EpilogueView`).
     return lines;
   }
   if (state.pending?.kind === 'arcEnd') {
@@ -282,7 +294,7 @@ const Play: FC<{ id: string }> = ({ id }) => {
     const { campaign, state } = playing;
     const decision = renderDecision(state, campaign, locale);
     const last = state.log.at(-1);
-    const { entry: decided, at } = lastDecision(state);
+    const { entry: decided, at } = sinceClosing(state, lastDecision(state));
     const shownOutcome = decided?.kind !== 'arcEnd' ? decided : undefined;
     return {
       decision,
@@ -361,7 +373,8 @@ const Play: FC<{ id: string }> = ({ id }) => {
   useCampaignKeys({
     onChoose: (n) => {
       const option = view?.decision && keyedOptions(view.decision.options)[n];
-      if (option) decide(option.index);
+      // Ending the campaign asks twice: never on one key.
+      if (option && option.id !== 'retire') decide(option.index);
     },
     onJournal: () => panels.open({ kind: 'journal' }),
     onMap: () => panels.open({ kind: 'map' }),
@@ -429,7 +442,15 @@ const Play: FC<{ id: string }> = ({ id }) => {
             copied: 'campaign.share.copied',
           })
         }
-        onRetire={state.ending ? undefined : retire}
+        onRetire={
+          state.ending || state.closing
+            ? undefined
+            : () => {
+                setChoseAt(state.index);
+                setBefore(state);
+                retire();
+              }
+        }
         narrator={
           <NarratorPicker
             voice={playback.voice}
@@ -560,6 +581,9 @@ const Play: FC<{ id: string }> = ({ id }) => {
                   />
                 )}
               </>
+            )}
+            {state.ending && ready && (
+              <EpilogueView campaign={campaign} state={state} />
             )}
             {state.ending && (
               <Box sx={{ display: 'grid', gap: 1 }}>

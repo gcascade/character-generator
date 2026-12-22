@@ -34,8 +34,10 @@ the last bond and the reply's tone. Alone: a short moment with a befriended side
 
 ## R4. A lost company
 
-**Decision**: under rules ≥ 34 the game over adds one `aftermath` announcement (texts by how it was lost: on the road, at
-the lair, in chains), without choices. `overIfNobody` stays the only place that ends a campaign that way.
+**Decision** (changed while implementing): the aftermath is rendering only. `aftermathOf` (`campaignEpilogue.ts`) says
+how the company was lost (on the road, at the lair, in chains) and opens the epilogue as its `fall` chapter; no entry is
+added and no draw is made.
+**Rationale**: companies lost before this feature get it too, and older arcs keep replaying exactly with no gate.
 
 ## R5. Facts, then words
 

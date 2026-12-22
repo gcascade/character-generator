@@ -5,7 +5,11 @@ import Trail from '../trail/Trail';
 import React, { FC, useMemo } from 'react';
 import { characterOf, replay } from '../../../content/campaign';
 import IntroCards from '../introCards/IntroCards';
-import { chronicleOf } from '../../../content/campaignChronicle';
+import {
+  chronicleOf,
+  type ChronicleLine,
+} from '../../../content/campaignChronicle';
+import EpilogueView from '../epilogueView/EpilogueView';
 import { itineraryOf, mapOf } from '../../../content/campaignMap';
 import CampaignMap from '../campaignMap/CampaignMap';
 import type { Voice } from '../../../content/storedPlayback';
@@ -22,6 +26,21 @@ type SharedArcProps = {
   /** Starts a new campaign of one's own with this company. */
   onStart: (company: Character[]) => void;
 };
+
+const Lines: FC<{ lines: ChronicleLine[] }> = ({ lines }) =>
+  lines.map((line, i) => (
+    <Typography
+      key={i}
+      variant={line.kind === 'choice' ? 'body2' : 'body1'}
+      sx={{
+        fontWeight: line.kind === 'choice' || line.kind === 'act' ? 600 : 400,
+        fontStyle: line.kind === 'narrator' ? 'italic' : 'normal',
+        color: line.kind === 'narrator' ? 'text.secondary' : 'text.primary',
+      }}
+    >
+      {line.text}
+    </Typography>
+  ));
 
 /** An arc received through a `#g1.` link (spec 018 stage 5): replayed exactly, read-only. */
 const SharedArc: FC<SharedArcProps> = ({
@@ -168,26 +187,27 @@ const SharedArc: FC<SharedArcProps> = ({
           variant="outlined"
           sx={{ p: { xs: 1.5, sm: 2.5 }, display: 'grid', gap: 1 }}
         >
-          {told.lines.map((line, i) => (
-            <Typography
-              key={i}
-              variant={line.kind === 'choice' ? 'body2' : 'body1'}
-              sx={{
-                fontWeight:
-                  line.kind === 'choice' || line.kind === 'act' ? 600 : 400,
-                fontStyle: line.kind === 'narrator' ? 'italic' : 'normal',
-                color:
-                  line.kind === 'narrator' ? 'text.secondary' : 'text.primary',
-              }}
-            >
-              {line.text}
-            </Typography>
-          ))}
+          <Lines lines={told.lines} />
           <Typography variant="h5" component="p" sx={{ mt: 1 }}>
             {told.ending ?? t('campaign.share.unfinished')}
           </Typography>
         </Paper>
       )}
+      {chronicle.lastAct && (
+        // Spec 026: the shared arc was the last one: its evening, its choices, and what became of everyone.
+        <Paper
+          variant="outlined"
+          component="section"
+          aria-label={chronicle.lastAct.title}
+          sx={{ p: { xs: 1.5, sm: 2.5 }, display: 'grid', gap: 1 }}
+        >
+          <Typography variant="h6" component="h3">
+            {chronicle.lastAct.title}
+          </Typography>
+          <Lines lines={chronicle.lastAct.lines} />
+        </Paper>
+      )}
+      <EpilogueView campaign={campaign} state={state} />
       <Box>
         <Button
           variant="contained"

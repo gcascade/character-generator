@@ -19,7 +19,7 @@ import {
   startCampaign,
   startState,
 } from './campaign';
-import { marksEpilogue } from './campaignEpilogue';
+import { markLines } from '../../test/stubs/Campaign.stubs';
 import { questOf } from './campaignQuest';
 import {
   drawLair,
@@ -171,9 +171,7 @@ describe('grateful rivals (rules 30)', () => {
       expect(gratefulRival(copy)).toBeUndefined();
       expect(copy.marks.rivals.at(-1)!.repaid).toBe(true);
       for (const locale of ['en', 'fr'] as const)
-        expect(marksEpilogue(campaign, copy, locale).join(' ')).not.toMatch(
-          /[{}]/,
-        );
+        expect(markLines(campaign, copy, locale).join(' ')).not.toMatch(/[{}]/);
     }
   });
 });

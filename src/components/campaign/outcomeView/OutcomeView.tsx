@@ -80,6 +80,8 @@ const OutcomeView: FC<OutcomeViewProps> = ({
     entry.kind === 'town' ||
     entry.kind === 'service' ||
     entry.kind === 'recruit';
+  // Spec 026: a choice of the last act: its words are the outcome.
+  const closing = entry.kind === 'closing';
   // A reply in a conversation that asked no roll: the words are the outcome.
   const spoken = !!said && entry.roll === undefined;
   const roll =
@@ -107,13 +109,15 @@ const OutcomeView: FC<OutcomeViewProps> = ({
           ? t('campaign.road')
           : town
             ? t('campaign.inTown')
-            : t(`campaign.outcome.${entry.outcome}`)
+            : closing
+              ? t('campaign.closing.title')
+              : t(`campaign.outcome.${entry.outcome}`)
       }
       sx={{ display: 'grid', gap: 1 }}
     >
       <Box
         sx={{
-          display: road || town || spoken ? 'none' : 'flex',
+          display: road || town || closing || spoken ? 'none' : 'flex',
           gap: 1,
           alignItems: 'center',
           flexWrap: 'wrap',

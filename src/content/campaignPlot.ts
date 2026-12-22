@@ -10,7 +10,7 @@ import { createRandom } from './random';
  * The plot rules new arcs begin with. Each delivery stage of spec 020 raises it; an arc keeps the rules it began with,
  * so arcs begun earlier replay exactly as they were told (research R1).
  */
-export const PLOT_RULES = 33;
+export const PLOT_RULES = 34;
 
 /** The plot rules of an arc (0: begun before spec 020). */
 export const rulesOf = (campaign: Campaign, arc: number) =>
@@ -161,6 +161,10 @@ export const hasVariety = (campaign: Campaign, arc: number) =>
  */
 export const hasSoundScenes = (campaign: Campaign, arc: number) =>
   rulesOf(campaign, arc) >= 33;
+
+/** Spec 026 stage 1 (rules 34): ending the campaign plays a last act before the epilogue. */
+export const hasLastAct = (campaign: Campaign, arc: number) =>
+  rulesOf(campaign, arc) >= 34;
 
 /** Spec 023 stage 1: each member has a personal quest from their past, weakness or goal. */
 export const hasThreads = (campaign: Campaign, arc: number) =>

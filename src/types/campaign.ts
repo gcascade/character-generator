@@ -883,14 +883,41 @@ export type CampKind =
   | 'reconciliation'
   | 'rivalry'
   /** Rules ≥ 24: two members take stock of the hunt (append only: draws keep the order). */
-  | 'council';
+  | 'council'
+  /** Spec 026 (rules ≥ 34): the last evening's farewell, never drawn at a vigil. */
+  | 'farewell';
 export const CAMP_KINDS: readonly CampKind[] = [
   'disagreement',
   'confidence',
   'reconciliation',
   'rivalry',
   'council',
+  'farewell',
 ];
+
+/** Spec 026 stage 1: what the company does with what it holds, then with its road, on the last evening. */
+export type ClosingChoice =
+  | 'share'
+  | 'give'
+  | 'honour'
+  | 'keep'
+  | 'settle'
+  | 'scatter'
+  | 'passOn'
+  | 'amend';
+export type ClosingStep = 'farewell' | 'holdings' | 'future' | 'done';
+/** Whom or what a closing choice is about: a side character, a place, a member, a creditor, the adversary at large. */
+export type ClosingTo = {
+  cast?: string;
+  place?: Place;
+  member?: string;
+  creditor?: string;
+  foe?: true;
+};
+export type ClosingMade = { id: ClosingChoice; to?: ClosingTo };
+/** How the arc that ended the campaign went, for the evening's opening. */
+export type Evening =
+  'won' | 'bitter' | 'lost' | 'unfinished' | 'hand-won' | 'hand-lost';
 
 /** Rules ≥ 24: a member's opinion on when to face the adversary, in words. */
 export type CampAdvice = 'strike' | 'hurry' | 'search';
@@ -1313,6 +1340,12 @@ export type Tuning = {
    * little (`firstArc`); a traitor not yet met makes an ally scene likelier (`traitorMeet`) and the unmasking grows
    * with acquaintance (`unmask`).
    */
+  /** Spec 026: the epilogue: how much each kind of fact matters, how many a chapter holds, a doubt on a friend. */
+  closing?: {
+    weights: Record<string, number>;
+    budget: Record<'adversaries' | 'people' | 'promises' | 'places', number>;
+    doubt: number;
+  };
   variety?: {
     fitWeight: number;
     pairWeight: number;
@@ -1764,6 +1797,8 @@ export type OptionView = {
   slot?: number;
   /** Spec 022 stage 2: a reply in a conversation (its kind in words on the card). */
   reply?: ReplyKind;
+  /** Spec 026: whom or what a choice of the last act is about. */
+  about?: ClosingTo;
 };
 
 export type Decision =
@@ -1802,7 +1837,9 @@ export type Decision =
   /** Spec 021 stage 3: pay to avoid a cost, or yield (`pay`, `yield`; no roll). */
   | { kind: 'toll'; toll: Toll; options: OptionView[] }
   /** Spec 021 stage 3: a night on watch asks something (two options, no roll). */
-  | { kind: 'night'; night: NightKind; act: Act; options: OptionView[] };
+  | { kind: 'night'; night: NightKind; act: Act; options: OptionView[] }
+  /** Spec 026: a choice of the last act (no roll). */
+  | { kind: 'closing'; step: 'holdings' | 'future'; options: OptionView[] };
 
 /** Narrator announcements told by the engine itself (stage 2). */
 export type Announcement =
@@ -1870,7 +1907,12 @@ export type Announcement =
   | 'lair-town-won'
   | 'lair-town-lost'
   /** Spec 021 stage 2: the adversary acts during the confrontation. */
-  | `duel-${DuelAction}`;
+  | `duel-${DuelAction}`
+  /** Spec 026: the last evening opens; who is missing from it, or who keeps a lone member company. */
+  | `evening-${Evening}`
+  | 'evening-absent'
+  | 'evening-friend'
+  | 'evening-alone';
 
 export type Entry = {
   kind:
@@ -1892,7 +1934,10 @@ export type Entry = {
     | 'surrender'
     /** Spec 021 stage 3: a toll paid or yielded, a night's choice. */
     | 'toll'
-    | 'night';
+    | 'night'
+    /** Spec 026: a choice of the last act. */
+    | 'closing';
+  closing?: ClosingMade & { step: 'holdings' | 'future' };
   /** Spec 023 stage 2: a vigil whose night opens a talk between two members (told by the talk itself). */
   campTalk?: CampKind;
   /** Spec 021 stage 3: what the failure cost (told after the roll), whether gold paid it instead. */
@@ -2131,7 +2176,8 @@ export type CampaignState = {
     /** Spec 023 stage 1: the personal quest the scene belongs to. */
     quest?: QuestRef;
     /** Spec 023 stage 2: a camp conversation, and where the night goes after it (the watch of an act, or the arc). */
-    camp?: { act?: Act };
+    /** Spec 026: or the last evening, after its farewell. */
+    camp?: { act?: Act; closing?: true };
   };
   /** Spec 023 stage 2: the history index of the last camp (events between members are counted from it). */
   campAt?: number;
@@ -2226,6 +2272,15 @@ export type CampaignState = {
   /** The whole campaign's journal. */
   history: Entry[];
   ending?: 'gameover' | 'retired';
+  /** Spec 026 (rules ≥ 34): the last act, once the player ends the campaign (replayed, never stored). */
+  closing?: {
+    from: 'arcEnd' | 'road' | 'final';
+    step: ClosingStep;
+    pair?: [string, string];
+    tone?: 'warm' | 'cold' | 'silent';
+    holdings?: ClosingMade;
+    future?: ClosingMade;
+  };
   /** Spec 020: the current act (undefined for arcs begun before the plot), and the index it began at. */
   act?: Act;
   actStart: number;

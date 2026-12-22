@@ -15,7 +15,6 @@ import {
   withFavourSlots,
 } from './campaignMarks';
 import { priceOf, situationById, townDecision } from './campaign';
-import { marksEpilogue } from './campaignEpilogue';
 import { questOf } from './campaignQuest';
 import { renderDecision, renderEntry } from './campaignText';
 import { effectText } from './campaignEffects';
@@ -23,6 +22,7 @@ import { translate } from '../i18n';
 import {
   barredCampaign,
   favourCampaign,
+  markLines,
   marksCampaign,
   omenCampaign,
   playedCampaign,
@@ -195,7 +195,7 @@ describe('marks (spec 020 stage 5)', () => {
       for (const side of quest.sideQuests) {
         expect(side.text).not.toMatch(/\d|\{/);
       }
-      const lines = marksEpilogue(campaign, state, locale);
+      const lines = markLines(campaign, state, locale);
       expect(lines.length).toBeGreaterThanOrEqual(3);
       for (const line of lines) expect(line).not.toMatch(/\d|\{/);
       const t = (

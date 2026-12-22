@@ -163,6 +163,13 @@ export {
   townOf,
 } from './campaignVisit';
 import {
+  CLOSE_CHOICE,
+  afterFarewell,
+  canClose,
+  openClosing,
+  resolveClosing,
+} from './campaignClosing';
+import {
   beginVigil,
   campFor,
   endCampTalk,
@@ -2869,6 +2876,10 @@ const proceedAfter = (
     return true;
   }
   // Spec 023 stage 2: the talk by the fire is over: the night goes on to the watch, or the arc begins.
+  if (current.camp?.closing) {
+    afterFarewell(state, campaign, current);
+    return true;
+  }
   if (current.camp) {
     state.situation = undefined;
     if (current.camp.act)
@@ -3055,6 +3066,11 @@ const advance = (
     state.clock += 1;
     // Spec 023 stage 3: the last arc against the hand ends the campaign, whatever its end.
     if (choice === 1 || isFinalArc(campaign, state.arc)) {
+      // Spec 026 (rules ≥ 34): the company has one last evening first.
+      if (canClose(campaign, state)) {
+        openClosing(state, campaign, choice === 1 ? 'arcEnd' : 'final');
+        return true;
+      }
       state.ending = 'retired';
       state.pending = undefined;
       return true;
@@ -3062,6 +3078,15 @@ const advance = (
     beginArc(state, campaign, state.arc + 1);
     return true;
   }
+  // Spec 026 (rules ≥ 34): the player ends the campaign in the middle of an arc.
+  if (choice === CLOSE_CHOICE && canClose(campaign, state)) {
+    state.index += 1;
+    state.clock += 1;
+    openClosing(state, campaign, 'road');
+    return true;
+  }
+  if (pending.kind === 'closing')
+    return resolveClosing(state, campaign, choice);
   if (pending.kind === 'crossroads') {
     return resolveCrossroads(state, campaign, choice);
   }
@@ -3123,6 +3148,9 @@ export const retire = (
 ): { campaign: Campaign; state: CampaignState } => {
   if (state.ending) return { campaign, state };
   if (state.pending?.kind === 'arcEnd') return choose(campaign, state, 1);
+  // Spec 026: the last act is under way, or opens now.
+  if (state.closing) return { campaign, state };
+  if (canClose(campaign, state)) return choose(campaign, state, CLOSE_CHOICE);
   const next = structuredClone(state);
   retireNow(next);
   return {

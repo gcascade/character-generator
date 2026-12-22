@@ -6,7 +6,8 @@ import type { Voice } from './storedPlayback';
 import { characterOf } from './campaign';
 import { startState } from './campaignStart';
 import { effectText, shownEffects } from './campaignEffects';
-import { epilogueOf, handEpilogue, marksEpilogue } from './campaignEpilogue';
+import { closingAt } from './campaignClosing';
+import { epilogueChapters } from './campaignEpilogue';
 import { entryOption, renderEntry, renderEntryScene } from './campaignText';
 import {
   companyNameOf,
@@ -34,6 +35,12 @@ import { itineraryOf, mapOf, mapSvg } from './campaignMap';
 import { questOf } from './campaignQuest';
 import { introOf, meetingsOf } from './campaignIntros';
 import { beatsAt } from './campaignBeats';
+
+export type ChronicleLine = {
+  text: string;
+  /** `act`: an act's name (spec 020), a heading of its own. */
+  kind: 'scene' | 'choice' | 'narrator' | 'plain' | 'act';
+};
 
 /** A campaign told from its start to now (spec 018 FR-017, research R16): text or a page to print. */
 export type CampaignChronicle = {
@@ -64,11 +71,7 @@ export type CampaignChronicle = {
   arcs: {
     title: string;
     meta: string;
-    lines: {
-      text: string;
-      /** `act`: an act's name (spec 020), a heading of its own. */
-      kind: 'scene' | 'choice' | 'narrator' | 'plain' | 'act';
-    }[];
+    lines: ChronicleLine[];
     ending?: string;
     /** Spec 020 stage 2: the clues found in the arc, as facts. */
     learned?: string[];
@@ -80,14 +83,20 @@ export type CampaignChronicle = {
   ending?: string;
   /** Spec 023 stage 1: each personal quest met, its sentence and its notebook (dated lines). */
   personal: { title: string; text: string; notebook: string[] }[];
-  epilogue: { name: string; text: string }[];
+  /** Spec 026: the last evening and its choices, after the last arc. */
+  lastAct?: { title: string; lines: ChronicleLine[] };
+  /** Spec 026: the epilogue by chapters; a member's paragraph opens on their name. */
+  epilogue: { title: string; paragraphs: { name?: string; text: string }[] }[];
   facts: string[];
 };
 
-/** The whole history, arc by arc: an arc ends with its arc-end decision. */
+/** The whole history before the last act, arc by arc: an arc ends with its arc-end decision. */
 const byArc = (state: CampaignState): Entry[][] => {
   const arcs: Entry[][] = [[]];
-  for (const entry of state.history) {
+  const closing = closingAt(state);
+  for (const entry of closing < 0
+    ? state.history
+    : state.history.slice(0, closing)) {
     arcs.at(-1)!.push(entry);
     if (entry.kind === 'arcEnd') arcs.push([]);
   }
@@ -137,22 +146,10 @@ export const chronicleOf = (
       .map((i) => `${i.name}, ${i.title}. ${i.look}`);
   const sideLeads = (arc: number) =>
     side.filter((q) => (q.arc ?? state.arc) === arc).map((q) => q.text);
-  const arcs = byArc(state).map((entries, arc) => {
-    const goal = goalOf(campaign, arc, locale);
-    const villain = villainOf(campaign, arc, locale);
-    const lines: CampaignChronicle['arcs'][number]['lines'] = [];
-    if (arc === 0) {
-      for (const text of openingLines(campaign, startState(campaign), locale)) {
-        lines.push({ text, kind: 'plain' });
-      }
-    } else {
-      lines.push({ text: goal.text, kind: 'plain' });
-    }
-    // Spec 020: arcs begun with the plot are told act by act.
-    const acts = CAMPAIGN_TEXTS[locale].acts;
-    if (rulesOf(campaign, arc) >= 1) {
-      lines.push({ text: acts.lead.name, kind: 'act' });
-    }
+  // Spec 020: arcs begun with the plot are told act by act.
+  const acts = CAMPAIGN_TEXTS[locale].acts;
+  /** The entries of an arc (or of the last act), in words. */
+  const tell = (entries: Entry[], arc: number, lines: ChronicleLine[]) => {
     let scene = '';
     for (const entry of entries) {
       if (entry.kind === 'arcEnd') continue;
@@ -240,6 +237,22 @@ export const chronicleOf = (
       const leaving = leavingLine(campaign, state, index, locale);
       if (leaving) lines.push({ text: leaving, kind: 'plain' });
     }
+  };
+  const arcs = byArc(state).map((entries, arc) => {
+    const goal = goalOf(campaign, arc, locale);
+    const villain = villainOf(campaign, arc, locale);
+    const lines: ChronicleLine[] = [];
+    if (arc === 0) {
+      for (const text of openingLines(campaign, startState(campaign), locale)) {
+        lines.push({ text, kind: 'plain' });
+      }
+    } else {
+      lines.push({ text: goal.text, kind: 'plain' });
+    }
+    if (rulesOf(campaign, arc) >= 1) {
+      lines.push({ text: acts.lead.name, kind: 'act' });
+    }
+    tell(entries, arc, lines);
     const ending = state.endings[arc];
     if (ending) {
       lines.push({
@@ -289,22 +302,16 @@ export const chronicleOf = (
     t('campaign.chronicle.recruits', { count: recruits.length }),
     t('campaign.chronicle.bosses', { count: bosses.size }),
   ];
-  const marks = marksEpilogue(campaign, state, locale);
-  const hand = handEpilogue(campaign, state, locale);
-  const epilogue = state.ending
-    ? [
-        // Spec 023 stage 3: the hidden hand's story comes first.
-        ...(hand ? [{ name: t('campaign.quest.hand'), text: hand }] : []),
-        ...epilogueOf(campaign, state, locale).map((e) => ({
-          name: nameOf(e.member),
-          text: e.parts.join(' '),
-        })),
-        // Spec 020 stage 5: what the company left behind.
-        ...(marks.length
-          ? [{ name: companyNameOf(campaign, locale), text: marks.join(' ') }]
-          : []),
-      ]
-    : [];
+  const evening = closingAt(state);
+  const last: ChronicleLine[] = [];
+  if (evening >= 0) tell(state.history.slice(evening), state.arc, last);
+  const epilogue = epilogueChapters(campaign, state, locale).map((chapter) => ({
+    title: t(`campaign.epilogue.${chapter.id}`),
+    paragraphs: chapter.paragraphs.map((p) => ({
+      ...(p.member && { name: nameOf(p.member) }),
+      text: p.text,
+    })),
+  }));
   const kindOf = (kind: string, size?: string) =>
     size
       ? t(`campaign.size.${size}` as MessageKey)
@@ -353,10 +360,27 @@ export const chronicleOf = (
       ending: say(state.ending, state.arc, `${state.arc}:${state.ending}`),
     }),
     personal,
+    ...(last.length && {
+      lastAct: { title: t('campaign.closing.title'), lines: last },
+    }),
     epilogue,
     facts,
   };
 };
+
+const markdownLine = (line: ChronicleLine) =>
+  line.kind === 'narrator'
+    ? `> ${line.text}`
+    : line.kind === 'act'
+      ? `### ${line.text}`
+      : line.kind === 'choice'
+        ? `**${line.text}**`
+        : line.text;
+
+const htmlLine = (line: ChronicleLine) =>
+  line.kind === 'act'
+    ? `<h3 class="act">${escapeHtml(line.text)}</h3>`
+    : `<p class="${line.kind}">${escapeHtml(line.text)}</p>`;
 
 /** The chronicle in Markdown. */
 export const chronicleText = (c: CampaignChronicle): string => {
@@ -365,18 +389,7 @@ export const chronicleText = (c: CampaignChronicle): string => {
   for (const m of c.company) out.push(`- **${m.name}** (${m.detail})`);
   for (const arc of c.arcs) {
     out.push('', `## ${arc.title}`, '', `_${arc.meta}_`, '');
-    for (const line of arc.lines) {
-      out.push(
-        line.kind === 'narrator'
-          ? `> ${line.text}`
-          : line.kind === 'act'
-            ? `### ${line.text}`
-            : line.kind === 'choice'
-              ? `**${line.text}**`
-              : line.text,
-        '',
-      );
-    }
+    for (const line of arc.lines) out.push(markdownLine(line), '');
     if (arc.learned) {
       out.push(
         `### ${c.labels.learned}`,
@@ -399,6 +412,11 @@ export const chronicleText = (c: CampaignChronicle): string => {
     if (arc.ending) out.push(`**${arc.ending}**`, '');
     out.pop();
   }
+  if (c.lastAct) {
+    out.push('', `## ${c.lastAct.title}`, '');
+    for (const line of c.lastAct.lines) out.push(markdownLine(line), '');
+    out.pop();
+  }
   if (c.ending) out.push('', `> ${c.ending}`);
   if (c.personal.length) {
     out.push('', `## ${c.labels.personal}`);
@@ -413,9 +431,12 @@ export const chronicleText = (c: CampaignChronicle): string => {
       );
   }
   if (c.epilogue.length) {
-    out.push('', `## ${c.labels.epilogue}`, '');
-    for (const e of c.epilogue) out.push(`**${e.name}.** ${e.text}`, '');
-    out.pop();
+    out.push('', `## ${c.labels.epilogue}`);
+    for (const chapter of c.epilogue) {
+      out.push('', `### ${chapter.title}`);
+      for (const p of chapter.paragraphs)
+        out.push('', p.name ? `**${p.name}.** ${p.text}` : p.text);
+    }
   }
   if (c.itinerary.length) {
     out.push('', `## ${c.labels.itinerary}`);
@@ -447,13 +468,7 @@ export const chronicleHtml = (
   const arcs = c.arcs
     .map(
       (arc) =>
-        `<section><h2>${e(arc.title)}</h2><p class="meta">${e(arc.meta)}</p>${arc.lines
-          .map((line) =>
-            line.kind === 'act'
-              ? `<h3 class="act">${e(line.text)}</h3>`
-              : `<p class="${line.kind}">${e(line.text)}</p>`,
-          )
-          .join('')}${
+        `<section><h2>${e(arc.title)}</h2><p class="meta">${e(arc.meta)}</p>${arc.lines.map(htmlLine).join('')}${
           arc.learned
             ? `<h3 class="act">${e(c.labels.learned)}</h3><ul>${arc.learned.map((l) => `<li>${e(l)}</li>`).join('')}</ul>`
             : ''
@@ -482,8 +497,19 @@ export const chronicleHtml = (
     : '';
   const epilogue = c.epilogue.length
     ? `<section><h2>${e(c.labels.epilogue)}</h2>${c.epilogue
-        .map((x) => `<p><strong>${e(x.name)}.</strong> ${e(x.text)}</p>`)
+        .map(
+          (chapter) =>
+            `<h3 class="act">${e(chapter.title)}</h3>${chapter.paragraphs
+              .map(
+                (p) =>
+                  `<p>${p.name ? `<strong>${e(p.name)}.</strong> ` : ''}${e(p.text)}</p>`,
+              )
+              .join('')}`,
+        )
         .join('')}</section>`
+    : '';
+  const lastAct = c.lastAct
+    ? `<section><h2>${e(c.lastAct.title)}</h2>${c.lastAct.lines.map(htmlLine).join('')}</section>`
     : '';
   return `<!doctype html>
 <html lang="${c.lang}">
@@ -514,6 +540,7 @@ h2 { border-bottom: 1px solid #b9a882; padding-bottom: 0.2rem; margin-top: 2rem;
 <ul class="company">${company}</ul>
 ${c.itinerary.length ? `<section class="map"><h2>${e(c.labels.map)}</h2>${c.map}</section>` : ''}
 ${arcs}
+${lastAct}
 ${c.ending ? `<p class="narrator">${e(c.ending)}</p>` : ''}
 ${personal}
 ${epilogue}

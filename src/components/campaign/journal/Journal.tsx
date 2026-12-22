@@ -4,11 +4,7 @@ import { castMember, characterOf } from '../../../content/campaign';
 import { introOf, meetingsOf } from '../../../content/campaignIntros';
 import { beatsAt } from '../../../content/campaignBeats';
 import IntroCard from '../introCard/IntroCard';
-import {
-  epilogueOf,
-  handEpilogue,
-  marksEpilogue,
-} from '../../../content/campaignEpilogue';
+import EpilogueView from '../epilogueView/EpilogueView';
 import {
   entryOption,
   exitOf,
@@ -167,32 +163,7 @@ const Journal: FC<JournalProps> = ({ campaign, state, voice = 'classic' }) => {
           })}
         </Box>
       )}
-      {state.ending && (
-        <Box
-          component="section"
-          aria-label={t('campaign.epilogue')}
-          sx={{ mt: 2 }}
-        >
-          <Typography variant="subtitle2" component="h3" sx={{ mb: 1 }}>
-            {t('campaign.epilogue')}
-          </Typography>
-          {handEpilogue(campaign, state, locale) && (
-            <Typography variant="body2" sx={{ mb: 1 }}>
-              {handEpilogue(campaign, state, locale)}
-            </Typography>
-          )}
-          {epilogueOf(campaign, state, locale).map((epilogue) => (
-            <Typography key={epilogue.member} variant="body2" sx={{ mb: 1 }}>
-              {epilogue.parts.join(' ')}
-            </Typography>
-          ))}
-          {marksEpilogue(campaign, state, locale).length > 0 && (
-            <Typography variant="body2" sx={{ mb: 1 }}>
-              {marksEpilogue(campaign, state, locale).join(' ')}
-            </Typography>
-          )}
-        </Box>
-      )}
+      <EpilogueView campaign={campaign} state={state} dense />
     </>
   );
   return tale;

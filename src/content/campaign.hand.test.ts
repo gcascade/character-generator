@@ -1,4 +1,5 @@
 /** The hidden hand (spec 023 stage 3, rules 25): traces, naming, moves, the last arc and how the story ends. */
+import { retireThrough } from '../../test/stubs/Campaign.stubs';
 import { describe, expect, it } from 'vitest';
 import type { Campaign, CampaignState } from '../types/campaign';
 import { HAND_HINTS } from '../types/campaign';
@@ -152,7 +153,8 @@ describe('the hidden hand (rules 25)', () => {
     );
     expect(state.history.some((e) => e.announce === 'hand-final')).toBe(true);
     expect(state.pending!.options.map((o) => o.id)).toEqual(['end']);
-    const after = choose(campaign, state, 0);
+    // Spec 026: the last evening comes first.
+    const after = retireThrough(campaign, state);
     expect(after.state.ending).toBe('retired');
     expect(after.campaign.arcs).toHaveLength(campaign.arcs.length);
     const fate = handFateOf(after.campaign, after.state);
@@ -171,7 +173,7 @@ describe('the hidden hand (rules 25)', () => {
         s.pending?.kind === 'arcEnd' &&
         !isFinalArc(c, s.arc),
     );
-    const retired = choose(campaign, state, 1);
+    const retired = retireThrough(campaign, state);
     expect(retired.state.ending).toBe('retired');
     expect(handFateOf(retired.campaign, retired.state)).toBe(
       state.hand!.named ? 'atLarge' : 'unknown',

@@ -10,7 +10,7 @@ import {
   startState,
 } from './campaign';
 import { renderDecision, renderEntry } from './campaignText';
-import { marksEpilogue } from './campaignEpilogue';
+import { markLines } from '../../test/stubs/Campaign.stubs';
 import { questOf } from './campaignQuest';
 import {
   injuriesOf,
@@ -205,7 +205,7 @@ describe('marks over many arcs (spec 020 stage 5)', () => {
           expect(side.text, side.kind).toBeTruthy();
           expect(side.text).not.toMatch(/\d|\{/);
         }
-        for (const line of marksEpilogue(campaign, state, locale))
+        for (const line of markLines(campaign, state, locale))
           expect(line).not.toMatch(/\d|\{/);
         const view = renderDecision(state, campaign, locale);
         if (view) expect(view.text).not.toMatch(/\{[^{}]*\}/);

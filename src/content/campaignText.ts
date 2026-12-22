@@ -5,6 +5,7 @@ import type {
   Campaign,
   CampAction,
   CampaignState,
+  ClosingChoice,
   Decision,
   DuelAction,
   FightWord,
@@ -18,7 +19,12 @@ import { createRandom } from './random';
 import { foundOfKind, shownOptions } from './campaignClues';
 import { fightBalance } from './campaignDuel';
 import type { Voice } from './storedPlayback';
-import { bargainMark, narratorLine } from './campaignTextNarrator';
+import {
+  bargainMark,
+  closingKey,
+  closingText,
+  narratorLine,
+} from './campaignTextNarrator';
 import {
   afflictionLine,
   blockedText,
@@ -116,7 +122,11 @@ export type RenderedDecision = {
     | 'bargain'
     | 'surrender'
     | 'toll'
-    | 'night';
+    | 'night'
+    /** Spec 026: a choice of the last act. */
+    | 'closing';
+  /** Spec 026: which choice of the last act it is. */
+  step?: 'holdings' | 'future';
   /** The scene (or follow-up) text; empty for an arc end. */
   text: string;
   /** The member the scene names, if any. */
@@ -160,6 +170,26 @@ export const renderDecision = (
       kind: 'arcEnd',
       text: '',
       options: pending.options.map((o) => ({ ...o, label: o.id })),
+    };
+  }
+  if (pending.kind === 'closing') {
+    const texts = CAMPAIGN_TEXTS[locale].closing;
+    return {
+      kind: 'closing',
+      step: pending.step,
+      text: createRandom(`${campaign.seed}:closing:${pending.step}`).pick(
+        texts.prompts[pending.step],
+      ),
+      options: pending.options.map((o) => ({
+        ...o,
+        label: closingText(
+          texts.options[closingKey(o.id as ClosingChoice, o.about)] ?? o.id,
+          campaign,
+          state.arc,
+          locale,
+          o.about,
+        ),
+      })),
     };
   }
   if (pending.kind === 'crossroads') {
@@ -713,6 +743,20 @@ export const renderEntry = (
       namesFor(state, campaign, { actor: entry.actor, other: entry.other }),
       villainOf(campaign, arc, locale),
     );
+  }
+  if (entry.kind === 'closing' && entry.closing) {
+    // Spec 026: what the company decided on its last evening.
+    const { id, to } = entry.closing;
+    const lines = CAMPAIGN_TEXTS[locale].closing.told[closingKey(id, to)] ?? [];
+    return lines.length
+      ? closingText(
+          createRandom(`${campaign.seed}:closing:told:${id}`).pick(lines),
+          campaign,
+          arc,
+          locale,
+          to,
+        )
+      : '';
   }
   if (entry.kind === 'toll') {
     return costLine(entry, state, campaign, locale, arc);

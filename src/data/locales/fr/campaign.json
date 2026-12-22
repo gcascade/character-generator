@@ -21098,6 +21098,389 @@
         "Les braises retombent, et la nuit continue.",
         "Quelqu'un nourrit le feu une dernière fois. L'obscurité est de nouveau calme."
       ]
+    },
+    "camp-farewell-embers": {
+      "nodes": {
+        "open": {
+          "text": "Les autres sont partis regarder le ciel, ou font semblant. {actor} et {other} restent près du feu, avec une bouilloire que personne n'a remplie. Pour une fois, il n'y a pas de garde à choisir. On dirait un oubli.",
+          "dialogue": [
+            [
+              "other",
+              "« Demain, je vais me réveiller et chercher mes bottes, et puis je me souviendrai. »"
+            ],
+            ["other", "« Et toi, que vas-tu faire, sans tout ça ? »"]
+          ],
+          "options": {
+            "o-plan": "« Je n'ai pas osé y penser. Et toi ? »",
+            "o-miss": "« Regretter tout ça. Et surtout ta compagnie. »",
+            "o-sleep": "« Dormir. Pendant un an. »"
+          },
+          "outcomes": {
+            "o-plan": {
+              "auto": "{other} rit, pour la première fois de la soirée. Ils sont donc deux dans ce cas."
+            },
+            "o-miss": {
+              "auto": "{other} regarde le feu un moment. Ce n'était pas une phrase à laquelle on répond vite."
+            },
+            "o-sleep": {
+              "auto": "{other} approuve, et lève la bouilloire vide comme on lève un verre. Ils se disent bonne nuit comme n'importe quel soir, et c'est une façon de dire le reste."
+            }
+          }
+        },
+        "last": {
+          "text": "{other} remue les braises avec un bâton qui a connu de meilleurs jours. Il reste une chose à dire.",
+          "dialogue": [
+            ["other", "« Encore une chose. »"],
+            [
+              "other",
+              "« Si un jour on te dit que j'ai besoin d'aide, tu viendras ? »"
+            ]
+          ],
+          "options": {
+            "x-come": "« Avant même que tu aies fini de demander. »",
+            "x-write": "« Écris-moi d'abord. Je veux savoir où je mets les pieds. »"
+          },
+          "outcomes": {
+            "x-come": {
+              "auto": "{other} ne dit rien, et tend la main. {actor} la prend, et ils ne se lâchent pas tout de suite."
+            },
+            "x-write": {
+              "auto": "{other} éclate de rire. Après tant de routes, un peu de prudence est presque une déclaration."
+            }
+          }
+        }
+      }
+    },
+    "camp-farewell-boots": {
+      "nodes": {
+        "open": {
+          "text": "{other} recoud une botte, ce qui n'a plus aucun sens. {actor} s'assoit à côté de l'aiguille et du fil. Le cuir a été repris si souvent qu'il ne reste rien de la première paire. Le feu est bon, et la soirée est longue.",
+          "dialogue": [
+            ["other", "« Je pourrais les jeter, maintenant. »"],
+            [
+              "other",
+              "« Elles ont marché plus loin que n'importe qui. Sauf toi. »"
+            ]
+          ],
+          "options": {
+            "o-keep": "« Alors donne-m'en une, et garde l'autre. »",
+            "o-count": "« Tu te souviens d'où vient ce trou ? »",
+            "o-hush": "« … » (approcher un peu la lampe)"
+          },
+          "outcomes": {
+            "o-keep": {
+              "auto": "{other} croit à une plaisanterie, puis comprend que non. La botte change de mains, et personne ne la portera plus jamais."
+            },
+            "o-count": {
+              "auto": "{other} s'en souvient, bien sûr. L'histoire dure un moment, et ce n'est pas tout à fait celle dont {actor} se souvient."
+            },
+            "o-hush": {
+              "auto": "{actor} tient la lumière, et {other} termine la couture. Pas un mot n'est prononcé, et ni l'un ni l'autre ne l'oubliera."
+            }
+          }
+        },
+        "last": {
+          "text": "Le fil est coupé, et la botte posée près du feu pour sécher. {other} ne se lève pas.",
+          "dialogue": [
+            ["other", "« Avant que tu ailles dormir. »"],
+            ["other", "« On ne s'en est pas si mal sortis, non ? »"]
+          ],
+          "options": {
+            "x-good": "« Toi, tu as fait mieux que ça. »",
+            "x-alive": "« On est là. Je n'en demande pas plus à un plan. »"
+          },
+          "outcomes": {
+            "x-good": {
+              "auto": "{other} hausse les épaules, très mal. Le compliment sera répété pendant des années, toujours pour rire."
+            },
+            "x-alive": {
+              "auto": "{other} lève l'aiguille en guise de salut. Comme épitaphe, cela en vaut une autre, et personne n'en a encore besoin."
+            }
+          }
+        }
+      }
+    },
+    "camp-farewell-strap": {
+      "nodes": {
+        "open": {
+          "text": "Quelqu'un a gravé les noms de la compagnie sur une vieille courroie de sac, l'un après l'autre. {other} la tend à {actor} par-dessus le feu. Quelques lettres sont presque effacées. Il reste de la place au bout.",
+          "dialogue": [
+            ["other", "« Il faudrait que quelqu'un la garde. »"],
+            ["other", "« Et je n'ai pas confiance en moi. Je perds tout. »"]
+          ],
+          "options": {
+            "o-take": "« Je la garderai. Tu pourras venir la voir. »",
+            "o-burn": "« Brûle-la. Ce qu'on a fait n'a pas besoin d'une courroie. »",
+            "o-cut": "« Coupe-la. Un morceau pour chacun. »"
+          },
+          "outcomes": {
+            "o-take": {
+              "auto": "{other} lâche la courroie un peu tard. C'est un objet léger à porter, et ce n'est pas vrai."
+            },
+            "o-burn": {
+              "auto": "{other} la reprend, et referme la main dessus. Elle ne brûlera pas. Elle ne sera plus jamais montrée à {actor} non plus."
+            },
+            "o-cut": {
+              "auto": "Le couteau traverse le cuir, nom après nom. Plus tard, chacun découvrira qu'il a reçu celui d'un autre."
+            }
+          }
+        },
+        "last": {
+          "text": "{other} regarde le bout de la courroie, là où le cuir est nu. Le couteau est encore par terre.",
+          "dialogue": [
+            ["other", "« Il reste de la place. »"],
+            [
+              "other",
+              "« Tu crois que quelqu'un ajoutera un nom après les nôtres ? »"
+            ]
+          ],
+          "options": {
+            "x-hope": "« Je laisserai le couteau à côté. »",
+            "x-no": "« J'espère que personne n'en aura besoin. »"
+          },
+          "outcomes": {
+            "x-hope": {
+              "auto": "L'idée plaît tant à {other} qu'il n'y a rien à ajouter. Le feu retombe, et la soirée avec lui."
+            },
+            "x-no": {
+              "auto": "{other} y réfléchit, et hoche lentement la tête. C'est le vœu le plus doux qu'on ait fait depuis longtemps."
+            }
+          }
+        }
+      }
+    },
+    "camp-farewell-close": {
+      "nodes": {
+        "open": {
+          "text": "Ils ont partagé tant de feux qu'ils ne choisissent plus leur place. {other} laisse un espace à gauche, et {actor} s'y assoit sans regarder. Tout a été dit entre eux, ou presque. C'est ce qui rend cette soirée difficile.",
+          "dialogue": [
+            [
+              "other",
+              "« J'avais préparé quelque chose à dire. C'était très bien. »"
+            ],
+            ["other", "« J'ai tout oublié. »"]
+          ],
+          "options": {
+            "o-say": "« Alors dis-le mal. »",
+            "o-know": "« Je sais. Moi aussi. »",
+            "o-joke": "« J'étais dedans ? Alors c'était très bien. »"
+          },
+          "outcomes": {
+            "o-say": {
+              "auto": "{other} inspire, et essaie. Cela sort dans le désordre, et chaque mot est vrai."
+            },
+            "o-know": {
+              "auto": "Ils restent épaule contre épaule jusqu'à ce que le feu baisse. Des années plus tard, impossible de dire lequel des deux s'est endormi en premier."
+            },
+            "o-joke": {
+              "auto": "{other} lance une brindille, et rate exprès. Ils rient trop fort, et dans le noir quelqu'un leur dit de se taire."
+            }
+          }
+        },
+        "last": {
+          "text": "{other} s'essuie un œil, et accuse la fumée. La fumée va de l'autre côté.",
+          "dialogue": [
+            ["other", "« Les lettres, ce n'est pas pareil. »"],
+            ["other", "« Tu ne vas pas disparaître, dis ? »"]
+          ],
+          "options": {
+            "x-never": "« Même en essayant, tu n'arriverais pas à me perdre. »",
+            "x-truth": "« Parfois, un peu. Viens me chercher. »"
+          },
+          "outcomes": {
+            "x-never": {
+              "auto": "{other} y croit, et fait bien. Le reste de la soirée est aussi simple que les premières."
+            },
+            "x-truth": {
+              "auto": "{other} promet, comme on promet une chose tout à fait ordinaire. Des deux promesses, c'est la meilleure."
+            }
+          }
+        }
+      }
+    },
+    "camp-farewell-strained": {
+      "nodes": {
+        "open": {
+          "text": "Il y a tout un feu entre eux, et ce n'est pas un hasard. {actor} et {other} ont passé des semaines à ne se dire que le nécessaire. Demain, même cela ne sera plus nécessaire. {other} parle en premier, et cela lui coûte.",
+          "dialogue": [
+            ["other", "« On ne s'est jamais entendus, toi et moi. »"],
+            ["other", "« Je préférerais ne pas en rester là. »"]
+          ],
+          "options": {
+            "o-mend": "« Moi non plus. Je t'ai mené la vie dure. »",
+            "o-truth": "« On s'est assez entendus pour rester en vie. »",
+            "o-cold": "« Laisse. Il est tard. »"
+          },
+          "outcomes": {
+            "o-mend": {
+              "auto": "{other} lève les yeux. Quoi qu'on ait pu attendre, ce n'était pas cela."
+            },
+            "o-truth": {
+              "auto": "{other} retourne la phrase, et n'y trouve rien à redire. Ce n'est pas de l'amitié. Ce n'est pas rien non plus."
+            },
+            "o-cold": {
+              "auto": "{other} hoche la tête, et regarde ailleurs. L'offre ne sera pas faite deux fois, et tous deux le savent."
+            }
+          }
+        },
+        "last": {
+          "text": "{other} fait le tour du feu, lentement, et s'assoit à une distance prudente. Le bois craque, et personne ne sursaute.",
+          "dialogue": [
+            ["other", "« Alors ça fait deux. »"],
+            ["other", "« J'ai eu tort aussi. Plus d'une fois. »"]
+          ],
+          "options": {
+            "x-peace": "« Alors on est quittes. Passe-moi la bouteille. »",
+            "x-count": "« Combien de fois, exactement ? »"
+          },
+          "outcomes": {
+            "x-peace": {
+              "auto": "{other} la fait passer. Le vin est mauvais, et c'est le meilleur qu'ils aient bu ensemble, puisque c'est le premier."
+            },
+            "x-count": {
+              "auto": "Il y a un silence dangereux. Puis {other} pouffe, et tous deux font le compte, ce qui prend la moitié de la nuit."
+            }
+          }
+        }
+      }
+    },
+    "camp-farewell-rescue": {
+      "nodes": {
+        "open": {
+          "text": "{other} garde la main sur un vieux bleu qui ne fait plus mal. Il y a eu un jour où l'un a tiré l'autre du pire, et personne n'en a reparlé depuis. {actor} se souvient du poids, du bruit, de la boue. Ce soir, ce jour-là est assis près du feu avec eux.",
+          "dialogue": [
+            ["other", "« On n'a jamais reparlé de ce jour-là. »"],
+            ["other", "« J'y pense quand je ne dors pas. Ça aide. »"]
+          ],
+          "options": {
+            "o-same": "« Ça t'aide ? Moi, ça m'empêche de dormir. »",
+            "o-debt": "« On ne se doit rien, tu sais. »",
+            "o-hush": "« … » (remettre une branche au feu)"
+          },
+          "outcomes": {
+            "o-same": {
+              "auto": "{other} se retourne, sous l'effet de la surprise. Ils portaient la même journée, chacun par un bout."
+            },
+            "o-debt": {
+              "auto": "{other} en convient, et n'en croit pas un mot. {actor} non plus."
+            },
+            "o-hush": {
+              "auto": "La flamme prend, et éclaire leurs deux visages. Il y a des mercis qu'il vaut mieux laisser sans paroles."
+            }
+          }
+        },
+        "last": {
+          "text": "{other} ramasse un caillou, et le retourne comme s'il y avait quelque chose d'écrit dessous. Il n'y a rien.",
+          "dialogue": [
+            ["other", "« Ça aurait pu être l'inverse. »"],
+            ["other", "« Tu le referais ? »"]
+          ],
+          "options": {
+            "x-yes": "« Sans même poser mon sac. »",
+            "x-better": "« Oui, mais avec moins de boue. »"
+          },
+          "outcomes": {
+            "x-yes": {
+              "auto": "{other} range le caillou dans une poche. Il y sera encore dans des années."
+            },
+            "x-better": {
+              "auto": "Ils rient à en avoir mal, bleu compris. Il était grand temps."
+            }
+          }
+        }
+      }
+    },
+    "camp-farewell-grief": {
+      "nodes": {
+        "open": {
+          "text": "Il y a un vide dans le cercle, et personne ne l'a comblé en se rapprochant. {actor} le regarde, et {other} regarde {actor} le regarder. Tous deux aimaient quelqu'un qui n'est plus là. Le feu crépite à la place de cette voix.",
+          "dialogue": [
+            ["other", "« Je garde encore le bout du pain. »"],
+            ["other", "« Je ne sais pas quoi en faire. »"]
+          ],
+          "options": {
+            "o-share": "« Mangeons-le. Moitié-moitié. »",
+            "o-tell": "« Raconte-moi quelque chose que je ne sais pas. »",
+            "o-away": "« … » (regarder le ciel)"
+          },
+          "outcomes": {
+            "o-share": {
+              "auto": "La croûte est dure, et ils mâchent longtemps. C'est un peu comme parler."
+            },
+            "o-tell": {
+              "auto": "{other} cherche une histoire, en trouve une, et rit avant même de commencer. Pendant un moment, ils sont trois."
+            },
+            "o-away": {
+              "auto": "{other} lève les yeux aussi. Ils restent ainsi jusqu'à en avoir mal à la nuque, et personne n'a besoin de dire le nom."
+            }
+          }
+        },
+        "last": {
+          "text": "{other} fait tomber les miettes dans le feu, avec soin. Elles brûlent aussitôt.",
+          "dialogue": [
+            ["other", "« J'ai peur d'une chose. »"],
+            ["other", "« Tu ne me laisseras pas oublier sa voix ? »"]
+          ],
+          "options": {
+            "x-no": "« Je l'imite plutôt bien. Écoute. »",
+            "x-both": "« On l'oubliera ensemble, doucement. On a le droit. »"
+          },
+          "outcomes": {
+            "x-no": {
+              "auto": "L'imitation est affreuse. {other} la redemande, deux fois."
+            },
+            "x-both": {
+              "auto": "{other} ferme les yeux et hoche la tête. C'était la chose à dire, et elle fait mal juste comme il faut."
+            }
+          }
+        }
+      }
+    },
+    "camp-farewell-offence": {
+      "nodes": {
+        "open": {
+          "text": "{other} retourne une phrase dans sa tête depuis le début de la soirée, et cela se voit. Il y a eu un choix, il y a un moment, que l'un a fait et que l'autre n'a jamais avalé. Ils ont continué à marcher quand même. Maintenant qu'il n'y a plus nulle part où marcher, cela revient.",
+          "dialogue": [
+            ["other", "« Je n'ai rien dit, à l'époque. J'aurais dû. »"],
+            ["other", "« Ce n'était pas nous, ce qu'on a fait ce jour-là. »"]
+          ],
+          "options": {
+            "o-sorry": "« Non, ce n'était pas nous. J'y pense aussi. »",
+            "o-stand": "« Je referais la même chose. »",
+            "o-late": "« Tu me le dis maintenant. Ça compte. »"
+          },
+          "outcomes": {
+            "o-sorry": {
+              "auto": "{other} souffle, lentement. Un poids se pose plus facilement à deux."
+            },
+            "o-stand": {
+              "auto": "{other} regarde longuement {actor}, puis le feu. Au moins c'est dit, et au moins il n'y a plus de route à partager."
+            },
+            "o-late": {
+              "auto": "{other} ne voyait pas les choses ainsi. Rien n'est réglé, mais ils cessent de le porter chacun de son côté."
+            }
+          }
+        },
+        "last": {
+          "text": "Le feu a baissé, et il est plus facile de parler sans voir les visages. {other} n'a pas fini.",
+          "dialogue": [
+            ["other", "« On a fait de bonnes choses, aussi. »"],
+            ["other", "« Tu crois qu'on s'est rattrapés, depuis ? »"]
+          ],
+          "options": {
+            "x-try": "« Pas encore. On a le reste de notre vie. »",
+            "x-yes": "« Oui. Depuis longtemps. »"
+          },
+          "outcomes": {
+            "x-try": {
+              "auto": "{other} rit tout bas. Comme programme, c'est lourd, et cela ira."
+            },
+            "x-yes": {
+              "auto": "{other} sait que c'est une gentillesse, et la prend comme telle. Toutes les vérités n'ont pas à avoir le dernier mot."
+            }
+          }
+        }
+      }
     }
   },
   "villains": {
@@ -21790,6 +22173,55 @@
       ],
       "announce-rival-returns": [
         "{npc} croise de nouveau la route de la compagnie. Certaines querelles ne finissent pas avec la clémence."
+      ],
+      "announce-evening-won": [
+        "Le dernier combat est gagné, et personne ne cherche la carte. La compagnie s'arrête avec {place} pour décor, allume un feu plus grand qu'il ne faut, et sait sans le dire que c'est le dernier.",
+        "C'est fini, et c'est gagné. Ce soir-là, tous s'assoient ensemble, avec {place} derrière eux, et le silence est de ceux qui font du bien.",
+        "La nouvelle de la victoire est déjà partie sans eux. La compagnie reste là un soir de plus, pour n'être qu'elle-même.",
+        "Il y a du vin ce soir, et personne ne demande d'où il vient. {villain} ne tourmentera plus personne demain, et demain la route se passera de la compagnie."
+      ],
+      "announce-evening-bitter": [
+        "C'est gagné, et cela a coûté ce que cela a coûté. La compagnie campe avec {place} à l'horizon, et il y a plus de place autour du feu qu'on ne le voudrait.",
+        "Personne ne crie victoire ce soir. Ce qui devait être fait est fait, et la compagnie s'assoit pour un dernier soir avec le prix à payer.",
+        "On les a remerciés en chemin, et ils n'ont pas su quoi répondre. Ce soir-là, ils posent leurs sacs, sans intention de les reprendre.",
+        "La chanson qu'on en fera oubliera le pire. Ce soir, près du dernier feu, la compagnie se souvient de tout."
+      ],
+      "announce-evening-lost": [
+        "La dernière chasse n'a pas fini comme ils l'avaient juré. Ce soir-là, {place} au loin, la compagnie allume un feu et admet qu'elle n'en allumera plus d'autre.",
+        "Il n'y a pas de honte à s'arrêter, se disent-ils. Il leur faut presque toute la soirée pour le croire.",
+        "{villain} n'est pas à terre, pas par leur main. La compagnie s'assoit près d'un petit feu, et personne ne propose de plan.",
+        "Ils ont déjà perdu, et sont déjà repartis. Ce soir, ils se regardent et savent qu'ils ne repartiront pas."
+      ],
+      "announce-evening-unfinished": [
+        "La chasse n'est pas finie, mais la compagnie, si. Quelque part entre deux pistes, avec {place} en vue, ils cessent de marcher, et personne ne demande pourquoi.",
+        "{villain} court toujours. Ce soir, la compagnie laisse la piste refroidir, et allume un feu là où elle se trouve.",
+        "Quelqu'un pose son sac au milieu de la route, et les autres font de même. Le reste de cette chasse sera l'affaire de quelqu'un d'autre.",
+        "Ils auraient pu continuer. Ils se le disent plusieurs fois ce soir-là, près d'un feu qu'ils laissent brûler longtemps."
+      ],
+      "announce-evening-hand-won": [
+        "{villain} ne tire plus aucune ficelle. La compagnie s'assoit, {place} tout près, et pour la première fois depuis le départ, personne ne regarde par-dessus son épaule.",
+        "Toutes ces routes menaient à un seul nom, et ce nom n'est plus une menace. Ce soir-là, le feu n'est qu'un feu, et les ombres ne sont que des ombres.",
+        "Il n'y a plus personne à chasser derrière celui que l'on chassait. Il faut toute une soirée à la compagnie pour comprendre ce que cela veut dire."
+      ],
+      "announce-evening-hand-lost": [
+        "Ils sont allés aussi loin que quiconque ira jamais. {villain} tient toujours debout, et la compagnie sait qu'il n'y aura pas de seconde route. Elle allume un feu, {place} tout près, et laisse venir le soir.",
+        "Ils connaissent le nom, le visage et la voix. Ils n'ont pas pu faire plus. Ce soir-là, le dire à voix haute est déjà quelque chose.",
+        "La dernière route est derrière eux, et elle a mal fini. Ils sont en vie autour d'un feu. {villain} devra vivre avec cela."
+      ],
+      "announce-evening-absent": [
+        "On remplit un bol pour {actor}, dont les chaînes tiennent encore ce soir, et on le pose près du feu. Personne n'y touche.",
+        "Quelqu'un compte les couvertures et s'arrête. {actor} dort derrière des barreaux ce soir, et tout le monde y pensait déjà.",
+        "Quelqu'un prononce le nom : {actor}. Les geôliers lui ont pris cette soirée. C'est la première chose dite ce soir-là, et la dernière."
+      ],
+      "announce-evening-friend": [
+        "{actor} aurait passé la soirée sans personne, mais {npc} arrive avec un pain et une bouteille, et s'assoit sans rien demander.",
+        "{npc} a fait un long chemin pour partager ce feu avec {actor}. On parle de tout, sauf de demain.",
+        "« Je passais par là », dit {npc}, et c'est faux. {actor} fait de la place près du feu, et la soirée en paraît plus courte."
+      ],
+      "announce-evening-alone": [
+        "Il n'y a personne de l'autre côté du feu ce soir. {actor} parle un peu quand même, à ceux qui ne sont pas là, et écoute ce qu'ils auraient répondu.",
+        "{actor} prépare trop à manger, par habitude, et dîne devant les places vides. Puis le sac est défait, pour de bon.",
+        "La compagnie, ce soir, c'est {actor} et un feu. C'est assez pour dire que ce fut une compagnie."
       ]
     },
     "epic": {
@@ -22167,6 +22599,28 @@
       ],
       "announce-rival-returns": [
         "La clémence a la mémoire longue ! {npc} revient sur la route, rancune comprise !"
+      ],
+      "announce-evening-won": [
+        "Que les bardes notent ce soir-là ! La victoire est encore chaude, les épées sont propres, et la compagnie s'assoit sous le ciel pour la dernière fois.",
+        "{villain} n'est plus qu'un récit, et le feu monte haut. Ainsi finit la route de la compagnie : debout, victorieuse, réunie."
+      ],
+      "announce-evening-bitter": [
+        "La victoire est venue les mains pleines de deuil. La compagnie veille une dernière fois, et les étoiles avec elle.",
+        "Ils ont tenu là où d'autres auraient rompu, et cela a rompu quelque chose en eux. Un dernier feu pour cela, et pour la route."
+      ],
+      "announce-evening-lost": [
+        "On ne fera pas de chanson de la dernière chasse. Mais ils sont là, autour d'un dernier feu, et c'est un exploit que les bardes oublient de compter.",
+        "Vaincus, mais pas brisés. La compagnie dépose les armes de sa propre main, et d'aucune autre."
+      ],
+      "announce-evening-unfinished": [
+        "Toute route a une fin, et celle-ci finit avant sa récompense. La compagnie fait halte, et la chasse continue sans elle sous les mêmes étoiles.",
+        "Qu'on le raconte bien : personne ne les a arrêtés, ils se sont arrêtés. Un dernier feu, et {villain} dormira un peu mieux."
+      ],
+      "announce-evening-hand-won": [
+        "Les fils sont coupés, tous, et {villain} n'en tient plus aucun ! La compagnie se repose enfin, et tout le pays avec elle."
+      ],
+      "announce-evening-hand-lost": [
+        "Ils se sont dressés devant {villain}, et n'ont pas plié le genou. Que cela au moins soit raconté, puisque le reste est perdu."
       ]
     },
     "sarcastic": {
@@ -22539,6 +22993,28 @@
       ],
       "announce-rival-returns": [
         "Vous vous souvenez d’avoir épargné {npc} ? La rancune, elle, s’en souvient."
+      ],
+      "announce-evening-won": [
+        "Ils ont gagné, et pour une fois ils ont le bon goût de s'arrêter là. Un dernier feu, une dernière soupe, et personne n'ose dire quel goût elle a.",
+        "S'arrêter sur une victoire : rare, sage, et très mauvais pour les affaires. La compagnie le fait quand même."
+      ],
+      "announce-evening-bitter": [
+        "Ils ont gagné, techniquement. La compagnie regarde l'addition, fait chauffer une dernière soupe, et décide de ne pas reprendre la même chose.",
+        "Encore une victoire comme celle-ci et il n'y aurait plus personne pour la raconter. Alors ils s'arrêtent. C'est presque malin."
+      ],
+      "announce-evening-lost": [
+        "La dernière chasse a été un désastre, et il y a une sorte de paix à n'avoir plus rien à gâcher. La compagnie fait un dernier feu. Il fume.",
+        "Il faut toujours partir sur une bonne note. À défaut, la compagnie part sur celle-ci."
+      ],
+      "announce-evening-unfinished": [
+        "Au beau milieu de la chasse, la compagnie décide qu'elle en a assez. {villain} s'en réjouira, avec une pointe de vexation.",
+        "Il restait des indices à suivre. Ils feront un excellent petit bois."
+      ],
+      "announce-evening-hand-won": [
+        "Ils ont vaincu {villain}, qui se tenait derrière tous les autres. Derrière, en théorie, il n'y a plus personne. La compagnie choisit de s'arrêter avant de vérifier."
+      ],
+      "announce-evening-hand-lost": [
+        "Le grand ennemi a gagné la grande bataille. La compagnie se console avec une petite soupe, qu'elle perd aussi, contre un chien."
       ]
     }
   },
@@ -22918,7 +23394,7 @@
     ]
   },
   "titles": {
-    "bane": "Fléau : {villain}",
+    "bane": "Victoire sur {villain}",
     "veteran": "Vétéran des cinq routes",
     "lastStanding": "Dernier rempart"
   },
@@ -22928,138 +23404,298 @@
         "lawful": [
           "{name} rentre au pays et tient toutes les promesses faites en chemin, même les plus folles.",
           "{name} prend un poste dans la garde d'une petite ville, et la ville dort mieux depuis.",
-          "{name} met par écrit les lois de la route de la compagnie, et les jeunes voyageurs les recopient encore."
+          "{name} met par écrit les lois de la route de la compagnie, et les jeunes voyageurs les recopient encore.",
+          "{name} tranche les querelles de trois villages, et le fait debout, pour que personne ne s'installe.",
+          "{name} se lève encore à l'heure de la dernière garde, vérifie la porte, et retourne au lit.",
+          "{name} apprend aux enfants à tenir parole, et commence par tenir toutes celles qu'on leur a données.",
+          "{name} paie chaque note le jour dit, et range les reçus dans un très vieux sac.",
+          "{name} retourne corriger une ligne dans un registre de péage, et y reste pour remettre toutes les autres en ordre."
         ],
         "chaotic": [
           "{name} ne se pose jamais plus d'une saison au même endroit, et c'est très bien ainsi.",
-          "{name} dépense l'or vite, les histoires lentement, et ne paie plus jamais sa tournée.",
-          "{name} disparaît un printemps avec un cheval emprunté et un sourire, et écrit de temps en temps."
+          "{name} dépense les pièces vite, les histoires lentement, et ne paie plus jamais sa tournée.",
+          "{name} disparaît un printemps avec un cheval emprunté et un sourire, et écrit de temps en temps.",
+          "{name} n'a plus le droit d'approcher quatre tables de cartes et un mariage, toujours sous le même faux nom.",
+          "{name} ouvre une école d'escrime, la ferme le lendemain, et ouvre un théâtre de marionnettes.",
+          "{name} lance une pièce à chaque carrefour, et fait le contraire de ce qu'elle dit.",
+          "{name} vit sur un bateau, ou dans un arbre, ou au bras d'une comtesse. Il y a des témoins pour les trois.",
+          "{name} dort dehors une nuit sur deux, et se plaint du lit l'autre nuit."
         ],
         "good": [
           "{name} retourne dans les villages que la compagnie a sauvés, et trouve une porte ouverte dans chacun.",
-          "{name} donne presque tout son or, et n'en garde que pour un toit et un jardin.",
-          "{name} parcourt encore les routes les hivers difficiles, avec du pain pour ceux que la neige isole."
+          "{name} n'a jamais plus qu'un toit et un jardin, et donne la moitié de ce qui y pousse.",
+          "{name} parcourt encore les routes les hivers difficiles, avec du pain pour ceux que la neige isole.",
+          "{name} garde une marmite sur le feu tout l'hiver, et ne demande jamais un nom avant de remplir un bol.",
+          "{name} recueille un orphelin, puis un autre, et plus personne ne sait combien ils sont dans la maison.",
+          "{name} plante des arbres fruitiers le long des routes, pour ceux qui auront faim dans vingt ans.",
+          "{name} écrit aux familles de tous ceux que la compagnie n'a pas pu sauver. Cela prend des années, et chaque lettre reçoit une réponse.",
+          "{name} apprend à remettre les os, puis à mettre les enfants au monde, et trouve la seconde chose bien plus effrayante."
         ],
         "evil": [
-          "{name} achète une grande demeure avec l'or de la compagnie, et personne ne demande où est passé le reste.",
+          "{name} achète un jour une grande demeure, et personne ne demande d'où vient l'argent.",
           "{name} trouve un seigneur qui paie bien les sales besognes, et ne demande jamais à quoi elles servent.",
-          "{name} tient le compte de chaque faveur due, et les réclame une à une."
+          "{name} tient le compte de chaque faveur due, et les réclame une à une.",
+          "{name} conseille deux princes en guerre l'un contre l'autre, et dîne très bien des deux côtés.",
+          "{name} mène une vie respectable, ce qui coûte fort cher et a demandé trois incendies.",
+          "{name} ne menace plus personne. Une simple visite suffit.",
+          "{name} pose un soir une couverture sur un mendiant endormi, et paie le témoin pour qu'il se taise.",
+          "{name} prête à un taux que personne n'ose répéter, et seulement à des gens pires encore."
         ]
       },
       "away": {
         "lawful": [
           "{name} est encore au loin pour la compagnie quand le récit s'achève, et va au bout de sa tâche.",
           "{name} ne revient jamais de sa mission, mais une lettre arrive : le travail est fait, comme convenu.",
-          "{name} reste là où le devoir l'appelle, et le nom de la compagnie y est respecté."
+          "{name} reste là où le devoir l'appelle, et le nom de la compagnie y est respecté.",
+          "{name} envoie un rapport complet, dans les délais, à une compagnie qui n'existe plus pour le lire.",
+          "{name} apprend la fin de l'histoire par une affiche sur une porte, et termine quand même la tâche."
         ],
         "chaotic": [
           "{name} court une route à soi quand le récit s'achève, et la court sans doute encore.",
           "{name} envoie des nouvelles d'un port dont personne n'a entendu parler, puis plus rien.",
-          "{name} transforme la mission en aventure, puis en trois, et en perd le compte."
+          "{name} transforme la mission en aventure, puis en trois, et en perd le compte.",
+          "{name} revient avec un an de retard, une chèvre, et une excellente explication.",
+          "{name} prend un raccourci. Il dure encore."
         ],
         "good": [
           "{name} reste pour aider un village à passer l'hiver, et le village garde cette personne parmi les siens.",
           "{name} est encore sur les routes quand le récit se clôt, à réparer ce que la compagnie a laissé brisé.",
-          "{name} ne revient jamais, parce que quelqu'un sur le chemin en a plus besoin."
+          "{name} ne revient jamais, parce que quelqu'un sur le chemin en a plus besoin.",
+          "{name} revient trop tard pour le dernier feu, et en allume un autre, pour qui passerait.",
+          "{name} portait un cadeau pour la compagnie depuis des jours. Il est toujours emballé."
         ],
         "evil": [
           "{name} est au loin quand le récit s'achève, et en profite pour se faire des amis peu recommandables.",
           "{name} trouve une meilleure offre en route, et l'accepte sans hésiter.",
-          "{name} garde la bourse confiée pour la mission, et la route est large."
+          "{name} garde la bourse confiée pour la mission, et la route est large.",
+          "{name} s'absente juste au bon moment, et n'a jamais pu prouver que c'était un hasard.",
+          "{name} apprend que la compagnie n'est plus, et revient aussitôt, voir ce qu'il en reste."
         ]
       },
       "captured": {
         "lawful": [
           "{name} affronte son procès la tête haute, et les juges débattent encore de la sentence.",
           "{name} passe de longs mois en cellule, à compter les jours et les lois que bafouent les geôliers.",
-          "Un magistrat finit par rendre la liberté à {name}, sur parole ; les années ont passé, et le silence est resté."
+          "Un magistrat finit par rendre la liberté à {name}, sur parole ; les années ont passé, et le silence est resté.",
+          "{name} dresse la liste de tout ce qui ne va pas dans la prison, et les geôliers finissent par en demander une copie.",
+          "{name} refuse de s'enfuir par une porte laissée ouverte par erreur. On en débat encore en famille.",
+          "{name} grave les lois de la compagnie sur le mur de la cellule. Les prisonniers suivants y ajoutent les leurs."
         ],
         "chaotic": [
           "{name} s'évade deux fois, se fait reprendre deux fois, et la troisième fois personne ne voit comment.",
           "{name} se lie d'amitié avec les gardes, puis avec leurs clés, et disparaît au milieu de l'été.",
-          "Si les chansons disent vrai, {name} est encore en cellule quelque part, et les chante toujours."
+          "Si les chansons disent vrai, {name} est encore en cellule quelque part, et les chante toujours.",
+          "{name} change onze fois de cellule, et chaque fois il faut reconstruire la précédente.",
+          "{name} apprend trois tours aux rats, et deux aux gardes.",
+          "Un matin, dans la cellule où dormait {name}, il ne reste qu'un dessin de porte."
         ],
         "good": [
           "{name} partage son pain avec chaque prisonnier, et sort avec leurs bénédictions.",
           "Un village que la compagnie avait aidé vient libérer {name}, armé de ses fourches.",
-          "{name} garde espoir dans une cellule obscure, et d'autres gardent espoir grâce à cela."
+          "{name} garde espoir dans une cellule obscure, et d'autres gardent espoir grâce à cela.",
+          "{name} soigne un geôlier pendant une fièvre, et une nuit, le geôlier oublie de tourner la clé.",
+          "Quelqu'un dépose des fleurs au pied de la tour où l'on enferma {name}. La fenêtre est bien trop haute pour les voir.",
+          "{name} chante le soir, mal, et toute l'aile apprend les paroles."
         ],
         "evil": [
           "{name} marchande avec ses geôliers, et sort libre avec un nouveau maître.",
           "{name} vend tous les secrets de la compagnie, et s'achète une porte avec.",
-          "{name} croupit un temps en cellule, puis conclut un marché que personne n'aurait dû conclure."
+          "{name} croupit un temps en cellule, puis conclut un marché que personne n'aurait dû conclure.",
+          "{name} dirige la prison avant la fin du premier hiver, depuis la meilleure cellule.",
+          "{name} retient le nom de chaque geôlier, et l'adresse de chaque geôlier.",
+          "L'ennemi finit par payer pour que l'on reprenne {name}. Personne ne l'avait prévu, sauf {name}."
         ]
       },
       "gone": {
         "lawful": [
           "{name} quitte la compagnie avec des adieux en bonne et due forme, et part là où un serment l'appelle.",
           "{name} se sépare des autres pour une question de principe, et ne le regrette jamais à voix haute.",
-          "{name} entre au service d'autres gens, et parle de la compagnie avec un respect prudent."
+          "{name} entre au service d'autres gens, et parle de la compagnie avec un respect prudent.",
+          "{name} renvoie la part qui ne lui revenait pas, avec un compte exact et pas un mot de plus.",
+          "{name} ne dit jamais de mal de la compagnie. Quand on pose la question, le silence est très bien construit.",
+          "{name} repasse un jour par un ancien camp de la compagnie, et remet en place les pierres du feu."
         ],
         "chaotic": [
           "{name} s'en va un matin, et la route l'emmène vers mieux, ou vers pire.",
           "{name} part sans un mot, comme ce genre de personne le fait, et réapparaît dans d'autres récits.",
-          "{name} trouve la compagnie trop lente, et le monde trop vaste pour le gâcher."
+          "{name} trouve la compagnie trop lente, et le monde trop vaste pour le gâcher.",
+          "{name} rejoint deux autres compagnies depuis, et les quitte toutes deux par la fenêtre.",
+          "{name} raconte que partir était prévu depuis le début. {name} n'a jamais rien prévu.",
+          "{name} porte encore les couleurs de la compagnie, à l'envers."
         ],
         "good": [
           "{name} part prendre soin de quelqu'un qui en a besoin, et n'y voit jamais un sacrifice.",
           "{name} ne supporte plus ce que la compagnie est devenue, et part pour rester fidèle à ce qui est juste.",
-          "{name} s'éloigne sans bruit, et prie encore pour ceux qui ont continué la route."
+          "{name} s'éloigne sans bruit, et prie encore pour ceux qui ont continué la route.",
+          "{name} compte encore la compagnie parmi les gens pour qui s'inquiéter, tard le soir.",
+          "{name} ne voulait plus choisir entre deux torts, et dort un peu mieux depuis ce départ.",
+          "Quand on demande qui lui a appris ceci ou cela, {name} répond : « des amis, il y a longtemps »."
         ],
         "evil": [
           "{name} part avec plus que sa part de l'or, et un sourire.",
           "{name} trouve la compagnie trop tendre, et part chercher des gens plus durs.",
-          "{name} part régler de vieux comptes, et en règle beaucoup."
+          "{name} part régler de vieux comptes, et en règle beaucoup.",
+          "{name} vend une carte des cachettes de la compagnie. Elle est fausse, et très chère.",
+          "{name} ne claque pas la porte en partant : elle était déjà vendue.",
+          "{name} demande parfois des nouvelles de la compagnie, pour savoir s'il reste quelque chose à prendre."
         ]
       },
       "betrayed": {
         "lawful": [
           "{name} trahit la compagnie au nom d'une loi jugée plus haute, et n'en tire qu'un maigre réconfort.",
           "{name} livre la compagnie aux autorités, et se voit payer en entier, en or et en honte.",
-          "{name} dit tout aux magistrats, et ne cesse jamais de croire que c'était la chose à faire."
+          "{name} dit tout aux magistrats, et ne cesse jamais de croire que c'était la chose à faire.",
+          "{name} possède la preuve que tout était légal, et la montre à des gens qui n'ont rien demandé.",
+          "{name} relit le contrat certains soirs, à la recherche de la ligne qui rendrait la chose supportable."
         ],
         "chaotic": [
           "{name} vend la compagnie sur un coup de tête, et dépense l'argent sur un coup de tête pire encore.",
           "{name} trahit tout le monde, puis trahit aussi l'acheteur, et disparaît en riant.",
-          "{name} rompt sa parole envers la compagnie, et envers toutes les compagnies suivantes."
+          "{name} rompt sa parole envers la compagnie, et envers toutes les compagnies suivantes.",
+          "{name} demande pardon à la compagnie dans une chanson, à l'air trop réussi pour être sincère.",
+          "{name} parle d'un malentendu, puis d'une plaisanterie, puis de quelqu'un d'autre."
         ],
         "good": [
           "{name} trahit la compagnie pour sauver quelqu'un d'autre, et porte encore le poids des deux choix.",
           "{name} se retourne contre la compagnie pour empêcher un plus grand mal, du moins c'est ce qu'on raconte.",
-          "{name} trahit la compagnie, et passe chaque jour depuis à tenter de réparer cela."
+          "{name} trahit la compagnie, et passe chaque jour depuis à tenter de réparer cela.",
+          "{name} contourne les villages où l'on aime la compagnie, et cela rallonge beaucoup les routes.",
+          "{name} laisse chaque printemps de l'argent là où la compagnie eut son premier camp. Personne ne le prend."
         ],
         "evil": [
           "{name} trahit la compagnie pour de l'or, l'obtient, et découvre que ce n'est jamais assez.",
           "{name} vend la compagnie à ses ennemis, et s'élève haut à leur service.",
-          "{name} trahit tout le monde et dort très bien, et c'est bien là le pire."
+          "{name} trahit tout le monde et dort très bien, et c'est bien là le pire.",
+          "{name} a une nouvelle compagnie, et compte les couteaux après le dîner.",
+          "{name} découvre ce que vaut un traître une fois le travail fait : un peu moins que promis."
         ]
       },
       "dead": {
         "lawful": [
           "{name} repose sous une pierre toute simple, où est gravé un serment tenu jusqu'au bout.",
           "{name} tombe en tenant une promesse, et la promesse est tenue malgré tout.",
-          "On enterre {name} avec les honneurs, et ceux qui s'en chargent n'ont jamais rencontré cette personne, mais connaissent le récit."
+          "On enterre {name} avec les honneurs, et ceux qui s'en chargent n'ont jamais rencontré cette personne, mais connaissent le récit.",
+          "L'ordre donné par {name} ce dernier jour est suivi jusqu'au bout, bien après qu'il ne reste personne pour en donner un autre.",
+          "{name} laisse une lettre cachetée, au cas où. On y trouve une liste de petites dettes, et toutes sont réglées.",
+          "Chaque année, quelqu'un relit le serment prêté par {name}. Il est court, et difficile à lire jusqu'au bout.",
+          "On garde encore une place à table pour {name}, avec le couteau du bon côté.",
+          "{name} aurait trouvé la cérémonie trop longue. Elle est aussi tout à fait dans les règles."
         ],
         "chaotic": [
           "{name} meurt comme {name} a vécu : soudainement, bruyamment, au beau milieu de quelque chose.",
           "{name} n'a pas de tombe, mais chaque auberge de la vieille route garde une chope où son nom est gravé.",
-          "{name} tombe sur la route, et la route raconte encore l'histoire de travers, ce qui lui aurait plu."
+          "{name} tombe sur la route, et la route raconte encore l'histoire de travers, ce qui lui aurait plu.",
+          "{name} doit de l'argent à la moitié des tavernes de la route, et toutes ont encadré la note.",
+          "{name} n'avait qu'un chapeau. Trois villes différentes affirment le posséder.",
+          "Personne ne saura la fin de la blague que ce matin-là {name} avait commencée. Plusieurs personnes y travaillent.",
+          "On jette des fleurs au vent pour {name}, et le vent les renvoie toutes. Cela paraît juste.",
+          "{name} avait parié sur une mort de vieillesse. L'aubergiste refuse d'encaisser."
         ],
         "good": [
           "{name} donne sa vie pour que d'autres gardent la leur, et ces autres donnent son nom à leurs enfants.",
           "{name} repose sur une colline verte, et des gens y laissent des fleurs sans savoir pourquoi.",
-          "{name} meurt entre beaucoup de mains amies, et ces amis se réunissent encore ce jour-là."
+          "{name} meurt entre beaucoup de mains amies, et ces amis se réunissent encore ce jour-là.",
+          "{name} a poussé quelqu'un hors du danger, et ce fut son dernier geste. Ce quelqu'un a trois enfants aujourd'hui.",
+          "Dans le sac laissé par {name}, il y a du pain pour deux. Il y avait toujours du pain pour deux.",
+          "Quand un inconnu rend service sur cette route, on dit que c'est {name} qui passe.",
+          "Des gens qui n'ont connu {name} qu'un soir viennent de deux vallées plus loin, sans trop savoir dire pourquoi.",
+          "{name} manque surtout dans les petites choses : personne d'autre ne pensait à nourrir la mule."
         ],
         "evil": [
           "{name} meurt sans être pleuré par la plupart, et pleuré en secret par quelques-uns.",
           "{name} tombe, et certaines des personnes jadis lésées viennent s'en assurer.",
-          "{name} repose dans une tombe sans nom, et ses dettes l'y ont suivi."
+          "{name} repose dans une tombe sans nom, et ses dettes l'y ont suivi.",
+          "{name} a enterré un coffre quelque part, et en a parlé à tout le monde. Les collines sont pleines de trous.",
+          "{name} laisse un testament d'une seule phrase, et c'est une insulte. On l'accroche au mur.",
+          "Plusieurs personnes boivent à la mort de quelqu'un : {name}. L'une d'elles pleure, et refuse de dire pourquoi.",
+          "{name} avait fait une bonne action en secret, et elle se découvre au pire moment, quand il n'est plus possible de nier.",
+          "« {name} ne reviendra pas ? » Certains viennent s'en assurer sur place. Ils laissent toujours quelque chose, une pièce ou un bouton."
         ]
       }
     },
-    "title": "Ceux qui racontent le récit donnent encore à {name} un nom durement gagné : {title}.",
-    "bond": "{name} et {friend} ne se perdent jamais tout à fait de vue.",
-    "heading": "Ce qu'il advint d'eux"
+    "title": [
+      "Ceux qui racontent le récit donnent encore à {name} un nom durement gagné : {title}.",
+      "Dans les tavernes, on connaît {name} sous un autre nom : {title}.",
+      "Les enfants qui jouent à être {name} se disputent le titre : {title}.",
+      "Quelqu'un a peint une enseigne avec le portrait, et ces mots dessous : {title}. {name} fait semblant de ne pas la voir.",
+      "On a trouvé un titre pour {name}, et il est resté : {title}.",
+      "Les chansons le disent tout net quand arrive {name} : {title}.",
+      "{title} : voilà ce qu'on lit à côté du nom, {name}, d'une écriture que personne ne reconnaît.",
+      "{name} n'a jamais réclamé ce titre, et n'a jamais corrigé personne : {title}.",
+      "Un plat porte le nom de cette légende, {name}, et le titre avec : {title}. Il est très épicé.",
+      "Quand on se dispute pour savoir qui en a fait le plus, quelqu'un finit toujours par dire : {name}, {title}.",
+      "Le livre de route garde une page pour {name}, avec un dessin, une tache de café, et une ligne : {title}.",
+      "{name} dut un jour le prouver à un douanier, et fit venir quatre témoins et un cuisinier. On lit depuis dans le registre : {title}.",
+      "Les marchands montent leur prix en voyant {name}, ou le baissent. Tout dépend de ce qu'ils ont entendu, et ils ont entendu ceci : {title}.",
+      "Un vieux soldat s'est levé pour saluer {name}, et a donné sa raison en peu de mots : {title}.",
+      "{name} ignore qui l'a dit en premier, mais tout un village s'en vante : {title}.",
+      "Quelqu'un a gravé un nom sur la poutre d'une taverne : {name}. On est revenu plus tard, avec un meilleur couteau, pour ajouter : {title}.",
+      "L'histoire se raconte aux jeunes recrues dès la première nuit, pour les garder éveillées. On y trouve {name}, et ces mots : {title}.",
+      "On demanda à {name} ce que cela faisait de l'avoir mérité. La réponse fut un haussement d'épaules, et une deuxième assiette. N'empêche : {title}.",
+      "Une marionnette à l'effigie de cette personne, {name}, fait le tour des foires. On la présente ainsi : {title}.",
+      "Deux villages se disputent la naissance de cette gloire locale, {name}. Ils sont d'accord sur le reste : {title}."
+    ],
+    "bond": [
+      "{name} et {friend} ne se perdent jamais tout à fait de vue.",
+      "{friend} et {name} habitent à deux portes, et tapent au mur au lieu de passer par la rue.",
+      "Chaque hiver, {name} et {friend} partent une semaine sans dire où, et reviennent avec un rhume.",
+      "Une partie de dames dure depuis des années, par lettres, entre {name} et {friend}. Chacun triche.",
+      "Quand tout va bien, {name} le raconte d'abord à {friend}. Quand tout va mal aussi.",
+      "{name} et {friend} se disputent pour des riens, pour le plaisir d'avoir avec qui se disputer.",
+      "Un lit est toujours fait chez {name}, et tout le monde l'appelle par son nom : le lit pour {friend}.",
+      "{friend} connaît chez {name} le goût du thé trop fort, et les peurs qui viennent avec l'orage.",
+      "Il suffit d'un regard entre {name} et {friend} pour quitter une fête.",
+      "Qui écrit à {name} reçoit deux réponses : l'autre vient de chez {friend}."
+    ],
+    "heading": "Ce qu'il advint d'eux",
+    "mourned": [
+      "{name} parle encore au présent pour {friend}, et personne ne corrige.",
+      "{name} garde un gobelet que personne d'autre n'utilise. {friend} y buvait.",
+      "Avant chaque grande décision, {name} imagine l'avis d'une seule personne, {friend}, et parfois le suit.",
+      "{name} apprend à siffler le même air. {friend} le sifflait toujours. Cela prend toute une année.",
+      "Les nuits claires, {name} sort deux chaises. L'autre est pour {friend}.",
+      "{name} pardonne bien des choses à la route, mais pas la mort d'une seule personne : {friend}.",
+      "{name} revoit moins souvent en rêve ce visage, {friend}, et se réveille avec du regret.",
+      "Il y a une histoire sur {friend} que toujours {name} commence, sans jamais la finir."
+    ],
+    "classes": {
+      "Warrior": [
+        "{name} accroche son épée au-dessus d'une cheminée, et ne la décroche que pour griller du pain.",
+        "{name} entraîne les jeunes du village à l'aube, et les laisse gagner une fois par an, le jour de la fête."
+      ],
+      "Mage": [
+        "{name} écrit un traité sur tout ce qui peut mal tourner avec un sort. Le troisième volume vient d'exploser.",
+        "Chez {name}, les bougies s'allument toutes seules, et les voisins ont cessé d'en parler."
+      ],
+      "Rogue": [
+        "{name} vend des serrures, excellentes, et les essaie la nuit chez les clients.",
+        "{name} s'assoit toujours face à la porte, même aux mariages, et repart par un autre chemin."
+      ],
+      "Cleric": [
+        "{name} s'occupe d'un petit temple au toit percé, et prie surtout pour qu'il ne pleuve pas.",
+        "{name} donne sa bénédiction à qui la demande. On vient de loin, et l'on repart aussi avec de la soupe."
+      ],
+      "Ranger": [
+        "{name} habite là où s'arrête le sentier, et déménage un peu plus loin chaque fois qu'on le prolonge.",
+        "{name} marque les gués sûrs d'un nœud de laine rouge, et les gens traversent sans savoir qui remercier."
+      ],
+      "Paladin": [
+        "{name} astique encore une armure qui ne ferme plus à la taille.",
+        "{name} refuse la statue qu'on lui propose, et fait bâtir un pont avec la pierre."
+      ],
+      "Bard": [
+        "{name} raconte l'histoire de la compagnie avec une fin différente chaque soir, selon qui pleure dans la salle.",
+        "{name} a écrit cent chansons, et on ne connaît que celle de la soupe. C'est un grand chagrin."
+      ],
+      "Druid": [
+        "{name} s'installe parmi de très vieux arbres, que l'on dit un peu plus bavards depuis.",
+        "Là où passe {name}, les ronces s'écartent. C'est très pratique pour cueillir les mûres."
+      ],
+      "Barbarian": [
+        "{name} gagne le concours de lancer de tronc quatre ans de suite, puis on lui demande, poliment, de passer juge.",
+        "{name} apprend à tricoter, et mieux vaut ne pas en rire."
+      ]
+    }
   },
   "companyNames": [
     "Les Lanternes de Cendre",
@@ -24700,44 +25336,6 @@
       "cold": "{Place} regarde la compagnie d’un œil froid.",
       "barred": "{Place} a fermé ses portes à la compagnie."
     },
-    "epilogue": {
-      "debt": [
-        "{Creditor} n’a jamais reçu son dû, et le nom de la compagnie figure encore dans un registre quelque part.",
-        "Des années plus tard, des lettres signées {creditor} réclament encore cette dette. Personne n’y répond."
-      ],
-      "favour": [
-        "Une faveur promise par {creditor} n’a jamais été réclamée. Elle attend, comme une pièce gardée pour un jour difficile."
-      ],
-      "rival": {
-        "met": [
-          "{Rival} ont suivi leur propre route, et les deux compagnies ne se sont jamais recroisées."
-        ],
-        "ahead": [
-          "{Rival} ont récolté la gloire qui revenait à la compagnie. Les chansons sont injustes."
-        ],
-        "behind": [
-          "{Rival} n’ont jamais rattrapé la compagnie, et leurs chansons parlent d’elle avec un peu plus de bienveillance chaque année."
-        ],
-        "beaten": [
-          "{Rival} se sont dispersés après leur dernière défaite. L’un d’eux offre encore à boire à la compagnie quand leurs routes se croisent."
-        ],
-        "glimpsed": [
-          "La compagnie aperçue sur la route ne fut jamais rencontrée. Certains disent qu’elle a atteint le prix la première ; personne n’en sait rien."
-        ],
-        "fallen": [
-          "{Rival} ne se sont jamais remis de l’antre. Leur bannière pend aujourd’hui dans une taverne, et plus personne ne sait pourquoi."
-        ]
-      },
-      "freed": [
-        "{Rival} n’ont jamais oublié qui a brisé leurs chaînes. Partout où l’on parle de la compagnie, ils lèvent leur coupe."
-      ],
-      "repaid": [
-        "{Rival} ont payé leur dette, et les deux compagnies se sont quittées d’égal à égal, ce qui est plus rare que l’amitié."
-      ],
-      "lost": [
-        "{Rival}, laissés enchaînés dans l’antre, n’ont jamais reparu. Certains soirs, la compagnie y pense encore."
-      ]
-    },
     "grateful": "{Rival} doivent la vie à la compagnie."
   },
   "duel": {
@@ -26306,23 +26904,37 @@
     "epilogue": {
       "overthrown": [
         "{hand} a fini par tomber, et avec cette chute les fils tendus derrière chaque adversaire se sont défaits. Le pays a respiré plus librement pendant une génération.",
-        "On a fini par traîner {hand} en pleine lumière, et plus personne ne tirerait les ficelles."
+        "On a fini par traîner {hand} en pleine lumière, et plus personne ne tirerait les ficelles.",
+        "Sans {hand}, les gens découvrirent combien de choses avaient été décidées à leur place. La première année fut très bruyante.",
+        "{hand} laissait des archives qui remplirent trois charrettes. On les lut, et deux familles nobles partirent pour un long voyage."
       ],
       "escaped": [
         "{hand} a fini par s'échapper, sans que la compagnie apprenne jamais où. Certaines nuits, l'ancien signe réapparaît encore sur une lettre.",
-        "{hand} a lâché tous ses plans et disparu : la compagnie avait arrêté ces manœuvres, sans jamais tout à fait en saisir l'auteur."
+        "{hand} a lâché tous ses plans et disparu : la compagnie avait arrêté ces manœuvres, sans jamais tout à fait en saisir l'auteur.",
+        "{hand} a tout perdu, sauf la liberté. On sait tout ce qu'on peut rebâtir avec cela.",
+        "Personne n'a revu {hand} depuis. On retrouva l'échiquier, avec les pièces en place pour une nouvelle partie."
       ],
       "triumphant": [
         "{hand} l'a emporté. Le pays a été refait à son goût, et l'histoire de la compagnie est devenue un avertissement murmuré.",
-        "{hand} a refermé le poing sur tout. Ceux qui se souviennent de la compagnie disent qu'elle s'en est approchée plus que quiconque."
+        "{hand} a refermé le poing sur tout. Ceux qui se souviennent de la compagnie disent qu'elle s'en est approchée plus que quiconque.",
+        "On remercie {hand} en public, aujourd'hui, pour la paix et pour les bonnes routes. Personne ne demande où elles mènent.",
+        "{hand} a gagné, et garde une seule faiblesse : des gens se souviennent que tout a failli tourner autrement."
       ],
       "unknown": [
         "Quelqu'un se tenait derrière les adversaires affrontés par la compagnie, sans jamais être nommé. Le signe réapparaît encore, de temps en temps.",
-        "Les traces menaient quelque part où la compagnie n'est jamais allée. Celui qui payait pour tout cela court toujours."
+        "Les traces menaient quelque part où la compagnie n'est jamais allée. Celui qui payait pour tout cela court toujours.",
+        "On ne vit jamais qui avait tout arrangé. Il n'en resta qu'un signe : {sign}.",
+        "Dans les papiers de la compagnie, il y a une page avec une seule question. On a repassé l'encre bien des fois.",
+        "Tous ces adversaires avaient été payés par la même bourse. La compagnie comprit cela, et rien de plus.",
+        "Quelqu'un, quelque part, apprit que la compagnie ne cherchait plus, et éteignit une lampe avec un petit sourire."
       ],
       "atLarge": [
         "On a su le nom, {hand}, sans jamais pouvoir l'affronter. Quelque part, les ficelles sont toujours tirées.",
-        "La compagnie connaissait le nom, {hand}, et l'a laissé en liberté. D'autres devront finir ce qu'elle a commencé."
+        "La compagnie connaissait le nom, {hand}, et l'a laissé en liberté. D'autres devront finir ce qu'elle a commencé.",
+        "{hand} sait que son nom circule. C'est peu de chose, mais on dort moins bien une fois son nom connu.",
+        "La compagnie laissa derrière elle un nom, écrit en capitales : {hand}. À d'autres, maintenant, de le suivre jusqu'à la porte.",
+        "{hand} n'a jamais eu de comptes à rendre. Il y a des gens qui s'en occupent.",
+        "Ils avaient le nom, {hand}, et plus la force d'aller le dire en face. C'est le seul regret qu'ils ont tous en commun."
       ]
     }
   },
@@ -26819,6 +27431,486 @@
         "On ne croise pas la route de la compagnie pour rien.",
         "Une compagnie, c'est aussi ceux qu'elle n'a pas laissés derrière elle.",
         "Les premières impressions trompent souvent, dans un sens comme dans l'autre."
+      ]
+    }
+  },
+  "closing": {
+    "prompts": {
+      "holdings": [
+        "Reste ce que la compagnie possède. On vide la bourse et les sacs sur une couverture, et cela fait un tas plus petit que prévu, et plus étrange.",
+        "Au matin, quelqu'un étale par terre tout ce que possède la compagnie. Que vaut tout cela, maintenant que personne n'a plus à le porter ?",
+        "Les sacs sont lourds, et il n'y a plus de route pour le justifier. Que doit devenir tout cela ?",
+        "La bourse est posée près des cendres, avec ce que contenaient les sacs. Tout le monde la regarde, et tout le monde attend que quelqu'un d'autre parle."
+      ],
+      "future": [
+        "Et après ? Une compagnie ne finit pas parce que son feu s'éteint. Elle finit quand elle a décidé où.",
+        "Le soleil est haut, et personne n'est encore parti. Il reste une dernière décision à prendre ensemble.",
+        "Il reste une question, celle autour de laquelle tout le monde tourne depuis la veille. Que devient la compagnie ?",
+        "Les cendres sont froides, les sacs sont légers. Avant le premier pas, il faut bien savoir dans quelle direction."
+      ]
+    },
+    "options": {
+      "share": "Tout partager, à parts égales",
+      "give.cast": "Tout confier à {npc}",
+      "give.place": "Tout laisser à ceux qui n'ont rien : {place} en compte beaucoup",
+      "honour": "Tout dépenser en mémoire d'une personne : {actor}",
+      "keep": "Tout garder, sans y toucher, au cas où",
+      "settle": "Se poser : un toit, une table, et {place} pour voisinage",
+      "scatter": "Prendre chacun sa route",
+      "passOn": "Transmettre à d'autres le nom de la compagnie",
+      "amend.member": "Retourner chercher {actor}, quoi qu'il en coûte",
+      "amend.place": "Repasser par {place} et réparer ce qui peut l'être",
+      "amend.creditor": "Aller payer {creditor}, jusqu'au bout",
+      "amend.foe": "Dire tout ce qu'ils savent sur {villain} à qui voudra l'entendre"
+    },
+    "told": {
+      "share": [
+        "Le tas en devient plusieurs, plus petits. Personne ne vérifie le compte, et tout le monde voit que quelqu'un a triché un peu, dans le mauvais sens.",
+        "À chacun sa juste part, et la dernière pièce part dans les cendres, pour la chance. C'est la première chose qu'ils partagent sans se disputer."
+      ],
+      "give.cast": [
+        "{npc} ouvre le sac, le referme, et demande s'il n'y a pas une erreur. Il n'y en a pas. L'expliquer prend un moment.",
+        "Ils laissent le tout à {npc}, et s'en vont avant les remerciements. C'est plus léger à quitter qu'ils ne le croyaient."
+      ],
+      "give.place": [
+        "Ils posent le tout devant la porte la plus pauvre qu'ils trouvent, frappent, et filent comme des enfants. {Place} derrière eux, ils rient encore.",
+        "La bourse passe de main en main et ne revient jamais. Ce matin-là, il y a des gens qui ne comprennent pas pourquoi des inconnus leur sourient."
+      ],
+      "honour": [
+        "Ce sera une fontaine, décident-ils, avec un nom dessus : {actor}. Ceux qui auront soif ne demanderont pas qui c'était. La compagnie trouve que c'est très bien ainsi.",
+        "Tout y passe, jusqu'à la dernière pièce. {actor} aurait crié au gaspillage, et admiré le résultat tous les jours."
+      ],
+      "keep": [
+        "Le tas retourne dans les sacs. On ne sait jamais, dit quelqu'un. Les autres approuvent, parce que c'est vrai, et parce que personne ne veut être celui qui dit que c'est fini.",
+        "Ils nouent le tout dans une couverture et choisissent une bonne cachette. Chacun vérifie, en secret, que les autres ont bien vu où."
+      ],
+      "settle": [
+        "Un toit, donc, et une longue table. Ils discutent du toit jusqu'à midi. Pour la table, tout le monde était d'accord.",
+        "Ils choisissent l'endroit en s'y asseyant. Personne ne se relève, et la question est réglée."
+      ],
+      "scatter": [
+        "Au carrefour, ils s'arrêtent, et chacun regarde une route différente. Il n'y a pas de discours. Le premier à partir ne se retourne pas, pour que les autres ne voient rien.",
+        "Ils se séparent mal, comme des gens qui n'ont pas l'habitude : trop vite, avec la moitié des sacs mélangés. Cela leur donne une raison de s'écrire."
+      ],
+      "passOn": [
+        "Le nom revient à une poignée de jeunes gens aux bottes neuves, qui n'ont aucune idée de rien. La compagnie leur dit tout ce qu'elle sait. Cela prend moins de temps que prévu, et ils n'écoutent pas.",
+        "Ils écrivent le nom sur une feuille, la plient en quatre, et la donnent à ceux qui l'ont demandée. Le papier ne pèse rien. Tout le monde le regarde passer d'une main à l'autre."
+      ],
+      "amend.member": [
+        "Il n'y a pas de vote. Les sacs sont sur les épaules avant que quiconque ait dit le nom : {actor}. Cette route-là, au moins, ils savent pourquoi ils la prennent.",
+        "Une compagnie ne finit pas avec l'un des siens derrière des barreaux. Ils partent chercher {actor}, et personne n'appelle cela une aventure."
+      ],
+      "amend.place": [
+        "Ils prennent la route que personne ne voulait reprendre. Il y aura des portes closes, {place} les attend, et ils y frapperont une par une.",
+        "Cela prendra du temps, et personne ne leur dira merci. Ils partent le matin même, avec {place} dans toutes les têtes."
+      ],
+      "amend.creditor": [
+        "{creditor} n'a jamais eu leur affection. Mais une dette est une dette, et ils aimeraient dormir. Ils vont payer.",
+        "Ils partent trouver {creditor}, avec ce qu'il y a, et avec leurs bras s'il n'y a pas assez. C'est une drôle de façon de finir, et elle est honnête."
+      ],
+      "amend.foe": [
+        "Ils mettent tout par écrit, les noms, les lieux, ce qu'ils ont vu. D'autres chasseront {villain}, et ils ne partiront pas de rien.",
+        "D'auberge en auberge, ils racontent ce qu'ils savent sur {villain}. Certains rient, d'autres prennent des notes. C'est pour les seconds qu'ils continuent."
+      ]
+    },
+    "aftermath": {
+      "road": [
+        "C'est un charretier qui trouva le camp, des jours plus tard : un feu froid, des sacs bien rangés, et personne pour répondre. La nouvelle mit tout l'hiver à faire le tour.",
+        "Longtemps, on les crut simplement en retard. Puis un enfant rapporta une boucle de ceinture, et quelqu'un la reconnut.",
+        "De la compagnie, il resta une ligne dans le registre d'une auberge, une note que personne ne réclama, et des gens qui levaient encore la tête quand la porte s'ouvrait.",
+        "Deux bergers trouvèrent ce qui restait du camp, et refermèrent les sacs sans regarder dedans. Ils ne le racontèrent qu'une fois, et à voix basse."
+      ],
+      "lair": [
+        "Personne ne ressortit. Au matin, ceux qui attendaient au pied du chemin attendirent encore, puis allèrent le dire aux autres.",
+        "{villain} fit accrocher leur bannière bien en vue. Elle fut décrochée une nuit, par quelqu'un qu'on ne retrouva jamais.",
+        "On entendit de très loin le bruit du dernier combat. Puis on n'entendit plus rien, et tous ceux qui écoutaient comprirent.",
+        "On suivit leur trace aux portes enfoncées, l'une après l'autre, jusqu'à la dernière. Au-delà, personne n'alla voir."
+      ],
+      "chains": [
+        "Les chaînes se refermèrent une à une, et la route resta vide. Un garde raconta qu'ils avaient chanté, la première nuit. Personne ne le crut, et tout le monde le répéta.",
+        "La compagnie fut prise, pas abattue. Des gens qui ne l'avaient jamais rencontrée se mirent à laisser du pain près des portes de la prison.",
+        "Il ne restait personne pour aller chercher de l'aide, et personne pour refuser d'y aller. Les cellules gardèrent longtemps la fin de l'histoire.",
+        "On vendit leurs sacs au marché, pour presque rien. Quelqu'un les acheta tous, et ne dit jamais pourquoi."
+      ]
+    },
+    "facts": {
+      "share": [
+        "Ce que chacun fit de sa part de la bourse ne regarde personne. On sait tout de même que rien n'en resta, et que personne ne s'en plaignit.",
+        "La bourse fut partagée, et les sacs avec. Pendant des années, on reconnut les affaires de la compagnie entre les mains les plus étranges.",
+        "Ils avaient tout partagé équitablement, sauf une vieille cuillère que chacun réclamait. Elle change encore de maison tous les hivers.",
+        "Une part égale pour chacun : ce fut le seul compte que la compagnie tint jamais correctement. Il est encadré, quelque part.",
+        "L'or fut partagé un matin, et presque dépensé au marché suivant. L'habitude de partager mit bien plus longtemps à se perdre."
+      ],
+      "give.cast": [
+        "Avec ce que la compagnie avait laissé, {npc} fit refaire le toit d'une vieille maison et poser un banc devant. Le banc est pour ceux qui demandent d'où venait l'argent : l'histoire est longue.",
+        "{npc} ne toucha jamais à la bourse, du moins c'est ce qu'on dit. Mais à chaque hiver difficile, du bois apparaissait devant certaines portes.",
+        "Il fallut un an à {npc} pour oser ouvrir le sac. Rien n'y fut gâché, pas même la ficelle.",
+        "Ce qu'ils avaient laissé à {npc} devint un métier, puis une boutique, puis une enseigne. Sur l'enseigne, on voit marcher une compagnie, de dos.",
+        "{npc} raconte à tout le monde que c'était un prêt. Personne n'est jamais venu le réclamer, et une chaise reste libre au cas où."
+      ],
+      "give.place": [
+        "On ne sut jamais qui avait laissé l'argent. Il répara un puits et deux toits, et on en discute encore, avec {place} divisé en plusieurs camps.",
+        "La bourse laissée devant la porte la plus pauvre nourrit une rue pendant un hiver. Les enfants y jouent aux inconnus qui frappent et s'enfuient.",
+        "L'or alla à ceux qui n'en avaient pas, et partit en pain, en chaussures, et en un chapeau splendide. La compagnie aurait approuvé, surtout le chapeau.",
+        "Ils croyaient que personne ne les avait vus poser la bourse. Une vieille femme avait tout vu, et le raconta à tout le monde, en plus beau.",
+        "Là où la compagnie laissa son or, il y a aujourd'hui une école d'une seule pièce. Elle manque toujours de craie, et n'a jamais fermé."
+      ],
+      "honour": [
+        "La fontaine coule toujours. Le nom s'y efface sous tant de mains : {actor}. On le regrave chaque printemps, et personne n'a jamais dit qui.",
+        "On se donne rendez-vous près de la fontaine sans savoir qui était {actor}. Certains y sont tombés amoureux, ce qui aurait bien fait rire.",
+        "Tout ce que possédait la compagnie passa dans une fontaine qui porte un nom : {actor}. Les étés de sécheresse, des villages entiers lui doivent la vie.",
+        "Le maçon se trompa d'une lettre dans le nom, et la compagnie refusa qu'on la corrige. {actor} n'avait jamais su l'orthographe non plus.",
+        "Les voyageurs touchent la pierre avant une longue route, pour la chance. Ils l'appellent par son nom, {actor}, comme on parle à quelqu'un."
+      ],
+      "keep": [
+        "Les sacs sont toujours là où on les a cachés, noués et prêts. De temps en temps, quelqu'un va graisser les courroies, et rentre sans se presser.",
+        "Ils avaient tout gardé au cas où la route appellerait. Elle appela, une ou deux fois, et ils firent semblant de ne pas entendre.",
+        "Le coffre de la compagnie ne fut jamais rouvert. Il y a un pari sur ce que les mites en ont laissé.",
+        "On ne sait jamais, avaient-ils dit, et ils avaient tout gardé. C'est la seule de leurs phrases qui soit devenue un proverbe.",
+        "La bourse fut mise de côté pour les mauvais jours. Il y en eut beaucoup depuis, et personne n'a jamais jugé qu'ils étaient assez mauvais."
+      ],
+      "settle": [
+        "La maison est un peu de travers, et la table très longue. Il y a toujours un lit pour qui revient, et il y a toujours quelqu'un qui revient.",
+        "Ils l'ont bâtie eux-mêmes, et cela se voit. Aux voyageurs qui ont {place} pour prochaine étape, on dit : demandez la maison dont la cheminée fume mal, et ne parlez pas de la cheminée.",
+        "Au-dessus de la porte, ils clouèrent un vieux bouclier, et dessous une lampe. La lampe est allumée chaque soir, par qui se trouve là.",
+        "Ce devait être un endroit pour se reposer. C'est devenu une auberge, par accident, la première nuit de pluie.",
+        "La compagnie a une adresse, maintenant. Des lettres y arrivent de toutes les routes qu'elle a prises, et ce ne sont pas toutes des factures."
+      ],
+      "scatter": [
+        "Ils avaient promis de se retrouver tous les ans, le même jour. Ils n'ont jamais réussi à être au complet, et n'ont jamais manqué une année.",
+        "Chacun prit une route, et les routes se croisèrent plus souvent que le hasard ne le permet. Personne n'a jamais rien avoué.",
+        "La compagnie partit dans toutes les directions, et son histoire avec elle. C'est pourquoi on la raconte de tant de façons.",
+        "Après le carrefour, il n'y eut plus de compagnie, seulement des gens qui, en entendant un certain sifflement, se retournaient encore.",
+        "Longtemps, chacun crut que les autres s'en sortaient mieux de leur côté. Ils rirent beaucoup, plus tard, en comparant leurs lettres."
+      ],
+      "passOn": [
+        "Il y a sur les routes une nouvelle compagnie, avec l'ancien nom et des erreurs toutes neuves. On dit qu'elle n'est pas mauvaise du tout, pour des débutants.",
+        "Ceux qui ont repris le nom l'ont porté plus loin que ses premiers propriétaires. Ils ont même appris à l'écrire.",
+        "Le nom fut transmis, puis transmis encore. Plus personne ne sait qui furent les premiers, sauf quand il est tard et que quelqu'un pose la bonne question.",
+        "Les jeunes gens revinrent une fois, pour rendre le nom : il était trop lourd, disaient-ils. On leur servit à manger, et ils repartirent avec.",
+        "Sur certaines routes, on dit encore que la compagnie vient de passer. C'est vrai, d'une certaine façon : son nom, au moins, est passé."
+      ],
+      "amend.member": [
+        "Ils retournèrent chercher {actor}. De toutes les routes qu'elle a prises, c'est celle dont la compagnie parle le moins, et la seule qu'elle n'ait jamais regrettée.",
+        "Les geôliers prirent l'habitude de les voir à la porte, chaque jour, avec un seul nom à la bouche : {actor}. On ne s'y habitue pas si bien que cela, avoua l'un d'eux plus tard.",
+        "Il y eut une dernière route, pour {actor}, et aucune chanson ne la raconte. La compagnie a toujours dit que c'était la meilleure.",
+        "Ils avaient juré de ne pas finir sans {actor}. Ils tinrent ce serment à leur manière, qui était têtue et bruyante."
+      ],
+      "amend.place": [
+        "Ils frappèrent à toutes les portes, le chapeau à la main. Certaines ne s'ouvrirent jamais. Mais le dernier mot sur la compagnie n'est plus le premier, et cela compte : {place} s'en souvient.",
+        "Réparer leur prit plus de temps que mal faire. Ils relevèrent des murs, payèrent les vitres cassées, et partirent sans attendre le pardon.",
+        "Il y a un nouveau pont, avec une planche qui grince. Tout le monde sait qui l'a bâti, et personne n'a jamais dit merci, mais personne n'a changé la planche.",
+        "On ne leur fit pas bon accueil. Ils restèrent quand même, assez longtemps pour qu'un enfant leur demande une histoire."
+      ],
+      "amend.creditor": [
+        "{Creditor} compta deux fois, et referma le registre. Cette nuit-là, la compagnie dormit comme elle n'avait pas dormi depuis des années.",
+        "Ils payèrent jusqu'à la dernière pièce, puis un peu plus, par fierté. {Creditor} a gardé le reçu, et le montre encore, comme on montre un animal rare.",
+        "Il n'y avait pas assez, alors ils travaillèrent. {Creditor} n'a jamais eu de grange aussi solide, ni de maçons aussi bavards.",
+        "La dette fut payée, et personne n'en fit une chanson. La compagnie savait désormais ce que vaut une chanson, et ce que vaut une dette."
+      ],
+      "amend.foe": [
+        "Ce qu'ils avaient écrit sur {villain} fut recopié, puis recopié encore. Ces pages ont sauvé plus de gens que leurs épées.",
+        "On finit par les écouter, et ce fut la chose la plus difficile qu'ils aient jamais obtenue. Contre {villain}, il y a maintenant plus d'yeux qu'une compagnie n'en pourrait compter.",
+        "D'autres reprirent la chasse avec leurs notes en poche. Dans la marge, quelqu'un avait écrit : ne pas se fier au pont.",
+        "Ils racontèrent si souvent ce qu'ils savaient sur {villain} qu'ils finirent par mieux le comprendre. C'était trop tard pour eux, et à temps pour d'autres."
+      ],
+      "farewell.warm": [
+        "De ce dernier soir, {actor} et {other} n'ont jamais rien raconté. Il y a seulement un sourire, le même des deux côtés.",
+        "Quelques mots entre {actor} et {other}, près du dernier feu, valaient toute la route. Cela a pris cinq minutes.",
+        "{actor} et {other} avaient trouvé les mots, une seule fois, et juste à temps. Bien des compagnies n'en peuvent dire autant.",
+        "{actor} et {other} continuèrent longtemps à finir les phrases l'un de l'autre, disent ceux qui les ont connus. Cela datait de ce dernier soir.",
+        "Si la compagnie a bien fini, elle le doit un peu à {actor} et à {other}, et à un feu que personne ne voulait éteindre."
+      ],
+      "farewell.cold": [
+        "{actor} et {other} se quittèrent sans avoir dit la seule chose qui comptait. Depuis, chacun prépare sa phrase.",
+        "Le dernier soir laissa du froid entre {actor} et {other}. Chacun demande des nouvelles de l'autre, toujours par quelqu'un d'autre.",
+        "Il y avait eu une main à saisir, près du dernier feu, et elle ne fut pas saisie. {actor} et {other} n'en gardent pas le même souvenir, et aucun des deux n'est bon.",
+        "{actor} et {other} eurent le dernier mot, chacun le sien. C'est peu de chose à posséder.",
+        "De toutes les querelles de la compagnie, seule celle entre {actor} et {other} lui a survécu. Elle est très bien entretenue."
+      ],
+      "farewell.silent": [
+        "{actor} et {other} ne se dirent presque rien ce soir-là. L'un comme l'autre jure que tout a été dit.",
+        "Il y a des adieux qui ne font pas de bruit. Seul le feu entendit celui qui se fit entre {actor} et {other}.",
+        "Des années plus tard, {actor} et {other} pouvaient encore passer une heure côte à côte sans un mot, et se lever de bonne humeur.",
+        "{actor} voulait en dire plus à {other}, et {other} voulait demander. Il est entendu que cela peut attendre.",
+        "{actor} et {other} n'ont jamais raconté leur dernière conversation. La vérité, c'est que cela parlait de bottes."
+      ],
+      "foe.dead": [
+        "Personne ne pleura {villain}. On évite l'endroit où cela finit, moins par peur que par une sorte de politesse.",
+        "Il fallut un an pour que les gens le croient : {villain} ne reviendra pas. Certains baissent encore la voix.",
+        "Après {villain}, il y eut des candidats pour la place laissée vide. Sachant comment cela avait fini, ils furent peu nombreux, et ne durèrent pas.",
+        "« {villain} va venir », dit-on aux enfants qui ne veulent pas dormir. Cela marche de moins en moins bien, et c'est une bonne nouvelle.",
+        "{villain} avait beaucoup pris, et l'on rendit tout quand on retrouva les propriétaires. Le reste remplit une salle de mairie, et personne n'ose l'épousseter.",
+        "L'herbe a repoussé là où {villain} perdit la vie. C'est le seul monument, et ce sont les chèvres qui l'entretiennent.",
+        "{villain} avait laissé des lettres, jamais envoyées. Quelqu'un les lut, les brûla, et dormit mal."
+      ],
+      "foe.captive": [
+        "{villain} compte les jours sur un mur, et a demandé plusieurs fois des nouvelles de la compagnie. On n'a rien répondu.",
+        "Pour juger {villain}, il fallut toute une saison. On manqua de chaises, puis d'encre, et jamais de témoins.",
+        "{villain} vit derrière des portes dont les clés sont gardées par des gens qui ne se connaissent pas. C'était le conseil de la compagnie, et il fut suivi.",
+        "{villain} écrit ses mémoires en cellule, à ce qu'on dit. La compagnie n'y a pas le beau rôle, ce qui a rassuré tout le monde.",
+        "Chaque année, quelqu'un propose de libérer {villain}. Chaque année, quelqu'un d'autre lit la liste des noms, et le vote est vite fait.",
+        "{villain} se montra une fois à une fenêtre à barreaux, face à la route. On ne sait pas ce qui se passait derrière ce visage, et personne n'a demandé."
+      ],
+      "foe.broken": [
+        "{villain} vit encore quelque part, avec peu de pouvoir et beaucoup de regrets. La compagnie n'a jamais fait partie des visiteurs.",
+        "Plus personne n'obéit à {villain}. Pour ceux qui avaient connu l'ancien temps, c'était un spectacle plus étrange que n'importe quel monstre.",
+        "Sans armée, sans plan, {villain} se révéla être quelqu'un de très ordinaire. Ce fut le plus difficile à pardonner.",
+        "Ceux qui avaient servi {villain} rentrèrent chez eux un par un, et dirent qu'ils avaient été ailleurs. Beaucoup de gens avaient été ailleurs.",
+        "{villain} avait bâti haut, et tout fut démonté pierre par pierre. On en fit trois ponts, un moulin, et une très belle porcherie.",
+        "On parle de tout cela au passé, comme d'un hiver difficile. {villain} ne fait plus peur à personne, et c'est une victoire qui dure.",
+        "On crut un jour reconnaître {villain} sur les marches d'un temple, une main tendue. Ce n'était pas certain, et quelqu'un donna une pièce quand même.",
+        "Les bannières abandonnées font d'excellents rideaux. {villain} ne pourrait plus traverser certaines rues sans se voir à toutes les fenêtres."
+      ],
+      "foe.escaped": [
+        "On crut voir {villain} dans un port, puis dans un autre, toujours un jour trop tard. Le signalement est cloué dans toutes les auberges, et la pluie l'efface.",
+        "{villain} a pu s'enfuir, et en a tiré la leçon. Quelque part, un nouveau plan se dessine, d'une main plus prudente.",
+        "De temps en temps arrive une lettre sans signature, qui demande poliment des nouvelles de la compagnie. {villain} a toujours eu une belle écriture.",
+        "Personne n'a rattrapé {villain}. Il y a des nuits où le vent fait claquer un volet, et où certains se lèvent pour vérifier la serrure.",
+        "{villain} a changé de nom, de pays et de chapeau, dit-on. On le dit de beaucoup de gens, mais quelqu'un tient la liste à jour.",
+        "{villain} est libre, et c'est la seule ligne de l'histoire que la compagnie aurait voulu réécrire.",
+        "Dans une ville lointaine, une personne très polie rachète une à une les maisons d'une rue. {villain} n'a jamais su faire les choses à moitié.",
+        "La piste s'arrête au bord d'une rivière, devant une barque vide. {villain} avait fait le nœud de la main gauche, disent ceux qui s'y connaissent."
+      ],
+      "foe.holds": [
+        "{villain} règne toujours sur ce qu'il fallait reprendre. Les gens ont appris à vivre autour, comme autour d'un trou dans la route.",
+        "Là où {villain} commande, les cloches ne sonnent plus. Quelqu'un, quelque part, graisse une corde et attend.",
+        "{villain} fit peindre la bataille sur un grand mur. Dans un coin, on voit la compagnie, et c'est la seule partie que les gens viennent regarder.",
+        "{villain} a gagné, et n'a jamais compris pourquoi, dans les tavernes, on boit encore à la santé des autres.",
+        "Depuis ce jour, {villain} a doublé la garde. C'est un hommage, à sa façon.",
+        "D'autres viendront pour {villain}. Ils ont déjà commencé à demander comment la compagnie s'y était prise, pour faire autrement."
+      ],
+      "foe.bargained": [
+        "{villain} a respecté le marché à la lettre, ce qui ne veut pas dire qu'il était bon. La compagnie en connaît les termes par cœur.",
+        "Il y eut un marché, et {villain} en parle volontiers. La compagnie, non, et elle change de sujet.",
+        "{villain} a quitté le pays comme convenu, et vit au loin, comme convenu. Certaines nuits, une convention ne pèse pas lourd.",
+        "Chaque année à la même date, {villain} envoie une bouteille d'un vin excellent. Personne n'en a jamais ouvert une."
+      ],
+      "foe.unfinished": [
+        "{villain} attendit longtemps la compagnie, portes barrées et pièges tendus. On dit qu'à la fin, il y eut un peu de déception.",
+        "La chasse s'arrêta, et {villain}, non. La suite fut racontée par d'autres, et ce n'était pas une histoire gaie.",
+        "Sans personne à ses trousses, {villain} mena son plan jusqu'au bout. Il réussit à moitié, et c'était déjà trop.",
+        "On retrouva le dernier camp, avec une carte où tout menait à {villain}. Quelqu'un la replia, et n'a pas encore décidé quoi en faire.",
+        "{villain} n'a jamais su à quel point la compagnie était près du but. C'est peut-être mieux ainsi, pour tout le monde.",
+        "Quelqu'un d'autre finit par arrêter {villain}, bien plus tard, par un chemin que la compagnie avait marqué la première.",
+        "La route que la compagnie n'a pas prise est toujours là. Au bout, {villain} a fait changer les serrures."
+      ],
+      "lieutenant.spared": [
+        "La compagnie avait épargné {lieutenant}, et {lieutenant} n'a jamais su dire pourquoi. C'est une chose inconfortable à porter, et qui se porte pourtant.",
+        "{lieutenant} a pris un métier honnête, et l'exerce mal, avec beaucoup d'application.",
+        "Un jour, {lieutenant} arrêta une bagarre sur une place de village, puis s'en alla sans dire son nom. La clémence paie parfois ses dettes par un chemin détourné.",
+        "À ce qu'on dit, {lieutenant} contourne encore le nom de la compagnie, comme on contourne un puits."
+      ],
+      "lieutenant.escaped": [
+        "{lieutenant} changea deux fois de maître, et partit chaque fois avant tout le monde. C'est un talent.",
+        "On n'a jamais retrouvé {lieutenant}. Des ordres arrivent encore de temps en temps, de la même écriture, là où plus personne ne donne d'ordres.",
+        "La récompense offerte pour {lieutenant} augmente chaque année. Trois aubergistes vivent des seules rumeurs.",
+        "{lieutenant} connaît les visages de la compagnie, et a bonne mémoire. C'est le genre de chose à laquelle on pense en fermant les volets."
+      ],
+      "cast.friend": [
+        "{npc} ouvrit une auberge, ou plutôt une table avec un toit dessus. Les gobelets de la compagnie y sont accrochés, et personne d'autre n'y boit.",
+        "Quand on interroge {npc} sur la compagnie, la journée finit tôt et la soirée finit tard.",
+        "{npc} donna à un chien le nom de quelqu'un de la compagnie. Tout le monde prétend savoir qui, et personne n'est d'accord.",
+        "{npc} a gardé une lettre venue de la route, si souvent dépliée qu'elle est en quatre morceaux. Elle dit que tout va bien, et de mettre la soupe à chauffer.",
+        "C'est {npc} qui raconte le mieux l'histoire, pour en avoir vécu un petit morceau, et inventé le reste avec soin.",
+        "{npc} n'a plus jamais quitté sa maison : une aventure suffisait. Mais la fenêtre qui donne sur la route est toujours propre.",
+        "Ceux qui disent du mal de la compagnie devant {npc} ne le font qu'une fois. La vaisselle vole bas, et vise juste.",
+        "Chaque année, {npc} pose une lampe sur le pas de la porte, le jour de la première rencontre. Les voisins ont fini par faire pareil, sans savoir pourquoi."
+      ],
+      "cast.doubt": [
+        "La compagnie n'a jamais trop su quoi penser devant {npc}. Il y a des sourires que l'on comprend bien plus tard, ou jamais.",
+        "{npc} déménagea un printemps, avec une certaine hâte. Ce n'était sans doute rien. On en parle encore.",
+        "{npc} parle de la compagnie avec chaleur, et demande toujours ce que sont devenus ses papiers.",
+        "En reprenant l'histoire, quelqu'un fit une remarque : {npc} avait souvent été là. C'est ce que font les amis, après tout.",
+        "Avec {npc}, il est toujours resté quelque chose de non dit. La compagnie laissa la question au bord de la route, avec les autres."
+      ],
+      "traitor": [
+        "{npc} avait vendu la compagnie, et l'argent ne dura pas. Ce qui dure, c'est la façon dont les gens se taisent quand {npc} entre.",
+        "Il y eut plusieurs versions de la trahison. {npc} racontait la plus belle, et personne ne payait à boire.",
+        "La compagnie ne se vengea jamais. {npc} l'apprit autrement : elle dit simplement la vérité partout où elle passait, et elle passa partout.",
+        "{npc} écrivit une fois pour demander pardon. La lettre fut lue à voix haute, puis servit à allumer le feu, et c'était une forme de réponse.",
+        "À ce qu'on dit, {npc} garde un sac prêt près de la porte. Ceux qui trahissent une fois dorment comme des voyageurs."
+      ],
+      "traitor.turned": [
+        "{npc} avait trahi un camp, puis l'autre, et finit dans le bon. La route n'est pas très droite, mais elle arrive.",
+        "Personne ne fit plus tout à fait confiance à {npc}, à commencer par {npc}. Cela donna quelqu'un de très prudent, et de très utile.",
+        "{npc} passa des années à défaire l'ouvrage de quelques soirées. La compagnie l'apprit, ne dit rien, et c'était beaucoup.",
+        "Quand on demande à {npc} ce que vaut une seconde chance, la réponse prend toute la soirée, et elle n'est pas gaie."
+      ],
+      "rival.grudge": [
+        "{npc} n'a rien pardonné. On dit que la liste des torts de la compagnie est tenue par ordre alphabétique.",
+        "{npc} continua de haïr la compagnie longtemps après qu'elle eut cessé de marcher. C'est une forme de fidélité.",
+        "{npc} raconte la même histoire que tout le monde, avec les rôles inversés. Ce n'est pas mal raconté.",
+        "Quelque part, {npc} prépare encore la vengeance d'une vie. Elle est toujours remise à plus tard, car elle doit être parfaite.",
+        "{npc} apprit un matin que la compagnie n'existait plus, et resta de mauvaise humeur toute la journée, sans pouvoir dire pourquoi.",
+        "{npc} crache par terre dès qu'on parle de la compagnie. Et c'est toujours {npc} qui en parle, dit-on, avant tout le monde.",
+        "{npc} avait juré d'avoir le dernier mot, et l'a eu : il n'y a plus personne pour répondre. C'est moins agréable que prévu.",
+        "{npc} tient une liste, et la compagnie y figure, entre un beau-frère et la pluie.",
+        "{npc} a pris un chien de garde et lui a donné le nom de la compagnie, pour pouvoir crier dessus.",
+        "Un soir, {npc} écrivit à la compagnie une longue lettre d'insultes. Elle est bien tournée, et ils l'ont fait encadrer.",
+        "{npc} fait un détour pour éviter l'auberge où la compagnie a bu. Le chemin est boueux, et la rancune tient bon.",
+        "{npc} a juré de ne jamais pardonner, et tient toujours parole, hélas."
+      ],
+      "rival.spared": [
+        "{npc} a perdu, et gardé la vie, et hésite encore aujourd'hui entre la honte et la gratitude. Cela dépend du vin.",
+        "{npc} n'a plus jamais tiré l'épée contre personne. Ce n'est pas de la vertu, à l'entendre : seulement un souvenir très net.",
+        "La compagnie aurait pu en finir, et ne l'a pas fait. {npc} ne l'a jamais raconté à personne, et cela pèse plus lourd qu'une cicatrice.",
+        "Chaque printemps, {npc} retourne là où le duel fut perdu, regarde l'endroit un moment, et rentre de meilleure humeur."
+      ],
+      "rival.won": [
+        "{npc} avait juré la ruine de la compagnie, et finit par la défendre dans les tavernes. Cela surprit tout le monde, à commencer par {npc}.",
+        "La querelle avec {npc} finit en poignée de main, puis en verre, puis en histoire que l'on raconte à plusieurs, jamais de la même façon.",
+        "À propos de la compagnie, {npc} dit : « J'avais tort sur leur compte. » La phrase est courte, et elle a pris des années.",
+        "{npc} a gardé sa vieille lettre d'insultes, corrigée à l'encre rouge. Les insultes sont devenues des compliments, à peu près."
+      ],
+      "cast.dead": [
+        "{npc} n'a pas vu la fin de l'histoire. La compagnie la raconta quand même, un soir, à une chaise vide.",
+        "Peu de gens vinrent pour {npc}. La compagnie apprit plus tard qui ils étaient, et eut honte de certaines choses.",
+        "Il y a un nom que la compagnie ne prononce jamais à la légère : {npc}. La route ne rend pas ce qu'elle prend.",
+        "La maison où vivait {npc} fut vendue, puis revendue. La clé réapparaît encore de temps en temps, au fond d'une poche."
+      ],
+      "cast.held": [
+        "{npc} attendait encore dans sa prison quand l'histoire s'arrêta. Quelqu'un finit par payer, ou par forcer la porte : {npc} n'a jamais voulu le dire.",
+        "Personne ne vint pour {npc}, pas à temps. C'est la question que la compagnie attend toujours, et qu'on ne lui pose jamais.",
+        "{npc} avait cru en la compagnie jusqu'au bout, et le disait aux geôliers. Au début, ils riaient.",
+        "Ce qui arriva ensuite à {npc}, chacun le raconte autrement. La compagnie collectionne les versions, et préfère celles où il y a un cheval."
+      ],
+      "cast.met": [
+        "{npc} n'avait croisé la compagnie qu'un instant, et en a tiré une douzaine d'histoires. Dans la dernière, il y a un dragon.",
+        "{npc} demande aux voyageurs des nouvelles de la compagnie, sans insister, comme on parle du temps.",
+        "{npc} retrouva une vie ordinaire, et la trouva un peu trop calme, certains soirs.",
+        "{npc} n'a jamais su comment l'histoire avait fini. Un colporteur la raconta un jour, tout de travers, et cela fit du bien.",
+        "Chez {npc}, il y a une chaise que l'on appelle la chaise de la compagnie. Personne ne sait qui s'y est assis.",
+        "{npc} a rencontré bien du monde depuis. Quand on demande qui était le plus étrange, il n'y a pas une seconde d'hésitation.",
+        "Un jour de marché, {npc} crut reconnaître quelqu'un de la compagnie, et fit signe. Ce n'était personne. L'inconnu répondit quand même.",
+        "Un jour, on interrogea {npc} sur la compagnie. La réponse vint après réflexion : « Ils s'essuyaient les pieds. »",
+        "{npc} se demande encore ce qu'ils sont devenus, les jours où personne ne frappe à la porte.",
+        "{npc} vendit le récit de cette rencontre à un chanteur. Il arrive au troisième couplet, et rime mal."
+      ],
+      "town.welcome": [
+        "{Place} a donné à une rue le nom de la compagnie. Elle est petite, elle monte, et il y a une auberge en haut.",
+        "Chaque année, {place} organise une fête en l'honneur de la compagnie. Les costumes sont tout à fait faux, et personne n'en voudrait d'autres.",
+        "On ne ferme jamais la porte sans verser un verre pour la route : {place} y tient. C'est une vieille coutume, dit-on. Elle n'est pas si vieille.",
+        "{Place} laisse encore une porte entrouverte les nuits d'orage. Les gardes disent que le gond est cassé. Le gond va très bien.",
+        "{Place} chante encore une chanson sur la compagnie, avec un couplet de trop et un très bon refrain.",
+        "Un enfant quitta la maison un matin, avec un bâton pour épée. {Place} sut aussitôt à qui la faute.",
+        "{Place} avait connu de meilleurs jours, et en a connu d'autres depuis. On y compte les années à partir du passage de la compagnie."
+      ],
+      "town.hostile": [
+        "{Place} n'a pas oublié. À la porte, il y a encore un dessin de la compagnie, et il n'est pas flatteur.",
+        "{Place} chante aussi une chanson sur la compagnie. Ce n'est pas la même.",
+        "Les aubergistes demandent encore aux voyageurs d'où ils viennent, et qui ils connaissent : {place} se méfie. Une mauvaise réponse coûte une nuit sous la pluie.",
+        "{Place} envoya pendant des années une facture à la compagnie. On y lisait deux portes, une charrette, et le mot « honneur », sans prix.",
+        "Il y a une ville où il vaut mieux taire le nom de la compagnie : {place}. Quelqu'un essaya, pour un pari, et y perdit une dent, et le pari.",
+        "{Place} finit par pardonner, un peu par lassitude. On ne l'a jamais dit à personne.",
+        "« Sois sage, ou la compagnie va revenir » : {place} éleva ainsi toute une génération. C'était très efficace."
+      ],
+      "town.closed": [
+        "{Place} avait fermé ses portes à la compagnie, sur ordre d'un autre. On les rouvrit un jour de marché, et tout le monde regarda ailleurs.",
+        "{Place} répète encore qu'il n'y avait pas le choix, pour les portes closes. On le dit avant même la question.",
+        "{Place} passa tout un hiver derrière ses portes closes. Au printemps, on avait oublié pourquoi, et on n'aimait pas s'en souvenir.",
+        "{Place} ne s'excusa jamais pour ses portes closes. Une nuit, quelqu'un les ôta de leurs gonds, et personne ne les chercha."
+      ],
+      "lair.won": [
+        "{Place} montre encore aux visiteurs la maison où se cachait {villain}. Le prix d'entrée augmente chaque année.",
+        "{Place} avait abrité {villain} sans le savoir, à ce qu'on dit. Depuis ce jour, entre voisins, on se salue beaucoup plus.",
+        "Un mur porte encore les marques du dernier combat, et {place} y tient. On l'a repeint deux fois, et deux fois quelqu'un l'a gratté.",
+        "{Place} dormit fenêtres ouvertes, la nuit d'après. {villain} ne pouvait plus rien contre personne. On parle encore de l'air de cette nuit-là."
+      ],
+      "lair.lost": [
+        "{Place} avait vu la compagnie entrer, et vit ce qui en ressortit. On n'en parle pas devant les inconnus.",
+        "{Place} baisse encore la voix à la nuit tombée. {villain} y avait des amis, et certains sont restés.",
+        "{Place} a reconstruit ce que le combat avait brûlé, et laissé une maison en ruine. Personne n'a jamais osé demander à qui c'était le tour.",
+        "{Place} se souvient d'une nuit de cris, puis de rien. Au matin, on balaya la rue, avec beaucoup de soin."
+      ],
+      "place.fallen": [
+        "Il y a un endroit que la compagnie a toujours contourné : {place}. {actor} y a perdu la vie, et le détour ne fut jamais discuté.",
+        "Quelqu'un planta un arbre face à l'horizon, avec {place} pour décor, en pensant à une seule personne : {actor}. Il a poussé de travers, et il est très solide.",
+        "Sur les cartes, ce n'est qu'un nom : {place}. Pour la compagnie, c'est le jour où il fallut repartir sans {actor}.",
+        "De temps en temps, on trouve une fiole vidée par terre, face à ce décor : {place}. {actor} préférait cette eau-de-vie à toutes les autres.",
+        "Les voyageurs se plaignent du vent qui souffle ici : {place}. La compagnie, jamais : « {actor} parlait toujours trop », disait-elle.",
+        "On pose une pierre en passant, parce que d'autres l'ont fait : {place}, et un petit tas au bord du chemin. La première fut posée pour {actor}."
+      ],
+      "place.first": [
+        "Tout avait commencé par un nom sur une carte : {place}. La carte est perdue. Le nom vaut encore une tournée.",
+        "Personne n'a posé de plaque là où tout a commencé. On avait alors {place} en vue. Les gens du pays montrent la pierre exacte, et jamais la même.",
+        "Un jour, quelqu'un de la compagnie retourna voir {place}. C'était plus petit que dans le souvenir, et il pleuvait, comme au premier jour.",
+        "Les premiers pas de la compagnie sont faciles à retrouver : {place}, puis tout droit. C'est après que l'histoire se complique.",
+        "Le premier camp d'une compagnie est toujours le pire. Avec {place} pour décor, celle-ci avait dormi sur des racines, et en riait encore.",
+        "Demandez-leur quand tout a commencé, et chacun donnera un jour différent. Mais tous disent le même endroit : {place}.",
+        "Il reste au sol un cercle noirci, celui du premier feu. Ceux qui ont {place} sur leur chemin y campent parfois, sans savoir."
+      ],
+      "debt": [
+        "{Creditor} n’a jamais reçu son dû, et le nom de la compagnie figure encore dans un registre quelque part.",
+        "Des années plus tard, des lettres signées {creditor} réclament encore cette dette. Personne n’y répond.",
+        "{Creditor} n'oublia jamais la dette de la compagnie, et n'éleva jamais la voix à ce sujet. C'était bien là le pire.",
+        "Il reste un trait de craie sur une ardoise, sous le nom de la compagnie. {Creditor} ne laisse personne l'effacer.",
+        "Ce que réclamait {creditor} ne fut jamais réglé. La somme est devenue si ronde qu'on la cite, comme un proverbe.",
+        "{Creditor} vendit la créance, et l'acheteur la revendit. Quelque part, des gens qui n'ont jamais vu la compagnie comptent encore sur elle.",
+        "Personne n'alla payer {creditor}. Tout le monde croyait que quelqu'un l'avait fait.",
+        "{Creditor} dit qu'on finit toujours par payer. La compagnie le disait aussi, sans jamais fixer de date."
+      ],
+      "favour": [
+        "Une faveur promise par {creditor} n’a jamais été réclamée. Elle attend, comme une pièce gardée pour un jour difficile.",
+        "{Creditor} doit encore un service à la compagnie, et y pense chaque fois qu'on frappe.",
+        "La compagnie avait un service à demander à {creditor}, et n'a jamais rien trouvé d'assez grave pour le dépenser.",
+        "« Ils ne m'ont jamais rien demandé », répète {creditor}, qui ne s'en remettra jamais.",
+        "{Creditor} devait un service, et ce service fut légué à la compagnie suivante, sur un bout de papier. Il est toujours valable, paraît-il.",
+        "{Creditor} finit par rendre le service à quelqu'un d'autre, un jour, pour en finir. Cela revenait au même."
+      ],
+      "rivals.met": [
+        "{Rival} ont suivi leur propre route, et les deux compagnies ne se sont jamais recroisées.",
+        "{Rival} prirent d'autres routes, et d'autres querelles. Dans les tavernes, on parie encore sur celle des deux compagnies qui l'aurait emporté.",
+        "{Rival} avaient croisé la compagnie, et en gardent le souvenir d'une assez bonne soirée.",
+        "{Rival} sont toujours sur les routes. Ils avaient cru que la course durerait plus longtemps."
+      ],
+      "rivals.ahead": [
+        "{Rival} ont récolté la gloire qui revenait à la compagnie. Les chansons sont injustes.",
+        "{Rival} arrivèrent les premiers, et ne laissèrent personne l'oublier. Le nom de la compagnie figure dans leur chanson, au troisième couplet, mal prononcé.",
+        "{Rival} ont une statue. Un pigeon y habite, et la compagnie a toujours dit du bien de ce pigeon.",
+        "Quand on parle du prix, on cite les autres. Quand on parle de la route, on cite la compagnie. {Rival} ont proposé d'échanger, un soir."
+      ],
+      "rivals.behind": [
+        "{Rival} n’ont jamais rattrapé la compagnie, et leurs chansons parlent d’elle avec un peu plus de bienveillance chaque année.",
+        "{Rival} arrivaient partout juste après. Ils finirent par ouvrir une auberge, où l'on est toujours servi en second.",
+        "{Rival} ne pardonnèrent jamais à la compagnie d'être plus rapide, puis pardonnèrent, puis se vantèrent de l'avoir connue.",
+        "{Rival} apprirent que la course était finie bien après l'arrivée. Ils avaient continué à courir, au cas où."
+      ],
+      "rivals.beaten": [
+        "{Rival} se sont dispersés après leur dernière défaite. L’un d’eux offre encore à boire à la compagnie quand leurs routes se croisent.",
+        "{Rival} décrochèrent leur bannière après la dernière défaite. Elle fait une bonne nappe.",
+        "{Rival} disent aujourd'hui qu'ils ont laissé gagner la compagnie. Ils le disent avec conviction, et personne ne les contredit.",
+        "{Rival} n'ont jamais demandé de revanche. Ils ont demandé le nom du bottier de la compagnie."
+      ],
+      "rivals.glimpsed": [
+        "La compagnie aperçue sur la route ne fut jamais rencontrée. Certains disent qu’elle a atteint le prix la première ; personne n’en sait rien.",
+        "Il y avait une autre compagnie sur la route, vue de loin, un soir. On aurait bien voulu savoir ce qui les faisait rire.",
+        "De l'autre compagnie, il ne resta qu'un feu de camp encore tiède, et une question : qui suivait qui ?",
+        "Quelque part, {rival} racontent la même histoire avec d'autres héros. Ils la racontent plutôt bien."
+      ],
+      "rivals.fallen": [
+        "{Rival} ne se sont jamais remis de l’antre. Leur bannière pend aujourd’hui dans une taverne, et plus personne ne sait pourquoi.",
+        "{Rival} entrèrent les premiers, et ce fut tout. La compagnie a bu à leur santé plus souvent qu'à ses propres victoires.",
+        "On confond souvent les deux compagnies, aujourd'hui. {Rival} auraient détesté cela, et c'est peut-être la meilleure façon de se souvenir d'eux.",
+        "Il y a une deuxième pierre au bord de la route, et l'on peut y lire : {rival}. Quelqu'un la nettoie, et personne ne dit qui."
+      ],
+      "rivals.freed": [
+        "{Rival} n’ont jamais oublié qui a brisé leurs chaînes. Partout où l’on parle de la compagnie, ils lèvent leur coupe.",
+        "{Rival} doivent leur liberté à la compagnie, et le disent à tout le monde, sauf à elle.",
+        "{Rival} ont gardé un maillon de la chaîne. Il pend à leur bannière, et ils ne l'expliquent jamais.",
+        "Chaque hiver, un tonneau arrive, sans lettre. {Rival} nient tout, et demandent s'il était bon."
+      ],
+      "rivals.repaid": [
+        "{Rival} ont payé leur dette, et les deux compagnies se sont quittées d’égal à égal, ce qui est plus rare que l’amitié.",
+        "{Rival} sont quittes envers la compagnie, et regrettent un peu de ne plus rien lui devoir.",
+        "{Rival} et la compagnie ne se doivent plus rien. C'est à cela qu'on reconnaît les amis, dit quelqu'un, et personne ne trouve quoi répondre.",
+        "{Rival} lèvent encore la main quand les deux compagnies se croisent. Personne ne ralentit, et tout le monde sourit."
+      ],
+      "rivals.lost": [
+        "{Rival}, laissés enchaînés dans l’antre, n’ont jamais reparu. Certains soirs, la compagnie y pense encore.",
+        "{Rival} ne furent jamais retrouvés. Les chaînes, si, et elles étaient vides. Cela ne prouve rien, et la compagnie s'y accroche.",
+        "Il y avait dans l'antre une porte que la compagnie n'ouvrit pas. {Rival} étaient derrière.",
+        "On garde une table libre pour {rival}, à l'auberge où ils se vantaient. L'aubergiste dit que c'est à cause des courants d'air."
       ]
     }
   }

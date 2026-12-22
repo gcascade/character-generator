@@ -819,9 +819,24 @@ export type CampaignTexts = {
   /** Stage 5: what became of each member (`{name}`, `{title}`, `{friend}`). */
   epilogues: {
     fates: Record<Fate, Record<AlignmentPart, string[]>>;
-    title: string;
-    bond: string;
+    /** Spec 026: more lines for a living member, by class. */
+    classes: Record<CharacterClass, string[]>;
+    title: string[];
+    bond: string[];
+    /** Spec 026: the closest friend died on the road (`{friend}`). */
+    mourned: string[];
     heading: string;
+  };
+  /**
+   * Spec 026: the last act and the epilogue's facts. Keys of `options` and `told` are closing choices (`give.cast`,
+   * `amend.place`…), keys of `facts` are fact kinds; `{actor}` is the member it is about, `{villain}` its arc's adversary.
+   */
+  closing: {
+    prompts: Record<'holdings' | 'future', string[]>;
+    options: Record<string, string>;
+    told: Record<string, string[]>;
+    aftermath: Record<'road' | 'lair' | 'chains', string[]>;
+    facts: Record<string, string[]>;
   };
 };
 

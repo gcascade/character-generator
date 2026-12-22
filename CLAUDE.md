@@ -1052,6 +1052,26 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   of the outcome; fatigue adds up per member; a cost names the item's owner.
 - Tests `campaign.playtest2.test.ts`.
 
+## Campaign spec 026, stage 1: the last act and the epilogue (rules 34)
+
+- Specs in `specs/026-campaign-endings-legacy/` (later stages: the legacy of finished campaigns, the closed book).
+  `PLOT_RULES = 34`; rules-33 arcs are recorded in `src/content/__fixtures__/campaigns-026-rules33.json` and replayed
+  exactly. `hasLastAct` = rules ≥ 34.
+- Last act (`src/content/campaignClosing.ts`): `retire` (or the choice at an arc end, or `end` after the hand's arc) opens
+  it instead of ending the campaign; mid-arc it records the reserved choice `CLOSE_CHOICE` (99). `state.closing`
+  (`step` farewell → holdings → future, replayed) after `evening-*` announcements (`announce-evening-*`, per voice). The
+  farewell is a camp talk (`camp: 'farewell'`, never drawn elsewhere, start `open`, maybe `last`) between `farewellPair`;
+  `closing` decisions follow (two to four cards, no roll, `OptionView.about`). `campaign.retired` / `ending: 'retired'`
+  come only when it is over: tests play it with `retireThrough`. `ArcEnd` asks to confirm; keys never retire.
+- Epilogue: `factsOf(campaign, state)` (`src/content/campaignFacts.ts`, no language) gives typed facts with a chapter and
+  a weight (`tuning.closing.weights`, `budget`); `epilogueChapters` (`campaignEpilogue.ts`) words them (locale
+  `closing.facts`) by chapters: fall (game over, `aftermathOf`), company, adversaries, people, places, members. Rendering
+  only, every rules version. A traitor never unmasked is told as the ally they passed for (`cast.doubt`); hidden rivals
+  and discontent are never facts. No line is said twice in an epilogue (`fresh`); a bond is told once per pair.
+- UI: `EpilogueView` (page, `Journal`, `SharedArc`); chronicles have `lastAct` and `epilogue` chapters. Stubs
+  `closingCampaign(step)`, `finishedCampaign()`, `retireThrough`, `markLines`; tests `campaign.closing.test.ts`,
+  `campaign.closing.sim.test.ts` (100 campaigns: under one line in ten shared by two epilogues in a row).
+
 ## Campaign art (maintainer feedback)
 
 - Painted once with Cloudflare Workers AI (FLUX.2 klein, prompts kept outside the repo), WebP under `public/images/`:
