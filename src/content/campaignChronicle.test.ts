@@ -5,22 +5,18 @@ import {
   korvusBlackiron,
 } from '../../test/stubs/Character.stubs';
 import type { CampaignState } from '../types/campaign';
-import { choose, replay, retire, startCampaign, startState } from './campaign';
+import { choose, replay, startCampaign, startState } from './campaign';
 import { CAMPAIGN_TEXTS } from './data';
 import { chronicleHtml, chronicleOf, chronicleText } from './campaignChronicle';
 import { escapeHtml } from './arenaChronicle';
 import { exitOf, leavingLine, settingOf } from './campaignText';
 import {
   endedArcCampaign,
+  retireThrough,
   travelledCampaign,
 } from '../../test/stubs/Campaign.stubs';
 import { questOf } from './campaignQuest';
-import {
-  epilogueOf,
-  fateOf,
-  handEpilogue,
-  marksEpilogue,
-} from './campaignEpilogue';
+import { epilogueChapters, epilogueOf, fateOf } from './campaignEpilogue';
 import { createRandom } from './random';
 
 /** A campaign played through two arcs, then retired. */
@@ -44,7 +40,7 @@ const finished = (seed = 'chronicle') => {
     const open = state.pending.options.filter((o) => o.available);
     ({ campaign, state } = choose(campaign, state, random.pick(open).index));
   }
-  return retire(campaign, state);
+  return retireThrough(campaign, state);
 };
 
 describe('campaign chronicle (spec 018 US4)', () => {
@@ -54,7 +50,12 @@ describe('campaign chronicle (spec 018 US4)', () => {
       const { campaign, state } = finished();
       const chronicle = chronicleOf(campaign, state, locale);
       expect(chronicle.arcs.length).toBe(state.arc + 1);
-      const lines = chronicle.arcs.flatMap((a) => a.lines);
+      // Spec 026: the last act is told after the arcs.
+      expect(chronicle.lastAct?.lines.length).toBeGreaterThan(2);
+      const lines = [
+        ...chronicle.arcs.flatMap((a) => a.lines),
+        ...chronicle.lastAct!.lines,
+      ];
       const situations = state.history.filter((e) => e.kind === 'situation');
       expect(lines.filter((l) => l.kind === 'choice')).toHaveLength(
         situations.length,
@@ -69,12 +70,16 @@ describe('campaign chronicle (spec 018 US4)', () => {
         expect(line.text).not.toMatch(/\{\w+\}|undefined/);
       }
       expect(chronicle.ending).toBeTruthy();
-      // One paragraph per member, and one for the marks the company left behind (debts, standing…).
-      // Spec 023 stage 3: and one for the hidden hand, once a trace of it was found.
-      const marks = marksEpilogue(campaign, state, locale).length ? 1 : 0;
-      const hand = handEpilogue(campaign, state, locale) ? 1 : 0;
-      expect(chronicle.epilogue).toHaveLength(
-        state.order.length + marks + hand,
+      // Spec 026: the epilogue by chapters, every member in the last one.
+      expect(
+        chronicle.epilogue.map((c) => c.paragraphs.map((p) => p.text)),
+      ).toEqual(
+        epilogueChapters(campaign, state, locale).map((c) =>
+          c.paragraphs.map((p) => p.text),
+        ),
+      );
+      expect(chronicle.epilogue.at(-1)!.paragraphs).toHaveLength(
+        state.order.length,
       );
       expect(chronicle.facts.length).toBeGreaterThanOrEqual(5);
       const text = chronicleText(chronicle);

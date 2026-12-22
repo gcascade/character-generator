@@ -210,6 +210,7 @@ export const campKind = (
       k.shared * shared +
       k.event * count('silence'),
     council,
+    farewell: 0,
   };
   const total = CAMP_KINDS.reduce((sum, kind) => sum + weights[kind], 0);
   let roll = random.next() * total;

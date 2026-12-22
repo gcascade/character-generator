@@ -7,9 +7,11 @@ import { DataProvider } from '@Contexts/DataContext';
 import { PartyProvider } from '@Contexts/PartyContext';
 import {
   bargainCampaign,
+  closingCampaign,
   coldCampaign,
   duelCampaign,
   fateCampaign,
+  finishedCampaign,
   fledCampaign,
   nightCampaign,
   playedCampaign,
@@ -34,7 +36,10 @@ type PageProps = {
     | 'bargain'
     | 'fled'
     | 'toll'
-    | 'night';
+    | 'night'
+    | 'farewell'
+    | 'holdings'
+    | 'finished';
 };
 
 const CAMPAIGNS: Record<PageProps['state'], () => { campaign: CampaignData }> =
@@ -49,6 +54,9 @@ const CAMPAIGNS: Record<PageProps['state'], () => { campaign: CampaignData }> =
     fled: () => fledCampaign(),
     toll: () => tollCampaign(),
     night: () => nightCampaign(),
+    farewell: () => closingCampaign('farewell'),
+    holdings: () => closingCampaign('holdings', 60),
+    finished: () => finishedCampaign(90),
   };
 
 /**
@@ -119,6 +127,15 @@ export const Toll: Story = { args: { state: 'toll' } };
 
 /** Spec 021 stage 3: a watch night that asks something. */
 export const Night: Story = { args: { state: 'night' } };
+
+/** Spec 026: the last evening, two members saying farewell. */
+export const Farewell: Story = { args: { state: 'farewell' } };
+
+/** Spec 026: what the company does with what it holds. */
+export const Holdings: Story = { args: { state: 'holdings' } };
+
+/** Spec 026: the campaign is over, its epilogue told by chapters. */
+export const Finished: Story = { args: { state: 'finished' } };
 
 /** The same scene on a phone: the tab bar holds the sections. */
 export const Phone: Story = {

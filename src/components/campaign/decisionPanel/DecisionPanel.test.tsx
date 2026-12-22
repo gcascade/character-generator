@@ -179,10 +179,19 @@ describe('DecisionPanel (spec 018)', () => {
     await userEvent.click(
       screen.getByRole('button', { name: 'Retire the company' }),
     );
-    expect(onChoose).toHaveBeenCalledWith(1);
+    // Spec 026: it asks once more, and one can still go back.
+    expect(onChoose).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole('button', { name: 'Not yet' }));
     expect(
       screen.getByRole('button', { name: 'Set out again' }),
     ).toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Retire the company' }),
+    );
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Retire for good' }),
+    );
+    expect(onChoose).toHaveBeenCalledWith(1);
   });
 
   it("lists the town's own buildings, then the way out (stage 3)", async () => {

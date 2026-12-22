@@ -658,9 +658,11 @@ describe('campaign content (spec 018)', () => {
       // Maintainer feedback: "les Rapides jumeaux disparaît". Wild places may be plural ("the Twin Rapids"); only
       // town lines (always one town) may use a place as a subject.
       const townOnly =
-        /^(narrator\.\w+\.announce-(lair-town|hand-turnTown)|standing\.|marks\.standing\.|openings\.placeScenes\.town)/;
+        /^(narrator\.\w+\.announce-(lair-town|hand-turnTown)|standing\.|marks\.standing\.|openings\.placeScenes\.town|closing\.(facts|told|options)\.(town|lair|give\.place|amend\.place))/;
       const after = new Set(
-        'behind far with and to as derrière loin avec à tandis'.split(' '),
+        'behind far with and to as in on for around derrière loin avec à tandis en au sur pour tout'.split(
+          ' ',
+        ),
       );
       const strings = (o: unknown, path: string): [string, string][] =>
         typeof o === 'string'
@@ -764,8 +766,17 @@ describe('campaign content (spec 018)', () => {
             for (const line of lines) expect(line).toContain('{name}');
           }
         }
-        expect(locale.epilogues.title).toContain('{title}');
-        expect(locale.epilogues.bond).toContain('{friend}');
+        // Spec 026: several wordings, so two members never sound alike.
+        const { title, bond, mourned, classes } = locale.epilogues;
+        expect(title.length).toBeGreaterThanOrEqual(8);
+        expect(bond.length).toBeGreaterThanOrEqual(8);
+        for (const line of title) expect(line).toContain('{title}');
+        for (const line of [...bond, ...mourned])
+          expect(line).toContain('{friend}');
+        for (const c of Object.values(CharacterClasses)) {
+          expect(classes[c].length, c).toBeGreaterThanOrEqual(2);
+          for (const line of classes[c]) expect(line).toContain('{name}');
+        }
         expect(locale.titles.bane).toContain('{villain}');
         expect(locale.titles.veteran).toBeTruthy();
         expect(locale.titles.lastStanding).toBeTruthy();
@@ -995,7 +1006,10 @@ describe('campaign content, stage 3 (spec 020): exits, leavings, settings', () =
     'gives every scene an exit for each outcome that ends it, in %s (SC-003)',
     (locale) => {
       const texts = locales[locale];
-      for (const s of situations.filter((s) => s.kind !== 'climax')) {
+      // The last evening's farewell ends on its own words (spec 026).
+      for (const s of situations.filter(
+        (s) => s.kind !== 'climax' && s.camp !== 'farewell',
+      )) {
         const exits = texts.situations[s.id].exits ?? {};
         for (const [option, outcome] of endings(s)) {
           const override = exits[option];
@@ -1875,7 +1889,7 @@ describe('campaign content, spec 025: camp talks', () => {
     }
     for (const s of talks.filter((x) => x.pair)) {
       const pair = s.pair!;
-      expect(s.since, s.id).toBe(32);
+      expect(s.since, s.id).toBe(s.camp === 'farewell' ? 34 : 32);
       for (const c of pair.classes ?? []) expect(classes, s.id).toContain(c);
       for (const p of pair.alignments ?? [])
         expect(['lawful', 'chaotic', 'good', 'evil'], s.id).toContain(p);
@@ -1932,4 +1946,63 @@ describe('second playtest (rules 33)', () => {
         expect(lines.length).toBeGreaterThanOrEqual(3);
     }
   });
+});
+
+describe('the last act and the epilogue (spec 026)', () => {
+  const locales = { en: CAMPAIGN_TEXTS.en, fr: CAMPAIGN_TEXTS.fr };
+  const talks = situations.filter((s) => s.camp === 'farewell');
+
+  it('says farewell in at most two replies, none of them rolled', () => {
+    expect(talks.length).toBeGreaterThanOrEqual(8);
+    for (const s of talks) {
+      expect(s.since, s.id).toBe(34);
+      expect(s.start, s.id).toBe('open');
+      for (const [id, node] of Object.entries(s.nodes)) {
+        expect(node.options.length, s.id).toBeGreaterThanOrEqual(2);
+        for (const o of node.options) {
+          expect(o.skill, s.id).toBeUndefined();
+          expect(Object.keys(o.outcomes), s.id).toEqual(['auto']);
+          expect(o.outcomes.auto!.next, s.id).toBe(
+            id === 'open' ? o.outcomes.auto!.next : undefined,
+          );
+        }
+      }
+    }
+  });
+
+  it.each(['en', 'fr'] as const)(
+    'has several wordings of every fact, choice and evening in %s, without a digit',
+    (locale) => {
+      const { closing, narrator } = locales[locale];
+      const weights = CAMPAIGN.tuning.closing!.weights;
+      for (const kind of Object.keys(weights).filter((k) => k !== 'hand'))
+        expect(closing.facts[kind]?.length, kind).toBeGreaterThanOrEqual(4);
+      for (const kind of Object.keys(closing.facts))
+        expect(weights[kind], kind).toBeGreaterThan(0);
+      for (const kind of ['foe.broken', 'foe.escaped', 'cast.friend'])
+        expect(closing.facts[kind].length, kind).toBeGreaterThanOrEqual(8);
+      for (const key of Object.keys(closing.options))
+        expect(closing.told[key]?.length, key).toBeGreaterThanOrEqual(2);
+      for (const lines of [
+        ...Object.values(closing.prompts),
+        ...Object.values(closing.aftermath),
+      ])
+        expect(lines.length).toBeGreaterThanOrEqual(4);
+      for (const evening of [
+        'won',
+        'bitter',
+        'lost',
+        'unfinished',
+        'hand-won',
+        'hand-lost',
+      ] as const)
+        for (const voice of ['classic', 'epic', 'sarcastic'])
+          expect(
+            narrator[voice][`announce-evening-${evening}`]?.length,
+            `${voice} ${evening}`,
+          ).toBeGreaterThanOrEqual(1);
+      for (const [path, text] of strings(closing))
+        expect(text, path).not.toMatch(/\d/);
+    },
+  );
 });

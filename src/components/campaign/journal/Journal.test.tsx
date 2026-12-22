@@ -2,11 +2,12 @@ import {
   leavingCampaign,
   hungryCampaign,
   playedCampaign,
+  retireThrough,
   shopCampaign,
 } from '@Test/stubs/Campaign.stubs';
 import { render, screen, within } from '@testing-library/react';
 import React from 'react';
-import { retire, step } from '../../../content/campaign';
+import { step } from '../../../content/campaign';
 import { epilogueOf } from '../../../content/campaignEpilogue';
 import {
   exitOf,
@@ -52,7 +53,7 @@ describe('Journal (spec 018)', () => {
 
   it('tells what became of everyone once the campaign is over (stage 5)', () => {
     const played = playedCampaign(3);
-    const { campaign, state } = retire(played.campaign, played.state);
+    const { campaign, state } = retireThrough(played.campaign, played.state);
     render(<Journal campaign={campaign} state={state} />);
     const section = screen.getByRole('region', { name: 'What became of them' });
     for (const epilogue of epilogueOf(campaign, state, 'en')) {

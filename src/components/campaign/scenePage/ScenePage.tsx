@@ -96,12 +96,15 @@ const ScenePage: FC<ScenePageProps> = ({ campaign, state, children }) => {
   const BuildingIcon = building ? BUILDING_ICONS[building] : undefined;
   // Spec 021 stage 6: the district the company walks in, in a large town.
   const district = state.town?.district;
-  const danger = dangerHere(state);
+  const danger = state.closing ? 'low' : dangerHere(state);
   const sky =
     state.pending?.kind === 'situation' ? state.situation?.sky : undefined;
   // Maintainer feedback: painted art. The place's banner (a camp's at night), and on the right the building, the
   // adversary at the confrontation, else the map's icon.
-  const night = ['watch', 'camp', 'night'].includes(state.pending?.kind ?? '');
+  const night =
+    ['watch', 'camp', 'night'].includes(state.pending?.kind ?? '') ||
+    // Spec 026: the last evening's fire.
+    state.closing?.step === 'farewell';
   const banner =
     (night && campArt(campaign.seed, state.arc, state.act)) ||
     sceneArt(campaign.seed, place);

@@ -28,7 +28,9 @@ export const foodDays = (state: CampaignState) =>
 export const lastChoice = (state: CampaignState) => {
   for (let i = state.history.length - 1; i >= 0; i--) {
     const entry = state.history[i];
-    if (entry.kind === 'arcEnd') return undefined;
+    // Spec 026: the last evening answers no scene.
+    if (entry.kind === 'arcEnd' || entry.announce?.startsWith('evening-'))
+      return undefined;
     if (entry.kind !== 'announcement') return { entry, at: i };
   }
   return undefined;

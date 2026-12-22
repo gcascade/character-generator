@@ -321,7 +321,7 @@ export const startCamp = (
   state: CampaignState,
   campaign: Campaign,
   camp: NonNullable<ReturnType<typeof campFor>>,
-  after: { act?: Act },
+  after: { act?: Act; closing?: true },
 ) => {
   const rules = rulesOf(campaign, state.arc);
   const scenes = CAMP_SCENES.filter(

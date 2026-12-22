@@ -7,6 +7,7 @@ import {
   dialogueCampaign,
   skyCampaign,
   vigilCampaign,
+  retireThrough,
 } from '../../../test/stubs/Campaign.stubs';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -36,7 +37,6 @@ import { createRandom, withSeededRandom } from '../../content/random';
 import { saveCampaigns } from '../../content/storedCampaigns';
 import { epilogueOf } from '../../content/campaignEpilogue';
 import { CAMPAIGN_PREFIX, encodeCampaignArc } from '../../content/share';
-import { retire } from '../../content/campaign';
 import { ArenaProvider } from '../../contexts/ArenaContext';
 import { CampaignProvider } from '../../contexts/CampaignContext';
 import { AlertManagerProvider } from '../../contexts/AlertManagerContext';
@@ -104,6 +104,16 @@ const options = async () => {
   if (showAll) await userEvent.click(showAll);
   const panel = screen.getByRole('region', {
     name: 'What does the company do?',
+  });
+  return within(panel).getAllByRole('button');
+};
+
+/** The options of the last act, once its text is shown (its two last choices have titles of their own). */
+const closingOptions = async () => {
+  const showAll = screen.queryByRole('button', { name: 'Show the whole text' });
+  if (showAll) await userEvent.click(showAll);
+  const panel = screen.getByRole('region', {
+    name: /What does the company do|What becomes of all this|Where does the road end/,
   });
   return within(panel).getAllByRole('button');
 };
@@ -492,6 +502,13 @@ describe('Campaign page (spec 018)', () => {
     await userEvent.click(
       screen.getByRole('button', { name: 'Retire for good' }),
     );
+    // Spec 026: the last evening, a farewell and its two choices come first.
+    for (
+      let n = 0;
+      n < 4 && !screen.queryByText('The company has retired');
+      n++
+    )
+      await userEvent.click((await closingOptions())[0]);
     expect(screen.getByText('The company has retired')).toBeInTheDocument();
   });
 
@@ -566,7 +583,7 @@ describe('Campaign page (spec 018)', () => {
 
   it('tells what became of everyone after the last word (stage 5)', async () => {
     const started = startCampaign(company(), 'epilogue');
-    const { campaign, state } = retire(started, startState(started));
+    const { campaign, state } = retireThrough(started, startState(started));
     saveCampaigns({ campaigns: [campaign], npcUse: {} });
     renderPage(`/campaign/${campaign.id}`);
     const showAll = screen.queryByRole('button', {

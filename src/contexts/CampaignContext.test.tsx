@@ -23,6 +23,13 @@ const company = () =>
     generateRandomCharacter(),
   ]);
 
+/** Retires the company and plays its last act through (spec 026). */
+const playOut = (result: { current: ReturnType<typeof useCampaign> }) => {
+  act(() => result.current.retire());
+  while (result.current.current!.state.pending)
+    act(() => result.current.choose(0));
+};
+
 describe('CampaignProvider (spec 018)', () => {
   afterEach(() => localStorage.clear());
 
@@ -80,7 +87,7 @@ describe('CampaignProvider (spec 018)', () => {
     act(() => {
       id = result.current.start(company());
     });
-    act(() => result.current.retire());
+    playOut(result);
     expect(result.current.current!.state.ending).toBe('retired');
     expect(result.current.campaigns[0].retired).toBe(true);
     act(() => result.current.open('nope'));
@@ -112,7 +119,7 @@ describe('CampaignProvider (spec 018)', () => {
     const fromCollection = cast.filter((c) => c.sourceId);
     expect(fromCollection.length).toBeGreaterThan(0);
     expect(fromCollection.length).toBeLessThanOrEqual(cast.length / 2);
-    act(() => result.current.retire());
+    playOut(result);
     expect(result.current.recordOf('saved-0')?.arcs).toBe(1);
     unmount();
     const stored = parseStoredCampaigns(localStorage.getItem(CAMPAIGNS_KEY));

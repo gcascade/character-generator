@@ -20837,6 +20837,380 @@
         "The embers settle, and the night goes on.",
         "Someone feeds the fire one last time. The dark is quiet again."
       ]
+    },
+    "camp-farewell-embers": {
+      "nodes": {
+        "open": {
+          "text": "The others have gone to look at the sky, or pretend to. {actor} and {other} stay by the fire with a kettle that nobody has filled again. For once, there is no watch to set. It feels like forgetting something.",
+          "dialogue": [
+            [
+              "other",
+              "“Tomorrow I shall wake up and look for my boots, and then remember.”"
+            ],
+            ["other", "“What will you do with yourself, without all this?”"]
+          ],
+          "options": {
+            "o-plan": "“I have not dared to think about it. And you?”",
+            "o-miss": "“Miss it. Miss you, mostly.”",
+            "o-sleep": "“Sleep. For a year.”"
+          },
+          "outcomes": {
+            "o-plan": {
+              "auto": "{other} laughs, for the first time that evening. So there are two of them."
+            },
+            "o-miss": {
+              "auto": "{other} looks at the fire for a while. It was not a thing one could answer quickly."
+            },
+            "o-sleep": {
+              "auto": "{other} nods, and lifts the empty kettle like a cup. They say good night as on any other night, and it is a way of saying the rest."
+            }
+          }
+        },
+        "last": {
+          "text": "{other} pokes at the embers with a stick that has seen better days. Something else wants to be said.",
+          "dialogue": [
+            ["other", "“One more thing.”"],
+            ["other", "“If you ever hear that I need help, will you come?”"]
+          ],
+          "options": {
+            "x-come": "“Before you have finished asking.”",
+            "x-write": "“Write to me first. I want to know what I am walking into.”"
+          },
+          "outcomes": {
+            "x-come": {
+              "auto": "{other} says nothing, and holds out a hand. {actor} takes it, and neither lets go at once."
+            },
+            "x-write": {
+              "auto": "{other} bursts out laughing. After all these roads, a little caution is almost a declaration."
+            }
+          }
+        }
+      }
+    },
+    "camp-farewell-boots": {
+      "nodes": {
+        "open": {
+          "text": "{other} is mending a boot, which makes no sense any more. {actor} sits down beside the needle and the thread. The leather has been sewn up so often that nothing of the first pair is left. The fire is good, and the evening is long.",
+          "dialogue": [
+            ["other", "“I could throw them away now.”"],
+            [
+              "other",
+              "“They have walked further than anyone I know. Except you.”"
+            ]
+          ],
+          "options": {
+            "o-keep": "“Give me one, then, and keep the other.”",
+            "o-count": "“Do you remember where that hole comes from?”",
+            "o-hush": "“…” (hold the lamp a little closer)"
+          },
+          "outcomes": {
+            "o-keep": {
+              "auto": "{other} thinks it is a joke, then sees that it is not. The boot changes hands, and nobody will ever wear it again."
+            },
+            "o-count": {
+              "auto": "{other} remembers, of course. The story takes a while, and is not quite the one {actor} remembers."
+            },
+            "o-hush": {
+              "auto": "{actor} holds the light, and {other} finishes the seam. Not one word is spoken, and both will remember it."
+            }
+          }
+        },
+        "last": {
+          "text": "The thread is cut, and the boot is set by the fire to dry. {other} does not get up.",
+          "dialogue": [
+            ["other", "“Before you go to sleep.”"],
+            ["other", "“We were not so bad at this, were we?”"]
+          ],
+          "options": {
+            "x-good": "“You were better than that.”",
+            "x-alive": "“We are here. That is all I ask of a plan.”"
+          },
+          "outcomes": {
+            "x-good": {
+              "auto": "{other} shrugs, very badly. The compliment will be repeated for years, always as a joke."
+            },
+            "x-alive": {
+              "auto": "{other} raises the needle in salute. It is as good an epitaph as any, and nobody needs one yet."
+            }
+          }
+        }
+      }
+    },
+    "camp-farewell-strap": {
+      "nodes": {
+        "open": {
+          "text": "Someone has scratched the names of the company into an old pack strap, one after the other. {other} holds it out to {actor} across the fire. A few letters are nearly gone. There is still room at the end.",
+          "dialogue": [
+            ["other", "“Someone should keep this.”"],
+            ["other", "“And I do not trust myself. I lose everything.”"]
+          ],
+          "options": {
+            "o-take": "“I will keep it. You can come and look at it.”",
+            "o-burn": "“Burn it. What we did does not need a strap.”",
+            "o-cut": "“Cut it. A piece for each of us.”"
+          },
+          "outcomes": {
+            "o-take": {
+              "auto": "{other} lets go of the strap a little late. It is a light thing to carry, and it is not."
+            },
+            "o-burn": {
+              "auto": "{other} takes it back, and closes a hand on it. It will not be burned. It will not be shown to {actor} again either."
+            },
+            "o-cut": {
+              "auto": "The knife goes through the leather, name after name. Later, each of them will find that they have been given someone else’s."
+            }
+          }
+        },
+        "last": {
+          "text": "{other} looks at the end of the strap, where the leather is bare. The knife is still on the ground.",
+          "dialogue": [
+            ["other", "“There is room left.”"],
+            ["other", "“Do you think anyone will add a name after ours?”"]
+          ],
+          "options": {
+            "x-hope": "“I shall leave the knife next to it.”",
+            "x-no": "“I hope nobody ever needs to.”"
+          },
+          "outcomes": {
+            "x-hope": {
+              "auto": "{other} likes the idea so much that nothing needs to be added. The fire settles, and the evening with it."
+            },
+            "x-no": {
+              "auto": "{other} thinks about it, and nods slowly. It is the kindest wish anyone has made in a long time."
+            }
+          }
+        }
+      }
+    },
+    "camp-farewell-close": {
+      "nodes": {
+        "open": {
+          "text": "They have shared so many fires that they no longer choose their places. {other} leaves room on the left, and {actor} sits there without looking. Everything has been said between them, or nearly. That is what makes tonight hard.",
+          "dialogue": [
+            ["other", "“I had prepared something to say. It was very good.”"],
+            ["other", "“I have forgotten all of it.”"]
+          ],
+          "options": {
+            "o-say": "“Then say it badly.”",
+            "o-know": "“I know. Me too.”",
+            "o-joke": "“Was I in it? Then it was very good.”"
+          },
+          "outcomes": {
+            "o-say": {
+              "auto": "{other} takes a breath, and tries. It comes out in the wrong order, and every word of it is true."
+            },
+            "o-know": {
+              "auto": "They stay shoulder to shoulder until the fire is low. In years to come, neither will be able to say who fell asleep first."
+            },
+            "o-joke": {
+              "auto": "{other} throws a twig, and misses on purpose. They laugh too loudly, and somebody in the dark tells them to be quiet."
+            }
+          }
+        },
+        "last": {
+          "text": "{other} dries an eye, and blames the smoke. The smoke is going the other way.",
+          "dialogue": [
+            ["other", "“Letters are not the same.”"],
+            ["other", "“You will not disappear, will you?”"]
+          ],
+          "options": {
+            "x-never": "“You could not lose me if you tried.”",
+            "x-truth": "“Sometimes, a little. Come and find me.”"
+          },
+          "outcomes": {
+            "x-never": {
+              "auto": "{other} believes it, and is right to. The rest of the evening is as easy as the first ones."
+            },
+            "x-truth": {
+              "auto": "{other} promises, as one promises to do something quite ordinary. It is the better promise of the two."
+            }
+          }
+        }
+      }
+    },
+    "camp-farewell-strained": {
+      "nodes": {
+        "open": {
+          "text": "There is a whole fire between them, and it is not by chance. {actor} and {other} have spent weeks saying only what was needed. Tomorrow even that will not be needed. {other} speaks first, which costs something.",
+          "dialogue": [
+            ["other", "“We never got on, you and I.”"],
+            ["other", "“I would rather not leave it at that.”"]
+          ],
+          "options": {
+            "o-mend": "“Nor would I. I was hard on you.”",
+            "o-truth": "“We got on well enough to stay alive.”",
+            "o-cold": "“Leave it. It is late.”"
+          },
+          "outcomes": {
+            "o-mend": {
+              "auto": "{other} looks up. Whatever was expected, it was not that."
+            },
+            "o-truth": {
+              "auto": "{other} turns that over, and finds nothing to object to. It is not friendship. It is not nothing either."
+            },
+            "o-cold": {
+              "auto": "{other} nods, and looks elsewhere. The offer will not be made twice, and both of them know it."
+            }
+          }
+        },
+        "last": {
+          "text": "{other} comes around the fire, slowly, and sits down at a cautious distance. The wood cracks, and neither of them jumps.",
+          "dialogue": [
+            ["other", "“That makes two of us.”"],
+            ["other", "“I was wrong too. More than once.”"]
+          ],
+          "options": {
+            "x-peace": "“Then we are even. Pass me the bottle.”",
+            "x-count": "“How many times, exactly?”"
+          },
+          "outcomes": {
+            "x-peace": {
+              "auto": "{other} passes it. It is bad wine, and the best they have ever drunk together, since it is the first."
+            },
+            "x-count": {
+              "auto": "There is a dangerous silence. Then {other} snorts, and the two of them count, and it takes half the night."
+            }
+          }
+        }
+      }
+    },
+    "camp-farewell-rescue": {
+      "nodes": {
+        "open": {
+          "text": "{other} keeps a hand on an old bruise that no longer hurts. There was a day when one of them pulled the other out of the worst, and neither has spoken of it since. {actor} remembers the weight, the noise, the mud. Tonight it is sitting by the fire with them.",
+          "dialogue": [
+            ["other", "“We never talked about that day.”"],
+            ["other", "“I think of it when I cannot sleep. It helps.”"]
+          ],
+          "options": {
+            "o-same": "“It helps you? It keeps me awake.”",
+            "o-debt": "“We owe each other nothing, you know.”",
+            "o-hush": "“…” (add a branch to the fire)"
+          },
+          "outcomes": {
+            "o-same": {
+              "auto": "{other} turns around, surprised. They had been carrying the same day by its two ends."
+            },
+            "o-debt": {
+              "auto": "{other} agrees, and does not believe a word of it. Neither does {actor}."
+            },
+            "o-hush": {
+              "auto": "The flame takes, and lights both their faces. There are thanks that are better left without words."
+            }
+          }
+        },
+        "last": {
+          "text": "{other} picks up a pebble, and turns it over as if something were written underneath. There is nothing.",
+          "dialogue": [
+            ["other", "“It could have been the other way round.”"],
+            ["other", "“Would you do it again?”"]
+          ],
+          "options": {
+            "x-yes": "“Without even taking off my pack.”",
+            "x-better": "“Yes, but with less mud.”"
+          },
+          "outcomes": {
+            "x-yes": {
+              "auto": "{other} puts the pebble away in a pocket. It will still be there years from now."
+            },
+            "x-better": {
+              "auto": "They laugh until it hurts, bruise included. It was high time."
+            }
+          }
+        }
+      }
+    },
+    "camp-farewell-grief": {
+      "nodes": {
+        "open": {
+          "text": "There is a gap in the circle, and nobody has filled it by moving closer. {actor} looks at it, and {other} looks at {actor} looking. They both loved someone who is not here. The fire crackles in the place where that voice used to be.",
+          "dialogue": [
+            ["other", "“I keep saving the end of the bread.”"],
+            ["other", "“I do not know what to do with it.”"]
+          ],
+          "options": {
+            "o-share": "“Let us eat it. Half each.”",
+            "o-tell": "“Tell me something I do not know about those days.”",
+            "o-away": "“…” (look at the sky)"
+          },
+          "outcomes": {
+            "o-share": {
+              "auto": "The crust is hard, and they chew for a long time. It is a little like speaking."
+            },
+            "o-tell": {
+              "auto": "{other} hunts for a story, finds one, and laughs before it has even begun. For a while there are three of them."
+            },
+            "o-away": {
+              "auto": "{other} looks up too. They stay like that until their necks ache, and nobody has to say the name."
+            }
+          }
+        },
+        "last": {
+          "text": "{other} brushes the crumbs from both hands into the fire, carefully. They burn at once.",
+          "dialogue": [
+            ["other", "“I am afraid of one thing.”"],
+            ["other", "“You will not let me forget the voice?”"]
+          ],
+          "options": {
+            "x-no": "“I do it rather well. Listen.”",
+            "x-both": "“We shall forget it together, slowly. It is allowed.”"
+          },
+          "outcomes": {
+            "x-no": {
+              "auto": "It is a terrible imitation. {other} asks for it again, twice."
+            },
+            "x-both": {
+              "auto": "{other} closes both eyes and nods. It was the thing that needed saying, and it hurts just as it should."
+            }
+          }
+        }
+      }
+    },
+    "camp-farewell-offence": {
+      "nodes": {
+        "open": {
+          "text": "{other} has been turning a sentence over all evening, and it shows. There was a choice, some way back, that one of them made and the other could not swallow. They went on walking all the same. Now that there is nowhere left to walk, it comes back.",
+          "dialogue": [
+            ["other", "“I said nothing at the time. I should have.”"],
+            ["other", "“That was not us, what we did that day.”"]
+          ],
+          "options": {
+            "o-sorry": "“No, it was not. I think of it too.”",
+            "o-stand": "“I would do the same again.”",
+            "o-late": "“You are telling me now. That counts.”"
+          },
+          "outcomes": {
+            "o-sorry": {
+              "auto": "{other} breathes out, slowly. A weight is easier to put down when two people are holding it."
+            },
+            "o-stand": {
+              "auto": "{other} looks at {actor} for a long time, then at the fire. At least it has been said, and at least there is no road left to share."
+            },
+            "o-late": {
+              "auto": "{other} had not seen it that way. They do not settle the matter, but they stop carrying it separately."
+            }
+          }
+        },
+        "last": {
+          "text": "The fire has gone down, and it is easier to speak without seeing faces. {other} has not finished.",
+          "dialogue": [
+            ["other", "“We did some good things, too.”"],
+            ["other", "“Do you think we made up for it, since?”"]
+          ],
+          "options": {
+            "x-try": "“Not yet. We have the rest of our lives.”",
+            "x-yes": "“Yes. A long time ago.”"
+          },
+          "outcomes": {
+            "x-try": {
+              "auto": "{other} laughs under the breath. As a programme it is a heavy one, and it will do."
+            },
+            "x-yes": {
+              "auto": "{other} knows that it is a kindness, and takes it as one. Not every truth has to be the last word."
+            }
+          }
+        }
+      }
     }
   },
   "villains": {
@@ -21521,6 +21895,55 @@
       ],
       "announce-rival-returns": [
         "{npc} is on the company’s road again. Some quarrels do not end with mercy."
+      ],
+      "announce-evening-won": [
+        "The last fight is won, and nobody reaches for a map. The company stops near {place}, lights a fire bigger than it needs, and knows without saying it that this is the last one.",
+        "It is over, and it is won. That evening, {place} behind them, they sit down together and let the silence be a good one.",
+        "Word of the victory has already left without them. The company stays where it is, one evening more, to be only itself.",
+        "There is wine tonight, and nobody asks where it comes from. {villain} will trouble no one tomorrow, and tomorrow the road can do without the company."
+      ],
+      "announce-evening-bitter": [
+        "It is won, and it cost what it cost. The company makes camp near {place}, and there is more room around the fire than anyone would like.",
+        "Nobody cheers tonight. What had to be done is done, and the company sits down for one last evening with the price of it.",
+        "People thanked them on the road, and they did not know what to answer. That evening they put down their packs, and do not plan to pick them up again.",
+        "The song that will be made of it will leave out the worst. Tonight, by the last fire, the company remembers all of it."
+      ],
+      "announce-evening-lost": [
+        "The last hunt did not end the way they had sworn it would. That evening, with {place} in the distance, the company lights a fire and admits it will not light another together.",
+        "There is no shame in stopping, they tell each other. It takes them most of the evening to believe it.",
+        "{villain} was not brought down, not by them. The company sits by a small fire, and nobody proposes a plan.",
+        "They have lost before, and set out again before. Tonight they look at each other and know they will not."
+      ],
+      "announce-evening-unfinished": [
+        "The hunt is not over, but the company is. Somewhere between two trails, near {place}, they stop walking, and nobody asks why.",
+        "{villain} is still out there. Tonight the company lets the trail go cold, and lights a fire where it stands.",
+        "Someone puts down a pack in the middle of the road, and the others do the same. The rest of this hunt will belong to someone else.",
+        "They could have gone on. They say so several times that evening, by a fire they let burn for a long while."
+      ],
+      "announce-evening-hand-won": [
+        "{villain} pulls no strings any more. The company sits down near {place}, and for the first time since it set out, nobody looks over a shoulder.",
+        "All those roads led to one name, and the name is dealt with. That evening the fire is only a fire, and the shadows are only shadows.",
+        "There is nobody left to hunt behind the one they hunted. It takes the company a whole evening to understand what that means."
+      ],
+      "announce-evening-hand-lost": [
+        "They came as far as anyone ever will. {villain} is still standing, and the company knows there will be no second road. It lights a fire near {place}, and lets the evening come.",
+        "They know the name, the face and the voice. They could not do more. That evening, saying so aloud is already something.",
+        "The last road is behind them, and it did not end well. They are alive around a fire. {villain} will have to live with that."
+      ],
+      "announce-evening-absent": [
+        "A bowl is filled for {actor}, still in chains tonight, and set down by the fire. Nobody moves it.",
+        "Someone counts the blankets and stops. {actor} is sleeping behind bars tonight, and everyone was thinking of it already.",
+        "They speak of {actor}, who is not free to sit with them. It is the first thing said that evening, and the last."
+      ],
+      "announce-evening-friend": [
+        "{actor} would have spent the evening alone, but {npc} turns up with a loaf and a bottle, and sits down without asking.",
+        "{npc} has come a long way to share this fire with {actor}. They speak of everything except tomorrow.",
+        "“I was passing by,” says {npc}, who was not. {actor} makes room by the fire, and the evening is shorter for it."
+      ],
+      "announce-evening-alone": [
+        "There is nobody across the fire tonight. {actor} talks a little anyway, to those who are not there, and listens to what they would have said.",
+        "{actor} cooks too much, out of habit, and eats in front of the empty places. Then the pack is untied, for good.",
+        "The company, tonight, is {actor} and a fire. It is enough to say that it was a company."
       ]
     },
     "epic": {
@@ -21896,6 +22319,28 @@
       ],
       "announce-rival-returns": [
         "Mercy has a long memory! {npc} returns to the road, grudge and all!"
+      ],
+      "announce-evening-won": [
+        "Let the bards write this evening down! The victory is still warm, the swords are clean, and the company sits together under the sky for the last time.",
+        "{villain} is no more than a tale, and the fire climbs high. So ends the road of the company: standing, victorious, together."
+      ],
+      "announce-evening-bitter": [
+        "Victory came with its hands full of mourning. The company keeps one last vigil, and the stars keep it too.",
+        "They held where others would have broken, and it broke something in them. One last fire for that, and for the road."
+      ],
+      "announce-evening-lost": [
+        "No song will be made of the last hunt. But they are here, around one last fire, and that is a feat the bards forget to count.",
+        "Beaten, not broken. The company lays down its arms by its own hand, and nobody else’s."
+      ],
+      "announce-evening-unfinished": [
+        "Every road has an end, and this one ends before its prize. The company halts, and the hunt goes on without it under the same stars.",
+        "Let it be told that nobody stopped them: they stopped. One last fire, and {villain} may sleep a little easier."
+      ],
+      "announce-evening-hand-won": [
+        "The threads are cut, all of them, and {villain} holds none of them any more! The company rests at last, and the whole land rests with it."
+      ],
+      "announce-evening-hand-lost": [
+        "They stood before {villain}, and they did not kneel. Let that be told, since the rest was lost."
       ]
     },
     "sarcastic": {
@@ -22258,7 +22703,31 @@
       "announce-rival-back-ahead": [
         "{Rival} are in front again. Fame does wonders for the legs."
       ],
-      "announce-rival-returns": ["Remember sparing {npc}? {npc} remembers too."]
+      "announce-rival-returns": [
+        "Remember sparing {npc}? {npc} remembers too."
+      ],
+      "announce-evening-won": [
+        "They won, and for once they have the good sense to stop there. A last fire, a last stew, and nobody dares to say what it tastes of.",
+        "Retiring after a victory: rare, wise, and very bad for business. The company does it anyway."
+      ],
+      "announce-evening-bitter": [
+        "They won, technically. The company looks at the bill, puts out a last pot of stew, and decides not to order again.",
+        "One more victory like this one and there would be nobody left to tell it. So they stop. It is almost clever."
+      ],
+      "announce-evening-lost": [
+        "The last hunt was a disaster, and there is a kind of peace in having nothing left to spoil. The company makes a last fire. It smokes.",
+        "One should always leave on a high note. Failing that, the company leaves on this one."
+      ],
+      "announce-evening-unfinished": [
+        "In the middle of the hunt, the company decides that it has had enough. {villain} will be delighted, and a little offended.",
+        "There were clues left to follow. They will make excellent kindling."
+      ],
+      "announce-evening-hand-won": [
+        "They have defeated {villain}, the one behind everyone else. There is, in theory, nobody behind that one. The company chooses to stop before checking."
+      ],
+      "announce-evening-hand-lost": [
+        "The great enemy won the great battle. The company consoles itself with a small stew, which it also loses, to a dog."
+      ]
     }
   },
   "items": {
@@ -22647,138 +23116,298 @@
         "lawful": [
           "{name} went home and kept every promise made on the road, even the foolish ones.",
           "{name} took a post with a small town's watch, and the town has slept better ever since.",
-          "{name} wrote down the company's laws of the road, and young travellers still copy them."
+          "{name} wrote down the company's laws of the road, and young travellers still copy them.",
+          "{name} is asked to settle the quarrels of three villages, and does it standing up, so that nobody gets comfortable.",
+          "{name} still gets up at the hour of the last watch, checks the door, and goes back to bed.",
+          "{name} teaches children to keep their word, and begins by keeping every one made to them.",
+          "{name} pays each bill on the day, and folds the receipts into a very old pack.",
+          "{name} went back to correct one line in a road register, and stayed to put all the others in order."
         ],
         "chaotic": [
           "{name} never settled anywhere for more than a season, and liked it that way.",
-          "{name} spent the gold quickly, the stories slowly, and never paid for a drink again.",
-          "{name} vanished one spring with a borrowed horse and a grin, and sends a letter now and then."
+          "{name} spends coins quickly, stories slowly, and never pays for a drink again.",
+          "{name} vanished one spring with a borrowed horse and a grin, and sends a letter now and then.",
+          "{name} has been banned from four card tables and one wedding, all under the same false name.",
+          "{name} opened a school of fencing, closed it the next day, and opened a puppet theatre.",
+          "{name} throws a coin at every crossroads, and does the opposite of what it says.",
+          "{name} is said to live on a boat, or up a tree, or to have married a countess. All three have witnesses.",
+          "{name} sleeps in the open one night out of two, and complains about the bed on the other."
         ],
         "good": [
           "{name} came back to the villages the company had saved, and found a door open in each.",
-          "{name} gave most of the gold away, and kept only enough for a roof and a garden.",
-          "{name} still walks the roads in bad winters, carrying bread to those snowed in."
+          "{name} never owns more than a roof and a garden, and gives away half of what grows there.",
+          "{name} still walks the roads in bad winters, carrying bread to those snowed in.",
+          "{name} keeps a pot on the fire all winter, and has never once asked a name before filling a bowl.",
+          "{name} took in a stray, then another, and now nobody can say how many there are in the house.",
+          "{name} plants fruit trees along the roads, for those who will be hungry in twenty years.",
+          "{name} writes to the families of all those the company could not save. It takes years, and every letter is answered.",
+          "{name} learned to set bones, then to deliver babies, and says that the second is far more frightening."
         ],
         "evil": [
-          "{name} bought a hall with the company's gold, and nobody asks where the rest went.",
+          "{name} bought a great house one day, and nobody asks where the money came from.",
           "{name} found a lord who pays well for hard work, and never asked what the work was for.",
-          "{name} keeps a ledger of every favour owed, and calls them in one by one."
+          "{name} keeps a ledger of every favour owed, and calls them in one by one.",
+          "{name} advises two princes who are at war with each other, and dines very well on both sides.",
+          "{name} has become respectable, which cost a great deal and required three fires.",
+          "{name} never threatens anyone any more. Just turning up is enough.",
+          "{name} was seen putting a blanket over a sleeping beggar one night, and paid the witness to keep quiet.",
+          "{name} lends money at a rate that nobody dares repeat, and only ever to people even worse."
         ]
       },
       "away": {
         "lawful": [
           "{name} was still away on the company's business when the tale ended, and kept to the task.",
           "{name} never came back from the errand, but a letter arrived: the work was done, as agreed.",
-          "{name} stayed where duty held them, and the company's name is respected there."
+          "{name} stayed where duty held them, and the company's name is respected there.",
+          "{name} sent a full report, on time, to a company that no longer existed to read it.",
+          "{name} learned that it was all over from a notice on a door, and finished the task all the same."
         ],
         "chaotic": [
           "{name} was off on some road of their own when the tale ended, and probably still is.",
           "{name} sent word from a port nobody had heard of, and then no more word at all.",
-          "{name} turned the errand into an adventure, then into three, and lost count."
+          "{name} turned the errand into an adventure, then into three, and lost count.",
+          "{name} came back a year late, with a goat, and a perfectly good explanation.",
+          "{name} took a shortcut. It is still going on."
         ],
         "good": [
           "{name} stayed behind to help a village through the winter, and the village kept them.",
           "{name} was still out there when the tale closed, mending what the company had left broken.",
-          "{name} never came back, because someone along the way needed them more."
+          "{name} never came back, because someone along the way needed them more.",
+          "{name} came back too late for the last fire, and lit another one, for whoever might pass.",
+          "{name} was carrying a present for the company the whole way. It is still wrapped."
         ],
         "evil": [
           "{name} was away when the tale ended, and used the time to make friends in low places.",
           "{name} found a better offer on the errand, and took it without a second thought.",
-          "{name} kept the purse sent along with the errand, and the road was wide."
+          "{name} kept the purse sent along with the errand, and the road was wide.",
+          "{name} was away at just the right time, and has never been able to prove that it was chance.",
+          "{name} heard that the company was no more, and came back at once, to see what was left."
         ]
       },
       "captured": {
         "lawful": [
           "{name} stood trial with a straight back, and the judges still argue about the sentence.",
           "{name} spent long months in a cell, counting the days and the laws broken by the jailers.",
-          "{name} was released at last on a magistrate's word, older and very quiet."
+          "{name} was released at last on a magistrate's word, older and very quiet.",
+          "{name} drew up a list of what was wrong with the prison, and the jailers ended up asking for a copy.",
+          "{name} refused to escape by a door left open by mistake. It is still debated in the family.",
+          "{name} scratched the company’s laws on the wall of the cell. The next prisoners have added to them."
         ],
         "chaotic": [
           "{name} escaped twice, was caught twice, and the third time nobody saw how it was done.",
           "{name} made friends with the guards, then with their keys, and was gone by midsummer.",
-          "{name} is still a prisoner somewhere, if the songs are true, and still singing them."
+          "{name} is still a prisoner somewhere, if the songs are true, and still singing them.",
+          "{name} was moved from one cell to another eleven times, and each time the previous one had to be rebuilt.",
+          "{name} taught the rats three tricks, and the guards two.",
+          "One morning, in the cell where {name} had been, there was only a drawing of a door."
         ],
         "good": [
           "{name} shared bread with every prisoner in the cells, and walked out with their blessings.",
           "{name} was freed by a village the company had once helped, which came with pitchforks.",
-          "{name} kept hope in a dark cell, and others kept hope because of it."
+          "{name} kept hope in a dark cell, and others kept hope because of it.",
+          "{name} nursed a jailer through a fever, and one night the jailer forgot to turn the key.",
+          "Someone leaves flowers at the foot of the tower where {name} was held. The window is much too high to see them.",
+          "{name} sang in the evenings, badly, and the whole wing learned the words."
         ],
         "evil": [
           "{name} bargained with the captors, and walked free with a new master.",
           "{name} sold every secret the company had, and bought a door with them.",
-          "{name} rotted in a cell for a while, then made a deal nobody should have made."
+          "{name} rotted in a cell for a while, then made a deal nobody should have made.",
+          "{name} was running the prison before the end of the first winter, from the best cell.",
+          "{name} remembers each jailer’s name, and each jailer’s address.",
+          "The enemy ended up paying to have {name} taken back. Nobody had foreseen it, except {name}."
         ]
       },
       "gone": {
         "lawful": [
           "{name} left the company with a proper farewell, and went where an oath called.",
           "{name} parted ways over a matter of principle, and never regretted it aloud.",
-          "{name} took up service elsewhere, and speaks of the company with a careful respect."
+          "{name} took up service elsewhere, and speaks of the company with a careful respect.",
+          "{name} sent back the share that was not owed, with an exact account and not one word more.",
+          "{name} has never spoken ill of the company. The silence, when asked, is very well constructed.",
+          "{name} walked past the company’s old camp one day, and put the stones of the fire back in place."
         ],
         "chaotic": [
           "{name} walked off one morning, and the road took them somewhere better, or worse.",
           "{name} left without a word, as such people do, and turned up in other tales.",
-          "{name} found the company too slow, and the world too wide to waste."
+          "{name} found the company too slow, and the world too wide to waste.",
+          "{name} joined two other companies since, and left them both by the window.",
+          "{name} says that leaving was the plan from the start. {name} has never had a plan.",
+          "{name} still wears the company’s colours, inside out."
         ],
         "good": [
           "{name} left to care for someone who needed it, and never thought it was a sacrifice.",
           "{name} could not bear what the company had become, and left to stay true to what was right.",
-          "{name} went away quietly, and still prays for those who walked on."
+          "{name} went away quietly, and still prays for those who walked on.",
+          "{name} still counts the company among the people to be worried about, late at night.",
+          "{name} left so as not to have to choose any more between two wrongs, and sleeps a little better.",
+          "Whenever someone asks who taught this or that, {name} says: “friends, a long time ago”."
         ],
         "evil": [
           "{name} left with more than a fair share of the gold, and a smile.",
           "{name} found the company too soft, and went looking for harder people.",
-          "{name} went off to settle old scores, and settled a great many."
+          "{name} went off to settle old scores, and settled a great many.",
+          "{name} sells a map of the company’s hiding places. It is false, and very expensive.",
+          "{name} did not slam the door on leaving: it had been sold already.",
+          "{name} asks for news of the company from time to time, to know whether there is anything left to take."
         ]
       },
       "betrayed": {
         "lawful": [
           "{name} betrayed the company for a law they thought higher, and found it cold comfort.",
           "{name} handed the company over to the authorities, and was paid in full, and in shame.",
-          "{name} told the magistrates everything, and never stopped believing it was the right thing."
+          "{name} told the magistrates everything, and never stopped believing it was the right thing.",
+          "{name} has the proof that it was legal, and shows it to people who have asked for nothing.",
+          "{name} rereads the contract some evenings, looking for the line that would make it bearable."
         ],
         "chaotic": [
           "{name} sold out the company on a whim, and spent the money on an even worse whim.",
           "{name} betrayed everyone, then betrayed the buyer too, and vanished laughing.",
-          "{name} broke faith with the company, and with every other company after that."
+          "{name} broke faith with the company, and with every other company after that.",
+          "{name} apologised to the company in a song, which has too good a tune to be sincere.",
+          "{name} says it was a misunderstanding, then a joke, then somebody else."
         ],
         "good": [
           "{name} betrayed the company to save someone else, and carries both choices still.",
           "{name} turned on the company to stop a greater harm, or so the story goes.",
-          "{name} betrayed the company, and has spent every day since trying to make it right."
+          "{name} betrayed the company, and has spent every day since trying to make it right.",
+          "{name} walks round the villages where the company is loved, and it makes the roads very long.",
+          "{name} leaves money each spring where the company had its first camp. Nobody takes it."
         ],
         "evil": [
           "{name} betrayed the company for gold, and got it, and found it was never enough.",
           "{name} sold the company to its enemies, and rose high in their service.",
-          "{name} betrayed everyone, and sleeps very well, which is the worst of it."
+          "{name} betrayed everyone, and sleeps very well, which is the worst of it.",
+          "{name} has a new company, and counts the knives after dinner.",
+          "{name} found out what a betrayer is worth once the work is done: a little less than promised."
         ]
       },
       "dead": {
         "lawful": [
           "{name} lies under a plain stone, with an oath carved on it that was kept to the end.",
           "{name} fell keeping a promise, and the promise was kept anyway.",
-          "{name} was buried with honours, by people who had never met them and had heard the tale."
+          "{name} was buried with honours, by people who had never met them and had heard the tale.",
+          "The order that {name} had given that last day was obeyed, long after there was anyone left to give another.",
+          "{name} had left a sealed letter, just in case. It contained a list of small debts, all of which were paid.",
+          "Every year, someone reads out the oath {name} had sworn. It is short, and hard to read to the end.",
+          "They still keep a place at table for {name}, with the knife on the proper side.",
+          "{name} would have found the ceremony too long. It was also exactly by the book."
         ],
         "chaotic": [
           "{name} died the way they lived: suddenly, loudly, and in the middle of something.",
           "{name} has no grave, but every inn on the old road has a mug with their name scratched on it.",
-          "{name} fell on the road, and the road still tells the story wrong, which would have pleased them."
+          "{name} fell on the road, and the road still tells the story wrong, which would have pleased them.",
+          "{name} owed money to half the taverns on the road, and all of them have framed the bill.",
+          "Three different towns claim to have {name}’s hat. None of the three fits the description.",
+          "Nobody ever learned the end of the joke {name} had begun that morning. Several people are working on it.",
+          "They scattered flowers to the wind for {name}, and the wind threw them all back. It seemed right.",
+          "{name} had bet on dying old. The innkeeper has refused to collect."
         ],
         "good": [
           "{name} gave their life so others could keep theirs, and those others named children after them.",
           "{name} lies on a green hill, and people leave flowers there without knowing why.",
-          "{name} died a friend to many, and the many still gather on the day."
+          "{name} died a friend to many, and the many still gather on the day.",
+          "The last thing {name} did was to push someone out of the way. That someone has three children now.",
+          "In the bag that {name} left there was bread for two. There was always bread for two.",
+          "When a stranger does a kindness on that road, people say it was {name} passing by.",
+          "People who had known {name} for one evening came from two valleys away, and did not quite know how to explain why.",
+          "{name} is missed most in the small things: nobody else ever remembered to feed the mule."
         ],
         "evil": [
           "{name} died unmourned by most, and secretly mourned by a few.",
           "{name} fell, and some of those {name} had wronged came to make sure.",
-          "{name} lies in an unmarked grave, and the debts went to the grave too."
+          "{name} lies in an unmarked grave, and the debts went to the grave too.",
+          "{name} had buried a chest somewhere, and mentioned it to everyone. The hills are full of holes.",
+          "The will of {name} was one sentence long, and it was an insult. It was hung on the wall.",
+          "Several people drank to the death of {name}. One of them was crying, and would not say why.",
+          "{name} had done one good thing in secret, and it came out at the worst possible time, when it could no longer be denied.",
+          "Those who come to check that {name} is really dead always leave something, a coin or a button."
         ]
       }
     },
-    "title": "Those who tell the tale still give {name} a hard-won name: {title}.",
-    "bond": "{name} and {friend} never quite lost sight of each other.",
-    "heading": "What became of them"
+    "title": [
+      "Those who tell the tale still give {name} a hard-won name: {title}.",
+      "In the taverns, {name} is known by another name: {title}.",
+      "Children who play at being {name} fight over the title: {title}.",
+      "Somebody painted a sign with a portrait, and these words under it: {title}. {name} pretends not to see it.",
+      "A title was found for {name}, and it stuck: {title}.",
+      "The songs say it plainly when {name} comes in: {title}.",
+      "{title}: that is what is written beside the name of {name}, in a hand nobody recognises.",
+      "{name} never asked for the title, and never corrected anyone: {title}.",
+      "There is a dish named after {name}, very spicy, and it bears the title too: {title}.",
+      "When people argue about who did the most, someone always ends up saying: {name}, {title}.",
+      "The road book has a page for {name}, with a drawing, a coffee stain, and one line: {title}.",
+      "{name} once had to prove it to a customs officer, and produced four witnesses and a cook. The register now reads: {title}.",
+      "Merchants add a tenth to the price when they see {name}, or take one off. It depends what they have heard, and what they have heard is this: {title}.",
+      "An old soldier stood up when {name} came in, and gave the reason in a few words: {title}.",
+      "Nobody remembers who said it first about {name}, though a whole village claims to: {title}.",
+      "The name of {name} is carved on a tavern beam. Someone came back later, with a better knife, to add: {title}.",
+      "Young recruits are told about {name} on their first night, to keep them awake: {title}.",
+      "Someone asked {name} what it was like to have earned it. The answer was a shrug, and a second helping. Still: {title}.",
+      "A puppet with the face of {name} does the round of the fairs. It is introduced like this: {title}.",
+      "Two villages each say that {name} was born there. They agree on the rest: {title}."
+    ],
+    "bond": [
+      "{name} and {friend} never quite lost sight of each other.",
+      "{friend} and {name} live two doors apart, and knock on the wall instead of using the street.",
+      "Every winter, {name} and {friend} go off for a week without telling anyone where, and come back with colds.",
+      "There is a game of draughts between {name} and {friend} that has been going on by letter for years. Both are cheating.",
+      "When something goes well, {name} tells {friend} first. When it goes badly, too.",
+      "{name} and {friend} quarrel about the smallest things, for the pleasure of having someone to quarrel with.",
+      "A bed is always made up at {name}’s house, and everyone calls it by the name of its owner: {friend}.",
+      "{friend} knows how {name} takes the tea, and the fears that come with bad weather.",
+      "It takes {name} and {friend} one look to agree to leave a party.",
+      "Whoever writes to {name} gets two answers: the other one is from {friend}."
+    ],
+    "heading": "What became of them",
+    "mourned": [
+      "{name} still speaks of {friend} in the present tense, and nobody corrects it.",
+      "{name} keeps a cup that nobody else may use. It belonged to {friend}.",
+      "Before any big decision, {name} asks what {friend} would have said, and sometimes does it.",
+      "{name} learned to whistle the tune {friend} was always whistling. It took a whole year.",
+      "On clear nights, {name} sets out two chairs. The other one is for {friend}.",
+      "{name} has forgiven the road many things, but not {friend}’s death.",
+      "{name} dreams of {friend} less often now, and wakes up sorry about it.",
+      "There is one story about {friend} that {name} begins, and never finishes."
+    ],
+    "classes": {
+      "Warrior": [
+        "The sword of {name} hangs over a fireplace, and is only taken down to toast bread.",
+        "{name} trains the village lads at dawn, and lets them win once a year, on a feast day."
+      ],
+      "Mage": [
+        "{name} is writing a treatise on everything that can go wrong with a spell. The third volume has just exploded.",
+        "At {name}’s house the candles light by themselves, and the neighbours have stopped mentioning it."
+      ],
+      "Rogue": [
+        "{name} sells locks today, excellent ones, and tests them at night at the customers’ houses.",
+        "{name} always sits facing the door, even at weddings, and leaves by another way."
+      ],
+      "Cleric": [
+        "{name} looks after a small temple with a leaking roof, and prays above all that it will not rain.",
+        "People come a long way to have {name} bless them, and leave with soup as well."
+      ],
+      "Ranger": [
+        "{name} lives where the path stops, and moves a little further off each time it is extended.",
+        "{name} marks the safe fords with a knot of red wool, and people cross without knowing whom to thank."
+      ],
+      "Paladin": [
+        "{name} still polishes a suit of armour that no longer closes at the waist.",
+        "{name} was offered a statue, refused it, and had a bridge built with the stone."
+      ],
+      "Bard": [
+        "{name} tells the company’s story with a different ending each evening, according to who is crying in the room.",
+        "Of all the songs of {name}, the most famous is the one about the stew, and it is a great sorrow."
+      ],
+      "Druid": [
+        "{name} went to live among very old trees, who are said to have become a little more talkative.",
+        "Where {name} walks, the brambles draw back. It is very useful for picking berries."
+      ],
+      "Barbarian": [
+        "{name} won the log-throwing contest four years running, then was asked, politely, to be the judge.",
+        "{name} learned to knit, and it is best not to laugh about it."
+      ]
+    }
   },
   "companyNames": [
     "The Ashen Lanterns",
@@ -24419,44 +25048,6 @@
       "cold": "{Place} looks on the company coldly.",
       "barred": "{Place} has shut its gates to the company."
     },
-    "epilogue": {
-      "debt": [
-        "{Creditor} was never paid, and the company’s name is still written in a ledger somewhere.",
-        "Years later, {creditor} still sends letters about that debt. Nobody answers them."
-      ],
-      "favour": [
-        "A favour from {creditor} was never called in. It waits, like a coin kept for a bad day."
-      ],
-      "rival": {
-        "met": [
-          "{Rival} went their own way, and the two companies never crossed again."
-        ],
-        "ahead": [
-          "{Rival} took the glory that should have been the company’s. Songs are unfair."
-        ],
-        "behind": [
-          "{Rival} never caught up, and their songs about the company grow kinder each year."
-        ],
-        "beaten": [
-          "{Rival} disbanded after their last defeat. One of them still buys the company a drink when their roads cross."
-        ],
-        "glimpsed": [
-          "The company glimpsed by the road was never met. Some say it reached the prize first; nobody knows."
-        ],
-        "fallen": [
-          "{Rival} never recovered from the lair. Their banner hangs in a tavern now, and nobody remembers why."
-        ]
-      },
-      "freed": [
-        "{Rival} never forgot who broke their chains. Wherever the company is spoken of, they raise a cup."
-      ],
-      "repaid": [
-        "{Rival} paid what they owed, and the two companies parted as equals, which is rarer than friendship."
-      ],
-      "lost": [
-        "{Rival}, left in chains at the lair, were never seen again. Some nights the company still wonders."
-      ]
-    },
     "grateful": "{Rival} owe the company their lives."
   },
   "duel": {
@@ -25979,23 +26570,37 @@
     "epilogue": {
       "overthrown": [
         "{hand} fell at last, and with that fall the threads behind every villain came loose. The land breathed easier for a generation.",
-        "{hand} was dragged into the light at last, and would pull no more strings."
+        "{hand} was dragged into the light at last, and would pull no more strings.",
+        "With {hand} gone, people discovered how many things had been decided for them. The first year was very noisy.",
+        "The archives of {hand} filled three carts. They were read, and two noble families left on a long journey."
       ],
       "escaped": [
         "{hand} slipped away in the end, and the company never learned where. Some nights, the old sign still turns up on a letter.",
-        "{hand} let go of every plan and vanished; the company had stopped those schemes, without ever quite catching their author."
+        "{hand} let go of every plan and vanished; the company had stopped those schemes, without ever quite catching their author.",
+        "{hand} lost everything except freedom. It is known how much can be rebuilt with that.",
+        "Nobody has seen {hand} since. The chessboard was found, with the pieces laid out for a new game."
       ],
       "triumphant": [
         "{hand} won. The land was redrawn to its liking, and the company's story became a warning told in whispers.",
-        "{hand} closed a fist over everything. Those who remember the company say it came closer than anyone."
+        "{hand} closed a fist over everything. Those who remember the company say it came closer than anyone.",
+        "{hand} is thanked in public today, for peace and for good roads. Nobody asks where the roads lead.",
+        "{hand} won, and has one weakness left: there are people who remember that it nearly went otherwise."
       ],
       "unknown": [
         "Someone stood behind the villains the company faced, and was never named. The sign still turns up, now and then.",
-        "The traces led somewhere the company never reached. Whoever paid for it all is still out there."
+        "The traces led somewhere the company never reached. Whoever paid for it all is still out there.",
+        "Whoever had arranged it all was never seen. A sign was all that remained: {sign}.",
+        "In the company’s papers, there is a page with only one question on it. The ink has been gone over many times.",
+        "All those villains had been paid by the same purse. The company understood that much, and no more.",
+        "Someone, somewhere, learned that the company had stopped looking, and put out a lamp with a small smile."
       ],
       "atLarge": [
         "{hand} was named, but never faced. Somewhere, the strings are still being pulled.",
-        "The company knew the name, {hand}, and left it at large. Others will have to finish what it began."
+        "The company knew the name, {hand}, and left it at large. Others will have to finish what it began.",
+        "{hand} knows that the name is out. It is not much, but nobody sleeps well once named.",
+        "The company left a name behind it, written in capitals: {hand}. It is up to others, now, to follow it to the door.",
+        "{hand} was never made to answer for anything. There are people who are working on it.",
+        "They had the name, {hand}, and no strength left to go and say it to that face. It is the only regret all of them share."
       ]
     }
   },
@@ -26492,6 +27097,486 @@
         "People do not cross the company's road for nothing.",
         "A company is also made of those it did not leave behind.",
         "First impressions are often wrong; that cuts both ways."
+      ]
+    }
+  },
+  "closing": {
+    "prompts": {
+      "holdings": [
+        "There remains what the company holds. The purse and the packs are emptied onto a blanket, and it makes a smaller heap than expected, and a stranger one.",
+        "In the morning, someone spreads out on the ground everything the company owns. What is it all worth, now that nobody has to carry it?",
+        "The packs are heavy, and there is no road left to justify it. What should become of all this?",
+        "The purse lies by the ashes, with what the packs held. Everyone looks at it, and everyone waits for someone else to speak."
+      ],
+      "future": [
+        "And after that? A company does not end because its fire goes out. It ends when it has decided where.",
+        "The sun is well up, and nobody has left yet. There is one last decision to take together.",
+        "One question is left, the one everybody has been walking around since the evening before. What becomes of the company?",
+        "The ashes are cold, the packs are light. Before the first step, one has to know in which direction."
+      ]
+    },
+    "options": {
+      "share": "Share it out, an equal part for each",
+      "give.cast": "Leave it to {npc}",
+      "give.place": "Leave it to those who have nothing in {place}",
+      "honour": "Spend it in memory of {actor}",
+      "keep": "Keep it, untouched, in case",
+      "settle": "Settle: a roof, a table, {place} for a neighbour",
+      "scatter": "Each take a road of their own",
+      "passOn": "Pass the company’s name on to others",
+      "amend.member": "Go back for {actor}, however long it takes",
+      "amend.place": "Go back to {place} and put things right",
+      "amend.creditor": "Go and pay {creditor} what is owed",
+      "amend.foe": "Tell all they know about {villain} to whoever will listen"
+    },
+    "told": {
+      "share": [
+        "The heap becomes several smaller ones. Nobody checks the counting, and everybody sees that someone has cheated a little, in the wrong direction.",
+        "To each a fair part, and the last coin is thrown into the ashes, for luck. It is the first thing they have ever shared without arguing."
+      ],
+      "give.cast": [
+        "{npc} opens the pack, closes it again, and asks if there has been some mistake. There has not. It takes a while to explain.",
+        "They leave it all with {npc}, and go before the thanks begin. It is lighter to walk away from than they had thought."
+      ],
+      "give.place": [
+        "They put it down before the poorest door they can find, knock, and walk off quickly, like children. {Place} is behind them, and they are still laughing.",
+        "The purse goes from hand to hand and never comes back. That morning, there are people who do not understand why strangers are smiling at them."
+      ],
+      "honour": [
+        "It will be a fountain, they decide, with a name on it: {actor}. Those who are thirsty will not ask who that was. The company finds that this is just right.",
+        "Everything goes into it, to the last coin. {actor} would have called it a waste, and would have come back every day to look at it."
+      ],
+      "keep": [
+        "The heap goes back into the packs. One never knows, says someone. The others nod, because it is true, and because nobody wants to be the one who says it is over.",
+        "They tie it all up in a blanket and choose a good hiding place. Each of them checks, in secret, that the others have seen where."
+      ],
+      "settle": [
+        "A roof, then, and a long table. They argue about the roof until noon. The table was decided at once.",
+        "They choose the spot by sitting down in it. Nobody gets up again, and that settles the question."
+      ],
+      "scatter": [
+        "At the crossroads they stop, and each one looks down a different road. There are no speeches. The first to leave does not turn round, so that the others will not see.",
+        "They part badly, as people do who are not used to it: too fast, with half the packs mixed up. It gives them a reason to write."
+      ],
+      "passOn": [
+        "The name goes to a handful of youngsters with new boots and no idea. The company tells them everything it knows. It takes less time than expected, and they do not listen.",
+        "They write the name on a sheet, fold it in four, and give it to those who asked for it. The paper weighs nothing. Everyone sees it pass from one hand to the other."
+      ],
+      "amend.member": [
+        "There is no vote. The packs are on their shoulders before anyone has said the name: {actor}. This road, at least, they know the reason for.",
+        "A company does not end with one of its own behind bars. They set out for {actor}, and nobody calls it an adventure."
+      ],
+      "amend.place": [
+        "They take the road that nobody wanted to take again. There will be shut doors in {place}, and they will knock at them one by one.",
+        "It will take time, and they will not be thanked for it. They leave that very morning, with {place} on every mind."
+      ],
+      "amend.creditor": [
+        "Nobody can say they are fond of {creditor}. But a debt is a debt, and they would like to sleep. They go and pay.",
+        "They set out to find {creditor}, with what there is, and with their arms if there is not enough. It is an odd way to end, and an honest one."
+      ],
+      "amend.foe": [
+        "They write down all of it, the names, the places, what they saw. Others will hunt {villain}, and they will not start from nothing.",
+        "From inn to inn, they tell what they know of {villain}. Some laugh, some take notes. It is for the second kind that they go on."
+      ]
+    },
+    "aftermath": {
+      "road": [
+        "It was a carter who found the camp, days later: a cold fire, packs lined up, and nobody to answer. The news took all winter to go round.",
+        "For a long time people thought they were simply late. Then a child brought back a buckle, and somebody recognised it.",
+        "Of the company there remained a line in an inn’s book, a bill nobody claimed, and people who still looked up when the door opened.",
+        "Two shepherds found what was left of the camp, and closed the packs without looking inside. They told it only once, and in a low voice."
+      ],
+      "lair": [
+        "Nobody came out. In the morning those who had been waiting at the foot of the path waited again, then went to tell the others.",
+        "{villain} had their banner hung up where it could be seen. It was taken down one night, by someone who was never found.",
+        "The noise of the last fight was heard a long way off. Then it was not, and everyone who was listening understood.",
+        "They were counted out by the doors they had broken, one after the other, as far as the last. Beyond it, nobody followed."
+      ],
+      "chains": [
+        "The chains closed one by one, and the road was empty. A guard said that they had sung, the first night. Nobody believed him, and everybody repeated it.",
+        "The company was taken, not brought down. People who had never met it began to leave bread near the prison gates.",
+        "There was nobody left to go for help, and nobody to refuse to go. The cells kept the end of the story for a long time.",
+        "Their packs were sold at the market, cheaply. Someone bought all of them, and never said why."
+      ]
+    },
+    "facts": {
+      "share": [
+        "What each of them did with their part of the purse is nobody’s business. It is known, all the same, that none of it lasted, and that nobody complained.",
+        "The purse was shared, and with it the packs. For years, one could recognise the company’s things in the strangest hands.",
+        "They had shared everything fairly, except one old spoon that all of them claimed. It still changes houses every winter.",
+        "An equal part each: it was the only account the company ever kept properly. It is framed, somewhere.",
+        "The gold was shared in the morning and mostly gone by the next market. The habit of sharing took much longer to lose."
+      ],
+      "give.cast": [
+        "With what the company had left, {npc} put a new roof on an old house and a bench in front of it. The bench is for anyone who asks where the money came from: it is a long story.",
+        "{npc} never touched the purse, or so people say. But every hard winter, wood appeared before certain doors.",
+        "It took {npc} a year to dare to open the pack. Nothing in it was wasted, not even the string.",
+        "What they left to {npc} became a trade, then a shop, then a sign. On the sign there is a company walking, seen from behind.",
+        "{npc} tells everyone that it was a loan. Nobody has ever come to ask for it back, and a chair is kept free just in case."
+      ],
+      "give.place": [
+        "Nobody ever knew who had left the money. It mended a well and two roofs, and they still argue about it, with {place} divided into several camps.",
+        "The purse left before the poorest door fed a street for a winter. Children there play at being strangers who knock and run.",
+        "The gold went to those who had none, and was spent on bread, shoes, and one splendid hat. The company would have approved, above all of the hat.",
+        "They had thought that nobody saw them put down the purse. An old woman had seen everything, and told everyone, and made it rather more beautiful.",
+        "Where the company left its gold, there is now a school of one room. It is always short of chalk, and it has never been closed."
+      ],
+      "honour": [
+        "The fountain still runs. The name on it is wearing away under so many hands: {actor}. It is cut again every spring, and nobody has ever said by whom.",
+        "People meet by the fountain without knowing who {actor} was. Some have fallen in love there, which would have been laughed at a good deal.",
+        "All that the company owned went into a fountain that bears a name: {actor}. In dry summers, whole villages owe it their lives.",
+        "The mason cut one letter wrong in the name, and the company would not have it changed. {actor} never could spell either.",
+        "Travellers touch the stone before a long road, for luck. They call it by its name, {actor}, as one speaks to a friend."
+      ],
+      "keep": [
+        "The packs are still where they were hidden, tied up and ready. Now and then someone goes to grease the straps, and comes back in no hurry.",
+        "They had kept everything in case the road called again. It did, once or twice, and they pretended not to hear.",
+        "The company’s chest was never opened again. There is a wager on what the moths have left of it.",
+        "One never knows, they had said, and they had kept it all. It is the only sentence of theirs that has become a proverb.",
+        "The purse was put aside for a rainy day. It has rained a great deal since, and nobody has ever judged that it was raining hard enough."
+      ],
+      "settle": [
+        "The house is a little crooked, and the table very long. There is always a bed for whoever comes back, and somebody always comes back.",
+        "They built it themselves, and it shows. Travellers who have {place} for their next stop are told: ask for the house with the smoking chimney, and do not mention the chimney.",
+        "Over the door they nailed an old shield, and under it a lamp. The lamp is lit every evening, by whoever is there.",
+        "It was meant to be a place to rest. It became an inn, by accident, on the first night of rain.",
+        "The company has an address now. Letters arrive there from every road it has walked, and not all of them are bills."
+      ],
+      "scatter": [
+        "They had promised to meet again every year on the same day. They have never managed to have everyone there, and they have never missed a year.",
+        "Each took a road, and the roads crossed more often than chance would allow. None of them ever admitted to anything.",
+        "The company went off in every direction, and its story with it. That is why it is told in so many different ways.",
+        "After the crossroads there was no company any more, only people who, on hearing a certain whistle, still turned round.",
+        "For a long time, each believed that the others were managing better alone. They laughed a good deal, later, when they compared their letters."
+      ],
+      "passOn": [
+        "There is a new company on the roads, with the old name and new mistakes. It is said to be not bad at all, for beginners.",
+        "Those who took the name have carried it further than its first owners ever did. They have even learned to spell it.",
+        "The name was handed on, and then handed on again. Nobody now knows who the first ones were, except when it is late and someone asks the right question.",
+        "The youngsters came back once, to give the name back: it was too heavy, they said. They were given a meal, and sent off again with it.",
+        "On some roads people still say that the company has just gone by. It is true, in a way: its name has."
+      ],
+      "amend.member": [
+        "They went back for {actor}. Of all the roads the company walked, it is the one it speaks of least, and the only one it never regretted.",
+        "The jailers grew used to seeing them at the gate, every day, asking for {actor}. One does not grow used to it as easily as all that, one of them admitted later.",
+        "There was one last road, for {actor}, and no song tells it. The company has always said that it was the best of them.",
+        "They had sworn not to end without {actor}. They kept that oath in their own way, which was stubborn and noisy."
+      ],
+      "amend.place": [
+        "They knocked at every door, with their hats in their hands. Some never opened. But the last word on the company is no longer the first one, and {place} knows it.",
+        "It took them longer to put right than to do. They mended walls, paid for the broken windows, and left without waiting to be forgiven.",
+        "There is a new bridge, and on it a plank that creaks. Everyone knows who built it, and nobody has ever said thank you, but nobody has replaced the plank.",
+        "They were not made welcome. They stayed all the same, long enough for a child to ask them for a story."
+      ],
+      "amend.creditor": [
+        "{Creditor} counted it twice, and closed the book. The company slept that night as it had not slept for years.",
+        "They paid to the last coin, then a little more, out of pride. {Creditor} kept the receipt, and still shows it, as one shows a rare animal.",
+        "There was not enough, so they worked. {Creditor} has never had such a well-built barn, nor such talkative masons.",
+        "The debt was paid, and nobody sang about it. The company had learned by then what a song is worth, and what a debt is."
+      ],
+      "amend.foe": [
+        "What they had written about {villain} was copied, then copied again. It has kept more people alive than their swords ever did.",
+        "People listened to them at last, which was the hardest thing they had ever obtained. Against {villain}, there are now more eyes than one company could count.",
+        "Others took up the hunt with their notes in a pocket. In the margin, someone had written: do not trust the bridge.",
+        "They told what they knew of {villain} so many times that they ended up knowing it better. It came too late for them, and in time for others."
+      ],
+      "farewell.warm": [
+        "Of that last evening, {actor} and {other} kept something that they never described to anyone. They only smile, both in the same way.",
+        "What {actor} and {other} said to each other by the last fire was worth the whole road, and it took five minutes.",
+        "{actor} and {other} had found the right words, just once, and just in time. Many companies cannot say as much.",
+        "People who knew them say that {actor} and {other} went on finishing each other’s sentences. It began on that last evening.",
+        "If the company ended well, it owes it a little to {actor} and to {other}, and to a fire that nobody wanted to put out."
+      ],
+      "farewell.cold": [
+        "{actor} and {other} parted without having said the one thing that mattered. Each has been preparing the sentence ever since.",
+        "The last evening left something cold between {actor} and {other}. They ask after each other, always through someone else.",
+        "There had been a hand to take, by the last fire, and it was not taken. {actor} and {other} remember it differently, and both remember it badly.",
+        "{actor} and {other} got the last word, each of them. It is a poor thing to own.",
+        "Of all the quarrels of the company, only the one between {actor} and {other} outlived it. It is kept in very good condition."
+      ],
+      "farewell.silent": [
+        "{actor} and {other} said almost nothing that evening. They are both quite sure that they said everything.",
+        "There are goodbyes that make no noise. The one between {actor} and {other} was heard only by the fire.",
+        "Years later, {actor} and {other} could still sit side by side for an hour without a word, and get up in a good mood.",
+        "{actor} had meant to say more to {other}, and {other} had meant to ask. They have agreed that it will keep.",
+        "Nobody knows what {actor} and {other} said to each other on the last evening. The truth is that they talked about boots."
+      ],
+      "foe.dead": [
+        "Nobody mourned {villain}. The place where it ended is avoided, less out of fear than out of a kind of politeness.",
+        "{villain} is dead, and it took people a whole year to believe it. Some still lower their voices.",
+        "After {villain}, there were those who wanted to take the vacant place. Knowing how it had ended, they were few, and brief.",
+        "The name of {villain} is used today to send children to bed. It works less and less well, and that is good news.",
+        "What {villain} had taken was given back when its owners could be found. The rest fills a room in a town hall, and nobody dares to dust it.",
+        "Grass has grown again where {villain} fell. It is the only monument, and it is cut by the goats.",
+        "They looked for papers after {villain} was gone, and found letters, never sent. Someone read them, burned them, and slept badly."
+      ],
+      "foe.captive": [
+        "{villain} counts the days on a wall, and has asked several times for news of the company. No answer has been sent.",
+        "The trial of {villain} lasted a whole season. They ran out of chairs, then of ink, and never of witnesses.",
+        "{villain} is locked up behind doors whose keys are held by people who do not know each other. It was the company’s advice, and it was followed.",
+        "They say that {villain} is writing memoirs in a cell. The company comes out of them badly, which reassured everyone.",
+        "Every year, someone proposes to let {villain} go. Every year, someone else reads out the list of names, and the vote is quick.",
+        "{villain} was seen once at a barred window, looking at the road. It is not known what was going on behind that face, and nobody asked."
+      ],
+      "foe.broken": [
+        "{villain} still lives somewhere, with little power and a great many regrets. The company has never been one of the visitors.",
+        "Nobody obeys {villain} any more. For those who had known the old days, it was a stranger sight than any monster.",
+        "Without an army, without a plan, {villain} turned out to be someone quite ordinary. It was the hardest thing to forgive.",
+        "Those who had served {villain} went home one by one, and said that they had been elsewhere. A great many people had been elsewhere.",
+        "What {villain} had built was taken down stone by stone. It made three bridges, a mill, and a very fine pigsty.",
+        "{villain} is spoken of in the past tense, as one speaks of a hard winter. It is a kind of victory that lasts.",
+        "An old beggar on a church step was once taken for {villain}. It was not certain, and somebody gave a coin all the same.",
+        "The banners of {villain} make excellent curtains, and there are whole streets that are hung with them."
+      ],
+      "foe.escaped": [
+        "{villain} was seen in a port, then in another, always a day too late. The description is nailed up in every inn, and the rain is wearing it away.",
+        "{villain} got away, and has learned from it. Somewhere a new plan is being drawn, by a more careful hand.",
+        "Now and then, a letter without a signature arrives, and asks politely for news of the company. {villain} always had beautiful handwriting.",
+        "Nobody caught {villain}. There are nights when the wind bangs a shutter, and certain people get up to check the lock.",
+        "They say that {villain} has changed name, country and hat. They say it of many people, but someone keeps the list up to date.",
+        "{villain} is free, and that is the one line of the story the company would have liked to rewrite.",
+        "In a far-off town, a stranger with good manners is buying up the houses of a street. {villain} never could do things by halves.",
+        "The trail of {villain} ends at a river, in front of an empty boat. Those who know say that the knot had been tied by the left hand."
+      ],
+      "foe.holds": [
+        "{villain} still rules over what was to be taken back. People have learned to live around it, as around a hole in the road.",
+        "Where {villain} holds sway, the bells no longer ring. Someone, somewhere, is greasing a rope and waiting.",
+        "{villain} had the battle painted on a great wall. In a corner, the company is there, and it is the only part people come to see.",
+        "{villain} won, and never understood why the taverns still drink to the other side.",
+        "Since that day {villain} has doubled the guard. It is a homage, in its way.",
+        "Others will come for {villain}. They have already begun to ask how the company went about it, in order to do otherwise."
+      ],
+      "foe.bargained": [
+        "{villain} kept the bargain to the letter, which is not to say that it was a good one. The company knows the wording by heart.",
+        "There was a bargain, and {villain} speaks of it freely. The company does not, and changes the subject.",
+        "{villain} left as agreed, and lives far away, as agreed. On certain nights, an agreement does not weigh much.",
+        "Each year on the same date, {villain} sends a bottle of excellent wine. Nobody has ever opened one."
+      ],
+      "foe.unfinished": [
+        "{villain} waited a long time for the company, with the doors barred and the traps set. It is said that, in the end, there was a little disappointment.",
+        "The hunt stopped, and {villain} did not. What followed was told by others, and it was not a merry tale.",
+        "With nobody on the trail any more, {villain} carried the plan through to the end. It succeeded by half, which was already too much.",
+        "The company’s last camp was found, with a map on which everything pointed to {villain}. Someone folded it up, and has not yet decided what to do with it.",
+        "{villain} never knew how close they had come. It is perhaps better so, for everyone.",
+        "Somebody else ended up stopping {villain}, much later, by a path the company had been the first to mark.",
+        "The road the company did not take is still there. At the end of it, {villain} has had the locks changed."
+      ],
+      "lieutenant.spared": [
+        "{lieutenant} was spared, and has never been able to say why. It is an uncomfortable thing to live with, and {lieutenant} does live with it.",
+        "{lieutenant} took up an honest trade, and does it badly, with great application.",
+        "One day {lieutenant} stopped a brawl in a village square, then went off without giving a name. Mercy sometimes pays its debts by a side road.",
+        "They say that {lieutenant} still walks around the company’s name as one walks around a well."
+      ],
+      "lieutenant.escaped": [
+        "{lieutenant} changed masters twice, and was always the first to leave. It is a talent.",
+        "{lieutenant} has never been found. Orders still arrive in that handwriting, now and then, in places where nobody gives orders any more.",
+        "The reward for {lieutenant} goes up each year. Three innkeepers live from the rumours alone.",
+        "{lieutenant} knows the company’s faces, and has a good memory. It is the kind of thing one thinks of when closing the shutters."
+      ],
+      "cast.friend": [
+        "{npc} opened an inn, or rather a table with a roof over it. The company’s cups hang there, and nobody else drinks from them.",
+        "When people ask {npc} about the company, the shop closes early and the evening ends late.",
+        "{npc} named a dog after someone in the company. Everyone claims to know who, and nobody agrees.",
+        "{npc} kept a letter from the road, unfolded so often that it is now in four pieces. It says that all is well, and to put the soup on.",
+        "It is {npc} who tells the story best, having been there for a small part of it, and having invented the rest with care.",
+        "{npc} never left home again: one adventure was enough. But the window that looks out on the road is always clean.",
+        "Those who speak ill of the company in front of {npc} do it only once. The crockery flies low, and does not miss.",
+        "Every year, {npc} sets a lamp on the doorstep on the day they first met. The neighbours have ended up doing the same, without knowing why."
+      ],
+      "cast.doubt": [
+        "The company was never quite sure what to think of {npc}. There are smiles one understands much later, or never.",
+        "{npc} moved away one spring, in some haste. It was probably nothing. People still talk about it.",
+        "{npc} speaks warmly of the company, and always asks what became of its papers.",
+        "Going back over the story, someone noticed that {npc} had been there rather often. It is what friends do, after all.",
+        "There was always something unsaid about {npc}. The company left it by the road, with the other questions."
+      ],
+      "traitor": [
+        "{npc} had sold the company, and the money did not last. What does last is the way people stop talking when {npc} comes in.",
+        "There were several versions of what {npc} had done. {npc} told the best one, and nobody bought the drinks.",
+        "The company never took revenge on {npc}. It simply told the truth everywhere it went, and it went everywhere.",
+        "{npc} wrote once to ask for forgiveness. The letter was read aloud, then used to light the fire, and that was a kind of answer.",
+        "It is said that {npc} still keeps a bag packed by the door. Those who betray once sleep like travellers."
+      ],
+      "traitor.turned": [
+        "{npc} had betrayed one side, then the other, and ended up on the right one. It is not a very straight road, but it does arrive.",
+        "Nobody ever quite trusted {npc} again, {npc} least of all. It made for someone very careful, and very useful.",
+        "{npc} spent years undoing what a few evenings had done. The company was told of it, and said nothing, and that was a lot.",
+        "When {npc} is asked what a second chance is worth, the answer takes the whole evening, and it is not a cheerful one."
+      ],
+      "rival.grudge": [
+        "{npc} has forgiven nothing. The list of the company’s wrongs is said to be kept in alphabetical order.",
+        "{npc} went on hating the company long after it had stopped walking. It is a kind of loyalty.",
+        "{npc} tells the same story as everyone else, with the roles reversed. It is not badly told.",
+        "Somewhere, {npc} is still preparing the revenge of a lifetime. It keeps being put off, because it has to be perfect.",
+        "{npc} learned one morning that the company was no more, and was in a bad mood all day, without being able to say why.",
+        "They say that {npc} spits on the ground when the company is mentioned. It is also said that {npc} is always the first to mention it.",
+        "{npc} had sworn to have the last word, and has it: there is nobody left to answer back. It is less pleasant than expected.",
+        "{npc} keeps a list, and the company is on it, between a brother-in-law and the rain.",
+        "{npc} bought a guard dog and named it after the company, so as to be able to shout at it.",
+        "One night, {npc} wrote the company a long letter of insults. It is well turned, and they have had it framed.",
+        "{npc} takes the long way round to avoid the inn where the company drank. The road is muddy, and the grudge holds.",
+        "{npc} swore never to forgive, and is known for keeping promises."
+      ],
+      "rival.spared": [
+        "{npc} was beaten and left alive, and hesitates to this day between shame and gratitude. It depends on the wine.",
+        "{npc} has never again drawn a blade on anyone. It is not a virtue, says {npc}: only a very clear memory.",
+        "The company could have ended it, and did not. {npc} has never told that to anyone, and it weighs more than a scar.",
+        "Every spring, {npc} goes back to the place where the fight was lost, looks at it for a moment, and goes home in a better mood."
+      ],
+      "rival.won": [
+        "{npc} had sworn to ruin the company, and ended up defending it in taverns. Nobody was more surprised than {npc}.",
+        "The quarrel with {npc} ended in a handshake, then in a drink, then in a story they tell together and never in the same way.",
+        "Of the company, {npc} says: “I was wrong about them.” It is a short sentence, and it took years.",
+        "{npc} keeps the old letter of insults, corrected in red ink. The insults have become compliments, more or less."
+      ],
+      "cast.dead": [
+        "{npc} did not see the end of the story. The company told it all the same, one evening, to an empty chair.",
+        "Few people came for {npc}. The company learned later who they were, and was ashamed of some things.",
+        "There is a name the company never says lightly: {npc}. The road does not give back what it takes.",
+        "The house where {npc} lived was sold, then sold again. The key still turns up now and then, in someone’s pocket."
+      ],
+      "cast.held": [
+        "{npc} was still being held when the story stopped. Someone ended up paying, or forcing the door: {npc} never wanted to say.",
+        "Nobody came for {npc}, not in time. It is the thing the company would most like to be asked about, and never is.",
+        "{npc} had believed in the company to the end, and said so to the jailers. They laughed at first.",
+        "What became of {npc}, no two people tell in the same way. The company collects all the versions, and prefers the ones with a horse."
+      ],
+      "cast.met": [
+        "{npc} had crossed the company’s path only for a moment, and has made a dozen stories of it. In the latest one, there is a dragon.",
+        "{npc} asks travellers for news of the company, without insisting, as one asks about the weather.",
+        "{npc} went back to an ordinary life, and found it a little too quiet, on certain evenings.",
+        "{npc} never knew how the story had ended. A pedlar told it one day, all wrong, and it was good to hear.",
+        "In {npc}’s house, there is a chair that people call the company’s. Nobody knows which of them sat in it.",
+        "{npc} has met many people since. When asked for the strangest, there is not a moment’s hesitation.",
+        "One market day, {npc} thought to recognise someone from the company, and waved. It was not them. The stranger waved back.",
+        "{npc} was asked one day about the company, thought about it, and said: “They wiped their feet.”",
+        "{npc} still wonders what became of them, on days when there is nobody at the door.",
+        "{npc} sold the story of that meeting to a ballad singer. It comes in the third verse, and rhymes badly."
+      ],
+      "town.welcome": [
+        "{Place} named a street after the company. It is a small one, it goes uphill, and there is an inn at the top.",
+        "Every year, {place} holds a feast in honour of the company. The costumes are quite wrong, and nobody would have them otherwise.",
+        "They never close a door without pouring a glass for the road: {place} is attached to it. It is an old custom, people say. It is not so old as that.",
+        "{Place} still keeps a gate ajar on stormy nights. The guards say the hinge is broken. The hinge is very well.",
+        "{Place} still sings a song about the company, with a verse too many and a very good chorus.",
+        "A child left home one morning, with a stick for a sword. {Place} knew at once whom to blame.",
+        "{Place} had known better days, and has known some since. It counts from the company’s visit."
+      ],
+      "town.hostile": [
+        "{Place} has not forgotten. At the gate, there is still a drawing of the company, and it is not flattering.",
+        "{Place} sings about the company too. It is not the same song.",
+        "In {place}, the inns still ask travellers where they come from, and whom they know. A wrong answer costs a night in the rain.",
+        "{Place} sent a bill after the company for years. It listed two doors, a cart, and the word “honour”, without a price.",
+        "There is a town where it is better not to say the company’s name: {place}. Someone tried, for a bet, and lost a tooth and the bet.",
+        "{Place} forgave, in the end, a little out of weariness. It has never said so.",
+        "Mothers in {place} used to say: “Be good, or the company will come back.” It was very effective."
+      ],
+      "town.closed": [
+        "{Place} had shut its gates on the company, on someone else’s orders. They were opened again one market day, and everyone looked elsewhere.",
+        "{Place} still says that there was no choice about the gates. It says so before anyone asks.",
+        "{Place} spent a whole winter behind its shut gates. When spring came, it had forgotten why, and did not like being reminded.",
+        "{Place} never apologised for its shut gates. One night, someone took them off their hinges, and nobody looked for them."
+      ],
+      "lair.won": [
+        "{Place} still shows visitors the house where {villain} was hiding. The entrance fee goes up every year.",
+        "{Place} had sheltered {villain} without knowing it, or so it says. Since that day, neighbours have been greeting each other a great deal more.",
+        "In {place}, a wall still bears the marks of the last fight. It has been repainted twice, and both times someone has scraped it clean.",
+        "{Place} slept with its windows open, the night after. {villain} could do nothing more to anyone. People still speak of that night’s air."
+      ],
+      "lair.lost": [
+        "{Place} had seen the company go in, and saw what came out. It is not talked about before strangers.",
+        "{Place} still lowers its voice after dark. {villain} had friends there, and some of them have stayed.",
+        "{Place} rebuilt what the fight had burned, and left one house in ruins. Nobody has ever dared ask whose turn it is.",
+        "{Place} remembers a night of shouting, then nothing. In the morning people swept the street, very carefully."
+      ],
+      "place.fallen": [
+        "There is one place the company always walked round: {place}. {actor} fell there, and the detour was never discussed.",
+        "Someone planted a tree with {place} in view, for {actor}. It has grown crooked, and it is very strong.",
+        "On the maps, it is only a name: {place}. For the company, it is the day it lost {actor}.",
+        "Now and then, a flask is found emptied on the ground, facing {place}. It was {actor}’s favourite brandy.",
+        "Travellers complain of the wind in {place}. The company never did: it said that {actor} had always talked too much.",
+        "People leave a stone when they pass by, because the others have: {place}, and a small heap by the path. The first one was put there for {actor}."
+      ],
+      "place.first": [
+        "It had all begun with a name on a map: {place}. The map is lost. The name is still good for a round of drinks.",
+        "Nobody has put up a plaque where it all began. It was in sight of {place}. The locals can point out the exact stone, and never the same one.",
+        "One day, someone from the company went back to see {place}. It was smaller than in memory, and it rained, as on the first day.",
+        "The first steps of the company are easy to find: {place}, and then straight on. It is afterwards that the story gets complicated.",
+        "A company’s first camp is always the worst. With {place} around it, this one had been sleeping on roots, and laughing about it.",
+        "Ask them where it began, and each will name a different day. But they all say the same place: {place}.",
+        "There is still a scorched circle on the ground, from the first fire. Those who have {place} on their way sometimes camp there, without knowing."
+      ],
+      "debt": [
+        "{Creditor} was never paid, and the company’s name is still written in a ledger somewhere.",
+        "Years later, {creditor} still sends letters about that debt. Nobody answers them.",
+        "{Creditor} never forgot the company’s debt, and never raised a voice about it. That was the worst of it.",
+        "A chalk line remains on a slate, under the company’s name. {Creditor} will not let anyone wipe it off.",
+        "The debt to {creditor} was never settled. It has become a sum so round that people quote it, as they do a proverb.",
+        "{Creditor} sold the debt, and the buyer sold it on. Somewhere, people who never met the company still count on it.",
+        "Nobody went to pay {creditor}. Everyone had thought that someone else had.",
+        "{Creditor} says that one always ends up paying. The company said so too, and never fixed a date."
+      ],
+      "favour": [
+        "A favour from {creditor} was never called in. It waits, like a coin kept for a bad day.",
+        "{Creditor} still owes the company a favour, and thinks of it every time someone knocks.",
+        "The company had a favour to ask of {creditor}, and never found anything serious enough to spend it on.",
+        "“They never asked me for anything,” says {creditor}, who has never got over it.",
+        "{Creditor} owed a favour, and that favour was left to the next company, on a scrap of paper. It is still valid, it seems.",
+        "{Creditor} repaid the favour to someone else, one day, to be done with it. It came to the same thing."
+      ],
+      "rivals.met": [
+        "{Rival} went their own way, and the two companies never crossed again.",
+        "{Rival} took other roads, and other quarrels. In the taverns, people still bet on which of the two companies would have won.",
+        "{Rival} had met the company, and remember it as a fairly good evening.",
+        "{Rival} are still on the road. They had thought there would be more of a race."
+      ],
+      "rivals.ahead": [
+        "{Rival} took the glory that should have been the company’s. Songs are unfair.",
+        "{Rival} got there first, and never let anyone forget it. The company’s name appears in their song, in the third verse, badly pronounced.",
+        "{Rival} have a statue. A pigeon lives on it, and the company has always spoken well of that pigeon.",
+        "When people speak of the prize, they name the others. When they speak of the road, they name the company. {Rival} offered to swap, one evening."
+      ],
+      "rivals.behind": [
+        "{Rival} never caught up, and their songs about the company grow kinder each year.",
+        "{Rival} arrived everywhere just after. They ended up opening an inn, where one is always served second.",
+        "{Rival} never forgave the company for being faster, then forgave it, then boasted of having known it.",
+        "{Rival} learned that the race was over long after the finish. They had kept running, just in case."
+      ],
+      "rivals.beaten": [
+        "{Rival} disbanded after their last defeat. One of them still buys the company a drink when their roads cross.",
+        "{Rival} hung up their banner after the last defeat. It makes a good tablecloth.",
+        "{Rival} say today that they let the company win. They say it with much conviction, and nobody contradicts them.",
+        "{Rival} never asked for a rematch. They did ask for the name of the company’s bootmaker."
+      ],
+      "rivals.glimpsed": [
+        "The company glimpsed by the road was never met. Some say it reached the prize first; nobody knows.",
+        "There was another company on the road, seen from afar, one evening. It would have been good to know what they were laughing about.",
+        "Of the other company, there remained only a campfire still warm, and a question: who had been following whom?",
+        "Somewhere, {rival} tell the same story with other heroes in it. They tell it rather well."
+      ],
+      "rivals.fallen": [
+        "{Rival} never recovered from the lair. Their banner hangs in a tavern now, and nobody remembers why.",
+        "{Rival} went in first, and that was that. The company has drunk to them more often than to its own victories.",
+        "People often confuse the two companies, now. {Rival} would have hated that, and it is perhaps the best way to remember them.",
+        "There is a second stone beside the road, with the name of {rival} on it. Someone keeps it clean, and nobody says who."
+      ],
+      "rivals.freed": [
+        "{Rival} never forgot who broke their chains. Wherever the company is spoken of, they raise a cup.",
+        "{Rival} owe the company their freedom, and mention it to everyone, except the company.",
+        "{Rival} kept a link of the chain. It hangs from their banner, and they never explain it.",
+        "Every winter a barrel arrives, without a letter. {Rival} deny everything, and ask whether it was good."
+      ],
+      "rivals.repaid": [
+        "{Rival} paid what they owed, and the two companies parted as equals, which is rarer than friendship.",
+        "{Rival} are quits with the company, and rather miss being in its debt.",
+        "{Rival} and the company no longer owe each other anything. That is how one recognises friends, says someone, and nobody finds an answer.",
+        "{Rival} still raise a hand when the two companies cross on the road. Nobody slows down, and everybody smiles."
+      ],
+      "rivals.lost": [
+        "{Rival}, left in chains at the lair, were never seen again. Some nights the company still wonders.",
+        "{Rival} were never found. The chains were, and they were empty. That proves nothing, and the company holds on to it.",
+        "There was one door at the lair that the company did not open. {Rival} were behind it.",
+        "A place is still laid for {rival} at the inn where they used to boast. The innkeeper says that it is for the draught."
       ]
     }
   }

@@ -8,17 +8,29 @@ import type {
   Fate,
   ThreadKind,
 } from '../types/campaign';
-import { arcOf, bondOf, characterOf, partsOf } from './campaign';
+import {
+  arcOf,
+  bondOf,
+  characterOf,
+  isClimax,
+  partsOf,
+  situationById,
+} from './campaign';
 import { handFateOf, handName, handSign } from './campaignHand';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
-import { createRandom } from './random';
+import { createRandom, type Random } from './random';
+import { factsTold, type Fact, type FactChapter } from './campaignFacts';
+import { injuriesOf } from './campaignMarks';
 import {
-  activeRival,
-  injuriesOf,
-  openDebts,
-  openFavours,
-} from './campaignMarks';
-import { questText, withMarkPeople } from './campaignTextPeople';
+  actorFor,
+  castExtras,
+  fill,
+  peopleFor,
+  placeName,
+  placeTitle,
+  questText,
+  villainOf,
+} from './campaignTextPeople';
 import { everyAffliction } from './campaignAfflictions';
 import { threadEnd } from './campaignThreads';
 
@@ -69,7 +81,7 @@ export const titlesIn = (
   return titles;
 };
 
-/** A title in words: "Bane of Vessaline Crowe", "Fléau : Vessaline Crowe". */
+/** A title in words: "Bane of Vessaline Crowe", "Victoire sur Vessaline Crowe". */
 export const titleText = (title: string, locale: Locale) => {
   const texts = CAMPAIGN_TEXTS[locale].titles;
   if (title.startsWith('bane:')) {
@@ -95,6 +107,7 @@ const threadLine = (
   id: string,
   name: string,
   locale: Locale,
+  said: Set<string>,
 ) => {
   const thread = state.threads?.[id];
   const texts = CAMPAIGN_TEXTS[locale].threads;
@@ -104,7 +117,7 @@ const threadLine = (
   if (!lines?.length) return undefined;
   const random = createRandom(`${campaign.seed}:epilogue:thread:${id}`);
   return questText(
-    random.pick(lines),
+    fresh(lines, random, said),
     {
       member: id,
       kind: thread.kind,
@@ -132,9 +145,22 @@ const closestOf = (state: CampaignState, id: string) => {
   return best;
 };
 
+/** A line of `lines` drawn from `random`, avoiding what the epilogue already said. */
+const fresh = (lines: readonly string[], random: Random, said: Set<string>) => {
+  const start = random.int(lines.length);
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[(start + i) % lines.length];
+    if (said.has(line)) continue;
+    said.add(line);
+    return line;
+  }
+  return lines[start];
+};
+
 /**
- * What became of everyone who was ever in the company (FR-006o, research R16): a paragraph by fate and alignment,
- * a title earned, the closest bond. Drawn from `${seed}:epilogue:${id}`, so it never changes.
+ * What became of everyone who was ever in the company (FR-006o, research R16): a paragraph by fate, alignment and (for
+ * the living) class, a title earned, the closest bond, told once per pair. Drawn from `${seed}:epilogue:${id}`, so it
+ * never changes; two members never get the same line.
  */
 export const epilogueOf = (
   campaign: Campaign,
@@ -142,6 +168,9 @@ export const epilogueOf = (
   locale: Locale,
 ): Epilogue[] => {
   const texts = CAMPAIGN_TEXTS[locale].epilogues;
+  const said = new Set<string>();
+  const friends = new Set<string>();
+  const honours = new Set<string>();
   return state.order.flatMap((id) => {
     const character = characterOf(campaign, id);
     if (!character) return [];
@@ -151,110 +180,74 @@ export const epilogueOf = (
     const own = partsOf(character.alignment);
     // True neutral characters may take any part's line.
     const parts = own.length ? own : PARTS;
-    const lines = parts.flatMap((p) => texts.fates[fate][p]);
-    const result: string[] = [random.pick(lines).replaceAll('{name}', name)];
+    const lines = [
+      ...parts.flatMap((p) => texts.fates[fate][p]),
+      ...(fate === 'free' ? texts.classes[character.characterClass] : []),
+    ];
+    const add = (from: readonly string[] | undefined) => {
+      if (from?.length)
+        result.push(fresh(from, random, said).replaceAll('{name}', name));
+    };
+    const result: string[] = [];
+    add(lines);
     // Spec 020 stage 5: what the road left on them for good.
-    for (const injury of injuriesOf(state, id)) {
-      const said = CAMPAIGN_TEXTS[locale].injuries?.[injury.id]?.epilogue;
-      if (said?.length)
-        result.push(random.pick(said).replaceAll('{name}', name));
-    }
+    for (const injury of injuriesOf(state, id))
+      add(CAMPAIGN_TEXTS[locale].injuries?.[injury.id]?.epilogue);
     // Spec 021 stage 4: what they carried to the end, overcame or broke.
     for (const a of everyAffliction(state, id)) {
-      const said = CAMPAIGN_TEXTS[locale].afflictions[a.kind]?.epilogue;
       const how =
         a.broken !== undefined
           ? 'broken'
           : a.overcome !== undefined
             ? 'overcome'
             : 'carried';
-      const lines = said?.[how];
-      if (lines?.length)
-        result.push(random.pick(lines).replaceAll('{name}', name));
+      add(CAMPAIGN_TEXTS[locale].afflictions[a.kind]?.epilogue?.[how]);
     }
     // Spec 023 stage 1: how their own quest ended, if it ever surfaced (own stream, so the rest never changes).
-    const line = threadLine(campaign, state, id, name, locale);
+    const line = threadLine(campaign, state, id, name, locale, said);
     if (line) result.push(line);
-    const titles = titlesIn(campaign, state, id);
+    // Spec 026: a title several members earned is told of one of them only.
+    const titles = titlesIn(campaign, state, id).filter((t) => !honours.has(t));
     if (titles.length) {
       const title = titles[random.int(titles.length)];
+      honours.add(title);
       result.push(
-        texts.title
+        fresh(texts.title, random, said)
           .replaceAll('{name}', name)
           .replace('{title}', titleText(title, locale)),
       );
     }
+    // Spec 026: a bond is told once, and only by someone still there to live it.
     const friend = closestOf(state, id);
     const friendName = friend && characterOf(campaign, friend)?.firstName;
-    if (friendName) {
-      result.push(
-        texts.bond.replaceAll('{name}', name).replace('{friend}', friendName),
-      );
+    const pair = friend && [id, friend].sort().join('|');
+    if (friendName && pair && !friends.has(pair) && alive(fate)) {
+      const other = fateOf(state, friend);
+      const from =
+        other === 'dead'
+          ? texts.mourned
+          : alive(other)
+            ? texts.bond
+            : undefined;
+      if (from) {
+        friends.add(pair);
+        result.push(
+          fresh(from, random, said)
+            .replaceAll('{name}', name)
+            .replaceAll('{friend}', friendName),
+        );
+      }
     }
     return [{ member: id, fate, parts: result }];
   });
 };
 
+/** Free, or away on a road of their own: able to write to a friend. */
+const alive = (fate: Fate) => fate === 'free' || fate === 'away';
+
 /** Every villain has a bane title (data checks). */
 export const baneTitles = () =>
   CAMPAIGN.villains.map((v) => `bane:${v.id}` as CampaignTitle);
-
-/**
- * Spec 020 stage 5: what the company left behind (debts unpaid, favours never called in, the rivals' last fortune),
- * told after everyone's fate. Drawn from `${seed}:epilogue:marks`.
- */
-export const marksEpilogue = (
-  campaign: Campaign,
-  state: CampaignState,
-  locale: Locale,
-): string[] => {
-  const texts = CAMPAIGN_TEXTS[locale].marks?.epilogue;
-  if (!texts) return [];
-  const random = createRandom(`${campaign.seed}:epilogue:marks`);
-  const lines: string[] = [];
-  for (const debt of openDebts(state)) {
-    lines.push(
-      withMarkPeople(random.pick(texts.debt), campaign, locale, {
-        creditor: debt.creditor,
-      }),
-    );
-  }
-  for (const favour of openFavours(state, 'owed')) {
-    lines.push(
-      withMarkPeople(random.pick(texts.favour), campaign, locale, {
-        creditor: favour.who,
-      }),
-    );
-  }
-  const rival = activeRival(state) ?? state.marks.rivals.at(-1);
-  if (rival) {
-    lines.push(
-      withMarkPeople(
-        random.pick(texts.rival[rival.fortune]),
-        campaign,
-        locale,
-        {
-          rival: rival.id,
-        },
-      ),
-    );
-  }
-  // Rules ≥ 30: rivals the company freed from a lair, or left there.
-  for (const r of state.marks.rivals) {
-    const said = r.lost
-      ? texts.lost
-      : r.freed !== undefined
-        ? r.repaid
-          ? texts.repaid
-          : texts.freed
-        : undefined;
-    if (said?.length)
-      lines.push(
-        withMarkPeople(random.pick(said), campaign, locale, { rival: r.id }),
-      );
-  }
-  return lines;
-};
 
 /**
  * Spec 023 stage 3: how the hidden hand's story ended, told before the members' epilogues: overthrown, escaped or
@@ -273,4 +266,112 @@ export const handEpilogue = (
     .pick(lines)
     .replaceAll('{hand}', handName(campaign, locale))
     .replaceAll('{sign}', handSign(campaign, locale));
+};
+
+/** A fact in words, drawn on its own stream (`${seed}:epilogue:fact:<kind>:<subject>`). */
+export const factText = (
+  fact: Fact,
+  campaign: Campaign,
+  state: CampaignState,
+  locale: Locale,
+  said: Set<string> = new Set(),
+): string => {
+  if (fact.kind === 'hand') return handEpilogue(campaign, state, locale);
+  const lines = CAMPAIGN_TEXTS[locale].closing.facts[fact.kind];
+  if (!lines?.length) return '';
+  const random = createRandom(
+    `${campaign.seed}:epilogue:fact:${fact.kind}:${fact.subject}`,
+  );
+  return fill(
+    fresh(lines, random, said),
+    [actorFor(campaign, fact.member), actorFor(campaign, fact.other)],
+    villainOf(campaign, fact.arc, locale),
+    {
+      ...castExtras(campaign, fact.cast, locale),
+      ...(fact.place && {
+        place: placeName(fact.place, locale),
+        Place: placeTitle(fact.place, locale),
+      }),
+    },
+    peopleFor(campaign, locale, {
+      cast: fact.cast,
+      creditor: fact.creditor,
+      rival: fact.rival,
+      lieutenant: fact.lieutenant,
+    }),
+  );
+};
+
+export type ChapterId = 'fall' | Exclude<FactChapter, 'promises'> | 'members';
+
+export type EpilogueChapter = {
+  id: ChapterId;
+  /** A member's paragraph names its member. */
+  paragraphs: { text: string; member?: string; fact?: string }[];
+};
+
+/** Spec 026: nobody was left free: who learned of the fall, and what was found. */
+const aftermathOf = (
+  campaign: Campaign,
+  state: CampaignState,
+  locale: Locale,
+) => {
+  if (state.ending !== 'gameover') return undefined;
+  const last = state.history.findLast((e) => e.kind === 'situation');
+  const scene = situationById(last?.situationId ?? '');
+  const kind = state.order.some((id) => state.members[id].status === 'captured')
+    ? 'chains'
+    : scene && isClimax(scene)
+      ? 'lair'
+      : 'road';
+  return fill(
+    createRandom(`${campaign.seed}:epilogue:aftermath`).pick(
+      CAMPAIGN_TEXTS[locale].closing.aftermath[kind],
+    ),
+    [],
+    villainOf(campaign, state.arc, locale),
+    {
+      place: placeName(state.place, locale),
+      Place: placeTitle(state.place, locale),
+    },
+  );
+};
+
+/**
+ * Spec 026: the epilogue as the last chapter of a book: how everyone fell when nobody was left, the company and its last
+ * choices, the adversaries, the people met (and what was promised them), the places, then every member. A chapter with
+ * nothing to tell is left out; the same facts in both languages. Empty while the campaign goes on.
+ */
+export const epilogueChapters = (
+  campaign: Campaign,
+  state: CampaignState,
+  locale: Locale,
+): EpilogueChapter[] => {
+  if (!state.ending) return [];
+  const said = new Set<string>();
+  const told = Object.fromEntries(
+    factsTold(campaign, state).map(({ chapter, facts }) => [
+      chapter,
+      facts.flatMap((fact) => {
+        const text = factText(fact, campaign, state, locale, said);
+        return text ? [{ text, fact: fact.kind }] : [];
+      }),
+    ]),
+  ) as Record<FactChapter, EpilogueChapter['paragraphs']>;
+  const fall = aftermathOf(campaign, state, locale);
+  const chapters: EpilogueChapter[] = [
+    { id: 'fall', paragraphs: fall ? [{ text: fall }] : [] },
+    { id: 'company', paragraphs: told.company },
+    { id: 'adversaries', paragraphs: told.adversaries },
+    { id: 'people', paragraphs: [...told.people, ...told.promises] },
+    { id: 'places', paragraphs: told.places },
+    {
+      id: 'members',
+      paragraphs: epilogueOf(campaign, state, locale).map((e) => ({
+        text: e.parts.join(' '),
+        member: e.member,
+      })),
+    },
+  ];
+  return chapters.filter((c) => c.paragraphs.length);
 };

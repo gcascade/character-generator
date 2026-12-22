@@ -2,7 +2,7 @@
  * Campaign engine (spec 018, stage 1): rolls, branches, who acts, chances and
  * their sources, dire states, arc ends and replay.
  */
-import { onward } from '../../test/stubs/Campaign.stubs';
+import { onward, retireThrough } from '../../test/stubs/Campaign.stubs';
 import type { Campaign, CampaignState } from '../types/campaign';
 import type { Character } from '../types/character';
 import {
@@ -293,7 +293,8 @@ describe('campaign engine (spec 018)', () => {
     expect(next.campaign.choices).toHaveLength(2);
     expect(replay(next.campaign)).toEqual(next.state);
 
-    const retired = choose(ended.campaign, ended.state, 1);
+    // Spec 026: ending here opens the last act first.
+    const retired = retireThrough(ended.campaign, ended.state);
     expect(retired.state.ending).toBe('retired');
     expect(retired.campaign.retired).toBe(true);
     expect(campaignStatus(retired.state)).toBe('retired');
@@ -301,7 +302,7 @@ describe('campaign engine (spec 018)', () => {
 
   it('retires in the middle of an arc, and stays retired after a reload', () => {
     const { campaign, state } = setup(2);
-    const retired = retire(campaign, state);
+    const retired = retireThrough(campaign, state);
     expect(retired.state.ending).toBe('retired');
     expect(retired.state.pending).toBeUndefined();
     expect(replay(retired.campaign)).toEqual(retired.state);
@@ -310,8 +311,8 @@ describe('campaign engine (spec 018)', () => {
 
   it('skips choices and ids it does not know', () => {
     const { campaign, state } = setup(2);
-    expect(step(state, campaign, 99)).toBe(state);
-    expect(choose(campaign, state, 99).campaign).toBe(campaign);
+    expect(step(state, campaign, 98)).toBe(state);
+    expect(choose(campaign, state, 98).campaign).toBe(campaign);
     const odd: Campaign = {
       ...campaign,
       arcs: [{ villainId: 'gone', goalId: 'gone' }],

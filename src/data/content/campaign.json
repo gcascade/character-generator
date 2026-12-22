@@ -712,6 +712,70 @@
         "returns": 0.5,
         "returnFade": 0.5
       }
+    },
+    "closing": {
+      "weights": {
+        "share": 100,
+        "give.cast": 100,
+        "give.place": 100,
+        "honour": 100,
+        "keep": 100,
+        "settle": 100,
+        "scatter": 100,
+        "passOn": 100,
+        "amend.member": 100,
+        "amend.place": 100,
+        "amend.creditor": 100,
+        "amend.foe": 100,
+        "farewell.warm": 100,
+        "farewell.cold": 100,
+        "farewell.silent": 100,
+        "hand": 30,
+        "foe.unfinished": 22,
+        "foe.holds": 20,
+        "foe.escaped": 18,
+        "foe.bargained": 18,
+        "foe.dead": 14,
+        "foe.captive": 15,
+        "foe.broken": 14,
+        "lieutenant.spared": 10,
+        "lieutenant.escaped": 11,
+        "traitor": 18,
+        "traitor.turned": 18,
+        "cast.dead": 17,
+        "cast.held": 19,
+        "rival.spared": 14,
+        "rival.grudge": 13,
+        "rival.won": 15,
+        "cast.friend": 12,
+        "cast.doubt": 11,
+        "cast.met": 3,
+        "debt": 12,
+        "favour": 10,
+        "rivals.lost": 14,
+        "rivals.freed": 13,
+        "rivals.repaid": 13,
+        "rivals.met": 8,
+        "rivals.ahead": 11,
+        "rivals.behind": 10,
+        "rivals.beaten": 11,
+        "rivals.glimpsed": 4,
+        "rivals.fallen": 13,
+        "lair.won": 16,
+        "lair.lost": 17,
+        "town.closed": 13,
+        "town.welcome": 11,
+        "town.hostile": 11,
+        "place.fallen": 18,
+        "place.first": 6
+      },
+      "budget": {
+        "adversaries": 3,
+        "people": 4,
+        "promises": 3,
+        "places": 3
+      },
+      "doubt": 0.15
     }
   },
   "situations": [
@@ -64078,6 +64142,739 @@
               "id": "x-leave",
               "reply": "leave",
               "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "camp-farewell-embers",
+      "kind": "rest",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "open",
+      "weight": 1,
+      "since": 34,
+      "talk": true,
+      "camp": "farewell",
+      "nodes": {
+        "open": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "o-plan",
+              "reply": "ask",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "next": "last"
+                }
+              }
+            },
+            {
+              "id": "o-miss",
+              "reply": "flatter",
+              "approach": "charm",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "last"
+                }
+              }
+            },
+            {
+              "id": "o-sleep",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "last": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "x-come",
+              "reply": "promise",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-write",
+              "reply": "offer",
+              "approach": "wits",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "camp-farewell-boots",
+      "kind": "rest",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "open",
+      "weight": 1,
+      "since": 34,
+      "talk": true,
+      "camp": "farewell",
+      "nodes": {
+        "open": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "o-keep",
+              "reply": "offer",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "o-count",
+              "reply": "ask",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "next": "last"
+                }
+              }
+            },
+            {
+              "id": "o-hush",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "last": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "x-good",
+              "reply": "flatter",
+              "approach": "charm",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-alive",
+              "reply": "press",
+              "approach": "wits",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "camp-farewell-strap",
+      "kind": "rest",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "open",
+      "weight": 1,
+      "since": 34,
+      "talk": true,
+      "camp": "farewell",
+      "nodes": {
+        "open": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "o-take",
+              "reply": "promise",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "last"
+                }
+              }
+            },
+            {
+              "id": "o-burn",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "o-cut",
+              "reply": "offer",
+              "approach": "wits",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "last": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "x-hope",
+              "reply": "promise",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-no",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "camp-farewell-close",
+      "kind": "rest",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "open",
+      "weight": 1,
+      "since": 34,
+      "talk": true,
+      "camp": "farewell",
+      "pair": {
+        "bond": "close"
+      },
+      "nodes": {
+        "open": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "o-say",
+              "reply": "ask",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "last"
+                }
+              }
+            },
+            {
+              "id": "o-know",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "o-joke",
+              "reply": "flatter",
+              "approach": "charm",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "last": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "x-never",
+              "reply": "promise",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-truth",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "camp-farewell-strained",
+      "kind": "rest",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "open",
+      "weight": 1,
+      "since": 34,
+      "talk": true,
+      "camp": "farewell",
+      "pair": {
+        "bond": "strained"
+      },
+      "nodes": {
+        "open": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "o-mend",
+              "reply": "promise",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 2
+                    }
+                  ],
+                  "next": "last"
+                }
+              }
+            },
+            {
+              "id": "o-truth",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            },
+            {
+              "id": "o-cold",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "last": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "x-peace",
+              "reply": "offer",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-count",
+              "reply": "ask",
+              "approach": "wits",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "camp-farewell-rescue",
+      "kind": "rest",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "open",
+      "weight": 1,
+      "since": 34,
+      "talk": true,
+      "camp": "farewell",
+      "pair": {
+        "event": "rescue"
+      },
+      "nodes": {
+        "open": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "o-same",
+              "reply": "ask",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "last"
+                }
+              }
+            },
+            {
+              "id": "o-debt",
+              "reply": "offer",
+              "approach": "wits",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            },
+            {
+              "id": "o-hush",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "last": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "x-yes",
+              "reply": "promise",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-better",
+              "reply": "flatter",
+              "approach": "charm",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "camp-farewell-grief",
+      "kind": "rest",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "open",
+      "weight": 1,
+      "since": 34,
+      "talk": true,
+      "camp": "farewell",
+      "pair": {
+        "event": "grief"
+      },
+      "nodes": {
+        "open": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "o-share",
+              "reply": "offer",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "last"
+                }
+              }
+            },
+            {
+              "id": "o-tell",
+              "reply": "ask",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [],
+                  "next": "last"
+                }
+              }
+            },
+            {
+              "id": "o-away",
+              "reply": "silent",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "last": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "x-no",
+              "reply": "promise",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-both",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "camp-farewell-offence",
+      "kind": "rest",
+      "scope": "personal",
+      "stages": ["middle"],
+      "start": "open",
+      "weight": 1,
+      "since": 34,
+      "talk": true,
+      "camp": "farewell",
+      "pair": {
+        "event": "offence"
+      },
+      "nodes": {
+        "open": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "o-sorry",
+              "reply": "promise",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ],
+                  "next": "last"
+                }
+              }
+            },
+            {
+              "id": "o-stand",
+              "reply": "press",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "o-late",
+              "reply": "leave",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        },
+        "last": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "x-try",
+              "reply": "ask",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "mood": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "x-yes",
+              "reply": "lie",
+              "approach": "charm",
               "difficulty": 0,
               "outcomes": {
                 "auto": {

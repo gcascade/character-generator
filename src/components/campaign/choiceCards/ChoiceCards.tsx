@@ -21,7 +21,9 @@ export type CardKind =
   | 'surrender'
   /** Spec 021 stage 3: pay a failure's price or yield to it, and what a watch night asks (no roll). */
   | 'toll'
-  | 'night';
+  | 'night'
+  /** Spec 026: a choice of the last act. */
+  | 'closing';
 
 type ChoiceCardsProps = {
   kind: CardKind;
@@ -82,7 +84,12 @@ const useDetail = () => {
     if (kind === 'camp')
       return { tags: [], text: t(`campaign.vigil.hint.${o.id}` as MessageKey) };
     if (kind === 'noReturn') return { tags: [], text: o.detail ?? '' };
-    if (kind === 'bargain' || kind === 'surrender' || kind === 'night')
+    if (
+      kind === 'bargain' ||
+      kind === 'surrender' ||
+      kind === 'night' ||
+      kind === 'closing'
+    )
       return { tags: [], text: '' };
     if (kind === 'toll') {
       return {

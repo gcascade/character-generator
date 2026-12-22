@@ -7,6 +7,8 @@ import type {
   ArcEnding,
   Campaign,
   CampaignState,
+  ClosingChoice,
+  ClosingTo,
   Entry,
 } from '../types/campaign';
 import { arcOf, characterOf } from './campaign';
@@ -154,6 +156,34 @@ export const endTitleKey = (
     ? own
     : (`arcEnd.title.${ending}` as const);
 };
+
+/** Spec 026: the texts of a closing choice, by what it is about: `give.cast`, `amend.place`, `settle`… */
+export const closingKey = (id: ClosingChoice, to?: ClosingTo) =>
+  id === 'give' || id === 'amend'
+    ? `${id}.${(['cast', 'member', 'creditor', 'foe', 'place'] as const).find((k) => to?.[k]) ?? 'foe'}`
+    : id;
+
+/** Spec 026: a text of the last act, with the people and the place it is about. */
+export const closingText = (
+  text: string,
+  campaign: Campaign,
+  arc: number,
+  locale: Locale,
+  to: ClosingTo = {},
+) =>
+  fill(
+    text,
+    [actorFor(campaign, to.member)],
+    villainOf(campaign, arc, locale),
+    {
+      ...castExtras(campaign, to.cast, locale),
+      ...(to.place && {
+        place: placeName(to.place, locale),
+        Place: placeTitle(to.place, locale),
+      }),
+    },
+    peopleFor(campaign, locale, { cast: to.cast, creditor: to.creditor }),
+  );
 
 const names = (campaign: Campaign, ids: string[], locale: Locale) => {
   const first = ids.map((id) => characterOf(campaign, id)?.firstName ?? '');
