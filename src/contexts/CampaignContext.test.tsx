@@ -46,8 +46,9 @@ describe('CampaignProvider (spec 018)', () => {
       )!;
       act(() => result.current.choose(option.index));
     }
-    const state = result.current.current!.state;
-    expect(state.index).toBe(3);
+    const { campaign, state } = result.current.current!;
+    // The choices kept, not the state's index: a night alone passes without a choice (random seeds meet one).
+    expect(campaign.choices.flat()).toHaveLength(3);
     unmount();
 
     expect(localStorage.getItem(CAMPAIGNS_KEY)).toContain(id);

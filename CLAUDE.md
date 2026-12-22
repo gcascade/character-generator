@@ -1107,6 +1107,14 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
 - `CampaignList` has two headed groups (in progress, finished: ending in words, "Open the book"). Tests
   `campaignBook.test.ts`, `ClosedBook.test.tsx`.
 
+## Campaign replay speed
+
+- `replay` only works out the view of the option the next stored choice takes (`nextChoice`): code run while a choice is
+  applied must never read the other views of a `situation` decision; the decision a replay ends on is always whole.
+- `fits` runs only the checks a scene asks for (`CHECKS`, `checksOf`), once per draw for scenes that ask the same
+  (`asksOf`): a new condition of `when` needs its key in `WHEN_KEYS` and its check in `CHECKS` (or `MEMBER_KEYS`), and
+  a check may read nothing of the scene that `asksOf` leaves out.
+
 ## Campaign art (maintainer feedback)
 
 - Painted once with Cloudflare Workers AI (FLUX.2 klein, prompts kept outside the repo), WebP under `public/images/`:
