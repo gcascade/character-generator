@@ -69,6 +69,7 @@ import {
   hasGradedCosts,
   hasGradedRules,
   hasHubs,
+  hasSoundScenes,
   hasLoot,
   hasPace,
   hasTalk,
@@ -130,7 +131,7 @@ import {
   runRaisesDanger,
   startPace,
 } from './campaignPace';
-import { skyModifiers, skyOf } from './campaignSky';
+import { sceneSky, skyModifiers, skyOf } from './campaignSky';
 import {
   anyAfflicted,
   afflictionsOf,
@@ -961,7 +962,12 @@ const sharedModifiers = (
     modifiers.push({ source: 'danger', value: danger });
   }
   // The scene's sky (spec 020 stage 3): only where its setting line said so, never in a town's buildings.
-  if (!state.situation?.inTown && option.skill) {
+  // Rules 33: words are not harder to say in the dark.
+  if (
+    !state.situation?.inTown &&
+    option.skill &&
+    !(option.reply && hasSoundScenes(campaign, state.arc))
+  ) {
     modifiers.push(...skyModifiers(state.situation?.sky, option.skill));
   }
   // Spec 020 stage 4: the adversary's ward hardens the confrontation until its weakness is known.
@@ -1995,7 +2001,14 @@ const drawQuest = (state: CampaignState, campaign: Campaign) => {
     ? questScenesFor(state, campaign, everyone, rules, key, spaced)
     : olderQuestScenes(state, campaign, everyone, rules, key, spaced);
   if (!picked) return false;
-  const { member, mine } = picked;
+  const { member } = picked;
+  let { mine } = picked;
+  // Rules 33: two members never live the very same scene one after the other.
+  if (hasSoundScenes(campaign, state.arc)) {
+    const last = state.history.findLast((e) => e.kind !== 'announcement');
+    mine = mine.filter((s) => s.id !== last?.situationId);
+    if (!mine.length) return false;
+  }
   const told = threadOf(state, member)?.told ?? [];
   const random = createRandom(`${key}:scene`);
   // Rules 31: a scene someone else lived in this arc weighs less too.
@@ -2287,16 +2300,31 @@ const lairTownReacts = (ctx: Context, ending: ArcEnding) => {
   );
 };
 
-/** The sky over a scene (spec 020 stage 3): none in towns, on errands, or in arcs begun before rules 3. */
+/**
+ * The sky over a scene (spec 020 stage 3): none in towns, on errands, or in arcs begun before rules 3; from rules 33,
+ * none by the fire either (the vigil says it is night), and one that agrees with the scene's text.
+ */
 const skyFor = (
   state: CampaignState,
   campaign: Campaign,
   situation: Situation,
   inTown = false,
-) =>
-  inTown || situation.kind === 'town' || situation.kind === 'errand'
+) => {
+  if (inTown || situation.kind === 'town' || situation.kind === 'errand')
+    return undefined;
+  const season = seasonOf(campaign, state.day);
+  if (!hasSoundScenes(campaign, state.arc))
+    return skyOf(campaign, state.arc, state.turn, season);
+  return situation.camp
     ? undefined
-    : skyOf(campaign, state.arc, state.turn, seasonOf(campaign, state.day));
+    : sceneSky(
+        campaign,
+        state.arc,
+        `${state.turn}:${state.situations}`,
+        season,
+        situation.sky,
+      );
+};
 
 /** A situation begins: who it names, and its first decision. */
 export const startSituation = (

@@ -1573,6 +1573,22 @@
               "critical-failure": "The guards laugh. The company is thrown down the stairs, and {villain} keeps the tower."
             }
           }
+        },
+        "stair": {
+          "text": "The fight spills onto the winding stair, where only one blade can pass at a time. {villain} holds the higher steps, and the torches along the wall are burning low. A loose carpet runs the whole way down.",
+          "options": {
+            "press": "Climb step by step, shield first",
+            "carpet": "Pull the carpet from under the enemy"
+          },
+          "outcomes": {}
+        },
+        "roof": {
+          "text": "A trapdoor gives onto the roof, and the fight goes with it. The slates are slick, the wind pulls at every cloak, and an iron beacon burns at the centre. {villain} keeps the fire between them and the company.",
+          "options": {
+            "beacon": "Tip the burning beacon over",
+            "shoot": "Shoot through the flames"
+          },
+          "outcomes": {}
         }
       }
     },
@@ -1640,6 +1656,22 @@
               "critical-failure": "The two spells tangle and explode. The company is thrown off the bridge into the river, and {actor} is pulled from the water barely alive."
             }
           }
+        },
+        "edge": {
+          "text": "Part of the parapet has gone, and the fight has moved to the very edge of the bridge. Every step sends stones into the gorge. {villain} knows it too, and watches the company's feet as much as its blades.",
+          "options": {
+            "drive": "Drive the enemy to the edge",
+            "stones": "Find the stones that will hold"
+          },
+          "outcomes": {}
+        },
+        "arch": {
+          "text": "The roadway has split, and a narrow arch is all that joins the two halves. {villain} stands on the far side of it, out of reach of any sword. The whole bridge groans like a ship.",
+          "options": {
+            "leap": "Leap the gap",
+            "taunt": "Goad the enemy into crossing"
+          },
+          "outcomes": {}
         }
       }
     },
@@ -1707,6 +1739,22 @@
               "critical-failure": "The wrong word opens the cracks wider. The company flees the falling chapel, and {actor} brings something out of it that should have stayed below."
             }
           }
+        },
+        "candles": {
+          "text": "The black candles still burn, and the shadows lean toward whoever comes near them. {villain} stays inside the ring of light. The robed figures sway and hum, and do not look at anyone.",
+          "options": {
+            "snuff": "Snuff the candles one by one",
+            "counter": "Turn the shadows on their master"
+          },
+          "outcomes": {}
+        },
+        "altar": {
+          "text": "The fight has reached the old altar, where a bowl, a book and a knife are laid out in order. {villain} never moves far from the book. Dust rains from the vault at every word of the chant.",
+          "options": {
+            "book": "Seize the book and read it backwards",
+            "chanters": "Wake the chanters from their trance"
+          },
+          "outcomes": {}
         }
       }
     },
@@ -1774,6 +1822,22 @@
               "critical-failure": "A volley answers from the far bank. {actor} falls on the stones, and {villain} rides off into the night."
             }
           }
+        },
+        "reeds": {
+          "text": "The chase has broken up among the reeds along the bank. {villain} is somewhere in there, close, and so is the horse, which cannot stay quiet. Mud sucks at every boot.",
+          "options": {
+            "listen": "Listen for the horse",
+            "circle": "Circle round without a sound"
+          },
+          "outcomes": {}
+        },
+        "raft": {
+          "text": "An old timber raft is moored under the willows, and {villain} is already cutting the rope. The current pulls at the logs, and the torches on the far bank are moving downstream to meet it.",
+          "options": {
+            "board": "Board the raft, blades out",
+            "rope": "Pin the rope with a shot"
+          },
+          "outcomes": {}
         }
       }
     },
@@ -1841,6 +1905,22 @@
               "critical-failure": "The witness looks at {villain}, then at the company, and lies. The hall turns, and the company barely escapes with its lives."
             }
           }
+        },
+        "benches": {
+          "text": "The hall has broken into a dozen quarrels, bench against bench. {villain} goes from one lord to the next, a word here, a hand on a shoulder there. The verdict is being made in whispers.",
+          "options": {
+            "sway": "Win over the undecided lords",
+            "overhear": "Overhear what the enemy promises"
+          },
+          "outcomes": {}
+        },
+        "papers": {
+          "text": "Letters and seals now cover the long table, and a clerk reads them aloud, one after the other. {villain} has an answer for each of them, a little too quickly. The candles have burnt halfway down.",
+          "options": {
+            "forgery": "Show which seal is false",
+            "stare": "Demand an answer, eye to eye"
+          },
+          "outcomes": {}
         }
       }
     },
@@ -1908,6 +1988,22 @@
               "critical-failure": "The enemy laughs and lets the torch fall. The dam bursts, and the company barely survives the flood. {actor} carries its marks."
             }
           }
+        },
+        "sluice": {
+          "text": "Below the crest, the great sluice wheel turns by itself, and the water roars through the gate. {villain} stands on the gangway above it, torch held high. Planks are missing, and the rest are wet.",
+          "options": {
+            "wheel": "Force the wheel and flood the fuse",
+            "gangway": "Fight along the gangway"
+          },
+          "outcomes": {}
+        },
+        "fuse": {
+          "text": "The fuse runs along the foot of the parapet, from one powder keg to the next, wrapped in oiled cloth. {villain} backs along it, torch low, daring anyone to come closer.",
+          "options": {
+            "cut": "Cut the fuse behind the enemy's back",
+            "shot": "Shoot the torch out of the enemy's hand"
+          },
+          "outcomes": {}
         }
       }
     },
@@ -2061,8 +2157,8 @@
       "exits": {
         "critical-success": "The false light is out, the wreckers' loot is shared, and the coast will be safer.",
         "success": "The false light is out, and no ship will break on the rocks tonight.",
-        "failure": "The wreckers are driven off, but someone took a blow on the cliff.",
-        "critical-failure": "The cliff has the last word: someone is hurt, or the company is blamed for the wreck."
+        "failure": "Someone has taken a bad knock on the cliff, and the wreckers are still at large.",
+        "critical-failure": "The cliff has had the last word, and the coast will not forget this night."
       },
       "leave": [
         "The company leaves the cliff top, where no false light burns now."
@@ -5502,6 +5598,10 @@
         "auto": "The company goes its own way.",
         "browse": {
           "auto": "The stall is admired and left as it was."
+        },
+        "trick": {
+          "critical-failure": "The potion is back on the stall, and the goodwill has gone with it.",
+          "failure": "The potion stays on the stall, and the company leaves without it."
         }
       }
     },
@@ -23022,8 +23122,39 @@
     },
     "fire": [
       "The company makes camp for the night, and two of them stay up by the fire.",
-      "Night falls on the camp. By the fire, two of the company are not ready to sleep."
-    ]
+      "Night falls on the camp. By the fire, two of the company are not ready to sleep.",
+      "The packs are down, the pot is empty, and two of the company have stayed by the embers.",
+      "The camp grows quiet, one blanket after another. By the fire, two voices remain.",
+      "It is late, and the watch has not been set yet. Two of the company look at the same flames."
+    ],
+    "closing": {
+      "critical-success": [
+        "By the fire, something has eased for good.",
+        "The fire could go out now: nobody here is cold.",
+        "Something that had lasted too long has just ended, and nobody will miss it."
+      ],
+      "success": [
+        "The talk ends better than it began.",
+        "They let the fire burn down, in no hurry to sleep.",
+        "Nothing is settled, perhaps, but it has been said, and that is lighter to carry."
+      ],
+      "failure": [
+        "The talk ends where it started, or a little worse.",
+        "A log collapses in the fire, and that ends the talk.",
+        "Each goes back to a blanket, with the last word still in mind."
+      ],
+      "critical-failure": [
+        "The talk ends colder than the night.",
+        "The rest of the camp pretends to be asleep.",
+        "The fire is still burning, but nobody sits by it any more."
+      ],
+      "auto": [
+        "The fire burns down, and the talk with it.",
+        "Someone puts a branch on the fire, and they leave it there.",
+        "The night takes back its silence.",
+        "There are things one leaves for another evening."
+      ]
+    }
   },
   "clues": {
     "clue-lantern-widow-weakness": {
@@ -23654,21 +23785,21 @@
       "Farewells are said, and the company takes to the road again.",
       "The company takes its leave and walks out of {place}.",
       "The voices fade behind the company as it leaves {place}.",
-      "Hands are shaken, or not, and the company moves on.",
+      "The company waves one last time and moves on.",
       "The company leaves those people to their lives and {place} to its own."
     ],
     "discovery": [
-      "The company leaves the place as it found it, or nearly, and moves on.",
-      "With what it found, or without, the company leaves {place}.",
+      "The company leaves the place to its silence and moves on.",
+      "The company shakes off the dust and leaves {place}.",
       "The company takes one last look, then leaves {place} behind.",
       "The trail calls again, and the company leaves {place}.",
       "The company shoulders its packs and goes on through {place}."
     ],
     "investigation": [
       "There is nothing more to learn here; the company leaves {place}.",
-      "The company closes the matter, as far as it can, and moves on.",
+      "The company puts its notes away and moves on.",
       "Thinking over what it saw, the company leaves {place}.",
-      "The company leaves {place} with more questions than when it came, or fewer.",
+      "The company talks it over all the way out, and leaves {place} behind.",
       "The company turns its back on the place and takes to the road."
     ],
     "journey": [
@@ -23685,7 +23816,7 @@
       "The company moves on, looking over its shoulder more than before."
     ],
     "rest": [
-      "Rested or not, the company takes to the road again.",
+      "The halt is over, and the company takes to the road again.",
       "The company leaves its shelter and walks out into {place}.",
       "The fire is put out, the packs are tied, and the company leaves.",
       "With a last stretch, the company leaves the shelter behind."
@@ -23696,7 +23827,7 @@
       "The company binds its wounds and walks away from {place}."
     ],
     "recruit": [
-      "The company takes to the road again, perhaps not quite as it was.",
+      "The company takes to the road again, and the talk is all of this meeting.",
       "The company leaves {place}, wondering about the face it met there.",
       "The road calls, and the company answers."
     ],
@@ -23722,67 +23853,113 @@
     "dawn": {
       "clear": [
         "Dawn breaks clear and cold over {place}.",
-        "The first light comes up pale and clean."
+        "The first light comes up pale and clean.",
+        "The birds are awake before the company, and louder.",
+        "The dew is cold, and the sky is already pale blue."
       ],
       "rain": [
-        "A grey dawn, and a thin rain that has not stopped since the small hours."
+        "A grey dawn, and a thin rain that has not stopped since the small hours.",
+        "Rain at dawn, soft and stubborn, drips from every branch.",
+        "The day begins without a sunrise: only cloud, and rain on {place}."
       ],
       "fog": [
-        "At dawn the fog lies so thick that the company can barely see the next tree."
+        "At dawn the fog lies so thick that the company can barely see the next tree.",
+        "Fog fills the hollows at first light, and sounds come from nowhere.",
+        "The sun rises somewhere behind the fog, and nobody could say where."
       ],
       "storm": [
-        "Dawn comes with thunder, and the wind is strong enough to stagger a climber."
+        "Dawn comes with thunder, and the wind is strong enough to stagger a climber.",
+        "The storm has not waited for the sun: wind and lightning greet the morning.",
+        "Dawn is a grey line under a black storm, and the wind snatches at cloaks."
       ],
       "snow": [
-        "Snow at dawn, deep and fresh: every step is hard, and finding food will be harder."
+        "Snow at dawn, deep and fresh: every step is hard, and finding food will be harder.",
+        "Snow has covered every track in the night, and more is falling with the dawn.",
+        "The first light is blue on the snow, and the cold gets into every glove."
       ]
     },
     "day": {
       "clear": [
         "The day is bright over {place}.",
-        "The sun is high, and the air is still."
+        "The sun is high, and the air is still.",
+        "The sky is clear, and shadows are short.",
+        "A light wind, a few clouds: a good day to be somewhere else."
       ],
-      "rain": ["It rains steadily, and everything is wet."],
+      "rain": [
+        "It rains steadily, and everything is wet.",
+        "Rain falls on {place}, straight and patient.",
+        "The rain comes and goes, and the road shines like a river."
+      ],
       "fog": [
-        "Even at midday the fog is thick: hard to see anything more than a few paces off."
+        "Even at midday the fog is thick: hard to see anything more than a few paces off.",
+        "All day, shapes come and go in the fog.",
+        "The fog has not lifted: people speak lower without knowing why."
       ],
       "storm": [
-        "A storm sweeps over {place}, and the wind makes every climb and leap a gamble."
+        "A storm sweeps over {place}, and the wind makes every climb and leap a gamble.",
+        "The sky has gone black in the middle of the day, and the wind throws rain like gravel.",
+        "Thunder rolls from hill to hill, and the storm bends the trees."
       ],
       "snow": [
-        "Snow falls all day, and the cold bites; food will be hard to find out here."
+        "Snow falls all day, and the cold bites; food will be hard to find out here.",
+        "Snow muffles every step, and there is nothing to gather under it.",
+        "White as far as the eye can see: the snow has covered everything."
       ]
     },
     "dusk": {
       "clear": [
         "Dusk falls, red and gold, over {place}.",
-        "The light is going, and the shadows grow long."
+        "The light is going, and the shadows grow long.",
+        "The sun is almost gone, and birds fly home in lines.",
+        "The evening is mild, and the first star is out."
       ],
-      "rain": ["Dusk, and a cold rain that soaks through every cloak."],
+      "rain": [
+        "Dusk, and a cold rain that soaks through every cloak.",
+        "The day ends in the rain, and the puddles hold the last of the light.",
+        "Evening comes early under the rain, grey on grey."
+      ],
       "fog": [
-        "At dusk the fog rises from the ground, and shapes blur a few paces away."
+        "At dusk the fog rises from the ground, and shapes blur a few paces away.",
+        "The fog thickens as the light goes, and the road shrinks to a few paces.",
+        "Evening and fog blend together, and every tree looks like someone waiting."
       ],
       "storm": [
-        "A storm breaks at dusk; the wind tears at everyone who tries to run or climb."
+        "A storm breaks at dusk; the wind tears at everyone who tries to run or climb.",
+        "The last light goes out behind a storm, and the wind rises.",
+        "Lightning does the work of the setting sun: the storm is here for the evening."
       ],
       "snow": [
-        "Snow falls with the dusk, and the cold makes every task in the open harder."
+        "Snow falls with the dusk, and the cold makes every task in the open harder.",
+        "Snow catches the last red light, and the cold tightens.",
+        "Evening falls with the snow, without a sound."
       ]
     },
     "night": {
       "clear": [
-        "It is night, clear and starry; good for staying unseen, bad for everything else."
+        "It is night, clear and starry; good for staying unseen, bad for everything else.",
+        "The night is clear over {place}, and the stars give just enough light to doubt.",
+        "A dry, silent night: every step can be heard, and every shadow is a hiding place."
       ],
       "rain": [
-        "It is night, and the rain hides every sound; it is hard to do anything well in the dark."
+        "It is night, and the rain hides every sound; it is hard to do anything well in the dark.",
+        "Rain in the night, and not one star to steer by.",
+        "The night drips and rustles, and nobody can tell rain from footsteps."
       ],
       "fog": [
-        "Night and fog together: the company can hardly see its own hands."
+        "Night and fog together: the company can hardly see its own hands.",
+        "The fog has swallowed the night, and a lantern shows only the fog.",
+        "Night, and fog up to the eyes: people walk with one hand held out."
       ],
       "storm": [
-        "A storm in the night, lightning and wind: nothing is easy in the dark, least of all climbing."
+        "A storm in the night, lightning and wind: nothing is easy in the dark, least of all climbing.",
+        "The night belongs to the storm: black, then white, then black again.",
+        "Wind howls through the dark, and each flash of the storm leaves the eyes blinder."
       ],
-      "snow": ["Night and falling snow: dark, cold, and no food to be found."]
+      "snow": [
+        "Night and falling snow: dark, cold, and no food to be found.",
+        "Snow falls through the dark, and the night is almost pale with it.",
+        "A night of snow: the cold is the only thing awake."
+      ]
     }
   },
   "sky": {
@@ -24415,6 +24592,28 @@
       "leg": "The riposte catches {actor} in the leg, and every step now costs.",
       "arm": "The riposte bites into the arm of {actor}, and the next blow will come slower.",
       "head": "The riposte strikes {actor} on the head, and the world swims for a moment."
+    },
+    "exchangeWords": {
+      "critical-success": [
+        "{actor} finds the one word {villain} was not ready for. The silence that follows says everything.",
+        "{actor} speaks, and even the enemy's own people look at {villain} differently.",
+        "{villain} opens a mouth to answer, and nothing comes. {actor} has struck home."
+      ],
+      "success": [
+        "{actor} holds the gaze of {villain} and does not give an inch. The enemy looks away first.",
+        "The words of {actor} carry, and {villain} loses a little of that fine assurance.",
+        "{villain} interrupts, a moment too late: what {actor} had to say has been heard."
+      ],
+      "failure": [
+        "{villain} turns the words round, and {actor} is left without an answer.",
+        "{actor} says one word too many, and the enemy pounces on it.",
+        "{actor} speaks well, but nobody is listening any more. {villain} is already moving."
+      ],
+      "critical-failure": [
+        "{actor} gives away what should have stayed hidden, and {villain} smiles. The company falters.",
+        "The words of {actor} fall flat, and the enemy laughs out loud. Everything that follows goes wrong.",
+        "{villain} lets {actor} speak to the end, then undoes it all in one sentence."
+      ]
     }
   },
   "costs": {
@@ -24425,7 +24624,7 @@
         "A child bumps into {actor} and runs off laughing, with {theItem}."
       ],
       "heavy": [
-        "The worst of it comes after: {theItem}, the most precious thing the company carried, has been stolen.",
+        "The worst of it comes after: someone has stolen {theItem}, and the thief is long gone.",
         "Someone was watching for exactly this moment, and takes {theItem} away without leaving a trail.",
         "By the time {actor} reaches for {theItem}, the strap has been cut clean through. It is gone."
       ],
@@ -24442,7 +24641,7 @@
       ],
       "heavy": [
         "A sickening crack: {theItem}, which nothing should have broken, lies in pieces.",
-        "{actor} catches the fall, but there is no saving {theItem}. Something rare has been lost for good.",
+        "{actor} catches the fall, but there is no saving {theItem}. It is a heavy loss.",
         "The worst sound of the day is not a scream but the crack of {theItem}, broken in two."
       ],
       "purse": [
@@ -24459,7 +24658,7 @@
       "heavy": [
         "To save their skins, the company abandons {theItem}. It hurts more than any wound.",
         "The company leaves {theItem} on the ground it fled. Someone else will pick it up now.",
-        "There was no time to choose: {actor} lets go of {theItem}, and the treasure is lost."
+        "There was no time to choose: {actor} lets go of {theItem}, and will think of it for a long time."
       ],
       "purse": [
         "In the flight, a purse is dropped and left where it fell.",
@@ -24473,7 +24672,7 @@
         "They confiscate {theItem}, and tell the company to be grateful that is all."
       ],
       "heavy": [
-        "{theItem}, the finest thing the company owned, is seized by those who have the right to take it.",
+        "Those who have the right to do so seize {theItem}, and write it down in a register.",
         "They know exactly what to take: {theItem}. No plea will bring it back.",
         "The fine is {theItem}, and the look on {actor}’s face says what it is worth."
       ],
@@ -24486,7 +24685,9 @@
       "light": [
         "Word of the blunder reaches {npc}, who will be cooler with the company from now on.",
         "{npc} hears what happened and says nothing, which says enough.",
-        "Somewhere, {npc} shakes {{npc:his|her|their}} head at the news."
+        "Somewhere, {npc} shakes {{npc:his|her|their}} head at the news.",
+        "{npc} trusted the company, and regrets it a little.",
+        "The news travels as far as {npc}, and lands badly."
       ],
       "heavy": [
         "Word reaches {npc}, and it is the last straw: whatever goodwill there was is gone.",
@@ -24510,12 +24711,21 @@
       "light": [
         "The story spreads, and it does not flatter the company.",
         "People talk, and what they say about the company is not kind.",
-        "By evening, the tale has grown in the telling, and the company looks worse in every version."
+        "By evening, the tale has grown in the telling, and the company looks worse in every version.",
+        "Someone makes a song of it, and it is not a hero's song.",
+        "Two pedlars saw it all, and pedlars talk.",
+        "A few heads shake as the company goes by.",
+        "The company hears a laugh behind its back, and does not turn round."
       ],
       "heavy": [
         "The tale runs ahead of the company: doors may well open more grudgingly now.",
         "This is the kind of story that follows a company for years. People will remember.",
-        "The company’s name is mud, and every tavern along the road will hear it."
+        "The company’s name is mud, and every tavern along the road will hear it.",
+        "By the next village, children are already playing the scene, and nobody wants to be the company.",
+        "Those who used to praise the company now change the subject.",
+        "A friend of the company would find it hard to defend what was seen here.",
+        "The story travels faster than a horse, and it grows darker at every stop.",
+        "Someone writes it down, with names. That is the worst of it."
       ]
     }
   },
@@ -26132,47 +26342,74 @@
       "Warrior": [
         "{name} loosens a sword in its sheath, out of habit.",
         "{name} reads the ground like a battlefield: where to stand, where to fall back.",
-        "{name} rolls a stiff shoulder and waits for trouble."
+        "{name} rolls a stiff shoulder and waits for trouble.",
+        "{name} counts the blades in sight, and says nothing.",
+        "{name} tests the ground with one boot before trusting it.",
+        "{name} tightens a strap that was already tight."
       ],
       "Mage": [
         "{name} feels the weave of magic here, thin and frayed.",
         "{name} murmurs a word, and a faint light answers.",
-        "{name} turns a page in a spellbook, looking for something that might help."
+        "{name} turns a page in a spellbook, looking for something that might help.",
+        "{name} draws a sign in the air, and watches it fade too fast.",
+        "{name} mutters a date, a name, then shakes off the thought.",
+        "{name} keeps one finger on a page, ready to turn it."
       ],
       "Rogue": [
         "{name} has already spotted two ways out and one way in.",
         "{name} slips into the shadows without anyone noticing.",
-        "{name} weighs every purse in sight, out of habit."
+        "{name} weighs every purse in sight, out of habit.",
+        "{name} smiles at a lock that is not worth picking.",
+        "{name} walks a little behind, where nobody looks.",
+        "{name} turns a coin between two fingers and watches faces."
       ],
       "Cleric": [
         "{name} blesses the company in a low voice.",
         "{name} feels the gods are watching this place, and not kindly.",
-        "{name} checks the bandages in a satchel, just in case."
+        "{name} checks the bandages in a satchel, just in case.",
+        "{name} mouths a prayer that has served before.",
+        "{name} looks at everyone in turn, as one counts a flock.",
+        "{name} lights the stub of a candle, for those who passed here before."
       ],
       "Ranger": [
         "{name} kneels to read the tracks in the mud.",
         "{name} tastes the wind and frowns.",
-        "{name} strings a bow without a word."
+        "{name} strings a bow without a word.",
+        "{name} points at a broken twig, then at the way it points.",
+        "{name} listens to the birds, and to where they have stopped.",
+        "{name} marks a tree with a notch, to be able to come back."
       ],
       "Paladin": [
         "{name} stands straighter, as if the place itself were a test.",
         "{name} touches the holy symbol on a breastplate.",
-        "{name} reminds everyone, gently, why the company came."
+        "{name} reminds everyone, gently, why the company came.",
+        "{name} plants both feet, and the others stand straighter.",
+        "{name} repeats a line of an old oath, for no one in particular.",
+        "{name} looks for whoever here might need help first."
       ],
       "Barbarian": [
         "{name} breathes in deeply, like an animal scenting prey.",
         "{name} grins and hefts a heavy weapon.",
-        "{name} growls something about too much talking."
+        "{name} growls something about too much talking.",
+        "{name} kicks a stone away and seems to feel better.",
+        "{name} hums a song of the old country, badly.",
+        "{name} asks who needs hitting, and waits for the answer."
       ],
       "Bard": [
         "{name} hums a few bars that fit the place a little too well.",
         "{name} is already looking for someone to talk to.",
-        "{name} tunes a lute string, and listens to the echo."
+        "{name} tunes a lute string, and listens to the echo.",
+        "{name} is already looking for a rhyme for all this.",
+        "{name} tells the start of a story, and keeps the end for later.",
+        "{name} mimics the voice of the last innkeeper, and someone laughs."
       ],
       "Druid": [
         "{name} lays a palm on a tree and listens to what it says.",
         "{name} notices which plants grow here, and which do not.",
-        "{name} smells rain coming before anyone else."
+        "{name} smells rain coming before anyone else.",
+        "{name} moves a snail off the path before going on.",
+        "{name} crumbles a little earth and smells it.",
+        "{name} answers a crow, and the crow seems satisfied."
       ]
     },
     "stakes": {
@@ -26180,49 +26417,81 @@
         "A word in the wrong place here could close a door for good.",
         "What is said here will travel further than the company.",
         "Someone here knows more than is said; the question is what it costs to learn it.",
-        "A friend made here could matter later. So could an enemy."
+        "A friend made here could matter later. So could an enemy.",
+        "People remember how they were spoken to longer than what was said.",
+        "Everyone here is listening, even those who look away.",
+        "The right question would open more than one door.",
+        "Patience may be worth more than eloquence here."
       ],
       "encounter": [
         "If this turns ugly, there will be no easy way back.",
         "Blood could be spilled here, and not only the enemy's.",
         "Whatever happens next, the road ahead depends on it.",
-        "Steel or words: the company must choose, and quickly."
+        "Steel or words: the company must choose, and quickly.",
+        "Nobody here means to be the first to step back.",
+        "There is a moment before every fight when it can still be avoided. This is that moment.",
+        "The first move will say how the rest goes.",
+        "Whoever loses their nerve here loses more than their nerve."
       ],
       "discovery": [
         "What is found here could change the road ahead.",
         "Something here is worth knowing; the question is what it will cost.",
         "A careless step here could spoil what patience would reveal.",
-        "There is more here than meets the eye."
+        "There is more here than meets the eye.",
+        "Someone wanted this place to be forgotten.",
+        "Old things do not give themselves up to people in a hurry.",
+        "Whoever came here last did not finish what they started.",
+        "It may be nothing. It rarely is."
       ],
       "investigation": [
         "The truth is here somewhere, under the lies and the dust.",
         "Miss the detail here, and the trail may go cold.",
         "Every answer found here will lead to a harder question.",
-        "Someone went to great lengths to hide what happened here."
+        "Someone went to great lengths to hide what happened here.",
+        "The smallest thing out of place is the one to look for.",
+        "Someone is counting on the company to look no further.",
+        "A lie always leaves a corner showing.",
+        "The answer was here yesterday; it may not be here tomorrow."
       ],
       "rest": [
         "A rest here could mend what the road has broken, if the night allows it.",
         "Even a quiet hour must be earned on this road.",
         "What the company does with this pause may matter more than it seems.",
-        "Tired hands make mistakes; this is the moment to avoid them."
+        "Tired hands make mistakes; this is the moment to avoid them.",
+        "The road will still be there in the morning.",
+        "Silence has become a rare thing; it would be a shame to waste it.",
+        "Some wounds only show once people stop walking.",
+        "Nobody says how tired they are, and everybody knows."
       ],
       "journey": [
         "The road ahead does not forgive a wrong turn.",
         "Every hour lost here is an hour gained for the adversary.",
         "The way through is there, for whoever finds it first.",
-        "Lose the way here, and the company loses more than time."
+        "Lose the way here, and the company loses more than time.",
+        "The map says one thing, and the land another.",
+        "The easy way and the safe way are not the same way.",
+        "Others have tried to pass here, and some of them are still here.",
+        "Turning back would cost dearly, and so might going on."
       ],
       "twist": [
         "Nothing here is what the company expected.",
         "Whatever the company believed this morning may not hold until evening.",
         "The ground has shifted under the company's feet; how it answers will matter.",
-        "Someone has been playing a longer game than the company knew."
+        "Someone has been playing a longer game than the company knew.",
+        "Everything the company has learned must be looked at again.",
+        "Someone knew, and said nothing.",
+        "There is no time to be surprised.",
+        "The story has just changed sides."
       ],
       "recruit": [
         "A stranger's fate may be tied to the company's, if the company allows it.",
         "A new face could mean a new blade at the company's side, or a new worry.",
         "Trust given here may be repaid, or betrayed.",
-        "The company is not as many as it was; someone here might change that."
+        "The company is not as many as it was; someone here might change that.",
+        "There is room by the fire, and that is never a small thing to offer.",
+        "People do not cross the company's road for nothing.",
+        "A company is also made of those it did not leave behind.",
+        "First impressions are often wrong; that cuts both ways."
       ]
     }
   }

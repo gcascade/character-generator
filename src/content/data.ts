@@ -708,6 +708,8 @@ export type CampaignTexts = {
     alone: string[];
     /** Spec 023 stage 2: the camp is made and two members turn to each other (the talk tells the rest). */
     fire?: string[];
+    /** Second playtest: how a talk by the fire ends, by its last outcome. */
+    closing: Record<Outcome, string[]>;
     watchPrompt: string[];
     campPrompt: string[];
     watch: Record<RolledOutcome, string[]>;
@@ -789,6 +791,8 @@ export type CampaignTexts = {
     approach: Partial<Record<RolledOutcome, string[]>>;
     /** An exchange at the adversary's feet (`{actor}`, `{villain}`). */
     exchange: Record<RolledOutcome, string[]>;
+    /** The same, when the exchange is one of words (second playtest). */
+    exchangeWords: Record<RolledOutcome, string[]>;
     /** A blow that wounds the whole company, by the part hurt (no placeholder). */
     everyone: Record<'leg' | 'arm' | 'head', string>;
     /** Maintainer feedback: one member wounded by an exchange, told (`{actor}` = the wounded). */

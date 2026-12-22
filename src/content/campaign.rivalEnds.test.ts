@@ -105,7 +105,11 @@ describe('the rival company at the lair (rules 28)', () => {
     const line = state.history.findLast(
       (e) => e.announce === 'rival-lair-late',
     )!;
-    expect(line.effects.some((e) => e.kind === 'reputation')).toBe(true);
+    // A name already as low as it goes has nothing left to lose.
+    expect(
+      line.effects.some((e) => e.kind === 'reputation') ||
+        state.reputation === -5,
+    ).toBe(true);
     for (const locale of ['en', 'fr'] as const)
       expect(String(renderEntry(line, state, campaign, locale))).not.toMatch(
         /[{}\d]/,

@@ -115,6 +115,14 @@ const reactionOf = (
   return random.pick(lines).replace(/\{name\}/g, character.firstName);
 };
 
+/** How many entries answered a scene of that kind before history position `at`. */
+const toldBefore = (history: Entry[], at: number, kind: string) => {
+  let n = 0;
+  for (let j = 0; j < at && j < history.length; j++)
+    if (situationById(history[j].situationId ?? '')?.kind === kind) n += 1;
+  return n;
+};
+
 const beatsFor = (
   campaign: Campaign,
   state: CampaignState,
@@ -143,7 +151,17 @@ const beatsFor = (
     ...(member && {
       reaction: reactionOf(campaign, member, locale, random),
     }),
-    ...(says && { stake: random.pick(stakes!) }),
+    // Second playtest: the stakes of one kind take turns, so a line is long to come back.
+    ...(says && {
+      stake:
+        stakes![
+          (createRandom(`${campaign.seed}:stakes:${situation.kind}`).int(
+            stakes!.length,
+          ) +
+            toldBefore(state.history, at, situation.kind)) %
+            stakes!.length
+        ],
+    }),
   };
 };
 

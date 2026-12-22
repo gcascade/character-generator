@@ -122,7 +122,7 @@ export const effectText = (
           ? t('effect.dire', { name, dire: dire.label })
           : t('effect.companyDire', { dire: dire.label });
       return {
-        label: effect.escalated && name ? `${name}: ${label}` : label,
+        label: effect.escalated && name ? `${name} — ${label}` : label,
         hint: dire.hint,
       };
     }
@@ -483,7 +483,7 @@ export const isBad = (effect: AppliedEffect) => {
 
 /**
  * The effects as told: several attitude changes of one side character in a single outcome (a critical failure takes
- * one more) read as one change, from where they were to where they stand.
+ * one more) read as one change, from where they were to where they stand; so does a member's fatigue.
  */
 export const shownEffects = (effects: AppliedEffect[]): AppliedEffect[] => {
   const shown: AppliedEffect[] = [];
@@ -498,7 +498,17 @@ export const shownEffects = (effects: AppliedEffect[]): AppliedEffect[] => {
         continue;
       }
     }
+    if (effect.kind === 'fatigue') {
+      const at = shown.findIndex(
+        (e) => e.kind === 'fatigue' && e.member === effect.member,
+      );
+      if (at >= 0) {
+        const before = shown[at] as typeof effect;
+        shown[at] = { ...effect, value: before.value + effect.value };
+        continue;
+      }
+    }
     shown.push(effect);
   }
-  return shown;
+  return shown.filter((e) => e.kind !== 'fatigue' || e.value !== 0);
 };

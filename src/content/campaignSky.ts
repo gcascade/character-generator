@@ -7,6 +7,7 @@ import type {
   Campaign,
   Modifier,
   Season,
+  Situation,
   Sky,
   TimeOfDay,
   Weather,
@@ -43,6 +44,33 @@ export const skyOf = (
   const time = draw<TimeOfDay>(random, TIMES_OF_DAY, weights.time);
   const weather = draw<Weather>(random, WEATHERS, weights.weather);
   return { time, weather };
+};
+
+/**
+ * Rules 33: the sky of one scene: each scene draws its own (`${seed}:sky:${arc}:${turn}:${scene}`), and keeps to the
+ * times and weathers its text allows, as far as the season has them.
+ */
+export const sceneSky = (
+  campaign: Campaign,
+  arc: number,
+  at: string,
+  season: Season,
+  fits: NonNullable<Situation['sky']> = {},
+): Sky => {
+  const weights = CAMPAIGN.tuning.sky.weights[season];
+  const random = createRandom(`${campaign.seed}:sky:${arc}:${at}`);
+  const times = TIMES_OF_DAY.filter((t) => fits.times?.includes(t) ?? true);
+  const weathers = WEATHERS.filter(
+    (w) => (fits.weathers?.includes(w) ?? true) && weights.weather[w] > 0,
+  );
+  return {
+    time: draw<TimeOfDay>(random, times, weights.time),
+    weather: draw<Weather>(
+      random,
+      weathers.length ? weathers : WEATHERS,
+      weights.weather,
+    ),
+  };
 };
 
 /** What the sky does to a roll of `skill` (source `sky.<weather or time>`), weather first. */

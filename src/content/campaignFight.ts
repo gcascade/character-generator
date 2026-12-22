@@ -25,7 +25,7 @@ import {
 } from './campaignDuel';
 import type { DuelEnd } from './campaignDuel';
 import { applyMark } from './campaignMarks';
-import { hasAfflictions, hasVariedDuel } from './campaignPlot';
+import { hasAfflictions, hasSoundScenes, hasVariedDuel } from './campaignPlot';
 import { CAMPAIGN } from './data';
 import { createRandom } from './random';
 import type { Context } from './campaign';
@@ -49,6 +49,7 @@ import {
 /** A climax node whose options lead nowhere further: the adversary's own ground (a boss's `beaten` node aside). */
 const isTerminal = (situation: Situation, node: string) =>
   node !== 'beaten' &&
+  !situation.nodes[node]?.ground &&
   !!situation.nodes[node]?.options.every((o) =>
     Object.values(o.outcomes).every((r) => !r?.next),
   );
@@ -71,7 +72,8 @@ export const onGround = (
 
 /**
  * Maintainer feedback (rules 20): the next exchange is drawn among the climax's grounds (every node with choices but
- * `beaten`), never the one just fought on, so the same two choices do not come back again and again.
+ * `beaten`), never the one just fought on, so the same two choices do not come back again and again. Rules 33: never
+ * the approach either (nobody climbs the tower twice); the climax's own `ground` nodes take its place.
  */
 const groundFor = (
   campaign: Campaign,
@@ -79,11 +81,31 @@ const groundFor = (
   situation: Situation,
   current: string,
 ) => {
+  const sound = hasSoundScenes(campaign, state.arc);
   const grounds = Object.keys(situation.nodes).filter(
     (n) =>
-      n !== 'beaten' && n !== current && situation.nodes[n].options.length > 0,
+      n !== 'beaten' &&
+      n !== current &&
+      (sound ? n !== situation.start : !situation.nodes[n].ground) &&
+      situation.nodes[n].options.length > 0,
   );
   if (!grounds.length) return current;
+  // Rules 33: the least fought-on ground first, so the fight keeps moving.
+  if (sound) {
+    const uses = new Map(grounds.map((n) => [n, 0]));
+    for (let j = state.history.length - 1; j >= 0; j--) {
+      const { kind, situationId, node } = state.history[j];
+      if (kind === 'arcEnd') break;
+      if (situationId === situation.id && node && uses.has(node))
+        uses.set(node, uses.get(node)! + 1);
+    }
+    const least = Math.min(...uses.values());
+    grounds.splice(
+      0,
+      grounds.length,
+      ...grounds.filter((n) => uses.get(n) === least),
+    );
+  }
   return createRandom(
     `${campaign.seed}:duel:${state.arc}:${state.duel?.exchanges ?? 0}:ground`,
   ).pick(grounds);
@@ -143,18 +165,22 @@ export const continueDuel = (
     hasVariedDuel(campaign, state.arc) &&
     (early || onGround(campaign, state, situation, current.node));
   if (varied) duel.ground = true;
-  const node = varied
-    ? groundFor(campaign, state, situation, current.node)
-    : result.next && situation.nodes[result.next]
-      ? result.next
-      : early
-        ? terminalNode(situation)
-        : current.node;
+  // Rules 33: an approach cut short leads to the adversary's own ground first, as the scene tells it.
+  const arriving = early && hasSoundScenes(campaign, state.arc);
+  const node = arriving
+    ? terminalNode(situation)
+    : varied
+      ? groundFor(campaign, state, situation, current.node)
+      : result.next && situation.nodes[result.next]
+        ? result.next
+        : early
+          ? terminalNode(situation)
+          : current.node;
   state.situation = { ...current, node };
   if (current.actor && state.members[current.actor].status !== 'free') {
     state.situation.actor = freeMembers(state)[0];
   }
-  const action = adversaryAction(campaign, state, duel);
+  const action = adversaryAction(campaign, state, duel, outcome);
   if (action) {
     const after = takeAction(state, campaign, action);
     if (after === 'decision') return;
