@@ -884,6 +884,7 @@
   "campaign.record.titles": "Titres",
   "campaign.record.scars": "Cicatrices : {parts}",
   "campaign.record.fell": "Chute dans {campaign}. Lieu : {place}",
+  "campaign.record.hint.quest": "A mené une quête à bien en restant libre : {quest}",
   "campaign.record.hint.bane": "A remporté un arc contre ce méchant en restant libre",
   "campaign.record.hint.veteran": "A traversé cinq arcs",
   "campaign.record.hint.lastStanding": "Le seul membre encore libre lors d'une victoire",

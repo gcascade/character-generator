@@ -2326,7 +2326,8 @@ export type Fate = 'free' | 'away' | 'captured' | 'gone' | 'betrayed' | 'dead';
 
 /** Titles a member may earn (records and epilogues). */
 export type CampaignTitle =
-  | `bane:${string}`
+  /** A quest seen through, by its goal. */
+  | `quest:${string}`
   | `overcame:${string}`
   /** Spec 023 stage 1: a personal quest seen through. */
   | `resolved:${ThreadKind}`

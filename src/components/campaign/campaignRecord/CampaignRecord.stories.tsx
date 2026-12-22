@@ -9,7 +9,12 @@ const meta = {
     record: {
       arcs: 6,
       won: 3,
-      titles: ['bane:villain-lantern-widow', 'veteran', 'lastStanding'],
+      titles: [
+        'quest:goal-thorn-wall',
+        'bane:villain-lantern-widow',
+        'veteran',
+        'lastStanding',
+      ],
       scars: ['arm'],
     },
   },

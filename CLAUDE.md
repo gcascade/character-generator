@@ -350,7 +350,7 @@ Path aliases (`tsconfig.json` + `vite.config.ts`, keep both in sync): `@Componen
 - 6 more villains (no boss) and goals. `CastList` (in `CompanySheet`) shows the people met, role, attitude, and
   "Save to My collection" for generated ones (`NpcContext.saveSharedNpc`, optional context).
 - Epilogue (`campaignEpilogue.ts`): `epilogueOf` gives every member ever in the company a paragraph by `fateOf` and
-  alignment, a title (`titlesIn`: `bane:<villain>`, `lastStanding`, `veteran` at 5 arcs) and the closest bond, seeded by
+  alignment, a title (`titlesIn`: `quest:<goal>`, worded by the goal's `honour`; `bane:<villain>` only in older records; `lastStanding`, `veteran` at 5 arcs) and the closest bond, seeded by
   `${seed}:epilogue:${id}`; told after the narrator's last line and in the Journal.
 - Records: `localStorage["campaignRecords"]` (`storedCampaignRecords.ts`, `addCampaign` once per
   `${id}:${arc}` / `:end` / `:fell:<member>`, kept in `CampaignProvider`'s state), shown by `CampaignRecord` on

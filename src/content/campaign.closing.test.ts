@@ -18,7 +18,7 @@ import { epilogueChapters, epilogueOf } from './campaignEpilogue';
 import { factsOf, factsTold } from './campaignFacts';
 import { exitOf, leavingLine, settingOf } from './campaignText';
 import { renderDecision, renderEntry } from './campaignText';
-import { CAMPAIGN } from './data';
+import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
 import { decodeCampaignArc, encodeCampaignArc } from './share';
 import {
   closingCampaign,
@@ -363,9 +363,14 @@ describe('the epilogue by chapters (spec 026)', () => {
     const text = epilogueOf(campaign, state, 'en')
       .flatMap((e) => e.parts)
       .join(' ');
-    const banes = [...text.matchAll(/Bane of [A-Z]\w+ [A-Z]\w+/g)].map(String);
-    expect(banes.length).toBeGreaterThan(0);
-    expect(new Set(banes).size).toBe(banes.length);
+    // The title comes from the quest, not from the adversary's name.
+    expect(text).not.toContain('Bane of');
+    const honours = state.arcEnds
+      .filter((e) => e.ending === 'victory')
+      .map((e) => CAMPAIGN_TEXTS.en.goals[campaign.arcs[e.arc].goalId].honour);
+    const told = honours.map((h) => text.split(h).length - 1);
+    expect(told.some((n) => n === 1)).toBe(true);
+    expect(told.every((n) => n <= 1)).toBe(true);
     const people = factsTold(campaign, state).find(
       (c) => c.chapter === 'people',
     )!.facts;

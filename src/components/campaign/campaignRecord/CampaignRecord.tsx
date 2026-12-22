@@ -2,14 +2,21 @@ import { AutoStories as ChronicleIcon } from '@mui/icons-material';
 import { Box, Typography } from '@mui/material';
 import React, { FC } from 'react';
 import { titleText } from '../../../content/campaignEpilogue';
+import { CAMPAIGN_TEXTS } from '../../../content/data';
 import { placeName } from '../../../content/campaignText';
 import type { CampaignRecord as Record } from '../../../content/storedCampaignRecords';
-import { useLocale, useT } from '../../../i18n';
+import { type Locale, useLocale, useT } from '../../../i18n';
 import HintChip from '../../common/hintChip/HintChip';
 
 type CampaignRecordProps = {
   /** Nothing is shown for a character who never lived an arc. */
   record?: Record;
+};
+
+/** The name of the quest a title comes from. */
+const questTitle = (title: string, locale: Locale) => {
+  const goalId = title.slice('quest:'.length);
+  return CAMPAIGN_TEXTS[locale].goals[goalId]?.title ?? goalId;
 };
 
 const hintKey = (title: string) =>
@@ -41,7 +48,13 @@ const CampaignRecord: FC<CampaignRecordProps> = ({ record }) => {
               key={title}
               color="primary"
               label={titleText(title, locale)}
-              hint={t(hintKey(title))}
+              hint={
+                title.startsWith('quest:')
+                  ? t('campaign.record.hint.quest', {
+                      quest: questTitle(title, locale),
+                    })
+                  : t(hintKey(title))
+              }
             />
           ))}
         </Box>
