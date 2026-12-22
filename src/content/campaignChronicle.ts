@@ -3,28 +3,31 @@ import type { Act, Campaign, CampaignState, Entry } from '../types/campaign';
 import { rulesOf } from './campaignPlot';
 import { CAMPAIGN_TEXTS } from './data';
 import type { Voice } from './storedPlayback';
-import { characterOf, startState } from './campaign';
+import { characterOf } from './campaign';
+import { startState } from './campaignStart';
 import { effectText, shownEffects } from './campaignEffects';
 import { epilogueOf, handEpilogue, marksEpilogue } from './campaignEpilogue';
+import { entryOption, renderEntry, renderEntryScene } from './campaignText';
 import {
   companyNameOf,
-  entryOption,
+  clueText,
+  goalOf,
+  placeTitle,
+  villainOf,
+} from './campaignTextPeople';
+import {
   endLine,
   endTitleKey,
+  narratorLine,
+  openingLines,
+} from './campaignTextNarrator';
+import {
   exitOf,
   leavingLine,
   settingOf,
   skyCounted,
   skyCountedKey,
-  clueText,
-  goalOf,
-  narratorLine,
-  openingLines,
-  placeTitle,
-  renderEntry,
-  renderEntryScene,
-  villainOf,
-} from './campaignText';
+} from './campaignTextScene';
 import { escapeHtml } from './arenaChronicle';
 import { label } from './labels';
 import { itineraryOf, mapOf, mapSvg } from './campaignMap';

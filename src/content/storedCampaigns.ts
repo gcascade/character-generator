@@ -9,7 +9,7 @@ import {
   type CastRole,
   type Member,
 } from '../types/campaign';
-import { castFor, drawArc, recruitsFor } from './campaign';
+import { castFor, drawArc, recruitsFor } from './campaignStart';
 import { CAMPAIGN } from './data';
 import { clampRules } from './campaignPlot';
 import { storedCharacterSchema } from './storedCharacter';
