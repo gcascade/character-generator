@@ -216,5 +216,6 @@ without scrolling through the tale.
 - Traces come by themselves from the finished campaigns kept on this device; no setting is added to turn them off.
 - Traces are taken when a campaign or an arc begins, so what happens later to the finished campaign changes nothing.
 - A trace gives story first; it may give a small help or a small trouble like any other scene.
-- Playing a finished company again is out of scope, and so are painted images made for this feature.
+- Playing a finished company again is out of scope (confirmed by the maintainer), and so are painted images made for
+  this feature.
 - Delivery in stages, each playable: the last act and the epilogue first, then the legacy, then the closed book.
