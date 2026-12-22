@@ -17,6 +17,7 @@ import {
   sceneArt,
   villainArt,
 } from '../../../content/campaignArt';
+import { traceOf } from '../../../content/campaignLegacy';
 import { iconOf } from '../../../content/campaignMap';
 import { standingOf } from '../../../content/campaignMarks';
 import { placeTitle } from '../../../content/campaignText';
@@ -29,6 +30,7 @@ import HintChip from '../../common/hintChip/HintChip';
 import { BUILDING_ICONS } from '../decisionPanel/icons';
 import SkyChip from '../skyChip/SkyChip';
 import TownChips from '../townChips/TownChips';
+import TraceChip from '../traceChip/TraceChip';
 
 type ScenePageProps = {
   campaign: Campaign;
@@ -118,6 +120,11 @@ const ScenePage: FC<ScenePageProps> = ({ campaign, state, children }) => {
     `color-mix(in srgb, var(--mui-palette-campaign-page) ${mix}%, transparent)`;
   const previous = previousScene(campaign, state, locale);
   const season = seasonOf(campaign, state.day);
+  // Spec 026 stage 2: what an earlier company of the player's left here.
+  const trace =
+    state.pending?.kind === 'situation'
+      ? traceOf(campaign, state.situation?.trace)
+      : undefined;
 
   return (
     <Box
@@ -202,6 +209,7 @@ const ScenePage: FC<ScenePageProps> = ({ campaign, state, children }) => {
               </Typography>
             )}
             {sky && <SkyChip sky={sky} />}
+            {trace && <TraceChip trace={trace} />}
             {town && standing !== 'neutral' && (
               // Spec 020 stage 5: how the town feels about the company, in words.
               <HintChip

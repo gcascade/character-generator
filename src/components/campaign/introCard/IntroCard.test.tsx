@@ -1,6 +1,7 @@
-import { introStubs } from '@Test/stubs/Campaign.stubs';
+import { introStubs, traceCampaign } from '@Test/stubs/Campaign.stubs';
 import { render, screen } from '@testing-library/react';
 import React from 'react';
+import { introOf, meetingsOf } from '../../../content/campaignIntros';
 import IntroCard from './IntroCard';
 
 describe('IntroCard (spec 024 stage 2)', () => {
@@ -41,5 +42,20 @@ describe('IntroCard (spec 024 stage 2)', () => {
     expect(
       screen.getByRole('heading', { name: intros.lieutenant.name }),
     ).toBeInTheDocument();
+  });
+
+  it('introduces a former member of an earlier company, and says which (spec 026 stage 2)', () => {
+    const { campaign, state } = traceCampaign('veteran');
+    const met = meetingsOf(campaign, state).find((m) => m.kind === 'veteran')!;
+    const intro = introOf(campaign, state, met, 'en')!;
+    render(<IntroCard intro={intro} />);
+    expect(
+      screen.getByRole('heading', { name: intro.name }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('From an earlier company')).toBeInTheDocument();
+    expect(
+      screen.getByText('An earlier company: The Amber Lanterns'),
+    ).toBeInTheDocument();
+    expect(screen.getByText(intro.known)).toBeInTheDocument();
   });
 });

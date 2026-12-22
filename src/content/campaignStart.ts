@@ -17,6 +17,7 @@ import type {
 import type { Character } from '../types/character';
 import { Occupations } from '../types/npc';
 import type { Npc, Occupation } from '../types/npc';
+import { legacyFoe, tracesFor, type Finished } from './campaignLegacy';
 import { emptyMarks } from './campaignMarks';
 import { PLOT_RULES } from './campaignPlot';
 import { castRulesRivals, storyCast } from './campaignRivals';
@@ -46,6 +47,8 @@ export const drawArc = (
   n: number,
   previous: Arc[],
   foes?: Record<string, FoeFate>,
+  /** Spec 026 stage 2: an adversary who got away from an earlier company, likelier than the others. */
+  legacyFoe?: string,
 ): Arc => {
   const random = createRandom(`${seed}:villain:${n}`);
   const lastGoal = previous.at(-1)?.goalId;
@@ -70,7 +73,11 @@ export const drawArc = (
       (foes[v.id] === 'escaped' || !recent.includes(v.id)),
   );
   const villain = weightedPick(random, open.length ? open : ordinary, (v) =>
-    foes[v.id] === 'escaped' ? T.returnWeight : 1,
+    foes[v.id] === 'escaped'
+      ? T.returnWeight
+      : v.id === legacyFoe
+        ? T.legacy!.foeWeight
+        : 1,
   );
   const had = previous
     .filter((a) => a.villainId === villain.id)
@@ -107,6 +114,8 @@ export const startCampaign = (
   /** Saved side characters who may come back in the cast (stage 5), and how often each was used. */
   npcs: Npc[] = [],
   npcUse: Record<string, number> = {},
+  /** Spec 026 stage 2: what the player's finished campaigns left. */
+  finished: Finished[] = [],
 ): Campaign => {
   const now = new Date().toISOString();
   const members: Member[] = company.map((character, i) => ({
@@ -114,11 +123,15 @@ export const startCampaign = (
     character,
     joinedArc: 0,
   }));
-  const first = {
-    ...drawArc(seed, 0, [], {}),
+  const foe = legacyFoe(seed, 0, finished, []);
+  const first: Arc = {
+    ...drawArc(seed, 0, [], {}, foe?.villainId),
     ...(placeId && { placeId }),
     rules: PLOT_RULES,
+    recruits: recruitsFor(seed, 0, members, [], pool),
+    cast: castFor(seed, 0, npcs, npcUse, PLOT_RULES),
   };
+  const legacy = tracesFor(seed, 0, finished, first, company, [], foe);
   return {
     id: crypto.randomUUID(),
     name: '',
@@ -127,13 +140,7 @@ export const startCampaign = (
     playedAt: now,
     company: members,
     ...(partyId && { partyId }),
-    arcs: [
-      {
-        ...first,
-        recruits: recruitsFor(seed, 0, members, [], pool),
-        cast: castFor(seed, 0, npcs, npcUse, PLOT_RULES),
-      },
-    ],
+    arcs: [{ ...first, ...(legacy.length && { legacy }) }],
     choices: [[]],
     startSeason: startSeasonOf(seed),
   };

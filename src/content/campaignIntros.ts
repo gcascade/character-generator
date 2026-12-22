@@ -1,12 +1,19 @@
 import type { Locale } from '../i18n';
-import type { Campaign, CampaignState, CastRole } from '../types/campaign';
-import type { CharacterRace, Gender } from '../types/character';
+import type {
+  Campaign,
+  CampaignState,
+  CastRole,
+  Trace,
+} from '../types/campaign';
+import type { Character, CharacterRace, Gender } from '../types/character';
 import { castMember } from './campaign';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
 import { handOf, handSign } from './campaignHand';
 import { lieutenantArt, lieutenantFace, villainArt } from './campaignArt';
 import { roleOf } from './campaignRivals';
-import { lieutenantName } from './campaignTextPeople';
+import { traceOf } from './campaignLegacy';
+import { lieutenantName, oldCompanyName } from './campaignTextPeople';
+import { withDepth } from './depth';
 import { label } from './labels';
 import { renderNpc } from './npc';
 import { createRandom } from './random';
@@ -16,10 +23,16 @@ import { createRandom } from './random';
  * meeting: the arc's adversary, its lieutenants, the side characters met, the mastermind once named. Rendering only:
  * derived from the history, never stored.
  */
-export type MeetingKind = 'villain' | 'lieutenant' | 'cast' | 'hand';
+export type MeetingKind =
+  | 'villain'
+  | 'lieutenant'
+  | 'cast'
+  | 'hand'
+  /** Spec 026 stage 2: a former member of an earlier company (`id`: their trace). */
+  | 'veteran';
 
 export type Meeting = {
-  /** `villain:<id>`, `lt:<id>`, `cast:<id>`, `hand`. */
+  /** `villain:<id>`, `lt:<id>`, `cast:<id>`, `hand`, `veteran:<trace>`. */
   key: string;
   kind: MeetingKind;
   id: string;
@@ -51,6 +64,10 @@ export const meetingsOf = (
     if (isHand(villainId)) meet('hand', handOf(campaign).id, arc, at);
     else meet('villain', villainId, arc, at);
   };
+  const remember = (id: string | undefined, arc: number, at: number) => {
+    if (id && traceOf(campaign, id)?.kind === 'veteran')
+      meet('veteran', id, arc, at);
+  };
   let arc = 0;
   opening(0, 0);
   state.history.forEach((entry, at) => {
@@ -64,6 +81,7 @@ export const meetingsOf = (
     if (entry.lieutenant) meet('lieutenant', entry.lieutenant, arc, at);
     if (entry.cast && castMember(campaign, entry.cast))
       meet('cast', entry.cast, arc, at);
+    remember(entry.trace, arc, at);
     if (entry.announce === 'hand-named')
       meet('hand', handOf(campaign).id, arc, at);
   });
@@ -72,6 +90,7 @@ export const meetingsOf = (
   if (now?.lieutenant) meet('lieutenant', now.lieutenant, state.arc, at);
   if (now?.cast && castMember(campaign, now.cast))
     meet('cast', now.cast, state.arc, at);
+  remember(now?.trace, state.arc, at);
   return out;
 };
 
@@ -96,6 +115,9 @@ export type Intro = {
   art?: string;
   race?: CharacterRace;
   gender?: Gender;
+  /** A former member of an earlier company: the character the player knew, and the trace. */
+  member?: Character;
+  trace?: Trace;
   /** Side characters: the role as the company sees it now (a traitor passes for an ally until unmasked). */
   role?: CastRole;
 };
@@ -159,6 +181,38 @@ export const introOf = (
         values,
       ),
       art,
+    };
+  }
+  if (kind === 'veteran') {
+    const trace = traceOf(campaign, id);
+    const member = trace?.member;
+    if (!member) return undefined;
+    const depth = member.content && withDepth(member, member.content);
+    const name = member.firstName;
+    const manner = pick(
+      depth?.traitId ? texts.beats?.trait[depth.traitId] : undefined,
+      `${seed}:manner`,
+    );
+    return {
+      key,
+      kind,
+      name: `${name} ${member.lastName}`.trim(),
+      title: `${label('race', member.race, member.gender, locale)}, ${label(
+        'class',
+        member.characterClass,
+        member.gender,
+        locale,
+      ).toLocaleLowerCase(locale)}`,
+      look: manner ? fillIntro(manner, { name }) : '',
+      known: fillIntro(intros.known[`veteran-${trace.tone}`], {
+        name,
+        company: oldCompanyName(trace, locale),
+        villain: texts.villains[trace.villainId]?.name ?? '',
+      }),
+      race: member.race,
+      gender: member.gender,
+      member,
+      trace,
     };
   }
   const c = castMember(campaign, id);

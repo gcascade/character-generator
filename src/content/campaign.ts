@@ -81,6 +81,14 @@ import {
 import { captivesOf } from './campaignDefeat';
 import { isFinalArc } from './campaignHand';
 import {
+  drawTrace,
+  foeTrace,
+  legacyFoe,
+  outsideLegacy,
+  tracesFor,
+  type Finished,
+} from './campaignLegacy';
+import {
   isTownTalk,
   nextOf,
   openingMood,
@@ -1163,6 +1171,7 @@ const WHEN_KEYS = [
   'hidden',
   'unmasked',
   'lairWon',
+  'trace',
 ] as const satisfies readonly (keyof SituationWhen)[];
 const WHENS = new WeakMap<Situation, SituationWhen>();
 /**
@@ -1450,7 +1459,10 @@ const STAGES: Stage[] = ['opening', 'middle', 'twist', 'climax'];
 
 /** Situations the arc draws by itself. */
 const drawable = (s: Situation) =>
-  s.kind !== 'town' && s.kind !== 'errand' && !s.camp;
+  s.kind !== 'town' && s.kind !== 'errand' && !s.camp && !s.when?.trace;
+
+/** Told beside the hunt (personal quests, traces of earlier companies): no turn, no pace, no crossroads after it. */
+const isApart = (s: Situation) => !!s.when?.thread || !!s.when?.trace;
 
 /** Situations per stage, climaxes apart, in content order. */
 const BY_STAGE = Object.fromEntries(
@@ -1716,8 +1728,10 @@ export const drawSituation = (state: CampaignState, campaign: Campaign) => {
     `${campaign.seed}:draw:${state.arc}:${state.turn}`,
   );
   const stage = stageAt(state, campaign.seed);
-  if (stage !== 'climax' && state.turn > 0 && drawQuest(state, campaign))
-    return;
+  if (stage !== 'climax' && state.turn > 0) {
+    // Spec 026 stage 2: something an earlier company left may be met first.
+    if (drawTrace(state, campaign) || drawQuest(state, campaign)) return;
+  }
   // The twist is drawn once.
   if (stage === 'twist' && state.pace) state.twistDue = false;
   const climax = stage === 'climax';
@@ -2080,6 +2094,14 @@ export const beginArc = (
       ...(where && { place: where }),
     });
   }
+  // Spec 026 stage 2: the player has met this adversary before; this company has not.
+  const known = foeTrace(campaign, arc);
+  if (known) {
+    (state.traces ??= {})[known.id] = state.index;
+    announce(state, 'legacy-foe', [], undefined, undefined, {
+      trace: known.id,
+    });
+  }
   // Spec 023 stage 3: the last arc, against the hand itself.
   if (hasHand(campaign, arc) && isFinalArc(campaign, arc)) {
     announce(state, 'hand-final');
@@ -2190,7 +2212,7 @@ export const finishSituation = (
 ) => {
   state.situation = undefined;
   // Errands are told on the way out of a town, outside the arc's count (stage 4); so are personal quest scenes.
-  if (situation.kind !== 'errand' && !situation.when?.thread) state.turn += 1;
+  if (situation.kind !== 'errand' && !isApart(situation)) state.turn += 1;
   state.situations += 1;
   // The betrayer's scene is over, whatever happened.
   if (situation.when?.betrayer) state.betrayer = undefined;
@@ -2220,7 +2242,7 @@ export const finishSituation = (
     pace &&
     situation.kind !== 'errand' &&
     !isClimax(situation) &&
-    !situation.when?.thread
+    !isApart(situation)
   ) {
     const entry = state.log.findLast((e) => e.kind === 'situation');
     if (entry)
@@ -2259,7 +2281,7 @@ export const finishSituation = (
   }
   if (pace) {
     // Spec 023: a personal quest's scene leaves the hunt where it was.
-    if (!situation.when?.thread && pacedTurn(state, campaign)) return;
+    if (!isApart(situation) && pacedTurn(state, campaign)) return;
   } else if (state.act) {
     // Spec 020: the act is over: a night's vigil, then the next act.
     const act = actAt(
@@ -2278,7 +2300,7 @@ export const finishSituation = (
     }
   }
   // Spec 023: a personal quest's scene does not count as a turn, so it leaves the road's draw to the next scene.
-  if (!situation.when?.thread && crossroadsNow(state, campaign)) {
+  if (!isApart(situation) && crossroadsNow(state, campaign)) {
     state.pending = crossroadsFor(state, campaign);
     return;
   }
@@ -2702,6 +2724,8 @@ const resolveSituation = (
     // Spec 024 (rules 28): the fight against the rival company is a confrontation too: its stakes are the arc's.
     !situation.rivalFight &&
     situation.kind !== 'errand' &&
+    // Spec 026 stage 2: a memory takes nothing away.
+    !situation.when?.trace &&
     !isInfiltration(situation.id) &&
     // Spec 022 stage 2: a reply that lands badly costs goodwill, not gear.
     !option.reply &&
@@ -2743,6 +2767,7 @@ const resolveSituation = (
     ...(current.faction && { faction: current.faction }),
     ...(current.ruler && { ruler: current.ruler }),
     ...(current.quest && { quest: current.quest }),
+    ...(current.trace && { trace: current.trace }),
     ...(roll !== undefined &&
       view.modifiers.some((m) => m.source === 'move') && { warded: true }),
     ...(fight && { duel: fight }),
@@ -3193,6 +3218,8 @@ export const choose = (
   /** Saved side characters who may come back in the next arc's cast (stage 5). */
   npcs: Npc[] = [],
   npcUse: Record<string, number> = {},
+  /** Spec 026 stage 2: what the player's finished campaigns left (read only when a new arc is drawn). */
+  finished: () => Finished[] = () => [],
 ): { campaign: Campaign; state: CampaignState } => {
   let arcs = campaign.arcs;
   // A new arc is drawn before it begins, with its recruits (the state reads them).
@@ -3203,18 +3230,33 @@ export const choose = (
     !arcs[n] &&
     !isFinalArc(campaign, state.arc)
   ) {
-    arcs = [
-      ...arcs,
-      {
-        // Spec 020 stage 4: escaped adversaries may come back, beaten ones never.
-        // Spec 023 stage 3: once named, the hand itself may be the next arc's adversary.
-        ...(finalDrawn(campaign, state, n) ??
-          drawArc(campaign.seed, n, arcs, state.foes)),
-        rules: PLOT_RULES,
-        recruits: recruitsFor(campaign.seed, n, campaign.company, arcs, pool),
-        cast: arcCast(campaign, state, n, npcs, npcUse),
-      },
-    ];
+    const left = finished();
+    const foe = legacyFoe(campaign.seed, n, left, arcs);
+    const arc: Arc = {
+      // Spec 020 stage 4: escaped adversaries may come back, beaten ones never.
+      // Spec 023 stage 3: once named, the hand itself may be the next arc's adversary.
+      ...(finalDrawn(campaign, state, n) ??
+        drawArc(campaign.seed, n, arcs, state.foes, foe?.villainId)),
+      rules: PLOT_RULES,
+      recruits: recruitsFor(
+        campaign.seed,
+        n,
+        campaign.company,
+        arcs,
+        outsideLegacy(pool, arcs),
+      ),
+      cast: arcCast(campaign, state, n, npcs, npcUse),
+    };
+    const legacy = tracesFor(
+      campaign.seed,
+      n,
+      left,
+      arc,
+      campaign.company.map((m) => m.character),
+      arcs,
+      foe,
+    );
+    arcs = [...arcs, { ...arc, ...(legacy.length && { legacy }) }];
   }
   const played = arcs === campaign.arcs ? campaign : { ...campaign, arcs };
   const next = step(state, played, choice);

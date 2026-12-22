@@ -34,6 +34,7 @@ import {
   standingFactor,
   standingOf,
 } from './campaignMarks';
+import { townRemembers } from './campaignLegacy';
 import {
   hasHubs,
   hasInfiltration,
@@ -680,6 +681,8 @@ export const enterTown = (state: CampaignState, campaign: Campaign) => {
     startSituation(state, campaign, collector, random, true);
     return;
   }
+  // Spec 026 stage 2: the town may remember an earlier company.
+  if (townRemembers(state, campaign)) return;
   // Spec 021 stage 5: sometimes the streets have a story of their own.
   const street = streetFor(state, campaign);
   if (street) {

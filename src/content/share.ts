@@ -28,8 +28,12 @@ import { arenaSetupSchema } from './storedArena';
 import type { ArenaSetup } from '../types/arena';
 import {
   CAST_ROLES,
+  MAX_TRACES,
+  PLACE_KINDS,
+  TRACE_KINDS,
   type Campaign,
   type CastRole,
+  type Trace,
   type Member,
 } from '../types/campaign';
 import { MAX_OPTIONS, campaignSchema } from './storedCampaigns';
@@ -869,6 +873,61 @@ const memberPayload = z.tuple([
   z.union([z.literal(0), z.literal(1), z.literal(2)]),
 ]);
 
+/** Kind, tone, company (name, index), villain, goal, place (kind, name), character. */
+const tracePayload = z.tuple([
+  z.number().int().min(0),
+  z.union([z.literal(0), z.literal(1)]),
+  z.string().min(1).max(60).nullable(),
+  z.number().int().min(0).max(999),
+  z.string().max(80),
+  z.string().max(80),
+  z.number().int().min(0),
+  z.number().int().min(0),
+  z.unknown(),
+]);
+
+const TONES = ['bright', 'dark'] as const;
+
+/** A trace for a link: never the finished campaign's id, which only means something in its own browser. */
+const toTrace = (t: Trace) => [
+  TRACE_KINDS.indexOf(t.kind),
+  TONES.indexOf(t.tone),
+  t.company.name ?? null,
+  t.company.index,
+  short(t.villainId, 'villain-'),
+  short(t.goalId, 'goal-'),
+  PLACE_KINDS.indexOf(t.place.kind),
+  t.place.name,
+  t.member ? toPayload(arenaCharacter(t.member)) : null,
+];
+
+const fromTrace = (
+  [
+    kind,
+    tone,
+    name,
+    index,
+    villain,
+    goal,
+    placeKind,
+    placeName,
+    character,
+  ]: z.infer<typeof tracePayload>,
+  id: string,
+) => {
+  const member = character === null ? undefined : fromPayload(character);
+  return {
+    id,
+    kind: TRACE_KINDS[kind],
+    tone: TONES[tone],
+    company: { ...(name !== null && { name }), index },
+    villainId: `villain-${villain}`,
+    goalId: `goal-${goal}`,
+    place: { kind: PLACE_KINDS[placeKind], name: placeName },
+    ...(member && { member }),
+  };
+};
+
 const campaignPayload = z.tuple([
   z.string().min(1).max(40),
   z.number().int().min(0).max(3),
@@ -893,6 +952,8 @@ const campaignPayload = z.tuple([
           .max(20),
         // Spec 020: the arc's plot rules (omitted when 0: links from before spec 020).
         z.number().int().min(0).optional(),
+        // Spec 026 stage 2: traces of finished campaigns (omitted when there is none).
+        z.array(tracePayload).max(MAX_TRACES).optional(),
       ]),
     )
     .min(1)
@@ -933,7 +994,8 @@ export const encodeCampaignArc = async (campaign: Campaign, arc: number) => {
         CAST_ROLE_LIST.indexOf(c.role),
         c.sourceId ? 1 : 0,
       ]),
-      ...(a.rules ? [a.rules] : []),
+      ...(a.rules || a.legacy ? [a.rules ?? 0] : []),
+      ...(a.legacy ? [a.legacy.map(toTrace)] : []),
     ]),
     // An earlier arc stops at its end: the choice that began the next arc stays behind.
     campaign.choices
@@ -975,11 +1037,14 @@ export const decodeCampaignArc = async (
     const members = company.map(fromMember);
     if (members.some((m) => !m)) return undefined;
     const decodedArcs = arcs.map(
-      ([villain, goal, placeId, recruits, cast, rules]) => ({
+      ([villain, goal, placeId, recruits, cast, rules, legacy], n) => ({
         villainId: `villain-${villain}`,
         goalId: `goal-${goal}`,
         ...(placeId !== null && { placeId }),
         ...(rules && { rules }),
+        ...(legacy?.length && {
+          legacy: legacy.map((t, i) => fromTrace(t, `t${n}-${i + 1}`)),
+        }),
         recruits: recruits.map(fromMember).filter((m) => !!m),
         cast: cast.flatMap(([id, npc, role, saved]) => {
           const decoded = npcFromPayload(npc);
@@ -1014,6 +1079,13 @@ export const decodeCampaignArc = async (
       ...(retired === 1 && { retired: true }),
     });
     if (!checked.success) return undefined;
+    // A trace the receiver cannot read would replay another story.
+    if (
+      checked.data.arcs.some(
+        (a, i) => (a.legacy?.length ?? 0) !== (arcs[i][6]?.length ?? 0),
+      )
+    )
+      return undefined;
     return { campaign: checked.data, arc: decodedArcs.length - 1 };
   } catch {
     return undefined;

@@ -776,6 +776,27 @@
         "places": 3
       },
       "doubt": 0.15
+    },
+    "legacy": {
+      "perArc": [0.65, 0.3],
+      "kinds": {
+        "tale": 2,
+        "veteran": 2,
+        "grave": 3,
+        "town": 3,
+        "foe": 0
+      },
+      "foe": 0.35,
+      "foeWeight": 6,
+      "meet": {
+        "from": 1,
+        "step": 0.06,
+        "power": 1,
+        "ceiling": 0.3
+      },
+      "livedWeight": 0.05,
+      "townRoad": 0.7,
+      "townSpeaks": 0.85
     }
   },
   "situations": [
@@ -64879,6 +64900,1633 @@
               "outcomes": {
                 "auto": {
                   "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace-tale-song",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "since": 35,
+      "start": "start",
+      "places": [
+        "road",
+        "forest",
+        "mountain",
+        "marsh",
+        "river",
+        "coast",
+        "ruins"
+      ],
+      "when": {
+        "trace": {
+          "kind": "tale",
+          "tone": "bright"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "sing",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "ask",
+              "approach": "words",
+              "skill": "lore",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace-tale-puppets",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "since": 35,
+      "start": "start",
+      "when": {
+        "trace": {
+          "kind": "tale",
+          "tone": "bright"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "watch",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "bond": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "play",
+              "approach": "trick",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "gold": 12
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 8
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace-tale-milestone",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "since": 35,
+      "start": "start",
+      "places": [
+        "road",
+        "forest",
+        "mountain",
+        "marsh",
+        "river",
+        "coast",
+        "ruins"
+      ],
+      "when": {
+        "trace": {
+          "kind": "tale",
+          "tone": "bright"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "follow",
+              "approach": "wits",
+              "skill": "survival",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 6
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 5
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg",
+                      "who": "actor"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "carve",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "bond": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace-tale-warning",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "since": 35,
+      "start": "start",
+      "when": {
+        "trace": {
+          "kind": "tale",
+          "tone": "dark"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "ask",
+              "approach": "words",
+              "skill": "lore",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "supplies": 3
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "discontent": 1,
+                      "who": "actor"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "promise",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "bond": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace-tale-mockery",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "since": 35,
+      "start": "start",
+      "when": {
+        "trace": {
+          "kind": "tale",
+          "tone": "dark"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "defend",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 5,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "bond": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "listen",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace-tale-camp",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "since": 35,
+      "start": "start",
+      "places": ["forest", "road", "river", "mountain"],
+      "when": {
+        "trace": {
+          "kind": "tale",
+          "tone": "dark"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "search",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "gold": 12
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 4
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick",
+                      "who": "actor"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "fold",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "bond": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace-veteran-lamp",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["opening", "middle", "twist"],
+      "since": 35,
+      "start": "start",
+      "places": [
+        "road",
+        "forest",
+        "mountain",
+        "marsh",
+        "river",
+        "coast",
+        "ruins"
+      ],
+      "when": {
+        "trace": {
+          "kind": "veteran",
+          "tone": "bright"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "stay",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "story",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace-veteran-road",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["opening", "middle", "twist"],
+      "since": 35,
+      "start": "start",
+      "places": [
+        "road",
+        "forest",
+        "mountain",
+        "marsh",
+        "river",
+        "coast",
+        "ruins"
+      ],
+      "when": {
+        "trace": {
+          "kind": "veteran",
+          "tone": "bright"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "share",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "supplies": 4
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "learn",
+              "approach": "words",
+              "skill": "lore",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "flag": "blessed"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace-veteran-healer",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["opening", "middle", "twist"],
+      "since": 35,
+      "start": "start",
+      "when": {
+        "trace": {
+          "kind": "veteran",
+          "tone": "bright"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "care",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "cure": "wounds",
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "help",
+              "approach": "give",
+              "skill": "survival",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "cure": "ailments",
+                      "who": "all"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 4
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 2,
+                      "who": "actor"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace-veteran-lesson",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["opening", "middle", "twist"],
+      "since": 35,
+      "start": "start",
+      "when": {
+        "trace": {
+          "kind": "veteran",
+          "tone": "bright"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "spar",
+              "approach": "force",
+              "skill": "melee",
+              "difficulty": 5,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "flag": "blessed"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "flag": "blessed"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm",
+                      "who": "actor"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "watch",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace-veteran-shadow",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["opening", "middle", "twist"],
+      "since": 35,
+      "start": "start",
+      "places": [
+        "road",
+        "forest",
+        "mountain",
+        "marsh",
+        "river",
+        "coast",
+        "ruins"
+      ],
+      "when": {
+        "trace": {
+          "kind": "veteran",
+          "tone": "dark"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "sit",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "discontent": -1,
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "ask",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 5,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "discontent": -1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "bond": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace-veteran-hired",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["opening", "middle", "twist"],
+      "since": 35,
+      "start": "start",
+      "places": [
+        "road",
+        "forest",
+        "mountain",
+        "marsh",
+        "river",
+        "coast",
+        "ruins"
+      ],
+      "when": {
+        "trace": {
+          "kind": "veteran",
+          "tone": "dark"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "talk",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 4
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 4
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pass",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "bond": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace-veteran-letter",
+      "kind": "social",
+      "scope": "personal",
+      "stages": ["opening", "middle", "twist"],
+      "since": 35,
+      "start": "start",
+      "places": ["road", "town", "coast", "river"],
+      "when": {
+        "trace": {
+          "kind": "veteran",
+          "tone": "dark"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "dialogue": true,
+          "options": [
+            {
+              "id": "carry",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "write",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "bond": 1
+                    },
+                    {
+                      "discontent": -1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "bond": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -5
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace-grave-cairn",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "since": 35,
+      "start": "start",
+      "places": [
+        "road",
+        "forest",
+        "mountain",
+        "marsh",
+        "river",
+        "coast",
+        "ruins"
+      ],
+      "when": {
+        "trace": {
+          "kind": "grave",
+          "tone": "dark"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "mend",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "bond": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "read",
+              "approach": "wits",
+              "skill": "lore",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "flag": "blessed"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace-grave-song",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "since": 35,
+      "start": "start",
+      "places": ["road", "forest", "mountain", "river", "coast"],
+      "when": {
+        "trace": {
+          "kind": "grave",
+          "tone": "dark"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "learn",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "ask",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 4
+                    },
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 4
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace-grave-lantern",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "since": 35,
+      "start": "start",
+      "places": [
+        "road",
+        "forest",
+        "mountain",
+        "marsh",
+        "river",
+        "coast",
+        "ruins"
+      ],
+      "when": {
+        "trace": {
+          "kind": "grave",
+          "tone": "dark"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "oil",
+              "approach": "give",
+              "difficulty": 0,
+              "cost": {
+                "gold": 5
+              },
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "flag": "blessed"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "look",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm",
+                      "who": "actor"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "sit",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace-grave-plate",
+      "kind": "social",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "since": 35,
+      "start": "start",
+      "places": [
+        "road",
+        "forest",
+        "mountain",
+        "marsh",
+        "river",
+        "coast",
+        "ruins"
+      ],
+      "when": {
+        "trace": {
+          "kind": "grave",
+          "tone": "dark"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "eat",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "supplies": 5
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "tell",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "bond": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "bond": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "discontent": 1,
+                      "who": "actor"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace-town-gate",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "since": 35,
+      "start": "start",
+      "places": ["town"],
+      "when": {
+        "trace": {
+          "kind": "town",
+          "tone": "bright"
+        }
+      },
+      "weight": 1,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "accept",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "standing": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "honest",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "standing": 1
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "standing": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace-town-statue",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "since": 35,
+      "start": "start",
+      "places": ["town"],
+      "when": {
+        "trace": {
+          "kind": "town",
+          "tone": "bright"
+        }
+      },
+      "weight": 1,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "listen",
+              "approach": "words",
+              "skill": "lore",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    },
+                    {
+                      "standing": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -5
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "clean",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "standing": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace-town-debt",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "since": 35,
+      "start": "start",
+      "places": ["town"],
+      "when": {
+        "trace": {
+          "kind": "town",
+          "tone": "dark"
+        }
+      },
+      "weight": 1,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "pay",
+              "approach": "give",
+              "difficulty": 0,
+              "cost": {
+                "gold": 15
+              },
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "standing": 1
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "argue",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "standing": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "standing": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pass",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace-town-bill",
+      "kind": "town",
+      "scope": "party",
+      "stages": ["opening", "middle", "twist"],
+      "since": 35,
+      "start": "start",
+      "places": ["town"],
+      "when": {
+        "trace": {
+          "kind": "town",
+          "tone": "dark"
+        }
+      },
+      "weight": 1,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "joke",
+              "approach": "trick",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "standing": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "standing": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "ask",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
                 }
               }
             }

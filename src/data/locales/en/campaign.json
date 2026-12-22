@@ -21211,6 +21211,664 @@
           }
         }
       }
+    },
+    "trace-tale-song": {
+      "nodes": {
+        "start": {
+          "text": "Carters have stopped for the night, and wave the company over to their fire. One of them owns a fiddle with three strings and knows a single song. It is called “{oldQuest}”, and it tells how {oldCompany} faced {oldVillain} without giving a step. Everyone takes up the refrain. Half of it cannot possibly be true.",
+          "options": {
+            "sing": "Take up the refrain",
+            "ask": "Ask what is true in it"
+          },
+          "outcomes": {
+            "sing": {
+              "auto": "The company gets the words wrong, and nobody minds. The fire is kept up late, and people sleep well after singing."
+            },
+            "ask": {
+              "critical-success": "The fiddler had the story from someone who was there. Under the rhymes lies a real lesson about people of that kind, and it fits the present hunt very well.",
+              "success": "One verse is always sung too fast. {actor} asks for it again, slowly, and it turns out to hold more sense than all the rest.",
+              "failure": "Every carter has a different version, and defends it. By the third dragon, {actor} stops counting.",
+              "critical-failure": "The argument about the last verse goes on until dawn. {actor} started it, and has to hear it to the end."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "By morning the refrain is still in every head, and it does not leave for days.",
+        "critical-success": "The carters go one way, the company another, and the same song goes with both.",
+        "success": "The carters go one way, the company another, and the same song goes with both.",
+        "failure": "The carters are still arguing when the company is already far off.",
+        "critical-failure": "The carters are still arguing when the company is already far off."
+      }
+    },
+    "trace-tale-puppets": {
+      "nodes": {
+        "start": {
+          "text": "A painted cart stands open, and children sit in the grass in front of it. The puppet with the big black cloak is {oldVillain}: they boo at once. Then come the others, clumsy, brave, tied to one another by their strings. The showman calls them {oldCompany}. In this play, nobody ever gets hurt.",
+          "options": {
+            "watch": "Sit down with the children",
+            "play": "Lend a voice to the play"
+          },
+          "outcomes": {
+            "watch": {
+              "auto": "The company laughs at the falls and at the wooden swords. Afterwards, two of them walk side by side in silence, thinking of the same scene."
+            },
+            "play": {
+              "critical-success": "{actor} gives the villain such a voice that a small boy hides under the cart. The showman shares the takings, and swears that the play has never been better.",
+              "success": "{actor} plays three parts and mixes up only two of them. The hat goes round, and comes back heavier than usual.",
+              "failure": "{actor} forgets a line, and the children whisper it. They know the play far better than anyone.",
+              "critical-failure": "{actor} pulls the wrong string, and the hero loses his head. A little girl bursts into tears, and the parents look at the company in a certain way."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The showman folds the hero in two and puts him in a box, next to his enemy.",
+        "critical-success": "The painted cart sets off again, and the children run after it as far as the bend.",
+        "success": "The painted cart sets off again, and the children run after it as far as the bend.",
+        "failure": "The curtain falls a little early that day.",
+        "critical-failure": "The curtain falls a little early that day."
+      }
+    },
+    "trace-tale-milestone": {
+      "nodes": {
+        "start": {
+          "text": "A tall stone stands by the way, covered with names cut by travellers. One line is deeper than the others: {oldCompany}. Below, another hand has added two words, “{oldQuest}”. Under those, a small arrow points to the brush. It is the kind of mark that people leave for those who come after.",
+          "options": {
+            "follow": "Follow the arrow",
+            "carve": "Cut the company's name beside it"
+          },
+          "outcomes": {
+            "follow": {
+              "critical-success": "{actor} finds the cache under a flat stone: dry food, a purse, and a note wishing good luck to whoever reads it. It is all still good.",
+              "success": "There is a cache, well wrapped, and the food in it has kept. {actor} closes the hole with care, as it was before.",
+              "failure": "{actor} finds the hole, and in it a very fat badger. The badger does not wish to discuss it.",
+              "critical-failure": "The brush hides a ditch, and {actor} finds that first. The cache, if there is one, stays where it is."
+            },
+            "carve": {
+              "auto": "Everyone wants to hold the knife. The letters are crooked, and the two companies now stand on the stone side by side."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Someone turns round once more, to see the two names together.",
+        "critical-success": "Before leaving, the company puts something in the hole for the next ones.",
+        "success": "Before leaving, the company puts something in the hole for the next ones.",
+        "failure": "The stone keeps its secret, and its arrow.",
+        "critical-failure": "The stone keeps its secret, and its arrow."
+      }
+    },
+    "trace-tale-warning": {
+      "nodes": {
+        "start": {
+          "text": "An old woman is mending a net, and speaks without looking up. She has seen others go by with the same look: {oldCompany}, they called themselves. They had set out against {oldVillain}. The story has a title around here, “{oldQuest}”, but no ending that anyone likes to tell. She asks how many meals the company has left.",
+          "options": {
+            "ask": "Ask what went wrong for them",
+            "promise": "Promise to bring her a better ending"
+          },
+          "outcomes": {
+            "ask": {
+              "critical-success": "She puts down the net. They hurried, she says, and did not listen: she had told them the same thing she now tells {actor}. She adds a loaf.",
+              "success": "She answers in bits, between two knots. Put end to end, the bits teach {actor} something that the others learned too late.",
+              "failure": "“They lacked luck,” she says. She has already gone back to her net, and {actor} gets nothing more.",
+              "critical-failure": "She looks at {actor} at last, for a long time. “You asked the same thing they did,” she says, “with the same voice.”"
+            },
+            "promise": {
+              "auto": "She shrugs, but she asks for the company's name and repeats it twice so as not to lose it. That evening, everyone thinks about the promise."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The net is finished. She watches them go all the same.",
+        "critical-success": "The company goes on, more slowly than before.",
+        "success": "The company goes on, more slowly than before.",
+        "failure": "The needle goes in and out of the mesh, and nothing else is said.",
+        "critical-failure": "The needle goes in and out of the mesh, and nothing else is said."
+      }
+    },
+    "trace-tale-mockery": {
+      "nodes": {
+        "start": {
+          "text": "A pedlar has gathered a small crowd, and does all the voices. Tonight he is making them laugh with {oldCompany}, who went to fight {oldVillain} and came back with their tails between their legs. He falls over, he begs, he runs in a circle. He calls it “{oldQuest}, a comedy”. Not everyone is laughing.",
+          "options": {
+            "defend": "Defend their name",
+            "listen": "Hear it to the end"
+          },
+          "outcomes": {
+            "defend": {
+              "critical-success": "{actor} does not raise the tone, and tells what it takes to walk towards such an enemy. The pedlar takes off his hat. The crowd leaves in silence, and remembers who spoke.",
+              "success": "{actor} asks the pedlar when he himself last faced anything bigger than a goose. This time the laughter changes sides.",
+              "failure": "The pedlar imitates {actor} at once, frown and all. He is, unfortunately, very gifted.",
+              "critical-failure": "{actor} loses patience, and the hat with it goes into the ditch. By morning the comedy has a second act."
+            },
+            "listen": {
+              "auto": "Under the grimaces, the pedlar knows a great deal: he has walked the same roads and kept his eyes open. The company leaves with more than it expected, and a bitter taste."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Behind them, he starts the scene of the fall again.",
+        "critical-success": "There will be no comedy tonight.",
+        "success": "There will be no comedy tonight.",
+        "failure": "The laughter follows the company for a long while.",
+        "critical-failure": "The laughter follows the company for a long while."
+      }
+    },
+    "trace-tale-camp": {
+      "nodes": {
+        "start": {
+          "text": "Under the trees lies a camp that nobody has used for a long time. The stones of the hearth are black, and a pole still holds a scrap of cloth. The name can be read if you pull it flat: {oldCompany}. Someone has scratched a word on the pole, {oldVillain}, then crossed it out. They left in a hurry.",
+          "options": {
+            "search": "Search what they left",
+            "fold": "Take down the cloth and fold it"
+          },
+          "outcomes": {
+            "search": {
+              "critical-success": "{actor} lifts the hearthstone. Under it are a few coins and a page of notes, in small careful writing. What it says about hunting such people is still worth reading.",
+              "success": "A sack hangs from a high branch, out of reach of animals. {actor} brings it down: they never came back for it.",
+              "failure": "{actor} finds a spoon, half a boot, and the feeling of being in the way. There is nothing else.",
+              "critical-failure": "Something in the old provisions was still alive. {actor} spends a very bad evening, and nobody laughs, out of kindness."
+            },
+            "fold": {
+              "auto": "The cloth goes into the dry hollow of a tree, folded in four. Nobody has said a word, and everyone has helped."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The pole stands bare. It is better that way.",
+        "critical-success": "The company does not light its fire there.",
+        "success": "The company does not light its fire there.",
+        "failure": "The camp goes back to its silence.",
+        "critical-failure": "The camp goes back to its silence."
+      }
+    },
+    "trace-veteran-lamp": {
+      "nodes": {
+        "start": {
+          "text": "A house stands alone by the way, with a lamp lit at every window. The door opens before anyone knocks: {veteran} saw the company coming from far off, and knows that walk. Years ago, that was the walk of {oldCompany}. There are more chairs around the table than people in the house. The soup is already hot.",
+          "options": {
+            "stay": "Stay for the evening",
+            "story": "Ask how the story really ended"
+          },
+          "outcomes": {
+            "stay": {
+              "auto": "There are real beds, and a hand that takes the dirty cloaks without asking. {veteran} keeps the watch, out of old habit, so that everyone else can sleep."
+            },
+            "story": {
+              "critical-success": "{veteran} tells everything, even the parts that do not appear in the songs. Then a finger moves the salt and the spoons, and shows {actor} how it could be done again.",
+              "success": "“People always talk about the last blow,” says {veteran}. “What matters is what you knew the day before.” {actor} remembers the rest.",
+              "failure": "{veteran} begins, stops, and gets up to see to the fire. Some evenings it still does not come. {actor} does not insist.",
+              "critical-failure": "It was not the right question. {veteran} answers all the same, and {actor} lies awake a long time with the answer."
+            }
+          },
+          "dialogue": [
+            [
+              "veteran",
+              "“I keep the lamps lit for those who are still out there.”"
+            ],
+            ["actor", "“Who are you waiting for?”"],
+            ["veteran", "“Nobody. It’s you, this evening.”"]
+          ]
+        }
+      },
+      "exits": {
+        "auto": "In the morning, one lamp stays lit, for the company this time.",
+        "critical-success": "“Come back and tell me,” says {veteran} on the doorstep.",
+        "success": "“Come back and tell me,” says {veteran} on the doorstep.",
+        "failure": "At the bend, the lamps can still be seen, and a figure in front of them.",
+        "critical-failure": "At the bend, the lamps can still be seen, and a figure in front of them."
+      }
+    },
+    "trace-veteran-road": {
+      "nodes": {
+        "start": {
+          "text": "A traveller is walking ahead with a donkey that decides on the pace. It is {veteran}, once of {oldCompany}, on the way to see friends beyond {oldPlace}. The bags are full of presents, and none of them is wrapped. The donkey stops in front of the company, and so does the conversation. It starts again on its own.",
+          "options": {
+            "share": "Walk together and share a meal",
+            "learn": "Ask what they would do differently"
+          },
+          "outcomes": {
+            "share": {
+              "auto": "For an hour the road is short. When it is time to part, {veteran} unloads half a bag of food and swears that the donkey asked for it."
+            },
+            "learn": {
+              "critical-success": "{veteran} thinks about it for the length of a field. The answer is short and useful, and comes with an old charm that {actor} is told to give back one day.",
+              "success": "“Ask questions sooner,” says {veteran}. “For instance, this one.” It is the right one, and {actor} already has a good part of the answer.",
+              "failure": "“Not much,” says {veteran}, after a silence. “Perhaps the boots.” {actor} waits for something else, which does not come.",
+              "critical-failure": "The advice is very long and the donkey very slow. {actor} ends up carrying one of the bags without quite knowing how."
+            }
+          },
+          "dialogue": [
+            ["veteran", "“Look at you. We had exactly the same boots.”"],
+            ["actor", "“And how did they hold up?”"],
+            ["veteran", "“Better than our plans.”"]
+          ]
+        }
+      },
+      "exits": {
+        "auto": "The donkey takes the other road. {veteran} follows, waving without turning round.",
+        "critical-success": "“Good hunting,” says {veteran}, and it sounds a little like envy.",
+        "success": "“Good hunting,” says {veteran}, and it sounds a little like envy.",
+        "failure": "The donkey has the last word.",
+        "critical-failure": "The donkey has the last word."
+      }
+    },
+    "trace-veteran-healer": {
+      "nodes": {
+        "start": {
+          "text": "Under an awning, travellers are waiting with their sleeves rolled up. {veteran} goes from one to the next with hot water and clean linen. The hands are quick: they learned on {oldCompany}, on evenings when there was nobody else to do it. There is a place left on the bench. The company is told to sit down before it can explain.",
+          "options": {
+            "care": "Let {veteran} see to the wounds",
+            "help": "Lend a hand under the awning"
+          },
+          "outcomes": {
+            "care": {
+              "auto": "It stings, it pulls, and then it no longer hurts. {veteran} ties the last knot and refuses the coins with a look."
+            },
+            "help": {
+              "critical-success": "{actor} works until evening without being told anything twice. The travellers thank them both together, and the last pot of ointment is for the company.",
+              "success": "{actor} boils, cuts, holds, reassures. The people who have been treated leave bread and cheese on the bench, and {veteran} pushes it all towards the company.",
+              "failure": "{actor} ties a bandage that comes undone at the first step. {veteran} does it again without comment, which is worse.",
+              "critical-failure": "{actor} faces the first deep wound bravely, and wakes up on the bench. There is a cushion under that brave head."
+            }
+          },
+          "dialogue": [
+            ["veteran", "“Show me. No, the other one, the one you’re hiding.”"],
+            ["actor", "“It’s nothing.”"],
+            ["veteran", "“That’s what we used to say too.”"]
+          ]
+        }
+      },
+      "exits": {
+        "auto": "“And change the linen,” calls {veteran}, as the company moves away.",
+        "critical-success": "There are already other people on the bench.",
+        "success": "There are already other people on the bench.",
+        "failure": "{veteran} waves goodbye with a clean bandage.",
+        "critical-failure": "{veteran} waves goodbye with a clean bandage."
+      }
+    },
+    "trace-veteran-lesson": {
+      "nodes": {
+        "start": {
+          "text": "In a hamlet, six children are attacking a scarecrow with sticks. Someone corrects their feet, never their arms: {veteran}, formerly of {oldCompany}. On the scarecrow’s chest a name is written in chalk, {oldVillain}. The children stop when they see real weapons. Six pairs of eyes ask for a demonstration.",
+          "options": {
+            "spar": "Cross sticks with {veteran}",
+            "watch": "Watch the lesson to the end"
+          },
+          "outcomes": {
+            "spar": {
+              "critical-success": "It lasts a long time, and it is beautiful. {actor} touches first, {veteran} bows, and the children will talk of nothing else until winter.",
+              "success": "{veteran} wins two bouts out of three, and explains the third to {actor} in a low voice. It is a very old trick, and it always works.",
+              "failure": "{actor} ends up sitting in the dust with a stick under the chin. “The feet,” cry all the children together.",
+              "critical-failure": "A real blow goes off by mistake, and it is {actor} who gets it. {veteran} is very sorry, the children are delighted."
+            },
+            "watch": {
+              "auto": "The company sits down on the wall in the sun. {veteran} makes them start again ten times, patiently, and it is strangely restful."
+            }
+          },
+          "dialogue": [
+            ["veteran", "“They think it’s in the arms. Will you show them?”"],
+            ["actor", "“Against the scarecrow?”"],
+            ["veteran", "“Against me.”"]
+          ]
+        }
+      },
+      "exits": {
+        "auto": "The scarecrow is losing its straw, but not its smile.",
+        "critical-success": "The children escort the company as far as the last house, sticks on their shoulders.",
+        "success": "The children escort the company as far as the last house, sticks on their shoulders.",
+        "failure": "“Tomorrow, the feet,” says {veteran}, and it is not clear to whom.",
+        "critical-failure": "“Tomorrow, the feet,” says {veteran}, and it is not clear to whom."
+      }
+    },
+    "trace-veteran-shadow": {
+      "nodes": {
+        "start": {
+          "text": "Someone is sitting at the edge of the firelight, close enough for the warmth and no closer. The face is known in these parts: {veteran}, who left {oldCompany} before the end. People do not say why, or say it too fast. A hand turns a cup that has been empty for a long time. The company is looked over, one after another, as if to count them.",
+          "options": {
+            "sit": "Come and sit there too",
+            "ask": "Ask about {oldVillain}"
+          },
+          "outcomes": {
+            "sit": {
+              "auto": "One after another, the company moves to the dark side of the fire. Nobody gives advice. That night, things are said among them that should have been said long ago."
+            },
+            "ask": {
+              "critical-success": "{veteran} answers {actor} without sparing anyone, least of all the one who is speaking. It is precise, useful and sad. Then the cup is filled at last.",
+              "success": "“I left, but I had seen everything,” says {veteran}. {actor} listens, and learns more from this regret than from ten victories.",
+              "failure": "“Ask those who stayed,” says {veteran}. The cup turns a little faster, and {actor} understands that it is over.",
+              "critical-failure": "{veteran} does not answer, but asks {actor} a question about the others, in a low voice. It is a nasty question, and it does its work."
+            }
+          },
+          "dialogue": [
+            [
+              "veteran",
+              "“You still talk to one another. It’s a good sign. It doesn’t last.”"
+            ],
+            ["actor", "“What happened to you?”"],
+            ["veteran", "“Nothing. For months, nobody asked me that.”"]
+          ]
+        }
+      },
+      "exits": {
+        "auto": "At dawn the place is empty, and the cup has been washed.",
+        "critical-success": "“Don’t count one another,” says {veteran}. “Just look.”",
+        "success": "“Don’t count one another,” says {veteran}. “Just look.”",
+        "failure": "The figure draws back a little further into the dark.",
+        "critical-failure": "The figure draws back a little further into the dark."
+      }
+    },
+    "trace-veteran-hired": {
+      "nodes": {
+        "start": {
+          "text": "A merchant’s convoy is resting, guarded by paid blades. The one who gives the orders is {veteran}, who once walked with {oldCompany}, and walked away. The armour is better now, and the smile has gone. Companies do not come near these wagons: that is the rule. A gloved hand is already raised.",
+          "options": {
+            "talk": "Talk of the road, as between old hands",
+            "pass": "Go round without a word"
+          },
+          "outcomes": {
+            "talk": {
+              "critical-success": "By the second cup, {veteran} has stopped looking at the wagons. A sack falls from one of them, quite by chance, with news for {actor} written on the label.",
+              "success": "They compare scars and bad inns. When the convoy moves off, {actor} finds a parcel on the milestone. The knot is the one they used in {oldCompany}.",
+              "failure": "“Good try,” says {veteran}. The hand has not come down, and behind it several others are resting on their weapons. {actor} steps back.",
+              "critical-failure": "{actor} says the wrong name at the wrong time. The company is escorted a long way back, in front of everyone."
+            },
+            "pass": {
+              "auto": "The company makes a wide circle through the grass. Everyone walks a little closer to the others, and nobody remarks on it."
+            }
+          },
+          "dialogue": [
+            ["veteran", "“No further. I know companies. I was in one.”"],
+            ["actor", "“And now?”"],
+            ["veteran", "“Now I get paid every week.”"]
+          ]
+        }
+      },
+      "exits": {
+        "auto": "{veteran} watches them until they are out of sight. It may only be the job.",
+        "critical-success": "The convoy leaves, and {veteran} does not turn round. The hand, though, waves once.",
+        "success": "The convoy leaves, and {veteran} does not turn round. The hand, though, waves once.",
+        "failure": "The wagons close up behind them.",
+        "critical-failure": "The wagons close up behind them."
+      }
+    },
+    "trace-veteran-letter": {
+      "nodes": {
+        "start": {
+          "text": "At a table by itself, {veteran} is writing, crossing out, and starting again. The letter is for {oldCompany}, or for those of them who still open their letters. It has been going on for weeks, says the serving girl. The leaving was not a clean one. When the company sits down nearby, the pen stops.",
+          "options": {
+            "carry": "Take the letter as it is",
+            "write": "Help to find the rest"
+          },
+          "outcomes": {
+            "carry": {
+              "auto": "{veteran} folds the two words in four and seals them. The company leaves them at the next relay, where they are read with a great deal of attention."
+            },
+            "write": {
+              "critical-success": "{actor} asks one question, and the rest comes by itself, three pages of it. While {veteran} is writing, some in the company look at one another differently.",
+              "success": "They look for the words together. In the end it is short, and true, and {actor} remembers it well enough to say it to someone else.",
+              "failure": "{actor} suggests a fine sentence. {veteran} writes it down, reads it over, and crosses it out.",
+              "critical-failure": "The inkwell goes over, and with it weeks of work. {actor} pays for the table, the ink, and a round for everyone."
+            }
+          },
+          "dialogue": [
+            ["veteran", "“You travel. You could carry this.”"],
+            ["actor", "“What does it say?”"],
+            ["veteran", "“For now, ‘Dear friends’. I’m stuck after that.”"]
+          ]
+        }
+      },
+      "exits": {
+        "auto": "{veteran} looks for a moment at the empty table, then asks for something to eat.",
+        "critical-success": "The letter leaves the same evening, without a correction.",
+        "success": "The letter leaves the same evening, without a correction.",
+        "failure": "Behind them, the pen begins to scratch again.",
+        "critical-failure": "Behind them, the pen begins to scratch again."
+      }
+    },
+    "trace-grave-cairn": {
+      "nodes": {
+        "start": {
+          "text": "A cairn stands a little apart from the path, where the view is best. On the largest stone, someone has cut a name: {fallen}. Then another line, {oldCompany}, and a place that is not this one: {oldPlace}. So this is where the others chose to remember. Rain has carried away a few of the stones.",
+          "options": {
+            "mend": "Put the stones back",
+            "read": "Read the smaller marks"
+          },
+          "outcomes": {
+            "mend": {
+              "auto": "It takes longer than expected, because everyone wants to find a good one. When it is done, the cairn is a hand higher than before."
+            },
+            "read": {
+              "critical-success": "Around the name, friends have cut short sentences, all advice. {actor} reads them aloud, one after the other, and it is like being given a hand up.",
+              "success": "One of the marks is a warning, in the signs that travellers use. It is old, but what it warns against has not changed. {actor} copies it.",
+              "failure": "Moss has eaten the rest. {actor} makes out a flower, or a sword. Perhaps both.",
+              "critical-failure": "{actor} stays there until dark with a wet sleeve, scraping. What was under the moss was moss."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Someone says the name aloud as they leave. It is the custom, or it is now.",
+        "critical-success": "The company walks on, with something to remember.",
+        "success": "The company walks on, with something to remember.",
+        "failure": "The wind has the place to itself again.",
+        "critical-failure": "The wind has the place to itself again."
+      }
+    },
+    "trace-grave-song": {
+      "nodes": {
+        "start": {
+          "text": "A shepherd is humming while counting sheep, and gets lost each time at the same place. It is because of the song, he says. It is about {fallen}, who fell in the service of {oldCompany}, beyond {oldPlace}. His sister sings it better. He does not know why it always makes him look at the road.",
+          "options": {
+            "learn": "Learn the song",
+            "ask": "Ask who made it"
+          },
+          "outcomes": {
+            "learn": {
+              "auto": "He teaches it to them, line by line, and the sheep count themselves. The company stays in the grass until the evening cools."
+            },
+            "ask": {
+              "critical-success": "The one who made it stayed at the farm a whole winter, and talked in the evenings. The shepherd remembers everything, and gives {actor} a cheese as well.",
+              "success": "“A friend of the dead,” he says, and his voice changes. He takes {actor} to the farm, where nobody who asks that question leaves with an empty bag.",
+              "failure": "He does not know. He thought everyone knew it, and that it had always existed. {actor} finds that this is not such a bad answer.",
+              "critical-failure": "While he is thinking, three sheep leave. {actor} runs after the third one until night."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "From now on, there will be a few more voices to sing it.",
+        "critical-success": "The tune follows them for a while, then it is they who are humming it.",
+        "success": "The tune follows them for a while, then it is they who are humming it.",
+        "failure": "He starts counting again from the beginning.",
+        "critical-failure": "He starts counting again from the beginning."
+      }
+    },
+    "trace-grave-lantern": {
+      "nodes": {
+        "start": {
+          "text": "A shelter stands at the crossing of two paths, just a roof and a bench. A dented lantern hangs there, and it is lit. A plate says that it belonged to {fallen}, of {oldCompany}, who had carried it all the way from {oldPlace}. Whoever passes adds a little oil. The jar is almost empty.",
+          "options": {
+            "oil": "Fill the jar",
+            "look": "Look at the lantern more closely",
+            "sit": "Sit for a while in its light"
+          },
+          "outcomes": {
+            "oil": {
+              "auto": "The flame straightens at once. Under that small light, the company feels that something, somewhere, is on its side."
+            },
+            "look": {
+              "critical-success": "The bottom unscrews. Inside, {actor} finds a tight roll of notes and a few coins, “for whoever keeps the light”.",
+              "success": "The dents are not from falls: they are marks, made one by one, a whole hunt told in little blows. {actor} learns to read them.",
+              "failure": "It is an ordinary lantern, and it has been through a great deal. {actor} hangs it up again very gently.",
+              "critical-failure": "The handle is burning hot. {actor} does not drop it, which is to {actor}’s credit, and costs some skin."
+            },
+            "sit": {
+              "auto": "Nobody speaks. The moths turn, the oil goes down, and people get up lighter than they sat down."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "It can be seen for a long time in the dark, and then it can still be guessed at.",
+        "critical-success": "The lantern goes on swinging a little, as if it were nodding.",
+        "success": "The lantern goes on swinging a little, as if it were nodding.",
+        "failure": "The flame has not moved.",
+        "critical-failure": "The flame has not moved."
+      }
+    },
+    "trace-grave-plate": {
+      "nodes": {
+        "start": {
+          "text": "A farm offers its barn and its table. There is one plate too many, and nobody in the family says a word about it. A child explains, with a mouth full: it is for {fallen}, who went off with {oldCompany} and is late. The mother puts down the jug. Beyond {oldPlace}, she says, people do not come back from that kind of late.",
+          "options": {
+            "eat": "Do the meal honour",
+            "tell": "Tell them what is said on the roads"
+          },
+          "outcomes": {
+            "eat": {
+              "auto": "They eat a great deal, and there is more laughter than anyone would have thought. The mother fills the company’s bags with the authority of someone who is used to it."
+            },
+            "tell": {
+              "critical-success": "{actor} tells them the songs, the stone, the name that people say aloud. The mother listens without moving. Then she fills the extra plate, and gives it to {actor}.",
+              "success": "{actor} looks for the right words and finds simple ones. The child asks for the story again from the beginning. Nobody goes to bed early.",
+              "failure": "{actor} says a few words, which fall on the table and stay there. The father thanks them all the same.",
+              "critical-failure": "{actor} gives one detail too many, and the mother gets up. The barn is very quiet that night, and {actor} does not sleep much."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "In the morning, the plate is washed and put back in its place.",
+        "critical-success": "“Be on time,” says the mother, to all of them.",
+        "success": "“Be on time,” says the mother, to all of them.",
+        "failure": "The child waves for a long time. The door closes slowly.",
+        "critical-failure": "The child waves for a long time. The door closes slowly."
+      }
+    },
+    "trace-town-gate": {
+      "nodes": {
+        "start": {
+          "text": "At the gate, the guard straightens up, then slumps: the company is not the one he had hoped for. {oldCompany} came through here, and the town has not forgotten what it owes them. All the same, he says, you have the same look. Word is already running ahead through the streets. Doors are opening before anyone has knocked.",
+          "options": {
+            "accept": "Accept the welcome",
+            "honest": "Say that they have done nothing yet"
+          },
+          "outcomes": {
+            "accept": {
+              "auto": "They are fed, asked questions, and fed again. By evening the town has decided: these are good people too."
+            },
+            "honest": {
+              "critical-success": "{actor} says it simply, on the steps of the fountain. There is a silence, then applause. The other company, it seems, had said exactly the same thing.",
+              "success": "People like the answer. An old man shakes {actor} by the hand and says that it is a good way to begin.",
+              "failure": "“Then what are you doing here?” someone asks. It is a fair question, and {actor} has no answer ready.",
+              "critical-failure": "{actor} explains so well that the company is not worth much that the town ends up believing it. The doors close again, politely."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "For one evening, it was good to be taken for someone else.",
+        "critical-success": "The guard salutes as the company goes by. This time it is meant for them.",
+        "success": "The guard salutes as the company goes by. This time it is meant for them.",
+        "failure": "The streets go back to their business.",
+        "critical-failure": "The streets go back to their business."
+      }
+    },
+    "trace-town-statue": {
+      "nodes": {
+        "start": {
+          "text": "In the middle of the square stands a statue, paid for by the inhabitants. A name is cut into the base: {oldCompany}. The heroes are very tall, with muscles that nobody has. The sculptor had never seen them, and put a horse at the back to save on faces. Someone has laid fresh flowers. Pigeons have taken the highest place.",
+          "options": {
+            "listen": "Ask the flower seller for the true story",
+            "clean": "Chase the pigeons and clean the plate"
+          },
+          "outcomes": {
+            "listen": {
+              "critical-success": "She was there. She tells {actor} the whole thing without stopping her bouquets, and corrects the statue as she goes. There is a good lesson in it, and a rose for everyone.",
+              "success": "“There was no horse,” she begins. The rest is just as precise, and {actor} finds something in it for the days to come.",
+              "failure": "She has only been here since spring, and she sells flowers. {actor} buys some.",
+              "critical-failure": "She sends {actor} to her cousin, who sells small statues. It is very hard to leave the cousin without one."
+            },
+            "clean": {
+              "auto": "It takes a bucket, a ladder, and much bad faith on the part of the pigeons. People stop to watch, then to help."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The pigeons are already back.",
+        "critical-success": "From close by, one of the stone faces looks almost true.",
+        "success": "From close by, one of the stone faces looks almost true.",
+        "failure": "The stone horse seems to be laughing.",
+        "critical-failure": "The stone horse seems to be laughing."
+      }
+    },
+    "trace-town-debt": {
+      "nodes": {
+        "start": {
+          "text": "A shutter slams, then another. A shopkeeper has come out on the doorstep with arms folded: one company was quite enough. {oldCompany} came through here, and the town is still paying for the damage. She has the list. She has kept it up to date.",
+          "options": {
+            "pay": "Pay part of what they owed",
+            "argue": "Say that they are not those people",
+            "pass": "Go on without answering"
+          },
+          "outcomes": {
+            "pay": {
+              "auto": "She counts the coins twice, looking for the catch. Then she crosses out a line, slowly, and a shutter opens on the other side of the street."
+            },
+            "argue": {
+              "critical-success": "{actor} reads the list with her to the end, and is indignant in the right places. By the last line she is almost smiling.",
+              "success": "“You are less noisy,” she admits. She uncrosses her arms, which is a beginning. {actor} does not push further.",
+              "failure": "“That’s what they said,” she answers. {actor} looks for something they had not said, and finds nothing.",
+              "critical-failure": "{actor} leans on a stall while explaining, and the stall gives way. She takes out her pen and adds a line to the list."
+            },
+            "pass": {
+              "auto": "The company walks up the street under a good many eyes. Nobody throws anything. It is still a kind of welcome."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The list goes back into the apron.",
+        "critical-success": "She goes in, and leaves the door ajar.",
+        "success": "She goes in, and leaves the door ajar.",
+        "failure": "The last shutter closes, quite softly.",
+        "critical-failure": "The last shutter closes, quite softly."
+      }
+    },
+    "trace-town-bill": {
+      "nodes": {
+        "start": {
+          "text": "A yellowed notice hangs on the door of the hall: {oldCompany} are no longer welcome in this town. The drawings are poor. A boy looks at the paper, then at the company, then at the paper again. He takes his time. Behind him, a few passers-by have begun to slow down.",
+          "options": {
+            "joke": "Hold up the paper next to one's own face",
+            "ask": "Ask the boy what they did"
+          },
+          "outcomes": {
+            "joke": {
+              "critical-success": "{actor} strikes the same pose as the portrait, bad eyes and all. The boy laughs first, then the street does. Someone takes down the notice: it was time.",
+              "success": "“The nose isn’t right,” the boy decides. He says it so seriously that the passers-by go on their way, and {actor} with them.",
+              "failure": "The likeness is embarrassing. {actor} puts the paper back quickly, upside down.",
+              "critical-failure": "The paper tears, and a clerk comes out at that very moment. Damaging a public notice is written down in a register, under the name of the company."
+            },
+            "ask": {
+              "auto": "He knows it by heart: the whole story, with the gestures. It is unfair, very detailed, and tells the company more than it hoped about this part of the world."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The boy goes back to his post in front of the notice.",
+        "critical-success": "The nail stays in the door, with nothing on it that matters.",
+        "success": "The nail stays in the door, with nothing on it that matters.",
+        "failure": "Behind them, the boy is still comparing.",
+        "critical-failure": "Behind them, the boy is still comparing."
+      }
     }
   },
   "villains": {
@@ -21965,6 +22623,10 @@
         "There is nobody across the fire tonight. {actor} talks a little anyway, to those who are not there, and listens to what they would have said.",
         "{actor} cooks too much, out of habit, and eats in front of the empty places. Then the pack is untied, for good.",
         "The company, tonight, is {actor} and a fire. It is enough to say that it was a company."
+      ],
+      "announce-legacy-foe": [
+        "This is not the first company to hunt {villain}. {oldCompany} tried before them, and {villain} is still at large.",
+        "The name is known already: {villain}. Another company could not finish the matter, {oldCompany}, and the enemy has not been idle since."
       ]
     },
     "epic": {
@@ -22362,6 +23024,9 @@
       ],
       "announce-evening-hand-lost": [
         "They stood before {villain}, and they did not kneel. Let that be told, since the rest was lost."
+      ],
+      "announce-legacy-foe": [
+        "Listen! Where {oldCompany} could not finish, others now take up the road. {villain} still stands, and an old account is still open!"
       ]
     },
     "sarcastic": {
@@ -22748,6 +23413,9 @@
       ],
       "announce-evening-hand-lost": [
         "The great enemy won the great battle. The company consoles itself with a small stew, which it also loses, to a dog."
+      ],
+      "announce-legacy-foe": [
+        "{villain} again. {oldCompany} left the job half done, and guess who gets the other half."
       ]
     }
   },
@@ -26683,7 +27351,9 @@
       "rival": "{Occupation}, and no friend of the company.",
       "traitor": "{Occupation}, who sold the company out.",
       "cast": "{Occupation}, crossing the company's road.",
-      "hand": "{name} signs with {sign}."
+      "hand": "{name} signs with {sign}.",
+      "veteran-bright": "Travelled with {company}, in the days of {villain}.",
+      "veteran-dark": "Left {company} on the road, in the days of {villain}."
     },
     "rumoured": {
       "villain": [
@@ -27598,6 +28268,35 @@
         "{Rival} were never found. The chains were, and they were empty. That proves nothing, and the company holds on to it.",
         "There was one door at the lair that the company did not open. {Rival} were behind it.",
         "A place is still laid for {rival} at the inn where they used to boast. The innkeeper says that it is for the draught."
+      ]
+    }
+  },
+  "legacy": {
+    "voices": {
+      "lawful": [
+        "“One rule: whoever falls behind is waited for. We kept to it.”",
+        "“Clean your gear before you sleep. I say it to everyone. Nobody listens.”",
+        "“I still have the company’s book. Every coin is in it.”"
+      ],
+      "chaotic": [
+        "“We had a plan once. I lost it in a river, and things went much better.”",
+        "“If someone tells you there’s only one door, look at the roof.”",
+        "“Don’t ask me the way. I never took the right one, and here I am.”"
+      ],
+      "neutral": [
+        "“It could have gone the other way. I think about that when it rains.”",
+        "“People say heroes. We were mostly wet.”",
+        "“Eat when there’s food. Sleep when it’s quiet. The rest sorts itself out.”"
+      ],
+      "good": [
+        "“You remember those you got out. Try to remember only those.”",
+        "“If you’re hungry, say so. We went too long without daring to.”",
+        "“Be good to one another. It’s the only thing I’d do more of.”"
+      ],
+      "evil": [
+        "“They forgave me a great deal. It was a mistake, and I’m grateful for it.”",
+        "“Never pay in full before the end. That applies to everything.”",
+        "“I was the one they sent when it had to be quick. Someone has to be.”"
       ]
     }
   }

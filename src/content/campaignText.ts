@@ -14,6 +14,7 @@ import type {
   RolledOutcome,
 } from '../types/campaign';
 import { characterOf, freeMembers, situationById } from './campaign';
+import { traceOf } from './campaignLegacy';
 import { CAMPAIGN, CAMPAIGN_TEXTS, type DialogueSpeaker } from './data';
 import { createRandom } from './random';
 import { foundOfKind, shownOptions } from './campaignClues';
@@ -65,6 +66,7 @@ export {
   namesFor,
   itemDescription,
   companyNameOf,
+  oldCompanyName,
   placeName,
   capitalized,
   placeTitle,
@@ -151,6 +153,8 @@ export type DialogueLine = {
   text: string;
   /** The company member speaking (actor, other). */
   member?: string;
+  /** Spec 026 stage 2: the former member of an earlier company speaking (their trace). */
+  trace?: string;
   /** The side character speaking (npc). */
   cast?: string;
   /** Spec 023 stage 2: by the fire, the member spoken to sits across, on the left. */
@@ -389,6 +393,7 @@ export const renderDecision = (
     faction: state.situation?.faction,
     ruler: state.situation?.ruler,
     quest: state.situation?.quest,
+    trace: state.situation?.trace,
     situationId: pending.situationId,
     item: situationById(pending.situationId)?.when?.lost
       ? state.lost.filter((l) => !l.recovered).at(-1)?.item
@@ -414,6 +419,8 @@ export const renderDecision = (
       ...(member && { member }),
       ...((speaker === 'npc' || speaker === 'person') &&
         state.situation?.cast && { cast: state.situation.cast }),
+      ...(speaker === 'veteran' &&
+        state.situation?.trace && { trace: state.situation.trace }),
       ...(speaker === 'other' &&
         state.situation?.camp && { side: 'left' as const }),
     };
@@ -429,6 +436,14 @@ export const renderDecision = (
     state.situation?.other,
   );
   if (remark && dialogue) dialogue.push(remark.line);
+  const voice = veteranVoice(
+    campaign,
+    state.situation?.trace,
+    pending.situationId,
+    pending.node,
+    locale,
+  );
+  if (voice && dialogue) dialogue.push(voice.line);
   // Spec 021 stage 2: once the fight is joined at the adversary's feet, each exchange opens on how it goes.
   const fight = duelPrompt(state, campaign, locale, pending);
   return {
@@ -436,7 +451,11 @@ export const renderDecision = (
     text: fight
       ? fill(fight, names, villain, extras, people)
       : texts
-        ? [fill(texts.text, names, villain, extras, people), remark?.said]
+        ? [
+            fill(texts.text, names, villain, extras, people),
+            remark?.said,
+            voice?.said,
+          ]
             .filter(Boolean)
             .join(' ')
         : '',
@@ -646,6 +665,41 @@ const remarkAt = (
       text,
       member: other,
       side: 'left' as const,
+    } satisfies DialogueLine,
+    said: CAMPAIGN_TEXTS[locale].talk.said
+      .replace('{actor}', name)
+      .replace('{line}', text),
+  };
+};
+
+/**
+ * Spec 026 stage 2 (rendering only): a former member speaks like the character the player knew: as their scene opens,
+ * a line of their own, by alignment (locale `legacy.voices`).
+ */
+const veteranVoice = (
+  campaign: Campaign,
+  id: string | undefined,
+  situationId: string,
+  node: string,
+  locale: Locale,
+) => {
+  const trace = traceOf(campaign, id);
+  if (!trace?.member || trace.kind !== 'veteran') return undefined;
+  if (node !== situationById(situationId)?.start) return undefined;
+  const parts = trace.member.alignment.toLowerCase().split(' ');
+  const { voices } = CAMPAIGN_TEXTS[locale].legacy;
+  const lines = parts.flatMap((p) => voices[p] ?? []);
+  if (!lines.length) return undefined;
+  const text = createRandom(`${campaign.seed}:trace:voice:${trace.id}`).pick(
+    lines,
+  );
+  const name = trace.member.firstName;
+  return {
+    line: {
+      speaker: 'veteran',
+      name,
+      text,
+      trace: trace.id,
     } satisfies DialogueLine,
     said: CAMPAIGN_TEXTS[locale].talk.said
       .replace('{actor}', name)
@@ -919,6 +973,8 @@ export const renderEntryScene = (
       peopleFor(campaign, locale, entry),
     ),
     remark?.said,
+    veteranVoice(campaign, entry.trace, entry.situationId, entry.node, locale)
+      ?.said,
   ]
     .filter(Boolean)
     .join(' ');

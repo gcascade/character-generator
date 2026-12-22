@@ -1234,5 +1234,9 @@
   "campaign.intro.rumoured": "On raconte : {text}",
   "campaign.intro.title": "Rencontres de cet arc",
   "campaign.intro.encounters": "Les gens rencontrés",
-  "campaign.intro.none": "Personne n'a encore été rencontré."
+  "campaign.intro.none": "Personne n'a encore été rencontré.",
+  "campaign.intro.kind.veteran": "D'une ancienne compagnie",
+  "campaign.trace.from": "Une ancienne compagnie : {name}",
+  "campaign.trace.open": "Une ancienne compagnie : {name}. Lire son histoire",
+  "campaign.trace.hint": "Une autre de vos compagnies est passée par ici avant celle-ci."
 }

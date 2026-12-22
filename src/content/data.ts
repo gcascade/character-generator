@@ -436,7 +436,9 @@ export type DialogueSpeaker =
   | 'creditor'
   | 'rival'
   /** Spec 022 stage 2: the other person of a conversation (`{person}`). */
-  | 'person';
+  | 'person'
+  /** Spec 026 stage 2: a former member of an earlier company. */
+  | 'veteran';
 
 /** The narrator's lines: arc opening, arc ends, dire states, deaths, game over, retiring. */
 export type NarratorLine =
@@ -502,7 +504,15 @@ export type IntroTexts = {
   faces: Record<string, string>;
   manner: Record<'villain' | 'lieutenant' | 'hand', string[]>;
   known: Record<
-    'villain' | 'lieutenant' | 'ally' | 'rival' | 'traitor' | 'cast' | 'hand',
+    | 'villain'
+    | 'lieutenant'
+    | 'ally'
+    | 'rival'
+    | 'traitor'
+    | 'cast'
+    | 'hand'
+    | 'veteran-bright'
+    | 'veteran-dark',
     string
   >;
   rumoured: Record<'villain' | 'lieutenant' | 'hand', string[]>;
@@ -524,6 +534,8 @@ export type CampaignTexts = {
   hand?: HandTexts;
   /** Maintainer feedback: names for a company (same count in every locale, one drawn per campaign). */
   companyNames: string[];
+  /** Spec 026 stage 2: a former member's own words, by part of their alignment. */
+  legacy: { voices: Record<string, string[]> };
   situations: Record<
     string,
     {

@@ -30,6 +30,8 @@ import {
   HAND_MOVES,
   type ThreadKind,
 } from '../types/campaign';
+import enUi from './locales/en/ui.json';
+import frUi from './locales/fr/ui.json';
 import fragments from './content/fragments.json';
 import { CharacterClasses } from '../types/character';
 
@@ -289,6 +291,17 @@ describe('campaign content (spec 018)', () => {
               'flaw',
             ]
           : []),
+        // Spec 026 stage 2: a trace names the earlier company, its adversary, its tale and the person met or lost.
+        ...(s.when?.trace
+          ? [
+              'oldCompany',
+              'oldVillain',
+              'oldQuest',
+              'oldPlace',
+              ...(s.when.trace.kind === 'veteran' ? ['veteran'] : []),
+              ...(s.when.trace.kind === 'grave' ? ['fallen'] : []),
+            ]
+          : []),
       ]);
       for (const [path, text] of strings(en.situations[s.id])) {
         for (const p of params(text))
@@ -341,7 +354,7 @@ describe('campaign content (spec 018)', () => {
     for (const [path, text] of strings(fr)) {
       expect(text, path).not.toMatch(/ [:;!?»]|« /);
       expect(text, path).not.toMatch(
-        /(?<!\p{L})(de|que|le|la|ne|se|du|jusque|lorsque|puisque) \{(actor|other|villain|npc|name|friend|creditor|Creditor|rival|Rival|lieutenant|foe)\}/iu,
+        /(?<!\p{L})(de|que|le|la|ne|se|du|jusque|lorsque|puisque) \{(actor|other|villain|npc|name|friend|creditor|Creditor|rival|Rival|lieutenant|foe|veteran|fallen|oldVillain)\}/iu,
       );
       expect(text, path).not.toMatch(
         /(?<!\p{L})(qu|d|l|jusqu|lorsqu|puisqu)'\{/iu,
@@ -349,7 +362,7 @@ describe('campaign content (spec 018)', () => {
       expect(text, path).not.toMatch(/\biels?\b|·|\w\.e\b|\(e\)/i);
       // Place names carry their own article ("la forêt de Brumeval"): never after à, de, le…
       expect(text, path).not.toMatch(
-        /(?<!\p{L})(à|de|du|des|le|la|les|au|aux)\s\{(place|rival|Rival|person|Person|figure|Figure|theFigure|TheFigure|aim|past|flaw)\}/iu,
+        /(?<!\p{L})(à|de|du|des|le|la|les|au|aux)\s\{(place|rival|Rival|person|Person|figure|Figure|theFigure|TheFigure|aim|past|flaw|oldCompany|oldQuest|oldPlace)\}/iu,
       );
     }
   });
@@ -369,7 +382,7 @@ describe('campaign content (spec 018)', () => {
     // "{actor} est allé", "{villain} n'est pas resté", "{actor} revient fatigué": the name's gender varies, so such
     // texts say it otherwise (or use a {{actor:m|f|n}} selection). Spec 022: more verbs and placeholders.
     const agreeing =
-      /\{(actor|other|villain|npc|name|lieutenant|creditor|foe|ruler|member|first|Actor|Other|Villain|Npc|Name|Lieutenant|Creditor|Foe|Ruler|figure|Figure|theFigure|TheFigure)\} (?:n[’']|ne )?(?:est|était|sera|a été|reste|restera|resta|semble|semblait|paraît|devient|revient|reviendra|repart|rentre|ressort|sort|arrive|demeure|part|tombe|finit|s[’']endort|se retrouve|se sent)(?: pas| plus| déjà| bien| trop| tout| enfin| encore| presque| à peine)* (?!jamais|parmi|aussi|ainsi|depuis|puis|lui|sous|aucun|chacun)(?:\p{L}+(?:é|ée|és|ées)|\p{L}{3,}(?:i|ie|is|ies|u|ue)|assis|pris|mis|seul|seule|prêt|prête|fort|forte|sûr|sûre|las|lasse|épuisé|heureux|heureuse|soulagé|ravi|furieux|furieuse|content|contente|blessé|vivant|vivante|mort|morte)(?!\p{L})/u;
+      /\{(actor|other|villain|npc|name|lieutenant|creditor|foe|ruler|member|first|Actor|Other|Villain|Npc|Name|Lieutenant|Creditor|Foe|Ruler|figure|Figure|theFigure|TheFigure|veteran|fallen|oldVillain|oldCompany)\} (?:n[’']|ne )?(?:est|était|sera|a été|reste|restera|resta|semble|semblait|paraît|devient|revient|reviendra|repart|rentre|ressort|sort|arrive|demeure|part|tombe|finit|s[’']endort|se retrouve|se sent)(?: pas| plus| déjà| bien| trop| tout| enfin| encore| presque| à peine)* (?!jamais|parmi|aussi|ainsi|depuis|puis|lui|sous|aucun|chacun)(?:\p{L}+(?:é|ée|és|ées)|\p{L}{3,}(?:i|ie|is|ies|u|ue)|assis|pris|mis|seul|seule|prêt|prête|fort|forte|sûr|sûre|las|lasse|épuisé|heureux|heureuse|soulagé|ravi|furieux|furieuse|content|contente|blessé|vivant|vivante|mort|morte)(?!\p{L})/u;
     for (const [path, text] of strings(fr)) {
       expect(text, path).not.toMatch(agreeing);
       // Second playtest: "{villain} attend, entouré de lames", "{actor} fuit seul".
@@ -2009,4 +2022,74 @@ describe('the last act and the epilogue (spec 026)', () => {
         expect(text, path).not.toMatch(/\d/);
     },
   );
+});
+
+describe('campaign content, spec 026 stage 2: the legacy of finished campaigns', () => {
+  const traces = situations.filter((s) => s.when?.trace);
+
+  it('names every approach and reply a card shows, in both languages', () => {
+    for (const s of situations)
+      for (const node of Object.values(s.nodes))
+        for (const o of node.options)
+          for (const key of [
+            o.approach && `campaign.approach.${o.approach}`,
+            o.reply && `campaign.reply.${o.reply}`,
+          ])
+            if (key) {
+              expect(enUi, `${s.id} ${o.id}`).toHaveProperty([key]);
+              expect(frUi, `${s.id} ${o.id}`).toHaveProperty([key]);
+            }
+  });
+
+  it('tells every kind of trace in several ways, wherever the company is', () => {
+    expect(traces.length).toBeGreaterThanOrEqual(20);
+    for (const kind of ['tale', 'veteran', 'grave', 'town'] as const) {
+      for (const tone of ['bright', 'dark'] as const) {
+        // A grave is never a merry one.
+        if (kind === 'grave' && tone === 'bright') continue;
+        const mine = traces.filter(
+          (s) => s.when!.trace!.kind === kind && s.when!.trace!.tone === tone,
+        );
+        expect(mine.length, `${kind} ${tone}`).toBeGreaterThanOrEqual(2);
+      }
+    }
+    for (const s of traces) {
+      expect(s.since, s.id).toBe(35);
+      expect(s.kind === 'town' || s.aside, s.id).toBe(true);
+      if (s.kind === 'town') expect(s.places, s.id).toEqual(['town']);
+    }
+  });
+
+  it('never needs a trace nor makes it the way to a clue alone: every scene has a choice without a roll', () => {
+    for (const s of traces)
+      expect(
+        s.nodes[s.start].options.some((o) => o.outcomes.auto && !o.cost),
+        s.id,
+      ).toBe(true);
+  });
+
+  it('gives a former member words of their own for every alignment, and the narrator a line in every voice', () => {
+    for (const texts of [en, fr]) {
+      for (const part of ['lawful', 'neutral', 'chaotic', 'good', 'evil'])
+        expect(texts.legacy.voices[part].length, part).toBeGreaterThanOrEqual(
+          3,
+        );
+      for (const voice of Object.values(texts.narrator))
+        expect(voice['announce-legacy-foe']?.length).toBeGreaterThan(0);
+    }
+    for (const [, line] of strings(fr.legacy.voices))
+      expect(line).toMatch(/^«\u202f.*\u202f»$/u);
+  });
+
+  it('never makes an earlier company the subject of a French verb (its name may be singular or plural)', () => {
+    for (const [path, text] of [
+      ...traces.flatMap((s) => strings(fr.situations[s.id])),
+      ...Object.values(fr.narrator).flatMap((v) =>
+        strings(v['announce-legacy-foe']),
+      ),
+    ])
+      expect(text, path).not.toMatch(
+        /\{oldCompany\},? (?:n[’']|ne |l[’']|se |s[’']|qui )?(?:a|ont|avait|avaient|est|sont|était|étaient|\p{L}+ent)(?!\p{L})/u,
+      );
+  });
 });

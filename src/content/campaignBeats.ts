@@ -139,7 +139,10 @@ const beatsFor = (
   const random = createRandom(`${campaign.seed}:beat:${index}`);
   const present = presentAt(campaign, state, at);
   const stakes =
-    STAKE_KINDS.has(situation.kind) && !situation.talk
+    STAKE_KINDS.has(situation.kind) &&
+    !situation.talk &&
+    // Spec 026 stage 2: a memory puts nothing at stake.
+    !situation.when?.trace
       ? beats.stakes[situation.kind]
       : undefined;
   let reacts = present.length > 0 && random.next() < REACTION_CHANCE;

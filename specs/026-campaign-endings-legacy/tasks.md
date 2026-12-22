@@ -37,3 +37,18 @@ One pull request per stage. Stages 2 and 3 get their tasks when they are launche
 
 - [x] T014 Update `CLAUDE.md` and `research.md` (R4)
 - [x] T015 Look at the last act and the epilogue on phone and desktop, light and dark, then run every check
+
+## Phase 6: User Story 3 — The world remembers (P3, stage 2)
+
+**Independent test**: with a finished campaign kept in the browser, most new campaigns of three arcs meet at least one
+trace of it, under one scene in ten is one, and nothing changes when the finished campaign is deleted.
+
+- [x] T016 Record `src/content/__fixtures__/campaigns-026-rules34.json` on the unchanged engine, then set `PLOT_RULES = 35` and add `hasLegacy` in `src/content/campaignPlot.ts`
+- [x] T017 [US3] Add `Trace`, `Arc.legacy`, `when.trace`, `state.traces` and `tuning.legacy` to `src/types/campaign.ts`
+- [x] T018 [US3] Write `src/content/campaignLegacy.ts` (`tracesOf`, `tracesFor`, `legacyFoe`, `drawTrace`, `townRemembers`) and hook it in `campaign.ts`, `campaignStart.ts`, `campaignRoad.ts` and `campaignVisit.ts`
+- [x] T019 [US3] Store traces (`storedCampaigns.ts`: "An invalid trace is dropped; the arc is kept") and share them (`share.ts`, contract stage 2)
+- [x] T020 [US3] Write 21 trace scenes, the former members' own words and the narrator's lines in `src/data/content/campaign.json` and `src/data/locales/{en,fr}/campaign.json`
+- [x] T021 [US3] Give finished campaigns' traces to new arcs in `src/contexts/CampaignContext.tsx`
+- [x] T022 [US3] Show them: `src/components/campaign/traceChip/TraceChip.tsx`, `introCard/IntroCard.tsx`, `scenePage/ScenePage.tsx`, `journal/Journal.tsx`, `src/pages/campaign/Campaign.tsx`
+- [x] T023 [P] [US3] Tests: `src/content/campaign.legacy.test.ts`, `campaign.legacy.sim.test.ts` (SC-005), `src/data/campaign.test.ts`, component, context and page tests
+- [x] T024 Update `CLAUDE.md`, `data-model.md`, the contract and `research.md`, look at it on phone and desktop, then run every check

@@ -65,6 +65,7 @@ import {
 } from '../../content/campaignText';
 import type { SpokenLine } from '../../components/campaign/dialogueView/DialogueView';
 import { keyedOptions, newsOf, type News } from '../../content/campaignView';
+import { traceOf } from '../../content/campaignLegacy';
 import { meetingsOf, type Meeting } from '../../content/campaignIntros';
 import { pendingBeats } from '../../content/campaignBeats';
 import { renderParty } from '../../content/party';
@@ -222,6 +223,9 @@ const taleLines = (
           ...line,
           ...(line.member && { character: characterOf(campaign, line.member) }),
           ...(line.cast && { npc: castMember(campaign, line.cast)?.npc }),
+          ...(line.trace && {
+            character: traceOf(campaign, line.trace)?.member,
+          }),
         })),
       });
     } else lines.push({ text: scene });

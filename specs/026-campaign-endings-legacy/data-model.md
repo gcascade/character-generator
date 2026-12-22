@@ -53,29 +53,33 @@ locales (common kinds eight, others at least four).
 
 ### `Arc.legacy?: Trace[]` (stored, at most `MAX_TRACES` = 2)
 
-| Field       | Type                                      | Validation                                            |
-| ----------- | ----------------------------------------- | ----------------------------------------------------- |
-| `id`        | string                                    | ≤ 100, unique in the arc                              |
-| `kind`      | `tale \| veteran \| grave \| town \| foe` | append only                                           |
-| `campaign`  | string, optional                          | ≤ 100; the finished campaign's id; absent from links  |
-| `company`   | `{ name?: string; index: number }`        | name ≤ 60; index into `companyNames`                  |
-| `ending`    | `ArcEnding`                               | known value                                           |
-| `villainId` | string, optional                          | known villain, never a mastermind; else dropped       |
-| `place`     | `Place`, optional                         | known kind and name                                   |
-| `member`    | `Character`, optional                     | stored-character schema; needed by `veteran`, `grave` |
-| `fate`      | `Fate`, optional                          | known value                                           |
+| Field       | Type                                      | Validation                                                    |
+| ----------- | ----------------------------------------- | ------------------------------------------------------------- |
+| `id`        | string                                    | ≤ 100, unique in the arc (`t<arc>-<n>`)                       |
+| `kind`      | `tale \| veteran \| grave \| town \| foe` | append only                                                   |
+| `tone`      | `bright \| dark`                          | a victory or not; retired or walked out; welcomed or shut out |
+| `campaign`  | string, optional                          | ≤ 100; the finished campaign's id; absent from links          |
+| `company`   | `{ name?: string; index: number }`        | name ≤ 60; index into `companyNames`                          |
+| `villainId` | string                                    | known villain, never a mastermind                             |
+| `goalId`    | string                                    | known goal: the title the tale is told under                  |
+| `place`     | `Place`                                   | known kind and name                                           |
+| `member`    | `Character`, optional                     | stored-character schema; needed by `veteran` and `grave`      |
 
-An invalid trace is dropped; the arc is kept.
+An invalid trace is dropped; the arc is kept. (`tone` and `goalId` replace the `ending` and `fate` of the first draft:
+the scenes only need which way the story went and its title.)
 
 ### State
 
-`state.traces?: Record<string, { met?: number }>`: replayed; when each trace was met.
+`state.traces?: Record<string, number>`: replayed; when each trace was met.
 
 ### Content
 
-- `Situation.when.trace: Trace['kind']`, scenes `trace-<kind>-<n>` (`since: 35`, asides, `person` = `{veteran}`).
-- Placeholders `{veteran}` / `{Veteran}`, `{oldCompany}`, `{oldVillain}`, `{fallen}`; the French rules on names apply.
-- Announcements `town-legacy-<welcome|hostile>`, `legacy-foe`. Tuning `tuning.legacy` (`perArc`, `meet`, `foeWeight`).
+- `Situation.when.trace: { kind, tone }`, scenes `trace-<kind>-<name>` (`since: 35`, asides outside towns).
+- Placeholders `{veteran}`, `{fallen}`, `{oldCompany}`, `{oldVillain}`, `{oldQuest}`, `{oldPlace}`; dialogue speaker
+  `veteran`; the French rules on names apply, and `{oldCompany}` is never the subject of a verb.
+- A town's trace is a scene on entering it (kind `town`), not an announcement: it offers a choice. Announcement
+  `legacy-foe`. Tuning `tuning.legacy` (`perArc`, `kinds`, `foe`, `foeWeight`, `meet`, `livedWeight`, `townRoad`,
+  `townSpeaks`).
 
 ## Stage 3
 

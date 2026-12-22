@@ -21,6 +21,7 @@ import {
   saveCampaigns,
   type StoredCampaigns,
 } from '../content/storedCampaigns';
+import { tracesOf, type Finished } from '../content/campaignLegacy';
 import type { Campaign, CampaignState } from '../types/campaign';
 import {
   CAMPAIGN_RECORDS_KEY,
@@ -80,6 +81,21 @@ const playingWith = (previous: Data, playing: Playing) => ({
   playing,
   records: addCampaign(previous.records, playing.campaign, playing.state),
 });
+
+/** What each finished campaign leaves (spec 026 stage 2), replayed once per campaign. */
+const left = new WeakMap<Campaign, Finished>();
+const finishedOf = (campaigns: Campaign[], except?: string): Finished[] =>
+  campaigns
+    .filter((c) => c.id !== except)
+    .map((c) => {
+      let known = left.get(c);
+      if (!known) {
+        known = { id: c.id, traces: tracesOf(c, replay(c)) };
+        left.set(c, known);
+      }
+      return known;
+    })
+    .filter((f) => f.traces.length);
 
 const byPlayed = (a: Campaign, b: Campaign) =>
   (b.playedAt ?? b.createdAt).localeCompare(a.playedAt ?? a.createdAt);
@@ -169,6 +185,7 @@ export const CampaignProvider: FC<{ children: ReactNode }> = ({ children }) => {
           pool,
           npcs,
           npcUse,
+          finishedOf(data.stored.campaigns),
         );
         const campaign = name?.trim()
           ? { ...started, name: name.trim().slice(0, MAX_NAME) }
@@ -195,7 +212,11 @@ export const CampaignProvider: FC<{ children: ReactNode }> = ({ children }) => {
           };
         }),
       choose: (index) =>
-        play((c, s) => chooseOption(c, s, index, pool, npcs, npcUse))(),
+        play((c, s) =>
+          chooseOption(c, s, index, pool, npcs, npcUse, () =>
+            finishedOf(data.stored.campaigns, c.id),
+          ),
+        )(),
       retire: play(retireCompany),
       rename: (name) =>
         setData((previous) => {

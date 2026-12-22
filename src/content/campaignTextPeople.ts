@@ -8,6 +8,7 @@ import type {
   CampaignState,
   Place,
   QuestRef,
+  Trace,
 } from '../types/campaign';
 import type { Gender } from '../types/character';
 import { fillActorText } from './arenaText';
@@ -19,6 +20,7 @@ import {
   freeMembers,
   situationById,
 } from './campaign';
+import { traceOf } from './campaignLegacy';
 import { factionName, rulerNameOf } from './campaignTowns';
 import { ARENA_TEXTS, CAMPAIGN, CAMPAIGN_TEXTS } from './data';
 import { label } from './labels';
@@ -210,6 +212,42 @@ export const questText = (
     name: { name, gender: 'Non-binary' },
   });
 
+/** An earlier company's name (spec 026 stage 2): the one it was given, else the drawn one in the reader's language. */
+export const oldCompanyName = (trace: Trace, locale: Locale) => {
+  const names = CAMPAIGN_TEXTS[locale].companyNames;
+  return trace.company.name ?? names[trace.company.index % names.length];
+};
+
+/**
+ * Spec 026 stage 2: what a trace's texts name: `{oldCompany}`, `{oldVillain}`, `{oldQuest}` (the title of the arc
+ * people talk about), `{oldPlace}` (its article included: after a colon or "beyond" only), and `{veteran}` or
+ * `{fallen}`, by their first name.
+ */
+export const tracePeople = (
+  trace: Trace,
+  locale: Locale,
+): Record<string, Person> => {
+  const texts = CAMPAIGN_TEXTS[locale];
+  const plain = (name: string): Person => ({ name, gender: 'Non-binary' });
+  const { member } = trace;
+  const villain = CAMPAIGN.villains.find((v) => v.id === trace.villainId);
+  return {
+    oldCompany: plain(oldCompanyName(trace, locale)),
+    oldVillain: {
+      name: texts.villains[trace.villainId]?.name ?? '',
+      gender: GENDERS[villain?.gender ?? 'n'],
+    },
+    oldQuest: plain(texts.goals[trace.goalId]?.title ?? ''),
+    oldPlace: plain(placeName(trace.place, locale)),
+    ...(member && {
+      [trace.kind === 'grave' ? 'fallen' : 'veteran']: {
+        name: member.firstName,
+        gender: member.gender,
+      },
+    }),
+  };
+};
+
 export const peopleFor = (
   campaign: Campaign,
   locale: Locale,
@@ -228,10 +266,14 @@ export const peopleFor = (
     situationId?: string;
     /** Spec 023 stage 1: a personal quest's scene names its figure, aim, past and weakness. */
     quest?: QuestRef;
+    /** Spec 026 stage 2: the trace of a finished campaign a scene or a line tells. */
+    trace?: string;
   },
 ): Record<string, Person> => {
   const people: Record<string, Person> = {};
   if (named.quest) Object.assign(people, questPeople(named.quest, locale));
+  const trace = traceOf(campaign, named.trace);
+  if (trace) Object.assign(people, tracePeople(trace, locale));
   const talking = named.situationId && situationById(named.situationId)?.talk;
   if (named.faction) {
     people.faction = {
