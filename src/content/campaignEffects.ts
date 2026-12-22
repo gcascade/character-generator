@@ -38,7 +38,14 @@ export const effectText = (
     case 'reputation':
     case 'days':
       return {
-        label: t(`effect.${effect.kind}`, { value: signed(effect.value) }),
+        label: t(
+          // Third playtest: "-1 ration", never "-1 rations".
+          Math.abs(effect.value) === 1 &&
+            (effect.kind === 'gold' || effect.kind === 'supplies')
+            ? `effect.${effect.kind}.one`
+            : `effect.${effect.kind}`,
+          { value: signed(effect.value) },
+        ),
         hint: effect.kind === 'supplies' ? t('campaign.hint.supplies') : '',
       };
     case 'fatigue':
@@ -483,7 +490,8 @@ export const isBad = (effect: AppliedEffect) => {
 
 /**
  * The effects as told: several attitude changes of one side character in a single outcome (a critical failure takes
- * one more) read as one change, from where they were to where they stand; so does a member's fatigue.
+ * one more) read as one change, from where they were to where they stand; so does a member's fatigue. Third playtest:
+ * gold, rations or reputation lost twice are lost once, and an ailment caught twice is told once.
  */
 export const shownEffects = (effects: AppliedEffect[]): AppliedEffect[] => {
   const shown: AppliedEffect[] = [];
@@ -508,6 +516,32 @@ export const shownEffects = (effects: AppliedEffect[]): AppliedEffect[] => {
         continue;
       }
     }
+    if (
+      effect.kind === 'gold' ||
+      effect.kind === 'supplies' ||
+      effect.kind === 'reputation'
+    ) {
+      const at = shown.findIndex(
+        (e) =>
+          e.kind === effect.kind &&
+          Math.sign((e as typeof effect).value) === Math.sign(effect.value),
+      );
+      if (at >= 0) {
+        const before = shown[at] as typeof effect;
+        shown[at] = { ...effect, value: before.value + effect.value };
+        continue;
+      }
+    }
+    if (
+      effect.kind === 'ailment' &&
+      shown.some(
+        (e) =>
+          e.kind === 'ailment' &&
+          e.member === effect.member &&
+          e.ailment === effect.ailment,
+      )
+    )
+      continue;
     shown.push(effect);
   }
   return shown.filter((e) => e.kind !== 'fatigue' || e.value !== 0);

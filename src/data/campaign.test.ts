@@ -389,6 +389,10 @@ describe('campaign content (spec 018)', () => {
       expect(text, path).not.toMatch(
         /\{(actor|other|villain|npc|lieutenant|foe)\}[^.!?;:«»,]{0,30}(, (assis|entouré|accusé|envoyé)(?=[ ,.])|(?<! un| le) seul(?=[,.]))/u,
       );
+      // Third playtest: "{other}, marqué par la route", "{other}, vendu à la mine".
+      expect(text, path).not.toMatch(
+        /\{(actor|other|villain|npc|name|foe)\}, (?:à moitié |tout |déjà )?(?!\p{L}*(?:café|côté|liberté)(?!\p{L}))(?:\p{L}{3,}ée?|couverte?|vendue?|perdue?|assise?)(?!\p{L})/u,
+      );
     }
   });
 

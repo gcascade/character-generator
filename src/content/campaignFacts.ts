@@ -105,6 +105,9 @@ const adversaryFacts = (campaign: Campaign, state: CampaignState): Draft[] => {
   const isHand = (id: string) =>
     !!CAMPAIGN.villains.find((v) => v.id === id)?.hand;
   const last = new Map<string, Draft>();
+  // Third playtest: the reader has just left the last arc's adversary; what became of them is always wanted.
+  const latest = (arc: number) =>
+    arc === state.arc ? { extra: T().lastFoe } : {};
   for (const end of state.arcEnds) {
     const villainId = campaign.arcs[end.arc]?.villainId;
     if (!villainId || isHand(villainId)) continue;
@@ -114,6 +117,7 @@ const adversaryFacts = (campaign: Campaign, state: CampaignState): Draft[] => {
       chapter: 'adversaries',
       subject: villainId,
       arc: end.arc,
+      ...latest(end.arc),
     });
   }
   const now = campaign.arcs[state.arc]?.villainId;
@@ -128,6 +132,7 @@ const adversaryFacts = (campaign: Campaign, state: CampaignState): Draft[] => {
       chapter: 'adversaries',
       subject: now,
       arc: state.arc,
+      ...latest(state.arc),
     });
   facts.push(...last.values());
   for (const [id, fate] of Object.entries(state.lieutenants)) {

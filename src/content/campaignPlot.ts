@@ -10,7 +10,7 @@ import { createRandom } from './random';
  * The plot rules new arcs begin with. Each delivery stage of spec 020 raises it; an arc keeps the rules it began with,
  * so arcs begun earlier replay exactly as they were told (research R1).
  */
-export const PLOT_RULES = 35;
+export const PLOT_RULES = 36;
 
 /** The plot rules of an arc (0: begun before spec 020). */
 export const rulesOf = (campaign: Campaign, arc: number) =>
@@ -169,6 +169,13 @@ export const hasLastAct = (campaign: Campaign, arc: number) =>
 /** Spec 026 stage 2 (rules 35): traces of the player's finished campaigns may be met. */
 export const hasLegacy = (campaign: Campaign, arc: number) =>
   rulesOf(campaign, arc) >= 35;
+
+/**
+ * Third playtest (rules 36): an adversary whose lair is in a town is never faced on a bridge or in a forest, and an
+ * ordinary scene told in the last arcs hardly ever comes back.
+ */
+export const hasFreshScenes = (campaign: Campaign, arc: number) =>
+  rulesOf(campaign, arc) >= 36;
 
 /** Spec 023 stage 1: each member has a personal quest from their past, weakness or goal. */
 export const hasThreads = (campaign: Campaign, arc: number) =>

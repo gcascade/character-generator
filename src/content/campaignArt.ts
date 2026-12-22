@@ -4,6 +4,7 @@
  * Cloudflare Workers AI, like the map icons. Variants are drawn from the seed, so a scene keeps its picture.
  */
 import type { Outcome, Place } from '../types/campaign';
+import { CAMPAIGN } from './data';
 import ART from '../data/content/artFiles.json';
 import { createRandom } from './random';
 
@@ -57,7 +58,7 @@ export const sealArt = (outcome: Outcome) =>
 export const villainArt = (villainId: string) =>
   art('villains', villainId.replace(/^villain-/, ''));
 
-/** The six faces lieutenants wear; each lieutenant keeps one (drawn from its id). */
+/** The six faces lieutenants wear; each lieutenant keeps one. */
 export const LIEUTENANT_FACES = [
   'captain',
   'spy',
@@ -67,11 +68,21 @@ export const LIEUTENANT_FACES = [
   'brute',
 ] as const;
 
-/** The face a lieutenant wears, the same in every campaign. */
+/**
+ * The face a lieutenant wears, the same in every campaign. Third playtest: faces are dealt in turn, so an adversary's
+ * two lieutenants never look alike and a campaign seldom shows the same face twice.
+ */
+const FACES = new Map(
+  CAMPAIGN.villains.flatMap((v, i) =>
+    (v.lieutenants ?? []).map((id, n) => {
+      const round = Math.floor(i / LIEUTENANT_FACES.length);
+      const face = i + n * (1 + (round % (LIEUTENANT_FACES.length - 1)));
+      return [id, LIEUTENANT_FACES[face % LIEUTENANT_FACES.length]] as const;
+    }),
+  ),
+);
 export const lieutenantFace = (lieutenantId: string) =>
-  LIEUTENANT_FACES[
-    createRandom(`art:${lieutenantId}`).int(LIEUTENANT_FACES.length)
-  ];
+  FACES.get(lieutenantId) ?? LIEUTENANT_FACES[0];
 
 /** A lieutenant's portrait, the same for that lieutenant in every campaign. */
 export const lieutenantArt = (lieutenantId: string) =>

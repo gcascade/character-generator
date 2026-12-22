@@ -29,8 +29,6 @@ const SILENT_KINDS = new Set(['climax', 'boss', 'errand']);
 
 const REACTION_CHANCE = 0.75;
 const STAKE_CHANCE = 0.6;
-/** Where the reaction comes from: trait, weakness, else class. */
-const SOURCE_WEIGHTS = { trait: 0.45, weakness: 0.3 };
 
 /**
  * The members with the company before history position `at`: the starting company and recruits, less the dead,
@@ -41,9 +39,16 @@ export const presentAt = (
   state: CampaignState,
   at: number,
 ): string[] => {
+  const roll = rollCall(campaign);
+  for (const entry of state.history.slice(0, at)) roll.read(entry);
+  return roll.present(state);
+};
+
+/** Who is with the company, kept up to date entry after entry. */
+const rollCall = (campaign: Campaign) => {
   const present = new Set(campaign.company.map((m) => m.id));
   const away = new Set<string>();
-  for (const entry of state.history.slice(0, at)) {
+  const read = (entry: Entry) => {
     if (entry.kind === 'arcEnd') {
       for (const id of away) present.add(id);
       away.clear();
@@ -76,25 +81,35 @@ export const presentAt = (
           break;
       }
     }
-  }
-  return state.order.filter((id) => present.has(id));
+  };
+  return {
+    read,
+    present: (state: CampaignState) =>
+      state.order.filter((id) => present.has(id)),
+  };
 };
 
 /** Whether history position `at` opens a scene of `situationId` (the previous decision belongs to another one). */
 const opensScene = (history: Entry[], at: number, situationId: string) => {
   for (let j = at - 1; j >= 0; j--) {
     const before = history[j];
-    if (before.kind === 'announcement') continue;
+    // Terms refused in the middle of a duel end no scene.
+    if (before.kind === 'announcement' || before.kind === 'bargain') continue;
     return !(before.kind === 'situation' && before.situationId === situationId);
   }
   return true;
 };
 
+/**
+ * A member's reaction: everything their trait, their weakness and their class may have them do, in an order of their
+ * own. Third playtest: the lines take turns (`told` = how often this member reacted before), so a habit is long to come
+ * back; drawn afresh each time, the same boots were muddied six times in a campaign.
+ */
 const reactionOf = (
   campaign: Campaign,
   member: string,
   locale: Locale,
-  random: ReturnType<typeof createRandom>,
+  told: number,
 ): string | undefined => {
   const beats = CAMPAIGN_TEXTS[locale].beats;
   const character = characterOf(campaign, member);
@@ -102,17 +117,73 @@ const reactionOf = (
   const depth = character.content
     ? withDepth(character, character.content)
     : undefined;
-  const draw = random.next();
-  const lines =
-    (draw < SOURCE_WEIGHTS.trait && depth?.traitId
-      ? beats.trait[depth.traitId]
-      : undefined) ??
-    (draw < SOURCE_WEIGHTS.trait + SOURCE_WEIGHTS.weakness && depth?.weaknessId
-      ? beats.weakness[depth.weaknessId]
-      : undefined) ??
-    beats.class[character.characterClass];
-  if (!lines?.length) return undefined;
-  return random.pick(lines).replace(/\{name\}/g, character.firstName);
+  const lines = [
+    ...((depth?.traitId && beats.trait[depth.traitId]) || []),
+    ...((depth?.weaknessId && beats.weakness[depth.weaknessId]) || []),
+    ...(beats.class[character.characterClass] ?? []),
+  ];
+  if (!lines.length) return undefined;
+  const order = createRandom(`${campaign.seed}:reactions:${member}`).shuffle(
+    lines,
+  );
+  return order[told % order.length].replace(/\{name\}/g, character.firstName);
+};
+
+/** What a scene's opening draws: who reacts, whether the stake is said (`${seed}:beat:<index>`). */
+const drawBeats = (
+  campaign: Campaign,
+  situationId: string,
+  index: number,
+  present: string[],
+) => {
+  const situation = situationById(situationId);
+  if (!situation || SILENT_KINDS.has(situation.kind) || situation.camp)
+    return undefined;
+  const stakes =
+    STAKE_KINDS.has(situation.kind) &&
+    !situation.talk &&
+    // Spec 026 stage 2: a memory puts nothing at stake.
+    !situation.when?.trace;
+  const random = createRandom(`${campaign.seed}:beat:${index}`);
+  let reacts = present.length > 0 && random.next() < REACTION_CHANCE;
+  const says = stakes && random.next() < STAKE_CHANCE;
+  // Every scene gets one beat at least: a reaction when nobody says what is at stake.
+  if (!says && present.length) reacts = true;
+  return {
+    kind: situation.kind,
+    says,
+    member: reacts ? random.pick(present) : undefined,
+  };
+};
+
+type Told = { length: number; reactions: { at: number; member: string }[] };
+
+/** Every reaction of a history, read once however many scenes ask (the journal asks for each of them). */
+const TOLD = new WeakMap<Entry[], Told>();
+const reactionsOf = (campaign: Campaign, state: CampaignState) => {
+  const { history } = state;
+  const kept = TOLD.get(history);
+  if (kept?.length === history.length) return kept.reactions;
+  const roll = rollCall(campaign);
+  const reactions: Told['reactions'] = [];
+  history.forEach((entry, at) => {
+    if (
+      entry.kind === 'situation' &&
+      entry.situationId &&
+      opensScene(history, at, entry.situationId)
+    ) {
+      const member = drawBeats(
+        campaign,
+        entry.situationId,
+        entry.index,
+        roll.present(state),
+      )?.member;
+      if (member) reactions.push({ at, member });
+    }
+    roll.read(entry);
+  });
+  TOLD.set(history, { length: history.length, reactions });
+  return reactions;
 };
 
 /** How many entries answered a scene of that kind before history position `at`. */
@@ -131,38 +202,35 @@ const beatsFor = (
   at: number,
   locale: Locale,
 ): Beats => {
-  const situation = situationById(situationId);
-  if (!situation || SILENT_KINDS.has(situation.kind) || situation.camp)
-    return {};
   const beats = CAMPAIGN_TEXTS[locale].beats;
   if (!beats) return {};
-  const random = createRandom(`${campaign.seed}:beat:${index}`);
-  const present = presentAt(campaign, state, at);
-  const stakes =
-    STAKE_KINDS.has(situation.kind) &&
-    !situation.talk &&
-    // Spec 026 stage 2: a memory puts nothing at stake.
-    !situation.when?.trace
-      ? beats.stakes[situation.kind]
-      : undefined;
-  let reacts = present.length > 0 && random.next() < REACTION_CHANCE;
-  const says = !!stakes?.length && random.next() < STAKE_CHANCE;
-  // Every scene gets one beat at least: a reaction when nobody says what is at stake.
-  if (!says && present.length) reacts = true;
-  const member = reacts ? random.pick(present) : undefined;
+  const drawn = drawBeats(
+    campaign,
+    situationId,
+    index,
+    presentAt(campaign, state, at),
+  );
+  if (!drawn) return {};
+  const { kind, member } = drawn;
+  const stakes = drawn.says ? beats.stakes[kind] : undefined;
   return {
     ...(member && {
-      reaction: reactionOf(campaign, member, locale, random),
+      reaction: reactionOf(
+        campaign,
+        member,
+        locale,
+        reactionsOf(campaign, state).filter(
+          (r) => r.at < at && r.member === member,
+        ).length,
+      ),
     }),
     // Second playtest: the stakes of one kind take turns, so a line is long to come back.
-    ...(says && {
+    ...(stakes?.length && {
       stake:
-        stakes![
-          (createRandom(`${campaign.seed}:stakes:${situation.kind}`).int(
-            stakes!.length,
-          ) +
-            toldBefore(state.history, at, situation.kind)) %
-            stakes!.length
+        stakes[
+          (createRandom(`${campaign.seed}:stakes:${kind}`).int(stakes.length) +
+            toldBefore(state.history, at, kind)) %
+            stakes.length
         ],
     }),
   };

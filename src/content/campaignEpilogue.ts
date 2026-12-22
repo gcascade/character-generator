@@ -116,8 +116,14 @@ const threadLine = (
   const thread = state.threads?.[id];
   const texts = CAMPAIGN_TEXTS[locale].threads;
   if (!thread || thread.state === 'dormant' || !texts) return undefined;
-  const end = threadEnd(thread, state.members[id]?.status, true)!;
-  const lines = texts.epilogue[thread.kind][end];
+  const status = state.members[id]?.status;
+  const end = threadEnd(thread, status, true)!;
+  const own = texts.epilogue[thread.kind];
+  // Third playtest: a quest its member can no longer follow is told as such, never as one still going on.
+  const lines =
+    end === 'unfinished' && (status === 'dead' || status === 'captured')
+      ? own.cut
+      : own[end];
   if (!lines?.length) return undefined;
   const random = createRandom(`${campaign.seed}:epilogue:thread:${id}`);
   return questText(
@@ -194,11 +200,13 @@ export const epilogueOf = (
     };
     const result: string[] = [];
     add(lines);
+    // Third playtest: the dead and the captives have no later years to tell of (no old scar, no fear outgrown).
+    const lives = fate !== 'dead' && fate !== 'captured';
     // Spec 020 stage 5: what the road left on them for good.
-    for (const injury of injuriesOf(state, id))
+    for (const injury of lives ? injuriesOf(state, id) : [])
       add(CAMPAIGN_TEXTS[locale].injuries?.[injury.id]?.epilogue);
     // Spec 021 stage 4: what they carried to the end, overcame or broke.
-    for (const a of everyAffliction(state, id)) {
+    for (const a of lives ? everyAffliction(state, id) : []) {
       const how =
         a.broken !== undefined
           ? 'broken'
@@ -216,7 +224,7 @@ export const epilogueOf = (
       const title = titles[random.int(titles.length)];
       honours.add(title);
       result.push(
-        fresh(texts.title, random, said)
+        fresh(lives ? texts.title : texts.titleGone, random, said)
           .replaceAll('{name}', name)
           .replace('{title}', titleText(title, locale)),
       );
@@ -319,8 +327,15 @@ const aftermathOf = (
   if (state.ending !== 'gameover') return undefined;
   const last = state.history.findLast((e) => e.kind === 'situation');
   const scene = situationById(last?.situationId ?? '');
-  const kind = state.order.some((id) => state.members[id].status === 'captured')
-    ? 'chains'
+  // Third playtest: "the company was taken" only when nobody fell with it.
+  const captives = state.order.some(
+    (id) => state.members[id].status === 'captured',
+  );
+  const fell = Object.values(state.fallen).some((f) => f.arc === state.arc);
+  const kind = captives
+    ? fell
+      ? 'scattered'
+      : 'chains'
     : scene && isClimax(scene)
       ? 'lair'
       : 'road';

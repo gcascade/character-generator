@@ -22237,7 +22237,10 @@
         "The company has moved fast, and {villain} has been caught unready. Those who saw it pass reward its haste."
       ],
       "announce-hungry": [
-        "The packs are empty. Bellies growl, tempers fray, and every step costs more than the last."
+        "The packs are empty. Bellies growl, tempers fray, and every step costs more than the last.",
+        "The last crust is shared, very exactly. After that there is only the road, and the noise of stomachs.",
+        "Nobody mentions food any more. It is the only thing anyone thinks about.",
+        "The bottom of the last pack has been scraped. The company walks on, and speaks little."
       ],
       "announce-season-spring": [
         "The snow melts and the streams swell: spring has come."
@@ -22498,15 +22501,15 @@
       ],
       "announce-hand-buyAlly": [
         "Gold from far away has found {npc}. The company has one friend fewer.",
-        "{hand} has bought a friend of the company: {npc} looks away now."
+        "{hand}, has bought a friend of the company: {npc} looks away now."
       ],
       "announce-hand-turnTown": [
         "A letter sealed with {sign} has reached the notables, and {Place} wants no more of the company.",
-        "{hand} has spoken to the notables, and they listened. {Place} closes its doors to the company."
+        "{hand}, has spoken to the notables, and they listened. {Place} closes its doors to the company."
       ],
       "announce-hand-freeFoe": [
         "A door was left open in the night: {lieutenant} walks free again.",
-        "{hand} does not forget servants: {lieutenant} is free, and owes a debt."
+        "{hand}, does not forget servants: {lieutenant} is free, and owes a debt."
       ],
       "announce-hand-agent": [
         "An agent bearing {sign} reaches {villain} with fresh orders. The scheme hurries.",
@@ -22674,7 +22677,8 @@
         "Swift as the wind! The company strikes before {villain} can prepare, and the land cheers its name!"
       ],
       "announce-hungry": [
-        "Hunger, oldest of foes, marches with the company now! Will their courage outlast their bread?"
+        "Hunger, oldest of foes, marches with the company now! Will their courage outlast their bread?",
+        "Empty are the packs, and long is the road! Yet no one turns back."
       ],
       "announce-season-spring": [
         "Rejoice! Spring returns, and the world is born anew!"
@@ -22947,7 +22951,7 @@
       ],
       "announce-hand-final": [
         "The last road opens! At its end waits {hand}, and the fate of all!",
-        "No more servants: the company marches on {hand} at last!"
+        "No more servants: the company marches on {hand}, at last!"
       ],
       "announce-rumour-cold": [
         "The tale promised wonders, and the road gives only wind and silence!",
@@ -23070,7 +23074,8 @@
         "Look at that, a company that hurries. {villain} did not see it coming, and neither did I."
       ],
       "announce-hungry": [
-        "Nobody packed enough food. Of course nobody packed enough food."
+        "Nobody packed enough food. Of course nobody packed enough food.",
+        "Dinner tonight is a view of the countryside. Seconds are available."
       ],
       "announce-season-spring": ["Spring. Mud, rain and flowers. Mostly mud."],
       "announce-season-summer": [
@@ -23638,7 +23643,13 @@
       "bless": "The keeper murmurs a blessing over the company, and weariness lifts like mist.",
       "fight": "The company signs up for the prize fight and steps down into the sand."
     },
-    "leave": "The company leaves {place} behind.",
+    "leave": [
+      "The company leaves {place} behind.",
+      "The last houses go by, and the company takes to the road. Behind it already: {place}.",
+      "The gate, a nod from the guard, and the road again. Behind the company: {place}.",
+      "The packs are heavier, or the purse is lighter. The company turns its back on a familiar name: {place}.",
+      "The noise of the town fades, step after step. Soon there is nothing left of it but a name: {place}."
+    ],
     "went": {
       "merchant": "The company calls on the merchant.",
       "blacksmith": "The company heads for the forge.",
@@ -23686,7 +23697,12 @@
         "A clerk says the orders {villain} gives make no sense, unless the aim is something else entirely.",
         "They say what {villain} seems to want is only a mask, and that someone has seen behind it."
       ]
-    }
+    },
+    "errand": [
+      "{member} goes off on an errand, and the others stay in town.",
+      "A few words, a coin for the road, and {member} disappears into the crowd. The others will wait.",
+      "{member} takes care of an errand alone. A meeting place is agreed, near the gate."
+    ]
   },
   "openings": {
     "prologue": [
@@ -24096,7 +24112,15 @@
         "{name} won the log-throwing contest four years running, then was asked, politely, to be the judge.",
         "{name} learned to knit, and it is best not to laugh about it."
       ]
-    }
+    },
+    "titleGone": [
+      "Those who tell the tale still give {name} a hard-won name: {title}.",
+      "The songs keep the name of {name}, and the words that go with it: {title}.",
+      "On the wall of an inn, someone wrote {name}, and underneath: {title}.",
+      "The road book has a page for {name}, with a drawing, a dried flower, and one line: {title}.",
+      "When people ask who {name} was, the old ones answer in few words: {title}.",
+      "{title}: that is what is written beside the name of {name}, in a hand nobody recognises."
+    ]
   },
   "companyNames": [
     "The Ashen Lanterns",
@@ -24209,14 +24233,23 @@
     "camp": {
       "tend": {
         "cured": [
-          "The company spends the hours before dawn tending to {actor}, who sets out feeling better."
+          "The company spends the hours before dawn tending to {actor}, who sets out feeling better.",
+          "Clean water, a strip of cloth, few words. By dawn {actor} is on the mend.",
+          "Somebody sits up beside {actor} until the fire is only embers. In the morning, the worst is over.",
+          "{actor} complains about the ointment, and that is taken as a good sign."
         ],
         "rested": [
-          "Nobody needs tending. The company sleeps a little longer and sets out rested."
+          "Nobody needs tending. The company sleeps a little longer and sets out rested.",
+          "The bandages stay in the pack. The company sleeps, for once, as long as it likes.",
+          "Nothing to treat but tired feet. The fire is kept high, and the morning comes gently.",
+          "Everyone claims to be fine, and for once it is true. The night is long and quiet."
         ]
       },
       "mend": [
-        "The company mends boots and straps and gathers what the woods offer: everyone sets out rested, with a few more rations."
+        "The company mends boots and straps and gathers what the woods offer: everyone sets out rested, with a few more rations.",
+        "Needles, thread and a pot of grease go round the fire. By morning the packs hold, and there is something to eat in them.",
+        "Traps are set, straps are sewn, and somebody finds mushrooms that everybody agrees to trust.",
+        "The boots dry by the fire. Roots, berries and a fish that had no luck go into the packs."
       ],
       "study": [
         "By the fire, {actor} goes over what the company has learned, and one more thing becomes clear. {clue}",
@@ -25165,6 +25198,12 @@
       "{npc} raises a hand in farewell, and the company is on its way.",
       "The company leaves {npc} behind and walks on.",
       "{npc} stays by the road, and the company goes on alone."
+    ],
+    "street": [
+      "The company walks on, and the street closes behind it as if nothing had happened.",
+      "The company turns the corner, and the town goes back to its business.",
+      "The onlookers drift away, and the company goes on through the streets.",
+      "The company takes the next street, a little faster than before."
     ]
   },
   "settings": {
@@ -26960,44 +26999,83 @@
     "epilogue": {
       "past": {
         "resolved": [
-          "The past that hunted {name} fell silent at last: it was faced, and it was settled."
+          "The past that hunted {name} fell silent at last: it was faced, and it was settled.",
+          "{name} sleeps with the door unlocked now. Nobody from the old days is coming any more.",
+          "The old story of {name} has an ending at last, and it can be told without lowering the voice."
         ],
         "betrayed": [
-          "{name} paid to keep the past quiet, and it stayed quiet, mostly."
+          "{name} paid to keep the past quiet, and it stayed quiet, mostly.",
+          "The past took the money and went away. {name} still counts the days between its visits."
         ],
         "abandoned": [
-          "{name} left the past where it lay, and never went back to see if it slept."
+          "{name} left the past where it lay, and never went back to see if it slept.",
+          "{name} turned the page without reading it. Some nights, the page turns itself back."
         ],
         "unfinished": [
-          "Whatever followed {name} from the old days was still on the road when the tale ended."
+          "Whatever followed {name} from the old days was still on the road when the tale ended.",
+          "{name} never learned the whole of the old story. Some letters still come with no name on them.",
+          "The old days kept their secret. {name} still looks twice at every stranger who asks for directions.",
+          "Of the past there remained a loose thread, and {name} winds it round a finger on quiet evenings.",
+          "Somebody out there still remembers {name} from before. They have not met again. Not yet."
+        ],
+        "cut": [
+          "What followed {name} from the old days arrived too late, and found nobody to answer.",
+          "The old story of {name} was left without its last page. Someone in the company still looks for it.",
+          "A letter came for {name}, much later, from the old days. It was put away unopened."
         ]
       },
       "weakness": {
         "resolved": [
-          "{name} mastered the old trouble, and those who knew before hardly recognised the change."
+          "{name} mastered the old trouble, and those who knew before hardly recognised the change.",
+          "People come to {name} now with the same trouble, and leave with the beginning of an answer.",
+          "One morning {name} noticed that the old trouble had not come for a year, and laughed out loud."
         ],
         "betrayed": [
-          "{name} gave in to the old trouble, and it walked beside the company to the end."
+          "{name} gave in to the old trouble, and it walked beside the company to the end.",
+          "{name} made peace with the old trouble by letting it win. It is a very quiet peace."
         ],
         "abandoned": [
-          "{name} left that battle for another life, and learned to live beside it."
+          "{name} left that battle for another life, and learned to live beside it.",
+          "{name} no longer speaks of the old trouble. The others have noticed, and pour the tea."
         ],
         "unfinished": [
-          "{name} was still fighting the old trouble when the tale ended, and not losing."
+          "{name} was still fighting the old trouble when the tale ended, and not losing.",
+          "Good days and bad days: {name} counts both, and the good ones have begun to win.",
+          "{name} never beat the old trouble. They have come to know each other's habits.",
+          "The old trouble still knocks now and then. {name} has learned to let it wait outside.",
+          "On that old trouble, {name} says only this: tomorrow, again."
+        ],
+        "cut": [
+          "The old trouble of {name} was never settled. In the end, nobody held it against anyone.",
+          "{name} had been fighting the old trouble for a long time. Those who were there say it was not winning.",
+          "Of the old trouble, people soon stopped speaking. Of {name}, they did not."
         ]
       },
       "goal": {
         "resolved": [
-          "{name} reached the goal of a lifetime, and the songs say it was worth the road."
+          "{name} reached the goal of a lifetime, and the songs say it was worth the road.",
+          "{name} got there, looked around, and asked what people do on the day after. Nobody knew.",
+          "The old dream came true, slightly smaller than expected. {name} would not change a stone of it."
         ],
         "betrayed": [
-          "{name} sold the old dream for gold, and the gold did not last as long as the dream."
+          "{name} sold the old dream for gold, and the gold did not last as long as the dream.",
+          "{name} never says what the old dream sold for. The look on that face says it was too little."
         ],
         "abandoned": [
-          "{name} turned back before the end, and kept the dream whole by never touching it."
+          "{name} turned back before the end, and kept the dream whole by never touching it.",
+          "{name} took another road, and only looks towards the first one when the wind blows from there."
         ],
         "unfinished": [
-          "The old dream of {name} was still ahead on the road when the tale ended."
+          "The old dream of {name} was still ahead on the road when the tale ended.",
+          "{name} keeps a map with one road drawn in pencil. It has not been walked yet.",
+          "Ask {name} about the old dream: the answer begins with “next spring”, every year.",
+          "The dream had to wait. {name} still sets a little money aside for it, in a jar with no label.",
+          "{name} never got there, and has stopped apologising for it. The dream makes good company on the road."
+        ],
+        "cut": [
+          "The old dream of {name} stayed where it was, a little further along the road. Others look that way in passing.",
+          "Someone took up the old dream of {name}, clumsily, and has not given up yet.",
+          "In the pack that {name} left behind there was a list of things to do afterwards. It was kept."
         ]
       }
     },
@@ -27258,22 +27336,22 @@
     },
     "epilogue": {
       "overthrown": [
-        "{hand} fell at last, and with that fall the threads behind every villain came loose. The land breathed easier for a generation.",
-        "{hand} was dragged into the light at last, and would pull no more strings.",
-        "With {hand} gone, people discovered how many things had been decided for them. The first year was very noisy.",
-        "The archives of {hand} filled three carts. They were read, and two noble families left on a long journey."
+        "{hand}, fell at last, and with that fall the threads behind every villain came loose. The land breathed easier for a generation.",
+        "{hand}, was dragged into the light at last, and would pull no more strings.",
+        "With {hand}, gone, people discovered how many things had been decided for them. The first year was very noisy.",
+        "The archives of {hand}, filled three carts. They were read, and two noble families left on a long journey."
       ],
       "escaped": [
-        "{hand} slipped away in the end, and the company never learned where. Some nights, the old sign still turns up on a letter.",
-        "{hand} let go of every plan and vanished; the company had stopped those schemes, without ever quite catching their author.",
-        "{hand} lost everything except freedom. It is known how much can be rebuilt with that.",
-        "Nobody has seen {hand} since. The chessboard was found, with the pieces laid out for a new game."
+        "{hand}, slipped away in the end, and the company never learned where. Some nights, the old sign still turns up on a letter.",
+        "{hand}, let go of every plan and vanished; the company had stopped those schemes, without ever quite catching their author.",
+        "{hand}, lost everything except freedom. It is known how much can be rebuilt with that.",
+        "Nobody has seen {hand}, since. The chessboard was found, with the pieces laid out for a new game."
       ],
       "triumphant": [
-        "{hand} won. The land was redrawn to its liking, and the company's story became a warning told in whispers.",
-        "{hand} closed a fist over everything. Those who remember the company say it came closer than anyone.",
-        "{hand} is thanked in public today, for peace and for good roads. Nobody asks where the roads lead.",
-        "{hand} won, and has one weakness left: there are people who remember that it nearly went otherwise."
+        "{hand}, won. The land was redrawn to its liking, and the company's story became a warning told in whispers.",
+        "{hand}, closed a fist over everything. Those who remember the company say it came closer than anyone.",
+        "{hand}, is thanked in public today, for peace and for good roads. Nobody asks where the roads lead.",
+        "{hand}, won, and has one weakness left: there are people who remember that it nearly went otherwise."
       ],
       "unknown": [
         "Someone stood behind the villains the company faced, and was never named. The sign still turns up, now and then.",
@@ -27284,11 +27362,11 @@
         "Someone, somewhere, learned that the company had stopped looking, and put out a lamp with a small smile."
       ],
       "atLarge": [
-        "{hand} was named, but never faced. Somewhere, the strings are still being pulled.",
+        "{hand}, was named, but never faced. Somewhere, the strings are still being pulled.",
         "The company knew the name, {hand}, and left it at large. Others will have to finish what it began.",
-        "{hand} knows that the name is out. It is not much, but nobody sleeps well once named.",
+        "{hand}, knows that the name is out. It is not much, but nobody sleeps well once named.",
         "The company left a name behind it, written in capitals: {hand}. It is up to others, now, to follow it to the door.",
-        "{hand} was never made to answer for anything. There are people who are working on it.",
+        "{hand}, was never made to answer for anything. There are people who are working on it.",
         "They had the name, {hand}, and no strength left to go and say it to that face. It is the only regret all of them share."
       ]
     }
@@ -27736,7 +27814,7 @@
         "There is more here than meets the eye.",
         "Someone wanted this place to be forgotten.",
         "Old things do not give themselves up to people in a hurry.",
-        "Whoever came here last did not finish what they started.",
+        "Somebody was here before the company, and left in a hurry.",
         "It may be nothing. It rarely is."
       ],
       "investigation": [
@@ -27888,6 +27966,12 @@
         "The company was taken, not brought down. People who had never met it began to leave bread near the prison gates.",
         "There was nobody left to go for help, and nobody to refuse to go. The cells kept the end of the story for a long time.",
         "Their packs were sold at the market, cheaply. Someone bought all of them, and never said why."
+      ],
+      "scattered": [
+        "Some fell and some were led away. For a long time, nobody could say which was which, and people lit candles for all of them.",
+        "The company ended in two places at once: under the earth, and behind a door with three locks.",
+        "Two of the packs were found, and one of the owners. The rest is told differently in every inn.",
+        "A pedlar brought back the list, half names and half silences. It was read aloud once, in an inn, and nobody drank for a while."
       ]
     },
     "facts": {

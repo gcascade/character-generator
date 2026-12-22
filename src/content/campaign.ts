@@ -44,6 +44,7 @@ import {
   hasCosts,
   hasAfflictions,
   hasGradedRules,
+  hasFreshScenes,
   hasSoundScenes,
   hasLoot,
   hasPace,
@@ -1415,6 +1416,9 @@ const weigher = (
     : undefined;
   const marks = hasMarks(campaign, state.arc);
   const danger = T.dangerWeight[dangerHere(state)];
+  const again = hasFreshScenes(campaign, state.arc)
+    ? T.variety!.recentWeight
+    : 0.3;
   return (situation: Situation) =>
     weightOf(
       state,
@@ -1425,6 +1429,7 @@ const weigher = (
       marks,
       danger,
       recent,
+      again,
     );
 };
 
@@ -1437,11 +1442,13 @@ const weightOf = (
   marks: boolean,
   danger: number,
   recent: ReadonlySet<string>,
+  /** How much a scene told in the last arcs still weighs. */
+  again: number,
 ) => {
   let weight = situation.weight ?? 1;
   // Without conditions, only the last factors below could count (the same ones, in the same order).
   if (!situation.when) {
-    if (recent.has(situation.id)) weight *= 0.3;
+    if (recent.has(situation.id)) weight *= again;
     const places = situation.places;
     if (places) weight *= 1.5;
     if (situation.kind === 'encounter') weight *= danger;
@@ -1469,7 +1476,10 @@ const weightOf = (
   // Small companies meet more newcomers (R12); the betrayer's hour comes fast.
   if (when.recruit) weight *= T.recruitWeights[companySize(state)];
   if (when.betrayer) weight *= T.betrayalWeight;
-  if (recent.has(situation.id)) weight *= 0.3;
+  // Rules ≥ 36: a remedy, a rescue or lost goods may still be sought the same way twice.
+  if (recent.has(situation.id))
+    weight *=
+      when.dire || when.captive || when.lost || when.noSupplies ? 0.3 : again;
   // A dire state calls its remedies and its hunters (R5), hunger its food.
   if (when.dire) weight *= 3;
   if (when.noSupplies) weight *= 3;
@@ -1876,6 +1886,15 @@ export const drawSituation = (state: CampaignState, campaign: Campaign) => {
           s.scope === 'party' &&
           !s.when,
       );
+    }
+    // Rules ≥ 36: the adversary waits in a town, so the confrontation is not on a mountain pass.
+    if (
+      climax &&
+      hasFreshScenes(campaign, state.arc) &&
+      villainAt(campaign, state.arc)?.lair === 'town'
+    ) {
+      const near = pool.filter((s) => !s.wild);
+      if (near.length) pool = near;
     }
     return (
       (climax && state.rivalLair?.outcome === 'won' && RIVAL_PRIZE) ||
@@ -3165,6 +3184,8 @@ const advance = (
   const pending = state.pending;
   if (!pending || state.ending) return false;
   if (pending.kind === 'arcEnd') {
+    // The road goes on, or it does not: anything else is no choice (it used to begin the next arc).
+    if (choice !== 0 && choice !== 1) return false;
     state.history.push({
       kind: 'arcEnd',
       chosen: choice,

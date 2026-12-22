@@ -1108,6 +1108,8 @@ export type Situation = {
   since?: number;
   /** Spec 022 stage 2: no longer drawn in arcs whose plot rules are at least this (a newer version replaces it). */
   until?: number;
+  /** Rules ≥ 36: a confrontation far from any town, never drawn against an adversary whose lair is in one. */
+  wild?: true;
   /** Spec 022 stage 2: a conversation: its nodes with `dialogue` are exchanges, its replies route by mood. */
   talk?: true;
   /** Spec 023 stage 2: a conversation between two members by the fire (never drawn among ordinary scenes). */
@@ -1375,8 +1377,12 @@ export type Tuning = {
     weights: Record<string, number>;
     budget: Record<'adversaries' | 'people' | 'promises' | 'places', number>;
     doubt: number;
+    /** Third playtest: what the last arc's adversary weighs more. */
+    lastFoe: number;
   };
   variety?: {
+    /** Rules ≥ 36: an ordinary scene told in this arc's two predecessors, much less likely than before (0.3). */
+    recentWeight: number;
     fitWeight: number;
     pairWeight: number;
     livedWeight: number;
