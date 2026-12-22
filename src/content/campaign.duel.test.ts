@@ -43,6 +43,8 @@ const fight = (start: { campaign: Campaign; state: CampaignState }) => {
 
 describe('the duel in the engine (spec 021 stage 2)', () => {
   const climax = climaxCampaign();
+  // Spec 027: an adversary who fights to the end, and does not run from a fight still even.
+  const fighter = climaxCampaign('own-thorn-margrave');
 
   it('makes the climax’s first roll the first exchange', () => {
     forceRoll(40);
@@ -74,7 +76,7 @@ describe('the duel in the engine (spec 021 stage 2)', () => {
 
   it('breaks the company with bad rolls: a defeat', () => {
     forceRoll(89);
-    const { state, end } = fight(climax);
+    const { state, end } = fight(fighter);
     if (state.ending === 'gameover') return;
     expect(end?.ending).toBe('defeat');
     expect(['holds', 'escaped']).toContain(end?.fate);

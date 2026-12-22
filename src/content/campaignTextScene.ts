@@ -135,8 +135,12 @@ export const placeAt = (state: CampaignState, index: number): Place => {
       arc += 1;
       roads = 0;
     } else if (entry.kind === 'crossroads' && entry.place) roads += 1;
-    // Spec 021 stage 6: the confrontation took the company to its adversary's town.
-    else if (entry.announce === 'lair-town' && entry.place) roads += 1;
+    // Spec 021 stage 6, spec 027: the confrontation took the company to its adversary's lair.
+    else if (
+      (entry.announce === 'lair-town' || entry.announce === 'lair-wild') &&
+      entry.place
+    )
+      roads += 1;
   }
   const stops = state.trail.filter((s) => s.arc === arc);
   return (stops[roads] ?? stops.at(-1) ?? { place: state.place }).place;

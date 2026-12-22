@@ -652,16 +652,17 @@ export const fledCampaign = () =>
   );
 
 /** Spec 021 stage 2: at the confrontation's first decision, before any exchange. */
-export const climaxCampaign = () =>
+export const climaxCampaign = (situationId?: string) =>
   searchPlay(
     (s) =>
+      (!situationId || s.situation?.id === situationId) &&
       s.pending?.kind === 'situation' &&
       !s.duel &&
       !!s.situation &&
       ['climax', 'boss'].includes(situationKind(s.situation.id)) &&
       s.act === 'confrontation',
     'climax',
-    100,
+    200,
   );
 
 const situationKind = (id: string) =>

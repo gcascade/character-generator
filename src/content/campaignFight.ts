@@ -82,6 +82,7 @@ const groundFor = (
     (n) =>
       n !== 'beaten' &&
       n !== current &&
+      !situation.nodes[n].chase &&
       (sound ? n !== situation.start : !situation.nodes[n].ground) &&
       situation.nodes[n].options.length > 0,
   );
@@ -184,6 +185,11 @@ export const continueDuel = (
       finishSituation(state, campaign, situation, result, outcome, after);
       return;
     }
+    // Spec 027: the adversary runs, and the next exchange is the chase its own confrontation tells.
+    const chase =
+      duel.fleeing &&
+      Object.keys(situation.nodes).find((n) => situation.nodes[n].chase);
+    if (chase) state.situation = { ...state.situation, node: chase };
   }
   state.pending = situationDecision(state, campaign);
 };
@@ -200,7 +206,8 @@ const takeAction = (
   const effects: AppliedEffect[] = [];
   const extra: Partial<Entry> = {};
   let cast: string | undefined;
-  if (action === 'press') duel.company = Math.max(0, duel.company - 1);
+  if (action === 'press' || action === 'lair')
+    duel.company = Math.max(0, duel.company - 1);
   if (action === 'reinforce') duel.reinforced += T.duel.reinforceWear;
   if (action === 'flee') duel.fleeing = true;
   if (action === 'sacrifice') {

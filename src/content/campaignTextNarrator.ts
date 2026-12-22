@@ -7,6 +7,7 @@ import type {
   ArcEnding,
   Campaign,
   CampaignState,
+  VillainFate,
   ClosingChoice,
   ClosingTo,
   Entry,
@@ -47,7 +48,18 @@ export type Told = Partial<
     | 'omen'
     | 'trace'
   >
->;
+> & {
+  /** Spec 027: how many times the adversary already did the same in this fight. */
+  nth?: number;
+};
+
+/** Spec 027: the adversary's acts that have words of its own. */
+const OWN_ACTS: Partial<Record<NarratorLine, 'press' | 'reinforce' | 'lair'>> =
+  {
+    'announce-duel-press': 'press',
+    'announce-duel-reinforce': 'reinforce',
+    'announce-duel-lair': 'lair',
+  };
 
 const SCHEME_STAGE = { lead: 0, hunt: 1, confrontation: 2 } as const;
 
@@ -68,7 +80,10 @@ export const narratorLine = (
   const texts = CAMPAIGN_TEXTS[locale];
   const villainTexts = texts.villains[arcOf(campaign, arc).villainId];
   // The adversary's own way of making a move comes first.
-  const own = told.move && villainTexts?.moves?.[told.move];
+  // Spec 027: so do its own words in the fight, each told once.
+  const acted = OWN_ACTS[line];
+  const act = acted && villainTexts?.duel?.[acted][told.nth ?? 0];
+  const own = act ? [act] : told.move && villainTexts?.moves?.[told.move];
   const variants =
     (own && own.length ? own : undefined) ??
     texts.narrator[voice]?.[line] ??
@@ -134,6 +149,26 @@ export const endLine = (
   return own && CAMPAIGN_TEXTS[locale].narrator.classic[own]
     ? own
     : `end-${ending}`;
+};
+
+/**
+ * Spec 027: what becomes of what the adversary was doing, told after the narrator's last word on an arc (rendering
+ * only; an adversary who surrendered was taken).
+ */
+export const fateLine = (
+  state: CampaignState,
+  campaign: Campaign,
+  arc: number,
+  locale: Locale,
+): string => {
+  const end = state.arcEnds.find((e) => e.arc === arc);
+  if (!end?.fate || end.rivals) return '';
+  const { villainId } = arcOf(campaign, arc);
+  const fates = CAMPAIGN_TEXTS[locale].villains[villainId]?.fates;
+  const line =
+    fates?.[end.fate as VillainFate] ??
+    (end.fate === 'surrendered' ? fates?.taken : undefined);
+  return line ? fill(line, [], villainOf(campaign, arc, locale)) : '';
 };
 
 /** Spec 021 stage 2: what the villain's bargain leaves (a debt by default). */

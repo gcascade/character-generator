@@ -664,6 +664,7 @@
   "campaign.duel.action.surrender": "L’adversaire rend les armes",
   "campaign.duel.action.sacrifice": "L’adversaire sacrifie un lieutenant",
   "campaign.duel.action.turn": "L’adversaire retourne un allié contre la compagnie",
+  "campaign.duel.action.lair": "Le lieu se retourne contre la compagnie",
   "campaign.duel.bargain": "Un marché",
   "campaign.duel.surrender": "Une reddition",
   "campaign.duel.last": "Dernier coup : {action}",

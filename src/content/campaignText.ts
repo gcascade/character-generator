@@ -13,7 +13,7 @@ import type {
   OptionView,
   RolledOutcome,
 } from '../types/campaign';
-import { characterOf, freeMembers, situationById } from './campaign';
+import { arcOf, characterOf, freeMembers, situationById } from './campaign';
 import { traceOf } from './campaignLegacy';
 import { CAMPAIGN, CAMPAIGN_TEXTS, type DialogueSpeaker } from './data';
 import { createRandom } from './random';
@@ -83,6 +83,7 @@ export {
   narratorLine,
   endLine,
   endTitleKey,
+  fateLine,
   openingLines,
 } from './campaignTextNarrator';
 export {
@@ -263,8 +264,13 @@ export const renderDecision = (
     const duel = CAMPAIGN_TEXTS[locale].duel;
     const villain = villainOf(campaign, state.arc, locale);
     const random = createRandom(`${campaign.seed}:duel:offer:${state.index}`);
-    const prompt =
-      pending.kind === 'bargain'
+    // Spec 027: in words of its own, when it has some.
+    const own =
+      CAMPAIGN_TEXTS[locale].villains[arcOf(campaign, state.arc).villainId]
+        ?.duel?.[pending.kind];
+    const prompt = own
+      ? own
+      : pending.kind === 'bargain'
         ? random.pick(
             // Maintainer feedback: an adversary who is not losing bargains from strength, never begs.
             (state.duel &&
@@ -527,6 +533,41 @@ const everyoneHurt = (
     : '';
 };
 
+/** Spec 027: how many times the adversary already did the same in this fight. */
+const actedBefore = (entry: Entry, state: CampaignState) => {
+  if (!entry.announce?.startsWith('duel-')) return 0;
+  let times = 0;
+  for (let j = state.history.indexOf(entry) - 1; j >= 0; j--) {
+    if (state.history[j].kind === 'arcEnd') break;
+    if (state.history[j].announce === entry.announce) times++;
+  }
+  return times;
+};
+
+/** Spec 027: the chase node of an adversary's own confrontation. */
+const isOwnChase = (situationId: string, node: string) =>
+  !!situationById(situationId)?.nodes[node]?.chase;
+
+/**
+ * Spec 027: in an adversary's own confrontation, an exchange is told with its ground's own words; the shared ones
+ * serve when the same choice already ended the same way in this fight.
+ */
+const ownExchange = (entry: Entry, state: CampaignState) => {
+  if (!situationById(entry.situationId ?? '')?.villain) return false;
+  for (let j = state.history.indexOf(entry) - 1; j >= 0; j--) {
+    const before = state.history[j];
+    if (before.kind === 'arcEnd') break;
+    if (
+      before.situationId === entry.situationId &&
+      before.node === entry.node &&
+      before.outcome === entry.outcome &&
+      (before.option === entry.option || entry.outcome.startsWith('critical'))
+    )
+      return false;
+  }
+  return true;
+};
+
 /**
  * Spec 021 stage 2: a duel's lead-in: the chase when the adversary runs, else how the fight goes once the company
  * stands on the adversary's ground again (the node's own text is told only the first time).
@@ -540,7 +581,9 @@ const duelPrompt = (
   if (!pending.duel) return undefined;
   const duel = CAMPAIGN_TEXTS[locale].duel;
   const random = createRandom(`${campaign.seed}:duel:prompt:${state.index}`);
-  if (pending.duel.chase) return random.pick(duel.chase);
+  // Spec 027: an adversary's own confrontation tells its chase itself, the first time.
+  const own = isOwnChase(pending.situationId, pending.node);
+  if (pending.duel.chase && !own) return random.pick(duel.chase);
   const again = state.log.some(
     (e) =>
       e.kind === 'situation' &&
@@ -549,6 +592,7 @@ const duelPrompt = (
       e.node === pending.node,
   );
   if (!again) return undefined;
+  if (own) return random.pick(duel.chase);
   // Playtest fix: the lines of a band take turns through the fight, so two exchanges in a row never open alike.
   const lines = duel.prompt[pending.duel.words.foe];
   const start = createRandom(`${campaign.seed}:duel:prompt:${state.arc}`).int(
@@ -755,7 +799,7 @@ export const renderEntry = (
       `${arc}:${entry.index}:${entry.announce}`,
       entry.member,
       entry.cast,
-      entry,
+      { ...entry, nth: actedBefore(entry, state) },
     );
   }
   if (entry.kind === 'watch' && entry.night) {
@@ -868,7 +912,7 @@ export const renderEntry = (
   // Spec 021 stage 2: an approach that broke through early, or an exchange at the adversary's feet, is told as a duel.
   const told = entry.duel?.text;
   const fought =
-    told && entry.outcome !== 'auto'
+    told && entry.outcome !== 'auto' && !ownExchange(entry, state)
       ? [
           createRandom(`${campaign.seed}:duel:text:${entry.index}`).pick(
             (told === 'exchange' && byWords(entry)

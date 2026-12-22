@@ -664,6 +664,7 @@
   "campaign.duel.action.surrender": "The adversary lays down its arms",
   "campaign.duel.action.sacrifice": "The adversary sacrifices a lieutenant",
   "campaign.duel.action.turn": "The adversary turns an ally against the company",
+  "campaign.duel.action.lair": "The place turns against the company",
   "campaign.duel.bargain": "A bargain",
   "campaign.duel.surrender": "A surrender",
   "campaign.duel.last": "Last move: {action}",

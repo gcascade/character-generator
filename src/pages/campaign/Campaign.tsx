@@ -56,6 +56,7 @@ import {
   endLine,
   endTitleKey,
   exitOf,
+  fateLine,
   goalOf,
   leavingLine,
   narratorLine,
@@ -201,6 +202,9 @@ const taleLines = (
   }
   if (state.pending?.kind === 'arcEnd') {
     lines.push(say(endLine(state, state.arc, state.pending.ending, locale)));
+    // Spec 027: what becomes of what the adversary was doing.
+    const fate = fateLine(state, campaign, state.arc, locale);
+    if (fate) lines.push({ text: fate });
     return lines;
   }
   // In town, the streets and a building are described once, not after every purchase (stage 3).

@@ -1,0 +1,56 @@
+# Research: Final confrontations (stage 1)
+
+## R1 — Scenes, not a new system
+
+**Decision**: a confrontation is a `climax` situation with `villain: <id>`, never drawn for anyone else: a `start`
+(three ways in, two more opened by clues), an arrival ground `hall`, three more `ground` nodes and a `chase` node.
+**Rationale**: the duel (spec 021) already moves between a climax's grounds; only its content was shared.
+**Alternatives**: generating confrontations from parts (place × manner): cheaper, but the maintainer asked for fights
+that belong to their adversary, and SC-002 needs written ones.
+
+## R2 — Exchanges told with the ground's own words
+
+**Decision**: in these scenes, an exchange is told with its option's own outcome; the shared `duel.exchange` lines only
+serve when that very outcome was already told in the fight. No option ends the fight by itself: only resolves do.
+**Rationale**: the shared lines are what made every fight read alike.
+
+## R3 — Always there the first time, elsewhere the second
+
+**Decision**: `confrontationOf` gives the adversary's own scene (the boss fight for the five who have one, no longer
+half the time) unless an earlier arc of the campaign ended on a confrontation with the same adversary; then the shared
+climaxes are drawn, never one already told, and `announce-face-again` recalls the first time.
+
+## R4 — The lair and the map agree
+
+**Decision**: a confrontation names the kind of place it stands in. When the company is elsewhere, it goes there first
+(a known place of that kind or a new one, `${seed}:lair:<arc>`, told by `announce-lair-wild`, or `lair-town`).
+
+## R5 — Manners
+
+**Decision**: each adversary has a manner that multiplies the weights of its actions (`tuning.duel.manners`): people,
+bargain, place, flight, fury, voices. A new action, `lair`, turns the place against the company (wears it like `press`)
+and is told in the adversary's own words; it is only possible in its own confrontation.
+**Rationale**: weights lean without making anything certain (graded rules).
+
+## R6 — The chase
+
+**Decision**: when the adversary flees, the next exchange is played on the `chase` node. Lost, the adversary escapes, as
+before; won, the fight is over (the adversary's resolve breaks): each chase is written as an ending, and whoever is
+caught outside their own lair has nowhere left to fight.
+
+## R7 — Fates
+
+**Decision**: after the narrator's last word on an arc, a line of the adversary's own says what becomes of what they
+were doing, by fate (`surrendered` reads `taken`). Rendering only: it serves older arcs too, so it never speaks of the
+place of the fight.
+
+## Measures (stage 1)
+
+750 campaigns of up to four arcs with random choices, the same seeds on both rules (share of arc endings):
+
+| Rules | victory | bittersweet | defeat | escape | cold  | late | game over |
+| ----- | ------- | ----------- | ------ | ------ | ----- | ---- | --------- |
+| 36    | 27.7%   | 13.5%       | 32.6%  | 11.5%  | 11.1% | 2.9% | 1.8%      |
+| 37    | 28.2%   | 13.1%       | 34.0%  | 10.4%  | 10.8% | 2.9% | 2.5%      |
+
+Every share stays within a twentieth (SC-005).

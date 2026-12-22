@@ -1123,8 +1123,31 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   member. Lieutenant faces are dealt in turn (`lieutenantFace`): an adversary's two never look alike.
 - `{hand}` holds an epithet: put a comma after it unless punctuation follows. Tests `campaign.playtest3.test.ts`.
 
+## Campaign spec 027, stage 1: a confrontation of their own (rules 37)
+
+- Specs in `specs/027-final-confrontations-relics/` (later stages: preparations seen on the spot, storied relics).
+  `PLOT_RULES = 37`; rules-36 arcs are recorded in `src/content/__fixtures__/campaigns-027-rules36.json` and replayed
+  exactly. `hasOwnConfrontation` = rules ≥ 37.
+- Content: `src/data/content/confrontations.json` (`manners`, `situations` with `villain`, ids `own-<villain>`) and
+  `src/data/locales/<locale>/confrontations.json` (`situations`, `villains.duel`, `villains.fates`), merged into
+  `CAMPAIGN` / `CAMPAIGN_TEXTS` by `src/content/data.ts`. Nodes `start` (two of its options give way to a known way in
+  and weakness), `hall`, `g2`–`g4` (`ground`, with outcome texts of their own) and one `chase`. The five villains with
+  a boss keep it, now always.
+- Drawing (`confrontationOf`, `src/content/campaignLair.ts`): the first time, always the adversary's own; an adversary
+  already faced (`facedBefore`) is met in a shared climax not told yet, opened by `announce-face-again`. The company
+  first goes to the right kind of place (`goToWildLair`, `announce-lair-wild`, counted as a road by `placeAt`).
+- Fighting: `Villain.manner` (people, bargain, place, flight, fury, voices) multiplies action weights
+  (`tuning.duel.manners`); action `lair` turns the place on the company. A flight goes to the `chase` node: lost, the
+  adversary escapes; won, the fight is over.
+- Words: an exchange uses its ground's own outcome text once, then `duel.exchange`; the adversary's own press,
+  reinforce, lair, bargain and surrender lines (`OWN_ACTS`, `actedBefore`). `fateLine` tells what became of their work
+  after the narrator's last word on an arc (page, Journal, chronicles; every rules version, so it never names the place
+  of the fight). Tests `campaign.confrontations.test.ts`; measures in the spec's research.
+
 ## Campaign replay speed
 
+- `sameShape` (`src/content/data.ts`) gives every situation, option and outcome the same fields in the same order
+  (`undefined` where missing): about 10% faster replays; never test a content field with `in` or `Object.keys`.
 - `replay` only works out the view of the option the next stored choice takes (`nextChoice`): code run while a choice is
   applied must never read the other views of a `situation` decision; the decision a replay ends on is always whole.
 - `fits` runs only the checks a scene asks for (`CHECKS`, `checksOf`), once per draw for scenes that ask the same
