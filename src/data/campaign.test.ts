@@ -131,7 +131,9 @@ describe('campaign content (spec 018)', () => {
     for (const s of situations) {
       const boss = s.kind === 'boss';
       // The pressure, not an outcome, leads to a boss's `beaten` node.
-      const seen = new Set(boss ? [s.start, 'beaten'] : [s.start]);
+      // Rules 33: a duel moves to its own grounds by a draw, not by an outcome.
+      const grounds = Object.keys(s.nodes).filter((n) => s.nodes[n].ground);
+      const seen = new Set(boss ? [s.start, 'beaten'] : [s.start, ...grounds]);
       let frontier = [s.start];
       let depth = 1;
       while (frontier.length) {
@@ -237,9 +239,12 @@ describe('campaign content (spec 018)', () => {
         expect(t.text, `${s.id}.${id}`).toBeTruthy();
         for (const o of node.options) {
           expect(t.options[o.id], `${s.id}.${o.id}`).toBeTruthy();
-          expect(Object.keys(t.outcomes[o.id]).sort()).toEqual(
-            Object.keys(o.outcomes).sort(),
-          );
+          // A duel's own grounds are told with the duel's words, never with texts of their own.
+          if (node.ground) expect(t.outcomes[o.id], o.id).toBeUndefined();
+          else
+            expect(Object.keys(t.outcomes[o.id]).sort()).toEqual(
+              Object.keys(o.outcomes).sort(),
+            );
         }
       }
     }
@@ -336,7 +341,7 @@ describe('campaign content (spec 018)', () => {
     for (const [path, text] of strings(fr)) {
       expect(text, path).not.toMatch(/ [:;!?»]|« /);
       expect(text, path).not.toMatch(
-        /(?<!\p{L})(de|que|le|la|ne|se|du|jusque|lorsque|puisque) \{(actor|other|villain|npc|name|friend|creditor|Creditor|rival|Rival)\}/iu,
+        /(?<!\p{L})(de|que|le|la|ne|se|du|jusque|lorsque|puisque) \{(actor|other|villain|npc|name|friend|creditor|Creditor|rival|Rival|lieutenant|foe)\}/iu,
       );
       expect(text, path).not.toMatch(
         /(?<!\p{L})(qu|d|l|jusqu|lorsqu|puisqu)'\{/iu,
@@ -367,6 +372,10 @@ describe('campaign content (spec 018)', () => {
       /\{(actor|other|villain|npc|name|lieutenant|creditor|foe|ruler|member|first|Actor|Other|Villain|Npc|Name|Lieutenant|Creditor|Foe|Ruler|figure|Figure|theFigure|TheFigure)\} (?:n[’']|ne )?(?:est|était|sera|a été|reste|restera|resta|semble|semblait|paraît|devient|revient|reviendra|repart|rentre|ressort|sort|arrive|demeure|part|tombe|finit|s[’']endort|se retrouve|se sent)(?: pas| plus| déjà| bien| trop| tout| enfin| encore| presque| à peine)* (?!jamais|parmi|aussi|ainsi|depuis|puis|lui|sous|aucun|chacun)(?:\p{L}+(?:é|ée|és|ées)|\p{L}{3,}(?:i|ie|is|ies|u|ue)|assis|pris|mis|seul|seule|prêt|prête|fort|forte|sûr|sûre|las|lasse|épuisé|heureux|heureuse|soulagé|ravi|furieux|furieuse|content|contente|blessé|vivant|vivante|mort|morte)(?!\p{L})/u;
     for (const [path, text] of strings(fr)) {
       expect(text, path).not.toMatch(agreeing);
+      // Second playtest: "{villain} attend, entouré de lames", "{actor} fuit seul".
+      expect(text, path).not.toMatch(
+        /\{(actor|other|villain|npc|lieutenant|foe)\}[^.!?;:«»,]{0,30}(, (assis|entouré|accusé|envoyé)(?=[ ,.])|(?<! un| le) seul(?=[,.]))/u,
+      );
     }
   });
 
@@ -1876,6 +1885,51 @@ describe('campaign content, spec 025: camp talks', () => {
           ['offence', 'rescue', 'grief', 'quarrel', 'silence'],
           s.id,
         ).toContain(pair.event);
+    }
+  });
+});
+
+describe('second playtest (rules 33)', () => {
+  const climaxes = situations.filter((s) => s.kind === 'climax');
+
+  it('gives every duel two grounds of its own beside the adversary’s', () => {
+    for (const s of climaxes.filter((s) => !s.rivalFight)) {
+      const grounds = Object.values(s.nodes).filter((n) => n.ground);
+      expect(grounds.length, s.id).toBeGreaterThanOrEqual(2);
+      const skills = Object.values(s.nodes).flatMap((n) =>
+        n.options.map((o) => o.skill),
+      );
+      expect(new Set(skills).size, s.id).toBeGreaterThanOrEqual(5);
+    }
+    for (const s of situations.filter((s) => s.kind !== 'climax'))
+      for (const n of Object.values(s.nodes))
+        expect(n.ground, s.id).toBeUndefined();
+  });
+
+  it('says the sky a scene speaks of', () => {
+    const words = {
+      dawn: /\bat dawn\b|\bgr[ae]y of (dawn|morning)\b/i,
+      dusk: /\bat dusk\b/i,
+      storm: /\bin a storm\b|\bstorm breaks\b/i,
+    };
+    for (const s of situations) {
+      if (s.camp || s.kind === 'town' || s.kind === 'errand') continue;
+      const text = en.situations[s.id].nodes[s.start].text;
+      const first = text.split('.')[0];
+      if (words.dawn.test(first)) expect(s.sky?.times, s.id).toContain('dawn');
+      if (words.dusk.test(first)) expect(s.sky?.times, s.id).toContain('dusk');
+      if (words.storm.test(first))
+        expect(s.sky?.weathers, s.id).toContain('storm');
+    }
+  });
+
+  it('has several settings for every sky, and several ways to end a camp talk', () => {
+    for (const texts of [en, fr]) {
+      for (const byWeather of Object.values(texts.settings))
+        for (const lines of Object.values(byWeather))
+          expect(lines.length).toBeGreaterThanOrEqual(2);
+      for (const lines of Object.values(texts.vigil.closing))
+        expect(lines.length).toBeGreaterThanOrEqual(3);
     }
   });
 });

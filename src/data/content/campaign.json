@@ -1410,6 +1410,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["dusk", "night"]
       }
     },
     {
@@ -1931,6 +1934,10 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["dawn", "day", "dusk"],
+        "weathers": ["fog"]
       }
     },
     {
@@ -2350,6 +2357,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["day"]
       }
     },
     {
@@ -2933,7 +2943,10 @@
           ]
         }
       },
-      "swornBy": "miller-widow"
+      "swornBy": "miller-widow",
+      "sky": {
+        "times": ["dusk"]
+      }
     },
     {
       "id": "drowning-child",
@@ -3632,6 +3645,10 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["day"],
+        "weathers": ["clear"]
       }
     },
     {
@@ -3897,7 +3914,10 @@
           ]
         }
       },
-      "swornBy": "false-guide"
+      "swornBy": "false-guide",
+      "sky": {
+        "times": ["dusk"]
+      }
     },
     {
       "id": "intercepted-letter",
@@ -4547,6 +4567,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "weathers": ["storm"]
       }
     },
     {
@@ -4801,6 +4824,10 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["day"],
+        "weathers": ["clear"]
       }
     },
     {
@@ -5442,6 +5469,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["dawn"]
       }
     },
     {
@@ -5927,7 +5957,10 @@
           ]
         }
       },
-      "swornBy": "tower-captain"
+      "swornBy": "tower-captain",
+      "sky": {
+        "times": ["dusk", "night"]
+      }
     },
     {
       "id": "climax-tower",
@@ -6261,7 +6294,176 @@
               "relies": ["insideAlly", "truePlan"]
             }
           ]
+        },
+        "stair": {
+          "ground": true,
+          "options": [
+            {
+              "id": "press",
+              "approach": "force",
+              "difficulty": -10,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "fallen"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              },
+              "relies": ["weakness", "lieutenant"]
+            },
+            {
+              "id": "carpet",
+              "approach": "finesse",
+              "difficulty": -10,
+              "skill": "stealth",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "holds"
+                }
+              },
+              "relies": ["wayIn", "weakness"]
+            }
+          ]
+        },
+        "roof": {
+          "ground": true,
+          "options": [
+            {
+              "id": "beacon",
+              "approach": "force",
+              "difficulty": -10,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "fallen"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              },
+              "relies": ["weakness", "truePlan"]
+            },
+            {
+              "id": "shoot",
+              "approach": "finesse",
+              "difficulty": -10,
+              "skill": "ranged",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "holds"
+                }
+              },
+              "relies": ["weakness", "lieutenant"]
+            }
+          ]
         }
+      },
+      "sky": {
+        "times": ["dusk", "night"]
       }
     },
     {
@@ -6567,7 +6769,176 @@
               "relies": ["truePlan", "weakness"]
             }
           ]
+        },
+        "edge": {
+          "ground": true,
+          "options": [
+            {
+              "id": "drive",
+              "approach": "force",
+              "difficulty": -10,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "fallen"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              },
+              "relies": ["weakness", "lieutenant"]
+            },
+            {
+              "id": "stones",
+              "approach": "wits",
+              "difficulty": -10,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              },
+              "relies": ["wayIn", "truePlan"]
+            }
+          ]
+        },
+        "arch": {
+          "ground": true,
+          "options": [
+            {
+              "id": "leap",
+              "approach": "finesse",
+              "difficulty": -10,
+              "skill": "athletics",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "fallen"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              },
+              "relies": ["weakness", "wayIn"]
+            },
+            {
+              "id": "taunt",
+              "approach": "words",
+              "difficulty": -10,
+              "skill": "intimidation",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              },
+              "relies": ["insideAlly", "truePlan"]
+            }
+          ]
         }
+      },
+      "sky": {
+        "weathers": ["storm"]
       }
     },
     {
@@ -6872,6 +7243,178 @@
               },
               "clues": ["wayIn", "truePlan"],
               "relies": ["truePlan", "weakness"]
+            }
+          ]
+        },
+        "candles": {
+          "ground": true,
+          "options": [
+            {
+              "id": "snuff",
+              "approach": "finesse",
+              "difficulty": -10,
+              "skill": "stealth",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "ailment": "frightened"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "cursed"
+                    },
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "holds"
+                }
+              },
+              "relies": ["weakness", "truePlan"]
+            },
+            {
+              "id": "counter",
+              "approach": "magic",
+              "difficulty": -10,
+              "skill": "magic",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "cursed"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "holds"
+                }
+              },
+              "relies": ["truePlan", "weakness"]
+            }
+          ]
+        },
+        "altar": {
+          "ground": true,
+          "options": [
+            {
+              "id": "book",
+              "approach": "wits",
+              "difficulty": -10,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "cursed"
+                    },
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "holds"
+                }
+              },
+              "relies": ["truePlan", "weakness"]
+            },
+            {
+              "id": "chanters",
+              "approach": "words",
+              "difficulty": -10,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "ailment": "frightened"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "cursed"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "holds"
+                }
+              },
+              "relies": ["insideAlly", "lieutenant"]
             }
           ]
         }
@@ -7183,7 +7726,176 @@
               "relies": ["insideAlly", "truePlan"]
             }
           ]
+        },
+        "reeds": {
+          "ground": true,
+          "options": [
+            {
+              "id": "listen",
+              "approach": "wits",
+              "difficulty": -10,
+              "skill": "perception",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              },
+              "relies": ["weakness", "truePlan"]
+            },
+            {
+              "id": "circle",
+              "approach": "finesse",
+              "difficulty": -10,
+              "skill": "stealth",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              },
+              "relies": ["wayIn", "lieutenant"]
+            }
+          ]
+        },
+        "raft": {
+          "ground": true,
+          "options": [
+            {
+              "id": "board",
+              "approach": "force",
+              "difficulty": -10,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              },
+              "relies": ["weakness", "lieutenant"]
+            },
+            {
+              "id": "rope",
+              "approach": "finesse",
+              "difficulty": -10,
+              "skill": "ranged",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "ailment": "exhausted"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              },
+              "relies": ["wayIn", "weakness"]
+            }
+          ]
         }
+      },
+      "sky": {
+        "times": ["night"]
       }
     },
     {
@@ -7485,9 +8197,168 @@
               "relies": ["insideAlly", "truePlan"]
             }
           ]
+        },
+        "benches": {
+          "ground": true,
+          "options": [
+            {
+              "id": "sway",
+              "approach": "words",
+              "difficulty": -10,
+              "skill": "persuasion",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "ending": "bittersweet",
+                  "fate": "banished"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "outlawed"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "holds"
+                }
+              },
+              "relies": ["insideAlly", "truePlan"]
+            },
+            {
+              "id": "overhear",
+              "approach": "finesse",
+              "difficulty": -10,
+              "skill": "stealth",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "ending": "bittersweet",
+                  "fate": "banished"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "swornEnemy"
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "holds"
+                }
+              },
+              "relies": ["insideAlly", "weakness"]
+            }
+          ]
+        },
+        "papers": {
+          "ground": true,
+          "options": [
+            {
+              "id": "forgery",
+              "approach": "wits",
+              "difficulty": -10,
+              "skill": "lore",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "ending": "bittersweet",
+                  "fate": "banished"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "outlawed"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "holds"
+                }
+              },
+              "relies": ["truePlan", "weakness"]
+            },
+            {
+              "id": "stare",
+              "approach": "force",
+              "difficulty": -10,
+              "skill": "intimidation",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "ending": "bittersweet",
+                  "fate": "banished"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "swornEnemy"
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "holds"
+                }
+              },
+              "relies": ["weakness", "lieutenant"]
+            }
+          ]
         }
       },
-      "swornBy": "slighted-noble"
+      "swornBy": "slighted-noble",
+      "sky": {
+        "times": ["dusk", "night"]
+      }
     },
     {
       "id": "climax-flood",
@@ -7780,7 +8651,177 @@
               "relies": ["truePlan", "insideAlly"]
             }
           ]
+        },
+        "sluice": {
+          "ground": true,
+          "options": [
+            {
+              "id": "wheel",
+              "approach": "force",
+              "difficulty": -10,
+              "skill": "endurance",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              },
+              "relies": ["truePlan", "wayIn"]
+            },
+            {
+              "id": "gangway",
+              "approach": "force",
+              "difficulty": -10,
+              "skill": "melee",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "fallen"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              },
+              "relies": ["weakness", "lieutenant"]
+            }
+          ]
+        },
+        "fuse": {
+          "ground": true,
+          "options": [
+            {
+              "id": "cut",
+              "approach": "finesse",
+              "difficulty": -10,
+              "skill": "stealth",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              },
+              "relies": ["truePlan", "wayIn"]
+            },
+            {
+              "id": "shot",
+              "approach": "finesse",
+              "difficulty": -10,
+              "skill": "ranged",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "fallen"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              },
+              "relies": ["weakness", "lieutenant"]
+            }
+          ]
         }
+      },
+      "sky": {
+        "times": ["night"],
+        "weathers": ["storm", "rain"]
       }
     },
     {
@@ -7889,7 +8930,10 @@
           ]
         }
       },
-      "swornBy": "tinker"
+      "swornBy": "tinker",
+      "sky": {
+        "times": ["dusk", "night"]
+      }
     },
     {
       "id": "razed-village",
@@ -8303,6 +9347,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["night"]
       }
     },
     {
@@ -9392,6 +10439,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "weathers": ["clear", "fog"]
       }
     },
     {
@@ -9532,6 +10582,10 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["dawn"],
+        "weathers": ["snow"]
       }
     },
     {
@@ -9887,6 +10941,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["dusk"]
       }
     },
     {
@@ -10704,6 +11761,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "weathers": ["clear"]
       }
     },
     {
@@ -17067,6 +18127,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["day"]
       }
     },
     {
@@ -17249,6 +18312,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["night"]
       }
     },
     {
@@ -17368,6 +18434,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["night"]
       }
     },
     {
@@ -18588,6 +19657,9 @@
           ],
           "dialogue": true
         }
+      },
+      "sky": {
+        "times": ["dusk"]
       }
     },
     {
@@ -18728,6 +19800,9 @@
           ],
           "dialogue": true
         }
+      },
+      "sky": {
+        "times": ["dusk"]
       }
     },
     {
@@ -20040,7 +21115,10 @@
           "dialogue": true
         }
       },
-      "until": 19
+      "until": 19,
+      "sky": {
+        "times": ["dawn"]
+      }
     },
     {
       "id": "cast-informant-sold",
@@ -20573,7 +21651,10 @@
           ]
         }
       },
-      "until": 20
+      "until": 20,
+      "sky": {
+        "times": ["dawn"]
+      }
     },
     {
       "id": "talk-rival-sabotage",
@@ -20963,7 +22044,10 @@
         }
       },
       "since": 20,
-      "talk": true
+      "talk": true,
+      "sky": {
+        "times": ["dawn"]
+      }
     },
     {
       "id": "cast-rival-night",
@@ -21095,6 +22179,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["night"]
       }
     },
     {
@@ -23038,6 +24125,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["dusk"]
       }
     },
     {
@@ -23175,6 +24265,9 @@
           ],
           "dialogue": true
         }
+      },
+      "sky": {
+        "times": ["night"]
       }
     },
     {
@@ -23707,6 +24800,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["dusk"]
       }
     },
     {
@@ -23827,6 +24923,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["day"]
       }
     },
     {
@@ -24386,6 +25485,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["dusk"]
       }
     },
     {
@@ -24695,6 +25797,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["dawn"]
       }
     },
     {
@@ -25507,6 +26612,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["day"]
       }
     },
     {
@@ -26096,6 +27204,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["dusk"]
       }
     },
     {
@@ -26468,6 +27579,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["dawn", "day"]
       }
     },
     {
@@ -27884,6 +28998,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["dawn"]
       }
     },
     {
@@ -28095,6 +29212,10 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["night"],
+        "weathers": ["clear"]
       }
     },
     {
@@ -28203,6 +29324,10 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["dawn", "day", "dusk"],
+        "weathers": ["fog"]
       }
     },
     {
@@ -29818,6 +30943,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["dusk"]
       }
     },
     {
@@ -30595,6 +31723,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "weathers": ["storm"]
       }
     },
     {
@@ -30913,6 +32044,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["night"]
       }
     },
     {
@@ -42927,7 +44061,10 @@
         }
       },
       "since": 19,
-      "talk": true
+      "talk": true,
+      "sky": {
+        "times": ["dawn"]
+      }
     },
     {
       "id": "talk-rival-truce",
@@ -47965,6 +49102,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["dusk"]
       }
     },
     {
@@ -52983,6 +54123,9 @@
           ],
           "dialogue": true
         }
+      },
+      "sky": {
+        "times": ["day", "dusk"]
       }
     },
     {
@@ -53227,6 +54370,9 @@
           ],
           "dialogue": true
         }
+      },
+      "sky": {
+        "times": ["dawn"]
       }
     },
     {
@@ -53349,6 +54495,9 @@
           ],
           "dialogue": true
         }
+      },
+      "sky": {
+        "times": ["dawn"]
       }
     },
     {
@@ -53734,6 +54883,9 @@
           ],
           "dialogue": true
         }
+      },
+      "sky": {
+        "times": ["dawn"]
       }
     },
     {
@@ -53870,6 +55022,9 @@
           ],
           "dialogue": true
         }
+      },
+      "sky": {
+        "times": ["night"]
       }
     },
     {
@@ -54111,6 +55266,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["dusk"]
       }
     },
     {
@@ -55972,6 +57130,10 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["dusk"],
+        "weathers": ["clear"]
       }
     },
     {
@@ -56590,6 +57752,10 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["night"],
+        "weathers": ["rain", "storm"]
       }
     },
     {
@@ -56883,6 +58049,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["dusk"]
       }
     },
     {
@@ -57608,6 +58777,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["night"]
       }
     },
     {
@@ -57708,6 +58880,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["night"]
       }
     },
     {
@@ -57814,6 +58989,9 @@
             }
           ]
         }
+      },
+      "sky": {
+        "times": ["day"]
       }
     },
     {

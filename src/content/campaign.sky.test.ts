@@ -5,7 +5,7 @@ import {
   travelledCampaign,
 } from '../../test/stubs/Campaign.stubs';
 import { CAMPAIGN } from './data';
-import { replay, seasonOf } from './campaign';
+import { replay, seasonOf, situationById } from './campaign';
 import { pendingSetting } from './campaignText';
 
 const W = CAMPAIGN.tuning.sky.weights;
@@ -19,6 +19,8 @@ describe('the sky in campaigns (spec 020 stage 3)', () => {
     expect(scenes.length).toBeGreaterThan(5);
     for (const entry of scenes) {
       if (entry.situationId?.startsWith('errand')) continue;
+      // Rules 33: a talk by the fire has no sky (the vigil says it is night).
+      if (situationById(entry.situationId ?? '')?.camp) continue;
       expect(entry.sky).toBeDefined();
       const season = seasonOf(campaign, entry.day ?? 0);
       expect(W[season].time[entry.sky!.time]).toBeGreaterThan(0);

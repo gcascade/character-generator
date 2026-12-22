@@ -240,7 +240,7 @@ describe('Campaign page (spec 018)', () => {
       startSeason: 3,
     };
     let state = startState(campaign);
-    while (state.pending?.kind === 'situation') {
+    while (state.pending && state.pending.kind !== 'crossroads') {
       const option = onward(state.pending.options);
       ({ campaign, state } = choose(campaign, state, option.index));
     }
@@ -277,7 +277,7 @@ describe('Campaign page (spec 018)', () => {
   it('opens the map of the places reached, the current one marked (spec 019)', async () => {
     let campaign = startCampaign(company('road'), 'road');
     let state = startState(campaign);
-    while (state.pending?.kind === 'situation') {
+    while (state.pending && state.pending.kind !== 'crossroads') {
       ({ campaign, state } = choose(
         campaign,
         state,

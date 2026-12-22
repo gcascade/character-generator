@@ -1027,7 +1027,9 @@ export const renderEntry = (
     told && entry.outcome !== 'auto'
       ? [
           createRandom(`${campaign.seed}:duel:text:${entry.index}`).pick(
-            CAMPAIGN_TEXTS[locale].duel[told][entry.outcome] ?? [''],
+            (told === 'exchange' && byWords(entry)
+              ? CAMPAIGN_TEXTS[locale].duel.exchangeWords
+              : CAMPAIGN_TEXTS[locale].duel[told])[entry.outcome] ?? [''],
           ),
           everyoneHurt(entry, locale, state, campaign, arc),
         ]
@@ -1134,7 +1136,6 @@ export const costLine = (
   const cost = entry.cost;
   if (!cost) return '';
   const texts = CAMPAIGN_TEXTS[locale];
-  const random = createRandom(`${campaign.seed}:cost:told:${entry.index}`);
   const lines = cost.paid
     ? (texts.toll[cost.kind]?.paid ?? [])
     : cost.item
@@ -1145,8 +1146,15 @@ export const costLine = (
   if (!lines.length) return '';
   return sentenceCase(
     fill(
-      random.pick(lines),
-      namesFor(state, campaign, { actor: entry.actor }),
+      inTurn(
+        lines,
+        `${campaign.seed}:cost:told:${cost.kind}`,
+        state.history,
+        entry,
+        (e) => e.cost?.kind === cost.kind && !e.cost.paid === !cost.paid,
+      ),
+      // The one who carried the item, not the one who led the scene.
+      namesFor(state, campaign, { actor: loserOf(entry) ?? entry.actor }),
       villainOf(campaign, arc, locale),
       {
         ...castExtras(campaign, cost.cast, locale),
@@ -1158,6 +1166,27 @@ export const costLine = (
       }),
     ),
   );
+};
+
+/** Second playtest: lines of one kind take turns through a campaign, so the same words are long to come back. */
+const inTurn = (
+  lines: readonly string[],
+  key: string,
+  history: Entry[],
+  entry: Entry,
+  alike: (e: Entry) => boolean,
+) => {
+  let told = 0;
+  for (const e of history) {
+    if (e === entry) break;
+    if (alike(e)) told += 1;
+  }
+  return lines[(createRandom(key).int(lines.length) + told) % lines.length];
+};
+
+const loserOf = (entry: Entry) => {
+  const lost = entry.effects.find((e) => e.kind === 'lost');
+  return lost?.kind === 'lost' ? lost.member : undefined;
 };
 
 /** Each sentence starts with a capital (an item's name may open one: "the sword" → "The sword"). */
@@ -1437,6 +1466,29 @@ const clueArcOf = (campaign: Campaign, id: string) =>
     ),
   );
 
+/** Second playtest: an exchange of words (any in a parley, else by its approach) is not told as a sword fight. */
+const byWords = (entry: Entry) => {
+  const situation = situationById(entry.situationId ?? '');
+  return (
+    situation?.family === 'standing' ||
+    situation?.nodes[entry.node ?? '']?.options.find(
+      (o) => o.id === entry.option,
+    )?.approach === 'words'
+  );
+};
+
+/** Second playtest: a duel that comes back to a ground does not tell the place again, as if for the first time. */
+const againInDuel = (entry: Entry, state: CampaignState) => {
+  if (!entry.duel) return false;
+  for (let j = state.history.indexOf(entry) - 1; j >= 0; j--) {
+    const before = state.history[j];
+    if (before.kind === 'arcEnd') return false;
+    if (before.situationId === entry.situationId && before.node === entry.node)
+      return true;
+  }
+  return false;
+};
+
 /** The scene text an entry answered (for the journal). */
 export const renderEntryScene = (
   entry: Entry,
@@ -1446,6 +1498,7 @@ export const renderEntryScene = (
   arc = state.arc,
 ): string => {
   if (!entry.situationId || !entry.node) return '';
+  if (againInDuel(entry, state)) return '';
   const texts =
     CAMPAIGN_TEXTS[locale].situations[entry.situationId]?.nodes[entry.node];
   if (!texts) return '';
@@ -1833,13 +1886,16 @@ export const exitOf = (
 ) => {
   const entry = state.history[index];
   if (!sceneEnded(state, index) || endsArc(entry)) return undefined;
-  const line = exitLine(
-    entry.situationId!,
-    entry.option,
-    entry.outcome,
-    locale,
-  );
+  // Second playtest: every camp talk ended on the same words; they now have several ways to end.
+  const line = situationById(entry.situationId!)?.camp
+    ? createRandom(`${campaign.seed}:closing:${entry.index}`).pick(
+        CAMPAIGN_TEXTS[locale].vigil.closing[entry.outcome],
+      )
+    : exitLine(entry.situationId!, entry.option, entry.outcome, locale);
   if (!line) return undefined;
+  // Second playtest: "the company goes its own way", then "the company leaves the forest": the farewell is enough.
+  if (isCommonExit(line, locale) && leavingLine(campaign, state, index, locale))
+    return undefined;
   return fill(
     line,
     namesFor(state, campaign, { actor: entry.actor, other: entry.other }),
@@ -1847,6 +1903,24 @@ export const exitOf = (
     castExtras(campaign, entry.cast, locale),
     peopleFor(campaign, locale, entry),
   );
+};
+
+/** Exits written once for many scenes: they say nothing the outcome has not told (counted once per locale). */
+const COMMON_EXIT = 4;
+const commonExits = new Map<Locale, Set<string>>();
+const isCommonExit = (line: string, locale: Locale) => {
+  let common = commonExits.get(locale);
+  if (!common) {
+    const uses = new Map<string, number>();
+    for (const { exits } of Object.values(CAMPAIGN_TEXTS[locale].situations))
+      for (const exit of Object.values(exits ?? {}))
+        if (typeof exit === 'string') uses.set(exit, (uses.get(exit) ?? 0) + 1);
+    common = new Set(
+      [...uses].filter(([, n]) => n >= COMMON_EXIT).map(([exit]) => exit),
+    );
+    commonExits.set(locale, common);
+  }
+  return common.has(line);
 };
 
 /** Where the company was when the entry at `index` was told: the arc's start, then each road taken. */
@@ -1917,6 +1991,13 @@ export const leavingLine = (
     return undefined;
   }
   const situation = situationById(entry.situationId!)!;
+  // Second playtest: one farewell is enough. A personal quest's and a camp talk's exit already leaves the scene, and
+  // so does the exit of a scene the company only walked past.
+  if (situation.when?.thread || situation.camp) return undefined;
+  if (entry.outcome === 'auto') {
+    const exit = exitLine(situation.id, entry.option, 'auto', locale);
+    if (exit && !isCommonExit(exit, locale)) return undefined;
+  }
   const texts = CAMPAIGN_TEXTS[locale];
   const kind = entry.inTown ? 'town' : situation.kind;
   const lines = entry.cast
@@ -1943,11 +2024,62 @@ export const settingLine = (
   place: Place,
   locale: Locale,
   key = '',
+  told = 0,
 ) => {
   if (!sky) return undefined;
   const lines = CAMPAIGN_TEXTS[locale].settings[sky.time]?.[sky.weather];
   if (!lines?.length) return undefined;
-  return withPlace(createRandom(`setting:${key}`).pick(lines), place, locale);
+  // Second playtest: the lines of one sky take turns (`told` = how often this sky was seen before).
+  const first = createRandom(`setting:${key}:${sky.time}:${sky.weather}`).int(
+    lines.length,
+  );
+  return withPlace(lines[(first + told) % lines.length], place, locale);
+};
+
+/** How many scenes before history position `index` stood under the same sky. */
+const skyTold = (state: CampaignState, index: number, sky: Sky) => {
+  let n = 0;
+  let scene: string | undefined;
+  for (let j = 0; j < index && j < state.history.length; j++) {
+    const entry = state.history[j];
+    if (entry.kind === 'announcement') continue;
+    const opens = entry.situationId !== scene;
+    scene = entry.situationId;
+    if (
+      opens &&
+      entry.sky?.time === sky.time &&
+      entry.sky.weather === sky.weather
+    )
+      n += 1;
+  }
+  return n;
+};
+
+/**
+ * Second playtest: whether the setting would say again what the scene before it said (same sky, same place), or call a
+ * fireside talk's night a day (arcs before rules 33 drew a sky for it).
+ */
+const sameSetting = (
+  state: CampaignState,
+  index: number,
+  situationId: string | undefined,
+  sky: Sky,
+  place: Place,
+) => {
+  if (situationById(situationId ?? '')?.camp) return true;
+  for (let j = index - 1; j >= 0; j--) {
+    const before = state.history[j];
+    if (before.kind === 'announcement') continue;
+    if (before.kind !== 'situation' || !before.sky) return false;
+    const there = placeAt(state, j);
+    return (
+      before.sky.time === sky.time &&
+      before.sky.weather === sky.weather &&
+      there.kind === place.kind &&
+      there.name === place.name
+    );
+  }
+  return false;
 };
 
 /** Where the entry at `index` opens a scene with a sky (rules ≥ 3), the scene's setting. */
@@ -1966,11 +2098,15 @@ export const settingOf = (
       return undefined;
     break;
   }
+  const place = placeAt(state, index);
+  if (sameSetting(state, index, entry.situationId, entry.sky, place))
+    return undefined;
   return settingLine(
     entry.sky,
-    placeAt(state, index),
+    place,
     locale,
-    `${campaign.seed}:${entry.index}`,
+    campaign.seed,
+    skyTold(state, index, entry.sky),
   );
 };
 
@@ -1985,11 +2121,22 @@ export const pendingSetting = (
   const last = state.history.findLast((e) => e.kind !== 'announcement');
   if (last?.kind === 'situation' && last.situationId === state.situation!.id)
     return undefined;
+  if (
+    sameSetting(
+      state,
+      state.history.length,
+      state.situation!.id,
+      sky,
+      state.place,
+    )
+  )
+    return undefined;
   return settingLine(
     sky,
     state.place,
     locale,
-    `${campaign.seed}:${state.index}`,
+    campaign.seed,
+    skyTold(state, state.history.length, sky),
   );
 };
 
@@ -1999,7 +2146,13 @@ export const skyCounted = (entry: Entry): Modifier[] => {
   const option = situationById(entry.situationId ?? '')?.nodes[
     entry.node ?? ''
   ]?.options.find((o) => o.id === entry.option);
-  return option?.skill ? skyModifiers(entry.sky, option.skill) : [];
+  if (!option?.skill || option.reply) return [];
+  // Second playtest: only what went the way of the outcome is told (no "the dark counted against them" on a success).
+  const won =
+    entry.outcome === 'success' || entry.outcome === 'critical-success';
+  return skyModifiers(entry.sky, option.skill).filter(
+    (m) => m.value > 0 === won,
+  );
 };
 
 /** The ui key telling one of `skyCounted`'s modifiers (`campaign.skyCounted.<key>`). */

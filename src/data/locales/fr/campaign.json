@@ -383,7 +383,7 @@
               "critical-failure": "{actor} pousse le mauvais homme, qui se fend le crâne contre l'âtre et ne se relève pas. Les bouviers jurent sur leurs mères qu'ils verront la compagnie pendue."
             },
             "join": {
-              "critical-success": "{actor} gagne la bagarre à soi seul, debout sur une table, un gigot à la main. Les bouviers portent {actor} en triomphe autour de la salle et paient chaque tournée.",
+              "critical-success": "{actor} gagne la bagarre sans aide, debout sur une table, un gigot à la main. Les bouviers portent {actor} en triomphe autour de la salle et paient chaque tournée.",
               "success": "Une bonne bagarre honnête. Tout le monde se serre la main ensuite, couvert de bleus et content.",
               "failure": "{actor} choisit le plus gros des bouviers et le regrette aussitôt. L'aubergiste ajoute les chaises cassées à la note.",
               "critical-failure": "Quelqu'un sort un couteau, et dans l'obscurité il trouve {actor}. Le guet arrive et découvre du sang par terre et la compagnie debout au milieu."
@@ -413,7 +413,7 @@
           "text": "Dans un relais, un inconnu au manteau de velours bat les cartes de ses longs doigts habiles. Il regarde {actor} droit dans les yeux et sourit. « Une petite partie ? Les enjeux sont faibles, la compagnie agréable, et la nuit est longue. » Sa bourse, sur la table, est bien grasse. Ses yeux sont très calmes.",
           "options": {
             "honest": "Jouer honnêtement, et l'observer",
-            "cheat": "Le tricher en premier",
+            "cheat": "Tricher avant l'autre",
             "decline": "Refuser poliment"
           },
           "outcomes": {
@@ -1412,7 +1412,7 @@
     "wayside-shrine": {
       "nodes": {
         "start": {
-          "text": "À un carrefour se dresse un petit sanctuaire dédié à une sainte des voyageurs, fraîchement blanchi à la chaux, des fleurs à ses pieds. Une source coule sous l'autel jusqu'à une vasque de pierre. Les pèlerins disent que l'eau guérit ce qui va mal dans le corps et ce qui va mal dans l'âme. Une cloche pend au toit, attendant qu'on la sonne.",
+          "text": "À un carrefour se dresse un petit sanctuaire dédié à un saint des voyageurs, fraîchement blanchi à la chaux, des fleurs à ses pieds. Une source coule sous l'autel jusqu'à une vasque de pierre. Les pèlerins disent que l'eau guérit ce qui va mal dans le corps et ce qui va mal dans l'âme. Une cloche pend au toit, attendant qu'on la sonne.",
           "options": {
             "pray": "Prier et sonner la cloche",
             "offer": "Laisser une offrande",
@@ -1579,13 +1579,29 @@
               "critical-failure": "Les gardes éclatent de rire. La compagnie est jetée dans l'escalier, et {villain} garde la tour."
             }
           }
+        },
+        "stair": {
+          "text": "Le combat déborde dans l'escalier en colimaçon, où une seule lame passe à la fois. {villain} tient les marches du haut, et les torches du mur faiblissent. Un tapis mal fixé court jusqu'en bas.",
+          "options": {
+            "press": "Monter marche après marche, à l'abri d'un bouclier",
+            "carpet": "Tirer le tapis sous les pieds de l'ennemi"
+          },
+          "outcomes": {}
+        },
+        "roof": {
+          "text": "Une trappe donne sur le toit, et le combat s'y poursuit. Les ardoises glissent, le vent tire sur les capes, et un grand brasero de fer brûle au centre. {villain} garde le feu entre soi et la compagnie.",
+          "options": {
+            "beacon": "Renverser le brasero",
+            "shoot": "Tirer à travers les flammes"
+          },
+          "outcomes": {}
         }
       }
     },
     "climax-bridge": {
       "nodes": {
         "start": {
-          "text": "La poursuite s'achève sur un vieux pont de pierre au-dessus d'une gorge, en pleine tempête. {villain} attend au milieu, entouré de lames à gages, et derrière l'ennemi l'autre bout du pont s'effrite déjà. La rivière gronde cent pieds plus bas. Les éclairs montrent tous les visages, puis les reprennent.",
+          "text": "La poursuite s'achève sur un vieux pont de pierre au-dessus d'une gorge, en pleine tempête. {villain} attend au milieu, avec des lames à gages de chaque côté, et derrière l'ennemi l'autre bout du pont s'effrite déjà. La rivière gronde cent pieds plus bas. Les éclairs montrent tous les visages, puis les reprennent.",
           "options": {
             "charge": "Charger sur le pont",
             "shoot": "Tirer depuis la rive",
@@ -1627,7 +1643,7 @@
           }
         },
         "middle": {
-          "text": "Désormais, seul {villain} se tient au milieu du pont, et les pierres derrière l'ennemi tombent dans la gorge une à une. Il n'y a plus nulle part où fuir. L'ennemi lève une main, et quelque chose y luit.",
+          "text": "Désormais, {villain} n'a plus personne à ses côtés au milieu du pont, et les pierres derrière l'ennemi tombent dans la gorge une à une. Il n'y a plus nulle part où fuir. L'ennemi lève une main, et quelque chose y luit.",
           "options": {
             "rush": "Foncer avant le sort",
             "ward": "Répondre à la magie par la magie"
@@ -1646,6 +1662,22 @@
               "critical-failure": "Les deux sorts s'emmêlent et explosent. La compagnie est projetée du pont dans la rivière, et on repêche {actor} à peine en vie."
             }
           }
+        },
+        "edge": {
+          "text": "Un pan du parapet a disparu, et le combat se joue maintenant tout au bord du pont. Chaque pas envoie des pierres dans la gorge. {villain} le sait aussi, et surveille les pieds de la compagnie autant que ses lames.",
+          "options": {
+            "drive": "Pousser l'ennemi vers le vide",
+            "stones": "Repérer les pierres qui tiendront"
+          },
+          "outcomes": {}
+        },
+        "arch": {
+          "text": "Le tablier s'est fendu, et une arche étroite relie seule les deux moitiés. {villain} se tient de l'autre côté, hors de portée des épées. Le pont entier gémit comme un navire.",
+          "options": {
+            "leap": "Sauter par-dessus la brèche",
+            "taunt": "Provoquer l'ennemi pour qu'il traverse"
+          },
+          "outcomes": {}
         }
       }
     },
@@ -1713,6 +1745,22 @@
               "critical-failure": "Le mauvais mot élargit les fissures. La compagnie fuit la chapelle qui s'effondre, et {actor} en ramène quelque chose qui aurait dû rester en dessous."
             }
           }
+        },
+        "candles": {
+          "text": "Les bougies noires brûlent encore, et les ombres se penchent vers quiconque s'approche. {villain} reste dans le cercle de lumière. Les silhouettes en robe se balancent en murmurant, sans regarder personne.",
+          "options": {
+            "snuff": "Moucher les bougies une à une",
+            "counter": "Retourner les ombres contre qui les commande"
+          },
+          "outcomes": {}
+        },
+        "altar": {
+          "text": "Le combat a atteint le vieil autel, où une coupe, un livre et un couteau sont disposés avec soin. {villain} ne s'éloigne jamais beaucoup du livre. La poussière pleut de la voûte à chaque mot du chant.",
+          "options": {
+            "book": "Saisir le livre et le lire à rebours",
+            "chanters": "Tirer les fidèles de leur transe"
+          },
+          "outcomes": {}
         }
       }
     },
@@ -1780,6 +1828,22 @@
               "critical-failure": "Une volée répond depuis l'autre rive. {actor} s'effondre sur les galets, et {villain} disparaît au galop dans la nuit."
             }
           }
+        },
+        "reeds": {
+          "text": "La poursuite s'est dispersée dans les roseaux de la berge. {villain} est là, quelque part, tout près, et le cheval aussi, qui ne sait pas se taire. La boue aspire chaque botte.",
+          "options": {
+            "listen": "Guetter le bruit du cheval",
+            "circle": "Contourner les roseaux sans un bruit"
+          },
+          "outcomes": {}
+        },
+        "raft": {
+          "text": "Un vieux radeau de rondins est amarré sous les saules, et {villain} en coupe déjà la corde. Le courant tire sur les troncs, et les torches de l'autre rive descendent à sa rencontre.",
+          "options": {
+            "board": "Monter à l'abordage du radeau",
+            "rope": "Clouer la corde d'un trait"
+          },
+          "outcomes": {}
         }
       }
     },
@@ -1847,6 +1911,22 @@
               "critical-failure": "Le témoin regarde {villain}, puis la compagnie, et ment. La salle se retourne, et la compagnie s'échappe de justesse."
             }
           }
+        },
+        "benches": {
+          "text": "La salle s'est défaite en une douzaine de querelles, banc contre banc. {villain} va d'un seigneur à l'autre, un mot ici, une main sur une épaule là. Le verdict se fait à voix basse.",
+          "options": {
+            "sway": "Rallier les seigneurs indécis",
+            "overhear": "Surprendre ce que l'ennemi promet"
+          },
+          "outcomes": {}
+        },
+        "papers": {
+          "text": "Lettres et sceaux couvrent maintenant la longue table, et un greffier les lit à voix haute, l'un après l'autre. {villain} a réponse à tout, un peu trop vite. Les chandelles ont fondu de moitié.",
+          "options": {
+            "forgery": "Montrer quel sceau est faux",
+            "stare": "Exiger une réponse, les yeux dans les yeux"
+          },
+          "outcomes": {}
         }
       }
     },
@@ -1914,6 +1994,22 @@
               "critical-failure": "L'ennemi rit et laisse tomber la torche. Le barrage éclate, et la compagnie survit de justesse au déluge. {actor} en porte les marques."
             }
           }
+        },
+        "sluice": {
+          "text": "Sous la crête, la grande roue des vannes tourne toute seule, et l'eau rugit dans le passage. {villain} se tient sur la passerelle au-dessus, la torche levée. Il manque des planches, et les autres sont trempées.",
+          "options": {
+            "wheel": "Forcer la roue pour noyer la mèche",
+            "gangway": "Se battre sur la passerelle"
+          },
+          "outcomes": {}
+        },
+        "fuse": {
+          "text": "La mèche court au pied du parapet, d'un baril de poudre à l'autre, enveloppée de toile huilée. {villain} recule le long de la mèche, torche basse, et met chacun au défi d'approcher.",
+          "options": {
+            "cut": "Couper la mèche dans le dos de l'ennemi",
+            "shot": "Faire sauter la torche d'un trait"
+          },
+          "outcomes": {}
         }
       }
     },
@@ -2067,8 +2163,8 @@
       "exits": {
         "critical-success": "Le faux fanal est éteint, le butin des naufrageurs partagé, et la côte sera plus sûre.",
         "success": "Le faux fanal est éteint, et aucun navire ne se brisera sur les rochers cette nuit.",
-        "failure": "Les naufrageurs sont chassés, mais quelqu'un a pris un coup sur la falaise.",
-        "critical-failure": "La falaise a le dernier mot : quelqu'un est blessé, ou l'on accuse la compagnie du naufrage."
+        "failure": "Quelqu'un a pris un mauvais coup sur la falaise, et les naufrageurs courent toujours.",
+        "critical-failure": "La falaise a eu le dernier mot, et la côte n'oubliera pas cette nuit."
       },
       "leave": [
         "La compagnie quitte le haut de la falaise, où ne brûle plus aucun faux fanal."
@@ -4560,7 +4656,7 @@
               "critical-success": "Un seul coup, et le garde dort pour de bon. {other} sort de la cage et s'arme au râtelier des brigands avant le retour des autres.",
               "success": "Une brève bagarre, et le garde finit attaché à un arbre. {other} frotte ses poignets endoloris et remercie {actor} à voix basse.",
               "failure": "Le garde se défend et crie. {actor} fracasse la cage juste au moment où les chasseurs accourent.",
-              "critical-failure": "Le cri du garde ramène toute la bande. {actor} fuit seul, abandonnant {other} derrière les barreaux."
+              "critical-failure": "Le cri du garde ramène toute la bande. {actor} doit fuir en abandonnant {other} derrière les barreaux."
             },
             "leave": {
               "auto": "{actor} se détourne de la cage. Le regard muet du prisonnier suit longtemps la route."
@@ -4589,7 +4685,7 @@
               "critical-success": "La chaîne se rompt à la première traction. {other} est libre, et sourit pour la première fois depuis un an.",
               "success": "Trois efforts, et le vieux fer cède. {other} sort du puits en boitant, avec {actor}.",
               "failure": "La chaîne tient, puis se brise avec un craquement qui attire le contremaître. Une longue course sur les échelles s'ensuit.",
-              "critical-failure": "La chaîne tient, et les hommes du contremaître arrivent. {actor} doit remonter seul, sous une grêle de pierres."
+              "critical-failure": "La chaîne tient, et les hommes du contremaître arrivent. {actor} doit remonter les mains vides, sous une grêle de pierres."
             },
             "debt": {
               "critical-success": "Le contremaître prend les pièces et, un peu honteux, oublie les intérêts. {other} sort libre et ne doit plus rien à personne.",
@@ -4683,7 +4779,7 @@
               "critical-success": "{actor} tranche la corde d'un seul coup et tire {other} sur la rive. Entre deux quintes de toux, la personne sauvée jure de rembourser sa dette en combattant aux côtés de la compagnie.",
               "success": "Une lutte dans l'eau froide, et tous deux atteignent la rive. {other} ne dit rien, mais suit quand la compagnie repart.",
               "failure": "{actor} sort {other} de l'eau, mais avale la moitié de la rivière. Tous deux grelottent près du feu toute la soirée.",
-              "critical-failure": "Le courant les emporte tous les deux. {actor} sort de l'eau seul, loin en aval."
+              "critical-failure": "Le courant les emporte tous les deux. {actor} finit par sortir de l'eau, loin en aval."
             },
             "pole": {
               "critical-success": "{other} attrape la perche du premier coup. À l'abri sur la rive, la personne sauvée demande où va la compagnie, et s'il lui faut un membre de plus.",
@@ -5052,7 +5148,7 @@
     "away-scout": {
       "nodes": {
         "start": {
-          "text": "Devant, la route se divise en un dédale de pistes, et personne ne sait laquelle est sûre. {actor} propose de partir seul en éclaireur. Cela prendra un jour ou deux, et les autres devront se débrouiller sans. Des traces fraîches sur la piste laissent penser que les cavaliers de l'adversaire sont passés récemment. {actor} vérifie ses sangles et attend un mot.",
+          "text": "Devant, la route se divise en un dédale de pistes, et personne ne sait laquelle est sûre. {actor} propose de partir en éclaireur, sans les autres. Cela prendra un jour ou deux, et la compagnie devra se débrouiller en attendant. Des traces fraîches sur la piste laissent penser que les cavaliers de l'adversaire sont passés récemment. {actor} vérifie ses sangles et attend un mot.",
           "options": {
             "go": "Partir en éclaireur",
             "stay": "Rester ensemble"
@@ -5152,7 +5248,7 @@
         "start": {
           "text": "Dans la boue près du ruisseau, {actor} trouve des empreintes : petites, nues et fraîches. Elles s'éloignent de la route, vers les vieilles ruines. Quelqu'un a été traîné par là, il n'y a pas longtemps. Les suivre voudrait dire quitter la compagnie un moment. {actor} s'agenouille pour étudier les traces.",
           "options": {
-            "follow": "Suivre les traces seul",
+            "follow": "Suivre les traces en solitaire",
             "ignore": "Laisser faire"
           },
           "outcomes": {
@@ -5519,6 +5615,10 @@
         "auto": "La compagnie suit son propre chemin.",
         "browse": {
           "auto": "L'étal est admiré et laissé tel quel."
+        },
+        "trick": {
+          "critical-failure": "La potion est repartie dans l'étal, et l'amitié avec elle.",
+          "failure": "La potion reste sur l'étal, et la compagnie repart sans elle."
         }
       }
     },
@@ -6531,7 +6631,7 @@
     "lt-parley": {
       "nodes": {
         "start": {
-          "text": "Un messager apporte un billet plié : {lieutenant} veut parler, seul, près de la vieille borne. Quand la compagnie arrive, {lieutenant} l’attend assis, sans arme, l’air las. « Je n’ai pas choisi ce maître. Peut-être pouvons-nous nous aider. »",
+          "text": "Un messager apporte un billet plié : {lieutenant} veut parler, sans escorte, près de la vieille borne. Quand la compagnie arrive, {lieutenant} attend sur la borne, sans arme, l’air las. « Je n’ai pas choisi ce maître. Peut-être pouvons-nous nous aider. »",
           "options": {
             "listen": "Écouter et offrir une porte de sortie",
             "seize": "Saisir l’occasion et faire un prisonnier",
@@ -8176,7 +8276,7 @@
               "critical-failure": "Le signe s’efface avant que quiconque y comprenne quelque chose. Une mauvaise nuit."
             },
             "pray": {
-              "critical-success": "{actor} rendort tout le monde et veille seul. On se souvient du signe, sans le craindre.",
+              "critical-success": "{actor} rendort tout le monde et veille jusqu'au matin. On se souvient du signe, sans le craindre.",
               "success": "La nuit passe calmement après le signe. Personne n’en parle au matin.",
               "failure": "Le signe est vu. La nuit est longue.",
               "critical-failure": "La peur se répand autour du feu. Personne ne veut parler de ce qu’il a vu."
@@ -16331,7 +16431,7 @@
           "text": "La bouilloire siffle sur les pierres, et il y a juste assez de thé pour deux. {actor} et {other} se sont à peine adressé la parole depuis des jours, et tout le monde l'a remarqué. Ce soir, personne d'autre ne veille. Les deux tasses attendent côte à côte sur une pierre plate. Il faudra bien que quelqu'un fasse le premier geste.",
           "options": {
             "talk": "Servir deux tasses et en tendre une",
-            "rest": "Boire seul et aller se coucher"
+            "rest": "Boire sa tasse et aller se coucher"
           },
           "outcomes": {
             "talk": {
@@ -17592,7 +17692,7 @@
     "cast-rival-showdown-ford": {
       "nodes": {
         "start": {
-          "text": "À un gué, dans le gris du matin, {npc} attend seul sur l’autre rive, lame au clair. Il n’y a plus de ruse à jouer ni de route à disputer : tout se règle ici, d’une façon ou d’une autre. {actor} s’avance dans le courant à sa rencontre. L’eau est froide et bruyante.",
+          "text": "À un gué, dans le gris du matin, {npc} attend sur l’autre rive, sans escorte, lame au clair. Il n’y a plus de ruse à jouer ni de route à disputer : tout se règle ici, d’une façon ou d’une autre. {actor} s’avance dans le courant à sa rencontre. L’eau est froide et bruyante.",
           "options": {
             "strike": "Se battre jusqu’au bout",
             "spare": "Vaincre {npc} et lui laisser la vie",
@@ -17636,7 +17736,7 @@
     "cast-rival-showdown-camp": {
       "nodes": {
         "start": {
-          "text": "À la nuit tombée, {npc} entre seul dans le camp de la compagnie et s’assoit de l’autre côté du feu sans rien demander. Le couteau à sa ceinture joue dans son fourreau. Tout le monde sait comment les choses ont tourné jusqu’ici, et qu’elles ne peuvent pas continuer ainsi. {actor} pose son bol et attend.",
+          "text": "À la nuit tombée, {npc} entre sans escorte dans le camp de la compagnie et s’assoit de l’autre côté du feu sans rien demander. Le couteau à sa ceinture joue dans son fourreau. Tout le monde sait comment les choses ont tourné jusqu’ici, et qu’elles ne peuvent pas continuer ainsi. {actor} pose son bol et attend.",
           "options": {
             "strike": "Régler cela par l’acier",
             "spare": "Convaincre {npc} de partir pour de bon",
@@ -17650,7 +17750,7 @@
               "critical-failure": "Un coup de pommeau à la tête, et {actor} s’effondre. {npc} a disparu avant que quiconque atteigne le feu."
             },
             "spare": {
-              "critical-success": "{actor} parle longtemps et sans détour, et {npc} finit par rire, fatigué, et raconte ce que réserve la route. Le départ se fait sans inimitié.",
+              "critical-success": "{actor} parle longtemps et sans détour, et {npc} finit par rire, d’un rire las, et raconte ce que réserve la route. Le départ se fait sans inimitié.",
               "success": "{actor} offre une issue, et {npc} la prend. Le départ se fait en vie, et le camp respire.",
               "failure": "{npc} n’entend rien qui vaille et repart plus en colère qu’à son arrivée. La querelle continue.",
               "critical-failure": "La discussion tourne à la dispute, tout le camp l’entend, et au matin toute la route aussi. La compagnie passe pour mesquine, et le sait."
@@ -18940,7 +19040,7 @@
     "thread-goal-setback-3": {
       "nodes": {
         "start": {
-          "text": "{TheFigure} est sous les verrous dans un bourg, accusé d’avoir volé les cartes mêmes qui mènent au but : {aim}. Sans cette aide, le chemin est perdu. Un magistrat entend l’affaire à midi, et l’accusateur est un homme bien vêtu, au sourire facile. La compagnie pourrait plaider pour l’accusé, ou prouver que l’accusateur ment. {actor} se fraie un chemin dans la foule.",
+          "text": "{TheFigure} est sous les verrous dans un bourg : on lui reproche d’avoir volé les cartes mêmes qui mènent au but : {aim}. Sans cette aide, le chemin est perdu. Un magistrat entend l’affaire à midi, et l’accusateur est un homme bien vêtu, au sourire facile. La compagnie pourrait plaider cette cause, ou prouver que l’accusateur ment. {actor} se fraie un chemin dans la foule.",
           "options": {
             "plead": "Plaider pour l’accusé",
             "expose": "Prouver que l’accusateur ment"
@@ -20311,7 +20411,7 @@
           "options": {
             "g-promise": "« On peut être bons tous les deux. Au prochain combat, côte à côte. »",
             "g-press": "« Dis ce qui te gêne vraiment. »",
-            "g-silent": "« Je reste assis là. »",
+            "g-silent": "« Je ne bouge pas d’ici. »",
             "g-leave": "« Un autre soir. »"
           },
           "outcomes": {
@@ -21520,7 +21620,7 @@
       ],
       "announce-duel-sacrifice": [
         "{villain} jette {lieutenant} en travers du chemin de la compagnie et recule derrière ce rempart.",
-        "{lieutenant} tombe, envoyé à la mort par {villain} pour gagner un instant.",
+        "{villain} envoie {lieutenant} à la mort pour gagner un instant.",
         "{villain} sacrifie {lieutenant} sans un regard."
       ],
       "announce-duel-turn": [
@@ -21767,7 +21867,7 @@
       ],
       "announce-betrayal": [
         "Trahison ! {actor} a tourné le dos à la lumière, et la confrérie saigne !",
-        "Malheur ! Le lien est rompu, et {actor} prend seul la route sombre !"
+        "Malheur ! Le lien est rompu, et {actor} choisit la route sombre !"
       ],
       "announce-traitor": [
         "Trahison dévoilée ! {npc} jette le masque et rejoint l'ennemi !",
@@ -22477,7 +22577,7 @@
     "mountain": [
       "le col de la Dent-du-Loup",
       "les Flèches grises",
-      "le Cornenuée",
+      "la Cornenuée",
       "la crête du Dos-de-Fer",
       "la selle du Berger",
       "le pic Creux",
@@ -22698,12 +22798,12 @@
         "Des ouvriers qui ont bâti les murs de l'ennemi viennent boire ici parfois. Ils disent avoir laissé une porte dont ils n'ont jamais parlé."
       ],
       "insideAlly": [
-        "Le mois dernier, quelqu'un qui sert {villain} a bu seul ici, et a parlé de partir.",
+        "Le mois dernier, quelqu'un qui sert {villain} a trop bu ici, et a parlé de partir.",
         "On dit que ceux qui entourent {villain} ne servent pas tous de bon cœur, et que l'un d'eux écrit à sa famille."
       ],
       "lieutenant": [
         "Un nom revient deux fois dans la soirée : celui qui exécute les ordres pour {villain}. On baisse la voix pour le dire.",
-        "On dit qu'en vérité {villain} n'agit jamais seul, et qu'un bras droit a été vu sur les routes du coin."
+        "On dit qu'en vérité {villain} n'agit jamais sans aide, et qu'un bras droit a été vu sur les routes du coin."
       ],
       "truePlan": [
         "Un greffier affirme que les ordres donnés par {villain} n'ont aucun sens, sauf si le but est tout autre.",
@@ -23303,8 +23403,39 @@
     },
     "fire": [
       "La compagnie établit son camp pour la nuit, et deux de ses membres veillent près du feu.",
-      "La nuit tombe sur le camp. Près du feu, deux membres de la compagnie ne sont pas prêts à dormir."
-    ]
+      "La nuit tombe sur le camp. Près du feu, deux membres de la compagnie ne sont pas prêts à dormir.",
+      "Les sacs sont posés, la marmite est vide, et deux membres de la compagnie sont encore près des braises.",
+      "Le camp se tait, une couverture après l'autre. Près du feu, il reste deux voix.",
+      "Il est tard, et la garde n'est pas encore choisie. Deux membres de la compagnie regardent les mêmes flammes."
+    ],
+    "closing": {
+      "critical-success": [
+        "Près du feu, quelque chose s'est apaisé pour de bon.",
+        "Le feu pourrait s'éteindre : personne ici n'a froid.",
+        "Quelque chose qui durait depuis trop longtemps vient de finir, et personne ne le regrettera."
+      ],
+      "success": [
+        "La conversation finit mieux qu'elle n'a commencé.",
+        "On laisse mourir le feu, sans hâte d'aller dormir.",
+        "Rien n'est réglé, peut-être, mais c'est dit, et c'est moins lourd à porter."
+      ],
+      "failure": [
+        "La conversation s'arrête là où elle a commencé, ou un peu plus mal.",
+        "Une bûche s'effondre dans le feu, et cela met fin à la conversation.",
+        "Chacun retourne à sa couverture, le dernier mot encore en tête."
+      ],
+      "critical-failure": [
+        "La conversation finit plus froide que la nuit.",
+        "Le reste du camp fait semblant de dormir.",
+        "Le feu brûle encore, mais plus personne n'est assis autour."
+      ],
+      "auto": [
+        "Le feu baisse, et la conversation avec lui.",
+        "Quelqu'un remet une branche au feu, et on en reste là.",
+        "La nuit reprend son silence.",
+        "Il y a des choses qu'on laisse pour un autre soir."
+      ]
+    }
   },
   "clues": {
     "clue-lantern-widow-weakness": {
@@ -23935,21 +24066,21 @@
       "On se dit au revoir, et la compagnie reprend la route.",
       "La compagnie prend congé et quitte {place}.",
       "Les voix s'éteignent derrière la compagnie tandis qu'elle quitte {place}.",
-      "On se serre la main, ou pas, et la compagnie poursuit sa route.",
+      "La compagnie fait un dernier signe et poursuit sa route.",
       "La compagnie laisse ces gens à leur vie, et {place} à la sienne."
     ],
     "discovery": [
-      "La compagnie laisse l'endroit comme elle l'a trouvé, ou presque, et repart.",
-      "Avec ce qu'elle a trouvé, ou sans, la compagnie quitte {place}.",
+      "La compagnie rend l'endroit à son silence, et repart.",
+      "La compagnie secoue la poussière et quitte {place}.",
       "La compagnie jette un dernier regard, puis laisse {place} derrière elle.",
       "La route appelle de nouveau, et la compagnie quitte {place}.",
       "La compagnie reprend ses sacs et continue à travers {place}."
     ],
     "investigation": [
       "Il n'y a plus rien à apprendre ici ; la compagnie quitte {place}.",
-      "La compagnie clôt l'affaire, autant qu'elle le peut, et repart.",
+      "La compagnie range ses notes et repart.",
       "En repensant à ce qu'elle a vu, la compagnie quitte {place}.",
-      "La compagnie quitte {place} avec plus de questions qu'à son arrivée, ou moins.",
+      "La compagnie en parle tout le long du chemin, et laisse {place} derrière elle.",
       "La compagnie tourne le dos à l'endroit et reprend la route."
     ],
     "journey": [
@@ -23966,7 +24097,7 @@
       "La compagnie repart, en regardant derrière elle plus qu'avant."
     ],
     "rest": [
-      "Reposée ou non, la compagnie reprend la route.",
+      "La halte est finie, et la compagnie reprend la route.",
       "La compagnie quitte son abri et s'avance dans {place}.",
       "Le feu est éteint, les sacs sont noués, et la compagnie s'en va.",
       "Après un dernier étirement, la compagnie laisse l'abri derrière elle."
@@ -23977,7 +24108,7 @@
       "La compagnie panse ses plaies et laisse {place} derrière elle."
     ],
     "recruit": [
-      "La compagnie reprend la route, peut-être plus tout à fait la même.",
+      "La compagnie reprend la route, et l'on ne parle que de cette rencontre.",
       "La compagnie quitte {place}, en repensant au visage croisé là-bas.",
       "La route appelle, et la compagnie répond."
     ],
@@ -24003,70 +24134,112 @@
     "dawn": {
       "clear": [
         "L'aube se lève, claire et froide, sur {place}.",
-        "La première lumière monte, pâle et nette."
+        "La première lumière monte, pâle et nette.",
+        "Les oiseaux sont levés avant la compagnie, et plus bruyants.",
+        "La rosée est froide, et le ciel déjà bleu pâle."
       ],
       "rain": [
-        "Une aube grise, et une pluie fine qui ne cesse pas depuis le petit matin."
+        "Une aube grise, et une pluie fine qui ne cesse pas depuis le petit matin.",
+        "De la pluie à l'aube, douce et têtue, s'égoutte de chaque branche.",
+        "Le jour commence sans lever de soleil : des nuages, et la pluie sur {place}."
       ],
       "fog": [
-        "À l'aube, la brume est si épaisse que la compagnie voit à peine l'arbre suivant."
+        "À l'aube, la brume est si épaisse que la compagnie voit à peine l'arbre suivant.",
+        "La brume emplit les creux au point du jour, et les bruits viennent de nulle part.",
+        "Le soleil se lève quelque part derrière la brume, et personne ne saurait dire où."
       ],
       "storm": [
-        "L'aube arrive avec le tonnerre, et le vent est assez fort pour déséquilibrer qui grimpe."
+        "L'aube arrive avec le tonnerre, et le vent est assez fort pour déséquilibrer qui grimpe.",
+        "L'orage n'a pas attendu le soleil : le vent et les éclairs saluent le matin.",
+        "L'aube n'est qu'une ligne grise sous un orage noir, et le vent tire sur les capes."
       ],
       "snow": [
-        "De la neige à l'aube, profonde et fraîche : chaque pas est pénible, et trouver à manger le sera plus encore."
+        "De la neige à l'aube, profonde et fraîche : chaque pas est pénible, et trouver à manger le sera plus encore.",
+        "La neige a recouvert toutes les traces pendant la nuit, et il en tombe encore avec l'aube.",
+        "La première lumière est bleue sur la neige, et le froid entre dans chaque gant."
       ]
     },
     "day": {
       "clear": [
         "La journée est lumineuse sur {place}.",
-        "Le soleil est haut, et l'air est immobile."
+        "Le soleil est haut, et l'air est immobile.",
+        "Le ciel est dégagé, et les ombres sont courtes.",
+        "Un vent léger, quelques nuages : un beau jour pour être ailleurs."
       ],
-      "rain": ["Il pleut sans relâche, et tout est mouillé."],
+      "rain": [
+        "Il pleut sans relâche, et tout est mouillé.",
+        "La pluie tombe sur {place}, droite et patiente.",
+        "La pluie va et vient, et la route brille comme une rivière."
+      ],
       "fog": [
-        "Même à midi, la brume est épaisse : difficile de voir à plus de quelques pas."
+        "Même à midi, la brume est épaisse : difficile de voir à plus de quelques pas.",
+        "Toute la journée, des formes vont et viennent dans la brume.",
+        "La brume ne s'est pas levée : on parle plus bas sans savoir pourquoi."
       ],
       "storm": [
-        "Un orage balaie {place}, et le vent fait de chaque escalade et chaque saut un pari."
+        "Un orage balaie {place}, et le vent fait de chaque escalade et chaque saut un pari.",
+        "Le ciel est devenu noir en plein jour, et le vent jette la pluie comme du gravier.",
+        "Le tonnerre roule de colline en colline, et l'orage plie les arbres."
       ],
       "snow": [
-        "La neige tombe tout le jour, et le froid mord ; la nourriture sera difficile à trouver ici."
+        "La neige tombe tout le jour, et le froid mord ; la nourriture sera difficile à trouver ici.",
+        "La neige étouffe chaque pas, et il n'y a rien à cueillir dessous.",
+        "Du blanc à perte de vue : la neige a tout recouvert."
       ]
     },
     "dusk": {
       "clear": [
         "Le crépuscule tombe, rouge et or, sur {place}.",
-        "La lumière décline, et les ombres s'allongent."
+        "La lumière décline, et les ombres s'allongent.",
+        "Le soleil a presque disparu, et les oiseaux rentrent en file.",
+        "Le soir est doux, et la première étoile est là."
       ],
       "rain": [
-        "Le crépuscule, et une pluie froide qui traverse tous les manteaux."
+        "Le crépuscule, et une pluie froide qui traverse tous les manteaux.",
+        "Le jour finit sous la pluie, et les flaques gardent la dernière lumière.",
+        "Le soir vient tôt sous la pluie, gris sur gris."
       ],
       "fog": [
-        "Au crépuscule, la brume monte du sol, et les formes se brouillent à quelques pas."
+        "Au crépuscule, la brume monte du sol, et les formes se brouillent à quelques pas.",
+        "La brume s'épaissit à mesure que la lumière s'en va, et la route se réduit à quelques pas.",
+        "Le soir et la brume se confondent, et chaque arbre ressemble à quelqu'un qui attend."
       ],
       "storm": [
-        "Un orage éclate au crépuscule ; le vent arrache tout à qui tente de courir ou de grimper."
+        "Un orage éclate au crépuscule ; le vent arrache tout à qui tente de courir ou de grimper.",
+        "La dernière lumière s'éteint derrière l'orage, et le vent se lève.",
+        "Les éclairs remplacent le soleil couchant : l'orage est là pour la soirée."
       ],
       "snow": [
-        "La neige tombe avec le crépuscule, et le froid rend plus dure chaque tâche au dehors."
+        "La neige tombe avec le crépuscule, et le froid rend plus dure chaque tâche au dehors.",
+        "La neige prend la dernière lueur rouge, et le froid se resserre.",
+        "Le soir tombe avec la neige, sans un bruit."
       ]
     },
     "night": {
       "clear": [
-        "C'est la nuit, claire et étoilée ; bonne pour passer inaperçu, mauvaise pour tout le reste."
+        "C'est la nuit, claire et étoilée ; bonne pour passer inaperçu, mauvaise pour tout le reste.",
+        "La nuit est claire sur {place}, et les étoiles donnent juste assez de lumière pour douter.",
+        "Une nuit sèche et silencieuse : chaque pas s'entend, et chaque ombre est une cachette."
       ],
       "rain": [
-        "C'est la nuit, et la pluie couvre chaque bruit ; difficile de bien faire quoi que ce soit dans le noir."
+        "C'est la nuit, et la pluie couvre chaque bruit ; difficile de bien faire quoi que ce soit dans le noir.",
+        "De la pluie dans la nuit, et pas une étoile pour se guider.",
+        "La nuit goutte et bruisse, et nul ne distingue la pluie des pas."
       ],
       "fog": [
-        "La nuit et la brume ensemble : la compagnie voit à peine ses propres mains."
+        "La nuit et la brume ensemble : la compagnie voit à peine ses propres mains.",
+        "La brume a avalé la nuit, et une lanterne n'éclaire que la brume.",
+        "La nuit, et de la brume jusqu'aux yeux : on marche une main devant soi."
       ],
       "storm": [
-        "Un orage dans la nuit, éclairs et vent : rien n'est facile dans le noir, surtout pas grimper."
+        "Un orage dans la nuit, éclairs et vent : rien n'est facile dans le noir, surtout pas grimper.",
+        "La nuit appartient à l'orage : noire, puis blanche, puis noire encore.",
+        "Le vent hurle dans le noir, et chaque éclair de l'orage aveugle un peu plus."
       ],
       "snow": [
-        "La nuit et la neige qui tombe : le noir, le froid, et rien à manger."
+        "La nuit et la neige qui tombe : le noir, le froid, et rien à manger.",
+        "La neige tombe dans le noir, et la nuit en est presque pâle.",
+        "Une nuit de neige : le froid seul est éveillé."
       ]
     }
   },
@@ -24700,6 +24873,28 @@
       "leg": "La riposte atteint {actor} à la jambe, et chaque pas coûte désormais.",
       "arm": "{actor} prend la riposte sur le bras, et le prochain coup viendra moins vite.",
       "head": "{actor} prend la riposte en pleine tête, et le monde tangue un instant."
+    },
+    "exchangeWords": {
+      "critical-success": [
+        "{actor} trouve le mot qui manquait, et {villain} ne s'y attendait pas. Le silence qui suit dit tout.",
+        "{actor} parle, et jusque dans son propre camp, on regarde {villain} autrement.",
+        "{villain} cherche une réponse, et rien ne vient. {actor} a touché juste."
+      ],
+      "success": [
+        "{actor} soutient le regard de l'ennemi sans céder un pouce. {villain} baisse les yeux en premier.",
+        "{actor} parle, et les mots portent. {villain} y perd un peu de sa belle assurance.",
+        "{villain} interrompt, un instant trop tard : {actor} a pu tout dire, et chacun l'a entendu."
+      ],
+      "failure": [
+        "{villain} retourne l'argument, et {actor} reste sans réponse.",
+        "{actor} dit un mot de trop, et l'ennemi saute dessus.",
+        "{actor} parle bien, mais personne n'écoute plus. {villain} agit déjà."
+      ],
+      "critical-failure": [
+        "{actor} dévoile ce qu'il fallait taire, et {villain} sourit. La compagnie flanche.",
+        "{actor} parle dans le vide, et l'ennemi rit à pleine gorge. Tout ce qui suit va de travers.",
+        "{villain} laisse parler {actor} jusqu'au bout, puis défait tout en une phrase."
+      ]
     }
   },
   "costs": {
@@ -24710,7 +24905,7 @@
         "Un enfant bouscule {actor} et file en riant, avec {theItem}."
       ],
       "heavy": [
-        "Le pire vient ensuite : on a volé {theItem}, le bien le plus précieux de la compagnie.",
+        "Le pire vient ensuite : on a volé {theItem}, et le voleur est déjà loin.",
         "Quelqu’un guettait justement ce moment, et emporte {theItem} sans laisser de trace.",
         "Quand {actor} cherche {theItem}, la sangle a été tranchée net. Plus rien."
       ],
@@ -24727,8 +24922,8 @@
       ],
       "heavy": [
         "Un craquement qui serre le cœur : rien n’aurait dû briser {theItem}, et pourtant tout est en morceaux.",
-        "{actor} amortit la chute, mais rien ne sauve {theItem}. Une chose rare s’est perdue pour de bon.",
-        "Le pire bruit de la journée n’est pas un cri, mais le craquement qui met fin à {theItem}."
+        "{actor} amortit la chute, mais rien ne sauve {theItem}. La perte est lourde.",
+        "Le pire bruit de la journée n’est pas un cri, mais un craquement. Il ne reste que des morceaux : c’en est fini pour {theItem}."
       ],
       "purse": [
         "La bourse se déchire dans la chute, et les pièces roulent dans le noir.",
@@ -24744,7 +24939,7 @@
       "heavy": [
         "Pour sauver sa peau, la compagnie abandonne {theItem}. Cela fait plus mal qu’une blessure.",
         "La compagnie abandonne {theItem} sur le terrain de la fuite. Quelqu’un d’autre en profitera.",
-        "Pas le temps de choisir : {actor} lâche {theItem}, et le trésor est perdu."
+        "Pas le temps de choisir : {actor} lâche {theItem}, et y repensera longtemps."
       ],
       "purse": [
         "Dans la fuite, une bourse tombe et reste là où elle est tombée.",
@@ -24758,7 +24953,7 @@
         "On confisque {theItem}, et on conseille à la compagnie de s’estimer heureuse."
       ],
       "heavy": [
-        "Ceux qui en ont le droit saisissent {theItem}, ce que la compagnie possédait de plus beau.",
+        "Ceux qui en ont le droit saisissent {theItem}, et l'inscrivent dans un registre.",
         "Ils savent exactement quoi prendre : {theItem}. Aucune supplique n’y changera rien.",
         "L’amende, c’est {theItem}, et {actor} pâlit en comprenant ce que cela coûte."
       ],
@@ -24771,7 +24966,9 @@
       "light": [
         "La nouvelle de la bévue parvient à {npc}, qui gardera désormais ses distances avec la compagnie.",
         "{npc} apprend ce qui s’est passé et ne dit rien, ce qui en dit assez.",
-        "Quelque part, {npc} secoue la tête en apprenant la nouvelle."
+        "Quelque part, {npc} secoue la tête en apprenant la nouvelle.",
+        "{npc} faisait confiance à la compagnie, et le regrette un peu.",
+        "La nouvelle voyage jusque chez {npc}, et tombe mal."
       ],
       "heavy": [
         "La nouvelle parvient à {npc}, et c’en est trop : toute bienveillance s’est envolée.",
@@ -24795,12 +24992,21 @@
       "light": [
         "L’histoire se répand, et elle ne flatte pas la compagnie.",
         "Les gens parlent, et ce qu’ils disent de la compagnie n’a rien d’aimable.",
-        "Le soir venu, le récit a grossi de bouche en bouche, et la compagnie y fait piètre figure."
+        "Le soir venu, le récit a grossi de bouche en bouche, et la compagnie y fait piètre figure.",
+        "Quelqu'un en fait une chanson, et ce n'est pas une chanson de héros.",
+        "Deux colporteurs ont tout vu, et les colporteurs parlent.",
+        "Quelques têtes se secouent au passage de la compagnie.",
+        "La compagnie entend rire dans son dos, et ne se retourne pas."
       ],
       "heavy": [
         "Le récit court devant la compagnie : les portes pourraient bien s'ouvrir moins volontiers désormais.",
         "C’est le genre d’histoire qui suit une compagnie pendant des années. On s’en souviendra.",
-        "Le nom de la compagnie est traîné dans la boue, et toutes les tavernes de la route l’entendront."
+        "Le nom de la compagnie est traîné dans la boue, et toutes les tavernes de la route l’entendront.",
+        "Au village suivant, des enfants jouent déjà la scène, et personne ne veut faire la compagnie.",
+        "Ceux qui vantaient la compagnie changent maintenant de sujet.",
+        "Même un ami de la compagnie aurait du mal à défendre ce qu'on a vu ici.",
+        "L'histoire voyage plus vite qu'un cheval, et noircit à chaque étape.",
+        "Quelqu'un met tout par écrit, avec les noms. C'est bien le pire."
       ]
     }
   },
@@ -26463,97 +26669,156 @@
       "Warrior": [
         "{name} dégage son épée du fourreau, par habitude.",
         "{name} lit le terrain comme un champ de bataille : où se tenir, où se replier.",
-        "{name} fait rouler une épaule raide et attend les ennuis."
+        "{name} fait rouler une épaule raide et attend les ennuis.",
+        "{name} compte les lames en vue, et ne dit rien.",
+        "{name} éprouve le sol du bout de la botte avant de s'y fier.",
+        "{name} resserre une sangle déjà bien serrée."
       ],
       "Mage": [
         "{name} sent la trame de la magie ici, mince et effilochée.",
         "{name} murmure un mot, et une faible lueur répond.",
-        "{name} tourne une page de son grimoire, en quête de quelque chose d'utile."
+        "{name} tourne une page de son grimoire, en quête de quelque chose d'utile.",
+        "{name} trace un signe dans l'air, et le regarde s'effacer trop vite.",
+        "{name} marmonne une date, un nom, puis chasse cette pensée.",
+        "{name} garde un doigt sur une page, au cas où."
       ],
       "Rogue": [
         "{name} a déjà repéré deux sorties et une entrée.",
         "{name} se glisse dans l'ombre sans que personne ne le remarque.",
-        "{name} soupèse du regard chaque bourse en vue, par habitude."
+        "{name} soupèse du regard chaque bourse en vue, par habitude.",
+        "{name} sourit devant une serrure qui n'en vaut pas la peine.",
+        "{name} marche un peu en retrait, là où personne ne regarde.",
+        "{name} fait tourner une pièce entre deux doigts et observe les visages."
       ],
       "Cleric": [
         "{name} bénit la compagnie à voix basse.",
         "{name} sent que les dieux surveillent l'endroit, et pas avec bienveillance.",
-        "{name} vérifie les bandages de sa besace, au cas où."
+        "{name} vérifie les bandages de sa besace, au cas où.",
+        "{name} récite du bout des lèvres une prière qui a déjà servi.",
+        "{name} regarde chacun à tour de rôle, comme on compte un troupeau.",
+        "{name} allume un bout de cierge, pour ceux qui sont passés ici avant."
       ],
       "Ranger": [
         "{name} s'agenouille pour lire les traces dans la boue.",
         "{name} goûte le vent et fronce les sourcils.",
-        "{name} bande son arc sans un mot."
+        "{name} bande son arc sans un mot.",
+        "{name} montre une brindille cassée, puis la direction qu'elle indique.",
+        "{name} écoute les oiseaux, et l'endroit où ils se sont tus.",
+        "{name} marque un arbre d'une encoche, pour pouvoir revenir."
       ],
       "Paladin": [
         "{name} redresse les épaules, comme si l'endroit était une épreuve.",
         "{name} touche le symbole sacré de sa cuirasse.",
-        "{name} rappelle à chacun, doucement, pourquoi la compagnie est là."
+        "{name} rappelle à chacun, doucement, pourquoi la compagnie est là.",
+        "{name} se campe sur ses deux pieds, et les autres se redressent.",
+        "{name} répète une phrase d'un vieux serment, pour personne en particulier.",
+        "{name} cherche des yeux qui, ici, aurait besoin d'aide en premier."
       ],
       "Barbarian": [
         "{name} inspire profondément, comme une bête flairant sa proie.",
         "{name} sourit et soupèse une arme lourde.",
-        "{name} grogne quelque chose à propos de bavardages inutiles."
+        "{name} grogne quelque chose à propos de bavardages inutiles.",
+        "{name} chasse une pierre du pied et semble s'en trouver mieux.",
+        "{name} chantonne un air du pays, très faux.",
+        "{name} demande qui il faut frapper, et attend la réponse."
       ],
       "Bard": [
         "{name} fredonne quelques mesures qui vont un peu trop bien à l'endroit.",
         "{name} cherche déjà quelqu'un à qui parler.",
-        "{name} accorde une corde de luth, et écoute l'écho."
+        "{name} accorde une corde de luth, et écoute l'écho.",
+        "{name} cherche déjà une rime pour tout cela.",
+        "{name} raconte le début d'une histoire, et garde la fin pour plus tard.",
+        "{name} imite la voix de la dernière auberge, et quelqu'un rit."
       ],
       "Druid": [
         "{name} pose la paume sur un arbre et écoute ce qu'il raconte.",
         "{name} remarque quelles plantes poussent ici, et lesquelles ne poussent pas.",
-        "{name} sent venir la pluie avant tout le monde."
+        "{name} sent venir la pluie avant tout le monde.",
+        "{name} écarte un escargot du chemin avant de continuer.",
+        "{name} émiette un peu de terre et la sent.",
+        "{name} répond à une corneille, et la corneille semble satisfaite."
       ]
     },
     "stakes": {
       "social": [
         "Un mot de travers ici pourrait fermer une porte pour de bon.",
         "Ce qui se dit ici ira plus loin que la compagnie.",
-        "Quelqu'un ici en sait plus que ce qui se dit ; reste à savoir ce que coûtera de l'apprendre.",
-        "Une amitié nouée ici pourrait compter plus tard. Une inimitié aussi."
+        "Quelqu'un ici en sait plus qu'il n'en est dit ; reste à savoir ce qu'il en coûtera de l'apprendre.",
+        "Une amitié nouée ici pourrait compter plus tard. Une inimitié aussi.",
+        "On se souvient plus longtemps du ton que des mots.",
+        "Tout le monde écoute ici, même les regards qui se détournent.",
+        "La bonne question ouvrirait plus d'une porte.",
+        "La patience vaut peut-être mieux ici que l'éloquence."
       ],
       "encounter": [
         "Si cela tourne mal, il n'y aura pas de retour facile.",
         "Le sang pourrait couler ici, et pas seulement celui de l'ennemi.",
         "Quoi qu'il arrive, la route qui suit en dépend.",
-        "L'acier ou les mots : la compagnie doit choisir, et vite."
+        "L'acier ou les mots : la compagnie doit choisir, et vite.",
+        "Personne ici ne compte reculer en premier.",
+        "Avant chaque combat, il y a un instant où l'on peut encore l'éviter. C'est cet instant.",
+        "Le premier geste dira comment ira la suite.",
+        "Perdre son sang-froid ici, c'est perdre bien davantage."
       ],
       "discovery": [
         "Ce que la compagnie découvrira ici pourrait changer la route à venir.",
         "Quelque chose ici mérite d'être su ; reste à savoir ce que cela coûtera.",
         "Un pas maladroit ici gâcherait ce que la patience révélerait.",
-        "Il y a ici plus qu'il n'y paraît."
+        "Il y a ici plus qu'il n'y paraît.",
+        "Quelqu'un voulait que cet endroit soit oublié.",
+        "Les vieilles choses ne se livrent pas aux gens pressés.",
+        "La dernière visite, ici, n'a pas fini ce qu'elle avait commencé.",
+        "Ce n'est peut-être rien. C'est rarement le cas."
       ],
       "investigation": [
         "La vérité est là, quelque part, sous les mensonges et la poussière.",
         "Qu'un détail échappe ici, et la piste pourrait refroidir.",
         "Chaque réponse trouvée ici mènera à une question plus dure.",
-        "Quelqu'un s'est donné beaucoup de mal pour cacher ce qui s'est passé ici."
+        "Quelqu'un s'est donné beaucoup de mal pour cacher ce qui s'est passé ici.",
+        "La plus petite chose qui n'est pas à sa place : voilà ce qu'il faut chercher.",
+        "Quelqu'un compte bien que la compagnie ne cherche pas plus loin.",
+        "Un mensonge laisse toujours dépasser un coin.",
+        "La réponse était là hier ; elle n'y sera peut-être plus demain."
       ],
       "rest": [
         "Une halte ici pourrait réparer ce que la route a brisé, si la nuit le permet.",
         "Même une heure tranquille se mérite sur cette route.",
         "Ce que la compagnie fera de cette pause pourrait compter plus qu'il n'y paraît.",
-        "Les mains fatiguées font des erreurs ; c'est le moment de les éviter."
+        "Les mains fatiguées font des erreurs ; c'est le moment de les éviter.",
+        "La route sera encore là au matin.",
+        "Le silence est devenu rare ; il serait dommage de le gâcher.",
+        "Certaines blessures ne se montrent qu'à l'arrêt.",
+        "Personne n'avoue sa fatigue, et tout le monde la voit."
       ],
       "journey": [
         "La route qui s'ouvre ne pardonne pas un mauvais tournant.",
         "Chaque heure perdue ici est une heure gagnée pour l'adversaire.",
         "Le passage est là, pour qui le trouvera en premier.",
-        "Perdre le chemin ici coûterait à la compagnie plus que du temps."
+        "Perdre le chemin ici coûterait à la compagnie plus que du temps.",
+        "La carte dit une chose, et le terrain une autre.",
+        "Le chemin facile et le chemin sûr ne sont pas le même.",
+        "D'autres ont tenté de passer ici, et certains y sont encore.",
+        "Faire demi-tour coûterait cher, et continuer aussi, peut-être."
       ],
       "twist": [
         "Rien ici n'est ce que la compagnie attendait.",
         "Ce que la compagnie croyait ce matin pourrait ne pas tenir jusqu'au soir.",
         "Le sol a bougé sous les pieds de la compagnie ; sa réponse comptera.",
-        "Quelqu'un mène une partie plus longue que la compagnie ne le savait."
+        "Quelqu'un mène une partie plus longue que la compagnie ne le savait.",
+        "Tout ce que la compagnie a appris est à revoir.",
+        "Quelqu'un savait, et n'a rien dit.",
+        "Ce n'est pas le moment d'être surpris.",
+        "L'histoire vient de changer de camp."
       ],
       "recruit": [
         "Le sort d'une personne inconnue pourrait se lier à celui de la compagnie, si la compagnie le permet.",
         "Un nouveau visage pourrait être une lame de plus aux côtés de la compagnie, ou un souci de plus.",
         "La confiance donnée ici pourrait être rendue, ou trahie.",
-        "La compagnie n'est plus aussi nombreuse qu'avant ; quelqu'un ici pourrait y remédier."
+        "La compagnie n'est plus aussi nombreuse qu'avant ; quelqu'un ici pourrait y remédier.",
+        "Il reste une place près du feu, et ce n'est jamais rien de l'offrir.",
+        "On ne croise pas la route de la compagnie pour rien.",
+        "Une compagnie, c'est aussi ceux qu'elle n'a pas laissés derrière elle.",
+        "Les premières impressions trompent souvent, dans un sens comme dans l'autre."
       ]
     }
   }

@@ -33,6 +33,13 @@ export const DUEL_ACTIONS: readonly DuelAction[] = [
   'turn',
 ];
 
+/** The actions of an adversary who gives up the fight. */
+const YIELDING: ReadonlySet<DuelAction> = new Set([
+  'flee',
+  'bargain',
+  'surrender',
+]);
+
 /** Fates a victory may give when the villain's data names none. */
 export const DEFAULT_FATES: readonly VillainFate[] = [
   'taken',
@@ -130,12 +137,17 @@ export const wear = (
   const next = { ...duel, actions: [...duel.actions] };
   next.exchanges += 1;
   if (outcome === 'auto') return next;
+  // Rules 33: neither the opening blow nor a missed one ends the fight for the adversary.
+  const sound = (state.rules ?? 0) >= 33;
   const base = t.wear[outcome];
   if (outcome === 'success' || outcome === 'critical-success') {
     let by = base.foe;
     if (foundOfKind(campaign, state, 'weakness')) by += t.weaknessWear;
     if (wardActive(campaign, state)) by -= t.wardWear;
-    next.foe = Math.max(0, next.foe - Math.max(1, by));
+    next.foe = Math.max(
+      sound && next.exchanges === 1 ? 1 : 0,
+      next.foe - Math.max(1, by),
+    );
     next.company = Math.max(0, next.company - base.company);
     return next;
   }
@@ -147,7 +159,7 @@ export const wear = (
           `${campaign.seed}:duel:${state.arc}:${next.exchanges}:wear`,
         ).int(t.failureFoeWear + 1)
       : 0;
-  next.foe = Math.max(0, next.foe - base.foe - chip);
+  next.foe = Math.max(sound ? 1 : 0, next.foe - base.foe - chip);
   return next;
 };
 
@@ -196,21 +208,31 @@ export const turnable = (campaign: Campaign, state: CampaignState) =>
 
 /**
  * What the adversary does after an exchange (`${seed}:duel:${arc}:${n}`), if anything: a losing adversary tends to
- * flee, bargain or surrender, a winning one to press and call reinforcements.
+ * flee, bargain or surrender, a winning one to press and call reinforcements. Rules 33: nobody gives up right after
+ * the company missed its blow.
  */
 export const adversaryAction = (
   campaign: Campaign,
   state: CampaignState,
   duel: Duel,
+  outcome?: Outcome,
 ): DuelAction | undefined => {
   const t = D();
   const random = createRandom(
     `${campaign.seed}:duel:${state.arc}:${duel.exchanges}`,
   );
   if (random.next() >= t.actionChance) return undefined;
-  const weights = t.actionWeights[fightBalance(duel)];
+  const balance = fightBalance(duel);
+  const weights = t.actionWeights[balance];
+  const missed =
+    (state.rules ?? 0) >= 33 &&
+    balance === 'losing' &&
+    (outcome === 'failure' || outcome === 'critical-failure');
   const open = DUEL_ACTIONS.filter(
-    (a) => weights[a] > 0 && actionPossible(campaign, state, duel, a),
+    (a) =>
+      weights[a] > 0 &&
+      !(missed && YIELDING.has(a)) &&
+      actionPossible(campaign, state, duel, a),
   );
   const total = open.reduce((sum, a) => sum + weights[a], 0);
   if (!total) return undefined;

@@ -186,7 +186,7 @@ describe('campaign plot simulations (spec 020)', () => {
     expect(watches.size).toBe(4);
   });
 
-  it('tells every ended scene with its exit and its leaving, in 3–5 lines (stage 3)', () => {
+  it('tells every ended scene with its exit or its leaving, in 2–5 lines (stage 3)', () => {
     const started = performance.now();
     let scenes = 0;
     for (const { campaign, state } of runs) {
@@ -200,9 +200,13 @@ describe('campaign plot simulations (spec 020)', () => {
         scenes += 1;
         const exit = exitOf(state, campaign, i, 'en');
         const leaving = leavingLine(campaign, state, i, 'en');
-        expect(exit, e.situationId).toBeDefined();
-        expect(leaving, e.situationId).toBeDefined();
-        expect(leavingLine(campaign, state, i, 'fr')).toBeDefined();
+        // Second playtest: an exit that already leaves the scene needs no farewell, and an exit that only repeats the
+        // farewell is left out; one of them is always told, in both languages.
+        expect(exit ?? leaving, e.situationId).toBeDefined();
+        expect(
+          exitOf(state, campaign, i, 'fr') ??
+            leavingLine(campaign, state, i, 'fr'),
+        ).toBeDefined();
         // The scene's last decision: setting (once), scene text, outcome, exit and leaving.
         let first = i;
         while (
@@ -214,8 +218,10 @@ describe('campaign plot simulations (spec 020)', () => {
         const lines =
           (first === i && settingOf(campaign, state, i, 'en') ? 1 : 0) +
           (first === i ? 1 : 0) +
-          3;
-        expect(lines).toBeGreaterThanOrEqual(3);
+          (exit ? 1 : 0) +
+          (leaving ? 1 : 0) +
+          1;
+        expect(lines).toBeGreaterThanOrEqual(2);
         expect(lines).toBeLessThanOrEqual(5);
       });
     }
@@ -245,7 +251,11 @@ describe('campaign plot simulations (spec 020)', () => {
             break;
           first = j;
         }
+        // Second playtest: a sky already told at the same place is not told again; it was told when it came.
+        while (first > 0 && !settingOf(campaign, state, first, 'en'))
+          first -= 1;
         expect(settingOf(campaign, state, first, 'en')).toBeDefined();
+        expect(state.history[first].sky).toEqual(e.sky);
       });
     }
     for (const season of Object.keys(

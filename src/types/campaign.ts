@@ -957,6 +957,8 @@ export type SceneNode = {
   options: SceneOption[];
   /** Spec 020 stage 4: told as a dialogue (the locale node has `dialogue` lines). */
   dialogue?: true;
+  /** Rules 33: a ground only a duel moves to, once at the adversary's feet (told with `duel.exchange`). */
+  ground?: true;
 };
 
 export type SituationWhen = {
@@ -1071,6 +1073,8 @@ export type Situation = {
   costs?: CostKind[];
   /** Spec 021 stage 6: the districts an incident may break out in (any when absent). */
   districts?: DistrictId[];
+  /** Rules 33: the times of day and the weathers the scene's text allows (any when absent). */
+  sky?: { times?: TimeOfDay[]; weathers?: Weather[] };
   /** Spec 024: a scene beside the hunt (strangers, glimpses): it counts for the pace but never lets the trail go cold. */
   aside?: true;
   /** Spec 024 (rules 28): the fight against the rival company that beat the adversary: no duel, no adversary's odds. */

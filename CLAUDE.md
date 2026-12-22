@@ -1028,6 +1028,24 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   arcs: shared quest scenes 93% → 11%, repeated talks 50% → 9%, first arcs cold without a clue 14 → 2, traitors
   unmasked unmet 9 of 15 → none).
 
+## Campaign second playtest (rules 33)
+
+- `PLOT_RULES = 33`; rules-32 arcs are recorded in `src/content/__fixtures__/campaigns-025-rules32.json` and replayed
+  exactly. `hasSoundScenes` = rules ≥ 33.
+- Duels: each climax has two more nodes with `ground: true` (no outcome texts: told with `duel.exchange`); once at the
+  adversary's feet, `groundFor` never returns to the climax's `start` and prefers the least fought-on ground; an early
+  end of the approach always arrives on the terminal node first. A missed exchange never breaks the adversary nor makes
+  a losing one flee, bargain or surrender; the first exchange never ends the fight.
+- Sky: `sceneSky` draws one per scene (`${seed}:sky:${arc}:${turn}:${situations}`) within `Situation.sky`
+  (`times`, `weathers`: set it when a scene's text states them, test); none for camp talks, and no weight on replies.
+- The same quest scene is never told twice in a row.
+- Rendering only, every rules version: a ground already told is not told again; a setting is skipped when the sky and
+  place have not changed, and the lines of one sky take turns (as do costs and stakes); a quest's, camp talk's or passed
+  scene's exit needs no farewell, and an exit shared by many scenes (`isCommonExit`) gives way to the farewell; camp
+  talks end on `vigil.closing`; exchanges of words use `duel.exchangeWords`; `skyCounted` only tells what went the way
+  of the outcome; fatigue adds up per member; a cost names the item's owner.
+- Tests `campaign.playtest2.test.ts`.
+
 ## Campaign art (maintainer feedback)
 
 - Painted once with Cloudflare Workers AI (FLUX.2 klein, prompts kept outside the repo), WebP under `public/images/`:
