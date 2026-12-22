@@ -21677,87 +21677,108 @@
   "goals": {
     "goal-reliquary": {
       "title": "Le Reliquaire volé",
-      "text": "Le reliquaire des chapelles de montagne a disparu, et toutes les pistes mènent à {villain}. Sans lui, les cols ne rouvriront pas au printemps."
+      "text": "Le reliquaire des chapelles de montagne a disparu, et toutes les pistes mènent à {villain}. Sans lui, les cols ne rouvriront pas au printemps.",
+      "honour": "Clef des Cols"
     },
     "goal-bitter-wells": {
       "title": "Les Puits amers",
-      "text": "Un à un, les puits de la vallée deviennent amers. Les villageois murmurent un nom : {villain}. Il faut trouver la source avant la saison sèche."
+      "text": "Un à un, les puits de la vallée deviennent amers. Les villageois murmurent un nom : {villain}. Il faut trouver la source avant la saison sèche.",
+      "honour": "Porte-Eau de la Vallée"
     },
     "goal-lost-heir": {
       "title": "L'Héritière perdue",
-      "text": "L'héritière d'une petite baronnie a été enlevée dans son lit, et la demande de rançon porte le sceau suivant : {villain}. Sa famille n'a pas d'armée, seulement vous."
+      "text": "L'héritière d'une petite baronnie a été enlevée dans son lit, et la demande de rançon porte le sceau suivant : {villain}. Sa famille n'a pas d'armée, seulement vous.",
+      "honour": "Bouclier de l'Héritière"
     },
     "goal-red-ledger": {
       "title": "Dettes à l'encre rouge",
-      "text": "Tout un bourg marchand a vendu son âme, ligne après ligne, dans un registre tenu par {villain}. Brûlez le registre, et le bourg sera libre."
+      "text": "Tout un bourg marchand a vendu son âme, ligne après ligne, dans un registre tenu par {villain}. Brûlez le registre, et le bourg sera libre.",
+      "honour": "Brûle-Registre"
     },
     "goal-barrows": {
       "title": "Les Tertres sans repos",
-      "text": "Les vieux tertres de la lande ont commencé à s'ouvrir, et ce qui en sort obéit à {villain}. Le rite doit être brisé avant la prochaine lune noire."
+      "text": "Les vieux tertres de la lande ont commencé à s'ouvrir, et ce qui en sort obéit à {villain}. Le rite doit être brisé avant la prochaine lune noire.",
+      "honour": "Garde des Tertres"
     },
     "goal-march-fires": {
       "title": "Feux sur la marche",
-      "text": "Deux baronnies sont à une étincelle de la guerre, et {villain} ne cesse d'allumer des feux sur leur frontière. Il faut le prouver, et y mettre fin."
+      "text": "Deux baronnies sont à une étincelle de la guerre, et {villain} ne cesse d'allumer des feux sur leur frontière. Il faut le prouver, et y mettre fin.",
+      "honour": "Arbitre de la Marche"
     },
     "goal-burned-maps": {
       "title": "Les Cartes brûlées",
-      "text": "Une archive après l'autre, les cartes des vieilles routes partent en fumée, et on aperçoit {villain} près de chaque incendie. Sans elles, les caravanes se perdront avant l'hiver."
+      "text": "Une archive après l'autre, les cartes des vieilles routes partent en fumée, et on aperçoit {villain} près de chaque incendie. Sans elles, les caravanes se perdront avant l'hiver.",
+      "honour": "Mémoire des Vieilles Routes"
     },
     "goal-empty-granaries": {
       "title": "Les Greniers vides",
-      "text": "Les greniers de trois villages sont vides, saisis au nom d'une dîme que personne n'a jamais votée. Les collecteurs obéissent à {villain}, et les premières gelées approchent."
+      "text": "Les greniers de trois villages sont vides, saisis au nom d'une dîme que personne n'a jamais votée. Les collecteurs obéissent à {villain}, et les premières gelées approchent.",
+      "honour": "Pain des Trois Villages"
     },
     "goal-shattered-bell": {
       "title": "La Cloche brisée",
-      "text": "La cloche qui gardait la protection d'un vieux sanctuaire a été brisée, et ses éclats emportés par les serviteurs que commande {villain}. Il faut les rassembler avant que la protection ne cède pour de bon."
+      "text": "La cloche qui gardait la protection d'un vieux sanctuaire a été brisée, et ses éclats emportés par les serviteurs que commande {villain}. Il faut les rassembler avant que la protection ne cède pour de bon.",
+      "honour": "Voix de la Cloche"
     },
     "goal-thorn-wall": {
       "title": "Le Mur de ronces",
-      "text": "Chaque nuit, une haie de ronces noires pousse un peu plus autour d'une ville libre et ferme une autre de ses routes. Derrière la haie, {villain} attend que la ville ait faim et plie le genou."
+      "text": "Chaque nuit, une haie de ronces noires pousse un peu plus autour d'une ville libre et ferme une autre de ses routes. Derrière la haie, {villain} attend que la ville ait faim et plie le genou.",
+      "honour": "Brise-Ronces"
     },
     "goal-silent-river": {
       "title": "La Rivière muette",
-      "text": "La rivière s'est tue : plus de poissons, plus de grenouilles, plus d'oiseaux sur ses rives. Les pêcheurs disent qu'un chœur chante sous l'eau la nuit, et que ce chant appartient à {villain}."
+      "text": "La rivière s'est tue : plus de poissons, plus de grenouilles, plus d'oiseaux sur ses rives. Les pêcheurs disent qu'un chœur chante sous l'eau la nuit, et que ce chant appartient à {villain}.",
+      "honour": "Souffle de la Rivière"
     },
     "goal-rust-plague": {
       "title": "La Peste de rouille",
-      "text": "Dans les villages des collines, outils, serrures et lames rouillent en une nuit, et un prêcheur errant parle de jugement. Ce prêcheur, c'est {villain}, et la rouille suit chaque sermon."
+      "text": "Dans les villages des collines, outils, serrures et lames rouillent en une nuit, et un prêcheur errant parle de jugement. Ce prêcheur, c'est {villain}, et la rouille suit chaque sermon.",
+      "honour": "Tranche-Rouille"
     },
     "goal-ashen-orchards": {
       "title": "Les Vergers de cendre",
-      "text": "Des incendies dévorent les vergers des collines, et les survivants murmurent un nom : {villain}. Sans fruits, les villages ne passeront pas l’hiver."
+      "text": "Des incendies dévorent les vergers des collines, et les survivants murmurent un nom : {villain}. Sans fruits, les villages ne passeront pas l’hiver.",
+      "honour": "Vigie des Vergers"
     },
     "goal-empty-hamlets": {
       "title": "Les Hameaux vides",
-      "text": "Des hameaux entiers sont vides le long de la route, portes ouvertes et soupe froide sur la table. Le dernier voyageur revenu a parlé ; un nom revient : {villain}."
+      "text": "Des hameaux entiers sont vides le long de la route, portes ouvertes et soupe froide sur la table. Le dernier voyageur revenu a parlé ; un nom revient : {villain}.",
+      "honour": "Lanterne des Hameaux"
     },
     "goal-stolen-names": {
       "title": "Les Noms volés",
-      "text": "Des gens s’éveillent sans se souvenir de leurs propres enfants, et les guérisseurs n’y peuvent rien. Chaque rumeur mène à {villain}."
+      "text": "Des gens s’éveillent sans se souvenir de leurs propres enfants, et les guérisseurs n’y peuvent rien. Chaque rumeur mène à {villain}.",
+      "honour": "Garde-Noms"
     },
     "goal-drowned-fields": {
       "title": "Les Champs noyés",
-      "text": "La mer avance un peu plus chaque mois, et les champs du rivage se noient dans le sel. En amont, dit-on, {villain} tient les comptes."
+      "text": "La mer avance un peu plus chaque mois, et les champs du rivage se noient dans le sel. En amont, dit-on, {villain} tient les comptes.",
+      "honour": "Brise-Marée"
     },
     "goal-endless-winter": {
       "title": "L’Hiver sans fin",
-      "text": "Le dégel n’est pas venu ; les cols restent fermés et les greniers se vident. Les gens des montagnes accusent {villain}, et ils se trompent rarement."
+      "text": "Le dégel n’est pas venu ; les cols restent fermés et les greniers se vident. Les gens des montagnes accusent {villain}, et ils se trompent rarement.",
+      "honour": "Porte-Dégel"
     },
     "goal-missing-envoys": {
       "title": "Les Émissaires disparus",
-      "text": "Trois émissaires sont partis signer une paix et ne sont jamais arrivés. Leur dernière lettre nomme {villain}. Si la paix échoue, la frontière s’embrasera."
+      "text": "Trois émissaires sont partis signer une paix et ne sont jamais arrivés. Leur dernière lettre nomme {villain}. Si la paix échoue, la frontière s’embrasera.",
+      "honour": "Porte-Parole de la Paix"
     },
     "goal-grey-chancellor": {
       "title": "La Chancellerie grise",
-      "text": "Toutes les traces mènent désormais à un seul nom : {villain}. Derrière chaque adversaire affronté par la compagnie se tenait le même sceau gris, et le royaume est presque à lui."
+      "text": "Toutes les traces mènent désormais à un seul nom : {villain}. Derrière chaque adversaire affronté par la compagnie se tenait le même sceau gris, et le royaume est presque à lui.",
+      "honour": "Brise-Sceau"
     },
     "goal-thorn-mother": {
       "title": "La Halle des ronces",
-      "text": "Chaque trace désignait le même anneau d'épines, et le nom est connu à présent : {villain}. Les ronces se referment sur les dernières routes, et la halle en leur cœur attend."
+      "text": "Chaque trace désignait le même anneau d'épines, et le nom est connu à présent : {villain}. Les ronces se referment sur les dernières routes, et la halle en leur cœur attend.",
+      "honour": "Hache de la Halle aux Ronces"
     },
     "goal-pale-cartographer": {
       "title": "L'Observatoire blême",
-      "text": "Derrière chaque adversaire, la même carte déchirée ; et maintenant, le nom : {villain}. Le pays est redessiné depuis un observatoire perché, et bientôt il n'y aura plus rien à trouver."
+      "text": "Derrière chaque adversaire, la même carte déchirée ; et maintenant, le nom : {villain}. Le pays est redessiné depuis un observatoire perché, et bientôt il n'y aura plus rien à trouver.",
+      "honour": "Boussole du Royaume"
     }
   },
   "dire": {
@@ -23394,7 +23415,7 @@
     ]
   },
   "titles": {
-    "bane": "Victoire sur {villain}",
+    "bane": "Fléau : {villain}",
     "veteran": "Vétéran des cinq routes",
     "lastStanding": "Dernier rempart"
   },

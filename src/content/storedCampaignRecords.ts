@@ -18,7 +18,7 @@ const MAX_COUNTED = 2000;
 export type CampaignRecord = {
   arcs: number;
   won: number;
-  /** `bane:<villainId>`, `veteran`, `lastStanding`. */
+  /** `quest:<goalId>` (`bane:<villainId>` in older records), `veteran`, `lastStanding`. */
   titles: string[];
   /** Wound parts held at an arc's end. */
   scars: Wound[];
@@ -156,8 +156,8 @@ export const addCampaign = (
           }
           if (end.ending !== 'victory' || !end.free.includes(member)) return;
           r.won += 1;
-          const bane = `bane:${arcOf(campaign, end.arc).villainId}`;
-          if (!r.titles.includes(bane)) r.titles.push(bane);
+          const quest = `quest:${arcOf(campaign, end.arc).goalId}`;
+          if (!r.titles.includes(quest)) r.titles.push(quest);
           if (end.free.length === 1 && !r.titles.includes('lastStanding')) {
             r.titles.push('lastStanding');
           }

@@ -40,11 +40,11 @@ describe('campaign records (spec 018 FR-018)', () => {
   it('counts each arc end once, for saved characters only', () => {
     const state = withEnds([victory(0)]);
     const once = addCampaign(emptyCampaignRecords(), campaign, state);
-    const bane = `bane:${arcOf(campaign, 0).villainId}`;
+    const quest = `quest:${arcOf(campaign, 0).goalId}`;
     expect(once.records['saved-korvus']).toEqual({
       arcs: 1,
       won: 1,
-      titles: [bane],
+      titles: [quest],
       scars: ['leg'],
     });
     expect(once.records['saved-eryndor'].scars).toEqual([]);

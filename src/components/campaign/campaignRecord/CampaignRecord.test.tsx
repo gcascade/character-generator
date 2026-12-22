@@ -1,4 +1,8 @@
-import { render, screen } from '@testing-library/react';
+import {
+  render,
+  screen,
+  waitForElementToBeRemoved,
+} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import CampaignRecord from './CampaignRecord';
@@ -10,7 +14,11 @@ describe('CampaignRecord (spec 018 stage 5)', () => {
         record={{
           arcs: 5,
           won: 2,
-          titles: ['bane:villain-lantern-widow', 'veteran'],
+          titles: [
+            'quest:goal-thorn-wall',
+            'bane:villain-lantern-widow',
+            'veteran',
+          ],
           scars: ['leg', 'head'],
           fell: {
             name: 'The Ashen Road',
@@ -22,6 +30,13 @@ describe('CampaignRecord (spec 018 stage 5)', () => {
     );
     expect(screen.getByText('Arcs: 5, won: 2')).toBeInTheDocument();
     expect(screen.getByText(/Vessaline Crowe/)).toBeInTheDocument();
+    // A title says which quest it comes from.
+    await userEvent.hover(screen.getByText('Thornbreaker'));
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(
+      'The Wall of Thorns',
+    );
+    await userEvent.unhover(screen.getByText('Thornbreaker'));
+    await waitForElementToBeRemoved(() => screen.queryByRole('tooltip'));
     await userEvent.hover(screen.getByText('Veteran of five roads'));
     expect(await screen.findByRole('tooltip')).toHaveTextContent(
       'Lived through five arcs',

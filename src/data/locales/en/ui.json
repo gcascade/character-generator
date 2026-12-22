@@ -884,6 +884,7 @@
   "campaign.record.titles": "Titles",
   "campaign.record.scars": "Scars: {parts}",
   "campaign.record.fell": "Fell in {campaign}, at {place}",
+  "campaign.record.hint.quest": "Saw a quest through while still free: {quest}",
   "campaign.record.hint.bane": "Won an arc against this villain while still free",
   "campaign.record.hint.veteran": "Lived through five arcs",
   "campaign.record.hint.lastStanding": "The only one still free at a victory",

@@ -21407,87 +21407,108 @@
   "goals": {
     "goal-reliquary": {
       "title": "The Stolen Reliquary",
-      "text": "A reliquary of the mountain chapels has vanished, and every trail points to {villain}. Without it, the passes will not open again in spring."
+      "text": "A reliquary of the mountain chapels has vanished, and every trail points to {villain}. Without it, the passes will not open again in spring.",
+      "honour": "Key of the Passes"
     },
     "goal-bitter-wells": {
       "title": "The Bitter Wells",
-      "text": "One by one, the wells of the valley turn bitter. The villagers whisper a name: {villain}. Someone has to find the source before the dry season."
+      "text": "One by one, the wells of the valley turn bitter. The villagers whisper a name: {villain}. Someone has to find the source before the dry season.",
+      "honour": "Water-Bringer of the Valley"
     },
     "goal-lost-heir": {
       "title": "The Lost Heir",
-      "text": "The heir of a small barony was taken from her bed, and the ransom note bears the seal of {villain}. Her family has no army, only you."
+      "text": "The heir of a small barony was taken from her bed, and the ransom note bears the seal of {villain}. Her family has no army, only you.",
+      "honour": "Shield of the Heir"
     },
     "goal-red-ledger": {
       "title": "Debts in Red Ink",
-      "text": "A whole market town owes its soul, line by line, to a ledger kept by {villain}. Burn the ledger, and the town is free."
+      "text": "A whole market town owes its soul, line by line, to a ledger kept by {villain}. Burn the ledger, and the town is free.",
+      "honour": "Ledger-Burner"
     },
     "goal-barrows": {
       "title": "The Restless Barrows",
-      "text": "The old barrows on the moor have begun to open, and what walks out of them answers to {villain}. The rite must be broken before the next dark moon."
+      "text": "The old barrows on the moor have begun to open, and what walks out of them answers to {villain}. The rite must be broken before the next dark moon.",
+      "honour": "Warden of the Barrows"
     },
     "goal-march-fires": {
       "title": "Fires on the March",
-      "text": "Two baronies are a spark away from war, and {villain} keeps lighting fires on the border between them. Prove it, and stop it."
+      "text": "Two baronies are a spark away from war, and {villain} keeps lighting fires on the border between them. Prove it, and stop it.",
+      "honour": "Arbiter of the March"
     },
     "goal-burned-maps": {
       "title": "The Burned Maps",
-      "text": "Archive after archive, the maps of the old roads are burning, and {villain} is seen near every fire. Without them, the caravans will lose their way before winter."
+      "text": "Archive after archive, the maps of the old roads are burning, and {villain} is seen near every fire. Without them, the caravans will lose their way before winter.",
+      "honour": "Memory of the Old Roads"
     },
     "goal-empty-granaries": {
       "title": "The Empty Granaries",
-      "text": "The granaries of three villages stand empty, taken in the name of a tithe nobody ever voted. The collectors answer to {villain}, and the first frost is near."
+      "text": "The granaries of three villages stand empty, taken in the name of a tithe nobody ever voted. The collectors answer to {villain}, and the first frost is near.",
+      "honour": "Bread of Three Villages"
     },
     "goal-shattered-bell": {
       "title": "The Shattered Bell",
-      "text": "The bell that kept an old shrine's ward has been broken, and its shards carried off by servants of {villain}. Gather them before the ward fails for good."
+      "text": "The bell that kept an old shrine's ward has been broken, and its shards carried off by servants of {villain}. Gather them before the ward fails for good.",
+      "honour": "Voice of the Bell"
     },
     "goal-thorn-wall": {
       "title": "The Wall of Thorns",
-      "text": "Each night, a hedge of black thorns grows a little more around a free town and closes another of its roads. Behind the hedge, {villain} waits for the town to starve and kneel."
+      "text": "Each night, a hedge of black thorns grows a little more around a free town and closes another of its roads. Behind the hedge, {villain} waits for the town to starve and kneel.",
+      "honour": "Thornbreaker"
     },
     "goal-silent-river": {
       "title": "The Silent River",
-      "text": "The river has gone silent: no fish, no frogs, no birds on its banks. Fishers say a choir sings under the water at night, and that the song belongs to {villain}."
+      "text": "The river has gone silent: no fish, no frogs, no birds on its banks. Fishers say a choir sings under the water at night, and that the song belongs to {villain}.",
+      "honour": "Breath of the River"
     },
     "goal-rust-plague": {
       "title": "The Rust Plague",
-      "text": "In the hill villages, tools, locks and blades rust overnight, and a wandering preacher calls it judgment. The preacher is {villain}, and the rust follows every sermon."
+      "text": "In the hill villages, tools, locks and blades rust overnight, and a wandering preacher calls it judgment. The preacher is {villain}, and the rust follows every sermon.",
+      "honour": "Rust-Cutter"
     },
     "goal-ashen-orchards": {
       "title": "The Ashen Orchards",
-      "text": "Fires are eating the orchards of the hill country, and the survivors whisper a name: {villain}. Without fruit, the villages will not see the winter through."
+      "text": "Fires are eating the orchards of the hill country, and the survivors whisper a name: {villain}. Without fruit, the villages will not see the winter through.",
+      "honour": "Watch of the Orchards"
     },
     "goal-empty-hamlets": {
       "title": "The Empty Hamlets",
-      "text": "Whole hamlets stand empty along the road, doors open and soup cold on the table. The last traveller to come back spoke of {villain}."
+      "text": "Whole hamlets stand empty along the road, doors open and soup cold on the table. The last traveller to come back spoke of {villain}.",
+      "honour": "Lantern of the Hamlets"
     },
     "goal-stolen-names": {
       "title": "The Stolen Names",
-      "text": "People wake without remembering their own children, and the healers can do nothing. Every rumour leads to {villain}."
+      "text": "People wake without remembering their own children, and the healers can do nothing. Every rumour leads to {villain}.",
+      "honour": "Keeper of Names"
     },
     "goal-drowned-fields": {
       "title": "The Drowned Fields",
-      "text": "The sea comes further every month, and the fields along the shore are drowning in salt. Upstream, they say, {villain} keeps the reckoning."
+      "text": "The sea comes further every month, and the fields along the shore are drowning in salt. Upstream, they say, {villain} keeps the reckoning.",
+      "honour": "Tidebreaker"
     },
     "goal-endless-winter": {
       "title": "The Endless Winter",
-      "text": "The thaw has not come; the passes stay shut and the granaries run low. The mountain folk blame {villain}, and they are seldom wrong."
+      "text": "The thaw has not come; the passes stay shut and the granaries run low. The mountain folk blame {villain}, and they are seldom wrong.",
+      "honour": "Thaw-Bringer"
     },
     "goal-missing-envoys": {
       "title": "The Missing Envoys",
-      "text": "Three envoys set out to sign a peace and never arrived. Their last letter mentions {villain}. If the peace fails, the border will burn."
+      "text": "Three envoys set out to sign a peace and never arrived. Their last letter mentions {villain}. If the peace fails, the border will burn.",
+      "honour": "Voice of the Peace"
     },
     "goal-grey-chancellor": {
       "title": "The Grey Chancery",
-      "text": "The traces all lead to one name now: {villain}. Behind every adversary the company faced stood the same grey seal, and the realm is almost his."
+      "text": "The traces all lead to one name now: {villain}. Behind every adversary the company faced stood the same grey seal, and the realm is almost his.",
+      "honour": "Sealbreaker"
     },
     "goal-thorn-mother": {
       "title": "The Thorn Hall",
-      "text": "Every trace pointed at the same ring of thorns, and now the name is known: {villain}. The briars are closing on the last roads, and the hall at their heart waits."
+      "text": "Every trace pointed at the same ring of thorns, and now the name is known: {villain}. The briars are closing on the last roads, and the hall at their heart waits.",
+      "honour": "Axe of the Thorn Hall"
     },
     "goal-pale-cartographer": {
       "title": "The Pale Observatory",
-      "text": "Behind every adversary, the same torn map; and now the name: {villain}. The land is being redrawn from a high observatory, and soon there will be nothing left to find."
+      "text": "Behind every adversary, the same torn map; and now the name: {villain}. The land is being redrawn from a high observatory, and soon there will be nothing left to find.",
+      "honour": "Compass of the Realm"
     }
   },
   "dire": {

@@ -639,7 +639,8 @@ export type CampaignTexts = {
       lost?: string[];
     };
   };
-  goals: Record<string, { title: string; text: string }>;
+  /** `honour`: the title of whoever sees the quest through (one form for every gender). */
+  goals: Record<string, { title: string; text: string; honour: string }>;
   dire: Record<DireId, { label: string; hint: string }>;
   narrator: Record<string, Record<NarratorLine, string[]>>;
   /** Arena items whose name reads wrong on the road ("a map of the arena"). */

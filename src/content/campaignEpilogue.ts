@@ -17,7 +17,7 @@ import {
   situationById,
 } from './campaign';
 import { handFateOf, handName, handSign } from './campaignHand';
-import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
+import { CAMPAIGN_TEXTS } from './data';
 import { createRandom, type Random } from './random';
 import { factsTold, type Fact, type FactChapter } from './campaignFacts';
 import { injuriesOf } from './campaignMarks';
@@ -49,7 +49,7 @@ export const fateOf = (state: CampaignState, id: string): Fate => {
   return betrayed ? 'betrayed' : 'gone';
 };
 
-/** Titles a member earned in this campaign: bane of a villain beaten while free, last standing, veteran. */
+/** Titles a member earned in this campaign: a quest seen through while free, last standing, veteran. */
 export const titlesIn = (
   campaign: Campaign,
   state: CampaignState,
@@ -60,8 +60,8 @@ export const titlesIn = (
   for (const end of state.arcEnds) {
     if (end.present.includes(id)) lived += 1;
     if (end.ending !== 'victory' || !end.free.includes(id)) continue;
-    const bane: CampaignTitle = `bane:${arcOf(campaign, end.arc).villainId}`;
-    if (!titles.includes(bane)) titles.push(bane);
+    const quest: CampaignTitle = `quest:${arcOf(campaign, end.arc).goalId}`;
+    if (!titles.includes(quest)) titles.push(quest);
     if (end.free.length === 1 && !titles.includes('lastStanding')) {
       titles.push('lastStanding');
     }
@@ -81,9 +81,13 @@ export const titlesIn = (
   return titles;
 };
 
-/** A title in words: "Bane of Vessaline Crowe", "Victoire sur Vessaline Crowe". */
+/** A title in words: "Thornbreaker", "Brise-Ronces". Older records hold `bane:<villain>` titles. */
 export const titleText = (title: string, locale: Locale) => {
   const texts = CAMPAIGN_TEXTS[locale].titles;
+  if (title.startsWith('quest:')) {
+    const goalId = title.slice('quest:'.length);
+    return CAMPAIGN_TEXTS[locale].goals[goalId]?.honour ?? goalId;
+  }
   if (title.startsWith('bane:')) {
     const villainId = title.slice('bane:'.length);
     const villain = CAMPAIGN_TEXTS[locale].villains[villainId];
@@ -244,10 +248,6 @@ export const epilogueOf = (
 
 /** Free, or away on a road of their own: able to write to a friend. */
 const alive = (fate: Fate) => fate === 'free' || fate === 'away';
-
-/** Every villain has a bane title (data checks). */
-export const baneTitles = () =>
-  CAMPAIGN.villains.map((v) => `bane:${v.id}` as CampaignTitle);
 
 /**
  * Spec 023 stage 3: how the hidden hand's story ended, told before the members' epilogues: overthrown, escaped or

@@ -778,6 +778,10 @@ describe('campaign content (spec 018)', () => {
           for (const line of classes[c]) expect(line).toContain('{name}');
         }
         expect(locale.titles.bane).toContain('{villain}');
+        // Every quest gives a title of its own, never the villain's name.
+        const honours = CAMPAIGN.goals.map((g) => locale.goals[g.id].honour);
+        for (const honour of honours) expect(honour).toMatch(/^[^{}\d.]+$/);
+        expect(new Set(honours).size).toBe(honours.length);
         expect(locale.titles.veteran).toBeTruthy();
         expect(locale.titles.lastStanding).toBeTruthy();
       }
