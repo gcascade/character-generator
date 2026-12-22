@@ -1107,6 +1107,22 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
 - `CampaignList` has two headed groups (in progress, finished: ending in words, "Open the book"). Tests
   `campaignBook.test.ts`, `ClosedBook.test.tsx`.
 
+## Campaign third playtest (rules 36)
+
+- `PLOT_RULES = 36`; rules-35 arcs are recorded in `src/content/__fixtures__/campaigns-026-rules35.json` and replayed
+  exactly. `hasFreshScenes` = rules ≥ 36: an adversary with a lair in town never draws a climax marked `wild` (tower,
+  bridge, chase); an ordinary scene told in the last arcs weighs ×`tuning.variety.recentWeight` (0.04, was 0.3; remedies,
+  rescues and recoveries keep 0.3).
+- Rendering only, every rules version: the dead and the captives get no scar, affliction or "today" title line
+  (`epilogues.titleGone`, `threads.epilogue.<kind>.cut`); the last arc's adversary is always in the epilogue
+  (`closing.lastFoe`); aftermath `scattered` when some fell and some were taken; `shownEffects` adds up gold, rations and
+  reputation of one sign and drops an ailment told twice; `effect.<kind>.one` for one ration or coin; street scenes end on
+  `leavings.street`, a door only closes after a building; errands have their own line (`towns.errand`), `towns.leave` is a
+  list; an exit equal to its outcome is not told; a refused bargain neither restarts a scene's setting nor its beats.
+- Member reactions take turns (`reactionsOf`, read once per history): trait, weakness and class lines in one order per
+  member. Lieutenant faces are dealt in turn (`lieutenantFace`): an adversary's two never look alike.
+- `{hand}` holds an epithet: put a comma after it unless punctuation follows. Tests `campaign.playtest3.test.ts`.
+
 ## Campaign replay speed
 
 - `replay` only works out the view of the option the next stored choice takes (`nextChoice`): code run while a choice is

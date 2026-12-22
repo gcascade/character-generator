@@ -604,7 +604,8 @@
         "step": 0.8,
         "power": 1,
         "ceiling": 0.9
-      }
+      },
+      "recentWeight": 0.04
     },
     "camp": {
       "chance": {
@@ -775,7 +776,8 @@
         "promises": 3,
         "places": 3
       },
-      "doubt": 0.15
+      "doubt": 0.15,
+      "lastFoe": 20
     },
     "legacy": {
       "perArc": [0.65, 0.3],
@@ -6549,7 +6551,8 @@
       },
       "sky": {
         "times": ["dusk", "night"]
-      }
+      },
+      "wild": true
     },
     {
       "id": "climax-bridge",
@@ -7024,7 +7027,8 @@
       },
       "sky": {
         "weathers": ["storm"]
-      }
+      },
+      "wild": true
     },
     {
       "id": "climax-rite",
@@ -7981,7 +7985,8 @@
       },
       "sky": {
         "times": ["night"]
-      }
+      },
+      "wild": true
     },
     {
       "id": "climax-parley",

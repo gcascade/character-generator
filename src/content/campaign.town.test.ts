@@ -28,8 +28,8 @@ import {
   townDecision,
   townOf,
 } from './campaign';
-import { renderDecision, renderEntry } from './campaignText';
-import { ARENA, CAMPAIGN } from './data';
+import { placeName, renderDecision, renderEntry } from './campaignText';
+import { ARENA, CAMPAIGN, CAMPAIGN_TEXTS } from './data';
 import { generateRandomCharacter } from './generate';
 import { createRandom, withSeededRandom } from './random';
 
@@ -113,9 +113,10 @@ describe('campaign towns (spec 018 US1e)', () => {
       expect(state.pending?.kind).toBe('situation');
       expect(state.turn).toBe(turn);
       expect(state.log.at(-1)).toMatchObject({ kind: 'town', option: 'leave' });
-      expect(renderEntry(state.log.at(-1)!, state, campaign, 'fr')).toMatch(
-        /La compagnie laisse derrière elle/,
-      );
+      const place = placeName(town.destination!.place, 'fr');
+      expect(
+        CAMPAIGN_TEXTS.fr.towns.leave.map((l) => l.replace('{place}', place)),
+      ).toContain(renderEntry(state.log.at(-1)!, state, campaign, 'fr'));
       expect(replay(campaign)).toEqual(state);
       return;
     }

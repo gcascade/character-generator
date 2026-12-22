@@ -11,7 +11,8 @@ import { generateRandomCharacter } from './generate';
 import { createRandom, withSeededRandom } from './random';
 
 const ARCS = 4;
-const CAMPAIGNS = 150;
+// Endings are compared within a twentieth: fewer campaigns than this, and chance alone moves them that much.
+const CAMPAIGNS = 400;
 
 const pinned = (campaign: Campaign, rules: number): Campaign => ({
   ...campaign,

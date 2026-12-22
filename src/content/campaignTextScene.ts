@@ -15,7 +15,7 @@ import type {
 import { isClimax, situationById } from './campaign';
 import { standingOf } from './campaignMarks';
 import { skyModifiers } from './campaignSky';
-import { CAMPAIGN_TEXTS } from './data';
+import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
 import { createRandom } from './random';
 import {
   capitalized,
@@ -26,6 +26,12 @@ import {
   placeName,
   villainOf,
 } from './campaignTextPeople';
+
+const FAILED = new Set<Outcome>(['failure', 'critical-failure']);
+
+/** Entries told within a scene without ending it: the narrator, terms refused in the middle of a duel. */
+const within = (entry: Entry) =>
+  entry.kind === 'announcement' || entry.kind === 'bargain';
 
 /** The entry at `index` ended its scene: the next thing told is not that scene going on. */
 export const sceneEnded = (state: CampaignState, index: number) => {
@@ -81,6 +87,8 @@ export const exitOf = (
       )
     : exitLine(entry.situationId!, entry.option, entry.outcome, locale);
   if (!line) return undefined;
+  // Third playtest: an exit that only says the outcome over again is not told.
+  if (repeatsOutcome(entry, line, locale)) return undefined;
   // Second playtest: "the company goes its own way", then "the company leaves the forest": the farewell is enough.
   if (isCommonExit(line, locale) && leavingLine(campaign, state, index, locale))
     return undefined;
@@ -92,6 +100,11 @@ export const exitOf = (
     peopleFor(campaign, locale, entry),
   );
 };
+
+const repeatsOutcome = (entry: Entry, exit: string, locale: Locale) =>
+  CAMPAIGN_TEXTS[locale].situations[entry.situationId ?? '']?.nodes[
+    entry.node ?? ''
+  ]?.outcomes[entry.option ?? '']?.[entry.outcome] === exit;
 
 /** Exits written once for many scenes: they say nothing the outcome has not told (counted once per locale). */
 const COMMON_EXIT = 4;
@@ -160,6 +173,28 @@ export const refusedLine = (
   return withPlace(random.pick(lines), place, locale);
 };
 
+/** Scenes met in the street; the other town scenes outside a building (gates, arrests) end on their own words. */
+const STREET_SCENES = new Set([
+  ...CAMPAIGN.streets,
+  ...CAMPAIGN.incidents,
+  'debt-collector',
+]);
+
+/**
+ * Third playtest: where a town scene ends: a building's door only closes behind a company that had walked in, the
+ * street's scenes end in the street.
+ */
+const townFarewell = (state: CampaignState, index: number, scene: string) => {
+  for (let j = index - 1; j >= 0; j--) {
+    const before = state.history[j];
+    if (before.kind === 'announcement' || before.situationId === scene)
+      continue;
+    if (before.building && before.kind !== 'situation') return 'town';
+    break;
+  }
+  return STREET_SCENES.has(scene) ? 'street' : undefined;
+};
+
 /**
  * The company leaving the scene of the entry at `index`, told before what comes next (a road, a town, an act, another
  * scene). Nothing while the scene goes on, after a climax, or when the story stops there.
@@ -186,13 +221,25 @@ export const leavingLine = (
     return undefined;
   if (entry.outcome === 'auto') {
     const exit = exitLine(situation.id, entry.option, 'auto', locale);
-    if (exit && !isCommonExit(exit, locale)) return undefined;
+    if (
+      exit &&
+      !isCommonExit(exit, locale) &&
+      !repeatsOutcome(entry, exit, locale)
+    )
+      return undefined;
   }
+  // Third playtest: a hostage not freed never waves the company goodbye.
+  if (situation.when?.move === 'hostage' && FAILED.has(entry.outcome))
+    return undefined;
   const texts = CAMPAIGN_TEXTS[locale];
-  const kind = entry.inTown ? 'town' : situation.kind;
+  const kind = entry.inTown
+    ? townFarewell(state, index, situation.id)
+    : situation.kind;
   const lines = entry.cast
     ? texts.leavings.person
-    : (texts.situations[situation.id]?.leave ?? texts.leavings[kind] ?? []);
+    : (texts.situations[situation.id]?.leave ??
+      (kind && texts.leavings[kind]) ??
+      []);
   if (!lines.length) return undefined;
   const random = createRandom(`${campaign.seed}:leave:${entry.index}`);
   const line = random.pick(lines);
@@ -287,7 +334,7 @@ export const settingOf = (
   if (entry?.kind !== 'situation' || !entry.sky) return undefined;
   for (let j = index - 1; j >= 0; j--) {
     const before = state.history[j];
-    if (before.kind === 'announcement') continue;
+    if (within(before)) continue;
     if (before.kind === 'situation' && before.situationId === entry.situationId)
       return undefined;
     break;
@@ -312,7 +359,7 @@ export const pendingSetting = (
 ) => {
   const sky = state.situation?.sky;
   if (state.pending?.kind !== 'situation' || !sky) return undefined;
-  const last = state.history.findLast((e) => e.kind !== 'announcement');
+  const last = state.history.findLast((e) => !within(e));
   if (last?.kind === 'situation' && last.situationId === state.situation!.id)
     return undefined;
   if (

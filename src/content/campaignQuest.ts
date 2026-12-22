@@ -218,7 +218,9 @@ const sideQuestsOf = (
         item: itemThe(l.item, locale),
       }),
       arc: l.arc,
-    }));
+    }))
+    // Third playtest: two waterskins lost are one thing to look for.
+    .filter((q, i, all) => all.findIndex((o) => o.text === q.text) === i);
   // Spec 022 stage 4: captives still held, the longest held first.
   const rescue = captivesOf(state).map((id) => ({
     kind: 'rescue' as const,

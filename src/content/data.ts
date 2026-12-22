@@ -467,7 +467,8 @@ export type ThreadTexts = {
   generic: Record<string, string>;
   sentences: Record<ThreadKind, Record<string, string>>;
   notes: Record<ThreadChange, Record<ThreadKind, string[]>>;
-  epilogue: Record<ThreadKind, Record<ThreadEnd, string[]>>;
+  /** `cut`: left unfinished by a member dead or still held. */
+  epilogue: Record<ThreadKind, Record<ThreadEnd | 'cut', string[]>>;
   /** The title a quest seen through gives (`resolved:<kind>`). */
   honours: Record<ThreadKind, string>;
 };
@@ -686,7 +687,9 @@ export type CampaignTexts = {
     descriptions: string[];
     enter: Record<BuildingKind, string[]>;
     services: Partial<Record<ServiceKind, string>>;
-    leave: string;
+    leave: string[];
+    /** A member sent on an errand while the company stays in town (`{member}`). */
+    errand: string[];
     /** Spec 021 stage 6: a walk to another district (`{district}`). */
     walked: string;
     went: Record<BuildingKind, string>;
@@ -836,6 +839,8 @@ export type CampaignTexts = {
     classes: Record<CharacterClass, string[]>;
     title: string[];
     bond: string[];
+    /** Third playtest: a title told of a member dead or still held (nothing they do today). */
+    titleGone: string[];
     /** Spec 026: the closest friend died on the road (`{friend}`). */
     mourned: string[];
     heading: string;
@@ -848,7 +853,7 @@ export type CampaignTexts = {
     prompts: Record<'holdings' | 'future', string[]>;
     options: Record<string, string>;
     told: Record<string, string[]>;
-    aftermath: Record<'road' | 'lair' | 'chains', string[]>;
+    aftermath: Record<'road' | 'lair' | 'chains' | 'scattered', string[]>;
     facts: Record<string, string[]>;
   };
 };

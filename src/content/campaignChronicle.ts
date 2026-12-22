@@ -3,7 +3,8 @@ import type { Act, Campaign, CampaignState, Entry } from '../types/campaign';
 import { rulesOf } from './campaignPlot';
 import { CAMPAIGN_TEXTS } from './data';
 import type { Voice } from './storedPlayback';
-import { characterOf } from './campaign';
+import { characterOf, isClimax, situationById } from './campaign';
+import { foeFateOf } from './campaignAdversary';
 import { startState } from './campaignStart';
 import { effectText, shownEffects } from './campaignEffects';
 import { endingWords } from './campaignBook';
@@ -285,11 +286,20 @@ export const chronicleOf = (
   const recruits = state.history.filter(
     (e) => e.kind === 'recruit' && e.accepted,
   );
-  const bosses = new Set(
-    state.history
-      .filter((e) => e.kind === 'situation' && e.node === 'beaten')
-      .map((e) => `${e.situationId}:${e.index}`),
-  );
+  // Third playtest: the foes brought down are the adversaries beaten in the end and the monsters met on the way.
+  const foes =
+    state.arcEnds.filter((end) =>
+      end.fate
+        ? foeFateOf(end.fate) === 'beaten'
+        : end.ending === 'victory' || end.ending === 'bittersweet',
+    ).length +
+    state.history.filter((e) => {
+      const scene =
+        e.kind === 'situation' && e.node === 'beaten'
+          ? situationById(e.situationId ?? '')
+          : undefined;
+      return !!scene && !isClimax(scene);
+    }).length;
   const facts = [
     t('campaign.endings', {
       victories: count('victory'),
@@ -301,7 +311,7 @@ export const chronicleOf = (
     t('campaign.chronicle.days', { count: state.day }),
     t('campaign.chronicle.deaths', { count: deaths.length }),
     t('campaign.chronicle.recruits', { count: recruits.length }),
-    t('campaign.chronicle.bosses', { count: bosses.size }),
+    t('campaign.chronicle.bosses', { count: foes }),
   ];
   const evening = closingAt(state);
   const last: ChronicleLine[] = [];

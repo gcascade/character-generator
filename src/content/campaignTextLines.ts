@@ -241,8 +241,17 @@ export const townLine = (
         CAMPAIGN_TEXTS[locale].living.districts[entry.district],
       );
     }
+    const pick = (lines: readonly string[]) =>
+      createRandom(`${campaign.seed}:town:told:${entry.index}`).pick(lines);
+    // Third playtest: a member sent on an errand leaves; the company does not.
+    if (entry.service === 'errand' && entry.member) {
+      return pick(towns.errand).replaceAll(
+        '{member}',
+        characterOf(campaign, entry.member)?.firstName ?? '',
+      );
+    }
     return entry.place
-      ? towns.leave.replace('{place}', placeName(entry.place, locale))
+      ? pick(towns.leave).replace('{place}', placeName(entry.place, locale))
       : '';
   }
   const line = entry.service ? towns.services[entry.service] : undefined;

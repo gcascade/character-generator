@@ -1352,7 +1352,7 @@
               "critical-success": "{actor} mène la compagnie à travers un dédale de ravins et revient en arrière en passant par le camp même des chasseurs, leur volant leurs chevaux au passage. Ils marcheront une semaine.",
               "success": "Trois jours de cachettes et de fausses pistes, et les chasseurs perdent la trace. Pour l'instant.",
               "failure": "Les chasseurs sont patients. La compagnie leur échappe, mais seulement en abandonnant la moitié de ses affaires.",
-              "critical-failure": "Les chasseurs attendaient au bout du ravin. Un filet s'abat sur {other}, qu'on emmène, et seul un raid désespéré de nuit ramène {other}, couvert de coups."
+              "critical-failure": "Les chasseurs attendaient au bout du ravin. Un filet s'abat sur {other}, qu'on emmène, et seul un raid désespéré de nuit ramène {other}, le visage en sang."
             },
             "deal": {
               "critical-success": "{actor} fait remarquer que celui qui paie la prime est {villain}, et que cet ennemi ne paie jamais. Le chef réfléchit, ferme son registre et en arrache une page. La traque est finie.",
@@ -1477,8 +1477,8 @@
       "exits": {
         "critical-success": "Les fausses accusations sont déchirées, et la compagnie repart libre et plus riche.",
         "success": "La preuve est entre les mains de la compagnie, et les chasseurs vont se lasser.",
-        "failure": "Le clerc s'échappe, et les fausses accusations demeurent.",
-        "critical-failure": "Les amis du clerc cognent mieux que prévu, et rien n'est gagné."
+        "failure": "Le greffier s'échappe, et les fausses accusations demeurent.",
+        "critical-failure": "Les amis du greffier cognent mieux que prévu, et rien n'est gagné."
       }
     },
     "villain-meeting": {
@@ -4639,7 +4639,7 @@
     "recruit-cage": {
       "nodes": {
         "start": {
-          "text": "À l'écart de la route, une mince colonne de fumée monte d'un camp de brigands. Les brigands sont partis chasser, tous sauf un qui somnole près du feu. Au bord du camp pend une cage de bois. Dedans, {other}, couvert de bleus et de crasse, croise le regard que lui lance {actor}, sans un mot. Le garde ronfle toujours.",
+          "text": "À l'écart de la route, une mince colonne de fumée monte d'un camp de brigands. Les brigands sont partis chasser, tous sauf un qui somnole près du feu. Au bord du camp pend une cage de bois. Dedans, {other}, des bleus et de la crasse jusqu'au front, croise le regard que lui lance {actor}, sans un mot. Le garde ronfle toujours.",
           "options": {
             "pick": "Se faufiler et ouvrir la cage",
             "fight": "Assommer le garde",
@@ -4675,7 +4675,7 @@
     "recruit-mine": {
       "nodes": {
         "start": {
-          "text": "La vieille mine devrait être vide, mais des chaînes cliquettent quelque part en bas. Au fond d'un puits tordu, {actor} trouve un travailleur enchaîné : {other}, vendu à la mine pour une dette dont personne ne se souvient. Le sifflet du contremaître résonne dans la galerie voisine. Le cadenas de la chaîne est vieux et rouillé. Il ne reste pas beaucoup de temps.",
+          "text": "La vieille mine devrait être vide, mais des chaînes cliquettent quelque part en bas. Au fond d'un puits tordu, {actor} trouve quelqu'un à la chaîne : {other}, que l'on a vendu à la mine pour une dette dont personne ne se souvient. Le sifflet du contremaître résonne dans la galerie voisine. Le cadenas de la chaîne est vieux et rouillé. Il ne reste pas beaucoup de temps.",
           "options": {
             "break": "Briser la chaîne rouillée",
             "debt": "Racheter la dette"
@@ -4769,7 +4769,7 @@
     "recruit-ally-ferry": {
       "nodes": {
         "start": {
-          "text": "Le bac coule, et ses passagers hurlent. {actor} entre dans l'eau froide pour aider. Le dernier à sortir est {other}, empêtré dans une corde, à moitié noyé. Les autres se sont déjà enfuis. Le courant tire fort.",
+          "text": "Le bac coule, et ses passagers hurlent. {actor} entre dans l'eau froide pour aider. Une seule personne est encore à bord : {other}, une corde autour des jambes et de l'eau jusqu'au menton. Les autres se sont déjà enfuis. Le courant tire fort.",
           "options": {
             "swim": "Plonger et couper la corde",
             "pole": "Tendre une perche"
@@ -5372,7 +5372,7 @@
     "cast-ally-vouch": {
       "nodes": {
         "start": {
-          "text": "{npc}, {npcRole}, attend au carrefour avec quelqu'un d'autre : {other}, marqué par la route, un sac sur le dos et le regard posé. {npc} parle en premier. On peut faire confiance à cette personne, qui a un compte à régler avec {villain}. {other} demande seulement à marcher un temps avec la compagnie. C'est à {actor} de décider.",
+          "text": "{npc}, {npcRole}, attend au carrefour avec quelqu'un d'autre : {other}, un vieux sac sur le dos, la poussière de la route aux bottes et le regard posé. {npc} parle en premier. On peut faire confiance à cette personne, qui a un compte à régler avec {villain}. {other} demande seulement à marcher un temps avec la compagnie. C'est à {actor} de décider.",
           "options": {
             "talk": "Poser quelques questions franches au nouveau venu",
             "spar": "Mettre le nouveau venu à l'épreuve, à l'amiable",
@@ -13107,12 +13107,12 @@
               "critical-failure": "Un garde surprend {actor} la main dans les archives de la ville. Désormais, les accusations sont vraies. La compagnie fuit avant l'aube."
             },
             "confront": {
-              "auto": "La compagnie approche des tabourets autour du commis ivre, ravi d’avoir de la compagnie. Il ne remarque pas que personne d’autre ne boit."
+              "auto": "La compagnie approche des tabourets autour du greffier ivre, ravi d’avoir de la compagnie. Il ne remarque pas que personne d’autre ne boit."
             }
           }
         },
         "open": {
-          "text": "Le commis essuie ses doigts tachés d’encre sur son manteau et commande du vin à crédit. Il est content de lui et veut que tout le monde sache pourquoi. Il n’a toujours aucune idée de qui l’écoute.",
+          "text": "Le greffier essuie ses doigts tachés d’encre sur son manteau et commande du vin à crédit. Il est content de lui et veut que tout le monde sache pourquoi. Il n’a toujours aucune idée de qui l’écoute.",
           "dialogue": [
             [
               "person",
@@ -13131,24 +13131,24 @@
           },
           "outcomes": {
             "t-ask": {
-              "auto": "Le commis se tapote le nez et sourit. Un commis ne nomme jamais un client, dit-il, l’air pourtant tenté."
+              "auto": "Le greffier se tapote le nez et sourit. Un greffier ne nomme jamais un client, dit-il, l’air pourtant tenté."
             },
             "t-flatter": {
-              "auto": "Le commis se rengorge et commande la meilleure bouteille. Quelqu’un comprend enfin son talent."
+              "auto": "Le greffier se rengorge et commande la meilleure bouteille. Quelqu’un comprend enfin son talent."
             },
             "t-threaten": {
-              "critical-success": "Le commis regarde, et reconnaît les visages de ses propres affiches. Le vin retourne dans la coupe sans être bu.",
-              "success": "Le sourire du commis vacille tandis qu’il passe d’un visage à l’autre. Il a dessiné ces visages lui-même.",
-              "failure": "Le commis est trop ivre pour comprendre. Il rit et tapote une épaule.",
-              "critical-failure": "Le commis comprend aussitôt et hurle pour appeler la garde. La compagnie doit sortir par la fenêtre."
+              "critical-success": "Le greffier regarde, et reconnaît les visages de ses propres affiches. Le vin retourne dans la coupe sans être bu.",
+              "success": "Le sourire du greffier vacille tandis qu’il passe d’un visage à l’autre. Il a dessiné ces visages lui-même.",
+              "failure": "Le greffier est trop ivre pour comprendre. Il rit et tapote une épaule.",
+              "critical-failure": "Le greffier comprend aussitôt et hurle pour appeler la garde. La compagnie doit sortir par la fenêtre."
             },
             "t-leave": {
-              "auto": "La compagnie laisse le commis à son vin. Il rit encore de sa propre plaisanterie."
+              "auto": "La compagnie laisse le greffier à son vin. Il rit encore de sa propre plaisanterie."
             }
           }
         },
         "guarded": {
-          "text": "Le commis dessoûle un peu et serre sa coupe. Quelque chose dans les questions lui fait peur. Il regarde vers la porte.",
+          "text": "Le greffier dessoûle un peu et serre sa coupe. Quelque chose dans les questions lui fait peur. Il regarde vers la porte.",
           "dialogue": [
             ["person", "« Je n’ai rien dit. Je n’ai jamais donné de noms. »"],
             [
@@ -13164,27 +13164,27 @@
           },
           "outcomes": {
             "g-offer": {
-              "auto": "Le commis fixe la bourse, puis la porte, puis la bourse encore. Sa main se referme dessus."
+              "auto": "Le greffier fixe la bourse, puis la porte, puis la bourse encore. Sa main se referme dessus."
             },
             "g-lie": {
-              "critical-success": "Le commis blêmit et bredouille qu’il n’a rien dit à personne, absolument personne. Puis il raconte tout, pour le prouver.",
-              "success": "Le commis hoche frénétiquement la tête et baisse la voix. Il veut montrer combien il est prudent.",
-              "failure": "Le commis fronce les sourcils. Ces gens-là n’envoient jamais personne deux fois.",
-              "critical-failure": "Le commis panique et court droit chez ses maîtres. Ils sauront que quelqu’un pose des questions."
+              "critical-success": "Le greffier blêmit et bredouille qu’il n’a rien dit à personne, absolument personne. Puis il raconte tout, pour le prouver.",
+              "success": "Le greffier hoche frénétiquement la tête et baisse la voix. Il veut montrer combien il est prudent.",
+              "failure": "Le greffier fronce les sourcils. Ces gens-là n’envoient jamais personne deux fois.",
+              "critical-failure": "Le greffier panique et court droit chez ses maîtres. Ils sauront que quelqu’un pose des questions."
             },
             "g-press": {
-              "critical-success": "Le commis lâche sa coupe. Il pense la même chose depuis des semaines, chaque nuit.",
-              "success": "Les mains du commis tremblent. Il cherche un ami, et ne trouve que la compagnie.",
-              "failure": "Le commis rit trop fort. Ses maîtres ont besoin de lui, dit-il.",
-              "critical-failure": "Le commis s’enfuit dans la nuit pour prévenir ses maîtres. Quelqu’un viendra chercher."
+              "critical-success": "Le greffier lâche sa coupe. Il pense la même chose depuis des semaines, chaque nuit.",
+              "success": "Les mains du greffier tremblent. Il cherche un ami, et ne trouve que la compagnie.",
+              "failure": "Le greffier rit trop fort. Ses maîtres ont besoin de lui, dit-il.",
+              "critical-failure": "Le greffier s’enfuit dans la nuit pour prévenir ses maîtres. Quelqu’un viendra chercher."
             },
             "g-leave": {
-              "auto": "La compagnie laisse le commis trembler au-dessus de son vin. Il ne le finit pas."
+              "auto": "La compagnie laisse le greffier trembler au-dessus de son vin. Il ne le finit pas."
             }
           }
         },
         "tells": {
-          "text": "Le commis parle d’une traite, effrayé, comme si les mots lui brûlaient la bouche. Des noms, des dates, le prix de chaque mensonge. Il supplie la compagnie de se rappeler qu’il a aidé.",
+          "text": "Le greffier parle d’une traite, effrayé, comme si les mots lui brûlaient la bouche. Des noms, des dates, le prix de chaque mensonge. Il supplie la compagnie de se rappeler qu’il a aidé.",
           "dialogue": [
             [
               "person",
@@ -13202,16 +13202,16 @@
           },
           "outcomes": {
             "x-listen": {
-              "auto": "Le commis écrit des aveux complets d’une main tremblante et les scelle. La traque de la compagnie a perdu sa raison d’être."
+              "auto": "Le greffier écrit des aveux complets d’une main tremblante et les scelle. La traque de la compagnie a perdu sa raison d’être."
             },
             "x-probe": {
-              "critical-success": "Le commis se souvient parfaitement de l’intermédiaire, jusqu’à une bague et une claudication. Il rédige aussi l’annulation de l’ordre de proscription, sous son propre sceau.",
-              "success": "Le commis décrit l’intermédiaire qui l’a payé. C’est quelqu’un que la compagnie peut retrouver.",
-              "failure": "Le commis était trop ivre ce soir-là pour se rappeler le visage. Les aveux suffiront.",
-              "critical-failure": "Le commis écrit les aveux, puis s’affole des questions et en parle à ses maîtres. Ils savent maintenant ce que détient la compagnie."
+              "critical-success": "Le greffier se souvient parfaitement de l’intermédiaire, jusqu’à une bague et une claudication. Il rédige aussi l’annulation de l’ordre de proscription, sous son propre sceau.",
+              "success": "Le greffier décrit l’intermédiaire qui l’a payé. C’est quelqu’un que la compagnie peut retrouver.",
+              "failure": "Le greffier était trop ivre ce soir-là pour se rappeler le visage. Les aveux suffiront.",
+              "critical-failure": "Le greffier écrit les aveux, puis s’affole des questions et en parle à ses maîtres. Ils savent maintenant ce que détient la compagnie."
             },
             "x-leave": {
-              "auto": "La compagnie repart sans les aveux. Le commis pleure dans sa coupe."
+              "auto": "La compagnie repart sans les aveux. Le greffier pleure dans sa coupe."
             }
           }
         }
@@ -13219,8 +13219,8 @@
       "exits": {
         "critical-success": "Les fausses accusations sont déchirées, et la compagnie repart libre et plus riche.",
         "success": "La preuve est entre les mains de la compagnie, et les chasseurs vont se lasser.",
-        "failure": "Le clerc s'échappe, et les fausses accusations demeurent.",
-        "critical-failure": "Les amis du clerc cognent mieux que prévu, et rien n'est gagné.",
+        "failure": "Le greffier s'échappe, et les fausses accusations demeurent.",
+        "critical-failure": "Les amis du greffier cognent mieux que prévu, et rien n'est gagné.",
         "x-listen": {
           "auto": "La compagnie quitte la taverne avec des aveux qui mettent fin à la traque."
         },
@@ -13231,16 +13231,16 @@
           "critical-failure": "La compagnie quitte la taverne avec des aveux, et des ennemis qui le savent."
         },
         "x-leave": {
-          "auto": "La compagnie laisse le commis et sa taverne derrière elle."
+          "auto": "La compagnie laisse le greffier et sa taverne derrière elle."
         },
         "t-leave": {
-          "auto": "La compagnie laisse le commis et sa taverne derrière elle."
+          "auto": "La compagnie laisse le greffier et sa taverne derrière elle."
         },
         "g-leave": {
-          "auto": "La compagnie laisse le commis et sa taverne derrière elle."
+          "auto": "La compagnie laisse le greffier et sa taverne derrière elle."
         }
       },
-      "person": "le commis"
+      "person": "le greffier"
     },
     "talk-informant-secret": {
       "nodes": {
@@ -22524,7 +22524,10 @@
         "La compagnie a fait vite, et {villain} n'a rien vu venir. Ceux qui l'ont vue passer récompensent sa hâte."
       ],
       "announce-hungry": [
-        "Les sacs sont vides. Les ventres grondent, les humeurs s'aigrissent, et chaque pas coûte plus que le précédent."
+        "Les sacs sont vides. Les ventres grondent, les humeurs s'aigrissent, et chaque pas coûte plus que le précédent.",
+        "On partage la dernière croûte, très exactement. Après, il n'y a plus que la route, et le bruit des ventres.",
+        "Plus personne ne parle de manger. C'est la seule chose à laquelle tout le monde pense.",
+        "On a raclé le fond du dernier sac. La compagnie marche, et parle peu."
       ],
       "announce-season-spring": [
         "La neige fond et les ruisseaux gonflent : le printemps est arrivé."
@@ -22791,15 +22794,15 @@
       ],
       "announce-hand-buyAlly": [
         "De l'or venu de loin a trouvé {npc}. La compagnie a un ami de moins.",
-        "{hand} a acheté un ami de la compagnie : {npc} détourne le regard désormais."
+        "{hand}, a acheté un ami de la compagnie : {npc} détourne le regard désormais."
       ],
       "announce-hand-turnTown": [
         "Une lettre scellée de cette marque, {sign}, est arrivée chez les notables, et {Place} ne veut plus de la compagnie.",
-        "{hand} a parlé aux notables, et ils ont écouté. {Place} ferme ses portes à la compagnie."
+        "{hand}, a parlé aux notables, et ils ont écouté. {Place} ferme ses portes à la compagnie."
       ],
       "announce-hand-freeFoe": [
         "Une porte est restée ouverte cette nuit : {lieutenant} marche de nouveau en liberté.",
-        "{hand} n'oublie pas ses serviteurs : {lieutenant} est libre, et a une dette."
+        "{hand}, n'oublie pas ses serviteurs : {lieutenant} est libre, et a une dette."
       ],
       "announce-hand-agent": [
         "Un agent marqué par {sign} rejoint {villain} avec des ordres neufs. Le plan s'accélère.",
@@ -22965,7 +22968,8 @@
         "Rapide comme le vent ! La compagnie frappe, et {villain} n'a pas eu le temps de se préparer ! Le pays acclame son nom !"
       ],
       "announce-hungry": [
-        "La faim, la plus ancienne des ennemies, marche désormais avec la compagnie ! Le courage durera-t-il plus que le pain ?"
+        "La faim, la plus ancienne des ennemies, marche désormais avec la compagnie ! Le courage durera-t-il plus que le pain ?",
+        "Les sacs sont vides, et la route est longue ! Pourtant, personne ne fait demi-tour."
       ],
       "announce-season-spring": [
         "Réjouissez-vous ! Le printemps revient, et le monde renaît !"
@@ -23367,7 +23371,8 @@
         "Tiens, une compagnie qui se dépêche. {villain} ne s'y attendait pas, et moi non plus."
       ],
       "announce-hungry": [
-        "Personne n'a emporté assez de vivres. Évidemment que personne n'a emporté assez de vivres."
+        "Personne n'a emporté assez de vivres. Évidemment que personne n'a emporté assez de vivres.",
+        "Au menu ce soir : le paysage. On peut se resservir."
       ],
       "announce-season-spring": [
         "Le printemps. De la boue, de la pluie et des fleurs. Surtout de la boue."
@@ -23941,7 +23946,13 @@
       "bless": "La gardienne murmure une bénédiction sur la compagnie, et la fatigue se lève comme une brume.",
       "fight": "La compagnie s'inscrit au combat à prime et descend dans le sable."
     },
-    "leave": "La compagnie laisse derrière elle un lieu désormais connu : {place}.",
+    "leave": [
+      "La compagnie laisse derrière elle un lieu désormais connu : {place}.",
+      "Les dernières maisons défilent, et la compagnie reprend la route. Déjà derrière elle : {place}.",
+      "La porte, un signe de tête du garde, et de nouveau la route. Derrière la compagnie : {place}.",
+      "Les sacs sont plus lourds, ou la bourse plus légère. La compagnie tourne le dos à un nom familier : {place}.",
+      "Le bruit de la ville s'éteint, pas après pas. Il n'en reste bientôt qu'un nom : {place}."
+    ],
     "went": {
       "merchant": "La compagnie passe chez le marchand.",
       "blacksmith": "La compagnie se dirige vers la forge.",
@@ -23989,7 +24000,12 @@
         "Un greffier affirme que les ordres donnés par {villain} n'ont aucun sens, sauf si le but est tout autre.",
         "On dit que ce que semble vouloir {villain} n'est qu'un masque, et que quelqu'un a vu derrière."
       ]
-    }
+    },
+    "errand": [
+      "{member} s'en va faire une course, et les autres restent en ville.",
+      "Quelques mots, une pièce pour la route, et {member} disparaît dans la foule. Les autres attendront.",
+      "{member} se charge d'une course en solitaire. On convient d'un point de rendez-vous, près de la porte."
+    ]
   },
   "openings": {
     "prologue": [
@@ -24195,7 +24211,7 @@
         ],
         "good": [
           "{name} partage son pain avec chaque prisonnier, et sort avec leurs bénédictions.",
-          "Un village que la compagnie avait aidé vient libérer {name}, armé de ses fourches.",
+          "Un village que la compagnie avait aidé vient, armé de ses fourches, libérer {name}.",
           "{name} garde espoir dans une cellule obscure, et d'autres gardent espoir grâce à cela.",
           "{name} soigne un geôlier pendant une fièvre, et une nuit, le geôlier oublie de tourner la clé.",
           "Quelqu'un dépose des fleurs au pied de la tour où l'on enferma {name}. La fenêtre est bien trop haute pour les voir.",
@@ -24399,7 +24415,15 @@
         "{name} gagne le concours de lancer de tronc quatre ans de suite, puis on lui demande, poliment, de passer juge.",
         "{name} apprend à tricoter, et mieux vaut ne pas en rire."
       ]
-    }
+    },
+    "titleGone": [
+      "Ceux qui racontent le récit donnent encore à {name} un nom durement gagné : {title}.",
+      "Les chansons gardent ce nom, {name}, et les mots qui vont avec : {title}.",
+      "Sur le mur d'une auberge, quelqu'un a écrit un nom, {name}, et dessous : {title}.",
+      "Le livre de route garde une page pour {name}, avec un dessin, une fleur séchée, et une ligne : {title}.",
+      "Quand on demande qui était {name}, les anciens répondent en peu de mots : {title}.",
+      "{title} : voilà ce qu'on lit à côté du nom, {name}, d'une écriture que personne ne reconnaît."
+    ]
   },
   "companyNames": [
     "Les Lanternes de Cendre",
@@ -24512,14 +24536,23 @@
     "camp": {
       "tend": {
         "cured": [
-          "La compagnie passe les heures avant l'aube à soigner {actor}, qui repart en meilleur état."
+          "La compagnie passe les heures avant l'aube à soigner {actor}, qui repart en meilleur état.",
+          "De l'eau propre, une bande de tissu, peu de mots. À l'aube, {actor} va mieux.",
+          "Quelqu'un veille près du feu, à côté de la couche où {actor} grelotte, jusqu'aux dernières braises. Au matin, le pire est passé.",
+          "{actor} se plaint du baume, et l'on y voit un bon signe."
         ],
         "rested": [
-          "Personne n'a besoin de soins. La compagnie dort un peu plus longtemps et repart reposée."
+          "Personne n'a besoin de soins. La compagnie dort un peu plus longtemps et repart reposée.",
+          "Les bandages restent dans le sac. La compagnie dort, pour une fois, tout son content.",
+          "Rien à soigner que des pieds fatigués. On garde un grand feu, et le matin vient doucement.",
+          "Chacun prétend aller bien, et pour une fois c'est vrai. La nuit est longue et tranquille."
         ]
       },
       "mend": [
-        "La compagnie répare bottes et sangles et cueille ce que les bois offrent : tout le monde repart reposé, avec quelques rations de plus."
+        "La compagnie répare bottes et sangles et cueille ce que les bois offrent : tout le monde repart reposé, avec quelques rations de plus.",
+        "Aiguilles, fil et pot de graisse font le tour du feu. Au matin, les sacs tiennent bon, et il y a de quoi manger dedans.",
+        "On pose des collets, on recoud des sangles, et quelqu'un trouve des champignons auxquels tout le monde décide de se fier.",
+        "Les bottes sèchent près du feu. Des racines, des baies et un poisson malchanceux rejoignent les sacs."
       ],
       "study": [
         "Près du feu, {actor} revient sur ce que la compagnie a appris, et une chose de plus s'éclaire. {clue}",
@@ -25468,6 +25501,12 @@
       "{npc} lève la main en signe d'adieu, et la compagnie se remet en route.",
       "La compagnie laisse {npc} derrière elle et poursuit son chemin.",
       "{npc} reste au bord de la route, et la compagnie continue seule."
+    ],
+    "street": [
+      "La compagnie poursuit son chemin, et la rue se referme derrière elle comme si de rien n'était.",
+      "La compagnie tourne au coin de la rue, et la ville retourne à ses affaires.",
+      "Les curieux se dispersent, et la compagnie continue par les rues.",
+      "La compagnie prend la rue suivante, d'un pas un peu plus vif qu'avant."
     ]
   },
   "settings": {
@@ -27305,44 +27344,83 @@
     "epilogue": {
       "past": {
         "resolved": [
-          "Le passé qui poursuivait {name} a fini par se taire : il a été affronté, et réglé."
+          "Le passé qui poursuivait {name} a fini par se taire : il a été affronté, et réglé.",
+          "{name} dort la porte ouverte, à présent. Plus personne ne viendra des jours anciens.",
+          "La vieille histoire a enfin une fin, et {name} la raconte sans baisser la voix."
         ],
         "betrayed": [
-          "{name} a payé pour faire taire le passé, et il s’est tu, la plupart du temps."
+          "{name} a payé pour faire taire le passé, et il s’est tu, la plupart du temps.",
+          "Le passé a pris l'argent et s'en est allé. {name} compte encore les jours entre deux visites."
         ],
         "abandoned": [
-          "{name} a laissé le passé là où il gisait, sans jamais revenir voir s’il dormait."
+          "{name} a laissé le passé là où il gisait, sans jamais revenir voir s’il dormait.",
+          "{name} a tourné la page sans la lire. Certaines nuits, elle se retourne toute seule."
         ],
         "unfinished": [
-          "Ce qui suivait {name} depuis les jours anciens était encore sur la route quand le récit s’est achevé."
+          "Ce qui suivait {name} depuis les jours anciens était encore sur la route quand le récit s’est achevé.",
+          "{name} n'a jamais su le fin mot de la vieille histoire. Des lettres arrivent encore, sans signature.",
+          "Les jours anciens ont gardé leur secret. {name} regarde toujours à deux fois les inconnus qui demandent leur chemin.",
+          "Du passé, il reste un fil qui dépasse, et {name} l'enroule autour d'un doigt, les soirs tranquilles.",
+          "Quelque part, {name} vit encore dans la mémoire de quelqu'un. Ils ne se sont pas revus. Pas encore."
+        ],
+        "cut": [
+          "Ce qui suivait {name} depuis les jours anciens est arrivé trop tard, et n'a trouvé personne pour répondre.",
+          "Il manque la dernière page à la vieille histoire que portait {name}. Quelqu'un la cherche encore.",
+          "Une lettre est venue pour {name}, bien plus tard, des jours anciens. On l'a rangée sans l'ouvrir."
         ]
       },
       "weakness": {
         "resolved": [
-          "{name} a dompté le vieux tourment, et ceux qui avaient connu l’avant reconnaissaient à peine le changement."
+          "{name} a dompté le vieux tourment, et ceux qui avaient connu l’avant reconnaissaient à peine le changement.",
+          "On vient voir {name} aujourd'hui avec le même tourment, et l'on repart avec un début de réponse.",
+          "Un matin, {name} s'aperçut que le vieux tourment n'était pas venu depuis un an, et éclata de rire."
         ],
         "betrayed": [
-          "{name} a cédé au vieux tourment, et il a marché aux côtés de la compagnie jusqu’au bout."
+          "{name} a cédé au vieux tourment, et il a marché aux côtés de la compagnie jusqu’au bout.",
+          "{name} a fait la paix avec le vieux tourment en le laissant gagner. C'est une paix très silencieuse."
         ],
         "abandoned": [
-          "{name} a laissé ce combat pour une autre vie, et appris à vivre à ses côtés."
+          "{name} a laissé ce combat pour une autre vie, et appris à vivre à ses côtés.",
+          "{name} ne parle plus du vieux tourment. Les autres l'ont remarqué, et servent le thé."
         ],
         "unfinished": [
-          "{name} luttait encore contre le vieux tourment quand le récit s’est achevé, sans perdre de terrain."
+          "{name} luttait encore contre le vieux tourment quand le récit s’est achevé, sans perdre de terrain.",
+          "De bons jours, de mauvais jours : {name} compte les deux, et les bons commencent à l'emporter.",
+          "{name} n'a jamais vaincu le vieux tourment. Chacun a fini par connaître les habitudes de l'autre.",
+          "Le vieux tourment frappe encore, de temps en temps. {name} a appris à le laisser attendre dehors.",
+          "De ce vieux tourment, {name} dit seulement ceci : demain, encore."
+        ],
+        "cut": [
+          "Le vieux tourment que portait {name} n'a jamais été réglé. À la fin, personne n'en tenait rigueur à personne.",
+          "{name} luttait depuis longtemps contre le vieux tourment. Ceux qui étaient là disent qu'il ne gagnait pas.",
+          "Du vieux tourment, on a vite cessé de parler. Pour {name}, on parle encore."
         ]
       },
       "goal": {
         "resolved": [
-          "{name} a atteint le but d’une vie, et les chansons disent qu’il valait la route."
+          "{name} a atteint le but d’une vie, et les chansons disent qu’il valait la route.",
+          "{name} a touché au but, a regardé autour, et a demandé ce qu'on fait le lendemain. Personne ne savait.",
+          "Le vieux rêve s'est réalisé, un peu plus petit que prévu. {name} n'en changerait pas une pierre."
         ],
         "betrayed": [
-          "{name} a vendu le vieux rêve pour de l’or, et l’or a duré moins longtemps que le rêve."
+          "{name} a vendu le vieux rêve pour de l’or, et l’or a duré moins longtemps que le rêve.",
+          "{name} ne dit jamais à quel prix le vieux rêve est parti. Son visage dit que c'était trop peu."
         ],
         "abandoned": [
-          "{name} a fait demi-tour avant la fin, et gardé le rêve intact en n’y touchant jamais."
+          "{name} a fait demi-tour avant la fin, et gardé le rêve intact en n’y touchant jamais.",
+          "{name} a pris une autre route, et ne regarde vers la première que lorsque le vent vient de là."
         ],
         "unfinished": [
-          "Le vieux rêve que portait {name} attendait encore plus loin sur la route quand le récit s’est achevé."
+          "Le vieux rêve que portait {name} attendait encore plus loin sur la route quand le récit s’est achevé.",
+          "{name} garde une carte où une route est tracée au crayon. Personne ne l'a encore suivie.",
+          "Quand on demande à {name} où en est le vieux rêve, la réponse commence chaque année par « au printemps ».",
+          "Le rêve a dû attendre. {name} met encore un peu d'argent de côté pour lui, dans un pot sans étiquette.",
+          "{name} n'a jamais vu le bout de ce rêve, et a cessé de s'en excuser. Le rêve fait un bon compagnon de route."
+        ],
+        "cut": [
+          "Un peu plus loin sur la route, il y a toujours le vieux rêve que portait {name}. D'autres y jettent un œil en passant.",
+          "Quelqu'un a repris, maladroitement, le vieux rêve que portait {name}, et n'a pas encore renoncé.",
+          "Dans le sac laissé par {name}, il y avait une liste de choses à faire après. On l'a gardée."
         ]
       }
     },
@@ -27607,22 +27685,22 @@
     },
     "epilogue": {
       "overthrown": [
-        "{hand} a fini par tomber, et avec cette chute les fils tendus derrière chaque adversaire se sont défaits. Le pays a respiré plus librement pendant une génération.",
-        "On a fini par traîner {hand} en pleine lumière, et plus personne ne tirerait les ficelles.",
+        "{hand}, a fini par tomber, et avec cette chute les fils tendus derrière chaque adversaire se sont défaits. Le pays a respiré plus librement pendant une génération.",
+        "On a fini par traîner {hand}, en pleine lumière, et plus personne ne tirerait les ficelles.",
         "Sans {hand}, les gens découvrirent combien de choses avaient été décidées à leur place. La première année fut très bruyante.",
-        "{hand} laissait des archives qui remplirent trois charrettes. On les lut, et deux familles nobles partirent pour un long voyage."
+        "{hand}, laissait des archives qui remplirent trois charrettes. On les lut, et deux familles nobles partirent pour un long voyage."
       ],
       "escaped": [
-        "{hand} a fini par s'échapper, sans que la compagnie apprenne jamais où. Certaines nuits, l'ancien signe réapparaît encore sur une lettre.",
-        "{hand} a lâché tous ses plans et disparu : la compagnie avait arrêté ces manœuvres, sans jamais tout à fait en saisir l'auteur.",
-        "{hand} a tout perdu, sauf la liberté. On sait tout ce qu'on peut rebâtir avec cela.",
-        "Personne n'a revu {hand} depuis. On retrouva l'échiquier, avec les pièces en place pour une nouvelle partie."
+        "{hand}, a fini par s'échapper, sans que la compagnie apprenne jamais où. Certaines nuits, l'ancien signe réapparaît encore sur une lettre.",
+        "{hand}, a lâché tous ses plans et disparu : la compagnie avait arrêté ces manœuvres, sans jamais tout à fait en saisir l'auteur.",
+        "{hand}, a tout perdu, sauf la liberté. On sait tout ce qu'on peut rebâtir avec cela.",
+        "Personne n'a revu {hand}, depuis. On retrouva l'échiquier, avec les pièces en place pour une nouvelle partie."
       ],
       "triumphant": [
-        "{hand} l'a emporté. Le pays a été refait à son goût, et l'histoire de la compagnie est devenue un avertissement murmuré.",
-        "{hand} a refermé le poing sur tout. Ceux qui se souviennent de la compagnie disent qu'elle s'en est approchée plus que quiconque.",
-        "On remercie {hand} en public, aujourd'hui, pour la paix et pour les bonnes routes. Personne ne demande où elles mènent.",
-        "{hand} a gagné, et garde une seule faiblesse : des gens se souviennent que tout a failli tourner autrement."
+        "{hand}, l'a emporté. Le pays a été refait à son goût, et l'histoire de la compagnie est devenue un avertissement murmuré.",
+        "{hand}, a refermé le poing sur tout. Ceux qui se souviennent de la compagnie disent qu'elle s'en est approchée plus que quiconque.",
+        "On remercie {hand}, en public, aujourd'hui, pour la paix et pour les bonnes routes. Personne ne demande où elles mènent.",
+        "{hand}, a gagné, et garde une seule faiblesse : des gens se souviennent que tout a failli tourner autrement."
       ],
       "unknown": [
         "Quelqu'un se tenait derrière les adversaires affrontés par la compagnie, sans jamais être nommé. Le signe réapparaît encore, de temps en temps.",
@@ -27635,9 +27713,9 @@
       "atLarge": [
         "On a su le nom, {hand}, sans jamais pouvoir l'affronter. Quelque part, les ficelles sont toujours tirées.",
         "La compagnie connaissait le nom, {hand}, et l'a laissé en liberté. D'autres devront finir ce qu'elle a commencé.",
-        "{hand} sait que son nom circule. C'est peu de chose, mais on dort moins bien une fois son nom connu.",
+        "{hand}, sait que son nom circule. C'est peu de chose, mais on dort moins bien une fois son nom connu.",
         "La compagnie laissa derrière elle un nom, écrit en capitales : {hand}. À d'autres, maintenant, de le suivre jusqu'à la porte.",
-        "{hand} n'a jamais eu de comptes à rendre. Il y a des gens qui s'en occupent.",
+        "{hand}, n'a jamais eu de comptes à rendre. Il y a des gens qui s'en occupent.",
         "Ils avaient le nom, {hand}, et plus la force d'aller le dire en face. C'est le seul regret qu'ils ont tous en commun."
       ]
     }
@@ -28085,7 +28163,7 @@
         "Il y a ici plus qu'il n'y paraît.",
         "Quelqu'un voulait que cet endroit soit oublié.",
         "Les vieilles choses ne se livrent pas aux gens pressés.",
-        "La dernière visite, ici, n'a pas fini ce qu'elle avait commencé.",
+        "Quelqu'un est passé ici avant la compagnie, et n'a pas traîné.",
         "Ce n'est peut-être rien. C'est rarement le cas."
       ],
       "investigation": [
@@ -28237,6 +28315,12 @@
         "La compagnie fut prise, pas abattue. Des gens qui ne l'avaient jamais rencontrée se mirent à laisser du pain près des portes de la prison.",
         "Il ne restait personne pour aller chercher de l'aide, et personne pour refuser d'y aller. Les cellules gardèrent longtemps la fin de l'histoire.",
         "On vendit leurs sacs au marché, pour presque rien. Quelqu'un les acheta tous, et ne dit jamais pourquoi."
+      ],
+      "scattered": [
+        "Certains tombèrent, d'autres furent emmenés. Longtemps, personne ne sut dire lesquels, et l'on alluma des bougies pour tous.",
+        "La compagnie finit en deux endroits à la fois : sous la terre, et derrière une porte à trois verrous.",
+        "On retrouva deux des sacs, et un seul de leurs propriétaires. Le reste se raconte autrement dans chaque auberge.",
+        "Un colporteur rapporta la liste, moitié noms, moitié silences. On la lut une fois à voix haute, dans une auberge, et personne ne but pendant un moment."
       ]
     },
     "facts": {
