@@ -1,0 +1,282 @@
+/**
+ * The narrator: announcements, arc endings and their titles, openings. Part of `campaignText.ts`.
+ */
+import { isMessageKey } from '../i18n';
+import type { Locale } from '../i18n';
+import type {
+  ArcEnding,
+  Campaign,
+  CampaignState,
+  Entry,
+} from '../types/campaign';
+import { arcOf, characterOf } from './campaign';
+import { schemeStage } from './campaignAdversary';
+import { handName, handSign } from './campaignHand';
+import { seasonOf } from './campaignStart';
+import { renderCharacter } from './character';
+import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
+import type { NarratorLine } from './data';
+import { label } from './labels';
+import { createRandom } from './random';
+import type { Voice } from './storedPlayback';
+import {
+  actorFor,
+  castExtras,
+  fill,
+  goalOf,
+  lieutenantName,
+  peopleFor,
+  placeName,
+  placeTitle,
+  villainOf,
+} from './campaignTextPeople';
+
+/** What a narrator line tells besides its actor (spec 020 stage 4): the adversary's move, people, place, act. */
+export type Told = Partial<
+  Pick<
+    Entry,
+    | 'lieutenant'
+    | 'swornBy'
+    | 'place'
+    | 'act'
+    | 'move'
+    | 'creditor'
+    | 'rival'
+    | 'omen'
+  >
+>;
+
+const SCHEME_STAGE = { lead: 0, hunt: 1, confrontation: 2 } as const;
+
+/** A narrator line in a voice, one of its variants drawn from a key (FR-006g). */
+export const narratorLine = (
+  line: NarratorLine,
+  voice: Voice,
+  locale: Locale,
+  campaign: Campaign,
+  arc: number,
+  key: string,
+  actor?: string,
+  /** Stage 5: the side character the line names. */
+  cast?: string,
+  /** Spec 020 stage 4: what else the line tells. */
+  told: Told = {},
+): string => {
+  const texts = CAMPAIGN_TEXTS[locale];
+  const villainTexts = texts.villains[arcOf(campaign, arc).villainId];
+  // The adversary's own way of making a move comes first.
+  const own = told.move && villainTexts?.moves?.[told.move];
+  const variants =
+    (own && own.length ? own : undefined) ??
+    texts.narrator[voice]?.[line] ??
+    texts.narrator.classic[line] ??
+    (told.move ? texts.moves?.[told.move] : undefined) ??
+    [];
+  if (!variants.length) return '';
+  const text = createRandom(`${campaign.seed}:narrator:${key}`).pick(variants);
+  const villain = villainOf(campaign, arc, locale);
+  const goal = goalOf(campaign, arc, locale);
+  const people = peopleFor(campaign, locale, { ...told, cast });
+  // A lieutenant sent by a move is named in full, epithet and all.
+  if (told.move === 'lieutenant' && people.lieutenant && told.lieutenant) {
+    people.lieutenant.name = lieutenantName(told.lieutenant, locale, true);
+  }
+  const said = fill(
+    text,
+    [actorFor(campaign, actor)],
+    villain,
+    {
+      goal: goal.title,
+      // Spec 023 stage 3: the hidden hand's name and sign (its own lines only).
+      ...(line.startsWith('announce-hand-') && {
+        hand: handName(campaign, locale),
+        sign: handSign(campaign, locale),
+      }),
+      ...castExtras(campaign, cast, locale),
+      ...(told.place && {
+        place: placeName(told.place, locale),
+        Place: placeTitle(told.place, locale),
+      }),
+    },
+    people,
+  );
+  // The scheme moves on: the narrator says where the adversary's plan stands.
+  const scheme =
+    line === 'announce-scheme' && told.act
+      ? villainTexts?.scheme?.[SCHEME_STAGE[told.act]]
+      : undefined;
+  if (scheme) return `${said} ${fill(scheme, [], villain)}`;
+  // Spec 020 stage 5: an omen is told in full when it is given, and recalled when it comes true.
+  const omen = told.omen && texts.omens?.[told.omen];
+  if (omen && line === 'announce-omen') return `${said} ${omen.told}`;
+  if (omen && line === 'announce-omen-fulfilled')
+    return `${said} ${omen.recall}`;
+  return said;
+};
+
+/** Spec 020 stage 4: the narrator's last word on an arc, told by what became of the adversary when it has a line. */
+export const endLine = (
+  state: CampaignState,
+  arc: number,
+  ending: ArcEnding,
+  locale: Locale,
+): NarratorLine => {
+  const end = state.arcEnds.find((e) => e.arc === arc);
+  const fate = end?.fate;
+  const own = end?.rivals
+    ? (`end-rivals-${ending}` as const)
+    : fate && fate !== 'beaten'
+      ? (`end-${ending}-${fate}` as const)
+      : undefined;
+  return own && CAMPAIGN_TEXTS[locale].narrator.classic[own]
+    ? own
+    : `end-${ending}`;
+};
+
+/** Spec 021 stage 2: what the villain's bargain leaves (a debt by default). */
+export const bargainMark = (campaign: Campaign, arc: number) =>
+  CAMPAIGN.villains.find((v) => v.id === arcOf(campaign, arc).villainId)
+    ?.bargain?.mark ?? 'debt';
+
+/** Spec 020 stage 4: the arc's end title, with the adversary's fate when it is told apart. */
+export const endTitleKey = (
+  state: CampaignState,
+  arc: number,
+  ending: ArcEnding,
+) => {
+  const end = state.arcEnds.find((e) => e.arc === arc);
+  const fate = end?.fate;
+  const rivals = `arcEnd.title.${ending}.rivals`;
+  if (end?.rivals && isMessageKey(rivals)) return rivals;
+  const own = `arcEnd.title.${ending}.${fate}`;
+  // Spec 021 stage 2: a title of its own for each fate that has one (a duel's victories name the fate too).
+  return ending !== 'cold' && fate && fate !== 'beaten' && isMessageKey(own)
+    ? own
+    : (`arcEnd.title.${ending}` as const);
+};
+
+const names = (campaign: Campaign, ids: string[], locale: Locale) => {
+  const first = ids.map((id) => characterOf(campaign, id)?.firstName ?? '');
+  if (first.length < 2) return first.join('');
+  const and = locale === 'fr' ? ' et ' : ' and ';
+  return `${first.slice(0, -1).join(', ')}${and}${first.at(-1)}`;
+};
+
+/**
+ * How a campaign or an arc opens (maintainer feedback): the season and the place, then the company introduced
+ * (at the start) or who is still there and who is missing (at an arc's start).
+ */
+export const openingLines = (
+  campaign: Campaign,
+  state: CampaignState,
+  locale: Locale,
+): string[] => {
+  const texts = CAMPAIGN_TEXTS[locale].openings;
+  const random = createRandom(`${campaign.seed}:opening:${state.arc}`);
+  const season = seasonOf(campaign, state.day);
+  const extras = {
+    season: texts.seasons[season],
+    place: placeName(state.place, locale),
+    Place: placeTitle(state.place, locale),
+  };
+  const villain = villainOf(campaign, state.arc, locale);
+  const free = state.order.filter((id) => state.members[id].status === 'free');
+  // The arc's goal, the adversary named.
+  const goal = goalOf(campaign, state.arc, locale).text;
+  // A scene first (maintainer feedback): the season, the place, the talk of the villain.
+  const scene = [
+    random.pick(texts.seasonScenes[season]),
+    fill(random.pick(texts.placeScenes[state.place.kind]), [], villain, extras),
+  ].join(' ');
+  // Spec 020 stage 4: an adversary who got away is back, and the company remembers where.
+  const back = state.log.find((e) => e.announce === 'returning');
+  const rumour =
+    back && texts.returning?.length
+      ? fill(
+          random.pick(texts.returning),
+          [],
+          villain,
+          back.place
+            ? {
+                place: placeName(back.place, locale),
+                Place: placeTitle(back.place, locale),
+              }
+            : extras,
+        )
+      : fill(random.pick(texts.rumours), [], villain, extras);
+  // The adversary's scheme, as it stands when the arc begins.
+  const scheme =
+    schemeStage(campaign, state) === 0
+      ? CAMPAIGN_TEXTS[locale].villains[arcOf(campaign, state.arc).villainId]
+          ?.scheme?.[0]
+      : undefined;
+  const plan = scheme ? [fill(scheme, [], villain)] : [];
+  // Spec 020: the lead begins.
+  const lead = CAMPAIGN_TEXTS[locale].acts.lead.opening;
+  const act =
+    state.act === 'lead' && lead
+      ? [
+          fill(
+            createRandom(`${campaign.seed}:opening:act:${state.arc}`).pick(
+              lead,
+            ),
+            [],
+            villain,
+          ),
+        ]
+      : [];
+  if (state.arc === 0) {
+    const lines = [
+      scene,
+      `${rumour} ${random.pick(texts.prologue)}`,
+      ...(goal ? [goal] : []),
+      ...plan,
+      ...act,
+      fill(
+        random.pick(free.length === 1 ? texts.members.one : texts.members.many),
+        [],
+        villain,
+        { count: String(free.length) },
+      ),
+    ];
+    for (const id of free) {
+      const character = characterOf(campaign, id);
+      if (!character) continue;
+      const { gender } = character;
+      const trait = renderCharacter(character, locale).depth.trait;
+      const introduced = texts.member
+        .replace('{name}', character.firstName)
+        .replace(
+          '{class}',
+          label('class', character.characterClass, gender, locale),
+        )
+        .replace('{race}', label('race', character.race, gender, locale));
+      lines.push(trait ? `${introduced} ${trait}` : introduced);
+    }
+    return lines;
+  }
+  const lines = [
+    `${random.pick(texts.arc)} ${scene}`,
+    rumour,
+    ...(goal ? [goal] : []),
+    ...plan,
+    ...act,
+  ];
+  if (free.length) {
+    lines.push(
+      (free.length === 1 ? texts.alone : texts.still).replace(
+        '{names}',
+        names(campaign, free, locale),
+      ),
+    );
+  }
+  const missing = state.order.filter((id) =>
+    ['dead', 'gone'].includes(state.members[id].status),
+  );
+  if (missing.length) {
+    lines.push(
+      texts.missing.replace('{names}', names(campaign, missing, locale)),
+    );
+  }
+  return lines;
+};

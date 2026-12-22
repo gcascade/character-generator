@@ -18,7 +18,7 @@ import {
   openDebts,
   openFavours,
 } from './campaignMarks';
-import { questText, withMarkPeople } from './campaignText';
+import { questText, withMarkPeople } from './campaignTextPeople';
 import { everyAffliction } from './campaignAfflictions';
 import { threadEnd } from './campaignThreads';
 

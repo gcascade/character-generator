@@ -22,18 +22,18 @@ import { hasPlaytestFixes, rulesOf } from './campaignPlot';
 import { handShortName, traceTexts } from './campaignHand';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
 import { knowledgeOf as paceKnowledge } from './campaignPace';
+import { renderEntry } from './campaignText';
 import {
   clueText,
-  endTitleKey,
   goalOf,
   itemThe,
   lieutenantName,
   placeTitle,
   questText,
-  renderEntry,
   villainOf,
   withMarkPeople,
-} from './campaignText';
+} from './campaignTextPeople';
+import { endTitleKey } from './campaignTextNarrator';
 import { lieutenantsOf, schemeStage } from './campaignAdversary';
 import { createRandom } from './random';
 import { activeRival, openDebts, openFavours } from './campaignMarks';

@@ -6,7 +6,7 @@ import type {
   TownSize,
 } from '../types/campaign';
 import { escapeHtml } from './arenaChronicle';
-import { townOf } from './campaign';
+import { townOf } from './campaignVisit';
 import { CAMPAIGN_TEXTS } from './data';
 import { createRandom } from './random';
 

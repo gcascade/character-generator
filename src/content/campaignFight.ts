@@ -28,21 +28,17 @@ import { applyMark } from './campaignMarks';
 import { hasAfflictions, hasSoundScenes, hasVariedDuel } from './campaignPlot';
 import { CAMPAIGN } from './data';
 import { createRandom } from './random';
-import type { Context } from './campaign';
+import type { Context } from './campaignOutcome';
 import {
-  afflict,
-  announce,
   arcOf,
-  clash,
   finishSituation,
-  flush,
   freeMembers,
   overIfNobody,
-  setDire,
   situationDecision,
   situationOf,
   T,
 } from './campaign';
+import { afflict, announce, clash, flush, setDire } from './campaignOutcome';
 
 // --- The duel (spec 021 stage 2, research R3) -------------------------------------
 

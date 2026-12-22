@@ -1,5 +1,6 @@
 import { freeMembers } from './campaign';
-import { placeTitle, renderEntryScene } from './campaignText';
+import { renderEntryScene } from './campaignText';
+import { placeTitle } from './campaignTextPeople';
 import type { Locale, MessageKey } from '../i18n';
 import type { Campaign, CampaignState, Entry } from '../types/campaign';
 

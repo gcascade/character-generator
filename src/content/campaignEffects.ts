@@ -10,7 +10,7 @@ import {
   personOf,
   placeTitle,
   skillName,
-} from './campaignText';
+} from './campaignTextPeople';
 import { regardWho } from './campaignTowns';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
 

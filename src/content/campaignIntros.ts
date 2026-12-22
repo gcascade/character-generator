@@ -6,7 +6,7 @@ import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
 import { handOf, handSign } from './campaignHand';
 import { lieutenantArt, lieutenantFace, villainArt } from './campaignArt';
 import { roleOf } from './campaignRivals';
-import { lieutenantName } from './campaignText';
+import { lieutenantName } from './campaignTextPeople';
 import { label } from './labels';
 import { renderNpc } from './npc';
 import { createRandom } from './random';
