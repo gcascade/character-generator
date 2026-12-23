@@ -1201,6 +1201,36 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   lieutenant's name must be the same in their clue (test).
 - Tests `campaign.playtest4.test.ts`.
 
+## Campaign spec 028, stage 1: a story that holds together (rules 41)
+
+- Specs in `specs/028-a-story-that-holds/` (`editorial-charter.md`: how scenes are written; `sorrowmere.md`: the pilot
+  story, spoilers). The direction: arcs told by scenes written for them, in one shared world that remembers. Never again a
+  scene, a clue or a line "that fits any adversary" in a written story. Never tell a story's secrets in chat or commits.
+- `PLOT_RULES = 41`; rules-40 arcs are recorded in `src/content/__fixtures__/campaigns-028-rules40.json` and replayed
+  exactly. `hasStories` = rules ≥ 41.
+- Content: `src/data/content/stories.json` (`world.people`, `world.places` — append-only, `stories`, their `situations`
+  with `story: { id, on?, at?, building?, when?, with?, people? }`, the story's goal) and
+  `src/data/locales/<locale>/stories.json`, merged by `src/content/data.ts`. A story arc is known by its goal
+  (`storyOf`); nothing new is stored in the campaign. Built by a Python builder kept outside the repo.
+- Engine (`src/content/campaignStory.ts`): `storyArc` draws one (`storyShare`, `campaignStoryShare.ts`: 0 in tests, see
+  `src/setupTests.ts`; stub `storyCampaign(until, seed)`); `storyTurn` replaces the ordinary draws, `openLeads` the
+  crossroads (every road has a reason, `OptionView.lead`, told by `leadLine`), `onTheWay` the encounters, `storyEve` the
+  eve, `storyRumour` what is said in town. No random clue, council remark, adversary move or generic scene in such an arc;
+  the company's own scenes (quests, camp talks, relics, remedies) stay. `tuning.stories.pace` slows the scheme.
+- World: `state.world[flag]` = the step it happened, kept from arc to arc, replayed. Flags are set by `{ story }` effects,
+  by clues (`clue:<kind>`), scenes (`told:<id>`), lieutenants' fates, the end (`over:`, `won:`, `end:`, `fate:<story>…`)
+  and deaths (`dead:<person>`, `gone:<person>`; `lost:<person>` reads both). People are side characters `w-<id>`; world
+  places have `Place.name >= STORY_PLACE`. In later arcs `roadBack`, `comeBack` and `townStories` lead back to them
+  (scenes `on: 'after'`).
+- **Someone dead is never required**: a scene that needs someone names them in `with` / `people` and never comes once they
+  are lost; every clue can be learned without any one of them (tests).
+- Conditions: `a & !b | c` in `when`, in an option's `if`, and inside texts `[[a? yes:: no]]` (`sift`, may be nested; read
+  as the world stood at that entry). `textsFor(campaign, arc, locale)` lays a story's own clues, acts, vigil, duel, towns
+  and narrator lines over the shared ones; `sources` says who or what taught each clue (`clueSource`: journal,
+  chronicles). A node's `again` lines are told when a duel comes back to a ground.
+- Tests `src/data/stories.test.ts` (sources, three ways per clue, leads, flags somebody sets, parity, no digit),
+  `campaign.story.test.ts`, `Campaign.story.test.tsx`; measures in the spec's research.
+
 ## Campaign replay speed
 
 - `sameShape` (`src/content/data.ts`) gives every situation, option and outcome the same fields in the same order

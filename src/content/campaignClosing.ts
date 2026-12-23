@@ -17,6 +17,7 @@ import type {
 } from '../types/campaign';
 import {
   bondOf,
+  castOf,
   characterOf,
   freeMembers,
   partsOf,
@@ -65,7 +66,7 @@ export const eveningOf = (
 export const castMet = (campaign: Campaign, state: CampaignState) =>
   campaign.arcs
     .slice(0, state.arc + 1)
-    .flatMap((a) => a.cast ?? [])
+    .flatMap((_, arc) => castOf(campaign, arc))
     .filter(
       (c, i, all) =>
         state.lastSeen[c.id] !== undefined &&

@@ -241,6 +241,7 @@ const OWN_SCENES = new Map(
 
 /** The side character the adversary may turn against the company: one met in the arc who is not hostile yet. */
 export const turnable = (campaign: Campaign, state: CampaignState) =>
+  // Spec 028: the people of a written story keep to what it says of them (they are not in the arc's own cast).
   (campaign.arcs[state.arc]?.cast ?? []).find(
     (c) =>
       (state.attitudes[c.id] ?? 0) > -2 &&

@@ -16498,7 +16498,7 @@
     "camp-rivalry-boast": {
       "nodes": {
         "start": {
-          "text": "The fire is high and the wineskin is nearly empty. {other} is telling the day's fight again, and in this version the blows land harder every time. {actor} remembers it rather differently. The others laughed and went to sleep long ago. Now it is just the two of them and an argument nobody will win.",
+          "text": "The fire is high and the wineskin is nearly empty. {other} is telling the story of an old fight again, and in this version the blows land harder every time. {actor} remembers it rather differently. The others laughed and went to sleep long ago. Now it is just the two of them and an argument nobody will win.",
           "options": {
             "talk": "Tell it the way it really went",
             "rest": "Laugh it off and turn in"
@@ -24405,7 +24405,7 @@
         ],
         "success": [
           "Something large prowls nearby all night. {actor} keeps the fire high, and it never comes close.",
-          "A beast howls, near, then farther. {actor} does not sleep, and neither does it come."
+          "A beast howls, near, then farther off. {actor} puts more wood on and waits for it to change its mind."
         ],
         "failure": [
           "A beast comes in the night, and {actor} only manages to drive it off from the food after it has eaten its fill.",

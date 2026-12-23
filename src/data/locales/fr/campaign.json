@@ -16671,7 +16671,7 @@
     "camp-rivalry-boast": {
       "nodes": {
         "start": {
-          "text": "Le feu est haut et l'outre de vin presque vide. {other} raconte encore le combat du jour, et dans cette version les coups frappent plus fort à chaque fois. {actor} s'en souvient un peu autrement. Les autres ont ri puis ont rejoint leurs couvertures depuis longtemps. Il ne reste que deux voix et une dispute que personne ne gagnera.",
+          "text": "Le feu est haut et l'outre de vin presque vide. {other} raconte encore une vieille bagarre, et dans cette version les coups frappent plus fort à chaque fois. {actor} s'en souvient un peu autrement. Les autres ont ri puis ont rejoint leurs couvertures depuis longtemps. Il ne reste que deux voix et une dispute que personne ne gagnera.",
           "options": {
             "talk": "Raconter comment cela s'est vraiment passé",
             "rest": "En rire et aller se coucher"
@@ -24708,7 +24708,7 @@
         ],
         "success": [
           "Quelque chose de gros rôde tout près toute la nuit. {actor} entretient un grand feu, et la bête n’approche jamais.",
-          "Une bête hurle, tout près, puis plus loin. {actor} ne dort pas, et elle ne vient pas."
+          "Une bête hurle, tout près, puis plus loin. {actor} remet du bois et attend qu'elle change d'avis."
         ],
         "failure": [
           "Une bête vient dans la nuit, et {actor} ne parvient à l’écarter des vivres qu’une fois qu’elle s’est rassasiée.",

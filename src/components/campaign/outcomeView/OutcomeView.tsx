@@ -181,7 +181,9 @@ const OutcomeView: FC<OutcomeViewProps> = ({
         </Typography>
       </Box>
       {said && <DialogueView lines={[said]} />}
-      <Typography variant="story">{text}</Typography>
+      <Typography variant="story" sx={{ whiteSpace: 'pre-line' }}>
+        {text}
+      </Typography>
       {exit && <Typography variant="story">{exit}</Typography>}
       {entry.knew?.map((id) => (
         // Spec 020 stage 2: what the company knew is told after the roll, never on the cards.

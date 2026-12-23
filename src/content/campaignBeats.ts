@@ -152,7 +152,13 @@ const drawBeats = (
   present: string[],
 ) => {
   const situation = situationById(situationId);
-  if (!situation || SILENT_KINDS.has(situation.kind) || situation.camp)
+  if (
+    !situation ||
+    SILENT_KINDS.has(situation.kind) ||
+    situation.camp ||
+    // Spec 028: a story's scene says itself who does what in it.
+    situation.story
+  )
     return undefined;
   const stakes =
     STAKE_KINDS.has(situation.kind) &&

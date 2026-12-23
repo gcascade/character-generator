@@ -28,6 +28,7 @@ import { firstNamesFor } from './template';
 import { createRandom, newSeed, withSeededRandom } from './random';
 import { rollSkills } from './skills';
 import { ITEMS, T, beginArc, weightedPick } from './campaign';
+import { storyArc } from './campaignStory';
 
 /** Arc length (situations, climax included) and where the twist falls: never shown. */
 export const arcPlan = (seed: string, arc: number) => {
@@ -83,13 +84,32 @@ export const drawArc = (
   const had = previous
     .filter((a) => a.villainId === villain.id)
     .map((a) => a.goalId);
-  const anyGoal = CAMPAIGN.goals.filter((g) => !g.hand);
+  const anyGoal = CAMPAIGN.goals.filter((g) => !g.hand && !g.story);
   const goals = anyGoal.filter((g) => g.id !== lastGoal && !had.includes(g.id));
   return {
     villainId: villain.id,
     goalId: random.pick(goals.length ? goals : anyGoal).id,
   };
 };
+
+/** Spec 028: the same draw, then maybe an adversary whose story is written, with its own people. */
+export const withStory = (
+  seed: string,
+  n: number,
+  previous: Arc[],
+  foes: Record<string, FoeFate>,
+  finished: Finished[],
+  legacyFoe?: string,
+): Arc => {
+  const drawn = drawArc(seed, n, previous, foes, legacyFoe);
+  const faced = new Set(
+    finished.flatMap((f) => f.traces.map((t) => t.villainId)),
+  );
+  return { ...drawn, ...storyArc(seed, n, drawn, previous, foes, faced) };
+};
+
+export const isStoryGoal = (goalId: string) =>
+  !!CAMPAIGN.goals.find((g) => g.id === goalId)?.story;
 
 /** The season a campaign starts in (older campaigns get the same draw). */
 export const startSeasonOf = (seed: string) =>
@@ -125,12 +145,15 @@ export const startCampaign = (
     joinedArc: 0,
   }));
   const foe = legacyFoe(seed, 0, finished, []);
+  const drawn = withStory(seed, 0, [], {}, finished, foe?.villainId);
   const first: Arc = {
-    ...drawArc(seed, 0, [], {}, foe?.villainId),
+    ...drawn,
     ...(placeId && { placeId }),
     rules: PLOT_RULES,
     recruits: recruitsFor(seed, 0, members, [], pool),
-    cast: castFor(seed, 0, npcs, npcUse, PLOT_RULES),
+    cast: isStoryGoal(drawn.goalId)
+      ? []
+      : castFor(seed, 0, npcs, npcUse, PLOT_RULES),
   };
   const legacy = tracesFor(seed, 0, finished, first, company, [], foe);
   return {

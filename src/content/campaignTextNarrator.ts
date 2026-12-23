@@ -23,6 +23,12 @@ import { label } from './labels';
 import { createRandom } from './random';
 import type { Voice } from './storedPlayback';
 import {
+  stepInLine,
+  storyAftermath,
+  storyOpening,
+  textsFor,
+} from './campaignTextStory';
+import {
   actorFor,
   castExtras,
   fill,
@@ -78,7 +84,7 @@ export const narratorLine = (
   /** Spec 020 stage 4: what else the line tells. */
   told: Told = {},
 ): string => {
-  const texts = CAMPAIGN_TEXTS[locale];
+  const texts = textsFor(campaign, arc, locale);
   const villainTexts = texts.villains[arcOf(campaign, arc).villainId];
   // The adversary's own way of making a move comes first.
   // Spec 027: so do its own words in the fight, each told once.
@@ -90,6 +96,10 @@ export const narratorLine = (
     texts.narrator[voice]?.[line] ??
     texts.narrator.classic[line] ??
     (told.move ? texts.moves?.[told.move] : undefined) ??
+    // Spec 028: a story's own last word on an ending stands for every fate of it.
+    texts.narrator.classic[
+      line.replace(/^(end-[^-]+)-.*/, '$1') as NarratorLine
+    ] ??
     [];
   if (!variants.length) return '';
   const text = createRandom(`${campaign.seed}:narrator:${key}`).pick(variants);
@@ -124,7 +134,8 @@ export const narratorLine = (
     line === 'announce-scheme' && told.act
       ? villainTexts?.scheme?.[SCHEME_STAGE[told.act]]
       : undefined;
-  if (scheme) return `${said} ${fill(scheme, [], villain)}`;
+  if (scheme)
+    return [said.trim(), fill(scheme, [], villain)].filter(Boolean).join(' ');
   // Spec 020 stage 5: an omen is told in full when it is given, and recalled when it comes true.
   const omen = told.omen && texts.omens?.[told.omen];
   if (omen && line === 'announce-omen') return `${said} ${omen.told}`;
@@ -146,6 +157,13 @@ export const preparedLine = (
 ): string => {
   const { prepared } = entry;
   if (!prepared) return '';
+  // Spec 028: someone of the arc's story, in its own words.
+  if (prepared.story)
+    return fill(
+      stepInLine(entry, campaign, arc, locale),
+      [actorFor(campaign, entry.member)],
+      villainOf(campaign, arc, locale),
+    );
   const all = CAMPAIGN_TEXTS[locale].prepared;
   const { villainId } = arcOf(campaign, arc);
   const trade = castMember(campaign, entry.cast ?? '')?.npc.occupation;
@@ -231,12 +249,14 @@ export const fateLine = (
   const end = state.arcEnds.find((e) => e.arc === arc);
   if (!end?.fate || end.rivals) return hostage;
   const { villainId } = arcOf(campaign, arc);
-  const fates = CAMPAIGN_TEXTS[locale].villains[villainId]?.fates;
+  const fates = textsFor(campaign, arc, locale).villains[villainId]?.fates;
   const line =
     fates?.[end.fate as VillainFate] ??
     (end.fate === 'surrendered' ? fates?.taken : undefined);
   const fate = line ? fill(line, [], villainOf(campaign, arc, locale)) : '';
-  return [hostage, fate].filter(Boolean).join(' ');
+  return [hostage, fate, storyAftermath(campaign, state, arc, locale)]
+    .filter(Boolean)
+    .join(' ');
 };
 
 /** The entries of one arc, whatever arc the company is in now. */
@@ -350,6 +370,8 @@ export const openingLines = (
   state: CampaignState,
   locale: Locale,
 ): string[] => {
+  // Spec 028: a written story opens in its own words, then the company sets out.
+  const own = storyOpening(campaign, state, locale);
   const texts = CAMPAIGN_TEXTS[locale].openings;
   const random = createRandom(`${campaign.seed}:opening:${state.arc}`);
   const season = seasonOf(campaign, state.day);
@@ -406,11 +428,13 @@ export const openingLines = (
       : [];
   if (state.arc === 0) {
     const lines = [
-      scene,
-      `${rumour} ${random.pick(texts.prologue)}`,
-      ...(goal ? [goal] : []),
-      ...plan,
-      ...act,
+      ...(own ?? [
+        scene,
+        `${rumour} ${random.pick(texts.prologue)}`,
+        ...(goal ? [goal] : []),
+        ...plan,
+        ...act,
+      ]),
       fill(
         random.pick(free.length === 1 ? texts.members.one : texts.members.many),
         [],
@@ -434,7 +458,7 @@ export const openingLines = (
     }
     return lines;
   }
-  const lines = [
+  const lines = own ?? [
     `${random.pick(texts.arc)} ${scene}`,
     rumour,
     ...(goal ? [goal] : []),

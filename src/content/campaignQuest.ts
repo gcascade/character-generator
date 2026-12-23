@@ -41,6 +41,7 @@ import { createRandom } from './random';
 import { activeRival, openDebts, openFavours } from './campaignMarks';
 import { holderOf, relicStatus } from './campaignRelics';
 import { gratefulRival, outOfRace, roleOf } from './campaignRivals';
+import { clueSource, leadsOf, textsFor } from './campaignTextStory';
 
 export type QuestView = {
   /** Undefined for arcs begun before the plot: the trail shows the goal only. */
@@ -67,7 +68,7 @@ export type QuestView = {
   /** Dated notes (the only numbers). */
   notebook: { day: number; text: string }[];
   /** Stage 2: the arc's clues in order, as facts once found and as shadows until then. */
-  clues: { kind: ClueKind; found: boolean; text: string }[];
+  clues: { kind: ClueKind; found: boolean; text: string; source?: string }[];
   /**
    * What is still in shadow, in words: only what every hunt implies (the adversary's fear, the way to its lair).
    * A right hand or someone who might turn is never hinted at before it is found (maintainer feedback).
@@ -124,7 +125,9 @@ export type SideQuestKind =
   /** Spec 022 stage 4: a member taken captive after a defeat, still to free. */
   | 'rescue'
   /** Rules ≥ 26: a rumour heard that leads to a place. */
-  | 'rumour';
+  | 'rumour'
+  /** Spec 028: a road the arc's story leaves open, and why it is worth taking. */
+  | 'lead';
 
 /** Spec 020 stage 5: the open marks, one line each (an omen never says which scene it foretells). */
 const sentenceOf = (
@@ -280,7 +283,16 @@ const sideQuestsOf = (
     }),
     arc: state.members[id].captiveSince,
   }));
-  recover.unshift(...rescue);
+  recover.unshift(
+    ...leadsOf(campaign, state, locale).map(({ place, text }) => ({
+      kind: 'lead' as const,
+      text: translate(locale, 'quest.side.lead', {
+        Place: placeTitle(place, locale),
+        reason: text,
+      }),
+    })),
+    ...rescue,
+  );
   // Rules ≥ 26: rumours that lead somewhere, and where.
   recover.push(
     ...state.rumours.flatMap((id) => {
@@ -437,7 +449,7 @@ export const questOf = (
   locale: Locale,
 ): QuestView => {
   const arc = state.arc;
-  const texts = CAMPAIGN_TEXTS[locale];
+  const texts = textsFor(campaign, arc, locale);
   const goal = goalOf(campaign, arc, locale);
   const villain = villainOf(campaign, arc, locale);
   const act = state.act;
@@ -459,7 +471,9 @@ export const questOf = (
   const plotted = rulesOf(campaign, arc) >= 2;
   const clues = cluesFor(campaign, arc).map((c) => {
     const found = state.clues.includes(c.id);
+    const source = found && clueSource(campaign, state, arc, c.id, locale);
     return {
+      ...(source && { source }),
       kind: c.kind,
       found,
       text: clueText(campaign, arc, c.id, found ? 'found' : 'unknown', locale),

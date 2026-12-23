@@ -52,6 +52,9 @@ import frConfrontations from '../data/locales/fr/confrontations.json';
 import relics from '../data/content/relics.json';
 import enRelics from '../data/locales/en/relics.json';
 import frRelics from '../data/locales/fr/relics.json';
+import stories from '../data/content/stories.json';
+import enStories from '../data/locales/en/stories.json';
+import frStories from '../data/locales/fr/stories.json';
 import type { Locale } from '../i18n';
 import type {
   CharacterAlignment,
@@ -481,7 +484,13 @@ export const CAMPAIGN = {
     campaign.situations,
     confrontations.situations,
     relics.situations,
+    stories.situations,
   ),
+  // Spec 028: stories written for one adversary, the people and the places they share.
+  tuning: { ...campaign.tuning, stories: stories.tuning },
+  goals: [...campaign.goals, ...stories.goals],
+  world: stories.world,
+  stories: stories.stories,
   // Spec 027 stage 3: storied relics and their scenes live in a file of their own too.
   relics: relics.relics,
   prices: {
@@ -502,6 +511,8 @@ export type CampaignNodeTexts = {
   dialogue?: [DialogueSpeaker, string][];
   options: Record<string, string>;
   outcomes: Record<string, Partial<Record<Outcome, string>>>;
+  /** Spec 028: a confrontation's ground when the fight comes back to it, each line in turn. */
+  again?: string[];
 };
 
 export type DialogueSpeaker =
@@ -603,7 +614,52 @@ export type BeatTexts = {
   stakes: Record<string, string[]>;
 };
 
+/** Spec 028: a story's own words. `[[flag?text]]` is only said if it happened (`campaignTextStory.ts`). */
+export type StoryTexts = {
+  /** The arc opens. */
+  opening: string[];
+  /** Why a road is taken, by scene (or `supplies`, `rest`, `town`). */
+  leads: Record<string, string>;
+  /** Who taught a clue, by scene (or `<scene>.<clue kind>`). */
+  sources: Record<string, string>;
+  rumours: Record<string, string>;
+  /** Who steps into the confrontation, and what it may cost them. */
+  stepIns: Record<
+    string,
+    { text: string } & Partial<Record<'dead' | 'hurt', string>>
+  >;
+  /** What became of everyone, once the arc is over. */
+  aftermath: string[];
+  villain: Partial<CampaignTexts['villains'][string]>;
+  clues: CampaignTexts['clues'];
+  acts: Partial<Record<Act, Partial<CampaignTexts['acts'][Act]>>>;
+  vigil: Partial<Omit<CampaignTexts['vigil'], 'nights'>> & {
+    nights?: Partial<CampaignTexts['vigil']['nights']>;
+  };
+  /** What the end of its adversary left of whoever stands behind (`{sign}`), instead of the shared traces. */
+  trace: string;
+  towns: Partial<Pick<CampaignTexts['towns'], 'leave'>>;
+  noReturn: Partial<CampaignTexts['noReturn']>;
+  duel: Partial<CampaignTexts['duel']>;
+  narrator: Partial<Record<NarratorLine, string[]>>;
+  /** Introduction cards of its adversary (`villain`) and lieutenants. */
+  intros: Record<
+    string,
+    { look: string; manner?: string; known: string; rumoured?: string }
+  >;
+};
+
 export type CampaignTexts = {
+  stories: Record<string, StoryTexts>;
+  /** Spec 028: the shared world. */
+  world: {
+    people: Record<
+      string,
+      { trade?: string; look: string; known: string; rumoured?: string }
+    >;
+    /** A place's name (with its article), and how one gets there, the first time and back. Towns: `town:<index>`. */
+    places: Record<string, { name?: string; way: string[]; back?: string[] }>;
+  };
   beats?: BeatTexts;
   intros?: IntroTexts;
   threads?: ThreadTexts;
@@ -1010,7 +1066,7 @@ const withConfrontations = <
   ),
 });
 
-type StoryTexts = {
+type RelicFile = {
   situations: object;
   relics: object;
   narrator: object;
@@ -1022,7 +1078,7 @@ const withRelics = <
   T extends { situations: object; narrator: { classic: object } },
 >(
   texts: T,
-  own: StoryTexts,
+  own: RelicFile,
 ) => ({
   ...texts,
   situations: { ...texts.situations, ...own.situations },
@@ -1036,7 +1092,30 @@ const withRelics = <
   relicLoot: own.loot,
 });
 
+/** Spec 028: the scenes and quests of the written stories join the others; their own words stay apart. */
+const withStories = <T extends { situations: object; goals: object }>(
+  texts: T,
+  own: {
+    situations: object;
+    goals: object;
+    stories: object;
+    world: object;
+  },
+) => ({
+  ...texts,
+  situations: { ...texts.situations, ...own.situations },
+  goals: { ...texts.goals, ...own.goals },
+  stories: own.stories,
+  world: own.world,
+});
+
 export const CAMPAIGN_TEXTS = {
-  en: withRelics(withConfrontations(enCampaign, enConfrontations), enRelics),
-  fr: withRelics(withConfrontations(frCampaign, frConfrontations), frRelics),
+  en: withStories(
+    withRelics(withConfrontations(enCampaign, enConfrontations), enRelics),
+    enStories,
+  ),
+  fr: withStories(
+    withRelics(withConfrontations(frCampaign, frConfrontations), frRelics),
+    frStories,
+  ),
 } as unknown as Record<Locale, CampaignTexts>;

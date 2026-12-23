@@ -7,7 +7,7 @@ import type {
 } from '../types/campaign';
 import { escapeHtml } from './arenaChronicle';
 import { townOf } from './campaignVisit';
-import { CAMPAIGN_TEXTS } from './data';
+import { placeTitle } from './campaignTextPeople';
 import { createRandom } from './random';
 
 // --- Model (data-model.md) --------------------------------------------------------
@@ -75,14 +75,9 @@ const WIDENINGS = 12;
 
 type Rect = { x: number; y: number; width: number; height: number };
 
-const capitalized = (text: string) =>
-  text.charAt(0).toLocaleUpperCase() + text.slice(1);
-
 /** The place's title in a language (the map's label). */
 export const mapLabel = (place: Place, locale: 'en' | 'fr') =>
-  capitalized(
-    CAMPAIGN_TEXTS[locale].places[place.kind]?.[place.name] ?? place.kind,
-  );
+  placeTitle(place, locale);
 
 const labelWidth = (place: Place) =>
   Math.max(mapLabel(place, 'en').length, mapLabel(place, 'fr').length) *

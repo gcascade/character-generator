@@ -162,7 +162,7 @@ const Journal: FC<JournalProps> = ({ campaign, state, voice = 'classic' }) => {
                     {t(`campaign.outcome.${entry.outcome}`)}
                   </Box>
                 </Typography>
-                <Typography variant="body2">
+                <Typography variant="body2" sx={{ whiteSpace: 'pre-line' }}>
                   {renderEntry(entry, state, campaign, locale)}
                   {exit && ` ${exit}`}
                 </Typography>

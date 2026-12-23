@@ -29,6 +29,7 @@ import {
 } from './campaign';
 import { rememberingTown } from './campaignLegacy';
 import { announce } from './campaignOutcome';
+import { isWorldPlace, roadBack } from './campaignStory';
 
 /** Spec 021 stage 5: the faction and ruler a town scene names (rules ≥ 11). */
 export const townNames = (
@@ -116,7 +117,9 @@ export const placeRumour = (
   );
   const known = state.places.filter(
     (p) =>
-      (kinds as PlaceKind[]).includes(p.kind) && !samePlace(p, state.place),
+      !isWorldPlace(p) &&
+      (kinds as PlaceKind[]).includes(p.kind) &&
+      !samePlace(p, state.place),
   );
   const place =
     known.length && random.next() < 0.5
@@ -180,7 +183,10 @@ export const crossroadsFor = (
   );
   const count = 2 + random.int(2);
   const places: { place: Place; known: boolean }[] = [];
-  const known = state.places.filter((p) => !samePlace(p, state.place));
+  // Spec 028: a story's own places are only gone back to for a reason.
+  const known = state.places.filter(
+    (p) => !samePlace(p, state.place) && !isWorldPlace(p),
+  );
   if (known.length && random.next() < 1 / 3) {
     places.push({ place: random.pick(known), known: true });
   }
@@ -214,6 +220,18 @@ export const crossroadsFor = (
       known: state.places.some((p) => samePlace(p, rumoured)),
     };
   }
+  const back = roadBack(state, campaign, random);
+  if (back && !places.some((p) => samePlace(p.place, back.place))) {
+    const same = places.findIndex(
+      (p) =>
+        p.place.kind === back.place.kind &&
+        !(rumoured && samePlace(p.place, rumoured)),
+    );
+    places[same >= 0 ? same : places.length] = {
+      place: back.place,
+      known: true,
+    };
+  }
   places.sort(
     (a, b) =>
       PLACE_KINDS.indexOf(a.place.kind) - PLACE_KINDS.indexOf(b.place.kind),
@@ -235,6 +253,8 @@ export const crossroadsFor = (
       destination,
       ...(rumoured &&
         samePlace(destination.place, rumoured) && { rumour: rumour! }),
+      ...(back &&
+        samePlace(destination.place, back.place) && { lead: back.lead }),
       // Spec 020 stage 5: a limp slows the company on wild roads.
       cost: {
         days:

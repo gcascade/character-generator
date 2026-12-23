@@ -70,6 +70,7 @@ import {
   isFriendly,
   isHostile,
   ITEMS,
+  pacedTurn,
   situationOf,
   startSituation,
   T,
@@ -85,6 +86,7 @@ import {
 } from './campaignOutcome';
 import { hailRivals } from './campaignLair';
 import { placeRumour, samePlace } from './campaignRoad';
+import { remember, storyRumour, townStories } from './campaignStory';
 
 // --- Towns (stage 3, research R9) -------------------------------------------------
 
@@ -533,10 +535,11 @@ const rumourOffer = (
   id: 'rumour',
   service: 'rumour',
   price: informantFree(state, campaign) ? 0 : servicePrice(state, price),
-  ...(CAMPAIGN.rumours.every((r) => state.heard.includes(r)) && {
-    available: false,
-    reason: 'rumours',
-  }),
+  ...(CAMPAIGN.rumours.every((r) => state.heard.includes(r)) &&
+    !(state.story && storyRumour(state)) && {
+      available: false,
+      reason: 'rumours',
+    }),
 });
 
 /** A building's services, each with its price (research R9), then "Back to the town". */
@@ -690,6 +693,12 @@ export const enterTown = (state: CampaignState, campaign: Campaign) => {
   }
   // Spec 026 stage 2: the town may remember an earlier company.
   if (townRemembers(state, campaign)) return;
+  // Spec 028: what waits here belongs to the story, or to an older one.
+  if (townScene(state, campaign)) return;
+  if (state.story) {
+    state.pending = townDecision(state, campaign);
+    return;
+  }
   // Spec 021 stage 5: sometimes the streets have a story of their own.
   const street = streetFor(state, campaign);
   if (street) {
@@ -899,7 +908,18 @@ export const leaveTown = (state: CampaignState, campaign: Campaign) => {
       return;
     }
   }
+  // Spec 028: what was learned in town counts before the next road.
+  if (state.story && pacedTurn(state, campaign)) return;
   drawSituation(state, campaign);
+};
+
+/** Spec 028: a scene of the story (or of an older one) met in the street, on the way in. */
+const townScene = (state: CampaignState, campaign: Campaign) => {
+  const open = townStories(state, campaign, state.place);
+  if (!open.length) return false;
+  const random = createRandom(`${campaign.seed}:story:street:${state.index}`);
+  startSituation(state, campaign, random.pick(open), random, true);
+  return true;
 };
 
 // --- Hubs (spec 021 stage 6, rules ≥ 14) -----------------------------------------------------------------
@@ -938,7 +958,8 @@ const walkTo = (
 
 /** An incident breaking out where the company is (`${seed}:incident:${index}`), by the town's size; or none. */
 const incidentFor = (state: CampaignState, campaign: Campaign) => {
-  if (!hasHubs(campaign, state.arc) || !state.town) return undefined;
+  if (!hasHubs(campaign, state.arc) || !state.town || state.story)
+    return undefined;
   const place = state.town.place;
   const random = createRandom(`${campaign.seed}:incident:${state.index}`);
   if (random.next() >= HUB().incidentChance[townOf(place).size]) {
@@ -1095,6 +1116,10 @@ const buildingStory = (
   const random = createRandom(
     `${campaign.seed}:visit:${state.index}:${building}`,
   );
+  // Spec 028: someone waits there for a reason.
+  const told = townStories(state, campaign, state.place, building);
+  if (told.length) return { situation: random.pick(told), random };
+  if (state.story) return undefined;
   const own = CAMPAIGN.buildings[building].situations
     .filter(
       (id) =>
@@ -1243,6 +1268,15 @@ export const resolveService = (
       applyEffect(ctx, { rest: true });
       break;
     case 'rumour': {
+      // Spec 028: in a written story, the talk is of it: it opens a road.
+      const said = state.story && storyRumour(state);
+      if (said) {
+        for (const flag of [`heard:${said.id}`, ...said.sets])
+          remember(state, flag);
+        rumour = `story:${said.id}`;
+        if (view.price === 0) state.informed.push(state.arc);
+        break;
+      }
       const left = CAMPAIGN.rumours.filter((r) => !state.heard.includes(r));
       // Rules ≥ 26: some talk is of the adversary, a lead on a clue still unknown.
       const lead = adversaryRumour(state, campaign, !left.length);

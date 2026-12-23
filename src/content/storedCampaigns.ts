@@ -17,6 +17,7 @@ import {
 import { castFor, drawArc, recruitsFor } from './campaignStart';
 import { CAMPAIGN } from './data';
 import { clampRules } from './campaignPlot';
+import { isWorldPlace, worldPlace } from './campaignStory';
 import { storedCharacterSchema } from './storedCharacter';
 import { parseNpc } from './storedNpc';
 
@@ -71,7 +72,11 @@ const traceSchema = z
     member: storedCharacterSchema.optional(),
     relic: z.string().max(80).optional(),
   })
-  .refine((t) => t.place.name < CAMPAIGN.places[t.place.kind].names)
+  .refine(({ place }) =>
+    isWorldPlace(place)
+      ? worldPlace(place)?.kind === place.kind
+      : place.name < CAMPAIGN.places[place.kind].names,
+  )
   .refine((t) => !['veteran', 'grave'].includes(t.kind) || !!t.member)
   .refine(
     (t) => t.kind !== 'relic' || CAMPAIGN.relics.some((r) => r.id === t.relic),

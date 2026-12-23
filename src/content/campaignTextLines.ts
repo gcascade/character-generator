@@ -9,10 +9,11 @@ import type {
   Entry,
   RolledOutcome,
 } from '../types/campaign';
-import { characterOf } from './campaign';
+import { characterOf, situationById } from './campaign';
 import { cluesFor } from './campaignClues';
 import { hintText, traceTexts } from './campaignHand';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
+import { storyTextsOf, textsFor } from './campaignTextStory';
 import { createRandom } from './random';
 import {
   actorFor,
@@ -175,7 +176,7 @@ export const vigilLine = (
   /** Camp study entries: who goes over the clues. */
   student?: string,
 ): string => {
-  const vigil = CAMPAIGN_TEXTS[locale].vigil;
+  const vigil = textsFor(campaign, arc, locale).vigil;
   const random = createRandom(
     `${campaign.seed}:vigil:line:${entry.index}:${entry.kind}`,
   );
@@ -233,7 +234,7 @@ export const townLine = (
   locale: Locale,
   arc: number,
 ) => {
-  const towns = CAMPAIGN_TEXTS[locale].towns;
+  const towns = textsFor(campaign, arc, locale).towns;
   if (entry.kind === 'town') {
     if (entry.building) return towns.went[entry.building] ?? '';
     // Spec 021 stage 6: a walk to another district of a large town.
@@ -272,6 +273,11 @@ export const townLine = (
       `${campaign.seed}:rumour:words:${entry.index}`,
     ).pick(lines);
     return `${told} ${fill(line, [], villainOf(campaign, arc, locale))}`;
+  }
+  // Spec 028: what is said in town of the arc's own story.
+  if (entry.rumour?.startsWith('story:')) {
+    const own = storyTextsOf(campaign, arc, locale)?.rumours;
+    return `${told} ${own?.[entry.rumour.slice(6)] ?? ''}`;
   }
   return entry.rumour ? `${told} ${towns.rumours[entry.rumour] ?? ''}` : told;
 };
@@ -424,6 +430,12 @@ export const handLines = (
 
 /** Spec 022 stage 1: a clue found in a scene is told in full at once (every rules version: rendering only). */
 export const clueLines = (entry: Entry, campaign: Campaign, locale: Locale) =>
+  // Spec 028: a story's scene has just told it, in someone's own words.
+  situationById(entry.situationId ?? '')?.story
+    ? []
+    : cluesTold(entry, campaign, locale);
+
+const cluesTold = (entry: Entry, campaign: Campaign, locale: Locale) =>
   entry.effects.flatMap((e) =>
     e.kind === 'clue' && !e.studied
       ? [

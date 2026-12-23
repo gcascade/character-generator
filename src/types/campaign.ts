@@ -345,10 +345,14 @@ export type PreparedId =
   | 'grudge'
   | 'sworn'
   | 'townHarm'
+  /** Spec 028: someone of the arc's story (`Prepared.story`). */
+  | 'story'
   /** Spec 027 stage 3: a relic the adversary fears, or wants. */
   | 'relicFears'
   | 'relicWants';
 export type Prepared = {
+  /** Spec 028: which of the story's (`stepIns`). */
+  story?: string;
   id: PreparedId;
   /** What stepping in cost the helper. */
   risk?: 'hurt' | 'dead';
@@ -891,7 +895,9 @@ export type Effect =
   /** Spec 023 stage 2: hidden discontent eased (negative) or fed (positive); never told. */
   | { discontent: number; who?: Who }
   /** Rules ≥ 24: the other member of a council has an idea: a lead to an unknown clue, or when to strike. */
-  | { hint: 'lead' | 'timing' };
+  | { hint: 'lead' | 'timing' }
+  /** Spec 028: what the story remembers (`dead:<person>` and `gone:<person>` take someone out of the world). */
+  | { story: string | string[] };
 
 export type EffectKey = Effect extends infer E
   ? E extends Record<infer K, unknown>
@@ -966,6 +972,8 @@ export type Needs = {
 };
 
 export type SceneOption = {
+  /** Spec 028: shown only when this holds (a condition on the story's flags). */
+  if?: string;
   id: string;
   approach: Approach;
   skill?: Skill;
@@ -1264,8 +1272,66 @@ export type Situation = {
   rivalFight?: true;
   /** Spec 027: the confrontation that belongs to this adversary alone; `places` is where its lair stands. */
   villain?: string;
+  /** Spec 028: a scene of a written story (never drawn elsewhere). */
+  story?: StoryScene;
   start: string;
   nodes: Record<string, SceneNode>;
+};
+
+/**
+ * Spec 028: where a scene stands in its story. `when` is a condition on the story's flags: `a & !b | c` (see
+ * `campaignStory.ts`).
+ */
+export type StoryScene = {
+  id: string;
+  /**
+   * When it comes by itself: the arc's opening, on the way to somewhere, as the hunt begins, on the eve of the
+   * confrontation, or in a later arc, back where the story was. Without it, a road leads there (`at`).
+   */
+  on?: 'opening' | 'road' | 'hunt' | 'eve' | 'after';
+  /** A place of the shared world, or a town (`town:<index>`), and the building it waits in (else the street). */
+  at?: string;
+  building?: BuildingKind;
+  when?: string;
+  /** The person met, then the others it needs: it never comes once one of them is dead or gone. */
+  with?: string;
+  people?: string[];
+  lieutenant?: string;
+};
+
+/** Spec 028: someone of the shared world, kept from arc to arc (side character id `w-<id>`). */
+export type WorldPerson = {
+  id: string;
+  role: CastRole;
+  npc: Npc;
+};
+
+/** Spec 028: a place of the shared world (`Place.name` = `STORY_PLACE` + its position; append only). */
+export type WorldPlace = { id: string; kind: PlaceKind; danger?: Danger };
+
+/** Spec 028: a story written for one adversary. */
+export type Story = {
+  id: string;
+  villain: string;
+  goal: string;
+  /** Its people, as the journal lists them. */
+  people: string[];
+  /** Where the confrontation is, and the town the company can always go back to. */
+  lair: string;
+  town: number;
+  /** Each set gives one flag to a play of the story (what is not the same from one play to the next). */
+  draws?: string[][];
+  /** What is said in town: each sets its flags. */
+  rumours?: { id: string; sets: string[]; when?: string }[];
+  /** Who or what may step into the confrontation, for the company or against it; `risk` may die of it. */
+  stepIns?: {
+    id: string;
+    side: 'company' | 'foe';
+    when: string;
+    person?: string;
+    risk?: true;
+    weight?: number;
+  }[];
 };
 
 export type Villain = {
@@ -1297,6 +1363,8 @@ export type Goal = {
   since?: number;
   /** Spec 023 stage 3: the last arc's goal against this mastermind (never drawn for an ordinary arc). */
   hand?: string;
+  /** Spec 028: the quest of a written story (never drawn for an ordinary arc). */
+  story?: string;
 };
 
 /** Spec 023 stage 3: what a hint of the hidden hand is, where it came from, and what the hand does once named. */
@@ -1316,6 +1384,22 @@ export type HandFate =
   'overthrown' | 'escaped' | 'triumphant' | 'unknown' | 'atLarge';
 
 export type Tuning = {
+  /** Spec 028: written stories (chances, all below one). */
+  stories?: {
+    /** A story already told in a finished campaign comes back less. */
+    toldBefore: number;
+    /** On the way: a remedy or a rescue, an interlude (personal quests, relics, traces), a scene of the story. */
+    need: number;
+    interlude: number;
+    road: number;
+    /** The town among the roads when nothing calls the company there. */
+    town: number;
+    /** A road back to where an older story was. */
+    after: number;
+    days: [number, number];
+    /** Against the pace of other arcs: the scheme's days, the end of the lead, the offer to strike. */
+    pace: { scheme: number; lead: number; strike: number };
+  };
   startGold: number;
   startSupplies: number;
   criticalSuccess: number;
@@ -1885,6 +1969,9 @@ export type PlaceKindData = {
 };
 
 export type CampaignContent = {
+  /** Spec 028: the shared world and the stories written for it. */
+  world: { people: WorldPerson[]; places: WorldPlace[] };
+  stories: Story[];
   tuning: Tuning;
   situations: Situation[];
   villains: Villain[];
@@ -1987,6 +2074,8 @@ export type OptionView = {
   /** The leader carries an affliction this option weighs on (two rolls, the worse kept) or breaks (a vow). */
   burdened?: string;
   breaks?: string;
+  /** Spec 028: the scene (or the need: `supplies`, `rest`) a road is taken for. */
+  lead?: string;
   /** Crossroads: where the option leads. */
   destination?: { place: Place; known: boolean };
   cost?: { gold?: number; days?: number; supplies?: number };
@@ -2240,6 +2329,9 @@ export type Entry = {
   district?: DistrictId;
   /** Crossroads entries: the place was known before. */
   known?: boolean;
+  /** Spec 028: why this road was taken; the others a story's scene brought together. */
+  lead?: string;
+  people?: string[];
   situationId?: string;
   node?: string;
   option?: string;
@@ -2354,6 +2446,15 @@ export type AppliedEffect =
   | { kind: 'driven' };
 
 export type CampaignState = {
+  /** Spec 028: what the shared world remembers (flag → the step it was set at), for the whole campaign. */
+  world?: Record<string, number>;
+  /** Spec 028: the written story of this arc, and where the company is heading. */
+  story?: {
+    id: string;
+    heading?: { place: Place; lead?: string };
+    /** Leads shown on the last roads. */
+    offered?: string[];
+  };
   arc: number;
   /** Situations begun in this arc. */
   turn: number;

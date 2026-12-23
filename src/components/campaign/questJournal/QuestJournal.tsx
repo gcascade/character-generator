@@ -575,7 +575,24 @@ const QuestJournal: FC<QuestJournalProps> = ({
         <QuestList
           title={t('campaign.quest.known')}
           lines={[
-            ...quest.clues.filter((c) => c.found).map((c) => c.text),
+            ...quest.clues
+              .filter((c) => c.found)
+              .map((c) =>
+                // Spec 028: who or what taught it.
+                c.source ? (
+                  <>
+                    {c.text}{' '}
+                    <Box
+                      component="span"
+                      sx={{ color: 'text.secondary', fontStyle: 'italic' }}
+                    >
+                      {c.source}
+                    </Box>
+                  </>
+                ) : (
+                  c.text
+                ),
+              ),
             ...quest.knowledge,
           ]}
           icon={KnownIcon}

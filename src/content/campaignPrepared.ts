@@ -27,9 +27,10 @@ import {
   settleCast,
 } from './campaignRivals';
 import { relicsAtHand } from './campaignRelics';
+import { holds, lost, remember, storyOf, worldId } from './campaignStory';
 import { createRandom } from './random';
 import type { Random } from './random';
-import { castMember, castOf, situationById, T } from './campaign';
+import { castMember, castOf, freeMembers, situationById, T } from './campaign';
 import { announce } from './campaignOutcome';
 
 const P = () => T.duel.prepared!;
@@ -40,6 +41,8 @@ type Candidate = {
   weight: number;
   extra?: Partial<Entry>;
   cast?: string;
+  /** Spec 028: which of the story's own. */
+  story?: string;
   /** Who carries the relic that matters here. */
   member?: string;
   grudge?: Prepared['grudge'];
@@ -117,6 +120,22 @@ const grudgeOf = (state: CampaignState, id: string): Prepared['grudge'] => {
   return !why || why === 'hidden' ? 'hostile' : why;
 };
 
+/** Spec 027 stage 3: something in a bag that the adversary knows, and the company knows a little too. */
+const relicsThere = (
+  campaign: Campaign,
+  state: CampaignState,
+  told: ReadonlySet<PreparedId>,
+): Candidate[] =>
+  state.relics
+    ? relicsAtHand(campaign, state).flatMap(({ id, member, feared }) => {
+        const kind = feared ? 'relicFears' : 'relicWants';
+        const weight = P().weights[kind];
+        return told.has(kind) || weight <= 0
+          ? []
+          : [{ id: kind, weight, extra: { relic: id }, member } as Candidate];
+      })
+    : [];
+
 /** What may step into the fight now, for the company or against it. */
 const steppingIn = (campaign: Campaign, state: CampaignState): Candidate[] => {
   const w = P().weights;
@@ -125,6 +144,25 @@ const steppingIn = (campaign: Campaign, state: CampaignState): Candidate[] => {
   const add = (c: Candidate) => {
     if (!told.has(c.id) && c.weight > 0) list.push(c);
   };
+  // Spec 028: a written story knows who comes, and why.
+  const story = storyOf(campaign, state.arc);
+  for (const s of story?.stepIns ?? []) {
+    const cast = s.person && worldId(s.person);
+    if (
+      state.duel?.involved?.includes(`story:${s.id}`) ||
+      (cast && state.duel?.involved?.includes(cast)) ||
+      (s.person && lost(state, s.person)) ||
+      !holds(state, s.when)
+    )
+      continue;
+    list.push({
+      id: 'story',
+      weight: s.weight ?? 1,
+      story: s.id,
+      ...(cast && { cast }),
+    });
+  }
+  if (story) return [...list, ...relicsThere(campaign, state, told)];
   // The insider belongs to the adversary's own house.
   if (
     situationById(state.situation?.id ?? '')?.villain &&
@@ -192,12 +230,7 @@ const steppingIn = (campaign: Campaign, state: CampaignState): Candidate[] => {
         ...(cast && { cast }),
       });
   }
-  // Spec 027 stage 3: something in a bag that the adversary knows, and the company knows a little too.
-  if (state.relics)
-    for (const { id, member, feared } of relicsAtHand(campaign, state)) {
-      const kind = feared ? 'relicFears' : 'relicWants';
-      add({ id: kind, weight: w[kind], extra: { relic: id }, member });
-    }
+  list.push(...relicsThere(campaign, state, told));
   const place = state.lairTown?.place;
   if (place) {
     const standing = standingValue(state, place);
@@ -247,8 +280,13 @@ export const stepIn = (state: CampaignState, campaign: Campaign): boolean => {
   const prepared: Prepared = {
     id,
     ...(told.grudge && { grudge: told.grudge }),
+    ...(told.story && { story: told.story }),
   };
-  if (HELPS.has(id)) duel.foe = Math.max(1, duel.foe - P().help);
+  const own = told.story
+    ? storyOf(campaign, state.arc)?.stepIns?.find((s) => s.id === told.story)
+    : undefined;
+  if (own ? own.side === 'company' : HELPS.has(id))
+    duel.foe = Math.max(1, duel.foe - P().help);
   else duel.company = Math.max(1, duel.company - P().harm);
   if (id === 'favour') {
     const favour = openFavours(state, 'owed').find(
@@ -265,10 +303,11 @@ export const stepIn = (state: CampaignState, campaign: Campaign): boolean => {
     }
   }
   // Whoever comes to help may pay for it.
-  if (id === 'friend' || id === 'favour') {
+  if (id === 'friend' || id === 'favour' || own?.risk) {
     const risk = random.next();
     if (cast && risk < P().risk.dead) {
       prepared.risk = 'dead';
+      if (own?.person) remember(state, `dead:${own.person}`);
       effects.push({
         kind: 'castFate',
         cast,
@@ -279,7 +318,10 @@ export const stepIn = (state: CampaignState, campaign: Campaign): boolean => {
   (duel.prepared ??= []).push(id);
   const who = cast ?? extra?.lieutenant;
   if (who) (duel.involved ??= []).push(who);
-  announce(state, 'prepared', effects, told.member, cast, {
+  if (told.story) (duel.involved ??= []).push(`story:${told.story}`);
+  // Spec 028: a story's own lines may name someone of the company.
+  const seen = told.member ?? (own && random.pick(freeMembers(state)));
+  announce(state, 'prepared', effects, seen, cast, {
     ...extra,
     prepared,
   });

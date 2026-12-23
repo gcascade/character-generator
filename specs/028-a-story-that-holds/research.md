@@ -45,3 +45,22 @@ company is on its way to. Remedies and rescues too: they are matters of life and
 
 A story's arc holds all five kinds. A story's outcome gives exactly the clue it tells, or nothing if it is known; scenes
 whose point is a clue close once it is known. The journal says who or what it came from (`sources`, by scene).
+
+## R7. Measures
+
+150 first arcs of the pilot story against 100 ordinary arcs, same random player:
+
+|                               | Pilot story    | Ordinary arcs    |
+| ----------------------------- | -------------- | ---------------- |
+| Won (victory, bitter)         | 51%            | 54%              |
+| Lost in the last fight        | 34%            | 34%              |
+| Scenes                        | 13.8           | 15.8             |
+| Decisions                     | 38.9           | 37.1             |
+| Clues found, of those to find | 3.1 of 5 (62%) | 2.4 of 3–4 (67%) |
+
+- Of the scenes told, 86% belong to the story; the others are the company's own (camp talks, personal quests, relics,
+  errands). No generic encounter, clue or conversation is left.
+- Two plays with different choices share under two scenes in three (test); all 38 scenes of the arc come up in
+  150 plays, the rarest in 3%.
+- The story's pace needed its own tuning (`tuning.stories.pace`): its scenes teach more than ordinary ones, so that the
+  first version was over in ten scenes and lost half the time.

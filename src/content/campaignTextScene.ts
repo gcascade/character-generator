@@ -219,6 +219,8 @@ export const leavingLine = (
     return undefined;
   }
   const situation = situationById(entry.situationId!)!;
+  // Spec 028: a story's scene is over when it says so.
+  if (situation.story) return undefined;
   // Second playtest: one farewell is enough. A personal quest's and a camp talk's exit already leaves the scene, and
   // so does the exit of a scene the company only walked past.
   if (

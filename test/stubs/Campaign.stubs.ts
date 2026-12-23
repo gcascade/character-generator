@@ -1190,3 +1190,46 @@ const searchRelic = (until: RelicMoment) => {
   }
   throw new Error(`no relic ${until}`);
 };
+
+/**
+ * Spec 028: a campaign whose first arc is the bog abbess's own story, played by a seeded player until `there` holds
+ * (or to the end of the arc).
+ */
+export const storyCampaign = (
+  there: (state: CampaignState) => boolean = () => false,
+  seed = 'story',
+) => {
+  const story = CAMPAIGN.stories[0];
+  const company = withSeededRandom(`company:${seed}`, () =>
+    Array.from({ length: 4 }, () => generateRandomCharacter()),
+  );
+  const started = startCampaign(company, seed);
+  const [first] = started.arcs;
+  let campaign: Campaign = {
+    ...started,
+    arcs: [
+      {
+        villainId: story.villain,
+        goalId: story.goal,
+        rules: first.rules,
+        recruits: first.recruits,
+        cast: [],
+      },
+    ],
+  };
+  let state = startState(campaign);
+  const random = createRandom(`player:${seed}`);
+  while (
+    state.pending &&
+    state.pending.kind !== 'arcEnd' &&
+    !state.ending &&
+    !there(state)
+  ) {
+    const open = state.pending.options.filter((o) => o.available);
+    // Out of town rather sooner than later.
+    const out = open.find((o) => o.service === 'leave' || o.service === 'back');
+    const option = out && random.next() < 0.5 ? out : random.pick(open);
+    ({ campaign, state } = choose(campaign, state, option.index));
+  }
+  return { campaign, state };
+};

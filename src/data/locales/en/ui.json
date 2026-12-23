@@ -1129,6 +1129,7 @@
   "campaign.lost.how.left": "left behind",
   "campaign.lost.how.seized": "seized",
   "campaign.lost.hint": "Lost after a failure. It may still be found again.",
+  "quest.side.lead": "{Place}: {reason}",
   "quest.side.rumour": "{Place}: {rumour}",
   "effect.hint.lead.heard": "A lead heard at the tavern",
   "campaign.card.rumour": "Where the rumour leads",

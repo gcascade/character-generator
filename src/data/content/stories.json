@@ -1,0 +1,7371 @@
+{
+  "tuning": {
+    "toldBefore": 0.3,
+    "need": 0.6,
+    "interlude": 0.25,
+    "road": 0.6,
+    "town": 0.35,
+    "after": 0.6,
+    "days": [
+      1,
+      2
+    ],
+    "pace": {
+      "scheme": 1.25,
+      "lead": 0.6,
+      "strike": 0.6
+    }
+  },
+  "goals": [
+    {
+      "id": "goal-sorrowmere-office",
+      "since": 41,
+      "story": "sorrowmere"
+    }
+  ],
+  "world": {
+    "people": [
+      {
+        "id": "wystan",
+        "role": "ally",
+        "npc": {
+          "firstName": "Wystan",
+          "lastName": "Reed",
+          "race": "Human",
+          "gender": "Male",
+          "age": 74,
+          "occupation": "Gravedigger",
+          "content": {
+            "look": "look-muddy",
+            "daily": "daily-gravedigger-cemetery",
+            "quirk": "quirk-silence",
+            "rumour": "rumour-bells",
+            "secret": "secret-dream",
+            "opinion": "opinion-wary"
+          }
+        }
+      },
+      {
+        "id": "marte",
+        "role": "ally",
+        "npc": {
+          "firstName": "Marte",
+          "lastName": "Brook",
+          "race": "Human",
+          "gender": "Female",
+          "age": 41,
+          "occupation": "Tailor",
+          "content": {
+            "look": "look-apron",
+            "daily": "daily-tailor-mending",
+            "quirk": "quirk-silence",
+            "rumour": "rumour-bells",
+            "secret": "secret-dream",
+            "opinion": "opinion-wary"
+          }
+        }
+      },
+      {
+        "id": "ninian",
+        "role": "ally",
+        "npc": {
+          "firstName": "Ninian",
+          "lastName": "Brook",
+          "race": "Human",
+          "gender": "Female",
+          "age": 16,
+          "occupation": "Priest",
+          "content": {
+            "look": "look-pale",
+            "daily": "daily-priest-chapel",
+            "quirk": "quirk-silence",
+            "rumour": "rumour-bells",
+            "secret": "secret-dream",
+            "opinion": "opinion-wary"
+          }
+        }
+      },
+      {
+        "id": "hobb",
+        "role": "merchant",
+        "npc": {
+          "firstName": "Hobb",
+          "lastName": "Cressy",
+          "race": "Human",
+          "gender": "Male",
+          "age": 52,
+          "occupation": "Miller",
+          "content": {
+            "look": "look-stout",
+            "daily": "daily-miller-mill",
+            "quirk": "quirk-silence",
+            "rumour": "rumour-bells",
+            "secret": "secret-dream",
+            "opinion": "opinion-wary"
+          }
+        }
+      },
+      {
+        "id": "maud",
+        "role": "merchant",
+        "npc": {
+          "firstName": "Maud",
+          "lastName": "Tarrow",
+          "race": "Human",
+          "gender": "Female",
+          "age": 60,
+          "occupation": "Sailor",
+          "content": {
+            "look": "look-tall",
+            "daily": "daily-sailor-barge",
+            "quirk": "quirk-silence",
+            "rumour": "rumour-bells",
+            "secret": "secret-dream",
+            "opinion": "opinion-wary"
+          }
+        }
+      },
+      {
+        "id": "tamsin",
+        "role": "ally",
+        "npc": {
+          "firstName": "Tamsin",
+          "lastName": "Dyer",
+          "race": "Human",
+          "gender": "Female",
+          "age": 38,
+          "occupation": "Farmer",
+          "content": {
+            "look": "look-burns",
+            "daily": "daily-farmer-fields",
+            "quirk": "quirk-silence",
+            "rumour": "rumour-bells",
+            "secret": "secret-dream",
+            "opinion": "opinion-wary"
+          }
+        }
+      },
+      {
+        "id": "garrick",
+        "role": "merchant",
+        "npc": {
+          "firstName": "Garrick",
+          "lastName": "Noll",
+          "race": "Human",
+          "gender": "Male",
+          "age": 47,
+          "occupation": "Blacksmith",
+          "content": {
+            "look": "look-hat",
+            "daily": "daily-blacksmith-repairs",
+            "quirk": "quirk-silence",
+            "rumour": "rumour-bells",
+            "secret": "secret-dream",
+            "opinion": "opinion-wary"
+          }
+        }
+      },
+      {
+        "id": "hild",
+        "role": "informant",
+        "npc": {
+          "firstName": "Hild",
+          "lastName": "Marsh",
+          "race": "Human",
+          "gender": "Female",
+          "age": 62,
+          "occupation": "Scribe",
+          "content": {
+            "look": "look-spectacles",
+            "daily": "daily-scribe-archives",
+            "quirk": "quirk-silence",
+            "rumour": "rumour-bells",
+            "secret": "secret-dream",
+            "opinion": "opinion-wary"
+          }
+        }
+      },
+      {
+        "id": "jory",
+        "role": "ally",
+        "npc": {
+          "firstName": "Jory",
+          "lastName": "Pike",
+          "race": "Human",
+          "gender": "Male",
+          "age": 13,
+          "occupation": "Stablehand",
+          "content": {
+            "look": "look-freckles",
+            "daily": "daily-stablehand-inn",
+            "quirk": "quirk-silence",
+            "rumour": "rumour-bells",
+            "secret": "secret-dream",
+            "opinion": "opinion-wary"
+          }
+        }
+      },
+      {
+        "id": "elspet",
+        "role": "informant",
+        "npc": {
+          "firstName": "Elspet",
+          "lastName": "Rudd",
+          "race": "Human",
+          "gender": "Female",
+          "age": 50,
+          "occupation": "Innkeeper",
+          "content": {
+            "look": "look-apron",
+            "daily": "daily-innkeeper-crossroads",
+            "quirk": "quirk-silence",
+            "rumour": "rumour-bells",
+            "secret": "secret-dream",
+            "opinion": "opinion-wary"
+          }
+        }
+      },
+      {
+        "id": "nessa",
+        "role": "ally",
+        "npc": {
+          "firstName": "Nessa",
+          "lastName": "Rowe",
+          "race": "Human",
+          "gender": "Female",
+          "age": 14,
+          "occupation": "Innkeeper",
+          "content": {
+            "look": "look-braids",
+            "daily": "daily-innkeeper-kitchen",
+            "quirk": "quirk-silence",
+            "rumour": "rumour-bells",
+            "secret": "secret-dream",
+            "opinion": "opinion-wary"
+          }
+        }
+      },
+      {
+        "id": "perrin",
+        "role": "merchant",
+        "npc": {
+          "firstName": "Perrin",
+          "lastName": "Quill",
+          "race": "Halfling",
+          "gender": "Male",
+          "age": 44,
+          "occupation": "Merchant",
+          "content": {
+            "look": "look-smile",
+            "daily": "daily-merchant-curios",
+            "quirk": "quirk-silence",
+            "rumour": "rumour-bells",
+            "secret": "secret-dream",
+            "opinion": "opinion-wary"
+          }
+        }
+      }
+    ],
+    "places": [
+      {
+        "id": "islet",
+        "kind": "forest"
+      },
+      {
+        "id": "alderby",
+        "kind": "road"
+      },
+      {
+        "id": "inn",
+        "kind": "road"
+      },
+      {
+        "id": "mill",
+        "kind": "river"
+      },
+      {
+        "id": "race",
+        "kind": "river"
+      },
+      {
+        "id": "ferry",
+        "kind": "river"
+      },
+      {
+        "id": "cuttings",
+        "kind": "marsh",
+        "danger": "medium"
+      },
+      {
+        "id": "highstone",
+        "kind": "mountain"
+      },
+      {
+        "id": "chapel",
+        "kind": "ruins",
+        "danger": "medium"
+      },
+      {
+        "id": "causeway",
+        "kind": "marsh",
+        "danger": "high"
+      },
+      {
+        "id": "tower",
+        "kind": "marsh",
+        "danger": "medium"
+      },
+      {
+        "id": "abbey",
+        "kind": "marsh",
+        "danger": "high"
+      }
+    ]
+  },
+  "stories": [
+    {
+      "id": "sorrowmere",
+      "villain": "villain-bog-abbess",
+      "goal": "goal-sorrowmere-office",
+      "people": [
+        "wystan",
+        "marte",
+        "ninian",
+        "hobb",
+        "maud",
+        "tamsin",
+        "garrick",
+        "hild",
+        "jory",
+        "elspet",
+        "nessa",
+        "perrin"
+      ],
+      "lair": "abbey",
+      "town": 0,
+      "draws": [
+        [
+          "pedlar-town",
+          "pedlar-road"
+        ],
+        [
+          "visit-mill",
+          "visit-ferry"
+        ],
+        [
+          "road-fog",
+          "road-drowned"
+        ],
+        [
+          "town-council",
+          "town-patient"
+        ]
+      ],
+      "rumours": [
+        {
+          "id": "perrin",
+          "sets": [
+            "know-perrin"
+          ],
+          "when": "!told:bog-town-tavern&!told:bog-road-pedlar&!lost:perrin"
+        },
+        {
+          "id": "causeway",
+          "sets": [
+            "know-causeway"
+          ]
+        },
+        {
+          "id": "wystan",
+          "sets": [
+            "know-wystan"
+          ],
+          "when": "!told:bog-hermit&!lost:wystan"
+        },
+        {
+          "id": "moon",
+          "sets": [
+            "know-moon"
+          ]
+        }
+      ],
+      "stepIns": [
+        {
+          "id": "ninian",
+          "side": "company",
+          "when": "ninian-inside",
+          "person": "ninian",
+          "risk": true,
+          "weight": 3
+        },
+        {
+          "id": "wystan",
+          "side": "company",
+          "when": "wystan-comes",
+          "person": "wystan",
+          "risk": true,
+          "weight": 2
+        },
+        {
+          "id": "river",
+          "side": "company",
+          "when": "river-ready",
+          "person": "garrick",
+          "weight": 3
+        },
+        {
+          "id": "osric",
+          "side": "company",
+          "when": "lt-bog-abbess-1:spared",
+          "weight": 2
+        },
+        {
+          "id": "agnet",
+          "side": "company",
+          "when": "agnet-knows",
+          "weight": 2
+        },
+        {
+          "id": "cutters",
+          "side": "company",
+          "when": "cutters-with",
+          "person": "tamsin",
+          "weight": 2
+        },
+        {
+          "id": "jory",
+          "side": "company",
+          "when": "jory-with",
+          "person": "jory",
+          "weight": 1.5
+        },
+        {
+          "id": "wax",
+          "side": "company",
+          "when": "wax",
+          "weight": 1
+        },
+        {
+          "id": "bell",
+          "side": "foe",
+          "when": "!bell-silent&!lt-bog-abbess-1:spared&!lt-bog-abbess-1:beaten",
+          "weight": 2
+        },
+        {
+          "id": "nessa",
+          "side": "foe",
+          "when": "nessa-walks",
+          "person": "nessa",
+          "weight": 1.5
+        },
+        {
+          "id": "smile",
+          "side": "foe",
+          "when": "told:bog-agnet&!lt-bog-abbess-2:spared|told:bog-hunt-letter&!lt-bog-abbess-2:spared",
+          "weight": 1.5
+        },
+        {
+          "id": "burned",
+          "side": "foe",
+          "when": "reeds-burned",
+          "weight": 1.5
+        }
+      ]
+    }
+  ],
+  "situations": [
+    {
+      "id": "bog-open-inn",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "on": "opening",
+        "at": "inn",
+        "with": "elspet",
+        "people": [
+          "nessa"
+        ]
+      },
+      "acts": [
+        "lead"
+      ],
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "hold",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "story": "nessa-safe"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "story": "nessa-walks"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "story": "nessa-safe"
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "story": "nessa-walks"
+                    },
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "ailment": "sick"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "follow",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": 0,
+              "tags": [
+                "sight"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "story": "nessa-safe"
+                    },
+                    {
+                      "clue": "lieutenant"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "story": "nessa-walks"
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "story": "nessa-safe"
+                    },
+                    {
+                      "clue": "lieutenant"
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "story": "nessa-walks"
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    },
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "sing",
+              "approach": "charm",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "story": "nessa-safe"
+                    },
+                    {
+                      "story": "know-perrin"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "story": "nessa-walks"
+                    },
+                    {
+                      "story": "know-perrin"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "story": "nessa-safe"
+                    },
+                    {
+                      "story": "know-perrin"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "story": "nessa-walks"
+                    },
+                    {
+                      "story": "know-perrin"
+                    },
+                    {
+                      "ailment": "sick"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-open-mother",
+      "kind": "social",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "on": "opening",
+        "at": "alderby",
+        "with": "marte"
+      },
+      "acts": [
+        "lead"
+      ],
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "search",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "insideAlly"
+                    },
+                    {
+                      "story": "marte-hopes"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "insideAlly"
+                    },
+                    {
+                      "story": "marte-hopes"
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "ask",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "story": "know-wystan"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "supplies": 4
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "story": "know-wystan"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "story": "know-wystan"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "supplies": 4
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "story": "know-wystan"
+                    },
+                    {
+                      "gold": -8
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "promise",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "story": "promised"
+                    },
+                    {
+                      "story": "know-wystan"
+                    },
+                    {
+                      "attitude": 2
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-open-works",
+      "kind": "investigation",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "on": "opening",
+        "at": "race",
+        "with": "garrick"
+      },
+      "acts": [
+        "lead"
+      ],
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "watch",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 0,
+              "tags": [
+                "sight"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "gold": 12
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    },
+                    {
+                      "gold": 6
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "gold": 12
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    },
+                    {
+                      "gold": 6
+                    },
+                    {
+                      "ailment": "frightened"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "plan",
+              "approach": "wits",
+              "skill": "lore",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "gold": -6
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-open-boy",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "on": "opening",
+        "at": "causeway",
+        "with": "jory"
+      },
+      "acts": [
+        "lead"
+      ],
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "rope",
+              "approach": "wits",
+              "skill": "survival",
+              "difficulty": 5,
+              "bonusFor": {
+                "item-rope": 10
+              },
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "insideAlly"
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "insideAlly"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "crawl",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": 0,
+              "tags": [
+                "water"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "story": "know-causeway"
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick"
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "story": "know-causeway"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-hermit",
+      "kind": "social",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "at": "islet",
+        "when": "told:bog-open-mother|told:bog-open-boy|told:bog-elspet|told:bog-ferry|told:bog-jory|act:hunt",
+        "with": "wystan"
+      },
+      "acts": [
+        "lead",
+        "hunt"
+      ],
+      "weight": 2.0,
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "search",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "item": "item-throwing-knives"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "item": "item-throwing-knives"
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "ask",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "story": "wystan-knows"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "supplies": 4
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "story": "wystan-knows"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "stay",
+              "approach": "care",
+              "skill": "healing",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "attitude": 2
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "attitude": 2
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "days": 1
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-marte",
+      "kind": "social",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "at": "alderby",
+        "when": "!told:bog-open-mother",
+        "with": "marte"
+      },
+      "acts": [
+        "lead",
+        "hunt"
+      ],
+      "weight": 2.0,
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "search",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "insideAlly"
+                    },
+                    {
+                      "story": "marte-hopes"
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "insideAlly"
+                    },
+                    {
+                      "story": "marte-hopes"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "help",
+              "approach": "care",
+              "skill": "endurance",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "insideAlly"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "story": "know-wystan"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "insideAlly"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "story": "know-wystan"
+                    },
+                    {
+                      "supplies": 4
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "ailment": "sick"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "promise",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "story": "promised"
+                    },
+                    {
+                      "attitude": 2
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-mill",
+      "kind": "social",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "at": "mill",
+        "when": "told:bog-open-inn|told:bog-open-works|told:bog-marte|told:bog-works|know-mill|act:hunt",
+        "with": "hobb"
+      },
+      "acts": [
+        "lead",
+        "hunt"
+      ],
+      "weight": 2.0,
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "see",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "story": "mill-open"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "ailment": "sick"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "open",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": -5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "story": "mill-open"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "clue": "weakness"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "story": "mill-open"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "supplies": 5
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pay",
+              "approach": "give",
+              "difficulty": 0,
+              "cost": {
+                "gold": 15
+              },
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "story": "mill-open"
+                    },
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-ferry",
+      "kind": "social",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "at": "ferry",
+        "when": "told:bog-open-inn|told:bog-open-boy|told:bog-elspet|told:bog-peat|act:hunt",
+        "with": "maud"
+      },
+      "acts": [
+        "lead",
+        "hunt"
+      ],
+      "weight": 2.0,
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "number",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "wayIn"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "story": "maud-talks"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -2
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "wayIn"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "story": "maud-talks"
+                    },
+                    {
+                      "gold": 8
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -2
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "cargo",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": 0,
+              "tags": [
+                "sight"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "lieutenant"
+                    },
+                    {
+                      "gold": 6
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "story": "maud-angry"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "lieutenant"
+                    },
+                    {
+                      "gold": 6
+                    },
+                    {
+                      "item": "item-rope"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "story": "maud-angry"
+                    },
+                    {
+                      "supplies": -4
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "press",
+              "approach": "words",
+              "skill": "intimidation",
+              "difficulty": 0,
+              "clashes": [
+                "good"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "lieutenant"
+                    },
+                    {
+                      "story": "maud-talks"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "story": "maud-angry"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "lieutenant"
+                    },
+                    {
+                      "story": "maud-talks"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "story": "maud-angry"
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-peat",
+      "kind": "social",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "at": "cuttings",
+        "when": "told:bog-open-works|told:bog-town-hall|told:bog-ferry|told:bog-works|act:hunt",
+        "with": "tamsin"
+      },
+      "acts": [
+        "lead",
+        "hunt"
+      ],
+      "weight": 2.0,
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "calm",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "story": "cutters-with"
+                    },
+                    {
+                      "clue": "wayIn"
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "story": "cutters-march"
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "story": "cutters-with"
+                    },
+                    {
+                      "clue": "wayIn"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "supplies": 4
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "story": "cutters-march"
+                    },
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "dig",
+              "approach": "force",
+              "skill": "endurance",
+              "difficulty": 5,
+              "tags": [
+                "twoHands"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "wayIn"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "story": "cutters-with"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "wayIn"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "story": "cutters-with"
+                    },
+                    {
+                      "gold": 12
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "ailment": "sick"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "torch",
+              "approach": "force",
+              "difficulty": 0,
+              "clashes": [
+                "good"
+              ],
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "story": "cutters-march"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-register",
+      "kind": "investigation",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "at": "highstone",
+        "when": "told:bog-open-mother|told:bog-open-works|told:bog-works|told:bog-town-healer|act:hunt",
+        "with": "hild"
+      },
+      "acts": [
+        "lead",
+        "hunt"
+      ],
+      "weight": 2.0,
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "read",
+              "approach": "wits",
+              "skill": "lore",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "story": "liss"
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "story": "liss"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "ask",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "story": "liss"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "story": "liss"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "story": "liss"
+                    },
+                    {
+                      "item": "item-healing-potion"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "story": "liss"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "letter",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": 5,
+              "clashes": [
+                "good"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "story": "liss"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -2
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "story": "liss"
+                    },
+                    {
+                      "gold": 8
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -2
+                    },
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "gold": -10
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-works",
+      "kind": "investigation",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "at": "race",
+        "when": "!told:bog-open-works&told:bog-mill|!told:bog-open-works&told:bog-town-hall|!told:bog-open-works&told:bog-peat|!told:bog-open-works&act:hunt",
+        "with": "garrick"
+      },
+      "acts": [
+        "lead",
+        "hunt"
+      ],
+      "weight": 2.0,
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "line",
+              "approach": "wits",
+              "skill": "survival",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick"
+                    },
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "watch",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 0,
+              "tags": [
+                "sight"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "gold": 8
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "gold": 8
+                    },
+                    {
+                      "story": "river-idea"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    },
+                    {
+                      "ailment": "frightened"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "stop",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": -5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "story": "works-stopped"
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "story": "works-stopped"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-jory",
+      "kind": "social",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "at": "inn",
+        "when": "!told:bog-open-boy",
+        "with": "jory"
+      },
+      "acts": [
+        "lead",
+        "hunt"
+      ],
+      "weight": 1.5,
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "listen",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "insideAlly"
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "insideAlly"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "supplies": 4
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "story": "jory-with"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "take",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "story": "jory-with"
+                    },
+                    {
+                      "attitude": 2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "rope",
+              "approach": "trick",
+              "skill": "deception",
+              "difficulty": 0,
+              "clashes": [
+                "good"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "item": "item-rope"
+                    },
+                    {
+                      "story": "jory-stays"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -2
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "item": "item-rope"
+                    },
+                    {
+                      "story": "jory-stays"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -2
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-elspet",
+      "kind": "rest",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "at": "inn",
+        "when": "!told:bog-open-inn",
+        "with": "elspet"
+      },
+      "acts": [
+        "lead",
+        "hunt"
+      ],
+      "weight": 2.0,
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "drink",
+              "approach": "charm",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "lieutenant"
+                    },
+                    {
+                      "gold": -3
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -6
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "lieutenant"
+                    },
+                    {
+                      "gold": -3
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -6
+                    },
+                    {
+                      "ailment": "exhausted"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "strings",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "lieutenant"
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "lieutenant"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "sleep",
+              "approach": "wait",
+              "skill": "endurance",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "story": "nessa-safe"
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "story": "nessa-walks"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "story": "nessa-safe"
+                    },
+                    {
+                      "rest": true
+                    },
+                    {
+                      "gold": 8
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "story": "nessa-walks"
+                    },
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "ailment": "sick"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-town-hall",
+      "kind": "town",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "at": "town:0",
+        "when": "town-council",
+        "with": "garrick"
+      },
+      "acts": [
+        "lead",
+        "hunt"
+      ],
+      "weight": 1.2,
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "finish",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "story": "works-on"
+                    },
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "story": "works-on"
+                    },
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "gold": 10
+                    },
+                    {
+                      "standing": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "wound": "head"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "stop",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "story": "works-stopped"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "story": "works-stopped"
+                    },
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "listen",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "gold": 8
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -8
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-town-healer",
+      "kind": "town",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "at": "town:0",
+        "building": "healer",
+        "when": "town-patient&!lt-bog-abbess-1:beaten"
+      },
+      "acts": [
+        "lead",
+        "hunt"
+      ],
+      "weight": 1.2,
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "warm",
+              "approach": "care",
+              "skill": "healing",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "lieutenant"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "lieutenant"
+                    },
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "item": "item-healing-potion"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "ailment": "exhausted"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "tune",
+              "approach": "wits",
+              "skill": "lore",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "ailment": "frightened"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "gold": 6
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "frightened"
+                    },
+                    {
+                      "ailment": "exhausted"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-town-tavern",
+      "kind": "town",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "at": "town:0",
+        "building": "tavern",
+        "when": "pedlar-town&!told:bog-road-pedlar|know-perrin&!told:bog-road-pedlar",
+        "with": "perrin"
+      },
+      "acts": [
+        "lead",
+        "hunt"
+      ],
+      "weight": 1.3,
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "buy",
+              "approach": "give",
+              "difficulty": 0,
+              "cost": {
+                "gold": 10
+              },
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "story": "wax"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "story": "perrin-letters"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "ask",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "insideAlly"
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -4
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "insideAlly"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "story": "wax"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "threaten",
+              "approach": "words",
+              "skill": "intimidation",
+              "difficulty": 0,
+              "clashes": [
+                "good"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "wayIn"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "attitude": -2
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "wayIn"
+                    },
+                    {
+                      "gold": 6
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "attitude": -2
+                    },
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "gold": -8
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-hunt-road",
+      "kind": "journey",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "on": "hunt"
+      },
+      "acts": [
+        "hunt"
+      ],
+      "weight": 1.0,
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "wade",
+              "approach": "force",
+              "skill": "endurance",
+              "difficulty": 0,
+              "tags": [
+                "water"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "story": "she-knows"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": -5
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    },
+                    {
+                      "story": "she-knows"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "story": "she-knows"
+                    },
+                    {
+                      "gold": 8
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "supplies": -5
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    },
+                    {
+                      "story": "she-knows"
+                    },
+                    {
+                      "ailment": "sick"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "round",
+              "approach": "wits",
+              "skill": "survival",
+              "difficulty": 0,
+              "cost": {
+                "days": 1
+              },
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "story": "she-knows"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": -3
+                    },
+                    {
+                      "story": "she-knows"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "story": "she-knows"
+                    },
+                    {
+                      "supplies": 4
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "supplies": -3
+                    },
+                    {
+                      "story": "she-knows"
+                    },
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "candle",
+              "approach": "magic",
+              "skill": "magic",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "story": "she-knows"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "ailment": "frightened"
+                    },
+                    {
+                      "story": "she-knows"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "story": "she-knows"
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "frightened"
+                    },
+                    {
+                      "story": "she-knows"
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-hunt-bed",
+      "kind": "twist",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "on": "hunt",
+        "when": "!nessa-walks",
+        "with": "elspet",
+        "people": [
+          "nessa"
+        ]
+      },
+      "acts": [
+        "hunt"
+      ],
+      "weight": 1.5,
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "run",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": -5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "story": "nessa-safe"
+                    },
+                    {
+                      "attitude": 2
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "story": "nessa-walks"
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "story": "nessa-safe"
+                    },
+                    {
+                      "attitude": 2
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "story": "nessa-walks"
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    },
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "water",
+              "approach": "wits",
+              "skill": "lore",
+              "difficulty": 5,
+              "relies": [
+                "weakness"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "story": "nessa-safe"
+                    },
+                    {
+                      "attitude": 2
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "story": "nessa-walks"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "story": "nessa-safe"
+                    },
+                    {
+                      "attitude": 2
+                    },
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "story": "nessa-walks"
+                    },
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "ailment": "sick"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-hunt-letter",
+      "kind": "social",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "on": "hunt",
+        "lieutenant": "lt-bog-abbess-2"
+      },
+      "acts": [
+        "hunt"
+      ],
+      "weight": 1.0,
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "question",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "story": "liss"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "story": "liss"
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "ailment": "frightened"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "refuse",
+              "approach": "words",
+              "skill": "intimidation",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "story": "agnet-doubts"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "story": "agnet-doubts"
+                    },
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "ailment": "exhausted"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-agnet",
+      "kind": "social",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "at": "alderby",
+        "when": "act:hunt",
+        "with": "marte",
+        "lieutenant": "lt-bog-abbess-2"
+      },
+      "acts": [
+        "hunt"
+      ],
+      "weight": 2.0,
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "flat",
+              "approach": "trick",
+              "skill": "deception",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -5
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "gold": 12
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -5
+                    },
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "liss",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 5,
+              "if": "liss|clue:truePlan",
+              "relies": [
+                "truePlan"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "lieutenant": "spared"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "story": "agnet-knows"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "lieutenant": "spared"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "story": "agnet-knows"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "villain": 2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "paddle",
+              "approach": "force",
+              "skill": "intimidation",
+              "difficulty": 0,
+              "tags": [
+                "blood"
+              ],
+              "clashes": [
+                "good"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "lieutenant": "escaped"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "lieutenant": "escaped"
+                    },
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    },
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-causeway",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "at": "causeway",
+        "when": "act:hunt&told:bog-open-inn|act:hunt&know-causeway|act:hunt&told:bog-jory|act:hunt&told:bog-open-boy|act:hunt&told:bog-agnet|act:hunt&clue:lieutenant"
+      },
+      "acts": [
+        "hunt"
+      ],
+      "weight": 2.0,
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "pull",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": -5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "story": "bett-home"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "story": "bett-home"
+                    },
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "gold": 8
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "ailment": "frightened"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "watch",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "insideAlly"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "ailment": "exhausted"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "insideAlly"
+                    },
+                    {
+                      "story": "wax"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "exhausted"
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "count",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": 0,
+              "tags": [
+                "crowds"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "lieutenant"
+                    },
+                    {
+                      "story": "seen-choir"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "dire": "gravelyIll"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "lieutenant"
+                    },
+                    {
+                      "story": "seen-choir"
+                    },
+                    {
+                      "gold": 6
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "gravelyIll"
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-osric",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "at": "tower",
+        "when": "clue:lieutenant&act:hunt",
+        "lieutenant": "lt-bog-abbess-1"
+      },
+      "acts": [
+        "hunt"
+      ],
+      "weight": 2.5,
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "talk",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "relies": [
+                "truePlan"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "lieutenant": "spared"
+                    },
+                    {
+                      "story": "bell-silent"
+                    },
+                    {
+                      "clue": "truePlan"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "lieutenant": "spared"
+                    },
+                    {
+                      "story": "bell-silent"
+                    },
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "story": "osric-comes"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "wound": "head"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "rope",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "story": "bell-silent"
+                    },
+                    {
+                      "lieutenant": "escaped"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "story": "bell-silent"
+                    },
+                    {
+                      "lieutenant": "escaped"
+                    },
+                    {
+                      "item": "item-rope"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "dire": "gravelyIll"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "fight",
+              "approach": "force",
+              "skill": "melee",
+              "difficulty": 0,
+              "tags": [
+                "blood"
+              ],
+              "clashes": [
+                "good"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "lieutenant": "beaten"
+                    },
+                    {
+                      "story": "bell-silent"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    },
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "lieutenant": "beaten"
+                    },
+                    {
+                      "story": "bell-silent"
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    },
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-chapel",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "at": "chapel",
+        "when": "act:hunt&!ninian-home",
+        "with": "ninian"
+      },
+      "acts": [
+        "hunt"
+      ],
+      "weight": 2.5,
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "enter",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": 0,
+              "tags": [
+                "water",
+                "closed"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "wayIn"
+                    },
+                    {
+                      "story": "crypt-known"
+                    }
+                  ],
+                  "next": "ninian"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick"
+                    }
+                  ],
+                  "next": "ninian"
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "wayIn"
+                    },
+                    {
+                      "story": "crypt-known"
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ],
+                  "next": "ninian"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick"
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "next": "ninian"
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "approach": "stealth",
+              "skill": "perception",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "wayIn"
+                    },
+                    {
+                      "story": "crypt-known"
+                    }
+                  ],
+                  "next": "ninian"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "next": "ninian"
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "wayIn"
+                    },
+                    {
+                      "story": "crypt-known"
+                    },
+                    {
+                      "supplies": 3
+                    }
+                  ],
+                  "next": "ninian"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "ailment": "sick"
+                    }
+                  ],
+                  "next": "ninian"
+                }
+              }
+            }
+          ]
+        },
+        "ninian": {
+          "options": [
+            {
+              "id": "home",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "story": "ninian-home"
+                    },
+                    {
+                      "clue": "insideAlly"
+                    },
+                    {
+                      "attitude": 2
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "stay",
+              "approach": "words",
+              "difficulty": 0,
+              "clashes": [
+                "good"
+              ],
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "story": "ninian-inside"
+                    },
+                    {
+                      "clue": "insideAlly"
+                    },
+                    {
+                      "clue": "lieutenant"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-wystan-grave",
+      "kind": "social",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "at": "islet",
+        "when": "told:bog-hermit&act:hunt",
+        "with": "wystan"
+      },
+      "acts": [
+        "hunt"
+      ],
+      "weight": 1.6,
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "listen",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 10,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "story": "liss"
+                    },
+                    {
+                      "story": "wystan-comes"
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "story": "liss"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "story": "liss"
+                    },
+                    {
+                      "story": "wystan-comes"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "gold": 8
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "story": "liss"
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "dig",
+              "approach": "force",
+              "skill": "endurance",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "story": "liss"
+                    },
+                    {
+                      "attitude": 2
+                    },
+                    {
+                      "story": "wystan-comes"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "story": "liss"
+                    },
+                    {
+                      "attitude": 2
+                    },
+                    {
+                      "story": "wystan-comes"
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "ailment": "exhausted"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-garrick-river",
+      "kind": "twist",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "at": "race",
+        "when": "act:hunt&clue:weakness&told:bog-open-works|act:hunt&clue:weakness&told:bog-works",
+        "with": "garrick"
+      },
+      "acts": [
+        "hunt"
+      ],
+      "weight": 2.0,
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "banks",
+              "approach": "wits",
+              "skill": "survival",
+              "difficulty": 0,
+              "cost": {
+                "days": 1
+              },
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "story": "river-ready"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "story": "river-ready"
+                    },
+                    {
+                      "standing": -1
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "story": "river-ready"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "story": "river-ready"
+                    },
+                    {
+                      "standing": -1
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "now",
+              "approach": "force",
+              "difficulty": 0,
+              "clashes": [
+                "good"
+              ],
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "story": "river-ready"
+                    },
+                    {
+                      "story": "alderby-flooded"
+                    },
+                    {
+                      "reputation": -2
+                    },
+                    {
+                      "villain": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "no",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "story": "works-stopped"
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "story": "dead:garrick"
+                    },
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "standing": -1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "story": "works-stopped"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "story": "dead:garrick"
+                    },
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "standing": -1
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-maud-night",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "at": "ferry",
+        "when": "told:bog-ferry&act:hunt&visit-ferry",
+        "with": "maud"
+      },
+      "acts": [
+        "hunt"
+      ],
+      "weight": 1.8,
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "swim",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": -5,
+              "tags": [
+                "water",
+                "blood"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "attitude": 2
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "attitude": 2
+                    },
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "dire": "gravelyIll"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "shout",
+              "approach": "words",
+              "skill": "intimidation",
+              "difficulty": 5,
+              "relies": [
+                "weakness"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "story": "dead:maud"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "story": "dead:maud"
+                    },
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "ailment": "frightened"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "board",
+              "approach": "care",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "story": "sleepers-woken"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick"
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "story": "sleepers-woken"
+                    },
+                    {
+                      "gold": 8
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick"
+                    },
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-mill-night",
+      "kind": "social",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "at": "mill",
+        "when": "told:bog-mill&act:hunt&visit-mill",
+        "with": "hobb"
+      },
+      "acts": [
+        "hunt"
+      ],
+      "weight": 2.0,
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "talk",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "clue": "weakness"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "ailment": "frightened"
+                    },
+                    {
+                      "villain": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "frightened"
+                    },
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "ailment": "exhausted"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "shoot",
+              "approach": "finesse",
+              "skill": "ranged",
+              "difficulty": -5,
+              "tags": [
+                "blood"
+              ],
+              "clashes": [
+                "good"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "villain": -2
+                    },
+                    {
+                      "clue": "weakness"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "story": "mill-shut"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -2
+                    },
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "villain": 1
+                    },
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "story": "mill-shut"
+                    },
+                    {
+                      "wound": "head"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "children",
+              "approach": "care",
+              "skill": "endurance",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "rest": true
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "story": "mill-open"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "rest": true
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "story": "mill-open"
+                    },
+                    {
+                      "supplies": 5
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-road-walkers",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "on": "road"
+      },
+      "acts": [
+        "lead",
+        "hunt"
+      ],
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "carry",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": 5,
+              "tags": [
+                "twoHands"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "supplies": 4
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "supplies": 4
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "wound": "head"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "bell",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "lieutenant"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "lieutenant"
+                    },
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "gold": 6
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "ailment": "exhausted"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-road-family",
+      "kind": "social",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "on": "road"
+      },
+      "acts": [
+        "lead",
+        "hunt"
+      ],
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "pears",
+              "approach": "care",
+              "skill": "persuasion",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "story": "know-graves"
+                    },
+                    {
+                      "clue": "truePlan"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "story": "know-graves"
+                    },
+                    {
+                      "clue": "truePlan"
+                    },
+                    {
+                      "supplies": 3
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    },
+                    {
+                      "ailment": "sick"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "mill",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "supplies": 3
+                    },
+                    {
+                      "story": "know-mill"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -4
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "supplies": 3
+                    },
+                    {
+                      "story": "know-mill"
+                    },
+                    {
+                      "gold": 6
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -4
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-road-fog",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "on": "road",
+        "when": "road-fog"
+      },
+      "acts": [
+        "lead",
+        "hunt"
+      ],
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "name",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "bond": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick",
+                      "who": "other"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "bond": 1
+                    },
+                    {
+                      "gold": 8
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick",
+                      "who": "other"
+                    },
+                    {
+                      "dire": "gravelyIll",
+                      "who": "other"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "brook",
+              "approach": "wits",
+              "skill": "survival",
+              "difficulty": 5,
+              "relies": [
+                "weakness"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "bond": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "other"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "weakness"
+                    },
+                    {
+                      "bond": 1
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "other"
+                    },
+                    {
+                      "ailment": "frightened"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-road-fathers",
+      "kind": "social",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "on": "road",
+        "when": "cutters-march",
+        "with": "tamsin"
+      },
+      "acts": [
+        "hunt"
+      ],
+      "weight": 3.0,
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "stand",
+              "approach": "words",
+              "skill": "intimidation",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "story": "cutters-with"
+                    },
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "story": "reeds-burned"
+                    },
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "story": "cutters-with"
+                    },
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "supplies": 5
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "story": "reeds-burned"
+                    },
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "story": "dead:tamsin"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "wind",
+              "approach": "wits",
+              "skill": "survival",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "story": "cutters-with"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "story": "reeds-burned"
+                    },
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "story": "cutters-with"
+                    },
+                    {
+                      "gold": 6
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "story": "reeds-burned"
+                    },
+                    {
+                      "reputation": -1
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-road-planks",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "on": "road"
+      },
+      "acts": [
+        "lead",
+        "hunt"
+      ],
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "help",
+              "approach": "trick",
+              "skill": "deception",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "gold": 8
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "villain": -1
+                    },
+                    {
+                      "gold": 8
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "ask",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "clue": "lieutenant"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -5
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "lieutenant"
+                    },
+                    {
+                      "item": "item-rope"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -10
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-road-drowned",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "on": "road",
+        "when": "road-drowned"
+      },
+      "acts": [
+        "hunt"
+      ],
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "light",
+              "approach": "care",
+              "skill": "endurance",
+              "difficulty": 0,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "gold": 8
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "gold": 8
+                    },
+                    {
+                      "item": "item-lantern"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick"
+                    },
+                    {
+                      "ailment": "frightened"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pass",
+              "approach": "flee",
+              "skill": "stealth",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 5
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "ailment": "frightened"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-road-pedlar",
+      "kind": "social",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "on": "road",
+        "when": "pedlar-road&!told:bog-town-tavern",
+        "with": "perrin"
+      },
+      "acts": [
+        "lead",
+        "hunt"
+      ],
+      "weight": 1.4,
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "lift",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": 5,
+              "tags": [
+                "twoHands"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "story": "wax"
+                    },
+                    {
+                      "story": "perrin-letters"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "clue": "insideAlly"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "gold": 4
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "story": "wax"
+                    },
+                    {
+                      "story": "perrin-letters"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "clue": "insideAlly"
+                    },
+                    {
+                      "supplies": 3
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "gold": 4
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "trade",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "story": "wax"
+                    },
+                    {
+                      "clue": "wayIn"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -5
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "story": "wax"
+                    },
+                    {
+                      "clue": "wayIn"
+                    },
+                    {
+                      "gold": 8
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -5
+                    },
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "ailment": "sick"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-road-recruit",
+      "kind": "recruit",
+      "scope": "personal",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "on": "road"
+      },
+      "acts": [
+        "lead",
+        "hunt"
+      ],
+      "weight": 1.6,
+      "when": {
+        "recruit": "generated"
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "take",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 10,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "recruit": true
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "recruit": true
+                    },
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "recruit": true
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "recruit": true
+                    },
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "ailment": "exhausted"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "send",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-road-causeway-song",
+      "kind": "rest",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "on": "road",
+        "when": "wax"
+      },
+      "acts": [
+        "hunt"
+      ],
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "rest",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "give",
+              "approach": "give",
+              "skill": "persuasion",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 2
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick"
+                    },
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-eve",
+      "kind": "rest",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "on": "eve"
+      },
+      "acts": [
+        "hunt",
+        "confrontation"
+      ],
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "sleep",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "care",
+              "approach": "care",
+              "skill": "healing",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "cure": "wounds",
+                      "who": "all"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "cure": "wounds",
+                      "who": "all"
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "ailment": "sick"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "listen",
+              "approach": "wits",
+              "skill": "lore",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "story": "knows-verse"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "ailment": "exhausted"
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "story": "knows-verse"
+                    },
+                    {
+                      "villain": -1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "exhausted"
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-after-inn",
+      "kind": "rest",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "on": "after",
+        "at": "inn",
+        "with": "elspet"
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "stay",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "rest": true
+                    },
+                    {
+                      "supplies": 5
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "work",
+              "approach": "force",
+              "skill": "endurance",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 10
+                    },
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 10
+                    },
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "supplies": 4
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    },
+                    {
+                      "rest": true
+                    },
+                    {
+                      "gold": -5
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-after-mill",
+      "kind": "social",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "on": "after",
+        "at": "mill",
+        "with": "hobb"
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "night",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "rest": true
+                    },
+                    {
+                      "cure": "ailments",
+                      "who": "all"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "flour",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "supplies": 10
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "supplies": 3
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "supplies": 10
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "supplies": 3
+                    },
+                    {
+                      "attitude": -1
+                    },
+                    {
+                      "gold": -3
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-after-grave",
+      "kind": "social",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "on": "after",
+        "at": "alderby",
+        "with": "marte"
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "help",
+              "approach": "force",
+              "skill": "endurance",
+              "difficulty": 10,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "supplies": 4
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "supplies": 4
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "attitude": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "grave",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-after-race",
+      "kind": "social",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "on": "after",
+        "at": "race"
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "read",
+              "approach": "wits",
+              "skill": "lore",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "gold": 15
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 15
+                    },
+                    {
+                      "reputation": 1
+                    },
+                    {
+                      "item": "item-rope"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    },
+                    {
+                      "gold": -4
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "walk",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bog-after-town",
+      "kind": "town",
+      "scope": "party",
+      "stages": [
+        "middle"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere",
+        "on": "after",
+        "at": "town:0",
+        "with": "perrin"
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "gift",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 5,
+              "outcomes": {
+                "success": {
+                  "effects": [
+                    {
+                      "item": "item-healing-potion"
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -5
+                    }
+                  ]
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "item": "item-healing-potion"
+                    },
+                    {
+                      "attitude": 1
+                    },
+                    {
+                      "gold": 8
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -5
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "news",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "rest": true
+                    },
+                    {
+                      "attitude": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "own-bog-office",
+      "kind": "climax",
+      "scope": "party",
+      "stages": [
+        "climax"
+      ],
+      "since": 41,
+      "story": {
+        "id": "sorrowmere"
+      },
+      "villain": "villain-bog-abbess",
+      "places": [
+        "marsh"
+      ],
+      "family": "body",
+      "start": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "1",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": -5,
+              "relies": [
+                "insideAlly",
+                "truePlan"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "2",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": -5,
+              "relies": [
+                "lieutenant",
+                "wayIn"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "3",
+              "approach": "force",
+              "skill": "endurance",
+              "difficulty": 0,
+              "relies": [
+                "lieutenant",
+                "wayIn"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "known-way",
+              "approach": "wits",
+              "skill": "survival",
+              "difficulty": 5,
+              "needs": {
+                "clue": "wayIn"
+              },
+              "replaces": "1",
+              "clues": [
+                "wayIn"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "known-weakness",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": 15,
+              "needs": {
+                "clue": "weakness"
+              },
+              "replaces": "3",
+              "clues": [
+                "weakness"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
+        },
+        "way": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "survival",
+              "difficulty": 5,
+              "relies": [
+                "wayIn"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "skill": "lore",
+              "difficulty": 5,
+              "relies": [
+                "wayIn"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ],
+          "way": true
+        },
+        "hall": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "force",
+              "skill": "melee",
+              "difficulty": -5,
+              "relies": [
+                "lieutenant",
+                "weakness"
+              ],
+              "clues": [
+                "lieutenant",
+                "weakness"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "magic",
+              "skill": "magic",
+              "difficulty": 0,
+              "relies": [
+                "weakness",
+                "truePlan"
+              ],
+              "clues": [
+                "weakness",
+                "truePlan"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            }
+          ]
+        },
+        "g2": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "care",
+              "skill": "healing",
+              "difficulty": 0,
+              "relies": [
+                "insideAlly",
+                "truePlan"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": -5,
+              "relies": [
+                "wayIn",
+                "lieutenant"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            }
+          ],
+          "ground": true
+        },
+        "g3": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "words",
+              "skill": "intimidation",
+              "difficulty": -5,
+              "relies": [
+                "truePlan",
+                "weakness"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "skill": "lore",
+              "difficulty": 0,
+              "relies": [
+                "insideAlly",
+                "truePlan"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            }
+          ],
+          "ground": true
+        },
+        "g4": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "finesse",
+              "skill": "ranged",
+              "difficulty": -5,
+              "relies": [
+                "lieutenant",
+                "weakness"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": -5,
+              "relies": [
+                "wayIn",
+                "lieutenant"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            }
+          ],
+          "ground": true
+        },
+        "chase": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "survival",
+              "difficulty": -5,
+              "relies": [
+                "wayIn",
+                "lieutenant"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": -5,
+              "relies": [
+                "weakness",
+                "truePlan"
+              ],
+              "outcomes": {
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ],
+          "ground": true,
+          "chase": true
+        }
+      }
+    }
+  ]
+}

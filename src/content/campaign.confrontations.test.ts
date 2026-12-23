@@ -19,7 +19,7 @@ import { generateRandomCharacter } from './generate';
 import { createRandom, withSeededRandom } from './random';
 import { climaxCampaign } from '../../test/stubs/Campaign.stubs';
 
-const own = CAMPAIGN.situations.filter((s) => s.villain);
+const own = CAMPAIGN.situations.filter((s) => s.villain && !s.story);
 const villain = (campaign: Campaign, arc: number) =>
   CAMPAIGN.villains.find((v) => v.id === campaign.arcs[arc].villainId)!;
 
