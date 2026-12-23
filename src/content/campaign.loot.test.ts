@@ -81,7 +81,13 @@ describe('looting in play (rules 15)', () => {
       const gold = state.gold;
       const after = step(state, campaign, pick);
       const loot = lootOfEntry(after);
-      expect(loot).toBeDefined();
+      // Spec 027 stage 3: a chest may hold a relic instead of its ordinary find.
+      const relic = played(after).effects.find((e) => e.kind === 'relic');
+      expect(loot ?? relic).toBeDefined();
+      if (relic) {
+        expect(after.members[relic.member!].items).toContain(relic.relic);
+        continue;
+      }
       if (loot!.item && !loot!.sold) {
         expect(after.members[loot!.member!].items).toContain(loot!.item);
       } else {

@@ -143,7 +143,8 @@ const drawBeats = (
     STAKE_KINDS.has(situation.kind) &&
     !situation.talk &&
     // Spec 026 stage 2: a memory puts nothing at stake.
-    !situation.when?.trace;
+    !situation.when?.trace &&
+    !situation.when?.relic;
   const random = createRandom(`${campaign.seed}:beat:${index}`);
   let reacts = present.length > 0 && random.next() < REACTION_CHANCE;
   const says = stakes && random.next() < STAKE_CHANCE;

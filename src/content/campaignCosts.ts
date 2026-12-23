@@ -60,6 +60,9 @@ export const NIGHT_KINDS: readonly Exclude<NightKind, 'nightmare'>[] = [
 
 const RARITIES = new Map(ARENA.items.map((i) => [i.id, i.rarity]));
 
+/** Something with a past (spec 027 stage 3): a light cost never takes it, a heavy one no sooner than the rest. */
+const hasPast = (item: string) => item.startsWith('relic-');
+
 /** Rare and legendary items are relics. */
 export const isRelic = (item: string) => {
   const rarity = RARITIES.get(item);
@@ -204,6 +207,8 @@ export const itemToLose = (
   random: Random,
   actor: string | undefined,
   heavy: boolean,
+  /** Something with a past is spared this time. */
+  spared = false,
 ): { member: string; item: string } | undefined => {
   const free = state.order.filter((id) => state.members[id].status === 'free');
   const owners = [
@@ -211,12 +216,14 @@ export const itemToLose = (
     ...free.filter((id) => id !== actor),
   ];
   for (const member of owners) {
-    const items = state.members[member].items;
+    const items = spared
+      ? state.members[member].items.filter((i) => !hasPast(i))
+      : state.members[member].items;
     const pool = heavy
       ? items.some(isRelic)
         ? items.filter(isRelic)
         : items
-      : items.filter((i) => !isRelic(i));
+      : items.filter((i) => !isRelic(i) && !hasPast(i));
     if (pool.length) return { member, item: random.pick(pool) };
   }
   return undefined;

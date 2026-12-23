@@ -273,8 +273,9 @@ describe('campaign engine (spec 018)', () => {
       state,
       (s) => s.pending?.kind === 'arcEnd',
     );
+    // Personal quests (spec 023) and relics (spec 027) are told beside the hunt.
     const situations = ended.state.log
-      .filter((e) => e.situationId)
+      .filter((e) => e.situationId && !e.quest && !e.relic)
       .map((e) => e.situationId);
     expect(new Set(situations).size).toBeLessThanOrEqual(12);
     expect(isClimax(situationById(situations.at(-1)!)!)).toBe(true);

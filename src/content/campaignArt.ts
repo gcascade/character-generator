@@ -21,9 +21,11 @@ const art = (folder: Folder, name: string) =>
 /** How many banners each kind of place has (`scenes/<kind>-<n>.webp`). */
 export const SCENE_VARIANTS = 2;
 
-/** An arena item's picture (`item-sword` → `items/sword.webp`). */
+const LOOKS_LIKE = new Map(CAMPAIGN.relics.map((r) => [r.id, r.base]));
+
+/** An item's picture (`item-sword` → `items/sword.webp`); a relic borrows the one of what it looks like. */
 export const itemArt = (item: string) =>
-  art('items', item.replace(/^item-/, ''));
+  art('items', (LOOKS_LIKE.get(item) ?? item).replace(/^item-/, ''));
 
 /** The banner over a scene at a place: one of its kind's, drawn per place. */
 export const sceneArt = (seed: string, place: Place) => {

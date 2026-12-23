@@ -248,6 +248,24 @@ export const tracePeople = (
   };
 };
 
+/**
+ * Spec 027 stage 3: a relic's words, articles included: `{aRelic}` (first seen), `{theRelic}` (once known) and
+ * `{seeker}` (who wants it). Never after an elidable word nor à/de/le…, never the subject of a French participle.
+ */
+export const relicPeople = (
+  relic: string,
+  locale: Locale,
+): Record<string, Person> => {
+  const texts = CAMPAIGN_TEXTS[locale].relics[relic];
+  if (!texts) return {};
+  const plain = (name: string): Person => ({ name, gender: 'Non-binary' });
+  return {
+    theRelic: plain(texts.the),
+    aRelic: plain(texts.a),
+    seeker: plain(texts.seeker),
+  };
+};
+
 export const peopleFor = (
   campaign: Campaign,
   locale: Locale,
@@ -268,12 +286,15 @@ export const peopleFor = (
     quest?: QuestRef;
     /** Spec 026 stage 2: the trace of a finished campaign a scene or a line tells. */
     trace?: string;
+    /** Spec 027 stage 3: the storied relic a scene or a line is about. */
+    relic?: string;
   },
 ): Record<string, Person> => {
   const people: Record<string, Person> = {};
   if (named.quest) Object.assign(people, questPeople(named.quest, locale));
   const trace = traceOf(campaign, named.trace);
   if (trace) Object.assign(people, tracePeople(trace, locale));
+  if (named.relic) Object.assign(people, relicPeople(named.relic, locale));
   const talking = named.situationId && situationById(named.situationId)?.talk;
   if (named.faction) {
     people.faction = {
@@ -333,7 +354,11 @@ export const namesFor = (
 
 /** An item's description without its arena numbers: "A reliable blade." */
 export const itemDescription = (id: string, locale: Locale) =>
-  (ARENA_TEXTS[locale].items[id]?.description ?? '')
+  (
+    CAMPAIGN_TEXTS[locale].relics[id]?.look ??
+    ARENA_TEXTS[locale].items[id]?.description ??
+    ''
+  )
     .replace(/\s*\([^)]*\)/g, '')
     .trim();
 
@@ -391,11 +416,16 @@ export const foeName = (
 };
 
 export const itemName = (id: string, locale: Locale) =>
-  CAMPAIGN_TEXTS[locale].items[id] ?? ARENA_TEXTS[locale].items[id]?.a ?? id;
+  CAMPAIGN_TEXTS[locale].relics[id]?.a ??
+  CAMPAIGN_TEXTS[locale].items[id] ??
+  ARENA_TEXTS[locale].items[id]?.a ??
+  id;
 
 /** An item with its definite article: "the sword", "l'épée". */
 export const itemThe = (id: string, locale: Locale) =>
-  ARENA_TEXTS[locale].items[id]?.the ?? itemName(id, locale);
+  CAMPAIGN_TEXTS[locale].relics[id]?.the ??
+  ARENA_TEXTS[locale].items[id]?.the ??
+  itemName(id, locale);
 
 /** A skill's name: "Melee", "Mêlée". */
 export const skillName = (skill: string, locale: Locale) =>

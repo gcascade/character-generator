@@ -14,6 +14,7 @@ import { castMet, stillHeld } from './campaignClosing';
 import { handFateOf } from './campaignHand';
 import { activeRival, openDebts, openFavours } from './campaignMarks';
 import { castFateOf, castGone, roleOf } from './campaignRivals';
+import { relicStatus } from './campaignRelics';
 import { closingKey } from './campaignTextNarrator';
 import { CAMPAIGN } from './data';
 import { createRandom } from './random';
@@ -38,6 +39,8 @@ export type Fact = {
   creditor?: string;
   rival?: string;
   lieutenant?: string;
+  /** Spec 027 stage 3: the storied relic it tells the end of. */
+  relic?: string;
 };
 
 const FOE_KINDS = {
@@ -282,6 +285,24 @@ const placeFacts = (campaign: Campaign, state: CampaignState): Draft[] => {
   return facts;
 };
 
+/**
+ * Spec 027 stage 3: what became of each relic. One left without an end is told as such: nothing the company never
+ * learned is given away. Whatever a company that was wiped out, or its captives, still carried is never seen again.
+ */
+const relicFacts = (state: CampaignState): Draft[] =>
+  Object.keys(state.relics ?? {}).map((relic) => {
+    const status = relicStatus(state, relic)!;
+    const held = ['carried', 'kept', 'inherited', 'captive'].includes(status);
+    const nobody = status === 'captive' || state.ending === 'gameover';
+    return {
+      kind: `relic.${held && nobody ? 'lost' : status}`,
+      chapter: 'company',
+      subject: relic,
+      arc: state.arc,
+      relic,
+    };
+  });
+
 /** Every fact worth telling, one per subject and chapter, what mattered most first. */
 export const factsOf = (campaign: Campaign, state: CampaignState): Fact[] => {
   const { weights } = T();
@@ -295,6 +316,7 @@ export const factsOf = (campaign: Campaign, state: CampaignState): Fact[] => {
   }
   return [
     ...told,
+    ...relicFacts(state),
     ...adversaryFacts(campaign, state),
     ...peopleFacts(campaign, state),
     ...promiseFacts(state),

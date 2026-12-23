@@ -46,3 +46,15 @@ T001 → T002–T003 → T004–T006 → T007–T008 → T009 → T010–T011. T
 - [x] T018 [US2] A `way` node for the twenty-one adversaries, a line for each insider, and the `prepared` texts, in the same files
 - [x] T019 [P] [US2] Tests in `src/content/campaign.prepared.test.ts`, `src/content/campaign.confrontations.test.ts` and `src/data/campaign.test.ts`
 - [x] T020 Measure the endings, read played fights in both languages, update `CLAUDE.md`, full checks
+
+## Phase 5: User Story 3 — Storied relics (stage 3, rules 39)
+
+- [x] T021 Record the rules-38 fixture (`src/content/__fixtures__/campaigns-027-rules38.json`) and replay it in `src/content/campaign.compat.test.ts`; `PLOT_RULES = 39`, `hasRelics` in `src/content/campaignPlot.ts`
+- [x] T022 [US3] Types (`src/types/campaign.ts`) and tuning (`tuning.relics` in `src/data/content/campaign.json`)
+- [x] T023 [P] [US3] Twelve relics and their scenes in `src/data/content/relics.json` and `src/data/locales/{en,fr}/relics.json`, merged by `src/content/data.ts`
+- [x] T024 [US3] Engine: `src/content/campaignRelics.ts` (finding, telling, choosing, losing, seeing again), drawn in `src/content/campaign.ts`; loot, costs and effects in `campaignVisit.ts`, `campaignCosts.ts`, `campaignOutcome.ts`
+- [x] T025 [US3] A relic in the confrontation (`src/content/campaignPrepared.ts`) and in the legacy (`src/content/campaignLegacy.ts`, `share.ts`, `storedCampaigns.ts`)
+- [x] T026 [US3] Words: people, lines, narrator, journal, epilogue and chronicle (`campaignText*.ts`, `campaignQuest.ts`, `campaignFacts.ts`, `campaignEpilogue.ts`, `campaignChronicle.ts`)
+- [x] T027 [US3] Screens: `QuestJournal`, `CompanySheet`, `CharacterSheet`, `SharedArc`, `ClosedBook`, with stories
+- [x] T028 [P] [US3] Tests: `src/content/campaign.relics.test.ts`, `src/data/campaign.test.ts`, `src/pages/campaign/Campaign.relics.test.tsx` and the component tests
+- [x] T029 Measure, read played stories in both languages, update `CLAUDE.md`, full checks

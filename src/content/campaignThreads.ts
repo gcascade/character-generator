@@ -141,7 +141,11 @@ export const questDrawn = (
 ) => {
   const sleep = Math.max(0, ...members.map((id) => sleepOf(state, id)));
   // Rules 31: quests come a little more often, since fewer of them follow one another.
-  const chance = (spaced && T().spacedChance) || T().chance;
+  // Rules 39: and more again beside relics, which take an evening of their own now and then.
+  const chance =
+    ((state.rules ?? 0) >= 39 && T().relicChance) ||
+    (spaced && T().spacedChance) ||
+    T().chance;
   if (!happens(key, sleep, chance)) return false;
   // Rules 31: right after another quest scene, a second one is seldom told (a draw of its own, never certain).
   const after =

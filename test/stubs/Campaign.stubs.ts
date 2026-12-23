@@ -1113,3 +1113,80 @@ export const traceCampaign = (
   }
   throw new Error(`no ${kind} met`);
 };
+
+/** What the company did with a relic: the option of its choice that brings it about. */
+const RELIC_CHOICES = {
+  kept: 'keep',
+  returned: 'give',
+  destroyed: 'destroy',
+  passed: 'pass',
+} as const;
+
+type RelicMoment =
+  'carried' | 'told' | 'choice' | 'lost' | keyof typeof RELIC_CHOICES;
+
+const relicMoments = new Map<
+  RelicMoment,
+  { campaign: Campaign; state: CampaignState }
+>();
+
+/**
+ * Spec 027 stage 3: a campaign with a storied relic, played with seeded choices until it is found (`carried`), seen
+ * in part (`told`), up for its choice, chosen for, or lost.
+ */
+export const relicCampaign = (until: RelicMoment = 'told') => {
+  const found = relicMoments.get(until) ?? relicAt(until);
+  relicMoments.set(until, found);
+  return structuredClone(found);
+};
+
+const relicAt = (
+  until: RelicMoment,
+): { campaign: Campaign; state: CampaignState } => {
+  if (!(until in RELIC_CHOICES)) return searchRelic(until);
+  // What was chosen: one choice further than the moment it is asked.
+  const { campaign, state } = relicCampaign('choice');
+  const wanted = RELIC_CHOICES[until as keyof typeof RELIC_CHOICES];
+  const { index } = state.pending!.options.find((o) => o.id === wanted)!;
+  return choose(campaign, state, index);
+};
+
+const searchRelic = (until: RelicMoment) => {
+  const there = (state: CampaignState) => {
+    const relics = Object.values(state.relics ?? {});
+    if (until === 'choice')
+      return (
+        situationById(state.situation?.id ?? '')?.when?.relic?.step === 'choice'
+      );
+    if (until === 'told')
+      return relics.some((r) => r.state === 'carried' && r.told === 1);
+    return relics.some((r) => r.state === until);
+  };
+  for (let n = 0; n < 200; n++) {
+    let campaign: Campaign = {
+      ...startCampaign(
+        [eiraKragnir, eryndorThorne, korvusBlackiron],
+        `relic-${n}`,
+      ),
+      id: `relic-${n}`,
+    };
+    let state = startState(campaign);
+    const random = createRandom(`relic:${n}`);
+    for (let i = 0; i < 250 && state.pending && state.arc < 3; i++) {
+      if (there(state)) return { campaign, state };
+      const open = state.pending.options.filter((o) => o.available);
+      // Towns are left as soon as may be: relics are met on the road.
+      const leave = open.find(
+        (o) => o.service === 'leave' || o.service === 'back',
+      );
+      ({ campaign, state } = choose(
+        campaign,
+        state,
+        state.pending.kind === 'arcEnd'
+          ? 0
+          : (leave ?? random.pick(open)).index,
+      ));
+    }
+  }
+  throw new Error(`no relic ${until}`);
+};

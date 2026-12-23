@@ -158,19 +158,33 @@ const Tale: FC<Pick<ClosedBookProps, 'campaign' | 'state' | 'voice'>> = ({
           <ChronicleLines lines={chronicle.lastAct.lines} />
         </Chapter>
       )}
-      {chronicle.personal.length > 0 && (
-        <Chapter title={chronicle.labels.personal}>
-          {chronicle.personal.map((quest, i) => (
-            <Box key={i}>
-              <Typography variant="subtitle1" component="h4">
-                {quest.title}
-              </Typography>
-              <Typography>{quest.text}</Typography>
-              <Facts title={chronicle.labels.notebook} lines={quest.notebook} />
-            </Box>
-          ))}
-        </Chapter>
-      )}
+      {(
+        [
+          [chronicle.labels.personal, chronicle.personal],
+          [chronicle.labels.relics, chronicle.relics],
+        ] as const
+      )
+        .filter(([, list]) => list.length)
+        .map(([title, list]) => (
+          <Chapter key={title} title={title}>
+            {list.map((quest, i) => (
+              <Box key={i}>
+                <Typography variant="subtitle1" component="h4">
+                  {quest.title}
+                </Typography>
+                <Typography>{quest.text}</Typography>
+                <Facts
+                  title={
+                    list === chronicle.relics
+                      ? chronicle.labels.learned
+                      : chronicle.labels.notebook
+                  }
+                  lines={quest.notebook}
+                />
+              </Box>
+            ))}
+          </Chapter>
+        ))}
     </Box>
   );
 };

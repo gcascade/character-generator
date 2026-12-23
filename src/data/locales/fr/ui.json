@@ -1265,5 +1265,19 @@
   "campaign.book.end.escapedLast": "La compagnie s’est quittée, l’adversaire toujours en liberté.",
   "campaign.book.end.unfinished": "La compagnie s’est quittée, la quête inachevée.",
   "campaign.list.running": "Campagnes en cours",
-  "campaign.list.finished": "Campagnes achevées"
+  "campaign.list.finished": "Campagnes achevées",
+  "campaign.quest.relics": "Reliques",
+  "campaign.quest.relics.open": "Ouvrir l’histoire : {title}",
+  "campaign.quest.relics.where": "Où se trouve l’objet",
+  "campaign.hint.relicTold": "Le journal garde ce que la compagnie en sait.",
+  "effect.relic.found": "{name} prend {a}",
+  "effect.relic.told": "Un morceau d’histoire de plus : {the}",
+  "effect.relic.kept": "Reste avec la compagnie : {the}",
+  "effect.relic.returned": "Retour à qui l’attendait : {the}",
+  "effect.relic.destroyed": "Fin d’un objet : {the}",
+  "effect.relic.passed": "Vers d’autres mains : {the}",
+  "effect.relic.back": "{name} récupère {the}",
+  "effect.relic.letgo": "Suit son chemin : {the}",
+  "effect.relic.inherit": "{name} reçoit {a}",
+  "effect.relic.heir": "{name} porte désormais {the}"
 }

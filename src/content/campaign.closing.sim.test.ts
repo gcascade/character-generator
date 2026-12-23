@@ -84,7 +84,10 @@ describe('campaigns ended by choice (spec 026 stage 1)', () => {
       const company = epilogueChapters(campaign, state, 'en').find(
         (c) => c.id === 'company',
       )!;
-      const facts = company.paragraphs.map((p) => p.fact ?? '');
+      // Spec 027 stage 3: the relics' ends are told in the same chapter.
+      const facts = company.paragraphs
+        .map((p) => p.fact ?? '')
+        .filter((f) => !f.startsWith('relic.'));
       expect(facts.length).toBe(
         [closing.pair, closing.holdings, closing.future].filter(Boolean).length,
       );

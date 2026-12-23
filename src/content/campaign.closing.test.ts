@@ -282,7 +282,9 @@ describe('the epilogue by chapters (spec 026)', () => {
     });
     const { budget } = CAMPAIGN.tuning.closing!;
     for (const { chapter, facts } of factsTold(campaign, state))
-      if (chapter === 'company') expect(facts).toHaveLength(3);
+      // Spec 027 stage 3: the relics' ends are told in the same chapter.
+      if (chapter === 'company')
+        expect(facts.filter((f) => !f.relic)).toHaveLength(3);
       else expect(facts.length).toBeLessThanOrEqual(budget[chapter]);
   });
 

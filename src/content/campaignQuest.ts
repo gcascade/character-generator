@@ -27,6 +27,8 @@ import {
   clueText,
   goalOf,
   itemThe,
+  itemName,
+  capitalized,
   lieutenantName,
   placeTitle,
   questText,
@@ -37,6 +39,7 @@ import { endTitleKey } from './campaignTextNarrator';
 import { lieutenantsOf, schemeStage } from './campaignAdversary';
 import { createRandom } from './random';
 import { activeRival, openDebts, openFavours } from './campaignMarks';
+import { holderOf, relicStatus } from './campaignRelics';
 import { gratefulRival, outOfRace, roleOf } from './campaignRivals';
 
 export type QuestView = {
@@ -77,8 +80,23 @@ export type QuestView = {
   sideQuests: { kind: SideQuestKind; text: string; arc?: number }[];
   /** Spec 023 stage 1: the members' personal quests met so far, open ones first (none before rules 22). */
   personal: PersonalQuestView[];
+  /** Spec 027 stage 3: the storied relics met, those still with the company first, in words. */
+  relics: RelicView[];
   /** Spec 023 stage 3: the hidden hand, once a trace of it is found: its name once named, the traces in words. */
   hand?: { name?: string; traces: string[] };
+};
+
+/** Spec 027 stage 3: a relic as the journal shows it: only what the company knows, never whom it matters to. */
+export type RelicView = {
+  id: string;
+  title: string;
+  look: string;
+  /** The pieces of its story told so far. */
+  known: string[];
+  /** Where it is, or what became of it. */
+  where: string[];
+  /** Given back, destroyed, entrusted, let go or gone: nothing more to tell. */
+  ended: boolean;
 };
 
 /** Spec 023 stage 1: a member's personal quest as the journal shows it, in words (the notebook's days aside). */
@@ -199,6 +217,33 @@ export const personalQuestsOf = (
       void order;
       return rest;
     });
+};
+
+export const relicsOf = (
+  campaign: Campaign,
+  state: CampaignState,
+  locale: Locale,
+): RelicView[] => {
+  const texts = CAMPAIGN_TEXTS[locale];
+  return Object.entries(state.relics ?? {})
+    .map(([id, relic]) => {
+      const status = relicStatus(state, id)!;
+      const holder = holderOf(state, id);
+      const name = (holder && characterOf(campaign, holder)?.firstName) ?? '';
+      const chosen = status === 'kept' || status === 'inherited';
+      return {
+        id,
+        title: capitalized(itemName(id, locale)),
+        look: texts.relics[id].look,
+        known: texts.relics[id].pieces.slice(0, relic.told),
+        where: [
+          status,
+          ...(chosen && holder ? (['carried'] as const) : []),
+        ].map((s) => texts.relicStatus[s].replaceAll('{name}', name)),
+        ended: relic.state !== 'carried' && relic.state !== 'lost',
+      };
+    })
+    .sort((a, b) => Number(a.ended) - Number(b.ended));
 };
 
 const sideQuestsOf = (
@@ -477,6 +522,7 @@ export const questOf = (
       : [],
     sideQuests: sideQuestsOf(campaign, state, locale),
     personal: personalQuestsOf(campaign, state, locale),
+    relics: relicsOf(campaign, state, locale),
     ...(state.hand?.hints.length && {
       hand: {
         ...(state.hand.named && { name: handShortName(campaign, locale) }),

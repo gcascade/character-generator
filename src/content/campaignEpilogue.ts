@@ -276,6 +276,17 @@ export const handEpilogue = (
     .replaceAll('{sign}', handSign(campaign, locale));
 };
 
+/** Spec 027 stage 3: a relic's own ending, or how a story without one is told. */
+const relicEnds = (relic: string, status: string, locale: Locale) => {
+  const { relics, relicUnfinished } = CAMPAIGN_TEXTS[locale];
+  const own = (relics[relic]?.ends as Record<string, string> | undefined)?.[
+    status
+  ];
+  return own
+    ? [own]
+    : (relicUnfinished as Record<string, string[] | undefined>)[status];
+};
+
 /** A fact in words, drawn on its own stream (`${seed}:epilogue:fact:<kind>:<subject>`). */
 export const factText = (
   fact: Fact,
@@ -285,7 +296,9 @@ export const factText = (
   said: Set<string> = new Set(),
 ): string => {
   if (fact.kind === 'hand') return handEpilogue(campaign, state, locale);
-  const lines = CAMPAIGN_TEXTS[locale].closing.facts[fact.kind];
+  const lines = fact.relic
+    ? relicEnds(fact.relic, fact.kind.slice('relic.'.length), locale)
+    : CAMPAIGN_TEXTS[locale].closing.facts[fact.kind];
   if (!lines?.length) return '';
   const random = createRandom(
     `${campaign.seed}:epilogue:fact:${fact.kind}:${fact.subject}`,
@@ -306,6 +319,7 @@ export const factText = (
       creditor: fact.creditor,
       rival: fact.rival,
       lieutenant: fact.lieutenant,
+      relic: fact.relic,
     }),
   );
 };

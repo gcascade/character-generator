@@ -17,7 +17,9 @@ import { generateRandomCharacter } from './generate';
 import { createRandom, withSeededRandom } from './random';
 
 const ARCS = 3;
-const CAMPAIGNS = 334;
+// Over 2,700 campaigns: 82.4% of arcs find a clue on rules 38, 81.8% on rules 39 (80% to 84% from one sample of 334
+// campaigns to the next, hence a larger one).
+const CAMPAIGNS = 600;
 
 const play = (i: number) => {
   const random = createRandom(`clues:${i}`);

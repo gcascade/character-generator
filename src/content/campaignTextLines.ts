@@ -24,7 +24,9 @@ import {
   namesFor,
   peopleFor,
   placeName,
+  relicPeople,
   villainOf,
+  withPeople,
 } from './campaignTextPeople';
 
 /**
@@ -286,6 +288,25 @@ export const lootLine = (entry: Entry, campaign: Campaign, locale: Locale) => {
     .pick(loot.sold ? texts.sold : texts.item)
     .replaceAll('{actor}', member ? member.firstName : '')
     .replaceAll('{theItem}', itemThe(loot.item, locale));
+};
+
+/**
+ * Spec 027 stage 3: something with a past comes into the company's hands: where it lay when a chest held it (its own
+ * scenes say so themselves), and what one sees looking at it closely.
+ */
+export const relicLine = (entry: Entry, campaign: Campaign, locale: Locale) => {
+  const got = entry.effects.find(
+    (e) =>
+      e.kind === 'relic' && (e.change === 'found' || e.change === 'inherit'),
+  );
+  if (got?.kind !== 'relic') return '';
+  const texts = CAMPAIGN_TEXTS[locale];
+  const look = texts.relics[got.relic]?.look ?? '';
+  if (entry.relic) return look;
+  const lying = createRandom(`${campaign.seed}:relic:told:${entry.index}`).pick(
+    texts.relicLoot,
+  );
+  return `${withPeople(lying, relicPeople(got.relic, locale))} ${look}`;
 };
 
 /** The entries of the arc that holds `index`, before it (back to the last arc end). */

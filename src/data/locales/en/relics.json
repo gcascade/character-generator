@@ -1,0 +1,2196 @@
+{
+  "relics": {
+    "relic-merrin-blade": {
+      "pieces": [
+        "The blade belonged to Isaude Merrin, captain of the Ford Gate.",
+        "She opened the gate to refugees against orders, and held it against her own soldiers.",
+        "The last of her soldiers scratched out her name on orders, and wants to lay the blade on her grave."
+      ],
+      "ends": {
+        "kept": "The blade of the Ford Gate bears its name again, in clumsy letters, and has not left the company's side.",
+        "returned": "On a hill, a stone now says Isaude Merrin. Someone puts fresh flowers there, and it is not always the same person.",
+        "destroyed": "Two pieces of a blade lie somewhere under the grass. The guard became a door handle, on a door that is never locked.",
+        "passed": "Over a mill door by the ford hangs a blade with a scratched-out name. Everyone there can tell you what the name was."
+      },
+      "a": "a blade with a scratched-out name",
+      "the": "the blade with the scratched-out name",
+      "seeker": "the last soldier of the Ford Gate",
+      "look": "Someone took a file to the guard, patiently, until a name could no longer be read. The edge, on the other hand, has been looked after with love.",
+      "fears": "{villain} sees the blade in the hand of {actor}, and takes a step back. \"That one doesn't close gates,\" someone murmurs in the ranks, and a few of them lower their arms.",
+      "wants": "{villain} recognises the blade at once, scratched guard and all, and wants it. From then on every blow is aimed at the arm that holds it, and {actor} has to give ground."
+    },
+    "relic-ferry-bell": {
+      "pieces": [
+        "The bell belonged to Odo Farrow, ferryman of the Long Crossing.",
+        "Rung under water, it calls the drowned home, so that they can be buried.",
+        "The ferryman's granddaughter wants to ring it once, for him: he never came up."
+      ],
+      "ends": {
+        "kept": "The bell without a clapper stayed with the company. At every ford, they let it ring once, and wait a little.",
+        "returned": "Odo Farrow was buried on dry land, by a granddaughter in boots too big for her. There is a notch for him on a certain door.",
+        "destroyed": "Since the bell was broken, the Long Crossing makes no noise. The old folk say it sleeps better, and so do they.",
+        "passed": "The ferrymen have a bell again. It hangs on its nail, and Mae Farrow takes it down when someone comes knocking with red eyes."
+      },
+      "a": "a bronze bell without a clapper",
+      "the": "the bell without a clapper",
+      "seeker": "the ferryman's granddaughter",
+      "look": "It fits in one hand, and there has never been anything inside to strike it. Yet when it crosses a stream, the water trembles around it in rings.",
+      "fears": "The bell rings at {actor}'s belt, though nothing has touched it, and {villain} turns pale. All that lies in the ground or under the water has just heard it too, and {villain} knows by how many names.",
+      "wants": "\"So that's where it was,\" says {villain}, holding out a hand for the bell. It pulls towards that hand, like a dog that knows its name, and {actor} has to fight with one arm to hold on to it."
+    },
+    "relic-stray-compass": {
+      "pieces": [
+        "The compass belonged to Nerys Aldane, mapmaker, whose maps were all accurate, except one.",
+        "She erased a village from her map to save it from soldiers. The needle has always pointed there.",
+        "The last child born there is an old man who would like to go home, and no longer knows the way."
+      ],
+      "ends": {
+        "kept": "The compass still refuses the north. The company has got used to it, and has never been so seldom lost.",
+        "returned": "In a village that is on no map, an old man has got his house back. He says hello to the well every morning.",
+        "destroyed": "No one will ever find the erased village again. Some evenings, on the ridge, the air smells of warm bread.",
+        "passed": "In a drawer marked \"Marshes\", a needle points through the wood at a place someone is still keeping quiet about."
+      },
+      "a": "a compass that will not point north",
+      "the": "the compass that will not point north",
+      "seeker": "the last child of the erased village",
+      "look": "The needle never hesitates: it points straight at something, and it is not north. Under the lid, a tiny house has been drawn, with smoke coming out of the chimney.",
+      "fears": "The needle swings round and points at {villain}, and does not let go. Wherever {villain} moves, {actor} knows it a moment before, and calls it out to the others.",
+      "wants": "{villain} has been looking for this compass for years, and says so. It shows a place that was hidden from every map, and it is worth more than the fight. {actor} has to shield it, and a blow gets through."
+    },
+    "relic-shadowless-lamp": {
+      "pieces": [
+        "The lamp belonged to Bram Hask, a gravedigger who dug for everyone.",
+        "Its light shows what the dead never dared to say.",
+        "The gravedigger's apprentice wants it back: it must be with someone who can keep quiet."
+      ],
+      "ends": {
+        "kept": "The lamp still lights the company's road. No one asks its bearer what is written on the small stones.",
+        "returned": "Pim digs for everyone now, with a blue lamp beside her. She is asked questions. She answers with the depth.",
+        "destroyed": "The blue glass is in pieces, and the dead have their secrets to themselves. A widow has slept through the night.",
+        "passed": "In a roadside shrine, a little stone man carries a real lamp. It never burns there, and the pilgrims find that restful."
+      },
+      "a": "a lamp that casts no shadow",
+      "the": "the lamp that casts no shadow",
+      "seeker": "the gravedigger's apprentice",
+      "look": "Its blue glass has been mended with lead, many times. Hold a hand before the flame: the wall behind stays bare, as if the hand were not there.",
+      "fears": "{actor} raises the lamp, and in its light there is something written behind {villain}, in small letters. {villain} turns round, reads it, and for a moment can no longer think of anything else.",
+      "wants": "The flame leans towards {villain}, who holds out both hands to it as if to a stove. \"At last,\" is all {villain} says, and the light changes sides. {actor} has to fight half blind."
+    },
+    "relic-borrowed-mirror": {
+      "pieces": [
+        "The mirror belonged to Lisbet Rook, an actress who said she borrowed faces.",
+        "It lends faces. She used it to get hunted people out through the front gate.",
+        "She lent her own face and never got it back. Her old prompter is still looking for her."
+      ],
+      "ends": {
+        "kept": "The mirror stayed with the company, and answers at once now. No one leaves without checking that it is really them.",
+        "returned": "Lisbet Rook plays queens in barns again. An old prompter pretends that she needs him.",
+        "destroyed": "The mirror is broken, and somewhere forty people have found themselves with their own face again, in the middle of a meal.",
+        "passed": "A troupe with half a dragon goes from town to town. It arrives with nine players, and often leaves with ten."
+      },
+      "a": "a hand mirror that is slow to answer",
+      "the": "the mirror that is slow to answer",
+      "seeker": "the troupe's old prompter",
+      "look": "The silvering is flaking, and the reflection arrives a little late. When one looks away quickly, it stays a moment longer, to finish what it was doing.",
+      "fears": "{actor} turns the mirror, and {villain} looks into it before thinking. The reflection does not do what {villain} does. It shakes its head, slowly, and that is hard to fight against.",
+      "wants": "For the space of a breath, two people have the voice and face of {actor}. {villain} knows what the mirror can do, and wants it. The company hesitates over which one to defend, and pays for it."
+    },
+    "relic-tale-flute": {
+      "pieces": [
+        "The flute belonged to Hob Marlin, the most famous storyteller on the roads.",
+        "Its last hole takes a memory and leaves a tale. Lords paid him to make villages forget.",
+        "A shepherd lost someone from her memory to that flute, and wants to play it backwards."
+      ],
+      "ends": {
+        "kept": "The company still has the flute. The last hole is stopped with fresh wax, and someone has written \"no\" again.",
+        "returned": "A valley has remembered everything, in a single day, and a bailiff has moved. A shepherd still lays two places.",
+        "destroyed": "Nobody tells Hob Marlin's tales quite so well any more. On the other hand, people remember what they had for lunch.",
+        "passed": "On the mantelpiece of an inn lies a bone flute. The landlady will tell you it is a spoon that went wrong."
+      },
+      "a": "a bone flute with one hole too many",
+      "the": "the flute with one hole too many",
+      "seeker": "the shepherd nobody sings about",
+      "look": "It has been worn smooth by many fingers. One hole, lower than the others, has been stopped with wax, and someone has written beside it, very small: \"no\".",
+      "fears": "{actor} blows a single note, the wrong one, and {villain} loses the thread: a name, an order, the reason for being here. It lasts only a moment. The company does not waste it.",
+      "wants": "{villain} hums three notes, and the flute answers from the bottom of the pack. It would like to go. {actor} stops it with both hands, and has none left to parry with."
+    },
+    "relic-salt-signet": {
+      "pieces": [
+        "The ring belonged to Garrick Oss, steward of the salt city, whose seal opened every door.",
+        "He used it to open the king's granaries to a starving city, and was denounced for it.",
+        "A baker he saved from the famine would like to stamp her bread with it."
+      ],
+      "ends": {
+        "kept": "The ring is still on a finger of the company. Doors do not always open, but they hesitate.",
+        "returned": "On the road from the salt city, they sell a bread stamped with a hand and a key. It is salty, and one loaf in ten is free.",
+        "destroyed": "The steward's seal went up in yellow smoke. The treasury is still looking for it, with a warrant in good order.",
+        "passed": "A judge in a small court seals her orders with a hand and a key. They are short, and doors open."
+      },
+      "a": "a signet ring crusted with salt",
+      "the": "the salt-crusted signet ring",
+      "seeker": "the baker of the salt city",
+      "look": "The arms have gone, eaten away by the salt, except for a hand holding a key. It is a heavy ring, made for sealing things and not for being looked at.",
+      "fears": "{actor} holds up the ring, and says only: \"Open.\" At the back, somebody obeys, out of habit, and then somebody else. {villain} looks round, and there are fewer people than before.",
+      "wants": "{villain} knows that seal, and what could still be ordered with it. \"The finger will do,\" says {villain}. {actor} has to fight with a clenched fist, and loses ground."
+    },
+    "relic-holed-breastplate": {
+      "pieces": [
+        "It belonged to Sir Aldwin Pell, the snail knight, who lost all his battles.",
+        "The hole is from an arrow he took for a child of the enemy camp. Both armies stopped there.",
+        "The child is a grown woman now. She would like to have it, and to know his name."
+      ],
+      "ends": {
+        "kept": "The holed breastplate is still going about the roads, in front of whoever needs it.",
+        "returned": "Once a year, a village celebrates a snail. There is a breastplate among the daisies, and goats everywhere.",
+        "destroyed": "In a certain valley, the goats' bells ring a little off key. It is an old knight, people say, and they are not joking.",
+        "passed": "Above the smiths' hearth hangs a breastplate that none of them has mended. It is the masterpiece of the house."
+      },
+      "a": "a breastplate with a hole over the heart",
+      "the": "the breastplate with the hole",
+      "seeker": "the woman who was the child",
+      "look": "The hole is round, clean, and was never mended. Inside, on the leather, there is a small handprint in some old brown paint, and it is not paint.",
+      "fears": "{villain} strikes at the hole, as everyone does. The blow stops there, dead, as if against a small hand, and it is {villain} who staggers. {actor} did not even step back.",
+      "wants": "\"A true martyr's steel,\" says {villain}, \"and you wear it in the mud.\" From then on {villain} has eyes only for the breastplate, and for how to get {actor} out of it."
+    },
+    "relic-pardon-pen": {
+      "pieces": [
+        "The pen belonged to Jory Fenn, the clerk who copied out the king's pardons.",
+        "He used it to forge hundreds of pardons, and emptied the prisons without anyone knowing.",
+        "A guilty man pardoned by mistake would like to write one letter with it, to a widow."
+      ],
+      "ends": {
+        "kept": "The pen stays with the company, with a drop at its tip. It has been noticed that it writes \"please\" by itself.",
+        "returned": "A widow received a letter. She did not reply. She did put it away in the drawer for things one keeps.",
+        "destroyed": "There will be no more false pardons. The mice of the old court have started on the true ones.",
+        "passed": "The prisons of the capital are strangely badly guarded. All the papers are in order, in a slanting hand."
+      },
+      "a": "a pen that never dries",
+      "the": "the pen that never dries",
+      "seeker": "the man who was pardoned by mistake",
+      "look": "It is a goose feather like any other, a little chewed. No one has found an inkwell to go with it, and there is a drop at the tip all the same.",
+      "fears": "{actor} writes one word in the air, and the drop stays there: \"forgiven\". Some of those who serve {villain} have been waiting for that word for years. They lay down what they are holding.",
+      "wants": "{villain} would give a great deal for that pen, and says exactly how much. With it, everything could be written down, and all of it would be true. {actor} hesitates for one second over the figure, and it is one second too many."
+    },
+    "relic-notched-bow": {
+      "pieces": [
+        "The bow belonged to Wynn Hollis, a poacher no one ever caught.",
+        "Each notch is a man she had at the end of an arrow, and let go.",
+        "The gamekeeper who hunted her for twenty years would like to finish the last notch."
+      ],
+      "ends": {
+        "kept": "The notched bow is still with the company, and there are new notches on it. Nobody boasts of them.",
+        "returned": "A gamekeeper takes a bow for a walk every day. The deer have got used to the singing.",
+        "destroyed": "In a clearing, beside a cross, two pieces of yew have been planted. In spring one of them had a leaf.",
+        "passed": "In a hunters' lodge hangs a bow that never killed anyone. It is the one the children ask about."
+      },
+      "a": "a yew bow covered in notches",
+      "the": "the notched bow",
+      "seeker": "the gamekeeper",
+      "look": "There are so many notches that one can no longer find room for a thumb. The string is new. Whoever made the last notch had begun another beside it, and left it unfinished.",
+      "fears": "{actor} draws the bow, and has {villain} at the end of the arrow for one whole second. {villain} feels it, and knows it. The arrow does not leave. But from then on, that hand is no longer steady.",
+      "wants": "\"So many dead,\" says {villain}, looking at the notches with envy. \"It's wasted on you.\" {villain} goes for the bow, and {actor} has to give up some ground to keep it."
+    },
+    "relic-patched-cloak": {
+      "pieces": [
+        "The cloak belonged to Mother Quill, who crossed borders with something hidden beneath it.",
+        "Children crossed the border hidden beneath it, and each one sewed on a patch on arrival.",
+        "The last child to cross under it now takes others over, and needs it."
+      ],
+      "ends": {
+        "kept": "The cloak has a yellow patch more than it had. The company keeps biscuits in its pockets, as is the custom.",
+        "returned": "At the border, the guards sometimes look at the mountain for a long time. At those times, a cloak goes by.",
+        "destroyed": "Six children have grown up on the other side. Each of them has kept a piece of grey cloth, and does not know quite why.",
+        "passed": "Mother Quill died in her armchair, at a great age. The cloak was no longer on its hook, and no one was surprised."
+      },
+      "a": "a grey cloak made of patches",
+      "the": "the cloak made of patches",
+      "seeker": "the one who takes children across",
+      "look": "There is nothing left of the first cloth. Each patch is sewn on by a different hand, and some of them by a very small one. In the pockets there are crumbs, always, even after a good shaking.",
+      "fears": "{actor} pulls the cloak round and is no longer there. {villain} strikes at an empty patch of air, and turns round too late. From nowhere at all comes the sound of children laughing.",
+      "wants": "{villain} knows what can be hidden under that cloak, and has a list of things to hide. A hand closes on the hem. {actor} does not let go, and is dragged across half the room."
+    },
+    "relic-warm-staff": {
+      "pieces": [
+        "The staff belonged to Sela Brandt, a witch who was sent for when fires got out of hand.",
+        "She drank the fire of a whole town with it, and died of it. The fire is still inside.",
+        "The town that did not burn would like to put it back in the hole left in its square."
+      ],
+      "ends": {
+        "kept": "The charred staff is still warm. In cold weather, there is never any argument about who should carry it.",
+        "returned": "In the middle of the square in Orvane there grows a black tree. The snow never settles there, and that is where people arrange to meet.",
+        "destroyed": "In Orvane they talk of the evening when the town burned in the sky. Those who missed it say that they were there.",
+        "passed": "In a healer's garden, the peas flower in midwinter, round an old black stick. She tells everyone it is manure."
+      },
+      "a": "a charred staff that is still warm",
+      "the": "the charred staff",
+      "seeker": "the mayor of Orvane",
+      "look": "It is black from one end to the other, and it does not leave a mark on the fingers. It is always as warm as if someone had only just let go of it.",
+      "fears": "{actor} strikes the ground with the staff, once, and lets out no more than one house on fire. It is quite enough. {villain} steps back with a scorched sleeve and a very different look.",
+      "wants": "{villain} can hear the town burning in the wood, and calls to it softly, as one calls a cat. The staff becomes so hot that {actor} has to change hands, twice, at the worst moments."
+    }
+  },
+  "situations": {
+    "relic-merrin-blade-1": {
+      "nodes": {
+        "start": {
+          "text": "An old armourer mends straps by the roadside. His hammer stops in mid-air when he sees the blade. He made it, he says, then he says he did not, then he starts hammering again, on nothing. He does not greet anyone.",
+          "options": {
+            "a": "Ask whose name he engraved",
+            "b": "Rub the guard with charcoal instead"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} puts the blade in his hands and says nothing. He weighs it, and it all comes out: Isaude Merrin, captain of the Ford Gate, the best he ever armed. He mends every strap for free, and asks for his work to be spoken well of.",
+              "success": "He gives the name in a whisper, as one hands over a debt: Isaude Merrin, captain of the Ford Gate. \"She paid in advance,\" he adds. \"They all forget that.\"",
+              "failure": "He packs up his tools one by one. The name only escapes him with his back turned: Merrin, of the Ford Gate. He walks off without his stool.",
+              "critical-failure": "{actor} insists, and he shouts it for the whole road to hear: Merrin, the traitor of the Ford Gate! Carters turn their heads, and look at whoever carries such a thing."
+            },
+            "b": {
+              "auto": "{actor} blackens a rag and rubs. Under the file's strokes, the letters come back in pale: Isaude Merrin, Ford Gate. The armourer looks elsewhere, and hums."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Behind the company, the hammer takes up again, slower than before.",
+        "success": "Behind the company, the hammer takes up again, slower than before.",
+        "failure": "Behind the company, the hammer takes up again, slower than before.",
+        "critical-failure": "Behind the company, the hammer takes up again, slower than before.",
+        "auto": "Behind the company, the hammer takes up again, slower than before.",
+        "a": {
+          "failure": "On the road there remains a stool, and nobody sits on it."
+        }
+      }
+    },
+    "relic-merrin-blade-2": {
+      "nodes": {
+        "start": {
+          "text": "In an empty chapel, a painting shows the siege of the Ford. Refugees crowd at the foot of a wall, and the gate is open. In the gateway there is a woman whose face has been repainted as a shrub. The painter had a fine hand for leaves, and none at all for hiding things.",
+          "options": {
+            "a": "Scrape the shrub away",
+            "b": "Read the names of those who gave the painting"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Under the leaves, {actor} finds a tired face and a blade held flat, barring the way to soldiers of her own side. She opened the gate against orders, to let the refugees in, and held it. In a corner, the painter noted who gave the orders, and that is worth knowing.",
+              "success": "A face comes out, then an arm, then the blade. It is turned towards the city, not towards the enemy. She opened the gate to the refugees, and stopped her own soldiers from closing it.",
+              "failure": "The paint comes off in one piece, face included. The blade remains, turned the wrong way round: towards the city. The refugees behind it are all smiling.",
+              "critical-failure": "{actor} leans on the frame, and the whole siege comes down, wall and all. On the back, in the painter's hand: \"She let them in. We were told to paint a bush.\""
+            },
+            "b": {
+              "auto": "Under the frame runs a list, thirty families long. \"Those who came in by the Ford Gate,\" it says. Nobody repainted the list. Nobody had read it, probably."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "{actor} closes the chapel door gently, as one does behind someone asleep.",
+        "success": "{actor} closes the chapel door gently, as one does behind someone asleep.",
+        "failure": "{actor} closes the chapel door gently, as one does behind someone asleep.",
+        "critical-failure": "{actor} closes the chapel door gently, as one does behind someone asleep.",
+        "auto": "{actor} closes the chapel door gently, as one does behind someone asleep."
+      }
+    },
+    "relic-merrin-blade-3": {
+      "nodes": {
+        "start": {
+          "text": "A man with one ear has been following the company, badly. When someone finally waits for him, he takes off his hat. He does not look at anyone. He looks at the blade, and counts his money.",
+          "options": {
+            "a": "Pretend it is not for sale, and listen",
+            "b": "Sit him down and let him talk"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "He doubles his price twice, then gives up and tells the truth: he held the file. He was the last of her soldiers left, and they made him do it. He leaves {actor} the money all the same, for a drink to her name.",
+              "success": "\"I held the file,\" he says in the end. He was the last of her soldiers. He wants the blade back, to lay it where she lies, and he has been saving for eleven winters.",
+              "failure": "He sees through it, and puts his hat back on. \"I was one of hers,\" he says. \"I'll ask again when you've finished playing.\"",
+              "critical-failure": "He believes the price {actor} makes up, and weeps. It takes a purse to calm him, and it comes out between two hiccups: he was one of her soldiers, and he held the file."
+            },
+            "b": {
+              "auto": "It takes him a whole loaf of bread to begin. He was the last soldier of the Ford Gate, and he scratched out the name himself, on orders. He would like to give it back to her."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "He goes off across the fields, without following anyone this time.",
+        "success": "He goes off across the fields, without following anyone this time.",
+        "failure": "He goes off across the fields, without following anyone this time.",
+        "critical-failure": "He goes off across the fields, without following anyone this time.",
+        "auto": "He goes off across the fields, without following anyone this time."
+      }
+    },
+    "relic-merrin-blade-choice": {
+      "nodes": {
+        "start": {
+          "text": "On a hill stands a stone without a name, and beside it the last soldier of the Ford Gate, who has put on a clean shirt. This is where Isaude Merrin lies, he says, the captain who opened a gate. He has brought a chisel. A scrap merchant passes on the road, and slows down.",
+          "options": {
+            "keep": "Keep {theRelic}",
+            "give": "Lay it on the captain's grave",
+            "destroy": "Destroy {theRelic}",
+            "pass": "Entrust it to the families she saved"
+          },
+          "outcomes": {
+            "keep": {
+              "auto": "{actor} borrows the chisel, and engraves the name again on the guard, not very straight. \"She'd rather it served,\" the soldier says after a while. He does not say whether he believes it."
+            },
+            "give": {
+              "auto": "The blade goes under the stone, and the name goes on top. The soldier works slowly, one letter at a time. When it is done he presses his savings into {actor}'s hand, and will not take them back."
+            },
+            "destroy": {
+              "auto": "{actor} breaks it across the stone, in two clean strokes. No one will make another captain forget with it, or remember. The soldier picks up the guard, and that is enough for him."
+            },
+            "pass": {
+              "auto": "The families still live by the ford, all thirty of them. They hang the blade over the mill door, turned outwards. \"It's open,\" they say to {actor}, about the door, or about something else."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "From the bottom of the hill, one can read the stone, or believe one can."
+      }
+    },
+    "relic-ferry-bell-1": {
+      "nodes": {
+        "start": {
+          "text": "The bell slips out of the pack and into a ford. It does not splash. It rings, under the water, once, very clearly, and on the far bank an old washerwoman drops everything she was holding. Then the current begins to push it along.",
+          "options": {
+            "a": "Dive for the bell before the current takes it",
+            "b": "Let it ring, and ask the washerwoman"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} comes up with the bell in one hand and the washing in the other. The old woman laughs until she has to sit. It is Odo Farrow's bell, she says, the ferryman of the Long Crossing, and she tells the next village about the dive.",
+              "success": "{actor} comes up spluttering, with the bell. \"Odo Farrow's, the ferryman's,\" says the washerwoman. \"I thought it had gone down with him.\"",
+              "failure": "It takes several dives, and the washerwoman comments on each: Farrow the ferryman did it in one. {actor} comes out empty. The bell is on the bank, where the river had put it back by itself.",
+              "critical-failure": "The current throws {actor} against a stone, then the bell against {actor}. The washerwoman binds up the arm, and talks: it belonged to Odo Farrow, ferryman, who also bruised easily."
+            },
+            "b": {
+              "auto": "It rings a second time, and the current carries it gently to the bank. The washerwoman picks it up without surprise. \"It always came back to Odo Farrow, too. Odo was our ferryman.\""
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The water keeps on trembling a little, long after the ford.",
+        "success": "The water keeps on trembling a little, long after the ford.",
+        "failure": "The water keeps on trembling a little, long after the ford.",
+        "critical-failure": "The water keeps on trembling a little, long after the ford.",
+        "auto": "The water keeps on trembling a little, long after the ford."
+      }
+    },
+    "relic-ferry-bell-2": {
+      "nodes": {
+        "start": {
+          "text": "A fisherman's hut has hundreds of notches on its door. He makes one for each drowned body the river gives back, he explains. He stopped the year the ferryman died. Then he sees what is hanging from the pack.",
+          "options": {
+            "a": "Try the bell in the deep water",
+            "b": "Count the notches with him"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} lowers it on a line, and slowly an old boat rises, and in it a chest nobody had claimed. That is what Farrow did, says the fisherman: he called the drowned, so that they could go home. The papers in the chest speak of someone still alive.",
+              "success": "It rings a long way down. A little later a shoe comes up, then its pair. \"He called the drowned with it,\" says the fisherman, and gets out his knife for the notch.",
+              "failure": "It rings for so long that {actor}'s arms go numb, and nothing comes up but bubbles. \"He called the drowned with it,\" says the fisherman. \"They took their time for him as well.\"",
+              "critical-failure": "The line jerks, and {actor} holds on, all the way to the middle of the river. Something down there wanted to come home, and was heavy. The fisherman rows out: Farrow called the drowned, he explains, but he tied himself to the bank."
+            },
+            "b": {
+              "auto": "He knows each one by name. Farrow rang under the water, and the drowned came up, so that they could be buried by those who were waiting. He never asked for a coin."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The door of the hut has one more notch when the company leaves, just in case.",
+        "success": "The door of the hut has one more notch when the company leaves, just in case.",
+        "failure": "The door of the hut has one more notch when the company leaves, just in case.",
+        "critical-failure": "The door of the hut has one more notch when the company leaves, just in case.",
+        "auto": "The door of the hut has one more notch when the company leaves, just in case."
+      }
+    },
+    "relic-ferry-bell-3": {
+      "nodes": {
+        "start": {
+          "text": "A young woman in boots too big for her is waiting on the bridge, and asks everyone who crosses to turn out their bag. She does it so politely that most people obey. She is looking for a bell, she says. The mud on the boots has not come from this bank.",
+          "options": {
+            "a": "Ask what she would do with it",
+            "b": "Turn out the bag like everyone else"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Mae Farrow is Odo's granddaughter. He went down with his ferry, and nobody rang for him. {actor} promises to think of it, and she takes the whole company to her aunt's, where they are fed, scolded and put to bed.",
+              "success": "Her grandfather was the ferryman: he called up everyone else's dead, and he is still at the bottom. \"I only need it once,\" says Mae Farrow. \"Once would do.\"",
+              "failure": "\"Ring it,\" she says, and nothing more, with her chin trembling. A carter explains later: she is the ferryman's granddaughter, and he was never brought up.",
+              "critical-failure": "{actor} finds the wrong words, and she takes the company for thieves. She says so to the whole bridge. She is the ferryman's granddaughter, and she wants to call her grandfather home, and the whole bridge agrees with her."
+            },
+            "b": {
+              "auto": "She sees the bell, and does not take it. Her grandfather lies at the bottom of the Long Crossing, and she had prepared a whole speech. She has forgotten it. \"I'll come back when I remember,\" says Mae Farrow."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "From the end of the bridge, she can still be heard asking someone to empty their pockets, please.",
+        "success": "From the end of the bridge, she can still be heard asking someone to empty their pockets, please.",
+        "failure": "From the end of the bridge, she can still be heard asking someone to empty their pockets, please.",
+        "critical-failure": "From the end of the bridge, she can still be heard asking someone to empty their pockets, please.",
+        "auto": "From the end of the bridge, she can still be heard asking someone to empty their pockets, please."
+      }
+    },
+    "relic-ferry-bell-choice": {
+      "nodes": {
+        "start": {
+          "text": "The Long Crossing is wide and grey, and Mae Farrow has borrowed a boat. Her grandfather called the drowned home with this bell, and is still at the bottom himself. She has brought a blanket, and does not say for whom. On the bank, two river traders have stopped to watch, and one of them has a scale.",
+          "options": {
+            "keep": "Keep {theRelic}",
+            "give": "Put it in her hands",
+            "destroy": "Destroy {theRelic}",
+            "pass": "Leave it to those who watch the rivers"
+          },
+          "outcomes": {
+            "keep": {
+              "auto": "{actor} rings it once for the ferryman, and keeps it. An old man's hat comes up, nothing else, and Mae Farrow says that it will do. The bell sounds clearer than before."
+            },
+            "give": {
+              "auto": "She rings it herself. It takes a long time, and nobody speaks. Then she rows back, with something under the blanket, and she is not crying at all. She gives {actor} the ferry's takings, which nobody had dared to touch."
+            },
+            "destroy": {
+              "auto": "{actor} rings it one last time, then cracks it on a stone. Everything it was still calling lets go at once: the river sighs, from one bank to the other. Mae Farrow listens until it is over, then folds up her blanket."
+            },
+            "pass": {
+              "auto": "There is a house where the ferrymen meet, and it has a nail where a bell used to hang. {actor} puts it back there. Mae Farrow will be on duty from tomorrow, with her boots."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The river goes on as if nothing had happened, which is its trade."
+      }
+    },
+    "relic-stray-compass-1": {
+      "nodes": {
+        "start": {
+          "text": "A pedlar of maps spreads his wares on a wall. He offers to repair the compass, opens it, and closes it at once, as one closes the door on someone in the bath. He wipes his hands. The others on the wall are ordinary maps, all signed.",
+          "options": {
+            "a": "Compare the lid with his oldest maps",
+            "b": "Ask him why he closed it"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} finds the same little house at the bottom of an old map, instead of a signature. It is that of Nerys Aldane, who drew half the kingdom. On the back she jotted down paths that no one uses any more, except the wrong people.",
+              "success": "The same little house serves as a signature, at the bottom of three maps. \"Nerys Aldane, the best of us,\" sighs the pedlar. \"Her maps are accurate to the well, except one.\"",
+              "failure": "{actor} unfolds so many maps that none will fold up again. The pedlar gives the name so that it will stop: Nerys Aldane, mapmaker. She used to fold hers properly.",
+              "critical-failure": "A gust carries off three provinces. The pedlar runs after them, shouting that Nerys Aldane, who owned that compass, was a mapmaker with manners. The provinces will have to be apologised for, in every inn."
+            },
+            "b": {
+              "auto": "\"Because it isn't broken,\" he says. \"It belonged to Nerys Aldane, who made maps. If hers points somewhere, it's because there is something there.\" He refuses to be paid for that."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The needle, meanwhile, has not moved by a hair.",
+        "success": "The needle, meanwhile, has not moved by a hair.",
+        "failure": "The needle, meanwhile, has not moved by a hair.",
+        "critical-failure": "The needle, meanwhile, has not moved by a hair.",
+        "auto": "The needle, meanwhile, has not moved by a hair."
+      }
+    },
+    "relic-stray-compass-2": {
+      "nodes": {
+        "start": {
+          "text": "The needle turns, for the first time, and points to a hedge. Behind the hedge there is a path, and at the end of the path a boundary stone. Someone has carved on it: \"Nothing beyond this point. N. A.\"",
+          "options": {
+            "a": "Go and see what nothing looks like",
+            "b": "Look for the same stone on the maps"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Nothing has apple trees. {actor} finds terraces, a well, and under the well's lid a box of coins with a note: \"For whoever has to leave in a hurry.\" There was a village here, and she took it off the map, the year the tax collectors came with soldiers.",
+              "success": "Nothing has a well, a bread oven and eleven doorsteps. Nerys Aldane erased a whole village from her map, so that the soldiers would never find it. They marched past, twice.",
+              "failure": "{actor} walks for a long time through brambles, and comes back scratched, with a child's wooden spoon. There were people, then. She had hidden a whole village behind a word.",
+              "critical-failure": "Nothing is guarded by a bull. {actor} gets over the wall just in time, and from the top sees roofs, a well, washing lines. A whole village, erased from the maps by the one who drew them."
+            },
+            "b": {
+              "auto": "On her map there is a blank, very neat, and next to it: \"Marshes. Do not go.\" There have never been marshes here. She had hidden a whole village, and lied about it in beautiful handwriting."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The needle turns back slowly, and holds steady: it is not this village it is pointing at, or not this part of it.",
+        "success": "The needle turns back slowly, and holds steady: it is not this village it is pointing at, or not this part of it.",
+        "failure": "The needle turns back slowly, and holds steady: it is not this village it is pointing at, or not this part of it.",
+        "critical-failure": "The needle turns back slowly, and holds steady: it is not this village it is pointing at, or not this part of it.",
+        "auto": "The needle turns back slowly, and holds steady: it is not this village it is pointing at, or not this part of it."
+      }
+    },
+    "relic-stray-compass-3": {
+      "nodes": {
+        "start": {
+          "text": "At the inn, an old man asks to see the compass, just to hold it. His hands are shaking. \"It still points home,\" he says. \"I'm the only one who could check.\"",
+          "options": {
+            "a": "Ask him about the village",
+            "b": "Let him hold it as long as he likes"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "He was five when the mapmaker went by. She drew him a house under the lid, and told him that nobody would ever find it. {actor} listens right to the end, and so does the whole inn, which insists on paying for the company.",
+              "success": "He was the youngest there, and he is the last. No soldier ever came, but no doctor either, nor any road. Now he would like to go back, and he no longer knows the way.",
+              "failure": "He loses his thread, finds it again, loses it. What {actor} gathers is that he was born there, that he is the last, and that he would like to go home. The compass has to be taken gently from his fingers.",
+              "critical-failure": "He holds on to it, and the innkeeper takes his side. A round has to be paid for before he lets go. He is the last child of the village that is on no map, and he wants to go home."
+            },
+            "b": {
+              "auto": "He falls asleep over it. When he wakes he tells it all in one go: he is the last one born in the village the mapmaker hid, and he has forgotten the way home."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "He stays on the doorstep, and points, a little to the left of where everyone else would.",
+        "success": "He stays on the doorstep, and points, a little to the left of where everyone else would.",
+        "failure": "He stays on the doorstep, and points, a little to the left of where everyone else would.",
+        "critical-failure": "He stays on the doorstep, and points, a little to the left of where everyone else would.",
+        "auto": "He stays on the doorstep, and points, a little to the left of where everyone else would."
+      }
+    },
+    "relic-stray-compass-choice": {
+      "nodes": {
+        "start": {
+          "text": "The needle has begun to tremble. The erased village is just there, behind the ridge, and the last child born in it is sitting on a boundary stone with his bundle on his knees. A mapmaker saved this place by striking it off her map. A surveyor in a fine coat, who passed by an hour ago, would pay a great deal to put it back.",
+          "options": {
+            "keep": "Keep {theRelic}",
+            "give": "Give it to the old man",
+            "destroy": "Destroy {theRelic}",
+            "pass": "Entrust it to a mapmaker who can keep quiet"
+          },
+          "outcomes": {
+            "keep": {
+              "auto": "{actor} walks him to his door, and keeps the compass. From then on, the needle does something new: it points to wherever the company would do well to go. He watched it change, and nodded, as if he had been told."
+            },
+            "give": {
+              "auto": "He does not look at it even once. He walks straight ahead with it in his fist, and his step gets younger. Halfway there he turns round, and throws {actor} the purse he had been keeping for the journey."
+            },
+            "destroy": {
+              "auto": "{actor} takes the needle out, and it stops trembling. No one will find this village now, except those who were born there. The old man walks off, counting the trees aloud. He had known the way after all."
+            },
+            "pass": {
+              "auto": "There is a mapmaker with ink up to her elbows, who asks no questions. She files the compass under \"Marshes\", with a dozen other things. {actor} glimpses the drawer: it is full of places that do not exist."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Behind the ridge, there is smoke coming out of a chimney."
+      }
+    },
+    "relic-shadowless-lamp-1": {
+      "nodes": {
+        "start": {
+          "text": "The lamp goes out by itself in front of a roadside shrine, and lights again by itself ten paces on. The woman who keeps the shrine sees it, and quickly covers the faces of the statues. Among them there is a little man with a spade. He is not in any prayer that the company knows.",
+          "options": {
+            "a": "Look for the lamp among the carvings",
+            "b": "Leave an offering and ask"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} finds it, no bigger than a thumb, in the hand of a figure at the very bottom: Bram Hask, gravedigger, says the plinth. The keeper had been dusting it for years without looking. She will talk about {actor} to the pilgrims.",
+              "success": "At the foot of the wall, below the kings and the bishops, a little man carries a lamp and a spade. \"Bram Hask,\" reads {actor}. \"He dug for everyone.\"",
+              "failure": "The figures are so worn that {actor} takes a bishop for a goat. The keeper cannot bear it: the one with the lamp is Bram Hask, gravedigger, and the goat is a saint.",
+              "critical-failure": "A nose comes off in {actor}'s hand. It belonged to a benefactor of the shrine, whose family is numerous. In the uproar the keeper says it: the lamp is Bram Hask's, the gravedigger, and he never broke anything."
+            },
+            "b": {
+              "auto": "She uncovers one statue after another while she makes up her mind. \"It was the gravedigger's. Bram Hask. He always put it out here, so as not to wake them.\""
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Ten paces on, the lamp lights again, and this time everyone counts.",
+        "success": "Ten paces on, the lamp lights again, and this time everyone counts.",
+        "failure": "Ten paces on, the lamp lights again, and this time everyone counts.",
+        "critical-failure": "Ten paces on, the lamp lights again, and this time everyone counts.",
+        "auto": "Ten paces on, the lamp lights again, and this time everyone counts."
+      }
+    },
+    "relic-shadowless-lamp-2": {
+      "nodes": {
+        "start": {
+          "text": "The company goes through an abandoned graveyard. In the light of the lamp, the graves are different: beside each stone stands a second one, smaller, that cannot be seen without it. Something is written on each. The writing is very small, as if it would rather not be read.",
+          "options": {
+            "a": "Read the small stones, one after another",
+            "b": "Lower the lamp and walk through"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "They are not names but sentences: what each of them had never dared to say. The lamp makes the dead honest. {actor} reads for a long time, and the last stone, quite recent, speaks of the hunt under way.",
+              "success": "\"I moved the boundary\", says one, and another: \"I loved her sister.\" The lamp shows what people took with them, {actor} realises. Bram Hask must have read it all.",
+              "failure": "The letters shift as soon as one stares at them. {actor} only gets fragments, and a headache: regrets, admissions, a recipe. Things that people took with them.",
+              "critical-failure": "{actor} reads them aloud, without thinking. The lamp trembles, and all the stones begin to murmur at once, each one its secret. The company leaves the graveyard running, and hears the last ones for a long time."
+            },
+            "b": {
+              "auto": "There is one stone that {actor} reads all the same, because it is right by the gate: \"I lied about the child.\" The lamp shows what the dead kept to themselves. No one should walk about with that at arm's length."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "At the gate, the lamp's flame straightens up, like someone who has finished a chore.",
+        "success": "At the gate, the lamp's flame straightens up, like someone who has finished a chore.",
+        "failure": "At the gate, the lamp's flame straightens up, like someone who has finished a chore.",
+        "critical-failure": "At the gate, the lamp's flame straightens up, like someone who has finished a chore.",
+        "auto": "At the gate, the lamp's flame straightens up, like someone who has finished a chore."
+      }
+    },
+    "relic-shadowless-lamp-3": {
+      "nodes": {
+        "start": {
+          "text": "A girl with a spade over her shoulder is walking the same way as the company. She has earth under her nails and a way of looking at people as if taking their measurements. \"You've got my master's lamp,\" she says. She does not say it as a reproach.",
+          "options": {
+            "a": "Walk with her a while",
+            "b": "Let her have her say"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Pim was Hask's apprentice: he taught her to read the stones, then to keep quiet about them. {actor} makes her laugh, which does not happen often. She knows a barn, a dry one, and how to sleep properly.",
+              "success": "She is called Pim. A widow had the lamp stolen, to find out what her husband had never told her, and has not slept since. It has to go back to someone who can keep quiet, says Pim, and she thinks that it is her.",
+              "failure": "She answers each question with the depth of a hole. It takes until the crossroads to learn that she was the gravedigger's apprentice, that the lamp was stolen from him, and that she will be back.",
+              "critical-failure": "{actor} asks whether she is not a little young. She answers by telling the next village which of them will need her first, and why. She was the gravedigger's apprentice, and she wants his lamp."
+            },
+            "b": {
+              "auto": "It is short. The lamp was stolen from her master, who died of it, or of something else. She was his apprentice. She would like to do the work properly, and one cannot do it properly without it."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "She turns off at the first graveyard, and one can hear her spade for some time.",
+        "success": "She turns off at the first graveyard, and one can hear her spade for some time.",
+        "failure": "She turns off at the first graveyard, and one can hear her spade for some time.",
+        "critical-failure": "She turns off at the first graveyard, and one can hear her spade for some time.",
+        "auto": "She turns off at the first graveyard, and one can hear her spade for some time."
+      }
+    },
+    "relic-shadowless-lamp-choice": {
+      "nodes": {
+        "start": {
+          "text": "Pim, the gravedigger's apprentice, has dug the grave herself, and it is a good one. Her master Bram Hask had this lamp, which shows what the dead never dared to say, and he never repeated a word of it. She has not lit anything. She has come with a widow, who is wringing her hands, and who would give everything she owns to ask one more question.",
+          "options": {
+            "keep": "Keep {theRelic}",
+            "give": "Give the lamp to Pim",
+            "destroy": "Destroy {theRelic}",
+            "pass": "Hang it in the shrine, where it goes out"
+          },
+          "outcomes": {
+            "keep": {
+              "auto": "{actor} lights it, reads what is written on Bram Hask's little stone, and does not say what it is. \"Good,\" says Pim. \"That's how it's done.\" The lamp burns higher after that."
+            },
+            "give": {
+              "auto": "Pim takes the lamp and blows it out. To the widow she says: \"He'd have told you if he'd wanted to.\" It is rough, and the widow breathes for the first time. It is she who opens her purse for {actor}."
+            },
+            "destroy": {
+              "auto": "The blue glass breaks with hardly any noise. Everyone's shadow comes back at once, very long, and they all look at their own as at an old friend. The dead may keep what they have. {actor} feels lighter, and is not the only one."
+            },
+            "pass": {
+              "auto": "In the shrine it goes out by itself, as always. The keeper hangs it from the hand of the little man with the spade. \"There,\" she says to {actor}. \"It's only a lamp, here.\""
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Pim fills in the hole without hurrying. The good ones are never wasted, she says."
+      }
+    },
+    "relic-borrowed-mirror-1": {
+      "nodes": {
+        "start": {
+          "text": "Strolling players have broken down in a ditch, with a throne and half a dragon. The eldest of them asks for a mirror to take off her beard, looks into the company's, and her reflection curtsies to her. The beard, meanwhile, has not moved. \"Well,\" she says. \"It's been a while.\"",
+          "options": {
+            "a": "Play a scene with her, to find out",
+            "b": "Get the cart out first"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} improvises a duke, and the ditch becomes a court. Carters stop and throw coins. Between two lines she lets it slip: the mirror was Lisbet Rook's, the greatest actress on the roads, and Lisbet Rook always gave the duke a lisp.",
+              "success": "She answers {actor} in verse, and the name rhymes: Lisbet Rook, who played queens in barns. \"This was her dressing table,\" says the old woman. \"All of it.\"",
+              "failure": "{actor} dries up in the second line, and the dragon has to prompt. Out of pity, they give the name: the mirror belonged to Lisbet Rook, who never dried up.",
+              "critical-failure": "{actor} sits down on the throne, which was not made for it. The troupe sends the bill to the first person of rank who passes, in the company's name. \"Lisbet Rook never broke a throne,\" says the old woman, pointing at the mirror."
+            },
+            "b": {
+              "auto": "Once the dragon is back on its wheels, she looks into the mirror again, for a long time. \"It was Lisbet Rook's. She used to say that she borrowed faces, and always gave them back.\""
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The cart sets off again, and half a dragon waves to the company.",
+        "success": "The cart sets off again, and half a dragon waves to the company.",
+        "failure": "The cart sets off again, and half a dragon waves to the company.",
+        "critical-failure": "The cart sets off again, and half a dragon waves to the company.",
+        "auto": "The cart sets off again, and half a dragon waves to the company."
+      }
+    },
+    "relic-borrowed-mirror-2": {
+      "nodes": {
+        "start": {
+          "text": "In an attic hang forty costumes, and each one has a name pinned to it. They are not names of characters. A toll clerk. A nun. Somebody's uncle. In the mirror, the clothes are not empty.",
+          "options": {
+            "a": "Watch the reflections, and what they do",
+            "b": "Read what is pinned to the clothes"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "They are people in flight, dressed as someone else, and all of them glance at the door. Lisbet Rook lent faces to those who were being hunted, and they walked out through the front. One of the last reflections turns round, and {actor} recognises someone who has a part in the present hunt.",
+              "success": "A nun shaves. An uncle does her hair. {actor} understands: they were wanted people, and Lisbet Rook lent them other people's faces, long enough to go through a gate.",
+              "failure": "The reflections notice that they are being watched, and freeze like children caught in the larder. It is enough: people in hiding, in borrowed faces. {actor} rubs both eyes for a good while.",
+              "critical-failure": "For an hour, {actor} wears the face of a toll clerk. It is not even unpleasant. But that is how it worked: she hid the hunted behind the faces of others, and one had to know how to give them back."
+            },
+            "b": {
+              "auto": "Under every name there is a date, and \"gone through\". Under one of them there is only the date. These were people being hunted, and the actress got them out, in someone else's face."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "On the stairs, everyone checks their own face, casually.",
+        "success": "On the stairs, everyone checks their own face, casually.",
+        "failure": "On the stairs, everyone checks their own face, casually.",
+        "critical-failure": "On the stairs, everyone checks their own face, casually.",
+        "auto": "On the stairs, everyone checks their own face, casually."
+      }
+    },
+    "relic-borrowed-mirror-3": {
+      "nodes": {
+        "start": {
+          "text": "At a crossroads fair, an old man whispers the lines a moment before the puppets speak them. He has been a prompter all his life, and cannot stop. When he sees the mirror, for once, he has nothing to say. The puppets stop, and wait for him.",
+          "options": {
+            "a": "Give him his cue",
+            "b": "Wait for the end of the play"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "\"And then she left,\" {actor} tries, and he goes on, by heart. She lent out her own face, the last time, to a stranger; she never got it back. He tells it so well that the puppets stop, and the fair remembers who asked.",
+              "success": "\"She lent her own face, once, to a woman with two children,\" he says. \"They've never brought it back.\" He was Lisbet Rook's prompter, and he would like to find her, even without.",
+              "failure": "He opens his mouth, and it is a puppet's line that comes out. {actor} waits through a whole act. He was Lisbet Rook's prompter; she disappeared behind someone else's face; he is looking for her.",
+              "critical-failure": "{actor} speaks louder than the puppets, and the fair boos. It takes shelter behind the booth to hear the rest: he was Lisbet Rook's prompter, and she lent her own face, and was left without."
+            },
+            "b": {
+              "auto": "The devil is beaten, the curtain falls. \"She gave her own away, to save someone,\" says the old man then. \"I was her prompter. I'd know her by her voice, but with that I could give it back to her.\""
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Behind the company, the devil gets up, for the next performance, a moment after being told to.",
+        "success": "Behind the company, the devil gets up, for the next performance, a moment after being told to.",
+        "failure": "Behind the company, the devil gets up, for the next performance, a moment after being told to.",
+        "critical-failure": "Behind the company, the devil gets up, for the next performance, a moment after being told to.",
+        "auto": "Behind the company, the devil gets up, for the next performance, a moment after being told to."
+      }
+    },
+    "relic-borrowed-mirror-choice": {
+      "nodes": {
+        "start": {
+          "text": "In a barn made ready for a play, the old prompter has found her, or so he believes: a veiled woman at the back, who knows every line. Lisbet Rook lent faces to the hunted with this mirror, and gave away her own. She does not ask for anything. In the front row, a gentleman with very white gloves has offered to buy the mirror, and the barn as well.",
+          "options": {
+            "keep": "Keep {theRelic}",
+            "give": "Hold the mirror up to her",
+            "destroy": "Destroy {theRelic}",
+            "pass": "Leave it to the troupe, for the next in flight"
+          },
+          "outcomes": {
+            "keep": {
+              "auto": "{actor} keeps it. \"Then use it well,\" says the veiled woman, \"and give them back.\" The reflection is no longer late from that moment on: it is a touch early."
+            },
+            "give": {
+              "auto": "She lifts her veil, looks, and for a long time nothing happens. Then someone of sixty smiles in the glass, and she touches her own cheek. The prompter whispers a line, and this time she forgets hers. The takings go to {actor}."
+            },
+            "destroy": {
+              "auto": "{actor} lets it fall. In every shard there is a different face, and each of them blinks and goes home. The veiled woman laughs softly. She has been without for so long, she says, that it would only have been one more part."
+            },
+            "pass": {
+              "auto": "The troupe hangs it in the cart, between the throne and the dragon. A lad is already waiting behind the barn, out of breath, looking over his shoulder. {actor} leaves by the front, so as not to see who comes out."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "From the barn comes the sound of laughter, a moment before the joke."
+      }
+    },
+    "relic-tale-flute-1": {
+      "nodes": {
+        "start": {
+          "text": "A travelling singer shares the company's fire, and takes the flute without asking, as one takes back one's own spoon. He plays three notes. Every dog in the valley answers, in tune. He looks as surprised as they are.",
+          "options": {
+            "a": "Get him to say where he heard that tune",
+            "b": "Look at the flute while he plays"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} whistles the end of it, and he can no longer pretend. It is a song by Hob Marlin, whose tales are told from coast to coast, and the flute was his. The next day the singer already has a verse about the company, a kind one.",
+              "success": "\"From Hob Marlin,\" he admits. \"Everyone gets their tunes from Hob Marlin. He'd come into a village with this, and before bedtime they'd all be crying, and they'd given him a horse.\"",
+              "failure": "He says that he made it up, and the dogs start again. \"All right, it's Hob Marlin's,\" he admits, blushing. \"That's his flute, everyone's seen it on the signs.\"",
+              "critical-failure": "He takes offence, and leaves with half the supper. The next village already has a song about the company, with a rhyme that is hard to live down. It is signed: \"after Hob Marlin, to whom that flute belonged\"."
+            },
+            "b": {
+              "auto": "Held up to the fire, the bone shows two letters, an H and an M. \"Hob Marlin, the great one,\" says the singer, looking away. \"He never let anyone touch it, and I can see why. It plays by itself.\""
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Far off, a single dog is still holding the last note.",
+        "success": "Far off, a single dog is still holding the last note.",
+        "failure": "Far off, a single dog is still holding the last note.",
+        "critical-failure": "Far off, a single dog is still holding the last note.",
+        "auto": "Far off, a single dog is still holding the last note."
+      }
+    },
+    "relic-tale-flute-2": {
+      "nodes": {
+        "start": {
+          "text": "A deaf old woman keeps an inn called The Horse of Hob Marlin. She is the only one in the region who never liked him. \"People came out of there smiling,\" she says, \"and couldn't remember what they'd come in to complain about.\" She keeps some wax in a drawer, for her customers.",
+          "options": {
+            "a": "Take the wax out, and play softly",
+            "b": "Ask her what people had forgotten"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} plays the forbidden note for a wall, which forgets nothing, but {actor} forgets the name of the inn. So that was it: with that note he took a memory from each listener, and put a tale in its place. In the last one he took, there is news of the adversary.",
+              "success": "It is a very soft note, and afterwards {actor} can no longer remember lunch. In its place there is a tale about a miller's daughter. He took people's memories, and left them stories.",
+              "failure": "{actor} comes round an hour later, sitting in the hen house, smiling, with a story about a talking hen. The old woman shouts the explanation: he took what people knew, and gave them tales.",
+              "critical-failure": "The whole inn forgets to pay, then what an inn is. It takes hours to put everything back in order. That's what he did, shouts the old woman: he took what they knew, and left them fairy tales!"
+            },
+            "b": {
+              "auto": "She counts on her fingers: a stolen field, a drowned man, a lord's visit. He was well paid for it. With the last hole of the flute he took away what people knew, and left them a fine story."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "On the sign, Hob Marlin's horse smiles as well. It is easier to see it now.",
+        "success": "On the sign, Hob Marlin's horse smiles as well. It is easier to see it now.",
+        "failure": "On the sign, Hob Marlin's horse smiles as well. It is easier to see it now.",
+        "critical-failure": "On the sign, Hob Marlin's horse smiles as well. It is easier to see it now.",
+        "auto": "On the sign, Hob Marlin's horse smiles as well. It is easier to see it now."
+      }
+    },
+    "relic-tale-flute-3": {
+      "nodes": {
+        "start": {
+          "text": "A shepherd woman bars the way with her crook, and forty sheep behind her. She has heard the flute from three hills away. \"Someone took something from me with that,\" she says. \"I know the size of it. I don't know what it was.\"",
+          "options": {
+            "a": "Help her feel her way round the gap",
+            "b": "Share the meal with her"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} asks about before, and about after, and in between there is a cradle that she could not explain. She sits down among the sheep, and cries, and it does her good. Then she watches over everyone, and nobody has slept so well for a long time.",
+              "success": "There are two places laid at her table, she says, and always have been. Someone paid Hob Marlin to make her forget whom the second was for. She wants the flute, to play it backwards.",
+              "failure": "It hurts, and she draws back. \"Not like that.\" But she says that she lives alone and cooks for two, and that she would play the thing backwards, if she had it.",
+              "critical-failure": "{actor} asks one question too many, and she hits out, and the sheep follow her lead. She lives alone and cooks for two, she cries, and somebody made her forget why. The whole valley hears about the company."
+            },
+            "b": {
+              "auto": "She sets one place too many without noticing. Then she notices. Hob Marlin came through here, and since then she has been cooking for someone. She would like to play the flute backwards, to see who comes in."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The sheep close ranks behind the company, and one last one takes a good look.",
+        "success": "The sheep close ranks behind the company, and one last one takes a good look.",
+        "failure": "The sheep close ranks behind the company, and one last one takes a good look.",
+        "critical-failure": "The sheep close ranks behind the company, and one last one takes a good look.",
+        "auto": "The sheep close ranks behind the company, and one last one takes a good look."
+      }
+    },
+    "relic-tale-flute-choice": {
+      "nodes": {
+        "start": {
+          "text": "The shepherd has laid the table in the middle of the meadow, for two, as she always does. Hob Marlin the storyteller was paid to steal memories with this flute, and he took from her the person who sat opposite. She would play it backwards if she had it, whatever comes. At the fence, a bailiff with a full purse would rather people went on forgetting.",
+          "options": {
+            "keep": "Keep {theRelic}",
+            "give": "Let the shepherd play it backwards",
+            "destroy": "Destroy {theRelic}",
+            "pass": "Entrust it to the deaf innkeeper"
+          },
+          "outcomes": {
+            "keep": {
+              "auto": "{actor} plays it backwards for her, badly, and it is enough: \"Wat,\" she says, \"his name was Wat.\" The flute stays with the company. It has never been so easy to tell the truth and have it listened to."
+            },
+            "give": {
+              "auto": "She plays, and doors open all over the valley. People remember a field, a face, a debt, and start walking towards the bailiff. She lays down the flute, looks at the chair opposite, and sees who it was for. She gives {actor} the price of ten sheep."
+            },
+            "destroy": {
+              "auto": "{actor} snaps it, and it cries out in a good many voices. A breath goes over the meadow, and into whichever ears it came from. \"Wat,\" says the shepherd, to the empty chair. Nobody will have to forget again."
+            },
+            "pass": {
+              "auto": "The deaf old woman puts it on her mantelpiece, under the horse. She does not hear it, and does not see the point of it. {actor} can think of no safer hands. The shepherd comes there on Sundays, and works it out little by little."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "In the meadow, there are still two plates, and it is no longer a mistake."
+      }
+    },
+    "relic-salt-signet-1": {
+      "nodes": {
+        "start": {
+          "text": "At a tollhouse, the clerk yawns, holds out his hand, and sees the ring. He stands up so quickly that he knocks over his stool. Then he sits down again, very pale, because nobody has stood up for that ring for a long time. The barrier is still down.",
+          "options": {
+            "a": "Say nothing, and tap the ring on the table",
+            "b": "Pay, and ask him why he stood up"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "He gives everything back: the toll, last week's toll, and the name. Garrick Oss, steward of the salt city, whose seal opened every door. {actor} has not said one word.",
+              "success": "\"That's the seal of Garrick Oss, the steward of the salt city,\" he stammers. \"One word under that and any door would open.\" He looks to see whether someone is coming behind the company.",
+              "failure": "He counts the taps, and thinks it is a code. By the time the misunderstanding is cleared up he has told the whole story of his life, in which there is a steward called Garrick Oss, and his seal.",
+              "critical-failure": "He calls the guard. The seal of Garrick Oss, steward of the salt city, has been forbidden for years, and forbidden things are taxed double. It takes the purse to get out of it."
+            },
+            "b": {
+              "auto": "\"Habit,\" he says. \"My father was a guard in the salt city. When Steward Oss went by with that on his finger, one stood up.\" He refuses the coin, looks round, and takes it."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Behind the company, the barrier stays up a good while.",
+        "success": "Behind the company, the barrier stays up a good while.",
+        "failure": "Behind the company, the barrier stays up a good while.",
+        "critical-failure": "Behind the company, the barrier stays up a good while.",
+        "auto": "Behind the company, the barrier stays up a good while."
+      }
+    },
+    "relic-salt-signet-2": {
+      "nodes": {
+        "start": {
+          "text": "In a ruined granary, the doors are still standing, and nothing else. Seven of them, sealed with wax, each with the hand and key. The seventh has been opened from the inside. On the floor, papers have been trodden into the dust.",
+          "options": {
+            "a": "Read what is left of the sealed orders",
+            "b": "Try the ring in the last seal"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Six orders say to keep the grain for the king. The seventh, in the same hand, says to open everything, because the city was starving, and Oss signed. In the margin, a clerk noted who denounced him, and that name is still in use.",
+              "success": "\"Let them in, all of them, and do not count.\" {actor} compares the seals: it is his. The steward opened the king's granaries to a starving city, with this ring.",
+              "failure": "The mice have eaten most of it, which is fair for a granary. One line is left: \"do not count\". {actor} searches the dust for the rest, on all fours, until the back gives out: the steward opened everything.",
+              "critical-failure": "The sixth door, the most solid, chooses that moment to fall. {actor} is underneath, more or less. Under the wax there is still a scrap of order: open to everyone, count nothing, signed Oss."
+            },
+            "b": {
+              "auto": "It fits. The seventh door was opened with this ring, the year of the famine, and there are marks of small feet on the threshold. The steward had let in the whole city, starting with the shortest."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The company leaves through the seventh door, although it could walk round it.",
+        "success": "The company leaves through the seventh door, although it could walk round it.",
+        "failure": "The company leaves through the seventh door, although it could walk round it.",
+        "critical-failure": "The company leaves through the seventh door, although it could walk round it.",
+        "auto": "The company leaves through the seventh door, although it could walk round it."
+      }
+    },
+    "relic-salt-signet-3": {
+      "nodes": {
+        "start": {
+          "text": "A baker has set up her oven on wheels by the road. She gives the company a loaf each, and will not hear of payment. On the crust, instead of a cross, there is a hand holding a key. She looks at people's fingers when they take the bread.",
+          "options": {
+            "a": "Show her the ring",
+            "b": "Eat the bread and praise it"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "She stops kneading. She was six, she was the shortest, and she went in first. {actor} has to try every kind of loaf while she talks of him, and on every loaf she sells from now on she will say who has the ring.",
+              "success": "\"I went in first, I was the shortest,\" says the baker. They hanged him with his keys. She has been stamping her bread with a wooden copy, which is beginning to split, and she would like the real one.",
+              "failure": "She looks at the ring, then at {actor}, and burns a batch. \"It ought to be on bread,\" is all she says. She was a child of the salt city, that much is clear, and he fed her.",
+              "critical-failure": "{actor} shows it as one shows a warrant, and she thinks they have come for the bread. She shouts for help, and help has rolling pins. It is explained later, with apologies: he fed her when she was six, and she wants to stamp her bread with it."
+            },
+            "b": {
+              "auto": "It is salty. Bread without salt is a tax, he used to say. The steward fed her the year of the famine. If she had his ring, she would stamp every loaf with it, and give away one in ten."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The bread stays warm in the packs for longer than bread should.",
+        "success": "The bread stays warm in the packs for longer than bread should.",
+        "failure": "The bread stays warm in the packs for longer than bread should.",
+        "critical-failure": "The bread stays warm in the packs for longer than bread should.",
+        "auto": "The bread stays warm in the packs for longer than bread should."
+      }
+    },
+    "relic-salt-signet-choice": {
+      "nodes": {
+        "start": {
+          "text": "The baker of the salt city has lit her oven, and there is a queue: half of them have nothing to pay with. Steward Garrick Oss opened the king's granaries with this ring when she was a child, and was hanged for it. She has a loaf ready on the board, unmarked, and waits. At the end of the queue, a man from the treasury also waits, with a warrant for the ring and a very good offer.",
+          "options": {
+            "keep": "Keep {theRelic}",
+            "give": "Give it to the baker",
+            "destroy": "Destroy {theRelic}",
+            "pass": "Entrust it to a judge who opens doors"
+          },
+          "outcomes": {
+            "keep": {
+              "auto": "{actor} presses it once into the loaf, and puts it back on. \"Then open some,\" says the baker. The man from the treasury looks at the ring on that hand, and finds that he has read his warrant wrongly."
+            },
+            "give": {
+              "auto": "She stamps the first loaf, then the next, and does not stop until the board is empty. Not one has been counted. The man from the treasury gets his as well, with no salt. {actor} finds the day's takings at the bottom of the bag."
+            },
+            "destroy": {
+              "auto": "{actor} throws it into the oven. It burns yellow, as salt does, and then there is no more seal, nor anyone who can say that he has it. The baker looks into the fire. \"He'd have been tired of doors,\" she says."
+            },
+            "pass": {
+              "auto": "The judge has a small court and a big key ring. She tries the seal on a scrap of paper, and reads the order she has just written: \"Let them in.\" {actor} leaves her to it. She already has a prison in mind."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The smell of bread follows the company as far as the bend in the road."
+      }
+    },
+    "relic-holed-breastplate-1": {
+      "nodes": {
+        "start": {
+          "text": "A smith offers to close the hole for nothing: it offends him. He heats his iron, bends over the breastplate, and puts the iron down again. \"No,\" he says. \"I'm not touching that one.\"",
+          "options": {
+            "a": "Hold out the iron to him again",
+            "b": "Look for an owner's mark under the straps"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "He laughs, then tells whose it is: Sir Aldwin Pell's, the knight of the losing side. Every smith knows the hole, and none has ever closed it. He polishes the rest until it shines, and goes about saying that it is in good hands.",
+              "success": "\"That's Aldwin Pell's hole,\" he says, as one might speak of a church. \"Sir Aldwin Pell. He lost every one of his battles, and he's the only one of them we still talk about.\"",
+              "failure": "He puts the iron away, then the hammer, then the anvil if he could. The name comes from his apprentice: Aldwin Pell, the knight. A master smith does not close that hole, that is all.",
+              "critical-failure": "He takes it for a joke in poor taste, and throws the company out, with comments. The whole street learns that someone wanted to mend Sir Aldwin Pell's breastplate, as if it were a saucepan."
+            },
+            "b": {
+              "auto": "Under the left strap, three letters and a snail: that was his coat of arms. \"Aldwin Pell,\" says the smith. \"Sir Snail. He always got there last, and he stayed.\""
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The smith's hammer strikes three times in the air, as the company goes. It is a salute, apparently.",
+        "success": "The smith's hammer strikes three times in the air, as the company goes. It is a salute, apparently.",
+        "failure": "The smith's hammer strikes three times in the air, as the company goes. It is a salute, apparently.",
+        "critical-failure": "The smith's hammer strikes three times in the air, as the company goes. It is a salute, apparently.",
+        "auto": "The smith's hammer strikes three times in the air, as the company goes. It is a salute, apparently.",
+        "a": {
+          "critical-failure": "From the door, the apprentice makes a little bow to the hole."
+        }
+      }
+    },
+    "relic-holed-breastplate-2": {
+      "nodes": {
+        "start": {
+          "text": "The road crosses an old battlefield, now a field of beet. A ploughman is putting arrowheads in one basket and beets in another. He straightens up when he sees the hole. He seems to be looking for something that fits it.",
+          "options": {
+            "a": "Find the spot where the knight fell",
+            "b": "Help with the beets, and let him talk"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} reads the ground as one reads a face: here the line, there the camp, and between the two, a dip where nothing grows but daisies. He had his back to the enemy, and someone very small was in front of him. The ploughman, who sees everyone go by, saw others digging there not long ago.",
+              "success": "There is a dip with daisies, between the two lines, and {actor} lies down in it to understand. Archers on one side, and on the other, what he was covering. A child, one of the enemy's, who had come to look for a goat.",
+              "failure": "{actor} strides across the field until the boots weigh as much as beets. In the end the ploughman points to the daisies. He stopped an arrow there, meant for a child of the other side.",
+              "critical-failure": "{actor} finds the spot with one foot, along with an old caltrop. The ploughman runs up with vinegar and the story: the knight stopped an arrow there, for a child of the other side."
+            },
+            "b": {
+              "auto": "\"One of our children had come after a goat, and theirs were about to shoot,\" says the ploughman. \"He turned his back on us, that knight, and wrapped himself round her.\" He throws a beet. \"We stopped, after that, both sides.\""
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The ploughman goes round the daisies. He has always gone round them.",
+        "success": "The ploughman goes round the daisies. He has always gone round them.",
+        "failure": "The ploughman goes round the daisies. He has always gone round them.",
+        "critical-failure": "The ploughman goes round the daisies. He has always gone round them.",
+        "auto": "The ploughman goes round the daisies. He has always gone round them."
+      }
+    },
+    "relic-holed-breastplate-3": {
+      "nodes": {
+        "start": {
+          "text": "A big woman with a goat on a string walks up to {actor}, without a word, and lays her palm on the breastplate, inside, where the small hand is. It no longer fits, of course. She stays like that, looking at nothing. The goat seems used to it.",
+          "options": {
+            "a": "Let her lean there as long as she needs",
+            "b": "Tell her his name"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} does not move, and the goat eats a strap. He told her a story, she says at last, so that she would not look, and she tells it: it is about a snail. The whole company sleeps like children after that.",
+              "success": "\"I was the one with the goat,\" she says. She never knew his name. Smiths have been telling her that the breastplate was on the road again, and she would like it for his feast day, which she invented.",
+              "failure": "She takes back her hand as if she had burned it, and says that it is nothing. It takes {actor} a moment to understand that the child was her. Before leaving, she says that she would like to have it, one day.",
+              "critical-failure": "{actor} takes her for a thief and pushes her away, and the goat charges. People come running, and it is all very hard to explain. She was the child, she says, wiping her eyes, and she has been looking for that breastplate for thirty years."
+            },
+            "b": {
+              "auto": "\"Aldwin,\" she repeats, several times, to see how it feels in the mouth. She was the child, and it is the fourth goat of that name, or will be. She would like the breastplate, if one day the company no longer has any use for it."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The goat turns round once more. It has kept a piece of strap.",
+        "success": "The goat turns round once more. It has kept a piece of strap.",
+        "failure": "The goat turns round once more. It has kept a piece of strap.",
+        "critical-failure": "The goat turns round once more. It has kept a piece of strap.",
+        "auto": "The goat turns round once more. It has kept a piece of strap."
+      }
+    },
+    "relic-holed-breastplate-choice": {
+      "nodes": {
+        "start": {
+          "text": "It is the feast of Saint Snail, which only exists in one village, and which a woman with a goat invented. When she was a child, on the enemy's side, the knight Aldwin Pell took an arrow for her, in this breastplate. There is a stand ready for it, with daisies. Behind the benches, a collector of glorious relics has already asked twice if the hole could be made bigger.",
+          "options": {
+            "keep": "Keep {theRelic}",
+            "give": "Put it on the stand, among the daisies",
+            "destroy": "Destroy {theRelic}",
+            "pass": "Entrust it to the smiths"
+          },
+          "outcomes": {
+            "keep": {
+              "auto": "{actor} stays standing by the stand, wearing it, throughout the feast. Children come and put a finger in the hole. \"He'd rather it was out in front,\" says the woman, and ties a daisy to the strap."
+            },
+            "give": {
+              "auto": "She puts it on the stand herself, and lays her hand inside one last time. Then there is a race of snails, which lasts. The village has passed the hat round for {actor}, and people from both sides put something in."
+            },
+            "destroy": {
+              "auto": "{actor} asks for a forge, and the woman nods. It takes an hour, and it gives eleven goat bells. They all ring a little off key, because of the hole, says the smith, though there is no longer one. No one will ever wear it to a war."
+            },
+            "pass": {
+              "auto": "The smiths have a guild hall, and above its hearth an empty nail that no one ever explained. {actor} hangs it there. \"Apprentices will be shown it on their first day,\" says the eldest. \"So they know what a good hole is.\""
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "The snail that came last receives the applause. It is the rule."
+      }
+    },
+    "relic-pardon-pen-1": {
+      "nodes": {
+        "start": {
+          "text": "A public scribe works under an awning, and has run out of ink in the middle of a love letter. He is lent the pen. He finishes the letter, looks at the handwriting, and it is no longer his own. It slants, and the capitals wear hats.",
+          "options": {
+            "a": "Recognise the handwriting",
+            "b": "Leave him the letter to compare"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "A slanting hand, with hats on the letters: {actor} has seen it at the bottom of half the acts in the country. Jory Fenn, clerk of pardons. The scribe keeps the letter as a model, and recommends the company to his clients.",
+              "success": "{actor} has seen those capital letters before, on a royal pardon nailed to an inn wall. It was signed by the king, and written by a certain Jory Fenn, clerk.",
+              "failure": "{actor} suggests a duke, then a bishop, then a duke again. The scribe sighs: it is a clerk's hand. There is even a clerk's name in the flourish, Jory Fenn, for anyone who can read.",
+              "critical-failure": "The pen carries on by itself, and adds to the love letter a paragraph about the client's mother. The scribe loses a client, and the company gains a bad name. It is signed Jory Fenn, clerk of pardons."
+            },
+            "b": {
+              "auto": "He goes through his boxes, and comes back with a yellowed pardon: the same hand, the same hats on the letters. \"Jory Fenn,\" he says. \"He copied out pardons for the king. An entire life of other people's luck.\""
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The love letter leaves with the next cart. It is, all things considered, a very good one.",
+        "success": "The love letter leaves with the next cart. It is, all things considered, a very good one.",
+        "failure": "The love letter leaves with the next cart. It is, all things considered, a very good one.",
+        "critical-failure": "The love letter leaves with the next cart. It is, all things considered, a very good one.",
+        "auto": "The love letter leaves with the next cart. It is, all things considered, a very good one."
+      }
+    },
+    "relic-pardon-pen-2": {
+      "nodes": {
+        "start": {
+          "text": "In the cellar of a former court of justice, the pardons are in crates, and the mice have good taste. {actor} finds one that is dated from a year when there was no king. It is signed all the same. The hand slants, and the capitals wear hats.",
+          "options": {
+            "a": "Sort the real from the false",
+            "b": "Ask the oldest mouse, that is, the caretaker"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "The false ones are the better written, for he takes the trouble to say what the person likes to eat. There are hundreds of them. {actor} also finds a request that was refused, and the name on it has a part in the present hunt.",
+              "success": "Pardons for a stolen loaf, for a poached hare, for a word too many. The king never saw any of them. Jory Fenn forged them all, one a night, with this pen, and the prisons emptied through the cellar.",
+              "failure": "{actor}'s eyes are red by the third crate. True, false, true: the hand is the same. The king did not grant so many, and Fenn had taken it upon himself.",
+              "critical-failure": "A crate gives way, and {actor} disappears under a landslide of mercy. Dug out by the feet, still holding one: signed for the king, on the day after his funeral. Fenn forged pardons."
+            },
+            "b": {
+              "auto": "She has been living down there for so long that she blinks. \"The king pardoned four people. Master Fenn pardoned all the others. He used to say: it only takes ink.\""
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "One pardon has stayed stuck to a boot. It is for a goose.",
+        "success": "One pardon has stayed stuck to a boot. It is for a goose.",
+        "failure": "One pardon has stayed stuck to a boot. It is for a goose.",
+        "critical-failure": "One pardon has stayed stuck to a boot. It is for a goose.",
+        "auto": "One pardon has stayed stuck to a boot. It is for a goose."
+      }
+    },
+    "relic-pardon-pen-3": {
+      "nodes": {
+        "start": {
+          "text": "A very respectable man, with a very respectable wife, invites the company to his table. Between the cheese and the pears, he puts his hands flat on the cloth. \"I was pardoned by mistake,\" he says. \"I killed him. I did do it.\"",
+          "options": {
+            "a": "Ask what he has done since",
+            "b": "Pass him the pears"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Two orphanages, a bridge, a school, and he is still waiting to be caught. {actor} listens to the list, and then to the name of the dead man, which he has never said aloud. He insists on giving up his own beds, and stands watch himself.",
+              "success": "He has built a school, and he counts, and it never comes out even. Someone wrote \"forgive him\" in a slanting hand, and he would like that pen, to write to the widow. He no longer dares use another.",
+              "failure": "He shuts up like a drawer, and offers pears. It is his wife who tells the rest at the door: Fenn's pardon has been hanging in the bedroom for years, and he would like to write with that pen, just one letter.",
+              "critical-failure": "{actor} says \"murderer\", and the word falls in the middle of the pears, in front of the servants. The company soon has a reputation for spoiling dinners. He asks for only one thing, the pen, to write a letter."
+            },
+            "b": {
+              "auto": "He peels one very carefully. Fenn mixed him up with an innocent man of the same name. He has been good ever since, out of fear at first. With that pen, he could at last write to the widow."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "From the road, one can see a lamp at a desk, and someone in front of a blank sheet.",
+        "success": "From the road, one can see a lamp at a desk, and someone in front of a blank sheet.",
+        "failure": "From the road, one can see a lamp at a desk, and someone in front of a blank sheet.",
+        "critical-failure": "From the road, one can see a lamp at a desk, and someone in front of a blank sheet.",
+        "auto": "From the road, one can see a lamp at a desk, and someone in front of a blank sheet."
+      }
+    },
+    "relic-pardon-pen-choice": {
+      "nodes": {
+        "start": {
+          "text": "The man who was pardoned by mistake has put on his black suit, and laid out one sheet of paper. The clerk Jory Fenn forged hundreds of pardons with this pen, and one of them, his own, went to a guilty man. He wants to write to the widow. On the bench outside sit five prisoners in chains, whom a sergeant is taking to the capital, and one of them is asking what day it is.",
+          "options": {
+            "keep": "Keep {theRelic}",
+            "give": "Lend him the pen, for good",
+            "destroy": "Destroy {theRelic}",
+            "pass": "Slip it to the sergeant's young clerk"
+          },
+          "outcomes": {
+            "keep": {
+              "auto": "{actor} dictates nothing, and lends it for an hour. When the letter is sealed, the pen comes back, and it writes better than before: straighter, and quicker to find the right word."
+            },
+            "give": {
+              "auto": "He writes three lines, crosses out two, and begins again until the drop at the tip has gone. It was the last. He looks ten years older, and at peace. He pays {actor} what he had put aside for his defence."
+            },
+            "destroy": {
+              "auto": "{actor} breaks the nib on the table. All the ink it still had comes out at once, and runs over the sheet: it looks like a very long letter. The man reads it to the end. \"Yes,\" he says, \"that's it.\""
+            },
+            "pass": {
+              "auto": "The sergeant's clerk is seventeen, and has a slanting hand. {actor} says to him: \"It only takes ink.\" He turns red, and looks at the bench. A little further on, the company meets five people without chains, in a hurry."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "In the study, someone at last blows out the lamp."
+      }
+    },
+    "relic-notched-bow-1": {
+      "nodes": {
+        "start": {
+          "text": "In a hunters' lodge, conversation stops at the sight of the bow. Someone counts the notches with his lips, gets lost, and crosses himself. Someone else offers a drink to {actor}, from quite far away. In the beam above the fireplace, an arrow has been left where it was.",
+          "options": {
+            "a": "Settle the matter with an arrow",
+            "b": "Accept the drink"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} puts out the candle at the far end of the room, without touching the wax. \"Just like Wynn Hollis, the poacher,\" says the oldest, \"and that's her bow.\" From then on, {actor} is family.",
+              "success": "The arrow goes into the beam, next to a much older one. \"That one's from Wynn Hollis, the poacher,\" they tell {actor}. \"Same bow, same corner, but she was drunk.\"",
+              "failure": "The arrow goes through a ham, and after a silence they cut the ham. \"It takes after Wynn Hollis, the poacher,\" someone says kindly. \"It never liked being shown off.\"",
+              "critical-failure": "The arrow goes through the hat of the master of the house, who was wearing it. Wynn Hollis, he shouts, at least never missed! She was a poacher, it was her bow, and the company is no longer welcome in any lodge."
+            },
+            "b": {
+              "auto": "The drink is followed by a chair, and the chair by a name: Wynn Hollis, poacher. Nobody ever caught her. When someone asks about all those notches, nobody answers. Everyone looks into their glass."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Behind the closed door, they start counting again, in low voices.",
+        "success": "Behind the closed door, they start counting again, in low voices.",
+        "failure": "Behind the closed door, they start counting again, in low voices.",
+        "critical-failure": "Behind the closed door, they start counting again, in low voices.",
+        "auto": "Behind the closed door, they start counting again, in low voices."
+      }
+    },
+    "relic-notched-bow-2": {
+      "nodes": {
+        "start": {
+          "text": "In a hollow oak there is a tin box, and in the box a notebook. \"Second of the month. Big one, on the ridge, alone, he was eating an apple. Notch.\" There are pages of it. It is not about deer.",
+          "options": {
+            "a": "Compare the notebook with the notches",
+            "b": "Go straight to the last page"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} finds the big one with the apple again, thirty pages on, much older, and then again with grandchildren. She drew, aimed, had them, and lowered her bow: a notch for each one spared. In the margins she described them so well that one of today's enemies can be recognised.",
+              "success": "\"Had him, let him go, notch\": it is written everywhere. One only had to turn the page, {actor} realises. The bow counts the men she could have killed, and did not.",
+              "failure": "She wrote as she walked, and it shows. {actor} has ink on the nose by the time it makes sense: they are not those she shot. They are those she let go.",
+              "critical-failure": "There are also bees in the hollow oak. {actor} reads the notebook running, then under water, and it is there that everything becomes clear: a notch for each man spared."
+            },
+            "b": {
+              "auto": "\"The keeper again, singing,\" says one line. \"I had him by the hat, and no.\" And further down: \"They're all going home, and none of them knows it.\" She counted the ones she let live."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The box goes back into the oak. The bees take care of the rest.",
+        "success": "The box goes back into the oak. The bees take care of the rest.",
+        "failure": "The box goes back into the oak. The bees take care of the rest.",
+        "critical-failure": "The box goes back into the oak. The bees take care of the rest.",
+        "auto": "The box goes back into the oak. The bees take care of the rest."
+      }
+    },
+    "relic-notched-bow-3": {
+      "nodes": {
+        "start": {
+          "text": "An old gamekeeper is sitting right in the middle of the path, with his hat on his knees. There is a hole in the hat. He has been waiting for this bow for a long time, he says, and he would rather like to know how he is going to be killed. He does not seem to hold it against anyone.",
+          "options": {
+            "a": "Tell him about the notches",
+            "b": "Sit down beside him"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "He laughs until he coughs, then he looks for his own, and {actor} finds them for him: a whole row of them. He takes everyone home, and takes down the good ham. Then he sings, and he does indeed sing very loud.",
+              "success": "He hunted her for twenty years, and has the hat to prove it. When he understands, he puts it back on, slowly. He would like to finish the last notch for her, he says, since she must have been interrupted.",
+              "failure": "\"Twenty years I was after her,\" he says, turning the hat over and over. \"She'd have told me.\" But he asks what the company means to do with the bow, and he asks twice.",
+              "critical-failure": "{actor} says \"spared\", and he hears \"sparrow\". Twenty years of hunting have not left him in a good mood. Before he understands that she could have killed him any day, he has had time to complain to the whole forest."
+            },
+            "b": {
+              "auto": "After a while he puts a finger through the hole. \"She was good,\" he says, \"to have got the hat and nothing else.\" Then he stops, and he understands, all by himself. He would like to have the bow, just to thank it."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "One can hear him singing for a long time. Wynn Hollis was very patient.",
+        "success": "One can hear him singing for a long time. Wynn Hollis was very patient.",
+        "failure": "One can hear him singing for a long time. Wynn Hollis was very patient.",
+        "critical-failure": "One can hear him singing for a long time. Wynn Hollis was very patient.",
+        "auto": "One can hear him singing for a long time. Wynn Hollis was very patient."
+      }
+    },
+    "relic-notched-bow-choice": {
+      "nodes": {
+        "start": {
+          "text": "The gamekeeper has led the company to a clearing, and to a cross with no name, which he looks after. Wynn Hollis lies there, the poacher he hunted for twenty years, and who had made a notch in her bow each time she let him live. He has his knife with him, for the last one. Two young noblemen on horseback have got wind of it, and would like to have the bow that killed so many.",
+          "options": {
+            "keep": "Keep {theRelic}",
+            "give": "Hand him the bow",
+            "destroy": "Destroy {theRelic}",
+            "pass": "Entrust it to the lodge, above the beam"
+          },
+          "outcomes": {
+            "keep": {
+              "auto": "He finishes the notch, and gives the bow back to {actor}. \"There's still room,\" he says, \"if you look.\" From then on it draws more smoothly, and it no longer trembles at all at the moment of not shooting."
+            },
+            "give": {
+              "auto": "He finishes the notch, and it takes him a long time. Then he aims at the first nobleman's hat, and then lowers the bow. The two riders leave very politely. He laughs like a boy, and gives {actor} twenty years of rewards, which he had never been able to claim."
+            },
+            "destroy": {
+              "auto": "{actor} puts the bow across a knee, and it breaks with a noise of dead wood. The keeper plants the two halves by the cross. \"Yew takes root,\" he says. It is not certain, but nobody argues."
+            },
+            "pass": {
+              "auto": "They hang it over the beam, above the two arrows. A boy asks how many it killed, and the oldest looks at {actor}. \"None,\" he says. There is a silence, and it is a different kind from the last one."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "In the clearing, someone is singing out of tune, and nobody shoots."
+      }
+    },
+    "relic-patched-cloak-1": {
+      "nodes": {
+        "start": {
+          "text": "At a border post, a guard feels the cloak between two fingers. He turns very red. Then he shouts that everything is in order, although he has not searched anyone, and goes and looks at the mountain. His ears are still red from behind.",
+          "options": {
+            "a": "Look for what he found",
+            "b": "Go through before he changes his mind"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Under the collar there is a blue patch with a badly sewn star, and the guard has the same star on his handkerchief. \"It's Mother Quill's cloak, I was seven,\" he whispers to {actor}. The whole post will wave to the company from now on, looking elsewhere.",
+              "success": "There is a blue patch, with a crooked star, and {actor} shows it to him without a word. \"Mother Quill would go over with that on her back,\" says the guard to the mountain. \"I can't tell you what she had underneath.\"",
+              "failure": "{actor} turns the cloak in every direction and finds only crumbs. The guard cannot stand it: let them leave Mother Quill's pockets alone! Then he looks as if he would like to have said nothing.",
+              "critical-failure": "{actor} asks him aloud what is wrong, in front of his captain. The guard has to search everyone after all, down to the boots, and the queue will remember it. He mutters the name while turning out the last bag: Mother Quill."
+            },
+            "b": {
+              "auto": "He catches up with the company at the bend, out of breath, without his helmet. \"It's Mother Quill's, take care of it,\" he says. \"She used to feed us from the pockets.\" And he runs back."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Behind the company, the barrier comes down on someone else.",
+        "success": "Behind the company, the barrier comes down on someone else.",
+        "failure": "Behind the company, the barrier comes down on someone else.",
+        "critical-failure": "Behind the company, the barrier comes down on someone else.",
+        "auto": "Behind the company, the barrier comes down on someone else."
+      }
+    },
+    "relic-patched-cloak-2": {
+      "nodes": {
+        "start": {
+          "text": "A tailor asks to see the cloak from close up. He counts the patches, and his lips move. He is not counting patches. He is saying first names.",
+          "options": {
+            "a": "Slip under the cloak, to see",
+            "b": "Ask him for the names"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Under it one hears hardly anything any more, and there is room for three, provided they are small. She took children across, away from the war, two by two. In the lining {actor} feels a folded paper: the roads she avoided, and why, and it is still true today.",
+              "success": "{actor} disappears so well that the tailor sticks a pin in. It was made for that: children crossing the border under it, away from the war. Each one sewed on a patch on arrival, and he did the green one.",
+              "failure": "{actor} is too big, and sticks out at both ends. It is for children, says the tailor, embarrassed: they crossed under it, and afterwards everyone sewed on their piece. The neck stays stiff for a good while.",
+              "critical-failure": "{actor} gets both feet caught in the hem, and takes down three dummies and a duchess's dress. While everything is being sewn up again, the tailor tells: children crossed under it, away from the war, and each one added a patch."
+            },
+            "b": {
+              "auto": "He gives them, all of them, in order, pointing to the patches. When he gets to the green one, he says \"me\". She took them over the border two at a time, away from the war, and had them sew on arrival, to keep their hands busy."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The tailor has slipped a biscuit into each pocket. It seems to be the custom.",
+        "success": "The tailor has slipped a biscuit into each pocket. It seems to be the custom.",
+        "failure": "The tailor has slipped a biscuit into each pocket. It seems to be the custom.",
+        "critical-failure": "The tailor has slipped a biscuit into each pocket. It seems to be the custom.",
+        "auto": "The tailor has slipped a biscuit into each pocket. It seems to be the custom."
+      }
+    },
+    "relic-patched-cloak-3": {
+      "nodes": {
+        "start": {
+          "text": "A young woman sits by the road, mending a child's coat. There is no child to be seen. She does not look up. \"How many can you still get under it?\" she asks.",
+          "options": {
+            "a": "Find the child without looking for it",
+            "b": "Empty the pockets for the nettles"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "There are several of them, in the ditch, very good at it, and {actor} just puts the bread down on the edge. The young woman watches it disappear, and makes up her mind: she has taken over from Mother Quill. She has a cave, blankets, and soup.",
+              "success": "A clump of nettles sneezes, {actor} says \"bless you\" to it, and the young woman almost smiles. She was the last to cross under that cloak. Now she takes them over herself, and she has only her own coat to do it with.",
+              "failure": "{actor} looks at the ditch a moment too long. The young woman gets up, whistles, and the whole ditch follows her into the wood. She could use it, she says over her shoulder: she takes them across now.",
+              "critical-failure": "{actor} says aloud that there are children in the ditch, and a passing patrol turns round. It takes a good deal of lying to put that right, and the company does not come out of it well. She is the one who takes them over now, she says, very pale, and she needs it more than they do."
+            },
+            "b": {
+              "auto": "Three biscuits, some crumbs, an apple. Small hands come out of the nettles, and say thank you. The young woman threads her needle again. She takes them over now, since Mother Quill's knees gave out, and it is done badly without the cloak."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "When the company turns round, there is no one left by the road, nor in the ditch.",
+        "success": "When the company turns round, there is no one left by the road, nor in the ditch.",
+        "failure": "When the company turns round, there is no one left by the road, nor in the ditch.",
+        "critical-failure": "When the company turns round, there is no one left by the road, nor in the ditch.",
+        "auto": "When the company turns round, there is no one left by the road, nor in the ditch."
+      }
+    },
+    "relic-patched-cloak-choice": {
+      "nodes": {
+        "start": {
+          "text": "The border is at the bottom of the slope, with its torches. The young woman who takes children across has six of them this time, and only her own coat. Mother Quill carried a whole generation over the line under this cloak, away from the war, and she herself was the last. She does not ask again. A smuggler sitting on his barrels says that he knows what such a thing is worth, for brandy.",
+          "options": {
+            "keep": "Keep {theRelic}",
+            "give": "Put it round her shoulders",
+            "destroy": "Destroy {theRelic}",
+            "pass": "Take it back to old Mother Quill"
+          },
+          "outcomes": {
+            "keep": {
+              "auto": "{actor} takes them down under the cloak, two by two, three times, and comes back up alone. The last one sewed on a patch while waiting: it is yellow, and crooked. It has never hidden anyone so well."
+            },
+            "give": {
+              "auto": "She does not say thank you. She counts heads, lifts a flap, and there is no one there any more. Later, on the other side, a light moves six times. The smuggler blows his nose, and pays {actor} for the show with a small barrel, which sells well."
+            },
+            "destroy": {
+              "auto": "{actor} unpicks it, all of it, and everyone helps. It makes six small coats, with room to grow. They go through the gate by the road, holding hands, in the middle of a wedding, and nobody looks at them. There will be no cloak left to steal."
+            },
+            "pass": {
+              "auto": "Mother Quill is by her stove, with her knees under a blanket. She smells the cloak, checks the pockets, and scolds {actor} about the crumbs: there are not enough. The six children eat behind her. She says that she will see to it who gets it next."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "On the slope there are small footprints, going down only.",
+        "pass": {
+          "auto": "Behind the window, someone is already counting stitches."
+        }
+      }
+    },
+    "relic-warm-staff-1": {
+      "nodes": {
+        "start": {
+          "text": "A charcoal burner knows everything there is to know about burnt wood. He takes the staff, sniffs it, licks it, and gives it back. \"That didn't burn,\" he says. \"That drank.\"",
+          "options": {
+            "a": "Ask the fire to say more",
+            "b": "Ask him what drinks fire"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} brings the staff near the kiln, and the flames bow, all of them, on the same side. They used to do that for Sela Brandt, says the charcoal burner, taking off his cap: the fire witch. He will tell it at every kiln in the forest.",
+              "success": "The embers whisper a name, and {actor} repeats it: Sela. \"Brandt,\" adds the charcoal burner, as one finishes someone's sentence. \"A witch, for fires, and we'd send for her when it got away from us.\"",
+              "failure": "The kiln coughs, and {actor} loses both eyebrows. \"It says that it's Sela Brandt's, the fire witch's,\" translates the charcoal burner, who has not had any for years. \"They're fond of her.\"",
+              "critical-failure": "The fire comes to say it in person. {actor} keeps the staff and burns an arm, and the charcoal burner puts butter on it. It is Sela Brandt's, the fire witch's, he explains, and with her they were polite."
+            },
+            "b": {
+              "auto": "\"Nobody, except Sela Brandt,\" he says. \"A little woman, with a cough. She'd plant that in the ground, and the fire went in.\" He puts his hand on the staff again, just to warm it."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Behind the company, the kiln smokes quite straight, as if it were on its best behaviour.",
+        "success": "Behind the company, the kiln smokes quite straight, as if it were on its best behaviour.",
+        "failure": "Behind the company, the kiln smokes quite straight, as if it were on its best behaviour.",
+        "critical-failure": "Behind the company, the kiln smokes quite straight, as if it were on its best behaviour.",
+        "auto": "Behind the company, the kiln smokes quite straight, as if it were on its best behaviour."
+      }
+    },
+    "relic-warm-staff-2": {
+      "nodes": {
+        "start": {
+          "text": "In a healer's garden, the staff begins to hum. The healer listens, with her head on one side, then sets down her watering can. \"There's a town in there,\" she says. She does not look frightened, only curious.",
+          "options": {
+            "a": "Listen with her, forehead against the wood",
+            "b": "Water it"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Bells, then a whole street shouting, and {actor} sees it: the great fire of Orvane, with the gates locked. Sela Brandt planted her staff in the square and drank it all, roofs, sky and all. She also saw who had locked the gates, and {actor} sees them too.",
+              "success": "{actor} hears bells, then a roaring, and then a little cough. A town was on fire, and she drank the fire, all of it, in one go. It is still in there, and it is what keeps the wood warm.",
+              "failure": "There is so much noise that {actor} hears nothing for hours. The healer writes it down on a slate: she drank the fire of a whole town. It is in there, do not drop it.",
+              "critical-failure": "{actor} leans too hard, and the staff hiccups. It costs the healer her lettuces. In the steam, one can see for a moment a town in flames, a little woman who drinks, and then nothing but a town."
+            },
+            "b": {
+              "auto": "It sighs, like a horse, and the healer nods. \"Sela Brandt drank the fire of Orvane, when the gates were locked, the whole town,\" she says. \"She coughed for three days, and then she stopped coughing.\" She waters it again."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "A row of peas has flowered, along the path the staff took.",
+        "success": "A row of peas has flowered, along the path the staff took.",
+        "failure": "A row of peas has flowered, along the path the staff took.",
+        "critical-failure": "A row of peas has flowered, along the path the staff took.",
+        "auto": "A row of peas has flowered, along the path the staff took."
+      }
+    },
+    "relic-warm-staff-3": {
+      "nodes": {
+        "start": {
+          "text": "Three people in Sunday clothes have come a long way on foot: a mayor, a nun and a chimney sweep. They have a speech, a cushion, and they cannot agree on who should begin. On the cushion, there is a hollow, long and narrow. They all look at the staff.",
+          "options": {
+            "a": "Make them speak one at a time",
+            "b": "Hear the whole speech"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} starts with the sweep, who talks the least: the town that did not burn is called Orvane. It has a square, a hole in the middle, and wants its staff back to put in it. They had also brought money, in case, and they leave it, out of relief.",
+              "success": "They come from Orvane, which did not burn. There is still the hole in the square where she had planted it, and children leave flowers there. A hole is not much, says the mayor, and they would like to have the staff.",
+              "failure": "They all start at once, then all stop. The cushion explains it best, in gold thread: it is for the staff, \"To Sela Brandt, the town of Orvane\". They will come back, once they have rehearsed.",
+              "critical-failure": "{actor} asks for a contribution to the discussion, and they take it literally: it is they who present a bill, for the journey, the cushion and the hats. The town that did not burn wants its staff, and counts its pennies."
+            },
+            "b": {
+              "auto": "It lasts. There are eleven \"whereases\". What it comes to is that the town of Orvane did not burn, that it knows whom it owes that to, and that it has a hole in its square, where the staff used to stand."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "One can hear them practising on the road, all three, at the same time.",
+        "success": "One can hear them practising on the road, all three, at the same time.",
+        "failure": "One can hear them practising on the road, all three, at the same time.",
+        "critical-failure": "One can hear them practising on the road, all three, at the same time.",
+        "auto": "One can hear them practising on the road, all three, at the same time."
+      }
+    },
+    "relic-warm-staff-choice": {
+      "nodes": {
+        "start": {
+          "text": "The square of Orvane is full of people, and no one is making a sound. In the middle there is a hole, with flowers round it. Here Sela Brandt planted this staff and drank the fire of the whole town, and died of it. The staff is hot now, almost too hot to hold. A fire-raiser by trade, well dressed, observes to {actor} that a whole town is in there, and that it could be let out elsewhere.",
+          "options": {
+            "keep": "Keep {theRelic}",
+            "give": "Plant it in the hole in the square",
+            "destroy": "Destroy {theRelic}",
+            "pass": "Entrust it to the healer with the garden"
+          },
+          "outcomes": {
+            "keep": {
+              "auto": "{actor} plants it, waits, and pulls it out again. In the hole there is a small flame, a very well-behaved one, and the whole square comes and lights its lamps at it. The staff stays with {actor}, lighter, and quicker to obey."
+            },
+            "give": {
+              "auto": "It goes in as if it had never left. A leaf comes out at the top, then another. The mayor drops her speech. That winter, no one in Orvane will need to buy wood, and the town makes {actor} a present of what it saves."
+            },
+            "destroy": {
+              "auto": "{actor} breaks it over the fountain. The fire comes out all at once, straight up, and for a moment there is a burning town in the sky, very beautiful, which does not burn anyone. Then it goes out. Someone gives a little cough, and it is not anyone in the square."
+            },
+            "pass": {
+              "auto": "The healer props it up between the peas and the beans. \"It needs to be in the damp,\" she tells {actor}, \"and to be talked to.\" It hums. In Orvane they are disappointed, then they send her some seeds."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "All the chimneys of Orvane are smoking at once, gently."
+      }
+    },
+    "relic-find-cart": {
+      "nodes": {
+        "start": {
+          "text": "A cart lies on its side, and has done for years: a hedge has grown through one wheel. Nobody has touched the load, which is odd. Among the rotten crates there is one good one, nailed shut on all sides. Someone has chalked on the lid: \"Not mine.\"",
+          "options": {
+            "a": "Prise the lid off",
+            "b": "Leave it: it says so on the lid"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "The lid comes off whole, and {actor} puts it aside to use as a table. Inside, in good straw, lies {aRelic}. There are a few coins at the bottom as well, for whoever took the trouble.",
+              "success": "The last nail gives way with a sigh. In the straw lies {aRelic}, and nothing else. {actor} looks round to see whether someone is laughing behind the hedge.",
+              "failure": "The crate has been nailed by someone who meant it. {actor} breaks a good stick on it, then a less good one, and it gives in only at nightfall. In the straw lies {aRelic}.",
+              "critical-failure": "The cart chooses that moment to finish tipping over. {actor} gets an arm out in time, more or less, and the crate slides down into the ditch and out of reach."
+            },
+            "b": {
+              "auto": "If it is not theirs, it is not the company's either. Someone straightens the crate all the same, so that it can wait in comfort."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The hedge closes behind the company like a door.",
+        "success": "The hedge closes behind the company like a door.",
+        "failure": "The hedge closes behind the company like a door.",
+        "critical-failure": "The hedge closes behind the company like a door.",
+        "auto": "The hedge closes behind the company like a door."
+      }
+    },
+    "relic-find-pedlar": {
+      "nodes": {
+        "start": {
+          "text": "A pedlar has spread everything he owns on a blanket, and everything has a price except one bundle, pushed to the edge with a foot. Customers step round it. He does not want to talk about it. He would, however, be very happy to lose at dice.",
+          "options": {
+            "a": "Play him for the bundle",
+            "b": "Buy something else from him"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "He loses with great application, and then loses his coins too, from sheer relief. In the bundle there is {aRelic}. {actor} has never seen anyone so pleased to be ruined.",
+              "success": "He throws badly on purpose, and {actor} pretends not to notice. In the bundle there is {aRelic}. He folds his blanket before anyone can change their mind.",
+              "failure": "He tries hard to lose, and wins every throw. {actor} pays, and he apologises. Then he slips the bundle into the bags all the same, and runs: in it there is {aRelic}.",
+              "critical-failure": "He wins, wins again, and bursts into tears. People gather round. {actor} leaves him a full purse and the wretched bundle, which he pushes back with his foot."
+            },
+            "b": {
+              "auto": "He sells the company some very decent dried fruit. He throws in the string, the bag and his good wishes, but not a word about the bundle."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "When the company turns round, the pedlar is already far away, and walking lightly.",
+        "success": "When the company turns round, the pedlar is already far away, and walking lightly.",
+        "failure": "When the company turns round, the pedlar is already far away, and walking lightly.",
+        "critical-failure": "When the company turns round, the pedlar is already far away, and walking lightly.",
+        "auto": "When the company turns round, the pedlar is already far away, and walking lightly."
+      }
+    },
+    "relic-find-notary": {
+      "nodes": {
+        "start": {
+          "text": "A notary's messenger has been looking for someone for so long that his boots have been resoled three times. The name on his parcel has been washed away by rain. There is still the description: \"a traveller, who will know what to do with it\". He looks at the company with the last of his hope.",
+          "options": {
+            "a": "Be the person he is looking for",
+            "b": "Tell him the truth"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} asks what took him so long. He could weep. He has the receipt signed, hands over the parcel and the rest of his provisions, and goes home: in the paper there is {aRelic}.",
+              "success": "\"I might know what to do with it,\" says {actor}, which is not even a lie. The messenger decides that this will do. In the paper there is {aRelic}.",
+              "failure": "He asks one question, just one, about an aunt. {actor} gets the aunt wrong. He sighs, looks at his boots, and names a sum for closing his eyes: in the paper there is {aRelic}.",
+              "critical-failure": "He believes it so well that he starts reading the will aloud. There are debts, and people listening. It takes a long time to stop being the heir, and the company leaves by the back."
+            },
+            "b": {
+              "auto": "He nods. He had thought as much. He is so touched to have been told the truth that he speaks well of the company at every door he knocks on."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "His boots can still be heard for a while, then they too get tired.",
+        "success": "His boots can still be heard for a while, then they too get tired.",
+        "failure": "His boots can still be heard for a while, then they too get tired.",
+        "critical-failure": "His boots can still be heard for a while, then they too get tired.",
+        "auto": "His boots can still be heard for a while, then they too get tired."
+      }
+    },
+    "relic-find-well": {
+      "nodes": {
+        "start": {
+          "text": "A village well has been closed with a slab, and the slab with a chain. The people fetch their water much further away. They say that there is nothing wrong with it. They also say that something was thrown in there, one day, so as not to have it in the house any more.",
+          "options": {
+            "a": "Go down on a rope",
+            "b": "Leave the well alone"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} touches the bottom, gropes about, and comes up with {aRelic}. The water starts to run clear almost at once. The village draws a first bucket and drinks to the company's health.",
+              "success": "At the bottom it is dry, cold, and very quiet. {actor} gives two tugs on the rope and comes up with {aRelic}. The people step back, politely.",
+              "failure": "The rope is too short by the height of a person, and {actor} has to let go. It takes the rest of the day, and every belt in the company, to come up again with {aRelic}.",
+              "critical-failure": "The edge of the well crumbles, and {actor} makes the last part of the journey rather fast. The bottom is hard, and empty. The village closes everything up again, with a second chain."
+            },
+            "b": {
+              "auto": "People do not close a well for fun. The company helps carry water for the last few houses, and gets paid in bread."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "From the last house, someone watches the company until it is out of sight.",
+        "success": "From the last house, someone watches the company until it is out of sight.",
+        "failure": "From the last house, someone watches the company until it is out of sight.",
+        "critical-failure": "From the last house, someone watches the company until it is out of sight.",
+        "auto": "From the last house, someone watches the company until it is out of sight."
+      }
+    },
+    "relic-kept-visit": {
+      "nodes": {
+        "start": {
+          "text": "{Seeker} is waiting by the roadside, and has come a long way to be there. It is not to ask again. It is only to see {theRelic} one more time, and to see who is carrying it. There is a pause, and it is {actor} who has to fill it.",
+          "options": {
+            "a": "Tell what it has done since",
+            "b": "Hand it over, for a moment"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} tells everything, without polishing it, including the time it nearly ended in a ditch. That gets a laugh, and then a long nod. People will hear that {theRelic} is in good hands.",
+              "success": "The story holds together, and it is a rather good one. There are questions, precise ones, and {actor} has the answers. In the end, nothing remains to be said, and that is what was hoped for.",
+              "failure": "{actor} looks for a fine deed to tell, and cannot think of one in time. The silence comes back and settles in. \"I see,\" is the answer.",
+              "critical-failure": "{actor} says \"it's only an object\". It would have been better to say nothing. That sentence will go round the country, on foot, and it will get there first."
+            },
+            "b": {
+              "auto": "It is held for a moment, turned over, weighed. Then it is given back. The company shares its meal, and that day no one is in a hurry to leave."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "At the bend, there is a wave. It is not certain whom it is for.",
+        "success": "At the bend, there is a wave. It is not certain whom it is for.",
+        "failure": "At the bend, there is a wave. It is not certain whom it is for.",
+        "critical-failure": "At the bend, there is a wave. It is not certain whom it is for.",
+        "auto": "At the bend, there is a wave. It is not certain whom it is for."
+      }
+    },
+    "relic-kept-monks": {
+      "nodes": {
+        "start": {
+          "text": "Two pilgrims have been walking with the company since the last crossroads. They pray at odd moments, and never the same prayer. They have a great deal of admiration for {theRelic}. One of them asks {actor}, very gently, how much it weighs.",
+          "options": {
+            "a": "Watch their hands",
+            "b": "Let them carry a heavy bag"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "There are four hands, and one of them is already in the bag. {actor} catches it by the wrist and shakes it: three purses fall out, none of which belong to a pilgrim. They leave without asking for a blessing.",
+              "success": "{actor} moves the bag to the other shoulder just when it is needed. A hand closes on nothing. The two pilgrims remember a shrine that they absolutely have to see, in the other direction.",
+              "failure": "{actor} watches the wrong one for the whole way. When the other one bids farewell, he is a good deal fatter than before. It was only the bread, fortunately.",
+              "critical-failure": "They had been counting on being watched. While {actor} stares at their hands, the purse leaves by way of a foot. One thing remains: {theRelic} is still there, and that is a very small comfort."
+            },
+            "b": {
+              "auto": "They are given the bag of cooking pots, with a wink. They run very well, for pilgrims. The company finds the pots a little further on, then a sandal, then nothing."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Someone suggests saying a prayer. No one can remember one.",
+        "success": "Someone suggests saying a prayer. No one can remember one.",
+        "failure": "Someone suggests saying a prayer. No one can remember one.",
+        "critical-failure": "Someone suggests saying a prayer. No one can remember one.",
+        "auto": "Someone suggests saying a prayer. No one can remember one."
+      }
+    },
+    "relic-returned-welcome": {
+      "nodes": {
+        "start": {
+          "text": "The company is asked who it is at the door of a farm, and it answers. The door closes, then opens wide. It seems that {seeker} has been this way, and has told the story of {theRelic} to everyone. There are already plates on the table.",
+          "options": {
+            "a": "Tell it again, from the start",
+            "b": "Sit down and eat"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} tells it as it happened, and the grandmother corrects the details. When it is over, people want to pay with a story of their own. There is someone in it whom the company has been looking for.",
+              "success": "The children ask for the end twice. A neighbour, who came for salt, stays, and lets slip something useful about the road. {actor} did not even have to ask.",
+              "failure": "The version that is told here is better: there is a storm in it. {actor} cannot compete. They are kind, and serve more soup.",
+              "critical-failure": "{actor} adds a dragon. No one here had heard of the dragon, and the grandmother puts down her spoon. From then on people wonder about the rest as well."
+            },
+            "b": {
+              "auto": "It is good, and there is plenty of it. When the company gets up, the bags have been filled, and no one admits to it. The dog comes with them as far as the gate."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Behind them, someone has begun telling the story again.",
+        "success": "Behind them, someone has begun telling the story again.",
+        "failure": "Behind them, someone has begun telling the story again.",
+        "critical-failure": "Behind them, someone has begun telling the story again.",
+        "auto": "Behind them, someone has begun telling the story again."
+      }
+    },
+    "relic-returned-parcel": {
+      "nodes": {
+        "start": {
+          "text": "A boy has been running after the company since the morning, with a parcel under his arm. He has been told to give it to \"the ones who gave it back\". He recites his message in one breath: it comes from {seeker}. Then he adds, because he is honest, that he has eaten one of the biscuits.",
+          "options": {
+            "a": "Look at what is under the biscuits",
+            "b": "Share the parcel with the boy"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Under the biscuits there is a cloth, and under the cloth {actor} finds a purse and a letter. The letter only says \"still\". It is not clear what it means, and it is perfectly clear.",
+              "success": "There is a letter, folded very small. It gives news of {theRelic}, as one gives news of a cousin. {actor} reads it aloud twice, the second time for the boy.",
+              "failure": "Under the biscuits there are other biscuits. {actor} goes right to the bottom, from thoroughness. It is a long afternoon for the stomach.",
+              "critical-failure": "{actor} unfolds everything so thoroughly that the wind takes the letter. The boy, the dog and {actor} run after it, across three fields. It ends up in a stream, and it had surely been a beautiful one."
+            },
+            "b": {
+              "auto": "He does not say no. He tells them all about his village, his sister, and a frog. He goes off with an answer to take back, which he repeats so as not to lose it."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "He turns round to wave, and walks into a tree.",
+        "success": "He turns round to wave, and walks into a tree.",
+        "failure": "He turns round to wave, and walks into a tree.",
+        "critical-failure": "He turns round to wave, and walks into a tree.",
+        "auto": "He turns round to wave, and walks into a tree."
+      }
+    },
+    "relic-destroyed-buyer": {
+      "nodes": {
+        "start": {
+          "text": "A gentleman in a carriage has the company stopped by his coachman. He has bought {theRelic}. He has paid for it, he has a receipt, and an empty glass case that cost him a great deal. He would like to be told that it is not true.",
+          "options": {
+            "a": "Sell him what is left of it",
+            "b": "Tell him that it is true"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} finds a splinter at the bottom of the bag, looks at it for a long time, and very nearly does not sell it. He pays, trembling. It was a piece of a spoon.",
+              "success": "He is told about the end, with gestures. He notes it all down, and it consoles him: an empty case with a good story is still a collection. {actor} gets a tip for it.",
+              "failure": "He has a magnifying glass, and knows how to use it. \"That is a chicken bone,\" he says to {actor}. He does not even get angry, and that is worse.",
+              "critical-failure": "He has a lawyer in the carriage. There is talk of damages, of glass, of velvet. {actor} pays for the velvet, so as not to hear about the rest."
+            },
+            "b": {
+              "auto": "He goes quite pale, closes the window, then opens it again. He asks whether it was beautiful, at least. They tell him that it was. He sets off again more slowly than he came."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "On the back of the carriage, an empty glass case sways and shines.",
+        "success": "On the back of the carriage, an empty glass case sways and shines.",
+        "failure": "On the back of the carriage, an empty glass case sways and shines.",
+        "critical-failure": "On the back of the carriage, an empty glass case sways and shines.",
+        "auto": "On the back of the carriage, an empty glass case sways and shines."
+      }
+    },
+    "relic-destroyed-dream": {
+      "nodes": {
+        "start": {
+          "text": "Since the last halt, {actor} has been reaching for something that is no longer there. The hand goes out by itself, and closes on nothing. It is the place where {theRelic} used to be. Beside the path, at that moment, there is a flat stone, and room to sit down.",
+          "options": {
+            "a": "Say what it was like, and have done",
+            "b": "Put a pebble in its place"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "It takes ten sentences, and by the last one {actor} is smiling. The others had been waiting for this without saying so. That night, everyone sleeps as one does after moving house.",
+              "success": "{actor} describes it to the very end, down to the smell. When it has been said, it is said. The hand stays where it belongs.",
+              "failure": "The words do not come, or they come crooked. {actor} gives up in the middle of a sentence. It will come back, one day, in the middle of something else.",
+              "critical-failure": "{actor} goes over it all again, and wonders aloud whether it was right. No one knows. It is a question that weighs more than what it replaced."
+            },
+            "b": {
+              "auto": "Someone chooses it round, someone else thinks it too grey. They end up with one that everybody likes. It is of no use, and {actor} keeps it."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The stone is left warm behind them, with room for someone else.",
+        "success": "The stone is left warm behind them, with room for someone else.",
+        "failure": "The stone is left warm behind them, with room for someone else.",
+        "critical-failure": "The stone is left warm behind them, with room for someone else.",
+        "auto": "The stone is left warm behind them, with room for someone else."
+      }
+    },
+    "relic-passed-news": {
+      "nodes": {
+        "start": {
+          "text": "Two travellers are arguing at a fork in the road, and take the company as witness. One of them has seen {theRelic} with his own eyes. The other says that it does not exist, that it is a tale for the winter. Neither of them has any idea whom they are talking to.",
+          "options": {
+            "a": "Agree with both of them",
+            "b": "Say that it is true"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} nods so well that they talk to be the first to convince. In an hour the company learns a good many things: who came to see it, and who, that same day, was asking for news of the company.",
+              "success": "\"It exists, for those who have seen it,\" says {actor}. Both are satisfied. The one who has seen it also saw something else on the way, and gives it away for nothing.",
+              "failure": "They turn against {actor} together, which reconciles them. They go off arm in arm. The company never finds out whether it exists.",
+              "critical-failure": "{actor} says one word too many, and they understand. The whole road knows by the next inn, with a sum of money attached. From now on people look at the company's bags before looking at its faces."
+            },
+            "b": {
+              "auto": "They do not believe it. The company laughs about it for a good while, further on. There are things one is glad to have done, and that nobody will believe."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "At the fork, the argument has started again, about the weather.",
+        "success": "At the fork, the argument has started again, about the weather.",
+        "failure": "At the fork, the argument has started again, about the weather.",
+        "critical-failure": "At the fork, the argument has started again, about the weather.",
+        "auto": "At the fork, the argument has started again, about the weather."
+      }
+    },
+    "relic-passed-advice": {
+      "nodes": {
+        "start": {
+          "text": "A very young messenger has brought a question, and has learned it by heart. It is about {theRelic}: those who look after it now are not sure they are doing it properly. Should it be shown? Should it be used? They thought that the company would know.",
+          "options": {
+            "a": "Answer seriously",
+            "b": "Tell her that they are doing it well"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} answers with a single sentence, and it is the right one. The messenger repeats it with her eyes closed. In a year it will be a proverb, and people will say where it comes from.",
+              "success": "\"When someone needs it, and not before,\" says {actor}. She counts the words on her fingers. She has room for them all.",
+              "failure": "{actor} starts well, then qualifies, then goes back over it. The messenger looks more and more unhappy. She will say that the company is thinking about it.",
+              "critical-failure": "{actor} makes a joke. The messenger learns it by heart, very conscientiously, and leaves before anyone can catch her. Over there, they are going to do exactly that."
+            },
+            "b": {
+              "auto": "She breathes out, as if she had been holding her breath since she left. She stays for the meal, and falls asleep against a bag. The company lets her sleep, and rests too."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "She can be heard reciting for a long time, moving her head in time.",
+        "success": "She can be heard reciting for a long time, moving her head in time.",
+        "failure": "She can be heard reciting for a long time, moving her head in time.",
+        "critical-failure": "She can be heard reciting for a long time, moving her head in time.",
+        "auto": "She can be heard reciting for a long time, moving her head in time."
+      }
+    },
+    "relic-seen-stall": {
+      "nodes": {
+        "start": {
+          "text": "On a trestle table, between a stuffed owl and a box of keys, lies {theRelic}. It has been polished, and it does not suit it. The dealer has not recognised the company, or pretends not to. He says that it comes from a very old family.",
+          "options": {
+            "a": "Talk him round",
+            "b": "Let it go to someone else"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} tells him the story of the very old family, all of it. He goes red, then wraps the thing up himself. The people round about applaud a little.",
+              "success": "He argues for form's sake. {actor} points out a certain mark, in a certain place, that only its bearer could know about. He sighs, and gives it back: he has had it for so little time.",
+              "failure": "He has papers, which are false, and very beautiful. {actor} has none, and the owl looks on. The company has to leave the thing where it is.",
+              "critical-failure": "He shouts \"thief\" before {actor} does. It is only a matter of who starts, and he has a good voice. By the time everything has been explained, the table has gone, owl and all."
+            },
+            "b": {
+              "auto": "Someone stops in front of it, a customer, and looks at it in the right way. The company says nothing. Some things are only passing through."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The owl watches the company go, with one glass eye.",
+        "success": "The owl watches the company go, with one glass eye.",
+        "failure": "The owl watches the company go, with one glass eye.",
+        "critical-failure": "The owl watches the company go, with one glass eye.",
+        "auto": "The owl watches the company go, with one glass eye."
+      }
+    },
+    "relic-seen-cards": {
+      "nodes": {
+        "start": {
+          "text": "Five people are playing cards on a barrel, and on the barrel, among the coins, someone has put {theRelic}. It has already changed hands twice since it was laid there. Nobody knows what it is. There is an empty stool.",
+          "options": {
+            "a": "Take the stool",
+            "b": "Leave them to their game"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} loses three hands with a great deal of naturalness. On the fourth one everything is on the barrel. Everything leaves the barrel, and five people look at their fingers.",
+              "success": "The game goes on so long that they change candles. {actor} does not win much, only what was wanted. The others hardly notice: they were playing for the coins.",
+              "failure": "{actor} has good cards, and someone has better ones. It leaves in a stranger's pocket. The stranger whistles as he goes, and that is hard to listen to.",
+              "critical-failure": "There were two aces of coins in the pack, and {actor} had the wrong one. The barrel is overturned, everyone picks up what they can. When calm returns, there is nothing left but the stool."
+            },
+            "b": {
+              "auto": "It has always gone from hand to hand, after all. The company watches one round, then another. Then it walks on, with nothing more in its bags, or less."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Behind them someone says \"cut\", and someone sighs.",
+        "success": "Behind them someone says \"cut\", and someone sighs.",
+        "failure": "Behind them someone says \"cut\", and someone sighs.",
+        "critical-failure": "Behind them someone says \"cut\", and someone sighs.",
+        "auto": "Behind them someone says \"cut\", and someone sighs."
+      }
+    },
+    "relic-seen-wedding": {
+      "nodes": {
+        "start": {
+          "text": "A wedding is going by, with violins and a donkey. In front of everyone, carried on a cushion like the finest of the gifts, comes {theRelic}. The bride's father bought it from a passer-by. He is so proud of it that he shows it to the trees.",
+          "options": {
+            "a": "Have a word with the bride",
+            "b": "Let them have it"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "She listens, and then laughs until her crown is crooked. She had asked for saucepans. She puts it into {actor}'s arms, with half a cake, and tells her father that it flew away.",
+              "success": "She does not hesitate for long. One should not start with something that belongs to someone else, she says. {actor} dances once with the father, and that settles it.",
+              "failure": "The violins start again at the wrong moment. The bride smiles, nods, and has not heard a word. {actor} is left at the roadside with a flower.",
+              "critical-failure": "{actor} says it a little loudly, and the music stops. A wedding does not like the word \"stolen\". The company is walked back to the crossroads, by all the cousins."
+            },
+            "b": {
+              "auto": "It has seen sadder things than a wedding. The company takes off its hats and lets it pass. Someone gives them cake, as to everyone."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "The donkey brings up the rear. It has flowers in its ears, and an opinion.",
+        "success": "The donkey brings up the rear. It has flowers in its ears, and an opinion.",
+        "failure": "The donkey brings up the rear. It has flowers in its ears, and an opinion.",
+        "critical-failure": "The donkey brings up the rear. It has flowers in its ears, and an opinion.",
+        "auto": "The donkey brings up the rear. It has flowers in its ears, and an opinion."
+      }
+    },
+    "trace-relic-keeper": {
+      "nodes": {
+        "start": {
+          "text": "In this house, there is one object that is dusted before all the others: {theRelic}. The woman who looks after it tells its story to anyone who sits down. It was entrusted to the house, she says, by people passing through, and she has kept their name: {oldCompany}. She looks at the company's boots, then at their bags. \"It wasn't made for staying indoors,\" she adds.",
+          "options": {
+            "a": "Offer to take it back on the road",
+            "b": "Sit down and listen"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} promises nothing, and that is what she was waiting for. She takes it down, wipes it one last time, and says to it: \"Be good.\" It is placed in the hands of {actor}, and the whole street comes to its doors.",
+              "success": "She thinks about it for the length of a pot of tea. \"They'd have said yes,\" she decides. {actor} leaves with it, wrapped in a tea towel that will have to be brought back.",
+              "failure": "She smiles, and it is a no. \"Not today,\" she says to {actor}. It goes back to its place, and she straightens it by a finger's breadth.",
+              "critical-failure": "{actor} holds out a hand too soon. She gives it a duster. When the whole house has been done, from the attic to the cellar, the answer is still no."
+            },
+            "b": {
+              "auto": "She tells it well, with silences in the right places. There are people in it who had a choice, and who made it. The tea gets cold, and no one minds."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "From the street, one can see the lamp she lights in front of the place where it stands.",
+        "success": "From the street, one can see the lamp she lights in front of the place where it stands.",
+        "failure": "From the street, one can see the lamp she lights in front of the place where it stands.",
+        "critical-failure": "From the street, one can see the lamp she lights in front of the place where it stands.",
+        "auto": "From the street, one can see the lamp she lights in front of the place where it stands."
+      }
+    },
+    "trace-relic-box": {
+      "nodes": {
+        "start": {
+          "text": "A child sits on the steps with a long box on her knees, and lets people look inside for nothing. In the box there is {theRelic}. Her family has been keeping it, because some travellers asked them to one day: {oldCompany}, says the lid. She has one rule. You have to say something true first.",
+          "options": {
+            "a": "Say something true",
+            "b": "Only look"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} says it in a low voice, and the others hear it all the same. The child closes the box and gives it to {actor}, just like that. \"They said I'd know,\" she explains.",
+              "success": "It is a small truth, but it is a good one. She goes in to ask her grandmother, and comes out with the box and a jar of jam. \"You have to use it,\" she says to {actor}, about both.",
+              "failure": "\"That's not true,\" says the child at once. {actor} tries again, and it is even less so. She lets them look anyway, because they came a long way.",
+              "critical-failure": "{actor} says something true about the grandmother's hat, and the grandmother is at the window. The box closes. So does the window, and the whole street has heard."
+            },
+            "b": {
+              "auto": "Everyone has a turn, and everyone says something true. Some of them are funny. Nobody comes away from it quite the same, and the child thanks them, very seriously."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "On the steps, someone else has already sat down, and is thinking.",
+        "success": "On the steps, someone else has already sat down, and is thinking.",
+        "failure": "On the steps, someone else has already sat down, and is thinking.",
+        "critical-failure": "On the steps, someone else has already sat down, and is thinking.",
+        "auto": "On the steps, someone else has already sat down, and is thinking."
+      }
+    }
+  },
+  "narrator": {
+    "announce-relic-heir": [
+      "{actor} takes up what the fallen left behind: {theRelic}. It is lighter than it looks, or heavier, depending on the day.",
+      "Someone had to carry it from now on, and it is {actor} who picks it up: {theRelic}. Nobody makes a speech."
+    ],
+    "announce-relic-gone-with": [
+      "A bag has left with its owner, and in the bag there was {theRelic}. The company thinks of it a little late.",
+      "One place is empty by the fire, and one thing is missing from the bags: {theRelic}. The story will go on elsewhere, without the company."
+    ],
+    "announce-relic-lost": [
+      "From now on, someone else has {theRelic}, and probably has no idea what it is. Things like that seldom stay quiet for long.",
+      "The bag is lighter, and nobody is glad of it: {theRelic} has gone its own way. It had already changed hands before."
+    ],
+    "announce-relic-gone": [
+      "Nothing is left of it that could be mended: {theRelic} will not tell the rest of its story. The company keeps what it had learned.",
+      "The pieces are too small, and too many. This was {theRelic}, and there will be no other."
+    ]
+  },
+  "status": {
+    "carried": "{name} carries it.",
+    "captive": "{name} had it when the cell door closed.",
+    "lost": "It is in other hands. Nobody in the company knows whose.",
+    "kept": "The company chose to keep it, knowing where it came from.",
+    "inherited": "Others learned its story before this company. It came with the promise to use it.",
+    "returned": "It has been given back.",
+    "destroyed": "It no longer exists, and that was a choice.",
+    "passed": "It has been entrusted to other hands, for others after them.",
+    "gone": "It is gone, and what it still had to tell went with it.",
+    "letgo": "The company saw it again, and let it go on its way."
+  },
+  "unfinished": {
+    "carried": [
+      "There was one story left in the bags: {theRelic}. The company never found out how it ended, and wondered about it more than once.",
+      "They still had {theRelic}, and still did not know everything about it. Some questions grow old along with people."
+    ],
+    "lost": [
+      "Nobody ever brought back {theRelic}. It must be somewhere, on a shelf or in a pocket, telling nothing to anyone.",
+      "For a long time, in markets, they looked out for {theRelic}. They saw a great many markets."
+    ],
+    "gone": [
+      "Of {theRelic}, only what they had learned remained. They told it as it was, with a hole at the end.",
+      "No one will ever know the rest about {theRelic}. The company was the last to ask."
+    ],
+    "letgo": [
+      "They had held {theRelic} in their hands, and had let it go. When people asked them why, they said that it knew the way.",
+      "One day, on a road, they watched {theRelic} go by without them. It is a story they told with a smile."
+    ],
+    "inherited": [
+      "They in turn passed on the tale, along with {theRelic}: where it came from, who had had it, and who had chosen. They added a line of their own.",
+      "They looked after {theRelic} as they had been asked to. It never went back on a shelf."
+    ]
+  },
+  "loot": [
+    "Among the rest, wrapped with more care than it seems to deserve, lies {aRelic}.",
+    "Right at the bottom, where nobody else looked, there is {aRelic}."
+  ]
+}
