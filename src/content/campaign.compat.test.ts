@@ -41,7 +41,8 @@
  * there (`RECORD_FIXTURES=rules37`); `campaigns-027-rules38.json` on that, before storied relics
  * (`RECORD_FIXTURES=rules38`); `campaigns-027-rules39.json` on that, before the fourth playtest
  * (`RECORD_FIXTURES=rules39`); `campaigns-028-rules40.json` on that playtest, before spec 028's written stories
- * (`RECORD_FIXTURES=rules40`).
+ * (`RECORD_FIXTURES=rules40`); `campaigns-028-rules41.json` on the first written story, before the second
+ * (`RECORD_FIXTURES=rules41`: every campaign opens on that story, then goes on with ordinary arcs).
  * Record again only if that engine itself is meant to change:
  * `RECORD_FIXTURES=<set> npx vitest run src/content/campaign.compat.test.ts`.
  */
@@ -61,6 +62,7 @@ import {
   startCampaign,
   startState,
 } from './campaign';
+import { storyShare } from './campaignStoryShare';
 import { generateRandomCharacter } from './generate';
 import { createRandom, withSeededRandom } from './random';
 import pre020 from './__fixtures__/campaigns-pre-020.json';
@@ -104,6 +106,7 @@ import rules37 from './__fixtures__/campaigns-027-rules37.json';
 import rules38 from './__fixtures__/campaigns-027-rules38.json';
 import rules39 from './__fixtures__/campaigns-027-rules39.json';
 import rules40 from './__fixtures__/campaigns-028-rules40.json';
+import rules41 from './__fixtures__/campaigns-028-rules41.json';
 import drawnStage4 from './__fixtures__/drawArc-stage4.json';
 
 type Fixture = { campaign: Campaign; arcs: string[] };
@@ -304,6 +307,11 @@ const FIXTURES = {
     prefix: 'rules40',
     data: rules40,
   },
+  rules41: {
+    file: 'src/content/__fixtures__/campaigns-028-rules41.json',
+    prefix: 'rules41',
+    data: rules41,
+  },
   rules25: {
     file: 'src/content/__fixtures__/campaigns-023-rules25.json',
     prefix: 'rules25',
@@ -424,6 +432,7 @@ describe('campaigns played before each plot stage (spec 020)', () => {
   if (recording) {
     it(`records the ${recording} fixtures`, () => {
       const { file, prefix } = FIXTURES[recording];
+      if (recording === 'rules41') storyShare.first = 1;
       const recorded = Array.from({ length: 20 }, (_, i) => record(i, prefix));
       writeFileSync(file, JSON.stringify(recorded));
       if (recording === 'rules4')

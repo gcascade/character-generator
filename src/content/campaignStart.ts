@@ -103,7 +103,9 @@ export const withStory = (
 ): Arc => {
   const drawn = drawArc(seed, n, previous, foes, legacyFoe);
   const faced = new Set(
-    finished.flatMap((f) => f.traces.map((t) => t.villainId)),
+    finished.flatMap((f) =>
+      f.traces.filter((t) => isStoryGoal(t.goalId)).map((t) => t.villainId),
+    ),
   );
   return { ...drawn, ...storyArc(seed, n, drawn, previous, foes, faced) };
 };

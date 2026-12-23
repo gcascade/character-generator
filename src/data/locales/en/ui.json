@@ -669,6 +669,7 @@
   "campaign.duel.surrender": "A surrender",
   "campaign.duel.last": "Last move: {action}",
   "arcEnd.next": "Set out again",
+  "arcEnd.noStoryLeft": "Nothing else is waiting for the company for now. More stories are being written: the campaign can wait here and go on with the next one, or end now.",
   "arcEnd.end": "End the campaign",
   "arcEnd.retire": "Retire the company",
   "campaign.retire": "Retire the company",

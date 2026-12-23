@@ -1217,6 +1217,10 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   crossroads (every road has a reason, `OptionView.lead`, told by `leadLine`), `onTheWay` the encounters, `storyEve` the
   eve, `storyRumour` what is said in town. No random clue, council remark, adversary move or generic scene in such an arc;
   the company's own scenes (quests, camp talks, relics, remedies) stay. `tuning.stories.pace` slows the scheme.
+- Ordinary arcs are put away for now (maintainer's call, 2026-12-23): `storyShare.ordinary: false` draws written stories
+  only, never the last arc against the hidden hand; arcs already begun are told to their end. With no story left
+  (`roadGoesOn`), an arc's end only offers to retire, or to wait for the next story (`arcEnd.noStoryLeft`). Setting it to
+  `true` brings everything back; tests and Storybook do. Do not delete the ordinary content without asking.
 - World: `state.world[flag]` = the step it happened, kept from arc to arc, replayed. Flags are set by `{ story }` effects,
   by clues (`clue:<kind>`), scenes (`told:<id>`), lieutenants' fates, the end (`over:`, `won:`, `end:`, `fate:<story>…`)
   and deaths (`dead:<person>`, `gone:<person>`; `lost:<person>` reads both). People are side characters `w-<id>`; world

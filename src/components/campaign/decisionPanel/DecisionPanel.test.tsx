@@ -194,6 +194,35 @@ describe('DecisionPanel (spec 018)', () => {
     expect(onChoose).toHaveBeenCalledWith(1);
   });
 
+  it('only offers to end, and says why, when no story is left (spec 028)', async () => {
+    const onChoose = vi.fn();
+    render(
+      <DecisionPanel
+        decision={{
+          kind: 'arcEnd',
+          text: '',
+          options: ['retire'].map((id) => ({
+            index: 1,
+            id,
+            label: id,
+            modifiers: [],
+            available: true,
+          })),
+        }}
+        onChoose={onChoose}
+      />,
+    );
+    expect(screen.getByText(/More stories are being written/)).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Set out again' })).toBeNull();
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Retire the company' }),
+    );
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Retire for good' }),
+    );
+    expect(onChoose).toHaveBeenCalledWith(1);
+  });
+
   it("lists the town's own buildings, then the way out (stage 3)", async () => {
     const { campaign, state } = townCampaign(3);
     const onChoose = vi.fn();

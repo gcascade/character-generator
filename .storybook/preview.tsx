@@ -1,6 +1,10 @@
 import type { Preview } from '@storybook/react-vite';
 import LocaleDecorator from '../test/decorators/LocaleDecorator';
 import ThemeDecorator from '../test/decorators/ThemeDecorator';
+import { storyShare } from '../src/content/campaignStoryShare';
+
+// Spec 028: the stories about ordinary arcs keep them.
+Object.assign(storyShare, { first: 0, later: 0, ordinary: true });
 
 const localStorageMock = (() => {
   return {

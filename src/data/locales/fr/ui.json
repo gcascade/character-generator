@@ -669,6 +669,7 @@
   "campaign.duel.surrender": "Une reddition",
   "campaign.duel.last": "Dernier coup : {action}",
   "arcEnd.next": "Repartir",
+  "arcEnd.noStoryLeft": "Aucune autre affaire n'attend la compagnie pour l'instant. D'autres histoires s'écrivent : la campagne peut attendre ici et reprendre avec la prochaine, ou s'achever maintenant.",
   "arcEnd.end": "Clore la campagne",
   "arcEnd.retire": "Retirer la compagnie",
   "campaign.retire": "Retirer la compagnie",
