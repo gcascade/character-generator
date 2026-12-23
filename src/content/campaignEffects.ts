@@ -1,6 +1,7 @@
 import type { Locale, MessageKey, MessageParams } from '../i18n';
 import type { AppliedEffect, Campaign } from '../types/campaign';
 import { attitudeWord, castMember, characterOf } from './campaign';
+import { clueArc } from './campaignClues';
 import {
   clueText,
   direText,
@@ -13,7 +14,7 @@ import {
   skillName,
 } from './campaignTextPeople';
 import { regardWho } from './campaignTowns';
-import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
+import { CAMPAIGN_TEXTS } from './data';
 
 /* What a choice did, in words (chips, journal and chronicle; spec 018). */
 
@@ -434,17 +435,6 @@ const personName = (campaign: Campaign, locale: Locale, who: string) =>
 /** A town's key (`town:<n>`) as a title. */
 const townTitle = (key: string, locale: Locale) =>
   placeTitle({ kind: 'town', name: Number(key.split(':')[1]) }, locale);
-
-/** The arc whose adversary a clue is about. */
-export const clueArc = (campaign: Campaign, id: string) =>
-  Math.max(
-    0,
-    campaign.arcs.findIndex((a) =>
-      CAMPAIGN.villains
-        .find((v) => v.id === a.villainId)
-        ?.clues?.some((c) => c.id === id),
-    ),
-  );
 
 /** A consequence the company would rather avoid (red chips). */
 export const isBad = (effect: AppliedEffect) => {

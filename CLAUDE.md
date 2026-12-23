@@ -1222,7 +1222,7 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   (`roadGoesOn`), an arc's end only offers to retire, or to wait for the next story (`arcEnd.noStoryLeft`). Setting it to
   `true` brings everything back; tests and Storybook do. Do not delete the ordinary content without asking.
 - World: `state.world[flag]` = the step it happened, kept from arc to arc, replayed. Flags are set by `{ story }` effects,
-  by clues (`clue:<kind>`), scenes (`told:<id>`), lieutenants' fates, the end (`over:`, `won:`, `end:`, `fate:<story>…`)
+  by clues (`clue:<story>:<kind>`), scenes (`told:<id>`), lieutenants' fates, the end (`over:`, `won:`, `end:`, `fate:<story>…`)
   and deaths (`dead:<person>`, `gone:<person>`; `lost:<person>` reads both). People are side characters `w-<id>`; world
   places have `Place.name >= STORY_PLACE`. In later arcs `roadBack`, `comeBack` and `townStories` lead back to them
   (scenes `on: 'after'`).
@@ -1232,6 +1232,12 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   as the world stood at that entry). `textsFor(campaign, arc, locale)` lays a story's own clues, acts, vigil, duel, towns
   and narrator lines over the shared ones; `sources` says who or what taught each clue (`clueSource`: journal,
   chronicles). A node's `again` lines are told when a duel comes back to a ground.
+- Several stories (stage 2; `winter.md`, spoilers): what a story learned is its own: flags `clue:<story>:<kind>` and
+  `act:<story>:hunt`, every other flag set by one story only (test); `Story.clues` lists its clues (an adversary's
+  `clues` keep the draws of older arcs), `clueArc` (`campaignClues.ts`) finds a clue's arc; `Story.season` holds the
+  season still (always read `seasonNow(campaign, state)`, not `seasonOf`); a story may word the answers to a bargain and
+  a surrender. In the middle of a story a road may lead back to an older one's places (`tuning.stories.back`). Stubs
+  `storyCampaign(until, seed, story)`, `playArc`.
 - Tests `src/data/stories.test.ts` (sources, three ways per clue, leads, flags somebody sets, parity, no digit),
   `campaign.story.test.ts`, `Campaign.story.test.tsx`; measures in the spec's research.
 

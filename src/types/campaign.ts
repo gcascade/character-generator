@@ -1314,11 +1314,15 @@ export type Story = {
   id: string;
   villain: string;
   goal: string;
+  /** What there is to learn about its adversary: a scene teaches each of them. */
+  clues: Clue[];
   /** Its people, as the journal lists them. */
   people: string[];
   /** Where the confrontation is, and the town the company can always go back to. */
   lair: string;
   town: number;
+  /** The season it is told in, when it has one of its own. */
+  season?: Season;
   /** Each set gives one flag to a play of the story (what is not the same from one play to the next). */
   draws?: string[][];
   /** What is said in town: each sets its flags. */
@@ -1396,6 +1400,8 @@ export type Tuning = {
     town: number;
     /** A road back to where an older story was. */
     after: number;
+    /** The same, in the middle of another story. */
+    back: number;
     days: [number, number];
     /** Against the pace of other arcs: the scheme's days, the end of the lead, the offer to strike. */
     pace: { scheme: number; lead: number; strike: number };

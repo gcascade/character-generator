@@ -9,8 +9,8 @@ import { Box, Chip, Typography } from '@mui/material';
 import React, { FC } from 'react';
 import { characterOf } from '../../../content/campaign';
 import { sealArt } from '../../../content/campaignArt';
+import { clueArc } from '../../../content/campaignClues';
 import {
-  clueArc,
   effectText,
   isBad,
   shownEffects,

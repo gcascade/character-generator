@@ -39,6 +39,7 @@ export const sift = (
   }
   return read
     .replace(/ {2,}/g, ' ')
+    .replace(/ (?=\u202f)/g, '')
     .replace(/ *\n\n\s*/g, '\n\n')
     .trim();
 };
@@ -93,7 +94,12 @@ export const textsFor = (
       },
       towns: { ...shared.towns, ...own.towns },
       noReturn: { ...shared.noReturn, ...own.noReturn },
-      duel: { ...shared.duel, ...own.duel },
+      duel: {
+        ...shared.duel,
+        ...own.duel,
+        bargain: { ...shared.duel.bargain, ...own.duel.bargain },
+        surrender: { ...shared.duel.surrender, ...own.duel.surrender },
+      },
       narrator: Object.fromEntries(
         Object.entries(shared.narrator).map(([voice, lines]) => [
           voice,

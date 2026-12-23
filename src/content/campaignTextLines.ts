@@ -10,9 +10,9 @@ import type {
   RolledOutcome,
 } from '../types/campaign';
 import { characterOf, situationById } from './campaign';
-import { cluesFor } from './campaignClues';
+import { clueArc, cluesFor } from './campaignClues';
 import { hintText, traceTexts } from './campaignHand';
-import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
+import { CAMPAIGN_TEXTS } from './data';
 import { storyTextsOf, textsFor } from './campaignTextStory';
 import { createRandom } from './random';
 import {
@@ -441,22 +441,11 @@ const cluesTold = (entry: Entry, campaign: Campaign, locale: Locale) =>
       ? [
           clueText(
             campaign,
-            clueArcOf(campaign, e.clue),
+            clueArc(campaign, e.clue),
             e.clue,
             'found',
             locale,
           ),
         ].filter(Boolean)
       : [],
-  );
-
-/** The arc a clue belongs to (its id is unique across the campaign). */
-const clueArcOf = (campaign: Campaign, id: string) =>
-  Math.max(
-    0,
-    campaign.arcs.findIndex((a) =>
-      CAMPAIGN.villains
-        .find((v) => v.id === a.villainId)
-        ?.clues?.some((c) => c.id === id),
-    ),
   );

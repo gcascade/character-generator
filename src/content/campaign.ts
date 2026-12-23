@@ -211,7 +211,6 @@ import {
   isStoryGoal,
   joinState,
   recruitsFor,
-  seasonOf,
   startState,
   withStory,
 } from './campaignStart';
@@ -270,6 +269,7 @@ import {
   storyCast,
   storyEve,
   storyLair,
+  seasonNow,
   storyTurn,
   worldId,
   worldMember,
@@ -300,6 +300,7 @@ export {
   crossroadsFor,
 } from './campaignRoad';
 export { hailRivals } from './campaignLair';
+export { seasonNow } from './campaignStory';
 export {
   arcPlan,
   drawArc,
@@ -592,7 +593,7 @@ const tagsOf = (state: CampaignState, campaign: Campaign, id: string) => {
   return [
     depth?.traitId,
     depth?.weaknessId,
-    `season.${seasonOf(campaign, state.day)}`,
+    `season.${seasonNow(campaign, state)}`,
     ...m.items,
     ...passivesOf(m),
   ].filter((tag): tag is string => !!tag);
@@ -989,7 +990,7 @@ export const optionView = (
   if (needs?.item && !hasItem(state, needs.item)) {
     return { ...view, available: false, reason: 'item' };
   }
-  if (needs?.season && seasonOf(campaign, state.day) !== needs.season) {
+  if (needs?.season && seasonNow(campaign, state) !== needs.season) {
     return { ...view, available: false, reason: 'season' };
   }
   if (
@@ -1348,7 +1349,7 @@ const checkRoaming: Check = (state) =>
   roamingFits(state) && !(state.act && state.act !== 'hunt');
 
 const checkSeason: Check = (state, campaign, situation) =>
-  situation.seasons!.includes(seasonOf(campaign, state.day));
+  situation.seasons!.includes(seasonNow(campaign, state));
 
 const checkMembers: Check = (state, campaign, situation, when) =>
   // A scene about an affliction while nobody carries one: no member could fit (the same answer, sooner).
@@ -2032,7 +2033,7 @@ const skyFor = (
     situation.kind === 'errand'
   )
     return undefined;
-  const season = seasonOf(campaign, state.day);
+  const season = seasonNow(campaign, state);
   if (!hasSoundScenes(campaign, state.arc))
     return skyOf(campaign, state.arc, state.turn, season);
   return situation.camp

@@ -16,6 +16,7 @@ import type {
   FoeFate,
   OptionView,
   Place,
+  Season,
   Situation,
   Story,
 } from '../types/campaign';
@@ -38,6 +39,7 @@ import {
   weightedPick,
 } from './campaign';
 import { announce } from './campaignOutcome';
+import { seasonOf } from './campaignStart';
 import { samePlace, visit } from './campaignRoad';
 import { enterTown } from './campaignVisit';
 import { beginVigil, noReturnDecision } from './campaignVigil';
@@ -158,6 +160,10 @@ export const storyOf = (campaign: Campaign, arc: number): Story | undefined => {
     ? BY_GOAL.get(stored.goalId)
     : undefined;
 };
+
+/** The season it is where the company stands: a story may be told in one of its own, whatever the calendar says. */
+export const seasonNow = (campaign: Campaign, state: CampaignState): Season =>
+  storyOf(campaign, state.arc)?.season ?? seasonOf(campaign, state.day);
 
 const NOBODY: CastMember[] = [];
 const CASTS = new Map<string, CastMember[]>();
@@ -347,6 +353,10 @@ const roadsOf = (
       random.next() < S().town)
   )
     picked.push({ place: town, lead: need ?? 'town' });
+  // What an older story left behind may be worth a detour.
+  const back = roadBack(state, campaign, random, S().back);
+  if (back && !picked.some((p) => samePlace(p.place, back.place)))
+    picked.push(back);
   state.story!.offered = picked.map((p) => p.lead);
   const [min, max] = S().days;
   const cart = state.flags.includes('cart') ? T.cartDays : 0;
@@ -410,7 +420,7 @@ export const storyTurn = (state: CampaignState, campaign: Campaign) => {
   const random = createRandom(
     `${campaign.seed}:story:${state.arc}:turn:${state.index}`,
   );
-  if (state.act === 'hunt') remember(state, 'act:hunt');
+  if (state.act === 'hunt') remember(state, `act:${story.id}:hunt`);
   if (state.act === 'hunt' && state.actStart === state.index) {
     const answer = scenesOf(state, campaign, 'hunt');
     if (answer.length) {
@@ -536,6 +546,7 @@ export const roadBack = (
   state: CampaignState,
   campaign: Campaign,
   random: Random,
+  chance = S().after,
 ): { place: Place; lead: string } | undefined => {
   if (!hasStories(campaign, state.arc) || !state.world) return undefined;
   const open = AFTER.filter(
@@ -543,7 +554,7 @@ export const roadBack = (
       !samePlace(placeOf(s.story!.at!), state.place) &&
       afterFits(state, campaign, s),
   );
-  if (!open.length || random.next() >= S().after) return undefined;
+  if (!open.length || random.next() >= chance) return undefined;
   const s = random.pick(open);
   return { place: placeOf(s.story!.at!), lead: s.id };
 };
@@ -581,9 +592,12 @@ export const closeStory = (
   delete state.story.heading;
 };
 
-/** A clue the story has just taught, a lieutenant's fate: conditions read them like any flag. */
+/**
+ * A clue the story has just taught, a lieutenant's fate: conditions read them like any flag. What was learned belongs
+ * to its own story: the next one starts from nothing.
+ */
 export const rememberClue = (state: CampaignState, kind: ClueKind) => {
-  if (state.story) remember(state, `clue:${kind}`);
+  if (state.story) remember(state, `clue:${state.story.id}:${kind}`);
 };
 export const rememberLieutenant = (
   state: CampaignState,

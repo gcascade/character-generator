@@ -35,6 +35,36 @@ const names = (text: string) =>
 const flagsIn = (condition: string) =>
   condition.split(/[&|]/).map((c) => c.trim().replace(/^!/, ''));
 
+/** Flags a story sets: its draws, its rumours, what its scenes decide. */
+const setBy = (story: (typeof CAMPAIGN.stories)[number]) => [
+  ...(story.draws ?? []).flat(),
+  ...(story.rumours ?? []).flatMap((r) => r.sets),
+  ...scenesOf(story.id)
+    .flatMap(effectsOf)
+    .flatMap((e) => ('story' in e ? [e.story].flat() : [])),
+];
+
+describe('the stories together (spec 028)', () => {
+  it('share one world, and never a flag: what one decides cannot be taken for the other', () => {
+    const owner = new Map<string, string>();
+    for (const story of CAMPAIGN.stories)
+      for (const flag of new Set(setBy(story))) {
+        expect(owner.get(flag), `${story.id}: ${flag}`).toBeUndefined();
+        owner.set(flag, story.id);
+      }
+    const ids = CAMPAIGN.world.people.map((p) => p.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const texts of [fr, en]) {
+      const names = CAMPAIGN.world.people.map((p) => p.npc.firstName);
+      expect(new Set(names).size).toBe(names.length);
+      const places = CAMPAIGN.world.places.map(
+        (p) => texts.world.places[p.id].name,
+      );
+      expect(new Set(places).size).toBe(places.length);
+    }
+  });
+});
+
 describe.each(CAMPAIGN.stories)('the story $id (spec 028)', (story) => {
   const scenes = scenesOf(story.id);
   const places = new Set(CAMPAIGN.world.places.map((p) => p.id));
@@ -130,31 +160,28 @@ describe.each(CAMPAIGN.stories)('the story $id (spec 028)', (story) => {
 
   it('never waits for something nobody can bring about', () => {
     const set = new Set([
-      ...(story.draws ?? []).flat(),
-      ...(story.rumours ?? []).flatMap((r) => r.sets),
+      ...setBy(story),
       ...scenes.flatMap((s) =>
         effectsOf(s).flatMap((e) =>
-          'story' in e
-            ? [e.story].flat()
-            : 'clue' in e
-              ? [`clue:${e.clue}`]
-              : 'lieutenant' in e
-                ? [`${s.story!.lieutenant}:${e.lieutenant}`]
-                : [],
+          'clue' in e
+            ? [`clue:${story.id}:${e.clue}`]
+            : 'lieutenant' in e
+              ? [`${s.story!.lieutenant}:${e.lieutenant}`]
+              : [],
         ),
       ),
       ...(story.stepIns ?? []).flatMap((s) =>
         s.risk && s.person ? [`dead:${s.person}`] : [],
       ),
-      'act:hunt',
+      `act:${story.id}:hunt`,
     ]);
     const known = (flag: string) => {
       const [head, ...rest] = flag.split(':');
       const tail = rest.join(':');
       if (head === 'told') return scenes.some((s) => s.id === tail);
       if (head === 'lost') return people.has(tail);
-      if (head === 'over' || head === 'won') return tail === story.id;
-      if (head === 'end' || head === 'fate') return rest[0] === story.id;
+      if (['over', 'won', 'end', 'fate'].includes(head))
+        return CAMPAIGN.stories.some((s) => s.id === rest[0]);
       return set.has(flag);
     };
     const asked: Read[] = [
