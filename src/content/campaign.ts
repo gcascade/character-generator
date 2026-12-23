@@ -270,7 +270,9 @@ import {
   storyEve,
   storyLair,
   seasonNow,
+  storySky,
   storyTurn,
+  suitsStory,
   worldId,
   worldMember,
 } from './campaignStory';
@@ -1793,7 +1795,10 @@ const questScenesFor = (
   const sceneFits = (s: Situation) => {
     let ok = known.get(s);
     if (ok === undefined) {
-      ok = inRules(s, rules) && fits(state, campaign, s, free);
+      ok =
+        inRules(s, rules) &&
+        suitsStory(campaign, state.arc, s.id) &&
+        fits(state, campaign, s, free);
       known.set(s, ok);
     }
     return ok;
@@ -2043,7 +2048,7 @@ const skyFor = (
         state.arc,
         `${state.turn}:${state.situations}`,
         season,
-        situation.sky,
+        storySky(campaign, state.arc, situation.sky),
       );
 };
 

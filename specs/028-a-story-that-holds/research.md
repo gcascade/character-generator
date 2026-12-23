@@ -103,3 +103,22 @@ appended to the shared world. Measured over 150 first arcs, same random player a
 Its adversary runs more often than the others and is caught less: that is who they are. Reading whole plays found what
 the tests could not: clues that told more than their scene had shown, people named before anybody had met them, an
 epilogue that forgot the bargain just made.
+
+## R10. A fourth story (stage 4)
+
+**Decision**: a story may say which weathers its season has (`Story.weathers`), word them itself (`settings` in its
+texts), and name the company's own scenes that would contradict it (`Story.without`: rain on a roof, a ferry on a river).
+Read by its own arcs only, so no new rules version. Measured over 150 first arcs, same random player as R8 and R9:
+
+|                               | Fourth story |
+| ----------------------------- | ------------ |
+| Won (victory, bitter)         | 52%          |
+| Lost in the last fight        | 38%          |
+| Trail gone cold, or escaped   | 10%          |
+| The story's own scenes        | 12.0         |
+| Clues found, of five          | 1.8          |
+| Scenes never met in 150 plays | none         |
+
+Reading whole plays found what the tests could not: a storm in a drought, a company telling of a glade it had never been
+to, a name on an option before anybody had heard it. The second story got skies worded for its own winter too
+(rendering only): swallows and puddles had no business there.

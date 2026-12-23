@@ -93,6 +93,7 @@ export const textsFor = (
         nights: { ...shared.vigil.nights, ...own.vigil.nights },
       },
       towns: { ...shared.towns, ...own.towns },
+      settings: own.settings ?? shared.settings,
       noReturn: { ...shared.noReturn, ...own.noReturn },
       duel: {
         ...shared.duel,

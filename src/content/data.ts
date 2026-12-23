@@ -639,6 +639,8 @@ export type StoryTexts = {
   /** What the end of its adversary left of whoever stands behind (`{sign}`), instead of the shared traces. */
   trace: string;
   towns: Partial<Pick<CampaignTexts['towns'], 'leave'>>;
+  /** The skies of its season, in its own words. */
+  settings?: CampaignTexts['settings'];
   noReturn: Partial<CampaignTexts['noReturn']>;
   duel: Partial<CampaignTexts['duel']>;
   narrator: Partial<Record<NarratorLine, string[]>>;

@@ -52,6 +52,7 @@ import {
   hasVariety,
   rulesOf,
 } from './campaignPlot';
+import { suitsStory } from './campaignStory';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
 import { createRandom } from './random';
 import type { Context } from './campaignOutcome';
@@ -325,7 +326,10 @@ export const startCamp = (
 ) => {
   const rules = rulesOf(campaign, state.arc);
   const scenes = CAMP_SCENES.filter(
-    (s) => s.camp === camp.kind && inRules(s, rules),
+    (s) =>
+      s.camp === camp.kind &&
+      inRules(s, rules) &&
+      suitsStory(campaign, state.arc, s.id),
   );
   const random = createRandom(`${camp.key}:scene`);
   // Spec 025 (rules 32): a talk made for this pair weighs more, one already had much less; others never fit them.

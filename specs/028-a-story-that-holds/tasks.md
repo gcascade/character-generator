@@ -33,3 +33,13 @@
 - [x] T024 Every clue says no more than the scene that gives it; everybody is introduced where they are first met
 - [x] T025 Play and read whole arcs in both languages, and campaigns of the three stories in a row; fix
 - [x] T026 CLAUDE.md, full checks, pull request
+
+# Tasks: spec 028, stage 4 (the fourth story)
+
+- [x] T027 Outline of the fourth story (`orchard.md`, spoilers)
+- [x] T028 [US1] Write it, French first, then English: forty-eight scenes, clues, acts, rumours, fight, fates
+- [x] T029 A story may keep its own weather (`weathers`, `settings`) and leave out the company's scenes that would
+      contradict it (`without`), with a test
+- [x] T030 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (options worded by
+      what was known then, in the journal too; the trace an adversary's end leaves, in the story's own words)
+- [x] T031 CLAUDE.md, full checks, pull request

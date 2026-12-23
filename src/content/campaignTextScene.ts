@@ -26,6 +26,7 @@ import {
   placeName,
   villainOf,
 } from './campaignTextPeople';
+import { textsFor } from './campaignTextStory';
 
 const FAILED = new Set<Outcome>(['failure', 'critical-failure']);
 
@@ -277,15 +278,24 @@ export const settingLine = (
   locale: Locale,
   key = '',
   told = 0,
+  settings = CAMPAIGN_TEXTS[locale].settings,
 ) => {
   if (!sky) return undefined;
-  const lines = CAMPAIGN_TEXTS[locale].settings[sky.time]?.[sky.weather];
+  const lines = settings[sky.time]?.[sky.weather];
   if (!lines?.length) return undefined;
   // Second playtest: the lines of one sky take turns (`told` = how often this sky was seen before).
   const first = createRandom(`setting:${key}:${sky.time}:${sky.weather}`).int(
     lines.length,
   );
   return withPlace(lines[(first + told) % lines.length], place, locale);
+};
+
+/** The arc history position `index` belongs to. */
+const arcAt = (state: CampaignState, index: number) => {
+  let arc = 0;
+  for (let j = 0; j < index; j++)
+    if (state.history[j].kind === 'arcEnd') arc += 1;
+  return arc;
 };
 
 /** How many scenes before history position `index` stood under the same sky. */
@@ -359,6 +369,7 @@ export const settingOf = (
     locale,
     campaign.seed,
     skyTold(state, index, entry.sky),
+    textsFor(campaign, arcAt(state, index), locale).settings,
   );
 };
 
@@ -389,6 +400,7 @@ export const pendingSetting = (
     locale,
     campaign.seed,
     skyTold(state, state.history.length, sky),
+    textsFor(campaign, state.arc, locale).settings,
   );
 };
 
