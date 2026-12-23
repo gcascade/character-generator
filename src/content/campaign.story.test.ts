@@ -357,12 +357,12 @@ it('answers a bargain or a surrender in the words of the story', () => {
         for (const locale of ['en', 'fr'] as const) {
           const told: Record<string, string[] | undefined> =
             CAMPAIGN_TEXTS[locale].duel[entry.kind].told;
-          const text = renderEntry(entry, state, campaign, locale, 0);
-          expect(text).not.toBe('');
+          const view = renderEntry(entry, state, campaign, locale, 0);
+          expect(view).not.toBe('');
           for (const line of told[entry.option!] ?? [])
             expect(
-              line.split('{villain}').every((part) => text.includes(part)),
-              text,
+              line.split('{villain}').every((part) => view.includes(part)),
+              view,
             ).toBe(false);
         }
       }
