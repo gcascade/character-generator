@@ -77,14 +77,12 @@ export const cluesFor = (campaign: Campaign, arc: number): Clue[] => {
     return known;
   }
   const villain = CAMPAIGN.villains.find((v) => v.id === villainId);
-  const all = villain?.clues ?? [];
+  // Spec 028: a written story says itself what there is to learn, and has a scene for each of them.
+  const story = CAMPAIGN.stories.find((s) => s.goal === goalId);
+  const all = story?.clues ?? villain?.clues ?? [];
   const random = createRandom(`${campaign.seed}:clues:${arc}`);
   const [min, max] = T.clueCount;
-  // Spec 028: a written story has a scene for every one of them.
-  const count = CAMPAIGN.goals.find((g) => g.id === arcOf(campaign, arc).goalId)
-    ?.story
-    ? all.length
-    : min + random.int(max - min + 1);
+  const count = story ? all.length : min + random.int(max - min + 1);
   const kinds = [...new Set(all.map((c) => c.kind))].filter(
     (k) => k !== 'weakness',
   );
@@ -104,6 +102,18 @@ export const cluesFor = (campaign: Campaign, arc: number): Clue[] => {
     byArc.set(stored, { seed: campaign.seed, arc, villainId, goalId, clues });
   return clues;
 };
+
+/** The arc a clue belongs to (its adversary, or the story told about it, has it). */
+export const clueArc = (campaign: Campaign, id: string) =>
+  Math.max(
+    0,
+    campaign.arcs.findIndex((a) =>
+      (
+        CAMPAIGN.stories.find((s) => s.goal === a.goalId) ??
+        CAMPAIGN.villains.find((v) => v.id === a.villainId)
+      )?.clues?.some((c) => c.id === id),
+    ),
+  );
 
 /** Ids of the clues found in the current arc, in the arc's order. */
 export const foundClues = (campaign: Campaign, state: CampaignState) =>

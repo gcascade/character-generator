@@ -62,10 +62,14 @@ import {
   rulesOf,
 } from './campaignPlot';
 import { hasRivalEndings, hasStoryRivals, settleCast } from './campaignRivals';
-import { remember, rememberClue, rememberLieutenant } from './campaignStory';
+import {
+  remember,
+  rememberClue,
+  rememberLieutenant,
+  seasonNow,
+} from './campaignStory';
 import { relicDeed } from './campaignRelics';
 import { placeRumour } from './campaignRoad';
-import { seasonOf } from './campaignStart';
 import { clampMood } from './campaignTalk';
 import { moveThread, threadOf, threadSkill } from './campaignThreads';
 import { applyRegard, echoStanding, fallRuler } from './campaignTowns';
@@ -338,7 +342,7 @@ export const passDays = (ctx: Context, days: number, fed = false) => {
   const { state, campaign } = ctx;
   let worst = 0;
   for (let d = 0; d < days; d++) {
-    const season = seasonOf(campaign, state.day);
+    const season = seasonNow(campaign, state);
     state.day += 1;
     const free = freeMembers(state);
     if (fed) {
@@ -372,7 +376,7 @@ export const passDays = (ctx: Context, days: number, fed = false) => {
         }
       }
     }
-    const now = seasonOf(campaign, state.day);
+    const now = seasonNow(campaign, state);
     if (now !== season) ctx.announced.push(`season-${now}`);
     advanceVillain(ctx);
   }

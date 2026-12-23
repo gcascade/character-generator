@@ -1191,33 +1191,13 @@ const searchRelic = (until: RelicMoment) => {
   throw new Error(`no relic ${until}`);
 };
 
-/**
- * Spec 028: a campaign whose first arc is the bog abbess's own story, played by a seeded player until `there` holds
- * (or to the end of the arc).
- */
-export const storyCampaign = (
+/** A seeded player goes on with the arc until `there` holds (or to its end). */
+export const playArc = (
+  from: { campaign: Campaign; state: CampaignState },
+  seed: string,
   there: (state: CampaignState) => boolean = () => false,
-  seed = 'story',
 ) => {
-  const story = CAMPAIGN.stories[0];
-  const company = withSeededRandom(`company:${seed}`, () =>
-    Array.from({ length: 4 }, () => generateRandomCharacter()),
-  );
-  const started = startCampaign(company, seed);
-  const [first] = started.arcs;
-  let campaign: Campaign = {
-    ...started,
-    arcs: [
-      {
-        villainId: story.villain,
-        goalId: story.goal,
-        rules: first.rules,
-        recruits: first.recruits,
-        cast: [],
-      },
-    ],
-  };
-  let state = startState(campaign);
+  let { campaign, state } = from;
   const random = createRandom(`player:${seed}`);
   while (
     state.pending &&
@@ -1232,4 +1212,30 @@ export const storyCampaign = (
     ({ campaign, state } = choose(campaign, state, option.index));
   }
   return { campaign, state };
+};
+
+/** Spec 028: a campaign whose first arc is a written story (the first one written unless told otherwise). */
+export const storyCampaign = (
+  there: (state: CampaignState) => boolean = () => false,
+  seed = 'story',
+  story = CAMPAIGN.stories[0],
+) => {
+  const company = withSeededRandom(`company:${seed}`, () =>
+    Array.from({ length: 4 }, () => generateRandomCharacter()),
+  );
+  const started = startCampaign(company, seed);
+  const [first] = started.arcs;
+  const campaign: Campaign = {
+    ...started,
+    arcs: [
+      {
+        villainId: story.villain,
+        goalId: story.goal,
+        rules: first.rules,
+        recruits: first.recruits,
+        cast: [],
+      },
+    ],
+  };
+  return playArc({ campaign, state: startState(campaign) }, seed, there);
 };

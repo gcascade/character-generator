@@ -64,3 +64,24 @@ whose point is a clue close once it is known. The journal says who or what it ca
   150 plays, the rarest in 3%.
 - The story's pace needed its own tuning (`tuning.stories.pace`): its scenes teach more than ordinary ones, so that the
   first version was over in ten scenes and lost half the time.
+
+## R8. A second story (stage 2)
+
+**Decision**: what a story learns stays its own. Flags of clues and acts carry the story's id (`clue:<story>:<kind>`,
+`act:<story>:hunt`), written by the builder in every condition; a flag belongs to one story (test). `Story.clues` lists what
+there is to learn, so that an adversary may get a fifth clue without changing the draws of their older arcs.
+`Story.season` holds the season still. A road back to an older story may open in the middle of another
+(`tuning.stories.back`), since ordinary arcs, where such roads used to be, are put away.
+
+150 first arcs of each story, same random player:
+
+|                               | Sorrowmere | Winter Clerk |
+| ----------------------------- | ---------- | ------------ |
+| Won (victory, bitter)         | 50%        | 56%          |
+| Lost in the last fight        | 37%        | 33%          |
+| Trail gone cold, or escaped   | 13%        | 11%          |
+| The story's own scenes        | 11.7       | 12.0         |
+| Clues found, of five          | 2.5        | 2.1          |
+| Scenes never met in 150 plays | none       | none         |
+
+Over 102 campaigns of two stories in a row, about forty detours led back to the first one's places.

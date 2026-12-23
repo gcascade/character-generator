@@ -1,6 +1,7 @@
 /**
  * The narrator: announcements, arc endings and their titles, openings. Part of `campaignText.ts`.
  */
+import { seasonNow } from './campaignStory';
 import { isMessageKey } from '../i18n';
 import type { Locale } from '../i18n';
 import type {
@@ -15,7 +16,6 @@ import type {
 import { arcOf, castMember, characterOf, situationById } from './campaign';
 import { schemeStage } from './campaignAdversary';
 import { handName, handSign } from './campaignHand';
-import { seasonOf } from './campaignStart';
 import { renderCharacter } from './character';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
 import type { NarratorLine } from './data';
@@ -374,7 +374,7 @@ export const openingLines = (
   const own = storyOpening(campaign, state, locale);
   const texts = CAMPAIGN_TEXTS[locale].openings;
   const random = createRandom(`${campaign.seed}:opening:${state.arc}`);
-  const season = seasonOf(campaign, state.day);
+  const season = seasonNow(campaign, state);
   const extras = {
     season: texts.seasons[season],
     place: placeName(state.place, locale),

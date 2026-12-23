@@ -274,7 +274,7 @@ export const renderDecision = (
   }
   if (pending.kind === 'bargain' || pending.kind === 'surrender') {
     // Spec 021 stage 2: the adversary offers a bargain, or lays down its arms.
-    const duel = CAMPAIGN_TEXTS[locale].duel;
+    const duel = textsFor(campaign, state.arc, locale).duel;
     const villain = villainOf(campaign, state.arc, locale);
     const random = createRandom(`${campaign.seed}:duel:offer:${state.index}`);
     // Spec 027: in words of its own, when it has some.
@@ -981,7 +981,7 @@ export const renderEntry = (
     );
   }
   if (entry.kind === 'bargain' || entry.kind === 'surrender') {
-    const duel = CAMPAIGN_TEXTS[locale].duel;
+    const duel = textsFor(campaign, arc, locale).duel;
     const told: Record<string, string[]> =
       entry.kind === 'bargain' ? duel.bargain.told : duel.surrender.told;
     const lines = told[entry.option ?? ''] ?? [];

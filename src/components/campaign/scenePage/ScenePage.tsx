@@ -7,7 +7,7 @@ import React, { FC, ReactNode, useState } from 'react';
 import {
   dangerHere,
   isClimax,
-  seasonOf,
+  seasonNow,
   situationById,
   townOf,
 } from '../../../content/campaign';
@@ -119,7 +119,7 @@ const ScenePage: FC<ScenePageProps> = ({ campaign, state, children }) => {
   const page = (mix: number) =>
     `color-mix(in srgb, var(--mui-palette-campaign-page) ${mix}%, transparent)`;
   const previous = previousScene(campaign, state, locale);
-  const season = seasonOf(campaign, state.day);
+  const season = seasonNow(campaign, state);
   // Spec 026 stage 2: what an earlier company of the player's left here.
   const trace =
     state.pending?.kind === 'situation'

@@ -1,7 +1,18 @@
 /** Spec 028 (rules 41): an arc told by the scenes written for it, in one world that remembers. */
-import { retireThrough, storyCampaign } from '../../test/stubs/Campaign.stubs';
+import {
+  playArc,
+  retireThrough,
+  storyCampaign,
+} from '../../test/stubs/Campaign.stubs';
 import type { CampaignState } from '../types/campaign';
-import { choose, replay, situationById, startCampaign } from './campaign';
+import {
+  choose,
+  replay,
+  seasonNow,
+  seasonOf,
+  situationById,
+  startCampaign,
+} from './campaign';
 import { chronicleOf, chronicleText } from './campaignChronicle';
 import { questOf } from './campaignQuest';
 import {
@@ -18,13 +29,12 @@ import {
 } from './campaignStory';
 import { storyShare } from './campaignStoryShare';
 import { leadLine, sift } from './campaignTextStory';
-import { renderDecision } from './campaignText';
-import { CAMPAIGN } from './data';
+import { renderDecision, renderEntry } from './campaignText';
+import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
 import { createRandom } from './random';
 import { decodeCampaignArc, encodeCampaignArc } from './share';
 import { parseStoredCampaigns, saveCampaigns } from './storedCampaigns';
 
-const story = CAMPAIGN.stories[0];
 /** What a text never keeps: conditions, placeholders, holes. */
 const marks = (text: string) =>
   text.match(/.{0,60}(\[\[|\]\]|::|\{\w+\}|undefined).{0,40}/g) ?? [];
@@ -37,8 +47,13 @@ const scenesTold = (state: CampaignState) => [
     ),
   ),
 ];
-const played = Array.from({ length: 40 }, (_, i) =>
-  storyCampaign(undefined, `play:${i}`),
+const PLAYED = new Map(
+  CAMPAIGN.stories.map((story) => [
+    story.id,
+    Array.from({ length: 40 }, (_, i) =>
+      storyCampaign(undefined, `play:${i}`, story),
+    ),
+  ]),
 );
 
 describe('conditions', () => {
@@ -63,12 +78,16 @@ describe('conditions', () => {
     expect(read('Un.[[a? Deux[[b? et demi:: et quart]].]]')).toBe(
       'Un. Deux et quart.',
     );
+    // A space before a closing quote is the narrow one only.
+    expect(read('« Un.[[a? Deux. ]]\u202f»')).toBe('« Un. Deux.\u202f»');
     // What had not happened yet is not told.
     expect(read('Un.[[a? Deux.]]', 2)).toBe('Un.');
   });
 });
 
-describe('a written arc', () => {
+describe.each(CAMPAIGN.stories)('a written arc: $id', (story) => {
+  const played = PLAYED.get(story.id)!;
+
   it('is played with its own scenes, roads and people, to an end', () => {
     for (const { campaign, state } of played) {
       expect(storyOf(campaign, 0)?.id).toBe(story.id);
@@ -115,6 +134,7 @@ describe('a written arc', () => {
       const { campaign, state } = storyCampaign(
         (s) => s.pending?.kind === 'crossroads',
         `road:${i}`,
+        story,
       );
       if (state.pending?.kind !== 'crossroads') continue;
       for (const option of state.pending.options.filter((o) => o.lead)) {
@@ -158,7 +178,7 @@ describe('a written arc', () => {
     expect(shared / pairs).toBeLessThan(2 / 3);
     const told = new Set(played.flatMap((p) => scenesTold(p.state)));
     const all = CAMPAIGN.situations.filter(
-      (s) => s.story && s.story.on !== 'after',
+      (s) => s.story?.id === story.id && s.story.on !== 'after',
     );
     // Nearly everything written is met by somebody in forty plays.
     expect(told.size).toBeGreaterThan(all.length * 0.85);
@@ -208,18 +228,23 @@ describe('a written arc', () => {
   });
 });
 
-describe('one world', () => {
+describe.each(CAMPAIGN.stories)('one world: $id', (story) => {
+  const played = PLAYED.get(story.id)!;
+
   it('never needs anyone who is dead (SC-002a)', () => {
     // Everyone gone: whatever still fits asks for none of them, and the story still goes somewhere.
     const { campaign, state } = storyCampaign(
       (s) => s.pending?.kind === 'crossroads',
       'dead',
+      story,
     );
     const gone = structuredClone(state);
     for (const id of story.people) gone.world![`dead:${id}`] = gone.index;
     const left = CAMPAIGN.situations.filter(
       (s) =>
-        s.story && s.kind !== 'climax' && storyFits(gone, campaign, s, true),
+        s.story?.id === story.id &&
+        s.kind !== 'climax' &&
+        storyFits(gone, campaign, s, true),
     );
     for (const s of left) {
       expect(s.story!.with, s.id).toBeUndefined();
@@ -262,7 +287,7 @@ describe('one world', () => {
     }
     const dead = structuredClone(state);
     for (const id of story.people) dead.world![`dead:${id}`] = 0;
-    for (const s of townStories(dead, campaign, placeOf('town:0')))
+    for (const s of townStories(dead, campaign, placeOf(`town:${story.town}`)))
       expect(s.story!.with).toBeUndefined();
   });
 
@@ -313,10 +338,92 @@ describe('one world', () => {
     const { campaign, state } = storyCampaign(
       (s) => situationById(s.situation?.id ?? '')?.kind === 'climax',
       'climax',
+      story,
     );
-    expect(state.situation?.id).toBe('own-bog-office');
+    expect(situationById(state.situation!.id)!.story!.id).toBe(story.id);
     const view = renderDecision(state, campaign, 'fr');
     expect(['start', 'way']).toContain(state.situation!.node);
-    expect(view!.text).toMatch(/abbaye|crypte/);
+    expect(marks(view!.text)).toEqual([]);
+  });
+});
+
+it('answers a bargain or a surrender in the words of the story', () => {
+  let answers = 0;
+  for (const story of CAMPAIGN.stories)
+    for (const { campaign, state } of PLAYED.get(story.id)!)
+      for (const entry of state.history) {
+        if (entry.kind !== 'bargain' && entry.kind !== 'surrender') continue;
+        answers++;
+        for (const locale of ['en', 'fr'] as const) {
+          const told: Record<string, string[] | undefined> =
+            CAMPAIGN_TEXTS[locale].duel[entry.kind].told;
+          const view = renderEntry(entry, state, campaign, locale, 0);
+          expect(view).not.toBe('');
+          for (const line of told[entry.option!] ?? [])
+            expect(
+              line.split('{villain}').every((part) => view.includes(part)),
+              view,
+            ).toBe(false);
+        }
+      }
+  expect(answers).toBeGreaterThan(0);
+});
+
+describe('one story after another', () => {
+  /** Two arcs of written stories, the only ones there are for now. */
+  const second = CAMPAIGN.stories.slice(0, 2).map((first) => {
+    Object.assign(storyShare, { ordinary: false });
+    try {
+      return PLAYED.get(first.id)!
+        .filter((p) => p.state.pending?.kind === 'arcEnd' && !p.state.ending)
+        .slice(0, 20)
+        .map((p, i) => playArc(choose(p.campaign, p.state, 0), `second:${i}`));
+    } finally {
+      Object.assign(storyShare, { ordinary: true });
+    }
+  });
+
+  it('never tells the same one twice, and leaves what was learned in the first', () => {
+    for (const plays of second)
+      for (const { campaign, state } of plays) {
+        const [a, b] = [storyOf(campaign, 0)!, storyOf(campaign, 1)!];
+        expect(b.id).not.toBe(a.id);
+        const ids = b.clues.map((c) => c.id);
+        for (const clue of state.cluesFound[1] ?? [])
+          expect(ids).toContain(clue);
+        for (const flag of Object.keys(state.world!))
+          if (/^(clue|act):/.test(flag))
+            expect([a.id, b.id], flag).toContain(flag.split(':')[1]);
+        expect(replay(campaign).index).toBe(state.index);
+      }
+  });
+
+  it('offers a road back to where the first was, in the middle of the second', () => {
+    const back = second.flat().filter((p) =>
+      p.state.history.some((e) => {
+        const told = situationById(e.situationId ?? '')?.story;
+        return told?.on === 'after' && told.id === storyOf(p.campaign, 0)!.id;
+      }),
+    );
+    expect(back.length).toBeGreaterThan(3);
+    for (const { campaign, state } of back.slice(0, 3))
+      for (const locale of ['en', 'fr'] as const)
+        expect(
+          marks(chronicleText(chronicleOf(campaign, state, locale, 'classic'))),
+        ).toEqual([]);
+  });
+
+  it('keeps its own season, whatever the calendar says', () => {
+    const winter = CAMPAIGN.stories.find((s) => s.season)!;
+    for (const { campaign, state } of PLAYED.get(winter.id)!) {
+      expect(seasonNow(campaign, state)).toBe(winter.season);
+      expect(state.history.some((e) => e.announce?.startsWith('season-'))).toBe(
+        false,
+      );
+    }
+    const [other] = PLAYED.get(CAMPAIGN.stories[0].id)!;
+    expect(seasonNow(other.campaign, other.state)).toBe(
+      seasonOf(other.campaign, other.state.day),
+    );
   });
 });

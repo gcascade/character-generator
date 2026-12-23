@@ -31,7 +31,7 @@ import {
   useTheme,
 } from '@mui/material';
 import React, { FC, ReactNode, useState } from 'react';
-import { seasonOf } from '../../../content/campaign';
+import { seasonNow } from '../../../content/campaign';
 import { companyNameOf } from '../../../content/campaignText';
 import {
   foodDays,
@@ -245,7 +245,7 @@ const GameBar: FC<GameBarProps> = ({
   const [confirmRetire, setConfirmRetire] = useState(false);
   const name = companyNameOf(campaign, locale);
   const days = foodDays(state);
-  const season = seasonOf(campaign, state.day);
+  const season = seasonNow(campaign, state);
   const rations =
     days === 0
       ? t('campaign.bar.rations.none')
