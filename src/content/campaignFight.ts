@@ -152,10 +152,21 @@ export const continueDuel = (
   option: SceneOption,
   result: Result,
   outcome: Outcome,
-  { chaseLost, early }: { chaseLost: boolean; early: boolean },
+  {
+    chaseLost,
+    chaseWon,
+    early,
+  }: { chaseLost: boolean; chaseWon: boolean; early: boolean },
 ) => {
   const duel = state.duel!;
-  const over = duelEnd(campaign, state, duel, option.approach, chaseLost);
+  const over = duelEnd(
+    campaign,
+    state,
+    duel,
+    option.approach,
+    chaseLost,
+    chaseWon,
+  );
   if (over) {
     finishSituation(state, campaign, situation, result, outcome, over);
     return;

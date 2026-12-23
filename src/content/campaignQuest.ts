@@ -165,12 +165,18 @@ export const personalQuestsOf = (
     const say = (text: string) => questText(text, quest, name, locale);
     // A character without that part of their depth has no phrase of their own: the sentence stops before it.
     const own = !!thread.ref;
-    const notebook = state.history.flatMap((e, index) =>
+    // Fourth playtest: the notes of one kind take turns over the whole company.
+    const noted: Record<string, number> = {};
+    const notebook = state.history.flatMap((e) =>
       e.effects.flatMap((x) => {
-        if (x.kind !== 'thread' || x.member !== member) return [];
+        if (x.kind !== 'thread') return [];
+        const key = `${x.change}:${x.thread}`;
+        const before = noted[key] ?? 0;
+        noted[key] = before + 1;
+        if (x.member !== member) return [];
         const notes = texts.notes[x.change][x.thread];
         return [
-          { day: e.day ?? state.day, text: say(notes[index % notes.length]) },
+          { day: e.day ?? state.day, text: say(notes[before % notes.length]) },
         ];
       }),
     );

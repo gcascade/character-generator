@@ -100,6 +100,21 @@ const opensScene = (history: Entry[], at: number, situationId: string) => {
   return true;
 };
 
+/** Fourth playtest: members of one class share out its lines, so three bards do not all hum the same tune. */
+const classLines = (
+  campaign: Campaign,
+  member: string,
+  lines: readonly string[] = [],
+) => {
+  const own = characterOf(campaign, member)?.characterClass;
+  const alike = campaign.company
+    .filter((m) => m.character.characterClass === own)
+    .map((m) => m.id);
+  const place = alike.indexOf(member);
+  // A recruit is not in the first company: they keep every line.
+  return place < 0 ? lines : lines.filter((_, i) => i % alike.length === place);
+};
+
 /**
  * A member's reaction: everything their trait, their weakness and their class may have them do, in an order of their
  * own. Third playtest: the lines take turns (`told` = how often this member reacted before), so a habit is long to come
@@ -120,7 +135,7 @@ const reactionOf = (
   const lines = [
     ...((depth?.traitId && beats.trait[depth.traitId]) || []),
     ...((depth?.weaknessId && beats.weakness[depth.weaknessId]) || []),
-    ...(beats.class[character.characterClass] ?? []),
+    ...classLines(campaign, member, beats.class[character.characterClass]),
   ];
   if (!lines.length) return undefined;
   const order = createRandom(`${campaign.seed}:reactions:${member}`).shuffle(

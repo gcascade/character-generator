@@ -5777,7 +5777,7 @@
         "critical-failure": "The meeting has gone badly, and someone is cooler toward the company now.",
         "auto": "The company goes its own way.",
         "refuse": {
-          "auto": "The favour is refused, and the informant will remember."
+          "auto": "The letter will find another bag to travel in."
         }
       }
     },
@@ -19704,7 +19704,7 @@
           }
         },
         "tells": {
-          "text": "{other} hands the page across the fire. On it is a single line, and a name.",
+          "text": "{other} hands the page across the fire. On it is a single line, and a name. {other} takes it back, folds it, and looks at the flames for a while.",
           "dialogue": [
             ["other", "“That is who I was. Before.”"],
             ["other", "“Nobody here knows that name.”"]
@@ -22225,13 +22225,16 @@
         "The company lays down its arms. The tale ends here, by choice, which is rarer than you would think."
       ],
       "announce-villain-1": [
-        "Time passes, and {villain} does not waste it. Word comes that the plan has moved a step forward."
+        "Time passes, and {villain} does not waste it. Word comes that the plan has moved a step forward.",
+        "The company counts the days. So does {villain}, and to better purpose."
       ],
       "announce-villain-2": [
-        "The rumours grow darker every day. While the company is on the road, {villain} grows stronger."
+        "The rumours grow darker every day. While the company is on the road, {villain} grows stronger.",
+        "In every village now, people have a word to say about {villain}, and say it behind a closed door."
       ],
       "announce-villain-3": [
-        "The last warnings come in. {villain} is nearly ready, and the reckoning will be all the harder for it."
+        "The last warnings come in. {villain} is nearly ready, and the reckoning will be all the harder for it.",
+        "There is hardly anything left for {villain} to do. Those who have seen it from afar advise turning back."
       ],
       "announce-swift": [
         "The company has moved fast, and {villain} has been caught unready. Those who saw it pass reward its haste."
@@ -22310,8 +22313,8 @@
         "{villain} has bought a town council. The company is no longer welcome there."
       ],
       "announce-move-hostage": [
-        "{npc} has been taken. {villain} keeps a hostage now, and the company knows why.",
-        "A message: {npc} is in the hands of {villain}, and will stay there unless the company comes."
+        "{npc}, {npcRole}, has been taken from home. {villain} keeps a hostage now, and the company knows why.",
+        "A message: {npc}, a face from the road, {npcRole} by trade, is in the hands of {villain}, and will stay there unless the company comes."
       ],
       "announce-move-bounty": [
         "Posters go up in every inn: a price on the company’s heads, paid by {villain}.",
@@ -22327,7 +22330,10 @@
       ],
       "announce-scheme": [
         "Meanwhile, the enemy’s plan moves on.",
-        "Elsewhere, {villain} has not been idle."
+        "Elsewhere, {villain} has not been idle.",
+        "News comes from the other side, and it is not good.",
+        "A traveller tells what is happening over there.",
+        "The company is not the only one at work."
       ],
       "announce-returning": [
         "An old enemy is back: {villain} escaped once, and has not forgotten the company."
@@ -22392,7 +22398,7 @@
       ],
       "announce-duel-flee": [
         "{villain} breaks off and runs for it.",
-        "The enemy has had enough and looks for a way out.",
+        "{villain} looks at the company, then at the way out, and chooses.",
         "{villain} vanishes through a gap nobody saw. After it, quick!"
       ],
       "announce-duel-bargain": [
@@ -22402,7 +22408,7 @@
       ],
       "announce-duel-surrender": [
         "{villain} has nothing left to fight with.",
-        "The enemy’s blade falls to the floor.",
+        "{villain} stops, all at once, and lets both arms fall.",
         "{villain} looks at the company, and yields."
       ],
       "announce-duel-sacrifice": [
@@ -22763,7 +22769,7 @@
         "Walls rise against the heroes! The gold of {villain} has shut a city’s heart!"
       ],
       "announce-move-hostage": [
-        "Infamy! {npc} is torn from home and held by {villain}! Who will answer this outrage?"
+        "Infamy! {npc}, {npcRole}, is torn from home and held by {villain}! Who will answer this outrage?"
       ],
       "announce-move-bounty": [
         "A price is set upon the heroes’ heads! Let every blade-for-hire hear it, and tremble at the task!"
@@ -22774,7 +22780,10 @@
       "announce-move-ally": [
         "Treachery spreads like ink in water: {npc} now serves {villain}!"
       ],
-      "announce-scheme": ["Hear how the darkness grows!"],
+      "announce-scheme": [
+        "Hear how the darkness grows!",
+        "Far away, the dark design takes shape!"
+      ],
       "announce-returning": [
         "From the ashes of defeat, {villain} returns, vengeance burning bright!"
       ],
@@ -22854,7 +22863,7 @@
       ],
       "announce-duel-surrender": [
         "Behold! {villain} kneels before the heroes!",
-        "The enemy’s pride is shattered, and the blade is laid down!",
+        "The enemy’s pride is shattered, and the fight is over!",
         "{villain} yields! The heroes hold a life in their hands!"
       ],
       "announce-duel-sacrifice": [
@@ -23173,7 +23182,7 @@
         "One town fewer to visit. {villain} bought the gatekeepers. Cheaper than an army, really."
       ],
       "announce-move-hostage": [
-        "{villain} took {npc}. Making friends on the road was always going to cost something."
+        "{villain} took {npc}, {npcRole}. Living near the company was always going to cost something."
       ],
       "announce-move-bounty": [
         "Good news: the company is worth a lot of money. Bad news: to everyone."
@@ -23184,7 +23193,10 @@
       "announce-move-ally": [
         "{npc} switched sides. To be fair, {villain} pays better."
       ],
-      "announce-scheme": ["While the company dawdled, {villain} did not."],
+      "announce-scheme": [
+        "While the company dawdled, {villain} did not.",
+        "Somebody has been working, and it was not the company."
+      ],
       "announce-returning": [
         "Remember {villain}? The one the company let go? Well."
       ],
@@ -24521,7 +24533,9 @@
       "Night falls on the camp. By the fire, two of the company are not ready to sleep.",
       "The packs are down, the pot is empty, and two of the company have stayed by the embers.",
       "The camp grows quiet, one blanket after another. By the fire, two voices remain.",
-      "It is late, and the watch has not been set yet. Two of the company look at the same flames."
+      "It is late, and the watch has not been set yet. Two of the company look at the same flames.",
+      "Somebody was supposed to bank the fire. Two of the company sit and watch it instead.",
+      "The snoring has begun on one side of the camp. On the other, two are still sitting up."
     ],
     "closing": {
       "critical-success": [
@@ -25257,7 +25271,9 @@
         "Dawn breaks clear and cold over {place}.",
         "The first light comes up pale and clean.",
         "The birds are awake before the company, and louder.",
-        "The dew is cold, and the sky is already pale blue."
+        "The dew is cold, and the sky is already pale blue.",
+        "The dew is heavy, and the first birds are quarrelling.",
+        "The sun comes over the edge of the world and finds everyone already up."
       ],
       "rain": [
         "A grey dawn, and a thin rain that has not stopped since the small hours.",
@@ -25285,7 +25301,9 @@
         "The day is bright over {place}.",
         "The sun is high, and the air is still.",
         "The sky is clear, and shadows are short.",
-        "A light wind, a few clouds: a good day to be somewhere else."
+        "A light wind, a few clouds: a good day to be somewhere else.",
+        "Not a cloud, and a buzzard high up, going round and round.",
+        "The warm ground smells of grass and dust."
       ],
       "rain": [
         "It rains steadily, and everything is wet.",
@@ -25313,7 +25331,9 @@
         "Dusk falls, red and gold, over {place}.",
         "The light is going, and the shadows grow long.",
         "The sun is almost gone, and birds fly home in lines.",
-        "The evening is mild, and the first star is out."
+        "The evening is mild, and the first star is out.",
+        "The swallows come down low, and the light goes the colour of honey.",
+        "Somewhere a dog barks at the evening, and gets no answer."
       ],
       "rain": [
         "Dusk, and a cold rain that soaks through every cloak.",
@@ -25340,7 +25360,9 @@
       "clear": [
         "It is night, clear and starry; good for staying unseen, bad for everything else.",
         "The night is clear over {place}, and the stars give just enough light to doubt.",
-        "A dry, silent night: every step can be heard, and every shadow is a hiding place."
+        "A dry, silent night: every step can be heard, and every shadow is a hiding place.",
+        "A night with a moon: every stone has a shadow of its own.",
+        "So many stars in the dark that nobody feels like talking."
       ],
       "rain": [
         "It is night, and the rain hides every sound; it is hard to do anything well in the dark.",
@@ -25557,7 +25579,7 @@
     },
     "lt-winter-clerk-2": {
       "name": "Edda Pale",
-      "epithet": "the stamp-bearer",
+      "epithet": "the seal-bearer",
       "gender": "f"
     },
     "lt-hand-grey-chancellor-1": {
@@ -25601,8 +25623,8 @@
       "{villain} has bought a town council. The company is no longer welcome there."
     ],
     "hostage": [
-      "{npc} has been taken. {villain} keeps a hostage now, and the company knows why.",
-      "A message: {npc} is in the hands of {villain}, and will stay there unless the company comes."
+      "{npc}, {npcRole}, has been taken from home. {villain} keeps a hostage now, and the company knows why.",
+      "A message: {npc}, a face from the road, {npcRole} by trade, is in the hands of {villain}, and will stay there unless the company comes."
     ],
     "bounty": [
       "Posters go up in every inn: a price on the company’s heads, paid by {villain}.",
@@ -27011,14 +27033,38 @@
         ]
       },
       "stalled": {
-        "past": ["Nothing moved, but nothing was lost."],
-        "weakness": ["A long day, held without winning."],
-        "goal": ["The trail waited, unchanged."]
+        "past": [
+          "Nothing moved, but nothing was lost.",
+          "The old days kept their secrets a little longer.",
+          "A door was knocked on, and nobody came."
+        ],
+        "weakness": [
+          "A long day, held without winning.",
+          "Neither side gave way.",
+          "It was not worse than the day before, and that counts."
+        ],
+        "goal": [
+          "The trail waited, unchanged.",
+          "The road was long that day, and led round in a circle.",
+          "There was a great deal of looking, and little was found."
+        ]
       },
       "setback": {
-        "past": ["The past struck back, and some ground was lost."],
-        "weakness": ["The old trouble won a round."],
-        "goal": ["The goal slipped further away."]
+        "past": [
+          "The past struck back, and some ground was lost.",
+          "Someone from the old days was quicker.",
+          "What seemed settled no longer was."
+        ],
+        "weakness": [
+          "The old trouble won a round.",
+          "That day, {name} had to start again from the beginning.",
+          "It came back without warning, and stayed until evening."
+        ],
+        "goal": [
+          "The goal slipped further away.",
+          "A road that looked good was not.",
+          "Somebody else had been there first."
+        ]
       },
       "resolved": {
         "past": ["The past is settled at last, and {name} walks lighter."],
@@ -27355,9 +27401,9 @@
         "Even the seal on a sack of coin bears {sign}: someone pays and signs."
       ],
       "whisper": [
-        "Before the end, the adversary whispered that it had only ever served; the name stayed unsaid.",
+        "Before the end, the adversary admitted to having only ever served; the name stayed unsaid.",
         "A last word, half a name, and a look towards someone who was not there.",
-        "The adversary's last breath carried a plea to someone far away, not to the company.",
+        "The adversary's last plea was meant for someone far away, not for the company.",
         "In the end the adversary laughed: the company had only beaten the servant."
       ],
       "double": [
@@ -28314,7 +28360,7 @@
         "Someone planted a tree with {place} in view, for {actor}. It has grown crooked, and it is very strong.",
         "On the maps, it is only a name: {place}. For the company, it is the day it lost {actor}.",
         "Now and then, a flask is found emptied on the ground, facing {place}. It was {actor}’s favourite brandy.",
-        "Travellers complain of the wind in {place}. The company never did: it said that {actor} had always talked too much.",
+        "Travellers complain of the wind in {place}. The company was fond of it: that wind cut everybody short, just as {actor} used to.",
         "People leave a stone when they pass by, because the others have: {place}, and a small heap by the path. The first one was put there for {actor}."
       ],
       "place.first": [
@@ -28428,5 +28474,17 @@
         "“I was the one they sent when it had to be quick. Someone has to be.”"
       ]
     }
+  },
+  "hostage": {
+    "freed": [
+      "{npc} is found behind a locked door, blinking at the light, and asks first of all what day it is.",
+      "Somebody thinks of trying the last door: {npc} is behind it, alive, and in no mood to wait any longer.",
+      "{npc} goes home at last, with a blanket and half the company for an escort."
+    ],
+    "lost": [
+      "As for {npc}, nobody knows which door to knock on now.",
+      "{npc} is still in those hands, and the company thinks of it at every meal.",
+      "Nothing more is heard of {npc}. The neighbours air the house, just in case."
+    ]
   }
 }

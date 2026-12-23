@@ -144,8 +144,11 @@ const threadLine = (
 const closestOf = (state: CampaignState, id: string) => {
   let best: string | undefined;
   let value = 0;
+  // Fourth playtest: whoever parted coldly on the last evening is not told as the closest friend.
+  const { tone, pair } = state.closing ?? {};
   for (const other of state.order) {
     if (other === id) continue;
+    if (tone === 'cold' && pair?.includes(id) && pair.includes(other)) continue;
     const bond = bondOf(state, id, other);
     if (bond > value) {
       value = bond;

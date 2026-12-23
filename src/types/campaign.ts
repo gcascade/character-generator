@@ -1713,6 +1713,8 @@ export type DuelTuning = {
   };
   /** Exchanges after which the adversary gets away. */
   duelCeiling: number;
+  /** Fourth playtest: the chance a side brought down holds on a little, fading with each exchange (never shown). */
+  lasting?: { start: number; foe: number; company: number; yield: number };
 };
 
 export type CostsTuning = {
