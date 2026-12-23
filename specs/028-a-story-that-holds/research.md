@@ -85,3 +85,21 @@ there is to learn, so that an adversary may get a fifth clue without changing th
 | Scenes never met in 150 plays | none       | none         |
 
 Over 102 campaigns of two stories in a row, about forty detours led back to the first one's places.
+
+## R9. A third story (stage 3)
+
+**Decision**: content only, no engine change: a new story reaches new arcs by its goal, its people and places are
+appended to the shared world. Measured over 150 first arcs, same random player as R8:
+
+|                               | Third story |
+| ----------------------------- | ----------- |
+| Won (victory, bitter)         | 51%         |
+| Lost in the last fight        | 23%         |
+| Trail gone cold, or escaped   | 26%         |
+| The story's own scenes        | 11.7        |
+| Clues found, of five          | 1.8         |
+| Scenes never met in 150 plays | none        |
+
+Its adversary runs more often than the others and is caught less: that is who they are. Reading whole plays found what
+the tests could not: clues that told more than their scene had shown, people named before anybody had met them, an
+epilogue that forgot the bargain just made.

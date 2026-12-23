@@ -25,3 +25,11 @@
 - [x] T019 Every test and simulation run for each story, and for one after the other
 - [x] T020 Play and read whole arcs in both languages; fix
 - [x] T021 CLAUDE.md, full checks, pull request
+
+# Tasks: spec 028, stage 3 (the third story)
+
+- [x] T022 Outline of the third story (`voices.md`, spoilers)
+- [x] T023 [US1] Write it, French first, then English: forty-three scenes, clues, acts, rumours, fight, fates
+- [x] T024 Every clue says no more than the scene that gives it; everybody is introduced where they are first met
+- [x] T025 Play and read whole arcs in both languages, and campaigns of the three stories in a row; fix
+- [x] T026 CLAUDE.md, full checks, pull request
