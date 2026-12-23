@@ -17,7 +17,12 @@ import type {
   SceneOption,
 } from '../types/campaign';
 import { arcOf } from './campaign';
-import { hasSensibleClues, hasSpentClues, rulesOf } from './campaignPlot';
+import {
+  hasPrepared,
+  hasSensibleClues,
+  hasSpentClues,
+  rulesOf,
+} from './campaignPlot';
 import { CAMPAIGN } from './data';
 import { createRandom } from './random';
 
@@ -132,6 +137,21 @@ export const revealClue = (
 };
 
 /**
+ * Spec 027 stage 2: a clue whose part was told on the spot (the company came in by the hidden way, the insider did
+ * what they could) no longer helps in silence.
+ */
+const seenOnTheSpot = (
+  campaign: Campaign,
+  state: CampaignState,
+  kind: ClueKind,
+) =>
+  hasPrepared(campaign, state.arc) &&
+  ((kind === 'insideAlly' && !!state.duel?.prepared?.includes('inside')) ||
+    (kind === 'wayIn' &&
+      !!state.situation?.arrived &&
+      state.situation.node !== 'way'));
+
+/**
  * What the clues change for a confrontation option (sources `clue:<kind>` and `clues`): each found clue the option
  * relies on helps it (more if it was studied at a vigil); each key clue missing makes the climax harder.
  */
@@ -149,6 +169,7 @@ export const clueModifiers = (
       ? option.relies
       : option.clues;
   for (const kind of kinds ?? []) {
+    if (seenOnTheSpot(campaign, state, kind)) continue;
     const clue = clues.find((c) => c.kind === kind);
     if (!clue || !state.clues.includes(clue.id)) continue;
     const studied = state.studied.includes(clue.id);

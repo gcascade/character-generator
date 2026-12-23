@@ -1132,7 +1132,7 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   `src/data/locales/<locale>/confrontations.json` (`situations`, `villains.duel`, `villains.fates`), merged into
   `CAMPAIGN` / `CAMPAIGN_TEXTS` by `src/content/data.ts`. Nodes `start` (two of its options give way to a known way in
   and weakness), `hall`, `g2`–`g4` (`ground`, with outcome texts of their own) and one `chase`. The five villains with
-  a boss keep it, now always.
+  a boss kept it until rules 38.
 - Drawing (`confrontationOf`, `src/content/campaignLair.ts`): the first time, always the adversary's own; an adversary
   already faced (`facedBefore`) is met in a shared climax not told yet, opened by `announce-face-again`. The company
   first goes to the right kind of place (`goToWildLair`, `announce-lair-wild`, counted as a road by `placeAt`).
@@ -1143,6 +1143,24 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   reinforce, lair, bargain and surrender lines (`OWN_ACTS`, `actedBefore`). `fateLine` tells what became of their work
   after the narrator's last word on an arc (page, Journal, chronicles; every rules version, so it never names the place
   of the fight). Tests `campaign.confrontations.test.ts`; measures in the spec's research.
+
+## Campaign spec 027, stage 2: what was prepared is seen there (rules 38)
+
+- `PLOT_RULES = 38`; rules-37 arcs are recorded in `src/content/__fixtures__/campaigns-027-rules37.json` and replayed
+  exactly. `hasPrepared` = rules ≥ 38; tuning `tuning.duel.prepared`.
+- All 21 adversaries have an own confrontation (the five boss ones `since: 38`; older arcs keep the boss fight), each
+  with a node `way`: opened instead of `start` when the way in is known (`openingNode`), never a ground. The odds of
+  `wayIn` count only there, those of `insideAlly` stop once the insider was told (`seenOnTheSpot`).
+- `src/content/campaignPrepared.ts`: `tellLieutenants` before the fight (beaten, escaped, present; never one not met);
+  `stepIn` between two exchanges, instead of the adversary's action (insider, spared lieutenant, favour, friend, lair
+  town; debt, grudge, sworn enemy, hostile town), on `${seed}:prepared:<arc>:<exchanges>`: one resolve, never the end of
+  the fight, each kind and person once; helpers may be hurt or die. Masked traitors, hidden rivals, hostages and people
+  never met never come.
+- Told by `announce: 'prepared'` with `Entry.prepared`, rendered by `preparedLine` (variants take turns; it looks the
+  entry up in `state.history` by reference). Texts in `confrontations.json`: `prepared` and `villains.<id>.inside`;
+  they must fit any place, and name people by `{helper}`, `{npc}`, `{lieutenant}`, `{foe}` (never after de/que/le…).
+- Tests `campaign.prepared.test.ts` (over two confrontations in three show something from before; measures in the
+  spec's research).
 
 ## Campaign replay speed
 

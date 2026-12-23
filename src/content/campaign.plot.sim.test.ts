@@ -66,7 +66,8 @@ const begun = (e: Entry) => {
   // Rules 20: a duel exchange can come back to the climax's first node; it does not begin a scene.
   if (
     e.kind !== 'situation' ||
-    e.node !== 'start' ||
+    // Rules 38: a known way in opens the confrontation on a node of its own.
+    (e.node !== 'start' && e.node !== 'way') ||
     e.duel?.text === 'exchange'
   )
     return false;

@@ -135,7 +135,11 @@ describe('campaign content (spec 018)', () => {
       // The pressure, not an outcome, leads to a boss's `beaten` node.
       // Rules 33: a duel moves to its own grounds by a draw, not by an outcome.
       const grounds = Object.keys(s.nodes).filter((n) => s.nodes[n].ground);
-      const seen = new Set(boss ? [s.start, 'beaten'] : [s.start, ...grounds]);
+      // Rules 38: a known way in opens the fight on a node of its own.
+      const ways = Object.keys(s.nodes).filter((n) => s.nodes[n].way);
+      const seen = new Set(
+        boss ? [s.start, 'beaten'] : [s.start, ...grounds, ...ways],
+      );
       let frontier = [s.start];
       let depth = 1;
       while (frontier.length) {
@@ -676,7 +680,7 @@ describe('campaign content (spec 018)', () => {
       // Maintainer feedback: "les Rapides jumeaux disparaît". Wild places may be plural ("the Twin Rapids"); only
       // town lines (always one town) may use a place as a subject.
       const townOnly =
-        /^(narrator\.\w+\.announce-(lair-town|hand-turnTown)|standing\.|marks\.standing\.|openings\.placeScenes\.town|closing\.(facts|told|options)\.(town|lair|give\.place|amend\.place))/;
+        /^(narrator\.\w+\.announce-(lair-town|hand-turnTown)|standing\.|prepared\.town(Help|Harm)\.|marks\.standing\.|openings\.placeScenes\.town|closing\.(facts|told|options)\.(town|lair|give\.place|amend\.place))/;
       const after = new Set(
         'behind far with and to as in on for around derrière loin avec à tandis en au sur pour tout'.split(
           ' ',

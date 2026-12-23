@@ -57,7 +57,13 @@ import type {
 } from '../types/character';
 import type { BalanceArea } from '../types/party';
 import type { NpcSection, Occupation } from '../types/npc';
-import type { CastRole, LootSize, ReplyKind } from '../types/campaign';
+import type {
+  CastRole,
+  LootSize,
+  Prepared,
+  PreparedId,
+  ReplyKind,
+} from '../types/campaign';
 import type { GenderedText } from './renderText';
 import type {
   AilmentId,
@@ -626,10 +632,24 @@ export type CampaignTexts = {
         bargain: string;
         surrender: string;
       };
+      /** Spec 027 stage 2: what the insider a clue spoke of does during the fight (`{villain}`). */
+      inside?: string;
       /** Spec 027: what becomes of what it was doing, by fate (`{villain}`). */
       fates?: Partial<Record<VillainFate, string>>;
     }
   >;
+  /**
+   * Spec 027 stage 2: what was prepared, or left undone, seen at the confrontation: lieutenants (`{lieutenant}`),
+   * people (`{helper}`, `{npc}`, `{foe}`), a town (`{place}`), friends by trade, and what helping cost them.
+   */
+  prepared: Record<
+    Exclude<PreparedId, 'inside' | 'friend' | 'grudge'>,
+    string[]
+  > & {
+    grudge: Record<NonNullable<Prepared['grudge']>, string[]>;
+    trades: Record<Occupation, string[]>;
+    risk: Record<NonNullable<Prepared['risk']>, string[]>;
+  };
   /** Spec 020 stage 4: the adversaries' lieutenants. */
   lieutenants: Record<
     string,
@@ -926,12 +946,14 @@ export type CampaignTexts = {
 type OwnTexts = {
   situations: object;
   villains: Record<string, object>;
+  prepared: object;
 };
 const withConfrontations = (
   texts: { situations: object; villains: Record<string, object> },
   own: OwnTexts,
 ) => ({
   ...texts,
+  prepared: own.prepared,
   situations: { ...texts.situations, ...own.situations },
   villains: Object.fromEntries(
     Object.entries(texts.villains).map(([id, v]) => [

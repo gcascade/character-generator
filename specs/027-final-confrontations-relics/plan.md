@@ -62,6 +62,17 @@ src/content/campaignDuel.ts, campaignFight.ts     manner weights, the `lair` act
 src/content/campaignText.ts, campaignTextNarrator.ts   own exchanges, own lines, fates
 ```
 
+### Source Code (repository root) — stage 2
+
+```text
+src/content/campaignPrepared.ts                   new: the hidden arrival, lieutenants, those who step in
+src/content/campaignPlot.ts                       PLOT_RULES = 38, hasPrepared
+src/content/campaign.ts, campaignFight.ts         when they are called; campaignLair.ts: boss fights replaced
+src/content/campaignClues.ts                      hidden help replaced by what is seen
+src/content/campaignTextNarrator.ts               preparedLine
+src/data/content/, src/data/locales/{en,fr}/      five more confrontations, `way` nodes, `prepared` texts
+```
+
 ## Complexity Tracking
 
 None.

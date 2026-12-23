@@ -24,6 +24,7 @@ import {
   bargainMark,
   closingKey,
   closingText,
+  preparedLine,
   narratorLine,
 } from './campaignTextNarrator';
 import {
@@ -84,6 +85,7 @@ export {
   endLine,
   endTitleKey,
   fateLine,
+  preparedLine,
   openingLines,
 } from './campaignTextNarrator';
 export {
@@ -789,6 +791,7 @@ export const renderEntry = (
   if (entry.kind === 'town' || entry.kind === 'service') {
     return townLine(entry, campaign, locale, arc);
   }
+  if (entry.prepared) return preparedLine(entry, state, campaign, arc, locale);
   if (entry.kind === 'announcement' && entry.announce) {
     return narratorLine(
       `announce-${entry.announce}`,

@@ -258,8 +258,36 @@ export type Duel = {
   fleeing: boolean;
   /** What the adversary did after the last exchange, if anything. */
   last?: DuelAction;
+  /** Spec 027 stage 2: what stepped into this fight, and who had a part in it (each once). */
+  prepared?: PreparedId[];
+  involved?: string[];
   /** Rules 20: the fight has reached the adversary's feet; exchanges now move between the climax's grounds. */
   ground?: boolean;
+};
+
+/** Spec 027 stage 2: what was prepared, or left undone, and is seen at the confrontation. */
+export type PreparedId =
+  /** A lieutenant: their place empty, back for revenge, on guard, or letting the company through. */
+  | 'beaten'
+  | 'escaped'
+  | 'present'
+  | 'spared'
+  /** The insider a clue spoke of, a friend, someone who owed a favour, a town that likes the company. */
+  | 'inside'
+  | 'friend'
+  | 'favour'
+  | 'townHelp'
+  /** A debt never paid, someone wronged, a sworn enemy, a town that does not. */
+  | 'debt'
+  | 'grudge'
+  | 'sworn'
+  | 'townHarm';
+export type Prepared = {
+  id: PreparedId;
+  /** What stepping in cost the helper. */
+  risk?: 'hurt' | 'dead';
+  /** Why someone wronged came. */
+  grudge?: Exclude<RivalryWhy, 'hidden'>;
 };
 
 /** Spec 021 stage 2: the fight in words. */
@@ -1027,6 +1055,8 @@ export type SceneNode = {
   dialogue?: true;
   /** Rules 33: a ground only a duel moves to, once at the adversary's feet (told with `duel.exchange`). */
   ground?: true;
+  /** Spec 027 stage 2: the opening of a company that found the hidden way in. */
+  way?: true;
   /** Spec 027: the ground of an adversary who runs (its own confrontation only). */
   chase?: true;
 };
@@ -1567,6 +1597,17 @@ export type DuelTuning = {
   >;
   /** Spec 027: what each manner multiplies those weights by (1 when absent). */
   manners?: Record<Manner, Partial<Record<DuelAction, number>>>;
+  /** Spec 027 stage 2: what was prepared, seen on the spot (chances, never shown). */
+  prepared?: {
+    /** The chance a lieutenant is told before the fight; that something steps in after an exchange, and its fade. */
+    opening: number;
+    chance: number;
+    fade: number;
+    help: number;
+    harm: number;
+    risk: { hurt: number; dead: number };
+    weights: Record<PreparedId, number>;
+  };
   /** Exchanges after which the adversary gets away. */
   duelCeiling: number;
 };
@@ -1979,6 +2020,8 @@ export type Announcement =
   /** Spec 027: the way to a lair in the wild; an adversary met before is faced again, elsewhere. */
   | 'lair-wild'
   | 'face-again'
+  /** Spec 027 stage 2: something prepared, or left undone, is seen at the confrontation (the entry's `prepared`). */
+  | 'prepared'
   | 'lair-town-won'
   | 'lair-town-lost'
   /** Spec 021 stage 2: the adversary acts during the confrontation. */
@@ -2035,6 +2078,8 @@ export type Entry = {
     /** How the exchange is told: the approach broke through early, or an exchange at the adversary's feet. */
     text?: 'approach' | 'exchange';
   };
+  /** Spec 027 stage 2: what an announcement of the confrontation tells. */
+  prepared?: Prepared;
   /** Vigil entries (spec 020): the act about to begin. */
   act?: Act;
   /** Recruit entries (stage 4): whether the newcomer was welcomed. */
@@ -2231,6 +2276,8 @@ export type CampaignState = {
     other?: string;
     /** Started in a town's building: the company comes back to the town after it. */
     inTown?: boolean;
+    /** Spec 027 stage 2: the company came to the confrontation by the hidden way in. */
+    arrived?: boolean;
     /** Boss fights (stage 4): pressure gained, members out of the fight. */
     pressure?: number;
     out?: string[];

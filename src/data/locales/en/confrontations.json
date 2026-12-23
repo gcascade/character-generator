@@ -148,6 +148,27 @@
               "critical-failure": "A wheel goes over {actor}, and the cart does not even slow. When the dust settles, there is only one person left to run to."
             }
           }
+        },
+        "way": {
+          "text": "The company does not go near the steps. It has walked round the tithe barn by the nettles, to where an old dovecote leans against the back wall like a tired neighbour. Nobody guards it, for who would steal a dove from people who take everything? Through the boards comes the sound of counting, and now and then the voice of {villain}, correcting a sum.",
+          "options": {
+            "a": "Climb in through the dovecote",
+            "b": "Send the doves in first"
+          },
+          "outcomes": {
+            "a": {
+              "success": "The doves make way without a sound. {actor} leads the company along the loft, above the heads of men who only ever watch the door.",
+              "failure": "A rotten board, a burst of wings, and {actor} comes down through the hay with a twisted ankle. The company is inside, but not in secret.",
+              "critical-success": "A beam runs from the dovecote to the great scales, and {actor} walks along it with a finger on the lips. The count goes on for a long moment before {villain} notices who is keeping it.",
+              "critical-failure": "The dovecote was older than anyone thought. It comes away from the wall with {actor} inside, and the collectors find both at the bottom of the yard."
+            },
+            "b": {
+              "success": "{actor} opens every cage and claps once. The barn fills with wings, the collectors with bad language, and the company comes down the ladder in the middle of it.",
+              "failure": "The doves are fat and comfortable, and do not see the use of it. {actor} is still arguing with one when a lantern is lifted below.",
+              "critical-success": "A beam runs from the dovecote to the great scales, and {actor} walks along it with a finger on the lips. The count goes on for a long moment before {villain} notices who is keeping it.",
+              "critical-failure": "The dovecote was older than anyone thought. It comes away from the wall with {actor} inside, and the collectors find both at the bottom of the yard."
+            }
+          }
         }
       }
     },
@@ -297,6 +318,27 @@
               "failure": "The crowd gets the order, and then the opposite order, in the same voice. {actor} is still arguing with {actor} when the street empties.",
               "critical-success": "{actor} starts to whistle a tune from the show, and somewhere a mouth joins in from pure habit. {villain} stops, one note too late.",
               "critical-failure": "\"Assassin!\" cries the crowd, with one voice, and points at {actor}. The stones start to fly, and nobody hears who is asking them to stop."
+            }
+          }
+        },
+        "way": {
+          "text": "The company goes in by the alley, where the theatre used to take in its costumes. The cellar is full of them still, kings and beggars on the same rail, and they sway a little as people go by. Somewhere above is the stage, and somewhere on it somebody is speaking in five voices at once. For once, {villain} has no idea who is in the audience.",
+          "options": {
+            "a": "Come up through the trapdoor from the costume cellar",
+            "b": "Go up in costume, among the others"
+          },
+          "outcomes": {
+            "a": {
+              "success": "Between two kings and a bear, {actor} finds the ladder. The trap opens behind {villain}, in the middle of a sentence.",
+              "failure": "The trap creaks in a perfectly ordinary voice. {villain} is sitting on the edge, legs dangling, and says good evening to {actor} by name.",
+              "critical-success": "The old machinery still works. {actor} throws a lever, the whole set turns round, and {villain} is left facing a brick wall with the finest speech of the evening.",
+              "critical-failure": "A voice in the dark says \"this way\", and it is a voice {actor} would follow anywhere. It leads to a place where the floor was taken up years ago."
+            },
+            "b": {
+              "success": "{actor} chooses a ghost's sheet and walks on from the wings. {villain} gives the ghost its line, waits for the answer, and only then goes pale.",
+              "failure": "The bear's head was a mistake. {actor} can see nothing out of it, and finds the stage by falling onto it.",
+              "critical-success": "The old machinery still works. {actor} throws a lever, the whole set turns round, and {villain} is left facing a brick wall with the finest speech of the evening.",
+              "critical-failure": "A voice in the dark says \"this way\", and it is a voice {actor} would follow anywhere. It leads to a place where the floor was taken up years ago."
             }
           }
         }
@@ -450,6 +492,27 @@
               "critical-failure": "{actor} is on the bridge when it stops existing. The stream is not deep, but the stones in it are real."
             }
           }
+        },
+        "way": {
+          "text": "There is another way into the street that no map shows, and it is over the top. The company climbs where a chimney has fallen in, and comes out among slates, moss and sky. Every house here was drawn from the front, door and windows, and from above they are open like boxes. Under the third skylight a lamp is burning, and the shadow of {villain} moves across a table.",
+          "options": {
+            "a": "Come over the roofs she never drew",
+            "b": "Stop the chimney, and let the smoke do the knocking"
+          },
+          "outcomes": {
+            "a": {
+              "success": "From above, the street is only slates and moss, and nothing there has ever been watched. {actor} opens the skylight over the table itself.",
+              "failure": "The slates are as old as the secret. One slides, then ten, and {actor} comes through the ceiling with a gashed shin.",
+              "critical-success": "A slate slips, falls, and lands flat on the map, on the very village the brush was coming to. {actor} could not have aimed it better, and lets {villain} believe it was aimed.",
+              "critical-failure": "One of the roofs was never drawn at all. {actor} finds out by stepping on it, and the fall is as real as anything."
+            },
+            "b": {
+              "success": "{actor} lays a wet cloak over the flue. Before long the door below bangs open, and {villain} comes out coughing, brush in hand, straight into the company.",
+              "failure": "{villain} has lived with smoke for a long time. The lamp goes out, the smoke comes back up, and {actor} is the one who cannot breathe.",
+              "critical-success": "A slate slips, falls, and lands flat on the map, on the very village the brush was coming to. {actor} could not have aimed it better, and lets {villain} believe it was aimed.",
+              "critical-failure": "One of the roofs was never drawn at all. {actor} finds out by stepping on it, and the fall is as real as anything."
+            }
+          }
         }
       }
     },
@@ -599,6 +662,27 @@
               "failure": "{actor} counts right to the end, and nobody giggles. {villain} has played this game before, with other people who came to take things away.",
               "critical-success": "{actor} holds up the glass dog, and says it is afraid of the dark. {villain} comes back by the same way, step by step, with both hands held out.",
               "critical-failure": "The stairs of the chimney were glass long before today. {actor} falls through all of them."
+            }
+          }
+        },
+        "way": {
+          "text": "Below the glassworks, by the river, there is a low arch where the finished panes used to be loaded onto barges. The company goes in there, bent double, along a tunnel as cold as a well. Sheets of glass lean on both sides, and in each of them walks another company, a little greener than the first. At the far end glows the back of the furnace. Somebody is humming on the other side of it.",
+          "options": {
+            "a": "Come in by the cooling tunnel",
+            "b": "Watch the furnace room in the panes"
+          },
+          "outcomes": {
+            "a": {
+              "success": "The tunnel is as cold as the works are hot, and lined with panes nobody collected. {actor} comes out behind the furnace, hidden by its glare.",
+              "failure": "The panes have slipped over the years, and some stand on edge. {actor} goes through with a bleeding arm, and a sound like bells.",
+              "critical-success": "{actor} carries one of the great panes out of the tunnel and sets it up behind the furnace. When {villain} turns round, there are two companies, and nobody can say which to turn to glass.",
+              "critical-failure": "One pane slides, and the next, and then the whole tunnel comes down singing. {actor} was in the middle of it, and there is a great deal of red on the green."
+            },
+            "b": {
+              "success": "From pane to pane, {actor} can see all of the room without being in it. {villain} is on the left, alone, and looking the other way.",
+              "failure": "What can be seen in a pane can see back. {villain} waves to {actor}, quite kindly, from every sheet of glass in the tunnel.",
+              "critical-success": "{actor} carries one of the great panes out of the tunnel and sets it up behind the furnace. When {villain} turns round, there are two companies, and nobody can say which to turn to glass.",
+              "critical-failure": "One pane slides, and the next, and then the whole tunnel comes down singing. {actor} was in the middle of it, and there is a great deal of red on the green."
             }
           }
         }
@@ -752,6 +836,27 @@
               "critical-failure": "The horse kicks as it goes by. {actor} lies in the open gap, and the hedge grows quietly round the shape."
             }
           }
+        },
+        "way": {
+          "text": "Behind the old chapel, the hedge has a hole in it at the height of a hound. The briars around it are polished by years of flanks, and tufts of grey hair hang on them. The company lies in the wet grass on the right side of the wind. On the other side is the court of the lodge, seen from below, all boots and paws. One pair of boots walks up and down, and stops, and {villain} says that the light will soon be good enough.",
+          "options": {
+            "a": "Slip in by the hounds' gap, behind the old chapel",
+            "b": "Go in with the pack, smelling like it"
+          },
+          "outcomes": {
+            "a": {
+              "success": "The gap smells of dog and old bones, and is just wide enough. {actor} counts the company through, and the pack is still looking the other way.",
+              "failure": "One old hound never goes hunting any more. It lies across the gap, and {actor} finds it in the dark, teeth first.",
+              "critical-success": "{actor} comes through on the heels of the kennel boy, and the boy takes one look and hands over the keys. When the margrave whistles for his pack, it is lying down, fed, with the kennel door shut on it.",
+              "critical-failure": "The gap closes when it wants to. It wants to when {actor} is halfway, and the thorns are as long as fingers."
+            },
+            "b": {
+              "success": "{actor} rolls the company in the hounds' own straw. The pack goes past, sniffs, and makes room, and nobody in the court looks down at one more dog.",
+              "failure": "One old bitch is not taken in. She lays her head back and says so, at length, and every other hound agrees with her about {actor}.",
+              "critical-success": "{actor} comes through on the heels of the kennel boy, and the boy takes one look and hands over the keys. When the margrave whistles for his pack, it is lying down, fed, with the kennel door shut on it.",
+              "critical-failure": "The gap closes when it wants to. It wants to when {actor} is halfway, and the thorns are as long as fingers."
+            }
+          }
         }
       }
     },
@@ -901,6 +1006,27 @@
               "failure": "{actor} brings in weed, a boot, and somebody's grandfather. The song is already beyond the reef.",
               "critical-success": "{actor} takes up the tune where the cave echoes best, and slows it down, and slows it down. Out there the choir slows too, and stops, and {villain} is standing still upon the sea.",
               "critical-failure": "The sea gives {actor} back at the third wave. It has kept the breath."
+            }
+          }
+        },
+        "way": {
+          "text": "At the top of the cliff, among nets hung out to dry, a row of pegs goes over the edge. The fishermen's children use it, or did, before the singing began. The company looks down on the sea cave from above and behind, like people with bad seats at a concert. The drowned stand in their rows with their backs turned. On the rock below, {villain} raises the splinter of oar.",
+          "options": {
+            "a": "Come down the fishermen's path from the cliff",
+            "b": "Lower the nets, and the company in them"
+          },
+          "outcomes": {
+            "a": {
+              "success": "The path is a ladder of wet pegs, and {actor} goes down it as if home for supper. It ends on a ledge above the rock, right behind the conductor.",
+              "failure": "The gulls have opinions about that path. {actor} arrives sooner than planned, on one ankle.",
+              "critical-success": "The pegs end just above the conductor's head. {actor} hangs there by the knees, and at the first beat takes the oar out of her hand.",
+              "critical-failure": "A peg turns under {actor}, as wet pegs do. There is a place in the second row, and for a moment it is not free any more."
+            },
+            "b": {
+              "success": "{actor} takes the weight on one shoulder and pays out the rope, hand under hand. The net comes down behind the last row, and nobody sings a wrong note.",
+              "failure": "Wet nets weigh what they caught. {actor} holds on to the end, but the end is a long time coming, and there is no feeling left in either arm.",
+              "critical-success": "The pegs end just above the conductor's head. {actor} hangs there by the knees, and at the first beat takes the oar out of her hand.",
+              "critical-failure": "A peg turns under {actor}, as wet pegs do. There is a place in the second row, and for a moment it is not free any more."
             }
           }
         }
@@ -1054,6 +1180,27 @@
               "critical-failure": "{actor} falls into the red water. The buckles go first, then the mail, and there is something under the mail."
             }
           }
+        },
+        "way": {
+          "text": "The mine on the hill gave out long ago, but it left a mouth, and a throat. The ore used to go down it by its own weight, straight into the foundry. The company sits at the top of the chute, in the dark, with its belts and buckles wrapped in rags. From far below comes a red light, a smell of vinegar, and the voice of {villain}, asking who is ready to put down their burden.",
+          "options": {
+            "a": "Slide down the old ore chute",
+            "b": "Send a wagon of stones down first"
+          },
+          "outcomes": {
+            "a": {
+              "success": "The chute is worn smooth as a spoon. {actor} brakes with both elbows and comes to rest behind the pulpit, in the dark, with a mouth full of dust.",
+              "failure": "The last ore of the last cart never came down. {actor} meets it halfway, and they finish the journey together.",
+              "critical-success": "{actor} arrives feet first in a cloud of red dust, exactly behind the pulpit, exactly on the word \"judgement\". Half of the faithful kneel, and it is not to {villain}.",
+              "critical-failure": "There was still ore in the chute, held up by habit. It lets go after {actor}, and arrives a moment later."
+            },
+            "b": {
+              "success": "{actor} finds the last wagon on its last rail and gives it a shoulder. It goes through the vat, the pulpit steps and the sermon, and the company follows in the quiet afterwards.",
+              "failure": "The rail was iron, once. {actor} goes down with the wagon instead of behind it, and lands under a wheel that is mostly rust.",
+              "critical-success": "{actor} arrives feet first in a cloud of red dust, exactly behind the pulpit, exactly on the word \"judgement\". Half of the faithful kneel, and it is not to {villain}.",
+              "critical-failure": "There was still ore in the chute, held up by habit. It lets go after {actor}, and arrives a moment later."
+            }
+          }
         }
       }
     },
@@ -1203,6 +1350,27 @@
               "failure": "The stream boils at the second bend. {actor} brings everyone up the bank, into the ash, behind her and too late.",
               "critical-success": "{actor} calls out that a child is still in the trees. It is not true, and {villain} comes back running, through her own fire.",
               "critical-failure": "A pine goes up like a torch, and leans. The last thing {actor} does is to push somebody clear."
+            }
+          }
+        },
+        "way": {
+          "text": "Under the burnt wood runs a gallery that the charcoal-burners dug, and the fire never found it. The company goes along it with one hand on the wall, over cold ash and old clogs. Overhead the roots are still smoking. The gallery climbs, ends in a few steps, and above the steps there is a slab with light round its edges. On the other side somebody is praying aloud for the company by name.",
+          "options": {
+            "a": "Take the charcoal-burners' tunnel",
+            "b": "Answer the prayer, from under the floor"
+          },
+          "outcomes": {
+            "a": {
+              "success": "The tunnel is low, black and blessedly cool. {actor} counts the paces, pushes up a slab, and has the altar cloth on the head like a bonnet.",
+              "failure": "The charcoal is still down there, and it has been waiting for one spark. {actor} gets everyone out, sooner and louder than intended.",
+              "critical-success": "{actor} brings up a sack of the old wet charcoal and empties it over the altar lamp. The chapel goes dark, and for the first time in a year there is nothing in it for {villain} to burn with.",
+              "critical-failure": "Fire goes where there is air, and {actor} has just opened a door for it. It comes down the steps like something that was called."
+            },
+            "b": {
+              "success": "{actor} says \"I hear you\", in a deep voice, to the stone. The praying stops, and {villain} steps back from the altar just as the slab goes up.",
+              "failure": "\"No,\" says {villain} after a silence, \"He never answers.\" A foot comes down on the slab, and it gets warm under the hands that {actor} has put to it.",
+              "critical-success": "{actor} brings up a sack of the old wet charcoal and empties it over the altar lamp. The chapel goes dark, and for the first time in a year there is nothing in it for {villain} to burn with.",
+              "critical-failure": "Fire goes where there is air, and {actor} has just opened a door for it. It comes down the steps like something that was called."
             }
           }
         }
@@ -1356,6 +1524,27 @@
               "critical-failure": "\"Obstruction,\" says the voice inside, and the horses are whipped on. {actor} was in front of them."
             }
           }
+        },
+        "way": {
+          "text": "On the side that faces the canal, the granary has a door high up, with a hoist over it, for the sacks. It has never been barred, because no one has ever thought of justice coming in that way. The company stands below it, among empty carts. The bell rings inside, then rings again: two more cases heard. The voice of {villain} is asking for the next one.",
+          "options": {
+            "a": "Climb in through the loading door",
+            "b": "Go up as sacks"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} goes up the hoist rope hand over hand and finds the prisoners' room. They ask if it is their turn, and it is, in a way.",
+              "failure": "The door is open, and the hoist is not made for people. {actor} comes in by the loft, all right, and leaves it by the ladder hole.",
+              "critical-success": "{actor} comes down on the hoist in the middle of the court, on the hook, like something sent from above. Somebody in the line takes off his hat, and {villain} forgets which way the hearing was going.",
+              "critical-failure": "The hoist was bought from the lowest bidder too. {actor} was at the top when it proved it."
+            },
+            "b": {
+              "success": "{actor} gives the rope three pulls, as carters do. A yawning man hauls up the harvest, sees its boots, and decides that he is paid for oats.",
+              "failure": "The sack is stamped, weighed and entered. {actor} comes out of it in front of a clerk, with a number.",
+              "critical-success": "{actor} comes down on the hoist in the middle of the court, on the hook, like something sent from above. Somebody in the line takes off his hat, and {villain} forgets which way the hearing was going.",
+              "critical-failure": "The hoist was bought from the lowest bidder too. {actor} was at the top when it proved it."
+            }
+          }
         }
       }
     },
@@ -1505,6 +1694,27 @@
               "failure": "{actor} catches a slipper. It is worn at the heel, and belonged to somebody else.",
               "critical-success": "{actor} calls out a child's name, one of those that the moths carry. They turn all together towards it, and the cloak and {villain} with them.",
               "critical-failure": "The swarm takes {actor} along for a little way, and then forgets. The heath is stony there."
+            }
+          }
+        },
+        "way": {
+          "text": "The chimney of the observatory is broken off short, and inside it goes a stair that was made for sweeps. Moths sleep on every step, wings shut, thick as a carpet. The company takes off its boots. Above, a grey light comes and goes, as if the sky were breathing. Between two breaths, {villain} can be heard asking the swarm, very softly, what it has dreamt.",
+          "options": {
+            "a": "Climb the stair in the broken chimney",
+            "b": "Hum what keeps them asleep"
+          },
+          "outcomes": {
+            "a": {
+              "success": "There is a stair for whoever trusts it, and {actor} does. It comes out under the dome, where {villain} has never needed to look.",
+              "failure": "The stair is there, less three steps. {actor} finds the first two with a boot, and the last with a shin.",
+              "critical-success": "From the last step {actor} can touch the hem of the living cloak, and pulls. It comes away in one long grey sigh, and {villain} stands under the dome in shirtsleeves, looking small.",
+              "critical-failure": "{actor} breathes in at the wrong time. For a while there is only soft grey, in the mouth and in the eyes, and a stair that goes down much faster than it went up."
+            },
+            "b": {
+              "success": "{actor} remembers a cradle song about a lamp gone out. The wings settle, step after step, and a whole flank of the swarm sleeps through the rest.",
+              "failure": "{actor} knew the tune, but not the end of it. The moths wake to find out, and take a verse of something else away with them.",
+              "critical-success": "From the last step {actor} can touch the hem of the living cloak, and pulls. It comes away in one long grey sigh, and {villain} stands under the dome in shirtsleeves, looking small.",
+              "critical-failure": "{actor} breathes in at the wrong time. For a while there is only soft grey, in the mouth and in the eyes, and a stair that goes down much faster than it went up."
             }
           }
         }
@@ -1658,6 +1868,27 @@
               "critical-failure": "{actor} is between the hull and the dyke when the calm is cancelled. The wood is hard, and so is the stone."
             }
           }
+        },
+        "way": {
+          "text": "Seen from the mud, the sea dyke is a wall, and in the wall there is a drain as wide as a barrel. The tide is out, for a while. It has been paid to come back at a certain hour, and everybody down here can feel it looking at the clock. The company stands in front of the opening with its boots round its neck. Up in the counting-house a lamp is lit, and {villain} is telling someone that there are no refunds.",
+          "options": {
+            "a": "Wade in through the drain at low tide",
+            "b": "Listen at the pipe, and choose the moment"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} goes first, chin in the slime, counting. They come up through the washroom of the counting-house, and wipe their boots on her carpet.",
+              "failure": "The sea came back a little early, as it does for good customers. {actor} gets everyone through, and has swallowed most of the harbour.",
+              "critical-success": "The drain runs behind the brass machinery, and there is a small tap on it that nobody has turned in years. {actor} turns it. Up in the counting-house the lever moves in the hand of {villain}, by itself, the other way.",
+              "critical-failure": "The tide is early, and it is thorough. {actor} was last in line, and is found against the grating."
+            },
+            "b": {
+              "success": "A pipe tells everything. {actor} waits until the guards have gone to supper, all but one, and the one is asleep.",
+              "failure": "{actor} listens so well that the sea gets there first. The company comes out of the drain faster than it meant to, and wetter.",
+              "critical-success": "The drain runs behind the brass machinery, and there is a small tap on it that nobody has turned in years. {actor} turns it. Up in the counting-house the lever moves in the hand of {villain}, by itself, the other way.",
+              "critical-failure": "The tide is early, and it is thorough. {actor} was last in line, and is found against the grating."
+            }
+          }
         }
       }
     },
@@ -1807,6 +2038,27 @@
               "failure": "The stones are not where they were at noon. {actor} gets to the top of the hill, and there is only grass, still moving in time.",
               "critical-success": "{actor} runs ahead and shuts the churchyard gate. The dead stop short, out of respect, and {villain} walks into forty of them backwards.",
               "critical-failure": "The rear guard turns about. {actor} fights well, but they have all done this before, and they have nothing left to lose."
+            }
+          }
+        },
+        "way": {
+          "text": "The back of the great barrow is only a green hill, with sheep on it. A shepherd dug a shelter there against the wind, and one night his crook went through the wall and touched nothing. The company has found the hawthorn, and the hole behind it. The dance is louder here than at the door, because the stone is thin. Somebody inside laughs, with very little breath, and begs {villain} to play something slow.",
+          "options": {
+            "a": "Go in through the shepherd's shelter",
+            "b": "Stop every ear with wool, and go in deaf"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} parts the hawthorn and finds the crook still leaning there. The passage comes out behind the tomb, where the fiddle is loud and nobody looks.",
+              "failure": "The shelter was dug for sheep, by a short man. {actor} announces the company with a crack that keeps time.",
+              "critical-success": "{actor} comes out behind the tomb and reaches round it, politely, for the bow. {villain} goes on for three beats with an empty hand before the silence is noticed.",
+              "critical-failure": "The shepherd's wall was holding up more than the wind. The hill sits down, with the sheep, and {actor} is underneath."
+            },
+            "b": {
+              "success": "{actor} takes the wool from the hawthorn, and there is enough for all. The company walks through the dance like people crossing a market, and {villain} plays faster for nothing.",
+              "failure": "Wool keeps out the tune, but not the beat, which comes up through the feet. {actor} has danced the whole length of the passage before noticing.",
+              "critical-success": "{actor} comes out behind the tomb and reaches round it, politely, for the bow. {villain} goes on for three beats with an empty hand before the silence is noticed.",
+              "critical-failure": "The shepherd's wall was holding up more than the wind. The hill sits down, with the sheep, and {actor} is underneath."
             }
           }
         }
@@ -1960,6 +2212,27 @@
               "critical-failure": "One stair is not snow, but only the picture of it. {actor} meets the cobbles from a third floor."
             }
           }
+        },
+        "way": {
+          "text": "In the yard behind the tower of records, a black chain hangs down the wall, and at the end of it an iron basket. It takes the coal up to the archive floor, twice a day, for the only fire in the house. The company has brushed the snow off it and is trying to look like coal. High up, one window is lit. A pen is scratching there, and between two scratches {villain} blows on her fingers.",
+          "options": {
+            "a": "Ride up in the coal hoist",
+            "b": "Send up damp coal, and wait for the fire to die"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} gives a pull on the rope, and the hoist goes up without a sound. The hatch opens beside the fire, on the only warm flagstone in the tower.",
+              "failure": "A load of coal had been ordered for that hour, to the minute. {actor} is delivered with it, and {villain} asks for a signature.",
+              "critical-success": "The hatch opens on the shelf of open cases, and {actor} has a whole basket of coal dust. By the time {villain} has lifted her head, there is a district down below on which it cannot snow, for nobody could read its name.",
+              "critical-failure": "Halfway up, the frost lets go of the chain. {actor} falls past every floor, with all their years, and the snow in the yard is not deep."
+            },
+            "b": {
+              "success": "The window goes dark, and the ink on the desk goes hard. {actor} rides up with the next basket, to a clerk who is stamping her feet and has written nothing.",
+              "failure": "Cold does not trouble the winter clerk half as much as it troubles people in a yard. When {actor} pulls the chain at last, the fingers will hardly close on it.",
+              "critical-success": "The hatch opens on the shelf of open cases, and {actor} has a whole basket of coal dust. By the time {villain} has lifted her head, there is a district down below on which it cannot snow, for nobody could read its name.",
+              "critical-failure": "Halfway up, the frost lets go of the chain. {actor} falls past every floor, with all their years, and the snow in the yard is not deep."
+            }
+          }
         }
       }
     },
@@ -2109,6 +2382,27 @@
               "failure": "\"Who?\" says the street. {actor} describes him, and it is a description of anybody, and he has gone round the corner like anybody.",
               "critical-success": "{actor} lets go of the small brown dog. It runs between all those legs with perfect certainty, and sits down on one pair of shoes, and {villain} bends to scratch its ear.",
               "critical-failure": "{actor} catches up, and takes him by the sleeve. The umbrella has a point, and the crowd walks round the place without looking down."
+            }
+          }
+        },
+        "way": {
+          "text": "At the side of the chancery, down three steps, there is a door no taller than a child. It was made for petitions, so that whoever brought one would come in bowing. When the bells ring the hour it opens by itself, and it is about to. The company is waiting on the steps, hats in hand. On the other side lies a passage full of dust, and at the end of it, {villain} is signing.",
+          "options": {
+            "a": "Come in through the petitioners' door",
+            "b": "Bring a petition, in good order"
+          },
+          "outcomes": {
+            "a": {
+              "success": "The bells ring, and the little door swings open upon the dust. No petition has come this way for years, and {actor} follows the marks of old knees up to the study.",
+              "failure": "The bells are being repaired. {actor} waits under an arch until they ring, and by then a footman is holding the door.",
+              "critical-success": "Among the petitions that were never opened, {actor} finds one in a hand like the Chancellor's own, only younger. It is lying on the desk when {villain} reaches for the next letter to sign.",
+              "critical-failure": "The little door closes with the last bell, and it does not look to see who is in it. {actor} was bowing, as was proper."
+            },
+            "b": {
+              "success": "{actor} holds out a page, with a ribbon. It passes from one tray to the next without anybody reading it, and the company passes with it, right up to the grey desk.",
+              "failure": "\"Wrong ribbon,\" says a clerk who has waited years to say it. {actor} is asked to sit, and the door behind the company is shut, for the sake of order.",
+              "critical-success": "Among the petitions that were never opened, {actor} finds one in a hand like the Chancellor's own, only younger. It is lying on the desk when {villain} reaches for the next letter to sign.",
+              "critical-failure": "The little door closes with the last bell, and it does not look to see who is in it. {actor} was bowing, as was proper."
             }
           }
         }
@@ -2262,6 +2556,27 @@
               "critical-failure": "The ridge turns, and comes back under {actor}. There is a small landslide, and then violets, a whole bank of them."
             }
           }
+        },
+        "way": {
+          "text": "There was a stream here before there was a wall. Its bed goes under the thorns, white and dry, and the briars lean away from it on both sides as if it were still full. The company stands at the edge of the first pebbles. No hat and no shoe has ever been left on this path. From the hall beyond comes a smell of bread, and the voice of {villain}, telling somebody very young to wash their hands.",
+          "options": {
+            "a": "Follow the dry streambed under the wall",
+            "b": "Pour out a flask where the spring used to be"
+          },
+          "outcomes": {
+            "a": {
+              "success": "Nothing grows where the water was, out of old respect. {actor} leads the way over white pebbles, and the roots hang overhead like a ceiling, and do not move.",
+              "failure": "There had been a shower in the hills. {actor} is in the narrowest place when the stream remembers its bed.",
+              "critical-success": "On the way through, {actor} gathers up all the small shoes that lie in the roots and sets them down in a row on the doorstep. {villain} opens the door, sees them, and cannot at once remember what she was going to say.",
+              "critical-failure": "The old respect lasts as long as nobody stumbles. {actor} puts out a hand, onto the wrong side of the pebbles, and the wall takes it."
+            },
+            "b": {
+              "success": "The pebbles darken, and a thread of water finds the old way as if it had only been resting. {actor} walks in behind it, and the thorns lift their skirts.",
+              "failure": "The ground drinks it and says thank you, in a voice that carries. {actor} hears the wall turn round, all of it, from one cliff to the other.",
+              "critical-success": "On the way through, {actor} gathers up all the small shoes that lie in the roots and sets them down in a row on the doorstep. {villain} opens the door, sees them, and cannot at once remember what she was going to say.",
+              "critical-failure": "The old respect lasts as long as nobody stumbles. {actor} puts out a hand, onto the wrong side of the pebbles, and the wall takes it."
+            }
+          }
         }
       }
     },
@@ -2413,6 +2728,887 @@
               "critical-failure": "{actor} is halfway through when it dries. The company has hold of a hand, and the wall has the rest."
             }
           }
+        },
+        "way": {
+          "text": "The surveyors who first came up here left a path of their own, a cairn every hundred steps, and wrote nothing down but the numbers. No new map shows it. The company has followed the stones up through the cloud, counting aloud, while the ridge on either side kept changing its mind. The last cairn stands under a window. Behind the glass, {villain} is bent over a desk as large as a province, and has drawn nobody there.",
+          "options": {
+            "a": "Take the old survey path",
+            "b": "Bring a cairn in with the company"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} counts a hundred steps, and there is a cairn, and another hundred. Stones cannot be redrawn, and they end at a window behind the great desk.",
+              "failure": "There is a cairn missing, only one. {actor} goes round the mountain to find the next, and it takes what was left of the day, and of the legs.",
+              "critical-success": "{actor} opens the window without a sound and lets the weather in. A gust takes all the blank paper off the great desk, and {villain} has a pen, and nothing in the world to write on.",
+              "critical-failure": "{actor} counts ninety-nine, and there is no hundredth step. There may have been, a moment ago, before {villain} looked up."
+            },
+            "b": {
+              "success": "{actor} throws the first stone through the glass and carries the others in. Wherever one is set down, the floor stays a floor, and {villain} draws round it in vain.",
+              "failure": "They are heavier inside than out. {actor} is carrying a hill by the time the pen has finished with it, and something gives in the wrist.",
+              "critical-success": "{actor} opens the window without a sound and lets the weather in. A gust takes all the blank paper off the great desk, and {villain} has a pen, and nothing in the world to write on.",
+              "critical-failure": "{actor} counts ninety-nine, and there is no hundredth step. There may have been, a moment ago, before {villain} looked up."
+            }
+          }
+        }
+      }
+    },
+    "own-lantern-widow": {
+      "nodes": {
+        "start": {
+          "text": "The old lighthouse stands up to its knees in the sea, and the causeway to it is hung with lanterns, one for every drowned sailor. They turn as the company goes by, like heads. On the steps, women from the village are trimming the wicks and will not say for whom. Far up the stair, {villain} is calling the lamps by their first names, one after another. Each of them answers by burning a little brighter.",
+          "options": {
+            "1": "Walk up between the lamps, eyes down",
+            "2": "Put out the lamps with the flat of a blade",
+            "3": "Ask the women on the steps whose lamps they are",
+            "known-way": "Wait for the ebb and take the smugglers' tunnel",
+            "known-weakness": "Aim for the lantern she holds"
+          },
+          "outcomes": {
+            "1": {
+              "success": "{actor} has worked out that they only know who looks at them. The company climbs past forty lanterns like people at a funeral, and none of them turns.",
+              "failure": "One of the lanterns has a familiar face in it, or the ghost of one. {actor} looks, only for a moment, and all the others light up.",
+              "critical-success": "{actor} takes one lamp down and says the name on it aloud. It goes out with a sigh, and the next one leans forward to be asked. By the time the company is on the stair, the causeway is full of quiet dark.",
+              "critical-failure": "A wave takes the causeway, and then gives it back without {actor}. When the water clears there is a face just under it, and a lantern that was not there before."
+            },
+            "2": {
+              "success": "{actor} goes up the causeway swinging left and right, and darkness follows like a good dog. At the top nobody can see who has come.",
+              "failure": "Cold fire does not burn, it holds. {actor} pulls free of the last lamp with an arm gone white to the elbow.",
+              "critical-success": "{actor} takes one lamp down and says the name on it aloud. It goes out with a sigh, and the next one leans forward to be asked. By the time the company is on the stair, the causeway is full of quiet dark.",
+              "critical-failure": "A wave takes the causeway, and then gives it back without {actor}. When the water clears there is a face just under it, and a lantern that was not there before."
+            },
+            "3": {
+              "success": "\"My Yann's,\" says one of them, and puts down the scissors. {actor} has only to wait. Soon nobody is trimming anything, and the way is clear.",
+              "failure": "\"If they go out, they are dead,\" an old woman tells {actor}, and that is the end of the talk. A bell starts to ring in the tower.",
+              "critical-success": "{actor} takes one lamp down and says the name on it aloud. It goes out with a sigh, and the next one leans forward to be asked. By the time the company is on the stair, the causeway is full of quiet dark.",
+              "critical-failure": "A wave takes the causeway, and then gives it back without {actor}. When the water clears there is a face just under it, and a lantern that was not there before."
+            },
+            "known-way": {
+              "success": "{actor} reads the ebb on the rocks and gives the word. The company comes up through the cellar, dry to the ankle, among barrels that nobody paid duty on.",
+              "failure": "The sea was not quite done. {actor} pushes everyone up the last ladder with the water at the chin, and comes out grey with cold.",
+              "critical-success": "{actor} takes one lamp down and says the name on it aloud. It goes out with a sigh, and the next one leans forward to be asked. By the time the company is on the stair, the causeway is full of quiet dark.",
+              "critical-failure": "A wave takes the causeway, and then gives it back without {actor}. When the water clears there is a face just under it, and a lantern that was not there before."
+            },
+            "known-weakness": {
+              "success": "From the foot of the stair, {actor} sends one shot up through the middle of it. Glass rings, a crack runs, and for the first time {villain} covers the lamp with both hands.",
+              "failure": "The light bends, and the shot with it. {actor} hears it break something small and innocent, a long way off.",
+              "critical-success": "{actor} takes one lamp down and says the name on it aloud. It goes out with a sigh, and the next one leans forward to be asked. By the time the company is on the stair, the causeway is full of quiet dark.",
+              "critical-failure": "A wave takes the causeway, and then gives it back without {actor}. When the water clears there is a face just under it, and a lantern that was not there before."
+            }
+          }
+        },
+        "way": {
+          "text": "Below the drowned lighthouse there is a mouth in the rock, and it is only a mouth at the lowest hour of the ebb. Smugglers cut steps in it, and a groove for the kegs. The company stands in the dripping dark and looks up. A trapdoor is outlined there in green light. Above it a stool scrapes, and {villain} is singing to somebody to go to sleep.",
+          "options": {
+            "a": "Wait for the ebb and take the smugglers' tunnel",
+            "b": "Light a lamp of the company's own, and let it call"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} reads the ebb on the rocks and gives the word. The company comes up through the cellar, dry to the ankle, among barrels that nobody paid duty on.",
+              "failure": "The sea was not quite done. {actor} pushes everyone up the last ladder with the water at the chin, and comes out grey with cold.",
+              "critical-success": "The trapdoor is under the stool. {actor} waits for the end of the verse and lifts, and the song finishes on the floor, with the lamp rolling away across the boards.",
+              "critical-failure": "The sea comes back into the tunnel as into its own house. {actor} was holding the door for the others."
+            },
+            "b": {
+              "success": "{actor} sets a small warm flame on the lowest step. One by one the green lights come down to look at it, as people come to a kitchen, and there is nobody left upstairs to warn {villain}.",
+              "failure": "They come, but they are cold, and there are many of them. The flame is gone in a breath, and {actor} feels them settle all around, very close.",
+              "critical-success": "The trapdoor is under the stool. {actor} waits for the end of the verse and lifts, and the song finishes on the floor, with the lamp rolling away across the boards.",
+              "critical-failure": "The sea comes back into the tunnel as into its own house. {actor} was holding the door for the others."
+            }
+          }
+        },
+        "hall": {
+          "text": "The lamp room is round, and its windows have been painted black on the inside. {villain} sits by the great lens with the green lantern on her knees, stroking it. Behind the glass, faces come up like fish, look, and go down again. \"Speak low,\" she says, \"some of them are only just asleep.\"",
+          "options": {
+            "a": "Raise a ward against the green light",
+            "b": "Scrape the black from a window"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} draws a line in the air, and the light goes round it like water round a stone. {villain} lifts the lantern higher, and it does not help.",
+              "failure": "The light does not strike, it asks. {actor} hears a question in a dear voice, answers it, and comes back with a head full of sea.",
+              "critical-success": "{actor} gives the great lens a push, and it turns on its brass wheels for the first time in years. All the green light is gathered up and thrown out to sea, and {villain} is left with an ordinary lamp.",
+              "critical-failure": "The lantern opens, for as long as a blink. {actor} is on the floor, breathing no more than a sleeper under water, and in the glass there is one face more."
+            },
+            "b": {
+              "success": "{actor} opens a space the size of a hand, and plain daylight or moonlight, it hardly matters, comes in. The faces turn to it. {villain} has to call them back by name, and it takes time.",
+              "failure": "Behind the paint there is another coat of paint. {villain} asks {actor} not to spoil the nursery, and the whole room goes cold.",
+              "critical-success": "{actor} gives the great lens a push, and it turns on its brass wheels for the first time in years. All the green light is gathered up and thrown out to sea, and {villain} is left with an ordinary lamp.",
+              "critical-failure": "The lantern opens, for as long as a blink. {actor} is on the floor, breathing no more than a sleeper under water, and in the glass there is one face more."
+            }
+          }
+        },
+        "g2": {
+          "text": "The stair winds round an empty shaft, and in the shaft hang the lamps that have no more room on the quays. {villain} goes down backwards, one hand on the chain. She has only to let a lamp fall for the steps below to run with cold fire.",
+          "options": {
+            "a": "Jump the shaft by the lamp chains",
+            "b": "Come on through the fire"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} swings from one chain to the next, and the lamps ring together like cups. {villain} looks for the company behind her, and it is in front.",
+              "failure": "The chain was hung for a lamp, not for a person. {actor} comes down two turns lower, on a step that had somebody else's fire on it.",
+              "critical-success": "{actor} catches a falling lamp before it can break, and holds it to one ear. Whatever it says, the others in the shaft hear too, and they all go out together, out of courtesy. {villain} stands in the dark with one chain in her hand.",
+              "critical-failure": "A step is missing, and it was the lamp that hid it. {actor} goes down the middle of the shaft, past every light."
+            },
+            "b": {
+              "success": "{actor} finds out that cold fire is mostly fear, and walks on it as on a frosted meadow. {villain} drops three more, faster, and backs away.",
+              "failure": "It is mostly fear, but not only. {actor} gets down to the last step with teeth chattering too hard to speak.",
+              "critical-success": "{actor} catches a falling lamp before it can break, and holds it to one ear. Whatever it says, the others in the shaft hear too, and they all go out together, out of courtesy. {villain} stands in the dark with one chain in her hand.",
+              "critical-failure": "A step is missing, and it was the lamp that hid it. {actor} goes down the middle of the shaft, past every light."
+            }
+          }
+        },
+        "g3": {
+          "text": "The keeper's room has been kept as it was: a bed for two, a pipe, a man's boots set to dry. The bed is made on one side only. {villain} stands before it with her veil thrown back, and here, for the first time, she raises her voice.",
+          "options": {
+            "a": "Ask her what his name was",
+            "b": "Strike at the arm that holds the lantern"
+          },
+          "outcomes": {
+            "a": {
+              "success": "She opens her mouth to say it, and it is not there. {actor} says nothing more. {villain} looks at the boots, and the lantern hangs lower.",
+              "failure": "\"You may not say it,\" answers {villain}, and there is a whole winter in that. {actor} is thrown back against the door by a cold that has no wind in it.",
+              "critical-success": "{actor} sits down on the empty side of the bed. Nobody has done that. {villain} comes to a stop in the middle of the floor, with her lantern, like a visitor who has mistaken the house.",
+              "critical-failure": "\"He is cold,\" says {villain}, \"he could do with a coat.\" {actor} feels something warm being taken off, layer by layer, down to the last."
+            },
+            "b": {
+              "success": "{actor} strikes the wrist and not the woman. The lantern goes under the bed, and {villain} goes after it on her knees.",
+              "failure": "She swings it on its chain like something she has swung before. {actor} stops it with a forearm, and both of them hear the bone.",
+              "critical-success": "{actor} sits down on the empty side of the bed. Nobody has done that. {villain} comes to a stop in the middle of the floor, with her lantern, like a visitor who has mistaken the house.",
+              "critical-failure": "\"He is cold,\" says {villain}, \"he could do with a coat.\" {actor} feels something warm being taken off, layer by layer, down to the last."
+            }
+          }
+        },
+        "g4": {
+          "text": "Outside the lamp room runs a gallery, with a rail eaten by salt. The sea is white all around the foot of the tower, and there are boats on it, drawn up in a ring, with nobody at the oars. {villain} has climbed onto the rail and holds the lantern out over them.",
+          "options": {
+            "a": "Read the binding on the lantern's frame",
+            "b": "Shake the rail from its sockets"
+          },
+          "outcomes": {
+            "a": {
+              "success": "It is an ordinary marriage vow, with one word changed. {actor} says it aloud as it ought to be, and the frame starts to come apart in the hand of {villain}.",
+              "failure": "The letters move when the light does, and the light does not keep still. {actor} has read the last line, and wishes it had stayed unread, for it will not stop repeating itself.",
+              "critical-success": "{actor} calls down to the boats, by the names painted on them. In the lantern all the faces look up at once. The glass is not strong enough for that, and {villain} learns it as it cracks in her hand.",
+              "critical-failure": "The gallery is wet, and the rail is a memory. The empty boats draw in a little closer under {actor}, like people making room."
+            },
+            "b": {
+              "success": "{actor} puts a foot to the wall and pulls. The salt has done most of the work, and {villain} has to jump down on the side of the living.",
+              "failure": "The rail gives all along its length, and {actor} was leaning on it too. One leg goes through the gallery, up to the thigh.",
+              "critical-success": "{actor} calls down to the boats, by the names painted on them. In the lantern all the faces look up at once. The glass is not strong enough for that, and {villain} learns it as it cracks in her hand.",
+              "critical-failure": "The gallery is wet, and the rail is a memory. The empty boats draw in a little closer under {actor}, like people making room."
+            }
+          }
+        },
+        "chase": {
+          "text": "{villain} is gone from the tower, and there is a light on the water. It goes off over the waves at a walking pace, steady, like someone taking a lantern to the end of a garden. Between it and the shore lie the empty boats.",
+          "options": {
+            "a": "Take a boat and cut across the current",
+            "b": "Light the great lamp, and look for her"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} lets the current do the rowing and is waiting on the sandbar when the light arrives. It stops. {villain} looks at her wet shoes, as if she had only now noticed the sea.",
+              "failure": "The boats obey somebody else. The one {actor} has taken turns gently round, and round again, and the light is a star by now.",
+              "critical-success": "{actor} takes the man's boots from the keeper's room and sets them side by side on the shore. The light slows, and turns, and comes back. {villain} walks out of the water with her hand held out.",
+              "critical-failure": "Halfway across, every boat fills at the same time, without a hole in any. {actor} is brought back by the next wave, and does not get up from the stones."
+            },
+            "b": {
+              "success": "{actor} strikes a spark, and the old lighthouse opens its eye. In the white beam a small lantern is nothing at all, and {villain}, who has lost her light, no longer knows which way to walk.",
+              "failure": "The wick is damp, and so is the next. When the lamp catches at last, {actor} sweeps the whole sea with it, and the sea is empty.",
+              "critical-success": "{actor} takes the man's boots from the keeper's room and sets them side by side on the shore. The light slows, and turns, and comes back. {villain} walks out of the water with her hand held out.",
+              "critical-failure": "Halfway across, every boat fills at the same time, without a hole in any. {actor} is brought back by the next wave, and does not get up from the stones."
+            }
+          }
+        }
+      }
+    },
+    "own-saltless-king": {
+      "nodes": {
+        "start": {
+          "text": "Behind the dunes the salt pans go on for miles, white and square, and nobody works them now. The king has built his hall out of what he bought: walls of salt, a roof of salt, and before the door two guards of salt who may once have been debtors. The wind takes a little of it away and brings it back. Inside, somebody is roaring for his supper. {villain} has every grain in the province, and cannot taste one.",
+          "options": {
+            "1": "Carry in the supper",
+            "2": "Break down the wall instead of the door",
+            "3": "Tell the guards what is in their children's soup",
+            "known-way": "Follow the dry channels under the flats",
+            "known-weakness": "Roll in the barrels of rain and shoot them open"
+          },
+          "outcomes": {
+            "1": {
+              "success": "{actor} finds a dish, a cloth and a stoop. The guards let supper by, for no one wants to be the reason it is late.",
+              "failure": "{villain} tastes it, and there is a silence. \"Nothing,\" says the king, and the dish comes back at the head of {actor}.",
+              "critical-success": "{actor} leans a hand on one of the salt guards, by chance, on the side of the heart. The whole figure crumbles, and there is a man inside it, very thin, very much alive, and very angry. He knows the way.",
+              "critical-failure": "{villain} was behind the door, and hunger has made him terribly strong. {actor} is thrown over the steps and lies quite still, already turning a little white."
+            },
+            "2": {
+              "success": "Salt is only stone that has not made up its mind. {actor} goes through shoulder first, and the company arrives in the hall in a white cloud, on the side where no one was looking.",
+              "failure": "This part of the wall had made up its mind. {actor} leaves some skin on it, and the salt takes care of the rest.",
+              "critical-success": "{actor} leans a hand on one of the salt guards, by chance, on the side of the heart. The whole figure crumbles, and there is a man inside it, very thin, very much alive, and very angry. He knows the way.",
+              "critical-failure": "{villain} was behind the door, and hunger has made him terribly strong. {actor} is thrown over the steps and lies quite still, already turning a little white."
+            },
+            "3": {
+              "success": "\"Nothing,\" says {actor}, \"like yours.\" They think about it, and it does not take them long, and they lean their spears against the wall.",
+              "failure": "The guards are paid in salt, and paid well. {actor} hears their purses rustle as the spears come down.",
+              "critical-success": "{actor} leans a hand on one of the salt guards, by chance, on the side of the heart. The whole figure crumbles, and there is a man inside it, very thin, very much alive, and very angry. He knows the way.",
+              "critical-failure": "{villain} was behind the door, and hunger has made him terribly strong. {actor} is thrown over the steps and lies quite still, already turning a little white."
+            },
+            "known-way": {
+              "success": "It is a long way bent double, with cracked lips. {actor} sets the pace and does not mention water, and they come up under the king's own table.",
+              "failure": "Dry for a generation, the channels drink whatever comes into them. {actor} climbs out at the end with a tongue like leather and no legs to speak of.",
+              "critical-success": "{actor} leans a hand on one of the salt guards, by chance, on the side of the heart. The whole figure crumbles, and there is a man inside it, very thin, very much alive, and very angry. He knows the way.",
+              "critical-failure": "{villain} was behind the door, and hunger has made him terribly strong. {actor} is thrown over the steps and lies quite still, already turning a little white."
+            },
+            "known-weakness": {
+              "success": "{actor} puts a hole in the first barrel, then in the second, and fresh water runs across the floor of salt. {villain} climbs onto the throne like someone who has seen a mouse.",
+              "failure": "The floor drinks one barrel, then two, and asks for more. {actor} has made a very good brine, and the king has not even got his feet wet.",
+              "critical-success": "{actor} leans a hand on one of the salt guards, by chance, on the side of the heart. The whole figure crumbles, and there is a man inside it, very thin, very much alive, and very angry. He knows the way.",
+              "critical-failure": "{villain} was behind the door, and hunger has made him terribly strong. {actor} is thrown over the steps and lies quite still, already turning a little white."
+            }
+          }
+        },
+        "way": {
+          "text": "The brine used to come to the king's hall underground, along channels the height of a sheep. They have been dry since the sea was sold. The company has crawled a long way in them, between walls that glitter like frost. There is a grating overhead now, and through it fall crumbs, and the noise of a tread that will not settle. {villain} is walking up and down, and asking the cook what she calls this.",
+          "options": {
+            "a": "Follow the dry channels under the flats",
+            "b": "Come up in the kitchen, and wait behind the soup"
+          },
+          "outcomes": {
+            "a": {
+              "success": "It is a long way bent double, with cracked lips. {actor} sets the pace and does not mention water, and they come up under the king's own table.",
+              "failure": "Dry for a generation, the channels drink whatever comes into them. {actor} climbs out at the end with a tongue like leather and no legs to speak of.",
+              "critical-success": "{actor} measures the tread overhead, and pushes the grating up between two steps. {villain} puts his foot in the hole up to the knee, and the king of all the salt pans is held fast by a drain.",
+              "critical-failure": "A channel that has been dry for so long has forgotten how to hold itself up. The white roof comes down on {actor}, without a sound, like sugar."
+            },
+            "b": {
+              "success": "{actor} lifts the drain and slips behind the great pots. When the door is kicked open and {villain} comes in to shout at the soup in person, the company closes it behind him.",
+              "failure": "A lid falls. There is no way to explain to a king what one is doing in his stockpot, and {actor} does not get far with it.",
+              "critical-success": "{actor} measures the tread overhead, and pushes the grating up between two steps. {villain} puts his foot in the hole up to the knee, and the king of all the salt pans is held fast by a drain.",
+              "critical-failure": "A channel that has been dry for so long has forgotten how to hold itself up. The white roof comes down on {actor}, without a sound, like sugar."
+            }
+          }
+        },
+        "hall": {
+          "text": "The table is laid for a hundred, and {villain} sits at it by himself, with a crown that has started to grow into his forehead. In front of him stand a hundred dishes, tasted and pushed away. He gets up, takes hold of the table at one end, and turns it over, all of it.",
+          "options": {
+            "a": "Meet him among the broken dishes",
+            "b": "Watch what he keeps away from"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} lets him swing, and he swings like a man beating a carpet. Between two blows there is time for one good one, and {villain} sits down in his own supper.",
+              "failure": "{villain} does not parry. He takes hold of whatever is nearest and pulls, and this time it was an arm, and {actor} was attached to it.",
+              "critical-success": "{actor} finds, under the table, the only dish that has not been pushed away: bread and cherries, for the taster. {villain} sees them, and for a moment there is water in the king's mouth, and he cannot say one word.",
+              "critical-failure": "The king takes {actor} by the collar and shakes, as one shakes a cellar, to see whether anything will come out. Nothing more does."
+            },
+            "b": {
+              "success": "{villain} has gone round the same puddle twice. {actor} kicks a jug of water across the floor, and the king leaves that whole side of the hall to the company.",
+              "failure": "{actor} watches his feet, and the plate comes from the hands. It was a heavy plate, for a king.",
+              "critical-success": "{actor} finds, under the table, the only dish that has not been pushed away: bread and cherries, for the taster. {villain} sees them, and for a moment there is water in the king's mouth, and he cannot say one word.",
+              "critical-failure": "The king takes {actor} by the collar and shakes, as one shakes a cellar, to see whether anything will come out. Nothing more does."
+            }
+          }
+        },
+        "g2": {
+          "text": "The wall behind the throne splits from top to bottom, and out of it steps a giant that was the wall. It is made of blocks, and there are ploughs in it, and a cradle, and the wheel of a cart. {villain} has climbed into its chest and looks out from between its ribs.",
+          "options": {
+            "a": "Climb it by the ploughs",
+            "b": "Find the block that holds up the others"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} goes up by the ploughshare, the cradle and the wheel, like a ladder made of other people's lives. {villain} finds a face between the ribs, very close to his own.",
+              "failure": "The giant scratches itself. {actor} comes off with the cart wheel and lands under it.",
+              "critical-success": "{actor} shouts to the giant the names on the ploughs. It slows, like an ox that knows its village, and turns its head to the door. {villain} beats on the ribs from inside, and is carried out into the open air to face his neighbours.",
+              "critical-failure": "A white hand closes, and opens. {actor} has been set down again very gently, like something broken by mistake."
+            },
+            "b": {
+              "success": "There is one in the left heel, laid badly, by a mason who was not paid. {actor} knocks it out, and the giant kneels to look for it.",
+              "failure": "{actor} has found it, beyond any doubt. It is the one now coming down.",
+              "critical-success": "{actor} shouts to the giant the names on the ploughs. It slows, like an ox that knows its village, and turns its head to the door. {villain} beats on the ribs from inside, and is carried out into the open air to face his neighbours.",
+              "critical-failure": "A white hand closes, and opens. {actor} has been set down again very gently, like something broken by mistake."
+            }
+          }
+        },
+        "g3": {
+          "text": "In the store behind the hall, salt is piled up to the beams in hills, and the floor slides towards whoever walks on it. {villain} wades through it to the waist and does not even slow. He is laughing, with cracks at the corners of his mouth.",
+          "options": {
+            "a": "Bring a hill down on him",
+            "b": "Tell him how much is left in the province to eat"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} knows sand, and salt is sand with a grudge. One push at the right height, and the whole slope walks down and sits on {villain}.",
+              "failure": "The hill comes, from the other side. {actor} swims out of it, eyes burning, and has swallowed a year's wages.",
+              "critical-success": "The loft has a gutter, and the gutter has been stopped up with rags, with great care, for years. {actor} pulls out the rags. All the old rain comes down at once, and {villain} shrinks from it as if it were boiling.",
+              "critical-failure": "The floor slides, and goes on sliding, and closes. It takes everyone to dig {actor} out, and by then the lips are blue under the white."
+            },
+            "b": {
+              "success": "{actor} makes the list, and it is short. {villain} stops laughing at \"bread\", for he had not thought that it could run out for a king too.",
+              "failure": "\"Then they will come and ask for it nicely,\" says {villain}. The sack he throws weighs as much as {actor} does.",
+              "critical-success": "The loft has a gutter, and the gutter has been stopped up with rags, with great care, for years. {actor} pulls out the rags. All the old rain comes down at once, and {villain} shrinks from it as if it were boiling.",
+              "critical-failure": "The floor slides, and goes on sliding, and closes. It takes everyone to dig {actor} out, and by then the lips are blue under the white."
+            }
+          }
+        },
+        "g4": {
+          "text": "Outside, on the crust of the great pan, the fight has no more walls. The white goes on to the edge of the world, and it cracks a little further at every step. {villain} breaks off slabs of it as big as doors, and throws them flat.",
+          "options": {
+            "a": "Lead him out where the crust is thin",
+            "b": "Offer him clean water, in a cup"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} goes by the colour, which is a shade greyer there, and light people pass over it. {villain} is not light people.",
+              "failure": "It is thin here also. {actor} goes through to the knee, into a mud that has teeth.",
+              "critical-success": "{actor} runs in a ring round him, once, stamping, and stops. There is a crack all the way round the king now, and {villain} stands on a round white plate that is beginning to tilt.",
+              "critical-failure": "The slab arrives edge first. {actor} had seen the other one."
+            },
+            "b": {
+              "success": "{actor} holds it out, and he is so thirsty. {villain} drinks before he can stop himself, and his hands are an old man's hands around the cup.",
+              "failure": "He strikes the cup away, and then looks for a long time at the wet place on the ground. {actor} is made to pay for that look.",
+              "critical-success": "{actor} runs in a ring round him, once, stamping, and stops. There is a crack all the way round the king now, and {villain} stands on a round white plate that is beginning to tilt.",
+              "critical-failure": "The slab arrives edge first. {actor} had seen the other one."
+            }
+          }
+        },
+        "chase": {
+          "text": "{villain} has whistled up the salt carts. They come across the flats with their six white horses, that are fed better than anyone, and he takes the reins himself, standing, with his crown on crooked. The road to the sea wall is long and perfectly straight.",
+          "options": {
+            "a": "Shoot the brine barrels on the cart",
+            "b": "Cut across the pans on foot"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} aims low, and the barrels were not brine, he had been hiding rain. The cart melts away under {villain}, plank by salted plank, and leaves him sitting in the road.",
+              "failure": "Every barrel is hit, and out of each comes good white salt. {actor} watches the cart run lighter, and faster.",
+              "critical-success": "The sluice of the old mill stream is right beside the road. {actor} opens it, and a finger's depth of fresh water runs over the paving. The horses splash through it, delighted, and {villain} drops the reins and gets down on the dry side, and stays there.",
+              "critical-failure": "Six horses do not stop for one person. When the white dust has come down again, {actor} is lying in the middle of that perfectly straight road."
+            },
+            "b": {
+              "success": "A straight road is easy to get in front of. {actor} is sitting on the milestone when the horses arrive, and they stop, for {actor} has an apple. {villain} pulls on the reins for nothing.",
+              "failure": "The pans hold for the first mile. {actor} is up to the waist in the second when the carts go by on the good road, throwing up a white wake.",
+              "critical-success": "The sluice of the old mill stream is right beside the road. {actor} opens it, and a finger's depth of fresh water runs over the paving. The horses splash through it, delighted, and {villain} drops the reins and gets down on the dry side, and stays there.",
+              "critical-failure": "Six horses do not stop for one person. When the white dust has come down again, {actor} is lying in the middle of that perfectly straight road."
+            }
+          }
+        }
+      }
+    },
+    "own-grey-ledger": {
+      "nodes": {
+        "start": {
+          "text": "The counting house has no sign. Those who owe know where it is. In the front office thirty clerks are writing without a sound, and a line of debtors goes round the room twice and out by a door marked \"later\". Beyond a grille, stairs lead down to the vault, and a smell of cold iron comes up them. Somewhere below, {villain} turns a page, and thirty pens stop until he has turned it.",
+          "options": {
+            "1": "Stand in line, and get the line talking",
+            "2": "Order the grille opened, in the voice of a creditor",
+            "3": "Pull the grille out of the wall",
+            "known-way": "Slip in through the coal chute behind the tannery",
+            "known-weakness": "Bring back his own pen, to have it filled"
+          },
+          "outcomes": {
+            "1": {
+              "success": "{actor} asks a neighbour what the first loan was for. A cow, a roof, a doctor who came too late: soon the whole line is adding it up aloud, and the clerks have stopped writing to listen.",
+              "failure": "\"Talking in line,\" notes a clerk. \"One penny.\" He writes down who spoke, and {actor} has spoken the most.",
+              "critical-success": "{actor} asks at the desk, very civilly, to pay everything. No one ever has, and there is no form for it. Thirty clerks go to look for one, taking the guards along to hold the lamps, and the stairs are empty.",
+              "critical-failure": "The stairs fold flat, as they do for people who come to steal. {actor} goes all the way down on the edge of them, and there is iron at the bottom."
+            },
+            "2": {
+              "success": "{actor} holds out a hand for the key without looking at the man who has it. In this house that is how one knows important people.",
+              "failure": "The man with the key asks for the name, and finds it, in red. {actor} is taken down by the stairs, but not as intended.",
+              "critical-success": "{actor} asks at the desk, very civilly, to pay everything. No one ever has, and there is no form for it. Thirty clerks go to look for one, taking the guards along to hold the lamps, and the stairs are empty.",
+              "critical-failure": "The stairs fold flat, as they do for people who come to steal. {actor} goes all the way down on the edge of them, and there is iron at the bottom."
+            },
+            "3": {
+              "success": "It was built to keep people from leaving with money, not from coming in without any. {actor} lifts it off its hinges and leans it politely to one side.",
+              "failure": "The grille has a spring in it, for honest reasons. {actor} gets the arm back, eventually.",
+              "critical-success": "{actor} asks at the desk, very civilly, to pay everything. No one ever has, and there is no form for it. Thirty clerks go to look for one, taking the guards along to hold the lamps, and the stairs are empty.",
+              "critical-failure": "The stairs fold flat, as they do for people who come to steal. {actor} goes all the way down on the edge of them, and there is iron at the bottom."
+            },
+            "known-way": {
+              "success": "{actor} breathes out and goes through, and the company with elbows tucked in. They come down on the coal, beside a stove, behind every guard in the house.",
+              "failure": "It was made for coal, which does not have hips. {actor} spends a long time in the middle of it, and comes out black, and spent.",
+              "critical-success": "{actor} asks at the desk, very civilly, to pay everything. No one ever has, and there is no form for it. Thirty clerks go to look for one, taking the guards along to hold the lamps, and the stairs are empty.",
+              "critical-failure": "The stairs fold flat, as they do for people who come to steal. {actor} goes all the way down on the edge of them, and there is iron at the bottom."
+            },
+            "known-weakness": {
+              "success": "{actor} is let through, as people are who bring a thing back. One drop of the grey ink is enough. Three names are struck out on the way down, and three of the guards sit down on the stairs and weep.",
+              "failure": "\"That is a copy,\" says {villain}, without lifting his eyes. \"I signed for the original.\" The ink goes back into the pot by itself, and {actor} is left with a feather.",
+              "critical-success": "{actor} asks at the desk, very civilly, to pay everything. No one ever has, and there is no form for it. Thirty clerks go to look for one, taking the guards along to hold the lamps, and the stairs are empty.",
+              "critical-failure": "The stairs fold flat, as they do for people who come to steal. {actor} goes all the way down on the edge of them, and there is iron at the bottom."
+            }
+          }
+        },
+        "way": {
+          "text": "Behind the tannery, where nobody stays longer than they must, there is a square iron flap in the wall of the counting house. The coal goes in there. Every morning a boy greases the slope, and by this hour it is dry enough to hold a hand and a knee. The company listens. Down in the warmth, a pen is scratching, and {villain} reads out what it writes: a name, a sum, a name.",
+          "options": {
+            "a": "Slip in through the coal chute behind the tannery",
+            "b": "Listen first, and learn which name comes next"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} breathes out and goes through, and the company with elbows tucked in. They come down on the coal, beside a stove, behind every guard in the house.",
+              "failure": "It was made for coal, which does not have hips. {actor} spends a long time in the middle of it, and comes out black, and spent.",
+              "critical-success": "At the bottom of the chute is the stove, and beside the stove is the box of old ledgers kept for lighting it. {actor} brings one along. {villain} knows it by its back, and gets to his feet so fast that the ink goes over.",
+              "critical-failure": "The day's coal is delivered early. {actor} is at the bottom of the chute, and it is a big house, and a cold season."
+            },
+            "b": {
+              "success": "It goes by streets. {actor} waits for the end of Tanner's Row, when the keeper always gets up to fetch the next book, and when {villain} comes back the company is standing by his desk.",
+              "failure": "{actor} listens for a long while, and then the name that is read out is the name of someone in the company. The pen stops. \"Well,\" says {villain} up the chute, \"come down, then.\"",
+              "critical-success": "At the bottom of the chute is the stove, and beside the stove is the box of old ledgers kept for lighting it. {actor} brings one along. {villain} knows it by its back, and gets to his feet so fast that the ink goes over.",
+              "critical-failure": "The day's coal is delivered early. {actor} is at the bottom of the chute, and it is a big house, and a cold season."
+            }
+          }
+        },
+        "hall": {
+          "text": "The vault is lined with ledgers, and in the middle {villain} stands at a tall desk, writing. Beside him something is sitting that seems to be a heap of coins and chains. \"Collect,\" says the keeper, and dips his pen. The heap gets up.",
+          "options": {
+            "a": "Stand under its first blow",
+            "b": "Read out the debts stamped on its plates"
+          },
+          "outcomes": {
+            "a": {
+              "success": "It strikes as a debt does, all at once. {actor} bends, holds, and straightens up again, and the thing looks round for its instructions.",
+              "failure": "There is a great deal of money in that arm. {actor} is still upright, for the wall is just behind.",
+              "critical-success": "{actor} holds out an open hand to the golem, as beggars do. It was made to take, and has never been asked. It looks at the hand for a long time, and puts a coin in it, then another, then all the rest, until {villain} is standing beside a pair of empty chains.",
+              "critical-failure": "The chains go round {actor} once for the capital and once for the interest. They tighten at the end of the month, which is now."
+            },
+            "b": {
+              "success": "{actor} reads one that was paid, and it falls off, then another. The thing looks at its own chest, and there is daylight in it. {villain} writes faster.",
+              "failure": "{actor} reads as far as the interest. Then a fistful of small change arrives, all of it at the temple.",
+              "critical-success": "{actor} holds out an open hand to the golem, as beggars do. It was made to take, and has never been asked. It looks at the hand for a long time, and puts a coin in it, then another, then all the rest, until {villain} is standing beside a pair of empty chains.",
+              "critical-failure": "The chains go round {actor} once for the capital and once for the interest. They tighten at the end of the month, which is now."
+            }
+          }
+        },
+        "g2": {
+          "text": "The shelves of the vault run on rails, and {villain} knows them as a sailor knows his ropes. A touch, and an alley closes. Another, and there is one where there was none, with the company in it, and a century of other people's troubles on either side.",
+          "options": {
+            "a": "Go over the top of the shelves",
+            "b": "Follow the wet ink"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} runs along the tops, from one century to the next. From up here the maze is only a room with an old man in it, and {villain} looks up.",
+              "failure": "The old accounts are at the top, and they are only held together by dust. {actor} goes through three generations of them, as far as the floor.",
+              "critical-success": "{actor} takes one book out from the bottom of the oldest shelf. It leans on the next, which leans on the next, and the whole of the vault lies down, page over page, up to the feet of {villain}.",
+              "critical-failure": "Two shelves meet, with {actor} between them, and the register of the drowned year on top. {villain} makes a note of the time."
+            },
+            "b": {
+              "success": "{actor} finds a drop, and a drop, and then a sleeve. {villain} is surprised in the letter M, with his pen between his teeth.",
+              "failure": "The drops go round in a ring, neatly, and he has had time to do it twice. The shelf behind {actor} begins to roll.",
+              "critical-success": "{actor} takes one book out from the bottom of the oldest shelf. It leans on the next, which leans on the next, and the whole of the vault lies down, page over page, up to the feet of {villain}.",
+              "critical-failure": "Two shelves meet, with {actor} between them, and the register of the drowned year on top. {villain} makes a note of the time."
+            }
+          }
+        },
+        "g3": {
+          "text": "{villain} has written a name in the Grey Ledger, and it is one from the company. The floor knows it at once: the flagstones tilt, and everything that owes begins to slide towards the desk, purses, buckles, people. He puts the cap back on the inkwell and waits.",
+          "options": {
+            "a": "Claim that it was paid, and name the witness",
+            "b": "Nail the page to the desk"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} gives a date, a place, and the name of the clerk who took the money. {villain} has to look it up, for he is an honest man in his own way, and while he looks the floor lies flat.",
+              "failure": "\"No receipt,\" says {villain}, almost with regret, and the floor tilts a little more. {actor} has bought two more lines and a surcharge.",
+              "critical-success": "{actor} takes the pen from the inkwell in passing and adds one name to the page, in a good clear hand. It is that of {villain}. The floor stops, thinks, and tilts the other way.",
+              "critical-failure": "{actor} arrives at the desk first. Everything that was ever owed arrives just behind."
+            },
+            "b": {
+              "success": "{actor} lets the slope do the running and arrives with a dagger held out in front. It goes through the page, the book and the wood, and {villain} cannot turn over the leaf.",
+              "failure": "The great book shuts like a door. {actor} had one arm in it.",
+              "critical-success": "{actor} takes the pen from the inkwell in passing and adds one name to the page, in a good clear hand. It is that of {villain}. The floor stops, thinks, and tilts the other way.",
+              "critical-failure": "{actor} arrives at the desk first. Everything that was ever owed arrives just behind."
+            }
+          }
+        },
+        "g4": {
+          "text": "There is a small room behind the vault, with one lamp, one chair, and one shelf. The first ledger stands on it, a child's copybook with a blue cover. {villain} has shut the door on himself and is standing in front of that shelf with his arms spread.",
+          "options": {
+            "a": "Knock the lamp down",
+            "b": "Ask to open an account"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} aims at the hook. The oil runs along the shelf and the flame walks after it, in no hurry, and {villain} has only two hands, and too many books.",
+              "failure": "{villain} catches it. A man who has worked late for that many years knows where his lamp is. Then he blows it out, and he does not need to see, and {actor} does.",
+              "critical-success": "{actor} opens the blue copybook at the first page. It says, in round letters, that a brother is owed one apple, and nobody ever crossed it out. {actor} lays an apple on the desk, and {villain} sits down on the only chair and says nothing for a long time.",
+              "critical-failure": "The keeper has a paper knife. He opens {actor} as he would a letter, along the top, without tearing."
+            },
+            "b": {
+              "success": "He cannot refuse, it would be against all he is. {villain} draws up the chair, looks for a clean page, and {actor} has got between him and the shelf.",
+              "failure": "\"Security?\" asks {villain}. {actor} hesitates, and the keeper takes the hesitation as a deposit.",
+              "critical-success": "{actor} opens the blue copybook at the first page. It says, in round letters, that a brother is owed one apple, and nobody ever crossed it out. {actor} lays an apple on the desk, and {villain} sits down on the only chair and says nothing for a long time.",
+              "critical-failure": "The keeper has a paper knife. He opens {actor} as he would a letter, along the top, without tearing."
+            }
+          }
+        },
+        "chase": {
+          "text": "{villain} has taken the ledger under his arm and gone up by the little stair, into the street. He walks fast, close to the walls, and every door he passes is a door that owes him something. They open to let him through, and shut again.",
+          "options": {
+            "a": "Knock, and tell the people what he is carrying",
+            "b": "Shoot the ledger out from under his arm"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} has knocked at four doors when the fifth opens by itself, and the sixth, and people come out in their shirts. {villain} looks for a door, and for the first time none of them will open.",
+              "failure": "People listen to {actor} through the door and say how sorry they are. They have until the end of the month. By then the street is empty.",
+              "critical-success": "{actor} calls out across the street that the debts are forgiven, all of them, by order. It is not true, but it is loud. Every window lights up, and by the time {villain} has cried that it is a lie, he is crying it to a crowd.",
+              "critical-failure": "One of the doors opens in front of {actor}, and somebody who owes more than most has been waiting behind it with a poker. \"I am sorry,\" they say, and they are."
+            },
+            "b": {
+              "success": "It opens as it falls, and the wind reads it. {villain} runs after the pages, this way and that, bent double, and there is no need to run after {villain}.",
+              "failure": "{actor} hits the ledger squarely, and there is a dent in it. He turns round, makes a note of the damage, and a door shuts behind him.",
+              "critical-success": "{actor} calls out across the street that the debts are forgiven, all of them, by order. It is not true, but it is loud. Every window lights up, and by the time {villain} has cried that it is a lie, he is crying it to a crowd.",
+              "critical-failure": "One of the doors opens in front of {actor}, and somebody who owes more than most has been waiting behind it with a poker. \"I am sorry,\" they say, and they are."
+            }
+          }
+        }
+      }
+    },
+    "own-bog-abbess": {
+      "nodes": {
+        "start": {
+          "text": "The abbey is sunk to the windows, and the reeds have come in to pray. A path of planks leads up to it, and along the path novices in wet habits stand in a double row, with candles, all of them very young. They sing with their eyes shut. Under the planks something large goes by, comes back, and goes by again. On the altar step, {villain} conducts the singing with one finger and does not stop it for visitors.",
+          "options": {
+            "1": "Call the girls by the names of their villages",
+            "2": "Walk with the procession, hood up",
+            "3": "Wade alongside, where nobody looks",
+            "known-way": "Go in from the river, through the crypt",
+            "known-weakness": "Open the old millrace across the choir"
+          },
+          "outcomes": {
+            "1": {
+              "success": "\"Is there anyone here from the mill?\" asks {actor}, quietly, down the row. A candle shakes, then a second one, and by the end of the path half of them have opened their eyes.",
+              "failure": "They answer all together, on one note, that they have no village. {actor} feels the planks go soft.",
+              "critical-success": "{actor} picks up the hymn, one line late, as children do in a round. The novices follow the wrong voice, and then the next, and it turns into a song about a miller. {villain} is conducting something she did not choose.",
+              "critical-failure": "A plank goes down like the key of an organ, and {actor} with it. The singing covers the rest."
+            },
+            "2": {
+              "success": "{actor} takes a candle from the basket and joins the row. The company goes in at the pace of a hymn, and nobody counts the novices twice.",
+              "failure": "They all begin to turn at the same moment, and {actor} turns the other way. In the silence, {villain} says: \"One of you is dry.\"",
+              "critical-success": "{actor} picks up the hymn, one line late, as children do in a round. The novices follow the wrong voice, and then the next, and it turns into a song about a miller. {villain} is conducting something she did not choose.",
+              "critical-failure": "A plank goes down like the key of an organ, and {actor} with it. The singing covers the rest."
+            },
+            "3": {
+              "success": "{actor} goes in up to the chest and breaks the way, and the bog lets go of each foot with regret. The company comes out by the vestry, behind the singing.",
+              "failure": "What goes by under the planks also goes by here. {actor} stands without moving until it has finished, and there is not much strength left after that.",
+              "critical-success": "{actor} picks up the hymn, one line late, as children do in a round. The novices follow the wrong voice, and then the next, and it turns into a song about a miller. {villain} is conducting something she did not choose.",
+              "critical-failure": "A plank goes down like the key of an organ, and {actor} with it. The singing covers the rest."
+            },
+            "known-way": {
+              "success": "{actor} knows by the smell of the mud that the river has an hour to give. The company goes between the stone abbots with lamps held high, and up a stair that comes out behind the altar.",
+              "failure": "The river had less to give than that. {actor} holds the door of the crypt against it until the last one is through, and has nothing left in the shoulders.",
+              "critical-success": "{actor} picks up the hymn, one line late, as children do in a round. The novices follow the wrong voice, and then the next, and it turns into a song about a miller. {villain} is conducting something she did not choose.",
+              "critical-failure": "A plank goes down like the key of an organ, and {actor} with it. The singing covers the rest."
+            },
+            "known-weakness": {
+              "success": "{actor} heaves the sluice up, and a live stream runs down the middle of the nave, no wider than a stride. {villain} comes up to the edge of it, and that is as far as she comes.",
+              "failure": "The sluice comes up, and the stream comes out brown, and lies down. {actor} has made one more pool, and the abbess crosses it without lifting her hem.",
+              "critical-success": "{actor} picks up the hymn, one line late, as children do in a round. The novices follow the wrong voice, and then the next, and it turns into a song about a miller. {villain} is conducting something she did not choose.",
+              "critical-failure": "A plank goes down like the key of an organ, and {actor} with it. The singing covers the rest."
+            }
+          }
+        },
+        "way": {
+          "text": "The river has gone down, and has left a door showing in its bank, green and low, with a saint over it who has lost his face. It is the crypt of the drowned chapel. Inside, the old abbots lie in rows with mud on their hands, and the water in the aisle is still going out, in no great haste. A stair goes up at the far end. The singing comes down it, and so does the voice of {villain}, asking for the second verse.",
+          "options": {
+            "a": "Go in from the river, through the crypt",
+            "b": "Find which of the graves has been opened"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} knows by the smell of the mud that the river has an hour to give. The company goes between the stone abbots with lamps held high, and up a stair that comes out behind the altar.",
+              "failure": "The river had less to give than that. {actor} holds the door of the crypt against it until the last one is through, and has nothing left in the shoulders.",
+              "critical-success": "The rope of the drowned bell comes down through the crypt, and it is within reach. {actor} ties it to the oldest abbot, who weighs more than the bell. Up above, somebody pulls for help, and nothing rings, and {villain} asks why.",
+              "critical-failure": "The river had not finished with the crypt. It comes back in by the door, and {actor} was the last one looking at the names."
+            },
+            "b": {
+              "success": "One slab has no moss on it. {actor} pushes, and there are steps, much older than the abbey, and they come out inside the altar itself. {villain} hears her own altar knock.",
+              "failure": "There is one, and it was opened from within. {actor} puts the slab back with great care, but the singing upstairs has already stopped.",
+              "critical-success": "The rope of the drowned bell comes down through the crypt, and it is within reach. {actor} ties it to the oldest abbot, who weighs more than the bell. Up above, somebody pulls for help, and nothing rings, and {villain} asks why.",
+              "critical-failure": "The river had not finished with the crypt. It comes back in by the door, and {actor} was the last one looking at the names."
+            }
+          }
+        },
+        "hall": {
+          "text": "The choir is a black pool now, with the stalls standing round it, and there are eels in the stalls. {villain} waits on the altar step, which is the only dry stone. She folds her hands and hums one low note. In the middle of the pool the water begins to rise, and it keeps its shape.",
+          "options": {
+            "a": "Fight from the choir stalls",
+            "b": "Sing against her"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} goes from seat to seat like a bad pupil, and cuts at whatever leans over them. It has roots in it, and bones, and it can be cut. {villain} loses the note.",
+              "failure": "The eels are in the stalls for a reason. {actor} looks down, and there is one round the ankle, and it has been there for a while.",
+              "critical-success": "{actor} walks along the wall and shuts the stalls, one after the other, on what is sitting in them. When {villain} raises her hand for the answer, there is a great deal of knocking and no choir.",
+              "critical-failure": "It leans over {actor} as a mother does, and picks up what it finds. Under the water there is a lullaby, and it is a very good one."
+            },
+            "b": {
+              "success": "{actor} finds the note next to hers, the one that hurts, and stays on it. The shape in the pool does not know which to obey, and falls down as plain water.",
+              "failure": "{villain} smiles, as one does at a pupil, and goes up by half a tone. {actor} has a nosebleed, and both ears full of bells.",
+              "critical-success": "{actor} walks along the wall and shuts the stalls, one after the other, on what is sitting in them. When {villain} raises her hand for the answer, there is a great deal of knocking and no choir.",
+              "critical-failure": "It leans over {actor} as a mother does, and picks up what it finds. Under the water there is a lullaby, and it is a very good one."
+            }
+          }
+        },
+        "g2": {
+          "text": "The cloister goes round a square of reeds, and it is sinking a little on each side in turn. The novices walk there two by two with their hands in their sleeves. They do not attack. They only come closer, all of them, and it gets harder to leave. {villain} walks behind the last pair, and hums.",
+          "options": {
+            "a": "Take the nearest by the hand, and warm it",
+            "b": "Look for the one who is only pretending to sing"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} rubs it as one does for children who have played in the snow. \"It hurts,\" says the girl, surprised, and pulls her neighbour by the sleeve. {villain} hums louder.",
+              "failure": "It is terribly cold. Soon it is {actor} who starts to shiver, and then to nod, and then, very nearly, to walk along with them.",
+              "critical-success": "{actor} begins a game that everyone knows, the one where the last pair runs. They run. There is laughter in the cloister, hoarse with disuse, and {villain} is left walking on her own behind nobody.",
+              "critical-failure": "They have closed the ring, quite gently, and the side that is sinking is this one. {actor} goes down among all those folded hands."
+            },
+            "b": {
+              "success": "{actor} finds her in the third pair, moving her lips. She looks at a certain pillar, and then away. Behind the pillar there is a gap in the procession, and it leads straight to {villain}.",
+              "failure": "They all move their lips. {actor} has gone from face to face, and it is a long way round, and the paving is under water.",
+              "critical-success": "{actor} begins a game that everyone knows, the one where the last pair runs. They run. There is laughter in the cloister, hoarse with disuse, and {villain} is left walking on her own behind nobody.",
+              "critical-failure": "They have closed the ring, quite gently, and the side that is sinking is this one. {actor} goes down among all those folded hands."
+            }
+          }
+        },
+        "g3": {
+          "text": "Behind the apse, on a hump of dry ground, there is one grave with no name on it, and the whole marsh has been raised to hide it. {villain} did not mean to come here. She stands across it, muddy to the elbows, and there is no more music in her voice.",
+          "options": {
+            "a": "Put a spade in the ground",
+            "b": "Say aloud whose it must be"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} says nothing, and leans on the handle. {villain} comes away from the wall, and from the bell rope, and from everything that protected her.",
+              "failure": "She takes the spade by the blade. {actor} would never have believed there was so much strength left in those old hands.",
+              "critical-success": "{actor} takes off the wet leaves, one by one, and puts a candle on the stone. Behind, the novices have stopped singing to watch. {villain} says that it will blow out, and kneels, and puts both hands round the flame.",
+              "critical-failure": "The ground opens on the side of the grave where there is still room, and it is made to measure. {actor} is under the roots before anyone can cry out."
+            },
+            "b": {
+              "success": "{actor} looks at the size of the stone, and at the woman, and says a word. {villain} answers, \"She had a lovely voice,\" and forgets for a time what the company came for.",
+              "failure": "{actor} guesses wrong. It would have been better not to guess. The reeds lie down flat, all around, as they do before the wind.",
+              "critical-success": "{actor} takes off the wet leaves, one by one, and puts a candle on the stone. Behind, the novices have stopped singing to watch. {villain} says that it will blow out, and kneels, and puts both hands round the flame.",
+              "critical-failure": "The ground opens on the side of the grave where there is still room, and it is made to measure. {actor} is under the roots before anyone can cry out."
+            }
+          }
+        },
+        "g4": {
+          "text": "The bell tower leans out over the marsh, and the last floor of it is all that shows. In the opening hangs the bell, green, with the rope going down into the water. Something down there pulls on it from time to time. {villain} climbs towards it over the roof tiles, on hands and knees, singing the last verse through her teeth.",
+          "options": {
+            "a": "Shoot through the bell rope",
+            "b": "Race her over the tiles"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} lets the bell swing once, to see, and cuts the rope on the way back. Down in the water something gives up pulling, and lies down. {villain} has lost half her voice with it.",
+              "failure": "The shot rings the bell. It is a clear, carrying note, and all along the marsh the answer comes, from under the banks. {actor} has done her work for her.",
+              "critical-success": "{actor} gets inside the bell and holds the clapper. {villain} pulls with all her weight, and what comes out is a dull knock, as at the door of a house where there is nobody. In the marsh, everything that was listening goes back to sleep.",
+              "critical-failure": "The bell comes down off its beam, mouth first, over {actor}. Then it goes on down through the floor."
+            },
+            "b": {
+              "success": "The tiles go like cards, but {actor} is always on the next one. {villain} puts out a hand for the bell, and finds a boot on the sill.",
+              "failure": "The moss was there first. {actor} slides the whole length of the roof, and the gutter stops one leg.",
+              "critical-success": "{actor} gets inside the bell and holds the clapper. {villain} pulls with all her weight, and what comes out is a dull knock, as at the door of a house where there is nobody. In the marsh, everything that was listening goes back to sleep.",
+              "critical-failure": "The bell comes down off its beam, mouth first, over {actor}. Then it goes on down through the floor."
+            }
+          }
+        },
+        "chase": {
+          "text": "{villain} has stepped down into a flat black boat with no oars. The eels are drawing it, and it goes between the reeds without a sound. Now and then the mist opens and there is her back, very straight, and then the mist shuts again.",
+          "options": {
+            "a": "Cut her off by the old causeway",
+            "b": "Drive the boat towards the river's current"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} feels for the stones with a stick, and they are there, under a hand's depth of water. The boat comes out of the mist straight onto the last of them, and {villain} is put ashore, like it or not.",
+              "failure": "There is a causeway for as long as there is one. {actor} finds the end of it, and the singing goes on, further and further to the left.",
+              "critical-success": "{actor} does not run at all, but goes to the grave and begins, not very well, to sing the first verse. In the mist, the boat stops, and turns round. {villain} has never been able to hear that song sung out of tune.",
+              "critical-failure": "The boat has an eel to spare, and it is a big one. The reeds shake for a while around {actor}, and then not."
+            },
+            "b": {
+              "success": "{actor} walks the bank with a torch, and the eels keep away from it, a little, and a little more. Suddenly the water is moving. {villain} stands up, sees the current ahead, and asks in a small voice to be let off.",
+              "failure": "One light in a marsh is a light. Then there is another, and another, all very friendly, and {actor} no longer knows which was the torch.",
+              "critical-success": "{actor} does not run at all, but goes to the grave and begins, not very well, to sing the first verse. In the mist, the boat stops, and turns round. {villain} has never been able to hear that song sung out of tune.",
+              "critical-failure": "The boat has an eel to spare, and it is a big one. The reeds shake for a while around {actor}, and then not."
+            }
+          }
+        }
+      }
+    },
+    "own-smiling-knife": {
+      "nodes": {
+        "start": {
+          "text": "The old granary is the tallest roof in the quarter, and the guild lives in it like pigeons. A door-keeper lets the company in without a question, which is a bad sign. On every floor people are playing cards, and all of them have the same hand lying face down beside them, with a blade in it. The game stops, floor after floor, as the company goes up. At the top a skylight is open, and {villain} says, \"Come in, mind the step,\" with that famous smile.",
+          "options": {
+            "1": "Sit down, and ask for cards",
+            "2": "Take the stairs at a run, before the game stops",
+            "3": "Count the players, and the empty stools",
+            "known-way": "Climb down the well in the dyers' yard",
+            "known-weakness": "Tell a joke on every landing"
+          },
+          "outcomes": {
+            "1": {
+              "success": "{actor} plays two rounds, badly, and pays up. Nobody stabs a person who loses with such good grace, and the company goes up to the top floor owed a drink.",
+              "failure": "{actor} is dealt five knaves, in a pack that has four. Everyone at the table looks up, and nobody is smiling but {villain}.",
+              "critical-success": "{actor} gives the door-keeper a coin and says that the watch is behind, and has been paid by someone else. It goes up the stairs faster than the company does. The granary empties by the windows, and {villain} has dressed up for nobody.",
+              "critical-failure": "\"Mind the step,\" {villain} had said. {actor} did mind that one. It was the next that was not there."
+            },
+            "2": {
+              "success": "{actor} is past each landing before the cards are down. Behind there is a noise of overturned stools, always one floor late.",
+              "failure": "There is a string across the fourth flight, at the height of a shin. {actor} is the one who finds it, and lands on the fifth.",
+              "critical-success": "{actor} gives the door-keeper a coin and says that the watch is behind, and has been paid by someone else. It goes up the stairs faster than the company does. The granary empties by the windows, and {villain} has dressed up for nobody.",
+              "critical-failure": "\"Mind the step,\" {villain} had said. {actor} did mind that one. It was the next that was not there."
+            },
+            "3": {
+              "success": "There are three stools too many. {actor} knows by that where the crossbows are, and the company comes up through another skylight, on their side.",
+              "failure": "{actor} counts three empty stools and turns round, and a bolt was already on its way. It takes the arm and not the heart, which is something.",
+              "critical-success": "{actor} gives the door-keeper a coin and says that the watch is behind, and has been paid by someone else. It goes up the stairs faster than the company does. The granary empties by the windows, and {villain} has dressed up for nobody.",
+              "critical-failure": "\"Mind the step,\" {villain} had said. {actor} did mind that one. It was the next that was not there."
+            },
+            "known-way": {
+              "success": "{actor} goes first, blue to the elbows by the third rung. The passage leads to a trapdoor under the card tables, and past a great many pairs of boots, to the back stairs.",
+              "failure": "The dyers had just emptied a vat. {actor} holds on to the ladder until it has all gone by, and comes up again red, trembling, and easy to describe.",
+              "critical-success": "{actor} gives the door-keeper a coin and says that the watch is behind, and has been paid by someone else. It goes up the stairs faster than the company does. The granary empties by the windows, and {villain} has dressed up for nobody.",
+              "critical-failure": "\"Mind the step,\" {villain} had said. {actor} did mind that one. It was the next that was not there."
+            },
+            "known-weakness": {
+              "success": "It is always the same one, about a knife that was so sharp it cut its own tongue. {actor} tells it better each time. By the top, five floors are laughing, and {villain} has stopped.",
+              "failure": "{actor} forgets the end of it. There is a silence, and then one person laughs, softly, on the top floor, and it is {villain}.",
+              "critical-success": "{actor} gives the door-keeper a coin and says that the watch is behind, and has been paid by someone else. It goes up the stairs faster than the company does. The granary empties by the windows, and {villain} has dressed up for nobody.",
+              "critical-failure": "\"Mind the step,\" {villain} had said. {actor} did mind that one. It was the next that was not there."
+            }
+          }
+        },
+        "way": {
+          "text": "In the dyers' yard there is a well that nobody drinks from, for the water has been blue, or red, for as long as anyone remembers. There are rungs inside. A man's height above the water a passage goes off, dry, swept, and used. The company follows it as far as a stair behind a rack of cloaks. Upstairs {villain} is telling a story, and people laugh in the right places, a little too soon.",
+          "options": {
+            "a": "Climb down the well in the dyers' yard",
+            "b": "Borrow the cloaks, and what is in their pockets"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} goes first, blue to the elbows by the third rung. The passage leads to a trapdoor under the card tables, and past a great many pairs of boots, to the back stairs.",
+              "failure": "The dyers had just emptied a vat. {actor} holds on to the ladder until it has all gone by, and comes up again red, trembling, and easy to describe.",
+              "critical-success": "{actor} comes up through the floor just before the end of the story, and tells the end. The room laughs properly for the first time in years, and {villain} stands there with an open mouth and nothing in it.",
+              "critical-failure": "There is a thread across the last step, and on the end of the thread there is a bell, and under the bell there is a trap. {actor} finds them in the wrong order."
+            },
+            "b": {
+              "success": "{actor} finds a mask in every pocket. The company sits down at the back among the laughers and laughs too, and has the best seats when {villain} asks who would like to come up.",
+              "failure": "Each cloak has its peg, and each peg has its owner. \"That one is mine,\" says somebody, and stays polite about it for one more second.",
+              "critical-success": "{actor} comes up through the floor just before the end of the story, and tells the end. The room laughs properly for the first time in years, and {villain} stands there with an open mouth and nothing in it.",
+              "critical-failure": "There is a thread across the last step, and on the end of the thread there is a bell, and under the bell there is a trap. {actor} finds them in the wrong order."
+            }
+          }
+        },
+        "hall": {
+          "text": "The top floor has been cleared as if for a dance. {villain} is leaning on a post and has one hand on the shoulder of a small boy, who holds very still. The other hand makes a knife walk along the knuckles, there and back. \"One of you has an idea,\" says {villain}. \"I can always tell. It spoils the face.\"",
+          "options": {
+            "a": "Talk to the boy, and to no one else",
+            "b": "Shoot the knife out of that hand"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} asks him what he had for supper, and whether he can whistle. He can. While {villain} looks down to see, the shoulder is no longer under the hand.",
+              "failure": "\"He is not deaf, he is with me,\" says {villain}, and the knife stops walking. {actor} has to give up three good steps of floor.",
+              "critical-success": "{actor} pulls a face, a very old one, with the thumbs in the ears. The boy bursts out laughing, then someone does behind a beam, and then all the beams. {villain} asks for silence, and has never had to ask before.",
+              "critical-failure": "{villain} lets go of the boy, throws open both arms as if to greet a friend, and comes forward. {actor} is the friend."
+            },
+            "b": {
+              "success": "The knife goes through a window and can be heard on the roofs for quite a time. {villain} looks at the empty hand, still smiling, from habit.",
+              "failure": "There was another in the other sleeve. {actor} has it now, in the arm, up to the pretty handle.",
+              "critical-success": "{actor} pulls a face, a very old one, with the thumbs in the ears. The boy bursts out laughing, then someone does behind a beam, and then all the beams. {villain} asks for silence, and has never had to ask before.",
+              "critical-failure": "{villain} lets go of the boy, throws open both arms as if to greet a friend, and comes forward. {actor} is the friend."
+            }
+          }
+        },
+        "g2": {
+          "text": "The roof of the granary is as steep as a page in a hymn book, and there are people lying behind the chimneys with crossbows. {villain} strolls along the ridge, arms out, like a child on a wall. \"Left a little,\" says that voice, to somebody. \"There.\"",
+          "options": {
+            "a": "Run the ridge, and do not stop",
+            "b": "Find who is giving the signals"
+          },
+          "outcomes": {
+            "a": {
+              "success": "A person who is running is a poor target, and a frightening one. {actor} arrives in front of {villain} with four bolts in the slates behind, one for each step.",
+              "failure": "The ridge has been greased as far as the second chimney. {actor} arrives at the second chimney sitting down, with a leg on each side of it.",
+              "critical-success": "{actor} drops a handful of slates down the biggest chimney. Soot comes out of all the others, and people with it, black and sneezing. {villain} is alone on the ridge, in a pale coat, the only thing on the roof that can be seen.",
+              "critical-failure": "\"There,\" says {villain}, and it is {actor} who is there. The slates are very smooth, and then there are no more slates."
+            },
+            "b": {
+              "success": "It is not {villain} at all. It is a cat's cradle of washing lines, pulled from a window opposite. {actor} cuts the third one, and the crossbows wait for an order that does not come.",
+              "failure": "{actor} follows the washing lines, one by one, back to a window. In the window there is a mirror, and in the mirror the sun, or a lamp, or something very white.",
+              "critical-success": "{actor} drops a handful of slates down the biggest chimney. Soot comes out of all the others, and people with it, black and sneezing. {villain} is alone on the ridge, in a pale coat, the only thing on the roof that can be seen.",
+              "critical-failure": "\"There,\" says {villain}, and it is {actor} who is there. The slates are very smooth, and then there are no more slates."
+            }
+          }
+        },
+        "g3": {
+          "text": "A little bag bursts on the floor, and the room goes white. It is only powder, flour and something bitter, but it hangs like a sheet, and nobody has a face any more. {villain} is walking about in it, humming, and touches people on the shoulder in passing, to show how easy it is.",
+          "options": {
+            "a": "Listen for the one who is not coughing",
+            "b": "Call a draught through the attic"
+          },
+          "outcomes": {
+            "a": {
+              "success": "Everybody coughs but one. {actor} walks up to that silence and takes it by the collar.",
+              "failure": "{actor} would have to stop coughing first, in order to hear. By the time that is done there is not much breath left for anything.",
+              "critical-success": "{actor} kneels and looks along the floor, where the fog does not quite reach. There are a great many boots, and one pair of dancing shoes. {actor} ties the laces together, and {villain} takes a step.",
+              "critical-failure": "The hand on the shoulder is quite light, as before. This time it is not empty, and {actor} sinks down into all that white."
+            },
+            "b": {
+              "success": "All the skylights bang at once. The white goes out over the town like a tablecloth, and {villain} is standing on tiptoe behind the wrong person.",
+              "failure": "The draught comes, and it goes round and round. What was a sheet is a snowstorm now. {actor} is touched on the shoulder, and the other shoulder.",
+              "critical-success": "{actor} kneels and looks along the floor, where the fog does not quite reach. There are a great many boots, and one pair of dancing shoes. {actor} ties the laces together, and {villain} takes a step.",
+              "critical-failure": "The hand on the shoulder is quite light, as before. This time it is not empty, and {actor} sinks down into all that white."
+            }
+          }
+        },
+        "g4": {
+          "text": "Behind a false wall there is a dressing room, with a mirror as tall as a door and masks on hooks, all smiling. {villain} has backed in there and shut the bolt. In the light of the candles there is time to see that the smile is painted, and that one corner has run.",
+          "options": {
+            "a": "Hold up the mirror, and say nothing",
+            "b": "Fight at arm's length, in that cupboard of a room"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} only turns it a little on its pivot. {villain} sees the chin tremble, before anyone else does, and puts a hand up to hide it, the hand with the knife.",
+              "failure": "{villain} looks, sets the corner of the mouth to rights with one finger, and thanks {actor}. The next blow is given with great self-possession.",
+              "critical-success": "{actor} takes one of the masks from its hook and puts it on. For a time there are two such smiles in the room, and {villain}, who has never seen it from outside, takes a step back.",
+              "critical-failure": "The mirror is a door. {actor} had an eye on the reflection, and the knife comes from where the reflection was."
+            },
+            "b": {
+              "success": "There is no room here to dance. {actor} brings an elbow, a stool and a wall of masks down on the matter, and {villain} comes out from under it without a hat, and without a joke.",
+              "failure": "Up close, a small knife is a long one. {actor} finds that out in the forearm, twice, and very fast.",
+              "critical-success": "{actor} takes one of the masks from its hook and puts it on. For a time there are two such smiles in the room, and {villain}, who has never seen it from outside, takes a step back.",
+              "critical-failure": "The mirror is a door. {actor} had an eye on the reflection, and the knife comes from where the reflection was."
+            }
+          }
+        },
+        "chase": {
+          "text": "A rope runs from the hoist of the granary to a roof over the way, and {villain} has gone down it hanging by a cane, coat-tails flying. A bow, on the other side. Then away over the gutters and the pigeon lofts, not even fast, like somebody who has a carriage waiting.",
+          "options": {
+            "a": "Follow by the rope",
+            "b": "Find the carriage first, and sit in it"
+          },
+          "outcomes": {
+            "a": {
+              "success": "{actor} goes over with a belt for a cane, and lands on a pigeon loft. Forty pigeons go up in the face of {villain}, and that is as good as a wall.",
+              "failure": "The rope has been cut nearly through, as a courtesy. {actor} swings back into the granary wall, and by then there is only the bow left to remember.",
+              "critical-success": "{actor} does not run, but shouts, from the top of the roof, the end of that joke about the knife. All along the street windows open, and people take it up. {villain} stops on a gutter, turns round to answer, and that is one gutter too few.",
+              "critical-failure": "It is a long way down from the roof opposite. {actor} had time to think that the rope was very new."
+            },
+            "b": {
+              "success": "There is indeed a carriage, in the lane behind the tannery, with the blinds down. {villain} jumps in, says \"Drive on,\" and sees {actor} on the opposite seat.",
+              "failure": "{actor} finds a carriage, and waits. It belongs to a doctor. The other one goes by at the end of the lane, and somebody raises a hat at the window.",
+              "critical-success": "{actor} does not run, but shouts, from the top of the roof, the end of that joke about the knife. All along the street windows open, and people take it up. {villain} stops on a gutter, turns round to answer, and that is one gutter too few.",
+              "critical-failure": "It is a long way down from the roof opposite. {actor} had time to think that the rope was very new."
+            }
+          }
         }
       }
     }
@@ -2442,7 +3638,8 @@
         "bargained": "The tithe stopped that very week. But a line in the ledger now carries the company's name, and the ink was good.",
         "escaped": "{villain} is gone, and the ledger too. In another valley, someone is already asking how much the harvest was worth.",
         "holds": "The tithe went up the next morning, by exactly what the fight had cost."
-      }
+      },
+      "inside": "Between two blows a smell of burning goes by. Agathe Moss, the reeve's widow, has walked along the sacks with a candle, taking her time, and half the collectors drop their cudgels to run for water."
     },
     "villain-hundred-voices": {
       "duel": {
@@ -2467,7 +3664,8 @@
         "bargained": "The voices went home. The company never speaks of the one it heard last, and people notice the pause.",
         "escaped": "{villain} could be anyone now. For a while, the company answers no greeting without looking twice.",
         "holds": "The next morning, the duke declared a war. Those who knew him well thought he sounded better than ever."
-      }
+      },
+      "inside": "\"It's not her!\" shouts a small voice from the gallery. Pim, the errand-boy, has both hands round a bell rope, and he rings until no other voice in the house can be heard."
     },
     "villain-ash-cartographer": {
       "duel": {
@@ -2492,7 +3690,8 @@
         "bargained": "No other village has gone missing. But there is a corner of the map the company has not been told about.",
         "escaped": "{villain} left with the map under one arm. The first traveller to come back from the north swore that the north had moved.",
         "holds": "The great map was finished in the autumn. It is very beautiful, and there is not much on it."
-      }
+      },
+      "inside": "{villain} reaches for the finished sheet to burn a street behind the company, and nothing burns. The line was false. In the doorway the apprentice, Corin Ashby, is looking at his own shoes, and smiling."
     },
     "villain-glass-child": {
       "duel": {
@@ -2518,7 +3717,8 @@
         "bargained": "The glass stopped at the edge of the valley, as agreed. It is still there, very bright, on the other side of a promise.",
         "escaped": "A week later, a shepherd found a glass lamb in a high meadow, and the ewe beside it.",
         "holds": "The valley glitters now, from one end to the other. On windless days, it can be heard ringing."
-      }
+      },
+      "inside": "\"Wren,\" says somebody at the door, \"supper.\" It is Tamsin Vey, the old glassblower, in her burnt apron. {villain} turns towards that voice as a child does, before remembering not to."
     },
     "villain-thorn-margrave": {
       "duel": {
@@ -2544,7 +3744,8 @@
         "bargained": "The roads are open again. Nobody in the company looks at a hare without a certain unease.",
         "escaped": "The horn has been heard since, two valleys away. People there have begun to walk home before dark.",
         "holds": "The thorn wall closed the next day. Behind it, a horn sounds every morning, and people learn to run."
-      }
+      },
+      "inside": "There is a dry, regular sound, like someone at work on an ordinary morning. Ellis Brook, the gardener, is cutting the great briar at its root, and all along the walls the thorns go slack."
     },
     "villain-drowned-choir": {
       "duel": {
@@ -2570,7 +3771,8 @@
         "bargained": "Some of the drowned came home, wet and puzzled. And when it rains, someone in the company hums without knowing it.",
         "escaped": "Fishermen on another coast have begun to talk of a song under the keel. They say it is lovely.",
         "holds": "The river rose that spring, and the villages on its banks are singing now, all of them, in perfect tune."
-      }
+      },
+      "inside": "In the third row, one voice is wrong, on purpose, and louder and louder. Lisette Gale sings her own name to an old skipping tune, and around her the drowned begin to lose their place."
     },
     "villain-rust-prophet": {
       "duel": {
@@ -2595,7 +3797,8 @@
         "bargained": "The wells are clean. At night, by the fire, somebody in the company looks at a sword and wonders what was sworn exactly.",
         "escaped": "{villain} left on foot, with a dozen of the faithful. In the next province, a bridge has begun to flake.",
         "holds": "After the great sermon, no door in the country closes any more. People have stopped locking up what they no longer have."
-      }
+      },
+      "inside": "A grating sound, and daylight: Brenna Coil, the foundry's smith, has put her back to the great gates and opened them. \"Go home,\" she tells the faithful, and a good many had only been waiting for somebody to say it."
     },
     "villain-ember-saint": {
       "duel": {
@@ -2646,7 +3849,8 @@
         "bargained": "The gallows was sold for firewood. In a drawer somewhere lies a sheet with the company's name on it, and no date.",
         "escaped": "A small town in the hills has just appointed a new magistrate. His references are excellent, and all in the same hand.",
         "holds": "The court sat again the next morning at the usual hour. There were a few more cases than usual, and none was adjourned."
-      }
+      },
+      "inside": "\"Marten Hale,\" somebody reads, \"hanged for a loaf. Innocent.\" It is the usher, Pim Arlow, standing on the bench with his list, and he goes on to the next name. {villain} orders him to be quiet, and nobody moves to see to it."
     },
     "villain-moth-sovereign": {
       "duel": {
@@ -2697,7 +3901,8 @@
         "bargained": "The town is dry, and has a paper to prove it. The company has the other half of the paper.",
         "escaped": "An office has opened in a port further south. There is a slate by the door, and the prices are still reasonable.",
         "holds": "The low town was not drowned, in the end. It was found to be worth more damp."
-      }
+      },
+      "inside": "Sheets of paper come down over the fight like slow gulls. Wenna Duff, the bookkeeper, is emptying the contracts out of a window, one farm after another, and people in the street are catching their own names."
     },
     "villain-barrow-fiddler": {
       "duel": {
@@ -2749,7 +3954,8 @@
         "bargained": "Spring was entered in the register, three weeks late. The oath is there as well, in a drawer, and it does not fade.",
         "escaped": "It snowed in a port of the south, in the middle of the vintage. A lady had taken a room there, and asked for a desk.",
         "holds": "The register was completed that evening, down to the letter Z. It is a very orderly winter."
-      }
+      },
+      "inside": "{villain} turns the page to write the company into the snow, and finds the page blank, and the next, and the next. By the stairs the copyist, Benet Ware, has his arms round the real register, and he is running."
     },
     "villain-hand-grey-chancellor": {
       "duel": {
@@ -2775,7 +3981,8 @@
         "bargained": "{villain} has retired to the country, where he grows sweet peas. A folder is missing from the archives, and no one has asked about it, so far.",
         "escaped": "A new secretary has been appointed at a court across the mountains. The king says that he has never had to think so little.",
         "holds": "The crown signed. It was only one page, and there was cake afterwards."
-      }
+      },
+      "inside": "There are voices in the corridor, then many. The frightened secretary is giving out copies of the letters, one by one, to the people on the benches, and each of them is reading what had been written about them. {villain} cannot sign fast enough to stop it."
     },
     "villain-hand-thorn-mother": {
       "duel": {
@@ -2801,7 +4008,8 @@
         "bargained": "The roads are open, and the forest stops where it was told to. The green twig has not dried, and is warm to the touch.",
         "escaped": "A ring of flowers has come up round a village on the other side of the hills. They are pretty, and have hardly any thorns yet.",
         "holds": "The briars reached the sea in the autumn. There is no way out of the country now, and people say how well the gardens look."
-      }
+      },
+      "inside": "One of the wards has stopped in the middle of the floor. \"There was a blue gate,\" the child says, \"and a dog.\" The others stop too, one after another, and {villain} has to count them again."
     },
     "villain-hand-pale-cartographer": {
       "duel": {
@@ -2827,7 +4035,318 @@
         "bargained": "The land stays where it is. One of the company sometimes stops on an empty road, and steps over something.",
         "escaped": "A traveller asked for the road to the coast last week, and was told, quite sincerely, that there had never been one.",
         "holds": "The new map is official. It is much simpler than the old one, and so are the people who are still on it."
-      }
+      },
+      "inside": "{villain} draws a gulf at the feet of the company, and a bridge appears across it, one ink line wide. The apprentice has drawn it, in the corner of the same sheet, with a hand that shakes, and it holds."
+    },
+    "villain-lantern-widow": {
+      "duel": {
+        "press": [
+          "\"Come and lie down,\" says {villain}, and she says it to all of them at once. The light falls on the company like deep water.",
+          "{villain} breathes on the glass and wipes it with her sleeve. Whatever looks out then, it looks at the company, and the warmth goes out of the air."
+        ],
+        "reinforce": [
+          "{villain} taps the lantern with a fingernail, twice. Wet footsteps answer, and those who make them have not been dry for years.",
+          "\"Children,\" calls {villain}, \"we have company.\" They come, pale and polite, with weed in their sleeves."
+        ],
+        "lair": [
+          "{villain} closes the shutter of the lantern, and the lighthouse goes black. The sea can be heard climbing the stair.",
+          "At a word from {villain}, every lamp in the tower turns its face to the wall. In that dark each member of the company is on a different step, and the steps are wet."
+        ],
+        "bargain": "\"I am tired too,\" says {villain}, and she lowers the lantern. \"Let me go down to the water. You will each keep a small light from me, somewhere behind the eyes. It hardly hurts.\"",
+        "surrender": "{villain} blows the lantern out herself. In the dark she says, in quite another voice, \"There. Now it is only me.\""
+      },
+      "fates": {
+        "banished": "Where {villain} stood there was some salt water and a black veil. The lamps along the coast went out that same night, and in many houses people said goodnight to them.",
+        "taken": "{villain} was given a room with a window on the land side. The lanterns were opened on the beach one after another, and it is said that some of them said thank you.",
+        "broken": "{villain} mends nets now, by the light of an ordinary lamp, and has it lit for her. Nobody on the coast steers by a green light any more.",
+        "slain": "They buried {villain} on the cliff, beside a stone that had only one name on it. The lamps burned until the evening, and then there was no one left to call them.",
+        "bargained": "{villain} went down to the water, as agreed. The quays are dark again, and in certain mirrors, late, there is a small green point that everyone in the company pretends not to see.",
+        "escaped": "There is a green light far out, some nights, where there is no land. The boats give it a wide berth, those whose crews have wives to remind them.",
+        "holds": "The great lamp is lit. It can be seen from every village on the coast, it is very beautiful, and the boats are coming in to it, one behind the other."
+      },
+      "inside": "Down in the tower a key turns, and a door that was always shut is standing open. Brannoch, the maid, goes by with an apron full of lanterns, and she is opening them as one shells peas."
+    },
+    "villain-saltless-king": {
+      "duel": {
+        "press": [
+          "{villain} does not choose. He hits whoever is there, then whatever is there, then the place where it was.",
+          "\"I can taste nothing!\" bellows {villain}, and it seems to be the company's fault, and he makes it pay blow by blow."
+        ],
+        "reinforce": [
+          "{villain} spits on the ground. The white crust rises where he has spat, and shakes itself, and has fists.",
+          "\"A pound of salt a head,\" shouts {villain}, and more men come running, licking their lips."
+        ],
+        "lair": [
+          "{villain} strikes a pillar with his bare hand. The roof was only salt, and half of it comes down.",
+          "{villain} stamps, and the white floor takes hold. Boots stay where they are, and a crust begins to climb the laces."
+        ],
+        "bargain": "\"You want your salt? Have it,\" says {villain}, breathing hard. \"Swear to me that you will never again share a table with anyone who calls me a thief. On your bread. And I leave.\"",
+        "surrender": "{villain} pulls at the crown, and it does not come, and he pulls again. \"Take it off,\" he says at last. \"I only wanted to taste something.\""
+      },
+      "fates": {
+        "slain": "{villain} was put in the ground without salt, which is how they bury dogs there. By the next market day a pinch cost what a pinch costs.",
+        "broken": "{villain} sits in the inns now and asks people what their soup is like. They tell him. Some of them take a good deal of trouble over it.",
+        "taken": "{villain} rakes the pans with the others, in the wind, for the same wages. The first sack that he filled was sent to the people he had bought it from.",
+        "bargained": "{villain} left by the coast road, and the salt went back to the markets. The company has started to choose its tables with care, and to listen before it sits down.",
+        "escaped": "The pans are being worked again, but not by everyone, nor every day. Somebody still buys, through other people, and pays without tasting.",
+        "holds": "The first villages have knelt. It took a handful each, and {villain} had it weighed out in front of them."
+      },
+      "inside": "Water comes hissing over the white floor, by the bucket, and it is fresh. Mirelle, the king's cook, stands at the kitchen door with her sleeves rolled up. \"There,\" she says, \"now it is seasoned.\""
+    },
+    "villain-grey-ledger": {
+      "duel": {
+        "press": [
+          "{villain} raises the rate. The company feels it in the knees.",
+          "\"Overdue,\" says {villain}, and rules a line. It is a thin line, and it cuts."
+        ],
+        "reinforce": [
+          "{villain} tears off three slips and hands them out into the dark. \"Working off the interest,\" he explains, as the men come forward.",
+          "{villain} rings a coin on the edge of the ledger. Those who owe him a day's work remember it, and come to do it."
+        ],
+        "lair": [
+          "{villain} turns a key in the desk. Every drawer in the vault shoots open at once, at the height of a hip.",
+          "{villain} pulls the bell for closing time. The iron shutters fall, one behind the other, and part the company as one parts coins."
+        ],
+        "bargain": "{villain} looks for a clean page. \"I propose to spread it out. You let me go today, and pay tomorrow, a little at a time. Nobody has ever complained.\" He turns the book round and holds out the pen.",
+        "surrender": "{villain} adds up the column, draws a double line under it, and lays down the pen. \"It balances,\" he says, in some surprise. \"I have nothing left to call in.\""
+      },
+      "fates": {
+        "taken": "{villain} was asked to read the ledger aloud in the market square, from the first page to the last, and after each name to say \"paid\". It took him the whole week.",
+        "broken": "{villain} keeps the slate at a small inn, where people are allowed to forget. He is said to be learning.",
+        "slain": "There was nobody to inherit, and so all of it was cancelled. {villain} lies in a plot that the town paid for, and the bill has been mislaid.",
+        "bargained": "The valley owes nothing any more, and each house has a paper to prove it. The company has one too, and it is of another kind, and the writing on it has not quite dried.",
+        "escaped": "New letters have come to the valley, on grey paper, without an address. They are most polite, and they only ask for news.",
+        "holds": "The last name has been written down. In the valley people still get up at the same hour and go to the same fields, and ask, before they sit down, whether they may."
+      },
+      "inside": "There is a jingle in the dark, and one lock after another falls open by itself. The junior clerk, Tobin Reeve, is going along the wall with his copied keys and counting under his breath: his mother, his sister, his uncle."
+    },
+    "villain-bog-abbess": {
+      "duel": {
+        "press": [
+          "{villain} takes up the hymn a tone higher, and the ground under the company gives, as the ground does under cattle.",
+          "\"On your knees,\" says {villain}, without anger. It is not an order. It is what happens."
+        ],
+        "reinforce": [
+          "{villain} claps twice, as for a class. More of them come out of the reeds, in line, with wet hair.",
+          "{villain} lets her rosary down into the water and draws it up again slowly. Something has taken hold of the other end."
+        ],
+        "lair": [
+          "{villain} pours out the holy water, and there is a great deal in so small a font. It is up to the knees before it stops, and it is not empty.",
+          "At a sign from {villain}, the abbey settles lower by a hand's breadth, with a sigh. The doors will not open any more on the side of the company."
+        ],
+        "bargain": "\"You are cold, my children,\" says {villain}. \"Leave me my marsh and my dead, and take my blessing with you. You will hear it at night. One gets used to it, and in the end one hums.\"",
+        "surrender": "{villain} stops in the middle of the verse. Nobody goes on without her. She looks along the row of young faces, takes off her veil, and hands it to the nearest. \"Go home,\" she says, \"it is late.\""
+      },
+      "fates": {
+        "banished": "{villain} was taken across the river, and that was all it needed. The paths came up again out of the marsh the same week, with the ruts of the last carts still on them.",
+        "slain": "They laid {villain} beside the grave without a name, and now there are two. The girls went back to their villages, and some of them have started to sing again, other things.",
+        "broken": "{villain} has not said a word since, nor sung one. She keeps a grave, pulls the weeds on it, and lets the marsh go down as it likes.",
+        "taken": "{villain} is with the sisters of another house, on high ground, where the well is deep and the rule is silence. The villages have their daughters back, thinner, and very fond of the sun.",
+        "bargained": "The girls came home, all but the memory of the way. {villain} has kept her marsh. In the company somebody was humming this morning, and stopped when the others looked up.",
+        "escaped": "There is a bell under some other water now. It has been heard twice, a long way downstream, and in one village a girl has asked the way to it.",
+        "holds": "The last path has gone under. On the map it is still a marsh with five villages, and at the hour of the evening bell one can count them, by the sound."
+      },
+      "inside": "One voice leaves the hymn, and it makes a hole in it. Sister Ninian, the youngest, has walked out of the row and is ringing the little dinner bell with all her might. The others blink, like people woken from a nap."
+    },
+    "villain-smiling-knife": {
+      "duel": {
+        "press": [
+          "{villain} makes a remark about someone's boots, and the knife arrives while everyone is looking at the boots.",
+          "{villain} bows. It would be polite to bow back, and it would be the last thing one did. Even so the blade takes a button, and what was under the button."
+        ],
+        "reinforce": [
+          "{villain} snaps two fingers. Somebody gets down from a beam, somebody else out of a barrel, with an air of apology.",
+          "\"Whose turn is it?\" asks {villain}. It is a real question. They draw straws, behind there, and two of them come forward."
+        ],
+        "lair": [
+          "{villain} takes one step to the side and stamps a heel. The boards were not nailed down in front of the company.",
+          "{villain} pulls a cord, as if for tea. Sacks of grain come down from the loft, one after another, each of them the weight of a man."
+        ],
+        "bargain": "\"What does a pardon cost you, these days?\" asks {villain}. \"I have a drawer full. Take them, and let me take the stairs. You will owe me a small favour. I am very easy about dates.\"",
+        "surrender": "{villain} wipes the smile off with a sleeve. What is under it is tired, and quite ordinary. \"There,\" says {villain}, \"you are the first to see that. Don't tell anyone.\""
+      },
+      "fates": {
+        "taken": "{villain} went to prison on foot, through the middle of the town, and people laughed. It is said to have been the worst part of the sentence.",
+        "slain": "They found no family for {villain}, only masks. One was put into the coffin, and no one could agree on which.",
+        "broken": "{villain} calls the numbers now in a gaming house by the gate, in a flat voice, and never looks up. The guild has chosen nobody else yet.",
+        "bargained": "{villain} left by the stairs, as agreed, and closed the door gently. A card has come since. It says only, \"Thinking of you.\"",
+        "escaped": "In another town, by all accounts, someone very pleasant has taken rooms over a tailor's. The tailor has started to sleep badly.",
+        "holds": "The guild has a new seal, and it is the same as the old one, down to the scratch. {villain} signs pardons with it all day long, smiling, and nobody asks for whom."
+      },
+      "inside": "A bolt goes into the beam a hand's breadth from {villain}, then another on the other side. \"Sorry,\" calls Dace Holloway from up in the rafters, and does not sound it. She has never missed anything by accident."
     }
+  },
+  "prepared": {
+    "grudge": {
+      "hostile": [
+        "{npc} is there, among the others, and does not even seem surprised to see the company. There was never any love between them. {villain} has given that ill will a blade to hold.",
+        "Someone has told {villain} how the company fights, who goes first and who limps. {npc} looks away, but not for long.",
+        "The company hears its own names called, in a voice it could have done without. {npc} has been waiting behind the others, and {villain} only had to say when.",
+        "\"Now that is a pleasure,\" says {npc}, and it plainly is one. {villain} pays badly, it seems, but there are things that people do for nothing.",
+        "One of the lamps goes out, on the company's side only. {npc} is standing next to it, and wishes them a good evening. {villain} does not waste the moment.",
+        "There is a foot where a foot had no business to be, and it belongs to {npc}. The company goes down in a heap, and {villain} comes forward."
+      ],
+      "promise": [
+        "\"You promised,\" says {npc}, on the wrong side of the fight. It was a small thing, and the company had let it go by. {villain} had listened to the end of the story.",
+        "{npc} has come to give back the company's word, wrapped round a stone. A broken promise flies quite straight, and {villain} makes the most of it."
+      ],
+      "debt": [
+        "{npc} has not come for the fight, but for the money that was owed. It comes to the same thing for the company, and {villain} is quite content.",
+        "\"I would have waited,\" says {npc}. \"You could have asked.\" {villain} had settled the account in the company's place, and is having the favour returned."
+      ],
+      "affront": [
+        "{npc} repeats, word for word, what the company once said, and then strikes. {villain} has never had to do less.",
+        "There are insults that people carry about with them for years. {npc} has just put this one down, on the company's back, and {villain} approves."
+      ],
+      "race": [
+        "{npc} always did want to get there before the company. Today, it was in order to stand beside {villain}, and to see their faces.",
+        "\"Second again,\" says {npc} to the company, and closes the only good way out. {villain} had promised a share, and there are people for whom that settles everything."
+      ]
+    },
+    "trades": {
+      "Blacksmith": [
+        "{npc} has come straight from the forge, apron and all, and hits what stands in front of {villain} as one hits iron: not fast, and always in the same place.",
+        "A hammer goes by, turning over and over. {npc} the smith does not throw things as a rule, and has made an exception for {villain}."
+      ],
+      "Innkeeper": [
+        "\"Closing time!\" shouts {npc}, from the door, in a voice that has emptied whole taprooms. Half of those who serve {villain} have obeyed before they can stop themselves.",
+        "{npc} rolls in a barrel, as at the inn on feast days, and this one does not stop. {villain} has to jump, and it is not a dignified jump."
+      ],
+      "Farmer": [
+        "{npc} has brought a pitchfork and three neighbours. They do not know how to fight, but they know how to turn a bull, and {villain} gives ground.",
+        "A cart with nobody on it comes down upon the people of {villain}, full of turnips. Behind it is {npc}, dusting off both hands."
+      ],
+      "Beggar": [
+        "Nobody looks at beggars. That is how {npc} has come so close to {villain}, and how a crutch comes to be between those two feet.",
+        "{npc} has friends in every doorway, and they have all come, with their dogs. {villain} had never thought of counting them."
+      ],
+      "Priest": [
+        "{npc} walks through the middle of the fight with a lit candle, praying aloud, and people step aside for it. The company walks behind, right up to {villain}.",
+        "\"I have married some of you,\" {npc} says to those who guard {villain}, \"and I know your mothers.\" Several of them find that they have something to do elsewhere."
+      ],
+      "Merchant": [
+        "{npc} throws a purse, wide open. It is money well spent: those who were in front of {villain} are now on all fours.",
+        "{npc} has bought the guards' boots, their supper and their horses, all this morning, cash down. {villain} calls, and they come barefoot, late and in a bad mood."
+      ],
+      "Guard": [
+        "{npc} knows how guards are posted, and which one sleeps. The company is shown the gap with a jerk of the chin, and there is {villain} at the end of it.",
+        "A helmet, a halberd, and {npc} under it, who ought to be on duty at the other end of the country. \"I have the evening off,\" is the explanation, and {villain} loses a good length of wall."
+      ],
+      "Fisher": [
+        "A net opens in the air, very round, very pretty. {npc} has been casting it since childhood, and this time has caught {villain} by one arm.",
+        "{npc} pulls on a line that nobody had noticed, and the legs go from under two of the guards. The third sees {npc} winding it in again, and leaves {villain} to manage alone."
+      ],
+      "Healer": [
+        "{npc} goes from one to another in the middle of the noise, with a needle in the teeth and both hands busy. The company gets up again, all of it, and {villain} has to start over.",
+        "\"Breathe through your mouths,\" {npc} tells the company, and uncorks something. It is only a sleeping draught, but {villain} yawns in the middle of an order."
+      ],
+      "Scribe": [
+        "{npc} holds up a page covered in seals and reads out who is under arrest. It is made up from beginning to end. {villain} asks to see it, and that takes just long enough.",
+        "An inkwell, thrown by {npc}, who has never thrown anything before. {villain} cannot see out of one eye, and the other is not pleased."
+      ],
+      "Hunter": [
+        "An arrow pins a sleeve to the woodwork, then another the other sleeve. {npc} has no wish to kill {villain}, only to keep that game still.",
+        "{npc} followed the company's tracks to come here, and says that they were easy to read. Behind the people of {villain}, a snare tightens, and then a second one."
+      ],
+      "Miller": [
+        "{npc} is used to carrying sacks, and carries a guard in the same way, and puts him down further off. {villain} looks at the empty space he has left.",
+        "A sack of flour bursts at the feet of {villain}. In the white cloud {npc} is the only one who can see anything, from long habit, and leads the company by the sleeve."
+      ],
+      "Baker": [
+        "{npc} arrives with a bread peel, which is a long thing, flat at the end. {villain} had never seen one used that way.",
+        "There is a good smell, of all things. {npc} has come with hot loaves, and hands them round to the guards as well, and {villain} has to shout twice to be heard over the chewing."
+      ],
+      "Tailor": [
+        "{npc} passes behind {villain} with a pair of scissors, like someone taking a measurement. Then a belt gives, and a strap, and it is hard to fight with one hand holding things up.",
+        "The company is wearing the colours of {villain}, for just as long as it takes to go by. {npc} sat up all night over it, and there are still pins in the collars."
+      ],
+      "Stablehand": [
+        "There is a drumming of hooves. {npc} has opened every stable in the neighbourhood, and the people of {villain} throw themselves flat against whatever is there.",
+        "{npc} whistles, two notes. One of the horses that belong to {villain} knows them, and does something with its hind legs that it has wanted to do for years."
+      ],
+      "Minstrel": [
+        "{npc} strikes up a song about {villain}. It is not a long one, but it rhymes, and the guards will be humming it for a week. They have begun already.",
+        "A trumpet, then another further off, then drums: a whole army is arriving. It is {npc}, running from one corner to the next. {villain} has turned round to look, and that was the idea."
+      ],
+      "Sailor": [
+        "{npc} comes down on the end of a rope, bare feet first, with a knife between the teeth, and lands on the best of the guards. {villain} had been looking at the door.",
+        "{npc} ties a knot, as quick as a sneeze, and nobody will ever undo it. A guard of {villain} is at one end, and something very heavy is at the other."
+      ],
+      "Noble": [
+        "\"In my name,\" says {npc}, who has a great many of them, and says them all. {villain} is too well brought up, or too surprised, to interrupt.",
+        "{npc} takes off a glove and throws it. It is an old custom, and the people of {villain} stand back to make room for it. The company makes use of the room."
+      ],
+      "Alchemist": [
+        "\"Shut your eyes,\" cries {npc}. The company knows that voice, and shuts them. {villain} does not, and for a while everything on that side is a very bright green.",
+        "A small bottle breaks. The ground is frozen, or soapy, or both, and {npc} is making a note of it. {villain} goes by sitting down."
+      ],
+      "Gravedigger": [
+        "{npc} has a spade over one shoulder, and looks at the people of {villain} one by one, as if to judge their height. Two of them prefer not to stay.",
+        "{npc} has dug all night, where the guards usually stand, and has put the turf back. One after another they find out how deep it is, and {villain} hears them calling."
+      ]
+    },
+    "risk": {
+      "hurt": [
+        "{Helper} pays for it with a bad wound, and has to be dragged out of reach.",
+        "It is not without cost: {helper} goes down, and gets up again more slowly, holding one side.",
+        "A blade answers, and {helper} sits down against the nearest thing, very pale, and says that it is nothing."
+      ],
+      "dead": [
+        "{Helper} does not get up again. Someone in the company cries out that name, and the fight goes on around it.",
+        "The answer comes at once, and it is not aimed at the company. {Helper} looks surprised, and then looks at nothing.",
+        "When the ground clears, {helper} is lying there, and there is no more to be done. The company will have to tell the family."
+      ]
+    },
+    "beaten": [
+      "There is a gap at the side of {villain}, the width of one person. It is where {lieutenant} used to stand. Nobody has dared to fill it.",
+      "{villain} calls for {lieutenant} out of habit, and stops halfway through the name. The company knows why no one answers.",
+      "The orders are slow in coming today, and go astray on the way. It was {lieutenant} who used to carry them, before crossing the company's path.",
+      "Two of the guards are talking in low voices, and one name comes back: {lieutenant}. They look at the company, and then at their own boots."
+    ],
+    "escaped": [
+      "{lieutenant} got away from the company once, and has been waiting for this. There is a new scar, and a new blade.",
+      "\"I asked for the front row,\" says {lieutenant}. The last meeting ended in flight, and nobody here has forgotten it.",
+      "One face among the guards is looking only at the company. {lieutenant} ran, the last time, and has clearly thought of little else since.",
+      "The company knows that way of standing, a little to one side, close to the exit. {lieutenant} has come back, and has picked the ground this time."
+    ],
+    "present": [
+      "{lieutenant} is there too, close by {villain}, and gives the company a small nod, as one does to people one has already met.",
+      "The company looks for {lieutenant} and does not have to look for long. Between them and {villain}, someone is already rolling up a sleeve.",
+      "There would have been a time to deal with {lieutenant} on the road. It has gone by, and that is one more blade beside {villain}.",
+      "{lieutenant} says something in the ear of {villain}, looking at each member of the company in turn. It seems to be a list of what was seen on the road."
+    ],
+    "spared": [
+      "{lieutenant} has a clear blow at the company, and does not take it. \"You let me go, once,\" comes the explanation, and then a sword is laid on the ground, and {villain} has one guard fewer.",
+      "Someone walks out of the fight, not fast, without looking round. It is {lieutenant}, whom the company spared, and {villain} shouts after that back for nothing.",
+      "\"Enough,\" says {lieutenant}. The men nearby look from one to the other. The company had shown mercy, that is known here, and some of them follow, leaving {villain} to it.",
+      "{lieutenant} has the company's life to give back, and does it in one gesture: a guard held by the collar, just long enough. Then there is nobody there. {villain} saw it too late."
+    ],
+    "favour": [
+      "\"I pay what I owe,\" says a voice behind the company. It is {helper}, out of breath, with something heavy in hand, and {villain} had not counted on this.",
+      "The company had almost forgotten that favour. {Helper} had not, and has come a long way to stand between it and {villain} for as long as it takes to draw breath.",
+      "{Helper} arrives in the middle of it all, looks for the worst of the trouble, and walks into it. \"There, now we are even,\" is all that is said to the company. {villain} has to give ground.",
+      "Somebody has seen to the guards on the far side, and seen to them well. {Helper} waves once: the debt is paid, and it is {villain} who is short of people."
+    ],
+    "townHelp": [
+      "There is shouting outside. {Place} has made up its mind, and people are coming in with pitchforks, ladles and a church candlestick. {villain} has to send men to the doors.",
+      "Every bell in {place} starts to ring. It is not for a fire. The company has friends in these streets, and {villain} can hear how many.",
+      "The reinforcements that {villain} was expecting have been held up. In {place}, it seems, carts have broken down at every corner, all at the same moment, and nobody is sorry."
+    ],
+    "townHarm": [
+      "Stones come in through the windows, and they are meant for the company. {Place} has not forgotten its last visit. {villain} lets the people do it, with half a smile.",
+      "\"They are in there!\" someone shouts from the street, and it is not {villain} that they mean. In {place}, people have been ready to point the company out to anyone who asked.",
+      "The company falls back on the side of the street, and finds the door held shut from outside. {Place} would rather have {villain} than these people. It is good to know, and it hurts."
+    ],
+    "debt": [
+      "\"This is about the money,\" says {helper}, almost with embarrassment. It was owed, and never paid. The men who came along are not embarrassed at all, and {villain} makes room for them.",
+      "There is a new face beside {villain}, and the company knows it well. {Helper} has found someone to buy a debt that was never paid, and has come to see it collected.",
+      "A paper is held up in the middle of the fight, with the company's mark at the bottom. {Helper} reads out the sum in a loud voice, and it takes only that long to lose the advantage. {villain} listens with interest.",
+      "Somebody takes the company from behind, with a cudgel and a grievance. \"You gave me your word,\" says {helper}. It is quite true, and {villain} makes good use of it."
+    ],
+    "sworn": [
+      "{Foe} has kept that oath. The blow comes from the side, from someone who has come for the company alone. {villain} had nothing to do with it, and is glad of it.",
+      "The company has two enemies here. The other is {foe}, who has waited, followed and asked the way, and now steps up beside {villain} without a word.",
+      "\"Leave one of them for me,\" someone says. {Foe} swore it before witnesses, and has crossed half the country to be here on this day. {villain} bows, and gives way."
+    ]
   }
 }

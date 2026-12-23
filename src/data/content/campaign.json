@@ -182,6 +182,28 @@
           "lair": 1
         }
       },
+      "prepared": {
+        "opening": 0.75,
+        "chance": 0.5,
+        "fade": 0.45,
+        "help": 1,
+        "harm": 1,
+        "risk": { "hurt": 0.35, "dead": 0.1 },
+        "weights": {
+          "beaten": 3,
+          "escaped": 3,
+          "present": 1,
+          "inside": 5,
+          "spared": 5,
+          "favour": 4,
+          "friend": 1,
+          "townHelp": 2,
+          "debt": 4,
+          "grudge": 1,
+          "sworn": 4,
+          "townHarm": 2
+        }
+      },
       "duelCeiling": 12,
       "manners": {
         "people": {

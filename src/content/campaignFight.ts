@@ -25,6 +25,7 @@ import {
 } from './campaignDuel';
 import type { DuelEnd } from './campaignDuel';
 import { applyMark } from './campaignMarks';
+import { stepIn } from './campaignPrepared';
 import { hasAfflictions, hasSoundScenes, hasVariedDuel } from './campaignPlot';
 import { CAMPAIGN } from './data';
 import { createRandom } from './random';
@@ -83,6 +84,7 @@ const groundFor = (
       n !== 'beaten' &&
       n !== current &&
       !situation.nodes[n].chase &&
+      !situation.nodes[n].way &&
       (sound ? n !== situation.start : !situation.nodes[n].ground) &&
       situation.nodes[n].options.length > 0,
   );
@@ -177,7 +179,10 @@ export const continueDuel = (
   if (current.actor && state.members[current.actor].status !== 'free') {
     state.situation.actor = freeMembers(state)[0];
   }
-  const action = adversaryAction(campaign, state, duel, outcome);
+  // Spec 027 stage 2: something prepared, or left undone, takes the adversary's turn.
+  const action = stepIn(state, campaign)
+    ? undefined
+    : adversaryAction(campaign, state, duel, outcome);
   if (action) {
     const after = takeAction(state, campaign, action);
     if (after === 'decision') return;
@@ -226,6 +231,7 @@ const takeAction = (
       state.attitudes[cast] = value;
       if (value !== before)
         effects.push({ kind: 'attitude', cast, value, by: value - before });
+      (duel.involved ??= []).push(cast);
     }
     duel.company = Math.max(0, duel.company - 1);
   }

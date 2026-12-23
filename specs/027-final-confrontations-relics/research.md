@@ -54,3 +54,38 @@ place of the fight.
 | 37    | 28.2%   | 13.1%       | 34.0%  | 10.4%  | 10.8% | 2.9% | 2.5%      |
 
 Every share stays within a twentieth (SC-005).
+
+## R8 — The hidden way is an arrival, not a bonus (stage 2)
+
+- **Decision**: an own confrontation has a node `way`, opened instead of `start` once the way in is known: its own scene, the clue's option and another one. The clue's hidden odds count only there.
+- **Rationale**: the player sees what the clue changed at once, and the help is not given twice (FR-015).
+- **Alternatives**: keeping one opener among three cards (stage 1): seen only when it was chosen.
+
+## R9 — Stepping in takes the adversary's turn
+
+- **Decision**: between two exchanges a draw may bring someone in (insider, spared lieutenant, favour, friend, town; or debt, grudge, sworn enemy, hostile town). It moves one side's resolve by one, never ends the fight, and replaces the adversary's action. The chance fades with each one told; weights lean on how much it mattered; each kind and each person at most once.
+- **Rationale**: few and strong lines (FR-013), and a fight no longer than before.
+- **Rejected**: a list of allies before the fight (gives away what is coming), a card to call them (choosing who acts is not wanted).
+
+## R10 — Nothing that is not known
+
+- Masked traitors and hidden rivals never come: their absence says nothing, since most people met do not come either. A lieutenant never met is not named. An empty preparation is silent.
+
+## R11 — Boss fights become confrontations
+
+- The five adversaries with a boss fight get an own confrontation (`since: 38`); older arcs keep the boss. Roaming bosses are unchanged.
+
+## Measures (stage 2)
+
+Random choices, 750 campaigns of up to four arcs, rules 37 then 38 (share of arc endings):
+
+| Ending      | 37    | 38    |
+| ----------- | ----- | ----- |
+| victory     | 28.2% | 29.5% |
+| bittersweet | 13.1% | 11.3% |
+| defeat      | 34.0% | 34.8% |
+| escape      | 10.4% | 9.6%  |
+| cold        | 10.8% | 11.6% |
+| late        | 2.9%  | 2.6%  |
+
+78% of 2,464 confrontations show something from before; 552 opened on the hidden way.
