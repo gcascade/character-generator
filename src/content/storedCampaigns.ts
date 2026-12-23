@@ -69,14 +69,19 @@ const traceSchema = z
       name: z.number().int().min(0),
     }),
     member: storedCharacterSchema.optional(),
+    relic: z.string().max(80).optional(),
   })
   .refine((t) => t.place.name < CAMPAIGN.places[t.place.kind].names)
   .refine((t) => !['veteran', 'grave'].includes(t.kind) || !!t.member)
+  .refine(
+    (t) => t.kind !== 'relic' || CAMPAIGN.relics.some((r) => r.id === t.relic),
+  )
   .transform((t): Trace => {
     const trace = { ...t, company: { ...t.company } } as Trace;
     if (!trace.campaign) delete trace.campaign;
     if (!trace.company.name) delete trace.company.name;
     if (!trace.member) delete trace.member;
+    if (!trace.relic) delete trace.relic;
     return trace;
   })
   .nullable()

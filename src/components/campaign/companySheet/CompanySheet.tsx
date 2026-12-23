@@ -24,6 +24,7 @@ import {
   bondOf,
   characterOf,
   freeMembers,
+  ITEMS,
   passivesOf,
 } from '../../../content/campaign';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from '../../../content/data';
@@ -41,7 +42,6 @@ import {
   itemName,
   skillName,
 } from '../../../content/campaignText';
-import { ARENA } from '../../../content/data';
 import { renderCharacter } from '../../../content/character';
 import { label } from '../../../content/labels';
 import { useLocale, useT, type MessageKey } from '../../../i18n';
@@ -52,7 +52,7 @@ import { itemArt } from '../../../content/campaignArt';
 import HintChip from '../../common/hintChip/HintChip';
 import CastList from '../castList/CastList';
 import SkillGrid from '../../arena/skillGrid/SkillGrid';
-import type { MemberState } from '../../../types/campaign';
+import type { MemberState, RelicState } from '../../../types/campaign';
 
 type CompanySheetProps = {
   campaign: Campaign;
@@ -176,19 +176,25 @@ export const RegardChips: FC<{ campaign: Campaign; state: CampaignState }> = ({
   );
 };
 
-export const ItemChip: FC<{ item: string; member: MemberState }> = ({
-  item,
-  member,
-}) => {
+export const ItemChip: FC<{
+  item: string;
+  member: MemberState;
+  /** Spec 027 stage 3: what the company knows of it, when it has a past. */
+  relic?: RelicState;
+}> = ({ item, member, relic }) => {
   const t = useT();
   const { locale } = useLocale();
-  const level = member.upgrades?.[item] ?? 0;
+  // A relic has no blacksmith's level: its hint says that it was kept.
+  const level = relic ? 0 : (member.upgrades?.[item] ?? 0);
   const name = capitalized(itemName(item, locale));
-  const skills = Object.keys(
-    ARENA.items.find((i) => i.id === item)?.bonuses ?? {},
-  ).map((skill) => skillName(skill, locale));
+  const skills = Object.keys(ITEMS.get(item)?.bonuses ?? {}).map((skill) =>
+    skillName(skill, locale),
+  );
   const hint = [
     itemDescription(item, locale),
+    ...(relic
+      ? CAMPAIGN_TEXTS[locale].relics[item].pieces.slice(0, relic.told)
+      : []),
     skills.length
       ? t('campaign.item.helps', { skills: skills.join(', ') })
       : '',
@@ -470,7 +476,12 @@ const CompanySheet: FC<CompanySheetProps> = ({ campaign, state, plain }) => {
                     aria-label={t('campaign.items')}
                   >
                     {m.items.map((item, i) => (
-                      <ItemChip key={`${item}-${i}`} item={item} member={m} />
+                      <ItemChip
+                        key={`${item}-${i}`}
+                        item={item}
+                        member={m}
+                        relic={state.relics?.[item]}
+                      />
                     ))}
                     <LostChips state={state} member={id} />
                   </Box>

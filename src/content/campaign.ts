@@ -90,6 +90,7 @@ import {
   tracesFor,
   type Finished,
 } from './campaignLegacy';
+import { drawRelic, relicTold, syncRelics } from './campaignRelics';
 import {
   isTownTalk,
   nextOf,
@@ -329,7 +330,18 @@ const STANDING_PENALTY: Partial<Record<DireId, number>> = {
 };
 export const SAVING_ITEM = 'item-healing-potion';
 const MAX_HUNGER_PENALTY = 20;
-export const ITEMS = new Map(ARENA.items.map((i) => [i.id, i]));
+/** Every item the road knows: the arena's, then the storied relics (spec 027 stage 3), which only a campaign has. */
+type RoadItem = { id: string; bonuses?: Partial<Record<Skill, number>> };
+export const ITEMS: ReadonlyMap<string, RoadItem> = new Map(
+  [
+    ...(ARENA.items as RoadItem[]),
+    ...CAMPAIGN.relics.map((r): RoadItem => ({
+      id: r.id,
+      bonuses: { [r.skill]: r.bonus },
+    })),
+  ].map((i) => [i.id, i]),
+);
+const RELIC_SKILLS = new Map(CAMPAIGN.relics.map((r) => [r.id, r.skill]));
 
 // --- Starting a campaign --------------------------------------------------------
 
@@ -623,9 +635,12 @@ export const skillBreakdown = (
 /** An item's bonus to a skill, with the blacksmith's levels (stage 3). */
 export const itemBonus = (m: MemberState, itemId: string, skill: Skill) => {
   const own = ITEMS.get(itemId)?.bonuses?.[skill] ?? 0;
-  const level =
-    CAMPAIGN.forge[itemId] === skill ? (m.upgrades?.[itemId] ?? 0) : 0;
-  return own + level * T.forgeStep;
+  const level = m.upgrades?.[itemId];
+  if (!level) return own;
+  // A relic the company chose to keep serves it better on its own skill.
+  return (CAMPAIGN.forge[itemId] ?? RELIC_SKILLS.get(itemId)) === skill
+    ? own + level * T.forgeStep
+    : own;
 };
 
 export const sum = (modifiers: Modifier[]) =>
@@ -1195,6 +1210,7 @@ const WHEN_KEYS = [
   'unmasked',
   'lairWon',
   'trace',
+  'relic',
 ] as const satisfies readonly (keyof SituationWhen)[];
 const WHENS = new WeakMap<Situation, SituationWhen>();
 /**
@@ -1542,10 +1558,12 @@ const drawable = (s: Situation) =>
   s.kind !== 'errand' &&
   !s.camp &&
   !s.when?.trace &&
+  !s.when?.relic &&
   !s.villain;
 
-/** Told beside the hunt (personal quests, traces of earlier companies): no turn, no pace, no crossroads after it. */
-const isApart = (s: Situation) => !!s.when?.thread || !!s.when?.trace;
+/** Told beside the hunt (personal quests, traces, storied relics): no turn, no pace, no crossroads after it. */
+const isApart = (s: Situation) =>
+  !!s.when?.thread || !!s.when?.trace || !!s.when?.relic;
 
 /** Situations per stage, climaxes apart, in content order. */
 const BY_STAGE = Object.fromEntries(
@@ -1825,9 +1843,15 @@ export const drawSituation = (state: CampaignState, campaign: Campaign) => {
     `${campaign.seed}:draw:${state.arc}:${state.turn}`,
   );
   const stage = stageAt(state, campaign.seed);
+  if (state.relics) syncRelics(state);
   if (stage !== 'climax' && state.turn > 0) {
     // Spec 026 stage 2: something an earlier company left may be met first.
-    if (drawTrace(state, campaign) || drawQuest(state, campaign)) return;
+    if (
+      drawTrace(state, campaign) ||
+      drawRelic(state, campaign) ||
+      drawQuest(state, campaign)
+    )
+      return;
   }
   // The twist is drawn once.
   if (stage === 'twist' && state.pace) state.twistDue = false;
@@ -2861,8 +2885,9 @@ const resolveSituation = (
     // Spec 024 (rules 28): the fight against the rival company is a confrontation too: its stakes are the arc's.
     !situation.rivalFight &&
     situation.kind !== 'errand' &&
-    // Spec 026 stage 2: a memory takes nothing away.
+    // Spec 026 stage 2: a memory takes nothing away; nor does a relic's story (spec 027).
     !situation.when?.trace &&
+    !situation.when?.relic &&
     !isInfiltration(situation.id) &&
     // Spec 022 stage 2: a reply that lands badly costs goodwill, not gear.
     !option.reply &&
@@ -2882,6 +2907,7 @@ const resolveSituation = (
       } else cost = applyCost(ctx, plan);
     }
   }
+  if (current.relic) relicTold(ctx, situation);
   const adversary = adversaryAfter(ctx, situation, outcome);
   const entry: Entry = {
     kind: 'situation',
@@ -2905,6 +2931,7 @@ const resolveSituation = (
     ...(current.ruler && { ruler: current.ruler }),
     ...(current.quest && { quest: current.quest }),
     ...(current.trace && { trace: current.trace }),
+    ...(current.relic && { relic: current.relic }),
     ...(roll !== undefined &&
       view.modifiers.some((m) => m.source === 'move') && { warded: true }),
     ...(fight && { duel: fight }),
@@ -2947,6 +2974,7 @@ const resolveSituation = (
     announce(state, 'traitor', [], undefined, cast);
   }
   storyRivals(state, campaign, situation, outcome, ctx, cast);
+  if (state.relics) syncRelics(state);
   expire(state);
   if (overIfNobody(state)) return true;
   if (duelMode) {
@@ -3274,6 +3302,13 @@ const advance = (
   return resolveSituation(state, campaign, choice);
 };
 
+/** One choice, then wherever a relic went because of it (spec 027 stage 3). */
+const follow = (state: CampaignState, campaign: Campaign, choice: number) => {
+  const done = advance(state, campaign, choice);
+  if (done && state.relics) syncRelics(state);
+  return done;
+};
+
 /** One choice, on a copy of the state: deterministic (FR-014). */
 export const step = (
   previous: CampaignState,
@@ -3282,7 +3317,7 @@ export const step = (
 ): CampaignState => {
   if (!previous.pending || previous.ending) return previous;
   const state = structuredClone(previous);
-  return advance(state, campaign, choice) ? state : previous;
+  return follow(state, campaign, choice) ? state : previous;
 };
 
 /** Every stored choice folded from the start (R1); unknown choices are skipped. */
@@ -3295,7 +3330,7 @@ export const replay = (campaign: Campaign): CampaignState => {
         if (state.arc !== arc || state.ending) break;
         // The last choice of an arc leaves a whole decision (the next arc's first choice reads it all the same).
         nextChoice = choices[arc][i + 1];
-        const done = advance(state, campaign, choices[arc][i]);
+        const done = follow(state, campaign, choices[arc][i]);
         // A choice that was not possible changed nothing: the same decision, whole, waits for the next one.
         if (!done && state.pending?.kind === 'situation') {
           nextChoice = undefined;

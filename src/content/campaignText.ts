@@ -36,6 +36,7 @@ import {
   handLines,
   hintLine,
   lootLine,
+  relicLine,
   sentenceCase,
   studentOf,
   townLine,
@@ -402,6 +403,7 @@ export const renderDecision = (
     ruler: state.situation?.ruler,
     quest: state.situation?.quest,
     trace: state.situation?.trace,
+    relic: state.situation?.relic,
     situationId: pending.situationId,
     item: situationById(pending.situationId)?.when?.lost
       ? state.lost.filter((l) => !l.recovered).at(-1)?.item
@@ -568,6 +570,22 @@ const ownExchange = (entry: Entry, state: CampaignState) => {
       return false;
   }
   return true;
+};
+
+/** The shared lines of one outcome take turns through a fight: none comes back before the others were told. */
+const turnOf = (
+  lines: string[],
+  entry: Entry,
+  state: CampaignState,
+  key: string,
+) => {
+  let told = 0;
+  for (let j = state.history.indexOf(entry) - 1; j >= 0; j--) {
+    const before = state.history[j];
+    if (before.kind === 'arcEnd') break;
+    if (before.duel?.text && before.outcome === entry.outcome) told++;
+  }
+  return lines[(createRandom(key).int(lines.length) + told) % lines.length];
 };
 
 /**
@@ -917,10 +935,13 @@ export const renderEntry = (
   const fought =
     told && entry.outcome !== 'auto' && !ownExchange(entry, state)
       ? [
-          createRandom(`${campaign.seed}:duel:text:${entry.index}`).pick(
+          turnOf(
             (told === 'exchange' && byWords(entry)
               ? CAMPAIGN_TEXTS[locale].duel.exchangeWords
               : CAMPAIGN_TEXTS[locale].duel[told])[entry.outcome] ?? [''],
+            entry,
+            state,
+            `${campaign.seed}:duel:text:${arc}`,
           ),
           everyoneHurt(entry, locale, state, campaign, arc),
         ]
@@ -955,6 +976,7 @@ export const renderEntry = (
     heard,
     // Spec 022 stage 1: what was found, and what was learned, in full.
     lootLine(entry, campaign, locale),
+    relicLine(entry, campaign, locale),
     ...clueLines(entry, campaign, locale),
     ...handLines(entry, campaign, locale, state),
     hintLine(entry, campaign, locale, arc),

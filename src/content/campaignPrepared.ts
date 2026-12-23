@@ -26,6 +26,7 @@ import {
   roleOf,
   settleCast,
 } from './campaignRivals';
+import { relicsAtHand } from './campaignRelics';
 import { createRandom } from './random';
 import type { Random } from './random';
 import { castMember, castOf, situationById, T } from './campaign';
@@ -39,6 +40,8 @@ type Candidate = {
   weight: number;
   extra?: Partial<Entry>;
   cast?: string;
+  /** Who carries the relic that matters here. */
+  member?: string;
   grudge?: Prepared['grudge'];
 };
 
@@ -189,6 +192,12 @@ const steppingIn = (campaign: Campaign, state: CampaignState): Candidate[] => {
         ...(cast && { cast }),
       });
   }
+  // Spec 027 stage 3: something in a bag that the adversary knows, and the company knows a little too.
+  if (state.relics)
+    for (const { id, member, feared } of relicsAtHand(campaign, state)) {
+      const kind = feared ? 'relicFears' : 'relicWants';
+      add({ id: kind, weight: w[kind], extra: { relic: id }, member });
+    }
   const place = state.lairTown?.place;
   if (place) {
     const standing = standingValue(state, place);
@@ -214,6 +223,7 @@ const HELPS: ReadonlySet<PreparedId> = new Set([
   'friend',
   'favour',
   'townHelp',
+  'relicFears',
 ]);
 
 /**
@@ -269,6 +279,9 @@ export const stepIn = (state: CampaignState, campaign: Campaign): boolean => {
   (duel.prepared ??= []).push(id);
   const who = cast ?? extra?.lieutenant;
   if (who) (duel.involved ??= []).push(who);
-  announce(state, 'prepared', effects, undefined, cast, { ...extra, prepared });
+  announce(state, 'prepared', effects, told.member, cast, {
+    ...extra,
+    prepared,
+  });
   return true;
 };

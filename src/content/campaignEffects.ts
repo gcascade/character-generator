@@ -6,6 +6,7 @@ import {
   direText,
   foeName,
   itemName,
+  itemThe,
   lieutenantName,
   personOf,
   placeTitle,
@@ -95,6 +96,16 @@ export const effectText = (
             })
           : t('effect.gold', { value: signed(effect.gold ?? 0) }),
         hint: effect.item ? t('campaign.hint.lootSold') : '',
+      };
+    case 'relic':
+      // Spec 027 stage 3: what became of something with a past.
+      return {
+        label: t(`effect.relic.${effect.change}`, {
+          name,
+          a: itemName(effect.relic, locale),
+          the: itemThe(effect.relic, locale),
+        }),
+        hint: effect.change === 'told' ? t('campaign.hint.relicTold') : '',
       };
     case 'item':
     case 'loseItem':

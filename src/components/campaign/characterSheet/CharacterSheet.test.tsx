@@ -1,4 +1,8 @@
-import { marksCampaign, splitCampaign } from '@Test/stubs/Campaign.stubs';
+import {
+  marksCampaign,
+  relicCampaign,
+  splitCampaign,
+} from '@Test/stubs/Campaign.stubs';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
@@ -29,6 +33,29 @@ describe('CharacterSheet (spec 020 stage 6)', () => {
     expect(
       within(sheet).getByRole('region', { name: 'Bonds and marks' }),
     ).toHaveTextContent(CAMPAIGN_TEXTS.en.injuries.limp!.name);
+  });
+
+  it('tells in the bag what is known of a relic, and only that (spec 027 stage 3)', async () => {
+    const { campaign, state } = relicCampaign('told');
+    const [id] = Object.keys(state.relics!);
+    const who = state.order.find((m) => state.members[m].items.includes(id))!;
+    render(
+      <CharacterSheet
+        campaign={campaign}
+        state={state}
+        member={who}
+        onClose={vi.fn()}
+        onSwitch={vi.fn()}
+      />,
+    );
+    const texts = CAMPAIGN_TEXTS.en.relics[id];
+    const bag = screen.getByRole('region', { name: 'Bag' });
+    await userEvent.hover(within(bag).getByText(new RegExp(texts.a, 'i')));
+    const hint = await screen.findByRole('tooltip');
+    expect(hint).toHaveTextContent(texts.look);
+    expect(hint).toHaveTextContent(texts.pieces[0]);
+    expect(hint).not.toHaveTextContent(texts.pieces[1]);
+    expect(hint.textContent).not.toMatch(/\d/);
   });
 
   it('never tells discontent nor tolerance', () => {

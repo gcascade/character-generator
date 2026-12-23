@@ -45,6 +45,9 @@ export type ChronicleLine = {
   kind: 'scene' | 'choice' | 'narrator' | 'plain' | 'act';
 };
 
+/** A titled paragraph and its lines. */
+type Section = { title: string; text: string; notebook: string[] };
+
 /** A campaign told from its start to now (spec 018 FR-017, research R16): text or a page to print. */
 export type CampaignChronicle = {
   title: string;
@@ -64,6 +67,8 @@ export type CampaignChronicle = {
     met: string;
     /** Spec 023 stage 1: the members' personal quests. */
     personal: string;
+    /** Spec 027 stage 3: the relics met. */
+    relics: string;
     notebook: string;
   };
   /** The map of the travels (spec 019) as a standalone SVG, line glyphs only (prints in black and white). */
@@ -85,7 +90,9 @@ export type CampaignChronicle = {
   }[];
   ending?: string;
   /** Spec 023 stage 1: each personal quest met, its sentence and its notebook (dated lines). */
-  personal: { title: string; text: string; notebook: string[] }[];
+  personal: Section[];
+  /** Spec 027 stage 3: each relic met: how it looks, what was learned of it and where it is. */
+  relics: Section[];
   /** Spec 026: the last evening and its choices, after the last arc. */
   lastAct?: { title: string; lines: ChronicleLine[] };
   /** Spec 026: the epilogue by chapters; a member's paragraph opens on their name. */
@@ -138,6 +145,11 @@ export const chronicleOf = (
     notebook: p.notebook.map(
       (n) => `${t('campaign.quest.day', { day: n.day })}. ${n.text}`,
     ),
+  }));
+  const relics = quest.relics.map((r) => ({
+    title: r.title,
+    text: r.look,
+    notebook: [...r.known, ...r.where],
   }));
   // Spec 024 stage 2: each person met, under the arc of the first meeting.
   const meetings = meetingsOf(campaign, state);
@@ -365,6 +377,7 @@ export const chronicleOf = (
       side: t('campaign.quest.side'),
       met: t('campaign.intro.title'),
       personal: t('campaign.quest.personal'),
+      relics: t('campaign.quest.relics'),
       notebook: t('campaign.quest.notebook'),
     },
     map,
@@ -382,6 +395,7 @@ export const chronicleOf = (
       ending: say(state.ending, state.arc, `${state.arc}:${state.ending}`),
     }),
     personal,
+    relics,
     ...(last.length && {
       lastAct: { title: t('campaign.closing.title'), lines: last },
     }),
@@ -440,9 +454,13 @@ export const chronicleText = (c: CampaignChronicle): string => {
     out.pop();
   }
   if (c.ending) out.push('', `> ${c.ending}`);
-  if (c.personal.length) {
-    out.push('', `## ${c.labels.personal}`);
-    for (const p of c.personal)
+  for (const [title, list] of [
+    [c.labels.personal, c.personal],
+    [c.labels.relics, c.relics],
+  ] as const) {
+    if (!list.length) continue;
+    out.push('', `## ${title}`);
+    for (const p of list)
       out.push(
         '',
         `### ${p.title}`,
@@ -505,18 +523,19 @@ export const chronicleHtml = (
         }${arc.ending ? `<p class="ending">${e(arc.ending)}</p>` : ''}</section>`,
     )
     .join('');
-  const personal = c.personal.length
-    ? `<section><h2>${e(c.labels.personal)}</h2>${c.personal
-        .map(
-          (p) =>
-            `<h3 class="act">${e(p.title)}</h3><p>${e(p.text)}</p>${
-              p.notebook.length
-                ? `<ul>${p.notebook.map((l) => `<li>${e(l)}</li>`).join('')}</ul>`
-                : ''
-            }`,
-        )
-        .join('')}</section>`
-    : '';
+  const section = (title: string, list: Section[]) =>
+    list.length
+      ? `<section><h2>${e(title)}</h2>${list
+          .map(
+            (p) =>
+              `<h3 class="act">${e(p.title)}</h3><p>${e(p.text)}</p>${
+                p.notebook.length
+                  ? `<ul>${p.notebook.map((l) => `<li>${e(l)}</li>`).join('')}</ul>`
+                  : ''
+              }`,
+          )
+          .join('')}</section>`
+      : '';
   const epilogue = c.epilogue.length
     ? `<section><h2>${e(c.labels.epilogue)}</h2>${c.epilogue
         .map(
@@ -564,7 +583,8 @@ ${c.itinerary.length ? `<section class="map"><h2>${e(c.labels.map)}</h2>${c.map}
 ${arcs}
 ${lastAct}
 ${c.ending ? `<p class="narrator">${e(c.ending)}</p>` : ''}
-${personal}
+${section(c.labels.personal, c.personal)}
+${section(c.labels.relics, c.relics)}
 ${epilogue}
 <section>
 <h2>${e(c.labels.numbers)}</h2>

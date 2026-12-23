@@ -17,11 +17,12 @@ import {
   useTheme,
 } from '@mui/material';
 import React, { FC, ReactNode, useState } from 'react';
-import { villainArt } from '../../../content/campaignArt';
+import { itemArt, villainArt } from '../../../content/campaignArt';
 import TraceIcon from '../../common/sealIcon/SealIcon';
 import {
   questOf,
   type PersonalQuestView,
+  type RelicView,
 } from '../../../content/campaignQuest';
 import type { Voice } from '../../../content/storedPlayback';
 import { useLocale, useT } from '../../../i18n';
@@ -128,22 +129,22 @@ const Tag: FC<{ children: string }> = ({ children }) => (
   </Box>
 );
 
-/** Spec 023 stage 1: a personal quest in the left column; opens its page on the right. */
-const PersonalRow: FC<{
-  quest: PersonalQuestView;
+/** A story in the left column that opens its page on the right. */
+const StoryRow: FC<{
+  title: string;
+  /** What the button does, for screen readers. */
+  label: string;
+  tag?: string;
+  detail: string;
   selected: boolean;
   onOpen: VoidFunction;
-}> = ({ quest, selected, onOpen }) => {
-  const t = useT();
+}> = ({ title, label, tag, detail, selected, onOpen }) => {
   return (
     <Box component="li">
       <ButtonBase
         onClick={onOpen}
         aria-pressed={selected}
-        aria-label={t('campaign.quest.personal.open', {
-          title: quest.title,
-          name: quest.name,
-        })}
+        aria-label={label}
         sx={{
           display: 'block',
           width: '100%',
@@ -166,18 +167,40 @@ const PersonalRow: FC<{
             mr: 1,
           }}
         >
-          {quest.title}
+          {title}
         </Typography>
-        {quest.ending && <Tag>{t(`campaign.thread.end.${quest.ending}`)}</Tag>}
+        {tag && <Tag>{tag}</Tag>}
         <Typography
           component="span"
           variant="caption"
           sx={{ display: 'block', color: 'text.secondary' }}
         >
-          {[quest.name, t(`campaign.thread.word.${quest.kind}`)].join(' · ')}
+          {detail}
         </Typography>
       </ButtonBase>
     </Box>
+  );
+};
+
+/** Spec 023 stage 1: a personal quest in the left column. */
+const PersonalRow: FC<{
+  quest: PersonalQuestView;
+  selected: boolean;
+  onOpen: VoidFunction;
+}> = ({ quest, selected, onOpen }) => {
+  const t = useT();
+  return (
+    <StoryRow
+      title={quest.title}
+      label={t('campaign.quest.personal.open', {
+        title: quest.title,
+        name: quest.name,
+      })}
+      tag={quest.ending && t(`campaign.thread.end.${quest.ending}`)}
+      detail={[quest.name, t(`campaign.thread.word.${quest.kind}`)].join(' · ')}
+      selected={selected}
+      onOpen={onOpen}
+    />
   );
 };
 
@@ -268,6 +291,76 @@ const PersonalQuestPage: FC<{
 };
 
 /**
+ * Spec 027 stage 3: a relic on the right page: its picture, how it looks, what the company learned of it and where it
+ * is. Never whom it matters to, nor that there is more to learn.
+ */
+const RelicPage: FC<{ relic: RelicView; onBack: VoidFunction }> = ({
+  relic,
+  onBack,
+}) => {
+  const t = useT();
+  const art = itemArt(relic.id);
+  return (
+    <Box
+      component="section"
+      aria-label={relic.title}
+      sx={{ display: 'grid', gap: 2.5, alignContent: 'start' }}
+    >
+      <Box>
+        <Button
+          size="small"
+          onClick={onBack}
+          sx={{ mb: 1, textTransform: 'none' }}
+        >
+          {t('campaign.quest.personal.back')}
+        </Button>
+        {art && (
+          <Box
+            component="img"
+            src={art}
+            alt=""
+            aria-hidden
+            data-art="item"
+            sx={{
+              float: 'right',
+              width: 96,
+              height: 96,
+              ml: 2,
+              mb: 1,
+              borderRadius: '50%',
+              objectFit: 'cover',
+              border: 2,
+              borderColor: 'divider',
+            }}
+          />
+        )}
+        <Typography
+          component="h2"
+          sx={{
+            fontFamily: DISPLAY_FONT,
+            fontVariant: 'small-caps',
+            fontSize: '1.75rem',
+            color: 'primary.main',
+            lineHeight: 1.2,
+          }}
+        >
+          {relic.title}
+        </Typography>
+        <Typography variant="story" sx={{ fontStyle: 'italic', mt: 1 }}>
+          {relic.look}
+        </Typography>
+      </Box>
+      <QuestList
+        title={t('campaign.quest.known')}
+        lines={relic.known}
+        icon={KnownIcon}
+      />
+      <QuestList title={t('campaign.quest.relics.where')} lines={relic.where} />
+    </Box>
+  );
+};
+
+/**
  * Spec 020 stage 6: the journal as an open book (full screen on phone). Quests: the quest in progress, the
  * members' personal quests (spec 023, each opens its own page on the right), those accomplished and side leads on the
  * left; on the right what is known, what is still in shadow, the adversary's
@@ -290,6 +383,7 @@ const QuestJournal: FC<QuestJournalProps> = ({
   if (!open) return null;
   const quest = questOf(campaign, state, locale);
   const personal = quest.personal.find((p) => p.member === selected);
+  const relic = quest.relics.find((r) => r.id === selected);
   // Maintainer feedback: the arc's adversary, painted.
   const portrait = villainArt(campaign.arcs[state.arc]?.villainId ?? '');
   const openPersonal = quest.personal.filter((p) => !p.ending);
@@ -344,6 +438,26 @@ const QuestJournal: FC<QuestJournalProps> = ({
               sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: 0.5 }}
             >
               {personalRows(openPersonal)}
+            </Box>
+          </Box>
+        )}
+        {quest.relics.length > 0 && (
+          <Box component="section" aria-label={t('campaign.quest.relics')}>
+            <Label>{t('campaign.quest.relics')}</Label>
+            <Box
+              component="ul"
+              sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: 0.5 }}
+            >
+              {quest.relics.map((r) => (
+                <StoryRow
+                  key={r.id}
+                  title={r.title}
+                  label={t('campaign.quest.relics.open', { title: r.title })}
+                  detail={r.where.join(' ')}
+                  selected={r.id === selected}
+                  onOpen={() => setSelected(r.id)}
+                />
+              ))}
             </Box>
           </Box>
         )}
@@ -409,6 +523,8 @@ const QuestJournal: FC<QuestJournalProps> = ({
         quest={personal}
         onBack={() => setSelected(undefined)}
       />
+    ) : relic ? (
+      <RelicPage relic={relic} onBack={() => setSelected(undefined)} />
     ) : (
       <>
         <Box>

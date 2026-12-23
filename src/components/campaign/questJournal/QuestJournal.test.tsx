@@ -5,11 +5,14 @@ import {
   marksCampaign,
   personalCampaign,
   playedCampaign,
+  relicCampaign,
 } from '@Test/stubs/Campaign.stubs';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { choose } from '../../../content/campaign';
+import { relicsOf } from '../../../content/campaignQuest';
+import { CAMPAIGN_TEXTS } from '../../../content/data';
 import type { Campaign, CampaignState } from '../../../types/campaign';
 import QuestJournal from './QuestJournal';
 
@@ -173,5 +176,41 @@ describe('QuestJournal: personal quests (spec 023 stage 1)', () => {
     expect(named.getAttribute('aria-label') ?? named.textContent).not.toMatch(
       /^Behind them: [^,]+,/,
     );
+  });
+});
+
+describe('QuestJournal: relics (spec 027 stage 3)', () => {
+  it('opens a relic on the right page: its look, what is known, where it is, and nothing more', async () => {
+    const user = userEvent.setup();
+    const played = relicCampaign('told');
+    show(played);
+    const [relic] = relicsOf(played.campaign, played.state, 'en');
+    const section = screen.getByRole('region', { name: 'Relics' });
+    await user.click(within(section).getByRole('button'));
+    const page = screen.getByRole('region', { name: relic.title });
+    expect(page).toHaveTextContent(relic.look);
+    expect(
+      within(
+        within(page).getByRole('region', { name: 'What the company knows' }),
+      ).getAllByRole('listitem'),
+    ).toHaveLength(1);
+    for (const hidden of CAMPAIGN_TEXTS.en.relics[relic.id].pieces.slice(1))
+      expect(page).not.toHaveTextContent(hidden);
+    expect(page.textContent).not.toMatch(/\d/);
+    await user.click(
+      within(page).getByRole('button', {
+        name: 'Back to the quest in progress',
+      }),
+    );
+    expect(
+      screen.queryByRole('region', { name: relic.title }),
+    ).not.toBeInTheDocument();
+  });
+
+  it('has no such section without a relic', () => {
+    show(playedCampaign(0));
+    expect(
+      screen.queryByRole('region', { name: 'Relics' }),
+    ).not.toBeInTheDocument();
   });
 });

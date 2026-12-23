@@ -1,0 +1,4885 @@
+{
+  "relics": [
+    {
+      "id": "relic-merrin-blade",
+      "base": "item-sword",
+      "skill": "melee",
+      "bonus": 10,
+      "fears": [
+        "villain-thorn-margrave",
+        "villain-hand-thorn-mother"
+      ],
+      "wants": [
+        "villain-grey-ledger",
+        "villain-saltless-king"
+      ]
+    },
+    {
+      "id": "relic-ferry-bell",
+      "base": "item-lantern",
+      "skill": "survival",
+      "bonus": 10,
+      "fears": [
+        "villain-bog-abbess",
+        "villain-barrow-fiddler"
+      ],
+      "wants": [
+        "villain-drowned-choir",
+        "villain-tide-broker"
+      ]
+    },
+    {
+      "id": "relic-stray-compass",
+      "base": "item-map",
+      "skill": "survival",
+      "bonus": 10,
+      "fears": [
+        "villain-lantern-widow",
+        "villain-winter-clerk"
+      ],
+      "wants": [
+        "villain-ash-cartographer",
+        "villain-hand-pale-cartographer"
+      ]
+    },
+    {
+      "id": "relic-shadowless-lamp",
+      "base": "item-lantern",
+      "skill": "perception",
+      "bonus": 10,
+      "fears": [
+        "villain-moth-sovereign",
+        "villain-hollow-reeve"
+      ],
+      "wants": [
+        "villain-lantern-widow",
+        "villain-ember-saint"
+      ]
+    },
+    {
+      "id": "relic-borrowed-mirror",
+      "base": "item-wand",
+      "skill": "deception",
+      "bonus": 10,
+      "fears": [
+        "villain-glass-child",
+        "villain-smiling-knife"
+      ],
+      "wants": [
+        "villain-hundred-voices",
+        "villain-hand-grey-chancellor"
+      ]
+    },
+    {
+      "id": "relic-tale-flute",
+      "base": "item-wand",
+      "skill": "persuasion",
+      "bonus": 10,
+      "fears": [
+        "villain-drowned-choir",
+        "villain-rust-prophet"
+      ],
+      "wants": [
+        "villain-barrow-fiddler",
+        "villain-hundred-voices"
+      ]
+    },
+    {
+      "id": "relic-salt-signet",
+      "base": "item-holy-water",
+      "skill": "intimidation",
+      "bonus": 10,
+      "fears": [
+        "villain-tithe-taker",
+        "villain-hollow-reeve"
+      ],
+      "wants": [
+        "villain-saltless-king",
+        "villain-winter-clerk"
+      ]
+    },
+    {
+      "id": "relic-holed-breastplate",
+      "base": "item-chain-shirt",
+      "skill": "endurance",
+      "bonus": 10,
+      "fears": [
+        "villain-ember-saint",
+        "villain-glass-child"
+      ],
+      "wants": [
+        "villain-rust-prophet",
+        "villain-barrow-fiddler"
+      ]
+    },
+    {
+      "id": "relic-pardon-pen",
+      "base": "item-map",
+      "skill": "lore",
+      "bonus": 10,
+      "fears": [
+        "villain-hand-grey-chancellor",
+        "villain-tithe-taker"
+      ],
+      "wants": [
+        "villain-grey-ledger",
+        "villain-winter-clerk"
+      ]
+    },
+    {
+      "id": "relic-notched-bow",
+      "base": "item-bow",
+      "skill": "ranged",
+      "bonus": 10,
+      "fears": [
+        "villain-smiling-knife",
+        "villain-moth-sovereign"
+      ],
+      "wants": [
+        "villain-thorn-margrave",
+        "villain-hand-thorn-mother"
+      ]
+    },
+    {
+      "id": "relic-patched-cloak",
+      "base": "item-cloak",
+      "skill": "stealth",
+      "bonus": 10,
+      "fears": [
+        "villain-hollow-reeve",
+        "villain-ash-cartographer"
+      ],
+      "wants": [
+        "villain-smiling-knife",
+        "villain-moth-sovereign"
+      ]
+    },
+    {
+      "id": "relic-warm-staff",
+      "base": "item-staff",
+      "skill": "magic",
+      "bonus": 10,
+      "fears": [
+        "villain-winter-clerk",
+        "villain-drowned-choir"
+      ],
+      "wants": [
+        "villain-ember-saint",
+        "villain-hand-thorn-mother"
+      ]
+    }
+  ],
+  "situations": [
+    {
+      "id": "relic-merrin-blade-1",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-merrin-blade",
+          "step": 1
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "finesse",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-merrin-blade-2",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-merrin-blade",
+          "step": 2
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    },
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-merrin-blade-3",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-merrin-blade",
+          "step": 3
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "trick",
+              "skill": "deception",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -8
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-merrin-blade-choice",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-merrin-blade",
+          "step": "choice"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "keep",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "kept"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "give",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "returned"
+                    },
+                    {
+                      "gold": 20
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "destroy",
+              "approach": "force",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "destroyed"
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pass",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "passed"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-ferry-bell-1",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-ferry-bell",
+          "step": 1
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-ferry-bell-2",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-ferry-bell",
+          "step": 2
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "survival",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "sick"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-ferry-bell-3",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-ferry-bell",
+          "step": 3
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-ferry-bell-choice",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-ferry-bell",
+          "step": "choice"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "keep",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "kept"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "give",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "returned"
+                    },
+                    {
+                      "gold": 20
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "destroy",
+              "approach": "force",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "destroyed"
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pass",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "passed"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-stray-compass-1",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-stray-compass",
+          "step": 1
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "lore",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-stray-compass-2",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-stray-compass",
+          "step": 2
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "supplies": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-stray-compass-3",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-stray-compass",
+          "step": 3
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -8
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-stray-compass-choice",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-stray-compass",
+          "step": "choice"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "keep",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "kept"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "give",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "returned"
+                    },
+                    {
+                      "gold": 20
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "destroy",
+              "approach": "force",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "destroyed"
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pass",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "passed"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-shadowless-lamp-1",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-shadowless-lamp",
+          "step": 1
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "lore",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-shadowless-lamp-2",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-shadowless-lamp",
+          "step": 2
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "frightened"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-shadowless-lamp-3",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-shadowless-lamp",
+          "step": 3
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-shadowless-lamp-choice",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-shadowless-lamp",
+          "step": "choice"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "keep",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "kept"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "give",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "returned"
+                    },
+                    {
+                      "gold": 20
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "destroy",
+              "approach": "force",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "destroyed"
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pass",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "passed"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-borrowed-mirror-1",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-borrowed-mirror",
+          "step": 1
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "trick",
+              "skill": "deception",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -8
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "force",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-borrowed-mirror-2",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-borrowed-mirror",
+          "step": 2
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-borrowed-mirror-3",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-borrowed-mirror",
+          "step": 3
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-borrowed-mirror-choice",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-borrowed-mirror",
+          "step": "choice"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "keep",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "kept"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "give",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "returned"
+                    },
+                    {
+                      "gold": 20
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "destroy",
+              "approach": "force",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "destroyed"
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pass",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "passed"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-tale-flute-1",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-tale-flute",
+          "step": 1
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-tale-flute-2",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-tale-flute",
+          "step": 2
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "lore",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -5
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-tale-flute-3",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-tale-flute",
+          "step": 3
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "care",
+              "skill": "healing",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-tale-flute-choice",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-tale-flute",
+          "step": "choice"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "keep",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "kept"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "give",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "returned"
+                    },
+                    {
+                      "gold": 20
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "destroy",
+              "approach": "force",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "destroyed"
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pass",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "passed"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-salt-signet-1",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-salt-signet",
+          "step": 1
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "words",
+              "skill": "intimidation",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -8
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-salt-signet-2",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-salt-signet",
+          "step": 2
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-salt-signet-3",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-salt-signet",
+          "step": 3
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-salt-signet-choice",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-salt-signet",
+          "step": "choice"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "keep",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "kept"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "give",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "returned"
+                    },
+                    {
+                      "gold": 20
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "destroy",
+              "approach": "force",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "destroyed"
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pass",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "passed"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-holed-breastplate-1",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-holed-breastplate",
+          "step": 1
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-holed-breastplate-2",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-holed-breastplate",
+          "step": 2
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "survival",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-holed-breastplate-3",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-holed-breastplate",
+          "step": 3
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "care",
+              "skill": "healing",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-holed-breastplate-choice",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-holed-breastplate",
+          "step": "choice"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "keep",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "kept"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "give",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "returned"
+                    },
+                    {
+                      "gold": 20
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "destroy",
+              "approach": "force",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "destroyed"
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pass",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "passed"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-pardon-pen-1",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-pardon-pen",
+          "step": 1
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "lore",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-pardon-pen-2",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-pardon-pen",
+          "step": 2
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-pardon-pen-3",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-pardon-pen",
+          "step": 3
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-pardon-pen-choice",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-pardon-pen",
+          "step": "choice"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "keep",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "kept"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "give",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "returned"
+                    },
+                    {
+                      "gold": 20
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "destroy",
+              "approach": "force",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "destroyed"
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pass",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "passed"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-notched-bow-1",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-notched-bow",
+          "step": 1
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "finesse",
+              "skill": "ranged",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "charm",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-notched-bow-2",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-notched-bow",
+          "step": 2
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "lore",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "poisoned"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-notched-bow-3",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-notched-bow",
+          "step": 3
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-notched-bow-choice",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-notched-bow",
+          "step": "choice"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "keep",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "kept"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "give",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "returned"
+                    },
+                    {
+                      "gold": 20
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "destroy",
+              "approach": "force",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "destroyed"
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pass",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "passed"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-patched-cloak-1",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-patched-cloak",
+          "step": 1
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "flee",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-patched-cloak-2",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-patched-cloak",
+          "step": 2
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -8
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-patched-cloak-3",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-patched-cloak",
+          "step": 3
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-patched-cloak-choice",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-patched-cloak",
+          "step": "choice"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "keep",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "kept"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "give",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "returned"
+                    },
+                    {
+                      "gold": 20
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "destroy",
+              "approach": "force",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "destroyed"
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pass",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "passed"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-warm-staff-1",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-warm-staff",
+          "step": 1
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "magic",
+              "skill": "magic",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-warm-staff-2",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-warm-staff",
+          "step": 2
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "magic",
+              "skill": "magic",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -5
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-warm-staff-3",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-warm-staff",
+          "step": 3
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -8
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-warm-staff-choice",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "id": "relic-warm-staff",
+          "step": "choice"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "keep",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "kept"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "give",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "returned"
+                    },
+                    {
+                      "gold": 20
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "destroy",
+              "approach": "force",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "destroyed"
+                    },
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pass",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "passed"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-find-cart",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "find": true
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "relic": "found"
+                    },
+                    {
+                      "gold": 8
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "relic": "found"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "relic": "found"
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-find-pedlar",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "find": true
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "trick",
+              "skill": "deception",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "relic": "found"
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "relic": "found"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "relic": "found"
+                    },
+                    {
+                      "gold": -5
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -12
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "gold": -2
+                    },
+                    {
+                      "supplies": 3
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-find-notary",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "find": true
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "relic": "found"
+                    },
+                    {
+                      "supplies": 4
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "relic": "found"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "relic": "found"
+                    },
+                    {
+                      "gold": -4
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-find-well",
+      "kind": "discovery",
+      "scope": "party",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "find": true
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "relic": "found"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "relic": "found"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "relic": "found"
+                    },
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "supplies": 3
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-kept-visit",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "after": "kept"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-kept-monks",
+      "kind": "encounter",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "after": "kept"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -8
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "trick",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-returned-welcome",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "after": "returned"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "charm",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "rest": true
+                    },
+                    {
+                      "supplies": 4
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-returned-parcel",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "after": "returned"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "supplies": -2
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "supplies": 5
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-destroyed-buyer",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "after": "destroyed"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "trick",
+              "skill": "deception",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -8
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-destroyed-dream",
+      "kind": "discovery",
+      "scope": "personal",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "after": "destroyed"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "care",
+              "skill": "healing",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1,
+                      "who": "actor"
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "exhausted"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "bond": 1
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-passed-news",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "after": "passed"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "trick",
+              "skill": "deception",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "clue": "any"
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-passed-advice",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "after": "passed"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "lore",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": []
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "words",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-seen-stall",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "seen": true
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "relic": "back"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "relic": "back"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "letgo"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-seen-cards",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "seen": true
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "trick",
+              "skill": "deception",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "relic": "back"
+                    },
+                    {
+                      "gold": 10
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "relic": "back"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "gold": -6
+                    }
+                  ]
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "gold": -12
+                    },
+                    {
+                      "wound": "arm"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "letgo"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relic-seen-wedding",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "relic": {
+          "seen": true
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "relic": "back"
+                    },
+                    {
+                      "supplies": 5
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "relic": "back"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "give",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "relic": "letgo"
+                    },
+                    {
+                      "supplies": 3
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace-relic-keeper",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "trace": {
+          "kind": "relic",
+          "tone": "bright"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "relic": "inherit"
+                    },
+                    {
+                      "reputation": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "relic": "inherit"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "ailment": "exhausted"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wait",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace-relic-box",
+      "kind": "encounter",
+      "scope": "party",
+      "stages": [
+        "opening",
+        "middle",
+        "twist"
+      ],
+      "since": 39,
+      "start": "start",
+      "when": {
+        "trace": {
+          "kind": "relic",
+          "tone": "bright"
+        }
+      },
+      "weight": 1,
+      "aside": true,
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "relic": "inherit"
+                    },
+                    {
+                      "bond": 1
+                    }
+                  ]
+                },
+                "success": {
+                  "effects": [
+                    {
+                      "relic": "inherit"
+                    }
+                  ]
+                },
+                "failure": {
+                  "effects": []
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "reputation": -1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "care",
+              "difficulty": 0,
+              "outcomes": {
+                "auto": {
+                  "effects": [
+                    {
+                      "rest": true
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

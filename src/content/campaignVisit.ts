@@ -27,7 +27,8 @@ import { isClosed, placeKey } from './campaignAdversary';
 import { cluesFor } from './campaignClues';
 import { itemToLose } from './campaignCosts';
 import { G, happens } from './campaignGrades';
-import { lootOf } from './campaignLoot';
+import { lootOf, lootSize } from './campaignLoot';
+import { relicInLoot } from './campaignRelics';
 import {
   hasMarks,
   openDebts,
@@ -185,6 +186,12 @@ export const findLoot = (
   outcome: 'success' | 'critical-success',
 ) => {
   const { state, campaign } = ctx;
+  // Spec 027 stage 3: now and then, something with a past lies among the rest.
+  const relic = relicInLoot(ctx, lootSize(size, outcome));
+  if (relic) {
+    ctx.applied.push(relic);
+    return;
+  }
   const loot = lootOf(campaign.seed, state.index, size, outcome);
   if (loot.item) {
     const room = (id: string) => state.members[id].items.length < T.maxItems;

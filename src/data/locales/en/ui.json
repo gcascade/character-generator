@@ -1265,5 +1265,19 @@
   "campaign.book.end.escapedLast": "The company parted with its adversary still at large.",
   "campaign.book.end.unfinished": "The company parted with the quest unfinished.",
   "campaign.list.running": "Campaigns in progress",
-  "campaign.list.finished": "Finished campaigns"
+  "campaign.list.finished": "Finished campaigns",
+  "campaign.quest.relics": "Relics",
+  "campaign.quest.relics.open": "Open the story of {title}",
+  "campaign.quest.relics.where": "Where it is now",
+  "campaign.hint.relicTold": "What the company knows of it is in the journal.",
+  "effect.relic.found": "{name} takes {a}",
+  "effect.relic.told": "One more piece of a story: {the}",
+  "effect.relic.kept": "Kept: {the}",
+  "effect.relic.returned": "Given back: {the}",
+  "effect.relic.destroyed": "Destroyed: {the}",
+  "effect.relic.passed": "Entrusted to others: {the}",
+  "effect.relic.back": "{name} gets back {the}",
+  "effect.relic.letgo": "Let go: {the}",
+  "effect.relic.inherit": "{name} is given {a}",
+  "effect.relic.heir": "{name} now carries {the}"
 }

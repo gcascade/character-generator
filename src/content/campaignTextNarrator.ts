@@ -47,6 +47,7 @@ export type Told = Partial<
     | 'rival'
     | 'omen'
     | 'trace'
+    | 'relic'
   >
 > & {
   /** Spec 027: how many times the adversary already did the same in this fight. */
@@ -148,7 +149,11 @@ export const preparedLine = (
   const all = CAMPAIGN_TEXTS[locale].prepared;
   const { villainId } = arcOf(campaign, arc);
   const trade = castMember(campaign, entry.cast ?? '')?.npc.occupation;
+  const relic = CAMPAIGN_TEXTS[locale].relics[entry.relic ?? ''];
   const listOf = (p: NonNullable<Entry['prepared']>): string[] => {
+    // Spec 027 stage 3: each relic has its own words before an adversary who knows it.
+    if (p.id === 'relicFears') return relic ? [relic.fears] : [];
+    if (p.id === 'relicWants') return relic ? [relic.wants] : [];
     if (p.id === 'inside')
       return [CAMPAIGN_TEXTS[locale].villains[villainId]?.inside ?? ''];
     if (p.id === 'friend') return trade ? all.trades[trade] : [];
@@ -182,7 +187,8 @@ export const preparedLine = (
   const helper = people.creditor ?? people.npc;
   return fill(
     lines.filter(Boolean).join(' '),
-    [],
+    // Who carries the relic an adversary knows.
+    entry.member ? [actorFor(campaign, entry.member)] : [],
     villainOf(campaign, arc, locale),
     entry.place && {
       place: placeName(entry.place, locale),

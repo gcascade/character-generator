@@ -49,6 +49,9 @@ import frSecrets from '../data/locales/fr/secrets.json';
 import confrontations from '../data/content/confrontations.json';
 import enConfrontations from '../data/locales/en/confrontations.json';
 import frConfrontations from '../data/locales/fr/confrontations.json';
+import relics from '../data/content/relics.json';
+import enRelics from '../data/locales/en/relics.json';
+import frRelics from '../data/locales/fr/relics.json';
 import type { Locale } from '../i18n';
 import type {
   CharacterAlignment,
@@ -99,6 +102,7 @@ import type {
   BuildingKind,
   Announcement,
   CampaignContent,
+  RelicStatus,
   ThreadChange,
   ThreadEnd,
   ThreadKind,
@@ -473,7 +477,19 @@ const sameShape = (...files: object[][]) => {
  */
 export const CAMPAIGN = {
   ...campaign,
-  situations: sameShape(campaign.situations, confrontations.situations),
+  situations: sameShape(
+    campaign.situations,
+    confrontations.situations,
+    relics.situations,
+  ),
+  // Spec 027 stage 3: storied relics and their scenes live in a file of their own too.
+  relics: relics.relics,
+  prices: {
+    ...campaign.prices,
+    ...Object.fromEntries(
+      relics.relics.map((r) => [r.id, campaign.tuning.relics.price]),
+    ),
+  },
   villains: campaign.villains.map((v) => {
     const manner = (confrontations.manners as Record<string, string>)[v.id];
     return manner ? { ...v, manner } : v;
@@ -643,7 +659,10 @@ export type CampaignTexts = {
    * people (`{helper}`, `{npc}`, `{foe}`), a town (`{place}`), friends by trade, and what helping cost them.
    */
   prepared: Record<
-    Exclude<PreparedId, 'inside' | 'friend' | 'grudge'>,
+    Exclude<
+      PreparedId,
+      'inside' | 'friend' | 'grudge' | 'relicFears' | 'relicWants'
+    >,
     string[]
   > & {
     grudge: Record<NonNullable<Prepared['grudge']>, string[]>;
@@ -940,6 +959,30 @@ export type CampaignTexts = {
     aftermath: Record<'road' | 'lair' | 'chains' | 'scattered', string[]>;
     facts: Record<string, string[]>;
   };
+  /** Spec 027 stage 3: storied relics, what the journal says of where they stand, stories left without an end. */
+  relics: Record<string, RelicTexts>;
+  relicStatus: Record<RelicStatus, string>;
+  relicUnfinished: Record<
+    'carried' | 'lost' | 'gone' | 'letgo' | 'inherited',
+    string[]
+  >;
+  /** A relic lying among what a chest gives (`{aRelic}`). */
+  relicLoot: string[];
+};
+
+/** Spec 027 stage 3: a relic in words. */
+export type RelicTexts = {
+  a: string;
+  the: string;
+  /** Who wants it. */
+  seeker: string;
+  look: string;
+  /** The three pieces of its story, in order. */
+  pieces: string[];
+  ends: Record<'kept' | 'returned' | 'destroyed' | 'passed', string>;
+  /** An adversary who fears it, or wants it, at the confrontation. */
+  fears: string;
+  wants: string;
 };
 
 /** Spec 027: an adversary's own words in a fight and at its end, next to its name. */
@@ -948,8 +991,10 @@ type OwnTexts = {
   villains: Record<string, object>;
   prepared: object;
 };
-const withConfrontations = (
-  texts: { situations: object; villains: Record<string, object> },
+const withConfrontations = <
+  T extends { situations: object; villains: Record<string, object> },
+>(
+  texts: T,
   own: OwnTexts,
 ) => ({
   ...texts,
@@ -963,7 +1008,33 @@ const withConfrontations = (
   ),
 });
 
+type StoryTexts = {
+  situations: object;
+  relics: object;
+  narrator: object;
+  status: object;
+  unfinished: object;
+  loot: string[];
+};
+const withRelics = <
+  T extends { situations: object; narrator: { classic: object } },
+>(
+  texts: T,
+  own: StoryTexts,
+) => ({
+  ...texts,
+  situations: { ...texts.situations, ...own.situations },
+  narrator: {
+    ...texts.narrator,
+    classic: { ...texts.narrator.classic, ...own.narrator },
+  },
+  relics: own.relics,
+  relicStatus: own.status,
+  relicUnfinished: own.unfinished,
+  relicLoot: own.loot,
+});
+
 export const CAMPAIGN_TEXTS = {
-  en: withConfrontations(enCampaign, enConfrontations),
-  fr: withConfrontations(frCampaign, frConfrontations),
+  en: withRelics(withConfrontations(enCampaign, enConfrontations), enRelics),
+  fr: withRelics(withConfrontations(frCampaign, frConfrontations), frRelics),
 } as unknown as Record<Locale, CampaignTexts>;

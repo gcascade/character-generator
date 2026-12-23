@@ -1,0 +1,2196 @@
+{
+  "relics": {
+    "relic-merrin-blade": {
+      "pieces": [
+        "La lame appartenait à Isaude Merrin, capitaine de la porte du Gué.",
+        "Elle a ouvert la porte à des réfugiés contre les ordres, et l'a tenue contre ses propres soldats.",
+        "Le dernier de ses soldats a gratté son nom sur ordre, et veut poser la lame sur sa tombe."
+      ],
+      "ends": {
+        "kept": "La lame de la porte du Gué porte de nouveau son nom, en lettres maladroites, et n'a pas quitté la compagnie.",
+        "returned": "Sur une colline, une pierre dit maintenant Isaude Merrin. Quelqu'un y met des fleurs fraîches, et ce n'est pas toujours la même personne.",
+        "destroyed": "Deux morceaux d'une lame dorment quelque part sous l'herbe. La garde est devenue une poignée, sur une porte qu'on ne ferme jamais à clé.",
+        "passed": "Au-dessus d'une porte de moulin, près du gué, pend une lame au nom gratté. Là-bas, tout le monde peut vous dire quel était ce nom."
+      },
+      "a": "une lame au nom gratté",
+      "the": "la lame au nom gratté",
+      "seeker": "le dernier soldat de la porte du Gué",
+      "look": "Quelqu'un a passé la lime sur la garde, patiemment, jusqu'à ce qu'un nom ne se lise plus. Le tranchant, lui, a été entretenu avec amour.",
+      "fears": "{villain} voit la lame que tient {actor}, et recule d'un pas. « Celle-là ne ferme pas les portes », murmure quelqu'un dans les rangs, et quelques-uns baissent les bras.",
+      "wants": "{villain} reconnaît tout de suite la lame à sa garde grattée, et la veut. Dès lors chaque coup vise le bras qui la tient, et {actor} doit reculer."
+    },
+    "relic-ferry-bell": {
+      "pieces": [
+        "La cloche appartenait à Odo Farrow, passeur de la Longue Traverse.",
+        "Sonnée sous l'eau, elle rappelle les noyés chez eux, pour qu'on puisse les enterrer.",
+        "La petite-fille du passeur veut la faire sonner une fois, pour lui : il n'est jamais remonté."
+      ],
+      "ends": {
+        "kept": "La cloche sans battant est restée avec la compagnie. À chaque gué, on la laisse sonner une fois, et on attend un peu.",
+        "returned": "Odo Farrow a été enterré en terre sèche, par une petite-fille aux bottes trop grandes. Il a son encoche sur une certaine porte.",
+        "destroyed": "Depuis que la cloche est brisée, la Longue Traverse ne fait plus de bruit. Les anciens disent qu'elle dort mieux, et eux aussi.",
+        "passed": "Les passeurs ont de nouveau une cloche. Elle pend à son clou, et Mae Farrow la décroche quand quelqu'un vient frapper, les yeux rouges."
+      },
+      "a": "une cloche de bronze sans battant",
+      "the": "la cloche sans battant",
+      "seeker": "la petite-fille du passeur",
+      "look": "Elle tient dans une main, et il n'y a jamais rien eu dedans pour la frapper. Pourtant, quand elle traverse un ruisseau, l'eau tremble autour d'elle en cercles.",
+      "fears": "La cloche sonne toute seule à la ceinture que porte {actor}, et {villain} pâlit. Tout ce qui dort dans la terre ou sous l'eau vient de l'entendre aussi, et {villain} sait combien cela fait de monde.",
+      "wants": "« C'était donc là », dit {villain}, la main tendue vers la cloche. Elle tire vers cette main, comme un chien qui connaît son nom, et {actor} doit se battre d'un seul bras pour la retenir."
+    },
+    "relic-stray-compass": {
+      "pieces": [
+        "La boussole appartenait à Nerys Aldane, cartographe, dont toutes les cartes étaient justes, sauf une.",
+        "Elle a effacé un village de sa carte pour le sauver des soldats. L'aiguille le montre depuis toujours.",
+        "Le dernier enfant né là-bas est un vieil homme qui voudrait rentrer, et ne sait plus le chemin."
+      ],
+      "ends": {
+        "kept": "La boussole refuse toujours le nord. La compagnie s'y est faite, et ne s'est jamais si peu perdue.",
+        "returned": "Dans un village qui n'est sur aucune carte, un vieil homme a retrouvé sa maison. Il dit bonjour au puits tous les matins.",
+        "destroyed": "Personne ne retrouvera plus le village effacé. Certains soirs, sur la crête, l'air sent le pain chaud.",
+        "passed": "Dans un tiroir marqué « Marais », une aiguille montre à travers le bois un endroit que quelqu'un continue de taire."
+      },
+      "a": "une boussole qui refuse le nord",
+      "the": "la boussole qui refuse le nord",
+      "seeker": "le dernier enfant du village effacé",
+      "look": "L'aiguille n'hésite jamais : elle montre quelque chose, tout droit, et ce n'est pas le nord. Sous le couvercle, on a dessiné une toute petite maison, avec de la fumée à la cheminée.",
+      "fears": "L'aiguille pivote, cherche, et s'arrête : {villain} est au bout. {villain} change de place, et change encore : {actor} l'annonce un instant plus tôt, à la ronde.",
+      "wants": "{villain} cherche cette boussole depuis des années, et le dit. Elle montre un endroit caché à toutes les cartes, et elle vaut plus que le combat. {actor} doit la protéger, et un coup passe."
+    },
+    "relic-shadowless-lamp": {
+      "pieces": [
+        "La lampe appartenait à Bram Hask, un fossoyeur qui creusait pour tout le monde.",
+        "Sa lumière montre ce que les morts n'ont jamais osé dire.",
+        "L'apprentie du fossoyeur veut la reprendre : il faut quelqu'un qui sache se taire."
+      ],
+      "ends": {
+        "kept": "La lampe éclaire toujours la route de la compagnie. Personne ne demande à qui la porte ce qui est écrit sur les petites pierres.",
+        "returned": "Pim creuse maintenant pour tout le monde, une lampe bleue à côté d'elle. On lui pose des questions. Elle répond par la profondeur.",
+        "destroyed": "Le verre bleu est en morceaux, et les morts gardent leurs secrets. Une veuve a dormi toute une nuit.",
+        "passed": "Dans un sanctuaire au bord de la route, un petit homme de pierre porte une vraie lampe. Elle n'y brûle jamais, et les pèlerins trouvent cela reposant."
+      },
+      "a": "une lampe qui ne fait pas d'ombre",
+      "the": "la lampe qui ne fait pas d'ombre",
+      "seeker": "l'apprentie du fossoyeur",
+      "look": "Son verre bleu a été réparé au plomb, bien des fois. On met la main devant la flamme : le mur derrière reste nu, comme si la main n'était pas là.",
+      "fears": "{actor} lève la lampe, et dans sa lumière quelque chose est écrit derrière {villain}, en petites lettres. {villain} se retourne, lit, et pendant un instant ne pense plus à rien d'autre.",
+      "wants": "La flamme se penche vers {villain}, qui tend les deux mains comme devant un poêle. « Enfin », dit seulement {villain}, et la lumière change de camp. {actor} doit se battre à moitié dans le noir."
+    },
+    "relic-borrowed-mirror": {
+      "pieces": [
+        "Le miroir appartenait à Lisbet Rook, une actrice qui disait emprunter des visages.",
+        "Il prête des visages. Elle s'en servait pour faire sortir par la grande porte des gens recherchés.",
+        "Elle a prêté son propre visage, et ne l'a jamais retrouvé. Son vieux souffleur la cherche encore."
+      ],
+      "ends": {
+        "kept": "Le miroir est resté avec la compagnie, et répond tout de suite, à présent. Personne ne s'en va sans vérifier que c'est bien soi.",
+        "returned": "Lisbet Rook joue de nouveau les reines dans les granges. Un vieux souffleur fait semblant de lui être utile.",
+        "destroyed": "Le miroir est brisé, et quelque part des dizaines de gens ont retrouvé leur propre visage, au milieu d'un repas.",
+        "passed": "Une troupe avec une moitié de dragon va de ville en ville. Elle repart souvent avec un comédien de plus qu'à l'arrivée."
+      },
+      "a": "un miroir à main qui tarde à répondre",
+      "the": "le miroir qui tarde à répondre",
+      "seeker": "le vieux souffleur de la troupe",
+      "look": "Le tain s'écaille, et le reflet arrive un peu en retard. Quand on détourne vite les yeux, il reste un instant de plus, pour finir ce qu'il faisait.",
+      "fears": "{actor} tourne le miroir, et {villain} regarde dedans sans réfléchir. Le reflet ne fait pas ce que fait {villain}. Il secoue la tête, lentement, et il est difficile de se battre contre cela.",
+      "wants": "Le temps d'un souffle, {actor} a deux visages, et deux fois la même voix. {villain} sait ce que peut le miroir, et le veut. La compagnie hésite sur qui défendre, et le paie."
+    },
+    "relic-tale-flute": {
+      "pieces": [
+        "La flûte appartenait à Hob Marlin, le conteur le plus célèbre des routes.",
+        "Son dernier trou prend un souvenir et laisse un conte. Des seigneurs payaient pour qu'il fasse oublier des villages.",
+        "Une bergère a perdu quelqu'un de sa mémoire à cause de cette flûte, et veut la jouer à l'envers."
+      ],
+      "ends": {
+        "kept": "La compagnie a toujours la flûte. Le dernier trou est bouché de cire fraîche, et quelqu'un y a réécrit « non ».",
+        "returned": "Une vallée s'est souvenue de tout, en un seul jour, et un bailli a déménagé. Une bergère met toujours deux couverts.",
+        "destroyed": "Plus personne ne raconte aussi bien les contes de Hob Marlin. En revanche, les gens savent ce qu'ils ont mangé à midi.",
+        "passed": "Sur la cheminée d'une auberge est posée une flûte d'os. La patronne vous dira que c'est une cuillère ratée."
+      },
+      "a": "une flûte d'os avec un trou de trop",
+      "the": "la flûte au trou de trop",
+      "seeker": "la bergère que personne ne chante",
+      "look": "Bien des doigts l'ont polie. Un trou, plus bas que les autres, a été bouché à la cire, et quelqu'un a écrit à côté, tout petit : « non ».",
+      "fears": "{actor} souffle une seule note, la mauvaise, et {villain} perd le fil : un nom, un ordre, la raison d'être là. Cela ne dure qu'un instant. La compagnie ne le gâche pas.",
+      "wants": "{villain} fredonne trois notes, et la flûte répond du fond du sac. Elle voudrait y aller. {actor} la retient à deux mains, et n'en a plus pour parer."
+    },
+    "relic-salt-signet": {
+      "pieces": [
+        "La bague appartenait à Garrick Oss, intendant de la ville du sel, dont le sceau ouvrait toutes les portes.",
+        "Il s'en est servi pour ouvrir les greniers du roi à une ville affamée, et on l'a dénoncé.",
+        "Une boulangère qu'il a sauvée de la famine voudrait en marquer son pain."
+      ],
+      "ends": {
+        "kept": "La bague est toujours au doigt de quelqu'un, dans la compagnie. Les portes ne s'ouvrent pas toujours, mais elles hésitent.",
+        "returned": "Sur la route de la ville du sel, on vend un pain marqué d'une main et d'une clé. Il est salé, et un sur dix ne coûte rien.",
+        "destroyed": "Le sceau de l'intendant est parti en fumée jaune. Le Trésor le cherche toujours, avec un mandat en règle.",
+        "passed": "Une juge, dans un petit tribunal, scelle ses ordres d'une main et d'une clé. Ils sont courts, et des portes s'ouvrent."
+      },
+      "a": "une chevalière incrustée de sel",
+      "the": "la chevalière incrustée de sel",
+      "seeker": "la boulangère de la ville du sel",
+      "look": "Les armes ont disparu, mangées par le sel, sauf une main qui tient une clé. C'est une lourde bague, faite pour sceller et non pour être regardée.",
+      "fears": "{actor} lève la bague, et dit seulement : « Ouvrez. » Au fond, quelqu'un obéit, par habitude, puis quelqu'un d'autre. {villain} regarde autour de soi, et il y a moins de monde qu'avant.",
+      "wants": "{villain} connaît ce sceau, et ce qu'on pourrait encore ordonner avec. « Le doigt suffira », dit {villain}. {actor} doit se battre le poing fermé, et perd du terrain."
+    },
+    "relic-holed-breastplate": {
+      "pieces": [
+        "Elle appartenait à sire Aldwin Pell, le chevalier à l'escargot, qui a perdu toutes ses batailles.",
+        "Le trou vient d'une flèche qu'il a prise pour une enfant du camp ennemi. Les deux armées en sont restées là.",
+        "L'enfant est une grande femme, maintenant. Elle voudrait l'avoir, et savoir son nom."
+      ],
+      "ends": {
+        "kept": "La cuirasse trouée va toujours par les routes, devant ceux qui en ont besoin.",
+        "returned": "Une fois l'an, un village fête un escargot. Il y a une cuirasse dans les pâquerettes, et des chèvres partout.",
+        "destroyed": "Dans une certaine vallée, les clochettes des chèvres sonnent un peu faux. C'est un vieux chevalier, disent les gens, et ils ne plaisantent pas.",
+        "passed": "Au-dessus du foyer des forgerons pend une cuirasse qu'aucun n'a réparée. C'est le chef-d'œuvre de la maison."
+      },
+      "a": "une cuirasse trouée à l'endroit du cœur",
+      "the": "la cuirasse trouée",
+      "seeker": "la femme qui était l'enfant",
+      "look": "Le trou est rond, net, et n'a jamais été réparé. Dedans, sur le cuir, il y a l'empreinte d'une petite main, dans une vieille peinture brune, et ce n'est pas de la peinture.",
+      "fears": "{villain} vise le trou, comme tout le monde. Le coup s'y arrête net, comme contre une petite main, et c'est {villain} qui chancelle. {actor} n'a même pas reculé.",
+      "wants": "« L'acier d'un vrai martyr, dit {villain}, et vous le traînez dans la boue. » Dès lors {villain} n'a d'yeux que pour la cuirasse, et pour la façon de la reprendre à {actor}."
+    },
+    "relic-pardon-pen": {
+      "pieces": [
+        "La plume appartenait à Jory Fenn, le commis qui recopiait les grâces du roi.",
+        "Il s'en est servi pour forger des centaines de grâces, et a vidé les prisons sans que personne le sache.",
+        "Un coupable gracié par erreur voudrait écrire une lettre avec, à une veuve."
+      ],
+      "ends": {
+        "kept": "La plume est restée avec la compagnie, une goutte au bout. On a remarqué qu'elle écrit « s'il vous plaît » toute seule.",
+        "returned": "Une veuve a reçu une lettre. Elle n'a pas répondu. Elle l'a rangée dans le tiroir des choses qu'on garde.",
+        "destroyed": "Il n'y aura plus de fausses grâces. Les souris de l'ancien tribunal se sont mises aux vraies.",
+        "passed": "Les prisons de la capitale se vident étrangement. Tous les papiers sont en règle, d'une main penchée."
+      },
+      "a": "une plume qui ne sèche jamais",
+      "the": "la plume qui ne sèche jamais",
+      "seeker": "l'homme gracié par erreur",
+      "look": "C'est une plume d'oie comme les autres, un peu mâchonnée. Personne n'a trouvé l'encrier qui va avec, et il y a tout de même une goutte au bout.",
+      "fears": "{actor} écrit un mot en l'air, et la goutte y reste : « pardonné ». Parmi ceux qui servent {villain}, il y en a qui attendent ce mot depuis des années. Ils posent ce qu'ils ont en main.",
+      "wants": "{villain} donnerait cher pour cette plume, et dit exactement combien. Avec elle, on pourrait tout écrire, et tout serait vrai. {actor} s'arrête une seconde sur la somme, et c'est une seconde de trop."
+    },
+    "relic-notched-bow": {
+      "pieces": [
+        "L'arc appartenait à Wynn Hollis, une braconnière que personne n'a jamais prise.",
+        "Chaque encoche est un homme qu'elle tenait au bout d'une flèche, et qu'elle a laissé partir.",
+        "Le garde-chasse qui l'a poursuivie vingt ans voudrait finir la dernière encoche."
+      ],
+      "ends": {
+        "kept": "L'arc aux encoches est toujours avec la compagnie, et il en a de nouvelles. Personne ne s'en vante.",
+        "returned": "Un garde-chasse promène un arc tous les jours. Les cerfs se sont habitués aux chansons.",
+        "destroyed": "Dans une clairière, près d'une croix, on a planté deux morceaux d'if. Au printemps, l'un d'eux avait une feuille.",
+        "passed": "Dans un relais de chasseurs pend un arc qui n'a jamais tué personne. C'est de celui-là que les enfants demandent l'histoire."
+      },
+      "a": "un arc d'if couvert d'encoches",
+      "the": "l'arc aux encoches",
+      "seeker": "le garde-chasse",
+      "look": "Il y a tant d'encoches qu'on ne trouve plus où poser le pouce. La corde est neuve. Qui a taillé la dernière en avait commencé une autre à côté, et l'a laissée inachevée.",
+      "fears": "{actor} tend l'arc, et tient {villain} au bout de la flèche pendant une seconde entière. {villain} le sent, et le sait. La flèche ne part pas. Mais dès lors, en face, la main n'est plus sûre.",
+      "wants": "« Tant de morts, dit {villain} en regardant les encoches avec envie. C'est du gâchis, entre vos mains. » {villain} se jette sur l'arc, et {actor} doit céder du terrain pour le garder."
+    },
+    "relic-patched-cloak": {
+      "pieces": [
+        "La cape appartenait à la mère Quille, qui passait les frontières avec quelque chose dessous.",
+        "Des enfants passaient la frontière cachés dessous, et chacun cousait une pièce en arrivant.",
+        "La dernière enfant à être passée dessous en fait passer d'autres, et en a besoin."
+      ],
+      "ends": {
+        "kept": "La cape a une pièce jaune de plus qu'avant. La compagnie garde des biscuits dans les poches, comme cela se fait.",
+        "returned": "À la frontière, les gardes regardent parfois longtemps la montagne. Ces fois-là, une cape passe.",
+        "destroyed": "Six enfants ont grandi de l'autre côté. Chacun a gardé un morceau de drap gris, et ne sait plus très bien pourquoi.",
+        "passed": "La mère Quille s'est éteinte dans son fauteuil, à un grand âge. La cape n'était plus à son crochet, et personne ne s'en est étonné."
+      },
+      "a": "une cape grise faite de pièces",
+      "the": "la cape faite de pièces",
+      "seeker": "la passeuse d'enfants",
+      "look": "Il ne reste rien de la première étoffe. Chaque pièce est cousue par une main différente, et certaines par une très petite. Il y a des miettes dans les poches, toujours, même après l'avoir bien secouée.",
+      "fears": "{actor} referme la cape, et il n'y a plus personne. {villain} frappe dans le vide, et se retourne trop tard. De nulle part viennent des rires d'enfants.",
+      "wants": "{villain} sait ce qu'on peut cacher sous cette cape, et a une liste de choses à cacher. Une main se referme sur l'ourlet. {actor} ne lâche pas, et traverse la moitié du terrain sur le ventre."
+    },
+    "relic-warm-staff": {
+      "pieces": [
+        "Le bâton appartenait à Sela Brandt, une sorcière qu'on appelait quand les feux échappaient à tout le monde.",
+        "Elle a bu avec lui le feu de toute une ville, et en est morte. Le feu est toujours dedans.",
+        "La ville qui n'a pas brûlé voudrait le remettre dans le trou laissé sur sa place."
+      ],
+      "ends": {
+        "kept": "Le bâton calciné est toujours tiède. Par temps froid, la compagnie se dispute l'honneur de le porter.",
+        "returned": "Au milieu de la place d'Orvane pousse un arbre noir. La neige n'y tient jamais, et c'est là qu'on se donne rendez-vous.",
+        "destroyed": "À Orvane, on parle du soir où la ville a brûlé dans le ciel. Ceux qui l'ont manqué disent qu'ils y étaient.",
+        "passed": "Dans le jardin d'une guérisseuse, les pois fleurissent en plein hiver, autour d'un vieux bâton noir. Elle dit à tout le monde que c'est le fumier."
+      },
+      "a": "un bâton calciné encore tiède",
+      "the": "le bâton calciné",
+      "seeker": "la mairesse d'Orvane",
+      "look": "Il est noir d'un bout à l'autre, et ne laisse rien sur les doigts. Il est toujours tiède, comme si quelqu'un venait à peine de le lâcher.",
+      "fears": "{actor} frappe le sol du bâton, une fois, et ne laisse sortir qu'une maison en feu. C'est bien assez. {villain} recule, la manche roussie, avec un tout autre regard.",
+      "wants": "{villain} entend la ville brûler dans le bois, et l'appelle doucement, comme on appelle un chat. Le bâton devient brûlant, et {actor} doit changer de main, deux fois, aux pires moments."
+    }
+  },
+  "situations": {
+    "relic-merrin-blade-1": {
+      "nodes": {
+        "start": {
+          "text": "Un vieil armurier répare des courroies au bord de la route. Son marteau s'arrête en l'air quand il voit la lame. C'est lui qui l'a faite, dit-il, puis il dit que non, puis il se remet à frapper, sur rien. Il ne salue personne.",
+          "options": {
+            "a": "Demander quel nom il a gravé",
+            "b": "Frotter plutôt la garde au charbon"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} lui met la lame dans les mains, sans rien dire. Il la soupèse, et tout vient d'un coup : Isaude Merrin, capitaine de la porte du Gué, la meilleure qu'il ait jamais armée. Il répare toutes les courroies pour rien, et demande qu'on dise du bien de son travail.",
+              "success": "Il donne le nom tout bas, comme on rend une dette : Isaude Merrin, capitaine de la porte du Gué. « Elle payait d'avance, ajoute-t-il. Tout le monde l'oublie, ça. »",
+              "failure": "Il range ses outils un par un. Le nom ne lui échappe que de dos : Merrin, de la porte du Gué. Il s'en va sans son tabouret.",
+              "critical-failure": "{actor} insiste, et il le crie pour toute la route : Merrin, la traîtresse de la porte du Gué ! Des charretiers tournent la tête, et regardent qui porte une chose pareille."
+            },
+            "b": {
+              "auto": "{actor} noircit un chiffon et frotte. Sous les coups de lime, les lettres reviennent en clair : Isaude Merrin, porte du Gué. L'armurier regarde ailleurs, et fredonne."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Derrière la compagnie, le marteau reprend, plus lentement qu'avant.",
+        "success": "Derrière la compagnie, le marteau reprend, plus lentement qu'avant.",
+        "failure": "Derrière la compagnie, le marteau reprend, plus lentement qu'avant.",
+        "critical-failure": "Derrière la compagnie, le marteau reprend, plus lentement qu'avant.",
+        "auto": "Derrière la compagnie, le marteau reprend, plus lentement qu'avant.",
+        "a": {
+          "failure": "Au bord de la route il reste un tabouret, et personne ne s'y assied."
+        }
+      }
+    },
+    "relic-merrin-blade-2": {
+      "nodes": {
+        "start": {
+          "text": "Dans une chapelle vide, un tableau montre le siège du Gué. Des réfugiés se pressent au pied d'un mur, et la porte est ouverte. Dans l'ouverture se tient une femme dont le visage a été repeint en buisson. Le peintre avait la main pour les feuilles, et aucune pour cacher les choses.",
+          "options": {
+            "a": "Gratter le buisson",
+            "b": "Lire les noms de ceux qui ont offert le tableau"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Sous les feuilles, {actor} trouve un visage fatigué et une lame tenue à plat, qui barre le chemin à des soldats de son propre camp. Elle a ouvert la porte contre les ordres, pour faire entrer les réfugiés, et elle l'a tenue. Dans un coin, le peintre a noté qui donnait les ordres, et cela vaut la peine d'être su.",
+              "success": "Un visage sort, puis un bras, puis la lame. Elle est tournée vers la ville, pas vers l'ennemi. Elle a ouvert la porte aux réfugiés, et empêché ses propres soldats de la refermer.",
+              "failure": "La peinture part d'un bloc, le visage avec. Reste la lame, tournée dans le mauvais sens : vers la ville. Derrière elle, les réfugiés sourient tous.",
+              "critical-failure": "{actor} s'appuie sur le cadre, et tout le siège tombe, mur compris. Au dos, de la main du peintre : « Elle les a fait entrer. On nous a dit de peindre un buisson. »"
+            },
+            "b": {
+              "auto": "Sous le cadre court une longue liste de familles. « Ceux qui sont entrés par la porte du Gué », dit-elle. Personne n'a repeint la liste. Personne ne l'avait lue, sans doute."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "{actor} referme doucement la porte de la chapelle, comme on fait derrière quelqu'un qui dort.",
+        "success": "{actor} referme doucement la porte de la chapelle, comme on fait derrière quelqu'un qui dort.",
+        "failure": "{actor} referme doucement la porte de la chapelle, comme on fait derrière quelqu'un qui dort.",
+        "critical-failure": "{actor} referme doucement la porte de la chapelle, comme on fait derrière quelqu'un qui dort.",
+        "auto": "{actor} referme doucement la porte de la chapelle, comme on fait derrière quelqu'un qui dort."
+      }
+    },
+    "relic-merrin-blade-3": {
+      "nodes": {
+        "start": {
+          "text": "Un homme à une seule oreille suit la compagnie, mal. Quand quelqu'un finit par l'attendre, il ôte son chapeau. Il ne regarde personne. Il regarde la lame, et compte son argent.",
+          "options": {
+            "a": "Faire semblant de ne pas vendre, et écouter",
+            "b": "Le faire asseoir et le laisser parler"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Il double son prix deux fois, puis renonce et dit la vérité : c'est lui qui tenait la lime. Il était le dernier de ses soldats, et on le lui a fait faire. Il laisse quand même l'argent à {actor}, pour boire à son nom.",
+              "success": "« C'est moi qui tenais la lime », finit-il par dire. Il était le dernier de ses soldats. Il veut reprendre la lame pour la poser là où elle repose, et il économise depuis bien des hivers.",
+              "failure": "Il n'est pas dupe, et remet son chapeau. « J'étais un des siens, dit-il. Je redemanderai quand vous aurez fini de jouer. »",
+              "critical-failure": "Il croit au prix inventé par {actor}, et il pleure. Il faut une bourse pour le calmer, et cela sort entre deux hoquets : il était un de ses soldats, et c'est lui qui tenait la lime."
+            },
+            "b": {
+              "auto": "Il lui faut un pain entier pour commencer. Il était le dernier soldat de la porte du Gué, et il a gratté le nom lui-même, sur ordre. Il voudrait le lui rendre."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Il s'en va à travers champs, sans suivre personne cette fois.",
+        "success": "Il s'en va à travers champs, sans suivre personne cette fois.",
+        "failure": "Il s'en va à travers champs, sans suivre personne cette fois.",
+        "critical-failure": "Il s'en va à travers champs, sans suivre personne cette fois.",
+        "auto": "Il s'en va à travers champs, sans suivre personne cette fois."
+      }
+    },
+    "relic-merrin-blade-choice": {
+      "nodes": {
+        "start": {
+          "text": "Sur une colline se dresse une pierre sans nom, et à côté le dernier soldat de la porte du Gué, qui a mis une chemise propre. C'est ici que repose Isaude Merrin, dit-il, la capitaine qui a ouvert une porte. Il a apporté un ciseau. Un ferrailleur passe sur la route, et ralentit.",
+          "options": {
+            "keep": "Garder {theRelic}",
+            "give": "La poser sur la tombe de la capitaine",
+            "destroy": "Détruire {theRelic}",
+            "pass": "La confier aux familles qu'elle a sauvées"
+          },
+          "outcomes": {
+            "keep": {
+              "auto": "{actor} emprunte le ciseau, et grave de nouveau le nom sur la garde, pas très droit. « Elle préférerait qu'elle serve », dit le soldat au bout d'un moment. Il ne dit pas s'il le croit."
+            },
+            "give": {
+              "auto": "La lame va sous la pierre, et le nom va dessus. Le soldat travaille lentement, une lettre après l'autre. Quand c'est fini, il met ses économies dans la main que lui tend {actor}, et refuse de les reprendre."
+            },
+            "destroy": {
+              "auto": "{actor} la brise sur la pierre, en deux coups nets. Personne ne s'en servira plus pour faire oublier un capitaine, ni pour s'en souvenir. Le soldat ramasse la garde, et cela lui suffit."
+            },
+            "pass": {
+              "auto": "Les familles vivent toujours près du gué. Elles accrochent la lame au-dessus de la porte du moulin, tournée vers le dehors. « C'est ouvert », disent-elles à {actor}, à propos de la porte, ou d'autre chose."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Du bas de la colline, on peut lire la pierre, ou croire qu'on la lit."
+      }
+    },
+    "relic-ferry-bell-1": {
+      "nodes": {
+        "start": {
+          "text": "La cloche glisse du sac et tombe dans un gué. Elle n'éclabousse pas. Elle sonne, sous l'eau, une fois, très clairement, et sur l'autre rive une vieille lavandière lâche tout ce qu'elle tenait. Puis le courant commence à la pousser.",
+          "options": {
+            "a": "Plonger avant que le courant n'emporte la cloche",
+            "b": "La laisser sonner, et interroger la lavandière"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} remonte avec la cloche dans une main et le linge dans l'autre. La vieille femme rit au point de devoir s'asseoir. C'est la cloche d'Odo Farrow, dit-elle, le passeur de la Longue Traverse, et elle ira raconter ce plongeon au village d'à côté.",
+              "success": "{actor} remonte en crachant de l'eau, avec la cloche. « C'est celle d'Odo Farrow, le passeur, dit la lavandière. Je la croyais au fond, avec lui. »",
+              "failure": "Il faut plusieurs plongeons, et la lavandière les commente tous : Farrow, le passeur, le faisait en un seul. {actor} ressort les mains vides. La cloche est sur la rive, où la rivière l'avait reposée toute seule.",
+              "critical-failure": "Le courant jette {actor} contre une pierre, puis la cloche par-dessus. La lavandière bande le bras, et parle : elle appartenait à Odo Farrow, passeur, qui marquait vite lui aussi."
+            },
+            "b": {
+              "auto": "Elle sonne une seconde fois, et le courant la ramène doucement au bord. La lavandière la ramasse sans surprise. « Elle revenait toujours à Odo Farrow, aussi. Odo, notre passeur. »"
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "L'eau tremble encore un peu, bien après le gué.",
+        "success": "L'eau tremble encore un peu, bien après le gué.",
+        "failure": "L'eau tremble encore un peu, bien après le gué.",
+        "critical-failure": "L'eau tremble encore un peu, bien après le gué.",
+        "auto": "L'eau tremble encore un peu, bien après le gué."
+      }
+    },
+    "relic-ferry-bell-2": {
+      "nodes": {
+        "start": {
+          "text": "La porte d'une cabane de pêcheur est couverte d'encoches. Il en fait une pour chaque noyé que la rivière rend, explique-t-il. Il a arrêté l'année où le passeur est mort. Puis il voit ce qui pend au sac.",
+          "options": {
+            "a": "Essayer la cloche en eau profonde",
+            "b": "Compter les encoches avec lui"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} la descend au bout d'une corde, et lentement remonte une vieille barque, et dedans un coffre que personne n'avait réclamé. Voilà ce que faisait Farrow, dit le pêcheur : il appelait les noyés, pour qu'ils puissent rentrer. Les papiers du coffre parlent de quelqu'un qui vit encore.",
+              "success": "Elle sonne, très loin en bas. Un peu plus tard une chaussure remonte, puis l'autre. « Il appelait les noyés avec », dit le pêcheur, et il sort son couteau pour l'encoche.",
+              "failure": "{actor} la fait sonner jusqu'à ne plus sentir ses bras, et rien ne remonte, que des bulles. « Il appelait les noyés avec, dit le pêcheur. Pour lui aussi, ils prenaient leur temps. »",
+              "critical-failure": "La corde tire d'un coup, et {actor} s'y accroche, jusqu'au milieu de la rivière. Quelque chose, au fond, voulait rentrer, et c'était lourd. Le pêcheur vient en barque : Farrow appelait les noyés, explique-t-il, mais il s'attachait à la rive."
+            },
+            "b": {
+              "auto": "Il connaît chacune par son nom. Farrow sonnait sous l'eau, et les noyés remontaient, pour que ceux qui les attendaient puissent les enterrer. Il n'a jamais demandé une pièce."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La porte de la cabane compte une encoche de plus quand la compagnie s'en va, à tout hasard.",
+        "success": "La porte de la cabane compte une encoche de plus quand la compagnie s'en va, à tout hasard.",
+        "failure": "La porte de la cabane compte une encoche de plus quand la compagnie s'en va, à tout hasard.",
+        "critical-failure": "La porte de la cabane compte une encoche de plus quand la compagnie s'en va, à tout hasard.",
+        "auto": "La porte de la cabane compte une encoche de plus quand la compagnie s'en va, à tout hasard."
+      }
+    },
+    "relic-ferry-bell-3": {
+      "nodes": {
+        "start": {
+          "text": "Une jeune femme aux bottes trop grandes attend sur le pont, et demande à tous ceux qui passent de vider leur sac. Elle le fait si poliment que la plupart obéissent. Elle cherche une cloche, dit-elle. La boue de ses bottes n'est pas de cette rive.",
+          "options": {
+            "a": "Demander ce qu'elle en ferait",
+            "b": "Vider le sac comme tout le monde"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Mae Farrow est la petite-fille d'Odo. Il a coulé avec son bac, et personne n'a sonné pour lui. {actor} promet d'y penser, et elle emmène toute la compagnie chez sa tante, qui nourrit, gronde et met tout le monde au lit.",
+              "success": "Son grand-père était le passeur : il a rappelé les morts de tout le monde, et il est toujours au fond. « Il ne me la faut qu'une fois, dit Mae Farrow. Une fois suffirait. »",
+              "failure": "« Sonner », dit-elle, et rien de plus, le menton tremblant. Un charretier explique plus loin : c'est la petite-fille du passeur, et lui, on ne l'a jamais remonté.",
+              "critical-failure": "{actor} trouve les mauvais mots, et elle prend la compagnie pour des voleurs. Elle le dit à tout le pont. C'est la petite-fille du passeur, elle veut rappeler son grand-père chez lui, et tout le pont lui donne raison."
+            },
+            "b": {
+              "auto": "Elle voit la cloche, et ne la prend pas. Son grand-père est au fond de la Longue Traverse, et elle avait préparé tout un discours. Elle l'a oublié. « Je reviendrai quand ça me reviendra », dit Mae Farrow."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Du bout du pont, on l'entend encore demander à quelqu'un de vider ses poches, s'il vous plaît.",
+        "success": "Du bout du pont, on l'entend encore demander à quelqu'un de vider ses poches, s'il vous plaît.",
+        "failure": "Du bout du pont, on l'entend encore demander à quelqu'un de vider ses poches, s'il vous plaît.",
+        "critical-failure": "Du bout du pont, on l'entend encore demander à quelqu'un de vider ses poches, s'il vous plaît.",
+        "auto": "Du bout du pont, on l'entend encore demander à quelqu'un de vider ses poches, s'il vous plaît."
+      }
+    },
+    "relic-ferry-bell-choice": {
+      "nodes": {
+        "start": {
+          "text": "La Longue Traverse est large et grise, et Mae Farrow a emprunté une barque. Son grand-père rappelait les noyés chez eux avec cette cloche, et lui-même est toujours au fond. Elle a apporté une couverture, et ne dit pas pour qui. Sur la rive, deux marchands de rivière se sont arrêtés pour voir, et l'un d'eux a une balance.",
+          "options": {
+            "keep": "Garder {theRelic}",
+            "give": "La lui mettre dans les mains",
+            "destroy": "Détruire {theRelic}",
+            "pass": "La laisser à ceux qui veillent sur les rivières"
+          },
+          "outcomes": {
+            "keep": {
+              "auto": "{actor} la fait sonner une fois pour le passeur, et la garde. Un chapeau de vieil homme remonte, rien d'autre, et Mae Farrow dit que ça ira. La cloche a un son plus clair qu'avant."
+            },
+            "give": {
+              "auto": "Elle sonne elle-même. C'est long, et personne ne parle. Puis elle revient à la rame, avec quelque chose sous la couverture, et elle ne pleure pas du tout. Elle donne à {actor} la caisse du bac, que personne n'avait osé toucher."
+            },
+            "destroy": {
+              "auto": "{actor} la fait sonner une dernière fois, puis la fend sur une pierre. Tout ce qu'elle appelait encore lâche prise d'un coup : la rivière soupire, d'une rive à l'autre. Mae Farrow écoute jusqu'au bout, puis replie sa couverture."
+            },
+            "pass": {
+              "auto": "Il y a une maison où se retrouvent les passeurs, et dedans un clou où pendait une cloche. {actor} la remet à sa place. Mae Farrow sera de garde dès demain, avec ses bottes."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "La rivière continue comme si de rien n'était, c'est son métier."
+      }
+    },
+    "relic-stray-compass-1": {
+      "nodes": {
+        "start": {
+          "text": "Un colporteur de cartes étale sa marchandise sur un muret. Il propose de réparer la boussole, l'ouvre, et la referme aussitôt, comme on referme une porte sur quelqu'un dans son bain. Il s'essuie les mains. Les autres, sur le muret, sont des cartes ordinaires, toutes signées.",
+          "options": {
+            "a": "Comparer le couvercle à ses plus vieilles cartes",
+            "b": "Lui demander pourquoi il l'a refermée"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} trouve la même petite maison au bas d'une vieille carte, en guise de signature. C'est celle de Nerys Aldane, qui a dessiné la moitié du royaume. Au dos, elle notait des sentiers que plus personne ne prend, sauf les mauvaises personnes.",
+              "success": "La même petite maison sert de signature, au bas de trois cartes. « Nerys Aldane, la meilleure de nous tous, soupire le colporteur. Ses cartes sont justes au puits près, sauf une. »",
+              "failure": "{actor} déplie tant de cartes qu'aucune ne veut plus se replier. Le colporteur lâche le nom pour que cela cesse : Nerys Aldane, cartographe. Elle, au moins, savait plier.",
+              "critical-failure": "Un coup de vent emporte trois provinces. Le colporteur court derrière, en criant que Nerys Aldane, à qui était cette boussole, était une cartographe bien élevée. Il faudra s'excuser pour les provinces, dans toutes les auberges."
+            },
+            "b": {
+              "auto": "« Parce qu'elle n'est pas cassée, dit-il. Elle était à Nerys Aldane, qui faisait des cartes. Si la sienne montre un endroit, c'est qu'il y a quelque chose. » Il refuse d'être payé pour cela."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "L'aiguille, pendant ce temps, n'a pas bougé d'un cheveu.",
+        "success": "L'aiguille, pendant ce temps, n'a pas bougé d'un cheveu.",
+        "failure": "L'aiguille, pendant ce temps, n'a pas bougé d'un cheveu.",
+        "critical-failure": "L'aiguille, pendant ce temps, n'a pas bougé d'un cheveu.",
+        "auto": "L'aiguille, pendant ce temps, n'a pas bougé d'un cheveu."
+      }
+    },
+    "relic-stray-compass-2": {
+      "nodes": {
+        "start": {
+          "text": "L'aiguille tourne, pour la première fois, et montre une haie. Derrière la haie il y a un sentier, et au bout du sentier une borne. Quelqu'un y a gravé : « Au-delà, rien. N. A. »",
+          "options": {
+            "a": "Aller voir à quoi ressemble rien",
+            "b": "Chercher la même borne sur les cartes"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Rien a des pommiers. {actor} trouve des terrasses, un puits, et sous le couvercle du puits une boîte de pièces avec un mot : « Pour qui devra partir vite. » Il y avait un village ici, et elle l'a ôté de la carte, l'année où les collecteurs sont venus avec des soldats.",
+              "success": "Rien a un puits, un four à pain et des seuils usés. Nerys Aldane a effacé un village entier de sa carte, pour que les soldats ne le trouvent jamais. Ils sont passés devant, deux fois.",
+              "failure": "{actor} marche longtemps dans les ronces, et revient avec des égratignures et une cuillère d'enfant en bois. Il y avait donc des gens. Elle avait caché tout un village derrière un mot.",
+              "critical-failure": "Rien est gardé par un taureau. {actor} passe le mur de justesse, et de là-haut voit des toits, un puits, des cordes à linge. Tout un village, effacé des cartes par celle qui les dessinait."
+            },
+            "b": {
+              "auto": "Sur sa carte il y a un blanc, très propre, et à côté : « Marais. Ne pas y aller. » Il n'y a jamais eu de marais ici. Elle avait caché tout un village, et menti d'une très belle écriture."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "L'aiguille se retourne lentement, et se fige : ce n'est pas tout à fait ici, ou plus tout à fait.",
+        "success": "L'aiguille se retourne lentement, et se fige : ce n'est pas tout à fait ici, ou plus tout à fait.",
+        "failure": "L'aiguille se retourne lentement, et se fige : ce n'est pas tout à fait ici, ou plus tout à fait.",
+        "critical-failure": "L'aiguille se retourne lentement, et se fige : ce n'est pas tout à fait ici, ou plus tout à fait.",
+        "auto": "L'aiguille se retourne lentement, et se fige : ce n'est pas tout à fait ici, ou plus tout à fait."
+      }
+    },
+    "relic-stray-compass-3": {
+      "nodes": {
+        "start": {
+          "text": "À l'auberge, un vieil homme demande à voir la boussole, juste pour la tenir. Ses mains tremblent. « Elle montre toujours la maison, dit-il. Je suis le seul à pouvoir vérifier. »",
+          "options": {
+            "a": "Le faire parler du village",
+            "b": "Le laisser la tenir autant qu'il veut"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Il avait cinq ans quand la cartographe est passée. Elle lui a dessiné une maison sous le couvercle, et dit que personne ne la trouverait jamais. {actor} écoute jusqu'au bout, et toute l'auberge aussi, qui tient à payer pour la compagnie.",
+              "success": "Il était le plus jeune là-bas, et il est le dernier. Aucun soldat n'est jamais venu, mais aucun médecin non plus, ni aucune route. À présent il voudrait y retourner, et il ne sait plus le chemin.",
+              "failure": "Il perd le fil, le retrouve, le perd. {actor} en retient qu'il est né là-bas, qu'il est le dernier, et qu'il voudrait rentrer. Il faut lui reprendre doucement la boussole des doigts.",
+              "critical-failure": "Il ne la lâche plus, et l'aubergiste prend son parti. Il faut payer une tournée générale avant qu'il ne la rende. C'est le dernier enfant du village qui n'est sur aucune carte, et il veut rentrer chez lui."
+            },
+            "b": {
+              "auto": "Il s'endort dessus. Au réveil il raconte tout d'une traite : il est le dernier à être né dans le village caché par la cartographe, et il a oublié le chemin de chez lui."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Il reste sur le seuil, et montre du doigt, un peu à gauche de ce que montrerait n'importe qui.",
+        "success": "Il reste sur le seuil, et montre du doigt, un peu à gauche de ce que montrerait n'importe qui.",
+        "failure": "Il reste sur le seuil, et montre du doigt, un peu à gauche de ce que montrerait n'importe qui.",
+        "critical-failure": "Il reste sur le seuil, et montre du doigt, un peu à gauche de ce que montrerait n'importe qui.",
+        "auto": "Il reste sur le seuil, et montre du doigt, un peu à gauche de ce que montrerait n'importe qui."
+      }
+    },
+    "relic-stray-compass-choice": {
+      "nodes": {
+        "start": {
+          "text": "L'aiguille s'est mise à trembler. Le village effacé est juste là, derrière la crête, et le dernier enfant qui y soit né attend assis sur une borne, son baluchon sur les genoux. Une cartographe a sauvé cet endroit en le rayant de sa carte. Un arpenteur en beau manteau, passé tout à l'heure, paierait cher pour l'y remettre.",
+          "options": {
+            "keep": "Garder {theRelic}",
+            "give": "La donner au vieil homme",
+            "destroy": "Détruire {theRelic}",
+            "pass": "La confier à une cartographe qui sait se taire"
+          },
+          "outcomes": {
+            "keep": {
+              "auto": "{actor} l'accompagne jusqu'à sa porte, et garde la boussole. Dès lors l'aiguille fait une chose nouvelle : elle montre là où la compagnie ferait bien d'aller. Il l'a regardée changer, et a hoché la tête, comme si on l'avait prévenu."
+            },
+            "give": {
+              "auto": "Il ne la consulte pas une seule fois. Il marche droit devant, le poing fermé dessus, et son pas rajeunit. À mi-chemin il se retourne, et lance à {actor} la bourse qu'il gardait pour le voyage."
+            },
+            "destroy": {
+              "auto": "{actor} retire l'aiguille, et elle cesse de trembler. Personne ne trouvera plus ce village, sauf ceux qui y sont nés. Le vieil homme s'éloigne en comptant les arbres à voix haute. Il savait donc le chemin."
+            },
+            "pass": {
+              "auto": "Il y a une cartographe, de l'encre jusqu'aux coudes, qui ne pose pas de questions. Elle range la boussole à « Marais », avec quelques autres choses. {actor} aperçoit le tiroir : il est plein d'endroits qui n'existent pas."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Derrière la crête, de la fumée sort d'une cheminée."
+      }
+    },
+    "relic-shadowless-lamp-1": {
+      "nodes": {
+        "start": {
+          "text": "La lampe s'éteint toute seule devant un petit sanctuaire, et se rallume toute seule dix pas plus loin. La femme qui tient le sanctuaire voit cela, et couvre vite le visage des statues. Parmi elles, il y a un petit homme avec une bêche. Il n'est dans aucune prière que la compagnie connaisse.",
+          "options": {
+            "a": "Chercher la lampe parmi les sculptures",
+            "b": "Laisser une offrande et demander"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} la trouve, pas plus grosse qu'un pouce, dans la main d'un personnage tout en bas : Bram Hask, fossoyeur, dit le socle. La gardienne l'époussetait depuis des années sans la regarder. Elle parlera de cette visite aux pèlerins.",
+              "success": "Au bas du mur, sous les rois et les évêques, un petit homme porte une lampe et une bêche. « Bram Hask, lit {actor}. Il a creusé pour tout le monde. »",
+              "failure": "Les figures sont usées, et {actor} prend un évêque pour une chèvre. La gardienne n'y tient plus : celui à la lampe, c'est Bram Hask, le fossoyeur, et la chèvre est un saint.",
+              "critical-failure": "Un nez reste dans la main que pose {actor} sur la pierre. C'était celui d'un bienfaiteur du sanctuaire, dont la famille est nombreuse. Dans le vacarme, la gardienne le dit : la lampe est à Bram Hask, le fossoyeur, et lui ne cassait jamais rien."
+            },
+            "b": {
+              "auto": "Elle découvre les statues une à une, le temps de se décider. « C'était au fossoyeur. Bram Hask. Il l'éteignait toujours ici, pour ne pas les réveiller. »"
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Dix pas plus loin, la lampe se rallume, et cette fois tout le monde a compté.",
+        "success": "Dix pas plus loin, la lampe se rallume, et cette fois tout le monde a compté.",
+        "failure": "Dix pas plus loin, la lampe se rallume, et cette fois tout le monde a compté.",
+        "critical-failure": "Dix pas plus loin, la lampe se rallume, et cette fois tout le monde a compté.",
+        "auto": "Dix pas plus loin, la lampe se rallume, et cette fois tout le monde a compté."
+      }
+    },
+    "relic-shadowless-lamp-2": {
+      "nodes": {
+        "start": {
+          "text": "La compagnie traverse un cimetière abandonné. À la lumière de la lampe, les tombes ne sont plus les mêmes : à côté de chaque pierre il y en a une seconde, plus petite, qu'on ne voit pas sans elle. Il y a quelque chose d'écrit sur chacune. L'écriture est toute petite, comme si elle préférait ne pas être lue.",
+          "options": {
+            "a": "Lire les petites pierres, l'une après l'autre",
+            "b": "Baisser la lampe et passer"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Ce ne sont pas des noms mais des phrases : ce que chacun n'avait jamais osé dire. La lampe rend les morts honnêtes. {actor} lit longtemps, et la dernière pierre, toute récente, parle de la chasse en cours.",
+              "success": "« J'ai déplacé la borne », dit l'une, et une autre : « J'aimais sa sœur. » La lampe montre ce que les gens ont emporté avec eux, comprend {actor}. Bram Hask a dû tout lire.",
+              "failure": "Les lettres bougent dès qu'on les fixe. {actor} n'en tire que des bribes, et un mal de tête : des regrets, des aveux, une recette. Des choses que les gens ont emportées avec eux.",
+              "critical-failure": "{actor} les lit à voix haute, sans réfléchir. La lampe tremble, et toutes les pierres se mettent à murmurer ensemble, chacune son secret. La compagnie sort du cimetière en courant, et entend encore longtemps les dernières."
+            },
+            "b": {
+              "auto": "Il y a une pierre dont {actor} ne détourne pas la lampe, parce qu'elle est contre le portail : « J'ai menti au sujet de l'enfant. » La lampe montre ce que les morts ont gardé pour eux. Personne ne devrait se promener avec cela à bout de bras."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Au portail, la flamme se redresse, comme quelqu'un qui a fini une corvée.",
+        "success": "Au portail, la flamme se redresse, comme quelqu'un qui a fini une corvée.",
+        "failure": "Au portail, la flamme se redresse, comme quelqu'un qui a fini une corvée.",
+        "critical-failure": "Au portail, la flamme se redresse, comme quelqu'un qui a fini une corvée.",
+        "auto": "Au portail, la flamme se redresse, comme quelqu'un qui a fini une corvée."
+      }
+    },
+    "relic-shadowless-lamp-3": {
+      "nodes": {
+        "start": {
+          "text": "Une fille, une bêche sur l'épaule, marche dans la même direction que la compagnie. Elle a de la terre sous les ongles, et une façon de regarder les gens comme si elle prenait leurs mesures. « Vous avez la lampe de mon maître », dit-elle. Elle ne le dit pas comme un reproche.",
+          "options": {
+            "a": "Faire un bout de chemin avec elle",
+            "b": "La laisser dire ce qu'elle a à dire"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Pim était l'apprentie de Hask : il lui a appris à lire les pierres, puis à se taire. {actor} la fait rire, ce qui n'arrive pas souvent. Elle connaît une grange, bien sèche, et sait ce que c'est que de bien dormir.",
+              "success": "Elle s'appelle Pim. Une veuve a fait voler la lampe, pour savoir ce que son mari ne lui avait jamais dit, et n'en dort plus. Il faut qu'elle revienne à quelqu'un qui sait se taire, dit Pim, et elle pense que c'est elle.",
+              "failure": "Elle répond à chaque question par la profondeur d'un trou. Il faut arriver au carrefour pour apprendre qu'elle était l'apprentie du fossoyeur, qu'on lui a volé la lampe, et qu'elle repassera.",
+              "critical-failure": "{actor} lui demande si elle n'est pas un peu jeune. En réponse, elle annonce au village suivant qui, dans la compagnie, aura besoin d'elle en premier, et pourquoi. Elle était l'apprentie du fossoyeur, et elle veut sa lampe."
+            },
+            "b": {
+              "auto": "C'est court. On a volé la lampe à son maître, qui en est mort, ou d'autre chose. Elle était son apprentie. Elle voudrait faire le travail correctement, et on ne le fait pas correctement sans elle."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Elle bifurque au premier cimetière, et on entend sa bêche encore un moment.",
+        "success": "Elle bifurque au premier cimetière, et on entend sa bêche encore un moment.",
+        "failure": "Elle bifurque au premier cimetière, et on entend sa bêche encore un moment.",
+        "critical-failure": "Elle bifurque au premier cimetière, et on entend sa bêche encore un moment.",
+        "auto": "Elle bifurque au premier cimetière, et on entend sa bêche encore un moment."
+      }
+    },
+    "relic-shadowless-lamp-choice": {
+      "nodes": {
+        "start": {
+          "text": "Pim, l'apprentie du fossoyeur, a creusé la tombe elle-même, et c'est une belle tombe. Son maître Bram Hask avait cette lampe, qui montre ce que les morts n'ont jamais osé dire, et n'en a jamais répété un mot. Elle n'a rien allumé. Elle est venue avec une veuve, qui se tord les mains, et qui donnerait tout ce qu'elle a pour poser encore une question.",
+          "options": {
+            "keep": "Garder {theRelic}",
+            "give": "Donner la lampe à Pim",
+            "destroy": "Détruire {theRelic}",
+            "pass": "La suspendre au sanctuaire, là où elle s'éteint"
+          },
+          "outcomes": {
+            "keep": {
+              "auto": "{actor} l'allume, lit ce qui est écrit sur la petite pierre que Bram Hask a laissée, et ne dit pas ce que c'est. « Bien, dit Pim. C'est comme ça qu'on fait. » La flamme monte plus haut, après cela."
+            },
+            "give": {
+              "auto": "Pim prend la lampe et la souffle. À la veuve, elle dit : « Il vous l'aurait dit s'il l'avait voulu. » C'est rude, et la veuve respire pour la première fois. C'est elle qui ouvre sa bourse à {actor}."
+            },
+            "destroy": {
+              "auto": "Le verre bleu se brise presque sans bruit. Toutes les ombres reviennent d'un coup, très longues, et chacun regarde la sienne comme une vieille connaissance. Les morts peuvent garder ce qu'ils ont. {actor} respire mieux, et la veuve aussi."
+            },
+            "pass": {
+              "auto": "Dans le sanctuaire, elle s'éteint toute seule, comme toujours. La gardienne la suspend à la main du petit homme à la bêche. « Voilà, dit-elle à {actor}. Ici, ce n'est qu'une lampe. »"
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Pim rebouche le trou sans se presser. Les belles tombes ne sont jamais perdues, dit-elle."
+      }
+    },
+    "relic-borrowed-mirror-1": {
+      "nodes": {
+        "start": {
+          "text": "Des comédiens ambulants ont versé dans un fossé, avec un trône et la moitié d'un dragon. La plus âgée demande un miroir pour ôter sa barbe, regarde dans celui de la compagnie, et son reflet lui fait la révérence. La barbe, pendant ce temps, n'a pas bougé. « Tiens, dit-elle. Ça faisait longtemps. »",
+          "options": {
+            "a": "Jouer une scène avec elle, pour savoir",
+            "b": "Sortir d'abord la charrette"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} improvise un duc, et le fossé devient une cour. Des charretiers s'arrêtent et jettent des pièces. Entre deux répliques, elle le glisse : le miroir était à Lisbet Rook, la plus grande actrice des routes, et Lisbet Rook donnait toujours un cheveu sur la langue au duc.",
+              "success": "Elle répond à {actor} en vers, et le nom rime : Lisbet Rook, qui jouait les reines dans les granges. « C'était sa loge, dit la vieille femme. Toute sa loge. »",
+              "failure": "{actor} a un trou dès la deuxième réplique, et c'est le dragon qui souffle. Par pitié, on donne le nom : le miroir était à Lisbet Rook, qui n'avait jamais de trou.",
+              "critical-failure": "{actor} s'assied sur le trône, qui n'était pas prévu pour. Il faut le rembourser sur-le-champ, dragon compris. « Lisbet Rook n'a jamais cassé un trône », dit la vieille femme en montrant le miroir."
+            },
+            "b": {
+              "auto": "Une fois le dragon remis sur ses roues, elle regarde encore dans le miroir, longtemps. « Il était à Lisbet Rook. Elle disait qu'elle empruntait des visages, et qu'elle les rendait toujours. »"
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La charrette repart, et une moitié de dragon salue la compagnie.",
+        "success": "La charrette repart, et une moitié de dragon salue la compagnie.",
+        "failure": "La charrette repart, et une moitié de dragon salue la compagnie.",
+        "critical-failure": "La charrette repart, et une moitié de dragon salue la compagnie.",
+        "auto": "La charrette repart, et une moitié de dragon salue la compagnie."
+      }
+    },
+    "relic-borrowed-mirror-2": {
+      "nodes": {
+        "start": {
+          "text": "Dans un grenier pendent des dizaines de costumes, et chacun a un nom épinglé. Ce ne sont pas des noms de personnages. Un commis de péage. Une nonne. L'oncle de quelqu'un. Dans le miroir, les habits ne sont pas vides.",
+          "options": {
+            "a": "Observer les reflets, et ce qu'ils font",
+            "b": "Lire ce qui est épinglé aux habits"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Ce sont des gens en fuite, habillés en quelqu'un d'autre, et tous jettent un œil à la porte. Lisbet Rook prêtait des visages à ceux qu'on recherchait, et ils sortaient par la grande porte. Un des derniers reflets se retourne, et {actor} y reconnaît quelqu'un qui a sa part dans la chasse en cours.",
+              "success": "Une nonne se rase. Un oncle refait son chignon. {actor} comprend : c'étaient des gens recherchés, et Lisbet Rook leur prêtait le visage des autres, le temps de passer une porte.",
+              "failure": "Les reflets s'aperçoivent qu'on les regarde, et se figent comme des enfants pris au garde-manger. Cela suffit : des gens qui se cachent, sous des visages empruntés. {actor} se frotte longtemps les yeux.",
+              "critical-failure": "Pendant une heure, {actor} porte le visage d'un commis de péage. Ce n'est même pas désagréable. Mais voilà comment cela marchait : elle cachait les gens recherchés derrière le visage des autres, et il fallait savoir le rendre."
+            },
+            "b": {
+              "auto": "Sous chaque nom, il y a une date, et « passé ». Sous l'un d'eux, il n'y a que la date. C'étaient des gens qu'on recherchait, et l'actrice les faisait sortir, avec le visage d'un autre."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Dans l'escalier, chacun vérifie son propre visage, l'air de rien.",
+        "success": "Dans l'escalier, chacun vérifie son propre visage, l'air de rien.",
+        "failure": "Dans l'escalier, chacun vérifie son propre visage, l'air de rien.",
+        "critical-failure": "Dans l'escalier, chacun vérifie son propre visage, l'air de rien.",
+        "auto": "Dans l'escalier, chacun vérifie son propre visage, l'air de rien."
+      }
+    },
+    "relic-borrowed-mirror-3": {
+      "nodes": {
+        "start": {
+          "text": "À une foire de carrefour, un vieil homme murmure les répliques un instant avant les marionnettes. Il a été souffleur toute sa vie, et ne sait plus s'arrêter. Quand il voit le miroir, pour une fois, il ne trouve rien à dire. Les marionnettes s'arrêtent, et l'attendent.",
+          "options": {
+            "a": "Lui donner sa réplique",
+            "b": "Attendre la fin de la pièce"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "« Et puis elle est partie », tente {actor}, et il enchaîne, par cœur. La dernière fois, elle a prêté son propre visage, à une inconnue ; on ne le lui a jamais rendu. Il le raconte si bien que les marionnettes s'arrêtent, et la foire se souvient de qui l'a fait parler.",
+              "success": "« Elle a prêté le sien, une fois, à une femme avec deux enfants, dit-il. On ne l'a jamais rapporté. » Il était le souffleur de Lisbet Rook, et il voudrait la retrouver, même sans.",
+              "failure": "Il ouvre la bouche, et c'est une réplique de marionnette qui sort. {actor} attend tout un acte. Il était le souffleur de Lisbet Rook ; elle a disparu derrière le visage d'une autre ; il la cherche.",
+              "critical-failure": "{actor} parle plus fort que les marionnettes, et la foire siffle. Il faut se réfugier derrière le castelet pour entendre la suite : il était le souffleur de Lisbet Rook, et elle a prêté son propre visage, et elle est restée sans."
+            },
+            "b": {
+              "auto": "Le diable est rossé, le rideau tombe. « Le sien, elle l'a donné, pour sauver quelqu'un, dit alors le vieil homme. J'étais son souffleur. Je la reconnaîtrais à la voix, mais avec ça je pourrais le lui rendre. »"
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Derrière la compagnie, le diable se relève pour la représentation suivante, un instant après qu'on le lui a soufflé.",
+        "success": "Derrière la compagnie, le diable se relève pour la représentation suivante, un instant après qu'on le lui a soufflé.",
+        "failure": "Derrière la compagnie, le diable se relève pour la représentation suivante, un instant après qu'on le lui a soufflé.",
+        "critical-failure": "Derrière la compagnie, le diable se relève pour la représentation suivante, un instant après qu'on le lui a soufflé.",
+        "auto": "Derrière la compagnie, le diable se relève pour la représentation suivante, un instant après qu'on le lui a soufflé."
+      }
+    },
+    "relic-borrowed-mirror-choice": {
+      "nodes": {
+        "start": {
+          "text": "Dans une grange apprêtée pour jouer, le vieux souffleur l'a retrouvée, ou il le croit : une femme voilée, au fond, qui connaît toutes les répliques. Lisbet Rook prêtait des visages aux gens recherchés avec ce miroir, et elle a donné le sien. Elle ne demande rien. Au premier rang, un monsieur aux gants très blancs a proposé d'acheter le miroir, et la grange avec.",
+          "options": {
+            "keep": "Garder {theRelic}",
+            "give": "Le tendre à la femme voilée",
+            "destroy": "Détruire {theRelic}",
+            "pass": "Le laisser à la troupe, pour les prochains en fuite"
+          },
+          "outcomes": {
+            "keep": {
+              "auto": "{actor} le garde. « Alors servez-vous-en bien, dit la femme voilée, et rendez-les. » Dès cet instant le reflet n'est plus en retard : il a même un rien d'avance."
+            },
+            "give": {
+              "auto": "Elle lève son voile, regarde, et pendant longtemps il ne se passe rien. Puis quelqu'un de soixante ans sourit dans la glace, et elle touche sa propre joue. Le souffleur murmure une réplique, et cette fois elle oublie la sienne. La recette est pour {actor}."
+            },
+            "destroy": {
+              "auto": "{actor} le laisse tomber. Dans chaque éclat il y a un visage différent, et tous clignent des yeux et rentrent chez eux. La femme voilée rit doucement. Depuis le temps qu'elle vit sans, dit-elle, ce n'aurait été qu'un rôle de plus."
+            },
+            "pass": {
+              "auto": "La troupe l'accroche dans la charrette, entre le trône et le dragon. Un garçon attend déjà derrière la grange, hors d'haleine, en regardant par-dessus son épaule. {actor} sort par-devant, pour ne pas voir qui en sortira."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "De la grange viennent des rires, un instant avant la plaisanterie."
+      }
+    },
+    "relic-tale-flute-1": {
+      "nodes": {
+        "start": {
+          "text": "Un chanteur de passage partage le feu de la compagnie, et prend la flûte sans demander, comme on reprend sa cuillère. Il joue trois notes. Tous les chiens de la vallée répondent, et juste. Il a l'air aussi surpris qu'eux.",
+          "options": {
+            "a": "Lui faire dire d'où il tient cet air",
+            "b": "Regarder la flûte pendant qu'il joue"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} siffle la fin, et il ne peut plus faire semblant. C'est un air de Hob Marlin, dont les contes se disent d'une côte à l'autre, et la flûte était à lui. Dès le lendemain le chanteur a un couplet sur la compagnie, plutôt gentil.",
+              "success": "« De Hob Marlin, avoue-t-il. Tout le monde tient ses airs de Hob Marlin. Il arrivait dans un village avec ça, et avant de se coucher tout le monde pleurait, et on lui donnait un cheval. »",
+              "failure": "Il dit que l'air est de lui, et les chiens recommencent. « Bon, il est de Hob Marlin, avoue-t-il en rougissant. C'est sa flûte, on la voit sur toutes les enseignes. »",
+              "critical-failure": "Il se vexe, et part avec la moitié du souper. Le village suivant a déjà une chanson sur la compagnie, avec une rime dont on se remet mal. Elle est signée : « d'après Hob Marlin, à qui était cette flûte »."
+            },
+            "b": {
+              "auto": "Devant le feu, l'os laisse voir deux lettres, un H et un M. « Hob Marlin, le grand, dit le chanteur en détournant les yeux. Il ne laissait personne y toucher, et je comprends pourquoi. Elle joue toute seule. »"
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Au loin, un seul chien tient encore la dernière note.",
+        "success": "Au loin, un seul chien tient encore la dernière note.",
+        "failure": "Au loin, un seul chien tient encore la dernière note.",
+        "critical-failure": "Au loin, un seul chien tient encore la dernière note.",
+        "auto": "Au loin, un seul chien tient encore la dernière note."
+      }
+    },
+    "relic-tale-flute-2": {
+      "nodes": {
+        "start": {
+          "text": "Une vieille femme sourde tient une auberge, Au Cheval de Hob Marlin. Elle est la seule de la région à ne l'avoir jamais aimé. « Les gens sortaient de là en souriant, dit-elle, et ne savaient plus de quoi ils étaient venus se plaindre. » Elle garde de la cire dans un tiroir, pour ses clients.",
+          "options": {
+            "a": "Ôter la cire, et jouer doucement",
+            "b": "Demander ce que les gens avaient oublié"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} joue la note défendue pour un mur, qui n'oublie rien, mais {actor} oublie le nom de l'auberge. C'était donc cela : avec cette note, il prenait un souvenir à chacun, et mettait un conte à la place. Dans le dernier qu'il ait pris, il est question de l'adversaire.",
+              "success": "C'est une note très douce, et après elle {actor} ne sait plus ce qu'il y avait à déjeuner. À la place, il y a un conte sur la fille d'un meunier. Il prenait les souvenirs des gens, et leur laissait des histoires.",
+              "failure": "{actor} revient à soi une heure plus tard, au poulailler, le sourire aux lèvres, avec une histoire de poule qui parle. La vieille femme crie l'explication : il prenait ce que les gens savaient, et leur donnait des contes.",
+              "critical-failure": "Toute l'auberge oublie de payer, puis ce qu'est une auberge. Il faut des heures pour tout remettre en ordre. Voilà ce qu'il faisait, crie la vieille femme : il prenait ce qu'ils savaient, et leur laissait des contes !"
+            },
+            "b": {
+              "auto": "Elle compte sur ses doigts : un champ volé, un noyé, la visite d'un seigneur. On le payait bien pour cela. Avec le dernier trou de la flûte, il emportait ce que les gens savaient, et leur laissait une belle histoire."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Sur l'enseigne, le cheval de Hob Marlin sourit lui aussi. On le remarque mieux, maintenant.",
+        "success": "Sur l'enseigne, le cheval de Hob Marlin sourit lui aussi. On le remarque mieux, maintenant.",
+        "failure": "Sur l'enseigne, le cheval de Hob Marlin sourit lui aussi. On le remarque mieux, maintenant.",
+        "critical-failure": "Sur l'enseigne, le cheval de Hob Marlin sourit lui aussi. On le remarque mieux, maintenant.",
+        "auto": "Sur l'enseigne, le cheval de Hob Marlin sourit lui aussi. On le remarque mieux, maintenant."
+      }
+    },
+    "relic-tale-flute-3": {
+      "nodes": {
+        "start": {
+          "text": "Une bergère barre le chemin de sa houlette, tout un troupeau derrière elle. Elle a entendu la flûte à trois collines de là. « On m'a pris quelque chose avec ça, dit-elle. Je sais de quelle taille c'était. Je ne sais pas ce que c'était. »",
+          "options": {
+            "a": "L'aider à faire le tour du trou",
+            "b": "Partager son repas"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} l'interroge sur l'avant, puis sur l'après, et entre les deux il y a un berceau qu'elle ne s'expliquait pas. Elle s'assied parmi les brebis, et pleure, et cela lui fait du bien. Elle veille ensuite sur tout le monde, et il y a longtemps que personne n'avait si bien dormi.",
+              "success": "Il y a deux couverts à sa table, dit-elle, et il y en a toujours eu deux. Quelqu'un a payé Hob Marlin pour qu'elle oublie à qui est le second. Elle veut la flûte, pour la jouer à l'envers.",
+              "failure": "Cela fait mal, et elle recule. « Pas comme ça. » Mais elle dit qu'elle vit seule et cuisine pour deux, et qu'elle jouerait la chose à l'envers, si elle l'avait.",
+              "critical-failure": "{actor} pose une question de trop, et la houlette part, et les brebis suivent. Elle vit seule et cuisine pour deux, crie-t-elle, et quelqu'un lui a fait oublier pourquoi. Toute la vallée entend parler de la compagnie."
+            },
+            "b": {
+              "auto": "Elle met un couvert de trop sans s'en apercevoir. Puis elle s'en aperçoit. Hob Marlin est passé par ici, et depuis, elle cuisine pour quelqu'un. Elle voudrait jouer la flûte à l'envers, pour voir qui entrera."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Les brebis se referment derrière la compagnie, et une dernière prend le temps de bien regarder.",
+        "success": "Les brebis se referment derrière la compagnie, et une dernière prend le temps de bien regarder.",
+        "failure": "Les brebis se referment derrière la compagnie, et une dernière prend le temps de bien regarder.",
+        "critical-failure": "Les brebis se referment derrière la compagnie, et une dernière prend le temps de bien regarder.",
+        "auto": "Les brebis se referment derrière la compagnie, et une dernière prend le temps de bien regarder."
+      }
+    },
+    "relic-tale-flute-choice": {
+      "nodes": {
+        "start": {
+          "text": "La bergère a mis la table au milieu du pré, pour deux, comme elle le fait toujours. Hob Marlin, le conteur, se faisait payer pour voler des souvenirs avec cette flûte, et il lui a pris la personne qui s'asseyait en face. Elle la jouerait à l'envers si elle l'avait, quoi qu'il en vienne. À la barrière, un bailli à la bourse pleine préférerait que les gens continuent d'oublier.",
+          "options": {
+            "keep": "Garder {theRelic}",
+            "give": "La laisser jouer à l'envers",
+            "destroy": "Détruire {theRelic}",
+            "pass": "La confier à l'aubergiste sourde"
+          },
+          "outcomes": {
+            "keep": {
+              "auto": "{actor} la joue à l'envers pour elle, mal, et cela suffit : « Wat, dit-elle. Il s'appelait Wat. » La flûte reste avec la compagnie. Il n'a jamais été si facile de dire la vérité et d'être cru."
+            },
+            "give": {
+              "auto": "Elle joue, et des portes s'ouvrent dans toute la vallée. Des gens se rappellent un champ, un visage, une dette, et se mettent en marche vers le bailli. Elle pose la flûte, regarde la chaise d'en face, et voit à qui elle était. Elle donne à {actor} le prix de dix brebis."
+            },
+            "destroy": {
+              "auto": "{actor} la casse en deux, et elle crie de toutes sortes de voix. Un souffle passe sur le pré, et rentre dans les oreilles d'où il était sorti. « Wat », dit la bergère, à la chaise vide. Plus personne n'aura à oublier."
+            },
+            "pass": {
+              "auto": "La vieille femme sourde la pose sur sa cheminée, sous le cheval. Elle ne l'entend pas, et n'en voit pas l'intérêt. Il n'y a pas de mains plus sûres, pense {actor}. La bergère y vient le dimanche, et retrouve peu à peu."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Dans le pré, il y a toujours deux assiettes, et ce n'est plus une erreur."
+      }
+    },
+    "relic-salt-signet-1": {
+      "nodes": {
+        "start": {
+          "text": "À un péage, le commis bâille, tend la main, et voit la chevalière. Il se lève si vite qu'il renverse son tabouret. Puis il se rassied, très pâle, parce qu'on ne se lève plus depuis longtemps pour cette bague-là. La barrière est toujours baissée.",
+          "options": {
+            "a": "Se taire, et taper la table avec la bague",
+            "b": "Payer, et lui demander pourquoi il s'est levé"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Il rend tout : le péage, celui de la semaine d'avant, et le nom. Garrick Oss, intendant de la ville du sel, dont le sceau ouvrait toutes les portes. {actor} n'a pas dit un mot.",
+              "success": "« C'est le sceau de Garrick Oss, l'intendant de la ville du sel, bafouille-t-il. Un mot sous ce sceau, et n'importe quelle porte s'ouvrait. » Il regarde si quelqu'un ne vient pas derrière la compagnie.",
+              "failure": "Il compte les coups, et croit à un code. Le temps de lever le malentendu, il a raconté toute sa vie, où il y a un intendant nommé Garrick Oss, et son sceau.",
+              "critical-failure": "Il appelle la garde. Le sceau de Garrick Oss, intendant de la ville du sel, est interdit depuis des années, et ce qui est interdit paie double. Il faut la bourse pour en sortir."
+            },
+            "b": {
+              "auto": "« L'habitude, dit-il. Mon père était garde à la ville du sel. Quand l'intendant Oss passait avec ça au doigt, on se levait. » Il refuse la pièce, regarde autour de lui, et la prend."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Derrière la compagnie, la barrière reste levée un bon moment.",
+        "success": "Derrière la compagnie, la barrière reste levée un bon moment.",
+        "failure": "Derrière la compagnie, la barrière reste levée un bon moment.",
+        "critical-failure": "Derrière la compagnie, la barrière reste levée un bon moment.",
+        "auto": "Derrière la compagnie, la barrière reste levée un bon moment."
+      }
+    },
+    "relic-salt-signet-2": {
+      "nodes": {
+        "start": {
+          "text": "Dans un grenier en ruine, les portes sont encore debout, et rien d'autre. Il y en a sept, scellées à la cire, avec la main et la clé. La septième a été ouverte de l'intérieur. Par terre, des papiers ont été piétinés dans la poussière.",
+          "options": {
+            "a": "Lire ce qui reste des ordres scellés",
+            "b": "Essayer la bague dans le dernier sceau"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Six ordres disent de garder le grain pour le roi. Le septième, de la même main, dit de tout ouvrir, parce que la ville mourait de faim, et Oss a signé. En marge, un commis a noté qui l'a dénoncé, et ce nom sert encore.",
+              "success": "« Laissez-les entrer, tous, et ne comptez pas. » {actor} compare les sceaux : c'est le sien. L'intendant a ouvert les greniers du roi à une ville affamée, avec cette bague.",
+              "failure": "Les souris ont mangé presque tout, ce qui est normal pour un grenier. Reste une ligne : « ne comptez pas ». {actor} cherche la suite à quatre pattes dans la poussière, jusqu'à en avoir le dos rompu : l'intendant a tout ouvert.",
+              "critical-failure": "La sixième porte, la plus solide, choisit ce moment pour tomber. {actor} est à peu près dessous. Sous la cire reste un morceau d'ordre : ouvrir à tous, ne rien compter, signé Oss."
+            },
+            "b": {
+              "auto": "Elle s'y ajuste. La septième porte a été ouverte avec cette bague, l'année de la famine, et sur le seuil il y a des traces de petits pieds. L'intendant avait laissé entrer toute la ville, en commençant par les plus petits."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La compagnie sort par la septième porte, alors qu'elle pourrait en faire le tour.",
+        "success": "La compagnie sort par la septième porte, alors qu'elle pourrait en faire le tour.",
+        "failure": "La compagnie sort par la septième porte, alors qu'elle pourrait en faire le tour.",
+        "critical-failure": "La compagnie sort par la septième porte, alors qu'elle pourrait en faire le tour.",
+        "auto": "La compagnie sort par la septième porte, alors qu'elle pourrait en faire le tour."
+      }
+    },
+    "relic-salt-signet-3": {
+      "nodes": {
+        "start": {
+          "text": "Une boulangère a installé son four à roulettes au bord de la route. Elle donne un pain à chacun, et ne veut pas entendre parler d'argent. Sur la croûte, au lieu d'une croix, il y a une main qui tient une clé. Elle regarde les doigts des gens quand ils prennent le pain.",
+          "options": {
+            "a": "Lui montrer la bague",
+            "b": "Manger le pain et en faire l'éloge"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Elle arrête de pétrir. Elle avait six ans, elle était la plus petite, et elle est entrée la première. {actor} doit goûter tous les pains pendant qu'elle parle de lui, et désormais, avec chaque pain, elle dira qui a la bague.",
+              "success": "« Je suis entrée la première, j'étais la plus petite », dit la boulangère. On l'a pendu avec ses clés. Depuis, elle marque son pain avec une copie en bois, qui commence à se fendre, et elle voudrait la vraie.",
+              "failure": "Elle regarde la bague, puis {actor}, et laisse brûler une fournée. « Elle devrait servir au pain », dit-elle seulement. C'était une enfant de la ville du sel, voilà ce qui est sûr, et il l'a nourrie.",
+              "critical-failure": "{actor} la montre comme on montre un mandat, et elle croit qu'on vient pour le pain. Elle appelle à l'aide, et l'aide a des rouleaux à pâtisserie. On s'explique ensuite : il l'a nourrie quand elle avait six ans, et elle veut en marquer son pain."
+            },
+            "b": {
+              "auto": "Il est salé. Le pain sans sel est un impôt, disait-il. L'intendant l'a nourrie l'année de la famine. Si elle avait sa bague, elle en marquerait chaque pain, et donnerait un pain sur dix."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le pain reste chaud dans les sacs, plus longtemps que ne devrait un pain.",
+        "success": "Le pain reste chaud dans les sacs, plus longtemps que ne devrait un pain.",
+        "failure": "Le pain reste chaud dans les sacs, plus longtemps que ne devrait un pain.",
+        "critical-failure": "Le pain reste chaud dans les sacs, plus longtemps que ne devrait un pain.",
+        "auto": "Le pain reste chaud dans les sacs, plus longtemps que ne devrait un pain."
+      }
+    },
+    "relic-salt-signet-choice": {
+      "nodes": {
+        "start": {
+          "text": "La boulangère de la ville du sel a allumé son four, et il y a la queue : la moitié n'a pas de quoi payer. L'intendant Garrick Oss a ouvert les greniers du roi avec cette bague quand elle était petite, et on l'a pendu pour cela. Elle a un pain prêt sur la planche, sans marque, et elle attend. Au bout de la queue, un homme du Trésor attend aussi, avec un mandat pour la bague et une très bonne offre.",
+          "options": {
+            "keep": "Garder {theRelic}",
+            "give": "La donner à la boulangère",
+            "destroy": "Détruire {theRelic}",
+            "pass": "La confier à une juge qui ouvre des portes"
+          },
+          "outcomes": {
+            "keep": {
+              "auto": "{actor} l'appuie une fois dans le pain, et la remet au doigt. « Alors ouvrez-en, des portes », dit la boulangère. L'homme du Trésor regarde la bague sur cette main, et trouve qu'il a mal lu son mandat."
+            },
+            "give": {
+              "auto": "Elle marque le premier pain, puis le suivant, et ne s'arrête que quand la planche est vide. Elle n'en a compté aucun. L'homme du Trésor a le sien aussi, sans sel. {actor} trouve la recette du jour au fond de son sac."
+            },
+            "destroy": {
+              "auto": "{actor} la jette dans le four. Elle brûle jaune, comme fait le sel, et puis il n'y a plus de sceau, ni personne pour dire qu'il l'a. La boulangère regarde le feu. « Il devait en avoir assez, des portes », dit-elle."
+            },
+            "pass": {
+              "auto": "La juge a un petit tribunal et un gros trousseau. Elle essaie le sceau sur un bout de papier, et relit l'ordre qu'elle vient d'écrire : « Laissez-les entrer. » {actor} la laisse à son travail. Elle a déjà une prison en tête."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "L'odeur du pain suit la compagnie jusqu'au tournant de la route."
+      }
+    },
+    "relic-holed-breastplate-1": {
+      "nodes": {
+        "start": {
+          "text": "Un forgeron propose de boucher le trou pour rien : cela l'offense. Il chauffe son fer, se penche sur la cuirasse, et repose le fer. « Non, dit-il. Celle-là, je n'y touche pas. »",
+          "options": {
+            "a": "Lui tendre le fer une seconde fois",
+            "b": "Chercher une marque sous les courroies"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Il rit, puis raconte à qui elle est : à sire Aldwin Pell, le chevalier du camp perdant. Tous les forgerons connaissent le trou, et aucun ne l'a jamais bouché. Il astique le reste jusqu'à ce que cela brille, et dira partout qu'elle est en bonnes mains.",
+              "success": "« C'est le trou d'Aldwin Pell, dit-il, comme on parlerait d'une église. Sire Aldwin Pell. Il a perdu toutes ses batailles, et c'est le seul dont on parle encore. »",
+              "failure": "Il range le fer, puis le marteau, puis l'enclume s'il pouvait. Le nom vient de l'apprenti : Aldwin Pell, le chevalier. Un maître forgeron ne bouche pas ce trou, voilà tout.",
+              "critical-failure": "Il croit à une plaisanterie de mauvais goût, et met la compagnie dehors, avec des commentaires. Toute la rue apprend que quelqu'un voulait réparer la cuirasse de sire Aldwin Pell, comme une casserole."
+            },
+            "b": {
+              "auto": "Sous la courroie gauche, il y a trois lettres et un escargot : c'étaient ses armes. « Aldwin Pell, dit le forgeron. Le chevalier à l'escargot. Il arrivait toujours le dernier, et il restait. »"
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le marteau du forgeron frappe trois coups dans le vide au départ de la compagnie. C'est un salut, paraît-il.",
+        "success": "Le marteau du forgeron frappe trois coups dans le vide au départ de la compagnie. C'est un salut, paraît-il.",
+        "failure": "Le marteau du forgeron frappe trois coups dans le vide au départ de la compagnie. C'est un salut, paraît-il.",
+        "critical-failure": "Le marteau du forgeron frappe trois coups dans le vide au départ de la compagnie. C'est un salut, paraît-il.",
+        "auto": "Le marteau du forgeron frappe trois coups dans le vide au départ de la compagnie. C'est un salut, paraît-il.",
+        "a": {
+          "critical-failure": "Depuis la porte, l'apprenti fait un petit salut au trou."
+        }
+      }
+    },
+    "relic-holed-breastplate-2": {
+      "nodes": {
+        "start": {
+          "text": "La route traverse un ancien champ de bataille, devenu un champ de betteraves. Un laboureur met les pointes de flèches dans un panier et les betteraves dans un autre. Il se redresse en voyant le trou. On dirait qu'il cherche ce qui irait dedans.",
+          "options": {
+            "a": "Retrouver l'endroit où le chevalier est tombé",
+            "b": "Aider aux betteraves, et le laisser parler"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} lit le terrain comme on lit un visage : ici la ligne, là le camp, et entre les deux un creux où ne poussent que des pâquerettes. Il tournait le dos à l'ennemi, et quelqu'un de tout petit était devant lui. Le laboureur, qui voit passer tout le monde, en a vu d'autres creuser là récemment.",
+              "success": "Entre les deux lignes, il y a un creux plein de pâquerettes, et {actor} s'y couche pour comprendre. D'un côté les archers, et de l'autre, ce qu'il couvrait. Un enfant, du camp d'en face, venu chercher une chèvre.",
+              "failure": "{actor} arpente le champ jusqu'à ce que ses bottes pèsent autant que les betteraves. Le laboureur finit par montrer les pâquerettes. Il a arrêté là une flèche destinée à un enfant du camp d'en face.",
+              "critical-failure": "{actor} trouve l'endroit du pied, et une vieille chausse-trape avec. Le laboureur accourt avec du vinaigre et l'histoire : le chevalier a arrêté là une flèche, pour un enfant du camp d'en face."
+            },
+            "b": {
+              "auto": "« Une petite de chez nous était venue après une chèvre, et les leurs allaient tirer, dit le laboureur. Il nous a tourné le dos, ce chevalier, et il l'a prise dans ses bras. » Il lance une betterave. « Après, on a arrêté, les deux camps. »"
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le laboureur contourne les pâquerettes. Il les a toujours contournées.",
+        "success": "Le laboureur contourne les pâquerettes. Il les a toujours contournées.",
+        "failure": "Le laboureur contourne les pâquerettes. Il les a toujours contournées.",
+        "critical-failure": "Le laboureur contourne les pâquerettes. Il les a toujours contournées.",
+        "auto": "Le laboureur contourne les pâquerettes. Il les a toujours contournées."
+      }
+    },
+    "relic-holed-breastplate-3": {
+      "nodes": {
+        "start": {
+          "text": "Une grande femme, une chèvre au bout d'une ficelle, marche droit sur {actor}, sans un mot, et pose la paume dans la cuirasse, à l'endroit de la petite main. Elle ne tient plus dedans, évidemment. Elle reste ainsi, à regarder dans le vide. La chèvre a l'air habituée.",
+          "options": {
+            "a": "La laisser s'appuyer là le temps qu'il faut",
+            "b": "Lui dire comment il s'appelait"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} ne bouge pas, et la chèvre mange une courroie. Il lui a raconté une histoire, finit-elle par dire, pour qu'elle ne regarde pas, et elle la raconte : il y est question d'un escargot. Toute la compagnie dort ensuite comme des enfants.",
+              "success": "« L'enfant à la chèvre, c'était moi », dit-elle. Elle n'a jamais su son nom. Des forgerons lui ont dit que la cuirasse était de nouveau sur les routes, et elle la voudrait pour le jour de sa fête, qu'elle a inventée.",
+              "failure": "Elle retire sa main comme si elle s'était brûlée, et dit que ce n'est rien. {actor} met un moment à comprendre que l'enfant, c'était elle. Avant de partir, elle dit qu'elle aimerait bien l'avoir, un jour.",
+              "critical-failure": "{actor} croit à un vol et la repousse, et la chèvre charge. Des gens accourent, et tout cela est très difficile à expliquer. L'enfant, c'était elle, dit-elle en s'essuyant les yeux, et elle cherche cette cuirasse depuis trente ans."
+            },
+            "b": {
+              "auto": "« Aldwin », répète-t-elle, plusieurs fois, pour voir ce que cela fait dans la bouche. L'enfant, c'était elle, et la prochaine chèvre a déjà son nom. Elle voudrait la cuirasse, si un jour la compagnie n'en a plus l'usage."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La chèvre se retourne encore une fois. Elle a gardé un bout de courroie.",
+        "success": "La chèvre se retourne encore une fois. Elle a gardé un bout de courroie.",
+        "failure": "La chèvre se retourne encore une fois. Elle a gardé un bout de courroie.",
+        "critical-failure": "La chèvre se retourne encore une fois. Elle a gardé un bout de courroie.",
+        "auto": "La chèvre se retourne encore une fois. Elle a gardé un bout de courroie."
+      }
+    },
+    "relic-holed-breastplate-choice": {
+      "nodes": {
+        "start": {
+          "text": "C'est la fête de saint Escargot, qui n'existe que dans un village, et qu'une femme à la chèvre a inventée. Quand elle était petite, dans le camp ennemi, le chevalier Aldwin Pell a pris une flèche pour elle, dans cette cuirasse. Un support l'attend, avec des pâquerettes. Derrière les bancs, un amateur de reliques glorieuses a déjà demandé deux fois si on pouvait agrandir le trou.",
+          "options": {
+            "keep": "Garder {theRelic}",
+            "give": "La poser sur son support, dans les pâquerettes",
+            "destroy": "Détruire {theRelic}",
+            "pass": "La confier aux forgerons"
+          },
+          "outcomes": {
+            "keep": {
+              "auto": "{actor} reste debout près du support, la cuirasse sur le dos, pendant toute la fête. Des enfants viennent mettre un doigt dans le trou. « Il aimerait mieux qu'elle soit devant quelqu'un », dit la femme, et elle attache une pâquerette à la courroie."
+            },
+            "give": {
+              "auto": "Elle la pose elle-même sur le support, et glisse la main dedans une dernière fois. Puis il y a une course d'escargots, qui dure. Le village a fait passer un chapeau pour {actor}, et des gens des deux camps y ont mis quelque chose."
+            },
+            "destroy": {
+              "auto": "{actor} demande une forge, et la femme hoche la tête. Cela prend une heure, et cela donne des clochettes de chèvre. Elles sonnent toutes un peu faux, à cause du trou, dit le forgeron, bien qu'il n'y en ait plus. Personne ne la portera plus jamais à la guerre."
+            },
+            "pass": {
+              "auto": "Les forgerons ont une salle, et au-dessus du foyer un clou vide que personne n'expliquait. {actor} l'y suspend. « On la montrera aux apprentis le premier jour, dit le doyen. Pour qu'ils sachent ce que c'est qu'un bon trou. »"
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "L'escargot arrivé dernier reçoit les applaudissements. C'est la règle."
+      }
+    },
+    "relic-pardon-pen-1": {
+      "nodes": {
+        "start": {
+          "text": "Un écrivain public travaille sous un auvent, et tombe en panne d'encre au milieu d'une lettre d'amour. On lui prête la plume. Il finit la lettre, regarde l'écriture, et ce n'est plus la sienne. Elle penche, et les majuscules portent des chapeaux.",
+          "options": {
+            "a": "Reconnaître l'écriture",
+            "b": "Lui laisser le temps de comparer"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Une main penchée, avec des chapeaux sur les lettres : {actor} l'a vue au bas de la moitié des actes du pays. Jory Fenn, commis aux grâces. L'écrivain garde la lettre pour modèle, et recommande la compagnie à ses clients.",
+              "success": "{actor} a déjà vu ces majuscules, sur une grâce royale clouée au mur d'une auberge. Elle était signée par le roi, et écrite par un certain Jory Fenn, commis.",
+              "failure": "{actor} propose un duc, puis un évêque, puis de nouveau un duc. L'écrivain soupire : c'est une main de commis. Il y a même un nom de commis dans le paraphe, Jory Fenn, pour qui sait lire.",
+              "critical-failure": "La plume continue toute seule, et ajoute à la lettre d'amour un paragraphe sur la mère du client. L'écrivain perd un client, et la compagnie y gagne une mauvaise réputation. C'est signé Jory Fenn, commis aux grâces."
+            },
+            "b": {
+              "auto": "Il fouille dans ses boîtes, et revient avec une grâce jaunie : la même main, les mêmes chapeaux sur les lettres. « Jory Fenn, dit-il. Il recopiait les grâces pour le roi. Toute une vie de chance pour les autres. »"
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La lettre d'amour part avec la charrette suivante. Tout compte fait, elle est très réussie.",
+        "success": "La lettre d'amour part avec la charrette suivante. Tout compte fait, elle est très réussie.",
+        "failure": "La lettre d'amour part avec la charrette suivante. Tout compte fait, elle est très réussie.",
+        "critical-failure": "La lettre d'amour part avec la charrette suivante. Tout compte fait, elle est très réussie.",
+        "auto": "La lettre d'amour part avec la charrette suivante. Tout compte fait, elle est très réussie."
+      }
+    },
+    "relic-pardon-pen-2": {
+      "nodes": {
+        "start": {
+          "text": "Dans la cave d'un ancien tribunal, les grâces sont en caisses, et les souris ont bon goût. {actor} en trouve une datée d'une année où il n'y avait pas de roi. Elle est signée quand même. La main penche, et les majuscules portent des chapeaux.",
+          "options": {
+            "a": "Trier les vraies et les fausses",
+            "b": "Interroger la plus vieille souris : la gardienne"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Les fausses sont les mieux écrites, car il prend la peine de dire ce que la personne aime manger. Il y en a des centaines. {actor} trouve aussi une demande refusée, et le nom qu'elle porte a sa part dans la chasse en cours.",
+              "success": "Des grâces pour un pain volé, pour un lièvre, pour un mot de trop. Le roi n'en a jamais vu une seule. Jory Fenn les a toutes forgées, une par nuit, avec cette plume, et les prisons se vidaient par la cave.",
+              "failure": "À la troisième caisse, {actor} a les yeux rouges. Vraie, fausse, vraie : la main est la même. Le roi n'en a pas accordé autant, et Fenn avait pris cela sur lui.",
+              "critical-failure": "Une caisse cède, et {actor} disparaît sous un éboulement de clémence. Il faut tirer par les pieds pour sortir de là, une grâce encore à la main : signée pour le roi, le lendemain de son enterrement. Fenn forgeait des grâces."
+            },
+            "b": {
+              "auto": "Elle vit là-dessous depuis si longtemps qu'elle cligne des yeux. « Le roi a gracié quatre personnes. Maître Fenn a gracié toutes les autres. Il disait : il n'y faut que de l'encre. »"
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Une grâce est restée collée à une botte. Elle est pour une oie.",
+        "success": "Une grâce est restée collée à une botte. Elle est pour une oie.",
+        "failure": "Une grâce est restée collée à une botte. Elle est pour une oie.",
+        "critical-failure": "Une grâce est restée collée à une botte. Elle est pour une oie.",
+        "auto": "Une grâce est restée collée à une botte. Elle est pour une oie."
+      }
+    },
+    "relic-pardon-pen-3": {
+      "nodes": {
+        "start": {
+          "text": "Un homme très respectable, avec une épouse très respectable, invite la compagnie à sa table. Entre le fromage et les poires, il pose les mains à plat sur la nappe. « J'ai été gracié par erreur, dit-il. Je l'ai tué. C'était bien moi. »",
+          "options": {
+            "a": "Demander ce qu'il a fait depuis",
+            "b": "Lui passer les poires"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Deux orphelinats, un pont, une école, et il attend toujours qu'on vienne le chercher. {actor} écoute la liste, puis le nom du mort, qu'il n'avait jamais dit à voix haute. Il tient à céder ses propres lits, et monte la garde lui-même.",
+              "success": "Il a bâti une école, et il compte, et cela ne tombe jamais juste. Quelqu'un a écrit « qu'on lui pardonne » d'une main penchée, et il voudrait cette plume, pour écrire à la veuve. Il n'ose plus en prendre une autre.",
+              "failure": "Il se referme comme un tiroir, et propose des poires. C'est son épouse qui raconte la suite, à la porte : la grâce de Fenn est dans la chambre depuis des années, et il voudrait écrire avec cette plume, une seule lettre.",
+              "critical-failure": "{actor} dit « assassin », et le mot tombe au milieu des poires, devant les domestiques. Bientôt la compagnie passe pour gâcher les dîners. Il ne demande qu'une chose, la plume, pour écrire une lettre."
+            },
+            "b": {
+              "auto": "Il en pèle une avec grand soin. Fenn l'a confondu avec un innocent du même nom. Depuis, il est bon, par peur au début. Avec cette plume, il pourrait enfin écrire à la veuve."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "De la route, on voit une lampe sur un bureau, et quelqu'un devant une feuille blanche.",
+        "success": "De la route, on voit une lampe sur un bureau, et quelqu'un devant une feuille blanche.",
+        "failure": "De la route, on voit une lampe sur un bureau, et quelqu'un devant une feuille blanche.",
+        "critical-failure": "De la route, on voit une lampe sur un bureau, et quelqu'un devant une feuille blanche.",
+        "auto": "De la route, on voit une lampe sur un bureau, et quelqu'un devant une feuille blanche."
+      }
+    },
+    "relic-pardon-pen-choice": {
+      "nodes": {
+        "start": {
+          "text": "L'homme gracié par erreur a mis son habit noir, et préparé une seule feuille. Le commis Jory Fenn a forgé des centaines de grâces avec cette plume, et l'une d'elles, la sienne, est allée à un coupable. Il veut écrire à la veuve. Sur le banc, dehors, il y a des prisonniers enchaînés qu'un sergent mène à la capitale, et l'un d'eux demande quel jour on est.",
+          "options": {
+            "keep": "Garder {theRelic}",
+            "give": "Lui prêter la plume, pour toujours",
+            "destroy": "Détruire {theRelic}",
+            "pass": "La glisser au jeune commis du sergent"
+          },
+          "outcomes": {
+            "keep": {
+              "auto": "{actor} ne dicte rien, et la prête une heure. Quand la lettre est cachetée, la plume revient, et elle écrit mieux qu'avant : plus droit, et plus vite au mot juste."
+            },
+            "give": {
+              "auto": "Il écrit trois lignes, en barre deux, et recommence jusqu'à ce que la goutte au bout ait disparu. C'était la dernière. Il a l'air d'avoir dix ans de plus, et la paix. Il verse à {actor} ce qu'il avait mis de côté pour son avocat."
+            },
+            "destroy": {
+              "auto": "{actor} casse la plume sur la table. Toute l'encre qu'elle avait encore sort d'un coup, et court sur la feuille : on dirait une très longue lettre. L'homme la lit jusqu'au bout. « Oui, dit-il, c'est cela. »"
+            },
+            "pass": {
+              "auto": "Le commis du sergent a dix-sept ans, et la main penchée. {actor} lui dit : « Il n'y faut que de l'encre. » Il rougit, et regarde le banc. Un peu plus loin, la compagnie croise des gens sans chaînes, très pressés."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Dans le bureau, quelqu'un souffle enfin la lampe."
+      }
+    },
+    "relic-notched-bow-1": {
+      "nodes": {
+        "start": {
+          "text": "Dans un relais de chasseurs, les conversations s'arrêtent à la vue de l'arc. Quelqu'un compte les encoches du bout des lèvres, se perd, et se signe. Quelqu'un d'autre offre à boire à {actor}, d'assez loin. Dans la poutre au-dessus de la cheminée, on a laissé une flèche où elle était.",
+          "options": {
+            "a": "Régler la question d'une flèche",
+            "b": "Accepter le verre"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} éteint la chandelle au fond de la salle, sans toucher la cire. « Comme Wynn Hollis, la braconnière, dit le plus vieux, et c'est son arc. » Désormais, {actor} fait partie de la famille.",
+              "success": "La flèche se plante dans la poutre, à côté d'une autre, bien plus vieille. « Celle-là est de Wynn Hollis, la braconnière, dit-on à {actor}. Même arc, même coin, mais elle, elle avait bu. »",
+              "failure": "La flèche traverse un jambon, et après un silence on coupe le jambon. « C'est l'arc de Wynn Hollis, la braconnière, dit quelqu'un, gentiment. Il n'a jamais aimé qu'on fasse le malin. »",
+              "critical-failure": "La flèche traverse le chapeau du maître de maison, qui le portait. Wynn Hollis, crie-t-il, au moins, ne ratait jamais ! Elle était braconnière, c'était son arc, et la compagnie n'est plus la bienvenue dans les relais de chasse."
+            },
+            "b": {
+              "auto": "Après le verre vient une chaise, et après la chaise un nom : Wynn Hollis, braconnière. Personne ne l'a jamais prise. Quand quelqu'un demande pourquoi toutes ces encoches, personne ne répond. Chacun regarde dans son verre."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Derrière la porte fermée, on recommence à compter, à voix basse.",
+        "success": "Derrière la porte fermée, on recommence à compter, à voix basse.",
+        "failure": "Derrière la porte fermée, on recommence à compter, à voix basse.",
+        "critical-failure": "Derrière la porte fermée, on recommence à compter, à voix basse.",
+        "auto": "Derrière la porte fermée, on recommence à compter, à voix basse."
+      }
+    },
+    "relic-notched-bow-2": {
+      "nodes": {
+        "start": {
+          "text": "Dans un chêne creux, il y a une boîte en fer, et dans la boîte un carnet. « Deux du mois. Un gros, sur la crête, tout seul, il mangeait une pomme. Encoche. » Il y en a des pages. Il ne s'agit pas de cerfs.",
+          "options": {
+            "a": "Comparer le carnet et les encoches",
+            "b": "Aller droit à la dernière page"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} retrouve le gros à la pomme bien des pages plus loin, plus vieux, puis encore, avec des petits-enfants. Elle tendait, visait, les tenait, et baissait son arc : une encoche pour chacun d'épargné. En marge, elle les décrivait si bien qu'on reconnaît un des ennemis d'aujourd'hui.",
+              "success": "« Je l'avais, laissé partir, encoche » : c'est écrit partout. Il suffisait de tourner la page, s'aperçoit {actor}. L'arc compte les hommes qu'elle aurait pu tuer, et qu'elle n'a pas tués.",
+              "failure": "Elle écrivait en marchant, et cela se voit. {actor} a de l'encre sur le nez quand cela prend enfin un sens : ce ne sont pas ceux qu'elle a tirés. Ce sont ceux qu'elle a laissés partir.",
+              "critical-failure": "Il y a aussi des abeilles, dans le chêne creux. {actor} lit le carnet en courant, puis sous l'eau, et c'est là que tout s'éclaire : une encoche pour chaque homme épargné."
+            },
+            "b": {
+              "auto": "« Encore le garde, il chantait », dit une ligne. « Je l'avais au chapeau, et puis non. » Et plus bas : « Ils rentrent tous chez eux, et aucun ne le sait. » Elle comptait ceux qu'elle laissait vivre."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La boîte retourne dans le chêne. Les abeilles s'occupent du reste.",
+        "success": "La boîte retourne dans le chêne. Les abeilles s'occupent du reste.",
+        "failure": "La boîte retourne dans le chêne. Les abeilles s'occupent du reste.",
+        "critical-failure": "La boîte retourne dans le chêne. Les abeilles s'occupent du reste.",
+        "auto": "La boîte retourne dans le chêne. Les abeilles s'occupent du reste."
+      }
+    },
+    "relic-notched-bow-3": {
+      "nodes": {
+        "start": {
+          "text": "Un vieux garde-chasse est assis au beau milieu du sentier, son chapeau sur les genoux. Le chapeau a un trou. Il attend cet arc depuis longtemps, dit-il, et il aimerait bien savoir comment on va le tuer. Il n'a pas l'air d'en vouloir à qui que ce soit.",
+          "options": {
+            "a": "Lui expliquer les encoches",
+            "b": "S'asseoir à côté de lui"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Il rit à en tousser, puis il cherche les siennes, et {actor} les lui trouve : il y en a toute une rangée. Il emmène tout le monde chez lui, et décroche le bon jambon. Puis il chante, et il chante en effet très fort.",
+              "success": "Il l'a poursuivie pendant vingt ans, et le chapeau en témoigne. Quand il comprend, il le remet, lentement. Il voudrait finir la dernière encoche pour elle, dit-il, puisqu'on a dû l'interrompre.",
+              "failure": "« Vingt ans que je lui ai couru après, dit-il en tournant et retournant le chapeau. Elle me l'aurait dit. » Mais il demande ce que la compagnie compte faire de l'arc, et il le demande deux fois.",
+              "critical-failure": "{actor} dit « épargné », et il entend « épervier ». Vingt ans de poursuite ne l'ont pas mis de bonne humeur. Avant de comprendre qu'elle aurait pu le tuer n'importe quel jour, il a le temps de se plaindre à toute la forêt."
+            },
+            "b": {
+              "auto": "Au bout d'un moment, il passe un doigt dans le trou. « Fallait être fort, dit-il, pour avoir le chapeau et rien d'autre. » Puis il s'arrête, et il comprend, tout seul. Il voudrait bien avoir l'arc, juste pour le remercier."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "On l'entend chanter longtemps. Wynn Hollis était très patiente.",
+        "success": "On l'entend chanter longtemps. Wynn Hollis était très patiente.",
+        "failure": "On l'entend chanter longtemps. Wynn Hollis était très patiente.",
+        "critical-failure": "On l'entend chanter longtemps. Wynn Hollis était très patiente.",
+        "auto": "On l'entend chanter longtemps. Wynn Hollis était très patiente."
+      }
+    },
+    "relic-notched-bow-choice": {
+      "nodes": {
+        "start": {
+          "text": "Le garde-chasse a mené la compagnie à une clairière, et à une croix sans nom, dont il s'occupe. Là repose Wynn Hollis, la braconnière qu'il a poursuivie vingt ans, et qui taillait une encoche dans son arc chaque fois qu'elle le laissait vivre. Il a son couteau, pour la dernière. Deux jeunes nobles à cheval ont eu vent de l'affaire, et voudraient bien avoir l'arc qui en a tué autant.",
+          "options": {
+            "keep": "Garder {theRelic}",
+            "give": "Lui tendre l'arc",
+            "destroy": "Détruire {theRelic}",
+            "pass": "Le confier au relais, au-dessus de la poutre"
+          },
+          "outcomes": {
+            "keep": {
+              "auto": "Il finit l'encoche, et rend l'arc à {actor}. « Il reste de la place, dit-il, en cherchant bien. » Dès lors il se tend plus doucement, et ne tremble plus du tout au moment de ne pas tirer."
+            },
+            "give": {
+              "auto": "Il finit l'encoche, et y passe un long moment. Puis il vise le chapeau du premier noble, et baisse l'arc. Les deux cavaliers s'en vont très poliment. Il rit comme un gamin, et donne à {actor} vingt ans de primes, qu'il n'avait jamais pu toucher."
+            },
+            "destroy": {
+              "auto": "{actor} casse l'arc sur son genou, avec un bruit de bois mort. Le garde plante les deux moitiés près de la croix. « L'if, ça reprend », dit-il. Ce n'est pas certain, mais personne ne discute."
+            },
+            "pass": {
+              "auto": "On le suspend au-dessus de la poutre, avec les deux flèches. Un gamin demande combien il en a tué, et le plus vieux regarde {actor}. « Aucun », dit-il. Il y a un silence, et ce n'est pas le même que la dernière fois."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Dans la clairière, quelqu'un chante faux, et personne ne tire."
+      }
+    },
+    "relic-patched-cloak-1": {
+      "nodes": {
+        "start": {
+          "text": "À un poste de frontière, un garde tâte la cape entre deux doigts. Il devient très rouge. Puis il crie que tout est en règle, alors qu'il n'a fouillé personne, et va regarder la montagne. De dos, ses oreilles sont encore rouges.",
+          "options": {
+            "a": "Chercher ce qu'il a trouvé",
+            "b": "Passer avant qu'il ne change d'avis"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Sous le col, il y a une pièce bleue avec une étoile mal cousue, et le garde a la même étoile sur son mouchoir. « C'est la cape de la mère Quille, j'avais sept ans », souffle-t-il à {actor}. Désormais tout le poste saluera la compagnie, en regardant ailleurs.",
+              "success": "Il y a une pièce bleue, avec une étoile de travers, et {actor} la lui montre sans un mot. « La mère Quille passait avec ça sur le dos, dit le garde à la montagne. Je ne peux pas vous dire ce qu'elle avait dessous. »",
+              "failure": "{actor} retourne la cape dans tous les sens et ne trouve que des miettes. Le garde n'y tient plus : qu'on laisse les poches de la mère Quille tranquilles ! Puis il a l'air de vouloir n'avoir rien dit.",
+              "critical-failure": "{actor} lui demande tout haut ce qui ne va pas, devant son capitaine. Le garde doit fouiller tout le monde pour de bon, jusqu'aux bottes, et la file s'en souviendra. Il marmonne le nom en vidant le dernier sac : la mère Quille."
+            },
+            "b": {
+              "auto": "Il rattrape la compagnie au tournant, hors d'haleine, sans son casque. « Elle est à la mère Quille, prenez-en soin, dit-il. Elle nous donnait à manger par les poches. » Et il repart en courant."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Derrière la compagnie, la barrière se baisse devant quelqu'un d'autre.",
+        "success": "Derrière la compagnie, la barrière se baisse devant quelqu'un d'autre.",
+        "failure": "Derrière la compagnie, la barrière se baisse devant quelqu'un d'autre.",
+        "critical-failure": "Derrière la compagnie, la barrière se baisse devant quelqu'un d'autre.",
+        "auto": "Derrière la compagnie, la barrière se baisse devant quelqu'un d'autre."
+      }
+    },
+    "relic-patched-cloak-2": {
+      "nodes": {
+        "start": {
+          "text": "Un tailleur demande à voir la cape de près. Il compte les pièces, et ses lèvres bougent. Il ne compte pas des pièces. Il dit des prénoms.",
+          "options": {
+            "a": "Se glisser dessous, pour voir",
+            "b": "Lui demander les prénoms"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Dessous on n'entend presque plus rien, et il y a de la place pour trois, à condition d'être petit. Elle faisait passer des enfants, loin de la guerre, deux par deux. Dans la doublure, {actor} sent un papier plié : les routes qu'elle évitait, et pourquoi, et cela vaut encore.",
+              "success": "{actor} disparaît si bien que le tailleur y plante une épingle. Elle était faite pour cela : des enfants passaient la frontière dessous, loin de la guerre. Chacun cousait une pièce en arrivant, et la verte est de lui.",
+              "failure": "{actor} dépasse des deux bouts. C'est pour des enfants, dit le tailleur, gêné : ils passaient dessous, et après, chacun cousait sa pièce. Le cou reste raide un bon moment.",
+              "critical-failure": "{actor} se prend les pieds dans l'ourlet, et emporte trois mannequins et la robe d'une duchesse. Pendant qu'on recoud tout, le tailleur raconte : des enfants passaient dessous, loin de la guerre, et chacun ajoutait une pièce."
+            },
+            "b": {
+              "auto": "Il les donne, tous, dans l'ordre, en montrant les pièces. Arrivé à la verte, il dit « moi ». Elle leur faisait passer la frontière deux par deux, loin de la guerre, et les faisait coudre en arrivant, pour occuper leurs mains."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Le tailleur a glissé un biscuit dans chaque poche. Il paraît que cela se fait.",
+        "success": "Le tailleur a glissé un biscuit dans chaque poche. Il paraît que cela se fait.",
+        "failure": "Le tailleur a glissé un biscuit dans chaque poche. Il paraît que cela se fait.",
+        "critical-failure": "Le tailleur a glissé un biscuit dans chaque poche. Il paraît que cela se fait.",
+        "auto": "Le tailleur a glissé un biscuit dans chaque poche. Il paraît que cela se fait."
+      }
+    },
+    "relic-patched-cloak-3": {
+      "nodes": {
+        "start": {
+          "text": "Une jeune femme est assise au bord de la route, et raccommode un manteau d'enfant. On ne voit pas d'enfant. Elle ne lève pas les yeux. « On en met encore combien, dessous ? » demande-t-elle.",
+          "options": {
+            "a": "Trouver l'enfant sans avoir l'air de chercher",
+            "b": "Vider les poches pour les orties"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Ils sont plusieurs, dans le fossé, et très doués, et {actor} pose seulement le pain sur le bord. La jeune femme le regarde disparaître, et se décide : elle a pris la suite de la mère Quille. Elle a une grotte, des couvertures, et de la soupe.",
+              "success": "Une touffe d'orties éternue, {actor} lui dit « à vos souhaits », et la jeune femme sourit presque. Elle est la dernière à être passée sous cette cape. Maintenant c'est elle qui fait passer les autres, et elle n'a que son propre manteau.",
+              "failure": "{actor} regarde le fossé un instant de trop. La jeune femme se lève, siffle, et tout le fossé la suit dans le bois. Elle lui servirait, dit-elle par-dessus l'épaule : c'est elle qui les fait passer, maintenant.",
+              "critical-failure": "{actor} dit tout haut qu'il y a des enfants dans le fossé, et une patrouille se retourne. Il faut beaucoup mentir pour rattraper cela, et la compagnie n'en sort pas grandie. C'est elle qui les fait passer, maintenant, dit-elle, très pâle, et elle en a plus besoin qu'eux."
+            },
+            "b": {
+              "auto": "Des biscuits, des miettes, une pomme. De petites mains sortent des orties, et disent merci. La jeune femme renfile son aiguille. C'est elle qui les fait passer, depuis que la mère Quille n'a plus de genoux, et sans la cape cela se fait mal."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Quand la compagnie se retourne, il n'y a plus personne au bord de la route, ni dans le fossé.",
+        "success": "Quand la compagnie se retourne, il n'y a plus personne au bord de la route, ni dans le fossé.",
+        "failure": "Quand la compagnie se retourne, il n'y a plus personne au bord de la route, ni dans le fossé.",
+        "critical-failure": "Quand la compagnie se retourne, il n'y a plus personne au bord de la route, ni dans le fossé.",
+        "auto": "Quand la compagnie se retourne, il n'y a plus personne au bord de la route, ni dans le fossé."
+      }
+    },
+    "relic-patched-cloak-choice": {
+      "nodes": {
+        "start": {
+          "text": "La frontière est au bas de la pente, avec ses torches. La jeune femme qui fait passer les enfants en a six, cette fois, et seulement son propre manteau. La mère Quille a porté toute une génération de l'autre côté sous cette cape, loin de la guerre, et elle-même était la dernière. Elle ne redemande pas. Un contrebandier assis sur ses tonneaux dit qu'il sait ce que vaut une chose pareille, pour l'eau-de-vie.",
+          "options": {
+            "keep": "Garder {theRelic}",
+            "give": "La lui mettre sur les épaules",
+            "destroy": "Détruire {theRelic}",
+            "pass": "La rapporter à la vieille mère Quille"
+          },
+          "outcomes": {
+            "keep": {
+              "auto": "{actor} les fait descendre sous la cape, deux par deux, et remonte chaque fois. La plus petite a cousu une pièce en attendant : elle est jaune, et de travers. Jamais la cape n'a si bien caché son monde."
+            },
+            "give": {
+              "auto": "Elle ne dit pas merci. Elle compte les têtes, soulève un pan, et il n'y a plus personne. Plus tard, de l'autre côté, une lumière bouge six fois. Le contrebandier se mouche, et paie le spectacle à {actor} d'un petit tonneau, qui se vend bien."
+            },
+            "destroy": {
+              "auto": "{actor} la découd, tout entière, et chacun aide. Cela fait six petits manteaux, avec de quoi grandir. Ils passent la porte par la route, en se tenant la main, au milieu d'une noce, et personne ne les regarde. Il n'y aura plus de cape à voler."
+            },
+            "pass": {
+              "auto": "La mère Quille est près de son poêle, une couverture sur les genoux. Elle respire la cape, vérifie les poches, et gronde {actor} pour les miettes : il n'y en a pas assez. Les six enfants mangent derrière elle. Elle dit qu'elle verra bien à qui la donner ensuite."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Sur la pente, il y a de petites traces de pas, qui ne font que descendre.",
+        "pass": {
+          "auto": "Derrière la fenêtre, quelqu'un compte déjà les points."
+        }
+      }
+    },
+    "relic-warm-staff-1": {
+      "nodes": {
+        "start": {
+          "text": "Un charbonnier sait tout ce qu'il y a à savoir sur le bois brûlé. Il prend le bâton, le renifle, le lèche, et le rend. « Ça n'a pas brûlé, dit-il. Ça a bu. »",
+          "options": {
+            "a": "Demander au feu d'en dire plus",
+            "b": "Lui demander qui boit le feu"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} approche le bâton de la meule, et les flammes s'inclinent, toutes, du même côté. Elles faisaient ça pour Sela Brandt, dit le charbonnier en ôtant sa casquette : la sorcière du feu. Il le racontera à toutes les meules de la forêt.",
+              "success": "Les braises soufflent un nom, et {actor} le répète : Sela. « Brandt, ajoute le charbonnier, comme on finit la phrase de quelqu'un. Une sorcière, pour les feux, et on l'appelait quand ça nous échappait. »",
+              "failure": "La meule tousse, et {actor} y laisse ses sourcils. « Elle dit que c'est à Sela Brandt, la sorcière du feu, traduit le charbonnier, qui n'en a plus depuis des années. Ils l'aiment bien, les feux. »",
+              "critical-failure": "Le feu vient le dire en personne. {actor} garde le bâton et se brûle le bras, et le charbonnier y met du beurre. Il est à Sela Brandt, la sorcière du feu, explique-t-il, et avec elle, ils étaient polis."
+            },
+            "b": {
+              "auto": "« Personne, sauf Sela Brandt, dit-il. Une petite femme, avec de la toux. Elle plantait ça en terre, et le feu y entrait. » Il repose la main sur le bâton, juste pour la réchauffer."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Derrière la compagnie, la meule fume bien droit, comme si elle se tenait bien.",
+        "success": "Derrière la compagnie, la meule fume bien droit, comme si elle se tenait bien.",
+        "failure": "Derrière la compagnie, la meule fume bien droit, comme si elle se tenait bien.",
+        "critical-failure": "Derrière la compagnie, la meule fume bien droit, comme si elle se tenait bien.",
+        "auto": "Derrière la compagnie, la meule fume bien droit, comme si elle se tenait bien."
+      }
+    },
+    "relic-warm-staff-2": {
+      "nodes": {
+        "start": {
+          "text": "Dans le jardin d'une guérisseuse, le bâton se met à bourdonner. La guérisseuse écoute, la tête penchée, puis pose son arrosoir. « Il y a une ville, là-dedans », dit-elle. Elle n'a pas l'air d'avoir peur, seulement d'être curieuse.",
+          "options": {
+            "a": "Écouter avec elle, le front contre le bois",
+            "b": "L'arroser"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Des cloches, puis toute une rue qui crie, et {actor} voit la chose : le grand feu d'Orvane, les portes fermées. Sela Brandt a planté son bâton sur la place et a tout bu, les toits, le ciel et le reste. Elle a vu aussi qui avait fermé les portes, et {actor} le voit avec elle.",
+              "success": "{actor} entend des cloches, puis un grondement, et puis une petite toux. Une ville brûlait, et elle a bu le feu, en entier, d'un trait. Il est toujours dedans, et c'est lui qui tient le bois au chaud.",
+              "failure": "Il y a tant de bruit : pendant des heures, {actor} n'entend plus rien. La guérisseuse l'écrit sur une ardoise : elle a bu le feu de toute une ville. Il est dedans, ne pas laisser tomber.",
+              "critical-failure": "{actor} appuie trop fort, et le bâton a un hoquet. Cela coûte ses laitues à la guérisseuse. Dans la vapeur, on voit un instant une ville en flammes, une petite femme qui boit, et puis plus qu'une ville."
+            },
+            "b": {
+              "auto": "Il soupire, comme un cheval, et la guérisseuse hoche la tête. « Sela Brandt a bu le feu d'Orvane, quand les portes étaient fermées, toute la ville, dit-elle. Elle a toussé trois jours, et puis elle a cessé de tousser. » Elle l'arrose encore."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Un rang de pois a fleuri, le long du chemin qu'a pris le bâton.",
+        "success": "Un rang de pois a fleuri, le long du chemin qu'a pris le bâton.",
+        "failure": "Un rang de pois a fleuri, le long du chemin qu'a pris le bâton.",
+        "critical-failure": "Un rang de pois a fleuri, le long du chemin qu'a pris le bâton.",
+        "auto": "Un rang de pois a fleuri, le long du chemin qu'a pris le bâton."
+      }
+    },
+    "relic-warm-staff-3": {
+      "nodes": {
+        "start": {
+          "text": "Trois personnes en habits du dimanche ont fait une longue route à pied : une mairesse, une nonne et un ramoneur. Elles ont un discours, un coussin, et ne sont pas d'accord sur qui doit commencer. Sur le coussin, il y a un creux, long et étroit. Elles regardent toutes le bâton.",
+          "options": {
+            "a": "Les faire parler chacun à son tour",
+            "b": "Écouter tout le discours"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} commence par le ramoneur, qui parle le moins : la ville qui n'a pas brûlé s'appelle Orvane. Elle a une place, un trou au milieu, et veut le bâton pour l'y remettre. Ils avaient aussi apporté de l'argent, au cas où, et ils le laissent, de soulagement.",
+              "success": "Ils viennent d'Orvane, qui n'a pas brûlé. Il y a toujours le trou, sur la place, là où elle l'avait planté, et les enfants y mettent des fleurs. Un trou, c'est peu, dit la mairesse, et ils voudraient le bâton.",
+              "failure": "Ils commencent tous ensemble, puis s'arrêtent tous. C'est le coussin qui l'explique le mieux, en fil d'or : il est pour le bâton, « À Sela Brandt, la ville d'Orvane ». Ils reviendront, quand ils auront répété.",
+              "critical-failure": "{actor} propose de participer aux frais, par politesse, et ils prennent cela au mot : le voyage, le coussin, les chapeaux. La ville qui n'a pas brûlé veut le bâton, et compte ses sous."
+            },
+            "b": {
+              "auto": "Il dure. Il y a beaucoup de « considérant ». Il en ressort que la ville d'Orvane n'a pas brûlé, qu'elle sait à qui elle le doit, et qu'il y a un trou sur sa place, là où était planté le bâton."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "On les entend s'exercer sur la route, tous les trois, en même temps.",
+        "success": "On les entend s'exercer sur la route, tous les trois, en même temps.",
+        "failure": "On les entend s'exercer sur la route, tous les trois, en même temps.",
+        "critical-failure": "On les entend s'exercer sur la route, tous les trois, en même temps.",
+        "auto": "On les entend s'exercer sur la route, tous les trois, en même temps."
+      }
+    },
+    "relic-warm-staff-choice": {
+      "nodes": {
+        "start": {
+          "text": "La place d'Orvane est pleine de monde, et personne ne fait de bruit. Au milieu, il y a un trou, avec des fleurs autour. C'est ici que Sela Brandt a planté ce bâton et bu le feu de toute la ville, et elle en est morte. Le bâton est chaud, maintenant, presque trop pour la main. Un incendiaire de métier, bien habillé, fait remarquer à {actor} qu'il y a toute une ville là-dedans, et qu'on pourrait la lâcher ailleurs.",
+          "options": {
+            "keep": "Garder {theRelic}",
+            "give": "Le planter dans le trou, sur la place",
+            "destroy": "Détruire {theRelic}",
+            "pass": "Le confier à la guérisseuse au jardin"
+          },
+          "outcomes": {
+            "keep": {
+              "auto": "{actor} le plante, attend, et le retire. Dans le trou il reste une petite flamme, très sage, et toute la place vient y allumer ses lampes. Le bâton reste avec {actor}, plus léger, et plus prompt à obéir."
+            },
+            "give": {
+              "auto": "Il y entre comme s'il n'en était jamais sorti. Une feuille sort tout en haut, puis une autre. La mairesse lâche son discours. Plus personne à Orvane n'aura besoin d'acheter du bois, et la ville fait cadeau à {actor} de ce qu'elle économise."
+            },
+            "destroy": {
+              "auto": "{actor} le brise au-dessus de la fontaine. Le feu sort d'un seul coup, droit vers le ciel, et pendant un instant il y a là-haut une ville en flammes, très belle, qui ne brûle personne. Puis elle s'éteint. Quelqu'un toussote, et ce n'est personne sur la place."
+            },
+            "pass": {
+              "auto": "La guérisseuse le cale entre les pois et les haricots. « Il lui faut de l'humide, dit-elle à {actor}, et qu'on lui parle. » Il bourdonne. À Orvane on est déçu, puis on envoie des graines à la guérisseuse."
+            }
+          }
+        }
+      },
+      "exits": {
+        "auto": "Toutes les cheminées d'Orvane fument ensemble, doucement."
+      }
+    },
+    "relic-find-cart": {
+      "nodes": {
+        "start": {
+          "text": "Une charrette est couchée sur le flanc, depuis des années : une haie a poussé à travers une roue. Personne n'a touché au chargement, ce qui est bizarre. Parmi les caisses pourries, il y en a une bonne, clouée de tous les côtés. Quelqu'un a écrit à la craie sur le couvercle : « Pas à moi. »",
+          "options": {
+            "a": "Forcer le couvercle",
+            "b": "La laisser : c'est écrit dessus"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Le couvercle vient d'un seul morceau, et {actor} le met de côté pour en faire une table. Dedans, dans de la bonne paille : {aRelic}. Il y a aussi quelques pièces au fond, pour qui s'est donné la peine.",
+              "success": "Le dernier clou cède avec un soupir. Dans la paille : {aRelic}, et rien d'autre. {actor} regarde si personne ne rit derrière la haie.",
+              "failure": "La caisse a été clouée par quelqu'un de décidé. {actor} y casse un bon bâton, puis un moins bon, et elle ne cède qu'à la nuit. Dans la paille : {aRelic}.",
+              "critical-failure": "La charrette choisit ce moment pour finir de verser. {actor} retire son bras à temps, ou presque, et la caisse glisse au fond du ravin, hors d'atteinte."
+            },
+            "b": {
+              "auto": "Si elle n'est pas à eux, elle n'est pas à la compagnie non plus. Quelqu'un redresse quand même la caisse, pour qu'elle attende à son aise."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La haie se referme derrière la compagnie comme une porte.",
+        "success": "La haie se referme derrière la compagnie comme une porte.",
+        "failure": "La haie se referme derrière la compagnie comme une porte.",
+        "critical-failure": "La haie se referme derrière la compagnie comme une porte.",
+        "auto": "La haie se referme derrière la compagnie comme une porte."
+      }
+    },
+    "relic-find-pedlar": {
+      "nodes": {
+        "start": {
+          "text": "Un colporteur a étalé tout ce qu'il a sur une couverture, et tout a un prix, sauf un paquet poussé au bord du pied. Les clients le contournent. Il ne veut pas en parler. En revanche, il perdrait volontiers aux dés.",
+          "options": {
+            "a": "Jouer le paquet aux dés",
+            "b": "Lui acheter autre chose"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Il perd avec beaucoup d'application, puis il perd aussi ses pièces, de soulagement. Dans le paquet, il y a {aRelic}. Jamais {actor} n'avait vu quelqu'un si content d'être ruiné.",
+              "success": "Il lance mal exprès, et {actor} fait semblant de ne rien voir. Dans le paquet, il y a {aRelic}. Il replie sa couverture avant que quelqu'un ne change d'avis.",
+              "failure": "Il fait tout pour perdre, et gagne à chaque lancer. {actor} paie, et il s'excuse. Puis il glisse quand même le paquet dans les sacs, et se sauve : dedans, il y a {aRelic}.",
+              "critical-failure": "Il gagne, gagne encore, et fond en larmes. On s'attroupe. {actor} lui laisse une bourse pleine et ce maudit paquet, qu'il repousse du pied."
+            },
+            "b": {
+              "auto": "Il vend à la compagnie des fruits secs très convenables. Il offre la ficelle, le sac et ses bons vœux, mais pas un mot sur le paquet."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Quand la compagnie se retourne, le colporteur est déjà loin, et il marche d'un pas léger.",
+        "success": "Quand la compagnie se retourne, le colporteur est déjà loin, et il marche d'un pas léger.",
+        "failure": "Quand la compagnie se retourne, le colporteur est déjà loin, et il marche d'un pas léger.",
+        "critical-failure": "Quand la compagnie se retourne, le colporteur est déjà loin, et il marche d'un pas léger.",
+        "auto": "Quand la compagnie se retourne, le colporteur est déjà loin, et il marche d'un pas léger."
+      }
+    },
+    "relic-find-notary": {
+      "nodes": {
+        "start": {
+          "text": "Un coursier de notaire cherche quelqu'un depuis si longtemps qu'on a ressemelé ses bottes trois fois. Le nom sur son colis a été lavé par la pluie. Il reste la description : « quelqu'un en voyage, qui saura quoi en faire ». Il regarde la compagnie avec ce qui lui reste d'espoir.",
+          "options": {
+            "a": "Être la personne qu'il cherche",
+            "b": "Lui dire la vérité"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} lui demande ce qui l'a retardé. Il en pleurerait. Il fait signer le reçu, remet le colis et le reste de ses provisions, et rentre chez lui : dans le papier, il y a {aRelic}.",
+              "success": "« Je saurai peut-être quoi en faire », dit {actor}, et ce n'est même pas un mensonge. Le coursier décide que cela suffira. Dans le papier, il y a {aRelic}.",
+              "failure": "Il pose une question, une seule, sur une tante. {actor} se trompe de tante. Il soupire, regarde ses bottes, et donne son prix pour fermer les yeux : dans le papier, il y a {aRelic}.",
+              "critical-failure": "Il y croit si bien qu'il commence à lire le testament tout haut. Il y a des dettes, et du monde pour écouter. Il faut longtemps pour ne plus être de la famille, et la compagnie sort par-derrière."
+            },
+            "b": {
+              "auto": "Il hoche la tête. Il s'en doutait. Il est si touché qu'on lui ait dit la vérité qu'il parle en bien de la compagnie à toutes les portes où il frappe."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "On entend encore ses bottes un moment, puis elles aussi se fatiguent.",
+        "success": "On entend encore ses bottes un moment, puis elles aussi se fatiguent.",
+        "failure": "On entend encore ses bottes un moment, puis elles aussi se fatiguent.",
+        "critical-failure": "On entend encore ses bottes un moment, puis elles aussi se fatiguent.",
+        "auto": "On entend encore ses bottes un moment, puis elles aussi se fatiguent."
+      }
+    },
+    "relic-find-well": {
+      "nodes": {
+        "start": {
+          "text": "Un puits de village a été fermé par une dalle, et la dalle par une chaîne. Les gens vont chercher leur eau bien plus loin. Ils disent que ce puits n'a rien. Ils disent aussi qu'on y a jeté quelque chose, un jour, pour ne plus l'avoir à la maison.",
+          "options": {
+            "a": "Descendre au bout d'une corde",
+            "b": "Ne pas toucher au puits"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} touche le fond, tâtonne, et remonte avec un drôle d'objet : {aRelic}. Presque aussitôt l'eau redevient claire. Le village tire un premier seau, et boit à la santé de la compagnie.",
+              "success": "Au fond, il fait froid, et tout est très silencieux. {actor} tire deux fois sur la corde, et remonte avec un drôle d'objet : {aRelic}. Les gens reculent, poliment.",
+              "failure": "La corde est trop courte, à la hauteur d'une personne près, et {actor} doit la lâcher. Il faut le reste du jour, et toutes les ceintures de la compagnie, pour remonter avec un drôle d'objet : {aRelic}.",
+              "critical-failure": "Le bord du puits s'effrite, et {actor} fait la fin du trajet un peu vite. Le fond est dur, et vide. Le village referme tout, avec une seconde chaîne."
+            },
+            "b": {
+              "auto": "On ne ferme pas un puits pour s'amuser. La compagnie aide à porter l'eau des dernières maisons, et on la paie en pain."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "De la dernière maison, quelqu'un suit la compagnie des yeux jusqu'au bout.",
+        "success": "De la dernière maison, quelqu'un suit la compagnie des yeux jusqu'au bout.",
+        "failure": "De la dernière maison, quelqu'un suit la compagnie des yeux jusqu'au bout.",
+        "critical-failure": "De la dernière maison, quelqu'un suit la compagnie des yeux jusqu'au bout.",
+        "auto": "De la dernière maison, quelqu'un suit la compagnie des yeux jusqu'au bout."
+      }
+    },
+    "relic-kept-visit": {
+      "nodes": {
+        "start": {
+          "text": "{Seeker} attend au bord de la route, après un long chemin. Ce n'est pas pour redemander. C'est seulement pour revoir {theRelic}, une fois encore, et pour voir qui s'en sert. Il y a un silence, et c'est à {actor} de le remplir.",
+          "options": {
+            "a": "Raconter ce qu'on en a fait depuis",
+            "b": "Le temps d'un instant, tendre l'objet"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} raconte tout, sans rien embellir, y compris la fois où cela a failli finir dans un fossé. On rit, puis on hoche longuement la tête. On saura partout en quelles mains se trouve {theRelic}.",
+              "success": "L'histoire tient debout, et elle est plutôt bonne. Il y a des questions, précises, et {actor} a les réponses. À la fin, il ne reste rien à dire, et c'est ce qu'on espérait.",
+              "failure": "{actor} cherche un beau geste à raconter, et n'en trouve pas à temps. Le silence revient, et s'installe. « Je vois », dit-on seulement.",
+              "critical-failure": "{actor} dit « ce n'est qu'un objet ». Il aurait mieux valu se taire. Cette phrase fera le tour du pays, à pied, et elle arrivera la première."
+            },
+            "b": {
+              "auto": "L'objet passe un moment dans d'autres mains, qui le tournent, le soupèsent. Puis il revient. La compagnie partage son repas, et personne n'est pressé de repartir."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Au tournant, il y a un signe de la main. On ne sait pas bien à qui il s'adresse.",
+        "success": "Au tournant, il y a un signe de la main. On ne sait pas bien à qui il s'adresse.",
+        "failure": "Au tournant, il y a un signe de la main. On ne sait pas bien à qui il s'adresse.",
+        "critical-failure": "Au tournant, il y a un signe de la main. On ne sait pas bien à qui il s'adresse.",
+        "auto": "Au tournant, il y a un signe de la main. On ne sait pas bien à qui il s'adresse."
+      }
+    },
+    "relic-kept-monks": {
+      "nodes": {
+        "start": {
+          "text": "Deux pèlerins marchent avec la compagnie depuis le dernier carrefour. Ils prient à de drôles de moments, et jamais la même prière. Ils ont beaucoup d'admiration pour {theRelic}. L'un d'eux demande à {actor}, très doucement, combien cela pèse.",
+          "options": {
+            "a": "Surveiller leurs mains",
+            "b": "Leur confier un sac bien lourd"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Il y a quatre mains, et l'une est déjà dans le sac. {actor} l'attrape par le poignet et la secoue : il en tombe des bourses, qui ne sont pas à des pèlerins. Ils s'en vont sans demander de bénédiction.",
+              "success": "{actor} change le sac d'épaule juste au bon moment. Une main se referme sur le vide. Les deux pèlerins se rappellent un sanctuaire à voir absolument, dans l'autre sens.",
+              "failure": "{actor} surveille le mauvais pendant tout le chemin. Quand l'autre prend congé, il est nettement plus gros qu'avant. Ce n'était que le pain, heureusement.",
+              "critical-failure": "Ils comptaient bien qu'on les surveille. {actor} fixe leurs mains, et pendant ce temps la bourse s'en va par un pied. Reste ceci : {theRelic} est toujours là, et c'est une maigre consolation."
+            },
+            "b": {
+              "auto": "On leur confie le sac des casseroles, avec un clin d'œil. Ils courent très bien, pour des pèlerins. La compagnie retrouve les casseroles un peu plus loin, puis une sandale, puis plus rien."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Quelqu'un propose de dire une prière. Personne ne s'en rappelle une.",
+        "success": "Quelqu'un propose de dire une prière. Personne ne s'en rappelle une.",
+        "failure": "Quelqu'un propose de dire une prière. Personne ne s'en rappelle une.",
+        "critical-failure": "Quelqu'un propose de dire une prière. Personne ne s'en rappelle une.",
+        "auto": "Quelqu'un propose de dire une prière. Personne ne s'en rappelle une."
+      }
+    },
+    "relic-returned-welcome": {
+      "nodes": {
+        "start": {
+          "text": "À la porte d'une ferme, on demande à la compagnie qui elle est, et elle répond. La porte se ferme, puis s'ouvre en grand. Il paraît qu'on a vu passer {seeker}, et que tout le monde ici connaît l'histoire. On a déjà mis des assiettes, et on veut savoir comment allait {theRelic}.",
+          "options": {
+            "a": "La raconter encore, depuis le début",
+            "b": "S'asseoir et manger"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} la raconte comme elle s'est passée, et la grand-mère corrige les détails. Quand c'est fini, on veut payer d'une autre histoire. Il y est question de quelqu'un que la compagnie recherche.",
+              "success": "Les enfants demandent la fin deux fois. Un voisin, venu pour du sel, reste, et laisse échapper une chose utile sur la route. {actor} n'a même pas eu à demander.",
+              "failure": "La version qu'on raconte ici est meilleure : il y a un orage dedans. {actor} ne fait pas le poids. On est gentil, et on ressert de la soupe.",
+              "critical-failure": "{actor} ajoute un dragon. Personne ici n'avait entendu parler du dragon, et la grand-mère pose sa cuillère. Dès lors, on doute aussi du reste."
+            },
+            "b": {
+              "auto": "C'est bon, et il y en a beaucoup. Quand la compagnie se lève, on a rempli les sacs, et personne ne l'avoue. Le chien l'accompagne jusqu'à la barrière."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Derrière, quelqu'un recommence déjà l'histoire.",
+        "success": "Derrière, quelqu'un recommence déjà l'histoire.",
+        "failure": "Derrière, quelqu'un recommence déjà l'histoire.",
+        "critical-failure": "Derrière, quelqu'un recommence déjà l'histoire.",
+        "auto": "Derrière, quelqu'un recommence déjà l'histoire."
+      }
+    },
+    "relic-returned-parcel": {
+      "nodes": {
+        "start": {
+          "text": "Un garçon court après la compagnie depuis des heures, un paquet sous le bras. On lui a dit de le remettre à « ceux qui l'ont rendu ». Il récite son message d'un trait : cela vient de loin, et la signature dit « {seeker} ». Puis il ajoute, parce qu'il est honnête, qu'il a mangé un des biscuits.",
+          "options": {
+            "a": "Regarder sous les biscuits",
+            "b": "Partager le paquet avec le garçon"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Sous les biscuits il y a un linge, et sous le linge {actor} trouve une bourse et une lettre. La lettre dit seulement « toujours ». On ne sait pas ce que cela veut dire, et on le sait très bien.",
+              "success": "Il y a une lettre, pliée tout petit. Elle donne des nouvelles, comme on en donne d'une cousine, et le sujet en est {theRelic}. {actor} la lit deux fois à voix haute, la seconde pour le garçon.",
+              "failure": "Sous les biscuits, il y a d'autres biscuits. {actor} va jusqu'au fond, par conscience. L'estomac s'en souviendra.",
+              "critical-failure": "{actor} déplie tout si bien que le vent emporte la lettre. Le garçon et {actor} courent après, à travers champs. Elle finit dans un ruisseau, et c'était sûrement une belle lettre."
+            },
+            "b": {
+              "auto": "Il ne dit pas non. Il raconte tout sur son village, sa sœur, et une grenouille. Il repart avec une réponse à porter, qu'il répète pour ne pas la perdre."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Il se retourne pour saluer, et rentre dans un arbre.",
+        "success": "Il se retourne pour saluer, et rentre dans un arbre.",
+        "failure": "Il se retourne pour saluer, et rentre dans un arbre.",
+        "critical-failure": "Il se retourne pour saluer, et rentre dans un arbre.",
+        "auto": "Il se retourne pour saluer, et rentre dans un arbre."
+      }
+    },
+    "relic-destroyed-buyer": {
+      "nodes": {
+        "start": {
+          "text": "Un monsieur en voiture fait arrêter la compagnie par son cocher. Il a acheté {theRelic}. Il a payé, il a un reçu, et une vitrine vide qui lui a coûté fort cher. Il aimerait qu'on lui dise que ce n'est pas vrai.",
+          "options": {
+            "a": "Lui vendre ce qu'il en reste",
+            "b": "Lui dire que c'est vrai"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} trouve un éclat au fond du sac, le regarde longtemps, et manque de ne pas le vendre. Il paie en tremblant. C'était un bout de cuillère.",
+              "success": "On lui raconte la fin, avec les gestes. Il note tout, et cela le console : une vitrine vide avec une bonne histoire, c'est encore une collection. {actor} y gagne un pourboire.",
+              "failure": "Il a une loupe, et sait s'en servir. « Ceci est un os de poulet », dit-il à {actor}. Il ne se fâche même pas, et c'est pire.",
+              "critical-failure": "Il a un avocat dans la voiture. Il est question de dommages, de verre, de velours. {actor} paie le velours, pour ne pas entendre la suite."
+            },
+            "b": {
+              "auto": "Il pâlit, remonte la vitre, puis la baisse de nouveau. Il demande si c'était beau, au moins. On lui dit que oui. Il repart plus lentement qu'il n'était venu."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "À l'arrière de la voiture, une vitrine vide se balance et brille.",
+        "success": "À l'arrière de la voiture, une vitrine vide se balance et brille.",
+        "failure": "À l'arrière de la voiture, une vitrine vide se balance et brille.",
+        "critical-failure": "À l'arrière de la voiture, une vitrine vide se balance et brille.",
+        "auto": "À l'arrière de la voiture, une vitrine vide se balance et brille."
+      }
+    },
+    "relic-destroyed-dream": {
+      "nodes": {
+        "start": {
+          "text": "Depuis la dernière halte, {actor} cherche de la main quelque chose qui n'est plus là. La main part toute seule, et se referme sur le vide. À cette place, avant, il y avait {theRelic}. Au bord du sentier, à ce moment-là, il y a une pierre plate, et de quoi s'asseoir.",
+          "options": {
+            "a": "Dire comment c'était, et en finir",
+            "b": "Mettre un caillou à la place"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Il y faut quelques phrases, et à la dernière {actor} sourit. Les autres attendaient cela sans le dire. Ensuite chacun dort comme on dort après un déménagement.",
+              "success": "{actor} décrit tout jusqu'au bout, même l'odeur. Une fois que c'est dit, c'est dit. La main reste à sa place.",
+              "failure": "Les mots ne viennent pas, ou ils viennent de travers. {actor} renonce au milieu d'une phrase. Cela reviendra, un jour, au milieu d'autre chose.",
+              "critical-failure": "{actor} refait tout le chemin, et se demande à voix haute si c'était bien. Personne ne sait. C'est une question qui pèse plus lourd que ce qu'elle remplace."
+            },
+            "b": {
+              "auto": "Quelqu'un le choisit rond, quelqu'un d'autre le trouve trop gris. On finit par en trouver un qui plaît à tout le monde. Il ne sert à rien, et {actor} le garde."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La pierre reste tiède derrière la compagnie, avec de la place pour quelqu'un d'autre.",
+        "success": "La pierre reste tiède derrière la compagnie, avec de la place pour quelqu'un d'autre.",
+        "failure": "La pierre reste tiède derrière la compagnie, avec de la place pour quelqu'un d'autre.",
+        "critical-failure": "La pierre reste tiède derrière la compagnie, avec de la place pour quelqu'un d'autre.",
+        "auto": "La pierre reste tiède derrière la compagnie, avec de la place pour quelqu'un d'autre."
+      }
+    },
+    "relic-passed-news": {
+      "nodes": {
+        "start": {
+          "text": "Deux voyageurs se disputent à une fourche, et prennent la compagnie à témoin. L'un a vu de ses yeux {theRelic}. L'autre dit que cela n'existe pas, que c'est un conte pour l'hiver. Ni l'un ni l'autre ne sait à qui il parle.",
+          "options": {
+            "a": "Leur donner raison à tous les deux",
+            "b": "Dire que c'est vrai"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} hoche si bien la tête qu'ils parlent à qui convaincra le premier. La compagnie apprend ainsi bien des choses : qui est venu voir l'objet, et qui, ce jour-là, demandait des nouvelles de la compagnie.",
+              "success": "« Cela existe, pour ceux qui l'ont vu », dit {actor}. Tous deux sont contents. Celui qui l'a vu a vu aussi autre chose en chemin, et le raconte pour rien.",
+              "failure": "Ils se retournent ensemble contre {actor}, et cela les réconcilie. Ils s'en vont bras dessus, bras dessous. La compagnie ne saura jamais si cela existe.",
+              "critical-failure": "{actor} dit un mot de trop, et ils comprennent. Toute la route le sait dès l'auberge suivante, avec une somme au bout. Désormais les gens regardent les sacs de la compagnie avant de regarder les visages."
+            },
+            "b": {
+              "auto": "Ils n'en croient rien. La compagnie en rit un bon moment, plus loin. Il y a des choses qu'on est content d'avoir faites, et que personne ne croira."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "À la fourche, la dispute a repris, à propos du temps.",
+        "success": "À la fourche, la dispute a repris, à propos du temps.",
+        "failure": "À la fourche, la dispute a repris, à propos du temps.",
+        "critical-failure": "À la fourche, la dispute a repris, à propos du temps.",
+        "auto": "À la fourche, la dispute a repris, à propos du temps."
+      }
+    },
+    "relic-passed-advice": {
+      "nodes": {
+        "start": {
+          "text": "Une très jeune messagère apporte une question, apprise par cœur. Il s'agit de ceci : {theRelic}. Ceux qui veillent dessus ne sont pas sûrs de bien faire. Faut-il montrer l'objet ? Faut-il s'en servir ? Ils ont pensé que la compagnie saurait.",
+          "options": {
+            "a": "Répondre sérieusement",
+            "b": "Lui dire qu'ils font bien"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} répond d'une seule phrase, et c'est la bonne. La messagère la répète les yeux fermés. Un jour ce sera un proverbe, et on dira d'où il vient.",
+              "success": "« Quand quelqu'un en a besoin, et pas avant », dit {actor}. Elle compte les mots sur ses doigts. Elle a la place pour tous.",
+              "failure": "{actor} commence bien, puis nuance, puis revient dessus. La messagère a l'air de plus en plus malheureuse. Elle dira que la compagnie y réfléchit.",
+              "critical-failure": "{actor} fait une plaisanterie. La messagère l'apprend par cœur, consciencieusement, et repart avant qu'on ait pu la rattraper. Là-bas, ils vont faire exactement cela."
+            },
+            "b": {
+              "auto": "Elle souffle, comme si elle retenait sa respiration depuis le départ. Elle reste pour le repas, et s'endort contre un sac. La compagnie la laisse dormir, et se repose aussi."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "On l'entend réciter longtemps, en marquant la mesure de la tête.",
+        "success": "On l'entend réciter longtemps, en marquant la mesure de la tête.",
+        "failure": "On l'entend réciter longtemps, en marquant la mesure de la tête.",
+        "critical-failure": "On l'entend réciter longtemps, en marquant la mesure de la tête.",
+        "auto": "On l'entend réciter longtemps, en marquant la mesure de la tête."
+      }
+    },
+    "relic-seen-stall": {
+      "nodes": {
+        "start": {
+          "text": "Sur un tréteau, entre une chouette empaillée et une boîte de clés, il y a {theRelic}. On a tout astiqué, et cela ne lui va pas. Le marchand n'a pas reconnu la compagnie, ou fait semblant. Il dit que cela vient d'une très vieille famille.",
+          "options": {
+            "a": "Lui parler",
+            "b": "Laisser l'objet à d'autres"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} lui raconte l'histoire de la très vieille famille, en entier. Il rougit, puis emballe l'objet lui-même. Autour, les gens applaudissent un peu.",
+              "success": "Il discute pour la forme. {actor} montre une certaine marque, à un certain endroit, que seule la compagnie pouvait connaître. Il soupire, et rend l'objet : il l'avait depuis si peu de temps.",
+              "failure": "Il a des papiers, qui sont faux, et très beaux. {actor} n'en a pas, et la chouette regarde. Il faut laisser l'objet où il est.",
+              "critical-failure": "Il crie « au vol » avant {actor}. Il s'agit seulement de commencer, et il a une bonne voix. Le temps de s'expliquer, le tréteau a disparu, chouette comprise."
+            },
+            "b": {
+              "auto": "Quelqu'un s'arrête devant, un client, et regarde l'objet comme il faut. La compagnie ne dit rien. Il y a des choses qui ne font que passer."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "La chouette regarde la compagnie partir, d'un seul œil de verre.",
+        "success": "La chouette regarde la compagnie partir, d'un seul œil de verre.",
+        "failure": "La chouette regarde la compagnie partir, d'un seul œil de verre.",
+        "critical-failure": "La chouette regarde la compagnie partir, d'un seul œil de verre.",
+        "auto": "La chouette regarde la compagnie partir, d'un seul œil de verre."
+      }
+    },
+    "relic-seen-cards": {
+      "nodes": {
+        "start": {
+          "text": "On joue aux cartes sur un tonneau, et sur le tonneau, au milieu des pièces, quelqu'un a mis {theRelic}. L'objet a déjà changé deux fois de mains depuis qu'on l'a posé là. Personne ne sait ce que c'est. Il y a un tabouret libre.",
+          "options": {
+            "a": "Prendre le tabouret",
+            "b": "Les laisser jouer"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} perd quelques mains avec beaucoup de naturel. À la suivante, tout est sur le tonneau. Tout quitte le tonneau, et chacun regarde ses doigts.",
+              "success": "La partie dure si longtemps qu'on change les chandelles. {actor} ne gagne pas grand-chose, seulement ce qu'il fallait. Les autres le remarquent à peine : ils jouaient pour les pièces.",
+              "failure": "{actor} a de bonnes cartes, et quelqu'un en a de meilleures. L'objet part dans la poche d'un inconnu. Il sifflote en s'en allant, et c'est dur à entendre.",
+              "critical-failure": "Il y avait un as de trop dans le jeu, et {actor} avait le mauvais. On renverse le tonneau, chacun ramasse ce qu'il peut. Quand le calme revient, il ne reste que le tabouret."
+            },
+            "b": {
+              "auto": "L'objet a toujours passé de main en main, après tout. La compagnie regarde un tour, puis un autre. Puis elle s'en va, sans rien de plus dans ses sacs, ni de moins."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Derrière, quelqu'un dit « coupez », et quelqu'un soupire.",
+        "success": "Derrière, quelqu'un dit « coupez », et quelqu'un soupire.",
+        "failure": "Derrière, quelqu'un dit « coupez », et quelqu'un soupire.",
+        "critical-failure": "Derrière, quelqu'un dit « coupez », et quelqu'un soupire.",
+        "auto": "Derrière, quelqu'un dit « coupez », et quelqu'un soupire."
+      }
+    },
+    "relic-seen-wedding": {
+      "nodes": {
+        "start": {
+          "text": "Une noce passe, avec des violons et un âne. Devant tout le monde, sur un coussin, comme le plus beau des cadeaux, vient {theRelic}. Le père de la mariée a acheté l'objet à un passant. Il en est si fier qu'il le montre aux arbres.",
+          "options": {
+            "a": "Dire un mot à la mariée",
+            "b": "Le leur laisser"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "Elle écoute, puis rit au point que sa couronne en tombe. Elle avait demandé des casseroles. Elle met l'objet dans les mains que lui tend {actor}, avec la moitié d'un gâteau, et dit à son père qu'il s'est envolé.",
+              "success": "Elle n'hésite pas longtemps. On ne commence pas avec une chose qui est à quelqu'un d'autre, dit-elle. {actor} fait une danse avec le père, et l'affaire est réglée.",
+              "failure": "Les violons reprennent au mauvais moment. La mariée sourit, fait oui de la tête, et n'a rien entendu. {actor} reste au bord de la route avec une fleur.",
+              "critical-failure": "{actor} le dit un peu fort, et la musique s'arrête. Une noce n'aime pas le mot « volé ». La compagnie est raccompagnée au carrefour par tous les cousins."
+            },
+            "b": {
+              "auto": "Cet objet a vu des choses plus tristes qu'une noce. La compagnie se découvre et laisse passer. On lui donne du gâteau, comme à tout le monde."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "L'âne ferme la marche. Il a des fleurs aux oreilles, et un avis.",
+        "success": "L'âne ferme la marche. Il a des fleurs aux oreilles, et un avis.",
+        "failure": "L'âne ferme la marche. Il a des fleurs aux oreilles, et un avis.",
+        "critical-failure": "L'âne ferme la marche. Il a des fleurs aux oreilles, et un avis.",
+        "auto": "L'âne ferme la marche. Il a des fleurs aux oreilles, et un avis."
+      }
+    },
+    "trace-relic-keeper": {
+      "nodes": {
+        "start": {
+          "text": "Dans cette maison, il y a un objet qu'on époussette avant tous les autres : {theRelic}. La femme qui en a la garde raconte son histoire à qui veut bien s'asseoir. Des gens de passage l'ont confié à la maison, dit-elle, et elle a gardé leur nom : {oldCompany}. Elle regarde les bottes de la compagnie, puis ses sacs. « Ce n'était pas fait pour rester à l'intérieur », ajoute-t-elle.",
+          "options": {
+            "a": "Proposer de lui rendre la route",
+            "b": "S'asseoir et écouter"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} ne promet rien, et c'est ce qu'elle attendait. Elle décroche l'objet, l'essuie une dernière fois, et lui dit : « Sois sage. » Elle le met dans les mains que tend {actor}, et toute la rue se met aux portes.",
+              "success": "Elle réfléchit le temps d'une théière. « Eux, ils auraient dit oui », décide-t-elle. {actor} repart avec l'objet, dans un torchon qu'il faudra rapporter.",
+              "failure": "Elle sourit, et c'est un non. « Pas cette fois », dit-elle à {actor}. L'objet retourne à sa place, et elle le redresse d'un doigt.",
+              "critical-failure": "{actor} tend la main trop vite. Elle y met un chiffon. Quand toute la maison est faite, du grenier à la cave, la réponse est toujours non."
+            },
+            "b": {
+              "auto": "Elle raconte bien, avec des silences aux bons endroits. Il y a là-dedans des gens qui avaient le choix, et qui ont choisi. Le thé refroidit, et personne ne s'en plaint."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "De la rue, on voit la lampe qu'elle allume devant la place de l'objet.",
+        "success": "De la rue, on voit la lampe qu'elle allume devant la place de l'objet.",
+        "failure": "De la rue, on voit la lampe qu'elle allume devant la place de l'objet.",
+        "critical-failure": "De la rue, on voit la lampe qu'elle allume devant la place de l'objet.",
+        "auto": "De la rue, on voit la lampe qu'elle allume devant la place de l'objet."
+      }
+    },
+    "trace-relic-box": {
+      "nodes": {
+        "start": {
+          "text": "Une enfant est assise sur les marches, une boîte sur les genoux, et laisse les gens regarder dedans pour rien. Dans la boîte, il y a {theRelic}. Sa famille en a la garde, parce que des gens en voyage le lui ont demandé un jour : {oldCompany}, dit le couvercle. Elle a une seule règle. Il faut d'abord dire une chose vraie.",
+          "options": {
+            "a": "Dire une chose vraie",
+            "b": "Seulement regarder"
+          },
+          "outcomes": {
+            "a": {
+              "critical-success": "{actor} la dit tout bas, et les autres l'entendent quand même. L'enfant ferme la boîte et la donne, comme ça, à {actor}. « Ils ont dit que je saurais », explique-t-elle.",
+              "success": "C'est une petite vérité, mais une bonne. Elle rentre demander à sa grand-mère, et ressort avec la boîte et un pot de confiture. « Il faut vous en servir », dit-elle à {actor}, à propos des deux.",
+              "failure": "« C'est pas vrai », dit aussitôt l'enfant. {actor} essaie encore, et c'est pire. Elle laisse regarder quand même, parce que la compagnie vient de loin.",
+              "critical-failure": "{actor} dit une chose vraie sur le chapeau de la grand-mère, et la grand-mère est à la fenêtre. La boîte se ferme. La fenêtre aussi, et toute la rue a entendu."
+            },
+            "b": {
+              "auto": "Chacun son tour, et chacun dit une chose vraie. Il y en a de drôles. On n'en sort pas tout à fait pareil, et l'enfant remercie, très sérieusement."
+            }
+          }
+        }
+      },
+      "exits": {
+        "critical-success": "Sur les marches, quelqu'un d'autre s'est déjà assis, et réfléchit.",
+        "success": "Sur les marches, quelqu'un d'autre s'est déjà assis, et réfléchit.",
+        "failure": "Sur les marches, quelqu'un d'autre s'est déjà assis, et réfléchit.",
+        "critical-failure": "Sur les marches, quelqu'un d'autre s'est déjà assis, et réfléchit.",
+        "auto": "Sur les marches, quelqu'un d'autre s'est déjà assis, et réfléchit."
+      }
+    }
+  },
+  "narrator": {
+    "announce-relic-heir": [
+      "{actor} reprend ce que laissent les morts : {theRelic}. C'est plus léger qu'il n'y paraît, ou plus lourd, selon les jours.",
+      "Il fallait bien que quelqu'un s'en charge, et c'est {actor} qui se baisse : {theRelic} reste avec la compagnie. Personne ne fait de discours."
+    ],
+    "announce-relic-gone-with": [
+      "Un sac est parti avec qui le portait, et dans le sac il y avait {theRelic}. La compagnie y pense un peu tard.",
+      "Une place est vide près du feu, et une chose manque dans les sacs : {theRelic}. L'histoire continue ailleurs, sans la compagnie."
+    ],
+    "announce-relic-lost": [
+      "Désormais, {theRelic} se trouve en d'autres mains, qui ne savent sans doute pas ce que c'est. Ces choses-là restent rarement tranquilles.",
+      "Le sac est plus léger, et personne ne s'en réjouit : {theRelic} suit son propre chemin. Ce n'est pas la première fois."
+    ],
+    "announce-relic-gone": [
+      "Il n'en reste rien qu'on puisse réparer : {theRelic} ne racontera pas la suite. La compagnie garde ce qu'elle en avait appris.",
+      "Les morceaux sont trop petits, et trop nombreux. C'était {theRelic}, et il n'y en aura pas d'autre."
+    ]
+  },
+  "status": {
+    "carried": "{name} en a la charge.",
+    "captive": "{name} l'avait en poche quand la porte de la cellule s'est refermée.",
+    "lost": "L'objet est en d'autres mains. Dans la compagnie, personne ne sait lesquelles.",
+    "kept": "La compagnie a choisi de garder l'objet, en sachant d'où il vient.",
+    "inherited": "D'autres ont appris son histoire avant cette compagnie. L'objet est venu avec la promesse de servir encore.",
+    "returned": "L'objet a été rendu.",
+    "destroyed": "L'objet n'existe plus, et c'était un choix.",
+    "passed": "L'objet a été confié à d'autres mains, pour d'autres encore après elles.",
+    "gone": "L'objet a disparu, et ce qu'il avait encore à dire avec lui.",
+    "letgo": "La compagnie l'a revu, et l'a laissé suivre son chemin."
+  },
+  "unfinished": {
+    "carried": [
+      "Il restait une histoire au fond des sacs : {theRelic}. La compagnie n'en a jamais su la fin, et s'est posé la question plus d'une fois.",
+      "Ils avaient toujours {theRelic}, et n'en savaient toujours pas tout. Certaines questions vieillissent avec les gens."
+    ],
+    "lost": [
+      "Personne n'a jamais rapporté {theRelic}. L'objet doit être quelque part, sur une étagère ou dans une poche, à ne rien dire à personne.",
+      "Longtemps, sur les marchés, ils ont cherché des yeux {theRelic}. Ils ont vu beaucoup de marchés."
+    ],
+    "gone": [
+      "Ils avaient perdu {theRelic}, et gardé ce qu'ils en savaient. Ils le racontaient tel quel, avec un trou à la fin.",
+      "Il reste une histoire sans fin : {theRelic}. La compagnie aura été la dernière à poser la question."
+    ],
+    "letgo": [
+      "Ils avaient tenu dans leurs mains {theRelic}, et l'avaient laissé partir. Quand on leur demandait pourquoi, ils disaient que l'objet connaissait le chemin.",
+      "Un jour, sur une route, ils ont regardé passer {theRelic}, sans rien dire. C'est une histoire qu'ils racontaient en souriant."
+    ],
+    "inherited": [
+      "Ils ont transmis à leur tour l'histoire, et avec elle {theRelic} : d'où cela venait, qui l'avait eu, et qui avait choisi. Ils y ont ajouté une ligne.",
+      "Ils ont pris soin de ce qu'on leur avait confié : {theRelic} n'a jamais repris sa place sur une étagère."
+    ]
+  },
+  "loot": [
+    "Parmi le reste, emballé avec plus de soin qu'il n'en faut, se trouve {aRelic}.",
+    "Tout au fond, là où personne d'autre n'a regardé, il y a {aRelic}."
+  ]
+}

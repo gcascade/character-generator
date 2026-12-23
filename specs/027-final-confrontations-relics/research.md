@@ -89,3 +89,44 @@ Random choices, 750 campaigns of up to four arcs, rules 37 then 38 (share of arc
 | late        | 2.9%  | 2.6%  |
 
 78% of 2,464 confrontations show something from before; 552 opened on the hidden way.
+
+## R12 — Relics are an aside with a memory (stage 3)
+
+- **Decision**: a relic's scenes are drawn apart, like personal quests and traces: no turn, no pace, no crossroads after, no failure cost, and never right after another aside. One story is open at a time: nothing else is found while a relic's story is unfinished or while one is missing.
+- **Rationale**: they must not slow the hunt nor count against it (FR-018), and two half-told stories would mix.
+- **Rejected**: relics as ordinary scenes (they would eat the arc), a fixed number of scenes between two pieces (a count the player can feel).
+
+## R13 — Whatever the roll, the story moves
+
+- **Decision**: a scene of the story tells its piece whatever the outcome; the roll decides how pleasantly. A bad roll while searching still finds the relic, at a price; only a critical failure or walking away leaves it there. The choice (keep, give back, destroy, pass on) has no roll and four cards alike.
+- **Rationale**: a story stopped by a die teaches nothing; the measures showed too many campaigns without a relic otherwise.
+
+## R14 — Losing one
+
+- **Decision**: light costs never take a relic, heavy ones as they take anything else; a bad fall seldom breaks one. Stolen, sold or gone with a member, it is missing, and may be seen again in other hands. Broken, it is over. A dead carrier leaves an heir; a captive's story waits.
+- **Rationale**: FR-021: the story follows the object, and a player is told each time it changes hands.
+
+## R15 — What it means to an adversary is only seen
+
+- **Decision**: each relic is feared by some adversaries and wanted by others. It weighs in the confrontation through the stage 2 mechanism, only once a little of its story is known and its carrier is there. Neither the journal nor the item says so.
+- **Rationale**: no odds before a choice, nothing undiscovered given away.
+
+## Measures (stage 3)
+
+Random choices, 752 campaigns of up to four arcs (share of arc endings, rules 38 from 750 campaigns):
+
+| Ending      | 38    | 39    |
+| ----------- | ----- | ----- |
+| victory     | 29.5% | 31.2% |
+| bittersweet | 11.3% | 11.7% |
+| defeat      | 34.8% | 33.8% |
+| escape      | 9.6%  | 8.5%  |
+| cold        | 11.6% | 11.8% |
+| late        | 2.6%  | 2.2%  |
+
+70% of the campaigns of three arcs or more meet a relic; its scenes are 5.5% of all scenes; 83% of the relics still in
+hand two arcs later have had their choice. Relics lost, broken or let go before then (a third of the older ones) are not
+counted in that last share.
+
+Personal quests share those evenings: over 800 campaigns, quests seen to their end fell from 34% to 31%. A slightly higher
+chance for them (`tuning.threads.relicChance`) brings it to 36%, with the same share of scenes as before (16%).

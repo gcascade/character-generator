@@ -1,10 +1,15 @@
-import { finishedCampaign } from '@Test/stubs/Campaign.stubs';
+import {
+  finishedCampaign,
+  relicCampaign,
+  retireThrough,
+} from '@Test/stubs/Campaign.stubs';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { chronicleOf } from '../../../content/campaignChronicle';
 import { epilogueChapters } from '../../../content/campaignEpilogue';
 import { companyNameOf, goalOf } from '../../../content/campaignText';
+import { relicsOf } from '../../../content/campaignQuest';
 import ClosedBook from './ClosedBook';
 
 const { campaign, state } = finishedCampaign(90);
@@ -49,7 +54,10 @@ describe('ClosedBook (spec 026 stage 3)', () => {
     expect(told.arcs.length).toBeGreaterThan(1);
     const chapters = within(panel).getAllByRole('button');
     expect(chapters).toHaveLength(
-      told.arcs.length + 1 + (told.personal.length ? 1 : 0),
+      told.arcs.length +
+        1 +
+        (told.personal.length ? 1 : 0) +
+        (told.relics.length ? 1 : 0),
     );
     const line = told.arcs[0].lines[0].text;
     expect(within(panel).queryByText(line)).not.toBeInTheDocument();
@@ -61,6 +69,18 @@ describe('ClosedBook (spec 026 stage 3)', () => {
     expect(
       within(panel).getAllByText(told.lastAct!.lines[0].text).length,
     ).toBeGreaterThan(0);
+  });
+
+  it('keeps the relics in the tale, with where they ended (spec 027 stage 3)', async () => {
+    const played = relicCampaign('returned');
+    const over = retireThrough(played.campaign, played.state);
+    book({ campaign: over.campaign, state: over.state });
+    await userEvent.click(screen.getByRole('tab', { name: 'Tale' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Relics' }));
+    for (const relic of relicsOf(over.campaign, over.state, 'en'))
+      expect(
+        screen.getByRole('heading', { name: relic.title }),
+      ).toBeInTheDocument();
   });
 
   it('has the map, the people and the company one tab away', async () => {

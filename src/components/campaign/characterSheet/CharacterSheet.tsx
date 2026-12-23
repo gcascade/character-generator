@@ -176,7 +176,13 @@ const CharacterSheet: FC<CharacterSheetProps> = ({
                     bgcolor: item ? 'campaign.page' : 'transparent',
                   }}
                 >
-                  {item && <ItemChip item={item} member={m} />}
+                  {item && (
+                    <ItemChip
+                      item={item}
+                      member={m}
+                      relic={state.relics?.[item]}
+                    />
+                  )}
                 </Box>
               );
             })}

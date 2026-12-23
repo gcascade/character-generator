@@ -201,7 +201,9 @@
           "debt": 4,
           "grudge": 1,
           "sworn": 4,
-          "townHarm": 2
+          "townHarm": 2,
+          "relicFears": 6,
+          "relicWants": 6
         }
       },
       "duelCeiling": 12,
@@ -382,7 +384,8 @@
       "gift": { "progress": 2, "discontent": 2 },
       "mark": { "discontent": 2, "reputation": 1, "affliction": 0.5 },
       "afterQuest": 0.25,
-      "spacedChance": { "from": 0, "step": 0.07, "power": 1, "ceiling": 0.5 }
+      "spacedChance": { "from": 0, "step": 0.07, "power": 1, "ceiling": 0.5 },
+      "relicChance": { "from": 0, "step": 0.09, "power": 1, "ceiling": 0.58 }
     },
     "variety": {
       "fitWeight": 2.5,
@@ -521,13 +524,28 @@
     },
     "legacy": {
       "perArc": [0.65, 0.3],
-      "kinds": { "tale": 2, "veteran": 2, "grave": 3, "town": 3, "foe": 0 },
+      "kinds": { "tale": 2, "veteran": 2, "grave": 3, "town": 3, "foe": 0, "relic": 8 },
       "foe": 0.35,
       "foeWeight": 6,
       "meet": { "from": 1, "step": 0.06, "power": 1, "ceiling": 0.3 },
       "livedWeight": 0.05,
       "townRoad": 0.7,
       "townSpeaks": 0.85
+    },
+    "relics": {
+      "find": { "from": 1, "step": 0.03, "power": 1, "ceiling": 0.2 },
+      "loot": { "step": 0.14, "power": 1.4, "ceiling": 0.6 },
+      "fade": 0.45,
+      "tried": 0.6,
+      "tied": 4,
+      "sleep": { "from": 1, "step": 0.05, "power": 1.2, "ceiling": 0.5 },
+      "early": 0.2,
+      "seen": { "from": 3, "step": 0.03, "power": 1, "ceiling": 0.25 },
+      "after": { "from": 3, "step": 0.03, "power": 1, "ceiling": 0.25 },
+      "livedWeight": 0.05,
+      "breaks": 0.3,
+      "keptLevel": 2,
+      "price": 60
     }
   },
   "situations": [

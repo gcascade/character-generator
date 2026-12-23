@@ -62,6 +62,7 @@ import {
   rulesOf,
 } from './campaignPlot';
 import { hasRivalEndings, hasStoryRivals, settleCast } from './campaignRivals';
+import { relicDeed } from './campaignRelics';
 import { placeRumour } from './campaignRoad';
 import { seasonOf } from './campaignStart';
 import { clampMood } from './campaignTalk';
@@ -711,6 +712,8 @@ export const applyEffect = (ctx: Context, effect: Effect) => {
       state.members[id].items.push(effect.item);
       ctx.applied.push({ kind: 'item', item: effect.item, member: id });
     }
+  } else if ('relic' in effect) {
+    relicDeed(ctx, effect);
   } else if ('loseItem' in effect) {
     const owners = freeMembers(state).filter((id) =>
       effect.loseItem === 'random'
@@ -920,7 +923,12 @@ export const planCost = (
     ),
   );
   if (ITEM_COSTS[kind]) {
-    const item = itemToLose(state, random, ctx.actor, heavy);
+    // Spec 027 stage 3: something with a past seldom breaks: its story would stop there.
+    const spared =
+      !!state.relics &&
+      ITEM_COSTS[kind] === 'broken' &&
+      drawOf(`${campaign.seed}:relic:break:${state.index}`) >= T.relics!.breaks;
+    const item = itemToLose(state, random, ctx.actor, heavy, spared);
     if (item) return { kind, heavy, item };
     if (state.gold > 0) return { kind, heavy };
     kind = 'name';

@@ -59,7 +59,14 @@ export type Arc = {
 };
 
 /** Spec 026 stage 2: what a finished campaign leaves (append only: links share the index). */
-export const TRACE_KINDS = ['tale', 'veteran', 'grave', 'town', 'foe'] as const;
+export const TRACE_KINDS = [
+  'tale',
+  'veteran',
+  'grave',
+  'town',
+  'foe',
+  'relic',
+] as const;
 export type TraceKind = (typeof TRACE_KINDS)[number];
 
 /** Traces an arc keeps at most. */
@@ -82,7 +89,63 @@ export type Trace = {
   place: Place;
   /** `veteran` and `grave`: who. */
   member?: Character;
+  /** `relic` (spec 027 stage 3): the storied relic entrusted there. */
+  relic?: string;
 };
+
+/** Spec 027 stage 3: an item with a past, someone who wants it, and adversaries it matters to. */
+export type RelicData = {
+  id: string;
+  /** The arena item it looks like (picture, tags). */
+  base: string;
+  skill: Skill;
+  bonus: number;
+  /** Adversaries who fear it, and who want it. */
+  fears: string[];
+  wants: string[];
+};
+
+/** What a scene does to its relic. */
+export type RelicDeed =
+  | 'found'
+  | 'kept'
+  | 'returned'
+  | 'destroyed'
+  | 'passed'
+  | 'back'
+  | 'letgo'
+  | 'inherit';
+/** What happened to a relic, for chips and the journal: a deed, a piece told, a new carrier. */
+export type RelicChange = RelicDeed | 'told' | 'heir';
+
+/** Spec 027 stage 3: a relic in this campaign (replayed, never stored). */
+export type RelicState = {
+  /** With the company, in other hands, gone for good, or where the choice left it. */
+  state:
+    'carried' | 'lost' | 'gone' | 'letgo' | 'returned' | 'destroyed' | 'passed';
+  /** Pieces of its story told (0–3). */
+  told: number;
+  /** `situations` when it was found, chosen for or lost last. */
+  at: number;
+  arc: number;
+  /** The company chose to keep it; or it came from an earlier company, its story already told. */
+  kept?: true;
+  inherited?: true;
+  /** What came of the choice was told. */
+  after?: true;
+  /** Times it was seen in other hands. */
+  seen?: number;
+  /** Where it was entrusted. */
+  place?: Place;
+};
+
+/** Where a relic stands, for words: never what the company does not know. */
+export type RelicStatus =
+  | 'carried'
+  | 'captive'
+  | 'kept'
+  | 'inherited'
+  | Exclude<RelicState['state'], 'carried'>;
 
 /** A campaign is only its inputs: the engine replays its choices (research R1). */
 export type Campaign = {
@@ -281,7 +344,10 @@ export type PreparedId =
   | 'debt'
   | 'grudge'
   | 'sworn'
-  | 'townHarm';
+  | 'townHarm'
+  /** Spec 027 stage 3: a relic the adversary fears, or wants. */
+  | 'relicFears'
+  | 'relicWants';
 export type Prepared = {
   id: PreparedId;
   /** What stepping in cost the helper. */
@@ -751,6 +817,8 @@ export type Effect =
   | { reputation: number }
   | { item: string }
   | { loseItem: string }
+  /** Spec 027 stage 3: what becomes of the scene's relic. */
+  | { relic: RelicDeed }
   | { wound: Wound; who?: Who }
   | { ailment: AilmentId; who?: Who }
   | { fatigue: number; who?: Who }
@@ -1134,6 +1202,17 @@ export type SituationWhen = {
   thread?: { family: ThreadFamily; kind?: ThreadKind; motif?: string };
   /** Spec 026 stage 2: tells a trace of a finished campaign (drawn apart, like personal quests). */
   trace?: { kind: TraceKind; tone: Trace['tone'] };
+  /**
+   * Spec 027 stage 3: a storied relic's scene (drawn apart too): a piece of its own story or its choice, or a shared
+   * one: found, seen in other hands, what came of the choice.
+   */
+  relic?: {
+    id?: string;
+    step?: 1 | 2 | 3 | 'choice';
+    find?: true;
+    seen?: true;
+    after?: 'kept' | 'returned' | 'destroyed' | 'passed';
+  };
 };
 
 export type Situation = {
@@ -1411,6 +1490,8 @@ export type Tuning = {
     afterQuest?: number;
     /** Rules 31: `chance`, a little higher since fewer quests follow one another. */
     spacedChance?: Rising;
+    /** Rules 39: and higher again, since relics take an evening now and then. */
+    relicChance?: Rising;
     resolve: Rising;
     gift: { progress: number; discontent: number };
     mark: { discontent: number; reputation: number; affliction: number };
@@ -1502,6 +1583,28 @@ export type Tuning = {
     livedWeight: number;
     townRoad: number;
     townSpeaks: number;
+  };
+  /** Spec 027 stage 3: storied relics (chances over scenes since the last one, never shown). */
+  relics?: {
+    find: Rising;
+    loot: Rising;
+    /** Each relic met makes the next one rarer. */
+    fade: number;
+    /** And so does each place searched for one. */
+    tried: number;
+    /** How much likelier one is that matters to the arc's adversary. */
+    tied: number;
+    sleep: Rising;
+    /** The chance the choice comes before the last piece. */
+    early: number;
+    seen: Rising;
+    after: Rising;
+    livedWeight: number;
+    /** The chance a bad fall may break one. */
+    breaks: number;
+    /** What choosing to keep it adds, in blacksmith's levels. */
+    keptLevel: number;
+    price: number;
   };
   rivals?: {
     hidden: number;
@@ -1791,6 +1894,8 @@ export type CampaignContent = {
   hookPlaces: Record<string, PlaceKind>;
   /** Stage 3: base prices by item id and by service (`service.<id>`). */
   prices: Record<string, number>;
+  /** Spec 027 stage 3: storied relics. */
+  relics: RelicData[];
   /** Items the blacksmith improves, and the skill each level raises. */
   forge: Record<string, Skill>;
   /** One per town name index. */
@@ -2030,7 +2135,12 @@ export type Announcement =
   | `evening-${Evening}`
   | 'evening-absent'
   | 'evening-friend'
-  | 'evening-alone';
+  | 'evening-alone'
+  /** Spec 027 stage 3: a relic changes hands within the company, leaves with someone, is lost or broken. */
+  | 'relic-heir'
+  | 'relic-gone-with'
+  | 'relic-lost'
+  | 'relic-gone';
 
 export type Entry = {
   kind:
@@ -2120,6 +2230,8 @@ export type Entry = {
   quest?: QuestRef;
   /** Spec 026 stage 2: the trace a scene or an announcement tells. */
   trace?: string;
+  /** Spec 027 stage 3: the storied relic a scene or an announcement is about. */
+  relic?: string;
   /** Crossroads entries: where the company went (camping keeps the place). */
   place?: Place;
   /** Spec 021 stage 6: the district the company walked to. */
@@ -2168,6 +2280,8 @@ export type AppliedEffect =
   | { kind: 'hunger'; value: number }
   | { kind: 'ate' }
   | { kind: 'item' | 'loseItem'; item: string; member?: string }
+  /** Spec 027 stage 3: what happened to a storied relic. */
+  | { kind: 'relic'; relic: string; change: RelicChange; member?: string }
   | { kind: 'wound'; wound: Wound; member: string }
   | { kind: 'ailment'; ailment: AilmentId; member: string }
   | { kind: 'dire'; dire: DireId; member?: string; escalated?: boolean }
@@ -2301,10 +2415,15 @@ export type CampaignState = {
     quest?: QuestRef;
     /** Spec 026 stage 2: the trace the scene tells. */
     trace?: string;
+    /** Spec 027 stage 3: the storied relic the scene is about. */
+    relic?: string;
     /** Spec 023 stage 2: a camp conversation, and where the night goes after it (the watch of an act, or the arc). */
     /** Spec 026: or the last evening, after its farewell. */
     camp?: { act?: Act; closing?: true };
   };
+  /** Spec 027 stage 3: the storied relics met, and `situations` at the last scene about one (replayed). */
+  relics?: Record<string, RelicState>;
+  relicAt?: number;
   /** Spec 026 stage 2: the traces met, and when (replayed, never stored). */
   traces?: Record<string, number>;
   /** Spec 023 stage 2: the history index of the last camp (events between members are counted from it). */

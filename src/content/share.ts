@@ -884,6 +884,8 @@ const tracePayload = z.tuple([
   z.number().int().min(0),
   z.number().int().min(0),
   z.unknown(),
+  // Spec 027 stage 3: the relic entrusted there.
+  z.string().max(80).optional(),
 ]);
 
 const TONES = ['bright', 'dark'] as const;
@@ -899,6 +901,7 @@ const toTrace = (t: Trace) => [
   PLACE_KINDS.indexOf(t.place.kind),
   t.place.name,
   t.member ? toPayload(arenaCharacter(t.member)) : null,
+  ...(t.relic ? [short(t.relic, 'relic-')] : []),
 ];
 
 const fromTrace = (
@@ -912,6 +915,7 @@ const fromTrace = (
     placeKind,
     placeName,
     character,
+    relic,
   ]: z.infer<typeof tracePayload>,
   id: string,
 ) => {
@@ -925,6 +929,7 @@ const fromTrace = (
     goalId: `goal-${goal}`,
     place: { kind: PLACE_KINDS[placeKind], name: placeName },
     ...(member && { member }),
+    ...(relic !== undefined && { relic: `relic-${relic}` }),
   };
 };
 

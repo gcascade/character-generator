@@ -67,6 +67,7 @@ describe('locale files', () => {
         'arena',
         'campaign',
         'confrontations',
+        'relics',
       ].includes(file)
     )
       return;

@@ -198,8 +198,9 @@ describe('rivals over whole campaigns (rules 27)', () => {
     let withGrown = 0;
     let meetings = 0;
     // Enough campaigns to measure the share rather than a few seeds' luck: 48% over 200 campaigns on rules 30, 44.5%
-    // on rules 31 (costs follow what the company tried, so fewer side characters are offended by chance).
-    for (let i = 0; i < 200; i++) {
+    // on rules 31 (costs follow what the company tried, so fewer side characters are offended by chance). Over 800:
+    // 44.8% on rules 38, 47.6% on rules 39 (38% to 55% from one hundred to the next, hence 400 here).
+    for (let i = 0; i < 400; i++) {
       const { campaign, state } = play(i);
       campaigns++;
       const lines = state.history.filter((e) => e.kind === 'announcement');

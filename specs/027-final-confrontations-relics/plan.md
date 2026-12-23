@@ -73,6 +73,18 @@ src/content/campaignTextNarrator.ts               preparedLine
 src/data/content/, src/data/locales/{en,fr}/      five more confrontations, `way` nodes, `prepared` texts
 ```
 
+### Source Code (repository root) — stage 3
+
+```text
+src/content/campaignRelics.ts                     new: finding, telling, choosing, losing, the state of each relic
+src/data/content/relics.json, src/data/locales/{en,fr}/relics.json   new: twelve relics, their scenes and words
+src/content/campaignPlot.ts                       PLOT_RULES = 39, hasRelics
+src/content/campaign.ts, campaignOutcome.ts, campaignCosts.ts, campaignVisit.ts   when it is drawn, given, taken
+src/content/campaignPrepared.ts, campaignLegacy.ts   in the confrontation, and in a later campaign
+src/content/campaignQuest.ts, campaignFacts.ts, campaignEpilogue.ts, campaignChronicle.ts   journal and endings
+src/components/campaign/                          questJournal, companySheet, characterSheet, sharedArc, closedBook
+```
+
 ## Complexity Tracking
 
 None.

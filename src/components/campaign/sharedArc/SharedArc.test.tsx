@@ -1,4 +1,8 @@
-import { endedArcCampaign, playedCampaign } from '@Test/stubs/Campaign.stubs';
+import {
+  endedArcCampaign,
+  playedCampaign,
+  relicCampaign,
+} from '@Test/stubs/Campaign.stubs';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
@@ -8,6 +12,7 @@ import { questOf } from '../../../content/campaignQuest';
 import { placeTitle, settingOf } from '../../../content/campaignText';
 import { beatsAt } from '../../../content/campaignBeats';
 import { decodeCampaignArc, encodeCampaignArc } from '../../../content/share';
+import { CAMPAIGN_TEXTS } from '../../../content/data';
 import SharedArc from './SharedArc';
 
 describe('SharedArc (spec 018 stage 5)', () => {
@@ -83,6 +88,18 @@ describe('SharedArc (spec 018 stage 5)', () => {
       return;
     }
     expect(within(known!).getAllByRole('listitem')).toHaveLength(found.length);
+  });
+
+  it('tells the relics met, as much as was known of them (spec 027 stage 3)', () => {
+    const { campaign, state } = relicCampaign('told');
+    render(
+      <SharedArc campaign={campaign} arc={state.arc} onStart={() => {}} />,
+    );
+    const [id] = Object.keys(state.relics!);
+    const { pieces } = CAMPAIGN_TEXTS.en.relics[id];
+    const relics = screen.getByRole('region', { name: 'Relics' });
+    expect(relics).toHaveTextContent(pieces[0]);
+    expect(relics).not.toHaveTextContent(pieces[1]);
   });
 
   it('says when the arc is not over yet', () => {

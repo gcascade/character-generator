@@ -71,11 +71,14 @@ const begun = (e: Entry) => {
     e.duel?.text === 'exchange'
   )
     return false;
-  // Errands and personal quest scenes (spec 023) are told outside the arc's pace, and so are camp talks (they belong
+  // Errands, personal quest scenes (spec 023) and relics (spec 027) are told outside the arc's pace, and so are camp talks (they belong
   // to the vigils and the arcs' starts).
   const situation = situationById(e.situationId!)!;
   return (
-    situation.kind !== 'errand' && !situation.when?.thread && !situation.camp
+    situation.kind !== 'errand' &&
+    !situation.when?.thread &&
+    !e.relic &&
+    !situation.camp
   );
 };
 

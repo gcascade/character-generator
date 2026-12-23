@@ -1162,6 +1162,29 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
 - Tests `campaign.prepared.test.ts` (over two confrontations in three show something from before; measures in the
   spec's research).
 
+## Campaign spec 027, stage 3: storied relics (rules 39)
+
+- `PLOT_RULES = 39`; rules-38 arcs are recorded in `src/content/__fixtures__/campaigns-027-rules38.json` and replayed
+  exactly. `hasRelics` = rules ≥ 39; tuning `tuning.relics`.
+- Content: `src/data/content/relics.json` (twelve `relics`: arena item they look like, skill, adversaries who fear or
+  want them; append-only) and `src/data/locales/<locale>/relics.json` (names, look, three pieces, ends, unfinished
+  ends, loot lines), merged by `src/content/data.ts`. Scenes `relic-*` (`when.relic`: find, step 1–3, choice, after,
+  seen) and `trace-relic-*`, all `aside` and `since: 39`, each with a way out that rolls nothing.
+- `src/content/campaignRelics.ts`: `drawRelic` before an ordinary draw (after traces, before personal quests, never
+  right after another aside); one open story at a time, nothing found while one is open or lost; a scene tells its
+  piece whatever the roll. The choice (keep, give back, destroy, pass on) has four cards, no roll. `syncRelics` after
+  every step follows the object: heir, lost, gone (broken), waiting with a captive.
+- Relics share the evenings with personal quests: `tuning.threads.relicChance` (rules ≥ 39) gives quests their share back.
+- Costs: a light one never takes a relic; a fall seldom breaks one (`breaks`). `relicFears` / `relicWants` step into a
+  confrontation (`campaignPrepared.ts`) only once a little is known: what a relic means to an adversary is never told
+  before. A relic passed on becomes a trace (`kind: 'relic'`, 10th link element) for a later campaign.
+- Texts: `{theRelic}`, `{aRelic}`, `{seeker}` (never after à/de/le…, never agreed with: a relic's gender varies);
+  names and pieces come from `CAMPAIGN_TEXTS.relics`. `relicsOf` (journal, `SharedArc`, chronicles, closed book) and
+  `ItemChip` tell only the pieces already known.
+- Rendering only, every rules version: the shared lines of a duel's exchanges take turns within a fight (`turnOf`).
+- Stub `relicCampaign(moment)`; tests `campaign.relics.test.ts`, `campaign.relics.sim.test.ts`; measures in the spec's research (70% of three-arc
+  campaigns meet one, 6% of scenes).
+
 ## Campaign replay speed
 
 - `sameShape` (`src/content/data.ts`) gives every situation, option and outcome the same fields in the same order

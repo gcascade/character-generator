@@ -109,7 +109,11 @@ describe('campaign content (spec 018)', () => {
         const shown = node.options.filter((o) => !o.needs?.clue);
         // Spec 022 stage 2: a conversation's exchanges offer up to four replies.
         expect(shown.length, `${s.id}.${id}`).toBeLessThanOrEqual(
-          s.talk && node.dialogue && id !== s.start ? 4 : 3,
+          (s.talk && node.dialogue && id !== s.start) ||
+            // Spec 027 stage 3: what becomes of a relic is one of four things.
+            s.when?.relic?.step === 'choice'
+            ? 4
+            : 3,
         );
         for (const o of node.options) {
           const keys = Object.keys(o.outcomes).sort();
@@ -307,6 +311,10 @@ describe('campaign content (spec 018)', () => {
               ...(s.when.trace.kind === 'grave' ? ['fallen'] : []),
             ]
           : []),
+        // Spec 027 stage 3: a relic's scene names it, and who wants it.
+        ...(s.when?.relic || s.when?.trace?.kind === 'relic'
+          ? ['theRelic', 'TheRelic', 'aRelic', 'ARelic', 'seeker', 'Seeker']
+          : []),
       ]);
       for (const [path, text] of strings(en.situations[s.id])) {
         for (const p of params(text))
@@ -367,7 +375,7 @@ describe('campaign content (spec 018)', () => {
       expect(text, path).not.toMatch(/\biels?\b|·|\w\.e\b|\(e\)/i);
       // Place names carry their own article ("la forêt de Brumeval"): never after à, de, le…
       expect(text, path).not.toMatch(
-        /(?<!\p{L})(à|de|du|des|le|la|les|au|aux)\s\{(place|rival|Rival|person|Person|figure|Figure|theFigure|TheFigure|aim|past|flaw|oldCompany|oldQuest|oldPlace)\}/iu,
+        /(?<!\p{L})(à|de|du|des|le|la|les|au|aux)\s\{(place|rival|Rival|person|Person|figure|Figure|theFigure|TheFigure|aim|past|flaw|oldCompany|oldQuest|oldPlace|theRelic|aRelic|seeker)\}/iu,
       );
     }
   });
@@ -387,7 +395,7 @@ describe('campaign content (spec 018)', () => {
     // "{actor} est allé", "{villain} n'est pas resté", "{actor} revient fatigué": the name's gender varies, so such
     // texts say it otherwise (or use a {{actor:m|f|n}} selection). Spec 022: more verbs and placeholders.
     const agreeing =
-      /\{(actor|other|villain|npc|name|lieutenant|creditor|foe|ruler|member|first|Actor|Other|Villain|Npc|Name|Lieutenant|Creditor|Foe|Ruler|figure|Figure|theFigure|TheFigure|veteran|fallen|oldVillain|oldCompany)\} (?:n[’']|ne )?(?:est|était|sera|a été|reste|restera|resta|semble|semblait|paraît|devient|revient|reviendra|repart|rentre|ressort|sort|arrive|demeure|part|tombe|finit|s[’']endort|se retrouve|se sent)(?: pas| plus| déjà| bien| trop| tout| enfin| encore| presque| à peine)* (?!jamais|parmi|aussi|ainsi|depuis|puis|lui|sous|aucun|chacun)(?:\p{L}+(?:é|ée|és|ées)|\p{L}{3,}(?:i|ie|is|ies|u|ue)|assis|pris|mis|seul|seule|prêt|prête|fort|forte|sûr|sûre|las|lasse|épuisé|heureux|heureuse|soulagé|ravi|furieux|furieuse|content|contente|blessé|vivant|vivante|mort|morte)(?!\p{L})/u;
+      /\{(actor|other|villain|npc|name|lieutenant|creditor|foe|ruler|member|first|Actor|Other|Villain|Npc|Name|Lieutenant|Creditor|Foe|Ruler|figure|Figure|theFigure|TheFigure|veteran|fallen|oldVillain|oldCompany|theRelic|TheRelic|aRelic|seeker|Seeker)\} (?:n[’']|ne )?(?:est|était|sera|a été|reste|restera|resta|semble|semblait|paraît|devient|revient|reviendra|repart|rentre|ressort|sort|arrive|demeure|part|tombe|finit|s[’']endort|se retrouve|se sent)(?: pas| plus| déjà| bien| trop| tout| enfin| encore| presque| à peine)* (?!jamais|parmi|aussi|ainsi|depuis|puis|lui|sous|aucun|chacun)(?:\p{L}+(?:é|ée|és|ées)|\p{L}{3,}(?:i|ie|is|ies|u|ue)|assis|pris|mis|seul|seule|prêt|prête|fort|forte|sûr|sûre|las|lasse|épuisé|heureux|heureuse|soulagé|ravi|furieux|furieuse|content|contente|blessé|vivant|vivante|mort|morte)(?!\p{L})/u;
     for (const [path, text] of strings(fr)) {
       expect(text, path).not.toMatch(agreeing);
       // Second playtest: "{villain} attend, entouré de lames", "{actor} fuit seul".
@@ -2036,6 +2044,8 @@ describe('the last act and the epilogue (spec 026)', () => {
 
 describe('campaign content, spec 026 stage 2: the legacy of finished campaigns', () => {
   const traces = situations.filter((s) => s.when?.trace);
+  // Spec 027 stage 3 added a kind of its own: a relic entrusted to someone.
+  const older = traces.filter((s) => s.when!.trace!.kind !== 'relic');
 
   it('names every approach and reply a card shows, in both languages', () => {
     for (const s of situations)
@@ -2052,7 +2062,7 @@ describe('campaign content, spec 026 stage 2: the legacy of finished campaigns',
   });
 
   it('tells every kind of trace in several ways, wherever the company is', () => {
-    expect(traces.length).toBeGreaterThanOrEqual(20);
+    expect(older.length).toBeGreaterThanOrEqual(20);
     for (const kind of ['tale', 'veteran', 'grave', 'town'] as const) {
       for (const tone of ['bright', 'dark'] as const) {
         // A grave is never a merry one.
@@ -2063,7 +2073,7 @@ describe('campaign content, spec 026 stage 2: the legacy of finished campaigns',
         expect(mine.length, `${kind} ${tone}`).toBeGreaterThanOrEqual(2);
       }
     }
-    for (const s of traces) {
+    for (const s of older) {
       expect(s.since, s.id).toBe(35);
       expect(s.kind === 'town' || s.aside, s.id).toBe(true);
       if (s.kind === 'town') expect(s.places, s.id).toEqual(['town']);
@@ -2100,6 +2110,104 @@ describe('campaign content, spec 026 stage 2: the legacy of finished campaigns',
     ])
       expect(text, path).not.toMatch(
         /\{oldCompany\},? (?:n[’']|ne |l[’']|se |s[’']|qui )?(?:a|ont|avait|avaient|est|sont|était|étaient|\p{L}+ent)(?!\p{L})/u,
+      );
+  });
+});
+
+describe('campaign content, spec 027 stage 3: storied relics', () => {
+  const { relics } = CAMPAIGN;
+  const scenes = situations.filter((s) => s.when?.relic);
+  const inherited = situations.filter((s) => s.when?.trace?.kind === 'relic');
+
+  it('gives every relic a look, a story in three pieces, four ends and its own words, in both languages', () => {
+    expect(relics.length).toBeGreaterThanOrEqual(12);
+    for (const texts of [en, fr])
+      for (const r of relics) {
+        const own = texts.relics[r.id];
+        for (const key of [
+          'a',
+          'the',
+          'seeker',
+          'look',
+          'fears',
+          'wants',
+        ] as const)
+          expect(own[key], `${r.id} ${key}`).toBeTruthy();
+        expect(own.pieces, r.id).toHaveLength(3);
+        for (const end of ['kept', 'returned', 'destroyed', 'passed'] as const)
+          expect(own.ends[end], `${r.id} ${end}`).toBeTruthy();
+      }
+  });
+
+  it('ties every relic to adversaries who exist, and every adversary to a relic it fears or wants', () => {
+    const tied = new Set<string>();
+    for (const r of relics) {
+      expect(r.fears.length, r.id).toBeGreaterThan(0);
+      expect(r.wants.length, r.id).toBeGreaterThan(0);
+      expect(r.fears.filter((v) => r.wants.includes(v))).toEqual([]);
+      for (const v of [...r.fears, ...r.wants]) {
+        expect(CAMPAIGN.villains.map((x) => x.id)).toContain(v);
+        tied.add(v);
+      }
+      expect(ARENA.items.map((i) => i.id)).toContain(r.base);
+    }
+    expect(tied.size).toBeGreaterThanOrEqual(18);
+  });
+
+  it('tells each relic in scenes of its own, one per piece, then its choice', () => {
+    for (const r of relics)
+      for (const step of [1, 2, 3, 'choice'] as const)
+        expect(
+          scenes.filter(
+            (s) => s.when!.relic!.id === r.id && s.when!.relic!.step === step,
+          ),
+          `${r.id} ${step}`,
+        ).toHaveLength(1);
+    for (const end of ['kept', 'returned', 'destroyed', 'passed'] as const)
+      expect(
+        scenes.filter((s) => s.when!.relic!.after === end).length,
+        end,
+      ).toBeGreaterThanOrEqual(2);
+    expect(scenes.filter((s) => s.when!.relic!.find).length).toBeGreaterThan(2);
+    expect(scenes.filter((s) => s.when!.relic!.seen).length).toBeGreaterThan(2);
+    expect(inherited.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('offers the four choices without a roll, a cost or a word on which is best', () => {
+    for (const s of scenes.filter((x) => x.when!.relic!.step === 'choice')) {
+      const { options } = s.nodes[s.start];
+      expect(options.map((o) => o.id)).toEqual([
+        'keep',
+        'give',
+        'destroy',
+        'pass',
+      ]);
+      for (const o of options) {
+        expect(Object.keys(o.outcomes), s.id).toEqual(['auto']);
+        expect(o.cost, s.id).toBeUndefined();
+      }
+    }
+  });
+
+  it('keeps its scenes beside the hunt, always with a way out that rolls nothing', () => {
+    for (const s of [...scenes, ...inherited]) {
+      expect(s.since, s.id).toBe(39);
+      expect(s.aside, s.id).toBe(true);
+      expect(
+        s.nodes[s.start].options.some((o) => o.outcomes.auto && !o.cost),
+        s.id,
+      ).toBe(true);
+    }
+  });
+
+  it('never makes a relic the subject of a French verb that would agree with it', () => {
+    for (const [path, text] of [
+      ...[...scenes, ...inherited].flatMap((s) => strings(fr.situations[s.id])),
+      ...strings(fr.relicUnfinished),
+      ...strings(fr.relicLoot),
+    ])
+      expect(text, path).not.toMatch(
+        /\{(theRelic|aRelic)\} (?:n'|ne )?(?:est|était|a été|fut) (?!toujours|là|en )\p{L}+(?:é|i|u|is|it)e?s?(?!\p{L})/u,
       );
   });
 });

@@ -22,6 +22,7 @@ import { arcFate } from './campaignAdversary';
 import { happens } from './campaignGrades';
 import { samePlace } from './campaignRoad';
 import { hasLegacy, rulesOf } from './campaignPlot';
+import { canInherit } from './campaignRelics';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
 import { createRandom } from './random';
 
@@ -110,6 +111,16 @@ export const tracesOf = (campaign: Campaign, state: CampaignState): Trace[] => {
     if (free && state.foes[villainId] !== 'beaten')
       traces.push({ ...about(arc), kind: 'foe', tone: 'dark' });
   }
+  // Spec 027 stage 3: a relic entrusted to someone, for others after them.
+  for (const [relic, r] of Object.entries(state.relics ?? {}))
+    if (r.state === 'passed')
+      traces.push({
+        ...about(great),
+        ...(r.place && { place: r.place }),
+        kind: 'relic',
+        tone: 'bright',
+        relic,
+      });
   return traces.map((t, i) => ({ ...t, id: `${campaign.id}:${i}` }));
 };
 
@@ -128,9 +139,11 @@ const sameTrace = (a: Trace, b: Trace) =>
     ? a.villainId === b.villainId
     : a.kind === 'town'
       ? a.place.name === b.place.name
-      : a.member && b.member
-        ? sameCharacter(a.member, b.member)
-        : a.member === b.member);
+      : a.kind === 'relic'
+        ? a.relic === b.relic
+        : a.member && b.member
+          ? sameCharacter(a.member, b.member)
+          : a.member === b.member);
 
 /** The former members a campaign may meet: they never join it as someone new. */
 export const outsideLegacy = (pool: Character[], arcs: Arc[]) => {
@@ -224,6 +237,7 @@ const waiting = (state: CampaignState, campaign: Campaign, kind?: TraceKind) =>
             t.kind !== 'foe' &&
             (kind ? t.kind === kind : t.kind !== 'town') &&
             state.traces?.[t.id] === undefined &&
+            (t.kind !== 'relic' || canInherit(state, t.relic)) &&
             // A stone or a friend "beyond" a place is met somewhere else.
             (!t.member || !samePlace(t.place, state.place)) &&
             t.villainId !== campaign.arcs[state.arc].villainId,
@@ -266,6 +280,7 @@ const tell = (
   (state.traces ??= {})[trace.id] = state.index;
   startSituation(state, campaign, situationOf(situation.id)!, random, inTown);
   state.situation!.trace = trace.id;
+  if (trace.relic) state.situation!.relic = trace.relic;
   return true;
 };
 

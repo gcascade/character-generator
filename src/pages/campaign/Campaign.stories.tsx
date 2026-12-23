@@ -13,6 +13,7 @@ import {
   fateCampaign,
   finishedCampaign,
   traceCampaign,
+  relicCampaign,
   fledCampaign,
   nightCampaign,
   playedCampaign,
@@ -41,7 +42,8 @@ type PageProps = {
     | 'farewell'
     | 'holdings'
     | 'finished'
-    | 'trace';
+    | 'trace'
+    | 'relic';
 };
 
 const CAMPAIGNS: Record<PageProps['state'], () => { campaign: CampaignData }> =
@@ -60,6 +62,7 @@ const CAMPAIGNS: Record<PageProps['state'], () => { campaign: CampaignData }> =
     holdings: () => closingCampaign('holdings', 60),
     finished: () => finishedCampaign(90),
     trace: () => traceCampaign('veteran'),
+    relic: () => relicCampaign('choice'),
   };
 
 /**
@@ -142,6 +145,9 @@ export const Finished: Story = { args: { state: 'finished' } };
 
 /** Spec 026 stage 2: a former member of an earlier company, met by chance. */
 export const EarlierCompany: Story = { args: { state: 'trace' } };
+
+/** Spec 027 stage 3: what becomes of a relic. */
+export const Relic: Story = { args: { state: 'relic' } };
 
 /** The same scene on a phone: the tab bar holds the sections. */
 export const Phone: Story = {

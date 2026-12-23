@@ -165,6 +165,27 @@ const SharedArc: FC<SharedArcProps> = ({
           </Box>
         </Box>
       )}
+      {quest.relics.length > 0 && (
+        // Spec 027 stage 3: the relics met by then, as much as was known of them.
+        <Box component="section" aria-label={t('campaign.quest.relics')}>
+          <Typography variant="h6" component="h3" sx={{ mb: 1 }}>
+            {t('campaign.quest.relics')}
+          </Typography>
+          <Box component="ul" sx={{ m: 0, pl: 3, display: 'grid', gap: 0.5 }}>
+            {quest.relics.map((r) => (
+              <li key={r.id}>
+                <Typography variant="body2">
+                  <strong>{r.title}</strong>
+                  {' — '}
+                  {[...(r.known.length ? r.known : [r.look]), ...r.where].join(
+                    ' ',
+                  )}
+                </Typography>
+              </li>
+            ))}
+          </Box>
+        </Box>
+      )}
       {told && (
         <Paper
           variant="outlined"
