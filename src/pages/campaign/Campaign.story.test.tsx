@@ -78,5 +78,7 @@ describe('Campaign page, a written story (spec 028)', () => {
     expect(found.length).toBeGreaterThanOrEqual(2);
     for (const clue of found)
       expect(await screen.findByText(clue.source!)).toBeVisible();
+    // The story's roads are its own quest's, not side leads.
+    expect(screen.getByRole('heading', { name: 'Leads' })).toBeVisible();
   });
 });
