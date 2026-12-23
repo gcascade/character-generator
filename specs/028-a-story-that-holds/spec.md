@@ -28,14 +28,32 @@ Measured on the content and on forty played campaigns:
 - **Adversaries that contradict themselves.** What an adversary wants, fears and does is told in several places that do
   not always agree.
 
+### The cause behind the causes
+
+Maintainer, after reading the first version of this specification: "By making too many random elements that adapt to every
+scenario, the narration got lost. Perhaps we could refocus on narrations per campaign or arc?"
+
+- An arc draws an adversary **and**, apart from it, one of eighteen quests: any adversary may have poisoned the wells, broken the
+  bell or stolen the reliquary. The quest cannot belong to the one who did it.
+- A median arc has twelve scenes. Fewer than two are about the adversary, besides the confrontation; about three are
+  personal quests, and the others fit any story.
+- A text that must fit every case can name nothing, remember nothing and lead nowhere.
+
+**Decision**: the unit of writing is no longer the scene but the **arc**. Each adversary has a story, written from beginning
+to end, with its people, its places and its turns. Chance decides how it goes, no longer what it is about.
+
 ## User Scenarios & Testing _(mandatory)_
 
-### User Story 1 - An investigation that makes sense (Priority: P1)
+### User Story 1 - An arc is a story (Priority: P1)
 
 The player starts an arc and knows why the company sets out: what happened, who asked for help, and where to begin. The
 first scene follows from that. The hermit is sought out because he served the abbess and ran away. When the player learns
 something, a person says it, a paper shows it or a trace proves it, in the scene itself, and it leads somewhere: a name,
 a place, a next road. When the final confrontation comes, the player can say how the company got there.
+
+The people met have names and come back: the one who asked for help in the first scene is there again when it ends. What the
+company does changes the way: questioning the hermit, searching his hut or leaving him alone leads to other scenes, all
+of them part of the same story.
 
 **Why this priority**: it is the maintainer's first complaint, and no rewording fixes it.
 
@@ -55,7 +73,11 @@ taught it and why the company was there.
 5. **Given** a clue in the journal, **When** the player reads it, **Then** it says from whom or from what it was learned.
 6. **Given** several clues about one adversary, **When** they are read together, **Then** they agree with one another,
    with what the adversary is doing and with the final confrontation.
-7. **Given** the company learned little, **When** the confrontation comes anyway, **Then** the text says what forces it
+7. **Given** the same arc played twice with other choices and other rolls, **When** both are read, **Then** they share
+   their beginning and their adversary, but not all their scenes, and each reads as complete.
+8. **Given** a named person of the arc was helped, betrayed or lost, **When** the arc goes on, **Then** later scenes and
+   the ending take it into account.
+9. **Given** the company learned little, **When** the confrontation comes anyway, **Then** the text says what forces it
    to go, without pointing at what is missing.
 
 ---
@@ -103,7 +125,26 @@ and a joke is a joke in that language. The English version is held to the same s
 
 ---
 
-### User Story 4 - Everything else at the same level (Priority: P2)
+### User Story 4 - Arcs that make a campaign (Priority: P2)
+
+The second arc does not start from nothing. Something left open by the first one leads to it: a letter found in the lair,
+someone who asks for the company by its reputation, a trace of whoever stands behind it all. Arc after arc, the player
+feels that one story is being told, up to the last adversary.
+
+**Why this priority**: it needs arcs worth linking.
+
+**Independent Test**: read the last scene of an arc and the opening of the next one; the second follows from the first.
+
+**Acceptance Scenarios**:
+
+1. **Given** an arc is over, **When** the next one opens, **Then** its opening starts from how the last one ended (won,
+   lost, bitter, gone cold) or from someone met in it.
+2. **Given** the one behind the adversaries leaves traces, **When** they are found, **Then** each belongs to the arc's
+   story, and together they lead to that person.
+
+---
+
+### User Story 5 - Everything else at the same level (Priority: P2)
 
 Towns, nights in camp, personal quests, relics, rivals, confrontations and epilogues are reread in the same light, so
 that the good parts are not surrounded by weak ones.
@@ -134,23 +175,29 @@ that the good parts are not surrounded by weak ones.
 
 ### Functional Requirements
 
-**The investigation**
+**The arc**
 
-- **FR-001**: Each adversary MUST have one reference sheet (who they are, what they want, what they do, what they fear,
-  where they live, who serves them, who suffers from them), and every text about them MUST agree with it.
+- **FR-001**: Each adversary MUST have one arc of their own, written as a whole: what they want and do, whom it hurts, why
+  the company goes, the people met, the places, the turns, the confrontation and its endings. The quest belongs to the
+  adversary and is no longer drawn apart.
 - **FR-002**: An arc's opening MUST say what happened, whom it hurts, why the company goes and where the trail begins.
-- **FR-003**: A fact about the adversary MUST only be learned in a scene that shows its source, and the source MUST have a
-  reason to know it.
-- **FR-004**: Each adversary MUST have an investigation of their own: for each kind of clue, at least one scene written
-  for that adversary in which it can be learned.
-- **FR-005**: A scene without a tie to the adversary MUST NOT teach a clue. It MAY give a lead: a person or a place, named
-  by someone who has a reason to know.
-- **FR-006**: A lead MUST be able to become the company's next road, and the scene found there MUST recall where the lead
-  came from.
-- **FR-007**: Each departure MUST have a reason that the text gives: a lead, a rumour, the adversary's last move, a
-  promise, a need.
+- **FR-003**: Most scenes of an arc MUST belong to its story. The others (personal quests, camp talks, rivals, relics,
+  incidents of the road) are interludes: fewer than today, placed where the story leaves room, never between a scene and
+  the one it leads to.
+- **FR-004**: The story MUST branch: the choices and the rolls of a scene decide which scenes follow, and what people do
+  later. No branch is a dead end, and none is shown as the right one.
+- **FR-005**: The named people of an arc MUST come back at least once, and the ending MUST say what became of them.
+- **FR-006**: A fact about the adversary MUST only be learned in a scene that shows its source, and the source MUST have a
+  reason to know it. An interlude never teaches one.
+- **FR-007**: Each departure MUST have a reason that the text gives, and the scene found on arrival MUST follow from it.
 - **FR-008**: The journal MUST say from whom or from what each clue was learned.
-- **FR-009**: Clues MUST be found about as often as today, so that arcs are neither longer, shorter, easier nor harder.
+- **FR-009**: What chance still draws MUST be how things go (rolls, wounds, what the adversary answers, which interludes,
+  how companions react), and which adversary comes next.
+- **FR-009a**: The opening of an arc MUST follow from the end of the one before.
+- **FR-009b**: An adversary met recently, in this campaign or in a finished one, MUST be less likely than one never met, so
+  that the same story does not come back soon; when it does, other branches make it differ.
+- **FR-009c**: Until every adversary has a story, those who have none MUST keep their arcs of today, and those who have one
+  MUST be favoured.
 
 **The scene**
 
@@ -185,8 +232,9 @@ that the good parts are not surrounded by weak ones.
 
 - **Reference sheet**: the single truth about an adversary, from which every text about them is written.
 - **Source**: who or what teaches a clue in a scene, and why they know it.
-- **Lead**: a person or a place named by someone, which can become the next road.
-- **Investigation**: the scenes written for one adversary, which hold their clues.
+- **Arc story**: the scenes, people, places and branches written for one adversary, from the opening to the endings.
+- **Named person**: someone of an arc's story, who comes back and whose fate is told.
+- **Interlude**: a scene that is not about the arc's story (a personal quest, a camp talk, an incident of the road).
 - **Editorial charter**: the rules of writing, with examples, for both languages.
 
 ## Success Criteria _(mandatory)_
@@ -196,13 +244,14 @@ that the good parts are not surrounded by weak ones.
 - **SC-001**: No clue is learned in a scene without a tie to the adversary (428 outcomes do so today), and every clue in the
   journal names its source.
 - **SC-002**: Over many simulated campaigns, every departure and every first scene of an arc has a reason that is told, and
-  at least half of the scenes follow from an earlier one (a lead, a move, a promise, a person met again).
+  at least two scenes in three belong to the arc's story.
+- **SC-002a**: Two plays of the same arc with other choices differ by at least a third of their story scenes.
 - **SC-003**: No sentence written to fit any scene remains in new arcs, except short lines of travel.
 - **SC-004**: The maintainer reads the pilot arc and can say, for every clue, who told it and why; no sentence is marked
   as not understood.
 - **SC-005**: On a later sample of thirty scenes drawn at random, the maintainer marks fewer than one sentence in fifty as
   sounding wrong.
-- **SC-006**: The share of each kind of ending, the length of arcs and the number of clues found stay within a twentieth of
+- **SC-006**: The share of each kind of ending, the length of arcs and the number of clues found stay within a tenth of
   today's.
 - **SC-007**: Every recorded older campaign replays exactly, and replaying stays as fast as before.
 
@@ -210,13 +259,17 @@ that the good parts are not surrounded by weak ones.
 
 - The rules of play stay as they are (rolls, wounds, duels, towns, camps): this changes what is told, and where clues come
   from, not how the game is played.
-- Fewer scenes, better written, are worth more than many weak ones; new arcs may draw from fewer scenes as long as
-  repetitions do not come back.
+- Fewer scenes, better written, are worth more than many weak ones. The price is accepted: an arc's story is known once
+  played. With twenty-one adversaries and a few arcs per campaign, several campaigns pass before one comes back.
+- Side characters saved in My collection appear in interludes and towns; the people of an arc's story are written with it.
 - Campaign texts are shorter once the filler is gone.
 - The generator, the arena and the party page are out of scope.
 - Delivery in stages, each playable and read by the maintainer:
-  1. the charter and a **pilot**: one adversary (Mother Sorrowmere) whose arc is rewritten from the opening to the
-     confrontation, with sources and leads;
-  2. the investigations of the other adversaries, and no more clues from nowhere;
-  3. the scenes of the road, without glued pieces or filler;
-  4. towns, camps, personal quests, relics, rivals, narrator and epilogues.
+  1. a **pilot**: the arc of Mother Sorrowmere, written from its opening to its endings, with what is needed to play a
+     written story (branches, named people, sources);
+  2. the arcs of the other adversaries, a few at a time, each batch read by the maintainer;
+  3. arcs that follow from one another, and the one behind them;
+  4. interludes, towns, camps, relics, rivals, narrator and epilogues brought to the same level, and the withdrawal of the
+     scenes that fit any story.
+- The charter's sample was approved by the maintainer on 2026-12-23.
+- The outlines of the arcs stay in this folder and are not told in conversation: the maintainer plays them.

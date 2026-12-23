@@ -1,8 +1,10 @@
 # Editorial charter (spec 028)
 
-Draft, to be agreed with the maintainer on the sample below before anything else is rewritten.
+The sample below was approved by the maintainer on 2026-12-23: it sets the tone for every text of the campaign.
 
 ## Before writing
+
+The unit is the arc: its whole story is outlined before its first scene is written. Then, for each scene:
 
 1. **What does the reader know at the end that they did not know at the start?** No answer: the scene is cut.
 2. **Why is the company here?** The first sentences say so.
