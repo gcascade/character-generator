@@ -1175,14 +1175,17 @@ export const entryOption = (
   entry: Entry,
   locale: Locale,
   campaign?: Campaign,
+  state?: CampaignState,
 ) => {
-  const label =
+  const told =
     (entry.situationId &&
       entry.node &&
       entry.option &&
       CAMPAIGN_TEXTS[locale].situations[entry.situationId]?.nodes[entry.node]
         ?.options[entry.option]) ||
     '';
+  // Spec 028: a story's option may be worded by what was known then.
+  const label = state ? sift(told, state, entry.index) : told;
   if (!campaign) return label;
   const named = withPeople(label, peopleFor(campaign, locale, entry)).replace(
     /\{(actor|other)\}/g,

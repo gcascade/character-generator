@@ -420,12 +420,19 @@ export const handLines = (
   const drawn = entry.effects.flatMap((e) => (e.kind === 'hand' ? [e] : []));
   if (!drawn.length) return [];
   // Never the same words twice: the traces found up to this one, told as the journal tells them.
-  const hints = state?.hand?.hints.filter((h) => h.index <= entry.index) ?? [];
-  if (hints.filter((h) => h.index === entry.index).length !== drawn.length)
+  // (Counted, not matched by index: a trace found as an arc closes carries the next decision's index.)
+  const at = state?.history.indexOf(entry) ?? -1;
+  if (!state?.hand || at < 0)
     return drawn.map((e) => hintText(campaign, e.hint, e.variant, locale));
-  return traceTexts(campaign, hints, locale).filter(
-    (_, i) => hints[i].index === entry.index,
-  );
+  let before = 0;
+  for (let j = 0; j < at; j++)
+    for (const e of state.history[j].effects)
+      if (e.kind === 'hand') before += 1;
+  return traceTexts(
+    campaign,
+    state.hand.hints.slice(0, before + drawn.length),
+    locale,
+  ).slice(before);
 };
 
 /** Spec 022 stage 1: a clue found in a scene is told in full at once (every rules version: rendering only). */

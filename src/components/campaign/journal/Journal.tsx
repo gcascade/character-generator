@@ -147,7 +147,7 @@ const Journal: FC<JournalProps> = ({ campaign, state, voice = 'classic' }) => {
                   </Typography>
                 )}
                 <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                  {entryOption(entry, locale, campaign)}
+                  {entryOption(entry, locale, campaign, state)}
                   {name && ` — ${name}`}{' '}
                   <Box
                     component="span"

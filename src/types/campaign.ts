@@ -1323,6 +1323,10 @@ export type Story = {
   town: number;
   /** The season it is told in, when it has one of its own. */
   season?: Season;
+  /** The weathers its season has (a drought has no rain); every one of them when absent. */
+  weathers?: Weather[];
+  /** The company's own scenes that would contradict it (rain on the roof, frost on the bags). */
+  without?: string[];
   /** Each set gives one flag to a play of the story (what is not the same from one play to the next). */
   draws?: string[][];
   /** What is said in town: each sets its flags. */

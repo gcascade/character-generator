@@ -165,6 +165,22 @@ export const storyOf = (campaign: Campaign, arc: number): Story | undefined => {
 export const seasonNow = (campaign: Campaign, state: CampaignState): Season =>
   storyOf(campaign, state.arc)?.season ?? seasonOf(campaign, state.day);
 
+/** Whether one of the company's own scenes may be told in the arc's story. */
+export const suitsStory = (campaign: Campaign, arc: number, id: string) =>
+  !storyOf(campaign, arc)?.without?.includes(id);
+
+/** What a scene of the company's own may ask of the sky, within what the arc's story allows. */
+export const storySky = (
+  campaign: Campaign,
+  arc: number,
+  sky: Situation['sky'],
+): Situation['sky'] => {
+  const own = storyOf(campaign, arc)?.weathers;
+  if (!own) return sky;
+  const both = sky?.weathers?.filter((w) => own.includes(w)) ?? own;
+  return { ...sky, weathers: both.length ? both : sky!.weathers };
+};
+
 const NOBODY: CastMember[] = [];
 const CASTS = new Map<string, CastMember[]>();
 /** The people of the arc's story, as side characters. */

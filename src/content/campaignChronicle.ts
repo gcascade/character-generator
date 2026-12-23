@@ -223,7 +223,7 @@ export const chronicleOf = (
                   chance: `${entry.chance}%`,
                 })
             : actor;
-        const option = entryOption(entry, locale, campaign);
+        const option = entryOption(entry, locale, campaign, state);
         lines.push({
           text: [option, roll, t(`campaign.outcome.${entry.outcome}`)]
             .filter(Boolean)

@@ -369,6 +369,58 @@ it('answers a bargain or a surrender in the words of the story', () => {
   expect(answers).toBeGreaterThan(0);
 });
 
+it('keeps to its own weather, and leaves out what would contradict it', () => {
+  const dry = CAMPAIGN.stories.filter((s) => s.weathers);
+  expect(dry.length).toBeGreaterThan(0);
+  for (const story of dry) {
+    for (const id of story.without ?? [])
+      expect(situationById(id), id).toBeDefined();
+    const skies = new Set<string>();
+    for (const { state } of PLAYED.get(story.id)!)
+      for (const e of state.history) {
+        expect(story.without ?? []).not.toContain(e.situationId);
+        if (e.sky) skies.add(e.sky.weather);
+      }
+    for (const weather of skies) expect(story.weathers).toContain(weather);
+    // Told in its own words, in both languages.
+    for (const locale of ['en', 'fr'] as const) {
+      const { settings } = CAMPAIGN_TEXTS[locale].stories[story.id];
+      for (const time of ['dawn', 'day', 'dusk', 'night'] as const)
+        for (const weather of story.weathers!)
+          expect(
+            settings?.[time]?.[weather]?.length,
+            `${time}.${weather}`,
+          ).toBeGreaterThan(0);
+    }
+  }
+});
+
+it('says what makes a sky hard, when a story words its own', () => {
+  const words = {
+    fog: [/fog/i, /brume/i],
+    storm: [/storm|wind/i, /tempête|vent/i],
+    snow: [/snow/i, /neig/i],
+    night: [/night|dark/i, /nuit|noir/i],
+  };
+  let told = 0;
+  for (const { id } of CAMPAIGN.stories)
+    for (const [i, locale] of (['en', 'fr'] as const).entries())
+      for (const [time, byWeather] of Object.entries(
+        CAMPAIGN_TEXTS[locale].stories[id].settings ?? {},
+      ))
+        for (const [weather, lines] of Object.entries(byWeather ?? {}))
+          for (const line of lines) {
+            told += 1;
+            expect(line).not.toMatch(/\d/);
+            for (const part of [time, weather])
+              if (part in words)
+                expect(line, `${id}.${time}.${weather}`).toMatch(
+                  words[part as keyof typeof words][i],
+                );
+          }
+  expect(told).toBeGreaterThan(0);
+});
+
 describe('one story after another', () => {
   /** Two arcs of written stories, the only ones there are for now. */
   const second = CAMPAIGN.stories.slice(0, 2).map((first) => {
