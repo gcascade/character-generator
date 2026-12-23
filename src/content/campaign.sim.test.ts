@@ -105,11 +105,12 @@ describe('campaign simulations (spec 018)', () => {
         }
         if (e.kind !== 'situation' || inTown(e)) continue;
         // Errands are told on the way out of a town, outside the arc's count (stage 4); so are personal quest scenes
-        // and the talks by the fire (spec 023).
+        // and the talks by the fire (spec 023), and a relic's scenes (spec 027).
         const situation = situationById(e.situationId!);
         if (
           situation?.kind === 'errand' ||
           situation?.when?.thread ||
+          situation?.when?.relic ||
           situation?.camp
         )
           continue;

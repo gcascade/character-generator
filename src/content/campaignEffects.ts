@@ -506,7 +506,12 @@ export const isBad = (effect: AppliedEffect) => {
  */
 export const shownEffects = (effects: AppliedEffect[]): AppliedEffect[] => {
   const shown: AppliedEffect[] = [];
-  for (const effect of effects) {
+  for (const applied of effects) {
+    // Fourth playtest: gold found adds up with the rest of the gold.
+    const effect: AppliedEffect =
+      applied.kind === 'loot' && !applied.item && applied.gold
+        ? { kind: 'gold', value: applied.gold }
+        : applied;
     if (effect.kind === 'attitude') {
       const at = shown.findIndex(
         (e) => e.kind === 'attitude' && e.cast === effect.cast,

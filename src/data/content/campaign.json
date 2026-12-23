@@ -207,6 +207,12 @@
         }
       },
       "duelCeiling": 12,
+      "lasting": {
+        "start": 0.95,
+        "foe": 0.6,
+        "company": 0.75,
+        "yield": 0.3
+      },
       "manners": {
         "people": {
           "reinforce": 2,
@@ -524,7 +530,14 @@
     },
     "legacy": {
       "perArc": [0.65, 0.3],
-      "kinds": { "tale": 2, "veteran": 2, "grave": 3, "town": 3, "foe": 0, "relic": 8 },
+      "kinds": {
+        "tale": 2,
+        "veteran": 2,
+        "grave": 3,
+        "town": 3,
+        "foe": 0,
+        "relic": 8
+      },
       "foe": 0.35,
       "foeWeight": 6,
       "meet": { "from": 1, "step": 0.06, "power": 1, "ceiling": 0.3 },

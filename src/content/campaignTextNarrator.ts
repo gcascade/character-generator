@@ -12,7 +12,7 @@ import type {
   ClosingTo,
   Entry,
 } from '../types/campaign';
-import { arcOf, castMember, characterOf } from './campaign';
+import { arcOf, castMember, characterOf, situationById } from './campaign';
 import { schemeStage } from './campaignAdversary';
 import { handName, handSign } from './campaignHand';
 import { seasonOf } from './campaignStart';
@@ -227,14 +227,61 @@ export const fateLine = (
   arc: number,
   locale: Locale,
 ): string => {
+  const hostage = hostageLine(state, campaign, arc, locale);
   const end = state.arcEnds.find((e) => e.arc === arc);
-  if (!end?.fate || end.rivals) return '';
+  if (!end?.fate || end.rivals) return hostage;
   const { villainId } = arcOf(campaign, arc);
   const fates = CAMPAIGN_TEXTS[locale].villains[villainId]?.fates;
   const line =
     fates?.[end.fate as VillainFate] ??
     (end.fate === 'surrendered' ? fates?.taken : undefined);
-  return line ? fill(line, [], villainOf(campaign, arc, locale)) : '';
+  const fate = line ? fill(line, [], villainOf(campaign, arc, locale)) : '';
+  return [hostage, fate].filter(Boolean).join(' ');
+};
+
+/** The entries of one arc, whatever arc the company is in now. */
+const entriesOf = (state: CampaignState, arc: number) => {
+  const { history } = state;
+  let at = 0;
+  let from = 0;
+  for (let i = 0; i < history.length; i++) {
+    if (history[i].kind !== 'arcEnd') continue;
+    if (at === arc) return history.slice(from, i);
+    at += 1;
+    from = i + 1;
+  }
+  return at === arc ? history.slice(from) : [];
+};
+
+/** Fourth playtest (rendering only): a hostage never freed on the way is not forgotten when the arc ends. */
+const hostageLine = (
+  state: CampaignState,
+  campaign: Campaign,
+  arc: number,
+  locale: Locale,
+): string => {
+  let held: string | undefined;
+  for (const entry of entriesOf(state, arc)) {
+    if (entry.move === 'hostage') held = entry.cast;
+    else if (
+      situationById(entry.situationId ?? '')?.when?.move === 'hostage' &&
+      (entry.outcome === 'success' || entry.outcome === 'critical-success')
+    )
+      held = undefined;
+  }
+  const ending = state.endings[arc];
+  if (!held || !ending) return '';
+  const lines =
+    CAMPAIGN_TEXTS[locale].hostage[
+      ending === 'victory' || ending === 'bittersweet' ? 'freed' : 'lost'
+    ];
+  return fill(
+    createRandom(`${campaign.seed}:hostage:${arc}`).pick(lines),
+    [],
+    villainOf(campaign, arc, locale),
+    {},
+    peopleFor(campaign, locale, { cast: held }),
+  );
 };
 
 /** Spec 021 stage 2: what the villain's bargain leaves (a debt by default). */

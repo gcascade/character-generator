@@ -1,6 +1,7 @@
 import { type Locale } from '../i18n';
 import type { Character } from '../types/character';
 import type {
+  CostKind,
   ReplyKind,
   Campaign,
   CampAction,
@@ -303,12 +304,9 @@ export const renderDecision = (
       cast: pending.toll.cast,
       creditor: pending.toll.creditor,
     });
-    const prompt = createRandom(`${campaign.seed}:toll:${state.index}`).pick(
-      texts?.prompt ?? [''],
-    );
     return {
       kind: 'toll',
-      text: fill(prompt, [], villain, {}, people),
+      text: tollPrompt(campaign, state.arc, state.index, pending.toll, locale),
       options: pending.options.map((o) => ({
         ...o,
         label: fill(
@@ -535,6 +533,46 @@ const everyoneHurt = (
         villainOf(campaign, arc, locale),
       )
     : '';
+};
+
+/** What the company is asked before a toll, seeded by the decision's index. */
+const tollPrompt = (
+  campaign: Campaign,
+  arc: number,
+  index: number,
+  toll: { kind: CostKind; cast?: string; creditor?: string },
+  locale: Locale,
+) =>
+  fill(
+    createRandom(`${campaign.seed}:toll:${index}`).pick(
+      CAMPAIGN_TEXTS[locale].toll[toll.kind]?.prompt ?? [''],
+    ),
+    [],
+    villainOf(campaign, arc, locale),
+    {},
+    peopleFor(campaign, locale, { cast: toll.cast, creditor: toll.creditor }),
+  );
+
+/**
+ * Fourth playtest (rendering only): what was asked before an answer given without a roll (a toll, the adversary's
+ * terms or surrender in its own words), so that the journal and the chronicles never tell an answer alone.
+ */
+export const askedLine = (
+  entry: Entry,
+  campaign: Campaign,
+  locale: Locale,
+  arc: number,
+): string => {
+  if (entry.kind === 'toll' && entry.cost)
+    return tollPrompt(campaign, arc, entry.index, entry.cost, locale);
+  if (entry.kind === 'bargain' || entry.kind === 'surrender') {
+    const own =
+      CAMPAIGN_TEXTS[locale].villains[arcOf(campaign, arc).villainId]?.duel?.[
+        entry.kind
+      ];
+    return own ? fill(own, [], villainOf(campaign, arc, locale)) : '';
+  }
+  return '';
 };
 
 /** Spec 027: how many times the adversary already did the same in this fight. */

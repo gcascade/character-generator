@@ -44,6 +44,7 @@ import {
   hasCosts,
   hasAfflictions,
   hasGradedRules,
+  hasFittingEnds,
   hasFreshScenes,
   hasOwnConfrontation,
   hasSoundScenes,
@@ -1956,7 +1957,11 @@ export const drawSituation = (state: CampaignState, campaign: Campaign) => {
       announce(state, 'face-again');
   }
   // Reaching the climax before the villain's plan has moved is rewarded (R7).
-  if (climax && state.villainStage === 0) {
+  // Fourth playtest (rules 40): never after taking days to prepare, nor once the adversary's plan is complete.
+  const late =
+    hasFittingEnds(campaign, state.arc) &&
+    (state.prepared > 0 || (state.pace?.scheme ?? 0) >= 3);
+  if (climax && state.villainStage === 0 && !late) {
     const ctx = contextFor(state, campaign, 'swift');
     applyEffect(ctx, { gold: T.swiftReward.gold });
     applyEffect(ctx, { reputation: T.swiftReward.reputation });
@@ -2851,6 +2856,7 @@ const resolveSituation = (
   // Spec 021 stage 2: the exchange wears a side down; a lost chase lets the adversary go.
   let fight: Entry['duel'];
   let chaseLost = false;
+  let chaseWon = false;
   const ground = duelMode && onGround(campaign, state, situation, current.node);
   const early = duelMode && !!result.ending && !ground;
   if (duelMode && state.duel) {
@@ -2864,8 +2870,8 @@ const resolveSituation = (
     chaseLost =
       chase && (outcome === 'failure' || outcome === 'critical-failure');
     // Spec 027: whoever runs from their own lair and is caught has nowhere left to fight.
-    if (chase && !chaseLost && situation.nodes[current.node].chase)
-      state.duel.foe = 0;
+    chaseWon = chase && !chaseLost && !!situation.nodes[current.node].chase;
+    if (chaseWon) state.duel.foe = 0;
     fight = {
       words: fightWords(state.duel),
       ...(chase && { chase: true as const }),
@@ -2980,6 +2986,7 @@ const resolveSituation = (
   if (duelMode) {
     continueDuel(state, campaign, situation, current, option, result, outcome, {
       chaseLost,
+      chaseWon,
       early,
     });
     return true;

@@ -37,7 +37,8 @@ const play = (i: number) => {
   let state: CampaignState = startState(campaign);
   for (let guard = 0; guard < 900 && !state.ending && state.pending; guard++) {
     if (state.pending.kind === 'arcEnd') {
-      if (state.arc + 1 >= ARCS) break;
+      // After the arc against the mastermind (spec 023) only the last act is left, which belongs to no arc.
+      if (state.arc + 1 >= ARCS || state.pending.options[0].id === 'end') break;
       ({ campaign, state } = choose(campaign, state, 0));
       continue;
     }

@@ -5794,7 +5794,7 @@
         "critical-failure": "La rencontre a mal tourné, et quelqu'un est désormais plus froid envers la compagnie.",
         "auto": "La compagnie suit son propre chemin.",
         "refuse": {
-          "auto": "Le service est refusé, et l'informateur s'en souviendra."
+          "auto": "La lettre trouvera un autre sac où voyager."
         }
       }
     },
@@ -19935,7 +19935,7 @@
           }
         },
         "tells": {
-          "text": "{other} tend la page par-dessus le feu. Il n’y a qu’une ligne, et un nom.",
+          "text": "{other} tend la page par-dessus le feu. Il n’y a qu’une ligne, et un nom. {other} la reprend, la plie, et regarde un moment les flammes.",
           "dialogue": [
             ["other", "« C’est celui que j’étais. Avant. »"],
             ["other", "« Personne ici ne connaît ce nom. »"]
@@ -22512,13 +22512,16 @@
         "La compagnie dépose les armes. Le récit s'arrête ici, par choix, ce qui est plus rare qu'on ne le croit."
       ],
       "announce-villain-1": [
-        "Le temps passe, et {villain} ne le perd pas. On apprend que le plan a fait un pas de plus."
+        "Le temps passe, et {villain} ne le perd pas. On apprend que le plan a fait un pas de plus.",
+        "La compagnie compte les jours. {villain} aussi, et en fait meilleur usage."
       ],
       "announce-villain-2": [
-        "Les rumeurs s'assombrissent de jour en jour. Pendant que la compagnie est sur les routes, {villain} gagne en puissance."
+        "Les rumeurs s'assombrissent de jour en jour. Pendant que la compagnie est sur les routes, {villain} gagne en puissance.",
+        "Dans chaque village, maintenant, on a un mot à dire sur {villain}, et on le dit porte fermée."
       ],
       "announce-villain-3": [
-        "Les derniers avertissements arrivent. {villain} a presque achevé ses préparatifs, et l'affrontement n'en sera que plus dur."
+        "Les derniers avertissements arrivent. {villain} a presque achevé ses préparatifs, et l'affrontement n'en sera que plus dur.",
+        "Il ne reste presque rien à faire pour {villain}. Ceux qui ont vu cela de loin conseillent de rebrousser chemin."
       ],
       "announce-swift": [
         "La compagnie a fait vite, et {villain} n'a rien vu venir. Ceux qui l'ont vue passer récompensent sa hâte."
@@ -22599,8 +22602,8 @@
         "{villain} a acheté un conseil de ville. La compagnie n’y est plus la bienvenue."
       ],
       "announce-move-hostage": [
-        "{npc} a été {{npc:pris|prise|enlevé}}. {villain} détient désormais un otage, et la compagnie sait pourquoi.",
-        "Un message : {villain} détient {npc}, et la compagnie devra venir en personne."
+        "On a enlevé {npc}, {npcRole} de la région. {villain} détient désormais un otage, et la compagnie sait pourquoi.",
+        "Un message : {villain} détient {npc}, {npcRole} de la région, et la compagnie devra venir en personne."
       ],
       "announce-move-bounty": [
         "Des affiches fleurissent dans chaque auberge : une prime sur la tête de la compagnie, payée par {villain}.",
@@ -22616,7 +22619,10 @@
       ],
       "announce-scheme": [
         "Pendant ce temps, le plan de l’ennemi avance.",
-        "Ailleurs, {villain} n’a pas perdu son temps."
+        "Ailleurs, {villain} n’a pas perdu son temps.",
+        "Des nouvelles viennent de l'autre camp, et elles ne sont pas bonnes.",
+        "Quelqu'un, sur la route, raconte ce qui se passe là-bas.",
+        "La compagnie n'est pas seule à l'ouvrage."
       ],
       "announce-returning": [
         "Un vieil ennemi revient : {villain} a déjà filé une fois entre les doigts de la compagnie, et n’a pas oublié la compagnie."
@@ -22685,7 +22691,7 @@
       ],
       "announce-duel-flee": [
         "{villain} rompt le combat et prend la fuite.",
-        "L’ennemi en a assez et cherche une issue.",
+        "{villain} regarde la compagnie, puis la sortie, et choisit.",
         "{villain} disparaît par une brèche que personne n’avait vue. Vite, derrière !"
       ],
       "announce-duel-bargain": [
@@ -22695,7 +22701,7 @@
       ],
       "announce-duel-surrender": [
         "{villain} n’a plus rien pour se battre.",
-        "La lame de l’ennemi tombe sur le sol.",
+        "{villain} s'arrête, d'un coup, et laisse retomber les deux bras.",
         "{villain} regarde la compagnie, et renonce."
       ],
       "announce-duel-sacrifice": [
@@ -23054,7 +23060,7 @@
         "Des murailles se dressent contre les héros ! {villain} a fermé d’or le cœur d’une cité !"
       ],
       "announce-move-hostage": [
-        "Infamie ! {npc} est {{npc:arraché|arrachée|arraché}} à son foyer et {{npc:retenu|retenue|retenu}} par {villain} ! Qui répondra à cet outrage ?"
+        "Infamie ! {npc}, {npcRole} de la région, est {{npc:arraché|arrachée|arraché}} à son foyer, et {villain} rit de ses larmes ! Qui répondra à cet outrage ?"
       ],
       "announce-move-bounty": [
         "Les têtes des héros sont mises à prix ! Que chaque lame à louer l’entende, et tremble devant la tâche !"
@@ -23065,7 +23071,10 @@
       "announce-move-ally": [
         "La trahison s’étend comme l’encre dans l’eau : {npc} sert désormais {villain} !"
       ],
-      "announce-scheme": ["Écoutez comme les ténèbres grandissent !"],
+      "announce-scheme": [
+        "Écoutez comme les ténèbres grandissent !",
+        "Au loin, le noir dessein prend forme !"
+      ],
       "announce-returning": [
         "Des cendres de la défaite, {villain} revient, la vengeance au cœur !"
       ],
@@ -23147,7 +23156,7 @@
       ],
       "announce-duel-surrender": [
         "Voyez ! {villain} s’agenouille devant les héros !",
-        "L’orgueil de l’ennemi vole en éclats, et la lame est déposée !",
+        "L’orgueil de l’ennemi vole en éclats, et le combat s’achève !",
         "{villain} renonce ! Les héros tiennent une vie entre leurs mains !"
       ],
       "announce-duel-sacrifice": [
@@ -23472,7 +23481,7 @@
         "Une ville de moins à visiter. {villain} a acheté les portiers. Moins cher qu’une armée, à vrai dire."
       ],
       "announce-move-hostage": [
-        "{villain} a enlevé {npc}. Se faire des amis sur la route finit toujours par coûter."
+        "{villain} a enlevé {npc}, {npcRole} de la région. Vivre près de la compagnie finit toujours par coûter."
       ],
       "announce-move-bounty": [
         "Bonne nouvelle : la compagnie vaut cher. Mauvaise nouvelle : pour tout le monde."
@@ -23483,7 +23492,10 @@
       "announce-move-ally": [
         "{npc} a changé de camp. Pour être honnête, {villain} paie mieux."
       ],
-      "announce-scheme": ["Pendant que la compagnie traînait, {villain}, non."],
+      "announce-scheme": [
+        "Pendant que la compagnie traînait, {villain}, non.",
+        "Quelqu'un a travaillé, et ce n'était pas la compagnie."
+      ],
       "announce-returning": [
         "{villain}, vous vous souvenez ? L’ennemi que la compagnie a laissé filer ? Eh bien."
       ],
@@ -24824,7 +24836,9 @@
       "La nuit tombe sur le camp. Près du feu, deux membres de la compagnie ne sont pas prêts à dormir.",
       "Les sacs sont posés, la marmite est vide, et deux membres de la compagnie sont encore près des braises.",
       "Le camp se tait, une couverture après l'autre. Près du feu, il reste deux voix.",
-      "Il est tard, et la garde n'est pas encore choisie. Deux membres de la compagnie regardent les mêmes flammes."
+      "Il est tard, et la garde n'est pas encore choisie. Deux membres de la compagnie regardent les mêmes flammes.",
+      "Il fallait couvrir le feu. Deux membres de la compagnie préfèrent le regarder.",
+      "D'un côté du camp, on ronfle déjà. De l'autre, deux membres de la compagnie sont encore assis."
     ],
     "closing": {
       "critical-success": [
@@ -25121,10 +25135,10 @@
       "study": "L'enfant craint de grandir plus que tout, et a brisé chaque miroir de la verrerie."
     },
     "clue-glass-child-lieutenant": {
-      "found": "Le gardien de l'enfant est un chien de verre appelé Esquille, qui suit n'importe quelle lumière.",
+      "found": "Le gardien de l'enfant est un chien de verre appelé Éclat, qui suit n'importe quelle lumière.",
       "unknown": "Le nom du bras droit de l'ennemi reste inconnu.",
       "option": "Éloigner le chien avec une lanterne",
-      "study": "Esquille a une patte fêlée et ne peut pas sauter."
+      "study": "Éclat a une patte fêlée et ne peut pas sauter."
     },
     "clue-thorn-margrave-weakness": {
       "found": "Les épines d'Aldous Venner naissent de son sang : une blessure qui le fait saigner flétrit toute la haie.",
@@ -25259,9 +25273,9 @@
       "study": "Pim Arlow boit seul chaque soir à la taverne du gué."
     },
     "clue-hollow-reeve-lieutenant": {
-      "found": "Sa bailli, Tamsin Bray, garde la clé de toutes les chaînes que portent les condamnés.",
+      "found": "Sa baillive, Tamsin Bray, garde la clé de toutes les chaînes que portent les condamnés.",
       "unknown": "Le nom du bras droit de l'ennemi reste inconnu.",
-      "option": "Prendre la clé de la bailli",
+      "option": "Prendre la clé de la baillive",
       "study": "Tamsin Bray accroche la clé à un clou près de la porte quand elle mange."
     },
     "clue-moth-sovereign-weakness": {
@@ -25409,10 +25423,10 @@
       "study": "Les promesses étaient gravées sur des jetons de bois : la compagnie en a déjà vu un, sans le savoir."
     },
     "clue-hand-pale-cartographer-weakness": {
-      "found": "Les cartes de Corvane Hesk ne tiennent que tant que la carte mère est intacte : une seule déchirure défait toutes les autres.",
+      "found": "Les cartes de Corvane Hesk ne tiennent que tant que la carte maîtresse est intacte : une seule déchirure défait toutes les autres.",
       "unknown": "Ce que craint {villain} reste dans l'ombre.",
-      "option": "Déchirer la carte mère",
-      "study": "La carte mère est tracée sur du vélin et craint l'eau bien plus que les lames."
+      "option": "Déchirer la carte maîtresse",
+      "study": "La carte maîtresse est tracée sur du vélin et craint l'eau bien plus que les lames."
     },
     "clue-hand-pale-cartographer-wayIn": {
       "found": "On peut atteindre l'observatoire par un ancien sentier d'arpenteur qu'aucune nouvelle carte ne montre.",
@@ -25560,7 +25574,9 @@
         "L'aube se lève, claire et froide, sur {place}.",
         "La première lumière monte, pâle et nette.",
         "Les oiseaux sont levés avant la compagnie, et plus bruyants.",
-        "La rosée est froide, et le ciel déjà bleu pâle."
+        "La rosée est froide, et le ciel déjà bleu pâle.",
+        "La rosée est lourde, et les premiers oiseaux se disputent.",
+        "Le soleil passe le bord du monde et trouve tout le monde déjà debout."
       ],
       "rain": [
         "Une aube grise, et une pluie fine qui ne cesse pas depuis le petit matin.",
@@ -25588,7 +25604,9 @@
         "La journée est lumineuse sur {place}.",
         "Le soleil est haut, et l'air est immobile.",
         "Le ciel est dégagé, et les ombres sont courtes.",
-        "Un vent léger, quelques nuages : un beau jour pour être ailleurs."
+        "Un vent léger, quelques nuages : un beau jour pour être ailleurs.",
+        "Pas un nuage, et une buse, très haut, qui tourne en rond.",
+        "La terre chaude sent l'herbe et la poussière."
       ],
       "rain": [
         "Il pleut sans relâche, et tout est mouillé.",
@@ -25616,7 +25634,9 @@
         "Le crépuscule tombe, rouge et or, sur {place}.",
         "La lumière décline, et les ombres s'allongent.",
         "Le soleil a presque disparu, et les oiseaux rentrent en file.",
-        "Le soir est doux, et la première étoile est là."
+        "Le soir est doux, et la première étoile est là.",
+        "Les hirondelles volent bas, et la lumière prend la couleur du miel.",
+        "Quelque part un chien aboie contre le soir, et n'obtient pas de réponse."
       ],
       "rain": [
         "Le crépuscule, et une pluie froide qui traverse tous les manteaux.",
@@ -25643,7 +25663,9 @@
       "clear": [
         "C'est la nuit, claire et étoilée ; bonne pour passer inaperçu, mauvaise pour tout le reste.",
         "La nuit est claire sur {place}, et les étoiles donnent juste assez de lumière pour douter.",
-        "Une nuit sèche et silencieuse : chaque pas s'entend, et chaque ombre est une cachette."
+        "Une nuit sèche et silencieuse : chaque pas s'entend, et chaque ombre est une cachette.",
+        "Une nuit de lune, où chaque pierre a son ombre.",
+        "Tant d'étoiles dans la nuit que personne n'a envie de parler."
       ],
       "rain": [
         "C'est la nuit, et la pluie couvre chaque bruit ; difficile de bien faire quoi que ce soit dans le noir.",
@@ -25815,7 +25837,7 @@
     },
     "lt-hollow-reeve-1": {
       "name": "Tamsin Bray",
-      "epithet": "la bailli à la chaîne",
+      "epithet": "la baillive à la chaîne",
       "gender": "f"
     },
     "lt-hollow-reeve-2": {
@@ -25860,7 +25882,7 @@
     },
     "lt-winter-clerk-2": {
       "name": "Edda Pale",
-      "epithet": "la porteuse de tampons",
+      "epithet": "la porte-sceaux",
       "gender": "f"
     },
     "lt-hand-grey-chancellor-1": {
@@ -25904,8 +25926,8 @@
       "{villain} a acheté un conseil de ville. La compagnie n’y est plus la bienvenue."
     ],
     "hostage": [
-      "{npc} a été {{npc:pris|prise|enlevé}}. {villain} détient désormais un otage, et la compagnie sait pourquoi.",
-      "Un message : {villain} détient {npc}, et la compagnie devra venir en personne."
+      "On a enlevé {npc}, {npcRole} de la région. {villain} détient désormais un otage, et la compagnie sait pourquoi.",
+      "Un message : {villain} détient {npc}, {npcRole} de la région, et la compagnie devra venir en personne."
     ],
     "bounty": [
       "Des affiches fleurissent dans chaque auberge : une prime sur la tête de la compagnie, payée par {villain}.",
@@ -27354,14 +27376,38 @@
         ]
       },
       "stalled": {
-        "past": ["Rien n’a bougé, mais rien n’est perdu."],
-        "weakness": ["Une longue journée, tenue sans rien gagner."],
-        "goal": ["La piste a attendu, inchangée."]
+        "past": [
+          "Rien n’a bougé, mais rien n’est perdu.",
+          "Le passé a gardé ses secrets un peu plus longtemps.",
+          "On a frappé à une porte, et personne n’est venu."
+        ],
+        "weakness": [
+          "Une longue journée, tenue sans rien gagner.",
+          "Aucun des deux camps n’a cédé.",
+          "Ce n’était pas pire que la veille, et cela compte."
+        ],
+        "goal": [
+          "La piste a attendu, inchangée.",
+          "La route fut longue ce jour-là, et ramena au point de départ.",
+          "On a beaucoup cherché, et peu trouvé."
+        ]
       },
       "setback": {
-        "past": ["Le passé a frappé en retour, et du terrain a été perdu."],
-        "weakness": ["Le vieux tourment a gagné une manche."],
-        "goal": ["Le but s’est éloigné."]
+        "past": [
+          "Le passé a frappé en retour, et du terrain a été perdu.",
+          "Quelqu’un d’autrefois a été plus rapide.",
+          "Ce qui semblait réglé ne l’était plus."
+        ],
+        "weakness": [
+          "Le vieux tourment a gagné une manche.",
+          "Ce jour-là, {name} a dû tout reprendre du début.",
+          "C’est revenu sans prévenir, et resté jusqu’au soir."
+        ],
+        "goal": [
+          "Le but s’est éloigné.",
+          "Une route qui semblait bonne ne l’était pas.",
+          "Quelqu’un d’autre était passé avant."
+        ]
       },
       "resolved": {
         "past": ["Le passé est enfin réglé, et {name} marche le cœur allégé."],
@@ -27706,7 +27752,7 @@
       "whisper": [
         "Avant la fin, l'adversaire a soufflé n'avoir jamais fait que servir ; le nom est resté tu.",
         "Un dernier mot, la moitié d'un nom, et un regard vers quelqu'un qui n'était pas là.",
-        "Le dernier souffle de l'adversaire était une prière adressée à quelqu'un de lointain, pas à la compagnie.",
+        "La dernière prière de l'adversaire s'adressait à quelqu'un de lointain, pas à la compagnie.",
         "À la fin, l'adversaire a ri : la compagnie n'avait battu que le serviteur."
       ],
       "double": [
@@ -27787,7 +27833,7 @@
       "villain-winter-clerk": "Une greffière au regard froid, le givre se formant sur sa plume et sur les pages qu'elle écrit.",
       "villain-hand-grey-chancellor": "Une silhouette élégante en robe d'apparat, une lettre scellée toujours entre deux doigts.",
       "villain-hand-thorn-mother": "Une vieille femme couronnée de ronces, les yeux luisants comme des épines mouillées.",
-      "villain-hand-pale-cartographer": "Une silhouette pâle tenant une carte mère déchirée, une boussole qui n'indique jamais le nord."
+      "villain-hand-pale-cartographer": "Une silhouette pâle tenant une carte maîtresse déchirée, une boussole qui n'indique jamais le nord."
     },
     "faces": {
       "captain": "Un visage d'officier balafré, une cuirasse cabossée et une voix faite pour les ordres.",
@@ -28663,7 +28709,7 @@
         "Quelqu'un planta un arbre face à l'horizon, avec {place} pour décor, en pensant à une seule personne : {actor}. Il a poussé de travers, et il est très solide.",
         "Sur les cartes, ce n'est qu'un nom : {place}. Pour la compagnie, c'est le jour où il fallut repartir sans {actor}.",
         "De temps en temps, on trouve une fiole vidée par terre, face à ce décor : {place}. {actor} préférait cette eau-de-vie à toutes les autres.",
-        "Les voyageurs se plaignent du vent qui souffle ici : {place}. La compagnie, jamais : « {actor} parlait toujours trop », disait-elle.",
+        "Les voyageurs se plaignent du vent qui souffle ici : {place}. La compagnie l'aimait bien : ce vent-là coupait la parole à tout le monde, comme {actor} autrefois.",
         "On pose une pierre en passant, parce que d'autres l'ont fait : {place}, et un petit tas au bord du chemin. La première fut posée pour {actor}."
       ],
       "place.first": [
@@ -28777,5 +28823,17 @@
         "« C'est moi qu'on envoyait quand il fallait faire vite. Il en faut toujours un. »"
       ]
     }
+  },
+  "hostage": {
+    "freed": [
+      "Derrière une porte fermée à clé, il y a {npc}, les yeux plissés devant la lumière. La première question est pour savoir quel jour on est.",
+      "Quelqu'un pense à essayer la dernière porte : derrière, il y a {npc}, en vie, et sans aucune envie d'attendre davantage.",
+      "{npc} rentre enfin à la maison, une couverture sur les épaules et la moitié de la compagnie pour escorte."
+    ],
+    "lost": [
+      "Quant à {npc}, personne ne sait plus à quelle porte frapper.",
+      "{npc} est toujours entre ces mains-là, et la compagnie y pense à chaque repas.",
+      "Plus aucune nouvelle : {npc} ne répond à aucune lettre. Les voisins aèrent la maison, au cas où."
+    ]
   }
 }

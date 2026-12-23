@@ -23,7 +23,8 @@ import { PLOT_RULES } from './campaignPlot';
 import { castRulesRivals, storyCast } from './campaignRivals';
 import { CAMPAIGN } from './data';
 import { generateRandomCharacter } from './generate';
-import { generateNpc } from './npc';
+import { generateNpc, npcFragmentIds } from './npc';
+import { firstNamesFor } from './template';
 import { createRandom, newSeed, withSeededRandom } from './random';
 import { rollSkills } from './skills';
 import { ITEMS, T, beginArc, weightedPick } from './campaign';
@@ -281,7 +282,39 @@ export const castFor = (
     );
     return { id, npc, role };
   });
+  if (rules >= 40) tellApart(seed, arc, cast);
   return castRulesRivals(rules) ? storyCast(seed, arc, cast) : cast;
+};
+
+/** Fourth playtest (rules 40): no two people of an arc share a face or a first name; saved ones keep theirs. */
+const tellApart = (seed: string, arc: number, cast: CastMember[]) => {
+  const looks = new Set<string>();
+  const names = new Set<string>();
+  const saved = (c: CastMember) => !!c.sourceId;
+  for (const c of [...cast.filter(saved), ...cast.filter((x) => !saved(x))]) {
+    const { npc } = c;
+    if (!saved(c)) {
+      const random = createRandom(`${seed}:npc:${arc}:${c.id}:apart`);
+      const other = (all: readonly string[], used: Set<string>) => {
+        const left = all.filter((x) => !used.has(x));
+        return left.length ? random.pick(left) : undefined;
+      };
+      if (looks.has(npc.content.look)) {
+        npc.content = {
+          ...npc.content,
+          look:
+            other(npcFragmentIds('look', npc.occupation), looks) ??
+            npc.content.look,
+        };
+      }
+      if (names.has(npc.firstName)) {
+        npc.firstName =
+          other(firstNamesFor(npc.race, npc.gender), names) ?? npc.firstName;
+      }
+    }
+    looks.add(npc.content.look);
+    names.add(npc.firstName);
+  }
 };
 
 const kitOf = (character: Character) =>

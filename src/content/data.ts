@@ -676,6 +676,8 @@ export type CampaignTexts = {
   >;
   /** Spec 020 stage 4: the adversary's moves (`{villain}`, `{lieutenant}`, `{npc}`, `{place}`). */
   moves: Record<MoveId, string[]>;
+  /** Fourth playtest: what became of an arc's hostage, told once the arc is over (`{npc}`). */
+  hostage: Record<'freed' | 'lost', string[]>;
   /** Spec 020 stage 4: those who swear the company's ruin, by group id (`{foe}`). */
   foes: Record<string, { name: string; gender: 'm' | 'f' | 'n' }>;
   /** Spec 020 stage 5: lasting injuries (`hint`: what it changes, in words; `epilogue` lines use `{name}`). */

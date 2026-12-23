@@ -1021,9 +1021,9 @@ export const retireThrough = (
 };
 
 /** Spec 026: the stub's company, `decisions` choices further on whatever they are (roads, towns, vigils, later arcs). */
-const longCampaign = (decisions: number) => {
+const longCampaign = (decisions: number, seed = 'long') => {
   let { campaign, state } = playedCampaign(0);
-  const random = createRandom('long');
+  const random = createRandom(seed);
   for (let i = 0; i < decisions && state.pending; i++) {
     const open = state.pending.options.filter((o) => o.available);
     const option =
@@ -1048,8 +1048,8 @@ export const closingCampaign = (
 };
 
 /** Spec 026: a finished campaign, its last act played. */
-export const finishedCampaign = (decisions = 8) => {
-  const { campaign, state } = longCampaign(decisions);
+export const finishedCampaign = (decisions = 8, seed?: string) => {
+  const { campaign, state } = longCampaign(decisions, seed);
   return retireThrough(campaign, state);
 };
 

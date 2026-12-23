@@ -18,9 +18,13 @@ import type {
 import { lieutenantOrder, villainAt } from './campaignAdversary';
 import { foundOfKind } from './campaignClues';
 import { castGone } from './campaignRivals';
-import { hasOwnConfrontation, hasPrepared } from './campaignPlot';
+import {
+  hasFittingEnds,
+  hasOwnConfrontation,
+  hasPrepared,
+} from './campaignPlot';
 import { CAMPAIGN } from './data';
-import { G } from './campaignGrades';
+import { drawOf, G } from './campaignGrades';
 import { createRandom } from './random';
 
 const D = () => CAMPAIGN.tuning.duel;
@@ -143,6 +147,9 @@ export const wear = (
   const next = { ...duel, actions: [...duel.actions] };
   next.exchanges += 1;
   if (outcome === 'auto') return next;
+  // Fourth playtest (rules 40): a side brought down early often holds on a little, less and less as the fight goes on.
+  const holds = (side: 'foe' | 'company') =>
+    (state.rules ?? 0) >= 40 && lasts(campaign, state, next.exchanges, side);
   // Rules 33: neither the opening blow nor a missed one ends the fight for the adversary.
   const sound = (state.rules ?? 0) >= 33;
   const base = t.wear[outcome];
@@ -151,13 +158,16 @@ export const wear = (
     if (foundOfKind(campaign, state, 'weakness')) by += t.weaknessWear;
     if (wardActive(campaign, state)) by -= t.wardWear;
     next.foe = Math.max(
-      sound && next.exchanges === 1 ? 1 : 0,
+      holds('foe') || (sound && next.exchanges === 1) ? 1 : 0,
       next.foe - Math.max(1, by),
     );
     next.company = Math.max(0, next.company - base.company);
     return next;
   }
-  next.company = Math.max(0, next.company - base.company - next.reinforced);
+  next.company = Math.max(
+    holds('company') ? 1 : 0,
+    next.company - base.company - next.reinforced,
+  );
   next.reinforced = 0;
   const chip =
     outcome === 'failure'
@@ -167,6 +177,21 @@ export const wear = (
       : 0;
   next.foe = Math.max(sound ? 1 : 0, next.foe - base.foe - chip);
   return next;
+};
+
+/** A draw that fades with each exchange: a side brought down holds on, or an adversary will not give up yet. */
+const lasts = (
+  campaign: Campaign,
+  state: CampaignState,
+  exchanges: number,
+  what: 'foe' | 'company' | 'yield',
+) => {
+  const { lasting } = D();
+  return (
+    !!lasting &&
+    drawOf(`${campaign.seed}:duel:${state.arc}:${exchanges}:lasts:${what}`) <
+      lasting.start * lasting[what] ** (exchanges - 1)
+  );
 };
 
 /** How the fight goes for the adversary, from both resolves' share of their starts. */
@@ -263,10 +288,13 @@ export const adversaryAction = (
     (state.rules ?? 0) >= 33 &&
     balance === 'losing' &&
     (outcome === 'failure' || outcome === 'critical-failure');
+  // Fourth playtest (rules 40): hardly anyone gives up at the first blow; the reluctance fades fast.
+  const proud =
+    (state.rules ?? 0) >= 40 && lasts(campaign, state, duel.exchanges, 'yield');
   const open = DUEL_ACTIONS.filter(
     (a) =>
       weights[a] > 0 &&
-      !(missed && YIELDING.has(a)) &&
+      !((missed || proud) && YIELDING.has(a)) &&
       actionPossible(campaign, state, duel, a),
   );
   const total = open.reduce((sum, a) => sum + weights[a], 0);
@@ -286,7 +314,10 @@ export const victoryFate = (
   campaign: Campaign,
   arc: number,
   approach: Approach | undefined,
+  chased = false,
 ): VillainFate => {
+  // Fourth playtest (rules 40): whoever ran and was caught is taken; every chase tells a capture.
+  if (chased && hasFittingEnds(campaign, arc)) return 'taken';
   const fates = villainAt(campaign, arc)?.fates ?? DEFAULT_FATES;
   const leaning = approach && LEANING[approach];
   const random = createRandom(`${campaign.seed}:duel:${arc}:fate`);
@@ -309,12 +340,14 @@ export const duelEnd = (
   duel: Duel,
   approach?: Approach,
   chaseLost = false,
+  /** The exchange was a chase, and the company won it. */
+  chaseWon = false,
 ): DuelEnd | undefined => {
   if (chaseLost) return { ending: 'escape', fate: 'escaped' };
   if (duel.foe <= 0) {
     return {
       ending: 'victory',
-      fate: victoryFate(campaign, state.arc, approach),
+      fate: victoryFate(campaign, state.arc, approach, chaseWon),
     };
   }
   if (duel.company <= 0) {

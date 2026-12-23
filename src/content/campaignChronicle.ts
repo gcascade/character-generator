@@ -10,7 +10,12 @@ import { effectText, shownEffects } from './campaignEffects';
 import { endingWords } from './campaignBook';
 import { closingAt } from './campaignClosing';
 import { epilogueChapters } from './campaignEpilogue';
-import { entryOption, renderEntry, renderEntryScene } from './campaignText';
+import {
+  askedLine,
+  entryOption,
+  renderEntry,
+  renderEntryScene,
+} from './campaignText';
 import {
   companyNameOf,
   clueText,
@@ -227,6 +232,8 @@ export const chronicleOf = (
         });
       } else {
         scene = '';
+        const asked = askedLine(entry, campaign, locale, arc);
+        if (asked) lines.push({ text: asked, kind: 'scene' });
       }
       const told = renderEntry(entry, state, campaign, locale, arc, voice);
       if (told) lines.push({ text: told, kind: 'plain' });

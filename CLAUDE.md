@@ -1185,6 +1185,22 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
 - Stub `relicCampaign(moment)`; tests `campaign.relics.test.ts`, `campaign.relics.sim.test.ts`; measures in the spec's research (70% of three-arc
   campaigns meet one, 6% of scenes).
 
+## Campaign fourth playtest (rules 40)
+
+- `PLOT_RULES = 40`; rules-39 arcs are recorded in `src/content/__fixtures__/campaigns-027-rules39.json` and replayed
+  exactly. `hasFittingEnds` = rules ≥ 40; duels read `state.rules`.
+- Duels last: a side brought down may hold on a little, and nobody gives up at the first blow, on draws that fade with
+  each exchange (`lasts`, `tuning.duel.lasting`: `foe`, `company`, `yield`). Over 400 campaigns: fights of two
+  exchanges or fewer 18% → 5%, as many victories. A won chase always ends in a capture (`taken`).
+- `announce-swift` never comes after a preparation or a complete scheme. The people of an arc never share a look or a
+  first name (`tellApart` in `castFor`).
+- Rendering only, every rules version: a hostage is named with their trade, and told freed or lost once the arc is over
+  (locale `hostage`, inside `fateLine`); the journal and the chronicles tell what was asked before a toll, a bargain or
+  a surrender (`askedLine`); members of one class share out its reactions (`classLines`); gold found adds up with the
+  rest; quest notes take turns over the company; two who parted coldly are never told as closest friends. A
+  lieutenant's name must be the same in their clue (test).
+- Tests `campaign.playtest4.test.ts`.
+
 ## Campaign replay speed
 
 - `sameShape` (`src/content/data.ts`) gives every situation, option and outcome the same fields in the same order

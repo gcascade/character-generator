@@ -8,6 +8,7 @@ import IntroCard from '../introCard/IntroCard';
 import TraceChip from '../traceChip/TraceChip';
 import EpilogueView from '../epilogueView/EpilogueView';
 import {
+  askedLine,
   entryOption,
   exitOf,
   leavingLine,
@@ -101,14 +102,19 @@ const Journal: FC<JournalProps> = ({ campaign, state, voice = 'classic' }) => {
                       color: 'text.secondary',
                     }}
                   >
-                    {renderEntry(
-                      entry,
-                      state,
-                      campaign,
-                      locale,
-                      state.arc,
-                      voice,
-                    )}
+                    {[
+                      askedLine(entry, campaign, locale, state.arc),
+                      renderEntry(
+                        entry,
+                        state,
+                        campaign,
+                        locale,
+                        state.arc,
+                        voice,
+                      ),
+                    ]
+                      .filter(Boolean)
+                      .join(' ')}
                   </Typography>
                   {traceAt(state.history.indexOf(entry))}
                   {cardsAt(state.history.indexOf(entry))}
