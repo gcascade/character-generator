@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  finishedCampaign,
-  surrenderCampaign,
-  tollCampaign,
-} from '../../test/stubs/Campaign.stubs';
+import { finishedCampaign } from '../../test/stubs/Campaign.stubs';
 import type { AppliedEffect, Campaign, CampaignState } from '../types/campaign';
 import { bondOf, choose, situationById, startCampaign } from './campaign';
 import { beatsAt } from './campaignBeats';
@@ -183,19 +179,13 @@ describe('the fourth playtest, words', () => {
   });
 
   it('tells what was asked before an answer in the chronicle', () => {
-    for (const stub of [tollCampaign, surrenderCampaign]) {
-      const before = stub();
-      const open = before.state.pending!.options.find((o) => o.available)!;
-      const { campaign, state } = choose(
-        before.campaign,
-        before.state,
-        open.index,
-      );
-      const entry = state.history.find(
-        (e) => e.kind === 'toll' || e.kind === 'surrender',
+    for (const kind of ['toll', 'surrender'] as const) {
+      const { campaign, state } = PLAYED.find((x) =>
+        x.state.history.some((e) => e.kind === kind),
       )!;
+      const entry = state.history.find((e) => e.kind === kind)!;
       for (const locale of LOCALES) {
-        const asked = askedLine(entry, campaign, locale, state.arc);
+        const asked = askedLine(entry, campaign, locale, 0);
         expect(asked).not.toBe('');
         expect(
           chronicleText(chronicleOf(campaign, state, locale, 'classic')),
