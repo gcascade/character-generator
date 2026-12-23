@@ -93,7 +93,7 @@ describe('the last act (spec 026)', () => {
   });
 
   it('names how the last arc went, and brings back who was away', () => {
-    const { campaign, state } = endedArcCampaign();
+    const { campaign, state } = endedArcCampaign('dusk');
     const away = freeMembers(state).at(-1)!;
     const sent = edited({ campaign, state }, (s) => {
       s.members[away].status = 'away';
@@ -358,7 +358,7 @@ describe('the epilogue by chapters (spec 026)', () => {
   });
 
   it('gives a shared title to one member only, and never fills a chapter with one kind of fact', () => {
-    const { campaign, state } = finishedCampaign(130);
+    const { campaign, state } = finishedCampaign(130, 'river');
     expect(state.endings.filter((e) => e === 'victory').length).toBeGreaterThan(
       0,
     );

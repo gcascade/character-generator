@@ -259,7 +259,8 @@ describe('final confrontations of their own (spec 027, rules 37)', () => {
     const { campaign, state } = climaxCampaign('own-tithe-taker');
     const fight = {
       ...state,
-      duel: startDuel(campaign, state),
+      // Rules 40: nobody gives up at the first blow, so the fight has gone on for a while.
+      duel: { ...startDuel(campaign, state), exchanges: 5 },
     };
     const share = (action: string, manner: string) => {
       const target = CAMPAIGN.villains.find((v) => v.manner === manner)!;
