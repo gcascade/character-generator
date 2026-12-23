@@ -32,3 +32,17 @@ One pull request per stage. Stages 2 and 3 get their tasks when they are launche
 ## Dependencies
 
 T001 → T002–T003 → T004–T006 → T007–T008 → T009 → T010–T011. T007 and T008 only need T003.
+
+# Stage 2 — What was prepared is seen there (rules 38)
+
+**Independent test**: in two confrontations out of three, something the company did earlier is seen on the spot, and each line is true to the campaign.
+
+- [x] T012 Record the rules-37 fixture on the unchanged engine: `src/content/__fixtures__/campaigns-027-rules37.json`, registered in `src/content/campaign.compat.test.ts`
+- [x] T013 Set `PLOT_RULES = 38` and add `hasPrepared` in `src/content/campaignPlot.ts`; types in `src/types/campaign.ts`; tuning `duel.prepared` in `src/data/content/campaign.json`
+- [x] T014 [US2] Hidden arrival, lieutenants before the fight and those who step in: `src/content/campaignPrepared.ts`, called from `src/content/campaign.ts` and `src/content/campaignFight.ts`
+- [x] T015 [US2] Replace the hidden help of the same clue in `src/content/campaignClues.ts`
+- [x] T016 [US2] Tell it in `src/content/campaignTextNarrator.ts` (`preparedLine`) and `src/content/campaignText.ts`
+- [x] T017 [US1] Five more own confrontations, for the adversaries who had a boss fight, in `src/data/content/confrontations.json` and `src/data/locales/{en,fr}/confrontations.json`
+- [x] T018 [US2] A `way` node for the twenty-one adversaries, a line for each insider, and the `prepared` texts, in the same files
+- [x] T019 [P] [US2] Tests in `src/content/campaign.prepared.test.ts`, `src/content/campaign.confrontations.test.ts` and `src/data/campaign.test.ts`
+- [x] T020 Measure the endings, read played fights in both languages, update `CLAUDE.md`, full checks

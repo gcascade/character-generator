@@ -17,7 +17,8 @@ import type {
 } from '../types/campaign';
 import { lieutenantOrder, villainAt } from './campaignAdversary';
 import { foundOfKind } from './campaignClues';
-import { hasOwnConfrontation } from './campaignPlot';
+import { castGone } from './campaignRivals';
+import { hasOwnConfrontation, hasPrepared } from './campaignPlot';
 import { CAMPAIGN } from './data';
 import { G } from './campaignGrades';
 import { createRandom } from './random';
@@ -66,7 +67,10 @@ const free = (state: CampaignState) =>
 /** The first lieutenant of the arc still unbeaten. */
 export const unbeatenLieutenants = (campaign: Campaign, state: CampaignState) =>
   lieutenantOrder(campaign, state.arc).filter(
-    (id) => state.lieutenants[id] !== 'beaten',
+    (id) =>
+      state.lieutenants[id] !== 'beaten' &&
+      // Spec 027 stage 2: a spared lieutenant who let the company through has left the fight.
+      !state.duel?.involved?.includes(id),
   );
 
 /** Both resolves at the start: the adversary's grows with a boss and its lieutenants, the company's with its number. */
@@ -216,7 +220,10 @@ export const turnable = (campaign: Campaign, state: CampaignState) =>
     (c) =>
       (state.attitudes[c.id] ?? 0) > -2 &&
       state.lastSeen[c.id] !== undefined &&
-      c.id !== state.hostage,
+      c.id !== state.hostage &&
+      // Spec 027 stage 2: nor someone who had a part in this fight, or who is dead or gone.
+      (!hasPrepared(campaign, state.arc) ||
+        (!state.duel?.involved?.includes(c.id) && !castGone(state, c.id))),
   )?.id;
 
 const mapWeights = (

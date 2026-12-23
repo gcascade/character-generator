@@ -64,8 +64,11 @@ export const confrontationOf = (
   if (!hasOwnConfrontation(campaign, state.arc) || facedBefore(campaign, state))
     return undefined;
   const { villainId } = arcOf(campaign, state.arc);
+  // Stage 2 (rules ≥ 38): the five adversaries with an older boss fight have a confrontation like the others'.
+  const own = OWN.get(villainId);
+  if (own && (own.since ?? 0) <= rulesOf(campaign, state.arc)) return own;
   const boss = villainAt(campaign, state.arc)?.bossId;
-  return boss ? situationById(boss) : OWN.get(villainId);
+  return boss ? situationById(boss) : undefined;
 };
 
 const OWN = new Map(

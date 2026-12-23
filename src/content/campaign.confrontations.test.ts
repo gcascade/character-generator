@@ -87,7 +87,9 @@ describe('final confrontations of their own (spec 027, rules 37)', () => {
   it('gives every adversary a confrontation and a way of fighting', () => {
     for (const v of CAMPAIGN.villains) {
       const scenes = own.filter((s) => s.villain === v.id);
-      expect(scenes.length + (v.bossId ? 1 : 0), v.id).toBe(1);
+      expect(scenes.length, v.id).toBe(1);
+      // Rules 38: those who had a boss fight have a confrontation like the others.
+      expect(scenes[0].since, v.id).toBe(v.bossId ? 38 : 37);
       expect(MANNERS, v.id).toContain(v.manner);
     }
     expect(new Set(CAMPAIGN.villains.map((v) => v.manner)).size).toBe(
@@ -121,7 +123,10 @@ describe('final confrontations of their own (spec 027, rules 37)', () => {
         for (const [node, t] of Object.entries(texts.situations[s.id].nodes))
           for (const text of [
             t.text,
-            ...Object.values(t.outcomes).flatMap((o) => [o.success, o.failure]),
+            // The hidden way in is the option of the start, which only one of the two ever offers.
+            ...Object.entries(t.outcomes)
+              .filter(([option]) => node !== 'way' || option !== 'a')
+              .flatMap(([, o]) => [o.success, o.failure]),
           ]) {
             expect(seen.get(text!), text).toBeUndefined();
             seen.set(text!, `${s.id}.${node}`);
@@ -166,7 +171,7 @@ describe('final confrontations of their own (spec 027, rules 37)', () => {
     for (const { p, arc, id, place } of firsts) {
       const v = villain(p.campaign, arc);
       const scene = situationById(id)!;
-      expect(v.bossId ? id : scene.villain).toBe(v.bossId ?? v.id);
+      expect(scene.villain).toBe(v.id);
       if (scene.places) expect(scene.places, id).toContain(place);
     }
     expect(new Set(firsts.map((f) => f.id)).size).toBeGreaterThanOrEqual(12);

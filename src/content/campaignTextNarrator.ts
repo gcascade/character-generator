@@ -12,7 +12,7 @@ import type {
   ClosingTo,
   Entry,
 } from '../types/campaign';
-import { arcOf, characterOf } from './campaign';
+import { arcOf, castMember, characterOf } from './campaign';
 import { schemeStage } from './campaignAdversary';
 import { handName, handSign } from './campaignHand';
 import { seasonOf } from './campaignStart';
@@ -130,6 +130,66 @@ export const narratorLine = (
   if (omen && line === 'announce-omen-fulfilled')
     return `${said} ${omen.recall}`;
   return said;
+};
+
+/**
+ * Spec 027 stage 2: what was prepared, or left undone, seen at the confrontation; the variants of one kind take turns
+ * over the campaign.
+ */
+export const preparedLine = (
+  entry: Entry,
+  state: CampaignState,
+  campaign: Campaign,
+  arc: number,
+  locale: Locale,
+): string => {
+  const { prepared } = entry;
+  if (!prepared) return '';
+  const all = CAMPAIGN_TEXTS[locale].prepared;
+  const { villainId } = arcOf(campaign, arc);
+  const trade = castMember(campaign, entry.cast ?? '')?.npc.occupation;
+  const listOf = (p: NonNullable<Entry['prepared']>): string[] => {
+    if (p.id === 'inside')
+      return [CAMPAIGN_TEXTS[locale].villains[villainId]?.inside ?? ''];
+    if (p.id === 'friend') return trade ? all.trades[trade] : [];
+    if (p.id === 'grudge') return all.grudge[p.grudge ?? 'hostile'];
+    return all[p.id];
+  };
+  const turn = (list: string[], same: (e: Entry) => boolean, key: string) => {
+    if (!list.length) return '';
+    const at = state.history.indexOf(entry);
+    const before = state.history.filter((e, i) => i < at && same(e)).length;
+    const first = createRandom(`${campaign.seed}:prepared:${key}`).int(
+      list.length,
+    );
+    return list[(first + before) % list.length];
+  };
+  const lines = [
+    turn(
+      listOf(prepared),
+      (e) => e.prepared?.id === prepared.id,
+      `${prepared.id}:${prepared.grudge ?? trade ?? ''}`,
+    ),
+    prepared.risk
+      ? turn(
+          all.risk[prepared.risk],
+          (e) => e.prepared?.risk === prepared.risk,
+          `risk:${prepared.risk}`,
+        )
+      : '',
+  ];
+  const people = peopleFor(campaign, locale, entry);
+  const helper = people.creditor ?? people.npc;
+  return fill(
+    lines.filter(Boolean).join(' '),
+    [],
+    villainOf(campaign, arc, locale),
+    entry.place && {
+      place: placeName(entry.place, locale),
+      Place: placeTitle(entry.place, locale),
+    },
+    { ...people, ...(helper && { helper }) },
+  );
 };
 
 /** Spec 020 stage 4: the narrator's last word on an arc, told by what became of the adversary when it has a line. */

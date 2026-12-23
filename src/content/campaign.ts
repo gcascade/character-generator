@@ -121,6 +121,7 @@ import {
   townMemberFits,
   townRegard,
 } from './campaignTowns';
+import { openingNode, tellLieutenants } from './campaignPrepared';
 import { fightWords, startDuel, wear, type DuelEnd } from './campaignDuel';
 import { TOLL_KINDS, tollPrice, unrecovered } from './campaignCosts';
 import {
@@ -1937,6 +1938,7 @@ export const drawSituation = (state: CampaignState, campaign: Campaign) => {
     applyEffect(ctx, { reputation: T.swiftReward.reputation });
     announce(state, 'swift', ctx.applied);
   }
+  if (climax && !situation.rivalFight) tellLieutenants(state, campaign);
   startSituation(state, campaign, situation, random);
 };
 
@@ -2031,9 +2033,13 @@ export const startSituation = (
     ...(thread.ref && { ref: thread.ref }),
     figure: thread.figure,
   };
+  const way = situation.villain
+    ? openingNode(campaign, state, situation.id)
+    : undefined;
   state.situation = {
     id: situation.id,
-    node: situation.start,
+    node: way ?? situation.start,
+    ...(way && { arrived: true }),
     ...(actor && { actor }),
     ...(other && { other }),
     ...(inTown && { inTown }),

@@ -611,6 +611,81 @@
           ],
           "ground": true,
           "chase": true
+        },
+        "way": {
+          "way": true,
+          "options": [
+            {
+              "id": "a",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "trick",
+              "skill": "deception",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -1194,6 +1269,77 @@
           ],
           "ground": true,
           "chase": true
+        },
+        "way": {
+          "way": true,
+          "options": [
+            {
+              "id": "a",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "trick",
+              "skill": "deception",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -1789,6 +1935,81 @@
           ],
           "ground": true,
           "chase": true
+        },
+        "way": {
+          "way": true,
+          "options": [
+            {
+              "id": "a",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "skill": "survival",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -2384,6 +2605,81 @@
           ],
           "ground": true,
           "chase": true
+        },
+        "way": {
+          "way": true,
+          "options": [
+            {
+              "id": "a",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -2979,6 +3275,81 @@
           ],
           "ground": true,
           "chase": true
+        },
+        "way": {
+          "way": true,
+          "options": [
+            {
+              "id": "a",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "skill": "survival",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -3570,6 +3941,85 @@
           ],
           "ground": true,
           "chase": true
+        },
+        "way": {
+          "way": true,
+          "options": [
+            {
+              "id": "a",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "force",
+              "skill": "endurance",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -4161,6 +4611,85 @@
           ],
           "ground": true,
           "chase": true
+        },
+        "way": {
+          "way": true,
+          "options": [
+            {
+              "id": "a",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -4748,6 +5277,77 @@
           ],
           "ground": true,
           "chase": true
+        },
+        "way": {
+          "way": true,
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "survival",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "trick",
+              "skill": "deception",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -5339,6 +5939,81 @@
           ],
           "ground": true,
           "chase": true
+        },
+        "way": {
+          "way": true,
+          "options": [
+            {
+              "id": "a",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "trick",
+              "skill": "deception",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -5922,6 +6597,81 @@
           ],
           "ground": true,
           "chase": true
+        },
+        "way": {
+          "way": true,
+          "options": [
+            {
+              "id": "a",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "skill": "lore",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -6509,6 +7259,81 @@
           ],
           "ground": true,
           "chase": true
+        },
+        "way": {
+          "way": true,
+          "options": [
+            {
+              "id": "a",
+              "approach": "force",
+              "skill": "endurance",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -7100,6 +7925,85 @@
           ],
           "ground": true,
           "chase": true
+        },
+        "way": {
+          "way": true,
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "survival",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "force",
+              "skill": "endurance",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -7687,6 +8591,77 @@
           ],
           "ground": true,
           "chase": true
+        },
+        "way": {
+          "way": true,
+          "options": [
+            {
+              "id": "a",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "skill": "survival",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -8266,6 +9241,77 @@
           ],
           "ground": true,
           "chase": true
+        },
+        "way": {
+          "way": true,
+          "options": [
+            {
+              "id": "a",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -8861,6 +9907,77 @@
           ],
           "ground": true,
           "chase": true
+        },
+        "way": {
+          "way": true,
+          "options": [
+            {
+              "id": "a",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "skill": "lore",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -9422,6 +10539,3411 @@
               "skill": "perception",
               "difficulty": -10,
               "relies": ["truePlan", "weakness"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ],
+          "ground": true,
+          "chase": true
+        },
+        "way": {
+          "way": true,
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "survival",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "own-lantern-widow",
+      "kind": "climax",
+      "scope": "party",
+      "stages": ["climax"],
+      "since": 38,
+      "villain": "villain-lantern-widow",
+      "places": ["coast"],
+      "start": "start",
+      "family": "body",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "1",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": -10,
+              "relies": ["lieutenant", "wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "2",
+              "approach": "force",
+              "skill": "melee",
+              "difficulty": -10,
+              "relies": ["lieutenant", "wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "3",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "relies": ["insideAlly", "truePlan"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "known-way",
+              "approach": "wits",
+              "skill": "survival",
+              "difficulty": 5,
+              "needs": {
+                "clue": "wayIn"
+              },
+              "clues": ["wayIn"],
+              "replaces": "1",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "known-weakness",
+              "approach": "finesse",
+              "skill": "ranged",
+              "difficulty": 15,
+              "needs": {
+                "clue": "weakness"
+              },
+              "clues": ["weakness"],
+              "replaces": "2",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
+        },
+        "way": {
+          "way": true,
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "survival",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "magic",
+              "skill": "magic",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
+        },
+        "hall": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "magic",
+              "skill": "magic",
+              "difficulty": -10,
+              "relies": ["weakness", "truePlan"],
+              "clues": ["weakness", "truePlan"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": -10,
+              "relies": ["lieutenant", "insideAlly"],
+              "clues": ["lieutenant", "insideAlly"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            }
+          ]
+        },
+        "g2": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": -10,
+              "relies": ["wayIn", "lieutenant"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "force",
+              "skill": "endurance",
+              "difficulty": -10,
+              "relies": ["lieutenant", "wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            }
+          ],
+          "ground": true
+        },
+        "g3": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": -10,
+              "relies": ["truePlan", "insideAlly"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "force",
+              "skill": "melee",
+              "difficulty": -10,
+              "relies": ["weakness", "lieutenant"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            }
+          ],
+          "ground": true
+        },
+        "g4": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "lore",
+              "difficulty": -10,
+              "relies": ["weakness", "truePlan"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": -10,
+              "relies": ["wayIn", "lieutenant"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            }
+          ],
+          "ground": true
+        },
+        "chase": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "survival",
+              "difficulty": -10,
+              "relies": ["wayIn", "truePlan"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": -10,
+              "relies": ["weakness", "insideAlly"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ],
+          "ground": true,
+          "chase": true
+        }
+      }
+    },
+    {
+      "id": "own-saltless-king",
+      "kind": "climax",
+      "scope": "party",
+      "stages": ["climax"],
+      "since": 38,
+      "villain": "villain-saltless-king",
+      "places": ["coast"],
+      "start": "start",
+      "family": "body",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "1",
+              "approach": "trick",
+              "skill": "deception",
+              "difficulty": -10,
+              "relies": ["insideAlly", "truePlan"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "2",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": -10,
+              "relies": ["lieutenant", "wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "3",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 0,
+              "relies": ["insideAlly", "truePlan"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "known-way",
+              "approach": "force",
+              "skill": "endurance",
+              "difficulty": 5,
+              "needs": {
+                "clue": "wayIn"
+              },
+              "clues": ["wayIn"],
+              "replaces": "1",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "known-weakness",
+              "approach": "finesse",
+              "skill": "ranged",
+              "difficulty": 15,
+              "needs": {
+                "clue": "weakness"
+              },
+              "clues": ["weakness"],
+              "replaces": "2",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
+        },
+        "way": {
+          "way": true,
+          "options": [
+            {
+              "id": "a",
+              "approach": "force",
+              "skill": "endurance",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
+        },
+        "hall": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "force",
+              "skill": "melee",
+              "difficulty": -10,
+              "relies": ["lieutenant", "weakness"],
+              "clues": ["lieutenant", "weakness"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": -10,
+              "relies": ["weakness", "truePlan"],
+              "clues": ["weakness", "truePlan"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            }
+          ]
+        },
+        "g2": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": -10,
+              "relies": ["wayIn", "lieutenant"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "skill": "lore",
+              "difficulty": -10,
+              "relies": ["weakness", "truePlan"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            }
+          ],
+          "ground": true
+        },
+        "g3": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "survival",
+              "difficulty": -10,
+              "relies": ["wayIn", "weakness"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "words",
+              "skill": "intimidation",
+              "difficulty": -10,
+              "relies": ["lieutenant", "truePlan"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            }
+          ],
+          "ground": true
+        },
+        "g4": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": -10,
+              "relies": ["wayIn", "lieutenant"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "care",
+              "skill": "healing",
+              "difficulty": -10,
+              "relies": ["insideAlly", "weakness"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            }
+          ],
+          "ground": true
+        },
+        "chase": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "finesse",
+              "skill": "ranged",
+              "difficulty": -10,
+              "relies": ["lieutenant", "weakness"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": -10,
+              "relies": ["wayIn", "lieutenant"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ],
+          "ground": true,
+          "chase": true
+        }
+      }
+    },
+    {
+      "id": "own-grey-ledger",
+      "kind": "climax",
+      "scope": "party",
+      "stages": ["climax"],
+      "since": 38,
+      "villain": "villain-grey-ledger",
+      "places": ["town"],
+      "start": "start",
+      "family": "body",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "1",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": -10,
+              "relies": ["insideAlly", "truePlan"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "2",
+              "approach": "words",
+              "skill": "intimidation",
+              "difficulty": -10,
+              "relies": ["lieutenant", "insideAlly"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "3",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": 0,
+              "relies": ["wayIn", "lieutenant"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "known-way",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": 5,
+              "needs": {
+                "clue": "wayIn"
+              },
+              "clues": ["wayIn"],
+              "replaces": "1",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "known-weakness",
+              "approach": "trick",
+              "skill": "deception",
+              "difficulty": 15,
+              "needs": {
+                "clue": "weakness"
+              },
+              "clues": ["weakness"],
+              "replaces": "2",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
+        },
+        "way": {
+          "way": true,
+          "options": [
+            {
+              "id": "a",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
+        },
+        "hall": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "force",
+              "skill": "endurance",
+              "difficulty": -10,
+              "relies": ["lieutenant", "weakness"],
+              "clues": ["lieutenant", "weakness"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "skill": "lore",
+              "difficulty": -10,
+              "relies": ["weakness", "truePlan"],
+              "clues": ["weakness", "truePlan"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            }
+          ]
+        },
+        "g2": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": -10,
+              "relies": ["wayIn", "lieutenant"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": -10,
+              "relies": ["wayIn", "insideAlly"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            }
+          ],
+          "ground": true
+        },
+        "g3": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": -10,
+              "relies": ["truePlan", "insideAlly"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "force",
+              "skill": "melee",
+              "difficulty": -10,
+              "relies": ["weakness", "lieutenant"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            }
+          ],
+          "ground": true
+        },
+        "g4": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "finesse",
+              "skill": "ranged",
+              "difficulty": -10,
+              "relies": ["lieutenant", "weakness"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "trick",
+              "skill": "deception",
+              "difficulty": -10,
+              "relies": ["truePlan", "insideAlly"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            }
+          ],
+          "ground": true
+        },
+        "chase": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": -10,
+              "relies": ["truePlan", "insideAlly"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "finesse",
+              "skill": "ranged",
+              "difficulty": -10,
+              "relies": ["weakness", "lieutenant"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ],
+          "ground": true,
+          "chase": true
+        }
+      }
+    },
+    {
+      "id": "own-bog-abbess",
+      "kind": "climax",
+      "scope": "party",
+      "stages": ["climax"],
+      "since": 38,
+      "villain": "villain-bog-abbess",
+      "places": ["marsh"],
+      "start": "start",
+      "family": "body",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "1",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": -10,
+              "relies": ["insideAlly", "truePlan"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "2",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": -10,
+              "relies": ["lieutenant", "wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "3",
+              "approach": "force",
+              "skill": "endurance",
+              "difficulty": 0,
+              "relies": ["lieutenant", "wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "known-way",
+              "approach": "wits",
+              "skill": "survival",
+              "difficulty": 5,
+              "needs": {
+                "clue": "wayIn"
+              },
+              "clues": ["wayIn"],
+              "replaces": "1",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "known-weakness",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": 15,
+              "needs": {
+                "clue": "weakness"
+              },
+              "clues": ["weakness"],
+              "replaces": "3",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
+        },
+        "way": {
+          "way": true,
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "survival",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "skill": "lore",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
+        },
+        "hall": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "force",
+              "skill": "melee",
+              "difficulty": -10,
+              "relies": ["lieutenant", "weakness"],
+              "clues": ["lieutenant", "weakness"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "magic",
+              "skill": "magic",
+              "difficulty": -10,
+              "relies": ["weakness", "truePlan"],
+              "clues": ["weakness", "truePlan"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "head"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            }
+          ]
+        },
+        "g2": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "care",
+              "skill": "healing",
+              "difficulty": -10,
+              "relies": ["insideAlly", "truePlan"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": -10,
+              "relies": ["wayIn", "lieutenant"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            }
+          ],
+          "ground": true
+        },
+        "g3": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "words",
+              "skill": "intimidation",
+              "difficulty": -10,
+              "relies": ["truePlan", "weakness"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "skill": "lore",
+              "difficulty": -10,
+              "relies": ["insideAlly", "truePlan"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            }
+          ],
+          "ground": true
+        },
+        "g4": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "finesse",
+              "skill": "ranged",
+              "difficulty": -10,
+              "relies": ["lieutenant", "weakness"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": -10,
+              "relies": ["wayIn", "lieutenant"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            }
+          ],
+          "ground": true
+        },
+        "chase": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "survival",
+              "difficulty": -10,
+              "relies": ["wayIn", "lieutenant"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": -10,
+              "relies": ["weakness", "truePlan"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ],
+          "ground": true,
+          "chase": true
+        }
+      }
+    },
+    {
+      "id": "own-smiling-knife",
+      "kind": "climax",
+      "scope": "party",
+      "stages": ["climax"],
+      "since": 38,
+      "villain": "villain-smiling-knife",
+      "places": ["town"],
+      "start": "start",
+      "family": "body",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "1",
+              "approach": "trick",
+              "skill": "deception",
+              "difficulty": -10,
+              "relies": ["lieutenant", "insideAlly"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "2",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": -10,
+              "relies": ["wayIn", "lieutenant"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "3",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": 0,
+              "relies": ["lieutenant", "insideAlly"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "known-way",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": 5,
+              "needs": {
+                "clue": "wayIn"
+              },
+              "clues": ["wayIn"],
+              "replaces": "2",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "known-weakness",
+              "approach": "words",
+              "skill": "persuasion",
+              "difficulty": 15,
+              "needs": {
+                "clue": "weakness"
+              },
+              "clues": ["weakness"],
+              "replaces": "1",
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
+        },
+        "way": {
+          "way": true,
+          "options": [
+            {
+              "id": "a",
+              "approach": "stealth",
+              "skill": "stealth",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "trick",
+              "skill": "deception",
+              "difficulty": 5,
+              "relies": ["wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            }
+          ]
+        },
+        "hall": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "trick",
+              "skill": "deception",
+              "difficulty": -10,
+              "relies": ["insideAlly", "lieutenant"],
+              "clues": ["insideAlly", "lieutenant"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "finesse",
+              "skill": "ranged",
+              "difficulty": -10,
+              "relies": ["weakness", "lieutenant"],
+              "clues": ["weakness", "lieutenant"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            }
+          ]
+        },
+        "g2": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": -10,
+              "relies": ["wayIn", "lieutenant"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "leg"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": -10,
+              "relies": ["lieutenant", "insideAlly"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            }
+          ],
+          "ground": true
+        },
+        "g3": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "wits",
+              "skill": "perception",
+              "difficulty": -10,
+              "relies": ["wayIn", "lieutenant"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "fatigue": 1
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "magic",
+              "skill": "magic",
+              "difficulty": -10,
+              "relies": ["weakness", "truePlan"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            }
+          ],
+          "ground": true
+        },
+        "g4": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "words",
+              "skill": "intimidation",
+              "difficulty": -10,
+              "relies": ["weakness", "truePlan"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "force",
+              "skill": "melee",
+              "difficulty": -10,
+              "relies": ["lieutenant", "wayIn"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "ending": "victory"
+                },
+                "success": {
+                  "effects": [],
+                  "ending": "victory"
+                },
+                "failure": {
+                  "effects": [
+                    {
+                      "wound": "arm"
+                    }
+                  ],
+                  "ending": "bittersweet",
+                  "fate": "escaped"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "ending": "defeat",
+                  "fate": "escaped"
+                }
+              }
+            }
+          ],
+          "ground": true
+        },
+        "chase": {
+          "options": [
+            {
+              "id": "a",
+              "approach": "force",
+              "skill": "athletics",
+              "difficulty": -10,
+              "relies": ["wayIn", "lieutenant"],
+              "outcomes": {
+                "critical-success": {
+                  "effects": [
+                    {
+                      "reputation": 1
+                    }
+                  ],
+                  "next": "hall"
+                },
+                "success": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "failure": {
+                  "effects": [],
+                  "next": "hall"
+                },
+                "critical-failure": {
+                  "effects": [
+                    {
+                      "dire": "deathsDoor"
+                    }
+                  ],
+                  "next": "hall"
+                }
+              }
+            },
+            {
+              "id": "b",
+              "approach": "trick",
+              "skill": "deception",
+              "difficulty": -10,
+              "relies": ["truePlan", "insideAlly"],
               "outcomes": {
                 "critical-success": {
                   "effects": [
