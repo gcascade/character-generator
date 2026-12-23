@@ -255,7 +255,10 @@ export const nightFor = (
   const carried = free.some((id) => state.members[id].items.length);
   const kinds = NIGHT_KINDS.filter(
     (k) =>
-      (k !== 'thief' || carried) && (k !== 'sleepless' || free.length >= 2),
+      (k !== 'thief' || carried) &&
+      (k !== 'sleepless' || free.length >= 2) &&
+      // Spec 028: nobody comes out of the dark who has no part in the story.
+      !(state.story && ['thief', 'visitor', 'sign'].includes(k)),
   );
   const weights = kinds.map((k) => N().weights[k]);
   const total = weights.reduce((s, w) => s + w, 0);

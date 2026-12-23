@@ -18,6 +18,7 @@ import { relicStatus } from './campaignRelics';
 import { closingKey } from './campaignTextNarrator';
 import { CAMPAIGN } from './data';
 import { createRandom } from './random';
+import { castOf } from './campaign';
 
 export type FactChapter =
   'company' | 'adversaries' | 'people' | 'promises' | 'places';
@@ -168,7 +169,9 @@ const peopleFacts = (campaign: Campaign, state: CampaignState): Draft[] =>
   castMet(campaign, state).flatMap((c): Draft[] => {
     const arc = Math.max(
       0,
-      campaign.arcs.findIndex((a) => a.cast?.some((x) => x.id === c.id)),
+      campaign.arcs.findIndex((_, arc) =>
+        castOf(campaign, arc).some((x) => x.id === c.id),
+      ),
     );
     const met = state.acquainted?.[c.id] ?? 1;
     const fact = (kind: string, extra = 0): Draft[] => [

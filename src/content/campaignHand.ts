@@ -15,6 +15,7 @@ import type {
 import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
 import type { Locale } from '../i18n';
 import { createRandom } from './random';
+import { storyOf } from './campaignStory';
 
 /** The masterminds: villains never drawn for an ordinary arc. */
 export const HANDS: Villain[] = CAMPAIGN.villains.filter((v) => v.hand);
@@ -87,11 +88,17 @@ export const hintText = (
  */
 export const traceTexts = (
   campaign: Campaign,
-  hints: { kind: HandHint; variant: number }[],
+  hints: { kind: HandHint; variant: number; arc?: number }[],
   locale: Locale,
 ) => {
   const used = new Map<HandHint, Set<number>>();
   return hints.map((h) => {
+    // Spec 028: what a written story's adversary left behind is told in the story's words.
+    const own =
+      h.arc !== undefined && storyOf(campaign, h.arc)
+        ? CAMPAIGN_TEXTS[locale].stories[storyOf(campaign, h.arc)!.id].trace
+        : undefined;
+    if (own) return own.replaceAll('{sign}', handSign(campaign, locale));
     const count = Math.max(
       1,
       CAMPAIGN_TEXTS[locale].hand?.hints[h.kind]?.length ?? 0,

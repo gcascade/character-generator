@@ -16,6 +16,7 @@ import { CAMPAIGN } from './data';
 import { G, happens, rising } from './campaignGrades';
 import { hasVariety } from './campaignPlot';
 import { createRandom } from './random';
+import { castOf } from './campaign';
 
 const P = () => CAMPAIGN.tuning.pace;
 
@@ -55,7 +56,7 @@ export const knowledgeOf = (campaign: Campaign, state: CampaignState) => {
 
 /** Friendly allies and informants of the arc (attitude ≥ 2): each gives a word of advice. */
 const friendlyAdvice = (campaign: Campaign, state: CampaignState) => {
-  const cast = (campaign.arcs[state.arc]?.cast ?? []).filter(
+  const cast = castOf(campaign, state.arc).filter(
     (c) => c.role === 'ally' || c.role === 'informant',
   );
   // Graded rules: every bit of warmth counts a little, not only friendship.
@@ -170,6 +171,12 @@ export const firstArcEase = (campaign: Campaign, state: CampaignState) => {
   return Math.min(1, v.base + v.step * state.pace.knowledge);
 };
 
+/** Spec 028: a written story takes its time: its scenes are where the clues are. */
+export const paceOfStory = (state: CampaignState) =>
+  state.story
+    ? CAMPAIGN.tuning.stories!.pace
+    : { scheme: 1, lead: 1, strike: 1 };
+
 export const paceStep = (
   campaign: Campaign,
   state: CampaignState,
@@ -188,7 +195,7 @@ export const paceStep = (
     const chance =
       (state.clues.length > 0 ? g.leadWithClue : g.leadWithout) *
       Math.min(1, pace.scenes / g.leadScenes);
-    if (draw('lead') < chance) return 'hunt';
+    if (draw('lead') < chance * paceOfStory(state).lead) return 'hunt';
   } else if (state.act === 'lead') {
     // The lead lasts a little while; then the first clue, or the trail itself, leads on to the hunt.
     if (
@@ -198,7 +205,9 @@ export const paceStep = (
       return 'hunt';
     }
   } else if (
-    state.graded ? strikeDrawn(pace, draw('strike')) : canStrike(pace)
+    state.graded
+      ? strikeDrawn(pace, draw('strike') / paceOfStory(state).strike)
+      : canStrike(pace)
   ) {
     return 'strikeOffer';
   }

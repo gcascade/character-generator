@@ -40,6 +40,7 @@ import {
   T,
 } from './campaign';
 import { afflict, announce, clash, flush, setDire } from './campaignOutcome';
+import { rememberLieutenant } from './campaignStory';
 
 // --- The duel (spec 021 stage 2, research R3) -------------------------------------
 
@@ -230,6 +231,7 @@ const takeAction = (
     const lieutenant = unbeatenLieutenants(campaign, state)[0];
     if (lieutenant) {
       state.lieutenants[lieutenant] = 'beaten';
+      rememberLieutenant(state, lieutenant, 'beaten');
       extra.lieutenant = lieutenant;
       duel.foe += 1;
     }

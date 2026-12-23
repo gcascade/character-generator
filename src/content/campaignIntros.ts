@@ -17,6 +17,7 @@ import { withDepth } from './depth';
 import { label } from './labels';
 import { renderNpc } from './npc';
 import { createRandom } from './random';
+import { storyTextsOf } from './campaignTextStory';
 
 /**
  * Spec 024 stage 2: introduction cards. Each person the story names gets one card, once per campaign, at their first
@@ -81,6 +82,8 @@ export const meetingsOf = (
     if (entry.lieutenant) meet('lieutenant', entry.lieutenant, arc, at);
     if (entry.cast && castMember(campaign, entry.cast))
       meet('cast', entry.cast, arc, at);
+    // Spec 028: the others a story's scene brought together.
+    for (const id of entry.people ?? []) meet('cast', id, arc, at);
     remember(entry.trace, arc, at);
     if (entry.announce === 'hand-named')
       meet('hand', handOf(campaign).id, arc, at);
@@ -140,9 +143,22 @@ export const introOf = (
   if (!intros) return undefined;
   const seed = `${campaign.seed}:intro:${meeting.key}`;
   const { key, kind, id } = meeting;
+  // Spec 028: a written story knows its people.
+  const own = storyTextsOf(campaign, meeting.arc, locale)?.intros[
+    kind === 'villain' ? 'villain' : id
+  ];
   if (kind === 'villain' || kind === 'hand') {
     const villain = texts.villains[id];
     if (!villain) return undefined;
+    if (own && kind === 'villain')
+      return {
+        key,
+        kind,
+        name: villain.name,
+        title: villain.epithet,
+        ...own,
+        art: villainArt(id),
+      };
     const sign = kind === 'hand' ? handSign(campaign, locale) : '';
     const values = { name: villain.name, epithet: villain.epithet, sign };
     return {
@@ -164,6 +180,8 @@ export const introOf = (
     const lt = texts.lieutenants?.[id];
     if (!lt) return undefined;
     const art = lieutenantArt(id);
+    if (own)
+      return { key, kind, name: lt.name, title: lt.epithet, ...own, art };
     const values = { name: lt.name, epithet: lt.epithet };
     return {
       key,
@@ -218,6 +236,22 @@ export const introOf = (
   const c = castMember(campaign, id);
   if (!c) return undefined;
   const role = castRoleShown(state, c);
+  const world = texts.world.people[id.replace(/^w-/, '')];
+  if (id.startsWith('w-') && world)
+    return {
+      key,
+      kind,
+      name: `${c.npc.firstName} ${c.npc.lastName}`.trim(),
+      title:
+        world.trade ??
+        label('occupation', c.npc.occupation, c.npc.gender, locale),
+      look: world.look,
+      known: world.known,
+      ...(world.rumoured && { rumoured: world.rumoured }),
+      race: c.npc.race,
+      gender: c.npc.gender,
+      role,
+    };
   const npc = renderNpc(c.npc, locale);
   const occupation = label(
     'occupation',

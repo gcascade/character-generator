@@ -35,6 +35,7 @@ import {
 } from './campaign';
 import { announce, applyEffect, contextFor } from './campaignOutcome';
 import { newPlace, samePlace, visit } from './campaignRoad';
+import { isWorldPlace } from './campaignStory';
 
 /** Spec 027: an earlier arc of this campaign ended in a confrontation with the same adversary. */
 export const facedBefore = (campaign: Campaign, state: CampaignState) => {
@@ -64,6 +65,8 @@ export const confrontationOf = (
   if (!hasOwnConfrontation(campaign, state.arc) || facedBefore(campaign, state))
     return undefined;
   const { villainId } = arcOf(campaign, state.arc);
+  // Spec 028: a written story has its own end.
+  if (state.story) return STORY_ENDS.get(state.story.id);
   // Stage 2 (rules ≥ 38): the five adversaries with an older boss fight have a confrontation like the others'.
   const own = OWN.get(villainId);
   if (own && (own.since ?? 0) <= rulesOf(campaign, state.arc)) return own;
@@ -71,8 +74,16 @@ export const confrontationOf = (
   return boss ? situationById(boss) : undefined;
 };
 
+const STORY_ENDS = new Map(
+  CAMPAIGN.situations
+    .filter((s) => s.villain && s.story)
+    .map((s) => [s.story!.id, s]),
+);
+
 const OWN = new Map(
-  CAMPAIGN.situations.filter((s) => s.villain).map((s) => [s.villain, s]),
+  CAMPAIGN.situations
+    .filter((s) => s.villain && !s.story)
+    .map((s) => [s.villain, s]),
 );
 
 /** Spec 027: the lair stands in another kind of place: the company goes there, a place it knows or a new one. */
@@ -83,7 +94,7 @@ const goToWildLair = (
 ) => {
   if (state.place.kind === kind) return;
   const random = createRandom(`${campaign.seed}:lair:${state.arc}`);
-  const known = state.places.filter((p) => p.kind === kind);
+  const known = state.places.filter((p) => p.kind === kind && !isWorldPlace(p));
   const place =
     known.length && random.next() < 0.5
       ? random.pick(known)

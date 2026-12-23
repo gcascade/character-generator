@@ -239,7 +239,7 @@ export const campFor = (
   );
   // Rules ≥ 24: at a vigil, a stalled hunt calls for a council.
   const council =
-    at !== 'arc' && hasCouncil(campaign, state.arc)
+    at !== 'arc' && !state.story && hasCouncil(campaign, state.arc)
       ? councilWeight(
           state.pace?.stale ?? 0,
           (['weakness', 'wayIn'] as const).filter(
@@ -485,6 +485,8 @@ export const resolveWatch = (
     if (rulesOf(campaign, state.arc) >= 2) {
       const look = createRandom(`${campaign.seed}:watch:clue:${state.index}`);
       if (
+        // Spec 028: in a written story, a clue has a source: nobody learns one from the dark.
+        !state.story &&
         clueWanted(campaign, state, 'any') &&
         look.next() < T.watchClueChance
       ) {
@@ -785,6 +787,8 @@ const lieutenantNamed = (state: CampaignState) =>
 export const handHint = (ctx: Context, source: HandSource) => {
   const { state, campaign } = ctx;
   if (!hasHand(campaign, state.arc) || isFinalArc(campaign, state.arc)) return;
+  // Spec 028: a written story's scenes tell of nobody but its own people; its end may.
+  if (state.story && source !== 'villain') return;
   const hand = (state.hand ??= { hints: [], moves: 0 });
   const drawn = hintDrawn(
     campaign.seed,
@@ -836,6 +840,7 @@ export const finalDrawn = (
  * often): it buys an ally, turns a town, frees a beaten lieutenant, or sends an agent (the scheme hurries).
  */
 const handMove = (state: CampaignState, campaign: Campaign) => {
+  if (state.story) return;
   if (!hasHand(campaign, state.arc) || isFinalArc(campaign, state.arc)) return;
   if (!state.hand?.named) return;
   const key = `${campaign.seed}:hand:move:${state.index}`;
@@ -887,6 +892,11 @@ const handMove = (state: CampaignState, campaign: Campaign) => {
 };
 
 const makeMove = (state: CampaignState, campaign: Campaign) => {
+  // Spec 028: in a written story, the adversary's answer is a scene; only the clock runs the same.
+  if (state.story) {
+    if (state.pace) noteMove(state.pace);
+    return;
+  }
   let move = moveFor(campaign, state, state.moves.length);
   // Before the confrontation, the company has at least heard of one of the adversary's people.
   if (

@@ -10,6 +10,7 @@ const ChronicleLines: FC<{ lines: ChronicleLine[] }> = ({ lines }) =>
       variant={line.kind === 'choice' ? 'body2' : 'body1'}
       sx={{
         maxWidth: '72ch',
+        whiteSpace: 'pre-line',
         fontWeight: line.kind === 'choice' || line.kind === 'act' ? 600 : 400,
         fontStyle: line.kind === 'narrator' ? 'italic' : 'normal',
         color: line.kind === 'narrator' ? 'text.secondary' : 'text.primary',

@@ -59,7 +59,10 @@ const Tag: FC<{ children: string }> = ({ children }) => (
 const useDetail = () => {
   const t = useT();
   const { locale } = useLocale();
-  return (kind: CardKind, o: RenderedOption) => {
+  return (
+    kind: CardKind,
+    o: RenderedOption,
+  ): { tags: string[]; text: string; reason?: string } => {
     if (!o.available) {
       return {
         tags: [],
@@ -79,6 +82,8 @@ const useDetail = () => {
           ...(o.rumour ? [t('campaign.card.rumour')] : []),
         ],
         text: [days, danger].filter(Boolean).join(' · '),
+        // Spec 028: why the company would go there.
+        ...(o.detail && { reason: o.detail }),
       };
     }
     if (kind === 'camp')
@@ -153,7 +158,7 @@ const ChoiceCards: FC<ChoiceCardsProps> = ({
               ? PLACE_ICONS[place]
               : CampIcon
             : undefined;
-        const { tags, text } = detail(kind, o);
+        const { tags, text, reason } = detail(kind, o);
         const label =
           kind === 'crossroads' && !place ? t('campaign.camp') : o.label;
         return (
@@ -235,6 +240,11 @@ const ChoiceCards: FC<ChoiceCardsProps> = ({
                   sx={{ fontStyle: 'italic' }}
                 >
                   {o.blockedLine}
+                </Typography>
+              )}
+              {reason && (
+                <Typography component="span" variant="body2">
+                  {reason}
                 </Typography>
               )}
               {(tags.length > 0 || text) && (

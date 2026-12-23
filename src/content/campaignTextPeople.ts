@@ -24,6 +24,8 @@ import { traceOf } from './campaignLegacy';
 import { factionName, rulerNameOf } from './campaignTowns';
 import { ARENA_TEXTS, CAMPAIGN, CAMPAIGN_TEXTS } from './data';
 import { label } from './labels';
+import { isWorldPlace, worldPlace } from './campaignStory';
+import { textsFor } from './campaignTextStory';
 import { createRandom } from './random';
 
 const GENDERS: Record<'m' | 'f' | 'n', Gender> = {
@@ -371,7 +373,9 @@ export const companyNameOf = (campaign: Campaign, locale: Locale) => {
 
 /** A place's name as told: "the Old Salt Road", "la vieille route du Sel". */
 export const placeName = (place: Place, locale: Locale) =>
-  CAMPAIGN_TEXTS[locale].places[place.kind]?.[place.name] ?? place.kind;
+  (isWorldPlace(place)
+    ? CAMPAIGN_TEXTS[locale].world.places[worldPlace(place)?.id ?? '']?.name
+    : CAMPAIGN_TEXTS[locale].places[place.kind]?.[place.name]) ?? place.kind;
 
 export const capitalized = (text: string) =>
   text.charAt(0).toLocaleUpperCase() + text.slice(1);
@@ -388,7 +392,7 @@ export const clueText = (
   part: 'found' | 'unknown' | 'option' | 'study',
   locale: Locale,
 ) => {
-  const text = CAMPAIGN_TEXTS[locale].clues[id]?.[part];
+  const text = textsFor(campaign, arc, locale).clues[id]?.[part];
   return text ? fill(text, [], villainOf(campaign, arc, locale)) : '';
 };
 

@@ -62,6 +62,7 @@ import {
   rulesOf,
 } from './campaignPlot';
 import { hasRivalEndings, hasStoryRivals, settleCast } from './campaignRivals';
+import { remember, rememberClue, rememberLieutenant } from './campaignStory';
 import { relicDeed } from './campaignRelics';
 import { placeRumour } from './campaignRoad';
 import { seasonOf } from './campaignStart';
@@ -248,6 +249,8 @@ export const contextFor = (
 });
 
 /** A narrator announcement in the journal (no decision). */
+const UNSAID = new Set<Announcement>(['clue', 'noReturn', 'swift']);
+
 export const announce = (
   state: CampaignState,
   line: Announcement,
@@ -257,6 +260,8 @@ export const announce = (
   /** Spec 020 stage 4: the move, lieutenant, sworn enemy or act an announcement tells. */
   extra: Partial<Entry> = {},
 ) => {
+  // Spec 028: a written story says these itself, in its scenes.
+  if (state.story && (UNSAID.has(line) || line.startsWith('villain-'))) return;
   const entry: Entry = {
     kind: 'announcement',
     announce: line,
@@ -611,6 +616,7 @@ export const applyEffect = (ctx: Context, effect: Effect) => {
     if (effect.lieutenant === 'met' && was !== 'unmet') return;
     if (was === 'beaten') return;
     state.lieutenants[id] = effect.lieutenant;
+    rememberLieutenant(state, id, effect.lieutenant);
     ctx.applied.push({
       kind: 'lieutenant',
       lieutenant: id,
@@ -619,6 +625,8 @@ export const applyEffect = (ctx: Context, effect: Effect) => {
     // Spec 023 stage 3: a lieutenant beaten or spared may let slip who they really serve.
     if (effect.lieutenant === 'beaten' || effect.lieutenant === 'spared')
       handHint(ctx, 'lieutenant');
+  } else if ('story' in effect) {
+    for (const flag of [effect.story].flat()) remember(state, flag);
   } else if ('amends' in effect) {
     makeAmends(ctx);
   } else if ('recover' in effect) {
@@ -666,6 +674,7 @@ export const applyEffect = (ctx: Context, effect: Effect) => {
     // Stage 2: something learned about the adversary (nothing in arcs without clues).
     const clue = revealClue(ctx.campaign, state, effect.clue);
     if (clue) {
+      if (effect.clue !== 'any') rememberClue(state, effect.clue);
       ctx.applied.push({ kind: 'clue', clue });
       ctx.announced.push('clue');
       handHint(ctx, 'clue');

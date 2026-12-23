@@ -43,8 +43,12 @@ const params = (text: string) =>
   [...new Set([...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]))].sort();
 
 /** Every string under a value, with its path. */
+/** Spec 028: every reading of a text at once, its conditions' marks (`[[flag?yes::no]]`) taken off. */
+const bare = (text: string) =>
+  text.replace(/\[\[[^?\]]+\?|\]\]/g, '').replaceAll('::', '\n');
+
 const strings = (value: unknown, path = ''): [string, string][] => {
-  if (typeof value === 'string') return [[path, value]];
+  if (typeof value === 'string') return [[path, bare(value)]];
   if (Array.isArray(value)) {
     return value.flatMap((v, i) => strings(v, `${path}[${i}]`));
   }
@@ -340,7 +344,8 @@ describe('campaign content (spec 018)', () => {
     'keeps texts medium length in %s: scenes in 4–6 sentences, outcomes in 2–3',
     (locale) => {
       const texts = CAMPAIGN_TEXTS[locale];
-      for (const s of situations) {
+      // Spec 028: a written story's scenes have their own measure (`stories.test.ts`).
+      for (const s of situations.filter((x) => !x.story)) {
         for (const [id, node] of Object.entries(texts.situations[s.id].nodes)) {
           const count = sentences(node.text);
           const [low, high] = id === s.start ? [4, 6] : [2, 6];
@@ -718,7 +723,9 @@ describe('campaign content (spec 018)', () => {
     it('has eighteen villains and eighteen goals, named in both languages', () => {
       // Spec 023 stage 3: plus three masterminds (hidden hands) and their last goals.
       expect(CAMPAIGN.villains.filter((v) => !v.hand)).toHaveLength(18);
-      expect(CAMPAIGN.goals.filter((g) => !g.hand)).toHaveLength(18);
+      expect(CAMPAIGN.goals.filter((g) => !g.hand && !g.story)).toHaveLength(
+        18,
+      );
       expect(CAMPAIGN.villains.filter((v) => v.hand)).toHaveLength(3);
       for (const v of CAMPAIGN.villains.filter((h) => h.hand))
         expect(
@@ -759,7 +766,8 @@ describe('campaign content (spec 018)', () => {
     });
 
     it('names a side character only in cast scenes, and moves attitudes there', () => {
-      for (const s of situations) {
+      // Spec 028: a written story's people are its own (`stories.test.ts`).
+      for (const s of situations.filter((x) => !x.story)) {
         const texts = strings(en.situations[s.id]).map(([, t]) => t);
         const named = texts.some((t) => /\{npc(Role)?\}/.test(t));
         // Spec 020 stage 4: the side character held as a hostage is named too.
@@ -1042,7 +1050,8 @@ describe('campaign content, stage 3 (spec 020): exits, leavings, settings', () =
       const texts = locales[locale];
       // The last evening's farewell ends on its own words (spec 026).
       for (const s of situations.filter(
-        (s) => s.kind !== 'climax' && s.camp !== 'farewell',
+        // A written story's scenes end on their own words (spec 028).
+        (s) => s.kind !== 'climax' && s.camp !== 'farewell' && !s.story,
       )) {
         const exits = texts.situations[s.id].exits ?? {};
         for (const [option, outcome] of endings(s)) {

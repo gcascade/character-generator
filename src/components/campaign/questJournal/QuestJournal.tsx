@@ -488,9 +488,19 @@ const QuestJournal: FC<QuestJournalProps> = ({
             </Box>
           </Box>
         )}
+        {/* Spec 028: the roads a written story opens are its own quest's, not side leads. */}
+        <QuestList
+          title={t('campaign.quest.leads')}
+          lines={quest.sideQuests
+            .filter((q) => q.kind === 'lead')
+            .map((q) => q.text)}
+          icon={LeadIcon}
+        />
         <QuestList
           title={t('campaign.quest.side')}
-          lines={quest.sideQuests.map((q) => q.text)}
+          lines={quest.sideQuests
+            .filter((q) => q.kind !== 'lead')
+            .map((q) => q.text)}
           icon={LeadIcon}
         />
         {quest.hand && (
@@ -575,7 +585,24 @@ const QuestJournal: FC<QuestJournalProps> = ({
         <QuestList
           title={t('campaign.quest.known')}
           lines={[
-            ...quest.clues.filter((c) => c.found).map((c) => c.text),
+            ...quest.clues
+              .filter((c) => c.found)
+              .map((c) =>
+                // Spec 028: who or what taught it.
+                c.source ? (
+                  <>
+                    {c.text}{' '}
+                    <Box
+                      component="span"
+                      sx={{ color: 'text.secondary', fontStyle: 'italic' }}
+                    >
+                      {c.source}
+                    </Box>
+                  </>
+                ) : (
+                  c.text
+                ),
+              ),
             ...quest.knowledge,
           ]}
           icon={KnownIcon}
@@ -631,6 +658,7 @@ const QuestJournal: FC<QuestJournalProps> = ({
           sx={{
             p: { xs: 2, md: 4 },
             display: 'grid',
+            gridTemplateColumns: 'minmax(0, 1fr)',
             gap: 2.5,
             alignContent: 'start',
             minWidth: 0,
@@ -643,7 +671,13 @@ const QuestJournal: FC<QuestJournalProps> = ({
               aria-label={t('campaign.journal.tabs')}
               variant="scrollable"
               allowScrollButtonsMobile
-              sx={{ flexGrow: 1, borderBottom: 1, borderColor: 'divider' }}
+              sx={{
+                flexGrow: 1,
+                // The tabs scroll on a phone instead of pushing the page (and the close button) off the screen.
+                minWidth: 0,
+                borderBottom: 1,
+                borderColor: 'divider',
+              }}
             >
               {TABS.map((value) => (
                 <Tab
@@ -672,7 +706,12 @@ const QuestJournal: FC<QuestJournalProps> = ({
           <Box
             role="tabpanel"
             aria-label={t(`campaign.journal.tab.${tab}`)}
-            sx={{ display: 'grid', gap: 2.5, alignContent: 'start' }}
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: 'minmax(0, 1fr)',
+              gap: 2.5,
+              alignContent: 'start',
+            }}
           >
             {left}
             {phone && right}

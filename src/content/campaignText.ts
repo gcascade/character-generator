@@ -55,6 +55,9 @@ import {
   villainOf,
   withPeople,
 } from './campaignTextPeople';
+import { storyOf } from './campaignStory';
+import { leadLine, sift, textsFor, wayLine } from './campaignTextStory';
+import type { CampaignNodeTexts } from './data';
 export {
   villainOf,
   goalOf,
@@ -204,16 +207,22 @@ export const renderDecision = (
   if (pending.kind === 'crossroads') {
     return {
       kind: 'crossroads',
-      text: CAMPAIGN_TEXTS[locale].roads.prompt[state.place.kind] ?? '',
+      text: state.story
+        ? ''
+        : (CAMPAIGN_TEXTS[locale].roads.prompt[state.place.kind] ?? ''),
       options: pending.options.map((o) => ({
         ...o,
+        // Spec 028: why the company would go there.
+        ...(o.lead && {
+          detail: leadLine(state, campaign, o.lead, locale),
+        }),
         label: o.destination ? placeTitle(o.destination.place, locale) : o.id,
       })),
     };
   }
   if (pending.kind === 'watch' || pending.kind === 'camp') {
     // Spec 020: the vigil before an act.
-    const vigil = CAMPAIGN_TEXTS[locale].vigil;
+    const vigil = textsFor(campaign, state.arc, locale).vigil;
     const prompt = createRandom(`${campaign.seed}:vigil:${state.index}`).pick(
       pending.kind === 'watch' ? vigil.watchPrompt : vigil.campPrompt,
     );
@@ -235,7 +244,7 @@ export const renderDecision = (
   }
   if (pending.kind === 'noReturn') {
     // Spec 020 stage 2: strike now, or prepare more; the cost in words, and the risk when it is real.
-    const texts = CAMPAIGN_TEXTS[locale].noReturn;
+    const texts = textsFor(campaign, state.arc, locale).noReturn;
     const villain = villainOf(campaign, state.arc, locale);
     const prompt = createRandom(
       `${campaign.seed}:noReturn:${state.index}`,
@@ -269,9 +278,9 @@ export const renderDecision = (
     const villain = villainOf(campaign, state.arc, locale);
     const random = createRandom(`${campaign.seed}:duel:offer:${state.index}`);
     // Spec 027: in words of its own, when it has some.
-    const own =
-      CAMPAIGN_TEXTS[locale].villains[arcOf(campaign, state.arc).villainId]
-        ?.duel?.[pending.kind];
+    const own = textsFor(campaign, state.arc, locale).villains[
+      arcOf(campaign, state.arc).villainId
+    ]?.duel?.[pending.kind];
     const prompt = own
       ? own
       : pending.kind === 'bargain'
@@ -322,7 +331,9 @@ export const renderDecision = (
   if (pending.kind === 'night') {
     // Spec 021 stage 3: the night asks the watcher something (no roll).
     const watch = state.log.findLast((e) => e.kind === 'watch');
-    const choice = CAMPAIGN_TEXTS[locale].vigil.nights[pending.night].choice;
+    const choice = textsFor(campaign, state.arc, locale).vigil.nights[
+      pending.night
+    ].choice;
     const names = namesFor(state, campaign, {
       actor: watch?.actor,
       other: watch?.other,
@@ -383,8 +394,7 @@ export const renderDecision = (
       })),
     };
   }
-  const texts =
-    CAMPAIGN_TEXTS[locale].situations[pending.situationId]?.nodes[pending.node];
+  const texts = nodeTexts(pending.situationId, pending.node, locale, state);
   const villain = villainOf(campaign, state.arc, locale);
   const names = namesFor(state, campaign, {
     actor: pending.actor,
@@ -481,7 +491,8 @@ export const renderDecision = (
     options: shownOptions(pending.options).map((o) => {
       const opened = optionClue(pending.situationId, pending.node, o.id);
       const clue = opened && foundOfKind(campaign, state, opened);
-      const words = clue && CAMPAIGN_TEXTS[locale].clues[clue.id]?.option;
+      const words =
+        clue && textsFor(campaign, state.arc, locale).clues[clue.id]?.option;
       return {
         ...o,
         label: words
@@ -566,10 +577,9 @@ export const askedLine = (
   if (entry.kind === 'toll' && entry.cost)
     return tollPrompt(campaign, arc, entry.index, entry.cost, locale);
   if (entry.kind === 'bargain' || entry.kind === 'surrender') {
-    const own =
-      CAMPAIGN_TEXTS[locale].villains[arcOf(campaign, arc).villainId]?.duel?.[
-        entry.kind
-      ];
+    const own = textsFor(campaign, arc, locale).villains[
+      arcOf(campaign, arc).villainId
+    ]?.duel?.[entry.kind];
     return own ? fill(own, [], villainOf(campaign, arc, locale)) : '';
   }
   return '';
@@ -626,6 +636,27 @@ const turnOf = (
   return lines[(createRandom(key).int(lines.length) + told) % lines.length];
 };
 
+/** Spec 028: the line of a ground the duel comes back to (`again`, each in turn), when its story wrote some. */
+const backThere = (
+  at: { situationId?: string; node?: string },
+  state: CampaignState,
+  index: number,
+  locale: Locale,
+) => {
+  const lines =
+    CAMPAIGN_TEXTS[locale].situations[at.situationId ?? '']?.nodes[
+      at.node ?? ''
+    ]?.again;
+  if (!lines?.length) return undefined;
+  let before = 0;
+  for (let j = index - 1; j >= 0; j--) {
+    const e = state.history[j];
+    if (e.kind === 'arcEnd') break;
+    if (e.situationId === at.situationId && e.node === at.node) before += 1;
+  }
+  return before ? lines[(before - 1) % lines.length] : undefined;
+};
+
 /**
  * Spec 021 stage 2: a duel's lead-in: the chase when the adversary runs, else how the fight goes once the company
  * stands on the adversary's ground again (the node's own text is told only the first time).
@@ -637,7 +668,7 @@ const duelPrompt = (
   pending: Extract<Decision, { kind: 'situation' }>,
 ): string | undefined => {
   if (!pending.duel) return undefined;
-  const duel = CAMPAIGN_TEXTS[locale].duel;
+  const duel = textsFor(campaign, state.arc, locale).duel;
   const random = createRandom(`${campaign.seed}:duel:prompt:${state.index}`);
   // Spec 027: an adversary's own confrontation tells its chase itself, the first time.
   const own = isOwnChase(pending.situationId, pending.node);
@@ -650,6 +681,9 @@ const duelPrompt = (
       e.node === pending.node,
   );
   if (!again) return undefined;
+  // Spec 028: a written story says how its place has changed since.
+  const back = backThere(pending, state, state.history.length, locale);
+  if (back) return fill(back, [], villainOf(campaign, state.arc, locale));
   if (own) return random.pick(duel.chase);
   // Playtest fix: the lines of a band take turns through the fight, so two exchanges in a row never open alike.
   const lines = duel.prompt[pending.duel.words.foe];
@@ -751,7 +785,8 @@ const remarkAt = (
   other: string | undefined,
 ) => {
   const camp = situationId && situationById(situationId)?.camp;
-  if (!camp || !other) return undefined;
+  // Spec 028: in a written story, only its own people speak of it.
+  if (!camp || !other || storyOf(campaign, arc)) return undefined;
   if (node !== (camp === 'council' ? 'open' : 'tells')) return undefined;
   const remark = campRemark(campaign, entries, index, arc, locale);
   const name = characterOf(campaign, other)?.firstName;
@@ -839,6 +874,16 @@ export const renderEntry = (
   if (entry.kind === 'crossroads') {
     const roads = CAMPAIGN_TEXTS[locale].roads;
     if (!entry.place) return roads.camp;
+    // Spec 028: the way there, in the words of the place itself.
+    const way =
+      entry.lead &&
+      wayLine(
+        entry.place,
+        !!entry.known,
+        locale,
+        `${campaign.seed}:${entry.index}`,
+      );
+    if (way) return way;
     return (entry.known ? roads.back : roads.took).replace(
       '{place}',
       placeName(entry.place, locale),
@@ -864,7 +909,7 @@ export const renderEntry = (
   if (entry.kind === 'watch' && entry.night) {
     // Spec 021 stage 3: the night the watch drew, and what it cost.
     const lines =
-      CAMPAIGN_TEXTS[locale].vigil.nights[entry.night.kind]?.[
+      textsFor(campaign, arc, locale).vigil.nights[entry.night.kind]?.[
         entry.outcome as RolledOutcome
       ] ?? [];
     const line = lines[entry.night.variant % Math.max(1, lines.length)] ?? '';
@@ -885,8 +930,8 @@ export const renderEntry = (
   }
   if (entry.kind === 'night' && entry.night) {
     const after =
-      CAMPAIGN_TEXTS[locale].vigil.nights[entry.night.kind]?.choice?.after ??
-      {};
+      textsFor(campaign, arc, locale).vigil.nights[entry.night.kind]?.choice
+        ?.after ?? {};
     const key =
       entry.option === 'follow'
         ? entry.effects.some((e) => e.kind === 'clue')
@@ -926,7 +971,7 @@ export const renderEntry = (
     return vigilLine(entry, campaign, locale, arc, studentOf(entry, state));
   }
   if (entry.kind === 'noReturn') {
-    const texts = CAMPAIGN_TEXTS[locale].noReturn;
+    const texts = textsFor(campaign, arc, locale).noReturn;
     return fill(
       createRandom(`${campaign.seed}:noReturn:told:${entry.index}`).pick(
         texts.told[entry.option === 'prepare' ? 'prepare' : 'strike'],
@@ -966,8 +1011,15 @@ export const renderEntry = (
   }
   if (entry.kind !== 'situation' || !entry.situationId || !entry.node)
     return '';
-  const texts =
-    CAMPAIGN_TEXTS[locale].situations[entry.situationId]?.nodes[entry.node];
+  // What this very step made happen may be told in its outcome.
+  const texts = nodeTexts(
+    entry.situationId,
+    entry.node,
+    locale,
+    state,
+    entry.index + 1,
+  );
+  const duelTexts = textsFor(campaign, arc, locale).duel;
   // Spec 021 stage 2: an approach that broke through early, or an exchange at the adversary's feet, is told as a duel.
   const told = entry.duel?.text;
   const fought =
@@ -975,8 +1027,8 @@ export const renderEntry = (
       ? [
           turnOf(
             (told === 'exchange' && byWords(entry)
-              ? CAMPAIGN_TEXTS[locale].duel.exchangeWords
-              : CAMPAIGN_TEXTS[locale].duel[told])[entry.outcome] ?? [''],
+              ? duelTexts.exchangeWords
+              : duelTexts[told])[entry.outcome] ?? [''],
             entry,
             state,
             `${campaign.seed}:duel:text:${arc}`,
@@ -1025,6 +1077,29 @@ export const renderEntry = (
     .join(' ');
 };
 
+const SIFTED = new WeakMap<CampaignNodeTexts, boolean>();
+
+/** A scene's texts, less what a written story only says if it happened (spec 028; `before` for an older entry). */
+const nodeTexts = (
+  situationId: string,
+  node: string,
+  locale: Locale,
+  state: CampaignState,
+  before?: number,
+): CampaignNodeTexts | undefined => {
+  const texts = CAMPAIGN_TEXTS[locale].situations[situationId]?.nodes[node];
+  if (!texts || !situationById(situationId)?.story) return texts;
+  let conditional = SIFTED.get(texts);
+  if (conditional === undefined) {
+    conditional = JSON.stringify(texts).includes('[[');
+    SIFTED.set(texts, conditional);
+  }
+  if (!conditional) return texts;
+  return JSON.parse(JSON.stringify(texts), (_, value: unknown) =>
+    typeof value === 'string' ? sift(value, state, before) : value,
+  ) as CampaignNodeTexts;
+};
+
 /** Second playtest: an exchange of words (any in a parley, else by its approach) is not told as a sword fight. */
 const byWords = (entry: Entry) => {
   const situation = situationById(entry.situationId ?? '');
@@ -1057,9 +1132,17 @@ export const renderEntryScene = (
   arc = state.arc,
 ): string => {
   if (!entry.situationId || !entry.node) return '';
-  if (againInDuel(entry, state)) return '';
-  const texts =
-    CAMPAIGN_TEXTS[locale].situations[entry.situationId]?.nodes[entry.node];
+  if (againInDuel(entry, state)) {
+    const back = backThere(entry, state, state.history.indexOf(entry), locale);
+    return back ? fill(back, [], villainOf(campaign, arc, locale)) : '';
+  }
+  const texts = nodeTexts(
+    entry.situationId,
+    entry.node,
+    locale,
+    state,
+    entry.index,
+  );
   if (!texts) return '';
   const remark = remarkAt(
     campaign,
@@ -1101,7 +1184,11 @@ export const entryOption = (
         ?.options[entry.option]) ||
     '';
   if (!campaign) return label;
-  const named = withPeople(label, peopleFor(campaign, locale, entry));
+  const named = withPeople(label, peopleFor(campaign, locale, entry)).replace(
+    /\{(actor|other)\}/g,
+    (kept, who: 'actor' | 'other') =>
+      (entry[who] && characterOf(campaign, entry[who])?.firstName) || kept,
+  );
   if (!entry.cast) return named;
   const extras = castExtras(campaign, entry.cast, locale);
   return named.replace(/\{(npc|npcRole)\}/g, (_, key: string) => extras[key]);

@@ -1,7 +1,7 @@
 import { translate, type Locale, type MessageKey } from '../i18n';
 import type { Act, Campaign, CampaignState, Entry } from '../types/campaign';
 import { rulesOf } from './campaignPlot';
-import { CAMPAIGN_TEXTS } from './data';
+import { clueSource, textsFor } from './campaignTextStory';
 import type { Voice } from './storedPlayback';
 import { characterOf, isClimax, situationById } from './campaign';
 import { foeFateOf } from './campaignAdversary';
@@ -167,10 +167,10 @@ export const chronicleOf = (
   const sideLeads = (arc: number) =>
     side.filter((q) => (q.arc ?? state.arc) === arc).map((q) => q.text);
   // Spec 020: arcs begun with the plot are told act by act.
-  const acts = CAMPAIGN_TEXTS[locale].acts;
   /** The entries of an arc (or of the last act), in words. */
   const tell = (entries: Entry[], arc: number, lines: ChronicleLine[]) => {
     let scene = '';
+    const { acts } = textsFor(campaign, arc, locale);
     for (const entry of entries) {
       if (entry.kind === 'arcEnd') continue;
       if (entry.kind === 'announcement') {
@@ -272,7 +272,10 @@ export const chronicleOf = (
       lines.push({ text: goal.text, kind: 'plain' });
     }
     if (rulesOf(campaign, arc) >= 1) {
-      lines.push({ text: acts.lead.name, kind: 'act' });
+      lines.push({
+        text: textsFor(campaign, arc, locale).acts.lead.name,
+        kind: 'act',
+      });
     }
     tell(entries, arc, lines);
     const ending = state.endings[arc];
@@ -296,7 +299,13 @@ export const chronicleOf = (
       ...(ending && { ending: t(endTitleKey(state, arc, ending)) }),
       ...(state.cluesFound[arc]?.length && {
         learned: state.cluesFound[arc].map((id) =>
-          clueText(campaign, arc, id, 'found', locale),
+          [
+            clueText(campaign, arc, id, 'found', locale),
+            // Spec 028: who or what taught it.
+            clueSource(campaign, state, arc, id, locale),
+          ]
+            .filter(Boolean)
+            .join(' '),
         ),
       }),
       ...(sideLeads(arc).length && { side: sideLeads(arc) }),
@@ -569,6 +578,7 @@ export const chronicleHtml = (
 body { font-family: Georgia, 'Times New Roman', serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.55; color: #1f1a14; background: #fbf7ef; }
 h1 { text-align: center; margin-bottom: 0.25rem; }
 h3.act { font-variant: small-caps; letter-spacing: 0.05em; margin: 1.4rem 0 0.4rem; break-after: avoid; }
+p { white-space: pre-line; }
 .subtitle, .meta { text-align: center; font-style: italic; margin-top: 0; }
 h2 { border-bottom: 1px solid #b9a882; padding-bottom: 0.2rem; margin-top: 2rem; break-after: avoid; }
 .company { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }

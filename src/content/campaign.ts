@@ -101,6 +101,7 @@ import {
 import { drawOf, G, jittered, rising } from './campaignGrades';
 import {
   notePace,
+  paceOfStory,
   paceStep,
   raiseScheme,
   runRaisesDanger,
@@ -207,10 +208,12 @@ import {
   arcPlan,
   castFor,
   drawArc,
+  isStoryGoal,
   joinState,
   recruitsFor,
   seasonOf,
   startState,
+  withStory,
 } from './campaignStart';
 import {
   RIVAL_PRIZE,
@@ -256,6 +259,20 @@ import {
   tire,
   tollDecision,
 } from './campaignOutcome';
+import {
+  closeStory,
+  comeBack,
+  holds,
+  onTheWay,
+  openStory,
+  remember,
+  storyCast,
+  storyEve,
+  storyLair,
+  storyTurn,
+  worldId,
+  worldMember,
+} from './campaignStory';
 export {
   afflict,
   contextFor,
@@ -364,15 +381,20 @@ export const isHostile = (value: number) => value <= -2;
 export const isFriendly = (value: number) => value >= 2;
 
 /** The arc's side characters. */
-export const castOf = (campaign: Campaign, arc: number): CastMember[] =>
-  campaign.arcs[arc]?.cast ?? [];
+export const castOf = (campaign: Campaign, arc: number): CastMember[] => {
+  const cast = campaign.arcs[arc]?.cast ?? [];
+  // Spec 028: a written story brings its own people.
+  const own = storyCast(campaign, arc);
+  return own.length ? [...own, ...cast] : cast;
+};
 
 export const castMember = (campaign: Campaign, id: string) => {
   for (const arc of campaign.arcs) {
     const found = arc.cast?.find((c) => c.id === id);
     if (found) return found;
   }
-  return undefined;
+  // Spec 028: someone of the shared world.
+  return id.startsWith('w-') ? worldMember(id) : undefined;
 };
 
 /** Unmasked traitors are known by everyone (`revealed` holds `cast:<id>`). */
@@ -936,6 +958,9 @@ export const optionView = (
   option: SceneOption,
   index: number,
 ): OptionView => {
+  // Spec 028: a way the story has not opened is not shown at all.
+  if (option.if && !holds(state, option.if))
+    return { ...unreadView(option, index), hidden: true };
   const personal =
     situation.scope === 'personal' ? state.situation?.actor : undefined;
   const actor = personal ?? bestActor(state, campaign, option);
@@ -1555,6 +1580,7 @@ const STAGES: Stage[] = ['opening', 'middle', 'twist', 'climax'];
 
 /** Situations the arc draws by itself. */
 const drawable = (s: Situation) =>
+  !s.story &&
   s.kind !== 'town' &&
   s.kind !== 'errand' &&
   !s.camp &&
@@ -1564,7 +1590,10 @@ const drawable = (s: Situation) =>
 
 /** Told beside the hunt (personal quests, traces, storied relics): no turn, no pace, no crossroads after it. */
 const isApart = (s: Situation) =>
-  !!s.when?.thread || !!s.when?.trace || !!s.when?.relic;
+  !!s.when?.thread ||
+  !!s.when?.trace ||
+  !!s.when?.relic ||
+  s.story?.on === 'after';
 
 /** Situations per stage, climaxes apart, in content order. */
 const BY_STAGE = Object.fromEntries(
@@ -1839,7 +1868,22 @@ const drawQuest = (state: CampaignState, campaign: Campaign) => {
   return true;
 };
 
+/** Something beside the hunt: what an earlier company left, a storied relic, a member's own quest. */
+export const drawAside = (state: CampaignState, campaign: Campaign) =>
+  drawTrace(state, campaign) ||
+  drawRelic(state, campaign) ||
+  drawQuest(state, campaign);
+
 export const drawSituation = (state: CampaignState, campaign: Campaign) => {
+  // Spec 028: a written story says itself what comes next, up to the confrontation.
+  if (state.story) {
+    if (state.relics) syncRelics(state);
+    if (state.act !== 'confrontation') {
+      storyTurn(state, campaign);
+      return;
+    }
+    if (storyEve(state, campaign)) return;
+  }
   const random = createRandom(
     `${campaign.seed}:draw:${state.arc}:${state.turn}`,
   );
@@ -1847,19 +1891,14 @@ export const drawSituation = (state: CampaignState, campaign: Campaign) => {
   if (state.relics) syncRelics(state);
   if (stage !== 'climax' && state.turn > 0) {
     // Spec 026 stage 2: something an earlier company left may be met first.
-    if (
-      drawTrace(state, campaign) ||
-      drawRelic(state, campaign) ||
-      drawQuest(state, campaign)
-    )
-      return;
+    if (drawAside(state, campaign)) return;
   }
   // The twist is drawn once.
   if (stage === 'twist' && state.pace) state.twistDue = false;
   const climax = stage === 'climax';
   const free = freeMembers(state).length;
   // Spec 024 (rules ≥ 28): the rival company may have reached the lair first; too late, there is no confrontation.
-  if (climax && rivalAtLair(state, campaign)) return;
+  if (climax && !state.story && rivalAtLair(state, campaign)) return;
   // Spec 020: newer scenes never reach older arcs; with acts, a scene keeps to its acts.
   const rules = rulesOf(campaign, state.arc);
   const known = (s: Situation) => inRules(s, rules);
@@ -1948,7 +1987,8 @@ export const drawSituation = (state: CampaignState, campaign: Campaign) => {
   const situation = withCastMemo(pick);
   // Spec 021 stage 6: an adversary with a lair in a town waits for the company there, in one of its districts.
   if (climax) {
-    goToLair(state, campaign);
+    if (state.story) storyLair(state);
+    else goToLair(state, campaign);
     if (
       hasOwnConfrontation(campaign, state.arc) &&
       !situation.rivalFight &&
@@ -1961,13 +2001,14 @@ export const drawSituation = (state: CampaignState, campaign: Campaign) => {
   const late =
     hasFittingEnds(campaign, state.arc) &&
     (state.prepared > 0 || (state.pace?.scheme ?? 0) >= 3);
-  if (climax && state.villainStage === 0 && !late) {
+  if (climax && state.villainStage === 0 && !late && !state.story) {
     const ctx = contextFor(state, campaign, 'swift');
     applyEffect(ctx, { gold: T.swiftReward.gold });
     applyEffect(ctx, { reputation: T.swiftReward.reputation });
     announce(state, 'swift', ctx.applied);
   }
-  if (climax && !situation.rivalFight) tellLieutenants(state, campaign);
+  if (climax && !situation.rivalFight && !state.story)
+    tellLieutenants(state, campaign);
   startSituation(state, campaign, situation, random);
 };
 
@@ -1981,7 +2022,13 @@ const skyFor = (
   situation: Situation,
   inTown = false,
 ) => {
-  if (inTown || situation.kind === 'town' || situation.kind === 'errand')
+  // Spec 028: a story's scene says itself what the sky is like.
+  if (
+    inTown ||
+    situation.story ||
+    situation.kind === 'town' ||
+    situation.kind === 'errand'
+  )
     return undefined;
   const season = seasonOf(campaign, state.day);
   if (!hasSoundScenes(campaign, state.arc))
@@ -2030,23 +2077,29 @@ export const startSituation = (
   const other =
     recruit ?? captive ?? (others.length ? random.pick(others) : undefined);
   // Spec 020 stage 4: a rescue names the hostage; a lieutenant scene the first lieutenant still free.
-  const cast =
-    situation.when?.move === 'hostage'
+  const own = situation.story;
+  const cast = own
+    ? own.with && worldId(own.with)
+    : situation.when?.move === 'hostage'
       ? state.hostage
       : castFit(state, campaign, situation)?.id;
-  if (cast) {
-    state.lastSeen[cast] = state.index;
-    acquaint(state, cast);
+  for (const id of [
+    ...(cast ? [cast] : []),
+    ...(own?.people?.map(worldId) ?? []),
+  ]) {
+    state.lastSeen[id] = state.index;
+    acquaint(state, id);
   }
   const lieutenant = situation.when?.lieutenant
     ? freeLieutenant(campaign, state)
-    : undefined;
+    : own?.lieutenant;
   // Spec 020 stage 5: the person, rival company and omen the scene names.
   const marked = sceneMarks(state, campaign, situation, cast);
   if (marked.omen) foretold(state, marked.omen);
   if (situation.kind === 'boss') announce(state, 'boss');
   if (actor) state.members[actor].lastFeatured = state.index;
   state.told[situation.id] = state.arc;
+  if (own) remember(state, `told:${situation.id}`);
   // The rumour has led here: it is spent.
   const rumour = situation.when?.rumour;
   if (rumour) state.rumours = state.rumours.filter((r) => r !== rumour);
@@ -2241,6 +2294,17 @@ export const beginArc = (
   delete state.closedTown;
   delete state.lairTown;
   delete state.rivalLair;
+  // Spec 028: an adversary's own story opens where it began.
+  if (openStory(state, campaign)) {
+    if (state.pace)
+      state.pace.at = state.pace.at?.map(
+        (n) => n * paceOfStory(state).scheme,
+      ) as typeof state.pace.at;
+    const talk = arc > 0 ? campFor(state, campaign, 'arc') : undefined;
+    if (talk) startCamp(state, campaign, talk, {});
+    else drawSituation(state, campaign);
+    return;
+  }
   const random = createRandom(`${campaign.seed}:place:${arc}`);
   const hooked = arc === 0 ? arcOf(campaign, 0).placeId : undefined;
   const kind =
@@ -2444,7 +2508,13 @@ export const finishSituation = (
   }
   if (pace) {
     // Spec 023: a personal quest's scene leaves the hunt where it was.
-    if (!isApart(situation) && pacedTurn(state, campaign)) return;
+    // Spec 028: a road taken for someone goes to its end first.
+    if (
+      !isApart(situation) &&
+      !state.story?.heading &&
+      pacedTurn(state, campaign)
+    )
+      return;
   } else if (state.act) {
     // Spec 020: the act is over: a night's vigil, then the next act.
     const act = actAt(
@@ -2463,7 +2533,7 @@ export const finishSituation = (
     }
   }
   // Spec 023: a personal quest's scene does not count as a turn, so it leaves the road's draw to the next scene.
-  if (!isApart(situation) && crossroadsNow(state, campaign)) {
+  if (!state.story && !isApart(situation) && crossroadsNow(state, campaign)) {
     state.pending = crossroadsFor(state, campaign);
     return;
   }
@@ -2488,7 +2558,7 @@ const tellScheme = (state: CampaignState, campaign: Campaign) => {
  * Spec 021 stage 1: after a scene of a paced arc, the lead may give way to the hunt, the company may strike, the scheme
  * may force the confrontation, or the trail may go cold. Returns whether the turn was taken.
  */
-const pacedTurn = (state: CampaignState, campaign: Campaign) => {
+export const pacedTurn = (state: CampaignState, campaign: Campaign) => {
   const pace = state.pace!;
   const step = paceStep(campaign, state);
   if (step === 'hunt') {
@@ -2549,6 +2619,7 @@ export const closeArc = (
           : (fateOfEntry(
               state.log.findLast((e) => e.kind === 'situation' && !e.inTown),
             ) ?? 'escaped');
+  closeStory(state, ending, fate);
   state.arcEnds.push({
     arc: state.arc,
     ending,
@@ -2616,7 +2687,13 @@ const resolveCrossroads = (
   ctx.applied.push({ kind: 'days', value: days });
   passDays(ctx, days);
   if (view.destination) {
-    visit(state, view.destination.place);
+    // Spec 028: something may happen on the way: the company is there once it is over.
+    if (state.story)
+      state.story.heading = {
+        place: view.destination.place,
+        ...(view.lead && { lead: view.lead }),
+      };
+    else visit(state, view.destination.place);
     if (state.flags.includes('cart')) {
       state.flags = state.flags.filter((f) => f !== 'cart');
     }
@@ -2627,6 +2704,7 @@ const resolveCrossroads = (
     chosen: choice,
     ...(view.destination && { place: view.destination.place }),
     ...(view.destination?.known && { known: true }),
+    ...(view.lead && { lead: view.lead }),
     outcome: 'auto',
     effects: ctx.applied,
     index: state.index,
@@ -2639,6 +2717,13 @@ const resolveCrossroads = (
   flush(ctx);
   expire(state);
   if (overIfNobody(state)) return true;
+  if (state.story) {
+    if (!view.destination || !onTheWay(state, campaign))
+      storyTurn(state, campaign);
+    return true;
+  }
+  // Spec 028: back where an older story was.
+  if (view.lead && comeBack(state, campaign, view.lead)) return true;
   // Rules ≥ 26: the place a rumour spoke of.
   if (
     view.rumour &&
@@ -2891,6 +2976,8 @@ const resolveSituation = (
     // Spec 024 (rules 28): the fight against the rival company is a confrontation too: its stakes are the arc's.
     !situation.rivalFight &&
     situation.kind !== 'errand' &&
+    // Spec 028: a story's scene tells itself what a failure costs.
+    !situation.story &&
     // Spec 026 stage 2: a memory takes nothing away; nor does a relic's story (spec 027).
     !situation.when?.trace &&
     !situation.when?.relic &&
@@ -2924,6 +3011,9 @@ const resolveSituation = (
     ...(actor && { actor }),
     ...(other && { other }),
     ...(cast && { cast }),
+    ...(situation.story?.people && {
+      people: situation.story.people.map(worldId),
+    }),
     ...(roll !== undefined && { roll, chance: view.chance }),
     ...(rolls && { rolls }),
     ...(current.inTown && { inTown: true }),
@@ -3012,7 +3102,8 @@ const storyRivals = (
   ctx: Context,
   cast: string | undefined,
 ) => {
-  if (!hasStoryRivals(state)) return;
+  // Spec 028: a written story keeps its own grudges.
+  if (!hasStoryRivals(state) || state.story) return;
   if (cast && situation.when?.hidden && unmask(state, cast)) {
     announce(state, 'rival-revealed', [], undefined, cast);
   }
@@ -3429,7 +3520,7 @@ export const choose = (
       // Spec 020 stage 4: escaped adversaries may come back, beaten ones never.
       // Spec 023 stage 3: once named, the hand itself may be the next arc's adversary.
       ...(finalDrawn(campaign, state, n) ??
-        drawArc(campaign.seed, n, arcs, state.foes, foe?.villainId)),
+        withStory(campaign.seed, n, arcs, state.foes, left, foe?.villainId)),
       rules: PLOT_RULES,
       recruits: recruitsFor(
         campaign.seed,
@@ -3438,8 +3529,11 @@ export const choose = (
         arcs,
         outsideLegacy(pool, arcs),
       ),
-      cast: arcCast(campaign, state, n, npcs, npcUse),
+      cast: [],
     };
+    // Spec 028: a written story has its own people.
+    if (!isStoryGoal(arc.goalId))
+      arc.cast = arcCast(campaign, state, n, npcs, npcUse);
     const legacy = tracesFor(
       campaign.seed,
       n,

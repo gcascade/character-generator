@@ -237,7 +237,7 @@ const taleLines = (
           }),
         })),
       });
-    } else lines.push({ text: scene });
+    } else for (const text of scene.split('\n\n')) lines.push({ text });
     if (beats.stake) lines.push({ text: beats.stake });
   }
   return lines;

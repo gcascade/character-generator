@@ -35,7 +35,13 @@ const cache = new Map<string, Clue[]>();
 /** Per stored arc, the last answer (replays ask thousands of times); checked against what it was drawn from. */
 const byArc = new WeakMap<
   object,
-  { seed: string; arc: number; villainId: string; clues: Clue[] }
+  {
+    seed: string;
+    arc: number;
+    villainId: string;
+    goalId: string;
+    clues: Clue[];
+  }
 >();
 const NONE: Clue[] = [];
 
@@ -49,25 +55,36 @@ export const cluesFor = (campaign: Campaign, arc: number): Clue[] => {
       hit &&
       hit.seed === campaign.seed &&
       hit.arc === arc &&
-      hit.villainId === stored.villainId
+      hit.villainId === stored.villainId &&
+      hit.goalId === stored.goalId
     ) {
       return hit.clues;
     }
   }
   if (rulesOf(campaign, arc) < 2) return NONE;
-  const villainId = arcOf(campaign, arc).villainId;
-  const key = `${campaign.seed}|${arc}|${villainId}`;
+  const { villainId, goalId } = arcOf(campaign, arc);
+  const key = `${campaign.seed}|${arc}|${villainId}|${goalId}`;
   const known = cache.get(key);
   if (known) {
     if (stored)
-      byArc.set(stored, { seed: campaign.seed, arc, villainId, clues: known });
+      byArc.set(stored, {
+        seed: campaign.seed,
+        arc,
+        villainId,
+        goalId,
+        clues: known,
+      });
     return known;
   }
   const villain = CAMPAIGN.villains.find((v) => v.id === villainId);
   const all = villain?.clues ?? [];
   const random = createRandom(`${campaign.seed}:clues:${arc}`);
   const [min, max] = T.clueCount;
-  const count = min + random.int(max - min + 1);
+  // Spec 028: a written story has a scene for every one of them.
+  const count = CAMPAIGN.goals.find((g) => g.id === arcOf(campaign, arc).goalId)
+    ?.story
+    ? all.length
+    : min + random.int(max - min + 1);
   const kinds = [...new Set(all.map((c) => c.kind))].filter(
     (k) => k !== 'weakness',
   );
@@ -83,7 +100,8 @@ export const cluesFor = (campaign: Campaign, arc: number): Clue[] => {
     random.pick(all.filter((c) => c.kind === kind)),
   );
   cache.set(key, clues);
-  if (stored) byArc.set(stored, { seed: campaign.seed, arc, villainId, clues });
+  if (stored)
+    byArc.set(stored, { seed: campaign.seed, arc, villainId, goalId, clues });
   return clues;
 };
 
@@ -125,11 +143,14 @@ export const revealClue = (
   state: CampaignState,
   kind: ClueKind | 'any',
 ) => {
+  // Spec 028: a story teaches what its scene is about, nothing else.
+  const exact = !!state.story && kind !== 'any';
   const unknown = cluesFor(campaign, state.arc).filter(
     (c) => !state.clues.includes(c.id),
   );
   const clue =
-    (kind !== 'any' && unknown.find((c) => c.kind === kind)) || unknown[0];
+    (kind !== 'any' && unknown.find((c) => c.kind === kind)) ||
+    (exact ? undefined : unknown[0]);
   if (!clue) return undefined;
   state.clues.push(clue.id);
   (state.cluesFound[state.arc] ??= []).push(clue.id);
