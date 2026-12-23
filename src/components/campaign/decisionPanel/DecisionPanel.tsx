@@ -327,6 +327,12 @@ const ArcEnd: FC<{
     );
   return (
     <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+      {/* Spec 028: no story is left to tell. */}
+      {options.length === 1 && leave && (
+        <Typography sx={{ flexBasis: '100%' }}>
+          {t('arcEnd.noStoryLeft')}
+        </Typography>
+      )}
       {options.map((o) => (
         <Button
           key={o.id}

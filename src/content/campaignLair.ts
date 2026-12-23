@@ -196,7 +196,7 @@ export const rivalAtLair = (state: CampaignState, campaign: Campaign) => {
   state.situation = undefined;
   state.endings[state.arc] = 'late';
   closeArc(state, campaign, 'late', lair.fate);
-  state.pending = arcEndDecision('late');
+  state.pending = arcEndDecision(state, campaign, 'late');
   return true;
 };
 

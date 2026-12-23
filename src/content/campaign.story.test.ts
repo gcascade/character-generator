@@ -1,7 +1,7 @@
 /** Spec 028 (rules 41): an arc told by the scenes written for it, in one world that remembers. */
 import { retireThrough, storyCampaign } from '../../test/stubs/Campaign.stubs';
 import type { CampaignState } from '../types/campaign';
-import { choose, replay, situationById } from './campaign';
+import { choose, replay, situationById, startCampaign } from './campaign';
 import { chronicleOf, chronicleText } from './campaignChronicle';
 import { questOf } from './campaignQuest';
 import {
@@ -14,6 +14,7 @@ import {
   storyOf,
   townStories,
   placeOf,
+  roadGoesOn,
 } from './campaignStory';
 import { storyShare } from './campaignStoryShare';
 import { leadLine, sift } from './campaignTextStory';
@@ -265,8 +266,32 @@ describe('one world', () => {
       expect(s.story!.with).toBeUndefined();
   });
 
+  it('is all there is while ordinary arcs are put away, and the campaign waits for the next one', () => {
+    Object.assign(storyShare, { ordinary: false });
+    try {
+      const company = played[0].campaign.company.map((m) => m.character);
+      const goals = Array.from(
+        { length: 20 },
+        (_, i) => startCampaign(company, `only:${i}`).arcs[0].goalId,
+      );
+      const written = CAMPAIGN.stories.map((s) => s.goal);
+      for (const goal of goals) expect(written).toContain(goal);
+
+      const over = played.find((p) => p.state.pending?.kind === 'arcEnd')!;
+      const state = structuredClone(over.state);
+      for (const s of CAMPAIGN.stories) state.foes[s.villain] = 'beaten';
+      expect(roadGoesOn(over.campaign, state)).toBe(false);
+      // Nothing begins, and the company may still end there.
+      expect(choose(over.campaign, state, 0).state).toBe(state);
+      const end = retireThrough(over.campaign, state);
+      expect(end.state.ending).toBe('retired');
+    } finally {
+      Object.assign(storyShare, { ordinary: true });
+    }
+  });
+
   it('is drawn for new arcs only, and seldom again', () => {
-    expect(storyShare).toEqual({ first: 0, later: 0 });
+    expect(storyShare).toEqual({ first: 0, later: 0, ordinary: true });
     const { campaign, state } = played[0];
     expect(state.ending ? [] : openLeads(state, campaign)).toBeDefined();
     const old = { ...campaign, arcs: [{ ...campaign.arcs[0], rules: 40 }] };

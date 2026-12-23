@@ -173,6 +173,18 @@ export const storyCast = (campaign: Campaign, arc: number): CastMember[] => {
   return cast;
 };
 
+/** The stories a campaign has not told, whose adversary it never settled with. */
+const untold = (previous: Arc[], foes: Record<string, FoeFate>) =>
+  CAMPAIGN.stories.filter(
+    (s) => !foes[s.villain] && !previous.some((a) => a.villainId === s.villain),
+  );
+
+/** Whether another arc can follow this one: always with ordinary arcs, else while a story is left (or already begun). */
+export const roadGoesOn = (campaign: Campaign, state: CampaignState) =>
+  storyShare.ordinary ||
+  !!campaign.arcs[state.arc + 1] ||
+  untold(campaign.arcs, state.foes).length > 0;
+
 /**
  * A new arc may go to an adversary whose story is written and was not told in this campaign (its own stream, so the
  * others are drawn as before); one told in a campaign finished lately comes less.
@@ -183,13 +195,11 @@ export const storyArc = (
   drawn: Pick<Arc, 'villainId' | 'goalId'>,
   previous: Arc[],
   foes: Record<string, FoeFate>,
-  /** Adversaries the player's finished campaigns faced. */
+  /** Adversaries of the stories the player's finished campaigns told. */
   faced: ReadonlySet<string> = new Set(),
 ): Pick<Arc, 'villainId' | 'goalId'> => {
   if (PLOT_RULES < 41) return drawn;
-  const open = CAMPAIGN.stories.filter(
-    (s) => !foes[s.villain] && !previous.some((a) => a.villainId === s.villain),
-  );
+  const open = untold(previous, foes);
   if (!open.length) return drawn;
   const random = createRandom(`${seed}:story:${n}`);
   const story = weightedPick(random, open, (s) =>
@@ -198,7 +208,7 @@ export const storyArc = (
   const share =
     (n === 0 ? storyShare.first : storyShare.later) *
     (faced.has(story.villain) ? S().toldBefore : 1);
-  return random.next() < share
+  return !storyShare.ordinary || random.next() < share
     ? { villainId: story.villain, goalId: story.goal }
     : drawn;
 };

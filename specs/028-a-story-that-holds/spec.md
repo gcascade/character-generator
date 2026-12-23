@@ -221,7 +221,8 @@ that the good parts are not surrounded by weak ones.
 - **FR-009b**: An adversary met recently, in this campaign or in a finished one, MUST be less likely than one never met, so
   that the same story does not come back soon; when it does, other branches make it differ.
 - **FR-009c**: Until every adversary has a story, those who have none MUST keep their arcs of today, and those who have one
-  MUST be favoured.
+  MUST be favoured. _(2026-12-23, asked for by the maintainer: arcs without a story are put away for now, by a switch, not
+  removed; a campaign with no story left to tell can wait at its arc's end for the next one.)_
 
 - **FR-009d**: Each arc MUST hold far more events, witnesses and people than one play shows, all written for that story and
   agreeing with one another, so that every play is its own.

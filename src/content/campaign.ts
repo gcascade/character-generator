@@ -266,6 +266,7 @@ import {
   onTheWay,
   openStory,
   remember,
+  roadGoesOn,
   storyCast,
   storyEve,
   storyLair,
@@ -273,6 +274,7 @@ import {
   worldId,
   worldMember,
 } from './campaignStory';
+import { storyShare } from './campaignStoryShare';
 export {
   afflict,
   contextFor,
@@ -2394,16 +2396,20 @@ const resultFor = (option: SceneOption, outcome: Outcome): Result =>
 
 // --- Costs of failure (spec 021 stage 3, research R4) ----------------------------
 
-/** An arc's end: set out again or retire; the last arc against the hand only ends the campaign. */
-export const arcEndDecision = (ending: ArcEnding, final = false): Decision => ({
+/**
+ * An arc's end: set out again or retire; the last arc against the hand only ends the campaign. Spec 028: with no story
+ * left to tell, the company can only retire (or wait here for one to be written): the choice keeps its index.
+ */
+export const arcEndDecision = (
+  state: CampaignState,
+  campaign: Campaign,
+  ending: ArcEnding,
+): Decision => ({
   kind: 'arcEnd',
   ending,
-  options: (final ? ['end'] : ['next', 'retire']).map((id, index) => ({
-    index,
-    id,
-    modifiers: [],
-    available: true,
-  })),
+  options: (isFinalArc(campaign, state.arc) ? ['end'] : ['next', 'retire'])
+    .map((id, index) => ({ index, id, modifiers: [], available: true }))
+    .filter((o) => o.id !== 'next' || roadGoesOn(campaign, state)),
 });
 
 const endingOf = (state: CampaignState, result: Result, outcome: Outcome) => {
@@ -2503,7 +2509,7 @@ export const finishSituation = (
     state.duel = undefined;
     // Spec 022 stage 4: a defeat may have left nobody standing.
     if (overIfNobody(state)) return;
-    state.pending = arcEndDecision(ending, isFinalArc(campaign, state.arc));
+    state.pending = arcEndDecision(state, campaign, ending);
     return;
   }
   if (pace) {
@@ -2581,7 +2587,7 @@ export const pacedTurn = (state: CampaignState, campaign: Campaign) => {
     state.endings[state.arc] = 'cold';
     closeArc(state, campaign, 'cold');
     announce(state, 'trail-cold');
-    state.pending = arcEndDecision('cold', isFinalArc(campaign, state.arc));
+    state.pending = arcEndDecision(state, campaign, 'cold');
     return true;
   }
   return false;
@@ -3514,12 +3520,13 @@ export const choose = (
     !arcs[n] &&
     !isFinalArc(campaign, state.arc)
   ) {
+    if (!roadGoesOn(campaign, state)) return { campaign, state };
     const left = finished();
     const foe = legacyFoe(campaign.seed, n, left, arcs);
     const arc: Arc = {
       // Spec 020 stage 4: escaped adversaries may come back, beaten ones never.
       // Spec 023 stage 3: once named, the hand itself may be the next arc's adversary.
-      ...(finalDrawn(campaign, state, n) ??
+      ...((storyShare.ordinary && finalDrawn(campaign, state, n)) ||
         withStory(campaign.seed, n, arcs, state.foes, left, foe?.villainId)),
       rules: PLOT_RULES,
       recruits: recruitsFor(
