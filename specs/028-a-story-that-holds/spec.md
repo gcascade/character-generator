@@ -144,6 +144,30 @@ feels that one story is being told, up to the last adversary.
 
 ---
 
+### User Story 4a - One world for every story (Priority: P1)
+
+Every story happens in the same country. The mill, the ferry and the priory are still there three arcs later, and so are
+the people who live there, with what happened to them: the miller whose daughter came back greets the company by name; the
+one who died at the abbey is in the graveyard, and others speak of him. No story needs anyone who may have died in
+another one: someone else plays the part, or the story takes another way.
+
+**Why this priority**: asked for by the maintainer (2026-12-23) before the first arc was written; it decides how people and
+places are kept, so it cannot come later.
+
+**Independent Test**: finish the pilot arc, play on, come back to one of its places: what is found there agrees with how
+the arc ended and with who lived through it. Play the pilot arc again and again, each time with one of its people already
+dead: it always runs to its end, and the dead never speak.
+
+**Acceptance Scenarios**:
+
+1. **Given** an arc is over, **When** the company passes through one of its places in a later arc, **Then** its people are
+   there as the arc left them, and say so.
+2. **Given** someone died, left or turned against the company, **When** any later story would call on them, **Then**
+   another person or another way takes their place, and nobody speaks as if they were alive.
+3. **Given** two stories share a person or a place, **When** they are played in either order, **Then** both hold.
+
+---
+
 ### User Story 5 - Everything else at the same level (Priority: P2)
 
 Towns, nights in camp, personal quests, relics, rivals, confrontations and epilogues are reread in the same light, so
@@ -199,6 +223,13 @@ that the good parts are not surrounded by weak ones.
 - **FR-009c**: Until every adversary has a story, those who have none MUST keep their arcs of today, and those who have one
   MUST be favoured.
 
+- **FR-009d**: Each arc MUST hold far more events, witnesses and people than one play shows, all written for that story and
+  agreeing with one another, so that every play is its own.
+- **FR-009e**: People and places MUST belong to one world shared by every story: who is dead, gone, grateful or bitter, and
+  what became of a place, MUST be kept from arc to arc and told when the company comes back.
+- **FR-009f**: No story may require a person: each of its clues and each of its ways forward MUST be reachable whoever is
+  dead or gone.
+
 **The scene**
 
 - **FR-010**: What an outcome gives or costs (object, clue, wound, loss, friendship) MUST be told within the outcome.
@@ -233,7 +264,8 @@ that the good parts are not surrounded by weak ones.
 - **Reference sheet**: the single truth about an adversary, from which every text about them is written.
 - **Source**: who or what teaches a clue in a scene, and why they know it.
 - **Arc story**: the scenes, people, places and branches written for one adversary, from the opening to the endings.
-- **Named person**: someone of an arc's story, who comes back and whose fate is told.
+- **Named person**: someone of the shared world, called upon by one story or several, who comes back and whose fate is told.
+- **Shared world**: the people and places of every story, with what the campaign has done to them.
 - **Interlude**: a scene that is not about the arc's story (a personal quest, a camp talk, an incident of the road).
 - **Editorial charter**: the rules of writing, with examples, for both languages.
 
@@ -246,6 +278,8 @@ that the good parts are not surrounded by weak ones.
 - **SC-002**: Over many simulated campaigns, every departure and every first scene of an arc has a reason that is told, and
   at least two scenes in three belong to the arc's story.
 - **SC-002a**: Two plays of the same arc with other choices differ by at least a third of their story scenes.
+- **SC-002b**: With any one person of the shared world dead beforehand, the pilot arc runs to its end every time, every
+  clue can still be found, and the dead are never met.
 - **SC-003**: No sentence written to fit any scene remains in new arcs, except short lines of travel.
 - **SC-004**: The maintainer reads the pilot arc and can say, for every clue, who told it and why; no sentence is marked
   as not understood.
