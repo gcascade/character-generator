@@ -195,3 +195,19 @@ accepted. Measured over 150 first arcs, same random player as before:
 
 More clues are found than in the earlier stories, so its arcs seldom go cold and more of them are played to the last fight.
 The scenes inside a town's buildings stay rare for this player, who seldom pushes a door.
+
+## R15. A ninth story (stage 9)
+
+**Decision**: content only. Reading its endings showed a fault older than this story: what became of an adversary (`fates`)
+was told without reading its conditions, so that one ending, here and in the second story, showed its `[[…]]` marks. It is
+now read like every other text, as the world stood when the arc was over, and a test reads every ending of every story.
+Measured over 150 first arcs, same random player as before:
+
+|                               | Ninth story |
+| ----------------------------- | ----------- |
+| Won (victory, bitter)         | 59%         |
+| Lost in the last fight        | 30%         |
+| Trail gone cold, or escaped   | 11%         |
+| The story's own scenes        | 12.0        |
+| Clues found, of five          | 1.7         |
+| Scenes never met in 150 plays | none        |

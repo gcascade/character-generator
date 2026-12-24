@@ -4,7 +4,7 @@ import {
   retireThrough,
   storyCampaign,
 } from '../../test/stubs/Campaign.stubs';
-import type { CampaignState } from '../types/campaign';
+import type { CampaignState, VillainFate } from '../types/campaign';
 import {
   choose,
   replay,
@@ -29,7 +29,7 @@ import {
 } from './campaignStory';
 import { storyShare } from './campaignStoryShare';
 import { leadLine, sift } from './campaignTextStory';
-import { renderDecision, renderEntry } from './campaignText';
+import { fateLine, renderDecision, renderEntry } from './campaignText';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
 import { createRandom } from './random';
 import { decodeCampaignArc, encodeCampaignArc } from './share';
@@ -207,6 +207,21 @@ describe.each(CAMPAIGN.stories)('a written arc: $id', (story) => {
         expect(marks(text)).toEqual([]);
       }
     }
+  });
+
+  it('leaves no mark of its conditions in any of its endings', () => {
+    const { campaign, state } = PLAYED.get(story.id)!.find(
+      ({ state }) => state.world?.[`over:${story.id}`] !== undefined,
+    )!;
+    const [end] = state.arcEnds;
+    const { fates } = CAMPAIGN_TEXTS.en.villains[story.villain];
+    for (const fate of Object.keys(fates ?? {}) as VillainFate[])
+      for (const locale of ['en', 'fr'] as const) {
+        const told = { ...state, arcEnds: [{ ...end, fate }] };
+        const line = fateLine(told, campaign, 0, locale);
+        expect(line, fate).not.toBe('');
+        expect(marks(line), fate).toEqual([]);
+      }
   });
 
   it('is replayed exactly, stored and shared', async () => {
