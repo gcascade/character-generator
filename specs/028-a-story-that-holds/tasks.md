@@ -43,3 +43,12 @@
 - [x] T030 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (options worded by
       what was known then, in the journal too; the trace an adversary's end leaves, in the story's own words)
 - [x] T031 CLAUDE.md, full checks, pull request
+
+# Tasks: spec 028, stage 5 (the fifth story)
+
+- [x] T032 Outline of the fifth story (`rust.md`, spoilers)
+- [x] T033 [US1] Write it, French first, then English: fifty scenes, clues, acts, rumours, fight, fates
+- [x] T034 A story's bargain may ask for an oath and nothing else (`oath`); a sleepless companion is never the one who
+      watches (rules 42)
+- [x] T035 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix
+- [x] T036 CLAUDE.md, full checks, pull request

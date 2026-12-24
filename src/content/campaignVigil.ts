@@ -49,6 +49,7 @@ import {
   hasCouncil,
   hasHand,
   hasLeadingRumours,
+  hasSoundNights,
   hasVariety,
   rulesOf,
 } from './campaignPlot';
@@ -503,7 +504,10 @@ export const resolveWatch = (
   } else if (outcome === 'failure') {
     applyEffect(ctx, { supplies: -T.watchLoss * free.length });
   } else if (outcome === 'critical-failure') {
-    ctx.other = random.pick(free);
+    const hurt = random.pick(free);
+    if (night?.kind !== 'sleepless' || !hasSoundNights(campaign, state.arc)) {
+      ctx.other = hurt;
+    }
     applyEffect(ctx, { wound: random.pick(WATCH_WOUNDS), who: 'other' });
   }
   // A night spent with nightmares leaves the watcher worn.

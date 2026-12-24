@@ -42,7 +42,8 @@
  * (`RECORD_FIXTURES=rules38`); `campaigns-027-rules39.json` on that, before the fourth playtest
  * (`RECORD_FIXTURES=rules39`); `campaigns-028-rules40.json` on that playtest, before spec 028's written stories
  * (`RECORD_FIXTURES=rules40`); `campaigns-028-rules41.json` on the first written story, before the second
- * (`RECORD_FIXTURES=rules41`: every campaign opens on that story, then goes on with ordinary arcs).
+ * (`RECORD_FIXTURES=rules41`: every campaign opens on that story, then goes on with ordinary arcs; it also
+ * guards rules 41 against the sleepless nights of rules 42).
  * Record again only if that engine itself is meant to change:
  * `RECORD_FIXTURES=<set> npx vitest run src/content/campaign.compat.test.ts`.
  */

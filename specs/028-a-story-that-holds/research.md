@@ -122,3 +122,23 @@ Read by its own arcs only, so no new rules version. Measured over 150 first arcs
 Reading whole plays found what the tests could not: a storm in a drought, a company telling of a glade it had never been
 to, a name on an option before anybody had heard it. The second story got skies worded for its own winter too
 (rendering only): swallows and puddles had no business there.
+
+## R11. A fifth story (stage 5)
+
+**Decision**: a story may say that its adversary's bargain asks for an oath (`Story.oath`): the leader is bound by a vow,
+with no favour owed and no curse, so that what follows is what was asked. Read by its own arcs only. Its last scenes ask
+for having been there (`when`), so that nobody greets a company they never met. Measured over 150 first arcs, same random
+player as before:
+
+|                               | Fifth story |
+| ----------------------------- | ----------- |
+| Won (victory, bitter)         | 55%         |
+| Lost in the last fight        | 32%         |
+| Trail gone cold, or escaped   | 13%         |
+| The story's own scenes        | 12.1        |
+| Clues found, of five          | 1.8         |
+| Scenes never met in 150 plays | none        |
+
+Reading whole plays also found an older fault: on a very bad night, the companion who could not sleep was drawn again and
+could be the one who watched, who then talked with themselves until dawn. Rules 42 keep the first one; older arcs are
+told as they were.

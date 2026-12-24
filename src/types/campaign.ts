@@ -1327,6 +1327,8 @@ export type Story = {
   weathers?: Weather[];
   /** The company's own scenes that would contradict it (rain on the roof, frost on the bags). */
   without?: string[];
+  /** Its adversary's bargain asks for an oath, and nothing else. */
+  oath?: boolean;
   /** Each set gives one flag to a play of the story (what is not the same from one play to the next). */
   draws?: string[][];
   /** What is said in town: each sets its flags. */
