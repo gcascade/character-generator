@@ -14993,7 +14993,7 @@
     "hedge-rowan": {
       "nodes": {
         "start": {
-          "text": "Rowan est assis devant la porte du chenil, les bras en croix. Derrière lui, vingt chiens regardent entre ses coudes. « Monsieur Shale a regardé dans la marmite, dit-il. Il n'a rien dit. Il a regardé, et il a remis le couvercle. »\n\nIl renifle. « Pour la dernière chasse, il a dit : tu ne leur donnes rien depuis la veille. Ce n'est pas lui qui l'a dit. C'est moi qui ai demandé, et il a dit : on ne leur donne rien, normalement. »",
+          "text": "[[rowan-met?Rowan est assis ::Rowan, le garçon du chenil, est assis ]]devant la porte du chenil, les bras en croix. Derrière lui, vingt chiens regardent entre ses coudes. « Monsieur Shale a regardé dans la marmite, dit-il. Il n'a rien dit. Il a regardé, et il a remis le couvercle. »\n\nIl renifle. « Pour la dernière chasse, il a dit : tu ne leur donnes rien depuis la veille. Ce n'est pas lui qui l'a dit. C'est moi qui ai demandé, et il a dit : on ne leur donne rien, normalement. »",
           "options": {
             "whistle": "Apprendre à les faire asseoir",
             "feed": "Cacher de la bouillie pour le dernier soir",
@@ -15025,7 +15025,7 @@
     "hedge-ragnar": {
       "nodes": {
         "start": {
-          "text": "Les trois pierres sont [[stones-up?debout sous le frêne::couchées sous le frêne]], au Saut-du-Cerf, et Ragnar Skell est devant, son ciseau à la main. Il n'a pas commencé. « J'ai fait six cents tombes, dit-il. Je n'ai jamais gravé un nom qu'on m'avait demandé de ne pas graver. »\n\nIl montre le chemin, derrière lui. « Il passe tous les jours, Shale. Il s'arrête à la barrière. Il ne monte pas. »",
+          "text": "Les trois pierres sont [[stones-up?debout sous le frêne::couchées sous le frêne]], au Saut-du-Cerf, et [[ragnar-met?Ragnar Skell ::le tailleur de pierre, Ragnar Skell, ]]est devant, son ciseau à la main. Il n'a pas commencé. « J'ai fait six cents tombes, dit-il. Je n'ai jamais gravé un nom qu'on m'avait demandé de ne pas graver. »\n\nIl montre le chemin, derrière lui. « Il passe tous les jours, Shale. Il s'arrête à la barrière. Il ne monte pas. »",
           "options": {
             "names": "Lui dire les trois noms, tout haut",
             "shale": "Attendre Garret Shale à la barrière",
@@ -15057,7 +15057,7 @@
     "hedge-judith": {
       "nodes": {
         "start": {
-          "text": "Judith Hale a mis ses bottes, et pris le grand couteau à roseaux. « J'y suis allée, dit-elle. Au Saut-du-Cerf. [[names-cut?C'est bien écrit. ::Je lui ai dit bonjour. ]]Maintenant je vais aux Abois. » Kit est accroché à sa jambe, toujours cheval.\n\n« Je ne sais pas ce que je ferai, dit-elle. Je crois que je vais juste lui montrer Kit. Il lui ressemble. » Elle regarde le couteau. Elle a l'air de se demander à quoi il sert.",
+          "text": "Judith Hale[[judith-met? ::, la couvreuse, ]]a mis ses bottes, et pris le grand couteau à roseaux. « Je suis allée voir mon mari, dit-elle. Au Saut-du-Cerf. [[names-cut?C'est bien écrit. ::Je lui ai dit bonjour. ]]Maintenant je vais aux Abois. » [[judith-met|kit-met?Kit est accroché à sa jambe, toujours cheval. ::Un petit garçon est accroché à sa jambe. C'est Kit, son fils. Il est cheval. ]]\n\n« Je ne sais pas ce que je ferai, dit-elle. Je crois que je vais juste lui montrer Kit. Il lui ressemble. » Elle regarde le couteau. Elle a l'air de se demander à quoi il sert.",
           "options": {
             "together": "Lui demander d'attendre, et d'y aller ensemble",
             "watch": "Garder Kit, le temps qu'elle marche un peu",
@@ -15089,7 +15089,7 @@
     "hedge-hattie": {
       "nodes": {
         "start": {
-          "text": "Hattie Broom a fini sa tournée. Elle s'est assise sur une borne, ce qu'elle ne fait jamais, et regarde le nord. Elle a un panier de trop. « Les nouvelles poules, dit-elle. Elles ne savent pas s'arrêter. »\n\nLe sentier finit là. Plus loin il y a la haie neuve, noire, puis le parc des Abois, puis encore une haie. « Une heure de plus, dit Hattie Broom. Il faudrait que je me lève à quatre heures. »",
+          "text": "Hattie Broom[[hattie-met? ::, la dame aux œufs, ]]a fini sa tournée. Elle s'est assise sur une borne, ce qu'elle ne fait jamais, et regarde le nord. Elle a un panier de trop. « Les nouvelles poules, dit-elle. Elles ne savent pas s'arrêter. »\n\nLe sentier finit là. Plus loin il y a la haie neuve, noire, puis le parc des Abois, puis encore une haie. « Une heure de plus, dit Hattie Broom. Il faudrait que je me lève à quatre heures. »",
           "options": {
             "with": "Faire le chemin avec elle, tous les matins",
             "school": "Lui trouver des gens pour marcher derrière",
@@ -15153,7 +15153,7 @@
     "hedge-shale": {
       "nodes": {
         "start": {
-          "text": "Garret Shale est au pont du Sud, tout seul, le cor sur les genoux. Il n'y a pas eu de chasse et il n'y a rien à trier. Il a apporté les trois paires jaunes. Il les a cirées.\n\n« La dernière, c'est pour la lune, dit le veneur. Tout le monde d'un coup, il veut. De nuit. J'ai dit : et s'il y a du brouillard ? Il m'a dit : mais Shale, il ne leur est jamais rien arrivé. »",
+          "text": "Garret Shale est au pont du Sud, tout seul, le cor sur les genoux. Il n'y a pas eu de chasse et il n'y a rien à trier. Il a apporté trois paires de chaussures, à part. Il les a cirées.\n\n« La dernière, c'est pour la lune, dit le veneur. Tout le monde d'un coup, il veut. De nuit. J'ai dit : et s'il y a du brouillard ? Il m'a dit : mais Shale, il ne leur est jamais rien arrivé. »",
           "options": {
             "tell": "Lui demander de le dire à son maître",
             "horn": "Échanger son cor contre un autre",
@@ -15185,7 +15185,7 @@
     "hedge-home": {
       "nodes": {
         "start": {
-          "text": "Au Parloir, les chaises sont plus près de la haie qu'avant. Lettice Tapper a apporté la sienne, et une seconde, vide, avec un coussin. « C'est pour quand il rentrera », dit-elle. Elle rougit. « J'ai réparé le volet. »\n\nDe l'autre côté, on entend quatre cents personnes qui font la soupe. Il commence à geler, là-bas. Quelqu'un tousse.",
+          "text": "Au Parloir, les chaises sont plus près de la haie qu'avant. Lettice Tapper a apporté la sienne, et une seconde, vide, avec un coussin. « C'est pour Odo, quand il rentrera », dit-elle. Elle rougit. « J'ai réparé le volet. »\n\nDe l'autre côté, on entend quatre cents personnes qui font la soupe. Il commence à geler, là-bas. Quelqu'un tousse.",
           "options": {
             "crawl": "Leur dire de revenir à quatre pattes",
             "wear": "Faire passer tout le monde au même endroit",
@@ -15217,7 +15217,7 @@
     "hedge-magnus": {
       "nodes": {
         "start": {
-          "text": "Dans la grange de Long-Arpent, ils sont soixante, avec des fourches, et Magnus Drury est debout sur une charrette. La vieille casserole est accrochée au-dessus de lui. « Il veut une battue ? crie-t-il. On va lui en faire une ! »\n\nOn tape des pieds. Puis Magnus Drury voit la compagnie. « Dites-leur, vous. Vous avez été là-bas. Qu'est-ce qu'il y a, dans ce bois ? » Soixante têtes se tournent.",
+          "text": "Dans la grange de Long-Arpent, ils sont soixante, avec des fourches, et le fermier, Magnus Drury, est debout sur une charrette. [[magnus-met?La vieille casserole ::Une vieille casserole toute cabossée ]]est accrochée au-dessus de lui. « Il veut une battue ? crie-t-il. On va lui en faire une ! »\n\nOn tape des pieds. Puis Magnus Drury voit la compagnie. « Dites-leur, vous. Vous avez été là-bas. Qu'est-ce qu'il y a, dans ce bois ? » Soixante têtes se tournent.",
           "options": {
             "walk": "Leur demander de poser les fourches, et de marcher",
             "wolves": "Leur dire la vérité sur les loups",
@@ -15249,7 +15249,7 @@
     "hedge-murdo": {
       "nodes": {
         "start": {
-          "text": "Murdo Fleck a les pieds dans l'herbe gelée et une fronde à la main, qu'il ne tient pas bien. En bas du pré, il y a un louveteau pris dans une vieille clôture en fil. Il ne pleure pas, il tire. Autour, les moutons font un grand cercle, très intéressés.\n\n« Je n'ai qu'à attendre, dit le berger. Je n'ai rien à faire du tout. Ça fait une heure que je n'y arrive pas. »",
+          "text": "Murdo Fleck, le berger, a les pieds dans l'herbe gelée et une fronde à la main, qu'il ne tient pas bien. En bas du pré, il y a un louveteau pris dans une vieille clôture en fil. Il ne pleure pas, il tire. Autour, les moutons font un grand cercle, très intéressés.\n\n« Je n'ai qu'à attendre, dit le berger. Je n'ai rien à faire du tout. Ça fait une heure que je n'y arrive pas. »",
           "options": {
             "free": "Couper le fil",
             "fence": "Aider le berger à faire un enclos de nuit",
@@ -15281,7 +15281,7 @@
     "hedge-ilvane": {
       "nodes": {
         "start": {
-          "text": "Le Cercle de Havre-du-Chêne est réuni sur la place, debout, sous la pluie. Personne n'ose s'asseoir le premier. Ilvane Hollin a la lettre à la main. « Il reste peu de jours, dit-elle. Nous avons une demande de... » Elle regarde la compagnie. « De ces personnes. »\n\nIl y a un registre, une plume, et un vieux gardien qui tient le parapluie. On attend que quelqu'un parle du temps.",
+          "text": "Le Cercle de Havre-du-Chêne est réuni sur la place, debout, sous la pluie. Personne n'ose s'asseoir le premier. [[ilvane-met?Ilvane Hollin ::Sa Porte-parole, Ilvane Hollin, ]]a la lettre du Margrave à la main. « Il reste peu de jours, dit-elle. Nous avons une demande de... » Elle regarde la compagnie. « De ces personnes. »\n\nIl y a un registre, une plume, et un vieux gardien qui tient le parapluie. On attend que quelqu'un parle du temps.",
           "options": {
             "open": "Leur demander d'ouvrir la vieille haie aux gens d'en bas",
             "wood": "Leur demander ce que l'on fait du Vieux Bois",
@@ -15313,7 +15313,7 @@
     "hedge-honoria": {
       "nodes": {
         "start": {
-          "text": "Mademoiselle Venner a fait ses malles. Il y en a une. Elle est assise dessus, ses quatre manteaux sur le dos, au milieu du salon, et elle attend le cor. « Autant partir en bon ordre, dit-elle. Il m'a écrit. Il me donne la chouette. »\n\nLa chouette est dans son carton à chapeau. Elle n'est pas d'accord non plus.",
+          "text": "Mademoiselle Venner[[honoria-met? ::, la sœur du Margrave, ]]a fait ses malles. Il y en a une. Elle est assise dessus, ses quatre manteaux sur le dos, au milieu du salon, et elle attend le cor. « Autant partir en bon ordre, dit-elle. Il m'a écrit. Il me donne la chouette. »\n\nLa chouette est dans son carton à chapeau. Elle n'est pas d'accord non plus.",
           "options": {
             "write": "La faire écrire à son frère",
             "contract": "Chercher l'acte de l'ancêtre dans la malle",
@@ -15345,7 +15345,7 @@
     "hedge-winnie": {
       "nodes": {
         "start": {
-          "text": "Aux Quatre-Chemins, les dix-neuf ont fondé une chorale. Winnie Rusk a mis un oreiller sur le comptoir, et la tête dessus. « Ils s'entraînent, dit-elle dans l'oreiller. C'est à quatre voix. Ils n'en ont que trois. »\n\nDans la cour, la haie est toujours là. À sept heures, elle fait sa petite voûte pour Hattie Broom. À sept heures une, elle la défait.",
+          "text": "Aux Quatre-Chemins, [[winnie-met?les dix-neuf ont ::les dix-neuf voyageurs qui attendent la diligence ont ]]fondé une chorale. Winnie Rusk, l'aubergiste, a mis un oreiller sur le comptoir, et la tête dessus. « Ils s'entraînent, dit-elle dans l'oreiller. C'est à quatre voix. Ils n'en ont que trois. »\n\nDans la cour, la haie est toujours là. À sept heures, elle fait sa petite voûte pour Hattie Broom. À sept heures une, elle la défait.",
           "options": {
             "coach": "Faire marcher les dix-neuf jusqu'à la grand-route",
             "letter": "Répondre à la lettre du Margrave, tous ensemble",
@@ -15400,7 +15400,7 @@
               "success": "Il est là-haut, sur la ronce, avec quatre autres et un parapluie. {actor} grimpe sur les épaules de quelqu'un, qui grimpe sur la balle. On décroche tout. Il y en a un en paille, avec des cerises.\n\n« Celui-là est à Alma Reeve, de Saules-Hautes, dit Perrin. Je le lui avais vendu au printemps. » Il le brosse avec sa manche. « Je le lui rapporterai », a-t-il dit. Il l'a rangé dans sa balle, au-dessus.",
               "failure": "{actor} grimpe sur les épaules de quelqu'un, qui grimpe sur la balle. La balle était pleine de savon.\n\nOn a gagné une odeur de lavande, et perdu l'équilibre.",
               "critical-success": "Il est là-haut, sur la ronce, avec quatre autres et un parapluie. {actor} grimpe sur les épaules de quelqu'un, qui grimpe sur la balle. On décroche tout. Il y en a un en paille, avec des cerises.\n\n« Celui-là est à Alma Reeve, de Saules-Hautes, dit Perrin. Je le lui avais vendu au printemps. » Il le brosse avec sa manche. « Je le lui rapporterai », a-t-il dit. Il l'a rangé dans sa balle, au-dessus. Il y avait aussi un manteau, sans étiquette.",
-              "critical-failure": "{actor} grimpe sur les épaules de quelqu'un, qui grimpe sur la balle. La balle était pleine de savon.\n\nOn a gagné une odeur de lavande, et perdu l'équilibre. Le savon a mousse. Il pleuvait."
+              "critical-failure": "{actor} grimpe sur les épaules de quelqu'un, qui grimpe sur la balle. La balle était pleine de savon.\n\nOn a gagné une odeur de lavande, et perdu l'équilibre. Le savon mousse, quand il pleut. Il pleuvait."
             }
           }
         }
@@ -15493,9 +15493,9 @@
               "critical-failure": "Cela repousse. {actor} coupe. Cela repousse avec {actor} dedans.\n\nUn cheval a fini par manger le passage. {other} a suivi le cheval. Le cheval mangeait lentement."
             },
             "ask": {
-              "success": "{other} ne répond pas tout de suite. Une feuille tombe. « Chez quelqu'un, dit {other}. De l'autre côté du pont. On s'était disputés, et puis il y a eu le cor, et je n'ai pas eu le temps de dire que ce n'était pas grave. »\n\n{actor} a dit que l'on avait des nouvelles de là-bas, qu'ils avaient des couvertures et de la soupe, et comment on passait les haies. « Alors ça peut attendre, dit {other}, si on va le faire cesser. »",
+              "success": "{other} ne répond pas tout de suite. Une feuille tombe. « Chez quelqu'un, dit {other}. De l'autre côté du pont. On s'était disputés, et puis il y a eu le cor, et je n'ai pas eu le temps de dire que ce n'était pas grave. »\n\n{actor} a dit que ces gens-là avaient des couvertures, et qu'ils se parlaient à travers la haie, au Parloir, tous les après-midi. « Alors ça peut attendre, dit {other}, si on va le faire cesser. »",
               "failure": "« Est-ce que je vous demande où vous allez, moi ? » dit {other}, avec toute la dignité possible.\n\nOn a dû admettre que non. On a coupé, dans un silence complet, et chacun est parti de son côté.",
-              "critical-success": "{other} ne répond pas tout de suite. Une feuille tombe. « Chez quelqu'un, dit {other}. De l'autre côté du pont. On s'était disputés, et puis il y a eu le cor, et je n'ai pas eu le temps de dire que ce n'était pas grave. »\n\n{actor} a dit que l'on avait des nouvelles de là-bas, qu'ils avaient des couvertures et de la soupe, et comment on passait les haies. « Alors ça peut attendre, dit {other}, si on va le faire cesser. » La haie a rendu la bourse aussi, à la fin. Elle avait l'air de s'excuser.",
+              "critical-success": "{other} ne répond pas tout de suite. Une feuille tombe. « Chez quelqu'un, dit {other}. De l'autre côté du pont. On s'était disputés, et puis il y a eu le cor, et je n'ai pas eu le temps de dire que ce n'était pas grave. »\n\n{actor} a dit que ces gens-là avaient des couvertures, et qu'ils se parlaient à travers la haie, au Parloir, tous les après-midi. « Alors ça peut attendre, dit {other}, si on va le faire cesser. » La haie a rendu la bourse aussi, à la fin. Elle avait l'air de s'excuser.",
               "critical-failure": "« Est-ce que je vous demande où vous allez, moi ? » dit {other}, avec toute la dignité possible.\n\nOn a dû admettre que non. On a coupé, dans un silence complet, et chacun est parti de son côté. C'était une haie épaisse, et il est difficile de se taire longtemps."
             }
           }

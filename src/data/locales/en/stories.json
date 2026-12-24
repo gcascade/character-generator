@@ -14993,7 +14993,7 @@
     "hedge-rowan": {
       "nodes": {
         "start": {
-          "text": "Rowan is sitting in front of the kennel door with his arms out. Behind him twenty hounds are looking between his elbows. \"Mr Shale looked in the cauldron,\" he says. \"He didn't say anything. He looked, and he put the lid back.\"\n\nHe sniffs. \"For the last hunt he said, don't give them anything from the day before. He didn't say it. I asked, and he said, you don't give them anything, normally.\"",
+          "text": "[[rowan-met?Rowan is sitting ::Rowan, the kennel boy, is sitting ]]in front of the kennel door with his arms out. Behind him twenty hounds are looking between his elbows. \"Mr Shale looked in the cauldron,\" he says. \"He didn't say anything. He looked, and he put the lid back.\"\n\nHe sniffs. \"For the last hunt he said, don't give them anything from the day before. He didn't say it. I asked, and he said, you don't give them anything, normally.\"",
           "options": {
             "whistle": "Learn how to make them sit",
             "feed": "Hide some porridge for the last evening",
@@ -15025,7 +15025,7 @@
     "hedge-ragnar": {
       "nodes": {
         "start": {
-          "text": "The three stones are [[stones-up?standing under the ash tree::lying under the ash tree]], at Stag's Leap, and Ragnar Skell is in front of them, chisel in hand. He hasn't begun. \"I've done six hundred graves,\" he says. \"I've never cut a name that I'd been asked not to cut.\"\n\nHe points at the path behind him. \"He comes by every day, Shale does. He stops at the gate. He doesn't come up.\"",
+          "text": "The three stones are [[stones-up?standing under the ash tree::lying under the ash tree]], at Stag's Leap, and [[ragnar-met?Ragnar Skell ::the stonecutter, Ragnar Skell, ]]is in front of them, chisel in hand. He hasn't begun. \"I've done six hundred graves,\" he says. \"I've never cut a name that I'd been asked not to cut.\"\n\nHe points at the path behind him. \"He comes by every day, Shale does. He stops at the gate. He doesn't come up.\"",
           "options": {
             "names": "Say the three names to him, out loud",
             "shale": "Wait for Garret Shale at the gate",
@@ -15057,7 +15057,7 @@
     "hedge-judith": {
       "nodes": {
         "start": {
-          "text": "Judith Hale has put on her boots, and taken the big reed knife. \"I've been,\" she says. \"To Stag's Leap. [[names-cut?They've written it nicely. ::I said good morning to him. ]]Now I'm going to Baying Hall.\" Kit is clinging to her leg, and is still a horse.\n\n\"I don't know what I'll do,\" she says. \"I think I'll just show him Kit. He looks like him.\" She is looking at the knife. She seems to be wondering what it is for.",
+          "text": "Judith Hale[[judith-met? ::, the thatcher, ]]has put on her boots, and taken the big reed knife. \"I've been to see my husband,\" she says. \"At Stag's Leap. [[names-cut?They've written it nicely. ::I said good morning to him. ]]Now I'm going to Baying Hall.\" [[judith-met|kit-met?Kit is clinging to her leg, and is still a horse. ::A little boy is clinging to her leg. This is Kit, her son. He is a horse. ]]\n\n\"I don't know what I'll do,\" she says. \"I think I'll just show him Kit. He looks like him.\" She is looking at the knife. She seems to be wondering what it is for.",
           "options": {
             "together": "Ask her to wait, and go together",
             "watch": "Mind Kit, while she goes for a walk",
@@ -15089,7 +15089,7 @@
     "hedge-hattie": {
       "nodes": {
         "start": {
-          "text": "Hattie Broom has finished her round. She is sitting on a milestone, a thing she never does, and looking north. She has one basket too many. \"It's the new hens,\" she says. \"They don't know when to stop.\"\n\nThe path ends there. Further on is the new hedge, black, and then the park of Baying Hall, and then another hedge. \"An hour more,\" says Hattie Broom. \"I'd have to be up by four.\"",
+          "text": "Hattie Broom[[hattie-met? ::, the lady with the eggs, ]]has finished her round. She is sitting on a milestone, a thing she never does, and looking north. She has one basket too many. \"It's the new hens,\" she says. \"They don't know when to stop.\"\n\nThe path ends there. Further on is the new hedge, black, and then the park of Baying Hall, and then another hedge. \"An hour more,\" says Hattie Broom. \"I'd have to be up by four.\"",
           "options": {
             "with": "Walk it with her, every morning",
             "school": "Find people to walk behind her",
@@ -15153,7 +15153,7 @@
     "hedge-shale": {
       "nodes": {
         "start": {
-          "text": "Garret Shale is at the south bridge, all alone, with the horn on his knees. There hasn't been a hunt, and there is nothing to sort. He has brought the three yellow pairs. He has polished them.\n\n\"The last one's for the full moon,\" says the huntsman. \"He wants everybody at once. By night. I said, what if there's fog? He said, but Shale, nothing has ever happened to them.\"",
+          "text": "Garret Shale is at the south bridge, all alone, with the horn on his knees. There hasn't been a hunt, and there is nothing to sort. He has brought three pairs of shoes, separately. He has polished them.\n\n\"The last one's for the full moon,\" says the huntsman. \"He wants everybody at once. By night. I said, what if there's fog? He said, but Shale, nothing has ever happened to them.\"",
           "options": {
             "tell": "Ask him to tell his master",
             "horn": "Swap his horn for another one",
@@ -15185,7 +15185,7 @@
     "hedge-home": {
       "nodes": {
         "start": {
-          "text": "At the Parlour the chairs are nearer to the hedge than they were. Lettice Tapper has brought her own, and a second one, empty, with a cushion on it. \"It's for when he comes home,\" she says. She blushes. \"I've mended the shutter.\"\n\nFrom the other side comes the sound of four hundred people making soup. It is beginning to freeze over there. Somebody is coughing.",
+          "text": "At the Parlour the chairs are nearer to the hedge than they were. Lettice Tapper has brought her own, and a second one, empty, with a cushion on it. \"It's for Odo, when he comes home,\" she says. She blushes. \"I've mended the shutter.\"\n\nFrom the other side comes the sound of four hundred people making soup. It is beginning to freeze over there. Somebody is coughing.",
           "options": {
             "crawl": "Tell them to come back on their hands and knees",
             "wear": "Get everybody to go in and out at the same place",
@@ -15217,7 +15217,7 @@
     "hedge-magnus": {
       "nodes": {
         "start": {
-          "text": "In the barn at Long Acre there are sixty of them, with pitchforks, and Magnus Drury is standing on a cart. The old saucepan is hanging above him. \"He wants a beat?\" he shouts. \"We'll give him one!\"\n\nThere is a stamping of feet. Then Magnus Drury sees the company. \"You tell them. You've been over there. What is there, in that wood?\" Sixty heads turn round.",
+          "text": "In the barn at Long Acre there are sixty of them, with pitchforks, and the farmer, Magnus Drury, is standing on a cart. [[magnus-met?The old saucepan ::An old saucepan, all dents, ]]is hanging above him. \"He wants a beat?\" he shouts. \"We'll give him one!\"\n\nThere is a stamping of feet. Then Magnus Drury sees the company. \"You tell them. You've been over there. What is there, in that wood?\" Sixty heads turn round.",
           "options": {
             "walk": "Ask them to put down the pitchforks, and walk",
             "wolves": "Tell them the truth about the wolves",
@@ -15249,7 +15249,7 @@
     "hedge-murdo": {
       "nodes": {
         "start": {
-          "text": "Murdo Fleck has his feet in the frozen grass and a sling in his hand, which he isn't holding properly. At the bottom of the field a wolf cub is caught in an old wire fence. It isn't crying, it is pulling. Round about, the sheep have formed a large circle, very much interested.\n\n\"All I've got to do is wait,\" says the shepherd. \"I don't have to do anything at all. I've been failing at it for an hour.\"",
+          "text": "Murdo Fleck, the shepherd, has his feet in the frozen grass and a sling in his hand, which he isn't holding properly. At the bottom of the field a wolf cub is caught in an old wire fence. It isn't crying, it is pulling. Round about, the sheep have formed a large circle, very much interested.\n\n\"All I've got to do is wait,\" says the shepherd. \"I don't have to do anything at all. I've been failing at it for an hour.\"",
           "options": {
             "free": "Cut the wire",
             "fence": "Help the shepherd to build a night pen",
@@ -15281,7 +15281,7 @@
     "hedge-ilvane": {
       "nodes": {
         "start": {
-          "text": "The Circle of Oakhaven has met on the green, standing up, in the rain. Nobody dares to be the first to sit down. Ilvane Hollin is holding the letter. \"There are not many days left,\" she says. \"We have a request from...\" She looks at the company. \"From these persons.\"\n\nThere are a register, a pen, and an old watchman holding the umbrella. They are all waiting for somebody to mention the weather.",
+          "text": "The Circle of Oakhaven has met on the green, standing up, in the rain. Nobody dares to be the first to sit down. [[ilvane-met?Ilvane Hollin ::Its Speaker, Ilvane Hollin, ]]is holding the Margrave's letter. \"There are not many days left,\" she says. \"We have a request from...\" She looks at the company. \"From these persons.\"\n\nThere are a register, a pen, and an old watchman holding the umbrella. They are all waiting for somebody to mention the weather.",
           "options": {
             "open": "Ask them to open the old hedge to the people down below",
             "wood": "Ask them what is to be done about the Old Wood",
@@ -15313,7 +15313,7 @@
     "hedge-honoria": {
       "nodes": {
         "start": {
-          "text": "Miss Venner has packed her trunks. There is one. She is sitting on it, with all four coats on, in the middle of the drawing room, waiting for the horn. \"One may as well leave in good order,\" she says. \"He has written to me. He's giving me the owl.\"\n\nThe owl is in her hatbox. It doesn't agree with this either.",
+          "text": "Miss Venner[[honoria-met? ::, the Margrave's sister, ]]has packed her trunks. There is one. She is sitting on it, with all four coats on, in the middle of the drawing room, waiting for the horn. \"One may as well leave in good order,\" she says. \"He has written to me. He's giving me the owl.\"\n\nThe owl is in her hatbox. It doesn't agree with this either.",
           "options": {
             "write": "Get her to write to her brother",
             "contract": "Look for her ancestor's deed in the trunk",
@@ -15345,7 +15345,7 @@
     "hedge-winnie": {
       "nodes": {
         "start": {
-          "text": "At the Four Ways the nineteen have started a choir. Winnie Rusk has put a pillow on the bar, and her head on the pillow. \"They're practising,\" she says into it. \"It's in four parts. They've only got three.\"\n\nIn the yard the hedge is still there. At seven o'clock it makes its little arch for Hattie Broom. At one minute past, it undoes it.",
+          "text": "At the Four Ways [[winnie-met?the nineteen have ::the nineteen travellers waiting for the coach have ]]started a choir. Winnie Rusk, the innkeeper, has put a pillow on the bar, and her head on the pillow. \"They're practising,\" she says into it. \"It's in four parts. They've only got three.\"\n\nIn the yard the hedge is still there. At seven o'clock it makes its little arch for Hattie Broom. At one minute past, it undoes it.",
           "options": {
             "coach": "Walk the nineteen to the high road",
             "letter": "Answer the Margrave's letter, all together",
@@ -15493,9 +15493,9 @@
               "critical-failure": "It grows back. {actor} cuts. It grows back with {actor} inside.\n\nIn the end a horse ate a way through. {other} left with the horse. The horse was a slow eater."
             },
             "ask": {
-              "success": "{other} doesn't answer straight away. A leaf falls. \"To see somebody,\" says {other}. \"Over the bridge. We'd quarrelled, and then there was the horn, and I didn't get to say that it didn't matter.\"\n\n{actor} said that they had news from over there, that people had blankets and soup, and told how one gets through the hedges. \"Then it can wait,\" says {other}, \"if we're going to put a stop to it.\"",
+              "success": "{other} doesn't answer straight away. A leaf falls. \"To see somebody,\" says {other}. \"Over the bridge. We'd quarrelled, and then there was the horn, and I didn't get to say that it didn't matter.\"\n\n{actor} said that the people over there had blankets, and that they talked through the hedge, at the Parlour, every afternoon. \"Then it can wait,\" says {other}, \"if we're going to put a stop to it.\"",
               "failure": "\"Do I ask you where you're going?\" says {other}, with as much dignity as possible.\n\nThey had to admit not. They did the cutting in complete silence, and everybody went their own way.",
-              "critical-success": "{other} doesn't answer straight away. A leaf falls. \"To see somebody,\" says {other}. \"Over the bridge. We'd quarrelled, and then there was the horn, and I didn't get to say that it didn't matter.\"\n\n{actor} said that they had news from over there, that people had blankets and soup, and told how one gets through the hedges. \"Then it can wait,\" says {other}, \"if we're going to put a stop to it.\" In the end the hedge gave back the purse as well. It seemed to be apologising.",
+              "critical-success": "{other} doesn't answer straight away. A leaf falls. \"To see somebody,\" says {other}. \"Over the bridge. We'd quarrelled, and then there was the horn, and I didn't get to say that it didn't matter.\"\n\n{actor} said that the people over there had blankets, and that they talked through the hedge, at the Parlour, every afternoon. \"Then it can wait,\" says {other}, \"if we're going to put a stop to it.\" In the end the hedge gave back the purse as well. It seemed to be apologising.",
               "critical-failure": "\"Do I ask you where you're going?\" says {other}, with as much dignity as possible.\n\nThey had to admit not. They did the cutting in complete silence, and everybody went their own way. It was a thick hedge, and it is hard to be silent for so long."
             }
           }
