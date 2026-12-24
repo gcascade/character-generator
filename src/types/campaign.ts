@@ -1331,6 +1331,8 @@ export type Story = {
   oath?: boolean;
   /** The affliction its adversary's bargain leaves on the leader, and nothing else. */
   burden?: string;
+  /** Its adversary's bargain leaves the adversary's own mark, and never a vow or a curse on top of it. */
+  debt?: boolean;
   /** Each set gives one flag to a play of the story (what is not the same from one play to the next). */
   draws?: string[][];
   /** What is said in town: each sets its flags. */

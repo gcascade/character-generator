@@ -459,6 +459,17 @@ it('leaves the burden a story words, and no other, where the bargain names one',
   }
 });
 
+it('leaves a debt, and nothing on top of it, where the story says that is all there is', () => {
+  const taken = CAMPAIGN.stories
+    .filter((s) => s.debt)
+    .flatMap((s) => PLAYED.get(s.id)!)
+    .flatMap((p) => p.state.history)
+    .filter((e) => e.kind === 'bargain' && e.option === 'accept');
+  expect(taken.length).toBeGreaterThan(0);
+  for (const { effects } of taken)
+    expect(effects?.map((e) => e.kind)).toEqual(['debt']);
+});
+
 describe('one story after another', () => {
   /** Two arcs of written stories, the only ones there are for now. */
   const second = CAMPAIGN.stories.slice(0, 2).map((first) => {

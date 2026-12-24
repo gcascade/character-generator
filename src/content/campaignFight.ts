@@ -313,8 +313,9 @@ export const resolveDuelChoice = (
       );
       ctx.applied.push(...applied);
     }
-    // Spec 021 stage 4: a dark bargain may bind its leader with a vow, or the blood curse.
-    if (leader && !own && hasAfflictions(campaign, state.arc)) {
+    // Spec 021 stage 4: a dark bargain may bind its leader with a vow, or the blood curse (unless the story says that
+    // the debt is all there is).
+    if (leader && !own && !story?.debt && hasAfflictions(campaign, state.arc)) {
       const bound = createRandom(`${campaign.seed}:affliction:${state.index}`);
       if (bound.next() < T.afflictions.bargainChance) {
         const curse = mark !== 'curse' && bound.next() < 0.5;
