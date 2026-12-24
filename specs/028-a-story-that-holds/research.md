@@ -142,3 +142,21 @@ player as before:
 Reading whole plays also found an older fault: on a very bad night, the companion who could not sleep was drawn again and
 could be the one who watched, who then talked with themselves until dawn. Rules 42 keep the first one; older arcs are
 told as they were.
+
+## R12. A sixth story (stage 6)
+
+**Decision**: no engine change: the sixth story is content only, with an oath for its bargain (R11) and two of the company's own scenes
+left out (`without`: they are told in warm weather). A scene of the hunt that
+may come before its people were met introduces them (a conditional text), and a clue's text keeps to what every scene
+that gives it has shown. Measured over 150 first arcs, same random player as before:
+
+|                               | Sixth story |
+| ----------------------------- | ----------- |
+| Won (victory, bitter)         | 49%         |
+| Lost in the last fight        | 22%         |
+| Trail gone cold, or escaped   | 29%         |
+| The story's own scenes        | 11.7        |
+| Clues found, of five          | 1.6         |
+| Scenes never met in 150 plays | none        |
+
+Its adversary gets away more often than the fifth story's, and wins the last fight less often.
