@@ -92,3 +92,11 @@
 - [x] T055 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (a village under the
       name it has on the map; options that supposed a clue the company may not have; endings that did not fit a lost fight)
 - [x] T056 CLAUDE.md, full checks, pull request
+
+# Tasks: spec 028, stage 11 (the eleventh story)
+
+- [x] T057 Outline of the eleventh story (`salt.md`, spoilers)
+- [x] T058 [US1] Write it, French first, then English: fifty-seven scenes, clues, acts, rumours, fight, fates
+- [x] T059 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (people named before
+      they were introduced; an aftermath that contradicted a bargain; failures that left too many members ill)
+- [x] T060 CLAUDE.md, full checks, pull request

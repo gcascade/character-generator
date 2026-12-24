@@ -225,3 +225,18 @@ had one of its own. Measured over 150 first arcs, same random player as before:
 | The story's own scenes        | 12.7        |
 | Clues found, of five          | 1.6         |
 | Scenes never met in 150 plays | none        |
+
+## R17. An eleventh story (stage 11)
+
+**Decision**: content only. The first draft lost too often in the last fight (51%): its failures left more members ill than
+the other stories', and few of the people met came to help. Most of the exhaustion became fatigue, what brings help is now
+learned earlier, and the grounds of the fight are a little easier. Measured over 150 first arcs, same random player as before:
+
+|                               | Eleventh story |
+| ----------------------------- | -------------- |
+| Won (victory, bitter)         | 49%            |
+| Lost in the last fight        | 43%            |
+| Trail gone cold, or escaped   | 9%             |
+| The story's own scenes        | 12.7           |
+| Clues found, of five          | 1.6            |
+| Scenes never met in 150 plays | none           |
