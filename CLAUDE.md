@@ -1249,7 +1249,7 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
 
 ## Campaign replay speed
 
-- `sameShape` (`src/content/data.ts`) gives every situation, option and outcome the same fields in the same order
+- `sameShape` (`src/content/data.ts`) gives every situation, option, cost, need and outcome the same fields in the same order
   (`undefined` where missing): about 10% faster replays; never test a content field with `in` or `Object.keys`.
 - `replay` only works out the view of the option the next stored choice takes (`nextChoice`): code run while a choice is
   applied must never read the other views of a `situation` decision; the decision a replay ends on is always whole.
