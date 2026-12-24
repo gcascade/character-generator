@@ -68,3 +68,11 @@
 - [x] T043 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (options and lines
       that supposed a meeting or a clue the company may not have; a bargain that leaves a burden of its own, `burden`)
 - [x] T044 CLAUDE.md, full checks, pull request
+
+# Tasks: spec 028, stage 8 (the eighth story)
+
+- [x] T045 Outline of the eighth story (`tithe.md`, spoilers)
+- [x] T046 [US1] Write it, French first, then English: fifty-two scenes, clues, acts, rumours, fight, fates
+- [x] T047 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (a bargain that is a
+      debt and nothing else, `debt`; lines about people the company never met)
+- [x] T048 CLAUDE.md, full checks, pull request

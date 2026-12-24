@@ -177,3 +177,21 @@ visit at all, came first): they are told in the street. Measured over 150 first 
 | The story's own scenes        | 11.7          |
 | Clues found, of five          | 1.5           |
 | Scenes never met in 150 plays | none          |
+
+## R14. An eighth story (stage 8)
+
+**Decision**: content, and one small addition to the engine that no other story uses. A story may say that the debt its
+bargain leaves is all there is (`debt`): the vow or the curse drawn at random on top of it had nothing to do with what was
+accepted. Measured over 150 first arcs, same random player as before:
+
+|                               | Eighth story |
+| ----------------------------- | ------------ |
+| Won (victory, bitter)         | 61%          |
+| Lost in the last fight        | 30%          |
+| Trail gone cold, or escaped   | 9%           |
+| The story's own scenes        | 11.7         |
+| Clues found, of five          | 2.0          |
+| Scenes never met in 150 plays | none         |
+
+More clues are found than in the earlier stories, so its arcs seldom go cold and more of them are played to the last fight.
+The scenes inside a town's buildings stay rare for this player, who seldom pushes a door.
