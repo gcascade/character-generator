@@ -84,3 +84,11 @@
 - [x] T051 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (clues that said more
       than their scenes; an ending told with the marks of its conditions, in this story and in the second)
 - [x] T052 CLAUDE.md, full checks, pull request
+
+# Tasks: spec 028, stage 10 (the tenth story)
+
+- [x] T053 Outline of the tenth story (`hedges.md`, spoilers)
+- [x] T054 [US1] Write it, French first, then English: fifty-six scenes, clues, acts, rumours, fight, fates
+- [x] T055 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (a village under the
+      name it has on the map; options that supposed a clue the company may not have; endings that did not fit a lost fight)
+- [x] T056 CLAUDE.md, full checks, pull request
