@@ -23,6 +23,7 @@ import { label } from './labels';
 import { createRandom } from './random';
 import type { Voice } from './storedPlayback';
 import {
+  sift,
   stepInLine,
   storyAftermath,
   storyOpening,
@@ -160,7 +161,7 @@ export const preparedLine = (
   // Spec 028: someone of the arc's story, in its own words.
   if (prepared.story)
     return fill(
-      stepInLine(entry, campaign, arc, locale),
+      sift(stepInLine(entry, campaign, arc, locale), state, entry.index),
       [actorFor(campaign, entry.member)],
       villainOf(campaign, arc, locale),
     );
