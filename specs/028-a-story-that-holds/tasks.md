@@ -76,3 +76,11 @@
 - [x] T047 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (a bargain that is a
       debt and nothing else, `debt`; lines about people the company never met)
 - [x] T048 CLAUDE.md, full checks, pull request
+
+# Tasks: spec 028, stage 9 (the ninth story)
+
+- [x] T049 Outline of the ninth story (`reel.md`, spoilers)
+- [x] T050 [US1] Write it, French first, then English: fifty-four scenes, clues, acts, rumours, fight, fates
+- [x] T051 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (clues that said more
+      than their scenes; an ending told with the marks of its conditions, in this story and in the second)
+- [x] T052 CLAUDE.md, full checks, pull request

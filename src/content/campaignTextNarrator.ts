@@ -1,7 +1,7 @@
 /**
  * The narrator: announcements, arc endings and their titles, openings. Part of `campaignText.ts`.
  */
-import { seasonNow } from './campaignStory';
+import { seasonNow, storyOf } from './campaignStory';
 import { isMessageKey } from '../i18n';
 import type { Locale } from '../i18n';
 import type {
@@ -254,7 +254,11 @@ export const fateLine = (
   const line =
     fates?.[end.fate as VillainFate] ??
     (end.fate === 'surrendered' ? fates?.taken : undefined);
-  const fate = line ? fill(line, [], villainOf(campaign, arc, locale)) : '';
+  // A story's own ending may hold conditions, read as the world stood when the arc was over.
+  const over = state.world?.[`over:${storyOf(campaign, arc)?.id}`];
+  const told =
+    line && sift(line, state, over === undefined ? undefined : over + 1);
+  const fate = told ? fill(told, [], villainOf(campaign, arc, locale)) : '';
   return [hostage, fate, storyAftermath(campaign, state, arc, locale)]
     .filter(Boolean)
     .join(' ');
