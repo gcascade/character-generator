@@ -443,6 +443,22 @@ it('binds the company by an oath, and nothing else, where the bargain asks for o
   }
 });
 
+it('leaves the burden a story words, and no other, where the bargain names one', () => {
+  for (const story of CAMPAIGN.stories.filter((s) => s.burden)) {
+    const taken = PLAYED.get(story.id)!
+      .flatMap((p) => p.state.history)
+      .filter((e) => e.kind === 'bargain' && e.option === 'accept');
+    expect(taken.length, story.id).toBeGreaterThan(0);
+    for (const { effects } of taken) {
+      expect(effects).toHaveLength(1);
+      expect(effects![0]).toMatchObject({
+        kind: 'affliction',
+        affliction: story.burden,
+      });
+    }
+  }
+});
+
 describe('one story after another', () => {
   /** Two arcs of written stories, the only ones there are for now. */
   const second = CAMPAIGN.stories.slice(0, 2).map((first) => {

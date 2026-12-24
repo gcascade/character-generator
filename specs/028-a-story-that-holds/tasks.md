@@ -60,3 +60,11 @@
 - [x] T039 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (clues that said more
       than their scenes, people named before they were met)
 - [x] T040 CLAUDE.md, full checks, pull request
+
+# Tasks: spec 028, stage 7 (the seventh story)
+
+- [x] T041 Outline of the seventh story (`moths.md`, spoilers)
+- [x] T042 [US1] Write it, French first, then English: fifty scenes, clues, acts, rumours, fight, fates
+- [x] T043 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (options and lines
+      that supposed a meeting or a clue the company may not have; a bargain that leaves a burden of its own, `burden`)
+- [x] T044 CLAUDE.md, full checks, pull request

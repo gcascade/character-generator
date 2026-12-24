@@ -160,3 +160,20 @@ that gives it has shown. Measured over 150 first arcs, same random player as bef
 | Scenes never met in 150 plays | none        |
 
 Its adversary gets away more often than the fifth story's, and wins the last fight less often.
+
+## R13. A seventh story (stage 7)
+
+**Decision**: content, and two small additions to the engine that no other story uses. A story may name the affliction
+its bargain leaves on the leader (`burden`), told instead of the usual mark and of a vow drawn at random, which had
+nothing to do with what was accepted. The lines of the people who step into the fight may hold conditions, like every
+other text. Hunt scenes that waited in one building of a town were hardly ever met (that building's other scene, or no
+visit at all, came first): they are told in the street. Measured over 150 first arcs, same random player as before:
+
+|                               | Seventh story |
+| ----------------------------- | ------------- |
+| Won (victory, bitter)         | 56%           |
+| Lost in the last fight        | 19%           |
+| Trail gone cold, or escaped   | 25%           |
+| The story's own scenes        | 11.7          |
+| Clues found, of five          | 1.5           |
+| Scenes never met in 150 plays | none          |
