@@ -52,3 +52,11 @@
       watches (rules 42)
 - [x] T035 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix
 - [x] T036 CLAUDE.md, full checks, pull request
+
+# Tasks: spec 028, stage 6 (the sixth story)
+
+- [x] T037 Outline of the sixth story (`mask.md`, spoilers)
+- [x] T038 [US1] Write it, French first, then English: forty-nine scenes, clues, acts, rumours, fight, fates
+- [x] T039 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (clues that said more
+      than their scenes, people named before they were met)
+- [x] T040 CLAUDE.md, full checks, pull request
