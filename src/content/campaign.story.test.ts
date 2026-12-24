@@ -397,8 +397,8 @@ it('keeps to its own weather, and leaves out what would contradict it', () => {
 
 it('says what makes a sky hard, when a story words its own', () => {
   const words = {
-    fog: [/fog/i, /brume/i],
-    storm: [/storm|wind/i, /tempête|vent/i],
+    fog: [/fog/i, /brume|brouillard/i],
+    storm: [/storm|wind/i, /tempête|vent|orage/i],
     snow: [/snow/i, /neig/i],
     night: [/night|dark/i, /nuit|noir/i],
   };
@@ -419,6 +419,28 @@ it('says what makes a sky hard, when a story words its own', () => {
                 );
           }
   expect(told).toBeGreaterThan(0);
+});
+
+it('never keeps a companion company with themselves, on a sleepless night', () => {
+  const nights = [...PLAYED.values()]
+    .flat()
+    .flatMap((p) => p.state.history)
+    .filter((e) => e.kind === 'watch' && e.night?.kind === 'sleepless');
+  expect(nights.some((e) => e.outcome === 'critical-failure')).toBe(true);
+  for (const e of nights) expect(e.other).not.toBe(e.actor);
+});
+
+it('binds the company by an oath, and nothing else, where the bargain asks for one', () => {
+  const sworn = CAMPAIGN.stories
+    .filter((s) => s.oath)
+    .flatMap((s) => PLAYED.get(s.id)!)
+    .flatMap((p) => p.state.history)
+    .filter((e) => e.kind === 'bargain' && e.option === 'accept');
+  expect(sworn.length).toBeGreaterThan(0);
+  for (const { effects } of sworn) {
+    expect(effects?.map((e) => e.kind)).toContain('affliction');
+    expect(effects?.some((e) => e.kind === 'favour')).toBe(false);
+  }
 });
 
 describe('one story after another', () => {

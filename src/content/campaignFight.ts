@@ -297,7 +297,11 @@ export const resolveDuelChoice = (
     const villain = arcOf(campaign, state.arc).villainId;
     const mark =
       CAMPAIGN.villains.find((v) => v.id === villain)?.bargain?.mark ?? 'debt';
-    if (mark === 'curse') {
+    const oath = CAMPAIGN.stories.find((s) => s.id === state.story?.id)?.oath;
+    if (oath) {
+      // A written story may ask for an oath, and nothing else.
+      if (leader) afflict(ctx, leader, 'vow', 'bargain');
+    } else if (mark === 'curse') {
       if (leader) setDire(ctx, 'cursed', leader);
     } else {
       const { applied } = applyMark(
@@ -309,7 +313,7 @@ export const resolveDuelChoice = (
       ctx.applied.push(...applied);
     }
     // Spec 021 stage 4: a dark bargain may bind its leader with a vow, or the blood curse.
-    if (leader && hasAfflictions(campaign, state.arc)) {
+    if (leader && !oath && hasAfflictions(campaign, state.arc)) {
       const bound = createRandom(`${campaign.seed}:affliction:${state.index}`);
       if (bound.next() < T.afflictions.bargainChance) {
         const curse = mark !== 'curse' && bound.next() < 0.5;

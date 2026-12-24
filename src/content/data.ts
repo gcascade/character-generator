@@ -444,16 +444,26 @@ const shaper = (list: object[]) => {
 };
 
 /**
- * The situations, their options and their outcomes, each kind with one shape: replays read them in their hottest
- * loops, and reading a field is much faster when every object is laid out alike.
+ * The situations, their options (with their costs and needs) and their outcomes, each kind with one shape: replays read
+ * them in their hottest loops, and reading a field is much faster when every object is laid out alike.
  */
 const sameShape = (...files: object[][]) => {
-  type Node = { options: { outcomes?: Record<string, object> }[] };
+  type Option = {
+    outcomes?: Record<string, object>;
+    cost?: object;
+    needs?: object;
+  };
+  type Node = { options: Option[] };
   type Scene = { nodes: Record<string, Node> };
   const scenes = files.flat() as Scene[];
   const options = scenes.flatMap((s) =>
     Object.values(s.nodes).flatMap((n) => n.options),
   );
+  const defined = (list: (object | undefined)[]) =>
+    list.filter((x): x is object => !!x);
+  // Costs and needs too: a cost without `gold` made the engine drop its optimized code each time it met one.
+  const cost = shaper(defined(options.map((o) => o.cost)));
+  const needs = shaper(defined(options.map((o) => o.needs)));
   const scene = shaper(scenes);
   const option = shaper(options);
   const result = shaper(
@@ -467,7 +477,12 @@ const sameShape = (...files: object[][]) => {
       nodes: each(s.nodes, (n) => ({
         ...n,
         options: n.options.map((o) =>
-          option({ ...o, outcomes: o.outcomes && each(o.outcomes, result) }),
+          option({
+            ...o,
+            outcomes: o.outcomes && each(o.outcomes, result),
+            cost: o.cost && cost(o.cost),
+            needs: o.needs && needs(o.needs),
+          }),
         ),
       })),
     }),
