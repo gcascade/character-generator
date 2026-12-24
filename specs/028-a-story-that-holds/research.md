@@ -211,3 +211,17 @@ Measured over 150 first arcs, same random player as before:
 | The story's own scenes        | 12.0        |
 | Clues found, of five          | 1.7         |
 | Scenes never met in 150 plays | none        |
+
+## R16. A tenth story (stage 10)
+
+**Decision**: content only. A town of the shared world keeps the name it has on the map in both languages: the first draft
+had one of its own. Measured over 150 first arcs, same random player as before:
+
+|                               | Tenth story |
+| ----------------------------- | ----------- |
+| Won (victory, bitter)         | 51%         |
+| Lost in the last fight        | 38%         |
+| Trail gone cold, or escaped   | 11%         |
+| The story's own scenes        | 12.7        |
+| Clues found, of five          | 1.6         |
+| Scenes never met in 150 plays | none        |
