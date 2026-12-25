@@ -269,3 +269,18 @@ Measured over 150 first arcs, same random player as before:
 | The story's own scenes                  | 12.6             |
 | Clues found, of five                    | 1.8              |
 | Scenes never met in 150 plays           | none             |
+
+## R20. A fourteenth story (stage 14)
+
+**Decision**: content only. The first draft was lost too often in the last fight (45%) and taught too little: the scenes
+that give a clue are easier now, and so are the grounds of the fight. Measured over 150 first arcs, same random player as
+before:
+
+|                                         | Fourteenth story |
+| --------------------------------------- | ---------------- |
+| Won (victory, bitter)                   | 53%              |
+| Lost in the last fight (defeat, flight) | 31%              |
+| Trail gone cold                         | 15%              |
+| The story's own scenes                  | 12.3             |
+| Clues found, of five                    | 1.6              |
+| Scenes never met in 150 plays           | none             |

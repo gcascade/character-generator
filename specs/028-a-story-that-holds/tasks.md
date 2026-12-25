@@ -120,3 +120,12 @@
       won too often; an ending told twice; an aftermath that contradicted a later scene; a line that supposed a clue)
 - [ ] T070 Repaint the portrait of its adversary, who can't look like that in this story
 - [x] T071 CLAUDE.md, full checks, pull request
+
+# Tasks: spec 028, stage 14 (the fourteenth story)
+
+- [x] T072 Outline of the fourteenth story (`statues.md`, spoilers)
+- [x] T073 [US1] Write it, French first, then English: fifty-nine scenes, clues, acts, rumours, fight, fates
+- [x] T074 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (options that knew
+      more than the company did, a fight that was lost too often)
+- [ ] T075 Repaint the portrait of its adversary, too old for this story
+- [x] T076 CLAUDE.md, full checks, pull request
