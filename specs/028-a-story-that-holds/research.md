@@ -240,3 +240,17 @@ learned earlier, and the grounds of the fight are a little easier. Measured over
 | The story's own scenes        | 12.7           |
 | Clues found, of five          | 1.6            |
 | Scenes never met in 150 plays | none           |
+
+## R18. A twelfth story (stage 12)
+
+**Decision**: content only. The people met come to help in the last fight through scenes of their own, and none of them is
+needed. Measured over 150 first arcs, same random player as before:
+
+|                                         | Twelfth story |
+| --------------------------------------- | ------------- |
+| Won (victory, bitter)                   | 51%           |
+| Lost in the last fight (defeat, flight) | 36%           |
+| Trail gone cold                         | 13%           |
+| The story's own scenes                  | 13.6          |
+| Clues found, of five                    | 1.3           |
+| Scenes never met in 150 plays           | none          |
