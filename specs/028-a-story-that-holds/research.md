@@ -254,3 +254,18 @@ needed. Measured over 150 first arcs, same random player as before:
 | The story's own scenes                  | 13.6          |
 | Clues found, of five                    | 1.3           |
 | Scenes never met in 150 plays           | none          |
+
+## R19. A thirteenth story (stage 13)
+
+**Decision**: content only. The first draft was won too often in the last fight (65%): its failures cost little but
+reputation, and most of what the fight asks for is talk. Failures now tire as well, and the grounds of the fight are harder.
+Measured over 150 first arcs, same random player as before:
+
+|                                         | Thirteenth story |
+| --------------------------------------- | ---------------- |
+| Won (victory, bitter)                   | 55%              |
+| Lost in the last fight (defeat, flight) | 31%              |
+| Trail gone cold                         | 14%              |
+| The story's own scenes                  | 12.6             |
+| Clues found, of five                    | 1.8              |
+| Scenes never met in 150 plays           | none             |
