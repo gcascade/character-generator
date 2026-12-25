@@ -100,3 +100,14 @@
 - [x] T059 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (people named before
       they were introduced; an aftermath that contradicted a bargain; failures that left too many members ill)
 - [x] T060 CLAUDE.md, full checks, pull request
+
+# Tasks: spec 028, stage 12 (the twelfth story)
+
+- [x] T061 Outline of the twelfth story (`map.md`, spoilers)
+- [x] T062 [US1] Write it, French first, then English: fifty-eight scenes, clues, acts, rumours, fight, fates
+- [x] T063 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (a fault pointed out in
+      the fight that the company could not know of; a weather the story says never comes; an aftermath that contradicted a
+      bargain)
+- [x] T064 Repaint six portraits that did not look like the adversaries of their stories
+- [ ] T065 Repaint the portrait of the twelfth story's adversary
+- [x] T066 CLAUDE.md, full checks, pull request
