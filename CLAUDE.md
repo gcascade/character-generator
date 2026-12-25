@@ -1205,7 +1205,7 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
 
 - Specs in `specs/028-a-story-that-holds/` (`editorial-charter.md`: how scenes are written; `sorrowmere.md`: the pilot
   story, `winter.md`, `voices.md`, `orchard.md`, `rust.md`, `mask.md`, `moths.md`,
-  `tithe.md`, `reel.md`, `hedges.md`, `salt.md` and `map.md`: the next ones, spoilers). The direction: arcs told by scenes written for them, in one shared world that remembers. Never again a
+  `tithe.md`, `reel.md`, `hedges.md`, `salt.md`, `map.md` and `hands.md`: the next ones, spoilers). The direction: arcs told by scenes written for them, in one shared world that remembers. Never again a
   scene, a clue or a line "that fits any adversary" in a written story. Never tell a story's secrets in chat or commits.
 - `PLOT_RULES = 41`; rules-40 arcs are recorded in `src/content/__fixtures__/campaigns-028-rules40.json` and replayed
   exactly. `hasStories` = rules ≥ 41.
@@ -1233,7 +1233,7 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
   as the world stood at that entry). `textsFor(campaign, arc, locale)` lays a story's own clues, acts, vigil, duel, towns
   and narrator lines over the shared ones; `sources` says who or what taught each clue (`clueSource`: journal,
   chronicles). A node's `again` lines are told when a duel comes back to a ground.
-- Several stories (stages 2 to 12): what a story learned is its own: flags `clue:<story>:<kind>` and
+- Several stories (stages 2 to 13): what a story learned is its own: flags `clue:<story>:<kind>` and
   `act:<story>:hunt`, every other flag set by one story only (test); `Story.clues` lists its clues (an adversary's
   `clues` keep the draws of older arcs), `clueArc` (`campaignClues.ts`) finds a clue's arc; `Story.season` holds the
   season still (always read `seasonNow(campaign, state)`, not `seasonOf`); a story may word the answers to a bargain and

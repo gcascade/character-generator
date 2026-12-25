@@ -111,3 +111,12 @@
 - [x] T064 Repaint six portraits that did not look like the adversaries of their stories
 - [ ] T065 Repaint the portrait of the twelfth story's adversary
 - [x] T066 CLAUDE.md, full checks, pull request
+
+# Tasks: spec 028, stage 13 (the thirteenth story)
+
+- [x] T067 Outline of the thirteenth story (`hands.md`, spoilers)
+- [x] T068 [US1] Write it, French first, then English: fifty-eight scenes, clues, acts, rumours, fight, fates
+- [x] T069 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (a last fight that was
+      won too often; an ending told twice; an aftermath that contradicted a later scene; a line that supposed a clue)
+- [ ] T070 Repaint the portrait of its adversary, who can't look like that in this story
+- [x] T071 CLAUDE.md, full checks, pull request
