@@ -350,11 +350,13 @@ describe.each(CAMPAIGN.stories)('one world: $id', (story) => {
   });
 
   it('shows a confrontation of its own', () => {
-    const { campaign, state } = storyCampaign(
-      (s) => situationById(s.situation?.id ?? '')?.kind === 'climax',
-      'climax',
-      story,
-    );
+    const atClimax = (s: CampaignState) =>
+      situationById(s.situation?.id ?? '')?.kind === 'climax';
+    // A trail may go cold before the fight: another seed is played then.
+    let played = storyCampaign(atClimax, 'climax', story);
+    for (let n = 2; n < 5 && !atClimax(played.state); n++)
+      played = storyCampaign(atClimax, `climax:${n}`, story);
+    const { campaign, state } = played;
     expect(situationById(state.situation!.id)!.story!.id).toBe(story.id);
     const view = renderDecision(state, campaign, 'fr');
     expect(['start', 'way']).toContain(state.situation!.node);
