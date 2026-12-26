@@ -145,3 +145,11 @@
 - [x] T083 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (a fight that was
       lost too often, a line that named somebody the company may not have met, wild beasts in the middle of a city)
 - [x] T084 CLAUDE.md, full checks, pull request
+
+# Tasks: spec 028, stage 17 (the seventeenth story)
+
+- [x] T085 Outline of the seventeenth story (`lantern.md`, spoilers)
+- [x] T086 [US1] Write it, French first, then English: sixty-one scenes, clues, acts, rumours, fight, fates
+- [x] T087 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (somebody named
+      before being introduced, grave wounds that the text did not account for, the same line said twice in the last fight)
+- [x] T088 CLAUDE.md, full checks, pull request
