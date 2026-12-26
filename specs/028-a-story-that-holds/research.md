@@ -284,3 +284,18 @@ before:
 | The story's own scenes                  | 12.3             |
 | Clues found, of five                    | 1.6              |
 | Scenes never met in 150 plays           | none             |
+
+## R21. A fifteenth story (stage 15)
+
+**Decision**: content only. The first draft was won too often (63%): the odds of its fight are lower now, and people met
+in the valley step into it more often than strangers do. The fifth clue came from one scene hardly anyone reached; three
+different finds lead to it now. Measured over 400 first arcs, same random player as before:
+
+|                                         | Fifteenth story |
+| --------------------------------------- | --------------- |
+| Won (victory, bitter)                   | 58%             |
+| Lost in the last fight (defeat, flight) | 31%             |
+| Trail gone cold                         | 11%             |
+| The story's own scenes                  | 13.5            |
+| Clues found, of five                    | 1.9             |
+| Scenes never met in 400 plays           | none            |

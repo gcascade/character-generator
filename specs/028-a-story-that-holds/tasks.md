@@ -129,3 +129,11 @@
       more than the company did, a fight that was lost too often)
 - [ ] T075 Repaint the portrait of its adversary, too old for this story
 - [x] T076 CLAUDE.md, full checks, pull request
+
+# Tasks: spec 028, stage 15 (the fifteenth story)
+
+- [x] T077 Outline of the fifteenth story (`slates.md`, spoilers)
+- [x] T078 [US1] Write it, French first, then English: sixty scenes, clues, acts, rumours, fight, fates
+- [x] T079 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (an ending that knew
+      the right way without saying how, news of people nobody had heard of, a fight that was won too often)
+- [x] T080 CLAUDE.md, full checks, pull request
