@@ -137,3 +137,11 @@
 - [x] T079 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (an ending that knew
       the right way without saying how, news of people nobody had heard of, a fight that was won too often)
 - [x] T080 CLAUDE.md, full checks, pull request
+
+# Tasks: spec 028, stage 16 (the sixteenth story)
+
+- [x] T081 Outline of the sixteenth story (`coat.md`, spoilers)
+- [x] T082 [US1] Write it, French first, then English: fifty-nine scenes, clues, acts, rumours, fight, fates
+- [x] T083 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (a fight that was
+      lost too often, a line that named somebody the company may not have met, wild beasts in the middle of a city)
+- [x] T084 CLAUDE.md, full checks, pull request
