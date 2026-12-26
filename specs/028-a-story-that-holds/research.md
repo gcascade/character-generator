@@ -316,3 +316,20 @@ player as before:
 | The story's own scenes                  | 12.7            |
 | Clues found, of five                    | 1.8             |
 | Scenes never met in 400 plays           | none            |
+
+## R23. A seventeenth story (stage 17)
+
+**Decision**: content only. One city that sleeps by day and the moor around it, so the roads stay short. The balance was
+right from the first draft: the lessons of the sixteenth story were applied while writing (scenes of the hunt that set the
+adversary back, places of their own rather than a town's buildings, kind odds in the last fight). A line that a story's
+own knowledge puts on a card in the last fight is offered once: a flag set by its success gives the ordinary line back.
+Measured over 400 first arcs, same random player as before:
+
+|                                         | Seventeenth story |
+| --------------------------------------- | ----------------- |
+| Won (victory, bitter)                   | 61%               |
+| Lost in the last fight (defeat, flight) | 27%               |
+| Trail gone cold                         | 12%               |
+| The story's own scenes                  | 13.1              |
+| Clues found, of five                    | 1.8               |
+| Scenes never met in 400 plays           | none              |
