@@ -109,7 +109,7 @@
       the fight that the company could not know of; a weather the story says never comes; an aftermath that contradicted a
       bargain)
 - [x] T064 Repaint six portraits that did not look like the adversaries of their stories
-- [ ] T065 Repaint the portrait of the twelfth story's adversary
+- [x] T065 Repaint the portrait of the twelfth story's adversary
 - [x] T066 CLAUDE.md, full checks, pull request
 
 # Tasks: spec 028, stage 13 (the thirteenth story)
@@ -118,7 +118,7 @@
 - [x] T068 [US1] Write it, French first, then English: fifty-eight scenes, clues, acts, rumours, fight, fates
 - [x] T069 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (a last fight that was
       won too often; an ending told twice; an aftermath that contradicted a later scene; a line that supposed a clue)
-- [ ] T070 Repaint the portrait of its adversary, who can't look like that in this story
+- [x] T070 Repaint the portrait of its adversary, who can't look like that in this story
 - [x] T071 CLAUDE.md, full checks, pull request
 
 # Tasks: spec 028, stage 14 (the fourteenth story)
@@ -127,7 +127,7 @@
 - [x] T073 [US1] Write it, French first, then English: fifty-nine scenes, clues, acts, rumours, fight, fates
 - [x] T074 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (options that knew
       more than the company did, a fight that was lost too often)
-- [ ] T075 Repaint the portrait of its adversary, too old for this story
+- [x] T075 Repaint the portrait of its adversary, too old for this story
 - [x] T076 CLAUDE.md, full checks, pull request
 
 # Tasks: spec 028, stage 15 (the fifteenth story)
@@ -153,3 +153,12 @@
 - [x] T087 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (somebody named
       before being introduced, grave wounds that the text did not account for, the same line said twice in the last fight)
 - [x] T088 CLAUDE.md, full checks, pull request
+
+# Tasks: spec 028, stage 18 (the eighteenth story)
+
+- [x] T089 Outline of the eighteenth story (`choir.md`, spoilers)
+- [x] T090 [US1] Write it, French first, then English: sixty-one scenes, clues, acts, rumours, fight, fates
+- [x] T091 Play and read whole arcs in both languages, and campaigns of several stories in a row; fix (a last evening told
+      as two different days, names already borne by somebody else, a line about somebody who may be dead)
+- [x] T092 Repaint the portrait of its adversary, and the three that were still waiting
+- [x] T093 CLAUDE.md, full checks, pull request

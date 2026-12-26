@@ -333,3 +333,19 @@ Measured over 400 first arcs, same random player as before:
 | The story's own scenes                  | 13.1              |
 | Clues found, of five                    | 1.8               |
 | Scenes never met in 400 plays           | none              |
+
+## R24. An eighteenth story (stage 18)
+
+**Decision**: content only, and the last ordinary adversary without a written story. The balance was right from the first
+draft. The people of a story get names nobody else in the world has: four of the first draft had to be renamed. What is
+learned about a clue at the camp is read alone, so it names the person it is about. Measured over 400 first arcs, same
+random player as before:
+
+|                                         | Eighteenth story |
+| --------------------------------------- | ---------------- |
+| Won (victory, bitter)                   | 63%              |
+| Lost in the last fight (defeat, flight) | 25%              |
+| Trail gone cold                         | 13%              |
+| The story's own scenes                  | 13.4             |
+| Clues found, of five                    | 1.8              |
+| Scenes never met in 400 plays           | none             |
