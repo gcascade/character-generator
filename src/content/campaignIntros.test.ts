@@ -151,8 +151,17 @@ describe('introduction texts', () => {
     const en = CAMPAIGN_TEXTS.en.intros!;
     const fr = CAMPAIGN_TEXTS.fr.intros!;
     for (const villain of CAMPAIGN.villains) {
-      expect(en.villains[villain.id]).toBeTruthy();
-      expect(fr.villains[villain.id]).toBeTruthy();
+      // Spec 029: a finale's adversary is described by its story.
+      const story =
+        villain.finale &&
+        CAMPAIGN.stories.find((s) => s.villain === villain.id);
+      for (const texts of [CAMPAIGN_TEXTS.en, CAMPAIGN_TEXTS.fr])
+        expect(
+          story
+            ? texts.stories[story.id].intros?.villain?.look
+            : texts.intros!.villains[villain.id],
+          villain.id,
+        ).toBeTruthy();
     }
     for (const face of [
       'captain',

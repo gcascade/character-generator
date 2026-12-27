@@ -132,6 +132,12 @@ describe('what was prepared is seen there (spec 027 stage 2, rules 38)', () => {
   it('has a line for the insider of every adversary who has one', () => {
     for (const texts of Object.values(CAMPAIGN_TEXTS))
       for (const v of CAMPAIGN.villains) {
+        // Spec 029: a finale's own people step in, never the shared insider.
+        if (v.finale) {
+          const story = CAMPAIGN.stories.find((s) => s.villain === v.id)!;
+          expect(Object.keys(texts.stories[story.id].stepIns)).not.toEqual([]);
+          continue;
+        }
         const clue = `clue-${v.id.replace('villain-', '')}-insideAlly`;
         expect(!!texts.villains[v.id].inside, v.id).toBe(clue in texts.clues!);
       }
