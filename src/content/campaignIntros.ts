@@ -42,8 +42,9 @@ export type Meeting = {
   at: number;
 };
 
+/** A finale's adversary (spec 029) is met as any other: its story knows who it is. */
 const isHand = (villainId: string) =>
-  !!CAMPAIGN.villains.find((v) => v.id === villainId)?.hand;
+  CAMPAIGN.villains.some((v) => v.id === villainId && v.hand && !v.finale);
 
 /** Every first meeting so far, in the order of the tale. */
 export const meetingsOf = (
@@ -157,6 +158,8 @@ export const introOf = (
         name: villain.name,
         title: villain.epithet,
         ...own,
+        // Only the manner names the adversary.
+        manner: own.manner?.replaceAll('{villain}', villain.name),
         art: villainArt(id),
       };
     const sign = kind === 'hand' ? handSign(campaign, locale) : '';

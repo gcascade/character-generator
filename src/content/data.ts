@@ -514,7 +514,7 @@ export const CAMPAIGN = {
       relics.relics.map((r) => [r.id, campaign.tuning.relics.price]),
     ),
   },
-  villains: campaign.villains.map((v) => {
+  villains: [...campaign.villains, ...stories.villains].map((v) => {
     const manner = (confrontations.manners as Record<string, string>)[v.id];
     return manner ? { ...v, manner } : v;
   }),
@@ -645,6 +645,8 @@ export type StoryTexts = {
   >;
   /** What became of everyone, once the arc is over. */
   aftermath: string[];
+  /** Spec 029: what the epilogue says of its adversary (by fact, `foe.broken`…), in place of the shared lines. */
+  epilogue?: Record<string, string>;
   villain: Partial<CampaignTexts['villains'][string]>;
   clues: CampaignTexts['clues'];
   acts: Partial<Record<Act, Partial<CampaignTexts['acts'][Act]>>>;
@@ -653,6 +655,10 @@ export type StoryTexts = {
   };
   /** What the end of its adversary left of whoever stands behind (`{sign}`), instead of the shared traces. */
   trace: string;
+  /** Its own way to a town that another story wrote. */
+  places?: Record<string, { way: string[]; back?: string[] }>;
+  /** Spec 029: the same letter, when the story's people send it on later. A finale leaves none. */
+  brought?: string;
   towns: Partial<Pick<CampaignTexts['towns'], 'leave'>>;
   /** The skies of its season, in its own words. */
   settings?: CampaignTexts['settings'];
@@ -1117,11 +1123,30 @@ const withStories = <T extends { situations: object; goals: object }>(
     goals: object;
     stories: object;
     world: object;
+    villains: object;
+    lieutenants: object;
+    clues: object;
+    narrator: object;
   },
 ) => ({
   ...texts,
   situations: { ...texts.situations, ...own.situations },
   goals: { ...texts.goals, ...own.goals },
+  // Spec 029: adversaries faced only in a finale, and what the letters say once compared.
+  ...Object.fromEntries(
+    (['villains', 'lieutenants', 'clues'] as const).map((part) => [
+      part,
+      { ...(texts as Record<string, object>)[part], ...own[part] },
+    ]),
+  ),
+  narrator: {
+    ...(texts as unknown as { narrator: object }).narrator,
+    classic: {
+      ...(texts as unknown as { narrator: { classic: object } }).narrator
+        .classic,
+      ...own.narrator,
+    },
+  },
   stories: own.stories,
   world: own.world,
 });

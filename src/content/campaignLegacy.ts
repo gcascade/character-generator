@@ -29,7 +29,12 @@ import { createRandom } from './random';
 const T = () => CAMPAIGN.tuning.legacy!;
 
 /** A finished campaign's traces, by campaign. */
-export type Finished = { id: string; traces: Trace[] };
+export type Finished = {
+  id: string;
+  traces: Trace[];
+  /** Spec 029: the finale it told, by its adversary. */
+  finale?: string;
+};
 
 const isHand = (villainId: string | undefined) =>
   !!CAMPAIGN.villains.find((v) => v.id === villainId)?.hand;

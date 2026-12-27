@@ -1282,5 +1282,14 @@
   "effect.relic.back": "{name} récupère {the}",
   "effect.relic.letgo": "Suit son chemin : {the}",
   "effect.relic.inherit": "{name} reçoit {a}",
-  "effect.relic.heir": "{name} porte désormais {the}"
+  "effect.relic.heir": "{name} porte désormais {the}",
+  "arcEnd.last": "Aller voir qui écrit les lettres",
+  "arcEnd.last.confirm": "C’est la dernière route : au bout, quoi qu’il arrive, la campagne s’achève. La compagnie peut aussi la garder pour plus tard.",
+  "arcEnd.last.take": "Prendre la dernière route",
+  "arcEnd.onlyLast": "Il ne reste qu’une route, et la compagnie sait laquelle.",
+  "campaign.quest.hand.understood": "Quelqu’un leur écrivait à tous",
+  "campaign.book.end.finale.won": "La compagnie a trouvé qui écrivait les lettres.",
+  "campaign.book.end.finale.bargained": "La compagnie a trouvé qui écrivait les lettres, et a donné sa parole.",
+  "campaign.book.end.finale.lost": "La compagnie a trouvé qui écrivait les lettres, un matin trop tard.",
+  "campaign.book.end.finale.escaped": "Au bout des lettres, il n’y avait plus personne."
 }

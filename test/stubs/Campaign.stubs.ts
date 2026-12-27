@@ -1239,3 +1239,30 @@ export const storyCampaign = (
   };
   return playArc({ campaign, state: startState(campaign) }, seed, there);
 };
+
+/** Spec 029: a campaign of `stories` told one after another, then its finale, played until `there` (or to its end). */
+export const finaleCampaign = (
+  there: (state: CampaignState) => boolean = () => false,
+  seed = 'finale',
+  stories = CAMPAIGN.stories.filter((s) => !s.finale).slice(0, 3),
+  finale = CAMPAIGN.stories.find((s) => s.finale)!,
+) => {
+  const { campaign: started } = storyCampaign(() => true, seed, stories[0]);
+  const arcs = [...stories, finale].map((story) => ({
+    ...started.arcs[0],
+    villainId: story.villain,
+    goalId: story.goal,
+  }));
+  const campaign: Campaign = { ...started, arcs };
+  let played = { campaign, state: startState(campaign) };
+  for (let n = 0; n < arcs.length; n++) {
+    if (n) played = choose(played.campaign, played.state, 0);
+    played = playArc(
+      played,
+      `${seed}:${n}`,
+      n === stories.length ? there : undefined,
+    );
+    if (played.state.pending?.kind !== 'arcEnd') break;
+  }
+  return played;
+};

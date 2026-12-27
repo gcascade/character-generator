@@ -1282,5 +1282,14 @@
   "effect.relic.back": "{name} gets back {the}",
   "effect.relic.letgo": "Let go: {the}",
   "effect.relic.inherit": "{name} is given {a}",
-  "effect.relic.heir": "{name} now carries {the}"
+  "effect.relic.heir": "{name} now carries {the}",
+  "arcEnd.last": "Go and see who writes the letters",
+  "arcEnd.last.confirm": "This is the last road: at the end of it, whatever happens, the campaign is over. The company can also keep it for later.",
+  "arcEnd.last.take": "Take the last road",
+  "arcEnd.onlyLast": "There is only one road left, and the company knows which.",
+  "campaign.quest.hand.understood": "Somebody was writing to all of them",
+  "campaign.book.end.finale.won": "The company found out who was writing the letters.",
+  "campaign.book.end.finale.bargained": "The company found out who was writing the letters, and gave its word.",
+  "campaign.book.end.finale.lost": "The company found out who was writing the letters, one morning too late.",
+  "campaign.book.end.finale.escaped": "There was nobody left at the end of the letters."
 }

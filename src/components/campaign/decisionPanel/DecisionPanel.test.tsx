@@ -223,6 +223,39 @@ describe('DecisionPanel (spec 018)', () => {
     expect(onChoose).toHaveBeenCalledWith(1);
   });
 
+  it('offers the last road apart, and asks before taking it (spec 029)', async () => {
+    const onChoose = vi.fn();
+    render(
+      <DecisionPanel
+        decision={{
+          kind: 'arcEnd',
+          text: '',
+          options: ['next', 'retire', 'last'].map((id, index) => ({
+            index,
+            id,
+            label: id,
+            modifiers: [],
+            available: true,
+          })),
+        }}
+        onChoose={onChoose}
+      />,
+    );
+    const last = 'Go and see who writes the letters';
+    await userEvent.click(screen.getByRole('button', { name: last }));
+    expect(onChoose).not.toHaveBeenCalled();
+    expect(screen.getByText(/the campaign is over/)).toBeVisible();
+    await userEvent.click(screen.getByRole('button', { name: 'Not yet' }));
+    expect(
+      screen.getByRole('button', { name: 'Set out again' }),
+    ).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: last }));
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Take the last road' }),
+    );
+    expect(onChoose).toHaveBeenCalledWith(2);
+  });
+
   it("lists the town's own buildings, then the way out (stage 3)", async () => {
     const { campaign, state } = townCampaign(3);
     const onChoose = vi.fn();

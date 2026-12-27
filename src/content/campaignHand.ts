@@ -18,7 +18,9 @@ import { createRandom } from './random';
 import { storyOf } from './campaignStory';
 
 /** The masterminds: villains never drawn for an ordinary arc. */
-export const HANDS: Villain[] = CAMPAIGN.villains.filter((v) => v.hand);
+export const HANDS: Villain[] = CAMPAIGN.villains.filter(
+  (v) => v.hand && !v.finale,
+);
 
 const T = () => CAMPAIGN.tuning.hand!;
 

@@ -86,10 +86,15 @@ const played = Array.from({ length: 80 }, (_, i) => play(i));
 describe('final confrontations of their own (spec 027, rules 37)', () => {
   it('gives every adversary a confrontation and a way of fighting', () => {
     for (const v of CAMPAIGN.villains) {
-      const scenes = own.filter((s) => s.villain === v.id);
+      // Spec 029: a finale's adversary only has the confrontation of its story.
+      const scenes = (
+        v.finale ? CAMPAIGN.situations.filter((s) => s.story) : own
+      ).filter((s) => s.villain === v.id);
       expect(scenes.length, v.id).toBe(1);
       // Rules 38: those who had a boss fight have a confrontation like the others.
-      expect(scenes[0].since, v.id).toBe(v.bossId ? 38 : 37);
+      expect(scenes[0].since, v.id).toBe(
+        v.finale ? v.since : v.bossId ? 38 : 37,
+      );
       expect(MANNERS, v.id).toContain(v.manner);
     }
     expect(new Set(CAMPAIGN.villains.map((v) => v.manner)).size).toBe(

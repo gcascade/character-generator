@@ -20,6 +20,8 @@ import {
   freeMembers,
   situationById,
 } from './campaign';
+import { finaleAt } from './campaignFinale';
+import { handSign } from './campaignHand';
 import { traceOf } from './campaignLegacy';
 import { factionName, rulerNameOf } from './campaignTowns';
 import { ARENA_TEXTS, CAMPAIGN, CAMPAIGN_TEXTS } from './data';
@@ -297,6 +299,9 @@ export const peopleFor = (
   const trace = traceOf(campaign, named.trace);
   if (trace) Object.assign(people, tracePeople(trace, locale));
   if (named.relic) Object.assign(people, relicPeople(named.relic, locale));
+  // Spec 029: the finale speaks of the sign at the foot of the letters.
+  if (campaign.arcs.some((_, n) => finaleAt(campaign, n)))
+    people.sign = { name: handSign(campaign, locale), gender: 'Non-binary' };
   const talking = named.situationId && situationById(named.situationId)?.talk;
   if (named.faction) {
     people.faction = {

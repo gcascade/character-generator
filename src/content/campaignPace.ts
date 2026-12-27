@@ -174,8 +174,14 @@ export const firstArcEase = (campaign: Campaign, state: CampaignState) => {
 /** Spec 028: a written story takes its time: its scenes are where the clues are. */
 export const paceOfStory = (state: CampaignState) =>
   state.story
-    ? CAMPAIGN.tuning.stories!.pace
-    : { scheme: 1, lead: 1, strike: 1 };
+    ? inFinale(state)
+      ? CAMPAIGN.tuning.stories!.finale.pace
+      : { ...CAMPAIGN.tuning.stories!.pace, ceiling: 1 }
+    : { scheme: 1, lead: 1, strike: 1, ceiling: 1 };
+
+/** Spec 029: a last story takes longer, and its trail never goes cold. */
+const inFinale = (state: CampaignState) =>
+  !!CAMPAIGN.stories.find((s) => s.id === state.story?.id)?.finale;
 
 export const paceStep = (
   campaign: Campaign,
@@ -184,7 +190,9 @@ export const paceStep = (
   const pace = state.pace;
   if (!pace || !state.act || state.act === 'confrontation') return 'go';
   const T = P();
-  const due = pace.scheme >= 3 || pace.scenes >= T.paceCeiling;
+  const due =
+    pace.scheme >= 3 ||
+    pace.scenes >= T.paceCeiling * paceOfStory(state).ceiling;
   // Still in the lead when the scheme is complete: the hunt comes first, then the confrontation.
   if (due) return state.act === 'lead' ? 'hunt' : 'forced';
   const draw = (what: string) =>
@@ -211,6 +219,7 @@ export const paceStep = (
   ) {
     return 'strikeOffer';
   }
+  if (inFinale(state)) return 'go';
   if (state.graded) {
     if (
       pace.stale > 0 &&

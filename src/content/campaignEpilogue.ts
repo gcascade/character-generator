@@ -19,6 +19,7 @@ import {
 import { handFateOf, handName, handSign } from './campaignHand';
 import { CAMPAIGN_TEXTS } from './data';
 import { createRandom, type Random } from './random';
+import { storyOf } from './campaignStory';
 import { factsTold, type Fact, type FactChapter } from './campaignFacts';
 import { injuriesOf } from './campaignMarks';
 import {
@@ -299,9 +300,16 @@ export const factText = (
   said: Set<string> = new Set(),
 ): string => {
   if (fact.kind === 'hand') return handEpilogue(campaign, state, locale);
-  const lines = fact.relic
-    ? relicEnds(fact.relic, fact.kind.slice('relic.'.length), locale)
-    : CAMPAIGN_TEXTS[locale].closing.facts[fact.kind];
+  // Spec 029: a finale has its own last word on its adversary.
+  const own = fact.kind.startsWith('foe.')
+    ? CAMPAIGN_TEXTS[locale].stories[storyOf(campaign, fact.arc)?.id ?? '']
+        ?.epilogue?.[fact.kind]
+    : undefined;
+  const lines = own
+    ? [own]
+    : fact.relic
+      ? relicEnds(fact.relic, fact.kind.slice('relic.'.length), locale)
+      : CAMPAIGN_TEXTS[locale].closing.facts[fact.kind];
   if (!lines?.length) return '';
   const random = createRandom(
     `${campaign.seed}:epilogue:fact:${fact.kind}:${fact.subject}`,

@@ -51,6 +51,7 @@ import {
 } from '../../content/campaignChronicle';
 import { closingAt } from '../../content/campaignClosing';
 import EpilogueView from '../../components/campaign/epilogueView/EpilogueView';
+import { isLetterNews } from '../../content/campaignFinale';
 import { questOf } from '../../content/campaignQuest';
 import {
   endLine,
@@ -189,12 +190,14 @@ const taleLines = (
     lines.push(say('opening'));
   }
   // Time told by the narrator: the season, hunger, the adversary's advance (stage 2).
-  for (const entry of announced) {
-    lines.push({
-      narrator: true,
-      text: renderEntry(entry, state, campaign, locale, state.arc, voice),
-    });
-  }
+  // Spec 029: what the letters say comes after the arc's last words.
+  const over = state.pending?.kind === 'arcEnd';
+  const tell = (entry: Entry): TaleLine => ({
+    narrator: true,
+    text: renderEntry(entry, state, campaign, locale, state.arc, voice),
+  });
+  for (const entry of announced)
+    if (!over || !isLetterNews(entry)) lines.push(tell(entry));
   if (state.ending) {
     lines.push(say(state.ending));
     // What became of everyone comes after, as chapters (`EpilogueView`).
@@ -205,6 +208,7 @@ const taleLines = (
     // Spec 027: what becomes of what the adversary was doing.
     const fate = fateLine(state, campaign, state.arc, locale);
     if (fate) lines.push({ text: fate });
+    lines.push(...announced.filter(isLetterNews).map(tell));
     return lines;
   }
   // In town, the streets and a building are described once, not after every purchase (stage 3).
@@ -389,7 +393,8 @@ const Play: FC<{ id: string }> = ({ id }) => {
     onChoose: (n) => {
       const option = view?.decision && keyedOptions(view.decision.options)[n];
       // Ending the campaign asks twice: never on one key.
-      if (option && option.id !== 'retire') decide(option.index);
+      if (option && option.id !== 'retire' && option.id !== 'last')
+        decide(option.index);
     },
     onJournal: () => panels.open({ kind: 'journal' }),
     onMap: () => panels.open({ kind: 'map' }),

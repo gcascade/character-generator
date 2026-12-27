@@ -1,3 +1,4 @@
+import { finaleAt, isLetterNews } from './campaignFinale';
 import { translate, type Locale, type MessageKey } from '../i18n';
 import type { Act, Campaign, CampaignState, Entry } from '../types/campaign';
 import { rulesOf } from './campaignPlot';
@@ -277,7 +278,16 @@ export const chronicleOf = (
         kind: 'act',
       });
     }
-    tell(entries, arc, lines);
+    // Spec 029: what the letters say comes after the arc's last words.
+    const news = entries.filter(isLetterNews);
+    // A finale may open on them instead (a campaign that waited for it under older rules).
+    const closed =
+      !!state.endings[arc] && news.length > 0 && !finaleAt(campaign, arc);
+    tell(
+      closed ? entries.filter((e) => !isLetterNews(e)) : entries,
+      arc,
+      lines,
+    );
     const ending = state.endings[arc];
     if (ending) {
       lines.push({
@@ -290,6 +300,7 @@ export const chronicleOf = (
         kind: 'narrator',
       });
     }
+    if (closed) tell(news, arc, lines);
     return {
       title: goal.title,
       meta: villain.epithet

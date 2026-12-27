@@ -21,6 +21,7 @@ import {
   saveCampaigns,
   type StoredCampaigns,
 } from '../content/storedCampaigns';
+import { finaleAt } from '../content/campaignFinale';
 import { tracesOf, type Finished } from '../content/campaignLegacy';
 import type { Campaign, CampaignState } from '../types/campaign';
 import {
@@ -90,7 +91,12 @@ const finishedOf = (campaigns: Campaign[], except?: string): Finished[] =>
     .map((c) => {
       let known = left.get(c);
       if (!known) {
-        known = { id: c.id, traces: tracesOf(c, replay(c)) };
+        const last = c.arcs.findIndex((_, n) => finaleAt(c, n));
+        known = {
+          id: c.id,
+          traces: tracesOf(c, replay(c)),
+          ...(last >= 0 && { finale: c.arcs[last].villainId }),
+        };
         left.set(c, known);
       }
       return known;

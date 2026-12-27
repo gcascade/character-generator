@@ -319,6 +319,10 @@ describe('campaign content (spec 018)', () => {
         ...(s.when?.relic || s.when?.trace?.kind === 'relic'
           ? ['theRelic', 'TheRelic', 'aRelic', 'ARelic', 'seeker', 'Seeker']
           : []),
+        // Spec 029: a finale's scenes show the sign at the foot of the letters.
+        ...(CAMPAIGN.stories.find((t) => t.id === s.story?.id)?.finale
+          ? ['sign', 'Sign']
+          : []),
       ]);
       for (const [path, text] of strings(en.situations[s.id])) {
         for (const p of params(text))
@@ -726,8 +730,14 @@ describe('campaign content (spec 018)', () => {
       expect(CAMPAIGN.goals.filter((g) => !g.hand && !g.story)).toHaveLength(
         18,
       );
-      expect(CAMPAIGN.villains.filter((v) => v.hand)).toHaveLength(3);
-      for (const v of CAMPAIGN.villains.filter((h) => h.hand))
+      expect(CAMPAIGN.villains.filter((v) => v.hand && !v.finale)).toHaveLength(
+        3,
+      );
+      // Spec 029: plus those only a written finale brings.
+      expect(
+        CAMPAIGN.villains.filter((v) => v.finale).map((v) => v.id),
+      ).toEqual(CAMPAIGN.stories.filter((t) => t.finale).map((t) => t.villain));
+      for (const v of CAMPAIGN.villains.filter((h) => h.hand && !h.finale))
         expect(
           CAMPAIGN.goals.filter((g) => g.hand === v.id),
           v.id,
@@ -1163,7 +1173,7 @@ describe('campaign content, stage 4 (spec 020): the adversary', () => {
   const voices = Object.keys(fr.narrator);
 
   it('gives every adversary people, a scheme, haunts and moves, in both languages', () => {
-    expect(CAMPAIGN.villains).toHaveLength(21);
+    expect(CAMPAIGN.villains.filter((v) => !v.finale)).toHaveLength(21);
     const names = new Set<string>();
     for (const v of CAMPAIGN.villains) {
       expect(v.lieutenants?.length, v.id).toBeGreaterThanOrEqual(1);
@@ -1481,8 +1491,15 @@ describe('campaign content, spec 021 stage 2: the duel', () => {
   };
 
   it('gives every villain fates and a bargain', () => {
-    const fates = ['taken', 'slain', 'broken', 'banished'];
     for (const v of CAMPAIGN.villains) {
+      // Spec 029: a finale's adversary may give up of their own accord.
+      const fates = [
+        'taken',
+        'slain',
+        'broken',
+        'banished',
+        ...(v.finale ? ['surrendered'] : []),
+      ];
       expect(v.fates?.length, v.id).toBeGreaterThanOrEqual(2);
       expect(v.fates!.length, v.id).toBeLessThanOrEqual(4);
       for (const f of v.fates!) expect(fates, v.id).toContain(f);
@@ -1884,7 +1901,7 @@ describe('campaign content, spec 023 stage 1: personal quests', () => {
 });
 
 describe('the hidden hand (spec 023 stage 3)', () => {
-  const hands = CAMPAIGN.villains.filter((v) => v.hand);
+  const hands = CAMPAIGN.villains.filter((v) => v.hand && !v.finale);
   const fates = ['overthrown', 'escaped', 'triumphant', 'unknown', 'atLarge'];
   const lines = [
     'hand-named',
