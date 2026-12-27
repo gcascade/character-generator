@@ -1,6 +1,7 @@
 /** Spec 028: written stories. A story holds together: its clues have sources, its roads reasons, its people one world. */
 import { CAMPAIGN, CAMPAIGN_TEXTS } from '../content/data';
 import { HANDS } from '../content/campaignHand';
+import { parseNpc } from '../content/storedNpc';
 import type { Effect, Situation } from '../types/campaign';
 
 const { fr, en } = CAMPAIGN_TEXTS;
@@ -63,6 +64,11 @@ describe('the stories together (spec 028)', () => {
       );
       expect(new Set(places).size).toBe(places.length);
     }
+  });
+
+  it('has people the pages can draw: a race, a gender and a trade that exist', () => {
+    for (const { id, npc } of CAMPAIGN.world.people)
+      expect(parseNpc(npc), id).toEqual(npc);
   });
 });
 
