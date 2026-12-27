@@ -2787,7 +2787,7 @@
         "npc": {
           "firstName": "Dunstan",
           "lastName": "Vale",
-          "race": "Half-Elf",
+          "race": "Half-elf",
           "gender": "Male",
           "age": 96,
           "occupation": "Priest",
@@ -2887,7 +2887,7 @@
         "npc": {
           "firstName": "Kezia",
           "lastName": "Lorne",
-          "race": "Half-Elf",
+          "race": "Half-elf",
           "gender": "Female",
           "age": 47,
           "occupation": "Stablehand",
@@ -3147,7 +3147,7 @@
         "npc": {
           "firstName": "Lubin",
           "lastName": "Teal",
-          "race": "Half-Elf",
+          "race": "Half-elf",
           "gender": "Male",
           "age": 14,
           "occupation": "Scribe",
@@ -3247,7 +3247,7 @@
         "npc": {
           "firstName": "Zita",
           "lastName": "Farr",
-          "race": "Half-Elf",
+          "race": "Half-elf",
           "gender": "Female",
           "age": 33,
           "occupation": "Merchant",
@@ -3527,7 +3527,7 @@
         "npc": {
           "firstName": "Ezra",
           "lastName": "Pook",
-          "race": "Half-Elf",
+          "race": "Half-elf",
           "gender": "Male",
           "age": 44,
           "occupation": "Fisher",
