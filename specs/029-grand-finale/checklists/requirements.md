@@ -31,6 +31,6 @@
 
 ## Notes
 
-- Two choices were made rather than asked, and are told to the maintainer: one last story instead of three, and the player
-  decides when to take the last road (spec, Assumptions).
+- Decided with the maintainer (2026-12-27): several finales, one written first; no last road before the company has
+  understood, from several letters, that someone is behind its adversaries.
 - The plot is kept apart in [finale.md](../finale.md); the quality of the writing is judged by the maintainer (SC-008).

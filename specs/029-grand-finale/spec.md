@@ -5,6 +5,8 @@
 **Status**: Draft
 **Input**: Maintainer: "Prepare the grand finale." A written last story against the person behind the adversaries, told like
 the eighteen others (spec 028), with the people met on the way and what became of them.
+Maintainer, after reading the first version (2026-12-27): "I think there should be several possible finales. But start with
+one. And to decide to go to the finale, there must be enough clues to know that there is a problem."
 
 > This file gives away nothing of the plot. The outline, [finale.md](finale.md), does: the maintainer plays to find out.
 
@@ -72,31 +74,34 @@ one person dead in each: compare who comes, what they say and what they do.
 
 ---
 
-### User Story 3 - The road that leads there (Priority: P1)
+### User Story 3 - Knowing that there is someone (Priority: P1)
 
-The letters the company found are what leads to the person. When enough points the same way, the end of an arc offers one more
-road: this one. The player takes it, or goes on with other stories first; it will still be there. When no story is left to
-tell, that road is always open. A company that missed the letters is not left out: someone comes to it with what they have
-kept.
+One letter proves nothing: an odd note under an odd sign. Two or three, laid side by side, do: the same paper, the same way of
+speaking, the same sign, and every time a present that made things worse. That is when the company understands that there is
+a problem behind the problems, and only then does the end of an arc offer one more road: go and find who writes them. The
+player takes it, or goes on with other stories first; it can come again. A company that missed the letters is brought them
+by people who kept them, and sees for itself, before any road is offered.
 
-**Why this priority**: a finale nobody reaches is no finale; one that falls on the player robs them of the stories left.
+**Why this priority**: asked for by the maintainer: nobody sets out against someone they have no reason to believe in.
 
-**Independent Test**: play a long campaign to the end of an arc where the road is offered, refuse it, play another story, take
-it. Do the same with a campaign that found no letter.
+**Independent Test**: play a long campaign to the end of an arc where the road is offered: the journal holds what makes it
+reasonable. Refuse it, play another story, take it. Do the same with a campaign that found no letter by itself.
 
 **Acceptance Scenarios**:
 
-1. **Given** the company knows enough, **When** an arc ends, **Then** the choice may include the last road, worded as a
+1. **Given** the company has found no letter, or a single one, **When** an arc ends, **Then** the last road is not offered.
+2. **Given** it has several, **When** it compares them, **Then** a text says what they have in common and what that means,
+   from what the letters show, and the journal keeps it.
+3. **Given** the company has understood, **When** an arc ends, **Then** the last road may be among the choices, worded as a
    reason to go, beside going on with other stories and retiring.
-2. **Given** the player goes on with other stories, **When** a later arc ends, **Then** nothing reproaches it, and the road
-   can come again.
-3. **Given** the last road is chosen, **When** the player is asked, **Then** it is clear in words that it is the last one,
+4. **Given** the player goes on with other stories, **When** a later arc ends, **Then** nothing reproaches it, and the road can
+   come again.
+5. **Given** the last road is chosen, **When** the player is asked, **Then** it is clear in words that it is the last one,
    before anything is decided.
-4. **Given** no story is left, **When** an arc ends, **Then** the last road is offered, whatever was found before.
-5. **Given** a campaign already waiting with no story left, **When** the app is updated and it is opened, **Then** the last
-   road is offered there.
-6. **Given** several letters found, **When** they are read in the journal, **Then** the player can follow for themself what
-   they have in common, before any text says it.
+6. **Given** no story is left and too few letters were found, **When** the arc ends, **Then** people of the earlier stories
+   bring what they had kept, the company understands, and then the last road is offered.
+7. **Given** a campaign already waiting with no story left, **When** the app is updated and it is opened, **Then** the same
+   happens there.
 
 ---
 
@@ -117,8 +122,8 @@ comes before.
    country and of the main people met, without contradicting any earlier story.
 2. **Given** the finale is lost, **When** it ends, **Then** the text tells a full ending and not a failure to reach one.
 3. **Given** the campaign is over, **When** its book is opened, **Then** the cover, the tale and the people show the finale.
-4. **Given** the player starts another campaign later, **When** its finale comes, **Then** the person is the same, but the
-   company, the people who come back and part of the scenes are not.
+4. **Given** the player starts another campaign later, **When** its finale comes, **Then** it may be another person and another
+   story; if it is the same, the people who come back and part of the scenes differ.
 
 ### Edge Cases
 
@@ -143,11 +148,15 @@ comes before.
 
 **The story**
 
-- **FR-001**: There MUST be one written last story, against one person, held to everything spec 028 asks of a story: a cause
+- **FR-001**: A last story MUST be written against one person and held to everything spec 028 asks of a story: a cause
   for each departure, a source for each clue, named people who want something, branches, no dead end, a confrontation of
   its own, and the editorial charter.
-- **FR-002**: It MUST hold whatever the sign and the name the campaign has followed so far, and agree with them.
-- **FR-003**: Who the person is and why the letters were sent MUST explain the eighteen existing letters as they are written
+- **FR-001a**: Several last stories MUST be possible, each with another person and another truth behind the same letters. One is
+  written first; the others come later, one at a time, without changing the campaigns that ended on the first.
+- **FR-001b**: A campaign has one of them, which nothing lets the player foresee; one already played in a finished campaign MUST
+  come less often than one never seen.
+- **FR-002**: Each MUST hold whatever the sign and the name the campaign has followed so far, and agree with them.
+- **FR-003**: In each, who the person is and why the letters were sent MUST explain the eighteen existing letters as they are written
   today; none of them is rewritten to fit.
 - **FR-004**: It MUST be longer than the other stories, and hold more scenes, witnesses and turns than one play shows.
 - **FR-005**: It MUST NOT end by a trail gone cold: a company that fails is found by the confrontation instead.
@@ -168,11 +177,15 @@ comes before.
 
 - **FR-012**: The last road MUST be offered at the end of an arc, beside the others and never instead of them, and MUST say in
   words that it is the last.
-- **FR-013**: When it comes MUST depend on what the company has learned and on the road travelled, by a draw that grows; never
-  at the end of the first story, and with no number, threshold or count the player could feel.
-- **FR-014**: When no story is left to tell, it MUST always be offered, including in campaigns that are waiting today.
+- **FR-013**: It MUST NOT be offered before the company has understood that someone is behind its adversaries, and it can only
+  understand it from several letters it holds, told by a text that says what they have in common.
+- **FR-013a**: Past that, when the understanding and the road come MUST depend on what the company has learned, by draws that
+  grow, with no number, threshold or count the player could feel.
+- **FR-014**: When no story is left to tell, a company that survives MUST always end up with the letters, the understanding and the
+  road, including in campaigns that are waiting today.
 - **FR-015**: Letters found MUST be readable again in the journal in their own words, with the story each comes from.
-- **FR-016**: A company with few letters MUST be brought others, by people who have a reason to have kept them.
+- **FR-016**: A company with few letters MUST be brought others, by people of its earlier stories who have a reason to have kept
+  them.
 - **FR-017**: Refusing the last road MUST cost nothing and be held against nobody.
 
 **The end**
@@ -197,7 +210,8 @@ comes before.
 
 - **Last story**: the written arc that ends a campaign, with its people, places, clues, confrontation and endings.
 - **Letter**: what the person left with an adversary; found or not, tied to one story, read again in the journal.
-- **Last road**: the choice, at the end of an arc, to go and find the person.
+- **Understanding**: the moment the company, comparing its letters, sees that one person wrote them all.
+- **Last road**: the choice, at the end of an arc, to go and find the person; it needs the understanding.
 - **Return**: a person, place or object of an earlier story in the finale, told as that story ended in this campaign.
 
 ## Success Criteria _(mandatory)_
@@ -205,7 +219,8 @@ comes before.
 ### Measurable Outcomes
 
 - **SC-001**: Every campaign can reach a finale: over simulated campaigns that go on as long as they can, all those whose
-  company survives are offered the last road, half of them by the end of their fifth story, none after the first.
+  company survives are offered the last road, half of them by the end of their sixth story, and none without the
+  understanding, nor the understanding without at least two letters.
 - **SC-002**: The finale is about half as long again as another story, and at least two of its scenes in three are its own.
 - **SC-003**: Played after three stories, the finale shows returns from at least two of them in nine plays out of ten; over
   many plays, every one of the eighteen stories comes back in each of the ways it can end.
@@ -221,10 +236,10 @@ comes before.
 
 ## Assumptions
 
-- **One last story, not three.** The older version draws one of three persons per campaign. The letters written since speak
-  with a single voice, so one story is told, that fits whichever sign the campaign has. How the three names fit is part of the
-  plot (outline).
-- **The player decides when.** The finale ends the campaign, so it is offered, never imposed; retiring stays possible at any
+- **Several last stories, one first** (maintainer, 2026-12-27). The first is written so as to fit whichever sign and name a
+  campaign has, so that every campaign has an end as soon as it is delivered; the next ones are then drawn beside it.
+- **The player decides when**, once the company knows enough to have a reason. The finale ends the campaign, so it is offered,
+  never imposed; retiring stays possible at any
   time, as today.
 - The rules of play stay as they are (rolls, wounds, exchanges, nights, towns).
 - The old last arc and ordinary arcs stay put away, not deleted; whether to delete them is the maintainer's decision.
@@ -232,8 +247,9 @@ comes before.
 - The mastermind of a finished campaign stays out of the legacy left to later ones, as today.
 - Generator, arena and party page are out of scope.
 - Delivery in stages, each playable:
-  1. the **finale itself**, from opening to endings, with the last road, and a first return for each of the eighteen
-     stories;
-  2. **around it**: letters brought by others and read again in the journal, more returns, the last evening, epilogue and
+  1. the **first finale**, from opening to endings, with the letters that lead to it, the understanding and the last road, and
+     a first return for each of the eighteen stories;
+  2. **around it**: more returns, the last evening, epilogue and
      closed book in the words of this story;
-  3. **whole campaigns played** from the first story to the closed book, read through and corrected.
+  3. **whole campaigns played** from the first story to the closed book, read through and corrected;
+  4. the **other finales**, one at a time.
