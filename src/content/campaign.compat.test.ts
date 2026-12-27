@@ -43,7 +43,8 @@
  * (`RECORD_FIXTURES=rules39`); `campaigns-028-rules40.json` on that playtest, before spec 028's written stories
  * (`RECORD_FIXTURES=rules40`); `campaigns-028-rules41.json` on the first written story, before the second
  * (`RECORD_FIXTURES=rules41`: every campaign opens on that story, then goes on with ordinary arcs; it also
- * guards rules 41 against the sleepless nights of rules 42).
+ * guards rules 41 against the sleepless nights of rules 42); `campaigns-029-rules42.json` on the eighteen written
+ * stories, before the grand finale (`RECORD_FIXTURES=rules42`: written stories only).
  * Record again only if that engine itself is meant to change:
  * `RECORD_FIXTURES=<set> npx vitest run src/content/campaign.compat.test.ts`.
  */
@@ -108,6 +109,7 @@ import rules38 from './__fixtures__/campaigns-027-rules38.json';
 import rules39 from './__fixtures__/campaigns-027-rules39.json';
 import rules40 from './__fixtures__/campaigns-028-rules40.json';
 import rules41 from './__fixtures__/campaigns-028-rules41.json';
+import rules42 from './__fixtures__/campaigns-029-rules42.json';
 import drawnStage4 from './__fixtures__/drawArc-stage4.json';
 
 type Fixture = { campaign: Campaign; arcs: string[] };
@@ -313,6 +315,11 @@ const FIXTURES = {
     prefix: 'rules41',
     data: rules41,
   },
+  rules42: {
+    file: 'src/content/__fixtures__/campaigns-029-rules42.json',
+    prefix: 'rules42',
+    data: rules42,
+  },
   rules25: {
     file: 'src/content/__fixtures__/campaigns-023-rules25.json',
     prefix: 'rules25',
@@ -434,6 +441,7 @@ describe('campaigns played before each plot stage (spec 020)', () => {
     it(`records the ${recording} fixtures`, () => {
       const { file, prefix } = FIXTURES[recording];
       if (recording === 'rules41') storyShare.first = 1;
+      if (recording === 'rules42') storyShare.ordinary = false;
       const recorded = Array.from({ length: 20 }, (_, i) => record(i, prefix));
       writeFileSync(file, JSON.stringify(recorded));
       if (recording === 'rules4')
