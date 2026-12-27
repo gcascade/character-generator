@@ -158,6 +158,8 @@ export const introOf = (
         name: villain.name,
         title: villain.epithet,
         ...own,
+        // Only the manner names the adversary.
+        manner: own.manner?.replaceAll('{villain}', villain.name),
         art: villainArt(id),
       };
     const sign = kind === 'hand' ? handSign(campaign, locale) : '';

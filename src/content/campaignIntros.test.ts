@@ -1,6 +1,10 @@
 /** Spec 024 stage 2: introduction cards. */
 import { describe, expect, it } from 'vitest';
-import { castCampaign, onward } from '../../test/stubs/Campaign.stubs';
+import {
+  castCampaign,
+  onward,
+  storyCampaign,
+} from '../../test/stubs/Campaign.stubs';
 import {
   eiraKragnir,
   eryndorThorne,
@@ -147,6 +151,26 @@ describe('introduction cards', () => {
 });
 
 describe('introduction texts', () => {
+  it("leaves no placeholder on the cards of a story's people, in both languages", () => {
+    for (const story of CAMPAIGN.stories) {
+      const { campaign, state } = storyCampaign(() => true, 'intro', story);
+      const foe = meetingsOf(campaign, state).find(
+        (m) => m.kind === 'villain',
+      )!;
+      for (const locale of ['en', 'fr'] as const) {
+        const card = introOf(campaign, state, foe, locale)!;
+        for (const text of Object.values(card))
+          expect(text ?? '', `${story.id} ${locale}`).not.toMatch(/[{}]|\[\[/);
+        // The lieutenants' words are told as they are written.
+        for (const [who, words] of Object.entries(
+          CAMPAIGN_TEXTS[locale].stories[story.id].intros,
+        ))
+          if (who !== 'villain')
+            expect(Object.values(words).join(' '), who).not.toMatch(/\{\w+\}/);
+      }
+    }
+  });
+
   it('describe every villain and painted face, with the same placeholders in both languages', () => {
     const en = CAMPAIGN_TEXTS.en.intros!;
     const fr = CAMPAIGN_TEXTS.fr.intros!;
