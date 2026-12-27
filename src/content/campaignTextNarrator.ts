@@ -118,7 +118,8 @@ export const narratorLine = (
     {
       goal: goal.title,
       // Spec 023 stage 3: the hidden hand's name and sign (its own lines only).
-      ...(line.startsWith('announce-hand-') && {
+      ...((line.startsWith('announce-hand-') ||
+        line === 'announce-letters-compared') && {
         hand: handName(campaign, locale),
         sign: handSign(campaign, locale),
       }),

@@ -1,6 +1,7 @@
 /** Spec 026 stage 3: a finished campaign read as a book. Words only, worked out from the replayed state. */
 import type { MessageKey } from '../i18n';
 import type { Campaign, CampaignState } from '../types/campaign';
+import { finaleAt } from './campaignFinale';
 import { handFateOf, isFinalArc } from './campaignHand';
 import { endTitleKey } from './campaignTextNarrator';
 
@@ -12,6 +13,16 @@ export const endingWords = (
   campaign: Campaign,
   state: CampaignState,
 ): MessageKey => {
+  // Spec 029: a finale has its own words, once it is over.
+  const last = state.arcEnds.find((e) => e.arc === state.arc);
+  if (last && finaleAt(campaign, state.arc)) {
+    if (last.fate === 'bargained') return 'campaign.book.end.finale.bargained';
+    if (last.ending === 'victory' || last.ending === 'bittersweet')
+      return 'campaign.book.end.finale.won';
+    return last.ending === 'escape'
+      ? 'campaign.book.end.finale.escaped'
+      : 'campaign.book.end.finale.lost';
+  }
   if (isFinalArc(campaign, state.arc)) {
     const fate = handFateOf(campaign, state);
     // Ended on the way to that last fight: only told as an unfinished road.

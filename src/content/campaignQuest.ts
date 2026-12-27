@@ -19,6 +19,7 @@ import { arcOf, castOf, characterOf, isFriendly } from './campaign';
 import { captivesOf } from './campaignDefeat';
 import { cluesFor } from './campaignClues';
 import { hasPlaytestFixes, rulesOf } from './campaignPlot';
+import { finaleAt } from './campaignFinale';
 import { handShortName, traceTexts } from './campaignHand';
 import { CAMPAIGN, CAMPAIGN_TEXTS } from './data';
 import { knowledgeOf as paceKnowledge } from './campaignPace';
@@ -84,7 +85,8 @@ export type QuestView = {
   /** Spec 027 stage 3: the storied relics met, those still with the company first, in words. */
   relics: RelicView[];
   /** Spec 023 stage 3: the hidden hand, once a trace of it is found: its name once named, the traces in words. */
-  hand?: { name?: string; traces: string[] };
+  /** Spec 029: `understood` once the letters were compared. */
+  hand?: { name?: string; understood?: true; traces: string[] };
 };
 
 /** Spec 027 stage 3: a relic as the journal shows it: only what the company knows, never whom it matters to. */
@@ -545,7 +547,12 @@ export const questOf = (
     relics: relicsOf(campaign, state, locale),
     ...(state.hand?.hints.length && {
       hand: {
-        ...(state.hand.named && { name: handShortName(campaign, locale) }),
+        ...(finaleAt(campaign, arc)
+          ? { name: villain.name }
+          : state.hand.named && { name: handShortName(campaign, locale) }),
+        ...(state.hand.understood !== undefined && {
+          understood: true as const,
+        }),
         traces: traceTexts(campaign, state.hand.hints, locale),
       },
     }),

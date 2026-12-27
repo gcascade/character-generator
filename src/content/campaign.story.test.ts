@@ -178,7 +178,11 @@ describe.each(CAMPAIGN.stories)('a written arc: $id', (story) => {
     expect(shared / pairs).toBeLessThan(2 / 3);
     const told = new Set(played.flatMap((p) => scenesTold(p.state)));
     const all = CAMPAIGN.situations.filter(
-      (s) => s.story?.id === story.id && s.story.on !== 'after',
+      (s) =>
+        s.story?.id === story.id &&
+        s.story.on !== 'after' &&
+        // What a finale takes up from older stories is tested with a whole campaign (campaign.finale.test.ts).
+        !s.story.when?.includes('trial:'),
     );
     // Nearly everything written is met by somebody in forty plays.
     expect(told.size).toBeGreaterThan(all.length * 0.85);
@@ -284,51 +288,63 @@ describe.each(CAMPAIGN.stories)('one world: $id', (story) => {
     expect(next.state.arcEnds.length + (next.state.ending ? 1 : 0)).toBe(1);
   });
 
-  it('may be gone back to in a later arc, changed by what was done there', () => {
-    const over = played.find(
-      (p) => p.state.arcEnds[0]?.ending === 'victory' && !p.state.ending,
-    )!;
-    const { campaign, state } = choose(over.campaign, over.state, 0);
-    expect(storyOf(campaign, 1)).toBeUndefined();
-    const roads = Array.from({ length: 30 }, (_, i) =>
-      roadBack(state, campaign, createRandom(`back:${i}`)),
-    ).filter((r) => r !== undefined);
-    expect(roads.length).toBeGreaterThan(5);
-    for (const { lead } of roads) {
-      const scene = situationById(lead)!;
-      expect(scene.story!.on).toBe('after');
-      if (scene.story!.with) expect(lost(state, scene.story!.with)).toBe(false);
-      expect(leadLine(state, campaign, lead, 'fr')).toBeTruthy();
-    }
-    const dead = structuredClone(state);
-    for (const id of story.people) dead.world![`dead:${id}`] = 0;
-    for (const s of townStories(dead, campaign, placeOf(`town:${story.town}`)))
-      expect(s.story!.with).toBeUndefined();
-  });
+  // Nothing comes after a finale (spec 029).
+  it.skipIf(story.finale)(
+    'may be gone back to in a later arc, changed by what was done there',
+    () => {
+      const over = played.find(
+        (p) => p.state.arcEnds[0]?.ending === 'victory' && !p.state.ending,
+      )!;
+      const { campaign, state } = choose(over.campaign, over.state, 0);
+      expect(storyOf(campaign, 1)).toBeUndefined();
+      const roads = Array.from({ length: 30 }, (_, i) =>
+        roadBack(state, campaign, createRandom(`back:${i}`)),
+      ).filter((r) => r !== undefined);
+      expect(roads.length).toBeGreaterThan(5);
+      for (const { lead } of roads) {
+        const scene = situationById(lead)!;
+        expect(scene.story!.on).toBe('after');
+        if (scene.story!.with)
+          expect(lost(state, scene.story!.with)).toBe(false);
+        expect(leadLine(state, campaign, lead, 'fr')).toBeTruthy();
+      }
+      const dead = structuredClone(state);
+      for (const id of story.people) dead.world![`dead:${id}`] = 0;
+      for (const s of townStories(
+        dead,
+        campaign,
+        placeOf(`town:${story.town}`),
+      ))
+        expect(s.story!.with).toBeUndefined();
+    },
+  );
 
-  it('is all there is while ordinary arcs are put away, and the campaign waits for the next one', () => {
-    Object.assign(storyShare, { ordinary: false });
-    try {
-      const company = played[0].campaign.company.map((m) => m.character);
-      const goals = Array.from(
-        { length: 20 },
-        (_, i) => startCampaign(company, `only:${i}`).arcs[0].goalId,
-      );
-      const written = CAMPAIGN.stories.map((s) => s.goal);
-      for (const goal of goals) expect(written).toContain(goal);
+  it.skipIf(story.finale)(
+    'is all there is while ordinary arcs are put away, and the campaign waits for the next one',
+    () => {
+      Object.assign(storyShare, { ordinary: false });
+      try {
+        const company = played[0].campaign.company.map((m) => m.character);
+        const goals = Array.from(
+          { length: 20 },
+          (_, i) => startCampaign(company, `only:${i}`).arcs[0].goalId,
+        );
+        const written = CAMPAIGN.stories.map((s) => s.goal);
+        for (const goal of goals) expect(written).toContain(goal);
 
-      const over = played.find((p) => p.state.pending?.kind === 'arcEnd')!;
-      const state = structuredClone(over.state);
-      for (const s of CAMPAIGN.stories) state.foes[s.villain] = 'beaten';
-      expect(roadGoesOn(over.campaign, state)).toBe(false);
-      // Nothing begins, and the company may still end there.
-      expect(choose(over.campaign, state, 0).state).toBe(state);
-      const end = retireThrough(over.campaign, state);
-      expect(end.state.ending).toBe('retired');
-    } finally {
-      Object.assign(storyShare, { ordinary: true });
-    }
-  });
+        const over = played.find((p) => p.state.pending?.kind === 'arcEnd')!;
+        const state = structuredClone(over.state);
+        for (const s of CAMPAIGN.stories) state.foes[s.villain] = 'beaten';
+        expect(roadGoesOn(over.campaign, state)).toBe(false);
+        // Nothing begins, and the company may still end there.
+        expect(choose(over.campaign, state, 0).state).toBe(state);
+        const end = retireThrough(over.campaign, state);
+        expect(end.state.ending).toBe('retired');
+      } finally {
+        Object.assign(storyShare, { ordinary: true });
+      }
+    },
+  );
 
   it('is drawn for new arcs only, and seldom again', () => {
     expect(storyShare).toEqual({ first: 0, later: 0, ordinary: true });

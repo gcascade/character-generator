@@ -5,7 +5,7 @@
 
 ## Where and what
 
-Highcrown, the last week of December, snow. In **Good News Row** (rue des Bonnes-Nouvelles) everybody has had the letter they had been
+Highcrown, December, snow (the season is held still; the confrontation is on the last night of the year). In **Good News Row** (rue des Bonnes-Nouvelles) everybody has had the letter they had been
 waiting for all their life: a dead husband says that he isn't angry, a son who left is well, a sister forgives. They have shut their
 doors, put on the kettle, and are reading it again. They are called the **Contented** (les Comblés). They are very well. A man stands on
 a doorstep with a cake: he has come home after eleven years, and his mother shouts through the door that it can't be him, since her son

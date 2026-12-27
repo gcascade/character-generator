@@ -47,6 +47,7 @@ import {
   hasFittingEnds,
   hasFreshScenes,
   hasOwnConfrontation,
+  hasFinale,
   hasSoundScenes,
   hasLoot,
   hasPace,
@@ -83,6 +84,13 @@ import {
 } from './campaignThreads';
 import { captivesOf } from './campaignDefeat';
 import { isFinalArc } from './campaignHand';
+import {
+  finaleArc,
+  finaleAt,
+  lastRoadOpen,
+  letterFound,
+  lettersSettle,
+} from './campaignFinale';
 import {
   drawTrace,
   foeTrace,
@@ -2304,6 +2312,9 @@ export const beginArc = (
   delete state.rivalLair;
   // Spec 028: an adversary's own story opens where it began.
   if (openStory(state, campaign)) {
+    // Spec 029: a campaign that waited for its finale under older rules knows by now why it goes there.
+    if (finaleAt(campaign, arc) && state.hand?.understood === undefined)
+      lettersSettle(state, campaign, true);
     if (state.pace)
       state.pace.at = state.pace.at?.map(
         (n) => n * paceOfStory(state).scheme,
@@ -2413,9 +2424,16 @@ export const arcEndDecision = (
 ): Decision => ({
   kind: 'arcEnd',
   ending,
-  options: (isFinalArc(campaign, state.arc) ? ['end'] : ['next', 'retire'])
+  options: (isFinalArc(campaign, state.arc)
+    ? ['end']
+    : ['next', 'retire', 'last']
+  )
     .map((id, index) => ({ index, id, modifiers: [], available: true }))
-    .filter((o) => o.id !== 'next' || roadGoesOn(campaign, state)),
+    .filter(
+      (o) =>
+        (o.id !== 'next' || roadGoesOn(campaign, state)) &&
+        (o.id !== 'last' || lastRoadOpen(campaign, state)),
+    ),
 });
 
 const endingOf = (state: CampaignState, result: Result, outcome: Outcome) => {
@@ -2675,6 +2693,10 @@ export const closeArc = (
   if (ending === 'victory' || (fate && foeFateOf(fate) === 'beaten')) {
     handHint(ctx, 'villain');
   }
+  // Spec 029: a written story leaves its letter, and the letters may add up.
+  const letters =
+    hasFinale(campaign, state.arc) && !isFinalArc(campaign, state.arc);
+  if (letters && state.story) letterFound(ctx, ending, fate);
   if (last) last.effects.push(...ctx.applied);
   flush(ctx);
   // Spec 020 stage 4: what became of the adversary decides whether it may come back.
@@ -2682,6 +2704,7 @@ export const closeArc = (
     const foe = foeFateOf(fate);
     if (foe) state.foes[arcOf(campaign, state.arc).villainId] = foe;
   }
+  if (letters && freeMembers(state).length) lettersSettle(state, campaign);
 };
 
 /** The road chosen at a crossroads, or a day's camp (R8). */
@@ -3356,7 +3379,16 @@ const advance = (
   if (!pending || state.ending) return false;
   if (pending.kind === 'arcEnd') {
     // The road goes on, or it does not: anything else is no choice (it used to begin the next arc).
-    if (choice !== 0 && choice !== 1) return false;
+    if (choice !== 0 && choice !== 1 && choice !== 2) return false;
+    // Spec 029: the last road, only where it is open and only to a finale.
+    if (
+      choice === 2 &&
+      !(
+        pending.options.some((o) => o.index === 2) &&
+        finaleAt(campaign, state.arc + 1)
+      )
+    )
+      return false;
     state.history.push({
       kind: 'arcEnd',
       chosen: choice,
@@ -3522,17 +3554,22 @@ export const choose = (
   const n = state.arc + 1;
   if (
     state.pending?.kind === 'arcEnd' &&
-    choice === 0 &&
+    (choice === 0 || choice === 2) &&
     !arcs[n] &&
     !isFinalArc(campaign, state.arc)
   ) {
-    if (!roadGoesOn(campaign, state)) return { campaign, state };
+    const last = choice === 2;
+    if (last ? !lastRoadOpen(campaign, state) : !roadGoesOn(campaign, state))
+      return { campaign, state };
     const left = finished();
     const foe = legacyFoe(campaign.seed, n, left, arcs);
     const arc: Arc = {
       // Spec 020 stage 4: escaped adversaries may come back, beaten ones never.
       // Spec 023 stage 3: once named, the hand itself may be the next arc's adversary.
-      ...((storyShare.ordinary && finalDrawn(campaign, state, n)) ||
+      // Spec 029: the last road leads to a finale.
+      ...((last &&
+        finaleArc(campaign, new Set(left.flatMap((f) => f.finale ?? [])))) ||
+        (storyShare.ordinary && finalDrawn(campaign, state, n)) ||
         withStory(campaign.seed, n, arcs, state.foes, left, foe?.villainId)),
       rules: PLOT_RULES,
       recruits: recruitsFor(

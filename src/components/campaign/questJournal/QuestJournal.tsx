@@ -508,7 +508,11 @@ const QuestJournal: FC<QuestJournalProps> = ({
             title={
               quest.hand.name
                 ? t('campaign.quest.hand.named', { name: quest.hand.name })
-                : t('campaign.quest.hand')
+                : t(
+                    quest.hand.understood
+                      ? 'campaign.quest.hand.understood'
+                      : 'campaign.quest.hand',
+                  )
             }
             lines={quest.hand.traces}
             icon={TraceIcon}

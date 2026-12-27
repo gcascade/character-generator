@@ -1,5 +1,6 @@
 /** Spec 028: written stories. A story holds together: its clues have sources, its roads reasons, its people one world. */
 import { CAMPAIGN, CAMPAIGN_TEXTS } from '../content/data';
+import { HANDS } from '../content/campaignHand';
 import type { Effect, Situation } from '../types/campaign';
 
 const { fr, en } = CAMPAIGN_TEXTS;
@@ -80,7 +81,8 @@ describe.each(CAMPAIGN.stories)('the story $id (spec 028)', (story) => {
     expect(count('opening')).toBeGreaterThanOrEqual(4);
     expect(count('hunt')).toBeGreaterThanOrEqual(3);
     expect(count('road')).toBeGreaterThanOrEqual(8);
-    expect(count('after')).toBeGreaterThanOrEqual(4);
+    // A finale closes the campaign: nothing comes after it (spec 029).
+    if (!story.finale) expect(count('after')).toBeGreaterThanOrEqual(4);
     expect(count()).toBeGreaterThanOrEqual(16);
   });
 
@@ -159,26 +161,40 @@ describe.each(CAMPAIGN.stories)('the story $id (spec 028)', (story) => {
   });
 
   it('never waits for something nobody can bring about', () => {
-    const set = new Set([
-      ...setBy(story),
-      ...scenes.flatMap((s) =>
+    const settled = (told: typeof story) => [
+      ...setBy(told),
+      ...scenesOf(told.id).flatMap((s) =>
         effectsOf(s).flatMap((e) =>
           'clue' in e
-            ? [`clue:${story.id}:${e.clue}`]
+            ? [`clue:${told.id}:${e.clue}`]
             : 'lieutenant' in e
               ? [`${s.story!.lieutenant}:${e.lieutenant}`]
               : [],
         ),
       ),
-      ...(story.stepIns ?? []).flatMap((s) =>
+      ...(told.stepIns ?? []).flatMap((s) =>
         s.risk && s.person ? [`dead:${s.person}`] : [],
       ),
-      `act:${story.id}:hunt`,
+      `act:${told.id}:hunt`,
+    ];
+    const ordinary = CAMPAIGN.stories.filter((s) => !s.finale);
+    // A finale looks back on the stories told before it (spec 029), and is given a few of them, with the sign.
+    const looks = story.finale ? [story, ...ordinary] : [story];
+    const set = new Set([
+      ...looks.flatMap(settled),
+      ...(story.finale
+        ? [
+            ...ordinary.map((s) => `trial:${s.id}`),
+            ...HANDS.map((h) => `sign:${h.id.replace('villain-hand-', '')}`),
+            'sign-named',
+          ]
+        : []),
     ]);
     const known = (flag: string) => {
       const [head, ...rest] = flag.split(':');
       const tail = rest.join(':');
-      if (head === 'told') return scenes.some((s) => s.id === tail);
+      if (head === 'told')
+        return looks.some((s) => scenesOf(s.id).some((x) => x.id === tail));
       if (head === 'lost') return people.has(tail);
       if (['over', 'won', 'end', 'fate'].includes(head))
         return CAMPAIGN.stories.some((s) => s.id === rest[0]);

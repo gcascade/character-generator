@@ -1253,6 +1253,22 @@ overcome?, broken? }` (replayed, never stored). Kinds in `CAMPAIGN.afflictions` 
 - Tests `src/data/stories.test.ts` (sources, three ways per clue, leads, flags somebody sets, parity, no digit),
   `campaign.story.test.ts`, `Campaign.story.test.tsx`; measures in the spec's research.
 
+## Campaign spec 029, stage 1: the last road and the first finale (rules 43)
+
+- Specs in `specs/029-grand-finale/` (`finale.md`: the first finale, spoilers; several finales are planned). `PLOT_RULES = 43`; rules-42
+  arcs are recorded in `src/content/__fixtures__/campaigns-029-rules42.json` and replayed exactly. `hasFinale` = rules ≥ 43.
+- A finale is a written story with `finale: true` whose adversary has `hand: true, finale: true`: never drawn as an ordinary
+  story (`FINALES`, `finaleAt`, `finaleArc` in `src/content/campaignFinale.ts`), no letter, no `after` scenes, an `epilogue` of its own in its
+  texts (by fact kind, `foe.*`). `HANDS` stays the three sign-holders; `{sign}` / `{Sign}` may be used in a finale's scenes.
+- Letters (`state.hand.hints`): `letterFound` at a won story's end, else sent on between two arcs (`letter-brought`, the story's `brought`
+  text). With two or more, a graded draw gives `hand.understood` (`letters-compared`), then `hand.road`. Never offer the last road to a
+  company that does not know there is somebody (maintainer). `isLetterNews` lines come after the arc's last words.
+- `arcEnd` option index 2 is `last` (0 next, 1 retire keep their meaning); it asks to confirm, stays once open, and is always there when no
+  other story is left. The finale's own end only offers `end`.
+- `finaleFlags` at the opening: `trial:<story>` (up to `tuning.stories.finale.trials` stories told, each with one return scene), `sign:<id>`,
+  `sign-named`. A finale's `when` may read any story's flags. Stub `finaleCampaign(there, seed, stories, finale)`; tests
+  `campaign.finale.test.ts`, `campaign.finale.sim.test.ts`.
+
 ## Campaign replay speed
 
 - `sameShape` (`src/content/data.ts`) gives every situation, option, cost, need and outcome the same fields in the same order

@@ -56,7 +56,13 @@ import {
   withPeople,
 } from './campaignTextPeople';
 import { storyOf } from './campaignStory';
-import { leadLine, sift, textsFor, wayLine } from './campaignTextStory';
+import {
+  broughtLine,
+  leadLine,
+  sift,
+  textsFor,
+  wayLine,
+} from './campaignTextStory';
 import type { CampaignNodeTexts } from './data';
 export {
   villainOf,
@@ -882,6 +888,7 @@ export const renderEntry = (
         !!entry.known,
         locale,
         `${campaign.seed}:${entry.index}`,
+        storyOf(campaign, arc)?.id,
       );
     if (way) return way;
     return (entry.known ? roads.back : roads.took).replace(
@@ -893,6 +900,9 @@ export const renderEntry = (
     return townLine(entry, campaign, locale, arc);
   }
   if (entry.prepared) return preparedLine(entry, state, campaign, arc, locale);
+  // Spec 029: a letter sent on by the people of an older story, in their own words.
+  if (entry.announce === 'letter-brought')
+    return broughtLine(entry, state, campaign, locale);
   if (entry.kind === 'announcement' && entry.announce) {
     return narratorLine(
       `announce-${entry.announce}`,

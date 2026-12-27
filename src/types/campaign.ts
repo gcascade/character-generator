@@ -1338,6 +1338,8 @@ export type Story = {
   /** What is said in town: each sets its flags. */
   rumours?: { id: string; sets: string[]; when?: string }[];
   /** Who or what may step into the confrontation, for the company or against it; `risk` may die of it. */
+  /** Spec 029: a last story, never told as an ordinary arc. */
+  finale?: true;
   stepIns?: {
     id: string;
     side: 'company' | 'foe';
@@ -1370,6 +1372,8 @@ export type Villain = {
   lair?: 'town';
   /** Spec 023 stage 3: a mastermind (the hidden hand), never drawn for an ordinary arc; faced in a last arc. */
   hand?: true;
+  /** Spec 029: a mastermind faced only in a written finale. */
+  finale?: true;
 };
 export type Goal = {
   id: string;
@@ -1415,6 +1419,20 @@ export type Tuning = {
     days: [number, number];
     /** Against the pace of other arcs: the scheme's days, the end of the lead, the offer to strike. */
     pace: { scheme: number; lead: number; strike: number };
+    /**
+     * Spec 029: a letter found at a story's end, one sent on later (over how many are missing), the letters compared
+     * and the last road opened (over how many there are), how a finale already told weighs, how many of the campaign's
+     * stories come back in one, and its pace.
+     */
+    finale: {
+      found: number;
+      brought: Rising;
+      understood: Rising;
+      road: Rising;
+      toldBefore: number;
+      trials: number;
+      pace: { scheme: number; lead: number; strike: number; ceiling: number };
+    };
   };
   startGold: number;
   startSupplies: number;
@@ -2193,6 +2211,9 @@ export type Announcement =
   | 'hand-named'
   | `hand-${HandMove}`
   | 'hand-final'
+  /** Spec 029: a letter an older story's people send on (the entry's `story`), the letters laid side by side. */
+  | 'letter-brought'
+  | 'letters-compared'
   /** Rules ≥ 26: a rumour followed led nowhere. */
   | 'rumour-cold'
   /** Spec 024: a side character turned rival, a hidden rival unmasked, a rival won back, the rival company behind. */
@@ -2335,6 +2356,8 @@ export type Entry = {
   ruler?: string;
   /** Spec 023 stage 1: the personal quest a scene belonged to. */
   quest?: QuestRef;
+  /** Spec 029: the story whose letter an announcement brings. */
+  story?: string;
   /** Spec 026 stage 2: the trace a scene or an announcement tells. */
   trace?: string;
   /** Spec 027 stage 3: the storied relic a scene or an announcement is about. */
@@ -2565,6 +2588,9 @@ export type CampaignState = {
     hints: { kind: HandHint; arc: number; index: number; variant: number }[];
     named?: { arc: number; index: number };
     moves: number;
+    /** Spec 029: the arcs at whose end the letters were compared, and the last road opened. */
+    understood?: number;
+    road?: number;
   };
   /** Stage 5: side characters' attitudes (−3..+3) and the index they were last seen at. */
   attitudes: Record<string, number>;

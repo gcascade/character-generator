@@ -6,6 +6,7 @@
 import type { Locale } from '../i18n';
 import type { Campaign, CampaignState, Entry, Place } from '../types/campaign';
 import { situationById } from './campaign';
+import { handSign } from './campaignHand';
 import { cluesFor } from './campaignClues';
 import {
   holds,
@@ -131,7 +132,10 @@ export const storyOpening = (
   locale: Locale,
 ): string[] | undefined =>
   storyTextsOf(campaign, state.arc, locale)
-    ?.opening.map((line) => sift(line, state))
+    ?.opening.map((line) =>
+      // Spec 029: a finale opens on the sign at the foot of the letters.
+      sift(line, state).replaceAll('{sign}', handSign(campaign, locale)),
+    )
     .filter(Boolean);
 
 /** Why a road is worth taking: the lead it follows (in any story), or what the company needs. */
@@ -154,11 +158,13 @@ export const wayLine = (
   known: boolean,
   locale: Locale,
   key: string,
+  /** The story told now: it may know its own way to a town another one wrote. */
+  story?: string,
 ): string | undefined => {
+  const id = isWorldPlace(place) ? worldPlace(place).id : `town:${place.name}`;
   const texts =
-    CAMPAIGN_TEXTS[locale].world.places[
-      isWorldPlace(place) ? worldPlace(place).id : `town:${place.name}`
-    ];
+    CAMPAIGN_TEXTS[locale].stories[story ?? '']?.places?.[id] ??
+    CAMPAIGN_TEXTS[locale].world.places[id];
   const lines = known ? (texts?.back ?? texts?.way) : texts?.way;
   return lines?.length ? createRandom(`way:${key}`).pick(lines) : undefined;
 };
@@ -217,6 +223,19 @@ export const storyAftermath = (
     .filter(Boolean)
     .join(' ');
 };
+
+/** Spec 029: a letter an older story left behind, and whoever sends it on (read as the world stood that day). */
+export const broughtLine = (
+  entry: Entry,
+  state: CampaignState,
+  campaign: Campaign,
+  locale: Locale,
+): string =>
+  sift(
+    CAMPAIGN_TEXTS[locale].stories[entry.story ?? '']?.brought ?? '',
+    state,
+    entry.index + 1,
+  ).replaceAll('{sign}', handSign(campaign, locale));
 
 /** Someone or something of the story steps into the confrontation. */
 export const stepInLine = (

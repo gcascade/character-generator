@@ -46,4 +46,8 @@
 
 ## R8. Measures
 
-(filled in after the simulation)
+- Over 100 seeded campaigns of six stories each (random player): the last road is offered to 69 of the 95 that survive (two before the third
+  story, most from the fourth to the sixth), never with fewer than two letters. `campaign.finale.sim.test.ts` keeps thirty of them.
+- Over 60 campaigns of four stories followed by the finale: 58 reach it; 36 end well or at a price, 18 in a defeat, two in an escape, two lose
+  the whole company. Between nine and thirty-three of its own scenes are told in one play; all eighteen returns are met.
+- One scene is only seen in campaigns begun under older rules (the hand's name was already known then).

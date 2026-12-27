@@ -49,6 +49,7 @@ import {
   hasCouncil,
   hasHand,
   hasLeadingRumours,
+  hasFinale,
   hasSoundNights,
   hasVariety,
   rulesOf,
@@ -797,6 +798,8 @@ export const handHint = (ctx: Context, source: HandSource) => {
   if (!hasHand(campaign, state.arc) || isFinalArc(campaign, state.arc)) return;
   // Spec 028: a written story's scenes tell of nobody but its own people; its end may.
   if (state.story && source !== 'villain') return;
+  // Spec 029: its letter is found otherwise (`letterFound`).
+  if (state.story && hasFinale(campaign, state.arc)) return;
   const hand = (state.hand ??= { hints: [], moves: 0 });
   const drawn = hintDrawn(
     campaign.seed,

@@ -298,6 +298,8 @@ const CARD_KINDS: readonly string[] = [
 const isCards = (kind: RenderedDecision['kind']): kind is CardKind =>
   CARD_KINDS.includes(kind);
 
+const ARC_END_ORDER = ['next', 'last', 'retire', 'end'];
+
 /** An arc's end: go on, or end the campaign, which asks once more (spec 026: it cannot be undone). */
 const ArcEnd: FC<{
   options: RenderedOption[];
@@ -305,21 +307,28 @@ const ArcEnd: FC<{
   disabled?: boolean;
 }> = ({ options, onChoose, disabled }) => {
   const t = useT();
-  const [asking, setAsking] = useState(false);
+  const [asking, setAsking] = useState<string>();
+  // Spec 029: the last road asks too, since the campaign ends with it.
   const leave = options.find((o) => o.id === 'retire');
-  if (asking && leave)
+  const last = options.find((o) => o.id === 'last');
+  const asked = options.find((o) => o.id === asking);
+  if (asked)
     return (
       <Box sx={{ display: 'grid', gap: 1 }} role="group">
-        <Typography>{t('campaign.closing.confirm')}</Typography>
+        <Typography>
+          {t(
+            asked === last ? 'arcEnd.last.confirm' : 'campaign.closing.confirm',
+          )}
+        </Typography>
         <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
           <Button
             variant="contained"
-            onClick={() => onChoose(leave.index)}
+            onClick={() => onChoose(asked.index)}
             disabled={disabled}
           >
-            {t('campaign.retireConfirm')}
+            {t(asked === last ? 'arcEnd.last.take' : 'campaign.retireConfirm')}
           </Button>
-          <Button onClick={() => setAsking(false)} startIcon={<BackIcon />}>
+          <Button onClick={() => setAsking(undefined)} startIcon={<BackIcon />}>
             {t('campaign.closing.back')}
           </Button>
         </Box>
@@ -328,23 +337,27 @@ const ArcEnd: FC<{
   return (
     <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
       {/* Spec 028: no story is left to tell. */}
-      {options.length === 1 && leave && (
+      {leave && !options.some((o) => o.id === 'next') && (
         <Typography sx={{ flexBasis: '100%' }}>
-          {t('arcEnd.noStoryLeft')}
+          {t(last ? 'arcEnd.onlyLast' : 'arcEnd.noStoryLeft')}
         </Typography>
       )}
-      {options.map((o) => (
-        <Button
-          key={o.id}
-          variant={o.index === 0 ? 'contained' : 'outlined'}
-          onClick={() =>
-            o.id === 'retire' ? setAsking(true) : onChoose(o.index)
-          }
-          disabled={disabled}
-        >
-          {t(`arcEnd.${o.id}` as MessageKey)}
-        </Button>
-      ))}
+      {[...options]
+        .sort(
+          (a, b) => ARC_END_ORDER.indexOf(a.id) - ARC_END_ORDER.indexOf(b.id),
+        )
+        .map((o) => (
+          <Button
+            key={o.id}
+            variant={o.index === 0 ? 'contained' : 'outlined'}
+            onClick={() =>
+              o === leave || o === last ? setAsking(o.id) : onChoose(o.index)
+            }
+            disabled={disabled}
+          >
+            {t(`arcEnd.${o.id}` as MessageKey)}
+          </Button>
+        ))}
     </Box>
   );
 };

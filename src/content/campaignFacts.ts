@@ -11,6 +11,7 @@ import type {
 } from '../types/campaign';
 import { arcFate } from './campaignAdversary';
 import { castMet, stillHeld } from './campaignClosing';
+import { finaleAt } from './campaignFinale';
 import { handFateOf } from './campaignHand';
 import { activeRival, openDebts, openFavours } from './campaignMarks';
 import { castFateOf, castGone, roleOf } from './campaignRivals';
@@ -107,7 +108,7 @@ const closingFacts = (state: CampaignState): Draft[] => {
 const adversaryFacts = (campaign: Campaign, state: CampaignState): Draft[] => {
   const facts: Draft[] = [];
   const isHand = (id: string) =>
-    !!CAMPAIGN.villains.find((v) => v.id === id)?.hand;
+    CAMPAIGN.villains.some((v) => v.id === id && v.hand && !v.finale);
   const last = new Map<string, Draft>();
   // Third playtest: the reader has just left the last arc's adversary; what became of them is always wanted.
   const latest = (arc: number) =>
@@ -154,7 +155,8 @@ const adversaryFacts = (campaign: Campaign, state: CampaignState): Draft[] => {
       lieutenant: id,
     });
   }
-  if (handFateOf(campaign, state))
+  // Spec 029: a finale's own aftermath has just told it.
+  if (!finaleAt(campaign, state.arc) && handFateOf(campaign, state))
     facts.push({
       kind: 'hand',
       chapter: 'adversaries',

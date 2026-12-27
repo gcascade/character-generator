@@ -10,7 +10,7 @@ import { createRandom } from './random';
  * The plot rules new arcs begin with. Each delivery stage of spec 020 raises it; an arc keeps the rules it began with,
  * so arcs begun earlier replay exactly as they were told (research R1).
  */
-export const PLOT_RULES = 42;
+export const PLOT_RULES = 43;
 
 /** The plot rules of an arc (0: begun before spec 020). */
 export const rulesOf = (campaign: Campaign, arc: number) =>
@@ -205,6 +205,10 @@ export const hasStories = (campaign: Campaign, arc: number) =>
 /** Fifth story: on a bad night, a sleepless companion is the one who gets hurt, never the one who watched. */
 export const hasSoundNights = (campaign: Campaign, arc: number) =>
   rulesOf(campaign, arc) >= 42;
+
+/** Spec 029: the letters lead somewhere: they are found, sent on and compared, and a last road may open. */
+export const hasFinale = (campaign: Campaign, arc: number) =>
+  rulesOf(campaign, arc) >= 43;
 
 /** Spec 023 stage 1: each member has a personal quest from their past, weakness or goal. */
 export const hasThreads = (campaign: Campaign, arc: number) =>

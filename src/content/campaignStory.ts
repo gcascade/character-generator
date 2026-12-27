@@ -43,6 +43,8 @@ import { seasonOf } from './campaignStart';
 import { samePlace, visit } from './campaignRoad';
 import { enterTown } from './campaignVisit';
 import { beginVigil, noReturnDecision } from './campaignVigil';
+import { finaleFlags } from './campaignFinale';
+import { handOf } from './campaignHand';
 
 const S = () => T.stories!;
 
@@ -198,7 +200,10 @@ export const storyCast = (campaign: Campaign, arc: number): CastMember[] => {
 /** The stories a campaign has not told, whose adversary it never settled with. */
 const untold = (previous: Arc[], foes: Record<string, FoeFate>) =>
   CAMPAIGN.stories.filter(
-    (s) => !foes[s.villain] && !previous.some((a) => a.villainId === s.villain),
+    (s) =>
+      !s.finale &&
+      !foes[s.villain] &&
+      !previous.some((a) => a.villainId === s.villain),
   );
 
 /** Whether another arc can follow this one: always with ordinary arcs, else while a story is left (or already begun). */
@@ -299,6 +304,10 @@ export const openStory = (state: CampaignState, campaign: Campaign) => {
   const random = createRandom(`${campaign.seed}:story:${state.arc}:open`);
   for (const set of story.draws ?? [])
     remember(state, random.pick(set), state.index - 1);
+  // Spec 029: a finale opens with what this campaign brings to it.
+  if (story.finale)
+    for (const flag of finaleFlags(campaign, state, handOf(campaign).id))
+      remember(state, flag, state.index - 1);
   const scene = pickScene(random, scenesOf(state, campaign, 'opening'), state);
   state.story.heading = {
     place: placeOf(scene.story!.at!),

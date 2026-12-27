@@ -165,3 +165,35 @@ export const CampStudy: Story = {
 export const Toll: Story = { args: { decision: decisionOf(tollCampaign()) } };
 /** Spec 021 stage 3: the watch night asks the watcher something (no roll). */
 export const Night: Story = { args: { decision: decisionOf(nightCampaign()) } };
+/** Spec 029: an arc's end once the company knows that there is somebody: three ways on. */
+export const LastRoad: Story = {
+  args: {
+    decision: {
+      kind: 'arcEnd',
+      text: '',
+      options: ['next', 'retire', 'last'].map((id, index) => ({
+        index,
+        id,
+        label: id,
+        modifiers: [],
+        available: true,
+      })),
+    },
+  },
+};
+/** Spec 029: every other story has been told. */
+export const OnlyLastRoad: Story = {
+  args: {
+    decision: {
+      kind: 'arcEnd',
+      text: '',
+      options: ['retire', 'last'].map((id, index) => ({
+        index: index + 1,
+        id,
+        label: id,
+        modifiers: [],
+        available: true,
+      })),
+    },
+  },
+};
