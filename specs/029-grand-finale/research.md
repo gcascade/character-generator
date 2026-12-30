@@ -51,3 +51,16 @@
 - Over 60 campaigns of four stories followed by the finale: 58 reach it; 36 end well or at a price, 18 in a defeat, two in an escape, two lose
   the whole company. Between nine and thirty-three of its own scenes are told in one play; all eighteen returns are met.
 - One scene is only seen in campaigns begun under older rules (the hand's name was already known then).
+
+## R9. The second finale: measures and findings
+
+- Content only: no rules bump. An arc against a mastermind is known by its goal, and no finished or running campaign can already hold the new
+  one. Which of the two finales comes stays drawn by R5; nothing tells the player beforehand.
+- Over 200 campaigns of three stories followed by it: all reach it; 126 end well or at a price (63%), 61 in a defeat, nine in an escape, four
+  lose the whole company. About fifteen of its scenes are told in one play, two or three clues of five are found, and two plays share about
+  half of their scenes (SC-007 asks for a third of difference). All eighteen returns are met.
+- One opening is only seen once the sign's name is known, like in the first finale: rare after three stories.
+- The first finale's bargain words a vow of truth, while `Story.oath` gives any vow: it now names it with `burden`. An accepted bargain in a
+  finale already played may show another vow; nothing comes after it.
+- Rendering only, every rules version: in a duel, an option of persuasion is told with the exchanges of words, whatever its approach (a question
+  used to be answered by a torn page).
