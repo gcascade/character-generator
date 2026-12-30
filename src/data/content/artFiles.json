@@ -52,7 +52,12 @@
     "tavern",
     "temple"
   ],
-  "seals": ["critical-failure", "critical-success", "failure", "success"],
+  "seals": [
+    "critical-failure",
+    "critical-success",
+    "failure",
+    "success"
+  ],
   "villains": [
     "ash-cartographer",
     "barrow-fiddler",
@@ -67,6 +72,8 @@
     "hollow-reeve",
     "hundred-voices",
     "lantern-widow",
+    "miss-answers",
+    "mister-continued",
     "moth-sovereign",
     "rust-prophet",
     "saltless-king",
@@ -76,7 +83,14 @@
     "tithe-taker",
     "winter-clerk"
   ],
-  "lieutenants": ["brute", "captain", "courtier", "cultist", "knight", "spy"],
+  "lieutenants": [
+    "brute",
+    "captain",
+    "courtier",
+    "cultist",
+    "knight",
+    "spy"
+  ],
   "scenes": [
     "coast-1",
     "coast-2",
@@ -95,5 +109,8 @@
     "town-1",
     "town-2"
   ],
-  "camp": ["camp-1", "camp-2"]
+  "camp": [
+    "camp-1",
+    "camp-2"
+  ]
 }

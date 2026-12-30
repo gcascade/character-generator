@@ -27,3 +27,11 @@
 
 - [x] T009 Tests (`src/content/campaign.finale.test.ts`, `campaign.finale.sim.test.ts`, page tests) and measures in research R8
 - [x] T010 Whole finales read through and corrected; CLAUDE.md; full checks
+
+## Phase 7: Stage 2, the second finale (rules 43, content only)
+
+- [x] T011 Outline in `specs/029-grand-finale/finale-2.md`, against the eighteen letters and what each story left behind
+- [x] T012 [US1] The second finale written in both languages (`src/data/content/stories.json`, `src/data/locales/*/stories.json`)
+- [x] T013 [US2] One return for each of the eighteen stories, with other people than in the first finale
+- [x] T014 Tests and measures for both finales (`src/content/campaign.finale*.test.ts`), research R9
+- [x] T015 Whole plays read through and corrected; pictures; CLAUDE.md; full checks

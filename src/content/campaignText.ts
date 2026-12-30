@@ -1113,11 +1113,14 @@ const nodeTexts = (
 /** Second playtest: an exchange of words (any in a parley, else by its approach) is not told as a sword fight. */
 const byWords = (entry: Entry) => {
   const situation = situationById(entry.situationId ?? '');
+  const option = situation?.nodes[entry.node ?? '']?.options.find(
+    (o) => o.id === entry.option,
+  );
   return (
     situation?.family === 'standing' ||
-    situation?.nodes[entry.node ?? '']?.options.find(
-      (o) => o.id === entry.option,
-    )?.approach === 'words'
+    option?.approach === 'words' ||
+    // Persuading is talking, however it is done: a question is never answered by a torn page.
+    option?.skill === 'persuasion'
   );
 };
 
